@@ -207,11 +207,11 @@ function render() {
   // ponytail: a "-zh" slug is the Chinese series; store a series field in meta.json if more languages come
   // A Chinese video without a short yet still goes in its contest's Chinese folder (after the numbered ones).
   const contest = v => v.short?.tags?.[0] || v.contest || (v.question_id?.includes('_amc10_') ? 'AMC 10' : 'AMC 8');
-  const series = v => !v.short?.challenge && !v.slug.endsWith('-zh') ? 'No short' : `${contest(v)}${v.slug.endsWith('-zh') ? ' Chinese' : ''} challenges`;
+  const series = v => v.formula ? `${v.contest} Core Formulas` : !v.short?.challenge && !v.slug.endsWith('-zh') ? 'No short' : `${contest(v)}${v.slug.endsWith('-zh') ? ' Chinese' : ''} challenges`;
   // A Chinese video shows its English twin's challenge # (a zh short reuses that number anyway).
   const chal = v => v.short?.challenge ?? (v.slug.endsWith('-zh') ? videos.find(e => e.slug === v.slug.slice(0, -3))?.short?.challenge : undefined);
   const banks = Map.groupBy(bySeries ? [...shown].sort((a, b) => (chal(a) ?? 1e9) - (chal(b) ?? 1e9)) : shown,
-    v => bySeries ? series(v) : v.question_id?.split(':')[0] || 'Other');
+    v => bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? `${v.contest} Core Formulas` : 'Other'));
   list.replaceChildren(...[...banks].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([bank, vs]) =>
     el('details', { open: words.length > 0 || !closed.has(bank), ontoggle: e => closed[e.target.open ? 'delete' : 'add'](bank) },
       el('summary', { title: bank }, `${bank.replace(/^amc_practice_|_template$/g, '')} (${vs.length})`),

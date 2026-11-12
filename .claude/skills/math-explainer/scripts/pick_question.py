@@ -2,13 +2,14 @@
 """List hard AMC-style questions from the Vantee quiz bank that have no video yet.
 
 Usage:
-  pick_question.py [--contest amc8|amc10] [--min-difficulty 4] [--figure] [--limit 15]
+  pick_question.py [--contest amc8|amc10] [--min-difficulty 4] [--figure] [--grep REGEX] [--limit 15]
   pick_question.py --show <bank>:<id>      # full question JSON
 """
 import argparse
 import json
 import os
 import random
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -35,6 +36,7 @@ def main():
     p.add_argument("--contest", choices=["amc8", "amc10"])
     p.add_argument("--min-difficulty", type=int, default=4)
     p.add_argument("--figure", action="store_true", help="only questions with an SVG figure")
+    p.add_argument("--grep", help="regex over prompt + explanation + key_idea (case-insensitive), e.g. pythagor")
     p.add_argument("--limit", type=int, default=15)
     p.add_argument("--show")
     a = p.parse_args()
@@ -52,6 +54,8 @@ def main():
         if q["difficulty"] < a.min_difficulty or f"{bank}:{q['id']}" in used or q["prompt"] in seen:
             continue
         if a.figure and "figure" not in q:
+            continue
+        if a.grep and not re.search(a.grep, " ".join(q.get(k, "") for k in ("prompt", "explanation", "key_idea")), re.I):
             continue
         seen.add(q["prompt"])
         pool.append((bank, q))

@@ -113,6 +113,11 @@ def contest(meta):
     return meta.get("contest") or ("AMC 10" if "amc10" in meta.get("question_id", "") else "AMC 8")
 
 
+def series(meta):
+    """Playlist name: "AMC 8" / "AMC 10", or "<contest> Core Formulas" for the formula series (meta.json "formula")."""
+    return f"{contest(meta)} Core Formulas" if meta.get("formula") else contest(meta)
+
+
 def tags(meta):
     """meta.json "tags", else defaults from the contest in question_id (the site shows these too)."""
     return meta.get("tags") or [contest(meta), "math competition", "math olympiad", "problem solving", "Vantee", "math for kids"]
@@ -129,10 +134,17 @@ def playlist_id(name, short=False):
     ids = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}
     key = f"{name} Shorts" if short else name
     if key not in ids:
-        title, desc = (f"{name} Math Challenges", f"Numbered {name}-style challenges in under a minute: spot the trap, "
-                       f"guess in the comments, then watch the full lesson.") if short else (
-                       f"{name}-Style Practice Problems, Explained", f"Hard {name}-style questions, solved step by step by "
-                       f"Vantee: try it yourself, see more than one way, learn the traps, then solve a variant.")
+        contest_name = name.removesuffix(" Core Formulas")
+        if name != contest_name:  # the formula series, e.g. "AMC 8 Core Formulas" (see series())
+            title, desc = (f"{name} in 60 Seconds", f"One {contest_name} core formula per short: why it's true and when "
+                           f"to use it. Full lessons in the {name} playlist.") if short else (
+                           f"{name}: Proofs + Practice Problems", f"Every formula you need for the {contest_name}, one per "
+                           f"video: what it says, a visual proof, and practice problems from basic to hard, with Vantee.")
+        else:
+            title, desc = (f"{name} Math Challenges", f"Numbered {name}-style challenges in under a minute: spot the trap, "
+                           f"guess in the comments, then watch the full lesson.") if short else (
+                           f"{name}-Style Practice Problems, Explained", f"Hard {name}-style questions, solved step by step by "
+                           f"Vantee: try it yourself, see more than one way, learn the traps, then solve a variant.")
         ids[key] = api("playlists?part=snippet,status", {
             "snippet": {"title": title, "defaultLanguage": "en", "description": desc + footer("playlist", "playlist")},
             "status": {"privacyStatus": os.environ.get("YOUTUBE_PRIVACY", "public")}})["id"]
@@ -148,7 +160,7 @@ def add_to_playlist(slug, short=False):
     item = meta.get("short", {}) if short else meta
     if not item.get("youtube_id") or item.get("playlist_id"):
         return False
-    pid = playlist_id(contest(meta), short)
+    pid = playlist_id(series(meta), short)
     snippet = {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": item["youtube_id"]}}
     if short and item.get("challenge"):  # numbered series: slot in after the lower-numbered shorts already listed
         snippet["position"] = sum(1 for m in (ROOT / "videos").glob("*/meta.json")

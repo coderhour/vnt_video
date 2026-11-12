@@ -4,7 +4,8 @@
 #   render.sh <slug> - short      the vertical short -> short.mp4 (markers short.render.*, no poster)
 #   (a *-zh slug always renders the China cut into video.mp4 / short.mp4, so it needs no cn run)
 #   render.sh <slug> - video|short cn   China cut (no domain on screen) -> video-cn.mp4 / short-cn.mp4 (markers *-cn.render.*)
-# Renders queue for one of 2 slots (flock), so parallel builders never need a `ps` check.
+# Renders queue for ONE render slot (flock), so parallel builders never need a `ps` check.
+# ponytail: 1 slot keeps the machine free for other work; add slot2 back to the loop if renders become urgent.
 # Ends with videos/<slug>/render.done or render.failed; the log is videos/<slug>/render.log.
 set -uo pipefail
 slug=$1; poster=${2:-30}
@@ -26,10 +27,9 @@ long_waiting() {  # a full video whose log still ends at "waiting for a render s
   for l in "$root"/videos/*/render.log; do tail -n 1 "$l" | grep -q '^waiting for a render slot' && return 0; done
   return 1
 }
-while :; do  # ponytail: poll 2 slot locks, a semaphore if more slots ever matter
+while :; do
   if [[ $name = short* ]] && long_waiting; then sleep 10; continue; fi  # full videos go first
   exec 9>"$locks/slot1"; flock -n 9 && break
-  exec 9>"$locks/slot2"; flock -n 9 && break
   sleep 10
 done
 echo "rendering $(date +%T)"

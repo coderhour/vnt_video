@@ -85,7 +85,7 @@ The main session orchestrates and does the thinking. Spend Opus where mistakes a
   while their own work runs: run `tts.py --check` in the foreground (timeout 600000, re-run if it times out, because
   cached lines are skipped), and wait for renders with the blocking loop in step 7.
 - What parallelises: TTS, scene writing and stills (cheap). What doesn't: full renders, which use about 4 cores each.
-  `render.sh` queues them for 2 slots, so builders never `ps`-check or wait by hand.
+  `render.sh` queues them for 1 render slot, so builders never `ps`-check or wait by hand.
 - Orchestrator: when a builder's notice says "waiting on its own background work", check its `videos/<slug>/render.*` markers
   and whether `render.log` is still growing (`stat -c %y`). Don't trust `ps` from the orchestrator: its sandboxed shell can't see
   the builders' processes, so a busy queue looks dead. Never start a render for a builder's slug; nudge the builder instead.
@@ -280,7 +280,7 @@ In `studio/src/videos/<slug>/Composition.tsx`:
 
 ### 7. Render and package
 - One command does the render, loudnorm and poster. Start it with `run_in_background`:
-  `.claude/skills/math-explainer/scripts/render.sh <slug> <poster_seconds>`. It waits for one of 2 render slots, logs to
+  `.claude/skills/math-explainer/scripts/render.sh <slug> <poster_seconds>`. It waits for the single render slot, logs to
   `videos/<slug>/render.log`, and ends with `render.done` or `render.failed`. Then block in the foreground, repeating until a marker appears:
   `timeout 590 bash -c 'until [ -e videos/<slug>/render.done ] || [ -e videos/<slug>/render.failed ]; do sleep 15; done'`
 - What the script does, for reference: normalise the loudness to YouTube's -14 LUFS (the raw render comes out around -19). One loudnorm pass overshoots the -1.5 dB true peak, so the limiter (0.8 ≈ -1.9 dB, headroom for AAC) caps it. Video is copied, not re-encoded:

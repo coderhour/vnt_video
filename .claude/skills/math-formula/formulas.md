@@ -1,0 +1,77 @@
+# Core Formula series list
+
+Research 2026-11-11 (full report with sources: `formulas-research.md` beside this file). Evidence columns:
+- **past** = past AMC problems tagged with the concept on Po-Shen Loh's LIVE concept index (live.poshenloh.com/past-contests/concepts).
+  AMC 10 counts are low-biased (shared AMC 10/12 problems are filed under the AMC 12).
+- **bank** = rough regex count of Vantee quiz-bank explanations that mention it (example supply; `pick_question.py --grep`). "–" = not counted.
+
+Rows run in the suggested teaching order (prerequisites first, highest exam value early). `status` = `todo` or the video slug.
+Proof ideas are starting points; verify before scripting.
+
+## AMC 8 Core Formulas
+
+| id | formula | statement | past AMC 8 | bank | proof idea | status |
+|---|---|---|---|---|---|---|
+| amc8-percent | Percent and percent change | part = p/100 · whole; new = old·(1 ± p/100); changes multiply | 76 | 28 | 10×10 grid shading; +20% then −20% = ×0.96 | 2026-11-11-percent-change |
+| amc8-ratio | Ratio and proportion | a:b = m:n ⇒ a = m/(m+n) · total | 54 | – | bar model: m + n equal blocks | 2026-11-11-ratio-parts |
+| amc8-mean | Mean ⇄ sum | sum = mean × count | 55 | 272 | level the towers | 2026-11-11-mean-sum |
+| amc8-rate | Distance = rate × time | d = rt; average speed = total d / total t | 31 | 10 | d-t table; why not the average of speeds | 2026-11-11-distance-rate-time |
+| amc8-triangle-area | Triangle area + "box minus corners" | A = ½bh | 26 | – | half a rectangle; slide the apex (same base, same height) | 2026-11-11-triangle-area |
+| amc8-angle-sums | Angle sums | triangle 180°; n-gon (n−2)·180°; exterior 360° | 6 | 54 | tear off corners; fan triangles from one vertex | todo |
+| amc8-pythagorean | Pythagorean theorem + triples | a² + b² = c² | 26 (57 AMC 10) | 166 | four triangles in an (a+b) square, rearranged | 2026-11-11-pythagorean-theorem |
+| amc8-circle | Circle area and circumference (+ ring) | A = πr², C = 2πr; ring π(R² − r²) | 24 | 37 | pizza slices → parallelogram | todo |
+| amc8-sectors | Arcs and sectors | arc = θ/360 · 2πr; sector = θ/360 · πr² | 4 (27 AMC 10) | – | a fraction of the pizza | todo |
+| amc8-trapezoid | Trapezoid and parallelogram area | ½(b₁ + b₂)h; bh | 9 | 24 | two trapezoids → parallelogram | todo |
+| amc8-similar | Similar triangles and scale factor | lengths ×k ⇒ area ×k², volume ×k³ | 10 + 22 area-ratio | 90 | 4 small triangles tile one twice as big | todo |
+| amc8-volume | Volume of prisms and cylinders | V = Bh | 13 | 61 | stack base-shaped layers | todo |
+| amc8-multiplication | Multiplication principle | m · n · … ways | 17 | – | tree diagram | todo |
+| amc8-probability | Probability and the complement | P = fav/total; P(not A) = 1 − P(A) | 35 | 14 | spinner / grid of outcomes | todo |
+| amc8-combinations | Combinations | C(n, k) = n!/(k!(n−k)!); handshakes n(n−1)/2 | 12 | 314 | order first, divide by the repeats | todo |
+| amc8-inclusion-exclusion | Inclusion–exclusion | \|A∪B\| = \|A\| + \|B\| − \|A∩B\| | 17 | 13 | Venn: the overlap is counted twice | todo |
+| amc8-arithmetic-series | Arithmetic sequences + Gauss sum | aₙ = a₁ + (n−1)d; S = n(a₁ + aₙ)/2 | 26 | 8 | forwards + backwards; staircase doubled | todo |
+| amc8-gcd-lcm | Prime factorization, GCD and LCM | gcd · lcm = ab; min / max exponents | 16 + 16 + 5 | 4 | prime-factor Venn | todo |
+| amc8-divisibility | Divisibility rules | 3/9 digit sum; 4 last 2; 8 last 3; 11 alternating | 29 | 130 | 10 = 9 + 1, place-value blocks | todo |
+| amc8-units-digits | Units digits and remainders (cycles) | last digit of aⁿ repeats, period ≤ 4 | 10 + 33 | 5 | table of last digits | todo |
+| amc8-diff-squares | Difference of squares | a² − b² = (a − b)(a + b) | 5 (21 AMC 10) | 10 | cut the corner, slide the strip | todo |
+| amc8-divisor-count | Number of divisors | n = pᵃqᵇ ⇒ (a+1)(b+1) | 5 (16 AMC 10) | 34 | exponent choices = a multiplication tree | todo |
+
+Rare on the AMC 8 (skip for now): special right triangles (1), distance formula (1), Pick's theorem (≈0), quadratics (3), stars and bars (3), expected value (0).
+
+## AMC 10 Core Formulas
+
+Heavy AMC 8 carry-overs on the AMC 10 (past AMC 10 count): divisibility 58, Pythagorean 57, mod arithmetic 55, probability 51,
+mean 50, similar triangles 46. Reuse the AMC 8 video's proof and give these AMC 10-level examples, or link the AMC 8 video.
+
+| id | formula | statement | past AMC 10 | bank | proof idea | status |
+|---|---|---|---|---|---|---|
+| amc10-special-right | Special right triangles | 45-45-90 = 1 : 1 : √2; 30-60-90 = 1 : √3 : 2 | 29 (1 AMC 8) | 23 | half a square; half an equilateral triangle | 2026-11-11-special-right-triangles |
+| amc10-equilateral | Equilateral triangle | h = (√3/2)s; A = (√3/4)s² | 34 | 15 | from the 30-60-90 | 2026-11-11-equilateral-triangle |
+| amc10-sectors | Sectors and "triangle ± sector" regions | segment = sector − triangle | 27 | – | fraction of the circle | 2026-11-11-sectors-segments |
+| amc10-scaling | Area / volume scaling | ×k ⇒ ×k², ×k³ | 35 area-ratio | 200 similar | 4 copies tile ×2; 8 cubes | 2026-11-11-area-volume-scaling |
+| amc10-factoring | Factoring identities | (a ± b)², a² − b², a³ ± b³ | 21 | 66 | area pictures, cube blocks | 2026-11-11-factoring-identities |
+| amc10-quadratic | Quadratic formula, discriminant | x = (−b ± √(b² − 4ac))/2a | 33 | 1 | complete the square with tiles | todo |
+| amc10-vieta | Vieta's formulas | r + s = −b/a, rs = c/a | 17 | 104 | expand a(x − r)(x − s) | todo |
+| amc10-sfft | Simon's Favorite Factoring Trick | xy + ax + by + ab = (x + b)(y + a) | 8 | – | rectangle in 4 regions | todo |
+| amc10-sums | Sum formulas | Σk, Σk², Σk³, first n odds = n² | 24 | 39 | staircases, L-shaped layers | todo |
+| amc10-geometric-series | Geometric sequences and series | Sₙ = a(rⁿ − 1)/(r − 1); S∞ = a/(1 − r) | 18 | 38 | multiply by r, shift, subtract; ½ + ¼ + … square | todo |
+| amc10-telescoping | Telescoping | 1/(k(k+1)) = 1/k − 1/(k+1) | 7 | – | dominoes cancel | todo |
+| amc10-combinations | Combinations, Pascal, lattice paths | C(n, k) = C(n−1, k−1) + C(n−1, k); paths C(a+b, a) | 34 | 523 | paths = words of R and U | todo |
+| amc10-repeats | Arrangements with repeats | n!/(a! b! …) | 13 (+23 AMC 12) | 270 perm | label the repeats, divide out swaps | todo |
+| amc10-complement | Complementary counting | good = all − bad | 14 | 66 | count the unshaded cells | todo |
+| amc10-pie3 | 3-set inclusion–exclusion | Σ\|A\| − Σ\|A∩B\| + \|A∩B∩C\| | 12 | 99 | 3-circle Venn, count each region | todo |
+| amc10-stars-bars | Stars and bars | C(n + k − 1, k − 1) | 5 | 44 | stars and bars line-up | todo |
+| amc10-expected-value | Expected value + linearity | E = Σ x·P(x) | 6 | 25 | play 100 times, average | todo |
+| amc10-geometric-prob | Geometric probability | P = favorable area / total area | 17 | – | darts at a square | todo |
+| amc10-divisors-legendre | Number of divisors + trailing zeros | d(n) = Π(aᵢ + 1); zeros of n! = Σ⌊n/5ᵏ⌋ | 16 + 11 | 81 + 18 | exponent tree; count the 5s | todo |
+| amc10-gcd-lcm | GCD/LCM toolkit | gcd · lcm = ab; gcd(a, b) = gcd(a − b, b) | 13 + 15 | – | Euclid = cut squares off a rectangle | todo |
+| amc10-mod | Modular arithmetic | ≡ respects +, −, ×; powers cycle | 55 | 360 | clock arithmetic | todo |
+| amc10-divisibility-11 | Divisibility by 3, 9, 11 (+ 1001 = 7·11·13) | 11: alternating digit sum | 19 sol. hits | 162 | 10 ≡ −1 (mod 11) | todo |
+| amc10-bases | Number bases | (dₖ…d₀)_b = Σ dᵢbⁱ | 14 | – | odometer that rolls over at b | todo |
+| amc10-triangle-inequality | Triangle inequality | a + b > c | 11 | 12 | straws | todo |
+| amc10-inscribed-angle | Inscribed angle (+ Thales) | inscribed = ½ central; semicircle = 90° | 11 | 27 | radius to the vertex: two isosceles triangles | todo |
+| amc10-angle-bisector | Angle bisector theorem | BD/DC = AB/AC | 6 | 17 | two area ratios, same height | todo |
+| amc10-lines | Slope, distance, midpoint | m = Δy/Δx; m₁m₂ = −1; d = √(Δx² + Δy²) | 9 + 6 | 93 + 24 | rise over run staircase; distance = Pythagoras | todo |
+| amc10-recursion | Recursion | e.g. tilings aₙ = aₙ₋₁ + aₙ₋₂ | 21 | – | look at the last tile | todo |
+| amc10-floor | Floor function facts | x = ⌊x⌋ + {x}, 0 ≤ {x} < 1 | 14 | – | the integer just to your left | todo |
+
+Bonus tier (on every cheat sheet, rare on the AMC 10): Heron (0), Shoelace (2), Power of a Point (1), AM-GM (1), inradius A = rs (4).
