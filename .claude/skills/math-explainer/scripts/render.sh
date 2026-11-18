@@ -4,6 +4,7 @@
 #   render.sh <slug> - short      the vertical short -> short.mp4 (markers short.render.*, no poster)
 #   (a *-zh slug always renders the China cut into video.mp4 / short.mp4, so it needs no cn run)
 #   render.sh <slug> - video|short cn   China cut (no domain on screen) -> video-cn.mp4 / short-cn.mp4 (markers *-cn.render.*)
+#   render.sh <slug> - short promo      YouTube promo cut (coupon card, lib/Brand.tsx PROMO) -> videos/<slug>/promo/short.mp4
 # Renders queue for ONE render slot (flock), so parallel builders never need a `ps` check.
 # ponytail: 1 slot keeps the machine free for other work; add slot2 back to the loop if renders become urgent.
 # Ends with videos/<slug>/render.done or render.failed; the log is videos/<slug>/render.log.
@@ -16,6 +17,7 @@ props=()
 [ "${4:-}" = cn ] && name=$name-cn && m=$name.render && props=(--props='{"cn":true}')
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
 out=$root/videos/$slug
+[ "${4:-}" = promo ] && out=$out/promo && props=(--props='{"promo":true}')  # YouTube promo cut -> videos/<slug>/promo/short.mp4
 mkdir -p "$out"; rm -f "$out/$m.done" "$out/$m.failed"
 exec >"$out/$m.log" 2>&1
 trap '[ -f "$out/$m.done" ] || touch "$out/$m.failed"' EXIT
@@ -27,8 +29,9 @@ long_waiting() {  # a full video whose log still ends at "waiting for a render s
   for l in "$root"/videos/*/render.log; do tail -n 1 "$l" | grep -q '^waiting for a render slot' && return 0; done
   return 1
 }
-while :; do
-  if [[ $name = short* ]] && long_waiting; then sleep 10; continue; fi  # full videos go first
+t0=$SECONDS
+while :; do  # full videos go first, but a short stops yielding after 15 min so a long queue can't starve it
+  if [[ $name = short* ]] && (( SECONDS - t0 < 900 )) && long_waiting; then sleep 10; continue; fi
   exec 9>"$locks/slot1"; flock -n 9 && break
   sleep 10
 done
@@ -50,4 +53,6 @@ if [ "$name" = video ]; then  # poster.jpg = the YouTube thumbnail: the designed
 fi
 ffprobe -v error -show_entries format=duration -of csv=p=0 "$out/$name.mp4"
 touch "$out/$m.done"
+# a video made for the vnt app first carries "mp4": "pending" in meta.json; the full render clears it
+[ "$m" = render ] && python3 -c 'import json,sys; p=sys.argv[1]; m=json.load(open(p)); m.pop("mp4",None) and open(p,"w").write(json.dumps(m,indent=1,ensure_ascii=False)+"\n")' "$out/meta.json"
 echo "done $(date +%T)"

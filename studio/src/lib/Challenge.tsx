@@ -3,6 +3,7 @@ import { ease, fadeUp, pop } from './anim';
 import type { Scene, SceneComponent } from './Explainer';
 import { Tex } from './Tex';
 import { C } from './theme';
+import { PROMO, PromoCard } from './Brand';
 
 // Core Formula series "homework" scenes, shared by every formula video (data from .claude/skills/math-formula/challenges.json,
 // copied into narration.json scene "data" by challenges.py). Explainer / ShortFrame pick these up by scene id, so no
@@ -136,6 +137,7 @@ export const ShortQuestion: React.FC<{ scene: Scene }> = ({ scene }) => {
         <div style={{ transform: `scale(${pop(f, scene.lines[2]?.from ?? start)}) rotate(-2deg)` }}>
           <Chip text={ui(c).full ?? '▶ Answer in the full video'} color={C.primary} />
         </div>
+        {PROMO && <PromoCard start={start + 30} />}
       </div>
     </div>
   );

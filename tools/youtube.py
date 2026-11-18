@@ -10,10 +10,16 @@ Upload from the shell: python3 tools/youtube.py upload <slug>   (the preview sit
                        set the old one private; YouTube can't replace a video's file)
                        python3 tools/youtube.py meta <slug>   (push meta.json title + description to a published video)
                        python3 tools/youtube.py thumb <slug>   (re-upload poster.jpg as a published video's thumbnail)
+                       python3 tools/youtube.py comments   (post the pending comments of scheduled videos that are now live;
+                       serve.py does this every 15 min)
                        python3 tools/youtube.py playlists   (add every published video / short to its AMC 8 / AMC 10 (Shorts) playlist;
                        uploads do this too. Needs the "youtube" scope: re-run auth if the token predates it)
 Schedule: append an ISO time with offset, e.g. upload <slug> 2026-11-08T16:00-08:00 (also upload-short; the site has a
 date box). YouTube holds the video private and makes it public at that time (status.publishAt), nothing runs here.
+Comments: each upload posts its comment as the channel (video: meta.json pinned_comment; while a promo runs,
+videos/<slug>/promo/promo.json pinned_comment / short_pinned_comment). The API can't pin: pin it in Studio. A scheduled
+upload is private until it goes live and can't take comments, so its comment waits ("comment": {"status": "pending"}).
+Promo (tools/promo.py): until promo.json "ends", uploads use its descriptions and promo/short.mp4.
 Optional env: YOUTUBE_PRIVACY (public | unlisted | private, default public), YOUTUBE_MADE_FOR_KIDS=1."""
 import http.server
 import json
@@ -28,7 +34,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = ROOT / ".youtube-token.json"  # refresh token, gitignored
-SCOPE = "https://www.googleapis.com/auth/youtube"  # upload + playlists (youtube.upload alone can't manage playlists)
+# upload + playlists (youtube.upload alone can't manage playlists) + comments (commentThreads.insert needs force-ssl)
+SCOPE = "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl"
 PLAYLISTS = ROOT / "videos" / "playlists.json"  # {"AMC 8": playlist id, "AMC 10": ...}, created on first use
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -110,7 +117,8 @@ def post(platform, url, publish_at=None):
 
 def contest(meta):
     """meta.json "contest" (videos without a quiz question, e.g. the contest guides), else from question_id."""
-    return meta.get("contest") or ("AMC 10" if "amc10" in meta.get("question_id", "") else "AMC 8")
+    qid = meta.get("question_id", "")
+    return meta.get("contest") or ("SAT" if qid.startswith("sat_") else "AMC 10" if "amc10" in qid else "AMC 8")
 
 
 def series(meta):
@@ -146,7 +154,7 @@ def playlist_id(name, short=False):
                            f"{name}-Style Practice Problems, Explained", f"Hard {name}-style questions, solved step by step by "
                            f"Vantee: try it yourself, see more than one way, learn the traps, then solve a variant.")
         ids[key] = api("playlists?part=snippet,status", {
-            "snippet": {"title": title, "defaultLanguage": "en", "description": desc + footer("playlist", "playlist")},
+            "snippet": {"title": title, "defaultLanguage": "en", "description": desc + footer("playlist", "playlist", {"contest": name})},
             "status": {"privacyStatus": os.environ.get("YOUTUBE_PRIVACY", "public")}})["id"]
         PLAYLISTS.write_text(json.dumps(ids, indent=1) + "\n")
     return ids[key]
@@ -181,8 +189,16 @@ Want full AMC 8 and AMC 10 practice? Vantee has many more questions like this on
 AMC 8 and AMC 10 are trademarks of the Mathematical Association of America (MAA). This is original practice material by Vantee, not affiliated with or endorsed by the MAA."""
 
 
-def footer(slug, medium):
-    return FOOTER.format(slug=slug, medium=medium)
+# SAT videos: College Board footnote (vnt spec trademark-notes) and no promise of in-app SAT practice yet.
+SAT_FOOTER = """
+
+More math practice, with a tutor that helps step by step: https://www.vantee.ai/?utm_source=youtube&utm_medium={medium}&utm_campaign={slug}
+
+SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this video. This is original practice material by Vantee."""
+
+
+def footer(slug, medium, meta=None):
+    return (SAT_FOOTER if meta and contest(meta) == "SAT" else FOOTER).format(slug=slug, medium=medium)
 
 
 def put(file, title, description, tags, publish_at=None):
@@ -242,17 +258,17 @@ def sync_meta(slug):
         raise RuntimeError(f"video {vid} not found")
     keep = ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage")
     snippet = {k: v for k, v in items[0]["snippet"].items() if k in keep} | {
-        "title": meta["title"][:100], "description": (meta.get("description", "") + footer(slug, "video")).replace("<", "‹").replace(">", "›")}
+        "title": meta["title"][:100], "description": (meta.get("description", "") + footer(slug, "video", meta)).replace("<", "‹").replace(">", "›")}
     call("https://www.googleapis.com/youtube/v3/videos?part=snippet", json.dumps({"id": vid, "snippet": snippet}).encode(),
          {**auth_h, "Content-Type": "application/json"}, "PUT")
     return snippet["title"]
 
 
-def later(at, hours=24):
-    """The short's publish time when it goes up with its video: a day after the video (at, or now), so the full lesson
-    is already live and gathering data when the short sends viewers to it."""
+def later(at, minutes=5):
+    """The short's publish time when it goes up with its video: 5 min after the video (at, or now), so the full lesson
+    is already live when the short links to it."""
     t = datetime.fromisoformat(at) if at else datetime.now().astimezone()
-    return (t + timedelta(hours=hours)).isoformat(timespec="seconds")
+    return (t + timedelta(minutes=minutes)).isoformat(timespec="seconds")
 
 
 def watch_url(vid):
@@ -262,7 +278,8 @@ def watch_url(vid):
 SUP = str.maketrans("0123456789+-n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ")
 SYM = {"le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "ne": "≠", "neq": "≠", "times": "×", "cdot": "·", "div": "÷",
        "mid": "|", "pi": "π", "in": "∈", "ldots": "…", "cdots": "…", "dots": "…", "angle": "∠", "triangle": "△",
-       "star": "⋆", "circ": "°", "quad": " ", "left": "", "right": "", "displaystyle": "", "gcd": "gcd", "infty": "∞"}
+       "star": "⋆", "circ": "°", "quad": " ", "left": "", "right": "", "displaystyle": "", "gcd": "gcd", "infty": "∞",
+       "lfloor": "⌊", "rfloor": "⌋", "lceil": "⌈", "rceil": "⌉"}
 ARG = r"(?:\{([^{}]*)\}|(\\[A-Za-z]+|[A-Za-z0-9]))"  # {group} or one token
 
 
@@ -299,6 +316,7 @@ def plain(tex):
         if t == old:
             break
     t = re.sub(r"\\([A-Za-z]+)", lambda m: SYM.get(m.group(1), m.group(1)), t)
+    t = re.sub(r"([⌊⌈]) +| +([⌋⌉])", lambda m: m.group(1) or m.group(2), t)
     return re.sub(r" {2,}", " ", t.replace("\x01", "{").replace("\x02", "}")).strip()
 
 
@@ -322,6 +340,49 @@ def quiz_post(meta, bank_dir=Path(os.environ.get("VNT", "/home/brad/code/vnt")) 
     return "\n".join(lines)
 
 
+def promo(d):
+    """videos/<slug>/promo/promo.json while its offer runs (through "ends", local date), else None."""
+    p = d / "promo/promo.json"
+    if not p.exists():
+        return None
+    pr = json.loads(p.read_text())
+    return pr if datetime.now().date().isoformat() <= pr["ends"] else None
+
+
+def comment(vid, text):
+    """Post a top-level comment as the channel -> its id. (No API to pin it.)"""
+    return api("commentThreads?part=snippet", {"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": text}}}})["id"]
+
+
+def post_comment(item):
+    """Post item["comment"] (a meta.json video or short) if it is pending and the video is live. Returns True if posted."""
+    c = item.get("comment")
+    if not c or c.get("status") != "pending" or not item.get("youtube_id"):
+        return False
+    live = [p for p in item.get("posts", []) if p.get("platform", "").startswith("YouTube") and "quiz" not in p["platform"]]
+    if live and datetime.fromisoformat(live[-1]["published_at"]) > datetime.now(timezone.utc):
+        return False  # scheduled, still private
+    try:
+        c |= {"status": "posted", "id": comment(item["youtube_id"], c["text"]), "posted_at": now()}
+        c.pop("error", None)
+        return True
+    except RuntimeError as e:
+        c["error"] = str(e)[:300]
+        return False
+
+
+def comments():
+    """Post every pending comment whose video is now live. Returns the slugs (+ "/short") posted."""
+    done = []
+    for m in sorted((ROOT / "videos").glob("*/meta.json")):
+        meta = json.loads(m.read_text())
+        hits = [k for k, item in (("", meta), ("/short", meta.get("short", {}))) if post_comment(item)]
+        if hits or any(i.get("comment", {}).get("error") for i in (meta, meta.get("short", {}))):
+            save(m.parent, meta)
+        done += [m.parent.name + k for k in hits]
+    return done
+
+
 def save(d, meta):
     (d / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
 
@@ -332,19 +393,23 @@ def upload(slug, publish_at=None):
     meta = json.loads((d / "meta.json").read_text())
     if meta.get("youtube_id"):
         raise RuntimeError(f"already on YouTube: {meta['youtube_id']}")
-    vid = put(d / "video.mp4", meta["title"], meta.get("description", "") + footer(slug, "video"), tags(meta), publish_at)
+    pr = promo(d) or {}
+    vid = put(d / "video.mp4", meta["title"], pr.get("description", meta.get("description", "")) + footer(slug, "video", meta), tags(meta), publish_at)
     shot = set_thumbnail(vid, d / "poster.jpg")
     meta = json.loads((d / "meta.json").read_text())  # re-read: the upload took a while
     meta["youtube_id"], meta["thumbnail"] = vid, shot
     meta.setdefault("posts", []).append(post("YouTube", watch_url(vid), publish_at))
+    if text := pr.get("pinned_comment", meta.get("pinned_comment")):
+        meta["comment"] = {"text": text, "status": "pending"}
+        post_comment(meta)  # now, unless scheduled (then serve.py / `comments` posts it once live)
     save(d, meta)
     return vid
 
 
-def short_description(meta):
-    """The short's description with {full_video_url} filled in (appended if the token is missing)."""
+def short_description(meta, desc=None):
+    """The short's description (or desc, e.g. the promo one) with {full_video_url} filled in (appended if the token is missing)."""
     url = watch_url(meta["youtube_id"])
-    desc = meta["short"].get("description", "")
+    desc = meta["short"].get("description", "") if desc is None else desc
     return desc.replace(FULL, url) if FULL in desc else f"{desc}\n\nFull lesson: {url}".strip()
 
 
@@ -364,7 +429,9 @@ def upload_short(slug, replace=False, publish_at=None):
     if not meta.get("youtube_id"):
         raise RuntimeError("publish the full video first: the short links to it")
     short = meta.get("short")
-    if not short or not (d / "short.mp4").exists():
+    pr = promo(d) or {}
+    mp4 = d / "promo/short.mp4" if pr and (d / "promo/short.mp4").exists() else d / "short.mp4"
+    if not short or not mp4.exists():
         raise RuntimeError("no short.mp4 / meta.json short")
     old = short.get("youtube_id")
     if old and not replace:
@@ -374,10 +441,11 @@ def upload_short(slug, replace=False, publish_at=None):
     if replace and publish_at:  # the old short goes private now, so a scheduled new one would leave a gap
         raise RuntimeError("Republish short can't be scheduled")
     title = short["title"] if "#shorts" in short["title"].lower() else f"{short['title']} #Shorts"
-    vid = put(d / "short.mp4", title, short_description(meta) + footer(slug, "short"), tags(meta), publish_at=publish_at)
+    vid = put(mp4, title, short_description(meta, pr.get("short_description")) + footer(slug, "short", meta), tags(meta), publish_at=publish_at)
     meta = json.loads((d / "meta.json").read_text())
     s = meta["short"]
     s["youtube_id"] = vid
+    s.pop("comment", None)  # a republished short gets its own comment
     s.pop("playlist_id", None)  # the new short still needs adding to the shorts playlist
     s["posts"] = [p for p in s.get("posts", []) if p.get("platform") != "YouTube Shorts"] + [post("YouTube Shorts", shorts_url(vid), publish_at)]
     if old:  # the new short is saved first, so a failure below never loses it
@@ -387,6 +455,9 @@ def upload_short(slug, replace=False, publish_at=None):
         except RuntimeError as e:
             hidden = f"still public, set it private in YouTube Studio ({e})"
         s.setdefault("replaced", []).append({"youtube_id": old, "url": shorts_url(old), "status": hidden})
+    if pr.get("short_pinned_comment"):
+        s["comment"] = {"text": pr["short_pinned_comment"], "status": "pending"}
+        post_comment(s)
     save(d, meta)
     return vid
 
@@ -416,6 +487,8 @@ if __name__ == "__main__":
         print(sync_meta(sys.argv[2]))
     elif sys.argv[1:2] == ["thumb"] and len(sys.argv) == 3:
         print(thumb(sys.argv[2]))
+    elif sys.argv[1:2] == ["comments"]:
+        print("\n".join(comments()) or "nothing to post")
     elif sys.argv[1:2] == ["playlists"]:  # backfill: every published video into its contest playlist
         for m in sorted((ROOT / "videos").glob("*/meta.json")):
             for short in (False, True):

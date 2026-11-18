@@ -66,13 +66,13 @@ What happens:
 • Afterwards, set the new short's Related video to the full lesson in YouTube Studio again (the API can't).`;
 // kind: video | short | both | republish. The short goes up after the video, so its description can link to it.
 async function uploadYouTube(v, btn, kind, site = 'youtube') {
-  const what = { video: `"${v.title}"`, short: `the short "${v.short?.title}"`, both: `"${v.title}" and its short (the short goes public 24 h after the video)` }[kind];
+  const what = { video: `"${v.title}"`, short: `the short "${v.short?.title}"`, both: `"${v.title}" and its short (now: both go public now; scheduled: the short goes public 5 min after the video)` }[kind];
   const name = { youtube: 'YouTube', tiktok: 'TikTok' }[site];
   let at = null;  // null = publish now; a Date = YouTube publishes the private upload then
   if (kind === 'republish' || site !== 'youtube') {
     if (!confirm(kind === 'republish' ? REPUBLISH(v) : `Upload ${what} to ${name}?`)) return;
   } else {
-    at = await askWhen(`Publish ${what} to YouTube`);
+    at = await askWhen(`Publish ${what} to YouTube`, kind);
     if (at === undefined) return;
   }
   const label = btn.textContent;
@@ -82,8 +82,8 @@ async function uploadYouTube(v, btn, kind, site = 'youtube') {
   videos = await fetch('/api/videos').then(r => r.json());  // meta.json may have changed even on failure ("both")
   render();
   if (!r.ok) { btn.disabled = false; btn.textContent = label; alert(name + ' upload failed: ' + d.error); }
-  else if ((at && !d.scheduled) || (kind === 'both' && !d.short_scheduled)) alert('The server ignored the schedule and published NOW (restart ./start.sh to load the new code). Set it private in YouTube Studio if needed.');
-  else { const m = [d.warning, d.short_scheduled && 'Short scheduled for ' + fmt(new Date(d.short_scheduled)) + ', a day after the video.'].filter(Boolean).join('\n\n'); if (m) alert(m); }
+  else if ((at && !d.scheduled) || (kind === 'both' && at && !d.short_scheduled)) alert('The server ignored the schedule and published NOW (restart ./start.sh to load the new code). Set it private in YouTube Studio if needed.');
+  else { const m = [d.warning, d.short_scheduled && 'Short scheduled for ' + fmt(new Date(d.short_scheduled)) + ', 5 min after the video.'].filter(Boolean).join('\n\n'); if (m) alert(m); }
 }
 // The API can't set a short's Related video, so it's done by hand in YouTube Studio and ticked off here.
 async function markRelated(v) {
@@ -97,13 +97,39 @@ async function markRelated(v) {
 // Resolves null (now), a Date (scheduled) or undefined (cancelled).
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt = d => d.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-function askWhen(title) {
+// Daily slots for full videos, local time: 1st / 2nd / 3rd video of the day.
+const SLOTS = { weekday: [[13, 30], [16, 0], [19, 30]], weekend: [[10, 0], [15, 0], [20, 0]] };
+const ORD = ['1st', '2nd', '3rd'];
+// The first future slot on the first day (from today) that has fewer than 3 full videos published or scheduled.
+// Returns { t: Date, n: 0|1|2 } (n = which video of that day).
+function recommendSlot() {
+  const day = d => d.toDateString();
+  const count = {};
+  for (const v of videos) for (const p of v.posts || []) if (p.platform === 'YouTube' && p.published_at) {
+    const k = day(new Date(p.published_at)); count[k] = (count[k] || 0) + 1;
+  }
+  const now = new Date();
+  for (let i = 0; ; i++) {  // terminates: a day with no posts always has its slots in the future
+    const d = new Date(now); d.setDate(d.getDate() + i);
+    const n = count[day(d)] || 0;
+    if (n >= 3) continue;
+    const slots = SLOTS[[0, 6].includes(d.getDay()) ? 'weekend' : 'weekday'];
+    // ponytail: if today's next slot by count has passed, take the next later slot that hasn't
+    for (let j = n; j < 3; j++) {
+      const t = new Date(d); t.setHours(slots[j][0], slots[j][1], 0, 0);
+      if (t > now) return { t, n };
+    }
+  }
+}
+function askWhen(title, kind) {
   const pad = n => String(n).padStart(2, '0');
-  const t = new Date(); t.setHours(18, 30, 0, 0);  // default: the next 6:30 PM local time
-  if (t <= new Date()) t.setDate(t.getDate() + 1);
-  const input = el('input', { type: 'datetime-local', value: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}T18:30` });
+  const rec = kind === 'short' ? null : recommendSlot();  // slots are for full videos; a lone short keeps 6:30 PM
+  const t = rec ? rec.t : new Date();
+  if (!rec) { t.setHours(18, 30, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1); }
+  const input = el('input', { type: 'datetime-local', value: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}T${pad(t.getHours())}:${pad(t.getMinutes())}` });
   const note = el('p', { className: 'meta' });
-  const show = () => { const d = new Date(input.value); note.textContent = input.value ? `Goes public ${fmt(d)}` + (d <= new Date() ? ' (in the past!)' : '') : ''; };
+  const recText = rec ? `Recommended: the ${ORD[rec.n]} video of ${rec.t.toDateString() === new Date().toDateString() ? 'today' : rec.t.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}. ` : '';
+  const show = () => { const d = new Date(input.value); note.textContent = input.value ? recText + `Goes public ${fmt(d)}` + (d <= new Date() ? ' (in the past!)' : '') : ''; };
   input.oninput = show; show();
   const dlg = el('dialog', {},
     el('h2', {}, title),
@@ -147,6 +173,8 @@ function publishFields(v) {
     ...(v.tiktok_caption ? [['TikTok caption', v.tiktok_caption]] : []),
     ...(v.youtube_quiz ? [['YouTube quiz post', v.youtube_quiz]] : []),
     ...(v.pinned_comment ? [['Pinned comment', v.pinned_comment]] : []),
+    ...(v.promo ? [['Promo description', v.promo.description], ['Promo short description', v.promo.short_description],
+      ['Promo pinned comment', v.promo.pinned_comment], ['Promo short comment', v.promo.short_pinned_comment]].filter(([, t]) => t) : []),
   ];
 }
 
@@ -187,7 +215,7 @@ function copy(text, btn) {
 }
 
 let videos = [];
-const closed = new Set();  // folders the user collapsed, kept across re-renders
+const opened = new Set();  // folders the user opened (all start collapsed), kept across re-renders
 
 function render() {
   const slug = decodeURIComponent(location.hash.slice(1)) || videos[0]?.slug;
@@ -206,18 +234,23 @@ function render() {
   const bySeries = sort.value === 'challenge';
   // ponytail: a "-zh" slug is the Chinese series; store a series field in meta.json if more languages come
   // A Chinese video without a short yet still goes in its contest's Chinese folder (after the numbered ones).
-  const contest = v => v.short?.tags?.[0] || v.contest || (v.question_id?.includes('_amc10_') ? 'AMC 10' : 'AMC 8');
-  const series = v => v.formula ? `${v.contest} Core Formulas` : !v.short?.challenge && !v.slug.endsWith('-zh') ? 'No short' : `${contest(v)}${v.slug.endsWith('-zh') ? ' Chinese' : ''} challenges`;
+  const contest = v => v.contest || v.short?.tags?.[0] || (v.question_id?.includes('_amc10_') ? 'AMC 10' : 'AMC 8');
+  const zh = v => v.slug.endsWith('-zh') ? ' Chinese' : '';
+  const formula = v => `${v.contest} Core Formulas${zh(v)}`;
+  const series = v => v.formula ? formula(v) : !v.short?.challenge && !zh(v) ? 'No short' : `${contest(v)}${zh(v)} challenges`;
   // A Chinese video shows its English twin's challenge # (a zh short reuses that number anyway).
   const chal = v => v.short?.challenge ?? (v.slug.endsWith('-zh') ? videos.find(e => e.slug === v.slug.slice(0, -3))?.short?.challenge : undefined);
   const banks = Map.groupBy(bySeries ? [...shown].sort((a, b) => (chal(a) ?? 1e9) - (chal(b) ?? 1e9)) : shown,
-    v => bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? `${v.contest} Core Formulas` : 'Other'));
-  list.replaceChildren(...[...banks].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([bank, vs]) =>
-    el('details', { open: words.length > 0 || !closed.has(bank), ontoggle: e => closed[e.target.open ? 'delete' : 'add'](bank) },
+    v => bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? formula(v) : 'Other'));
+  // YouTube-only promo cuts (videos/<slug>/promo/) get their own folder on top, besides their usual one.
+  const promos = [...shown].filter(v => v.promo_short).sort((a, b) => (a.formula ? 0 : 1) - (b.formula ? 0 : 1) || (chal(a) ?? 1e9) - (chal(b) ?? 1e9));
+  const PROMO = '🦃 YouTube promo (THANKS50)';
+  list.replaceChildren(...[...(promos.length ? [[PROMO, promos]] : []), ...[...banks].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))].map(([bank, vs]) =>
+    el('details', { open: words.length > 0 || opened.has(bank), ontoggle: e => opened[e.target.open ? 'add' : 'delete'](bank) },
       el('summary', { title: bank }, `${bank.replace(/^amc_practice_|_template$/g, '')} (${vs.length})`),
       ...vs.map(v => el('a',
         { href: '#' + encodeURIComponent(v.slug), className: v.slug === slug ? 'active' : '' },
-        bySeries && chal(v) ? `#${chal(v)} ` : '', v.title || v.slug, el('br'), badge(v),
+        bySeries && chal(v) ? `#${chal(v)} ` : '', bank === PROMO ? (v.formula ? 'Formula · ' : 'Challenge · ') : '', v.title || v.slug, el('br'), badge(v),
         el('small', {}, [v.question_id?.split(':')[1], v.created].filter(Boolean).join(' · ')))))));
 
   if (!shown.length) list.replaceChildren(el('p', { style: 'padding: 0 16px' }, 'No matching videos.'));
@@ -225,9 +258,12 @@ function render() {
   if (!v) return detail.replaceChildren(el('p', {}, 'No videos yet. Add a folder under videos/ with a meta.json.'));
   detail.replaceChildren(
     v.video ? el('video', { src: v.video, controls: true, ...(v.poster && { poster: v.poster }) })
-            : el('p', {}, 'video.mp4 not found'),
+            : el('p', {}, v.mp4 === 'pending' ? 'In the Vantee app (vnt); video.mp4 not rendered yet' : 'video.mp4 not found'),
     ...(v.short_video ? [el('h2', {}, 'Short' + (v.short?.title ? `: ${v.short.title}` : '')),
       el('video', { src: v.short_video, controls: true, style: 'width: auto; height: 70vh' })] : []),
+    ...(v.promo_short ? [el('h2', {}, `🦃 YouTube promo short (YouTube only, until ${v.promo?.ends})`),
+      el('p', { className: 'meta' }, 'Publish to YouTube uploads this cut and the promo texts below until then; TikTok and China keep short.mp4.'),
+      el('video', { src: v.promo_short, controls: true, style: 'width: auto; height: 70vh' })] : []),
     el('h1', {}, v.title || v.slug),
     el('p', { className: 'meta' }, `Created ${v.created || '—'} · ${v.slug}${v.question_id ? ` · Question ${v.question_id}` : ''}`),
     el('p', {}, badge(v), ...(v.posts?.length ? [] : Object.entries({

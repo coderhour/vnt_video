@@ -4,6 +4,8 @@ import json
 import posixpath
 import re
 import sys
+import threading
+import time
 import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -30,12 +32,15 @@ def list_videos():
             video=f"/videos/{d.name}/video.mp4" if (d / "video.mp4").exists() else None,
             poster=f"/videos/{d.name}/poster.jpg" if (d / "poster.jpg").exists() else None,
             short_video=f"/videos/{d.name}/short.mp4" if (d / "short.mp4").exists() else None,
+            # YouTube-only promo cut (tools/promo.py): published instead of short.mp4 / meta texts until promo.json "ends"
+            promo_short=f"/videos/{d.name}/promo/short.mp4" if (d / "promo/short.mp4").exists() else None,
+            promo=json.loads((d / "promo/promo.json").read_text()) if (d / "promo/promo.json").exists() else None,
             # *-zh videos are rendered without the domain, so they are their own China cut
             video_cn=next((f"/videos/{d.name}/{f}" for f in ["video-cn.mp4", *(["video.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
             short_video_cn=next((f"/videos/{d.name}/{f}" for f in ["short-cn.mp4", *(["short.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
             covers=[f"/videos/{d.name}/{f}" for f in ("cover-3x4.jpg", "cover-4x3.jpg") if (d / f).exists()],  # WeChat Channels
             publish_tags=youtube.tags(v),
-            publish_description=v.get("description", "") + youtube.footer(d.name, "video"),
+            publish_description=v.get("description", "") + youtube.footer(d.name, "video", v),
             tiktok_caption=tiktok.caption(v) if v.get("short") else None,
             youtube_quiz=youtube.quiz_post(v),
         )
@@ -189,9 +194,9 @@ class Handler(SimpleHTTPRequestHandler):
             elif kind in ("video", "both"):
                 body["id"] = youtube.upload(slug, at)
             if self.path == "/api/youtube" and kind in ("short", "both"):  # after the video, so the short can link to it
-                sat = youtube.later(at) if kind == "both" else at  # with its video: the short goes public a day later
+                sat = youtube.later(at) if kind == "both" and at else at  # scheduled with its video: the short 5 min later; "now" = both now
                 body["short_id"] = youtube.upload_short(slug, publish_at=sat)
-                if kind == "both":
+                if kind == "both" and sat:
                     body["short_scheduled"] = sat
             if self.path == "/api/youtube" and kind == "republish":  # new short; the old one goes private
                 body["short_id"] = youtube.upload_short(slug, replace=True, publish_at=at)
@@ -247,7 +252,20 @@ class Handler(SimpleHTTPRequestHandler):
             pass
 
 
+def comment_loop():
+    """Post scheduled videos' comments once they go live (youtube.comments). ponytail: only while the site runs;
+    `python3 tools/youtube.py comments` does the same by hand."""
+    while True:
+        try:
+            for slug in youtube.comments():
+                print("comment posted:", slug)
+        except Exception as e:  # no token / network: try again next round
+            print("comments:", e)
+        time.sleep(900)
+
+
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     print(f"http://localhost:{port}")
+    threading.Thread(target=comment_loop, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

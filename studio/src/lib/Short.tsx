@@ -2,7 +2,8 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { clamp, ease, fadeUp, pop } from './anim';
 import type { Scene, SceneComponent, Timeline } from './Explainer';
 import { NUNITO } from './fonts';
-import { BrandMark, CN } from './Brand';
+import { BrandMark, CN, PROMO, PromoStrip } from './Brand';
+import { ShortQuestion } from './Challenge';
 import { StageSize } from './grid';
 import { C } from './theme';
 
@@ -54,7 +55,7 @@ const WordCaptions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
       for (let acc = 0; cur < words.length - 1 && acc + weight[cur] <= pos; cur++) acc += weight[cur];
       const chunk = chunks.find((c) => c.includes(cur)) ?? [];
       return (
-        <div style={{ position: 'absolute', left: 40, width: SAFE.right - 40, top: 1350, textAlign: 'center', fontSize: 84, fontWeight: 900, lineHeight: 1.15, color: '#fff', WebkitTextStroke: '14px #222', paintOrder: 'stroke fill', textWrap: 'balance' }}>
+        <div style={{ position: 'absolute', left: 40, width: SAFE.right - 40, top: PROMO && f >= promoEnd(timeline) ? 1470 : 1350, textAlign: 'center', fontSize: 84, fontWeight: 900, lineHeight: 1.15, color: '#fff', WebkitTextStroke: '14px #222', paintOrder: 'stroke fill', textWrap: 'balance' }}>
           {chunk.map((i) => (
             <span key={i} style={{ color: i === cur ? '#5dff9b' : '#fff' }}>{words[i]} </span>
           ))}
@@ -122,6 +123,13 @@ export const CtaPill: React.FC<{ start: number; y?: number; text?: string }> = (
   );
 };
 
+// The end question (scene data short_q) shows the big PromoCard, so the strip stops there and the word captions
+// drop into its slot (WordCaptions), clear of a coupon pushed down by a long question.
+const promoEnd = (t: Timeline) => {
+  const q = t.scenes.find((s) => (s.data as { short_q?: unknown } | undefined)?.short_q);
+  return q ? q.from + (q.lines[1]?.from ?? 0) : t.durationInFrames;
+};
+
 /** Shared vertical frame: scenes + voice + captions + a small brand tag. `Stage` inside it is 1080×1920.
  * `font` overrides the base font stack, e.g. ZH_FONT for a Chinese short (as in Explainer).
  * Opt-in: `captions="words"` for punchy word captions (always on: muted viewers need every line),
@@ -135,6 +143,7 @@ export const ShortFrame: React.FC<{ timeline: Timeline; scenes: Record<string, S
         return (
           <Sequence key={s.id} from={s.from} durationInFrames={s.frames} name={s.id}>
             <Comp scene={s} />
+            <ShortQuestion scene={s} />
             {s.lines.map((l, i) => (
               <Sequence key={i} from={l.from} durationInFrames={l.frames} name={`voice ${i}`}>
                 <Audio src={staticFile(l.file)} />
@@ -148,6 +157,7 @@ export const ShortFrame: React.FC<{ timeline: Timeline; scenes: Record<string, S
         <span style={{ fontSize: 30, fontWeight: 800, color: C.muted }}>{badge}</span>
       </div>
       {captions === 'words' ? <WordCaptions timeline={timeline} /> : <Captions timeline={timeline} />}
+      {PROMO && <PromoStrip from={(timeline.scenes[1]?.from ?? 240) + 30} to={promoEnd(timeline)} />}
       {music && <Audio src={music} loop volume={(f) => 0.035 * Math.min(1, (timeline.durationInFrames - f) / 20)} />}
     </AbsoluteFill>
   </StageSize.Provider>

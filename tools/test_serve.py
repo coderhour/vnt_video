@@ -74,6 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:  # full video not on YouTube yet -> r
     youtube.ROOT = real_root
 assert not serve.valid_slug("../videos") and not serve.valid_slug(None)
 assert "utm_campaign=x-y" in youtube.footer("x-y", "video") and "{" not in youtube.footer("x-y", "short")
+assert "College Board" in youtube.footer("x", "video", {"question_id": "sat_math_mixed_template:c1-1"}) and "MAA" not in youtube.footer("x", "video", {"contest": "SAT"})
 assert youtube.contest({"question_id": "amc_practice_amc8_x:c1"}) == "AMC 8"
 assert youtube.contest({"contest": "AMC 10"}) == "AMC 10"
 print("ok youtube")
@@ -139,9 +140,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert sn["tags"] == ["t"] and sn["categoryId"] == "27" and sn["description"].startswith("D") and "thumbnails" not in sn
     youtube.ROOT = old_root
     youtube.call, youtube.access_token = real
-# a short published with its video goes public a day later
-assert datetime.fromisoformat(youtube.later(at)) - datetime.fromisoformat(at) == timedelta(hours=24)
-assert datetime.fromisoformat(youtube.later(None)) > datetime.now().astimezone() + timedelta(hours=23)
+# a short published with its video goes public 5 min later
+assert datetime.fromisoformat(youtube.later(at)) - datetime.fromisoformat(at) == timedelta(minutes=5)
+assert datetime.fromisoformat(youtube.later(None)) > datetime.now().astimezone() + timedelta(minutes=4)
 print("ok schedule")
 
 with tempfile.TemporaryDirectory() as t:
@@ -152,3 +153,31 @@ with tempfile.TemporaryDirectory() as t:
     assert len(p.split("Explanation: ")[1]) == 350 and "watch?v=v" in p
     assert youtube.quiz_post({"question_id": "b:missing"}, Path(t)) is None
 print("ok quiz post")
+
+# promo + comments: promo files and texts used until "ends"; comment posted now, or pending while scheduled
+with tempfile.TemporaryDirectory() as t:
+    real = youtube.ROOT, youtube.put, youtube.set_thumbnail, youtube.comment
+    youtube.ROOT = Path(t)
+    d = Path(t) / "videos" / "s"; (d / "promo").mkdir(parents=True)
+    (d / "meta.json").write_text(json.dumps({"title": "T", "description": "D", "pinned_comment": "C", "short": {"title": "S", "description": "SD {full_video_url}"}}))
+    (d / "short.mp4").write_bytes(b"x"); (d / "promo/short.mp4").write_bytes(b"p")
+    (d / "promo/promo.json").write_text(json.dumps({"ends": "2099-01-01", "description": "PD", "short_description": "PSD {full_video_url}",
+                                                    "pinned_comment": "PC", "short_pinned_comment": "PSC"}))
+    puts, said = [], []
+    youtube.put = lambda f, title, desc, tags, publish_at=None: puts.append((f.name, f.parent.name, desc)) or f"v{len(puts)}"
+    youtube.set_thumbnail = lambda *a: "set"
+    youtube.comment = lambda vid, text: said.append((vid, text)) or "c1"
+    youtube.upload("s", youtube.schedule("2099-01-02T16:00:00Z"))  # scheduled: comment waits
+    m = json.loads((d / "meta.json").read_text())
+    assert puts[0][2].startswith("PD") and m["comment"] == {"text": "PC", "status": "pending"} and not said
+    youtube.upload_short("s")  # now: promo cut + promo description, comment posted at once
+    m = json.loads((d / "meta.json").read_text())
+    assert puts[1][:2] == ("short.mp4", "promo") and puts[1][2].startswith("PSD https://www.youtube.com/watch?v=v1"), puts
+    assert said == [("v2", "PSC")] and m["short"]["comment"]["status"] == "posted" and m["comment"]["status"] == "pending"
+    assert youtube.comments() == []  # the video is still scheduled
+    m["posts"][-1]["published_at"] = "2020-01-01T00:00:00+00:00"; youtube.save(d, m)
+    assert youtube.comments() == ["s"] and said[-1] == ("v1", "PC") and youtube.comments() == []
+    (d / "promo/promo.json").write_text(json.dumps({"ends": "2020-01-01", "description": "PD"}))  # expired: back to normal
+    assert youtube.promo(d) is None
+    youtube.ROOT, youtube.put, youtube.set_thumbnail, youtube.comment = real
+print("ok promo comments")
