@@ -14,4 +14,8 @@ Ava, Ben and Cara share one hundred twenty dollars, one to two to five. Eight bl
 
 Four more blocks go to Cara than to Ava. Four times fifteen is sixty!
 
-Save this for the AMC 8! Which formula should I do next? Tell me below!
+Save this for the AMC eight!
+
+Now try this one! Boys to girls is three to five. Four of each join: two to three. Then more join, equal numbers: three to four. How many joined the second time?
+
+The answer is in the full video!

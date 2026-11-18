@@ -178,6 +178,24 @@ Pro tip two: on a grid, pick a base that lies flat. Then the height is easy to c
 
 Pro tip three: going backwards, height is two times area, over base. That's how we found P.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Averaging the speeds is the trap: fifty times five, over two, gives one hundred twenty-five.
+
+Time is distance over rate. So d over forty, plus d over sixty, is five hours.
+
+That's d over twenty-four equals five, so d is one hundred twenty miles. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+A right triangle has legs six and eight, and hypotenuse ten. How long is the height from the right angle down to the hypotenuse? A, four point eight. B, five. C, six. D, seven. Or E, eight.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up.

@@ -182,6 +182,24 @@ From one hundred, they're minus three, minus two, two, three and five. Those add
 
 Five over five is one. So the mean is one hundred one!
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Four blocks of cats, three blocks of dogs. The cats have one block more.
+
+That one block is the twelve extra cats.
+
+Seven blocks in all: seven times twelve is eighty-four. The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+The mean of six numbers is fifteen. Two of them are removed, and the mean of the other four is twelve. What is the mean of the two removed numbers? A, three. B, thirteen and a half. C, eighteen. D, twenty-one. Or E, forty-two.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up: sum equals mean times count. The mean is the level height of the towers.

@@ -46,7 +46,8 @@ unless the user names a formula. When a video is made, set its row to its slug.
    - **a problem it kills**: show a question that looks hard, then "One formula makes this a ten-second problem.";
    - **surprise**: a true, checkable fact ("Every right triangle hides three squares, and two of them add up to the third.");
    - **trap-first**: the common misuse ("Three, four, five... so the hypotenuse of 5 and 12 is 13. But is 5, 12, 7 fine too?").
-   Then (same chapter) "I'm Vantee" in one short clause, and why it's worth knowing: where it shows up on the contest,
+   Then (same chapter) the shared name line, exactly `"Hi, I'm Vantee."` as its own line (math-explainer: no other line
+   says the name), and why it's worth knowing: where it shows up on the contest,
    in kid words. No invented statistics ("on every test", "most kids"); "it shows up again and again" is fine.
 2. **What it says**: the formula on screen, big (≥ 72 px), built term by term. Name every letter on the figure, colour-matched
    (each variable keeps one colour for the whole video). State **when it applies** (the conditions: "right triangle only",
@@ -69,6 +70,18 @@ unless the user names a formula. When a video is made, set its row to its slug.
    reminders, then the sign-off (`SignOff`, vary the text across videos). The summary card is the screenshot frame:
    keep it clean and readable on its own.
 
+10. **Last video's challenge + Your challenge** (added by `scripts/challenges.py`, never written by hand): every video
+   gets a homework question (text-only multiple choice on this formula, a card from `lib/Challenge.tsx`), answered
+   near the end of the NEXT video in its contest's chain, just before that video's own challenge. Both go just BEFORE
+   the summary, so the summary's sign-off stays the last screen (after it, the video looks over). The chain order is the
+   row order of `formulas.md`, AMC 8 and AMC 10 separately (`challenges.py --order`), and it is also the publish order:
+   publish video N+1 only after N. The last video of a chain says the answer comes in the pinned comment.
+   Data: `challenges.json` (one entry per slug: question, choices, answer, say, explain + steps for the next video,
+   and `short` = this video's Example 3); every entry needs a `v_<slug>` check in `challenges_verify.py`.
+   For a new video: add its row's slug to `formulas.md`, write its entry, run `python3 challenges_verify.py`, then
+   `python3 scripts/challenges.py --tts <slug> <next slug if it exists>` (writes the scenes, short reveal, pinned
+   comment, `short.challenge` = series number and the description chapters; the next video needs a re-render).
+
 Script rules from math-explainer step 3 all apply (spoken form, every said number on screen, exactly-true rules,
 explain every wrong choice of a multiple-choice example, direction words match the screen).
 
@@ -80,7 +93,8 @@ explain every wrong choice of a multiple-choice example, direction words match t
   Then 2–3 kid-friendly lines, the chapter list from `tts.py`, then the same footer as the guide videos:
   `Vantee is not affiliated with the MAA. AMC is a trademark of the Mathematical Association of America.` and the SFX credit.
 - **`tags`**: `["<Contest>", "<Contest> formulas", "<formula name>", "math competition", "Vantee", "math for kids"]`.
-- **`pinned_comment`**: Example 2's question + "Comment your answer before you watch the solution!"
+- **`pinned_comment`**: the end challenge (written by `challenges.py`). After the next video is up, edit it by hand to add
+  "Answer: <letter>, solved in <next video link>" (the last video of a chain: post the `explain` lines as the answer).
 - **Thumbnail** (`Thumb` on `ThumbFrame`): chip `"<Contest> Formula"`, a 2–5 word hook ("Why a²+b²=c²?",
   "The Only Triangle Rule"), and the proof's figure, big. The formula itself may appear (it's not an answer);
   never an example's answer.
@@ -97,13 +111,16 @@ the proof is the hardest visual and the one the builder must not improvise.
 
 Follow `.claude/skills/math-short/SKILL.md` (frame, header, voice, safe zone, parallel-build rules, render, loop match)
 with these differences. Reference: `studio/src/videos/2026-11-11-pythagorean-theorem/short/` once it exists.
-- **No `challenge` number** and no "Challenge #N" chip: chip **"AMC 8 · Core Formula"** (AMC 10 likewise). The short goes
-  into the "<Contest> Core Formulas Shorts" playlist automatically (`youtube.py series()`).
+- **No "Challenge #N" chip**: chip **"AMC 8 · Core Formula"** (AMC 10 likewise). `short.challenge` = the video's number
+  in its chain (set by `challenges.py`; orders the site and the "<Contest> Core Formulas Shorts" playlist, `youtube.py series()`).
 - **Scenes** (30–40 s): `hook` (~3 s, the formula as a question, e.g. "AMC eight formula! Why is a squared plus b squared
   equal to c squared?", formula big on screen from frame 0) → `proof` (15–18 s, the long video's proof animation re-laid
   out big, the strongest motion; something changes every 2–3 s) → `use` (~8 s, ONE quick use from Example 1 or 2, answer
-  chip on the spoken answer word with riser + chime) → `reveal` (~5 s, "Save this for the AMC 8! Which formula should I do
-  next? Tell me below!" with `<CtaPill start={at(scene, 0)} />`). Last frame = frame 0's figure, same place (clean loop).
+  chip on the spoken answer word with riser + chime) → `reveal` (~12 s: its lines + data are written by `challenges.py`: "Save this for the AMC eight!", Example 3 of the
+  full video as a question, "The answer is in the full video!"; `lib/Short.tsx` overlays the question card from line 1,
+  fading out before the end, so build the scene itself as before: `<CtaPill start={at(scene, 0)} />` over frame 0's figure).
+  Last frame = frame 0's figure, same place (clean loop). Unlike math-short, this end question is NOT answered in the short:
+  it sends viewers to the full video (Related video link), which solves it as Example 3.
 - **Meta** `"short": {"title": "<formula hook, ≤ 60 chars> #Shorts", "description": "<1–2 lines>\n\nFull lesson with the
   proof and 3 practice problems: {full_video_url}\n\n#math #amc8 #mathformula", "tags": ["AMC 8", "Math Formula", "MathTok",
-  "Math Tips"], "posts": []}`. Title example: "Why a²+b²=c²? The 20-second proof #Shorts". No answer to Example 2/3 in it.
+  "Math Tips"], "posts": []}`. Title example: "Why a²+b²=c²? The 20-second proof #Shorts". No answer to Example 2/3 in it (the short asks Example 3 and leaves the answer to the full video).

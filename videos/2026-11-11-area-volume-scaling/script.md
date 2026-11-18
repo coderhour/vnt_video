@@ -182,6 +182,24 @@ If volumes compare as eight to one, the sides compare as two to one.
 
 Pro tip two: surface area is an area. Doubling a cube's edge gives four times the paint and eight times the water.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+The arcs cross at a point six from both corners. With the side between them, that's an equilateral triangle, so each angle is sixty.
+
+Each sixty degree sector is one sixth of thirty-six pi: six pi. Two sectors make twelve pi.
+
+But both sectors cover the triangle, nine root three. Count it once: twelve pi minus nine root three. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+Two similar jars have surface areas in the ratio four to nine. The bigger jar holds fifty-four cups of water. How many cups does the smaller jar hold? A, sixteen. B, twenty-four. C, thirty-six. D, thirty-eight. Or E, eighty-one.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. Scale every length by k: areas multiply by k squared, volumes by k cubed.

@@ -178,6 +178,24 @@ Thirty and sixty: two times thirty times sixty is three thousand six hundred. Ov
 
 Pro tip three: no distance given? Pick a friendly one. Any lap length gives Pia twelve.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Sum is mean times count. Fifteen times six is ninety. The four left add to twelve times four: forty-eight.
+
+So the two removed numbers add to ninety minus forty-eight: forty-two.
+
+Forty-two is their sum, the trap! Their mean is forty-two over two: twenty-one. The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+Sam drives to his aunt's house at forty miles per hour, and comes back the same way at sixty. The round trip takes five hours. How many miles away does his aunt live? A, one hundred. B, one hundred twenty. C, one hundred twenty-five. D, one hundred fifty. Or E, two hundred forty.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up.

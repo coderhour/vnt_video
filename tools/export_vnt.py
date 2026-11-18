@@ -4,6 +4,7 @@ Usage: python3 tools/export_vnt.py <vnt repo> [--slug SLUG ...] [--dry-run]
 Writes only <vnt>/priv/static/video_explainers/, <vnt>/priv/video_explainers/ and <vnt>/tmp/video_explainers/."""
 import argparse
 import hashlib
+import functools
 import json
 import re
 import shutil
@@ -19,13 +20,17 @@ STAGE_EXT = {".mp3", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 
 
 def qualifies(meta):
-    """Approved for delivery: ready or published, and not flagged for a fix."""
-    status = meta.get("status")
-    return status != "fix" and (status == "ready" or bool(meta.get("posts")))
+    """Every video goes out unless it's flagged for a fix (drafts too: quality is trusted now)."""
+    return meta.get("status") != "fix"
 
 
 def has_cjk(timeline):
     return any(CJK.search(l.get("caption", "") + l.get("text", "")) for s in timeline["scenes"] for l in s["lines"])
+
+
+@functools.lru_cache(maxsize=64)
+def _bank(path, mtime):  # ponytail: keyed on mtime, so an edited bank is re-read
+    return {q.get("id"): q for q in json.loads(Path(path).read_text()).get("questions", [])}
 
 
 def find_question(bank_dir, question_id):
@@ -33,7 +38,7 @@ def find_question(bank_dir, question_id):
     f = Path(bank_dir) / f"{bank}.json"
     if not f.exists():
         return None
-    return next((q for q in json.loads(f.read_text()).get("questions", []) if q.get("id") == qid), None)
+    return _bank(str(f), f.stat().st_mtime).get(qid)
 
 
 def explainer_json(slug, meta, timeline, question, brief):

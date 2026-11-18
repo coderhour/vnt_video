@@ -1,0 +1,256 @@
+{
+ "title": "AMC 10 Core Formula: Number Bases",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Check it in base two. The places are one, two, four and eight.": "Check it in base 2. The places are 1, 2, 4 and 8.",
+  "So one, zero, one, one in base two is eight, plus zero, plus two, plus one: eleven.": "So 1011 in base 2 is 8, plus 0, plus 2, plus 1: 11.",
+  "And our hook: one, zero in base two is two. Two plus two is four, and four is one, zero, zero in base two!": "And our hook: 10 in base 2 is 2. 2 plus 2 is 4, and 4 is 100 in base 2!",
+  "Why powers of b? Picture a car's odometer whose wheels only show zero, one and two. That's base three.": "Why powers of b? Picture a car's odometer whose wheels only show 0, 1 and 2. That's base 3.",
+  "Count up: zero, one, two. One more click, and the ones wheel rolls back to zero and pushes the next wheel to one.": "Count up: 0, 1, 2. One more click, and the ones wheel rolls back to 0 and pushes the next wheel to 1.",
+  "So one, zero in base three is three. Keep going: one one, one two, two zero, two one, two two.": "So 10 in base 3 is 3. Keep going: 11, 12, 20, 21, 22.",
+  "That's eight. One more click, and BOTH wheels roll over: one, zero, zero. That's nine.": "That's 8. One more click, and BOTH wheels roll over: 100. That's 9.",
+  "That's one, zero, two in base three. Nine plus zero plus two is eleven!": "That's 102 in base 3. 9 plus 0 plus 2 is 11!",
+  "Three is less than eight, so we stop. The first remainder is the ones, so read up: three, seven, five, two.": "3 is less than 8, so we stop. The first remainder is the ones, so read up: 3752.",
+  "Example three is a challenge. A number N is written x, y, z in base six.": "Example 3 is a challenge. A number N is written xyz in base 6.",
+  "In base eleven, it's the same digits backwards: z, y, x. What is N?": "In base 11, it's the same digits backwards: zyx. What is N?",
+  "So x is four, and y is four. N is four, four, one in base six.": "So x is 4, and y is 4. N is 441 in base 6.",
+  "Check in base eleven. The digits are one, then four, then four.": "Check in base 11. The digits are 1, then 4, then 4.",
+  "Trap one: a digit as big as the base. Two, five in base five? Not a number! Base-five digits stop at four.": "Trap 1: a digit as big as the base. 25 in base 5? Not a number! Base-5 digits stop at 4.",
+  "Five itself is written one, zero in base five.": "5 itself is written 10 in base 5.",
+  "Read one, zero, one, one in base two with places sixteen, eight, four, two, and you would get twenty-two.": "Read 1011 in base 2 with places 16, 8, 4, 2, and you would get 22.",
+  "Trap three: dropping a zero. Eleven in base three is one, zero, two. Write one, two, and you'd have five.": "Trap 3: dropping a zero. 11 in base 3 is 102. Write 12, and you'd have 5.",
+  "The zero holds the place for threes, like an odometer wheel sitting at zero.": "The 0 holds the place for threes, like an odometer wheel sitting at 0.",
+  "Ten plus ten equals one hundred? <short pause> It's TRUE, if you count in base two!": "10 plus 10 equals 100? It's TRUE, if you count in base 2!",
+  "Line them up. From one to three, both bases use one digit. That's three numbers.": "Line them up. From 1 to 3, both bases use 1 digit. That's 3 numbers.",
+  "From five to fifteen, both use two digits. Fifteen minus five, plus one: eleven numbers.": "From 5 to 15, both use 2 digits. 15 minus 5, plus 1: 11 numbers.",
+  "From twenty-five to sixty-three, both use three digits. Sixty-three minus twenty-five, plus one: thirty-nine.": "From 25 to 63, both use 3 digits. 63 minus 25, plus 1: 39.",
+  "That's one hundred forty-four, plus twenty-four, plus one: one hundred sixty-nine!": "That's 144, plus 24, plus 1: 169!",
+  "z leads in base eleven, so it isn't zero. And z equals two makes twenty-four z forty-eight: too big. So z is one.": "z leads in base 11, so it isn't 0. And z = 2 makes 24z 48: too big. So z is 1.",
+  "Set them equal and tidy up: thirty-five x equals one hundred twenty z, plus five y.": "Set them equal and tidy up: 35x equals 120z, plus 5y.",
+  "Divide everything by five: seven x equals twenty-four z, plus y.": "Divide everything by 5: 7x equals 24z, plus y.",
+  "Now the digit rule! Base-six digits are at most five. So seven x is at most thirty-five.": "Now the digit rule! Base-6 digits are at most 5. So 7x is at most 35.",
+  "Then seven x is twenty-four plus y: from twenty-four to twenty-nine. The only multiple of seven there is twenty-eight!": "Then 7x is 24 plus y: from 24 to 29. The only multiple of 7 there is 28!",
+  "Check with the formula. The base-eight places are five hundred twelve, sixty-four, eight and one.": "Check with the formula. The base-8 places are 512, 64, 8 and 1.",
+  "To sum up: in base b, each digit counts a power of b. Digits go from zero to b minus one.": "To sum up: in base b, each digit counts a power of b. Digits go from 0 to b minus 1.",
+  "The rules: b is a whole number, at least two. Each digit goes from zero up to b minus one.": "The rules: b is a whole number, at least 2. Each digit goes from 0 up to b minus 1.",
+  "Example one. Write two thousand twenty-six in base eight. What is the sum of its digits?": "Example 1. Write 2026 in base 8. What is the sum of its digits?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "Ten plus ten equals one hundred? <short pause> It's TRUE, if you count in base two!",
+    "I'm Vantee. Bases show up again and again on the AMC 10, and one formula handles them all."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "hold": 0.5,
+   "lines": [
+    "Our numbers are base ten. Three hundred forty-five is three hundreds, four tens and five ones.",
+    "Each place is worth ten times the place to its right.",
+    "In base b, each place is worth b times the place to its right: ones, b, b squared, b cubed.",
+    "So a base-b number is each digit times its place value, all added up.",
+    "The rules: b is a whole number, at least two. Each digit goes from zero up to b minus one."
+   ]
+  },
+  {
+   "id": "check",
+   "hold": 0.5,
+   "lines": [
+    "Check it in base two. The places are one, two, four and eight.",
+    "So one, zero, one, one in base two is eight, plus zero, plus two, plus one: eleven.",
+    "And our hook: one, zero in base two is two. Two plus two is four, and four is one, zero, zero in base two!"
+   ]
+  },
+  {
+   "id": "proof1",
+   "chapter": "Why it's true",
+   "hold": 0.5,
+   "lines": [
+    "Why powers of b? Picture a car's odometer whose wheels only show zero, one and two. That's base three.",
+    "Count up: zero, one, two. One more click, and the ones wheel rolls back to zero and pushes the next wheel to one.",
+    "So one, zero in base three is three. Keep going: one one, one two, two zero, two one, two two.",
+    "That's eight. One more click, and BOTH wheels roll over: one, zero, zero. That's nine.",
+    "Each click of the second wheel takes three clicks of the first. So the second wheel counts threes.",
+    "Each click of the third wheel takes three clicks of the second: three threes, nine. It counts three squared.",
+    "And nine is the first number with three digits. A new digit starts at each power of the base.",
+    "In base b, the wheels roll over at b, so the places count one, b, b squared, and so on."
+   ]
+  },
+  {
+   "id": "proof2",
+   "hold": 1.5,
+   "lines": [
+    "Now the other way: eleven dots into base three. Bundle them in threes: three bundles, two dots left.",
+    "Bundle the bundles in threes: one big bundle of nine, no small bundles left, two dots.",
+    "That's one, zero, two in base three. Nine plus zero plus two is eleven!",
+    "So the formula isn't magic. It's just bundling in groups of b."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: into base eight",
+   "hold": 0.5,
+   "lines": [
+    "Example one. Write two thousand twenty-six in base eight. What is the sum of its digits?"
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "hold": 1,
+   "lines": [
+    "We're going INTO base eight, so let's bundle in eights.",
+    "Two thousand twenty-six over eight is two hundred fifty-three, remainder two.",
+    "Two hundred fifty-three over eight is thirty-one, remainder five. Thirty-one over eight is three, remainder seven.",
+    "Three is less than eight, so we stop. The first remainder is the ones, so read up: three, seven, five, two.",
+    "Check with the formula. The base-eight places are five hundred twelve, sixty-four, eight and one.",
+    "Three times five hundred twelve, plus seven times sixty-four, plus five times eight, plus two: two thousand twenty-six!",
+    "So the digit sum is three plus seven plus five plus two: seventeen!"
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: counting digits",
+   "lines": [
+    "Example two is AMC 10-style. Take the positive whole numbers less than one hundred.",
+    "How many of them have the same number of digits in base four as in base five?",
+    "Choices: forty-six, fifty, fifty-three, fifty-six, or sixty-three."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "Remember the odometer: a new digit starts at each power of the base.",
+    "In base four, that's four, sixteen and sixty-four. In base five, it's five and twenty-five. One hundred twenty-five is past ninety-nine.",
+    "Line them up. From one to three, both bases use one digit. That's three numbers.",
+    "From five to fifteen, both use two digits. Fifteen minus five, plus one: eleven numbers.",
+    "From twenty-five to sixty-three, both use three digits. Sixty-three minus twenty-five, plus one: thirty-nine.",
+    "Three plus eleven plus thirty-nine is fifty-three!",
+    "Forget the one-digit numbers, and you'd get fifty.",
+    "Count the numbers that DON'T match, and you'd get forty-six.",
+    "Think four, sixteen and sixty-four belong to the band below them? Each band gains one: fifty-six.",
+    "And sixty-three just counts every number up to sixty-three."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: digits in reverse",
+   "lines": [
+    "Example three is a challenge. A number N is written x, y, z in base six.",
+    "In base eleven, it's the same digits backwards: z, y, x. What is N?"
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 2,
+   "lines": [
+    "Two bases at once? Let's write N with the formula twice.",
+    "Base six: thirty-six x, plus six y, plus z. Base eleven: one hundred twenty-one z, plus eleven y, plus x.",
+    "Set them equal and tidy up: thirty-five x equals one hundred twenty z, plus five y.",
+    "Divide everything by five: seven x equals twenty-four z, plus y.",
+    "Now the digit rule! Base-six digits are at most five. So seven x is at most thirty-five.",
+    "z leads in base eleven, so it isn't zero. And z equals two makes twenty-four z forty-eight: too big. So z is one.",
+    "Then seven x is twenty-four plus y: from twenty-four to twenty-nine. The only multiple of seven there is twenty-eight!",
+    "So x is four, and y is four. N is four, four, one in base six.",
+    "That's one hundred forty-four, plus twenty-four, plus one: one hundred sixty-nine!",
+    "Check in base eleven. The digits are one, then four, then four.",
+    "That's one hundred twenty-one, plus forty-four, plus four: one hundred sixty-nine again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Trap one: a digit as big as the base. Two, five in base five? Not a number! Base-five digits stop at four.",
+    "Five itself is written one, zero in base five.",
+    "Trap number two: the places start at the base.",
+    "Read one, zero, one, one in base two with places sixteen, eight, four, two, and you would get twenty-two.",
+    "The rightmost digit always counts ones. That's b to the zero.",
+    "Trap three: dropping a zero. Eleven in base three is one, zero, two. Write one, two, and you'd have five.",
+    "The zero holds the place for threes, like an odometer wheel sitting at zero."
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "Ninety-nine is nine times eleven, so use both tests. The digit sum is eleven plus P plus Q, so P plus Q is seven or sixteen.",
+    "For eleven, start at the ones: Q minus seven plus two minus P plus two, which is Q minus P minus three. It must be zero or minus eleven, and minus eleven fails both sums. So Q is P plus three.",
+    "Sixteen can't split that way, but seven can: two and five. Twenty-two thousand two hundred seventy-five. The answer is C!"
+   ],
+   "data": {
+    "question": "The five-digit number 2P27Q, where P and Q are digits, is divisible by 99. What is P + Q?",
+    "choices": [
+     "3",
+     "5",
+     "7",
+     "9",
+     "16"
+    ],
+    "answer": "C",
+    "steps": [
+     "$P + Q = 7$ or $16$",
+     "$Q - P - 3 = 0$ (or $-11$ ✗)",
+     "$P = 2,\\ Q = 5$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "For how many bases from two to twenty does two thousand twenty-six, written in that base, end in the digit one? A, one. B, two. C, three. D, four. Or E, five.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "For how many bases from 2 to 20 does 2026, written in that base, end in the digit 1?",
+    "choices": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "answer": "D",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up: in base b, each digit counts a power of b. Digits go from zero to b minus one.",
+    "We bundled two thousand twenty-six in eights, lined up digit counts, and flipped a number's digits across two bases.",
+    "Keep rolling those odometers, and see you next time!"
+   ]
+  }
+ ]
+}

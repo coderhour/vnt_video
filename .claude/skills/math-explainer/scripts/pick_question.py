@@ -2,7 +2,7 @@
 """List hard AMC-style questions from the Vantee quiz bank that have no video yet.
 
 Usage:
-  pick_question.py [--contest amc8|amc10] [--min-difficulty 4] [--figure] [--grep REGEX] [--limit 15]
+  pick_question.py [--contest amc8|amc10|sat] [--min-difficulty 4] [--figure] [--grep REGEX] [--limit 15]
   pick_question.py --show <bank>:<id>      # full question JSON
 """
 import argparse
@@ -24,7 +24,8 @@ def used_keys():
 
 
 def load(contest):
-    for f in sorted(BANKS.glob(f"amc_practice_{contest or 'amc*'}_*.json")):
+    pat = "sat_math_*" if contest == "sat" else f"amc_practice_{contest or 'amc*'}_*"
+    for f in sorted(BANKS.glob(f"{pat}.json")):
         if contest == "amc8" and "amc10" in f.name:
             continue
         for q in json.loads(f.read_text())["questions"]:
@@ -33,7 +34,7 @@ def load(contest):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--contest", choices=["amc8", "amc10"])
+    p.add_argument("--contest", choices=["amc8", "amc10", "sat"])
     p.add_argument("--min-difficulty", type=int, default=4)
     p.add_argument("--figure", action="store_true", help="only questions with an SVG figure")
     p.add_argument("--grep", help="regex over prompt + explanation + key_idea (case-insensitive), e.g. pythagor")

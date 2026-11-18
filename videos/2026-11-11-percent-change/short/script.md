@@ -16,4 +16,8 @@ A jacket costs eighty dollars. It goes up twenty percent, then down twenty-five.
 
 Ninety-six, then take away a quarter: seventy-two dollars!
 
-Save this for the AMC eight! Which formula next? Tell me below!
+Save this for the AMC eight!
+
+Now try this one! A price goes up x percent, then drops two x percent, and ends at eighty-eight percent. What's x?
+
+The answer is in the full video!

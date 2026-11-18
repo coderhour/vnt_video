@@ -178,6 +178,14 @@ Pro tip three: x percent of y equals y percent of x.
 
 Eight percent of fifty looks tricky. But fifty percent of eight is half of eight: four!
 
+## Your challenge
+
+Now here's your challenge!
+
+A shirt's price is cut twenty percent. Then the sale price is cut another ten percent. What single discount gives the same final price? A, twenty-five percent. B, twenty-eight. C, thirty. D, thirty-two. Or E, seventy-two.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. Percent means per hundred.

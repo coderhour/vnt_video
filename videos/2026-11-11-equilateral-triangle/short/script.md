@@ -14,4 +14,8 @@ A regular hexagon with side four is six equilateral triangles.
 
 Each is root three over four, times sixteen: four root three. So the hexagon is twenty-four root three!
 
-Save this for the AMC 10! Which formula should I do next? Tell me below!
+Save this for the AMC ten!
+
+Now try this one! A hexagon has all six corners on a circle. Its sides go three, five, three, five, three, five. What's its area?
+
+The answer is in the full video!

@@ -174,6 +174,24 @@ A three to five class can have forty kids, but never forty-two. Use it to cross 
 
 Pro tip two: ask what stays fixed. The total, the gap, or one amount. Then scale to match.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Thirty is the trap: the second cut is ten percent of the smaller sale price, not of the original.
+
+Changes multiply: zero point eight times zero point nine is zero point seven two.
+
+You pay seventy-two percent, so the discount is twenty-eight percent. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+At a shelter, the ratio of cats to dogs is four to three. There are twelve more cats than dogs. How many cats and dogs in all? A, thirty-six. B, forty-eight. C, seventy-two. D, eighty-four. Or E, ninety-six.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up.

@@ -14,4 +14,8 @@ A seventeen-foot ladder leans on a wall, eight feet out. How high does it reach?
 
 Eight squared plus h squared equals seventeen squared. So h is fifteen!
 
-Save this for the AMC 8! Which formula should I do next? Tell me below!
+Save this for the AMC eight!
+
+Now try this one! Rectangle A B C D has A B eight and A D ten. Fold it from A to a point E on C D, so D lands on B C. How long is D E?
+
+The answer is in the full video!

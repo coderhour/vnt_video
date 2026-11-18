@@ -14,4 +14,8 @@ So one hundred one squared minus ninety-nine squared is two times two hundred.
 
 That's four hundred, in ten seconds!
 
-Save this for the AMC 10! Which formula should I do next? Tell me below!
+Save this for the AMC ten!
+
+Now try this one! For which positive whole numbers n is n times the quantity n plus one hundred a perfect square? Add them all up.
+
+The answer is in the full video!

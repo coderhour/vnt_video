@@ -14,7 +14,7 @@ const fromTimeline = (slug: string) => async () => {
 // `SLUG` and `Video: React.FC<{ timeline: Timeline | null }>`, so no one edits this file per video.
 declare const require: { context: (dir: string, deep: boolean, re: RegExp) => { keys(): string[]; (k: string): any } };
 // Optional `Thumb` export (a still built on lib/Thumb.tsx ThumbFrame) is registered as `<slug>-thumb` (1280×720): render.sh makes poster.jpg from it.
-type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC };
+type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }> };
 // Vertical shorts: videos/<slug>/short/Short.tsx exports SLUG + Short, registered as `<slug>-short` (1080×1920).
 type ShortModule = { SLUG: string; Short: React.FC<{ timeline: Timeline | null }> };
 const ctx = require.context(
@@ -34,6 +34,10 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={`${c.slug}-cover-4x3`} id={`${c.slug}-cover-4x3`} component={Cover} durationInFrames={1} fps={30} width={1440} height={1080} defaultProps={{ i, wide: true }} />,
     ])}
     <Composition id="FontCheck" component={FontCheck} durationInFrames={1} fps={30} width={1920} height={1080} />
+    {VIDEOS.filter((v) => v.Cover).flatMap(({ SLUG, Cover: C }) => [
+      <Composition key={`${SLUG}-cover-3x4`} id={`${SLUG}-cover-3x4`} component={C!} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ wide: false }} />,
+      <Composition key={`${SLUG}-cover-4x3`} id={`${SLUG}-cover-4x3`} component={C!} durationInFrames={1} fps={30} width={1440} height={1080} defaultProps={{ wide: true }} />,
+    ])}
     {VIDEOS.filter((v) => v.Thumb).map(({ SLUG, Thumb }) => (
       <Composition key={`${SLUG}-thumb`} id={`${SLUG}-thumb`} component={Thumb!} durationInFrames={1} fps={30} width={1280} height={720} />
     ))}

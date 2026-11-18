@@ -178,6 +178,24 @@ And a cubed plus b cubed is a plus b, times a squared minus a b plus b squared.
 
 Check with two and one: eight minus one is seven. One times four plus two plus one is seven too.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Surface area is an area, so four to nine is k squared. The sides compare as two to three.
+
+Volume needs k cubed: eight to twenty-seven. Using four ninths would give twenty-four, the trap!
+
+Eight twenty-sevenths of fifty-four is sixteen. The answer is A!
+
+## Your challenge
+
+Now here's your challenge!
+
+What is the largest prime factor of two to the sixteenth, minus one? A, seventeen. B, one hundred twenty-seven. C, two hundred fifty-five. D, two hundred fifty-seven. Or E, sixty-five thousand five hundred thirty-seven.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. A sum or difference, squared: a squared, plus or minus two a b, plus b squared.

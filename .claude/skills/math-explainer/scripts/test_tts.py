@@ -77,6 +77,8 @@ assert diff("Ann walks", "And walks") != []
 print("new tests ok")
 assert diff("two squared, over four", "2² / 4") == []
 assert diff("two thirds of it", "2/3 of it") == []
+assert diff("four tenths, or nine seventeenths", "4/10, or 9/17") == []
+assert diff("fourteen hundred forty, then twelve hundred", "1440, then 1200") == []
 assert diff("a third and three quarters", "1/3 and 3/4") == []
 assert diff("the third side", "the third side") == []
 assert diff("the third side", "the 3rd side") == []

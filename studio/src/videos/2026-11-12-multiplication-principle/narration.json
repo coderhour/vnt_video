@@ -1,0 +1,240 @@
+{
+ "title": "AMC 8 Core Formula: The Multiplication Principle",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Step one has m options. Step two has n options.": "Step 1 has m options. Step 2 has n options.",
+  "One condition: step two must have n options, whatever you picked in step one.": "One condition: step 2 must have n options, whatever you picked in step 1.",
+  "Here, the first branch splits three ways, the second only one way. That's four, not two times three.": "Here, the first branch splits 3 ways, the second only 1 way. That's 4, not 2 times 3.",
+  "Example one. Nora has three shirts, four pairs of pants and two hats.": "Example 1. Nora has 3 shirts, 4 pairs of pants and 2 hats.",
+  "Hats: hat one, hat two, OR no hat. That's three options, not two!": "Hats: hat 1, hat 2, OR no hat. That's 3 options, not 2!",
+  "Example two is AMC 8-style. A lock code has four digits, each from one to four.": "Example 2 is AMC 8-style. A lock code has 4 digits, each from 1 to 4.",
+  "Case one: the first digit is five, seven or nine. Three options. That leaves four odd digits for the end.": "Case 1: the first digit is 5, 7 or 9. 3 options. That leaves 4 odd digits for the end.",
+  "Case two: the first digit is six or eight. Two options, and all five odd digits are left for the end.": "Case 2: the first digit is 6 or 8. 2 options, and all 5 odd digits are left for the end.",
+  "Now the traps. Trap one: adding steps that should multiply.": "Now the traps. Trap 1: adding steps that should multiply.",
+  "Trap three: the wrong order. Make odd three-digit numbers from the digits one to five, no repeats.": "Trap 3: the wrong order. Make odd three-digit numbers from the digits 1 to 5, no repeats.",
+  "No two digits next to each other can be the same. How many codes are possible?": "No two digits next to each other can be the same. How many codes are possible?",
+  "The middle two can be any digits not used yet: eight options, then seven.": "The middle two can be any digits not used yet: 8 options, then 7."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "Three shirts, three pairs of pants, three hats and three pairs of shoes. Just twelve things to wear.",
+    "But they make EIGHTY-ONE different outfits! I'm Vantee, and one counting rule explains it."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "lines": [
+    "Counting shows up again and again on the AMC 8. You make a choice in steps, like an outfit.",
+    "Step one has m options. Step two has n options.",
+    "Then there are m times n ways to make the whole choice.",
+    "More steps? Keep multiplying: m times n times p, and so on.",
+    "Quick check: two shirts and three pairs of pants. Two times three: six outfits.",
+    "One condition: step two must have n options, whatever you picked in step one.",
+    "Here, the first branch splits three ways, the second only one way. That's four, not two times three."
+   ]
+  },
+  {
+   "id": "add",
+   "hold": 0.5,
+   "lines": [
+    "Its partner is the addition rule. When the options split into separate cases, add the cases.",
+    "You pick ONE dish: one of three pizzas, or one of two pastas. Three plus two: five choices."
+   ]
+  },
+  {
+   "id": "proof",
+   "chapter": "Why it's true",
+   "hold": 1.5,
+   "lines": [
+    "Why multiply? Let's grow a tree for our two shirts and three pairs of pants.",
+    "The trunk splits into two branches: one for each shirt.",
+    "Each shirt branch splits into three: one for each pair of pants.",
+    "Each leaf at the end is one whole outfit. Read it along its path: this shirt, these pants.",
+    "Count the leaves: two groups of three. That's two times three: six.",
+    "The third step is the hat: two hats to choose from. Each of the six leaves sprouts two more.",
+    "Six groups of two: twelve. Every step multiplies the leaves.",
+    "That's why the condition matters: every branch splits the same way, so the groups are equal.",
+    "Here are the same six outfits as a grid: two rows of shirts, three columns of pants.",
+    "And separate cases are separate trees. Count each tree, then add.",
+    "Now our hook: one of each. Four steps: shirt, pants, hat, shoes. Three options each.",
+    "Three times three is nine, then twenty-seven, then eighty-one!",
+    "So the rule isn't magic. It's just counting leaves, one level at a time."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: Nora's outfits",
+   "lines": [
+    "Example one. Nora has three shirts, four pairs of pants and two hats.",
+    "An outfit is a shirt and pants, with one hat or no hat. How many outfits can she make?"
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "hold": 1,
+   "lines": [
+    "Steps in a row, so multiply. Shirts: three options. Pants: four.",
+    "Hats: hat one, hat two, OR no hat. That's three options, not two!",
+    "Three times four is twelve. Times three: thirty-six outfits!",
+    "If you forget the no-hat option, you'd get twenty-four. Leave the hats out, and you'd get twelve."
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: the lock code",
+   "lines": [
+    "Example two is AMC 8-style. A lock code has four digits, each from one to four.",
+    "No two digits next to each other can be the same. How many codes are possible?",
+    "Choices: twenty-four, eighty-one, one hundred eight, one hundred forty-four, or two hundred fifty-six."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "Four slots, filled left to right. The first digit can be any of the four.",
+    "The second can be anything except the first. That's three options.",
+    "The third can't match the second. But it CAN match the first! Three options again.",
+    "Same for the fourth: three. WHICH three digits changes, but how many never does.",
+    "That's our condition. Four times three is twelve, times three, thirty-six, times three: one hundred eight!",
+    "If you ignore the rule, you'd get four times four times four times four: two hundred fifty-six.",
+    "If you make ALL four digits different, you'd get twenty-four. But one, two, one, two is a fine code!",
+    "Let the second digit match the first, and you'd get one hundred forty-four. Give the first only three, and you'd get eighty-one."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: picky slots",
+   "lines": [
+    "Example three is a challenge. Count the odd four-digit numbers greater than five thousand.",
+    "Their four digits must all be different. How many are there?",
+    "Choices: one thousand eight, one thousand one hundred twenty, one thousand two hundred thirty-two, one thousand four hundred, or two thousand five hundred."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 2,
+   "lines": [
+    "Fill the pickiest slots first. The first digit must be five, six, seven, eight or nine.",
+    "The last digit must be odd: one, three, five, seven or nine.",
+    "But they share five, seven and nine. An odd first digit uses up one odd option. The count changes!",
+    "Starting from the last digit doesn't help. Then the first digit's options change instead.",
+    "So the condition breaks. Let's split into separate cases, and add.",
+    "Case one: the first digit is five, seven or nine. Three options. That leaves four odd digits for the end.",
+    "The middle two can be any digits not used yet: eight options, then seven.",
+    "Three times four is twelve. Times eight, ninety-six. Times seven: six hundred seventy-two.",
+    "Case two: the first digit is six or eight. Two options, and all five odd digits are left for the end.",
+    "Two times five is ten. Times eight, eighty. Times seven: five hundred sixty.",
+    "Separate cases, so add. Six hundred seventy-two plus five hundred sixty: one thousand two hundred thirty-two!",
+    "If you give the last digit five options every time, you'd get one thousand four hundred. Four every time: one thousand one hundred twenty.",
+    "Forget different digits, and you would get two thousand five hundred. Forget that five can start the number: one thousand eight."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Now the traps. Trap one: adding steps that should multiply.",
+    "Three shirts and four pants are NOT seven outfits. Each shirt goes with all four pants: twelve.",
+    "Trap two: a number can't start with zero.",
+    "Three-digit numbers: nine options first, then ten, then ten. Nine hundred, not one thousand.",
+    "Trap three: the wrong order. Make odd three-digit numbers from the digits one to five, no repeats.",
+    "Left to right, the last slot's count depends on what you used. So start with it: three odd options.",
+    "Then four digits are left for the first slot, and three for the middle. Three times four times three: thirty-six."
+   ]
+  },
+  {
+   "id": "tips",
+   "chapter": "Pro tips",
+   "hold": 0.5,
+   "lines": [
+    "Pro tip: a yes-or-no choice is a step with two options.",
+    "A pizza with four possible toppings: each topping is on or off. Two times two times two times two: sixteen pizzas.",
+    "That includes the plain pizza, with no toppings at all!"
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "The water's volume is pi, times four squared, times nine: one hundred forty-four pi.",
+    "The new base is pi times six squared: thirty-six pi.",
+    "Run it backwards: one hundred forty-four pi over thirty-six pi is four. Scaling by six over four without squaring gives six, the trap. The answer is A!"
+   ],
+   "data": {
+    "question": "A cylinder with radius 4 and height 9 is full of water. All of it is poured into an empty cylinder with radius 6. How deep is the water?",
+    "choices": [
+     "4",
+     "6",
+     "9",
+     "13.5",
+     "20.25"
+    ],
+    "answer": "A",
+    "steps": [
+     "$\\pi \\cdot 4^2 \\cdot 9 = 144\\pi$",
+     "$\\pi \\cdot 6^2 = 36\\pi$",
+     "$144\\pi \\div 36\\pi = 4$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "How many even three-digit numbers have three different digits? A, two hundred fifty-six. B, three hundred twenty. C, three hundred twenty-eight. D, three hundred sixty. Or E, four hundred fifty.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "How many even three-digit numbers have three different digits?",
+    "choices": [
+     "256",
+     "320",
+     "328",
+     "360",
+     "450"
+    ],
+    "answer": "C",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up: steps in a row, multiply. Separate cases, add.",
+    "Multiply only when each step's NUMBER of options stays the same, whatever came before.",
+    "We counted outfits with a no-hat option, lock codes, and numbers with picky slots.",
+    "Fill the pickiest slot first, and split into cases when a count changes. Keep counting!"
+   ]
+  }
+ ]
+}

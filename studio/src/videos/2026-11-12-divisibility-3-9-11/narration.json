@@ -1,0 +1,248 @@
+{
+ "title": "AMC 10 Core Formula: Divisibility by 3, 9 and 11",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Check eight hundred ninety-one. Its digit sum is eighteen, so nine divides it. One minus nine plus eight is zero, so eleven does too.": "Check 891. Its digit sum is 18, so 9 divides it. 1 − 9 + 8 = 0, so 11 does too.",
+  "Ten is nine plus one, so ten is congruent to one, mod nine. One hundred is ninety-nine plus one: congruent to one too.": "10 is 9 + 1, so 10 is congruent to 1, mod 9. 100 is 99 + 1: congruent to 1 too.",
+  "Each power of ten is ten times the one before. Swap that ten for a one, and it stays one, forever.": "Each power of 10 is 10 times the one before. Swap that 10 for a 1, and it stays 1, forever.",
+  "So in four thousand seven hundred thirty-eight, every digit counts as itself. Four plus seven plus three plus eight: twenty-two.": "So in 4738, every digit counts as itself. 4 + 7 + 3 + 8 = 22.",
+  "Twenty-two leaves four, so the number leaves four. And ten is three threes plus one, so the same proof works for three.": "22 leaves 4, so the number leaves 4. And 10 is three 3s plus 1, so the same proof works for 3.",
+  "Now eleven. Ten is eleven minus one, so ten is congruent to minus one, mod eleven!": "Now 11. 10 is 11 − 1, so 10 is congruent to −1, mod 11!",
+  "One hundred is ninety-nine plus one, so it's plus one. One thousand is ten times that: minus one again.": "100 is 99 + 1, so it's +1. 1000 is 10 times that: −1 again.",
+  "The signs take turns. So four thousand seven hundred thirty-eight acts like eight, minus three, plus seven, minus four.": "The signs take turns. So 4738 acts like 8 − 3 + 7 − 4.",
+  "Same trick, bigger blocks: one thousand is one thousand one minus one. So mod one thousand one, blocks of three digits alternate.": "Same trick, bigger blocks: 1000 is 1001 − 1. So mod 1001, blocks of 3 digits alternate.",
+  "Try three hundred seventy-one thousand two hundred ninety-four. Two hundred ninety-four minus three hundred seventy-one is minus seventy-seven.": "Try 371,294. 294 − 371 = −77.",
+  "Example one. Which of three, nine and eleven divide ninety-two thousand six hundred thirty-one?": "Example 1. Which of 3, 9 and 11 divide 92,631?",
+  "Which formula? For three and nine, the digit sum. Nine plus two plus six plus three plus one is twenty-one.": "Which formula? For 3 and 9, the digit sum. 9 + 2 + 6 + 3 + 1 = 21.",
+  "For eleven, start at the ones digit. One minus three plus six minus two plus nine is eleven!": "For 11, start at the ones digit. 1 − 3 + 6 − 2 + 9 = 11!",
+  "So the alternating sum is between three minus seven and seven minus three: minus four to four. The only multiple of eleven there is zero!": "So the alternating sum is between 3 − 7 and 7 − 3: −4 to 4. The only multiple of 11 there is 0!",
+  "So the plus pair and the minus pair both add to five: one and four, or two and three.": "So the plus pair and the minus pair both add to 5: 1 and 4, or 2 and 3.",
+  "Example three is a challenge. A palindrome reads the same both ways, like two hundred thirty-five thousand five hundred thirty-two.": "Example 3 is a challenge. A palindrome reads the same both ways, like 235,532.",
+  "c b a minus a b c: the b's cancel. That leaves ninety-nine c minus ninety-nine a: ninety-nine times c minus a.": "cba − abc: the b's cancel. That leaves 99c − 99a = 99 × (c − a).",
+  "c minus a is between minus nine and eight. So it's minus seven, zero or seven.": "c − a is between −9 and 8. So it's −7, 0 or 7.",
+  "c equals a: nine ways. c is a plus seven: a is one or two. c is a minus seven: a is seven, eight or nine.": "c = a: 9 ways. c = a + 7: a is 1 or 2. c = a − 7: a is 7, 8 or 9.",
+  "Two thousand twenty-six: six minus two plus zero minus two is two. Check: it's eleven times one hundred eighty-four, plus two.": "2026: 6 − 2 + 0 − 2 = 2. Check: it's 11 × 184 + 2.",
+  "Trap one: using the digit sum for other numbers. One thousand eight hundred ninety-nine has digit sum twenty-seven.": "Trap 1: using the digit sum for other numbers. 1899 has digit sum 27.",
+  "But it's twenty-seven times seventy, plus nine. Ten minus one is nine, so the digit sum only works for three and nine.": "But it's 27 × 70 + 9. 10 − 1 = 9, so the digit sum only works for 3 and 9.",
+  "Four hundred fifty-two thousand four hundred fifty-two is four hundred fifty-two thousand, plus four hundred fifty-two.": "452452 is 452 thousand, plus 452.",
+  "From the left, two minus zero plus two minus six is minus two. Add eleven: nine, not two! Only the yes-or-no test works from either end.": "From the left, 2 − 0 + 2 − 6 = −2. Add 11: 9, not 2! Only the yes-or-no test works from either end.",
+  "Is four hundred fifty-two thousand four hundred fifty-two divisible by thirteen?": "Is 452,452 divisible by 13?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "Is four hundred fifty-two thousand four hundred fifty-two divisible by thirteen?",
+    "One fact makes it a three-second problem.",
+    "I'm Vantee, and digit tests show up again and again on the AMC 10."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "hold": 0.5,
+   "lines": [
+    "Three and nine use the digit sum. If three or nine divides the digit sum, it divides the number.",
+    "Eleven uses the alternating sum. Start at the ones digit with plus, then minus, plus, minus.",
+    "If eleven divides that sum, it divides the number. Zero counts, and so do negatives like minus eleven.",
+    "Even better, each sum leaves the same remainder as the number: mod nine, or mod eleven.",
+    "If the alternating sum is negative, add elevens first.",
+    "Check eight hundred ninety-one. Its digit sum is eighteen, so nine divides it. One minus nine plus eight is zero, so eleven does too."
+   ]
+  },
+  {
+   "id": "proof1",
+   "chapter": "Why it's true",
+   "hold": 0.5,
+   "lines": [
+    "Why does it work? First: congruent mod nine means same remainder when you divide by nine.",
+    "And inside plus and times, you can swap a number for one congruent to it.",
+    "Ten is nine plus one, so ten is congruent to one, mod nine. One hundred is ninety-nine plus one: congruent to one too.",
+    "Each power of ten is ten times the one before. Swap that ten for a one, and it stays one, forever.",
+    "So in four thousand seven hundred thirty-eight, every digit counts as itself. Four plus seven plus three plus eight: twenty-two.",
+    "Twenty-two leaves four, so the number leaves four. And ten is three threes plus one, so the same proof works for three."
+   ]
+  },
+  {
+   "id": "proof2",
+   "hold": 0.5,
+   "lines": [
+    "Now eleven. Ten is eleven minus one, so ten is congruent to minus one, mod eleven!",
+    "One hundred is ninety-nine plus one, so it's plus one. One thousand is ten times that: minus one again.",
+    "The signs take turns. So four thousand seven hundred thirty-eight acts like eight, minus three, plus seven, minus four.",
+    "That's eight. And four thousand seven hundred thirty-eight is eleven times four hundred thirty, plus eight!"
+   ]
+  },
+  {
+   "id": "proof3",
+   "hold": 1,
+   "lines": [
+    "Now our big number. Seven times eleven is seventy-seven, and seventy-seven times thirteen is one thousand one.",
+    "Four hundred fifty-two thousand four hundred fifty-two is four hundred fifty-two thousand, plus four hundred fifty-two.",
+    "That's four hundred fifty-two times one thousand one. So yes, thirteen divides it! Seven and eleven too.",
+    "Same trick, bigger blocks: one thousand is one thousand one minus one. So mod one thousand one, blocks of three digits alternate.",
+    "Try three hundred seventy-one thousand two hundred ninety-four. Two hundred ninety-four minus three hundred seventy-one is minus seventy-seven.",
+    "Seventy-seven is seven times eleven, and thirteen doesn't divide it. So seven and eleven divide our number, and thirteen doesn't."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: three tests",
+   "hold": 0.5,
+   "lines": [
+    "Example one. Which of three, nine and eleven divide ninety-two thousand six hundred thirty-one?"
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "hold": 1,
+   "lines": [
+    "Which formula? For three and nine, the digit sum. Nine plus two plus six plus three plus one is twenty-one.",
+    "Three divides twenty-one, but nine doesn't. So three divides our number, and nine doesn't.",
+    "For eleven, start at the ones digit. One minus three plus six minus two plus nine is eleven!",
+    "Eleven divides eleven, so eleven divides it. Three and eleven: it's thirty-three times two thousand eight hundred seven."
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: one, two, three, four",
+   "lines": [
+    "Example two is AMC 10-style.",
+    "How many four-digit numbers use each of the digits one, two, three and four once, and are divisible by eleven?",
+    "Choices: two, four, six, eight, or twelve."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "Eleven, so the alternating sum. The ones and hundreds digits get plus.",
+    "The tens and thousands digits get minus.",
+    "All four digits add to ten. Any two of them add to between three and seven, and the other two make the rest of ten.",
+    "So the alternating sum is between three minus seven and seven minus three: minus four to four. The only multiple of eleven there is zero!",
+    "So the plus pair and the minus pair both add to five: one and four, or two and three.",
+    "Choose which pair gets the plus places: two ways. Order that pair: two ways.",
+    "Last, order the other pair: two ways.",
+    "Two times two times two: eight numbers! One of them is one thousand two hundred forty-three, eleven times one hundred thirteen.",
+    "If you never swap which pair gets the plus places, you'd get four.",
+    "Forget the orders inside the pairs instead, and you'd get two.",
+    "Six picks any pair for the plus places, without checking the sums.",
+    "Twelve is half of all twenty-four orders, but eleven is pickier."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: six-digit palindromes",
+   "lines": [
+    "Example three is a challenge. A palindrome reads the same both ways, like two hundred thirty-five thousand five hundred thirty-two.",
+    "How many six-digit palindromes are divisible by seven? Choices: ninety, one hundred twenty-six, one hundred twenty-eight, one hundred forty, or one hundred fifty."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 2,
+   "lines": [
+    "Seven? Think one thousand one. Write the palindrome as a, b, c, c, b, a. The first digit a can't be zero.",
+    "Use blocks of three.",
+    "Mod one thousand one, and so mod seven, the number acts like the right block, c b a, minus the left block, a b c.",
+    "c b a minus a b c: the b's cancel. That leaves ninety-nine c minus ninety-nine a: ninety-nine times c minus a.",
+    "Seven is prime, and it doesn't divide ninety-nine. So seven must divide c minus a.",
+    "c minus a is between minus nine and eight. So it's minus seven, zero or seven.",
+    "c equals a: nine ways. c is a plus seven: a is one or two. c is a minus seven: a is seven, eight or nine.",
+    "Nine plus two plus three is fourteen pairs. And b is free: ten choices. Fourteen times ten: one hundred forty!",
+    "Ninety keeps only c equals a. One hundred twenty-six forgets that b can be zero.",
+    "One hundred twenty-eight is nine hundred palindromes over seven, rounded down. They aren't spread evenly. One hundred fifty needs fifteen pairs."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Trap one: using the digit sum for other numbers. One thousand eight hundred ninety-nine has digit sum twenty-seven.",
+    "But it's twenty-seven times seventy, plus nine. Ten minus one is nine, so the digit sum only works for three and nine.",
+    "Trap two: for a remainder by eleven, you must start at the ones digit.",
+    "Two thousand twenty-six: six minus two plus zero minus two is two. Check: it's eleven times one hundred eighty-four, plus two.",
+    "From the left, two minus zero plus two minus six is minus two. Add eleven: nine, not two! Only the yes-or-no test works from either end."
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "Mod five, powers of two go two, four, three, one. Powers of three go three, four, two, one. Both cycles are four long.",
+    "Two thousand twenty-six is four times five hundred six, plus two. So both sit at their second spot: four and four.",
+    "Four plus four is eight, which leaves three. Shrink the exponent by five instead, and you'd get zero. The answer is D!"
+   ],
+   "data": {
+    "question": "What is the remainder when $2^{2026} + 3^{2026}$ is divided by 5?",
+    "choices": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "answer": "D",
+    "steps": [
+     "$2,4,3,1$ and $3,4,2,1$",
+     "$2026 = 4 \\cdot 506 + 2$",
+     "$4 + 4 = 8 \\equiv 3$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "The five-digit number two, P, two, seven, Q, where P and Q are digits, is divisible by ninety-nine. What is P plus Q? A, three. B, five. C, seven. D, nine. Or E, sixteen.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "The five-digit number 2P27Q, where P and Q are digits, is divisible by 99. What is P + Q?",
+    "choices": [
+     "3",
+     "5",
+     "7",
+     "9",
+     "16"
+    ],
+    "answer": "C",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "Ten is one off from nine and eleven, so digits add, mod nine, and alternate, mod eleven.",
+    "And one thousand one is seven times eleven times thirteen.",
+    "Happy digit hunting!"
+   ]
+  }
+ ]
+}

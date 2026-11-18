@@ -14,4 +14,8 @@ Height six, with a forty-five and a thirty. B D is six, and D C is six root thre
 
 So B C is six plus six root three!
 
-Save this for the AMC 10! Which formula should I do next? Tell me below!
+Save this for the AMC ten!
+
+Now try this one! Two two-by-twelve rectangles share a center, and their long sides cross at sixty degrees. What's the perimeter of the shape they cover?
+
+The answer is in the full video!

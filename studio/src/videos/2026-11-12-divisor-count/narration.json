@@ -1,0 +1,263 @@
+{
+ "title": "AMC 8 Core Formula: Number of Divisors",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Then the number of divisors is a plus one, times b plus one.": "Then the number of divisors is a + 1, times b + 1.",
+  "More primes? Keep going: times c plus one, and so on.": "More primes? Keep going: times c + 1, and so on.",
+  "Check with twelve. Twelve is two squared times three. A lone three means three to the first.": "Check with 12. 12 is 2² times 3. A lone 3 means 3 to the first.",
+  "Two plus one is three, and one plus one is two. Three times two: six divisors!": "2 + 1 is 3, and 1 + 1 is 2. 3 times 2: 6 divisors!",
+  "A divisor of one hundred can only use its primes: twos and fives, at most two of each.": "A divisor of 100 can only use its primes: 2s and 5s, at most two of each.",
+  "Use a three, or three twos, and it can't divide one hundred.": "Use a 3, or three 2s, and it can't divide 100.",
+  "So a divisor is two choices. First: how many twos? Zero, one or two.": "So a divisor is 2 choices. First: how many 2s? 0, 1 or 2.",
+  "Second: how many fives? Zero, one or two. Three choices again.": "Second: how many 5s? 0, 1 or 2. 3 choices again.",
+  "Make a grid: twos down the side, fives across the top. Each cell is its row times its column.": "Make a grid: 2s down the side, 5s across the top. Each cell is its row times its column.",
+  "Three rows times three columns: nine divisors. That's two plus one, times two plus one!": "3 rows times 3 columns: 9 divisors. That's 2 + 1, times 2 + 1!",
+  "It's the multiplication principle: one step per prime, with exponent plus one choices each.": "It's the multiplication principle: one step per prime, with exponent + 1 choices each.",
+  "Twos: zero up to five, that's six choices. Threes: zero or one, two choices.": "2s: 0 up to 5, that's 6 choices. 3s: 0 or 1, 2 choices.",
+  "Example one. How many positive divisors does six to the fourth have?": "Example 1. How many positive divisors does 6 to the fourth have?",
+  "Six to the fourth is four sixes multiplied. That's four twos and four threes.": "6 to the fourth is four 6s multiplied. That's four 2s and four 3s.",
+  "So it's two to the fourth times three to the fourth. Four plus one is five, for both.": "So it's 2 to the fourth times 3 to the fourth. 4 + 1 is 5, for both.",
+  "If you use six as a prime, you'd get four plus one: only five.": "If you use 6 as a prime, you'd get 4 + 1: only 5.",
+  "An odd factor has no twos at all. So the twos have only ONE choice: zero.": "An odd factor has no 2s at all. So the 2s have only ONE choice: zero.",
+  "Threes: zero, one or two, three choices. Fives: zero or one, two choices.": "3s: 0, 1 or 2, 3 choices. 5s: 0 or 1, 2 choices.",
+  "One times three times two: six odd factors!": "1 times 3 times 2: 6 odd factors!",
+  "Four is the number of choices for the twos, not the answer.": "4 is the number of choices for the 2s, not the answer.",
+  "Picture its divisor grid: a plus one rows of twos, b plus one columns of threes. Twelve cells.": "Picture its divisor grid: a + 1 rows of 2s, b + 1 columns of 3s. 12 cells.",
+  "So b plus one is three, and b is two.": "So b + 1 is 3, and b is 2.",
+  "Twelve cells in three columns make four rows. So a plus one is four, and a is three.": "12 cells in 3 columns make 4 rows. So a + 1 is 4, and a is 3.",
+  "Now the traps. Trap one: forgetting the plus one.": "Now the traps. Trap 1: forgetting the + 1.",
+  "Every choice of twos goes with every choice of fives. That's three times three.": "Every choice of 2s goes with every choice of 5s. That's 3 times 3.",
+  "For one hundred: one and one hundred, two and fifty, four and twenty-five, five and twenty.": "For 100: 1 and 100, 2 and 50, 4 and 25, 5 and 20.",
+  "The plus one is the zero choice. Each prime is one step of the multiplication principle.": "The + 1 is the zero choice. Each prime is one step of the multiplication principle.",
+  "Primes first, then plus one. Happy dividing!": "Primes first, then + 1. Happy dividing!",
+  "Example three, a challenge: n has only twos and threes as prime factors.": "Example 3, a challenge: n has only 2s and 3s as prime factors.",
+  "Choosing zero twos counts too! That's where the plus one comes from.": "Choosing zero 2s counts too! That's where the + 1 comes from."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "Which number has more divisors: one hundred, or ninety-six? Guess now!",
+    "Hi, I'm Vantee. One formula counts them without listing a single one."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "lines": [
+    "Divisor questions show up again and again on the AMC 8.",
+    "A divisor divides with no remainder. Twelve has six: one, two, three, four, six and twelve.",
+    "Here's the formula. First, write the number with primes: p to the a, times q to the b.",
+    "Then the number of divisors is a plus one, times b plus one.",
+    "More primes? Keep going: times c plus one, and so on."
+   ]
+  },
+  {
+   "id": "check",
+   "hold": 0.5,
+   "lines": [
+    "Check with twelve. Twelve is two squared times three. A lone three means three to the first.",
+    "Two plus one is three, and one plus one is two. Three times two: six divisors!",
+    "One rule: p and q must be different primes. Not a six, not a four. Primes!",
+    "And it counts every positive divisor, including one and the number itself."
+   ]
+  },
+  {
+   "id": "proof",
+   "chapter": "Why it's true",
+   "hold": 0.5,
+   "lines": [
+    "Why does it work? Let's build every divisor of one hundred.",
+    "One hundred is two squared times five squared.",
+    "A divisor of one hundred can only use its primes: twos and fives, at most two of each.",
+    "Use a three, or three twos, and it can't divide one hundred.",
+    "So a divisor is two choices. First: how many twos? Zero, one or two.",
+    "Choosing zero twos counts too! That's where the plus one comes from.",
+    "Second: how many fives? Zero, one or two. Three choices again.",
+    "Make a grid: twos down the side, fives across the top. Each cell is its row times its column.",
+    "One, five, twenty-five. Two, ten, fifty. Four, twenty, one hundred.",
+    "Every divisor is in the grid exactly once, because each number has only one prime recipe.",
+    "Three rows times three columns: nine divisors. That's two plus one, times two plus one!",
+    "It's the multiplication principle: one step per prime, with exponent plus one choices each."
+   ]
+  },
+  {
+   "id": "proof2",
+   "hold": 1.5,
+   "lines": [
+    "Now ninety-six. It's thirty-two times three, so two to the fifth times three.",
+    "Twos: zero up to five, that's six choices. Threes: zero or one, two choices.",
+    "Six times two is twelve. The smaller number wins, twelve divisors to nine!",
+    "So the formula isn't magic. It just counts the ways to build a divisor."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: six to the fourth",
+   "hold": 1,
+   "lines": [
+    "Example one. How many positive divisors does six to the fourth have?",
+    "Which formula? Divisor counting. But primes first! Six isn't a prime.",
+    "Six to the fourth is four sixes multiplied. That's four twos and four threes.",
+    "So it's two to the fourth times three to the fourth. Four plus one is five, for both.",
+    "Five times five: twenty-five divisors!",
+    "If you use six as a prime, you'd get four plus one: only five."
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: odd factors",
+   "lines": [
+    "Example two. How many positive factors of three hundred sixty are odd?",
+    "Choices: three, four, five, six, or eighteen."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "Primes first. Three hundred sixty is eight times forty-five.",
+    "Eight is two cubed, and forty-five is three squared times five.",
+    "An odd factor has no twos at all. So the twos have only ONE choice: zero.",
+    "Threes: zero, one or two, three choices. Fives: zero or one, two choices.",
+    "One times three times two: six odd factors!",
+    "They're the divisors of forty-five: one, three, five, nine, fifteen and forty-five.",
+    "If you leave out the five, you'd get just three. Add three and two, and you'd get five.",
+    "Four is the number of choices for the twos, not the answer.",
+    "All the factors: four times three times two, twenty-four. Minus the six odd ones, eighteen are even."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: run it backwards",
+   "lines": [
+    "Example three, a challenge: n has only twos and threes as prime factors.",
+    "It has twelve positive divisors, and two times n has fifteen. What is n?",
+    "Choices: forty-eight, seventy-two, ninety-six, one hundred eight, or one hundred forty-four."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 2,
+   "lines": [
+    "Let's run the formula backwards. Say n is two to the a, times three to the b.",
+    "Picture its divisor grid: a plus one rows of twos, b plus one columns of threes. Twelve cells.",
+    "Doubling n adds one more two. That's one more row, and the columns stay the same.",
+    "Twelve cells became fifteen. So the new row holds three cells: there are three columns.",
+    "So b plus one is three, and b is two.",
+    "Twelve cells in three columns make four rows. So a plus one is four, and a is three.",
+    "So n is two cubed times three squared. Eight times nine: seventy-two!",
+    "Check: two times n is one hundred forty-four, two to the fourth times three squared. Five times three: fifteen!",
+    "One hundred forty-four is two times n, not n. It has the fifteen divisors.",
+    "Ninety-six has twelve divisors, like our hook showed. But double it, and you get seven times two: fourteen.",
+    "One hundred eight swaps the powers: two squared times three cubed. Doubling it gives four times four: sixteen.",
+    "And forty-eight is two to the fourth times three: five times two, only ten divisors."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Now the traps. Trap one: forgetting the plus one.",
+    "One hundred is two squared times five squared. Two times two is four, but we counted nine!",
+    "Trap two: adding instead of multiplying. Three plus three is six. Wrong!",
+    "Every choice of twos goes with every choice of fives. That's three times three.",
+    "Trap three: a power of a number that isn't prime. Ten cubed does NOT have four divisors.",
+    "Ten cubed is two cubed times five cubed. Four times four: sixteen divisors.",
+    "Trap four: the same prime twice. Eight times four is two cubed times two squared.",
+    "Combine them first: two to the fifth. That's six divisors, not four times three."
+   ]
+  },
+  {
+   "id": "tips",
+   "chapter": "Pro tips",
+   "hold": 0.5,
+   "lines": [
+    "Pro tip: divisors come in pairs that multiply to the number.",
+    "For one hundred: one and one hundred, two and fifty, four and twenty-five, five and twenty.",
+    "And ten pairs with itself, since ten times ten is one hundred. That's why nine is odd!",
+    "Only perfect squares have an odd number of divisors. Every other number's divisors pair up evenly."
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "New side squared minus old side squared is eighty-one. That's the difference times the sum.",
+    "The difference is three, so the sum of the two sides is eighty-one over three: twenty-seven.",
+    "Two sides that add up to twenty-seven and are three apart: twelve and fifteen. Fifteen is the NEW side. The answer is B!"
+   ],
+   "data": {
+    "question": "Each side of a square garden grows by 3 meters, and its area grows by 81 square meters. How long was each side at first, in meters?",
+    "choices": [
+     "9",
+     "12",
+     "13",
+     "15",
+     "27"
+    ],
+    "answer": "B",
+    "steps": [
+     "$a^2 - b^2 = 81$",
+     "$a + b = 81 \\div 3 = 27$",
+     "$12 + 15 = 27$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "How many positive divisors of three thousand six hundred are perfect squares? A, two. B, six. C, seven. D, twelve. Or E, forty-five.",
+    "Comment your letter below. I'll post the answer in the pinned comment in a few days!"
+   ],
+   "data": {
+    "question": "How many positive divisors of 3600 are perfect squares?",
+    "choices": [
+     "2",
+     "6",
+     "7",
+     "12",
+     "45"
+    ],
+    "answer": "D",
+    "steps": [],
+    "promise": "Answer in the pinned comment soon!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up: write the number with primes, add one to each exponent, and multiply.",
+    "The plus one is the zero choice. Each prime is one step of the multiplication principle.",
+    "Remember the three examples: primes first, odd means no twos, and one more row.",
+    "Primes first, then plus one. Happy dividing!"
+   ]
+  }
+ ]
+}

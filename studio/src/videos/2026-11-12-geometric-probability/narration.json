@@ -1,0 +1,258 @@
+{
+ "title": "AMC 10 Core Formula: Geometric Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Four over sixteen is one quarter. Half as wide, but only a quarter of the area!": "4/16 is 1/4. Half as wide, but only a quarter of the area!",
+  "They're all the same size, and no spot is luckier. So each one gets an equal share: one over sixteen.": "They're all the same size, and no spot is luckier. So each one gets an equal share: 1/16.",
+  "Shade any six of them. The chance is six over sixteen: six little squares, out of sixteen.": "Shade any 6 of them. The chance is 6/16: 6 little squares, out of 16.",
+  "Now the AMC 10 power move. Pick two random numbers, x and y, each from zero to one.": "Now the AMC 10 power move. Pick 2 random numbers, x and y, each from 0 to 1.",
+  "with corners zero zero, four zero, four four, and zero four.": "with corners (0, 0), (4, 0), (4, 4), and (0, 4).",
+  "What's the chance it's closer to zero zero than to three, four?": "What's the chance it's closer to (0, 0) than to (3, 4)?",
+  "Choices: three over eight, thirteen over thirty-two, one half, nineteen over thirty-two, or five over eight.": "Choices: 3/8, 13/32, 1/2, 19/32, or 5/8.",
+  "The total area is four times four: sixteen. Now, where is it closer to zero zero?": "The total area is 4 times 4: 16. Now, where is it closer to (0, 0)?",
+  "It crosses the segment at its middle, the point one and a half, two, at a right angle.": "It crosses the segment at its middle, the point (1.5, 2), at a right angle.",
+  "So from the middle, every one step across moves the line three fourths of a step down.": "So from the middle, every one step across moves the line 3/4 of a step down.",
+  "Left to the edge is one and a half across: up nine over eight. Two plus nine over eight is twenty-five over eight.": "Left to the edge is one and a half across: up 9/8. 2 plus 9/8 is 25/8.",
+  "Right to the edge is two and a half across: down fifteen over eight. Two minus fifteen over eight is one over eight.": "Right to the edge is 2 and a half across: down 15/8. 2 minus 15/8 is 1/8.",
+  "Below the line is a trapezoid of width four, with sides twenty-five over eight and one over eight.": "Below the line is a trapezoid of width 4, with sides 25/8 and 1/8.",
+  "The average side is thirteen over eight. Times four, thirteen halves. Over sixteen: thirteen over thirty-two!": "The average side is 13/8. Times 4, 13/2. Over 16: 13/32!",
+  "Nineteen over thirty-two is the far side. One half needs the line to pass through the center, and it misses it.": "19/32 is the far side. 1/2 needs the line to pass through the center, and it misses it.",
+  "Three over eight uses a line from zero three to four zero: right tilt, wrong spot. Five over eight is its far side.": "3/8 uses a line from (0, 3) to (4, 0): right tilt, wrong spot. 5/8 is its far side.",
+  "Example three is a challenge. Anna and Ben each arrive at a cafe at a random time between six o'clock and seven o'clock.": "Example 3 is a challenge. Ana and Ben each arrive at a cafe at a random time between 6:00 and 7:00.",
+  "Anna waits up to ten minutes for Ben. Ben waits up to twenty minutes for Anna.": "Ana waits up to 10 minutes for Ben. Ben waits up to 20 minutes for Ana.",
+  "Choices: eleven over thirty-six, thirty-one over seventy-two, seven over sixteen, five over nine, or forty-one over seventy-two.": "Choices: 11/36, 31/72, 7/16, 5/9, or 41/72.",
+  "Let a be Anna's minutes after six o'clock, and b be Ben's.": "Let a be Ana's minutes after 6:00, and b be Ben's.",
+  "The point a, b lands in a sixty by sixty square, area three thousand six hundred.": "The point (a, b) lands in a 60 by 60 square, area 3600.",
+  "If Anna comes first, Ben must come within ten minutes. They miss when b is more than a plus ten.": "If Ana comes first, Ben must come within 10 minutes. They miss when b is more than a plus 10.",
+  "If Ben comes first, Anna must come within twenty.": "If Ben comes first, Ana must come within 20.",
+  "One thousand five hundred fifty over three thousand six hundred is thirty-one over seventy-two!": "1550 over 3600 is 31/72!",
+  "Forty-one over seventy-two is the chance they miss. Eleven over thirty-six treats both as waiting ten minutes.": "41/72 is the chance they miss. 11/36 treats both as waiting 10 minutes.",
+  "Five over nine treats both as waiting twenty minutes. Seven over sixteen treats both as waiting fifteen, the average.": "5/9 treats both as waiting 20 minutes. 7/16 treats both as waiting 15, the average.",
+  "Trap two: the wrong total. Pick x from zero to four, and y from zero to two.": "Trap 2: the wrong total. Pick x from 0 to 4, and y from 0 to 2.",
+  "So the chance is two over eight, one quarter. If you drew a four by four square, you'd get one half.": "So the chance is 2 over 8, 1/4. If you drew a 4 by 4 square, you'd get 1/2.",
+  "Not four whole circles! Only quarter circles fit inside. Four of them make one circle: pi over sixteen.": "Not 4 whole circles! Only quarter circles fit inside. 4 of them make one circle: π/16."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "A dart lands at random on this board. The inner square is half as wide. So, a one-half chance? NO!",
+    "It's one quarter. I'm Vantee. Let's see why area counts."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "hold": 0.5,
+   "lines": [
+    "Picking a point at random shows up again and again on the AMC 10.",
+    "At random means two things: the point lands on the board, and every spot is equally likely.",
+    "Then the chance of winning is the favorable area over the total area.",
+    "Favorable is where you win. Total is everywhere the point can land.",
+    "Check our board: the big square is four by four, sixteen. The inner one is two by two, four.",
+    "Four over sixteen is one quarter. Half as wide, but only a quarter of the area!",
+    "On a segment, it works the same way with lengths."
+   ]
+  },
+  {
+   "id": "proof1",
+   "chapter": "Why it's true",
+   "hold": 0.5,
+   "lines": [
+    "Why is it true? Cut the board into sixteen equal little squares.",
+    "They're all the same size, and no spot is luckier. So each one gets an equal share: one over sixteen.",
+    "Shade any six of them. The chance is six over sixteen: six little squares, out of sixteen.",
+    "And that's just the shaded area over the total area!",
+    "A curvy region? Cut finer and count the tiny squares inside.",
+    "The finer the cut, the closer the count gets to the area.",
+    "So the formula isn't magic. Equal pieces get equal chances, and area just counts the pieces."
+   ]
+  },
+  {
+   "id": "proof2",
+   "hold": 1.5,
+   "lines": [
+    "Now the AMC 10 power move. Pick two random numbers, x and y, each from zero to one.",
+    "Together they make one point, with x across and y up, inside a one by one square.",
+    "Cut the square ten by ten. x picks a column and y picks a row, separately, each one equally likely.",
+    "So all one hundred cells are equally likely. Two random numbers are just one dart at a square!"
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: the edge frame",
+   "lines": [
+    "Example one. A point is chosen at random inside a square with side ten.",
+    "What's the chance it lands within three units of a side?"
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "hold": 1,
+   "lines": [
+    "Which formula? Favorable area over total area. The total is ten times ten: one hundred.",
+    "The favorable part is a frame around the edge. That's awkward, so let's find the middle instead.",
+    "Points more than three from every side form a square. Its side is ten minus three minus three: four.",
+    "The middle has area sixteen. So the frame is one hundred minus sixteen: eighty-four.",
+    "Eighty-four over one hundred is twenty-one over twenty-five!"
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: closer to which point?",
+   "lines": [
+    "Example two is AMC 10-style. A point is picked at random inside the square",
+    "with corners zero zero, four zero, four four, and zero four.",
+    "What's the chance it's closer to zero zero than to three, four?",
+    "Choices: three over eight, thirteen over thirty-two, one half, nineteen over thirty-two, or five over eight."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "The total area is four times four: sixteen. Now, where is it closer to zero zero?",
+    "The border is the perpendicular bisector. Every point on it is equally far from both points.",
+    "It crosses the segment at its middle, the point one and a half, two, at a right angle.",
+    "The segment goes three across and four up. Turn it a right angle: four across, three down.",
+    "So from the middle, every one step across moves the line three fourths of a step down.",
+    "Left to the edge is one and a half across: up nine over eight. Two plus nine over eight is twenty-five over eight.",
+    "Right to the edge is two and a half across: down fifteen over eight. Two minus fifteen over eight is one over eight.",
+    "Below the line is a trapezoid of width four, with sides twenty-five over eight and one over eight.",
+    "The average side is thirteen over eight. Times four, thirteen halves. Over sixteen: thirteen over thirty-two!",
+    "Nineteen over thirty-two is the far side. One half needs the line to pass through the center, and it misses it.",
+    "Three over eight uses a line from zero three to four zero: right tilt, wrong spot. Five over eight is its far side."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: will they meet?",
+   "lines": [
+    "Example three is a challenge. Anna and Ben each arrive at a cafe at a random time between six o'clock and seven o'clock.",
+    "Anna waits up to ten minutes for Ben. Ben waits up to twenty minutes for Anna.",
+    "What's the chance they meet?",
+    "Choices: eleven over thirty-six, thirty-one over seventy-two, seven over sixteen, five over nine, or forty-one over seventy-two."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 2,
+   "lines": [
+    "No shape at all! But two random times are two random numbers. That's a dart landing on a square.",
+    "Let a be Anna's minutes after six o'clock, and b be Ben's.",
+    "The point a, b lands in a sixty by sixty square, area three thousand six hundred.",
+    "If Anna comes first, Ben must come within ten minutes. They miss when b is more than a plus ten.",
+    "The misses form a triangle with legs sixty minus ten, fifty. Half of fifty times fifty is one thousand two hundred fifty.",
+    "If Ben comes first, Anna must come within twenty.",
+    "Those misses form another triangle, with legs sixty minus twenty, forty: eight hundred.",
+    "The misses total two thousand fifty. So they meet on three thousand six hundred minus two thousand fifty: one thousand five hundred fifty.",
+    "One thousand five hundred fifty over three thousand six hundred is thirty-one over seventy-two!",
+    "Forty-one over seventy-two is the chance they miss. Eleven over thirty-six treats both as waiting ten minutes.",
+    "Five over nine treats both as waiting twenty minutes. Seven over sixteen treats both as waiting fifteen, the average."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Trap one: overlapping strips. In example one, four edge strips of three by ten make one hundred twenty.",
+    "That's more than the whole board! The corners got counted twice. That's why we found the middle.",
+    "Trap two: the wrong total. Pick x from zero to four, and y from zero to two.",
+    "The board is a four by two rectangle, area eight. The part where x is less than y is a triangle of area two.",
+    "So the chance is two over eight, one quarter. If you drew a four by four square, you'd get one half.",
+    "Trap three: parts outside the board.",
+    "What's the chance of landing within one unit of a corner of a four by four square?",
+    "Not four whole circles! Only quarter circles fit inside. Four of them make one circle: pi over sixteen."
+   ]
+  },
+  {
+   "id": "tips",
+   "chapter": "Pro tips",
+   "hold": 1,
+   "lines": [
+    "Pro tip: when the favorable part is awkward, find the misses and subtract.",
+    "And pick handy units.",
+    "In ten-minute blocks, the cafe square is just six by six, and the areas get small and friendly."
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "Score each pair of neighbors. Around a round table, ten people make ten pairs, not nine.",
+    "Each pair is heads and heads with chance one half times one half: one over four.",
+    "Add the chances: ten times one over four is five over two. The answer is B!"
+   ],
+   "data": {
+    "question": "Ten people sit around a round table, and each flips a fair coin. What is the expected number of pairs of neighbors who both flip heads?",
+    "choices": [
+     "$\\frac{9}{4}$",
+     "$\\frac{5}{2}$",
+     "$\\frac{10}{3}$",
+     "5",
+     "$\\frac{45}{4}$"
+    ],
+    "answer": "B",
+    "steps": [
+     "$10$ pairs (round!)",
+     "$\\frac12 \\times \\frac12 = \\frac14$",
+     "$10 \\times \\frac14 = \\frac52$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "A number x is picked at random from zero to two, and a number y from zero to three. What's the probability that x plus y is less than three? A, one third. B, one half. C, two thirds. D, three quarters. Or E, seven eighths.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "A number x is picked at random from 0 to 2, and a number y from 0 to 3. What is the probability that $x + y < 3$?",
+    "choices": [
+     "$\\frac{1}{3}$",
+     "$\\frac{1}{2}$",
+     "$\\frac{2}{3}$",
+     "$\\frac{3}{4}$",
+     "$\\frac{7}{8}$"
+    ],
+    "answer": "C",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up: probability is favorable area over total area, when every spot is equally likely.",
+    "Two random numbers make one random point. Edge frame, closer point, cafe meeting.",
+    "Draw the region, then divide. Aim true, and see you next time!"
+   ]
+  }
+ ]
+}

@@ -17,6 +17,7 @@ same kind of question alone. The tutor is **Vantee**: warm, patient, a little pl
   marker is "AMC 8 Practice" / "AMC 10 Practice" (§7; "AMC 10A/10B Practice" only in a title timed to that sitting). These are Vantee's own questions, so never present
   one as a real AMC problem (no year or problem number, no MAA logo). The tutor is "Vantee". Never
   use "Mila" (a retired name). "Vantee AI" is only a byline.
+- **SAT videos:** `pick_question.py --contest sat`; `sat.md` lists what differs (single_select only, "SAT-style", chips, Desmos, tags).
 - **Audience:** students (10–14) and their parents. Uploads are NOT marked made-for-kids (user's call, 2026-11-09);
   thumbnail A/B tests (Test & Compare) need that, and the comment prompts assume comments are on.
 - **Never invent a statistic** ("most kids get 26", "90% miss this"). We have no such data, and this niche checks.
@@ -119,7 +120,9 @@ drops the whole chapter list):
    - **which is bigger / guess first**: "More squares, or more rectangles? Guess now.";
    - **real-world setup**: one line of story, then the question.
 2. The question, part 2 (same chapter): show it in full with the figure by about 8 s. Read it aloud, plainly. Vantee may say
-   "I'm Vantee" in one short clause here or later ("I'm Vantee, let's crack it."), never as its own opening line.
+   introduce herself here or later with the shared name line, exactly `"Hi, I'm Vantee."` (Chinese: `"你好，我是Vantee！"`) as its
+   own narration line, never as the opening line. No other line says "Vantee" (sign-offs included: "Keep exploring, and I'll
+   see you next time!").
 3. What are we asked? (same chapter): highlight the key facts and the goal on screen. Restate them in kid words. Keep it to
    2–3 lines: the question was just read.
 4. Try it yourself (same chapter, so the short pause card never forms a sub-10 s chapter): pause card
@@ -170,7 +173,12 @@ creates one WAV per line (unchanged lines are cached), `studio/public/<slug>/tim
 `videos/<slug>/script.md`, and prints the chapter list. Fix any chapter warnings (YouTube needs
 ≥ 3 chapters, the first at 0:00, each ≥ 10 s).
 
-**"Vantee" is always pronounced /ˈvæn.ti/ (VAN-tee).** Write plain "Vantee" in narration, never a respelling.
+**"Vantee" is said only in the shared name line** (`tts.NAME_LINES`: `"Hi, I'm Vantee."` / `"你好，我是Vantee！"`). `tts.py`
+reuses one recorded, checked clip per language (`studio/public/brand/voice/`), so no video re-rolls the name. Fresh takes
+came out as "Banti", "Vancy" and "Van Johnson", and `--check` can't hear that. To re-record a clip, delete it and run
+`make_name_lines.py`, which keeps a take only if `name_check.py` passes it (first vowel /æ/, first consonant /v/,
+second syllable /t/), then listen once.
+The notes below explain the pronunciation hint used when a clip is recorded. It is always /ˈvæn.ti/ (VAN-tee); write plain "Vantee", never a respelling.
 Gemini TTS has no IPA or SSML field, so `tts.py`'s `PRONOUNCE` map adds `Pronounce the name "Vantee" as
 /ˈvæn.ti/ …` to the `speech_metadata.style` of every line that says the name. The hint is never spoken.
 It was right in 4 of 4 takes, where the "Van-tee" spelling got 2 of 4 ("Vantech", "Ventay").
@@ -275,6 +283,11 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   - Wrong-choice stories the bank doesn't explain must be worded as "what you'd get if…", never stated as fact.
   - Never let an animation show the answer (or a choice value) before the reveal, e.g. a sliding readout passing through 18.
   - Full renders go through `scripts/render.sh` only (step 7). `rtk` hides Remotion's output, which led to duplicate renders.
+- Lessons from the SAT batch (each cost a re-render on most videos; check before the full render):
+  - Intro ≤ 8 s and the full question card up by ~8–10 s; a hook line over ~12 words won't fit.
+  - Split any line whose caption would wrap to 3 lines. Choice lines start "Choice A: …" (a bare "A:" gets swallowed).
+  - KaTeX inside JS strings needs doubled backslashes (`\\;`, not `\;`), or it renders literal semicolons.
+  - A `\cancel` must strike every cancelled term, or the row reads as a false equation. Write triples as "(5, 12, 13) × 2", not "5·12·13 × 2".
 - SFX: a soft chime on each answer reveal, timed to the END of the line so it never covers the spoken number, and a quiet tick per countdown second. That's it. No
   game-style sounds (shotcraft S1). Keep it at about 0.2–0.3 volume under the voice.
 

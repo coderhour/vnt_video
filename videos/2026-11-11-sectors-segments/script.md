@@ -180,6 +180,24 @@ Pro tip: a sector's area is one half, times r, times its arc. Like a triangle wi
 
 Example one's big sector: one half, times twelve, times twenty pi, is one hundred twenty pi.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+The hexagon is six equilateral triangles, so one is nine root three. Root three over four, times s squared: s squared is thirty-six, and s is six.
+
+The new side skips a corner. It's two heights of a small triangle: root three over two, times six, twice. That's six root three.
+
+Root three over four, times one hundred eight: twenty-seven root three. Exactly half the hexagon! The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+A square has side six. Inside it, two quarter circles of radius six are drawn, centered at two neighboring corners. What's the area inside both? A, six pi minus nine root three. B, twelve pi minus eighteen root three. C, twelve pi minus nine root three. D, twelve pi. Or E, twelve pi plus nine root three.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. A sector is theta over three hundred sixty of the circle.

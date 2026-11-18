@@ -5,8 +5,8 @@ import export_vnt as ex
 # qualification rule
 assert ex.qualifies({"status": "ready"})
 assert ex.qualifies({"posts": [{"platform": "YouTube", "url": "u"}]})
-assert not ex.qualifies({})
-assert not ex.qualifies({"status": "draft", "posts": []})
+assert ex.qualifies({"status": "draft", "posts": []})
+assert ex.qualifies({})
 assert not ex.qualifies({"status": "fix", "posts": [{"platform": "YouTube", "url": "u"}]})
 assert not ex.qualifies({"status": "fix"})
 

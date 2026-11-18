@@ -14,4 +14,8 @@ Six players scored thirty-eight goals. A seventh joins, and the mean is seven.
 
 Seven times seven is forty-nine. Forty-nine minus thirty-eight: eleven goals!
 
-Save this for the AMC 8! Which formula should I do next? Tell me below!
+Save this for the AMC eight!
+
+Now try this one! Adding thirty to a list raises its mean by three. Adding six instead lowers it by one. What's the mean of the original list?
+
+The answer is in the full video!

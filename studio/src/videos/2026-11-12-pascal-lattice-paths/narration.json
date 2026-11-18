@@ -1,0 +1,260 @@
+{
+ "title": "AMC 10 Core Formula: Pascal's Rule and Lattice Paths",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Check it: five choose two is ten. Four choose one plus four choose two is four plus six: ten!": "Check it: 5 choose 2 is 10. 4 choose 1 plus 4 choose 2 is 4 plus 6: 10!",
+  "The rule holds for k from one to n minus one. At the two ends, the answer is just one.": "The rule holds for k from 1 to n − 1. At the 2 ends, the answer is just 1.",
+  "From below, three rights and one up: four choose one, four paths.": "From below, 3 rights and 1 up: 4 choose 1, 4 paths.",
+  "Ending in U leaves n minus one steps with k minus one ups. Ending in R leaves n minus one steps with k ups.": "Ending in U leaves n − 1 steps with k − 1 ups. Ending in R leaves n − 1 steps with k ups.",
+  "Along the bottom and the left side, there's only one way: straight along. So those get ones.": "Along the bottom and the left side, there's only one way: straight along. So those get 1s.",
+  "Then one plus one is two. One plus two is three. Three plus three is six.": "Then 1 plus 1 is 2. 1 plus 2 is 3. 3 plus 3 is 6.",
+  "Each step is one unit right or up. In how many paths are the four up steps all at different x values?": "Each step is 1 unit right or up. In how many paths are the 4 up steps all at different x values?",
+  "If you forget the street at x equals zero, you'd get five choose four: five.": "If you forget the street at x = 0, you'd get 5 choose 4: 5.",
+  "Choices: one over fourteen, one over five, two over five, one over two, or four over five.": "Choices: 1/14, 1/5, 2/5, 1/2, or 4/5.",
+  "Off-limits corners get a zero. The bottom row gets ones.": "Off-limits corners get a 0. The bottom row gets 1s.",
+  "So fourteen good paths out of seventy. Fourteen over seventy is one over five!": "So 14 good paths out of 70. 14/70 is 1/5!",
+  "Example one's grid has five corners across, but only four blocks. Four blocks means four right steps.": "Example 1's grid has 5 corners across, but only 4 blocks. 4 blocks means 4 right steps.",
+  "Five choose two plus five choose three gives twenty. The bottom numbers must be k minus one and k.": "5 choose 2 plus 5 choose 3 gives 20. The bottom numbers must be k − 1 and k.",
+  "And if red had to be strictly ahead after every card but the last, only five paths work: one over fourteen.": "And if red had to be strictly ahead after every card but the last, only 5 paths work: 1/14.",
+  "Pascal's rule: n choose k equals n minus one choose k minus one, plus n minus one choose k.": "Pascal's rule: n choose k equals n − 1 choose k − 1, plus n − 1 choose k.",
+  "Trap one: counting corners instead of blocks.": "Trap 1: counting corners instead of blocks.",
+  "Example one: a grid four blocks across and three blocks up, from A to B.": "Example 1: a grid 4 blocks across and 3 blocks up, from A to B.",
+  "Example two is AMC 10-style. A path goes from zero, zero to five, four.": "Example 2 is AMC 10-style. A path goes from (0, 0) to (5, 4).",
+  "Each up step runs on a vertical street, x equals zero to five: six streets.": "Each up step runs on a vertical street, x = 0 to 5: 6 streets.",
+  "Picking streets in order gives three hundred sixty. Divide by four factorial, twenty-four!": "Picking streets in order gives 360. Divide by 4 factorial, 24!",
+  "Red first leaves fourteen of thirty-five. Skip the times one half, and you'd get two over five.": "Red first leaves 14 of 35. Skip the times 1/2, and you'd get 2/5.",
+  "Check only the first card, and you'd get one over two. Count the bad paths: four over five.": "Check only the first card, and you'd get 1/2. Count the bad paths: 4/5.",
+  "Trap one: counting corners. Example one's grid has five corners across, but only four blocks.": "Trap 1: counting corners. Example 1's grid has 5 corners across, but only 4 blocks.",
+  "Trap three: wrong neighbors. Six choose two, fifteen, is five choose one plus five choose two.": "Trap 3: wrong neighbors. 6 choose 2, 15, is 5 choose 1 plus 5 choose 2."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "Count the ways to reach these corners, going only right or up. Now tip the grid onto its corner.",
+    "It's Pascal's triangle! I'm Vantee, and grid paths show up again and again on the AMC 10."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "lines": [
+    "Recap: n choose k picks k things from n. Five choose two is five times four, over two: ten.",
+    "Now, paths: from A to B along the grid, one block right or up each step.",
+    "This grid is three blocks across and two blocks up. So every path has five steps.",
+    "Write a path as a word: R for right, U for up. This one goes right, up, right, right, up.",
+    "Every path uses three rights and two ups. Only the order changes."
+   ]
+  },
+  {
+   "id": "formula",
+   "hold": 0.5,
+   "lines": [
+    "The path formula: a blocks across and b blocks up give a plus b choose a paths.",
+    "It's also a plus b choose b: picking the rights or the ups gives the same count.",
+    "It works when each step is one block right or up, on a full grid with nothing blocked.",
+    "Pascal's rule: n choose k equals n minus one choose k minus one, plus n minus one choose k.",
+    "Check it: five choose two is ten. Four choose one plus four choose two is four plus six: ten!",
+    "The rule holds for k from one to n minus one. At the two ends, the answer is just one."
+   ]
+  },
+  {
+   "id": "proof1",
+   "chapter": "Why it's true",
+   "hold": 0.5,
+   "lines": [
+    "Why does the path formula work? Every path is a word of five letters.",
+    "A path is set once we pick which two of the five spots are U: five choose two, ten.",
+    "In general, there are a plus b spots, and we choose b of them for the U's: a plus b choose b.",
+    "Here are all ten words and their ten paths: one path for each word."
+   ]
+  },
+  {
+   "id": "proof2",
+   "hold": 0.5,
+   "lines": [
+    "Now Pascal's rule. The last step into B comes from the left, or from below. Never both.",
+    "From the left corner, we need two rights and two ups: four choose two, six paths.",
+    "From below, three rights and one up: four choose one, four paths.",
+    "So B gets six plus four: ten. The ten words split six and four.",
+    "In general, a path with n steps and k ups ends with a U, or with an R.",
+    "Ending in U leaves n minus one steps with k minus one ups. Ending in R leaves n minus one steps with k ups.",
+    "That's Pascal's rule!"
+   ]
+  },
+  {
+   "id": "proof3",
+   "hold": 1.5,
+   "lines": [
+    "So every corner is the corner on its left plus the corner below it.",
+    "Along the bottom and the left side, there's only one way: straight along. So those get ones.",
+    "Then one plus one is two. One plus two is three. Three plus three is six.",
+    "Now tip the grid onto its corner. Left and below become the two numbers just above.",
+    "Each row is a line of choose numbers. Row four is one, four, six, four, one.",
+    "So it isn't magic: every path's last step comes from the left or from below."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: one fixed step",
+   "lines": [
+    "Example one: a grid four blocks across and three blocks up, from A to B.",
+    "How many paths are there? And how many of them use this one up step?"
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "hold": 1,
+   "lines": [
+    "Which formula? Four rights and three ups make seven steps. So it's seven choose three.",
+    "Seven times six times five is two hundred ten. Over six, that's thirty-five paths.",
+    "Now the marked step. To reach its bottom: two rights and one up, three choose one, three ways.",
+    "After the step, two rights and one up again: three more ways.",
+    "Each start pairs with each finish, so multiply: three times three, nine paths!"
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: the up steps",
+   "lines": [
+    "Example two is AMC 10-style. A path goes from zero, zero to five, four.",
+    "Each step is one unit right or up. In how many paths are the four up steps all at different x values?",
+    "Choices: five, fifteen, twenty, one hundred twenty-six, or three hundred sixty."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "Each up step runs on a vertical street, x equals zero to five: six streets.",
+    "Different x values means each street gets at most one up step. So pick four of the six streets.",
+    "Once the streets are picked, the path is set: walk right, and step up once on each chosen street.",
+    "So it's six choose four. That's the same as six choose two, the streets we skip.",
+    "Six times five over two: fifteen paths!",
+    "Picking streets in order gives three hundred sixty. Divide by four factorial, twenty-four!",
+    "If you forget the street at x equals zero, you'd get five choose four: five.",
+    "Choosing three streets gives twenty. One hundred twenty-six counts every path, with no rule."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: the cards",
+   "lines": [
+    "Example three is a challenge. Four red and four black cards are shuffled and flipped one by one.",
+    "What is the chance that at every moment, at least as many red cards as black cards are face up?",
+    "Choices: one over fourteen, one over five, two over five, one over two, or four over five."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 2,
+   "lines": [
+    "Red is a step right, black a step up. Four of each: a grid four across, four up.",
+    "Each order of colors is equally likely. There are eight choose four: seventy of them.",
+    "Red never falls behind, so the path never goes above this diagonal line.",
+    "Now the path formula fails: those corners are off limits. Pascal's rule still works!",
+    "Off-limits corners get a zero. The bottom row gets ones.",
+    "On the diagonal the left corner is zero, so copy from below. Next row: one, two, three, four.",
+    "One row up: two, then two plus three is five, then five plus four is nine.",
+    "Then five, and five plus nine is fourteen. The top corner copies it: fourteen.",
+    "So fourteen good paths out of seventy. Fourteen over seventy is one over five!",
+    "Check only the first card, and you'd get one over two. Count the bad paths: four over five.",
+    "Red first leaves fourteen of thirty-five. Skip the times one half, and you'd get two over five.",
+    "And if red had to be strictly ahead after every card but the last, only five paths work: one over fourteen."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Trap one: counting corners. Example one's grid has five corners across, but only four blocks.",
+    "Use five and four, and you'd get nine choose four: one hundred twenty-six, not thirty-five.",
+    "Trap two: adding when you should multiply. Three ways in and three ways out make nine, not six.",
+    "Trap three: wrong neighbors. Six choose two, fifteen, is five choose one plus five choose two.",
+    "Five choose two plus five choose three gives twenty. The bottom numbers must be k minus one and k.",
+    "Trap four: the path formula on a blocked grid. With the cards, eight choose four gives seventy, not fourteen."
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "These bottoms are two apart, not neighbors. So each term is one half, times one over the small one, minus one over the big one.",
+    "Inside, the middle all cancels: one, minus one over twenty-one. That's twenty over twenty-one.",
+    "Half of that is ten over twenty-one. Forget the half, and you'd get twenty over twenty-one. The answer is B!"
+   ],
+   "data": {
+    "question": "What is $\\frac{1}{1\\cdot 3} + \\frac{1}{3\\cdot 5} + \\frac{1}{5\\cdot 7} + \\cdots + \\frac{1}{19\\cdot 21}$?",
+    "choices": [
+     "$\\frac{9}{19}$",
+     "$\\frac{10}{21}$",
+     "$\\frac{1}{2}$",
+     "$\\frac{11}{21}$",
+     "$\\frac{20}{21}$"
+    ],
+    "answer": "B",
+    "steps": [
+     "$\\frac{1}{1\\cdot3} = \\frac12\\left(1 - \\frac13\\right)$",
+     "$1 - \\frac{1}{21} = \\frac{20}{21}$",
+     "$\\frac12\\cdot\\frac{20}{21} = \\frac{10}{21}$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "A path goes from zero, zero to four, four. Each step is one unit right or up. How many paths do NOT pass through the point two, two? A, thirty-four. B, thirty-six. C, fifty-eight. D, sixty-four. Or E, seventy.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "A path goes from (0, 0) to (4, 4), each step one unit right or up. How many such paths do NOT pass through the point (2, 2)?",
+    "choices": [
+     "34",
+     "36",
+     "58",
+     "64",
+     "70"
+    ],
+    "answer": "A",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up: a across and b up give a plus b choose a paths, one for each word.",
+    "Pascal's rule: add the two numbers above. The last step comes from the left or from below.",
+    "Full grid? Choose. Blocked grid? Add up the corners. Happy path finding!"
+   ]
+  }
+ ],
+ "line_gap": 0.25,
+ "scene_tail": 0.5
+}

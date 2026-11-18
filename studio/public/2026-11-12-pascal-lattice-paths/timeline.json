@@ -1,0 +1,764 @@
+{
+ "fps": 30,
+ "durationInFrames": 18910,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The formula",
+   "from": 0,
+   "frames": 483,
+   "lines": [
+    {
+     "text": "Count the ways to reach these corners, going only right or up. Now tip the grid onto its corner.",
+     "caption": "Count the ways to reach these corners, going only right or up. Now tip the grid onto its corner.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/84b8a80480f0e560.wav",
+     "from": 0,
+     "frames": 218
+    },
+    {
+     "text": "It's Pascal's triangle! I'm Vantee, and grid paths show up again and again on the AMC 10.",
+     "caption": "It's Pascal's triangle! I'm Vantee, and grid paths show up again and again on the AMC 10.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/865d957d6e3be0e1.wav",
+     "from": 225,
+     "frames": 244
+    }
+   ]
+  },
+  {
+   "id": "says",
+   "kind": "scene",
+   "chapter": "What it says",
+   "from": 483,
+   "frames": 1229,
+   "lines": [
+    {
+     "text": "Recap: n choose k picks k things from n. Five choose two is five times four, over two: ten.",
+     "caption": "Recap: n choose k picks k things from n. 5 choose 2 is 5 times 4, over 2: 10.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/1bee2b82bc3756a7.wav",
+     "from": 0,
+     "frames": 290
+    },
+    {
+     "text": "Now, paths: from A to B along the grid, one block right or up each step.",
+     "caption": "Now, paths: from A to B along the grid, one block right or up each step.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/9b6d4743b979f995.wav",
+     "from": 297,
+     "frames": 215
+    },
+    {
+     "text": "This grid is three blocks across and two blocks up. So every path has five steps.",
+     "caption": "This grid is 3 blocks across and 2 blocks up. So every path has 5 steps.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/30e3d7a7e6b27a51.wav",
+     "from": 519,
+     "frames": 206
+    },
+    {
+     "text": "Write a path as a word: R for right, U for up. This one goes right, up, right, right, up.",
+     "caption": "Write a path as a word: R for right, U for up. This one goes right, up, right, right, up.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b89edfa0c1c1b5ff.wav",
+     "from": 732,
+     "frames": 310
+    },
+    {
+     "text": "Every path uses three rights and two ups. Only the order changes.",
+     "caption": "Every path uses 3 rights and 2 ups. Only the order changes.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/653159eea8cbbb4d.wav",
+     "from": 1049,
+     "frames": 165
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1712,
+   "frames": 1512,
+   "lines": [
+    {
+     "text": "The path formula: a blocks across and b blocks up give a plus b choose a paths.",
+     "caption": "The path formula: a blocks across and b blocks up give a plus b choose a paths.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/374ae526d2874e9b.wav",
+     "from": 0,
+     "frames": 249
+    },
+    {
+     "text": "It's also a plus b choose b: picking the rights or the ups gives the same count.",
+     "caption": "It's also a plus b choose b: picking the rights or the ups gives the same count.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/a5f9d9fc7042ca17.wav",
+     "from": 255,
+     "frames": 210
+    },
+    {
+     "text": "It works when each step is one block right or up, on a full grid with nothing blocked.",
+     "caption": "It works when each step is one block right or up, on a full grid with nothing blocked.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/260a89031a057cc3.wav",
+     "from": 473,
+     "frames": 201
+    },
+    {
+     "text": "Pascal's rule: n choose k equals n minus one choose k minus one, plus n minus one choose k.",
+     "caption": "Pascal's rule: n choose k equals n \u2212 1 choose k \u2212 1, plus n \u2212 1 choose k.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/8a66ffc30f8e3a02.wav",
+     "from": 681,
+     "frames": 302
+    },
+    {
+     "text": "Check it: five choose two is ten. Four choose one plus four choose two is four plus six: ten!",
+     "caption": "Check it: 5 choose 2 is 10. 4 choose 1 plus 4 choose 2 is 4 plus 6: 10!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/5ec382f5621c5f49.wav",
+     "from": 989,
+     "frames": 275
+    },
+    {
+     "text": "The rule holds for k from one to n minus one. At the two ends, the answer is just one.",
+     "caption": "The rule holds for k from 1 to n \u2212 1. At the 2 ends, the answer is just 1.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/386a96d4a6a53769.wav",
+     "from": 1272,
+     "frames": 210
+    }
+   ]
+  },
+  {
+   "id": "proof1",
+   "kind": "scene",
+   "chapter": "Why it's true",
+   "from": 3224,
+   "frames": 872,
+   "lines": [
+    {
+     "text": "Why does the path formula work? Every path is a word of five letters.",
+     "caption": "Why does the path formula work? Every path is a word of 5 letters.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/0ff150289ba9b02d.wav",
+     "from": 0,
+     "frames": 184
+    },
+    {
+     "text": "A path is set once we pick which two of the five spots are U: five choose two, ten.",
+     "caption": "A path is set once we pick which 2 of the 5 spots are U: 5 choose 2, 10.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/56e143a029d1a471.wav",
+     "from": 191,
+     "frames": 212
+    },
+    {
+     "text": "In general, there are a plus b spots, and we choose b of them for the U's: a plus b choose b.",
+     "caption": "In general, there are a plus b spots, and we choose b of them for the U's: a plus b choose b.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/69bf297e7030d5cf.wav",
+     "from": 410,
+     "frames": 248
+    },
+    {
+     "text": "Here are all ten words and their ten paths: one path for each word.",
+     "caption": "Here are all 10 words and their 10 paths: one path for each word.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/774896b1734ac2d8.wav",
+     "from": 664,
+     "frames": 178
+    }
+   ]
+  },
+  {
+   "id": "proof2",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4096,
+   "frames": 1443,
+   "lines": [
+    {
+     "text": "Now Pascal's rule. The last step into B comes from the left, or from below. Never both.",
+     "caption": "Now Pascal's rule. The last step into B comes from the left, or from below. Never both.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/6a94f8f142229834.wav",
+     "from": 0,
+     "frames": 233
+    },
+    {
+     "text": "From the left corner, we need two rights and two ups: four choose two, six paths.",
+     "caption": "From the left corner, we need 2 rights and 2 ups: 4 choose 2, 6 paths.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/f0bf043c89884fe1.wav",
+     "from": 240,
+     "frames": 184
+    },
+    {
+     "text": "From below, three rights and one up: four choose one, four paths.",
+     "caption": "From below, 3 rights and 1 up: 4 choose 1, 4 paths.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b7cea970c1464999.wav",
+     "from": 431,
+     "frames": 196
+    },
+    {
+     "text": "So B gets six plus four: ten. The ten words split six and four.",
+     "caption": "So B gets 6 plus 4: 10. The 10 words split 6 and 4.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/a8dea015ac6dc043.wav",
+     "from": 634,
+     "frames": 209
+    },
+    {
+     "text": "In general, a path with n steps and k ups ends with a U, or with an R.",
+     "caption": "In general, a path with n steps and k ups ends with a U, or with an R.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/82cd5453a0da0d9e.wav",
+     "from": 851,
+     "frames": 198
+    },
+    {
+     "text": "Ending in U leaves n minus one steps with k minus one ups. Ending in R leaves n minus one steps with k ups.",
+     "caption": "Ending in U leaves n \u2212 1 steps with k \u2212 1 ups. Ending in R leaves n \u2212 1 steps with k ups.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/8e28acb3ecfa7bca.wav",
+     "from": 1056,
+     "frames": 290
+    },
+    {
+     "text": "That's Pascal's rule!",
+     "caption": "That's Pascal's rule!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b1660ed4b8d4e6c3.wav",
+     "from": 1353,
+     "frames": 60
+    }
+   ]
+  },
+  {
+   "id": "proof3",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5539,
+   "frames": 1368,
+   "lines": [
+    {
+     "text": "So every corner is the corner on its left plus the corner below it.",
+     "caption": "So every corner is the corner on its left plus the corner below it.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/bad1756cb93039d0.wav",
+     "from": 0,
+     "frames": 165
+    },
+    {
+     "text": "Along the bottom and the left side, there's only one way: straight along. So those get ones.",
+     "caption": "Along the bottom and the left side, there's only one way: straight along. So those get 1s.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/54d332451ba5f522.wav",
+     "from": 172,
+     "frames": 202
+    },
+    {
+     "text": "Then one plus one is two. One plus two is three. Three plus three is six.",
+     "caption": "Then 1 plus 1 is 2. 1 plus 2 is 3. 3 plus 3 is 6.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/c6f316f6c56afb19.wav",
+     "from": 381,
+     "frames": 224
+    },
+    {
+     "text": "Now tip the grid onto its corner. Left and below become the two numbers just above.",
+     "caption": "Now tip the grid onto its corner. Left and below become the 2 numbers just above.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/e33e346c1af62314.wav",
+     "from": 612,
+     "frames": 197
+    },
+    {
+     "text": "Each row is a line of choose numbers. Row four is one, four, six, four, one.",
+     "caption": "Each row is a line of choose numbers. Row 4 is 1, 4, 6, 4, 1.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/7227b5eed97672af.wav",
+     "from": 816,
+     "frames": 294
+    },
+    {
+     "text": "So it isn't magic: every path's last step comes from the left or from below.",
+     "caption": "So it isn't magic: every path's last step comes from the left or from below.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b5c75f6e3ef76e78.wav",
+     "from": 1117,
+     "frames": 191
+    }
+   ]
+  },
+  {
+   "id": "ex1",
+   "kind": "scene",
+   "chapter": "Example 1: one fixed step",
+   "from": 6907,
+   "frames": 378,
+   "lines": [
+    {
+     "text": "Example one: a grid four blocks across and three blocks up, from A to B.",
+     "caption": "Example 1: a grid 4 blocks across and 3 blocks up, from A to B.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/d2d93ec7ddcb8d2c.wav",
+     "from": 0,
+     "frames": 189
+    },
+    {
+     "text": "How many paths are there? And how many of them use this one up step?",
+     "caption": "How many paths are there? And how many of them use this one up step?",
+     "file": "2026-11-12-pascal-lattice-paths/audio/98429ab38721f7b7.wav",
+     "from": 196,
+     "frames": 167
+    }
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 7285,
+   "frames": 1093,
+   "lines": [
+    {
+     "text": "Which formula? Four rights and three ups make seven steps. So it's seven choose three.",
+     "caption": "Which formula? 4 rights and 3 ups make 7 steps. So it's 7 choose 3.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/915f7677850442e5.wav",
+     "from": 0,
+     "frames": 230
+    },
+    {
+     "text": "Seven times six times five is two hundred ten. Over six, that's thirty-five paths.",
+     "caption": "7 times 6 times 5 is 210. Over 6, that's 35 paths.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/c228ab09a22b3888.wav",
+     "from": 237,
+     "frames": 202
+    },
+    {
+     "text": "Now the marked step. To reach its bottom: two rights and one up, three choose one, three ways.",
+     "caption": "Now the marked step. To reach its bottom: 2 rights and one up, 3 choose 1, 3 ways.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/cd6e2a49247cb191.wav",
+     "from": 446,
+     "frames": 222
+    },
+    {
+     "text": "After the step, two rights and one up again: three more ways.",
+     "caption": "After the step, 2 rights and one up again: 3 more ways.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/6fc1724ce44134d8.wav",
+     "from": 675,
+     "frames": 152
+    },
+    {
+     "text": "Each start pairs with each finish, so multiply: three times three, nine paths!",
+     "caption": "Each start pairs with each finish, so multiply: 3 times 3, 9 paths!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b5bd0b7723314b1c.wav",
+     "from": 834,
+     "frames": 214
+    }
+   ]
+  },
+  {
+   "id": "ex2",
+   "kind": "scene",
+   "chapter": "Example 2: the up steps",
+   "from": 8378,
+   "frames": 747,
+   "lines": [
+    {
+     "text": "Example two is AMC 10-style. A path goes from zero, zero to five, four.",
+     "caption": "Example 2 is AMC 10-style. A path goes from (0, 0) to (5, 4).",
+     "file": "2026-11-12-pascal-lattice-paths/audio/aa99b8b00987ab16.wav",
+     "from": 0,
+     "frames": 200
+    },
+    {
+     "text": "Each step is one unit right or up. In how many paths are the four up steps all at different x values?",
+     "caption": "Each step is 1 unit right or up. In how many paths are the 4 up steps all at different x values?",
+     "file": "2026-11-12-pascal-lattice-paths/audio/1e9600d762185af7.wav",
+     "from": 206,
+     "frames": 273
+    },
+    {
+     "text": "Choices: five, fifteen, twenty, one hundred twenty-six, or three hundred sixty.",
+     "caption": "Choices: 5, 15, 20, 126, or 360.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/63de15d621ff78de.wav",
+     "from": 486,
+     "frames": 246
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 9125,
+   "frames": 278,
+   "lines": [
+    {
+     "text": "Pause the video and try it. Comment your answer!",
+     "caption": "Pause the video and try it. Comment your answer!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b3be911a256fdd93.wav",
+     "from": 0,
+     "frames": 113
+    }
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 9403,
+   "frames": 1581,
+   "lines": [
+    {
+     "text": "Each up step runs on a vertical street, x equals zero to five: six streets.",
+     "caption": "Each up step runs on a vertical street, x = 0 to 5: 6 streets.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/5ac9f143d8e45d19.wav",
+     "from": 0,
+     "frames": 202
+    },
+    {
+     "text": "Different x values means each street gets at most one up step. So pick four of the six streets.",
+     "caption": "Different x values means each street gets at most one up step. So pick 4 of the 6 streets.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/c627eb52e982b766.wav",
+     "from": 209,
+     "frames": 202
+    },
+    {
+     "text": "Once the streets are picked, the path is set: walk right, and step up once on each chosen street.",
+     "caption": "Once the streets are picked, the path is set: walk right, and step up once on each chosen street.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/7f02134bd72a2f7c.wav",
+     "from": 418,
+     "frames": 224
+    },
+    {
+     "text": "So it's six choose four. That's the same as six choose two, the streets we skip.",
+     "caption": "So it's 6 choose 4. That's the same as 6 choose 2, the streets we skip.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/44ff30ab638abe3f.wav",
+     "from": 649,
+     "frames": 188
+    },
+    {
+     "text": "Six times five over two: fifteen paths!",
+     "caption": "6 times 5 over 2: 15 paths!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/e249e10ef3d162b7.wav",
+     "from": 843,
+     "frames": 114
+    },
+    {
+     "text": "Picking streets in order gives three hundred sixty. Divide by four factorial, twenty-four!",
+     "caption": "Picking streets in order gives 360. Divide by 4 factorial, 24!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/d033e3c1c1b38887.wav",
+     "from": 965,
+     "frames": 186
+    },
+    {
+     "text": "If you forget the street at x equals zero, you'd get five choose four: five.",
+     "caption": "If you forget the street at x = 0, you'd get 5 choose 4: 5.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/3b9c7ab89ad63373.wav",
+     "from": 1159,
+     "frames": 164
+    },
+    {
+     "text": "Choosing three streets gives twenty. One hundred twenty-six counts every path, with no rule.",
+     "caption": "Choosing 3 streets gives 20. 126 counts every path, with no rule.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b4f568b7fdcb9ee5.wav",
+     "from": 1329,
+     "frames": 192
+    }
+   ]
+  },
+  {
+   "id": "ex3",
+   "kind": "scene",
+   "chapter": "Example 3: the cards",
+   "from": 10984,
+   "frames": 780,
+   "lines": [
+    {
+     "text": "Example three is a challenge. Four red and four black cards are shuffled and flipped one by one.",
+     "caption": "Example 3 is a challenge. 4 red and 4 black cards are shuffled and flipped one by one.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/ef86fd96a16a9738.wav",
+     "from": 0,
+     "frames": 231
+    },
+    {
+     "text": "What is the chance that at every moment, at least as many red cards as black cards are face up?",
+     "caption": "What is the chance that at every moment, at least as many red cards as black cards are face up?",
+     "file": "2026-11-12-pascal-lattice-paths/audio/1953f9c688e6e54a.wav",
+     "from": 238,
+     "frames": 210
+    },
+    {
+     "text": "Choices: one over fourteen, one over five, two over five, one over two, or four over five.",
+     "caption": "Choices: 1/14, 1/5, 2/5, 1/2, or 4/5.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/1e83f88e664d4b49.wav",
+     "from": 456,
+     "frames": 310
+    }
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "chapter": null,
+   "from": 11764,
+   "frames": 278,
+   "lines": [
+    {
+     "text": "Pause the video and try it. Comment your answer!",
+     "caption": "Pause the video and try it. Comment your answer!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b3be911a256fdd93.wav",
+     "from": 0,
+     "frames": 113
+    }
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 12042,
+   "frames": 2721,
+   "lines": [
+    {
+     "text": "Red is a step right, black a step up. Four of each: a grid four across, four up.",
+     "caption": "Red is a step right, black a step up. 4 of each: a grid 4 across, 4 up.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/baa184989e3cea6c.wav",
+     "from": 0,
+     "frames": 236
+    },
+    {
+     "text": "Each order of colors is equally likely. There are eight choose four: seventy of them.",
+     "caption": "Each order of colors is equally likely. There are 8 choose 4: 70 of them.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/ee0d0f5bad6832d5.wav",
+     "from": 243,
+     "frames": 192
+    },
+    {
+     "text": "Red never falls behind, so the path never goes above this diagonal line.",
+     "caption": "Red never falls behind, so the path never goes above this diagonal line.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/2a3c4551c81f4210.wav",
+     "from": 442,
+     "frames": 173
+    },
+    {
+     "text": "Now the path formula fails: those corners are off limits. Pascal's rule still works!",
+     "caption": "Now the path formula fails: those corners are off limits. Pascal's rule still works!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/80811a51aebe3dea.wav",
+     "from": 622,
+     "frames": 216
+    },
+    {
+     "text": "Off-limits corners get a zero. The bottom row gets ones.",
+     "caption": "Off-limits corners get a 0. The bottom row gets 1s.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/4f4cc94c3544a3bd.wav",
+     "from": 846,
+     "frames": 150
+    },
+    {
+     "text": "On the diagonal the left corner is zero, so copy from below. Next row: one, two, three, four.",
+     "caption": "On the diagonal the left corner is zero, so copy from below. Next row: 1, 2, 3, 4.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/ef3e51aab00c313f.wav",
+     "from": 1003,
+     "frames": 321
+    },
+    {
+     "text": "One row up: two, then two plus three is five, then five plus four is nine.",
+     "caption": "One row up: 2, then 2 plus 3 is 5, then 5 plus 4 is 9.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/77793b4b1d1d17e1.wav",
+     "from": 1331,
+     "frames": 204
+    },
+    {
+     "text": "Then five, and five plus nine is fourteen. The top corner copies it: fourteen.",
+     "caption": "Then 5, and 5 plus 9 is 14. The top corner copies it: 14.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/d19e1551e9bcb1b8.wav",
+     "from": 1543,
+     "frames": 190
+    },
+    {
+     "text": "So fourteen good paths out of seventy. Fourteen over seventy is one over five!",
+     "caption": "So 14 good paths out of 70. 14/70 is 1/5!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/c86f371cc41d5090.wav",
+     "from": 1740,
+     "frames": 201
+    },
+    {
+     "text": "Check only the first card, and you'd get one over two. Count the bad paths: four over five.",
+     "caption": "Check only the first card, and you'd get 1/2. Count the bad paths: 4/5.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/8cb00d3d34a5c5c0.wav",
+     "from": 1948,
+     "frames": 227
+    },
+    {
+     "text": "Red first leaves fourteen of thirty-five. Skip the times one half, and you'd get two over five.",
+     "caption": "Red first leaves 14 of 35. Skip the times 1/2, and you'd get 2/5.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/7d6da720e702883b.wav",
+     "from": 2182,
+     "frames": 221
+    },
+    {
+     "text": "And if red had to be strictly ahead after every card but the last, only five paths work: one over fourteen.",
+     "caption": "And if red had to be strictly ahead after every card but the last, only 5 paths work: 1/14.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/48ecc66af228fe94.wav",
+     "from": 2410,
+     "frames": 236
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 14763,
+   "frames": 1578,
+   "lines": [
+    {
+     "text": "Trap one: counting corners. Example one's grid has five corners across, but only four blocks.",
+     "caption": "Trap 1: counting corners. Example 1's grid has 5 corners across, but only 4 blocks.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/8188988e554bc771.wav",
+     "from": 0,
+     "frames": 252
+    },
+    {
+     "text": "Use five and four, and you'd get nine choose four: one hundred twenty-six, not thirty-five.",
+     "caption": "Use 5 and 4, and you'd get 9 choose 4: 126, not 35.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/39cfd1e551772be1.wav",
+     "from": 259,
+     "frames": 219
+    },
+    {
+     "text": "Trap two: adding when you should multiply. Three ways in and three ways out make nine, not six.",
+     "caption": "Trap 2: adding when you should multiply. 3 ways in and 3 ways out make 9, not 6.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/51d1287d7b3083fa.wav",
+     "from": 485,
+     "frames": 234
+    },
+    {
+     "text": "Trap three: wrong neighbors. Six choose two, fifteen, is five choose one plus five choose two.",
+     "caption": "Trap 3: wrong neighbors. 6 choose 2, 15, is 5 choose 1 plus 5 choose 2.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b929dd88a6cf758b.wav",
+     "from": 727,
+     "frames": 269
+    },
+    {
+     "text": "Five choose two plus five choose three gives twenty. The bottom numbers must be k minus one and k.",
+     "caption": "5 choose 2 plus 5 choose 3 gives 20. The bottom numbers must be k \u2212 1 and k.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/a21fefef17b043e5.wav",
+     "from": 1003,
+     "frames": 255
+    },
+    {
+     "text": "Trap four: the path formula on a blocked grid. With the cards, eight choose four gives seventy, not fourteen.",
+     "caption": "Trap 4: the path formula on a blocked grid. With the cards, 8 choose 4 gives 70, not 14.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/45a4bc15ec0100cb.wav",
+     "from": 1265,
+     "frames": 284
+    }
+   ]
+  },
+  {
+   "id": "last-answer",
+   "kind": "scene",
+   "chapter": "Last video's challenge",
+   "from": 16341,
+   "frames": 907,
+   "lines": [
+    {
+     "text": "Before we wrap up: last video's challenge!",
+     "caption": "Before we wrap up: last video's challenge!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/1d71ed8508384c0c.wav",
+     "from": 0,
+     "frames": 94
+    },
+    {
+     "text": "These bottoms are two apart, not neighbors. So each term is one half, times one over the small one, minus one over the big one.",
+     "caption": "These bottoms are 2 apart, not neighbors. So each term is one half, times one over the small one, minus one over the big one.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/6cfec6ae650e89a6.wav",
+     "from": 101,
+     "frames": 272
+    },
+    {
+     "text": "Inside, the middle all cancels: one, minus one over twenty-one. That's twenty over twenty-one.",
+     "caption": "Inside, the middle all cancels: one, minus one over 21. That's 20 over 21.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/a2487b54ba9238eb.wav",
+     "from": 380,
+     "frames": 240
+    },
+    {
+     "text": "Half of that is ten over twenty-one. Forget the half, and you'd get twenty over twenty-one. The answer is B!",
+     "caption": "Half of that is 10 over 21. Forget the half, and you'd get 20 over 21. The answer is B!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/b2b5a0e301b2d491.wav",
+     "from": 627,
+     "frames": 236
+    }
+   ],
+   "data": {
+    "question": "What is $\\frac{1}{1\\cdot 3} + \\frac{1}{3\\cdot 5} + \\frac{1}{5\\cdot 7} + \\cdots + \\frac{1}{19\\cdot 21}$?",
+    "choices": [
+     "$\\frac{9}{19}$",
+     "$\\frac{10}{21}$",
+     "$\\frac{1}{2}$",
+     "$\\frac{11}{21}$",
+     "$\\frac{20}{21}$"
+    ],
+    "answer": "B",
+    "steps": [
+     "$\\frac{1}{1\\cdot3} = \\frac12\\left(1 - \\frac13\\right)$",
+     "$1 - \\frac{1}{21} = \\frac{20}{21}$",
+     "$\\frac12\\cdot\\frac{20}{21} = \\frac{10}{21}$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "kind": "scene",
+   "chapter": "Your challenge",
+   "from": 17248,
+   "frames": 902,
+   "lines": [
+    {
+     "text": "Now here's your challenge!",
+     "caption": "Now here's your challenge!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/2754c597b4a8bce8.wav",
+     "from": 0,
+     "frames": 56
+    },
+    {
+     "text": "A path goes from zero, zero to four, four. Each step is one unit right or up. How many paths do NOT pass through the point two, two? A, thirty-four. B, thirty-six. C, fifty-eight. D, sixty-four. Or E, seventy.",
+     "caption": "A path goes from zero, zero to 4, 4. Each step is one unit right or up. How many paths do NOT pass through the point 2, 2? A, 34. B, 36. C, 58. D, 64. Or E, 70.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/d4bd1809a9afe9a1.wav",
+     "from": 63,
+     "frames": 658
+    },
+    {
+     "text": "Comment your letter below. I'll reveal the answer in the next video!",
+     "caption": "Comment your letter below. I'll reveal the answer in the next video!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/2d05d4ed6a841b24.wav",
+     "from": 728,
+     "frames": 129
+    }
+   ],
+   "data": {
+    "question": "A path goes from (0, 0) to (4, 4), each step one unit right or up. How many such paths do NOT pass through the point (2, 2)?",
+    "choices": [
+     "34",
+     "36",
+     "58",
+     "64",
+     "70"
+    ],
+    "answer": "A",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "scene",
+   "chapter": "Summary",
+   "from": 18150,
+   "frames": 760,
+   "lines": [
+    {
+     "text": "To sum up: a across and b up give a plus b choose a paths, one for each word.",
+     "caption": "To sum up: a across and b up give a plus b choose a paths, one for each word.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/ae739fa5a8ffad64.wav",
+     "from": 0,
+     "frames": 264
+    },
+    {
+     "text": "Pascal's rule: add the two numbers above. The last step comes from the left or from below.",
+     "caption": "Pascal's rule: add the 2 numbers above. The last step comes from the left or from below.",
+     "file": "2026-11-12-pascal-lattice-paths/audio/8bfabe169379698e.wav",
+     "from": 271,
+     "frames": 219
+    },
+    {
+     "text": "Full grid? Choose. Blocked grid? Add up the corners. Happy path finding!",
+     "caption": "Full grid? Choose. Blocked grid? Add up the corners. Happy path finding!",
+     "file": "2026-11-12-pascal-lattice-paths/audio/9e5ff2a99cb3ca3f.wav",
+     "from": 497,
+     "frames": 189
+    }
+   ]
+  }
+ ]
+}

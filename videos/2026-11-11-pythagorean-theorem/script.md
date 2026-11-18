@@ -186,6 +186,24 @@ But adding the same number doesn't work. Four, five, six is NOT a right triangle
 
 Pro tip two: it works backwards. If a squared plus b squared equals c squared, the triangle has a right angle.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Inside plus outside is one hundred eighty. That's four parts plus one part: five parts.
+
+So each outside angle is one hundred eighty over five: thirty-six degrees. Over four is the trap: forty-five gives eight sides.
+
+The outside angles add up to three hundred sixty. Three hundred sixty over thirty-six is ten. The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+Mia walks nine meters east, five meters north, three meters east, then eleven meters north. How far is she from her start, in a straight line? A, four. B, sixteen. C, twenty. D, twenty-eight. Or E, four hundred.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up.

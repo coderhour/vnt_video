@@ -14,4 +14,8 @@ A right triangle has sides nine, twelve and fifteen. What's its area?
 
 Base twelve, height nine. One half, times twelve, times nine: fifty-four!
 
-Save this for the AMC 8! Which formula should I do next? Tell me below!
+Save this for the AMC eight!
+
+Now try this one! Rectangle A B C D has A B twelve and B C eight. Triangle P A B has area eighteen, P B C has twenty. What's the area of P A C?
+
+The answer is in the full video!

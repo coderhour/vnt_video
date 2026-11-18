@@ -14,4 +14,8 @@ A line parallel to the base cuts off a small triangle with area four.
 
 The big triangle has sides three times as long. So its area is four times nine, which is thirty-six!
 
-Save this for the AMC 10! Which formula should I do next? Tell me below!
+Save this for the AMC ten!
+
+Now try this one! A trapezoid has parallel sides seven and seventeen. A parallel segment splits it into two equal areas. How long is the segment?
+
+The answer is in the full video!

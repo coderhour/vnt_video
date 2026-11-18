@@ -178,6 +178,14 @@ Trap three: mixing up the roots. Root two goes with forty-five, root three with 
 
 Trap four: backwards, divide. Long leg six: short leg is six over root three, not six root three.
 
+## Your challenge
+
+Now here's your challenge!
+
+Trapezoid A B C D has A B parallel to C D. C D is four, and the height is six. Angle A is forty-five degrees, and angle B is sixty. What is the area? The choices: A, fifty-one. B, forty-two plus six root three. C, sixty. D, forty-two plus eighteen root three. Or E, eighty-four plus twelve root three.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. Forty-five forty-five ninety is half a square: one, one, root two.

@@ -1,11 +1,12 @@
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { clamp, ease } from './anim';
 import { CN, GRAD } from './Brand';
+import { CHALLENGE_SCENES } from './Challenge';
 import { NUNITO } from './fonts';
 import { C } from './theme';
 
 export type Line = { text: string; caption: string; file: string; from: number; frames: number };
-export type Scene = { id: string; kind: string; chapter: string | null; from: number; frames: number; lines: Line[] };
+export type Scene = { id: string; kind: string; chapter: string | null; from: number; frames: number; lines: Line[]; data?: unknown };
 export type Timeline = { fps: number; durationInFrames: number; scenes: Scene[] };
 export type SceneComponent = React.FC<{ scene: Scene }>;
 
@@ -107,7 +108,7 @@ export const Explainer: React.FC<{ timeline: Timeline; scenes: Record<string, Sc
 }) => (
   <AbsoluteFill style={{ background: C.bg, fontFamily: font, color: C.ink }}>
     {timeline.scenes.map((s) => {
-      const Comp = scenes[s.id];
+      const Comp = scenes[s.id] ?? CHALLENGE_SCENES[s.id];
       if (!Comp) throw new Error(`No component for scene "${s.id}"`);
       return (
         <Sequence key={s.id} from={s.from} durationInFrames={s.frames} name={s.id}>

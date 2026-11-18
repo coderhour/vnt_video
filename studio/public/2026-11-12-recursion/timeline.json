@@ -1,0 +1,685 @@
+{
+ "fps": 30,
+ "durationInFrames": 17608,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The formula",
+   "from": 0,
+   "frames": 484,
+   "lines": [
+    {
+     "text": "How many ways can you tile a one-by-ten strip with squares and dominoes? Ten? A hundred? A thousand?",
+     "caption": "How many ways can you tile a one-by-10 strip with squares and dominoes? 10? A hundred? A thousand?",
+     "file": "2026-11-12-recursion/audio/4bc5e300019773b3.wav",
+     "from": 0,
+     "frames": 263
+    },
+    {
+     "text": "Guess now! I'm Vantee. One question cracks it: what's the LAST tile?",
+     "caption": "Guess now! I'm Vantee. One question cracks it: what's the LAST tile?",
+     "file": "2026-11-12-recursion/audio/aceae06465c0e24f.wav",
+     "from": 273,
+     "frames": 188
+    }
+   ]
+  },
+  {
+   "id": "says",
+   "kind": "scene",
+   "chapter": "What it says",
+   "from": 484,
+   "frames": 757,
+   "lines": [
+    {
+     "text": "Counting with recursion shows up again and again on the AMC 10. Big counts get built from small ones.",
+     "caption": "Counting with recursion shows up again and again on the AMC 10. Big counts get built from small ones.",
+     "file": "2026-11-12-recursion/audio/2caf59416a8d0e0e.wav",
+     "from": 0,
+     "frames": 232
+    },
+    {
+     "text": "Call a sub n the number of ways to tile a strip of length n.",
+     "caption": "Call a sub n the number of ways to tile a strip of length n.",
+     "file": "2026-11-12-recursion/audio/79e96f67680ff743.wav",
+     "from": 243,
+     "frames": 152
+    },
+    {
+     "text": "A strip of one fits one square, so a sub one is one. A strip of two: two squares, or one domino. So a sub two is two.",
+     "caption": "A strip of 1 fits 1 square, so a sub 1 is 1. A strip of 2: 2 squares, or 1 domino. So a sub 2 is 2.",
+     "file": "2026-11-12-recursion/audio/3676634da336fd43.wav",
+     "from": 404,
+     "frames": 329
+    }
+   ]
+  },
+  {
+   "id": "formula",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1241,
+   "frames": 1133,
+   "lines": [
+    {
+     "text": "The rule: a sub n equals a sub n minus one, plus a sub n minus two.",
+     "caption": "The rule: a sub n equals a sub n minus one, plus a sub n minus 2.",
+     "file": "2026-11-12-recursion/audio/cf131a1a6347f861.wav",
+     "from": 0,
+     "frames": 252
+    },
+    {
+     "text": "It needs both starting values.",
+     "caption": "It needs both starting values.",
+     "file": "2026-11-12-recursion/audio/75171cfbbf28bf25.wav",
+     "from": 263,
+     "frames": 75
+    },
+    {
+     "text": "And the cases must not overlap: the last tile is a square OR a domino, never both.",
+     "caption": "And the cases must not overlap: the last tile is a square OR a domino, never both.",
+     "file": "2026-11-12-recursion/audio/dc3fb96b41bdd20e.wav",
+     "from": 347,
+     "frames": 230
+    },
+    {
+     "text": "Check a strip of three: square, square, square. Square, domino. Domino, square. Three ways.",
+     "caption": "Check a strip of 3: square, square, square. Square, domino. Domino, square. 3 ways.",
+     "file": "2026-11-12-recursion/audio/7e2bbcf8246a1bc5.wav",
+     "from": 587,
+     "frames": 291
+    },
+    {
+     "text": "The rule says a sub two plus a sub one: two plus one, three. It matches!",
+     "caption": "The rule says a sub 2 plus a sub one: 2 plus 1, 3. It matches!",
+     "file": "2026-11-12-recursion/audio/fbc372e1c8c85ba8.wav",
+     "from": 888,
+     "frames": 207
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "kind": "scene",
+   "chapter": "Why it's true",
+   "from": 2374,
+   "frames": 1348,
+   "lines": [
+    {
+     "text": "Why does it work? Here are all five tilings of a strip of four.",
+     "caption": "Why does it work? Here are all 5 tilings of a strip of 4.",
+     "file": "2026-11-12-recursion/audio/0e2aa5371ff226c9.wav",
+     "from": 0,
+     "frames": 161
+    },
+    {
+     "text": "Now sort them by the last tile. Three end in a square, and two end in a domino.",
+     "caption": "Now sort them by the last tile. 3 end in a square, and 2 end in a domino.",
+     "file": "2026-11-12-recursion/audio/af311e9d263085ea.wav",
+     "from": 172,
+     "frames": 186
+    },
+    {
+     "text": "Cover the last square. What's left is a tiling of a strip of three. All three of them show up!",
+     "caption": "Cover the last square. What's left is a tiling of a strip of 3. All 3 of them show up!",
+     "file": "2026-11-12-recursion/audio/c0b8f7037f30d03e.wav",
+     "from": 368,
+     "frames": 216
+    },
+    {
+     "text": "Cover the last domino. What's left is a tiling of a strip of two. Both of them show up.",
+     "caption": "Cover the last domino. What's left is a tiling of a strip of 2. Both of them show up.",
+     "file": "2026-11-12-recursion/audio/f37d1a98cb57fb81.wav",
+     "from": 595,
+     "frames": 195
+    },
+    {
+     "text": "And it works backwards: add a square to any strip of three, or a domino to any strip of two.",
+     "caption": "And it works backwards: add a square to any strip of 3, or a domino to any strip of 2.",
+     "file": "2026-11-12-recursion/audio/9b18ebd6b1113d8d.wav",
+     "from": 800,
+     "frames": 203
+    },
+    {
+     "text": "So five is three plus two. For any length n, it's a sub n minus one, plus a sub n minus two.",
+     "caption": "So 5 is 3 plus 2. For any length n, it's a sub n minus one, plus a sub n minus 2.",
+     "file": "2026-11-12-recursion/audio/1df09e19ae5ec3fa.wav",
+     "from": 1013,
+     "frames": 297
+    }
+   ]
+  },
+  {
+   "id": "proof2",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3722,
+   "frames": 824,
+   "lines": [
+    {
+     "text": "Now run it up to ten. One, two, three, five, eight, thirteen.",
+     "caption": "Now run it up to 10. 1, 2, 3, 5, 8, 13.",
+     "file": "2026-11-12-recursion/audio/05c36900581f29d7.wav",
+     "from": 0,
+     "frames": 322
+    },
+    {
+     "text": "Twenty-one, thirty-four, fifty-five, and eighty-nine. Eighty-nine ways! Was your guess close?",
+     "caption": "21, 34, 55, and 89. 89 ways! Was your guess close?",
+     "file": "2026-11-12-recursion/audio/238ce711da5f89d8.wav",
+     "from": 332,
+     "frames": 273
+    },
+    {
+     "text": "So the rule isn't magic. It's just sorting by the last tile.",
+     "caption": "So the rule isn't magic. It's just sorting by the last tile.",
+     "file": "2026-11-12-recursion/audio/00f58037e9240bc9.wav",
+     "from": 615,
+     "frames": 140
+    }
+   ]
+  },
+  {
+   "id": "ex1",
+   "kind": "scene",
+   "chapter": "Example 1: long tiles",
+   "from": 4546,
+   "frames": 282,
+   "lines": [
+    {
+     "text": "Example one. Now there's also a long tile, three squares long. How many ways can we tile a strip of seven?",
+     "caption": "Example one. Now there's also a long tile, 3 squares long. How many ways can we tile a strip of 7?",
+     "file": "2026-11-12-recursion/audio/98cc425dfca0488d.wav",
+     "from": 0,
+     "frames": 258
+    }
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4828,
+   "frames": 1539,
+   "lines": [
+    {
+     "text": "Look at the last tile. It's a square, a domino, or a long tile.",
+     "caption": "Look at the last tile. It's a square, a domino, or a long tile.",
+     "file": "2026-11-12-recursion/audio/d124cf440448b7bd.wav",
+     "from": 0,
+     "frames": 167
+    },
+    {
+     "text": "Cover it, and the rest is a strip one, two or three shorter. So we add up those three counts.",
+     "caption": "Cover it, and the rest is a strip 1, 2 or 3 shorter. So we add up those 3 counts.",
+     "file": "2026-11-12-recursion/audio/75065e469536966a.wav",
+     "from": 177,
+     "frames": 207
+    },
+    {
+     "text": "Starting values, by hand. Length one: one way. Length two: two ways.",
+     "caption": "Starting values, by hand. Length one: one way. Length 2: 2 ways.",
+     "file": "2026-11-12-recursion/audio/6168ebc3391df704.wav",
+     "from": 394,
+     "frames": 237
+    },
+    {
+     "text": "Length three: square, square, square. Square, domino. Domino, square. Or one long tile. Four ways.",
+     "caption": "Length 3: square, square, square. Square, domino. Domino, square. Or one long tile. 4 ways.",
+     "file": "2026-11-12-recursion/audio/2c4217a0d72390be.wav",
+     "from": 641,
+     "frames": 308
+    },
+    {
+     "text": "Run it: one plus two plus four is seven. Two plus four plus seven is thirteen.",
+     "caption": "Run it: one plus 2 plus 4 is 7. 2 plus 4 plus 7 is 13.",
+     "file": "2026-11-12-recursion/audio/7de0a7fba7b65e76.wav",
+     "from": 958,
+     "frames": 249
+    },
+    {
+     "text": "Four plus seven plus thirteen is twenty-four. Seven plus thirteen plus twenty-four is forty-four ways!",
+     "caption": "4 plus 7 plus 13 is 24. 7 plus 13 plus 24 is 44 ways!",
+     "file": "2026-11-12-recursion/audio/b8f2bf0daee854fc.wav",
+     "from": 1217,
+     "frames": 268
+    }
+   ]
+  },
+  {
+   "id": "ex2",
+   "kind": "scene",
+   "chapter": "Example 2: red needs green",
+   "from": 6367,
+   "frames": 842,
+   "lines": [
+    {
+     "text": "Example two is AMC 10-style. Each square of a one-by-six strip is colored red, green or blue.",
+     "caption": "Example 2 is AMC 10-style. Each square of a one-by-6 strip is colored red, green or blue.",
+     "file": "2026-11-12-recursion/audio/16eaa1af5f16f5ed.wav",
+     "from": 0,
+     "frames": 268
+    },
+    {
+     "text": "Every red square must have a green square right after it, on its right. How many colorings are possible?",
+     "caption": "Every red square must have a green square right after it, on its right. How many colorings are possible?",
+     "file": "2026-11-12-recursion/audio/29b57c68af938116.wav",
+     "from": 278,
+     "frames": 232
+    },
+    {
+     "text": "Choices: thirty-one, sixty-four, one hundred sixty-nine, two hundred thirty-nine, or seven hundred twenty-nine.",
+     "caption": "Choices: 31, 64, 169, 239, or 729.",
+     "file": "2026-11-12-recursion/audio/7f2de365dfac9bdc.wav",
+     "from": 520,
+     "frames": 298
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 7209,
+   "frames": 289,
+   "lines": [
+    {
+     "text": "Pause the video and try it. Comment your answer!",
+     "caption": "Pause the video and try it. Comment your answer!",
+     "file": "2026-11-12-recursion/audio/b3be911a256fdd93.wav",
+     "from": 0,
+     "frames": 116
+    }
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 7498,
+   "frames": 2726,
+   "lines": [
+    {
+     "text": "Here's the trick. A red square always comes with its green.",
+     "caption": "Here's the trick. A red square always comes with its green.",
+     "file": "2026-11-12-recursion/audio/97353a49bd7f21fd.wav",
+     "from": 0,
+     "frames": 153
+    },
+    {
+     "text": "So glue them into one tile: a red-green domino!",
+     "caption": "So glue them into one tile: a red-green domino!",
+     "file": "2026-11-12-recursion/audio/271b9626b76ddf84.wav",
+     "from": 163,
+     "frames": 135
+    },
+    {
+     "text": "Now every coloring is a row of green squares, blue squares and red-green dominoes.",
+     "caption": "Now every coloring is a row of green squares, blue squares and red-green dominoes.",
+     "file": "2026-11-12-recursion/audio/fb3651f47c893869.wav",
+     "from": 308,
+     "frames": 184
+    },
+    {
+     "text": "Look at the last tile. Green or blue: two kinds of square, so that's two times the count one shorter.",
+     "caption": "Look at the last tile. Green or blue: 2 kinds of square, so that's 2 times the count one shorter.",
+     "file": "2026-11-12-recursion/audio/912d2086323905ad.wav",
+     "from": 502,
+     "frames": 262
+    },
+    {
+     "text": "A red-green domino leaves a strip two shorter. So a sub n is two a sub n minus one, plus a sub n minus two.",
+     "caption": "A red-green domino leaves a strip 2 shorter. So a sub n is 2 a sub n minus one, plus a sub n minus 2.",
+     "file": "2026-11-12-recursion/audio/bfee89967235ce25.wav",
+     "from": 774,
+     "frames": 309
+    },
+    {
+     "text": "Starting values: length one is green or blue, two ways. Length two: four with two squares, plus the domino. Five.",
+     "caption": "Starting values: length one is green or blue, 2 ways. Length 2: 4 with 2 squares, plus the domino. 5.",
+     "file": "2026-11-12-recursion/audio/48f38e01fac33ad4.wav",
+     "from": 1093,
+     "frames": 308
+    },
+    {
+     "text": "Run it: two times five plus two is twelve. Two times twelve plus five is twenty-nine.",
+     "caption": "Run it: 2 times 5 plus 2 is 12. 2 times 12 plus 5 is 29.",
+     "file": "2026-11-12-recursion/audio/e160ece2c812a88c.wav",
+     "from": 1410,
+     "frames": 246
+    },
+    {
+     "text": "Two times twenty-nine plus twelve is seventy. Two times seventy plus twenty-nine: one hundred sixty-nine!",
+     "caption": "2 times 29 plus 12 is 70. 2 times 70 plus 29: 169!",
+     "file": "2026-11-12-recursion/audio/43d3cbbc81fe7c28.wav",
+     "from": 1667,
+     "frames": 246
+    },
+    {
+     "text": "Seven hundred twenty-nine is three to the sixth: that ignores the rule. Sixty-four is two to the sixth: no reds at all.",
+     "caption": "729 is 3 to the sixth: that ignores the rule. 64 is 2 to the sixth: no reds at all.",
+     "file": "2026-11-12-recursion/audio/08107b3484c68706.wav",
+     "from": 1923,
+     "frames": 296
+    },
+    {
+     "text": "Drop the two in front, and you'd get thirty-one. But green and blue are two different squares!",
+     "caption": "Drop the 2 in front, and you'd get 31. But green and blue are 2 different squares!",
+     "file": "2026-11-12-recursion/audio/25fae8795eb2bc56.wav",
+     "from": 2229,
+     "frames": 210
+    },
+    {
+     "text": "Two hundred thirty-nine lets the last square be red. But then it has no green after it.",
+     "caption": "239 lets the last square be red. But then it has no green after it.",
+     "file": "2026-11-12-recursion/audio/88095779cc8340e5.wav",
+     "from": 2450,
+     "frames": 208
+    }
+   ]
+  },
+  {
+   "id": "ex3",
+   "kind": "scene",
+   "chapter": "Example 3: odd sums",
+   "from": 10224,
+   "frames": 763,
+   "lines": [
+    {
+     "text": "Example three is a challenge.",
+     "caption": "Example 3 is a challenge.",
+     "file": "2026-11-12-recursion/audio/1bb312e03480af9c.wav",
+     "from": 0,
+     "frames": 88
+    },
+    {
+     "text": "In how many ways can ten be written as an ordered sum of odd positive numbers?",
+     "caption": "In how many ways can 10 be written as an ordered sum of odd positive numbers?",
+     "file": "2026-11-12-recursion/audio/234f676550596217.wav",
+     "from": 98,
+     "frames": 184
+    },
+    {
+     "text": "Order matters: one plus three and three plus one are two different ways to write four.",
+     "caption": "Order matters: 1 plus 3 and 3 plus 1 are 2 different ways to write 4.",
+     "file": "2026-11-12-recursion/audio/1ecfbcb19dd6c2eb.wav",
+     "from": 292,
+     "frames": 194
+    },
+    {
+     "text": "Choices: ten, thirty-four, fifty-five, eighty-nine, or five hundred twelve.",
+     "caption": "Choices: 10, 34, 55, 89, or 512.",
+     "file": "2026-11-12-recursion/audio/28bc534361c02b7d.wav",
+     "from": 496,
+     "frames": 243
+    }
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "chapter": null,
+   "from": 10987,
+   "frames": 289,
+   "lines": [
+    {
+     "text": "Pause the video and try it. Comment your answer!",
+     "caption": "Pause the video and try it. Comment your answer!",
+     "file": "2026-11-12-recursion/audio/b3be911a256fdd93.wav",
+     "from": 0,
+     "frames": 116
+    }
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 11276,
+   "frames": 2377,
+   "lines": [
+    {
+     "text": "The rule is hiding! Picture each sum as a strip cut into pieces of odd length.",
+     "caption": "The rule is hiding! Picture each sum as a strip cut into pieces of odd length.",
+     "file": "2026-11-12-recursion/audio/9a433b669b79eec8.wav",
+     "from": 0,
+     "frames": 195
+    },
+    {
+     "text": "Look at the last piece. If it's a one, remove it. What's left is an odd sum for n minus one.",
+     "caption": "Look at the last piece. If it's a one, remove it. What's left is an odd sum for n minus one.",
+     "file": "2026-11-12-recursion/audio/19cd66ad5d2b6116.wav",
+     "from": 205,
+     "frames": 216
+    },
+    {
+     "text": "If it's three or more, shrink it by two. It's still odd, and now the strip is n minus two.",
+     "caption": "If it's 3 or more, shrink it by 2. It's still odd, and now the strip is n minus 2.",
+     "file": "2026-11-12-recursion/audio/6caab3da4adb39fb.wav",
+     "from": 431,
+     "frames": 208
+    },
+    {
+     "text": "Grow the last piece back by two, and you undo it.",
+     "caption": "Grow the last piece back by 2, and you undo it.",
+     "file": "2026-11-12-recursion/audio/eb7242ed3838c2c6.wav",
+     "from": 649,
+     "frames": 116
+    },
+    {
+     "text": "So again, a sub n is a sub n minus one, plus a sub n minus two!",
+     "caption": "So again, a sub n is a sub n minus one, plus a sub n minus 2!",
+     "file": "2026-11-12-recursion/audio/e1f8365c684f75cc.wav",
+     "from": 775,
+     "frames": 210
+    },
+    {
+     "text": "Starting values: one is just one. Two is only one plus one, because two isn't odd. So one, and one.",
+     "caption": "Starting values: one is just one. 2 is only one plus one, because 2 isn't odd. So one, and one.",
+     "file": "2026-11-12-recursion/audio/3bdc61438fdb6ef4.wav",
+     "from": 995,
+     "frames": 273
+    },
+    {
+     "text": "Three is three, or one plus one plus one. Two ways, and one plus one is two. It checks!",
+     "caption": "3 is 3, or one plus one plus one. 2 ways, and one plus one is 2. It checks!",
+     "file": "2026-11-12-recursion/audio/8b5d609537d9ed74.wav",
+     "from": 1278,
+     "frames": 246
+    },
+    {
+     "text": "Run it: three, five, eight, thirteen, twenty-one, thirty-four, and fifty-five ways!",
+     "caption": "Run it: 3, 5, 8, 13, 21, 34, and 55 ways!",
+     "file": "2026-11-12-recursion/audio/901b61f615608357.wav",
+     "from": 1535,
+     "frames": 242
+    },
+    {
+     "text": "Eighty-nine starts with one and two, like the tiles. But two can't be its own piece. Thirty-four stops at nine.",
+     "caption": "89 starts with one and 2, like the tiles. But 2 can't be its own piece. 34 stops at 9.",
+     "file": "2026-11-12-recursion/audio/2dc1da2910e99a5c.wav",
+     "from": 1787,
+     "frames": 249
+    },
+    {
+     "text": "Five hundred twelve counts every ordered sum, with even parts too. And ten forgets that order matters.",
+     "caption": "512 counts every ordered sum, with even parts too. And 10 forgets that order matters.",
+     "file": "2026-11-12-recursion/audio/952b96e9be8d1d26.wav",
+     "from": 2045,
+     "frames": 248
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 13653,
+   "frames": 1338,
+   "lines": [
+    {
+     "text": "Now the traps. Trap one: counting a case twice. Tile a two-by-three board with dominoes.",
+     "caption": "Now the traps. Trap one: counting a case twice. Tile a two-by-3 board with dominoes.",
+     "file": "2026-11-12-recursion/audio/bf2f2a6c98f47f2c.wav",
+     "from": 0,
+     "frames": 243
+    },
+    {
+     "text": "The end is one standing domino, or two lying dominoes stacked. A lying domino always brings its partner!",
+     "caption": "The end is one standing domino, or 2 lying dominoes stacked. A lying domino always brings its partner!",
+     "file": "2026-11-12-recursion/audio/b4ba11d69ead0a99.wav",
+     "from": 253,
+     "frames": 267
+    },
+    {
+     "text": "Count each lying domino as its own case, and you would get two plus one plus one, four. There are only three.",
+     "caption": "Count each lying domino as its own case, and you would get 2 plus one plus 1, 4. There are only 3.",
+     "file": "2026-11-12-recursion/audio/e2a0731b6ef1f84a.wav",
+     "from": 529,
+     "frames": 275
+    },
+    {
+     "text": "Trap two: guessing a pattern. In example one, the counts went one, two, four. Doubling says eight next.",
+     "caption": "Trap 2: guessing a pattern. In example one, the counts went 1, 2, 4. Doubling says 8 next.",
+     "file": "2026-11-12-recursion/audio/5c4f41e3f31253f2.wav",
+     "from": 815,
+     "frames": 318
+    },
+    {
+     "text": "But the rule gives seven! Never guess from three numbers. Run the rule.",
+     "caption": "But the rule gives 7! Never guess from 3 numbers. Run the rule.",
+     "file": "2026-11-12-recursion/audio/6fbb7f29df0814ba.wav",
+     "from": 1143,
+     "frames": 156
+    }
+   ]
+  },
+  {
+   "id": "last-answer",
+   "kind": "scene",
+   "chapter": "Last video's challenge",
+   "from": 14991,
+   "frames": 1100,
+   "lines": [
+    {
+     "text": "Before we wrap up: last video's challenge!",
+     "caption": "Before we wrap up: last video's challenge!",
+     "file": "2026-11-12-recursion/audio/1d71ed8508384c0c.wav",
+     "from": 0,
+     "frames": 99
+    },
+    {
+     "text": "Equal distances, so P is on the perpendicular bisector. The midpoint is four, two, and the segment's slope is one.",
+     "caption": "Equal distances, so P is on the perpendicular bisector. The midpoint is 4, 2, and the segment's slope is one.",
+     "file": "2026-11-12-recursion/audio/b29cbf508e1e2363.wav",
+     "from": 109,
+     "frames": 275
+    },
+    {
+     "text": "So the bisector has slope negative one through four, two: y equals six minus x. It meets y equals x at three, three.",
+     "caption": "So the bisector has slope negative one through 4, 2: y equals 6 minus x. It meets y equals x at 3, 3.",
+     "file": "2026-11-12-recursion/audio/12e2a390e58b1d3e.wav",
+     "from": 394,
+     "frames": 320
+    },
+    {
+     "text": "From two, zero to three, three: run one, rise three. One plus nine is ten, so it's root ten. The answer is C!",
+     "caption": "From 2, 0 to 3, 3: run one, rise 3. One plus 9 is 10, so it's root 10. The answer is C!",
+     "file": "2026-11-12-recursion/audio/aef6f9f044e23660.wav",
+     "from": 724,
+     "frames": 322
+    }
+   ],
+   "data": {
+    "question": "Point P lies on the line $y = x$ and is the same distance from (2, 0) as from (6, 4). How far is P from (2, 0)?",
+    "choices": [
+     "$2\\sqrt{2}$",
+     "3",
+     "$\\sqrt{10}$",
+     "$3\\sqrt{2}$",
+     "$4\\sqrt{2}$"
+    ],
+    "answer": "C",
+    "steps": [
+     "$M = (4, 2)$, slope $1$",
+     "$y = 6 - x \\Rightarrow P = (3, 3)$",
+     "$\\sqrt{1^2 + 3^2} = \\sqrt{10}$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "kind": "scene",
+   "chapter": "Your challenge",
+   "from": 16091,
+   "frames": 828,
+   "lines": [
+    {
+     "text": "Now here's your challenge!",
+     "caption": "Now here's your challenge!",
+     "file": "2026-11-12-recursion/audio/2754c597b4a8bce8.wav",
+     "from": 0,
+     "frames": 66
+    },
+    {
+     "text": "A frog climbs a staircase of ten steps. Each jump goes up one step or three steps. In how many ways can it reach the top? A, thirteen. B, nineteen. C, twenty-eight. D, forty-one. Or E, eighty-nine.",
+     "caption": "A frog climbs a staircase of 10 steps. Each jump goes up one step or 3 steps. In how many ways can it reach the top? A, 13. B, 19. C, 28. D, 41. Or E, 89.",
+     "file": "2026-11-12-recursion/audio/9cf9e2c578664f3f.wav",
+     "from": 76,
+     "frames": 562
+    },
+    {
+     "text": "Comment your letter below. I'll reveal the answer in the next video!",
+     "caption": "Comment your letter below. I'll reveal the answer in the next video!",
+     "file": "2026-11-12-recursion/audio/2d05d4ed6a841b24.wav",
+     "from": 648,
+     "frames": 126
+    }
+   ],
+   "data": {
+    "question": "A frog climbs a staircase of 10 steps. Each jump goes up 1 step or 3 steps. In how many ways can it reach the top?",
+    "choices": [
+     "13",
+     "19",
+     "28",
+     "41",
+     "89"
+    ],
+    "answer": "C",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "scene",
+   "chapter": "Summary",
+   "from": 16919,
+   "frames": 689,
+   "lines": [
+    {
+     "text": "To sum up: look at the last tile. Each kind of last tile gives one term of the rule.",
+     "caption": "To sum up: look at the last tile. Each kind of last tile gives one term of the rule.",
+     "file": "2026-11-12-recursion/audio/0a8a5f2973933fb1.wav",
+     "from": 0,
+     "frames": 202
+    },
+    {
+     "text": "Find the starting values by hand, then run it. We did long tiles, red-green strips and odd sums.",
+     "caption": "Find the starting values by hand, then run it. We did long tiles, red-green strips and odd sums.",
+     "file": "2026-11-12-recursion/audio/b0a15c1d1fc10ba1.wav",
+     "from": 213,
+     "frames": 244
+    },
+    {
+     "text": "Start small, and climb one step at a time! Happy counting!",
+     "caption": "Start small, and climb one step at a time! Happy counting!",
+     "file": "2026-11-12-recursion/audio/c0a90c23e109b186.wav",
+     "from": 467,
+     "frames": 138
+    }
+   ]
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 ---
 name: math-short
-description: Make a vertical 30–40 s YouTube Short / Reel / TikTok teaser for a finished math explainer video (made with math-explainer): trap-first hook, its strongest visual, comment bait, word captions, SFX, and a vantee.ai pill over the answer. Use when the user asks for a short, a Shorts/Reels/TikTok version, or a marketing clip for an explainer video.
+description: Make a vertical 38–50 s YouTube Short / Reel / TikTok teaser for a finished math explainer video (made with math-explainer): trap-first hook, its strongest visual, comment bait, word captions, SFX, and a vantee.ai pill over the answer. Use when the user asks for a short, a Shorts/Reels/TikTok version, or a marketing clip for an explainer video.
 ---
 
 # Math short
 
 One short = one finished explainer (`videos/<slug>/` with `video.mp4`) cut down to a
-**vertical 1080×1920, 30 fps, 30–40 s** teaser. Its only job: stop the scroll, give one satisfying "aha",
+**vertical 1080×1920, 30 fps, 38–50 s** teaser. Its only job: stop the scroll, give one satisfying "aha",
 get a comment, and send the viewer to vantee.ai to practice more.
 
 **Reference: `studio/src/videos/2026-10-30-geometric-triangle/short/`** (narration.json + Short.tsx). Read both
@@ -14,7 +14,7 @@ before building; copy its structure, not its drawings.
 All rules from `.claude/skills/math-explainer/SKILL.md` still apply (correctness, naming, TTS spoken forms,
 voice check, captions = speech, no early answer leaks, Vantee pronunciation, SFX volume). This file only adds what differs.
 
-## Shape (5 scenes, ~10 lines, 30–40 s)
+## Shape (7 scenes, ~10 lines, 38–50 s)
 
 | scene | time | what |
 |---|---|---|
@@ -22,9 +22,11 @@ voice check, captions = speech, no early answer leaks, Vantee pronunciation, SFX
 | `question` | ~8 s | The question card (54 px, kid words), the figure, the choices as big chips (letter 44 px, `Tex` 68 px), wrapped to 2 rows inside x 60…920. `SFX.whoosh` at 0. Captions stay on here too: muted viewers need every spoken line, and the card is shorter than the speech. |
 | `think` | ~2.5 s | One line: "Comment your letter, then watch!" Same question body with the choices pulsing (`choicePulse`) plus `<CommentBubble />` (it brings the whoosh and ticks). No `kind: "pause"`, no `hold`, no `Countdown`. |
 | `aha` (named per video) | 12–15 s | The ONE key idea, the long video's best animation re-laid out big. This is the longest scene, so break it up: zoom (scale ~1.4, `transformOrigin` on the spot) onto the decisive moment and back out, a counter/readout chip that changes as things happen, `SFX.click` on sweeps/steps (every 2nd–3rd item, 0.22–0.3) and `SFX.whoosh` on zoom moves. Something changes every 2–3 s. |
-| `reveal` | ~9 s | Three lines: the answer ("…That's seventeen triangles!"), the trap ("Forty-four was the trap."), then **"Did you get <answer>? Tell me below!"**. The answer chip pops ON the spoken answer word with `SFX.riser` starting 31 frames before it (0.3), chime + confetti at the end of the line; `SFX.buzz` (0.2) on the trap line; `<CtaPill start={at(scene, 2)} />` (Practice more at + Vantee.ai logo) on the last line. `hold: 0.8`. **The last frame must show the same figure, at the same place, as frame 0** (so the loop back to the hook is a clean cut). |
+| `reveal` | ~6 s | Two lines: the answer ("…That's seventeen triangles!") and the trap ("Forty-four was the trap."). The answer chip pops ON the spoken answer word with `SFX.riser` starting 31 frames before it (0.3), chime + confetti at the end of the line; `SFX.buzz` (0.2) on the trap line. |
+| `yourturn` | ~7 s | One line, "Your turn! <the long video's variant, in kid words>" (its numbers, never its answer), with the variant card (and its choices, if the long video showed any) on screen, `SFX.whoosh` at 0. This invites comments and points short viewers to the full lesson (user's call, 2026-11-15). |
+| `end` | ~4 s | One line: **"Comment your answer! The full lesson solves it."** Variant card stays, choices pulse (`choicePulse`), `<CtaPill start={at(scene, 0)} />` (Practice more at + Vantee.ai logo). `hold: 0.8`. The last frame shows the variant card, so there's no loop-match rule. |
 
-No `cta` scene and no `FullLessonCard`: the pill over the reveal replaces the end card. Never say "tap the link below"
+No `cta` scene and no `FullLessonCard`: the pill over the `end` scene replaces the end card. Never say "tap the link below"
 (Shorts and TikTok links aren't clickable) or promise the full lesson on vantee.ai (it isn't public there).
 Always reveal the answer: a short that withholds it feels like clickbait.
 
@@ -54,7 +56,7 @@ short breaks every other builder's stills and renders. Keep it safe:
 - No new maths: every number and claim comes from the long video's verified `narration.json` / `verify.py`.
 - A Chinese long video (`"lang": "zh"` in its narration) gets a Chinese short: same `lang`, digits written in the
   narration itself (no `caption_digits`), `captions="box"` (word captions split on spaces), zh chip/title text
-  ("AMC 8 · 挑战 #N", "你觉得是 <trap>？", "错！"), "评论你的选项，然后接着看！", "你答对 <answer> 了吗？在评论里告诉我！",
+  ("AMC 8 · 挑战 #N", "你觉得是 <trap>？", "错！"), "评论你的选项，然后接着看！", "轮到你了！……" (yourturn), "在评论里写下你的答案！完整讲解里有解答。" (end),
   and `<CtaPill text="练习更多题，就在 vantee.ai" />` (the text must end with "vantee.ai": that part becomes the logo chip).
 
 ## Steps
@@ -67,17 +69,17 @@ short breaks every other builder's stills and renders. Keep it safe:
 3. **Voice:** `python3 .claude/skills/math-explainer/scripts/tts.py <slug>/short --check`. Ignore its YouTube chapter
    warnings. Re-run until `voice check: all lines match`. Read every `heard:` line too: a filler ("uh", "um") or a
    homophone the check let through ("whole sides" → "hole sizes") means delete that line's WAV (path in
-   `timeline.json`) and re-run, or reword. Then check the total: `durationInFrames / 30` must be 30–40 s. (Shorter, 20–28 s variants are a planned test,
+   `timeline.json`) and re-run, or reword. Then check the total: `durationInFrames / 30` must be 38–50 s. (Shorter, 20–28 s variants are a planned test,
    since third-party length studies conflict; don't change this spec until the channel's own swipe-away data agrees.)
 4. **Build** `studio/src/videos/<slug>/short/Short.tsx` (export `SLUG` and `Short`), scenes `hook`, `question`,
-   `think`, `<aha>`, `reveal`. Reuse the long video's drawing helpers (add `export` in its `Composition.tsx`).
+   `think`, `<aha>`, `reveal`, `yourturn`, `end`. Reuse the long video's drawing helpers (add `export` in its `Composition.tsx`).
    - **Safe zone:** platform UI covers the top ~200 px, the bottom ~340 px and the right ~160 px below y≈900.
    - Keep motion going, but never animate through invalid states.
 5. **Check:** the answer chip pops ON the spoken answer word (estimate the word's position in the line), and any
    "Choice X" refers to choices the question showed. Render a half-scale preview
    (`npx remotion render src/index.ts <slug>-short <scratch>/p.mp4 --scale=0.5 --concurrency=2`, from `studio/`),
    tile ~14 frames (`tile=7x2`) including frame 0 and the last frame, and look at every one: overlaps, safe zone,
-   text size, answer leaks, the loop match.
+   text size, answer leaks (incl. the variant's answer).
 6. **Render:** `.claude/skills/math-explainer/scripts/render.sh <slug> - short` (run_in_background, wait on
    `videos/<slug>/short.render.done|failed`). It writes `videos/<slug>/short.mp4` at -14 LUFS.
 7. **Meta** in `videos/<slug>/meta.json` (keep existing `posts`/`youtube_id`/`challenge`):
@@ -93,5 +95,5 @@ short breaks every other builder's stills and renders. Keep it safe:
    Keep the `{full_video_url}` token: publishing fills it with the full video's YouTube link. The API can't set a
    Short's **Related video** (the only tappable link from a short to its full lesson), so after publishing set it in
    YouTube Studio and click "Mark Related video set" on the site (saves `short.related_set`).
-   "Publish video + short" schedules the short 24 h after the video, so the lesson is live when the short points at it.
+   "Publish video + short" schedules the short 5 min after the video, so the lesson is live when the short points at it.
    Use "Republish short" rarely: YouTube treats delete-and-repost of Shorts as possible spam, and views start at zero.

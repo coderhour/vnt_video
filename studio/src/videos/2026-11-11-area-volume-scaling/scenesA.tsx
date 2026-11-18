@@ -454,10 +454,10 @@ const ANG: [Pt, number, number, number][] = [
   [[1, 3], 251.57, 315, 3],
 ];
 
-const Angles: React.FC<{ m: (p: Pt) => Pt; o: number }> = ({ m, o }) => (
+const Angles: React.FC<{ m: (p: Pt) => Pt; o: number; s?: number }> = ({ m, o, s = 1 }) => (
   <g>
     {ANG.map(([v, a0, a1, n], i) =>
-      Array.from({ length: n }, (_, j) => <Arc key={`${i}${j}`} c={m(v)} r={34 + j * 13} a0={a0} a1={a1} color={C.ink} w={5} o={o} />),
+      Array.from({ length: n }, (_, j) => <Arc key={`${i}${j}`} c={m([v[0] * s, v[1] * s])} r={34 + j * 13} a0={a0} a1={a1} color={C.ink} w={5} o={o} />),
     )}
   </g>
 );
@@ -473,7 +473,7 @@ export const Similar: SceneComponent = ({ scene }) => {
           <Piece p={T} m={SIL} fo={0.25} stroke={AMB} w={7} />
           <Pg p={BIG2} m={SIB} fill={BLU} fo={0.1} stroke={BLU} w={7} />
           <Angles m={SIL} o={F(f, at(scene, 0, 0.5), 10)} />
-          <Angles m={SIB} o={F(f, at(scene, 0, 0.62), 10)} />
+          <Angles m={SIB} s={2} o={F(f, at(scene, 0, 0.62), 10)} />
         </Stage>
         <Eq x={880} y={260} start={at(scene, 1, 0.25)} tex="\dfrac{\text{area}}{\text{area}} = \left(\dfrac{\text{side}}{\text{side}}\right)^2" size={64} />
       </div>

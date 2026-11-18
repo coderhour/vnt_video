@@ -41,6 +41,11 @@ PRONOUNCE = {"144": "the cardinal number one hundred forty-four (Mandarin: yì b
              "Ali": '/ˈɑː.li/ (AH-lee, as in the boxer Muhammad Ali: first syllable "ah" like "father", never "al" or "oll")', "Bea": '/ˈbiː.ə/ (BEE-uh, as in the name Beatrice without "trice": two syllables, never just the letter B)'}
 
 
+# The only line that says the name: recorded once, checked (name_check.py), and reused by every video, because
+# fresh takes keep coming out as "Banti", "Vancy" or "Van Johnson". Re-record: delete the WAV and run make_name_lines.py.
+NAME_LINES = {"Hi, I'm Vantee.": "brand/voice/en-hi-im-vantee.wav", "你好，我是Vantee！": "brand/voice/zh-hi-im-vantee.wav"}
+
+
 def post(path, body):
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/{path}",
@@ -100,6 +105,9 @@ ONES = "zero one two three four five six seven eight nine ten eleven twelve thir
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 
 
+TEENS_N = {w: i for i, w in enumerate("eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 11)}
+
+
 def num_words(n):
     """Whole numbers as words; years like 2025 read as "two thousand twenty five"."""
     if n >= 1000:
@@ -124,11 +132,15 @@ MATH_WORDS = [  # what a transcriber writes -> how a script line says it
     (r"(\d)\s*x\s*(\d)", r"\1 by \2"), (r"[×*]", " times "), (r"\+", " plus "), (r"=", " equals "),
     (r"'s\b", " is "), (r"'re\b", " are "), (r"'ll\b", " will "), (r"'m\b", " am "),  # here's = here is
     (r"\bkm\s*/\s*h\b", " kilometers per hour "), (r"\bm\s*/\s*s\b", " meters per second "), (r"(?<=\d)\s*m\b", " meters "),
-    (r"%", " percent "), (r"\bequal to\b", " equals "), (r"(?<!\d)\s*/\s*(?=[a-z])", " divided "), (r"(?<=\d)\s*cm\b", " centimeters "), (r"\bcm\b", " centimeters "), (r"\b1\s*l\b", " 1 liter "), (r"(?<=\d)\s*l\b", " liters "), (r"\bft\b", " feet "), (r"\[laugh\]", " LAUGH "), (r"neighbour", "neighbor"),
+    (r"%", " percent "), (r"\bequal to\b", " equals "), (r"(?<!\d)\s*/\s*(?=[a-z])", " divided "), (r"(?<=\d)\s*cm\b", " centimeters "), (r"\bcm\b", " centimeters "), (r"\bml\b|\bmilliliter\b", " milliliters "), (r"\b1\s*l\b", " 1 liter "), (r"(?<=\d)\s*l\b", " liters "), (r"\bft\b", " feet "), (r"\[laugh\]", " LAUGH "), (r"neighbour", "neighbor"),
     (r"\ba (third|quarter|fourth|fifth)", r"one \1"),  # "two thirds" vs "2/3"
     (r"\b(one|two|three|four|five|six|seven|eight|nine|ten) (?:thirds?)\b", r"\1 over three"),
     (r"\b(one|two|three|four|five|six|seven|eight|nine|ten) (?:quarters?|fourths?)\b", r"\1 over four"),
     (r"\b(one|two|three|four|five|six|seven|eight|nine|ten) (?:fifths?)\b", r"\1 over five"),
+    *[(rf"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen) (?:{o}s)\b", rf"\1 over {n}")
+      for o, n in [("sixth", "six"), ("seventh", "seven"), ("eighth", "eight"), ("ninth", "nine"), ("tenth", "ten"), ("eleventh", "eleven"),
+                   ("twelfth", "twelve"), ("thirteenth", "thirteen"), ("fifteenth", "fifteen"), ("sixteenth", "sixteen"), ("seventeenth", "seventeen")]],
+    # ponytail: plural only ("four tenths"); "one tenth" stays, since "tenth" alone is usually an ordinal
     (r"(?<=\d)\s*km\b|\bkm\b|\bkilometer\b", " kilometers "), (r"\banne\b", "ann"), (r"\bjoe\b", "jo"), (r"\bbeau\b", "bo"), (r"\ballie\b|\bally\b|\bollie\b|\boli\b", "ali"), (r"\bbia\b|\bbeah\b|\bbee\b", "bea"), (r"\$\s*(\d+)", r"\1 dollars"),  # sound-alike spellings
     (r"\bdivided(?: by)?\b", " over "),  # "5 and 1/2", "11/2" for "divided by"
 ]
@@ -156,6 +168,8 @@ def words(text):
     t = re.sub(r"(\d+)'?s\b", lambda m: " " + plural(num_words(int(m.group(1)))) + " ", t)  # 3s -> threes, 80s -> eighties
     t = re.sub(r"\b0(?=\d)", " zero ", t)  # "01" is said "zero one"
     t = re.sub(r"\d+", lambda m: " " + num_words(int(m.group())) + " ", t)
+    t = re.sub(r"\b(eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen) hundred\b",  # "fourteen hundred" = "one thousand four hundred"
+               lambda m: "one thousand " + num_words(TEENS_N[m.group(1)] - 10) + " hundred", t)
     t = re.sub(r"\b(?:one|a) hundred\b", "hundred", t)  # "our hundred" vs "100"
     t = re.sub(r"\bone\s+over\s+two\b", " half ", t)  # "1 over 2" only becomes words here
     out, run = [], False  # spelled letters "P A B" vs "PAB": join runs of single letters
@@ -285,7 +299,7 @@ def build_timeline(scenes, audio, fps, gap=LINE_GAP, tail=SCENE_TAIL, use_digits
             t += tail - gap
         t += s.get("hold", 0)
         out.append({"id": s["id"], "kind": s.get("kind", "scene"), "chapter": s.get("chapter"),
-                    "from": sf, "frames": round(t * fps) - sf, "lines": lines})
+                    "from": sf, "frames": round(t * fps) - sf, "lines": lines, **({"data": s["data"]} if "data" in s else {})})
     return {"fps": fps, "durationInFrames": round(t * fps), "scenes": out}
 
 
@@ -327,6 +341,9 @@ def main():
     for s in n["scenes"]:
         for text in s.get("lines", []):
             if text in audio:
+                continue
+            if text in NAME_LINES:
+                audio[text] = (NAME_LINES[text], wav_seconds(ROOT / "studio/public" / NAME_LINES[text]))
                 continue
             st = line_style(text, style)
             name = hashlib.sha1(f"{MODEL}|{voice}|{st}|{text}".encode()).hexdigest()[:16] + ".wav"

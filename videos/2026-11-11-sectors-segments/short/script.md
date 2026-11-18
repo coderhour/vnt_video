@@ -14,4 +14,8 @@ A chord of twelve, at sixty degrees, makes an equilateral triangle. So the radiu
 
 The long arc is five over six of twenty-four pi. That's twenty pi!
 
-Save this for the AMC 10! Which formula should I do next? Tell me below!
+Save this for the AMC ten!
+
+Now try this one! An equilateral triangle has side four. Each side is the diameter of a semicircle drawn inside. What's the area inside all three?
+
+The answer is in the full video!

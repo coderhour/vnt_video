@@ -14,4 +14,8 @@ Distance equals rate times time. Forty-five miles per hour, for forty minutes?
 
 Forty minutes is two thirds of an hour. Forty-five times two thirds is thirty miles!
 
-Save this for the AMC 8! Which formula should I do next? Tell me below!
+Save this for the AMC eight!
+
+Now try this one! Pia runs three laps: lap one at four meters per second, lap two at six. How fast must lap three be for an average of six?
+
+The answer is in the full video!

@@ -182,6 +182,24 @@ The center is equally far from each side. So each height is h over three: the in
 
 The other two thirds of h reach the top corner. That's the radius of the circle through the corners.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Drop both heights. At the forty-five corner, the legs are equal, so the bottom sticks out six.
+
+At the sixty corner, the height six is the LONG leg. So the short leg is six over root three: two root three. Not six root three!
+
+The bottom is ten plus two root three. Average the bases, times six: forty-two plus six root three. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+A regular hexagon has area fifty-four root three. Joining every other corner makes an equilateral triangle. What is its area? A, nine root three. B, eighteen root three. C, twenty-seven root three. D, thirty-six root three. Or E, fifty-four root three.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. Height: root three over two, times s. Area: root three over four, times s squared.

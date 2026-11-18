@@ -1,0 +1,263 @@
+{
+ "title": "AMC 10 Core Formula: Sums of Odds, Squares and Cubes",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "One cubed plus two cubed, all the way to ten cubed. That's a LOT of adding.",
+    "Ten cubes, one shortcut! I'm Vantee. Sums like this show up again and again on the AMC 10."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "lines": [
+    "One plus two, up to n, is n times n plus one, all over two.",
+    "Two staircases make one rectangle. This sum is the nth triangle number.",
+    "Next, the odd numbers. One plus three plus five, up to the nth odd number, is n squared.",
+    "The squares: one squared up to n squared is n, times n plus one, times two n plus one, over six.",
+    "And the cubes: one cubed up to n cubed is the triangle number, squared."
+   ]
+  },
+  {
+   "id": "formula",
+   "hold": 0.5,
+   "lines": [
+    "One rule for all four: start at ONE, and n is how many terms you add.",
+    "Quick check with n equal to three. One plus three plus five is nine: three squared."
+   ]
+  },
+  {
+   "id": "proof-odd",
+   "chapter": "Why: odd numbers",
+   "hold": 0.5,
+   "lines": [
+    "Why do odd numbers make squares? Start with one block.",
+    "Wrap three blocks around it in an L: two by two. Five more: three by three. Seven more: four by four.",
+    "Each new L is a row, a column, and a corner. Around the three by three: three plus three plus one, seven.",
+    "So the nth L holds two n minus one blocks: the nth odd number. And n of them build an n by n square!"
+   ]
+  },
+  {
+   "id": "proof-squares",
+   "chapter": "Why: the squares",
+   "hold": 0.5,
+   "lines": [
+    "Now the squares. Make a triangle of numbers: a one, two twos, three threes, four fours.",
+    "Two twos are two squared, three threes are three squared. So it adds to one plus four plus nine plus sixteen.",
+    "Make two copies, and turn each one a third of the way around.",
+    "Stack the three triangles and add each spot. The top spot: one plus four plus four, nine.",
+    "Step to a neighbor spot: one number goes up one, one goes down one, one stays. So every spot is nine!",
+    "Nine is two n plus one, for n equal to four. Ten spots, the triangle number of four, make ninety.",
+    "One triangle is a third of that: thirty. And one plus four plus nine plus sixteen IS thirty!",
+    "For any n: three times the sum is two n plus one, times the triangle number. Divide by three: our formula!"
+   ]
+  },
+  {
+   "id": "proof-cubes",
+   "chapter": "Why: the cubes",
+   "hold": 1.5,
+   "lines": [
+    "Now the cubes. Take a square with side one plus two plus three plus four: ten.",
+    "Peel it into L-shaped layers, one, two, three and four blocks wide.",
+    "The outside layer is four wide. Its arms are four by ten, forty, and four by six, twenty-four.",
+    "Why? Ten and six are staircases up to four and up to three. Together they make a four by four square.",
+    "So the layer is four wide and sixteen long in all: sixty-four, four cubed! The inner layers are twenty-seven, eight and one.",
+    "So one plus eight plus twenty-seven plus sixty-four is the whole square: ten squared, one hundred!",
+    "Back to our ten cubes. The triangle number of ten is fifty-five. Fifty-five squared: three thousand twenty-five!",
+    "So these formulas aren't magic. They're blocks, counted two ways."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: a block of odds",
+   "lines": [
+    "Example one. What is the sum of all the odd numbers from one hundred one to one hundred ninety-nine?"
+   ]
+  },
+  {
+   "id": "ex1-solve",
+   "hold": 1,
+   "lines": [
+    "Odd numbers, so n squared. But the formula starts at ONE, so start there and take some away.",
+    "The nth odd number is two n minus one. So one hundred ninety-nine is odd number one hundred.",
+    "One to one hundred ninety-nine: one hundred squared, ten thousand.",
+    "Take away one to ninety-nine. That's fifty odd numbers: fifty squared, two thousand five hundred.",
+    "Ten thousand minus two thousand five hundred: seven thousand five hundred!"
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: odd squares",
+   "lines": [
+    "Example two. What is one squared plus three squared plus five squared, up to nineteen squared?",
+    "Choices: three hundred eighty-five, nine hundred sixty-nine, one thousand three hundred thirty.",
+    "Or one thousand seven hundred seventy-one, or two thousand eight hundred seventy."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "Our formula adds ALL the squares. So add them all, then take out the even ones.",
+    "Up to twenty squared: twenty, times twenty-one, times forty-one, over six. That's two thousand eight hundred seventy.",
+    "Each even square is four times a smaller square: four squared is four times two squared.",
+    "So the evens add to four times one squared up to ten squared.",
+    "Ten times eleven times twenty-one, over six, is three hundred eighty-five. Times four: one thousand five hundred forty.",
+    "Take it away: two thousand eight hundred seventy minus one thousand five hundred forty is one thousand three hundred thirty!",
+    "Two thousand eight hundred seventy keeps the evens. Three hundred eighty-five is just one to ten.",
+    "Stop at seventeen squared, and you would get nine hundred sixty-nine. Go on to twenty-one squared: one thousand seven hundred seventy-one."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: rows of odds",
+   "lines": [
+    "Example three is a challenge. The odd numbers go in rows: one, then three and five, then seven, nine and eleven.",
+    "Each row has one more number than the row before. What is the sum of row ten?",
+    "Choices: one hundred, one thousand, one thousand three hundred thirty-one, two thousand twenty-five, or three thousand twenty-five."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 2,
+   "lines": [
+    "Let's count first. Rows one to ten hold one plus two, up to ten numbers: the triangle number, fifty-five.",
+    "They're the FIRST fifty-five odd numbers. So they add to fifty-five squared: three thousand twenty-five.",
+    "Rows one to nine hold forty-five numbers. Forty-five squared is two thousand twenty-five.",
+    "So row ten is three thousand twenty-five minus two thousand twenty-five: one thousand!",
+    "That's ten cubed! Row two is three plus five: two cubed.",
+    "Every row is a triangle number squared, minus the one before. That's one of our L-shaped layers: a cube!",
+    "If you use ten squared, you'd get one hundred. But row ten doesn't start at one.",
+    "Two thousand twenty-five is rows one to nine, and three thousand twenty-five is all ten rows.",
+    "One thousand three hundred thirty-one is eleven cubed: count one row too many, and you would get row eleven."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Trap one: n is how many odd numbers, not the last one.",
+    "One plus three, up to nineteen, is NOT nineteen squared. Nineteen is odd number ten, so the sum is one hundred.",
+    "Trap two: adding the squares is not squaring the sum.",
+    "One plus two plus three plus four is ten, and ten squared is one hundred.",
+    "But one squared up to four squared is only thirty. One hundred is the sum of the CUBES!"
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "Simon's trick: x minus one, times y minus four, is x y minus four x minus y, plus four. Careful: the one goes with x!",
+    "So add four to BOTH sides: x minus one, times y minus four, is fifteen.",
+    "For the biggest x, x minus one is fifteen and y minus four is one. So x is sixteen and y is five. The answer is D!"
+   ],
+   "data": {
+    "question": "Positive integers $x$ and $y$ satisfy $xy - 4x - y = 11$. What is the largest possible value of $x$?",
+    "choices": [
+     "8",
+     "12",
+     "15",
+     "16",
+     "19"
+    ],
+    "answer": "D",
+    "steps": [
+     "$(x-1)(y-4) = xy - 4x - y + 4$",
+     "$(x-1)(y-4) = 15$",
+     "$x - 1 = 15,\\ x = 16$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "What is eleven cubed plus twelve cubed, all the way to twenty cubed? A, twenty-four thousand twenty-five. B, thirty-nine thousand seven hundred forty-four. C, forty-one thousand seventy-five. D, forty-two thousand seventy-five. Or E, forty-four thousand one hundred.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "What is $11^3 + 12^3 + 13^3 + \\cdots + 20^3$?",
+    "choices": [
+     "24,025",
+     "39,744",
+     "41,075",
+     "42,075",
+     "44,100"
+    ],
+    "answer": "C",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up: n odd numbers add to n squared, and squares and cubes have formulas too.",
+    "We added a block of odds, the odd squares, and a row of odds that made a cube.",
+    "Start at one, count your terms, then let the formula work. Keep counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "One cubed plus two cubed, all the way to ten cubed. That's a LOT of adding.": "1 cubed plus 2 cubed, all the way to 10 cubed. That's a LOT of adding.",
+  "One plus two, up to n, is n times n plus one, all over two.": "1 plus 2, up to n, is n times n plus 1, all over 2.",
+  "Two staircases make one rectangle. This sum is the nth triangle number.": "Two staircases make one rectangle. This sum is the nth triangle number.",
+  "Next, the odd numbers. One plus three plus five, up to the nth odd number, is n squared.": "Next, the odd numbers. 1 plus 3 plus 5, up to the nth odd number, is n².",
+  "The squares: one squared up to n squared is n, times n plus one, times two n plus one, over six.": "The squares: 1² up to n² is n, times n plus 1, times 2n plus 1, over 6.",
+  "And the cubes: one cubed up to n cubed is the triangle number, squared.": "And the cubes: 1 cubed up to n cubed is the triangle number, squared.",
+  "One rule for all four: start at ONE, and n is how many terms you add.": "One rule for all four: start at ONE, and n is how many terms you add.",
+  "Quick check with n equal to three. One plus three plus five is nine: three squared.": "Quick check with n equal to 3. 1 plus 3 plus 5 is 9: 3².",
+  "So the nth L holds two n minus one blocks: the nth odd number. And n of them build an n by n square!": "So the nth L holds 2n minus 1 blocks: the nth odd number. And n of them build an n by n square!",
+  "Two twos are two squared, three threes are three squared. So it adds to one plus four plus nine plus sixteen.": "2 twos are 2², 3 threes are 3². So it adds to 1 plus 4 plus 9 plus 16.",
+  "Make two copies, and turn each one a third of the way around.": "Make two copies, and turn each one a third of the way around.",
+  "Stack the three triangles and add each spot. The top spot: one plus four plus four, nine.": "Stack the three triangles and add each spot. The top spot: 1 plus 4 plus 4, 9.",
+  "Nine is two n plus one, for n equal to four. Ten spots, the triangle number of four, make ninety.": "9 is 2n plus 1, for n equal to 4. 10 spots, the triangle number of 4, make 90.",
+  "One triangle is a third of that: thirty. And one plus four plus nine plus sixteen IS thirty!": "One triangle is a third of that: 30. And 1 plus 4 plus 9 plus 16 IS 30!",
+  "For any n: three times the sum is two n plus one, times the triangle number. Divide by three: our formula!": "For any n: 3 times the sum is 2n plus 1, times the triangle number. Divide by 3: our formula!",
+  "Now the cubes. Take a square with side one plus two plus three plus four: ten.": "Now the cubes. Take a square with side 1 plus 2 plus 3 plus 4: 10.",
+  "So the layer is four wide and sixteen long in all: sixty-four, four cubed! The inner layers are twenty-seven, eight and one.": "So the layer is 4 wide and 16 long in all: 64, 4 cubed! The inner layers are 27, 8 and 1.",
+  "So one plus eight plus twenty-seven plus sixty-four is the whole square: ten squared, one hundred!": "So 1 plus 8 plus 27 plus 64 is the whole square: 10², 100!",
+  "So these formulas aren't magic. They're blocks, counted two ways.": "So these formulas aren't magic. They're blocks, counted two ways.",
+  "The nth odd number is two n minus one. So one hundred ninety-nine is odd number one hundred.": "The nth odd number is 2n minus 1. So 199 is odd number 100.",
+  "Example two. What is one squared plus three squared plus five squared, up to nineteen squared?": "Example two. What is 1² plus 3² plus 5², up to 19²?",
+  "So the evens add to four times one squared up to ten squared.": "So the evens add to 4 times 1² up to 10².",
+  "Example three is a challenge. The odd numbers go in rows: one, then three and five, then seven, nine and eleven.": "Example three is a challenge. The odd numbers go in rows: 1, then 3 and 5, then 7, 9 and 11.",
+  "Let's count first. Rows one to ten hold one plus two, up to ten numbers: the triangle number, fifty-five.": "Let's count first. Rows 1 to 10 hold 1 plus 2, up to 10 numbers: the triangle number, 55.",
+  "Rows one to nine hold forty-five numbers. Forty-five squared is two thousand twenty-five.": "Rows 1 to 9 hold 45 numbers. 45² is 2025.",
+  "Two thousand twenty-five is rows one to nine, and three thousand twenty-five is all ten rows.": "2025 is rows 1 to 9, and 3025 is all 10 rows.",
+  "One plus three, up to nineteen, is NOT nineteen squared. Nineteen is odd number ten, so the sum is one hundred.": "1 plus 3, up to 19, is NOT 19². 19 is odd number 10, so the sum is 100.",
+  "Trap two: adding the squares is not squaring the sum.": "Trap two: adding the squares is not squaring the sum.",
+  "One plus two plus three plus four is ten, and ten squared is one hundred.": "1 plus 2 plus 3 plus 4 is 10, and 10² is 100.",
+  "But one squared up to four squared is only thirty. One hundred is the sum of the CUBES!": "But 1² up to 4² is only 30. 100 is the sum of the CUBES!",
+  "One to one hundred ninety-nine: one hundred squared, ten thousand.": "1 to 199: 100², 10000.",
+  "Take away one to ninety-nine. That's fifty odd numbers: fifty squared, two thousand five hundred.": "Take away 1 to 99. That's 50 odd numbers: 50², 2500.",
+  "Two thousand eight hundred seventy keeps the evens. Three hundred eighty-five is just one to ten.": "2870 keeps the evens. 385 is just 1 to 10."
+ }
+}
