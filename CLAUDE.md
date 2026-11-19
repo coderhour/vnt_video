@@ -49,4 +49,4 @@ YouTube-only lines (`APP_LINES`, e.g. "Comment your answer!") are re-voiced with
 Core Formula videos (meta `"formula"`) go out as `"kind": "formula"` files linked to many questions (vnt change `quiz-formula-videos`,
 "Learn the formula: <name>" on the quiz review): tags + button names in `videos/formula_tags.json`, question → tags (0–3, most important
 first) in `videos/formula_links.json`, made by Haiku agents via `tools/formula_tags.py` (`batches` → one agent per batch file → `merge`;
-a rerun only tags new or changed questions). AMC 8 questions get only `amc8-*` tags; AMC 10 questions get both.
+a rerun only tags new or changed questions). Both contests get every tag (AMC 10 videos on AMC 8 questions too).

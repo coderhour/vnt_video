@@ -5,7 +5,7 @@ Usage: python3 tools/formula_tags.py batches <vnt repo> [--size N]   # questions
        python3 tools/formula_tags.py merge <vnt repo>                # tagger outputs -> videos/formula_links.json
        python3 tools/formula_tags.py stats                           # questions per tag
 
-Tags: videos/formula_tags.json (tag, name, slug, use_when). AMC 8 questions see only amc8-* tags; AMC 10 see all.
+Tags: videos/formula_tags.json (tag, name, slug, use_when). Every question sees every tag (both contests).
 Batches: tools/.formula_tags/in/<n>.json; a tagger (a Haiku agent) writes tools/.formula_tags/out/<n>.json as
 {"results": [{"q": "<bank>:<id>", "formulas": [{"tag", "why"}]}]} (0-3 tags, most important first).
 videos/formula_links.json: {"<bank>:<id>": {"prompt_sha256", "formulas": [tag...], "why": [...]}}. A question whose
@@ -35,7 +35,7 @@ def contest(bank):
 
 
 def tags_for(c, tags):
-    return [t for t in tags if c == "amc10" or t["tag"].startswith("amc8-")]
+    return list(tags)  # both contests see every tag (AMC 10 videos on AMC 8 questions too, 2026-11-19)
 
 
 def load_json(p, default):
@@ -93,7 +93,7 @@ def merge(vnt):
             fs, seen = [], set()
             for x in r.get("formulas") or []:
                 t = x.get("tag") if isinstance(x, dict) else None
-                ok = t in tags and t not in seen and (c == "amc10" or t.startswith("amc8-"))
+                ok = t in tags and t not in seen
                 bad += t is not None and not ok
                 if ok:
                     seen.add(t)
