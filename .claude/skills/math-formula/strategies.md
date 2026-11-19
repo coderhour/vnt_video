@@ -21,14 +21,14 @@ banks, with the ladder ending on an AMC 10-level example. Ids are `strat-<name>`
 | strat-casework | Casework | 260 (119 / 141) | 99 | split by one deciding feature; cases cover everything, never overlap | todo |
 | strat-parity | Parity (odd and even) | 107 (52 / 55) | 34 | track only odd/even; an impossible parity ends the search | todo |
 | strat-working-backward | Working backward | 75 (58 / 17) | 12 | start from the end state, undo each step in reverse | todo |
-| strat-estimate-bound | Estimation and bounding | 77 (48 / 29) | 13 | squeeze the answer between easy bounds, then test what's left | todo |
+| strat-estimate-bound | Estimation and bounding | 77 (48 / 29) | 17 | squeeze the answer between easy bounds, then test what's left | todo |
 | strat-restricted-arrangements | Arrangements with restrictions (glue and gap methods) | 70 (35 / 35) | 30 | glue "together" items; place others first and drop "apart" items in gaps | todo |
-| strat-patterns | Patterns and small cases | 60 (36 / 24) | 9 | try n = 1, 2, 3, 4, spot the cycle or rule, then justify it | todo |
+| strat-patterns | Patterns and small cases | 60 (36 / 24) | 10 | try n = 1, 2, 3, 4, spot the cycle or rule, then justify it | todo |
 | strat-symmetry | Symmetry | 58 (14 / 44) | 18 | find the swap or reflection that leaves the problem unchanged; use it to halve or match | todo |
 | strat-substitution | Substitution (change of variables) | 55 (5 / 50) | 11 | rename the repeated chunk, solve the simpler problem, change back | todo |
 | strat-overcounting | Overcounting and double counting | 40 (11 / 29) | 26 | count each thing from the side that's easy, then divide by the repeats | todo |
 | strat-logic-games | Logic puzzles and games | 34 (23 / 11) | 10 | knights/liars by assuming one case; games by working back from losing positions | todo |
-| strat-invariants | Invariants and coloring | 31 (10 / 21) | 22 | find a quantity (or a checkerboard colouring) no move can change | todo |
+| strat-invariants | Invariants and coloring | 31 (10 / 21) | 17 | find a quantity (or a checkerboard colouring) no move can change | todo |
 
 Not planned: extremal principle (10 questions), "Other". Pigeonhole is a formula row (`amc8-pigeonhole`) in `formulas.md`.
 
