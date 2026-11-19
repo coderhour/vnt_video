@@ -1,0 +1,196 @@
+{
+ "title": "AMC 10 Core Formula: Sum of Divisors",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Make one bracket per prime: one plus p plus p squared, all the way up to p to the a.": "Make one bracket per prime: 1 + p + p², all the way up to p to the a.",
+  "The twos bracket: one plus two plus four, seven. The sevens bracket: one plus seven, eight.": "The 2s bracket: 1 + 2 + 4, 7. The 7s bracket: 1 + 7, 8.",
+  "Two rules: p and q are different primes, and every bracket starts at one.": "Two rules: p and q are different primes, and every bracket starts at 1.",
+  "A divisor picks how many twos, zero to two, and how many threes, zero to two.": "A divisor picks how many 2s, 0 to 2, and how many 3s, 0 to 2.",
+  "Now add the top row: one plus three plus nine is thirteen.": "Now add the top row: 1 + 3 + 9 is 13.",
+  "So the whole grid is one plus two plus four, times thirteen. Seven times thirteen: ninety-one!": "So the whole grid is 1 + 2 + 4, times 13. 7 times 13: 91!",
+  "And thirteen is one plus three plus nine. The sum is just the two brackets multiplied.": "And 13 is 1 + 3 + 9. The sum is just the two brackets multiplied.",
+  "Example one. What is the sum of all positive divisors of forty-five?": "Example 1. What is the sum of all positive divisors of 45?",
+  "The bracket for three: one plus three plus nine, thirteen. The bracket for five: one plus five, six.": "The bracket for 3: 1 + 3 + 9, 13. The bracket for 5: 1 + 5, 6.",
+  "The top row has no twos. So it's exactly the odd divisors!": "The top row has no 2s. So it's exactly the odd divisors!",
+  "We're told the whole sum is thirty-one times the top row. So the bracket of twos is thirty-one.": "We're told the whole sum is 31 times the top row. So the 2s bracket is 31.",
+  "One plus two is three, plus four is seven, plus eight is fifteen, plus sixteen is thirty-one!": "1 + 2 is 3, + 4 is 7, + 8 is 15, + 16 is 31!",
+  "None of those divides seventy-two. So every bracket is one plus a prime.": "None of those divides 72. So every bracket is 1 + a prime.",
+  "Eight times nine fails: nine is eight plus one, and eight isn't a prime.": "8 times 9 fails: 9 is 8 + 1, and 8 isn't a prime.",
+  "Three times three times eight fails too: both threes need the prime two.": "3 times 3 times 8 fails too: both 3s need the prime 2.",
+  "Now the traps. Trap one: adding the brackets instead of multiplying.": "Now the traps. Trap 1: adding the brackets instead of multiplying.",
+  "Trap two: forgetting the one in each bracket. Two plus four, times three plus nine, is only seventy-two.": "Trap 2: forgetting the 1 in each bracket. 2 + 4, times 3 + 9, is only 72.",
+  "The one is the zero choice. Without it, the grid loses its top row and left column.": "The 1 is the zero choice. Without it, the grid loses its top row and left column.",
+  "For thirty-six, seven plus thirteen is twenty. But the grid adds up to ninety-one!": "For 36, 7 + 13 is 20. But the grid adds up to 91!",
+  "Pro tip: a bracket of twos is one less than the next power of two.": "Pro tip: a bracket of 2s is 1 less than the next power of 2.",
+  "One plus two plus four plus eight plus sixteen is thirty-one, one less than thirty-two.": "1 + 2 + 4 + 8 + 16 is 31, 1 less than 32.",
+  "Remember the three examples: forty-five, the twos bracket of thirty-one, and seventy-two run backwards.": "Remember the three examples: 45, the 2s bracket of 31, and 72 run backwards.",
+  "Example two. The divisors of n add up to thirty-one times the sum of its ODD divisors.": "Example 2. The divisors of n add up to 31 times the sum of its ODD divisors.",
+  "Example three, a challenge. For how many positive integers n do the divisors add up to seventy-two?": "Example 3, a challenge. For how many positive integers n do the divisors add up to 72?",
+  "Write n as a power of two times an odd number: n is two to the k, times m, and m is odd.": "Write n as a power of 2 times an odd number: n is 2 to the k, times m, and m is odd.",
+  "Thirty-one is the total of the bracket, not a power of two. And thirty-two has one extra factor of two.": "31 is the total of the bracket, not a power of 2. And 32 has one extra factor of 2.",
+  "Each row below is the top row times a power of two, so the whole sum is the bracket of twos, times the top row.": "Each row is the top row times a power of 2, so the whole sum is the 2s bracket, times the top row.",
+  "The divisors of seventy-two that are one more than a prime are three, four, six, eight, twelve, eighteen, twenty-four and seventy-two.": "Divisors of 72 that are 1 more than a prime: 3, 4, 6, 8, 12, 18, 24, 72.",
+  "Make the same bracket for q, and for any other prime, then multiply them all. That's the sum of all the divisors!": "Make the same bracket for q and any other prime, then multiply them all!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "The divisors of twenty-eight add up to fifty-six. That's EXACTLY double. Is that luck?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "lines": [
+    "This isn't luck. Divisor sums show up again and again on the AMC 10.",
+    "First, write the number with primes: p to the a, times q to the b.",
+    "Make one bracket per prime: one plus p plus p squared, all the way up to p to the a.",
+    "Make the same bracket for q, and for any other prime, then multiply them all. That's the sum of all the divisors!"
+   ]
+  },
+  {
+   "id": "check",
+   "hold": 0.5,
+   "lines": [
+    "Check with twenty-eight. It's four times seven, so two squared times seven.",
+    "The twos bracket: one plus two plus four, seven. The sevens bracket: one plus seven, eight.",
+    "Seven times eight is fifty-six. Just like the divisor list!",
+    "Two rules: p and q are different primes, and every bracket starts at one."
+   ]
+  },
+  {
+   "id": "proof",
+   "chapter": "Why it's true",
+   "hold": 1.5,
+   "lines": [
+    "Why does it work? Let's lay out every divisor of thirty-six.",
+    "Thirty-six is two squared times three squared.",
+    "A divisor picks how many twos, zero to two, and how many threes, zero to two.",
+    "Powers of two go down the side: one, two, four. Powers of three go across: one, three, nine.",
+    "Each cell is its row times its column: one, three, nine; two, six, eighteen; four, twelve, thirty-six.",
+    "That's all nine divisors, each exactly once.",
+    "Now add the top row: one plus three plus nine is thirteen.",
+    "The second row is the top row doubled: two times thirteen. The third row is four times thirteen.",
+    "So the whole grid is one plus two plus four, times thirteen. Seven times thirteen: ninety-one!",
+    "And thirteen is one plus three plus nine. The sum is just the two brackets multiplied.",
+    "Multiply out the brackets, and you get every row times every column: each cell once.",
+    "So the formula isn't magic. It's the divisor grid, added up row by row."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: forty-five",
+   "hold": 1,
+   "lines": [
+    "Example one. What is the sum of all positive divisors of forty-five?",
+    "Which formula? The divisor sum. Primes first: forty-five is nine times five, so three squared times five.",
+    "The bracket for three: one plus three plus nine, thirteen. The bracket for five: one plus five, six.",
+    "Thirteen times six: seventy-eight!"
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: thirty-one times",
+   "lines": [
+    "Example two. The divisors of n add up to thirty-one times the sum of its ODD divisors.",
+    "What is the largest power of two that divides n?",
+    "The choices are eight, fifteen, sixteen, thirty-one and thirty-two."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1.5,
+   "lines": [
+    "Write n as a power of two times an odd number: n is two to the k, times m, and m is odd.",
+    "Picture the divisor grid. Powers of two go down the side, the divisors of m go across.",
+    "The top row has no twos. So it's exactly the odd divisors!",
+    "Each row below is the top row times a power of two, so the whole sum is the bracket of twos, times the top row.",
+    "We're told the whole sum is thirty-one times the top row. So the bracket of twos is thirty-one.",
+    "One plus two is three, plus four is seven, plus eight is fifteen, plus sixteen is thirty-one!",
+    "So the bracket stops at sixteen. The largest power of two is sixteen: choice C!",
+    "Thirty-one is the total of the bracket, not a power of two. And thirty-two has one extra factor of two.",
+    "Stop at eight, and the bracket is only fifteen. Fifteen isn't even a power of two."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: run it backwards",
+   "lines": [
+    "Example three, a challenge. For how many positive integers n do the divisors add up to seventy-two?",
+    "Choices: three, four, five, six, or seven."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 1,
+   "lines": [
+    "Let's run the formula backwards. The divisor sum is a product of brackets, one per prime.",
+    "So seventy-two must split into brackets, each from a DIFFERENT prime.",
+    "Brackets from a square or higher power, up to seventy-two, are seven, thirteen, fifteen, thirty-one, forty, fifty-seven and sixty-three.",
+    "None of those divides seventy-two. So every bracket is one plus a prime.",
+    "The divisors of seventy-two that are one more than a prime are three, four, six, eight, twelve, eighteen, twenty-four and seventy-two.",
+    "A single bracket: seventy-two itself. Seventy-one is a prime, so n is seventy-one!",
+    "Two brackets: three times twenty-four, four times eighteen, six times twelve. That's forty-six, fifty-one and fifty-five.",
+    "Eight times nine fails: nine is eight plus one, and eight isn't a prime.",
+    "Three brackets: three times four times six. That's two times three times five, so thirty!",
+    "Three times three times eight fails too: both threes need the prime two.",
+    "Four brackets would be at least three times four times six times eight. Way too big.",
+    "So five numbers work: seventy-one, forty-six, fifty-one, fifty-five and thirty. The answer is C!",
+    "Forget the lone prime seventy-one, and you'd get four. Count only the two-bracket splits: three.",
+    "Six or seven? You'd get those by also counting a fake split: eight times nine, or three times three times eight."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Now the traps. Trap one: adding the brackets instead of multiplying.",
+    "For thirty-six, seven plus thirteen is twenty. But the grid adds up to ninety-one!",
+    "Trap two: forgetting the one in each bracket. Two plus four, times three plus nine, is only seventy-two.",
+    "The one is the zero choice. Without it, the grid loses its top row and left column.",
+    "Trap three: divisors LESS than n. Subtract n at the end: ninety-one minus thirty-six is fifty-five."
+   ]
+  },
+  {
+   "id": "tips",
+   "chapter": "Pro tips",
+   "hold": 0.5,
+   "lines": [
+    "Pro tip: a bracket of twos is one less than the next power of two.",
+    "One plus two plus four plus eight plus sixteen is thirty-one, one less than thirty-two.",
+    "Remember twenty-eight? A number whose divisors add up to double itself is called perfect."
+   ]
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 1.5,
+   "lines": [
+    "To sum up: write n with primes, make one bracket per prime, and multiply the brackets.",
+    "Remember the three examples: forty-five, the twos bracket of thirty-one, and seventy-two run backwards.",
+    "One bracket per prime, then multiply. Now go add up some divisors!"
+   ]
+  }
+ ]
+}

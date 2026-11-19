@@ -1,0 +1,199 @@
+{
+ "title": "AMC 8 Core Formula: Counting Squares and Rectangles in a Grid",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A chessboard has sixty-four little squares. Count every size, and there are two hundred four!": "A chessboard has 64 little squares. Count every size, and there are 204!",
+  "In an m by n grid, a k by k square fits m minus k plus one spots across, and n minus k plus one down.": "In an m by n grid, a k by k square fits m − k + 1 spots across, and n − k + 1 down.",
+  "Ninety-one over four hundred forty-one. Both divide by seven: thirteen over sixty-three!": "91/441. Both divide by 7: 13/63!",
+  "Choices: four over forty-nine, one over six, thirteen over sixty-three, eleven over forty-five, or ninety-one over two hundred twenty-five.": "Choices: 4/49, 1/6, 13/63, 11/45, or 91/225.",
+  "Count only the one by one squares, and you'd get thirty-six over four hundred forty-one. That's four over forty-nine.": "Count only the 1 by 1 squares, and you'd get 36/441. That's 4/49.",
+  "Drop a line both ways, and you'd solve a five by five grid: fifty-five over two hundred twenty-five, or eleven over forty-five.": "Drop a line both ways, and you'd solve a 5 by 5 grid: 55/225, or 11/45.",
+  "Each line pairs with the L minus one others, and that counts every pair twice. So divide by two.": "Each line pairs with the L − 1 others, and that counts every pair twice. So divide by 2.",
+  "An m by n grid, m squares across and n down, has m plus one vertical lines and n plus one horizontal lines.": "An m by n grid, m squares across and n down, has m + 1 vertical lines and n + 1 horizontal lines.",
+  "Back to the three by three grid. A one by one square fits three spots across and three down. Nine.": "Back to the 3 by 3 grid. A 1 by 1 square fits 3 spots across and 3 down. 9.",
+  "A three by three square fits just one spot. Nine plus four plus one: fourteen squares!": "A 3 by 3 square fits just 1 spot. 9 plus 4 plus 1: 14 squares!",
+  "Now the squares, size by size. One by one: four spots across, three down. Twelve.": "Now the squares, size by size. 1 by 1: 4 spots across, 3 down. 12.",
+  "Three by three: two spots across, one down. Two. A four by four won't fit: the grid is only three tall.": "3 by 3: 2 spots across, 1 down. 2. A 4 by 4 won't fit: the grid is only 3 tall.",
+  "Now the squares. One by one: six spots across, six down. Thirty-six.": "Now the squares. 1 by 1: 6 spots across, 6 down. 36.",
+  "Choosing two lines from L lines: L times L minus one, all divided by two.": "Choosing 2 lines from L lines: L times L − 1, all divided by 2.",
+  "On a square grid, that's one squared plus two squared, up to n squared. A chessboard: up to eight squared, two hundred four!": "On a square grid, that's 1² + 2² + … + n². A chessboard: up to 8², 204!",
+  "Example one. How many rectangles of any size are in this grid, four squares across and two down?": "Example 1. How many rectangles of any size are in this grid, 4 squares across and 2 down?",
+  "Trap one: counting squares instead of lines. Three squares across means FOUR vertical lines.": "Trap 1: counting squares instead of lines. 3 squares across means FOUR vertical lines.",
+  "Each size up loses a spot each way: twenty-five, sixteen, nine, four, and one for the whole grid. That's ninety-one squares.": "Each size up loses a spot each way: 25, 16, 9, 4, and 1 for the whole grid. That's 91 squares."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The formula",
+   "lines": [
+    "A chessboard has sixty-four little squares. Count every size, and there are two hundred four!"
+   ]
+  },
+  {
+   "id": "hello",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Counting shapes in a grid shows up again and again on the AMC 8. Two formulas do all the work."
+   ]
+  },
+  {
+   "id": "says",
+   "chapter": "What it says",
+   "lines": [
+    "Rectangles first. A rectangle's left and right sides sit on two of the vertical grid lines.",
+    "Its top and bottom lie on two of the horizontal grid lines.",
+    "So count the ways to pick two vertical lines, and two horizontal lines. Then multiply!"
+   ]
+  },
+  {
+   "id": "formula",
+   "hold": 0.5,
+   "lines": [
+    "An m by n grid, m squares across and n down, has m plus one vertical lines and n plus one horizontal lines.",
+    "Choosing two lines from L lines: L times L minus one, all divided by two.",
+    "Each line pairs with the L minus one others, and that counts every pair twice. So divide by two.",
+    "This works for a full grid, with no squares missing. And squares count as rectangles, too.",
+    "Check it on a three by three grid. Four lines each way. Four times three, over two: six pairs.",
+    "Six pairs across, times six pairs down: thirty-six rectangles!"
+   ]
+  },
+  {
+   "id": "proof",
+   "chapter": "Why it's true",
+   "hold": 0.7,
+   "lines": [
+    "Why does it work? Take a grid three squares across and two down: four vertical lines, three horizontal.",
+    "Pick two vertical lines, say the first and third. Then two horizontal ones, say the top and middle.",
+    "Those four lines box in exactly one rectangle. Here it is!",
+    "Now go backwards. Take any rectangle, and stretch its sides. They land on exactly one set of lines.",
+    "So every pick of lines makes one rectangle, and every rectangle comes from one pick. A perfect match!"
+   ]
+  },
+  {
+   "id": "proof2",
+   "hold": 1,
+   "lines": [
+    "Four vertical lines make six pairs. Three horizontal lines make three pairs.",
+    "Every vertical pair goes with every horizontal pair. Six times three: eighteen rectangles!",
+    "So the formula isn't magic. A rectangle is just two lines each way."
+   ]
+  },
+  {
+   "id": "squares",
+   "chapter": "Counting squares",
+   "hold": 0.5,
+   "lines": [
+    "Squares are pickier. Their width and height must match, so we count one size at a time.",
+    "Back to the three by three grid. A one by one square fits three spots across and three down. Nine.",
+    "A two by two square fits two spots across and two down. Four.",
+    "A three by three square fits just one spot. Nine plus four plus one: fourteen squares!",
+    "In an m by n grid, a k by k square fits m minus k plus one spots across, and n minus k plus one down.",
+    "Multiply the spots for each size, then add. Stop when the square is as big as the shorter side.",
+    "On a square grid, that's one squared plus two squared, up to n squared. A chessboard: up to eight squared, two hundred four!"
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: the 4 by 2 grid",
+   "hold": 0.5,
+   "lines": [
+    "Example one. How many rectangles of any size are in this grid, four squares across and two down?",
+    "Four squares across means five vertical lines. Two down means three horizontal lines.",
+    "Five times four, over two: ten pairs. Three times two, over two: three pairs.",
+    "Ten times three: thirty rectangles!"
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: not squares",
+   "lines": [
+    "Example two is AMC 8-style. A four by three rectangle is cut into twelve unit squares.",
+    "How many rectangles with sides on the grid lines are NOT squares?",
+    "Choices: twenty, thirty, forty, sixty, or eighty."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 0.7,
+   "lines": [
+    "Plan: count all the rectangles, then take away the squares. Both formulas!",
+    "Five vertical lines: ten pairs. Four horizontal lines: six pairs. Ten times six: sixty rectangles in all.",
+    "Now the squares, size by size. One by one: four spots across, three down. Twelve.",
+    "Two by two: three spots across, two down. Six.",
+    "Three by three: two spots across, one down. Two. A four by four won't fit: the grid is only three tall.",
+    "Twelve plus six plus two: twenty squares. Sixty minus twenty: forty!",
+    "Twenty counts the squares instead. Sixty forgets to take them away. Add them instead, and you'd get eighty.",
+    "Use three horizontal lines instead of four, and you'd get ten times three: thirty."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: the random rectangle",
+   "lines": [
+    "Example three is a challenge. Here is a six by six grid of small squares.",
+    "We pick one rectangle on the grid lines at random. What's the chance it's a square?",
+    "Choices: four over forty-nine, one over six, thirteen over sixty-three, eleven over forty-five, or ninety-one over two hundred twenty-five."
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 0.7,
+   "lines": [
+    "Probability: squares over all rectangles. Two counts, so both formulas!",
+    "Seven lines each way: twenty-one pairs. Twenty-one times twenty-one: four hundred forty-one rectangles.",
+    "Now the squares. One by one: six spots across, six down. Thirty-six.",
+    "Each size up loses a spot each way: twenty-five, sixteen, nine, four, and one for the whole grid. That's ninety-one squares.",
+    "Ninety-one over four hundred forty-one. Both divide by seven: thirteen over sixty-three!"
+   ]
+  },
+  {
+   "id": "ex3-wrong",
+   "hold": 0.5,
+   "lines": [
+    "Count only the one by one squares, and you'd get thirty-six over four hundred forty-one. That's four over forty-nine.",
+    "Pick from six lines instead of seven, and you'd get ninety-one over two hundred twenty-five.",
+    "Drop a line both ways, and you'd solve a five by five grid: fifty-five over two hundred twenty-five, or eleven over forty-five.",
+    "One over six pretends all six widths and six heights are equally likely, so they'd match one time in six.",
+    "But a one-wide span fits six places, and a six-wide span only one."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Trap one: counting squares instead of lines. Three squares across means FOUR vertical lines.",
+    "On the three by three grid, three lines each way gives three pairs times three pairs: nine. The real count is thirty-six.",
+    "Trap two: adding the pair counts. Six plus six is twelve. But each pair across goes with EVERY pair down, so multiply."
+   ]
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "Let's sum up. A rectangle is two vertical lines and two horizontal lines. Count the pairs, then multiply.",
+    "Squares go size by size: spots across, times spots down, then add.",
+    "We counted a four by two grid, the rectangles that aren't squares, and the chance of a square.",
+    "Count the lines, not the boxes! Happy counting, and see you soon!"
+   ]
+  }
+ ]
+}
