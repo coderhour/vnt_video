@@ -98,6 +98,8 @@ const ChapterPill: React.FC<{ timeline: Timeline; badge: string }> = ({ timeline
   );
 };
 
+const PREMOUNT = 30; // frames (1 s at 30 fps)
+
 /** Shared frame for every explainer: scenes + narration audio + chapter pill + captions + Vantee logo. */
 // `font` overrides the base font stack, e.g. `${NUNITO}, "Noto Sans CJK SC"` for a Chinese video (system font, see fonts.ts).
 export const Explainer: React.FC<{ timeline: Timeline; scenes: Record<string, SceneComponent>; badge: string; font?: string }> = ({
@@ -111,11 +113,13 @@ export const Explainer: React.FC<{ timeline: Timeline; scenes: Record<string, Sc
       const Comp = scenes[s.id] ?? CHALLENGE_SCENES[s.id];
       if (!Comp) throw new Error(`No component for scene "${s.id}"`);
       return (
-        <Sequence key={s.id} from={s.from} durationInFrames={s.frames} name={s.id}>
+        // Player only (renders ignore both): premount so each voice clip is loaded before its line starts, and wait
+        // if it still isn't. Otherwise a clip that loads late starts late and its slot cuts off the last words.
+        <Sequence key={s.id} from={s.from} durationInFrames={s.frames} name={s.id} premountFor={PREMOUNT}>
           <Comp scene={s} />
           {s.lines.map((l, i) => (
-            <Sequence key={i} from={l.from} durationInFrames={l.frames} name={`voice ${i}`}>
-              <Audio src={staticFile(l.file)} />
+            <Sequence key={i} from={l.from} durationInFrames={l.frames} name={`voice ${i}`} premountFor={PREMOUNT}>
+              <Audio src={staticFile(l.file)} pauseWhenBuffering />
             </Sequence>
           ))}
         </Sequence>

@@ -9,8 +9,8 @@ import { setAssetBase } from './remotion-shim';
 
 type Listener = () => void;
 
-const mount = (el: HTMLElement, opts: { assetBase: string }) => {
-  setAssetBase(opts.assetBase);
+const mount = (el: HTMLElement, opts: { assetBase: string; keepWav?: boolean }) => {
+  setAssetBase(opts.assetBase, opts.keepWav);
   let player: PlayerRef | null = null;
   const root = createRoot(el);
   flushSync(() =>

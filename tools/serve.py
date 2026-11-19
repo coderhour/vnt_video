@@ -3,6 +3,7 @@
 import json
 import posixpath
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -15,6 +16,26 @@ import youtube
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEOS = ROOT / "videos"
+STUDIO = ROOT / "studio"
+PLAYERS = STUDIO / "out/player"  # gitignored (studio/out/)
+_build_lock = threading.Lock()
+
+
+def player_bundle(slug):
+    """Review player for a video without video.mp4: studio/export/build.mjs on the full (YouTube) cut, rebuilt when stale.
+    Returns the bundle path, or None if the video has no Remotion source."""
+    src = STUDIO / "src/videos" / slug
+    timeline = STUDIO / "public" / slug / "timeline.json"
+    if not valid_slug(slug) or not (src / "Composition.tsx").is_file() or not timeline.is_file():
+        return None
+    out = PLAYERS / f"{slug}.js"
+    # ponytail: staleness = this video's source + timeline + shared lib; edits elsewhere (node_modules) need a manual delete
+    deps = [timeline, *src.rglob("*"), *(STUDIO / "src/lib").rglob("*"), *(STUDIO / "export").glob("*")]
+    with _build_lock:
+        if not out.exists() or out.stat().st_mtime < max(f.stat().st_mtime for f in deps):
+            out.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["node", "export/build.mjs", slug, str(out)], cwd=STUDIO, check=True)
+    return out
 
 
 def list_videos():
@@ -30,6 +51,8 @@ def list_videos():
             slug=d.name,
             script=script.read_text() if script.exists() else "",
             video=f"/videos/{d.name}/video.mp4" if (d / "video.mp4").exists() else None,
+            # no video.mp4 yet: the site plays the Remotion source instead (player_bundle), marked not publishable
+            player=f"/player/{d.name}.js" if (STUDIO / "src/videos" / d.name / "Composition.tsx").is_file() else None,
             poster=f"/videos/{d.name}/poster.jpg" if (d / "poster.jpg").exists() else None,
             short_video=f"/videos/{d.name}/short.mp4" if (d / "short.mp4").exists() else None,
             # YouTube-only promo cut (tools/promo.py): published instead of short.mp4 / meta texts until promo.json "ends"
@@ -156,9 +179,23 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if m := re.fullmatch(r"/player/([^/]+)\.js", path):
+            try:
+                f = player_bundle(m[1])
+            except subprocess.CalledProcessError:
+                return self.send_error(500, "player build failed (see the server log)")
+            if not f:
+                return self.send_error(404)
+            body = f.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/javascript")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path == "/":
             self.path = "/site/index.html"
-        elif not path.startswith(("/site/", "/videos/")):  # keep .env etc. unreachable
+        elif not path.startswith(("/site/", "/videos/", "/studio/public/")):  # keep .env etc. unreachable
             return self.send_error(404)
         if "Range" in self.headers:
             return self.send_range()

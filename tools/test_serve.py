@@ -181,3 +181,11 @@ with tempfile.TemporaryDirectory() as t:
     assert youtube.promo(d) is None
     youtube.ROOT, youtube.put, youtube.set_thumbnail, youtube.comment = real
 print("ok promo comments")
+
+# review player: built from the Remotion source, rebuilt only when stale, nothing for unknown slugs
+assert serve.player_bundle("nope") is None and serve.player_bundle("../studio") is None
+serve.VIDEOS = serve.ROOT / "videos"  # earlier tests point it at a temp dir
+s = next(m.parent.name for m in serve.VIDEOS.glob("*/meta.json") if '"pending"' in m.read_text() and (serve.STUDIO / "src/videos" / m.parent.name).is_dir())
+f = serve.player_bundle(s); f.unlink(); f = serve.player_bundle(s)
+t = f.stat().st_mtime; assert serve.player_bundle(s).stat().st_mtime == t and b"VntVideoExplainer" in f.read_bytes()
+print("ok review player")

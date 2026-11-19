@@ -5,11 +5,14 @@ import logo from '../public/brand/logo.svg'; // inlined as a data URI by esbuild
 export * from 'remotion';
 
 let base = '';
-export const setAssetBase = (b: string) => {
+let raw = false; // true: local review player (tools/serve.py) serves studio/public as is, .wav included
+export const setAssetBase = (b: string, keepWav = false) => {
   base = b.endsWith('/') ? b : `${b}/`;
+  raw = keepWav;
 };
 
 export const staticFile = (p: string): string => {
   if (p === 'brand/logo.svg') return logo;
-  return base + p.replace(/^\/+/, '').replace(/\.wav$/, '.mp3');
+  const f = p.replace(/^\/+/, '');
+  return base + (raw ? f : f.replace(/\.wav$/, '.mp3'));
 };
