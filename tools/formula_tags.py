@@ -9,7 +9,9 @@ Tags: videos/formula_tags.json (tag, name, slug, use_when). AMC 8 questions see 
 Batches: tools/.formula_tags/in/<n>.json; a tagger (a Haiku agent) writes tools/.formula_tags/out/<n>.json as
 {"results": [{"q": "<bank>:<id>", "formulas": [{"tag", "why"}]}]} (0-3 tags, most important first).
 videos/formula_links.json: {"<bank>:<id>": {"prompt_sha256", "formulas": [tag...], "why": [...]}}. A question whose
-prompt changed (sha differs) is re-batched; links whose tag is no longer in the tag list are dropped at export."""
+prompt changed (sha differs) is re-batched; links whose tag is no longer in the tag list are dropped at export.
+ponytail: the Sonnet re-check of weak and secondary links (its verdicts kept as "rejected") was a one-off run from
+a scratch script; a re-batched question is tagged by Haiku alone, so rerun such a check if precision matters."""
 import argparse
 import hashlib
 import json
