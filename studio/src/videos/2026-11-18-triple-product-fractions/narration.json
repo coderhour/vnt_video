@@ -1,0 +1,164 @@
+{
+ "title": "8 Fractions, 14 Pieces Cancel | AMC 8 Telescoping Sum",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Eight messy fractions to add. Split them right, and all but two pieces cancel!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: add one over one times two times three, plus one over two times three times four.",
+    "Keep going, all the way to one over eight times nine times ten. What's the total?",
+    "Choice A is eleven over ninety, B is two over nine, and C is eleven over forty-five.",
+    "Choice D is one over four, and E is twenty-two over forty-five."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each bottom is three numbers in a row, multiplied. The first number goes up by one each time.",
+    "It starts at one and ends at eight, so that's eight fractions. We want their exact sum."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: one shared bottom",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! First, the direct way: work out each bottom, then add them all.",
+    "One times two times three is six. Two times three times four is twenty-four. The next two are sixty and one hundred twenty.",
+    "Then two hundred ten, three hundred thirty-six, five hundred four, and seven hundred twenty.",
+    "Seven hundred twenty has no seven, but two hundred ten is seven times thirty. So use seven times seven hundred twenty: five thousand forty.",
+    "Six goes into it eight hundred forty times, so one over six is eight hundred forty over five thousand forty.",
+    "Do that for all eight. The tops are eight hundred forty, two hundred ten, eighty-four, forty-two, twenty-four, fifteen, ten and seven.",
+    "They all divide evenly! Add the tops: one thousand two hundred thirty-two, over five thousand forty.",
+    "Divide top and bottom by sixteen: seventy-seven over three hundred fifteen. Then by seven, and the sum is <short pause> eleven over forty-five. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: split and cancel",
+   "hold": 1.0,
+   "lines": [
+    "That worked, but it was a LOT of adding. Here's a slicker way: split each fraction into two pieces.",
+    "Try one over two times three, minus one over three times four. That's one over six, minus one over twelve.",
+    "One over six is two over twelve, so that leaves one over twelve. And one over twelve is two over twenty-four!",
+    "That's exactly TWICE our second fraction, one over two times three times four.",
+    "Why twice? Rewrite both pieces over two times three times four: the tops become four and two.",
+    "They differ by two, the gap between the outer numbers. Every fraction has it, from one and three to eight and ten.",
+    "So each fraction is one over two, times a difference: one over its first two numbers, minus one over its last two.",
+    "Line them up. The first fraction gives one over one times two, minus one over two times three.",
+    "The second one starts with plus one over two times three. Those two cancel!",
+    "Each minus piece cancels the next plus piece, all the way down. Only the very first and very last survive.",
+    "First: one over one times two, which is one over two. Last: one over nine times ten, which is one over ninety.",
+    "One over two is forty-five over ninety, so the difference is forty-four over ninety. Times one over two: twenty-two over ninety, or eleven over forty-five!",
+    "This trick is called telescoping. Pick it when the list is long, or the bottoms get huge."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, one over four: drop the last piece, one over ninety, and you get one over two, times one over two.",
+    "But that last piece never cancels. The total creeps toward one over four, but never reaches it.",
+    "Choice E, twenty-two over forty-five, is what you'd get if you forgot the one over two in front. That's forty-four over ninety, simplified.",
+    "Choice A, eleven over ninety: half of forty-four over ninety is twenty-two over ninety. Halve only its top, and you'd get eleven over ninety.",
+    "That's even smaller than the first fraction alone, one over six, which is fifteen over ninety.",
+    "Choice B, two over nine, is ten over forty-five: just short of our eleven over forty-five. It's a too-small decoy.",
+    "So after you split and cancel, always ask: which pieces DON'T cancel, and what's the number in front?"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: odd numbers",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Add one over one times three times five, plus one over three times five times seven.",
+    "Then plus one over five times seven times nine, and plus one over seven times nine times eleven."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Odd numbers: the answer",
+   "hold": 1.2,
+   "lines": [
+    "This time the outer numbers, like one and five, differ by four. So each fraction is one over FOUR, times the difference.",
+    "Split and cancel. Left over: one over one times three, which is one over three, minus one over nine times eleven, one over ninety-nine.",
+    "One over three is thirty-three over ninety-nine, so the difference is thirty-two over ninety-nine.",
+    "Times one over four, that's <short pause> eight over ninety-nine!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: split each fraction into a difference, so the middle pieces cancel when you add.",
+    "Then keep the two end pieces, and the number in front: one over the gap between the outer numbers.",
+    "Happy splitting, and see you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: add one over one times two times three, plus one over two times three times four.": "Today's AMC 8-style puzzle: add 1/(1 × 2 × 3), plus 1/(2 × 3 × 4).",
+  "Keep going, all the way to one over eight times nine times ten. What's the total?": "Keep going, all the way to 1/(8 × 9 × 10). What's the total?",
+  "Choice A is eleven over ninety, B is two over nine, and C is eleven over forty-five.": "Choice A is 11/90, B is 2/9, and C is 11/45.",
+  "Choice D is one over four, and E is twenty-two over forty-five.": "Choice D is 1/4, and E is 22/45.",
+  "Each bottom is three numbers in a row, multiplied. The first number goes up by one each time.": "Each bottom is 3 numbers in a row, multiplied. The first number goes up by 1 each time.",
+  "It starts at one and ends at eight, so that's eight fractions. We want their exact sum.": "It starts at 1 and ends at 8, so that's 8 fractions. We want their exact sum.",
+  "One times two times three is six. Two times three times four is twenty-four. The next two are sixty and one hundred twenty.": "1 × 2 × 3 is 6. 2 × 3 × 4 is 24. The next 2 are 60 and 120.",
+  "Six goes into it eight hundred forty times, so one over six is eight hundred forty over five thousand forty.": "6 goes into it 840 times, so 1/6 is 840/5040.",
+  "Try one over two times three, minus one over three times four. That's one over six, minus one over twelve.": "Try 1/(2 × 3), minus 1/(3 × 4). That's 1/6, minus 1/12.",
+  "One over six is two over twelve, so that leaves one over twelve. And one over twelve is two over twenty-four!": "1/6 is 2/12, so that leaves 1/12. And 1/12 is 2/24!",
+  "That's exactly TWICE our second fraction, one over two times three times four.": "That's exactly TWICE our second fraction, 1/(2 × 3 × 4).",
+  "So each fraction is one over two, times a difference: one over its first two numbers, minus one over its last two.": "So each fraction is 1/2, times a difference: 1 over its first 2 numbers, minus 1 over its last 2.",
+  "Line them up. The first fraction gives one over one times two, minus one over two times three.": "Line them up. The first fraction gives 1/(1 × 2), minus 1/(2 × 3).",
+  "The second one starts with plus one over two times three. Those two cancel!": "The second one starts with plus 1/(2 × 3). Those 2 cancel!",
+  "First: one over one times two, which is one over two. Last: one over nine times ten, which is one over ninety.": "First: 1/(1 × 2), which is 1/2. Last: 1/(9 × 10), which is 1/90.",
+  "One over two is forty-five over ninety, so the difference is forty-four over ninety. Times one over two: twenty-two over ninety, or eleven over forty-five!": "1/2 is 45/90, so the difference is 44/90. Times 1/2: 22/90, or 11/45!",
+  "Choice E, twenty-two over forty-five, is what you'd get if you forgot the one over two in front. That's forty-four over ninety, simplified.": "Choice E, 22/45, is what you'd get if you forgot the 1/2 in front. That's 44/90, simplified.",
+  "Choice A, eleven over ninety: half of forty-four over ninety is twenty-two over ninety. Halve only its top, and you'd get eleven over ninety.": "Choice A, 11/90: half of 44/90 is 22/90. Halve only its top, and you'd get 11/90.",
+  "That's even smaller than the first fraction alone, one over six, which is fifteen over ninety.": "That's even smaller than the first fraction alone, 1/6, which is 15/90.",
+  "Your turn! Add one over one times three times five, plus one over three times five times seven.": "Your turn! Add 1/(1 × 3 × 5), plus 1/(3 × 5 × 7).",
+  "Then plus one over five times seven times nine, and plus one over seven times nine times eleven.": "Then plus 1/(5 × 7 × 9), and plus 1/(7 × 9 × 11).",
+  "This time the outer numbers, like one and five, differ by four. So each fraction is one over FOUR, times the difference.": "This time the outer numbers, like 1 and 5, differ by 4. So each fraction is 1/4, times the difference.",
+  "Split and cancel. Left over: one over one times three, which is one over three, minus one over nine times eleven, one over ninety-nine.": "Split and cancel. Left over: 1/(1 × 3), which is 1/3, minus 1/(9 × 11), 1/99.",
+  "One over three is thirty-three over ninety-nine, so the difference is thirty-two over ninety-nine.": "1/3 is 33/99, so the difference is 32/99.",
+  "Times one over four, that's <short pause> eight over ninety-nine!": "Times 1/4, that's 8/99!",
+  "Then keep the two end pieces, and the number in front: one over the gap between the outer numbers.": "Then keep the 2 end pieces, and the number in front: 1 over the gap between the outer numbers.",
+  "Choice D, one over four: drop the last piece, one over ninety, and you get one over two, times one over two.": "Choice D, 1/4: drop the last piece, 1/90, and you get 1/2, times 1/2.",
+  "But that last piece never cancels. The total creeps toward one over four, but never reaches it.": "But that last piece never cancels. The total creeps toward 1/4, but never reaches it.",
+  "Choice B, two over nine, is ten over forty-five: just short of our eleven over forty-five. It's a too-small decoy.": "Choice B, 2/9, is 10/45: just short of our 11/45. It's a too-small decoy.",
+  "Divide top and bottom by sixteen: seventy-seven over three hundred fifteen. Then by seven, and the sum is <short pause> eleven over forty-five. Choice C!": "Divide top and bottom by 16: 77/315. Then by 7, and the sum is 11/45. Choice C!",
+  "Seven hundred twenty has no seven, but two hundred ten is seven times thirty. So use seven times seven hundred twenty: five thousand forty.": "720 has no 7, but 210 is 7 × 30. So use 7 × 720: 5040.",
+  "Why twice? Rewrite both pieces over two times three times four: the tops become four and two.": "Why twice? Rewrite both pieces over 2 × 3 × 4: the tops become 4 and 2.",
+  "They differ by two, the gap between the outer numbers. Every fraction has it, from one and three to eight and ten.": "They differ by 2, the gap between the outer numbers. Every fraction has it, from 1 and 3 to 8 and 10."
+ }
+}

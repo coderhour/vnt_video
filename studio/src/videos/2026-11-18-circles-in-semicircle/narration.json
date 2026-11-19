@@ -1,0 +1,182 @@
+{
+ "title": "Circles in a Semicircle: The Shaded Area | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "It reaches straight up to the top of the arc, eight above O. That's its diameter, so its radius is four.": "It reaches straight up to the top of the arc, 8 above O. That's its diameter, so its radius is 4.",
+  "It touches the arc from inside, so O, P and the touching point line up. O to P is eight minus r.": "It touches the arc from inside, so O, P and the touching point line up. O to P is 8 − r.",
+  "Triangle two goes from M, down, then across to P. M is four high and P is r high: four minus r down.": "Triangle two goes from M, down, then across to P. M is 4 high, P is r high: 4 − r down.",
+  "Let's guess and check! By the Pythagorean theorem, across squared is slanted squared minus short side squared.": "Guess and check! Pythagorean theorem: across² = slanted² − short side².",
+  "Try r equals one. Triangle one: eight minus one is seven. Seven squared minus one squared: forty-eight.": "Try r = 1. Triangle one: 8 − 1 = 7. 7² − 1² = 48.",
+  "Triangle two: four plus one is five, four minus one is three. Five squared minus three squared: sixteen. No match!": "Triangle two: 4 + 1 = 5, 4 − 1 = 3. 5² − 3² = 16. No match!",
+  "Try r equals two. Triangle one: eight minus two is six. Six squared minus two squared: thirty-two.": "Try r = 2. Triangle one: 8 − 2 = 6. 6² − 2² = 32.",
+  "Triangle two: four plus two is six, four minus two is two. Thirty-two again! So r is two.": "Triangle two: 4 + 2 = 6, 4 − 2 = 2. 32 again! So r is 2.",
+  "Thirty-two pi, minus sixteen pi, minus eight pi. The shaded area is <short pause> eight pi! Choice A.": "32π − 16π − 8π. The shaded area is 8π! Choice A.",
+  "No guessing this time. Eight minus r, squared, is sixty-four, minus sixteen r, plus r squared.": "No guessing this time. (8 − r)² is 64 − 16r + r².",
+  "Take away the short side squared, r squared. Triangle one's across squared is sixty-four minus sixteen r.": "Take away the short side squared, r². Triangle one's across² is 64 − 16r.",
+  "Take away four minus r, squared: sixteen, minus eight r, plus r squared. Sixteen r is left.": "Take away (4 − r)²: 16 − 8r + r². 16r is left.",
+  "So sixty-four minus sixteen r equals sixteen r. Then sixty-four equals thirty-two r, and r is two!": "So 64 − 16r = 16r. Then 64 = 32r, and r is 2!",
+  "Choice B, twelve pi, takes away only ONE small circle: thirty-two pi, minus sixteen pi, minus four pi.": "Choice B, 12π, takes away only ONE small circle: 32π − 16π − 4π.",
+  "Choice D, sixteen pi, is what you'd get if you forgot the small circles: thirty-two pi minus sixteen pi.": "Choice D, 16π, is what you'd get if you forgot the small circles: 32π − 16π.",
+  "Choice E, forty pi, is what you'd get from the WHOLE circle: sixty-four pi, minus sixteen pi, minus eight pi.": "Choice E, 40π, is what you'd get from the WHOLE circle: 64π − 16π − 8π.",
+  "Everything grew by half, so try r equals three. Both triangles: nine squared minus three squared, seventy-two!": "Everything grew by half, so try r = 3. Both triangles: 9² − 3² = 72!",
+  "The radius is twelve, half of twenty-four. The middle circle's radius is six, half of twelve.": "The radius is 12, half of 24. The middle circle's radius is 6, half of 12.",
+  "Triangle one: slanted twelve minus r, up r. Triangle two: slanted six plus r, down six minus r.": "Triangle one: slanted 12 − r, up r. Triangle two: slanted 6 + r, down 6 − r.",
+  "Seventy-two pi, minus thirty-six pi, minus eighteen pi. That's <short pause> eighteen pi!": "72π − 36π − 18π. That's 18π!",
+  "Look: that equals the two small circles together. In our first puzzle, too: eight pi and eight pi!": "Look: that equals the two small circles together. In our first puzzle, too: 8π and 8π!",
+  "The semicircle is half of pi times eight squared, which is thirty-two pi. Exactly double!": "The semicircle is half of π × 8², which is 32π. Exactly double!",
+  "Algebra works even when r isn't whole.": "Algebra works even when r isn't whole.",
+  "Choice C, fourteen pi, uses two as the small diameter. Radius one, so each small circle is just pi: thirty-two pi, minus sixteen pi, minus two pi.": "Choice C, 14π, uses 2 as the small diameter. Radius 1, so each small circle is just π: 32π − 16π − 2π.",
+  "Its center, M, is four above O. Its area is pi times four squared: sixteen pi.": "Its center, M, is 4 above O. Its area is π × 4²: 16π.",
+  "Each small circle is pi times two squared, four pi. Two of them make eight pi.": "Each small circle is π × 2², 4π. Two of them make 8π.",
+  "The semicircle is half of pi times twelve squared: seventy-two pi.": "The semicircle is half of π × 12², which is 72π.",
+  "The middle circle is pi times six squared: thirty-six pi.": "The middle circle is π × 6², which is 36π.",
+  "Each small circle is pi times three squared, nine pi. Two of them make eighteen pi.": "Each small circle is π × 3², 9π. Two of them make 18π.",
+  "And no other r works. As r grows, triangle one gets narrower and triangle two gets wider.": "And no other r works. As r grows, triangle one gets narrower and triangle two gets wider."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "The middle circle alone fills exactly half of this semicircle."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "A semicircle has diameter sixteen. Inside it are three circles.",
+    "The middle circle touches the diameter at its center, and touches the arc.",
+    "Two equal small circles each touch the diameter, the arc, and the middle circle.",
+    "What is the area of the shaded region? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The shaded part is the semicircle minus three circles. The small radius is the hidden piece."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "middle",
+   "chapter": "The middle circle",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The diameter is sixteen, so the semicircle's radius is eight.",
+    "The middle circle touches the diameter at its center, O. So its center sits right above O.",
+    "It reaches straight up to the top of the arc, eight above O. That's its diameter, so its radius is four.",
+    "Its center, M, is four above O. Its area is pi times four squared: sixteen pi.",
+    "The semicircle is half of pi times eight squared, which is thirty-two pi. Exactly double!"
+   ]
+  },
+  {
+   "id": "centers",
+   "chapter": "Solution 1: two right triangles",
+   "hold": 0.5,
+   "lines": [
+    "Call the small radius r. The center of the right small circle, P, sits r above the diameter.",
+    "It touches the arc from inside, so O, P and the touching point line up. O to P is eight minus r.",
+    "It touches the middle circle from outside. So M to P is four plus r: radius plus radius.",
+    "Triangle one goes from O, across, then up r to P. Its slanted side is eight minus r.",
+    "Triangle two goes from M, down, then across to P. M is four high and P is r high: four minus r down.",
+    "Its slanted side is four plus r. And both triangles go across the very same distance."
+   ]
+  },
+  {
+   "id": "guess",
+   "hold": 0.8,
+   "lines": [
+    "Let's guess and check! By the Pythagorean theorem, across squared is slanted squared minus short side squared.",
+    "Try r equals one. Triangle one: eight minus one is seven. Seven squared minus one squared: forty-eight.",
+    "Triangle two: four plus one is five, four minus one is three. Five squared minus three squared: sixteen. No match!",
+    "Try r equals two. Triangle one: eight minus two is six. Six squared minus two squared: thirty-two.",
+    "Triangle two: four plus two is six, four minus two is two. Thirty-two again! So r is two.",
+    "And no other r works. As r grows, triangle one gets narrower and triangle two gets wider."
+   ]
+  },
+  {
+   "id": "areas",
+   "hold": 1.0,
+   "lines": [
+    "Each small circle is pi times two squared, four pi. Two of them make eight pi.",
+    "Thirty-two pi, minus sixteen pi, minus eight pi. The shaded area is <short pause> eight pi! Choice A."
+   ]
+  },
+  {
+   "id": "algebra",
+   "chapter": "Solution 2: set them equal",
+   "hold": 0.8,
+   "lines": [
+    "No guessing this time. Eight minus r, squared, is sixty-four, minus sixteen r, plus r squared.",
+    "Take away the short side squared, r squared. Triangle one's across squared is sixty-four minus sixteen r.",
+    "Four plus r, squared, is sixteen, plus eight r, plus r squared.",
+    "Take away four minus r, squared: sixteen, minus eight r, plus r squared. Sixteen r is left.",
+    "So sixty-four minus sixteen r equals sixteen r. Then sixty-four equals thirty-two r, and r is two!",
+    "Algebra works even when r isn't whole."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, twelve pi, takes away only ONE small circle: thirty-two pi, minus sixteen pi, minus four pi.",
+    "Choice C, fourteen pi, uses two as the small diameter. Radius one, so each small circle is just pi: thirty-two pi, minus sixteen pi, minus two pi.",
+    "Choice D, sixteen pi, is what you'd get if you forgot the small circles: thirty-two pi minus sixteen pi.",
+    "Choice E, forty pi, is what you'd get from the WHOLE circle: sixty-four pi, minus sixteen pi, minus eight pi."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: diameter twenty-four",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same picture, but now the diameter is twenty-four. What is the shaded area?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Diameter twenty-four: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The radius is twelve, half of twenty-four. The middle circle's radius is six, half of twelve.",
+    "Triangle one: slanted twelve minus r, up r. Triangle two: slanted six plus r, down six minus r.",
+    "Everything grew by half, so try r equals three. Both triangles: nine squared minus three squared, seventy-two!",
+    "The semicircle is half of pi times twelve squared: seventy-two pi.",
+    "The middle circle is pi times six squared: thirty-six pi.",
+    "Each small circle is pi times three squared, nine pi. Two of them make eighteen pi.",
+    "Seventy-two pi, minus thirty-six pi, minus eighteen pi. That's <short pause> eighteen pi!",
+    "Look: that equals the two small circles together. In our first puzzle, too: eight pi and eight pi!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: when circles touch, join the centers and build right triangles.",
+    "Grab a compass, invent your own version, and I'll see you soon!"
+   ]
+  }
+ ]
+}

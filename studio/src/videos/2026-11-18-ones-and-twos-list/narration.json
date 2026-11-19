@@ -1,0 +1,171 @@
+{
+ "title": "The 100th Ones-and-Twos Number | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In increasing order, it goes one, two, eleven, twelve, twenty-one, twenty-two, one hundred eleven, and so on.": "In increasing order, it goes 1, 2, 11, 12, 21, 22, 111, and so on.",
+  "What is the one hundredth number in the list? Here are the choices.": "What is the 100th number in the list? Here are the choices.",
+  "Number ninety-five is the smallest six-digit number starting with two: two one one one one one.": "Number 95 is the smallest six-digit number starting with 2: 211111.",
+  "Two one one one one one, two one one one one two, two one one one two one, two one one one two two.": "211111, 211112, 211121, 211122",
+  "Those are numbers ninety-five to ninety-eight. Next, two one one two one one is number ninety-nine.": "Those are numbers 95 to 98. Next, 211211 is number 99.",
+  "Last, two one one two one two is number one hundred. The answer is <short pause> choice B!": "Last, 211212 is number 100. The answer is choice B!",
+  "In binary, the place values double: one, two, four, eight, sixteen, thirty-two, sixty-four.": "In binary, the place values double: 1, 2, 4, 8, 16, 32, 64.",
+  "Take a number from our list. Turn each one into a zero, each two into a one, then put a one in front.": "Take a number from our list. Turn each 1 into a 0, each 2 into a 1, then put a 1 in front.",
+  "The first number, one, becomes zero, then one zero. In binary, that's two.": "The first number, 1, becomes 0, then 10. In binary, that's 2.",
+  "The fourth number, twelve, becomes zero one, then one zero one. In binary, that's five.": "The fourth number, 12, becomes 01, then 101. In binary, that's 5.",
+  "Each time, the binary number is one more than the position! Two for the first, five for the fourth.": "Each time, the binary number is 1 more than the position! 2 for the first, 5 for the fourth.",
+  "So the hundredth number's code is one hundred one. That's sixty-four plus thirty-two plus four plus one.": "So the 100th number's code is 101. That's 64 + 32 + 4 + 1.",
+  "In binary, that's one one zero zero one zero one. Drop the front one, and turn zeros into ones and ones into twos.": "In binary, that's 1100101. Drop the front 1, and turn 0s into 1s and 1s into 2s.",
+  "It's what you'd get if you summed one plus two plus four, up to thirty-two. That's sixty-three, one too many.": "It's what you'd get if you summed 1 + 2 + 4, up to 32. That's 63, one too many.",
+  "It's what you'd get if you started the twos group at number ninety-four. But number ninety-four is one, two, two, two, two, two.": "It's what you'd get if you started the 2s group at number 94. But number 94 is 122222.",
+  "Choice E turns one hundred itself into binary: sixty-four plus thirty-two plus four, one, one, zero, zero, one, zero, zero.": "Choice E turns 100 itself into binary: 64 + 32 + 4, 1100100.",
+  "Your turn! Now the list uses only fours and sevens: four, seven, forty-four, forty-seven, seventy-four, and so on.": "Your turn! Now the list uses only 4s and 7s: 4, 7, 44, 47, 74, and so on.",
+  "What is the fiftieth number in this list?": "What is the 50th number in this list?",
+  "Let's count by length again: two, four, eight, sixteen. That's thirty numbers, up to four digits.": "Let's count by length again: 2, 4, 8, 16. That's 30 numbers, up to four digits.",
+  "Next come five-digit numbers starting with four. Four digits are left, so sixteen more. Thirty plus sixteen is forty-six.": "Next come five-digit numbers starting with 4. Four digits are left, so 16 more. 30 + 16 is 46.",
+  "So number forty-seven is seven four four four four. Then seven four four four seven, and seven four four seven four.": "So number 47 is 74444. Then 74447, and 74474.",
+  "Now the traps. Choice A, digits two, one, one, two, one, one, is number ninety-nine, one step too early.": "Now the traps. Choice A, 211211, is number 99, one step too early.",
+  "Choice C, digits two, one, one, two, two, one, is number one hundred one, one step too late.": "Choice C, 211221, is number 101, one step too late.",
+  "That's forty-seven to forty-nine. Number fifty is <short pause> the digits seven, four, four, seven, seven!": "That's 47 to 49. Number 50 is 74477!",
+  "With one digit, we have one and two. That's two numbers.": "With one digit, we have 1 and 2. That's 2 numbers.",
+  "Why? The codes count up in step with the list, so they hit every number from two up.": "Why? The codes count up in step with the list, so they hit every number from 2 up.",
+  "Two one one two one two again! This one shines when the position is huge.": "211212 again! This one shines when the position is huge.",
+  "Choice D skips the one-digit numbers, one and two, so it lands two steps late, on number one hundred two.": "Choice D skips the 1-digit numbers, 1 and 2, so it lands two steps late, on number 102.",
+  "Writing out a hundred numbers takes ages. Let's count in big chunks instead.": "Writing out a hundred numbers takes ages. Let's count in big chunks instead."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Only ones and twos. Can you jump straight to number one hundred without listing them all?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Here's a list of every positive whole number whose digits are all ones and twos.",
+    "In increasing order, it goes one, two, eleven, twelve, twenty-one, twenty-two, one hundred eleven, and so on.",
+    "What is the one hundredth number in the list? Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Writing out a hundred numbers takes ages. Let's count in big chunks instead."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-lengths",
+   "chapter": "Solution 1: count by length",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's sort the list by how many digits each number has.",
+    "With one digit, we have one and two. That's two numbers.",
+    "With two digits, two choices each: four. Each extra digit doubles it: eight, sixteen, thirty-two.",
+    "Two plus four plus eight plus sixteen plus thirty-two is sixty-two. That's every number up to five digits."
+   ]
+  },
+  {
+   "id": "sol1-six",
+   "hold": 0.6,
+   "lines": [
+    "Six-digit numbers come next, right after number sixty-two. The ones starting with one come first.",
+    "After that first one, five digits are left. Two choices each gives thirty-two numbers again.",
+    "Sixty-two plus thirty-two is ninety-four. So the starts-with-one group ends at number ninety-four.",
+    "Number ninety-five is the smallest six-digit number starting with two: two one one one one one."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.0,
+   "lines": [
+    "From ninety-five up to one hundred is six numbers. Let's list them in order.",
+    "Two one one one one one, two one one one one two, two one one one two one, two one one one two two.",
+    "Those are numbers ninety-five to ninety-eight. Next, two one one two one one is number ninety-nine.",
+    "Last, two one one two one two is number one hundred. The answer is <short pause> choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the binary trick",
+   "hold": 1.0,
+   "lines": [
+    "Here's a shortcut. It uses binary, where computers count with only zeros and ones.",
+    "In binary, the place values double: one, two, four, eight, sixteen, thirty-two, sixty-four.",
+    "Take a number from our list. Turn each one into a zero, each two into a one, then put a one in front.",
+    "The first number, one, becomes zero, then one zero. In binary, that's two.",
+    "The fourth number, twelve, becomes zero one, then one zero one. In binary, that's five.",
+    "Each time, the binary number is one more than the position! Two for the first, five for the fourth.",
+    "Why? The codes count up in step with the list, so they hit every number from two up.",
+    "So the hundredth number's code is one hundred one. That's sixty-four plus thirty-two plus four plus one.",
+    "In binary, that's one one zero zero one zero one. Drop the front one, and turn zeros into ones and ones into twos.",
+    "Two one one two one two again! This one shines when the position is huge."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice A, digits two, one, one, two, one, one, is number ninety-nine, one step too early.",
+    "It's what you'd get if you summed one plus two plus four, up to thirty-two. That's sixty-three, one too many.",
+    "Choice C, digits two, one, one, two, two, one, is number one hundred one, one step too late.",
+    "It's what you'd get if you started the twos group at number ninety-four. But number ninety-four is one, two, two, two, two, two.",
+    "Choice D skips the one-digit numbers, one and two, so it lands two steps late, on number one hundred two.",
+    "Choice E turns one hundred itself into binary: sixty-four plus thirty-two plus four, one, one, zero, zero, one, zero, zero.",
+    "Swap the digits, and you get choice E. It skipped the plus one, and it kept the front one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: fours and sevens",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now the list uses only fours and sevens: four, seven, forty-four, forty-seven, seventy-four, and so on.",
+    "What is the fiftieth number in this list?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause now, and count it in chunks!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Fours and sevens: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Let's count by length again: two, four, eight, sixteen. That's thirty numbers, up to four digits.",
+    "Next come five-digit numbers starting with four. Four digits are left, so sixteen more. Thirty plus sixteen is forty-six.",
+    "So number forty-seven is seven four four four four. Then seven four four four seven, and seven four four seven four.",
+    "That's forty-seven to forty-nine. Number fifty is <short pause> the digits seven, four, four, seven, seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: count the list in chunks. With two digits to choose from, each extra place doubles the count.",
+    "Then split by the first digit to jump close, and list only the last few.",
+    "Happy counting, and see you at the next puzzle!"
+   ]
+  }
+ ]
+}

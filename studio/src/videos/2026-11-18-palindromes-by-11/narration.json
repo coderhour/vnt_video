@@ -1,0 +1,168 @@
+{
+ "title": "Palindromes and 11: No Digit Fits 16?61 | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "One, six, blank, six, one. Eleven never divides it!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's the AMC 8-style question. A palindrome reads the same forward and backward.",
+    "How many five-digit palindromes are divisible by eleven?",
+    "Choice A is seventy-four, B is eighty-one, C is eighty-two, D is eighty-six, and E is ninety.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A five-digit palindrome looks like a, b, c, b, a. For example, one, two, three, two, one.",
+    "The first digit can't be zero, or the number isn't five digits long."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: the eleven rule",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Here's the test for eleven: add and subtract the digits in turn.",
+    "If you land on zero, eleven, negative eleven, or any multiple of eleven, then eleven divides the number.",
+    "Try one, two, two, two, one. One minus two, plus two, minus two, plus one is zero."
+   ]
+  },
+  {
+   "id": "sol1-score",
+   "hold": 0.8,
+   "lines": [
+    "Now use it on a, b, c, b, a. That's a minus b, plus c, minus b, plus a.",
+    "Gather the letters: two a, minus two b, plus c. Let's call that the score.",
+    "Two a minus two b is two times the difference, a minus b. So the score is twice the difference, plus c."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 0.8,
+   "lines": [
+    "Let's make a table. The difference runs from one minus nine, negative eight, up to nine minus zero, nine.",
+    "When the difference is zero, the score is just c. So c is zero.",
+    "Difference one: the score is two plus c. To reach eleven, c is nine.",
+    "Each step adds two to twice the difference, so c drops by two. Seven, five, three, one.",
+    "Difference six: twelve plus c. Eleven is too small, and twenty-two needs c to be ten. No digit works!",
+    "Differences seven, eight and nine reach twenty-two with c equal to eight, six and four.",
+    "Going down, minus one to minus four reach zero with c equal to two, four, six and eight.",
+    "Difference minus five: minus ten plus c. Zero needs c to be ten, and minus eleven is too low. Stuck again!",
+    "Minus six, minus seven and minus eight reach minus eleven with c equal to one, three and five."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "Solution 1: count the pairs",
+   "hold": 1.0,
+   "lines": [
+    "Now count. Digit a runs from one to nine, and digit b from zero to nine. Nine times ten is ninety pairs.",
+    "The difference is six for six zero, seven one, eight two and nine three. Four stuck pairs.",
+    "It's minus five for one six, two seven, three eight and four nine. There's our one, six!",
+    "Four plus four is eight. Every other pair gets one middle digit, so ninety minus eight is <short pause> eighty-two! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: hunt for the ten",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Fix a and b, and raise c by one. The score goes up by one too.",
+    "Ten digits give ten scores in a row. Multiples of eleven are eleven apart, so at most one c works.",
+    "Pretend c could be ten. That makes eleven scores in a row, so exactly one is a multiple of eleven.",
+    "A pair is stuck only when that one needs c to be ten. That score is twice the difference, plus ten.",
+    "The difference runs from minus eight to nine, so that score runs from minus six to twenty-eight.",
+    "It's always even, so it can't be eleven. Only zero or twenty-two work: a difference of negative five, or six.",
+    "Same eight stuck pairs, with no big table! Pick this way when only the few failing cases matter."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, ninety, is what you'd get if you counted every pair and skipped the middle-digit check.",
+    "Choice D, eighty-six, is what you'd get if you only tried a bigger than b, and missed the negative differences. Ninety minus four.",
+    "Choice B, eighty-one, is what you'd get if b couldn't be zero: nine times nine pairs, with no check.",
+    "Choice A, seventy-four, is what you'd get with that slip AND the check. Six zero drops out, leaving seven stuck pairs.",
+    "Eighty-one minus seven is seventy-four. But b CAN be zero, like one, zero, nine, zero, one.",
+    "Here's the habit: a middle digit only goes up to nine. Always check that the digit you need exists."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: even palindromes",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many five-digit palindromes are EVEN, and divisible by eleven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "The last digit is even, and it matches the first. So digit a is two, four, six or eight.",
+    "Four choices for a, times ten for b. That's forty pairs.",
+    "The score is the same, so the same differences are stuck. Six gives six zero and eight two.",
+    "Minus five gives two seven and four nine. Forty minus four is <short pause> thirty-six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "The big idea: the eleven rule gives every palindrome a score. Then count the pairs where some middle digit fits.",
+    "Next time you spot a palindrome, give it the eleven test. Happy palindrome hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Try one, two, two, two, one. One minus two, plus two, minus two, plus one is zero.": "Try 1, 2, 2, 2, 1. 1 − 2 + 2 − 2 + 1 = 0.",
+  "Two a minus two b is two times the difference, a minus b. So the score is twice the difference, plus c.": "2a − 2b is 2 times the difference, a − b. So the score is twice the difference, plus c.",
+  "Going down, minus one to minus four reach zero with c equal to two, four, six and eight.": "Going down, −1 to −4 reach 0 with c equal to 2, 4, 6 and 8.",
+  "Now count. Digit a runs from one to nine, and digit b from zero to nine. Nine times ten is ninety pairs.": "Now count. Digit a runs from 1 to 9, and digit b from 0 to 9. 9 times 10 is 90 pairs.",
+  "The difference is six for six zero, seven one, eight two and nine three. Four stuck pairs.": "The difference is 6 for (6, 0), (7, 1), (8, 2) and (9, 3). 4 stuck pairs.",
+  "It's minus five for one six, two seven, three eight and four nine. There's our one, six!": "It's −5 for (1, 6), (2, 7), (3, 8) and (4, 9). There's our 1, 6!",
+  "Choice A, seventy-four, is what you'd get with that slip AND the check. Six zero drops out, leaving seven stuck pairs.": "Choice A, 74, is what you'd get with that slip AND the check. (6, 0) drops out, leaving 7 stuck pairs.",
+  "The score is the same, so the same differences are stuck. Six gives six zero and eight two.": "The score is the same, so the same differences are stuck. 6 gives (6, 0) and (8, 2).",
+  "Minus five gives two seven and four nine. Forty minus four is <short pause> thirty-six!": "−5 gives (2, 7) and (4, 9). 40 − 4 is 36!",
+  "Difference minus five: minus ten plus c. Zero needs c to be ten, and minus eleven is too low. Stuck again!": "Difference −5: −10 plus c. 0 needs c to be 10, and −11 is too low. Stuck again!",
+  "Minus six, minus seven and minus eight reach minus eleven with c equal to one, three and five.": "−6, −7 and −8 reach −11 with c equal to 1, 3 and 5.",
+  "If you land on zero, eleven, negative eleven, or any multiple of eleven, then eleven divides the number.": "If you land on 0, 11, −11, or any multiple of 11, then 11 divides the number.",
+  "Let's make a table. The difference runs from one minus nine, negative eight, up to nine minus zero, nine.": "Let's make a table. The difference runs from 1 − 9 = −8, up to 9 − 0 = 9.",
+  "When the difference is zero, the score is just c. So c is zero.": "When the difference is 0, the score is just c. So c is 0.",
+  "Difference one: the score is two plus c. To reach eleven, c is nine.": "Difference 1: the score is 2 plus c. To reach 11, c is 9.",
+  "Eighty-one minus seven is seventy-four. But b CAN be zero, like one, zero, nine, zero, one.": "81 − 7 = 74. But b CAN be 0, like 1, 0, 9, 0, 1.",
+  "It's always even, so it can't be eleven. Only zero or twenty-two work: a difference of negative five, or six.": "It's always even, so it can't be 11. Only 0 or 22 work: a difference of −5, or 6.",
+  "The difference runs from minus eight to nine, so that score runs from minus six to twenty-eight.": "The difference runs from −8 to 9, so that score runs from −6 to 28."
+ }
+}

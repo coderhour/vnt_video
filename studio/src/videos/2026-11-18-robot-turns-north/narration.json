@@ -1,0 +1,151 @@
+{
+ "title": "Stop at Turn 5 and This Robot Faces South | AMC 8 Angles",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "So after n turns, the total is twelve times the sum one plus two plus three, all the way up to n.": "So after n turns, the total is 12 × (1 + 2 + 3 + … + n).",
+  "Each column adds to n plus one, and there are n columns. That makes double the sum.": "Each column adds to n + 1, and there are n columns. That makes double the sum.",
+  "So the sum is half of n times n plus one. Twelve times that is six times n times n plus one.": "So the sum is n × (n + 1) / 2. 12 times that is 6 × n × (n + 1).",
+  "That must be a multiple of three hundred sixty. Divide both by six: n times n plus one must be a multiple of sixty.": "That must be a multiple of 360. Divide both by 6: n × (n + 1) must be a multiple of 60.",
+  "Sixty is four times three times five. So n times n plus one needs a four, a three, and a five inside it.": "60 = 4 × 3 × 5. So n × (n + 1) needs a 4, a 3, and a 5 inside it.",
+  "n and n plus one are next-door numbers, so one of them is odd. The whole four must sit in the other one.": "n and n + 1 are next-door numbers, so one of them is odd. The whole 4 must sit in the other one.",
+  "For the five, n or n plus one is a multiple of five. So n is four, five, nine, ten, fourteen, fifteen, and so on.": "For the 5, n or n + 1 is a multiple of 5. So n is 4, 5, 9, 10, 14, 15, and so on.",
+  "Let's list those sums. Each one adds the next number: one, then one plus two is three, then three plus three is six.": "Let's list those sums. Each one adds the next number: 1, then 1 + 2 = 3, then 3 + 3 = 6.",
+  "Here's a shortcut with no listing. Write one plus two up to n forwards, and again backwards underneath.": "Here's a shortcut with no listing. Write 1 + 2 + … + n forwards, and again backwards underneath.",
+  "So the sum one plus two up to n must be a multiple of thirty-six.": "So the sum 1 + 2 + … + n must be a multiple of 36.",
+  "Let's add up the turns. Turn number one is twelve times one, turn two is twelve times two.": "Let's add up the turns. Turn 1 is 12 × 1, turn 2 is 12 × 2.",
+  "Which pairs also hold a multiple of four? The first two are four and five, then fifteen and sixteen.": "Which pairs also hold a multiple of 4? The first two are 4 and 5, then 15 and 16.",
+  "Choice B, nine, is south too. The ninth sum is forty-five, so five hundred forty degrees: one and a half turns.": "Choice B, 9, is south too. The ninth sum is 45, so 540 degrees: 1½ turns.",
+  "Choice C, fourteen, is south again. The sum is one hundred five, so one thousand two hundred sixty degrees: three and a half turns.": "Choice C, 14, is south again. The sum is 105, so 1260 degrees: 3½ turns.",
+  "Thirty-six is the eighth sum. So it takes eight turns! Ten times thirty-six is three hundred sixty, one full turn.": "36 is the eighth sum. So it takes 8 turns! 10 × 36 = 360, one full turn."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Answer five here, and this robot ends up staring due south."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "A robot faces north.",
+    "Its first turn is twelve degrees to the right. Its second is twenty-four degrees, its third thirty-six.",
+    "Each turn is twelve degrees more than the last.",
+    "After how many turns does it first face north again?",
+    "The choices are five, nine, fourteen, fifteen, and thirty.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "We only check where the robot stops after each turn. Passing north mid-turn doesn't count.",
+    "Facing north means it has turned a whole number of full turns. One full turn is three hundred sixty degrees."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: add up the turns",
+   "hold": 0.5,
+   "lines": [
+    "Let's add up the turns. Turn number one is twelve times one, turn two is twelve times two.",
+    "So after n turns, the total is twelve times the sum one plus two plus three, all the way up to n.",
+    "Let's list those sums. Each one adds the next number: one, then one plus two is three, then three plus three is six.",
+    "Keep going: ten, fifteen, twenty-one, twenty-eight, thirty-six, forty-five, fifty-five.",
+    "Next come sixty-six, seventy-eight, ninety-one, one hundred five, and one hundred twenty."
+   ]
+  },
+  {
+   "id": "sol1-find",
+   "hold": 1.0,
+   "lines": [
+    "We need twelve times the sum to be a multiple of three hundred sixty. And three hundred sixty is twelve times thirty.",
+    "So the sum itself must be a multiple of thirty.",
+    "Scan the list. Thirty, sixty and ninety never show up. The first multiple of thirty is one hundred twenty.",
+    "Check: twelve times one hundred twenty is one thousand four hundred forty degrees. That's four full turns!",
+    "One hundred twenty is the fifteenth sum. So the robot faces north after <short pause> fifteen turns! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: next-door numbers",
+   "hold": 0.6,
+   "lines": [
+    "Here's a shortcut with no listing. Write one plus two up to n forwards, and again backwards underneath.",
+    "Each column adds to n plus one, and there are n columns. That makes double the sum.",
+    "So the sum is half of n times n plus one. Twelve times that is six times n times n plus one.",
+    "That must be a multiple of three hundred sixty. Divide both by six: n times n plus one must be a multiple of sixty.",
+    "Sixty is four times three times five. So n times n plus one needs a four, a three, and a five inside it.",
+    "n and n plus one are next-door numbers, so one of them is odd. The whole four must sit in the other one.",
+    "For the five, n or n plus one is a multiple of five. So n is four, five, nine, ten, fourteen, fifteen, and so on.",
+    "Which pairs also hold a multiple of four? The first two are four and five, then fifteen and sixteen.",
+    "Four times five is twenty, and twenty is not a multiple of three. Fifteen times sixteen is two hundred forty, which is sixty times four. So n is fifteen!",
+    "When would you pick this one? When the answer is far down the list, and listing would take forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, five, is the trap from the start. The fifth sum is fifteen, and twelve times fifteen is one hundred eighty degrees.",
+    "That's only a half turn. The robot faces due south, not north!",
+    "Choice B, nine, is south too. The ninth sum is forty-five, so five hundred forty degrees: one and a half turns.",
+    "Choice C, fourteen, is south again. The sum is one hundred five, so one thousand two hundred sixty degrees: three and a half turns.",
+    "Fifteen, forty-five and one hundred five are multiples of fifteen, but not of thirty. That's south, every time.",
+    "Choice E, thirty, is what you'd get if every turn were twelve degrees. Three hundred sixty over twelve is thirty.",
+    "But the turns grow: twelve, twenty-four, thirty-six. So the robot gets back to north much sooner."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The same robot faces north. Now its turns are ten degrees, twenty, thirty, and so on.",
+    "Each turn is ten degrees more than the last. After how many turns does it first face north again?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, find how many turns, and comment your answer!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Ten times the sum must be a multiple of three hundred sixty. And three hundred sixty is ten times thirty-six.",
+    "So the sum one plus two up to n must be a multiple of thirty-six.",
+    "The sums go one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six.",
+    "Thirty-six is the eighth sum. So it takes eight turns! Ten times thirty-six is three hundred sixty, one full turn."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: add up all the turns so far, then find when that's a whole number of full turns.",
+    "And watch for half turns. Landing one hundred eighty degrees from north means facing south!",
+    "Keep those ideas spinning. See you at the next one!"
+   ]
+  }
+ ]
+}

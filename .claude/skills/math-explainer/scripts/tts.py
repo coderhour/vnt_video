@@ -121,7 +121,7 @@ def num_words(n):
 
 MATH_WORDS = [  # what a transcriber writes -> how a script line says it
     (r"(\d)\s*/\s*(\d+)(?:st|nd|rd|th)\b", r"\1/\2"),  # "1/5th" for "one fifth"
-    (r"\b1\s*/\s*2\b|\b(?:a|one)[\s-]half\b|\bone over two\b", " half "), 
+    (r"(?<![*×]\s)(?<![*×])\b1\s*/\s*2\b|\b(?:a|one)[\s-]half\b|\bone over two\b", " half "),  # but "1 * 1 / 2" is one times one over two 
     (r"square root of", " root "), (r"√", " root "), (r"²|\s*\^\s*2\b", " squared "), (r"°", " degrees "),
     (r"(?<=[a-z])-(?=[a-z])", " "),
     (r"\b(\d{1,2}):00\b", r"\1 o'clock"), (r"(\d)\s+half\b", r"\1 and half"),  # "5 1/2" (1/2 is already "half") = "five and a half"
@@ -141,7 +141,7 @@ MATH_WORDS = [  # what a transcriber writes -> how a script line says it
       for o, n in [("sixth", "six"), ("seventh", "seven"), ("eighth", "eight"), ("ninth", "nine"), ("tenth", "ten"), ("eleventh", "eleven"),
                    ("twelfth", "twelve"), ("thirteenth", "thirteen"), ("fifteenth", "fifteen"), ("sixteenth", "sixteen"), ("seventeenth", "seventeen")]],
     # ponytail: plural only ("four tenths"); "one tenth" stays, since "tenth" alone is usually an ordinal
-    (r"(?<=\d)\s*km\b|\bkm\b|\bkilometer\b", " kilometers "), (r"\banne\b", "ann"), (r"\bjoe\b", "jo"), (r"\bbeau\b", "bo"), (r"\ballie\b|\bally\b|\bollie\b|\boli\b", "ali"), (r"\bbia\b|\bbeah\b|\bbee\b", "bea"), (r"\$\s*(\d+)", r"\1 dollars"),  # sound-alike spellings
+    (r"(?<=\d)\s*km\b|\bkm\b|\bkilometer\b", " kilometers "), (r"\banne\b", "ann"), (r"\banna\b", "ana"), (r"\bquinn\b", "quin"), (r"\bleaders?\b", "liters"), (r"\bjoe\b", "jo"), (r"\bbeau\b", "bo"), (r"\ballie\b|\bally\b|\bollie\b|\boli\b", "ali"), (r"\bbia\b|\bbeah\b|\bbee\b", "bea"), (r"\$\s*0?\.(\d\d)\b", r"\1 cents"), (r"\$\s*1\b(?![.,]\d)", "1 dollar"), (r"\$\s*(\d+)", r"\1 dollars"),  # sound-alike spellings
     (r"\bdivided(?: by)?\b", " over "),  # "5 and 1/2", "11/2" for "divided by"
 ]
 ORD = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth", "twelve": "twelfth"}
@@ -171,7 +171,7 @@ def words(text):
     t = re.sub(r"\b(eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen) hundred\b",  # "fourteen hundred" = "one thousand four hundred"
                lambda m: "one thousand " + num_words(TEENS_N[m.group(1)] - 10) + " hundred", t)
     t = re.sub(r"\b(?:one|a) hundred\b", "hundred", t)  # "our hundred" vs "100"
-    t = re.sub(r"\bone\s+over\s+two\b", " half ", t)  # "1 over 2" only becomes words here
+    t = re.sub(r"\bone\s+over\s+two\b", lambda m: m.group() if re.search(r"times\s*$", t[:m.start()]) else " half ", t)  # not "one times one over two"  # "1 over 2" only becomes words here
     out, run = [], False  # spelled letters "P A B" vs "PAB": join runs of single letters
     for w in re.findall(r"[a-z']+|LAUGH", t):
         if len(w) == 1 and run:
@@ -179,7 +179,7 @@ def words(text):
         else:
             out.append(w)
         run = len(w) == 1 or (run and len(w) == 1)
-    return ["bea" if w == "b" else "equals" if w == "is" else "disc" if w == "disk" else w for w in out]  # "B" is how a transcriber spells the name Bea (same map on both sides)  # "2 + 3 = 5" said "is"
+    return ["bea" if w == "b" else "equals" if w == "is" else "disc" if w == "disk" else "minus" if w == "negative" else w for w in out]  # "B" is how a transcriber spells the name Bea (same map on both sides)  # "2 + 3 = 5" said "is"  # "minus one" is often transcribed "-1" (negative)
 
 
 ZH_DIGITS = "零一二三四五六七八九"

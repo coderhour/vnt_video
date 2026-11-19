@@ -1,0 +1,197 @@
+{
+ "title": "Red Can't Touch Red: How Many Spinners? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Mia paints a game spinner for math club, using only red and blue."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "A spinner is split into six equal sections around a circle.",
+    "Each section is red or blue, so that no two sections that share a side are both red.",
+    "How many different colorings are possible? The spinner doesn't turn, so turned colorings count as different.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Let's number the sections one to six. Two neighbors can't BOTH be red. Blue next to blue is fine.",
+    "And it's a circle, so section six touches section one! Our job: count every allowed coloring."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-few",
+   "chapter": "Solution 1: count the reds",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's sort the colorings by how many reds they have.",
+    "Zero reds: everything is blue. That's one coloring.",
+    "One red: it can go in any of the six sections. Six colorings."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.5,
+   "lines": [
+    "Two reds: pick a section for the first red. Six choices.",
+    "Skip that section and the two neighbors next to it. That leaves three spots for the second red.",
+    "Six times three, but each pair got counted twice, once from each red. Halve it: nine."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 1.2,
+   "lines": [
+    "Three reds: going clockwise, every red needs a blue right after it.",
+    "Three reds and three blues fill all six sections. So the colors take turns.",
+    "Reds in sections one, three and five, or in two, four and six. Two colorings.",
+    "Four reds, or more, would need four blues after them. That's eight sections, but we only have six. So, zero.",
+    "One plus six plus nine plus two. That's <short pause> eighteen! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-row",
+   "chapter": "Solution 2: cut it open",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Snip the spinner between section six and section one, and lay it flat.",
+    "Now it's a straight row of six, and its two ends DON'T touch. Let's start small.",
+    "A row of one: red or blue, two ways. A row of two: blue blue, blue red, or red blue. Three ways.",
+    "Now make a row longer. If it ends in blue, any good row can come before that blue.",
+    "If it ends in red, the one before must be blue. Any good row can come before those two."
+   ]
+  },
+  {
+   "id": "sol2-build",
+   "hold": 0.5,
+   "lines": [
+    "So each count is the sum of the two counts before it. Two plus three is five.",
+    "Then three plus five is eight, five plus eight is thirteen, and eight plus thirteen is twenty-one."
+   ]
+  },
+  {
+   "id": "sol2-tape",
+   "hold": 1.0,
+   "lines": [
+    "Twenty-one rows of six. Now tape the ends back together. Sections six and one touch again!",
+    "So drop the rows where both ends are red. Then sections two and five must be blue.",
+    "The middle two can be blue blue, blue red, or red blue. That's three rows to remove.",
+    "Twenty-one minus three is eighteen. Same answer!",
+    "When would you pick this one? For a big spinner, like twelve sections, where sorting by reds gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, twenty-one, is the straight-row count. It forgets that sections six and one touch.",
+    "Choice A, thirteen, is what you'd get if you only counted colorings with section one blue.",
+    "Then sections two to six make a row of five: thirteen ways. But section one can be RED, too!",
+    "If section one is red, sections two and six are blue, and three to five make a row of three.",
+    "That's five more. Thirteen plus five is eighteen again!",
+    "Choice D, twenty, is twenty-one minus one. That's what you'd get if you dropped just one clashing row.",
+    "That row is red, four blues, then red. But the middle two can hold a red, so there were three to drop.",
+    "Choice B, seventeen, is six plus nine plus two: what you'd get if you forgot that all-blue counts too.",
+    "So here's a great habit: on a circle, always check where the two ends meet."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: seven sections",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now the spinner has seven sections, with the same rule. How many colorings?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Seven sections: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Cut it open into a row of seven. Thirteen plus twenty-one is thirty-four rows.",
+    "Drop the rows with both ends red. Then their second and sixth sections are blue.",
+    "The middle three make a row of three: five ways. Thirty-four minus five is <short pause> twenty-nine!",
+    "Let's check another way. If section one is blue, the other six make a row: twenty-one ways.",
+    "If section one is red, its two neighbors are blue, leaving a row of four: eight ways. Twenty-one plus eight is twenty-nine!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: on a circle, the first and last sections are neighbors too.",
+    "So count the straight row first, then take out the rows where the two ends clash.",
+    "Go color a spinner of your own, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "A spinner is split into six equal sections around a circle.": "A spinner is split into 6 equal sections around a circle.",
+  "Each section is red or blue, so that no two sections that share a side are both red.": "Each section is red or blue, so that no 2 sections that share a side are both red.",
+  "Let's number the sections one to six. Two neighbors can't BOTH be red. Blue next to blue is fine.": "Let's number the sections 1 to 6. 2 neighbors can't BOTH be red. Blue next to blue is fine.",
+  "And it's a circle, so section six touches section one! Our job: count every allowed coloring.": "And it's a circle, so section 6 touches section 1! Our job: count every allowed coloring.",
+  "Zero reds: everything is blue. That's one coloring.": "0 reds: everything is blue. That's 1 coloring.",
+  "One red: it can go in any of the six sections. Six colorings.": "1 red: it can go in any of the 6 sections. 6 colorings.",
+  "Two reds: pick a section for the first red. Six choices.": "2 reds: pick a section for the first red. 6 choices.",
+  "Skip that section and the two neighbors next to it. That leaves three spots for the second red.": "Skip that section and the 2 neighbors next to it. That leaves 3 spots for the second red.",
+  "Six times three, but each pair got counted twice, once from each red. Halve it: nine.": "6 times 3, but each pair got counted twice, once from each red. Halve it: 9.",
+  "Three reds: going clockwise, every red needs a blue right after it.": "3 reds: going clockwise, every red needs a blue right after it.",
+  "Three reds and three blues fill all six sections. So the colors take turns.": "3 reds and 3 blues fill all 6 sections. So the colors take turns.",
+  "Reds in sections one, three and five, or in two, four and six. Two colorings.": "Reds in sections 1, 3 and 5, or in 2, 4 and 6. 2 colorings.",
+  "Four reds, or more, would need four blues after them. That's eight sections, but we only have six. So, zero.": "4 reds, or more, would need 4 blues after them. That's 8 sections, but we only have 6. So, 0.",
+  "One plus six plus nine plus two. That's <short pause> eighteen! Choice C.": "1 + 6 + 9 + 2. That's 18! Choice C.",
+  "Here's another way. Snip the spinner between section six and section one, and lay it flat.": "Here's another way. Snip the spinner between section 6 and section 1, and lay it flat.",
+  "Now it's a straight row of six, and its two ends DON'T touch. Let's start small.": "Now it's a straight row of 6, and its 2 ends DON'T touch. Let's start small.",
+  "A row of one: red or blue, two ways. A row of two: blue blue, blue red, or red blue. Three ways.": "A row of 1: red or blue, 2 ways. A row of 2: blue blue, blue red, or red blue. 3 ways.",
+  "So each count is the sum of the two counts before it. Two plus three is five.": "So each count is the sum of the 2 counts before it. 2 plus 3 is 5.",
+  "Then three plus five is eight, five plus eight is thirteen, and eight plus thirteen is twenty-one.": "Then 3 plus 5 is 8, 5 plus 8 is 13, and 8 plus 13 is 21.",
+  "Twenty-one rows of six. Now tape the ends back together. Sections six and one touch again!": "21 rows of 6. Now tape the ends back together. Sections 6 and 1 touch again!",
+  "So drop the rows where both ends are red. Then sections two and five must be blue.": "So drop the rows where both ends are red. Then sections 2 and 5 must be blue.",
+  "The middle two can be blue blue, blue red, or red blue. That's three rows to remove.": "The middle 2 can be blue blue, blue red, or red blue. That's 3 rows to remove.",
+  "Twenty-one minus three is eighteen. Same answer!": "21 minus 3 is 18. Same answer!",
+  "When would you pick this one? For a big spinner, like twelve sections, where sorting by reds gets long.": "When would you pick this one? For a big spinner, like 12 sections, where sorting by reds gets long.",
+  "Choice E, twenty-one, is the straight-row count. It forgets that sections six and one touch.": "Choice E, 21, is the straight-row count. It forgets that sections 6 and 1 touch.",
+  "Choice A, thirteen, is what you'd get if you only counted colorings with section one blue.": "Choice A, 13, is what you'd get if you only counted colorings with section 1 blue.",
+  "Then sections two to six make a row of five: thirteen ways. But section one can be RED, too!": "Then sections 2 to 6 make a row of 5: 13 ways. But section 1 can be red, too!",
+  "If section one is red, sections two and six are blue, and three to five make a row of three.": "If section 1 is red, sections 2 and 6 are blue, and 3 to 5 make a row of 3.",
+  "That's five more. Thirteen plus five is eighteen again!": "That's 5 more. 13 plus 5 is 18 again!",
+  "Choice D, twenty, is twenty-one minus one. That's what you'd get if you dropped just one clashing row.": "Choice D, 20, is 21 minus 1. That's what you'd get if you dropped just one clashing row.",
+  "That row is red, four blues, then red. But the middle two can hold a red, so there were three to drop.": "That row is red, 4 blues, then red. But the middle 2 can hold a red, so there were 3 to drop.",
+  "Choice B, seventeen, is six plus nine plus two: what you'd get if you forgot that all-blue counts too.": "Choice B, 17, is 6 plus 9 plus 2: what you'd get if you forgot that all-blue counts too.",
+  "So here's a great habit: on a circle, always check where the two ends meet.": "So here's a great habit: on a circle, always check where the 2 ends meet.",
+  "Your turn! Now the spinner has seven sections, with the same rule. How many colorings?": "Your turn! Now the spinner has 7 sections, with the same rule. How many colorings?",
+  "Cut it open into a row of seven. Thirteen plus twenty-one is thirty-four rows.": "Cut it open into a row of 7. 13 plus 21 is 34 rows.",
+  "The middle three make a row of three: five ways. Thirty-four minus five is <short pause> twenty-nine!": "The middle 3 make a row of 3: 5 ways. 34 minus 5 is 29!",
+  "Let's check another way. If section one is blue, the other six make a row: twenty-one ways.": "Let's check another way. If section 1 is blue, the other 6 make a row: 21 ways.",
+  "If section one is red, its two neighbors are blue, leaving a row of four: eight ways. Twenty-one plus eight is twenty-nine!": "If section 1 is red, its 2 neighbors are blue, leaving a row of 4: 8 ways. 21 plus 8 is 29!",
+  "So count the straight row first, then take out the rows where the two ends clash.": "So count the straight row first, then take out the rows where the 2 ends clash."
+ }
+}

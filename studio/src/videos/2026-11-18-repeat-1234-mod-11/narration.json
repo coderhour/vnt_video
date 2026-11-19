@@ -1,0 +1,204 @@
+{
+ "title": "100 Digits of 1234 ÷ 11: What's Left? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A glitchy keyboard types one, two, three, four, over and over. Too long to divide?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "The result is a one-hundred-digit number: one, two, three, four, written again and again.",
+    "What is the remainder when it is divided by eleven?",
+    "The choices are zero, two, four, six, and nine.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each one, two, three, four is a block of four digits.",
+    "One hundred digits divided by four makes twenty-five blocks.",
+    "We want what's left over after we take out as many elevens as we can."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "chapter": "Solution 1: block by block",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! This number is far too long to divide. So let's start with one block.",
+    "One block is one thousand two hundred thirty-four.",
+    "Eleven times one hundred twelve is one thousand two hundred thirty-two. So two are left over!"
+   ]
+  },
+  {
+   "id": "sol1-slide",
+   "hold": 0.8,
+   "lines": [
+    "Now two blocks. The first block slides over four places, so it gets multiplied by ten thousand.",
+    "Here's the key. Ten thousand is nine thousand nine hundred ninety-nine, plus one.",
+    "And nine thousand nine hundred ninety-nine is eleven times nine hundred nine. All elevens!",
+    "So the block that slid is a pile of elevens, plus one more plain block.",
+    "That plain block leaves two. So two blocks leave two plus two, which is four.",
+    "Every slide multiplies by ten thousand again. So every block, wherever it sits, leaves two."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "Twenty-five blocks, two each. Twenty-five times two is fifty.",
+    "But a remainder must be smaller than eleven. Fifty is four elevens, forty-four, plus six.",
+    "The answer is <short pause> six! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the plus-minus trick",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Ten is eleven minus one, so when we divide by eleven, a ten acts like minus one.",
+    "A hundred is ninety-nine plus one, and ninety-nine is nine elevens. So a hundred acts like plus one.",
+    "A thousand is ten hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.",
+    "One block, from the right: four minus three, plus two, minus one. That's two, just like before!",
+    "Every block has four digits, so every block starts on a plus. Each one gives two.",
+    "Twenty-five blocks, two each, give fifty. And fifty leaves six. Same answer!",
+    "Use this trick for any big number divided by eleven. If the total goes negative, add elevens."
+   ]
+  },
+  {
+   "id": "sol3",
+   "chapter": "Solution 3: chunks of two",
+   "hold": 0.8,
+   "lines": [
+    "One more way. A hundred acts like plus one, so two-digit chunks just add up!",
+    "Each block splits into twelve and thirty-four. Twelve plus thirty-four is forty-six.",
+    "Twenty-five blocks: twenty-five times forty-six is one thousand one hundred fifty.",
+    "Eleven times one hundred four is one thousand one hundred forty-four. Six left over, again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, zero, is what you'd get with plus and minus on two-digit chunks.",
+    "Thirty-four minus twelve is twenty-two.",
+    "Twenty-two times twenty-five is five hundred fifty, which is eleven times fifty.",
+    "But a hundred acts like plus one, so two-digit chunks never flip signs.",
+    "Choice B, two, is the remainder of just one block. You still have to count all twenty-five blocks.",
+    "Choice C, four, is what you'd get from the last digit alone. The last digit works for ten, not eleven.",
+    "Choice E, nine, comes from starting the signs on the left, and stopping at one block.",
+    "One minus two, plus three, minus four.",
+    "That's minus two, and adding eleven makes nine. Start at the ones digit, and count every block!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 2468 on repeat",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A sixty-digit number is two, four, six, eight, written again and again.",
+    "What is the remainder when it is divided by eleven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and solve it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "2468 on repeat: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Sixty digits divided by four is fifteen blocks.",
+    "One block: eight minus six, plus four, minus two. That's four.",
+    "Check: two thousand four hundred sixty-eight is eleven times two hundred twenty-four, plus four.",
+    "Fifteen blocks times four is sixty. Fifty-five is five elevens, so sixty leaves <short pause> five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: split a long repeating number into blocks.",
+    "Find what one block leaves, find what sliding a block does, then count the blocks.",
+    "Keep slicing big numbers into blocks. See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "The result is a one-hundred-digit number: one, two, three, four, written again and again.": "The result is a 100-digit number: 1, 2, 3, 4, written again and again.",
+  "What is the remainder when it is divided by eleven?": "What is the remainder when it is divided by 11?",
+  "The choices are zero, two, four, six, and nine.": "The choices are 0, 2, 4, 6, and 9.",
+  "Hi, I'm Vantee.": "Hi, I'm Vantee.",
+  "Each one, two, three, four is a block of four digits.": "Each 1, 2, 3, 4 is a block of four digits.",
+  "One hundred digits divided by four makes twenty-five blocks.": "100 digits divided by 4 makes 25 blocks.",
+  "We want what's left over after we take out as many elevens as we can.": "We want what's left over after we take out as many elevens as we can.",
+  "Comment your answer, then pause the video and give it a go!": "Comment your answer, then pause the video and give it a go!",
+  "Welcome back! This number is far too long to divide. So let's start with one block.": "Welcome back! This number is far too long to divide. So let's start with one block.",
+  "One block is one thousand two hundred thirty-four.": "One block is 1,234.",
+  "Eleven times one hundred twelve is one thousand two hundred thirty-two. So two are left over!": "11 times 112 is 1,232. So 2 are left over!",
+  "Now two blocks. The first block slides over four places, so it gets multiplied by ten thousand.": "Now two blocks. The first block slides over four places, so it gets multiplied by 10,000.",
+  "Here's the key. Ten thousand is nine thousand nine hundred ninety-nine, plus one.": "Here's the key. 10,000 is 9,999, plus one.",
+  "And nine thousand nine hundred ninety-nine is eleven times nine hundred nine. All elevens!": "And 9,999 is 11 times 909. All elevens!",
+  "So the block that slid is a pile of elevens, plus one more plain block.": "So the block that slid is a pile of elevens, plus one more plain block.",
+  "That plain block leaves two. So two blocks leave two plus two, which is four.": "That plain block leaves 2. So 2 blocks leave 2 plus 2, which is 4.",
+  "Every slide multiplies by ten thousand again. So every block, wherever it sits, leaves two.": "Every slide multiplies by 10,000 again. So every block, wherever it sits, leaves 2.",
+  "Twenty-five blocks, two each. Twenty-five times two is fifty.": "25 blocks, 2 each. 25 times 2 is 50.",
+  "But a remainder must be smaller than eleven. Fifty is four elevens, forty-four, plus six.": "But a remainder must be smaller than 11. 50 is 4 elevens, 44, plus 6.",
+  "The answer is <short pause> six! Choice D.": "The answer is 6! Choice D.",
+  "A hundred is ninety-nine plus one, and ninety-nine is nine elevens. So a hundred acts like plus one.": "A hundred is 99 plus 1, and 99 is 9 elevens. So a hundred acts like plus 1.",
+  "A thousand is ten hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.": "A thousand is 10 hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.",
+  "One block, from the right: four minus three, plus two, minus one. That's two, just like before!": "One block, from the right: 4 minus 3, plus 2, minus 1. That's 2, just like before!",
+  "Every block has four digits, so every block starts on a plus. Each one gives two.": "Every block has 4 digits, so every block starts on a plus. Each one gives 2.",
+  "Twenty-five blocks, two each, give fifty. And fifty leaves six. Same answer!": "25 blocks, 2 each, give 50. And 50 leaves 6. Same answer!",
+  "Use this trick for any big number divided by eleven. If the total goes negative, add elevens.": "Use this trick for any big number divided by 11. If the total goes negative, add elevens.",
+  "Each block splits into twelve and thirty-four. Twelve plus thirty-four is forty-six.": "Each block splits into 12 and 34. 12 plus 34 is 46.",
+  "Twenty-five blocks: twenty-five times forty-six is one thousand one hundred fifty.": "25 blocks: 25 times 46 is 1,150.",
+  "Eleven times one hundred four is one thousand one hundred forty-four. Six left over, again!": "11 times 104 is 1,144. 6 left over, again!",
+  "Choice A, zero, is what you'd get with plus and minus on two-digit chunks.": "Choice A, 0, is what you'd get with plus and minus on two-digit chunks.",
+  "Thirty-four minus twelve is twenty-two.": "34 minus 12 is 22.",
+  "Twenty-two times twenty-five is five hundred fifty, which is eleven times fifty.": "22 times 25 is 550, which is 11 times 50.",
+  "But a hundred acts like plus one, so two-digit chunks never flip signs.": "But a hundred acts like plus 1, so two-digit chunks never flip signs.",
+  "Choice B, two, is the remainder of just one block. You still have to count all twenty-five blocks.": "Choice B, 2, is the remainder of just one block. You still have to count all 25 blocks.",
+  "Choice C, four, is what you'd get from the last digit alone. The last digit works for ten, not eleven.": "Choice C, 4, is what you'd get from the last digit alone. The last digit works for 10, not 11.",
+  "That's minus two, and adding eleven makes nine. Start at the ones digit, and count every block!": "That's minus 2, and adding 11 makes 9. Start at the ones digit, and count every block!",
+  "Your turn! A sixty-digit number is two, four, six, eight, written again and again.": "Your turn! A 60-digit number is 2, 4, 6, 8, written again and again.",
+  "Pause the video, and solve it!": "Pause the video, and solve it!",
+  "Sixty digits divided by four is fifteen blocks.": "60 digits divided by 4 is 15 blocks.",
+  "One block: eight minus six, plus four, minus two. That's four.": "One block: 8 minus 6, plus 4, minus 2. That's 4.",
+  "Check: two thousand four hundred sixty-eight is eleven times two hundred twenty-four, plus four.": "Check: 2,468 is 11 times 224, plus 4.",
+  "Fifteen blocks times four is sixty. Fifty-five is five elevens, so sixty leaves <short pause> five!": "15 blocks times 4 is 60. 55 is 5 elevens, so 60 leaves 5!",
+  "The big idea: split a long repeating number into blocks.": "The big idea: split a long repeating number into blocks.",
+  "Find what one block leaves, find what sliding a block does, then count the blocks.": "Find what one block leaves, find what sliding a block does, then count the blocks.",
+  "Keep slicing big numbers into blocks. See you at the next one!": "Keep slicing big numbers into blocks. See you at the next one!",
+  "A glitchy keyboard types one, two, three, four, over and over. Too long to divide?": "A glitchy keyboard types 1, 2, 3, 4, over and over. Too long to divide?",
+  "Here's a faster way. Ten is eleven minus one, so when we divide by eleven, a ten acts like minus one.": "Here's a faster way. 10 is 11 minus 1, so when we divide by 11, a 10 acts like minus 1.",
+  "One more way. A hundred acts like plus one, so two-digit chunks just add up!": "One more way. A hundred acts like plus 1, so two-digit chunks just add up!",
+  "Choice E, nine, comes from starting the signs on the left, and stopping at one block.": "Choice E, 9, comes from starting the signs on the left, and stopping at one block.",
+  "One minus two, plus three, minus four.": "1 minus 2, plus 3, minus 4."
+ }
+}

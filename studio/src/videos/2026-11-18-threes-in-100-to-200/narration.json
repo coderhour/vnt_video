@@ -1,0 +1,181 @@
+{
+ "title": "162 Hides Four 3s: How Many in 100 × … × 200? | AMC 8 Number Theory",
+ "caption_digits": true,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "Most multiples of three hide one three. One hundred sixty-two hides FOUR!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 1,
+   "lines": [
+    "Here's an AMC 8-style question. Multiply every whole number from one hundred to two hundred.",
+    "What is the largest whole number k so that three to the k divides that product?",
+    "The choices are thirty-three, forty-eight, forty-nine, fifty, and ninety-seven.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Three to the k means three times three times three, with k threes.",
+    "So k is how many factors of three hide inside the product, counting repeats.",
+    "Like eighteen: it's two times three times three. That's two threes."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: count in layers",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! A number that isn't a multiple of three adds no threes. So only multiples of three matter.",
+    "The first one after one hundred is one hundred two. That's three times thirty-four.",
+    "The last one before two hundred is one hundred ninety-eight. That's three times sixty-six.",
+    "Sixty-six minus thirty-four, plus one, is thirty-three multiples of three.",
+    "Each gives one three. But one hundred eight is four times twenty-seven. It hides THREE threes!",
+    "So let's count in layers. Multiples of nine give a second three. Multiples of twenty-seven give a third."
+   ]
+  },
+  {
+   "id": "sol1-layers",
+   "hold": 1,
+   "lines": [
+    "Multiples of nine run from one hundred eight, nine times twelve, to one hundred ninety-eight, nine times twenty-two.",
+    "Twenty-two minus twelve, plus one, is eleven. So the second layer adds eleven threes.",
+    "Multiples of twenty-seven: one hundred eight, one hundred thirty-five, one hundred sixty-two, one hundred eighty-nine. Four more.",
+    "Multiples of eighty-one: eighty-one is too small, so only one hundred sixty-two, two times eighty-one. One more.",
+    "Three times eighty-one is two hundred forty-three. That's past two hundred, so we can stop.",
+    "Add the layers: thirty-three plus eleven plus four plus one is <short pause> forty-nine! Choice C.",
+    "Check one hundred sixty-two. It sits in all four layers, and it really has four threes."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: top minus bottom",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. One times two, all the way to two hundred, splits into two parts.",
+    "One to ninety-nine, times our product. So our threes are the threes up to two hundred, minus the threes up to ninety-nine.",
+    "Careful: stop at ninety-nine, not one hundred, because one hundred is IN our product.",
+    "Counting from one is quick. Two hundred divided by three, ignoring the remainder, is sixty-six multiples of three.",
+    "Divide by nine, twenty-seven and eighty-one, ignoring remainders: twenty-two, seven and two.",
+    "Sixty-six plus twenty-two plus seven plus two makes ninety-seven. That's ninety-seven threes up to two hundred.",
+    "Ninety-nine divided by three, nine, twenty-seven and eighty-one gives thirty-three, eleven, three and one. That's forty-eight.",
+    "Ninety-seven minus forty-eight is forty-nine. Same answer!",
+    "Bonus: one to ninety-nine has forty-eight threes, and one hundred to two hundred has forty-nine.",
+    "When would you pick this one? When finding the first multiple inside the range is a pain."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, thirty-three, counts only the first layer. It misses the extra threes in numbers like one hundred sixty-two.",
+    "Choice B, forty-eight, is the count for one to ninety-nine. That's the part we take away, not our product.",
+    "Choice D, fifty, is what you'd get if you counted both eighty-one and one hundred sixty-two in the top layer.",
+    "But eighty-one is less than one hundred, so it isn't in our product!",
+    "Choice E, ninety-seven, is every three up to two hundred. You'd get it if you forgot to take away one to ninety-nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same product: one hundred times one hundred one, all the way to two hundred.",
+    "This time, how many factors of FIVE does it have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Drop your answer in the comments, then pause and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "First layer: multiples of five. One hundred is five times twenty, and two hundred is five times forty.",
+    "Both ends count this time! Forty minus twenty, plus one, is twenty-one.",
+    "Second layer: multiples of twenty-five. One hundred, one hundred twenty-five, one hundred fifty, one hundred seventy-five, two hundred. Five more.",
+    "Third layer: one hundred twenty-five, which is five times five times five. Two times that is two hundred fifty, too big. One more.",
+    "Twenty-one plus five plus one is <short pause> twenty-seven fives!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: to count the threes in a product, count in layers.",
+    "Multiples of three give one three each. Multiples of nine give one more, then twenty-seven, and so on.",
+    "For a run of numbers, take the threes up to the last one, minus the threes before the first one.",
+    "Now go hunt for hidden threes, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style question. Multiply every whole number from one hundred to two hundred.": "Here's an AMC 8-style question. Multiply every whole number from 100 to 200.",
+  "What is the largest whole number k so that three to the k divides that product?": "What is the largest whole number k so that 3^k divides that product?",
+  "The choices are thirty-three, forty-eight, forty-nine, fifty, and ninety-seven.": "The choices are 33, 48, 49, 50, and 97.",
+  "Three to the k means three times three times three, with k threes.": "3^k means 3 times 3 times 3…, with k threes.",
+  "So k is how many factors of three hide inside the product, counting repeats.": "So k is how many factors of 3 hide inside the product, counting repeats.",
+  "Like eighteen: it's two times three times three. That's two threes.": "Like 18: it's 2 times 3 times 3. That's two 3s.",
+  "Welcome back! A number that isn't a multiple of three adds no threes. So only multiples of three matter.": "Welcome back! A number that isn't a multiple of 3 adds no 3s. So only multiples of 3 matter.",
+  "The first one after one hundred is one hundred two. That's three times thirty-four.": "The first one after 100 is 102. That's 3 times 34.",
+  "The last one before two hundred is one hundred ninety-eight. That's three times sixty-six.": "The last one before 200 is 198. That's 3 times 66.",
+  "Sixty-six minus thirty-four, plus one, is thirty-three multiples of three.": "66 minus 34, plus 1, is 33 multiples of 3.",
+  "Each gives one three. But one hundred eight is four times twenty-seven. It hides THREE threes!": "Each gives one 3. But 108 is 4 times 27. It hides THREE 3s!",
+  "So let's count in layers. Multiples of nine give a second three. Multiples of twenty-seven give a third.": "So let's count in layers. Multiples of 9 give a second 3. Multiples of 27 give a third.",
+  "Multiples of nine run from one hundred eight, nine times twelve, to one hundred ninety-eight, nine times twenty-two.": "Multiples of 9 run from 108, 9 times 12, to 198, 9 times 22.",
+  "Twenty-two minus twelve, plus one, is eleven. So the second layer adds eleven threes.": "22 minus 12, plus 1, is 11. So the second layer adds 11 threes.",
+  "Multiples of twenty-seven: one hundred eight, one hundred thirty-five, one hundred sixty-two, one hundred eighty-nine. Four more.": "Multiples of 27: 108, 135, 162, 189. Four more.",
+  "Three times eighty-one is two hundred forty-three. That's past two hundred, so we can stop.": "3 times 81 is 243. That's past 200, so we can stop.",
+  "Add the layers: thirty-three plus eleven plus four plus one is <short pause> forty-nine! Choice C.": "Add the layers: 33 + 11 + 4 + 1 is 49! Choice C.",
+  "Check one hundred sixty-two. It sits in all four layers, and it really has four threes.": "Check 162. It sits in all four layers, and it really has four 3s.",
+  "Here's another way. One times two, all the way to two hundred, splits into two parts.": "Here's another way. 1 times 2, all the way to 200, splits into two parts.",
+  "One to ninety-nine, times our product. So our threes are the threes up to two hundred, minus the threes up to ninety-nine.": "1 to 99, times our product. So our 3s are the 3s up to 200, minus the 3s up to 99.",
+  "Careful: stop at ninety-nine, not one hundred, because one hundred is IN our product.": "Careful: stop at 99, not 100, because 100 is IN our product.",
+  "Sixty-six plus twenty-two plus seven plus two makes ninety-seven. That's ninety-seven threes up to two hundred.": "66 + 22 + 7 + 2 makes 97. That's 97 threes up to 200.",
+  "Ninety-nine divided by three, nine, twenty-seven and eighty-one gives thirty-three, eleven, three and one. That's forty-eight.": "99 divided by 3, 9, 27 and 81 gives 33, 11, 3 and 1. That's 48.",
+  "Ninety-seven minus forty-eight is forty-nine. Same answer!": "97 minus 48 is 49. Same answer!",
+  "Choice A, thirty-three, counts only the first layer. It misses the extra threes in numbers like one hundred sixty-two.": "Choice A, 33, counts only the first layer. It misses the extra 3s in numbers like 162.",
+  "Choice B, forty-eight, is the count for one to ninety-nine. That's the part we take away, not our product.": "Choice B, 48, is the count for 1 to 99. That's the part we take away, not our product.",
+  "Choice E, ninety-seven, is every three up to two hundred. You'd get it if you forgot to take away one to ninety-nine.": "Choice E, 97, is every 3 up to 200. You'd get it if you forgot to take away 1 to 99.",
+  "Your turn! Same product: one hundred times one hundred one, all the way to two hundred.": "Your turn! Same product: 100 times 101, all the way to 200.",
+  "This time, how many factors of FIVE does it have?": "This time, how many factors of FIVE does it have?",
+  "First layer: multiples of five. One hundred is five times twenty, and two hundred is five times forty.": "First layer: multiples of 5. 100 is 5 times 20, and 200 is 5 times 40.",
+  "Both ends count this time! Forty minus twenty, plus one, is twenty-one.": "Both ends count this time! 40 minus 20, plus 1, is 21.",
+  "Twenty-one plus five plus one is <short pause> twenty-seven fives!": "21 + 5 + 1 is 27 fives!",
+  "Multiples of three give one three each. Multiples of nine give one more, then twenty-seven, and so on.": "Multiples of 3 give one 3 each. Multiples of 9 give one more, then 27, and so on.",
+  "Second layer: multiples of twenty-five. One hundred, one hundred twenty-five, one hundred fifty, one hundred seventy-five, two hundred. Five more.": "Second layer: multiples of 25. 100, 125, 150, 175, 200. Five more.",
+  "Divide by nine, twenty-seven and eighty-one, ignoring remainders: twenty-two, seven and two.": "Divide by 9, 27 and 81, ignoring remainders: 22, 7 and 2.",
+  "The big idea: to count the threes in a product, count in layers.": "The big idea: to count the 3s in a product, count in layers.",
+  "Choice D, fifty, is what you'd get if you counted both eighty-one and one hundred sixty-two in the top layer.": "Choice D, 50, is what you'd get if you counted both 81 and 162 in the top layer.",
+  "But eighty-one is less than one hundred, so it isn't in our product!": "But 81 is less than 100, so it isn't in our product!",
+  "Third layer: one hundred twenty-five, which is five times five times five. Two times that is two hundred fifty, too big. One more.": "Third layer: 125, which is 5 times 5 times 5. 2 times that is 250, too big. One more.",
+  "Counting from one is quick. Two hundred divided by three, ignoring the remainder, is sixty-six multiples of three.": "Counting from 1 is quick. 200 divided by 3, ignoring the remainder, is 66 multiples of 3.",
+  "Multiples of eighty-one: eighty-one is too small, so only one hundred sixty-two, two times eighty-one. One more.": "Multiples of 81: 81 is too small, so only 162, 2 times 81. One more.",
+  "Most multiples of three hide one three. One hundred sixty-two hides FOUR!": "Most multiples of 3 hide one 3. 162 hides FOUR!",
+  "Bonus: one to ninety-nine has forty-eight threes, and one hundred to two hundred has forty-nine.": "Bonus: 1 to 99 has 48 threes, and 100 to 200 has 49."
+ }
+}
