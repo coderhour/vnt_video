@@ -197,26 +197,23 @@ const Side6: React.FC<{ a?: number; pulseAt?: number; m?: M }> = ({ a = -20, pul
 // ---------- intro ----------
 const Intro: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const p = pulse(f, at(scene, 0, 0.12), 36) + pulse(f, at(scene, 0, 0.5), 36);
-  const r0 = GM([0, 6]);
-  const r1 = GM([3, 6]);
+  const p = pulse(f, at(scene, 0, 0.72), 36) + pulse(f, at(scene, 0, 0.9), 36);
+  const k = GM(P.K);
   return (
     <Bg>
       <Stage>
-        <Base efw={7 + 5 * p} efColor={p > 0.2 ? ERR : DARK} />
-        <G a={at(scene, 0, 0.2)}>
-          <line x1={r0[0]} y1={r0[1] - 40} x2={r1[0]} y2={r1[1] - 40} stroke={VIO} strokeWidth={14} strokeLinecap="round" />
-          <line x1={r0[0]} y1={r0[1] - 56} x2={r0[0]} y2={r0[1] - 24} stroke={VIO} strokeWidth={6} />
-          <line x1={r1[0]} y1={r1[1] - 56} x2={r1[0]} y2={r1[1] - 24} stroke={VIO} strokeWidth={6} />
-        </G>
+        <Base efw={7 + 5 * p} efColor={p > 0.2 ? ERR : DARK} ef={ease(f, at(scene, 0, 0.3), 10)} p1={ease(f, at(scene, 0, 0.05), 16)} p2={ease(f, at(scene, 0, 0.15), 16)} />
+        <Sg m={GM} a={P.F} b={P.K} color={AMB} w={12} p={ease(f, at(scene, 0, 0.42), 14)} />
+        <Sg m={GM} a={P.K} b={P.E} color={BLU} w={12} p={ease(f, at(scene, 0, 0.48), 14)} />
       </Stage>
       <VL m={GM} names="ABCDEF" />
       <Side6 />
-      <Lb x={(r0[0] + r1[0]) / 2} y={r0[1] - 92} a={at(scene, 0, 0.2)} size={44} color={VIO}>half the side</Lb>
-      <Cd x={PX} y={290} w={900} a={at(scene, 0, 0.3)} style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.25 }}>
-        Is the <span style={{ color: ERR }}>dashed line</span> longer or shorter than <span style={{ color: VIO }}>half the side</span>?
+      <Lb x={k[0]} y={k[1] + 50} a={at(scene, 0, 0.45)} size={40} color={AMB}>gap</Lb>
+      <Lb x={k[0] + 70} y={k[1] - 60} a={at(scene, 0, 0.5)} size={40} color={BLU}>gap</Lb>
+      <Cd x={PX} y={290} w={900} a={at(scene, 0, 0.35)} style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.25 }}>
+        <span style={{ color: AMB }}>gap</span> + <span style={{ color: BLU }}>gap</span> = <span style={{ color: ERR }}>dashed line</span>?
       </Cd>
-      <Tg x={PX} y={560} a={at(scene, 0, 0.7)} color={GRN} size={52}>Take a guess!</Tg>
+      <Tg x={PX} y={560} a={at(scene, 0, 0.75)} color={ERR} size={52}>The diagonal says no!</Tg>
     </Bg>
   );
 };
@@ -453,11 +450,11 @@ const Sol1b: SceneComponent = ({ scene }) => {
         <Sg m={GM} a={P.E} b={P.F} color={ERR} w={8 + 5 * ef} dash="16 12" o={ease(f, a(2, 0.4), 10)} />
         <Dt m={GM} p={P.E} color={VIO} />
         <Dt m={GM} p={P.F} color={VIO} />
-        {bar(3, 560, VIO, a(6, 0.35))}
+        {bar(4.39, 560, VIO, a(6, 0.35))}
         {bar(3.106, 630, DARK, a(6, 0.5))}
         <G a={a(6, 0.62)}>
-          <line x1={bx + 3 * SC} y1={535} x2={bx + 3 * SC} y2={655} stroke={C.muted} strokeWidth={3} strokeDasharray="6 8" />
-          <rect x={bx + 3 * SC} y={619} width={0.106 * SC} height={22} fill={ERR} />
+          <line x1={bx + 3.106 * SC} y1={535} x2={bx + 3.106 * SC} y2={655} stroke={C.muted} strokeWidth={3} strokeDasharray="6 8" />
+          <rect x={bx + 3.106 * SC} y={549} width={1.284 * SC} height={22} fill={ERR} />
         </G>
         <Confetti x={PX + 220} y={560} start={a(5, 0.2)} seed={7} />
       </Stage>
@@ -489,9 +486,9 @@ const Sol1b: SceneComponent = ({ scene }) => {
       <Rw y={170} a={a(6, 0.05)} tex={'3\\sqrt6 \\approx 7.35'} />
       <Rw y={250} a={a(6, 0.12)} tex={'3\\sqrt2 \\approx 4.24'} />
       <Rw y={330} a={a(6, 0.2)} tex={'\\mathrm{EF} \\approx 3.11'} color={GRN} />
-      <Lb x={PX + 3 * SC + 100} y={560} anchor="l" a={a(6, 0.4)} color={VIO}>3</Lb>
+      <Lb x={PX + 4.39 * SC + 22} y={560} anchor="l" a={a(6, 0.4)} color={VIO} size={44}>gap + gap</Lb>
       <Lb x={PX + 3.106 * SC + 22} y={640} anchor="l" a={a(6, 0.55)} color={DARK} size={44}>EF</Lb>
-      <Tg x={PX} y={685} a={a(6, 0.7)} color={ERR} size={48}>longer, by a hair!</Tg>
+      <Tg x={PX} y={685} a={a(6, 0.7)} color={ERR} size={48}>shorter than gap + gap!</Tg>
       <Chime at={end5} />
     </Bg>
   );

@@ -249,16 +249,11 @@ const Intro: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const s = (i: number, t: number) => at(scene, i, t);
   const lift = ease(f, s(0, 0.12), 16);
-  const chip = ease(f, s(0, 0.55), 12);
   return (
     <>
       <Stage>
         <Fig ox={660} top={190} k={60} lift={lift * 0.8} triO={1} />
       </Stage>
-      <Chip x={1350} y={430} start={s(0, 0.55)} color={GRN} solid size={110} pad={44}>
-        80%?
-      </Chip>
-      <div style={{ position: 'absolute', left: 1290, top: 560, opacity: 0 * chip }} />
     </>
   );
 };
@@ -275,9 +270,6 @@ const Question: SceneComponent = ({ scene }) => {
       </Stage>
       <QCard x={700} y={140} w={1150} start={2} m={[s(1, 0.25), s(1, 0.7)]} />
       <ChoiceRow x={700} y={440} w={1150} start={6} pulse={(i) => s(2, 0.45 + i * 0.1)} />
-      <Chip x={470} y={722} start={0} color={GRN} solid size={48} pad={26}>
-        80%?
-      </Chip>
       <div style={{ position: 'absolute', left: 1200, top: 650, opacity: nm, transform: `translateY(${(1 - nm) * 20}px)` }}>
         <span style={{ fontFamily: PACIFICO, fontSize: 84, color: VIO }}>Vantee</span>
         <span style={{ fontSize: 40, fontWeight: 700, color: MUTED, marginLeft: 20 }}>your math tutor</span>

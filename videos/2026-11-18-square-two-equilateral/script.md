@@ -2,7 +2,7 @@
 
 ## The question
 
-Is the dashed line longer or shorter than half a side? Take a guess.
+Two triangles in a square. Add the two gaps? The diagonal says no!
 
 Here's an AMC 8-style question. Square A B C D has side length six.
 
@@ -50,7 +50,7 @@ Root two times three root three is three root six. Root two times three is three
 
 So E F is three root six minus three root two! Choice A.
 
-That's just over three. So the dashed line IS longer than half the side, by a hair!
+That's about three point one. Add the two gaps and you'd get four point four, but the diagonal is shorter!
 
 ## Solution 2: triangle BEF
 

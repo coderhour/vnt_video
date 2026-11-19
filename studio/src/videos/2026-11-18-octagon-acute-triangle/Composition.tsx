@@ -281,7 +281,7 @@ const Intro: SceneComponent = ({ scene }) => {
   const g = F8;
   const dx = 400;
   const draw = ease(f, 0, 16);
-  const tD = a(0, wp(l0, 'diameter') - 0.02), tT = a(0, wp(l0, 'triangle side')), tN = a(0, wp(l0, 'ninety') - 0.03), tA = a(0, wp(l0, 'Always'));
+  const tD = a(0, wp(l0, 'diameter') - 0.02), tT = a(0, wp(l0, 'triangle side')), tN = a(0, wp(l0, 'ninety') - 0.03), tA = a(0, wp(l0, 'angle across'));
   const third = [2, 6, 3, 5, 1, 7];
   const k3 = f < tA ? 2 : third[Math.min(third.length - 1, Math.floor((f - tA) / 9))];
   const P0 = pt(g, 0, dx), P4 = pt(g, 4, dx), P3 = pt(g, k3, dx);
@@ -298,7 +298,7 @@ const Intro: SceneComponent = ({ scene }) => {
         <Lab x={lerpP(P3, [g.cx + dx, g.cy], 0.36)[0]} y={lerpP(P3, [g.cx + dx, g.cy], 0.36)[1]} color={RED} size={54} o={vis(f, tN)}>90°</Lab>
       </Stage>
       <Txt x={110} y={400} start={tD} size={64} w={520} color={RED}>diameter</Txt>
-      <Txt x={1330} y={400} start={tA - 20} size={64} w={520} color={INK}>always 90°!</Txt>
+      <Txt x={1330} y={400} start={tN} size={64} w={520} color={INK}>always 90°!</Txt>
     </Bg>
   );
 };

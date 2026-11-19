@@ -2,7 +2,7 @@
 
 ## The question
 
-Take a diameter of an octagon as a triangle side, and the opposite angle is exactly ninety. Always!
+A diameter as one triangle side? The angle across is always ninety!
 
 Here's an AMC 8-style question. Three different corners of a regular octagon are picked at random.
 

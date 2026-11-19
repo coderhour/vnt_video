@@ -2,7 +2,7 @@
 
 ## The question
 
-Snip off these four corners. Does more than eighty percent of the square survive?
+Four corner snips turn this square into an octagon. One extra halving step ruins it!
 
 Hi, I'm Vantee.
 
@@ -48,9 +48,9 @@ So x squared is one hundred fifty minus one hundred root two. Double it: three h
 
 Take that from one hundred: the octagon's area is two hundred root two minus two hundred! Choice E.
 
-Back to our guess. One and four tenths squared is one point nine six, under two. So root two is bigger.
+Quick size check. One and four tenths squared is one point nine six, under two. So root two is bigger.
 
-So two hundred root two beats two hundred eighty, and the area beats eighty. More than eighty percent survives!
+So two hundred root two beats two hundred eighty, and the area beats eighty. So more than eighty percent of the square survives!
 
 ## Solution 2: four corners, one square
 
