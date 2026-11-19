@@ -4,31 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vantee Videos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-  body { margin: 0; display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
-  nav { overflow-y: auto; border-right: 1px solid #8884; }
-  nav a { display: block; padding: 12px 16px; color: inherit; text-decoration: none; border-bottom: 1px solid #8882; }
-  nav a.active { background: #8883; }
-  nav summary { padding: 10px 16px; font-weight: 600; cursor: pointer; background: #8881; border-bottom: 1px solid #8882; }
-  nav details a { padding-left: 32px; }
-  nav small, .meta { opacity: .7; }
-  nav select, nav input { box-sizing: border-box; width: calc(100% - 24px); margin: 12px 12px 0; padding: 6px; font: inherit; }
-  #list { margin-top: 12px; }
-  main { overflow-y: auto; padding: 24px; }
-  video { width: 100%; max-height: 70vh; background: #000; }
-  pre { white-space: pre-wrap; font: inherit; background: #8881; padding: 12px; border-radius: 6px; }
-  .badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; margin-right: 4px; color: #fff; }
-  .draft { background: #888; } .ready { background: #21c45d; } .fix { background: #ef4343; } .published { background: #7b61ff; }
+  :root {
+    color-scheme: light;
+    --bg: #f6f5fb; --panel: #fff; --nav: #fbfaff; --ink: #1d1b2e; --muted: #5f5c78; --line: #e4e1f0; --hover: #f0edfb;
+    --accent: #6b4dff; --accent-ink: #fff; --accent-soft: #ece8ff; --green: #13a35a; --red: #d93a3a; --gray: #74718a;
+    --shadow: 0 1px 2px #1d1b2e0d, 0 4px 16px #1d1b2e0a; --r: 12px;
+    font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 1.5; color: var(--ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark;
+      --bg: #121120; --panel: #1b1a2c; --nav: #161526; --ink: #ecebf5; --muted: #a3a0bd; --line: #2c2a42; --hover: #24223a;
+      --accent: #8f7bff; --accent-ink: #0f0d1c; --accent-soft: #2a2550; --green: #3ccf84; --red: #ff6b6b; --gray: #8d8aa6;
+      --shadow: 0 1px 2px #0006, 0 4px 16px #0004; }
+  }
+  * { box-sizing: border-box; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  body { margin: 0; display: grid; grid-template-columns: 320px 1fr; height: 100vh; background: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1, h2, h3 { line-height: 1.25; text-wrap: balance; margin: 0; }
+  h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+  h3 { font-size: 15px; font-weight: 800; margin: 20px 0 10px; }
+  .meta, nav small { color: var(--muted); }
+  * { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+  /* Sidebar */
+  nav { overflow-y: auto; background: var(--nav); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .brand { position: sticky; top: 0; z-index: 1; background: var(--nav); padding: 16px 14px 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+  .brand h1 { grid-column: 1 / -1; font-size: 18px; font-weight: 800; display: flex; align-items: baseline; gap: 8px; }
+  .brand h1 span { font-size: 13px; font-weight: 600; color: var(--muted); }
+  #q { grid-column: 1 / -1; }
+  input, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; width: 100%; }
+  input:hover, select:hover { border-color: var(--muted); }
+  #list { padding: 8px 8px 24px; }
+  nav details { margin-bottom: 2px; }
+  nav summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; user-select: none; }
+  nav summary::-webkit-details-marker { display: none; }
+  nav summary::before { content: ''; width: 6px; height: 6px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; flex: none; margin: 0 2px; }
+  nav details[open] > summary::before { transform: rotate(45deg); }
+  nav summary:hover { background: var(--hover); }
+  nav summary .n { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--hover); border-radius: 10px; padding: 0 8px; }
+  nav details a { display: block; margin: 1px 0 1px 18px; padding: 7px 10px; border-radius: 8px; color: inherit; text-decoration: none; }
+  nav details a:hover { background: var(--hover); }
+  nav details a.active { background: var(--accent-soft); }
+  nav a .t { display: block; font-weight: 700; font-size: 14px; line-height: 1.35; }
+  nav a .num { color: var(--accent); font-variant-numeric: tabular-nums; }
+  nav a .sub { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; }
+  .empty-list { padding: 8px 12px; color: var(--muted); }
+
+  /* Detail */
+  main { overflow-y: auto; padding: 28px 32px 64px; }
+  #detail { max-width: 1280px; margin: 0 auto; display: grid; gap: 20px; }
+  .head h1 { font-size: 26px; font-weight: 800; }
+  .head .meta { margin: 6px 0 14px; font-size: 13px; overflow-wrap: anywhere; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .actions .sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
+  .notice { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--hover); color: var(--ink); font-size: 14px; }
+  .notice.warn { background: color-mix(in srgb, var(--red) 12%, var(--panel)); }
+  .notice ul { margin: 4px 0 0; padding-left: 20px; }
+  button { font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; cursor: pointer; transition: background .15s, border-color .15s; }
+  button:hover { background: var(--hover); border-color: var(--muted); }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .55; cursor: progress; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  button.primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+  button.small { font-size: 13px; padding: 3px 10px; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 1px 9px; border-radius: 10px; white-space: nowrap; }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .draft { color: var(--gray); background: color-mix(in srgb, var(--gray) 14%, transparent); }
+  .ready { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
+  .fix { color: var(--red); background: color-mix(in srgb, var(--red) 14%, transparent); }
+  .published { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .head .badge { font-size: 13px; padding: 3px 12px; }
+
+  .media { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .media figure { margin: 0; display: grid; gap: 8px; }
+  .media figure.wide { flex: 1 1 560px; min-width: 0; }
+  .media figcaption { font-size: 13px; font-weight: 700; color: var(--muted); }
+  video { display: block; width: 100%; border-radius: var(--r); background: #000; box-shadow: var(--shadow); }
+  .wide video { max-height: 70vh; }
+  .verts { display: flex; gap: 16px; flex-wrap: wrap; }
+  .vert { width: 248px; }
+  .vert video { aspect-ratio: 9 / 16; height: auto; }
+  .placeholder { min-height: 140px; display: grid; place-items: center; text-align: center; padding: 24px; border-radius: var(--r); border: 1px dashed var(--line); background: var(--panel); color: var(--muted); }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+  .card > p:first-of-type { margin-top: 0; }
+  details.card > summary { cursor: pointer; font-weight: 800; font-size: 17px; }
+  details.card[open] > summary { margin-bottom: 12px; }
+  .card ul { margin: 0; padding-left: 20px; } .card li + li { margin-top: 4px; }
+  pre { white-space: pre-wrap; font: inherit; margin: 0; max-width: 80ch; }
   table.pub { border-collapse: collapse; width: 100%; }
-  table.pub td { border-top: 1px solid #8883; padding: 8px; vertical-align: top; }
-  table.pub td:first-child { width: 120px; opacity: .7; } table.pub td:last-child { width: 60px; }
-  @media (max-width: 700px) { body { grid-template-columns: 1fr; height: auto; } nav { max-height: 40vh; } main { padding: 16px; } }
+  table.pub td { border-top: 1px solid var(--line); padding: 10px 8px; vertical-align: top; overflow-wrap: anywhere; }
+  table.pub tr:first-child td { border-top: 0; }
+  table.pub td:first-child { width: 150px; color: var(--muted); font-weight: 700; font-size: 13px; padding-left: 0; }
+  table.pub td:last-child { width: 72px; text-align: right; padding-right: 0; }
+  .covers { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+  .covers a { display: grid; gap: 6px; text-decoration: none; font-size: 13px; }
+  .covers img { height: 240px; border-radius: 8px; display: block; }
+
+  dialog { border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: var(--panel); color: var(--ink); box-shadow: 0 12px 48px #0003; max-width: 480px; }
+  dialog::backdrop { background: #0d0b1a80; }
+  dialog h2 { font-size: 19px; }
+  dialog .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  dialog .foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; height: auto; }
+    nav { max-height: 55vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    main { padding: 16px 16px 48px; overflow: visible; }
+    .head h1 { font-size: 21px; }
+    .media figure.wide { flex-basis: 100%; }
+    .vert { width: calc(50% - 8px); }
+    .actions .sep { display: none; }
+    table.pub td:first-child { width: 96px; }
+  }
 </style>
 </head>
 <body>
-<nav><input id="q" type="search" placeholder="Search videos…" oninput="render()" aria-label="Search videos"><select id="filter" onchange="render()" aria-label="Filter by status"></select><select id="sort" onchange="render()" aria-label="Group videos"><option value="challenge">By challenge #</option><option value="bank">By quiz bank</option></select><div id="list"></div></nav>
-<main id="detail"></main>
+<nav><div class="brand"><h1>Vantee Videos <span id="total"></span></h1><input id="q" type="search" placeholder="Search videos…" oninput="render()" aria-label="Search videos"><select id="filter" onchange="render()" aria-label="Filter by status"></select><select id="sort" onchange="render()" aria-label="Group videos"><option value="challenge">By challenge #</option><option value="bank">By quiz bank</option></select></div><div id="list"></div></nav>
+<main id="main"><div id="detail"></div></main>
 <script>
 function el(tag, props, ...kids) {
   const e = Object.assign(document.createElement(tag), props);
@@ -126,23 +224,23 @@ function askWhen(title, kind) {
   const rec = kind === 'short' ? null : recommendSlot();  // slots are for full videos; a lone short keeps 6:30 PM
   const t = rec ? rec.t : new Date();
   if (!rec) { t.setHours(18, 30, 0, 0); if (t <= new Date()) t.setDate(t.getDate() + 1); }
-  const input = el('input', { type: 'datetime-local', value: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}T${pad(t.getHours())}:${pad(t.getMinutes())}` });
+  const input = el('input', { type: 'datetime-local', style: 'width: auto', value: `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}T${pad(t.getHours())}:${pad(t.getMinutes())}` });
   const note = el('p', { className: 'meta' });
   const recText = rec ? `Recommended: the ${ORD[rec.n]} video of ${rec.t.toDateString() === new Date().toDateString() ? 'today' : rec.t.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}. ` : '';
   const show = () => { const d = new Date(input.value); note.textContent = input.value ? recText + `Goes public ${fmt(d)}` + (d <= new Date() ? ' (in the past!)' : '') : ''; };
   input.oninput = show; show();
   const dlg = el('dialog', {},
     el('h2', {}, title),
-    el('p', {}, el('button', { onclick: () => done(null) }, 'Publish now')),
-    el('p', {}, `Or schedule it (your local time, ${TZ}):`),
-    el('p', {}, input, ' ', el('button', { onclick: () => {
+    el('p', {}, el('button', { className: 'primary', onclick: () => done(null) }, 'Publish now')),
+    el('p', { className: 'meta' }, `Or schedule it (your local time, ${TZ}):`),
+    el('div', { className: 'row' }, input, el('button', { onclick: () => {
       const d = new Date(input.value);
       if (!input.value || d <= new Date()) return alert('Pick a time in the future.');
       done(d);
     } }, 'Schedule')),
     note,
     el('p', { className: 'meta' }, 'Scheduled: uploads now as private, and YouTube makes it public at that time.'),
-    el('p', {}, el('button', { onclick: () => done(undefined) }, 'Cancel')));
+    el('div', { className: 'foot' }, el('button', { onclick: () => done(undefined) }, 'Cancel')));
   let done;
   const p = new Promise(r => { done = x => { dlg.close(); dlg.remove(); r(x); }; });
   dlg.oncancel = () => done(undefined);  // Esc
@@ -191,24 +289,27 @@ function cnSection(v) {
     videos = await fetch('/api/videos').then(r => r.json());
     render();
   };
-  return [el('h2', {}, 'China cut (Xiaohongshu / WeChat Channels)'),
-    el('p', {}, 'Post by hand and tick the "AI-generated content" declaration (内容由AI生成).'),
-    el('p', {}, ...[['video', v.video_cn], ['short', v.short_video_cn]].filter(([, f]) => f).map(([kind]) => wx(kind)
-      ? el('span', { className: 'badge published', style: 'margin-right: 8px' }, `${kind} on WeChat · ${fmt(new Date(wx(kind).published_at))}`)
-      : el('button', { onclick: () => mark(kind), style: 'margin-right: 8px' }, `Mark ${kind} on WeChat`))),
-    ...(v.video_cn ? [el('video', { src: v.video_cn, controls: true })] : [el('p', {}, 'video-cn.mp4 not rendered')]),
-    ...(v.short_video_cn ? [el('video', { src: v.short_video_cn, controls: true, style: 'width: auto; height: 70vh' })] : []),
-    el('table', { className: 'pub' }, ...rows.map(([k, val]) => el('tr', {},
-      el('td', {}, k), el('td', { style: 'white-space: pre-line' }, val),
-      el('td', {}, el('button', { onclick: e => copy(val, e.target) }, 'Copy'))))),
-    ...(v.covers.length ? [el('h3', {}, 'WeChat Channels covers'), el('div', { style: 'display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap' },
+  return el('details', { className: 'card' }, el('summary', {}, 'China cut (Xiaohongshu / WeChat Channels)'),
+    el('p', { className: 'meta' }, 'Post by hand and tick the "AI-generated content" declaration (内容由AI生成).'),
+    el('div', { className: 'actions', style: 'margin-bottom: 16px' }, ...[['video', v.video_cn], ['short', v.short_video_cn]].filter(([, f]) => f).map(([kind]) => wx(kind)
+      ? el('span', { className: 'badge published' }, `${kind} on WeChat · ${fmt(new Date(wx(kind).published_at))}`)
+      : el('button', { onclick: () => mark(kind) }, `Mark ${kind} on WeChat`))),
+    el('div', { className: 'media', style: 'margin-bottom: 16px' },
+      v.video_cn ? el('figure', { className: 'wide' }, el('video', { src: v.video_cn, controls: true, preload: 'metadata' }), el('figcaption', {}, 'video-cn.mp4'))
+                 : el('figure', { className: 'wide' }, el('div', { className: 'placeholder' }, 'video-cn.mp4 not rendered')),
+      ...(v.short_video_cn ? [el('figure', { className: 'vert' }, el('video', { src: v.short_video_cn + '#t=0.1', controls: true, preload: 'metadata' }), el('figcaption', {}, 'short-cn.mp4'))] : [])),
+    copyTable(rows),
+    ...(v.covers.length ? [el('h3', {}, 'WeChat Channels covers'), el('div', { className: 'covers' },
       ...v.covers.map(src => el('a', { href: src, download: `${v.slug}-${src.split('/').pop()}`, title: 'Download' },
-        el('img', { src, style: 'height: 240px; display: block' }), el('small', {}, `⬇ ${src.split('/').pop()}`))))] : [])];
+        el('img', { src, alt: `Cover ${src.split('/').pop()}` }), `Download ${src.split('/').pop()}`)))] : []));
 }
 
+const copyTable = rows => el('table', { className: 'pub' }, ...rows.map(([k, val]) => el('tr', {},
+  el('td', {}, k), el('td', { style: 'white-space: pre-line' }, val),
+  el('td', {}, el('button', { className: 'small', onclick: e => copy(val, e.target) }, 'Copy')))));
 // navigator.clipboard needs https or localhost; over plain-http LAN fall back to execCommand.
 function copy(text, btn) {
-  const done = () => btn.textContent = 'Copied';
+  const done = () => { btn.textContent = 'Copied ✓'; setTimeout(() => btn.textContent = 'Copy', 1500); };
   if (navigator.clipboard) return navigator.clipboard.writeText(text).then(done);
   const t = el('textarea', { value: text });
   document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); done();
@@ -246,65 +347,63 @@ function render() {
   const promos = [...shown].filter(v => v.promo_short).sort((a, b) => (a.formula ? 0 : 1) - (b.formula ? 0 : 1) || (chal(a) ?? 1e9) - (chal(b) ?? 1e9));
   const PROMO = '🦃 YouTube promo (THANKS50)';
   list.replaceChildren(...[...(promos.length ? [[PROMO, promos]] : []), ...[...banks].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))].map(([bank, vs]) =>
-    el('details', { open: words.length > 0 || opened.has(bank), ontoggle: e => opened[e.target.open ? 'add' : 'delete'](bank) },
-      el('summary', { title: bank }, `${bank.replace(/^amc_practice_|_template$/g, '')} (${vs.length})`),
+    el('details', { open: words.length > 0 || opened.has(bank) || vs.some(v => v.slug === slug), ontoggle: e => opened[e.target.open ? 'add' : 'delete'](bank) },
+      el('summary', { title: bank }, bank.replace(/^amc_practice_|_template$/g, ''), el('span', { className: 'n' }, vs.length)),
       ...vs.map(v => el('a',
-        { href: '#' + encodeURIComponent(v.slug), className: v.slug === slug ? 'active' : '' },
-        bySeries && chal(v) ? `#${chal(v)} ` : '', bank === PROMO ? (v.formula ? 'Formula · ' : 'Challenge · ') : '', v.title || v.slug, el('br'), badge(v),
-        el('small', {}, [v.question_id?.split(':')[1], v.created].filter(Boolean).join(' · ')))))));
+        { href: '#' + encodeURIComponent(v.slug), className: v.slug === slug ? 'active' : '', ...(v.slug === slug && { ariaCurrent: 'page' }) },
+        el('span', { className: 't' }, bySeries && chal(v) ? el('span', { className: 'num' }, `#${chal(v)} `) : '', bank === PROMO ? (v.formula ? 'Formula · ' : 'Challenge · ') : '', v.title || v.slug),
+        el('span', { className: 'sub' }, badge(v), el('small', {}, [v.question_id?.split(':')[1], v.created].filter(Boolean).join(' · '))))))));
+  total.textContent = shown.length === videos.length ? videos.length : `${shown.length} of ${videos.length}`;
 
-  if (!shown.length) list.replaceChildren(el('p', { style: 'padding: 0 16px' }, 'No matching videos.'));
+  if (!shown.length) list.replaceChildren(el('p', { className: 'empty-list' }, 'No matching videos.'));
   const v = videos.find(v => v.slug === slug);
-  if (!v) return detail.replaceChildren(el('p', {}, 'No videos yet. Add a folder under videos/ with a meta.json.'));
-  detail.replaceChildren(
-    v.video ? el('video', { src: v.video, controls: true, ...(v.poster && { poster: v.poster }) })
-            : el('p', {}, v.mp4 === 'pending' ? 'In the Vantee app (vnt); video.mp4 not rendered yet' : 'video.mp4 not found'),
-    ...(v.short_video ? [el('h2', {}, 'Short' + (v.short?.title ? `: ${v.short.title}` : '')),
-      el('video', { src: v.short_video, controls: true, style: 'width: auto; height: 70vh' })] : []),
-    ...(v.promo_short ? [el('h2', {}, `🦃 YouTube promo short (YouTube only, until ${v.promo?.ends})`),
-      el('p', { className: 'meta' }, 'Publish to YouTube uploads this cut and the promo texts below until then; TikTok and China keep short.mp4.'),
-      el('video', { src: v.promo_short, controls: true, style: 'width: auto; height: 70vh' })] : []),
-    el('h1', {}, v.title || v.slug),
-    ...(v.old_title ? [el('p', { className: 'meta' }, `Old title: ${v.old_title}`)] : []),
-    el('p', { className: 'meta' }, `Created ${v.created || '—'} · ${v.slug}${v.question_id ? ` · Question ${v.question_id}` : ''}`),
-    el('p', {}, badge(v), ...(v.posts?.length ? [] : Object.entries({
-        ready: 'Mark ready to publish', fix: 'Needs fix', draft: 'Back to draft' })
+  if (!v) return detail.replaceChildren(el('p', { className: 'placeholder' }, videos.length ? 'Pick a video on the left.' : 'No videos yet. Add a folder under videos/ with a meta.json.'));
+  const btn = (label, onclick, primary) => el('button', { onclick, ...(primary && { className: 'primary' }) }, label);
+  const publish = [['video', 'Publish to YouTube', !v.youtube_id && v.video],
+      ['both', 'Publish video + short', !v.youtube_id && v.video && v.short_video && v.short],
+      ['short', 'Publish short', v.youtube_id && v.short_video && v.short && !v.short.youtube_id],
+      ['republish', 'Republish short', v.short_video && v.short?.youtube_id]]
+    .filter(([, , show]) => show)
+    .map(([kind, label]) => btn(label, e => uploadYouTube(v, e.target, kind), kind !== 'republish'));
+  const manual = [
+    // ponytail: TikTok's API only posts privately until the app is audited, so shorts go up by hand and get marked here
+    ...(v.short_video && v.short && !v.short.posts?.some(p => p.platform === 'TikTok')
+      ? [btn('Mark short on TikTok', () => markPosted(v, 'tiktok-posted', `TikTok link of the short "${v.short.title}" (Share → Copy link):`,
+          'the link must start with https://www.tiktok.com/ or https://vm.tiktok.com/'))] : []),
+    ...(v.short?.youtube_id && !v.short.related_set ? [btn('Mark Related video set', () => markRelated(v))] : []),
+    // ponytail: the YouTube API can't create Posts, so the quiz post (copy row below) goes up by hand and gets marked here
+    ...(v.youtube_id && v.youtube_quiz && !v.posts?.some(p => p.platform === 'YouTube quiz post')
+      ? [btn('Mark quiz posted', () => markPosted(v, 'quiz-posted', 'Link of the YouTube quiz post (⋮ → Copy link):',
+          'the link must start with https://www.youtube.com/'))] : [])];
+  const groups = [[badge(v), ...(v.posts?.length ? [] : Object.entries({ ready: 'Mark ready to publish', fix: 'Needs fix', draft: 'Back to draft' })
       .filter(([k]) => k !== status(v)[0])
-      .map(([k, label]) => el('button', { onclick: () => setStatus(v, k), style: 'margin-left: 8px' }, label))),
-      ...[['video', 'Publish to YouTube', !v.youtube_id && v.video],
-          ['both', 'Publish video + short', !v.youtube_id && v.video && v.short_video && v.short],
-          ['short', 'Publish short', v.youtube_id && v.short_video && v.short && !v.short.youtube_id],
-          ['republish', 'Republish short', v.short_video && v.short?.youtube_id],
-          ]
-        .filter(([, , show]) => show)
-        .map(([kind, label, , site]) => el('button', { onclick: e => uploadYouTube(v, e.target, kind, site), style: 'margin-left: 8px' }, label)),
-      // ponytail: TikTok's API only posts privately until the app is audited, so shorts go up by hand and get marked here
-      ...(v.short_video && v.short && !v.short.posts?.some(p => p.platform === 'TikTok')
-        ? [el('button', { onclick: () => markPosted(v, 'tiktok-posted', `TikTok link of the short "${v.short.title}" (Share → Copy link):`,
-            'the link must start with https://www.tiktok.com/ or https://vm.tiktok.com/'), style: 'margin-left: 8px' }, 'Mark short on TikTok')] : []),
-      ...(v.short?.youtube_id && !v.short.related_set
-        ? [el('button', { onclick: () => markRelated(v), style: 'margin-left: 8px' }, 'Mark Related video set')] : []),
-      // ponytail: the YouTube API can't create Posts, so the quiz post (copy row below) goes up by hand and gets marked here
-      ...(v.youtube_id && v.youtube_quiz && !v.posts?.some(p => p.platform === 'YouTube quiz post')
-        ? [el('button', { onclick: () => markPosted(v, 'quiz-posted', 'Link of the YouTube quiz post (⋮ → Copy link):',
-            'the link must start with https://www.youtube.com/'), style: 'margin-left: 8px' }, 'Mark quiz posted')] : [])),
-    ...(v.youtube_id && v.thumbnail !== 'set' ? [el('p', { className: 'meta' }, `⚠ YouTube thumbnail ${v.thumbnail || 'unknown (uploaded before tracking)'}: python3 tools/youtube.py thumb ${v.slug}`)] : []),
-    ...(v.fixes?.length ? [el('ul', {}, ...v.fixes.map(f => el('li', {}, f)))] : []),
-    ...(v.posts?.length ? [el('h2', {}, 'Published'), el('ul', {}, ...[...v.posts, ...(v.short?.posts || [])].map(p =>
+      .map(([k, label]) => el('button', { onclick: () => setStatus(v, k) }, label)))], publish, manual].filter(g => g.length);
+  const vert = (src, cap) => el('figure', { className: 'vert' }, el('video', { src: src + '#t=0.1', controls: true, preload: 'metadata' }), el('figcaption', {}, cap));
+  detail.replaceChildren(
+    el('header', { className: 'head' },
+      el('h1', {}, v.title || v.slug),
+      el('p', { className: 'meta' }, [`Created ${v.created || '—'}`, v.slug, v.question_id && `Question ${v.question_id}`, v.old_title && `Old title: ${v.old_title}`].filter(Boolean).join(' · ')),
+      el('div', { className: 'actions' }, ...groups.flatMap((g, i) => i ? [el('span', { className: 'sep' }), ...g] : g)),
+      ...(v.youtube_id && v.thumbnail !== 'set' ? [el('p', { className: 'notice warn' }, `⚠ YouTube thumbnail ${v.thumbnail || 'unknown (uploaded before tracking)'}: python3 tools/youtube.py thumb ${v.slug}`)] : []),
+      ...(v.fixes?.length ? [el('div', { className: 'notice warn' }, el('strong', {}, 'To fix'), el('ul', {}, ...v.fixes.map(f => el('li', {}, f))))] : [])),
+    el('div', { className: 'media' },
+      el('figure', { className: 'wide' }, v.video
+        ? el('video', { src: v.video, controls: true, preload: 'metadata', ...(v.poster && { poster: v.poster }) })
+        : el('div', { className: 'placeholder' }, v.mp4 === 'pending' ? 'In the Vantee app (vnt). video.mp4 not rendered yet.' : 'video.mp4 not found')),
+      ...(v.short_video || v.promo_short ? [el('div', { className: 'verts' },
+        ...(v.short_video ? [vert(v.short_video, 'Short' + (v.short?.title ? `: ${v.short.title}` : ''))] : []),
+        ...(v.promo_short ? [vert(v.promo_short, `🦃 Promo short (YouTube only, until ${v.promo?.ends}). Publish to YouTube uploads this cut and the promo texts; TikTok and China keep short.mp4.`)] : []))] : [])),
+    ...(v.posts?.length ? [el('section', { className: 'card' }, el('h2', {}, 'Published'), el('ul', {}, ...[...v.posts, ...(v.short?.posts || [])].map(p =>
       el('li', {}, el('a', { href: p.url, target: '_blank', rel: 'noopener' }, p.platform || p.url),
         p.published_at ? (p.scheduled_at && new Date(p.published_at) > new Date() ? ' · goes public ' : ' · ') + fmt(new Date(p.published_at)) : '',
-        p.scheduled_at ? ` (scheduled ${fmt(new Date(p.scheduled_at))})` : '')))] : []),
-    el('h2', {}, 'Publish metadata'),
-    el('table', { className: 'pub' }, ...publishFields(v).map(([k, val]) => el('tr', {},
-      el('td', {}, k), el('td', { style: 'white-space: pre-line' }, val),
-      el('td', {}, el('button', { onclick: e => copy(val, e.target) }, 'Copy'))))),
-    ...(v.video_cn || v.short_video_cn || v.cn || v.covers.length ? cnSection(v) : []),
-    el('h2', {}, 'Script'),
-    el('pre', {}, v.script || '(no script.md)'));
+        p.scheduled_at ? ` (scheduled ${fmt(new Date(p.scheduled_at))})` : ''))))] : []),
+    el('section', { className: 'card' }, el('h2', {}, 'Publish metadata'), copyTable(publishFields(v))),
+    ...(v.video_cn || v.short_video_cn || v.cn || v.covers.length ? [cnSection(v)] : []),
+    el('details', { className: 'card' }, el('summary', {}, 'Script'), el('pre', {}, v.script || '(no script.md)')));
 }
 
-addEventListener('hashchange', render);
-fetch('/api/videos').then(r => r.json()).then(d => { videos = d; render(); });
+addEventListener('hashchange', () => { render(); main.scrollTop = 0; });
+fetch('/api/videos').then(r => r.json()).then(d => { videos = d; render(); list.querySelector('a.active')?.scrollIntoView({ block: 'center' }); });
 </script>
 </body>
 </html>
