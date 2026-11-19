@@ -5,6 +5,7 @@ Research 2026-11-11 (full report with sources: `formulas-research.md` beside thi
   AMC 10 counts are low-biased (shared AMC 10/12 problems are filed under the AMC 12).
 - **bank** = rough regex count of Vantee quiz-bank explanations that mention it (example supply; `pick_question.py --grep`). "–" = not counted.
 
+`gap N` = quiz-bank questions with no formula video that need this idea (Haiku gap scan 2026-11-19; rows marked `gap` were appended from it).
 Rows run in the suggested teaching order (prerequisites first, highest exam value early). `status` = `todo` or the video slug.
 Proof ideas are starting points; verify before scripting.
 
@@ -36,6 +37,13 @@ Proof ideas are starting points; verify before scripting.
 | amc8-divisor-count | Number of divisors | n = pᵃqᵇ ⇒ (a+1)(b+1) | 5 (16 AMC 10) | 34 | exponent choices = a multiplication tree | 2026-11-12-divisor-count |
 
 Rare on the AMC 8 (skip for now): special right triangles (1), distance formula (1), Pick's theorem (≈0), quadratics (3), stars and bars (3), expected value (0).
+| amc8-repeating-decimals | Repeating decimals ↔ fractions | 0.(ab) = ab/99; terminating ⇔ denominator 2ᵃ5ᵇ | – | gap 119 | multiply by 100 and subtract: the tail cancels | todo |
+| amc8-parallel-angles | Parallel lines and angles (+ clock angles) | corresponding / alternate angles equal; co-interior = 180° | – | gap 98 | slide one line along the transversal | todo |
+| amc8-place-value | Place value and digit equations | abc = 100a + 10b + c; ab − ba = 9(a − b) | – | gap 98 + 62 | base-ten blocks; reversal difference is a multiple of 9 | todo |
+| amc8-pigeonhole | Pigeonhole principle | n + 1 pigeons in n holes ⇒ two share; ⌈N/k⌉ | – | gap 96 | sock drawer: the worst case first | todo |
+| amc8-grid-rectangles | Counting squares and rectangles in a grid | rectangles C(m+1, 2)·C(n+1, 2); squares Σ (m−k+1)(n−k+1) | – | gap 71 | pick 2 vertical and 2 horizontal lines | todo |
+| amc8-exponents | Laws of exponents | aᵐaⁿ = aᵐ⁺ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ | – | gap 61 | count the factors | todo |
+| amc8-painted-cubes | Painted cubes | n×n×n: 8 corners, 12(n−2) edges, 6(n−2)² faces, (n−2)³ inside | – | gap 57 | peel the outer layer | todo |
 
 ## AMC 10 Core Formulas
 
@@ -73,5 +81,13 @@ mean 50, similar triangles 46. Reuse the AMC 8 video's proof and give these AMC 
 | amc10-lines | Slope, distance, midpoint | m = Δy/Δx; m₁m₂ = −1; d = √(Δx² + Δy²) | 9 + 6 | 93 + 24 | rise over run staircase; distance = Pythagoras | 2026-11-12-slope-distance-midpoint |
 | amc10-recursion | Recursion | e.g. tilings aₙ = aₙ₋₁ + aₙ₋₂ | 21 | – | look at the last tile | 2026-11-12-recursion |
 | amc10-floor | Floor function facts | x = ⌊x⌋ + {x}, 0 ≤ {x} < 1 | 14 | – | the integer just to your left | 2026-11-12-floor-function |
+| amc10-frobenius | Coin problems (Chicken McNugget) | largest amount not made from coprime a, b: ab − a − b | – | gap 87 | a rows of b-steps: every residue reached | todo |
+| amc10-conditional-prob | Conditional probability (Bayes) | P(A\|B) = P(A and B)/P(B); total probability | – | gap 72 | tree diagram: keep only the branches where B happened | todo |
+| amc10-remainder-crt | Remainder theorem + Chinese remainder theorem | p(x) mod (x − a) = p(a); one residue mod mn | – | gap 70 | divide, then plug in a; list one modulus, filter the other | todo |
+| amc10-power-of-point | Power of a point (+ equal tangents) | PA·PB = PC·PD = PT² | 1 (rare on the exam) | gap 66 | similar triangles from two chords | todo |
+| amc10-divisor-sum | Sum of divisors | σ(pᵃqᵇ) = (1 + … + pᵃ)(1 + … + qᵇ) | – | gap 61 | expand the product: every divisor once | todo |
+| amc10-am-gm | AM-GM inequality | (a + b)/2 ≥ √(ab), equal iff a = b | 1 (rare on the exam) | gap 49 | (√a − √b)² ≥ 0; square fence | todo |
+| amc10-completing-square | Completing the square and the vertex | ax² + bx + c = a(x + b/2a)² + …; vertex at −b/2a | – | gap 48 | the missing corner of the square | todo |
+| amc10-pick-shoelace | Pick's theorem + shoelace formula | A = I + B/2 − 1; A = ½\|Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)\| | 2 (rare on the exam) | gap 109 | box minus triangles, then the pattern | todo |
 
 Bonus tier (on every cheat sheet, rare on the AMC 10): Heron (0), Shoelace (2), Power of a Point (1), AM-GM (1), inradius A = rs (4).
