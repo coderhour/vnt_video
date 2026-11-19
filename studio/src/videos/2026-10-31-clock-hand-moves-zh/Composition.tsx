@@ -553,3 +553,9 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+import { CoverFrame } from '../../Cover';
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['时针从 3 出发', '拨 1+2+…+20 小时', <>最后指向<span style={{ color: C.primary }}>几</span>？</>]} />
+);

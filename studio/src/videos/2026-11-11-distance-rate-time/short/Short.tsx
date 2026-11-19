@@ -31,8 +31,10 @@ const Header: React.FC = () => (
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
     </div>
-    <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', fontSize: 100, fontWeight: 900 }}>
-      <span style={{ color: BLU }}>Average</span>&nbsp;<span style={{ color: C.red }}>45?</span>
+    <div style={{ position: 'absolute', left: 0, width: 1080, top: 370, textAlign: 'center', whiteSpace: 'nowrap', fontSize: 78, fontWeight: 900, lineHeight: 1.12 }}>
+      <span style={{ color: BLU }}>30 mph</span> there, <span style={{ color: VIO }}>60</span> back.
+      <br />
+      Average <span style={{ color: C.red }}>45?</span>
     </div>
   </>
 );
@@ -41,9 +43,9 @@ const Header: React.FC = () => (
 const RoadFig: React.FC<{ carOut?: number; carBack?: number }> = ({ carOut = 0, carBack = 0 }) => (
   <>
     <Stage>
-      <Trip x0={210} x1={870} y={725} gap={80} fs={52} carOut={carOut} carBack={carBack} />
+      <Trip x0={210} x1={870} y={800} gap={80} fs={52} carOut={carOut} carBack={carBack} />
     </Stage>
-    <div style={{ position: 'absolute', left: 30, width: 900, top: 930, display: 'flex', justifyContent: 'center' }}>
+    <div style={{ position: 'absolute', left: 30, width: 900, top: 1000, display: 'flex', justifyContent: 'center' }}>
       <div style={{ whiteSpace: 'nowrap', background: C.card, borderRadius: 30, padding: '14px 36px', outline: `5px solid ${BLU}`, boxShadow: '0 8px 28px rgba(30,40,80,0.09)' }}>
         <Tex tex={AVG} size={64} />
       </div>
@@ -235,7 +237,7 @@ const Reveal: SceneComponent = ({ scene }) => (
     <Sfx at={0} src={SFX.whoosh} />
     <Header />
     <RoadFig />
-    <CtaPill start={at(scene, 0)} y={1150} />
+    <CtaPill start={at(scene, 0)} y={1200} />
   </>
 );
 

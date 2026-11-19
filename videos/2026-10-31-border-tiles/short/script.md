@@ -1,10 +1,8 @@
 # 40 Blue Edge Tiles, 80 White (short)
 
-AMC eight challenge! Think it's four? Nope!
+Forty blue, eighty white. Four feet longer? Nope!
 
-One-foot square tiles: forty blue on the edge, eighty white inside.
-
-How many feet longer is it than it is wide?
+How many feet longer than wide?
 
 Comment your letter, then watch!
 

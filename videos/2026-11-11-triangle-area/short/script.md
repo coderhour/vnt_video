@@ -1,18 +1,18 @@
 # Triangle area (short)
 
-AMC eight formula! Why is a triangle's area one half, times base, times height?
+Is a triangle's area base times height? Nope!
 
-A right triangle is half of a rectangle. Turn one half, it lands on the other.
+A right triangle is half a rectangle. Turn one half over.
 
-Any triangle? Use its longest side as the base. Drop the height: two right triangles, each half of its own rectangle.
+Any triangle? Drop the height: two right triangles, each half a rectangle.
 
-Together, they're half of the b by h rectangle. One half b h!
+Together, half of b by h: one half b h!
 
-Slide the top corner along a parallel line. Same base, same height, so the same area!
+Slide the top corner along a parallel line: same area!
 
-A right triangle has sides nine, twelve and fifteen. What's its area?
+A nine, twelve, fifteen triangle. Area?
 
-Base twelve, height nine. One half, times twelve, times nine: fifty-four!
+One half, times twelve, times nine: fifty-four!
 
 Save this for the AMC eight!
 

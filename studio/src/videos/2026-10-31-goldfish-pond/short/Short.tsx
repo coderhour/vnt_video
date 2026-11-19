@@ -11,7 +11,7 @@ import { CH, SLUG } from '../Composition';
 export { SLUG };
 const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`);
 
-// Trap-first AMC 8 short: hook on the full pond, question, comment bait, the aha (the 20 other fish stay: zoom onto
+// Trap-first AMC 8 short: hook = the trap move (10 goldfish leave) on the pond from frame 0, then NOPE, question, comment bait, the aha (the 20 other fish stay: zoom onto
 // them, then a 5-part bar, 5 × 20 = 100 fish left), reveal (the right half, 100 goldfish, fades out of the same pond).
 
 const GOLD = '#ff9f1c';
@@ -37,7 +37,7 @@ const Pond: React.FC<{ x: number; y: number; cell: number; gone?: number; glow?:
     for (let c = 0; c < 20; c++) {
       const grey = c < 2;
       const g = c >= 10 ? Math.max(0, Math.min(1, gone * 10 - (19 - c))) : 0;
-      fish.push(<Fish key={`${r}-${c}`} cx={x + c * cell + cell / 2 + 3 * s} cy={y + r * cell + cell / 2} color={grey ? GREY : GOLD} s={s * 1.15} op={1 - 0.85 * g} />);
+      fish.push(<Fish key={`${r}-${c}`} cx={x + c * cell + cell / 2 + 3 * s} cy={y + r * cell + cell / 2 + 3 * s * Math.sin(f / 6 + r * 1.3 + c * 0.7)} color={grey ? GREY : GOLD} s={s * 1.15} op={1 - 0.85 * g} />);
     }
   }
   const pulse = 0.6 + 0.4 * Math.sin(f / 6);
@@ -64,12 +64,16 @@ const Hook: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #20</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>10</span>?
+      <Text x={540} y={385} w={1040} size={80} weight={900} align="center">
+        90% → 80%: remove <span style={{ color: C.red }}>10</span>?
       </Text>
       <PushIn frames={scene.frames} origin="540px 770px">
-        <Pond x={PX} y={PY} cell={CELL} />
+        {/* the trap move from frame 0: the last column's 10 goldfish swim off */}
+        <Pond x={PX} y={PY} cell={CELL} gone={0.1 * ease(f, 3, Math.max(8, nope - 12))} />
       </PushIn>
+      <div style={{ position: 'absolute', left: PX + 14 * CELL, top: PY + 10 * CELL + 24, ...fadeUp(f, 10) }}>
+        <div style={{ background: C.red, color: '#fff', borderRadius: 20, padding: '4px 22px', fontSize: 52, fontWeight: 900, whiteSpace: 'nowrap', transform: `scale(${pop(f, 10)})` }}>−10 fish</div>
+      </div>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 680, display: 'flex', justifyContent: 'center', opacity: ease(f, nope, 4) }}>
         <div style={{ transform: `rotate(-8deg) scale(${pop(f, nope)})`, border: `14px solid ${C.red}`, color: C.red, background: 'rgba(255,255,255,0.92)', borderRadius: 28, padding: '6px 54px', fontSize: 150, fontWeight: 900, letterSpacing: 6 }}>
@@ -102,7 +106,7 @@ const QuestionBody: React.FC<{ start: (i: number) => number; pulse?: (i: number)
 
 const Question: SceneComponent = ({ scene }) => (
   <>
-    <QuestionBody start={(i) => at(scene, 1, 0.6 + i * 0.07)} />
+    <QuestionBody start={(i) => at(scene, 0, 0.75 + i * 0.04)} />
     <Sfx at={0} src={SFX.whoosh} volume={0.3} />
   </>
 );

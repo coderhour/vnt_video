@@ -1,0 +1,204 @@
+{
+  "title": "AMC 8 Practice: 2310 as a Product of Three Numbers",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Two thousand three hundred ten: more ways as two factors, or three?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Write two thousand three hundred ten as three whole numbers multiplied, each bigger than one.",
+        "Order doesn't matter: two times three times three hundred eighty-five, in any order, counts once.",
+        "In how many ways can you do it? Ten, fifteen, twenty-five, sixty, or one hundred fifty?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "So no factor can be one. Two thousand three hundred ten, times one, times one, is out.",
+        "And shuffling the same three numbers doesn't make a new way. We count sets of three."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-primes",
+      "chapter": "Solution 1: split the primes",
+      "hold": 0.5,
+      "lines": [
+        "Welcome back! Let's break two thousand three hundred ten into primes, its building blocks.",
+        "It ends in zero, so divide by ten, which is two times five. That gives two hundred thirty-one.",
+        "Two hundred thirty-one is three times seventy-seven, and seventy-seven is seven times eleven.",
+        "So it's two times three times five times seven times eleven. Five different primes!"
+      ]
+    },
+    {
+      "id": "sol1-groups",
+      "hold": 0.5,
+      "lines": [
+        "Here's the key. Each prime must go into exactly one of the three factors.",
+        "In the example, three hundred eighty-five is five times seven times eleven. Those three team up.",
+        "Every way splits the five primes into three groups. None can be empty, or that factor is one."
+      ]
+    },
+    {
+      "id": "sol1-shapes",
+      "hold": 0.5,
+      "lines": [
+        "How big can the groups be? Five primes, three groups, at least one prime each.",
+        "That leaves just two shapes: three, one, one, or two, two, one.",
+        "A group of four or five would leave too few primes for the other groups."
+      ]
+    },
+    {
+      "id": "sol1-count",
+      "hold": 1.0,
+      "lines": [
+        "Shape three, one, one: two primes stand alone, and the other three team up.",
+        "Pick the two loners. Five times four is twenty. Divide by two, since order doesn't matter. Ten ways!",
+        "Next, shape two, two, one. First pick the loner: five choices.",
+        "Four primes are left. The smallest one picks its partner: three choices. The last two pair up.",
+        "Five times three is fifteen ways.",
+        "Ten plus fifteen. The answer is <short pause> twenty-five! Choice C."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: primes pick boxes",
+      "hold": 0.8,
+      "lines": [
+        "Here's another way. Picture three boxes in a row: the first, second and third factor.",
+        "Each prime picks a box: three choices, five times over. That's two hundred forty-three.",
+        "But no box may stay empty. All five primes in one box: that's three ways.",
+        "Exactly two boxes: pick the pair, three ways. Each prime then picks one of the two.",
+        "Two choices, five times over, is thirty-two. Minus the two with an empty box: thirty. Times three, ninety.",
+        "Two hundred forty-three, minus three, minus ninety, leaves one hundred fifty.",
+        "But boxes care about order. And the three factors never match, since they share no prime.",
+        "So each set shows up in three times two times one, six orders. One hundred fifty over six: twenty-five!",
+        "When would you pick this way? When there are lots of shapes. Boxes count them all at once."
+      ]
+    },
+    {
+      "id": "hook",
+      "hold": 1.0,
+      "lines": [
+        "And our opening guess? Two factors, same rules, means two boxes: thirty-two, minus two with an empty box, is thirty.",
+        "Divide by two for order: fifteen ways. So three factors win, twenty-five to fifteen!"
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice A, ten, is what you'd get if you only counted the shape three, one, one.",
+        "Choice B, fifteen, is what you'd get if you counted only the two, two, one shape.",
+        "Choice D, sixty, is what you'd get if you put the ten three-one-one splits in all six orders.",
+        "Choice E, one hundred fifty, is what you'd get if you forgot to divide by six for order.",
+        "So here's a great habit: list every shape, and count groups of primes, not numbers."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: 30030",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Multiply our number by the next prime, thirteen. You get thirty thousand thirty.",
+        "In how many ways is it a product of three whole numbers, each bigger than one?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "30030: the answer",
+      "hold": 1.2,
+      "lines": [
+        "Six primes in three groups make three shapes: four-one-one, three-two-one, and two-two-two.",
+        "Four, one, one: pick the two loners. Six times five, divided by two, is fifteen.",
+        "Three, two, one: six choices for the loner, then a pair from the other five, and the last three team up.",
+        "That pair is five times four over two, ten ways. So six times ten, sixty.",
+        "Two, two, two: the smallest prime picks a partner, five ways. Then the smallest left picks again: three. Fifteen.",
+        "Fifteen plus sixty plus fifteen is <short pause> ninety!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: each prime goes into exactly one factor.",
+        "So when the primes are all different, count the ways to split them into groups, not numbers.",
+        "Now go split some primes on your own, and I'll see you next time!"
+      ]
+    }
+  ],
+  "captions": {
+    "Two thousand three hundred ten: more ways as two factors, or three?": "2310: more ways as 2 factors, or 3?",
+    "Write two thousand three hundred ten as three whole numbers multiplied, each bigger than one.": "Write 2310 as 3 whole numbers multiplied, each bigger than one.",
+    "Order doesn't matter: two times three times three hundred eighty-five, in any order, counts once.": "Order doesn't matter: 2 times 3 times 385, in any order, counts once.",
+    "In how many ways can you do it? Ten, fifteen, twenty-five, sixty, or one hundred fifty?": "In how many ways can you do it? 10, 15, 25, 60, or 150?",
+    "So no factor can be one. Two thousand three hundred ten, times one, times one, is out.": "So no factor can be 1. 2310 × 1 × 1 is out.",
+    "And shuffling the same three numbers doesn't make a new way. We count sets of three.": "And shuffling the same 3 numbers doesn't make a new way. We count sets of 3.",
+    "Welcome back! Let's break two thousand three hundred ten into primes, its building blocks.": "Welcome back! Let's break 2310 into primes, its building blocks.",
+    "It ends in zero, so divide by ten, which is two times five. That gives two hundred thirty-one.": "It ends in zero, so divide by 10, which is 2 times 5. That gives 231.",
+    "Two hundred thirty-one is three times seventy-seven, and seventy-seven is seven times eleven.": "231 is 3 times 77, and 77 is 7 times 11.",
+    "So it's two times three times five times seven times eleven. Five different primes!": "So it's 2 times 3 times 5 times 7 times 11. 5 different primes!",
+    "Here's the key. Each prime must go into exactly one of the three factors.": "Here's the key. Each prime must go into exactly one of the 3 factors.",
+    "In the example, three hundred eighty-five is five times seven times eleven. Those three team up.": "In the example, 385 is 5 times 7 times 11. Those 3 team up.",
+    "Every way splits the five primes into three groups. None can be empty, or that factor is one.": "Every way splits the 5 primes into 3 groups. None can be empty, or that factor is one.",
+    "How big can the groups be? Five primes, three groups, at least one prime each.": "How big can the groups be? 5 primes, 3 groups, at least one prime each.",
+    "That leaves just two shapes: three, one, one, or two, two, one.": "That leaves just 2 shapes: 3-1-1, or 2-2-1.",
+    "A group of four or five would leave too few primes for the other groups.": "A group of 4 or 5 would leave too few primes for the other groups.",
+    "Shape three, one, one: two primes stand alone, and the other three team up.": "Shape 3-1-1: 2 primes stand alone, and the other 3 team up.",
+    "Pick the two loners. Five times four is twenty. Divide by two, since order doesn't matter. Ten ways!": "Pick the 2 loners. 5 times 4 is 20. Divide by 2, since order doesn't matter. 10 ways!",
+    "Next, shape two, two, one. First pick the loner: five choices.": "Next, shape 2-2-1. First pick the loner: 5 choices.",
+    "Four primes are left. The smallest one picks its partner: three choices. The last two pair up.": "4 primes are left. The smallest one picks its partner: 3 choices. The last 2 pair up.",
+    "Five times three is fifteen ways.": "5 times 3 is 15 ways.",
+    "Ten plus fifteen. The answer is <short pause> twenty-five! Choice C.": "10 plus 15. The answer is 25! Choice C.",
+    "Here's another way. Picture three boxes in a row: the first, second and third factor.": "Here's another way. Picture 3 boxes in a row: the first, second and third factor.",
+    "Each prime picks a box: three choices, five times over. That's two hundred forty-three.": "Each prime picks a box: 3 choices, 5 times over. That's 243.",
+    "But no box may stay empty. All five primes in one box: that's three ways.": "But no box may stay empty. All 5 primes in one box: that's 3 ways.",
+    "Exactly two boxes: pick the pair, three ways. Each prime then picks one of the two.": "Exactly 2 boxes: pick the pair, 3 ways. Each prime then picks one of the 2.",
+    "Two choices, five times over, is thirty-two. Minus the two with an empty box: thirty. Times three, ninety.": "2 choices, 5 times over, is 32. Minus the 2 with an empty box: 30. Times 3, 90.",
+    "Two hundred forty-three, minus three, minus ninety, leaves one hundred fifty.": "243, minus 3, minus 90, leaves 150.",
+    "But boxes care about order. And the three factors never match, since they share no prime.": "But boxes care about order. And the 3 factors never match, since they share no prime.",
+    "So each set shows up in three times two times one, six orders. One hundred fifty over six: twenty-five!": "So each set shows up in 3 × 2 × 1 = 6 orders. 150 ÷ 6 = 25!",
+    "And our opening guess? Two factors, same rules, means two boxes: thirty-two, minus two with an empty box, is thirty.": "And our opening guess? 2 factors, same rules, means 2 boxes: 32, minus 2 with an empty box, is 30.",
+    "Divide by two for order: fifteen ways. So three factors win, twenty-five to fifteen!": "Divide by 2 for order: 15 ways. So 3 factors win, 25 to 15!",
+    "Choice A, ten, is what you'd get if you only counted the shape three, one, one.": "Choice A, 10, is what you'd get if you only counted the shape 3-1-1.",
+    "Choice B, fifteen, is what you'd get if you counted only the two, two, one shape.": "Choice B, 15, is what you'd get if you counted only the 2-2-1 shape.",
+    "Choice D, sixty, is what you'd get if you put the ten three-one-one splits in all six orders.": "Choice D, 60, is what you'd get if you put the ten 3-1-1 splits in all 6 orders.",
+    "Choice E, one hundred fifty, is what you'd get if you forgot to divide by six for order.": "Choice E, 150, is what you'd get if you forgot to divide by 6 for order.",
+    "Your turn! Multiply our number by the next prime, thirteen. You get thirty thousand thirty.": "Your turn! Multiply our number by the next prime, 13. You get 30030.",
+    "In how many ways is it a product of three whole numbers, each bigger than one?": "In how many ways is it a product of 3 whole numbers, each bigger than one?",
+    "Six primes in three groups make three shapes: four-one-one, three-two-one, and two-two-two.": "6 primes in 3 groups make 3 shapes: 4-1-1, 3-2-1, and 2-2-2.",
+    "Four, one, one: pick the two loners. Six times five, divided by two, is fifteen.": "4-1-1: pick the 2 loners. 6 × 5 ÷ 2 = 15.",
+    "Three, two, one: six choices for the loner, then a pair from the other five.": "3-2-1: 6 choices for the loner, then a pair from the other 5, and the last 3 team up.",
+    "That pair is five times four over two, ten ways. So six times ten, sixty.": "That pair is 5 × 4 ÷ 2, 10 ways. So 6 × 10 = 60.",
+    "Two, two, two: the smallest prime picks a partner, five ways. Then the smallest left picks again: three. Fifteen.": "2-2-2: the smallest prime picks a partner, 5 ways. Then the smallest left picks again: 3. 15.",
+    "Fifteen plus sixty plus fifteen is <short pause> ninety!": "15 plus 60 plus 15 is 90!"
+  }
+}

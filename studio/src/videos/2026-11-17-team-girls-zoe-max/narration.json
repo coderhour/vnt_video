@@ -1,0 +1,159 @@
+{
+ "title": "AMC 8 Practice: Counting Teams with a Restriction — Not Both!",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Five choices for the first, then four, over two, since their order doesn't matter. That's ten ways.": "5 choices for the first, then 4, ÷ 2, since their order doesn't matter. That's 10 ways.",
+  "Two boys from six: six times five, over two, is fifteen. Ten times fifteen is one hundred fifty.": "2 boys from 6: (6 × 5) ÷ 2 = 15. 10 × 15 = 150.",
+  "Four girls on the team: pick the one girl who sits out, five ways. Then one boy of six. Five times six is thirty.": "4 girls on the team: pick the 1 girl who sits out, 5 ways. Then 1 boy of 6. 5 × 6 = 30.",
+  "One hundred fifty plus thirty plus one is one hundred eighty-one teams with more girls.": "150 + 30 + 1 = 181 teams with more girls.",
+  "Three girls and two boys: Zoe plus two of the other four girls. Four times three, over two, is six.": "3 girls and 2 boys: Zoe + 2 of the other 4 girls. (4 × 3) ÷ 2 = 6.",
+  "Max plus one of the other five boys: five ways. Six times five is thirty bad teams.": "Max + 1 of the other 5 boys: 5 ways. 6 × 5 = 30 bad teams.",
+  "Five girls means no boys, so no Max. Zero bad teams. Thirty plus four is thirty-four.": "5 girls means no boys, so no Max. 0 bad teams. 30 + 4 = 34.",
+  "One hundred eighty-one minus thirty-four. The answer is <short pause> one hundred forty-seven! Choice B.": "181 − 34. The answer is 147! Choice B.",
+  "Three girls, ten ways as before. Two of five boys: five times four, over two, is ten. Ten times ten is one hundred.": "3 girls, 10 ways as before. 2 of 5 boys: (5 × 4) ÷ 2 = 10. 10 × 10 = 100.",
+  "Four girls, one sits out: five ways. One of the five boys: five. Five times five is twenty-five.": "4 girls, 1 sits out: 5 ways. 1 of the 5 boys: 5. 5 × 5 = 25.",
+  "Plus the one all-girls team. One hundred plus twenty-five plus one is one hundred twenty-six.": "Plus the 1 all-girls team. 100 + 25 + 1 = 126.",
+  "Your turn! Same six boys and five girls, but a team of FOUR. More girls than boys, and not both Zoe and Max.": "Your turn! Same 6 boys and 5 girls, but a team of 4. More girls than boys, and not both Zoe and Max.",
+  "Four times five is twenty. Or all four girls plus Max: one more. A five-girl team has no room for Max.": "4 × 5 = 20. Or all 4 girls + Max: 1 more. A 5-girl team has no room for Max.",
+  "One hundred eighty-one minus thirty. It misses the four bad teams with four girls.": "181 − 30. It misses the 4 bad teams with 4 girls.",
+  "Choice D, one hundred seventy-seven, is what you'd get if you only took away those four. One hundred eighty-one minus four.": "Choice D, 177, is what you'd get if you only took away those 4. 181 − 4.",
+  "Choice A, one hundred forty-six, is what you'd get if you forgot the all-girls team. One hundred fifty plus thirty, minus thirty-four.": "Choice A, 146, is what you'd get if you forgot the all-girls team. 150 + 30 − 34.",
+  "Three girls, ten ways as before, times one boy of six. Sixty. Four girls: one sits out, five ways. Sixty-five.": "3 girls, 10 ways as before, × 1 boy of 6. 60. 4 girls: 1 sits out, 5 ways. 65.",
+  "With Max: Zoe plus two of the other four girls. Four times three, over two, is six bad teams.": "With Max: Zoe + 2 of the other 4 girls. (4 × 3) ÷ 2 = 6 bad teams.",
+  "Sixty-five minus six is <short pause> fifty-nine!": "65 − 6 = 59!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "A coach picks a team of five. But Zoe and Max won't play together!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. A team of five is chosen from six boys and five girls.",
+    "It must have more girls than boys. And Zoe, a girl, and Max, a boy, will not both be on it.",
+    "How many teams are possible? One hundred forty-six, one hundred forty-seven, one hundred fifty-one, one hundred seventy-seven, or one hundred eighty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Five players with more girls than boys means at least three girls.",
+    "Zoe without Max is fine. Max without Zoe, or neither, is fine too. Just never both.",
+    "Order doesn't matter. A team is just a group of five kids."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "chapter": "Solution 1: count, then subtract",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's forget Zoe and Max for a moment, and sort the teams by their number of girls.",
+    "It's three girls and two boys, four girls and one boy, or five girls and no boys.",
+    "Three girls from five: choosing three to play is the same as choosing two to sit out.",
+    "Five choices for the first, then four, over two, since their order doesn't matter. That's ten ways.",
+    "Two boys from six: six times five, over two, is fifteen. Ten times fifteen is one hundred fifty.",
+    "Four girls on the team: pick the one girl who sits out, five ways. Then one boy of six. Five times six is thirty.",
+    "Five girls: that's every girl, and no boys. Just one team.",
+    "One hundred fifty plus thirty plus one is one hundred eighty-one teams with more girls."
+   ]
+  },
+  {
+   "id": "sol1-both",
+   "hold": 1.2,
+   "lines": [
+    "Now take away the bad teams, the ones with BOTH Zoe and Max.",
+    "Three girls and two boys: Zoe plus two of the other four girls. Four times three, over two, is six.",
+    "Max plus one of the other five boys: five ways. Six times five is thirty bad teams.",
+    "Four girls and one boy: that boy must be Max. Then Zoe, plus three of the other four girls.",
+    "Choosing three of four is choosing one to sit out. Four bad teams.",
+    "Five girls means no boys, so no Max. Zero bad teams. Thirty plus four is thirty-four.",
+    "One hundred eighty-one minus thirty-four. The answer is <short pause> one hundred forty-seven! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: is Max on the team?",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way, with no subtracting. Just ask: is Max on the team?",
+    "No Max: choose from the other five boys and all five girls. Zoe is welcome!",
+    "Three girls, ten ways as before. Two of five boys: five times four, over two, is ten. Ten times ten is one hundred.",
+    "Four girls, one sits out: five ways. One of the five boys: five. Five times five is twenty-five.",
+    "Plus the one all-girls team. One hundred plus twenty-five plus one is one hundred twenty-six.",
+    "Max is in: then Zoe is out. That leaves four girls to choose from.",
+    "Three of those four girls: leave one out, four ways. Plus Max, and one of the five other boys: five ways.",
+    "Four times five is twenty. Or all four girls plus Max: one more. A five-girl team has no room for Max.",
+    "Twenty-one teams that include Max, plus one hundred twenty-six without him. That's one hundred forty-seven again!",
+    "When would you pick this one? When a yes or no about one person splits the problem cleanly."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, one hundred eighty-one, counts every team with more girls. It forgets about Zoe and Max.",
+    "Choice C, one hundred fifty-one, is what you'd get if you only took away the thirty bad teams with three girls.",
+    "One hundred eighty-one minus thirty. It misses the four bad teams with four girls.",
+    "Choice D, one hundred seventy-seven, is what you'd get if you only took away those four. One hundred eighty-one minus four.",
+    "Choice A, one hundred forty-six, is what you'd get if you forgot the all-girls team. One hundred fifty plus thirty, minus thirty-four.",
+    "So here's a great habit: check the rule in EVERY case, even the tiny ones."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a team of four",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same six boys and five girls, but a team of FOUR. More girls than boys, and not both Zoe and Max."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Team of four: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Four players with more girls: three girls and one boy, or four girls. Two and two is a tie, so it's out.",
+    "Three girls, ten ways as before, times one boy of six. Sixty. Four girls: one sits out, five ways. Sixty-five.",
+    "Bad teams have Max as the only boy. Four-girl teams have no boys, so they're all safe.",
+    "With Max: Zoe plus two of the other four girls. Four times three, over two, is six bad teams.",
+    "Sixty-five minus six is <short pause> fifty-nine!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: sort the teams into cases by the number of girls on the team, and count each case.",
+    "Then take away the teams that hold both people of the forbidden pair, case by case.",
+    "Pick your teams wisely, and keep exploring!"
+   ]
+  }
+ ]
+}

@@ -69,11 +69,14 @@ const Hook: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #14</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>11</span>?
+      <Text x={540} y={385} w={1040} size={68} weight={900} align="center" style={{ whiteSpace: 'nowrap' }}>
+        Perimeter 24: <span style={{ color: C.red }}>11</span> triangles?
       </Text>
       <PushIn frames={scene.frames} origin="540px 780px">
-        <Pair />
+        {/* the figure builds from frame 0: both triangles grow in */}
+        <div style={{ position: 'absolute', inset: 0, transformOrigin: '540px 900px', transform: `scale(${0.55 + 0.45 * ease(f, 0, 14)})`, opacity: 0.35 + 0.65 * ease(f, 0, 10) }}>
+          <Pair />
+        </div>
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 660, display: 'flex', justifyContent: 'center', opacity: ease(f, nope, 4) }}>
@@ -108,7 +111,7 @@ const QuestionBody: React.FC<{ start: (i: number) => number; note: number; pulse
 
 const Question: SceneComponent = ({ scene }) => (
   <>
-    <QuestionBody start={(i) => at(scene, 0, 0.55 + i * 0.08)} note={at(scene, 1)} />
+    <QuestionBody start={(i) => at(scene, 0, 0.7 + i * 0.04)} note={6} />
     <Sfx at={0} src={SFX.whoosh} volume={0.3} />
   </>
 );

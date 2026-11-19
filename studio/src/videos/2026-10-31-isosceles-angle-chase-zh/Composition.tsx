@@ -1,3 +1,4 @@
+import { CoverFrame } from '../../Cover';
 import { staticFile, useCurrentFrame } from 'remotion';
 import { clamp, ease, fadeTo, fadeUp } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
@@ -613,3 +614,8 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+// WeChat Channels covers (`2026-10-31-isosceles-angle-chase-zh-cover-3x4` / `-4x3`): cover-figure*.png = the question figure, no answer.
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={wide ? ['已知一个角 24°', <>顶角是<span style={{ color: C.primary }}>多少度</span>？</>] : ['两个等腰三角形', '已知一个角 24°', <>顶角是<span style={{ color: C.primary }}>多少度</span>？</>]} />
+);

@@ -179,7 +179,7 @@ def words(text):
         else:
             out.append(w)
         run = len(w) == 1 or (run and len(w) == 1)
-    return ["bea" if w == "b" else "equals" if w == "is" else w for w in out]  # "B" is how a transcriber spells the name Bea (same map on both sides)  # "2 + 3 = 5" said "is"
+    return ["bea" if w == "b" else "equals" if w == "is" else "disc" if w == "disk" else w for w in out]  # "B" is how a transcriber spells the name Bea (same map on both sides)  # "2 + 3 = 5" said "is"
 
 
 ZH_DIGITS = "零一二三四五六七八九"

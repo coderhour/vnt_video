@@ -1,4 +1,5 @@
 import { interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { clamp, ease, fadeTo, fadeUp, range } from '../../lib/anim';
 import { Countdown } from '../../lib/PauseCard';
 import { Explainer, at, type Scene, type SceneComponent, type Timeline } from '../../lib/Explainer';
@@ -587,3 +588,7 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 10 风格 · 第5级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第5级" lines={['边长为 1 的正方形', <>放进<span style={{ color: C.primary }}>最大</span>等边三角形</>, '面积是多少？']} />
+);

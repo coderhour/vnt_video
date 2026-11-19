@@ -1,0 +1,174 @@
+{
+ "title": "AMC 8 Practice: Repeating Digits Divisible by 88 — The 1001 Trick",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the question. Write a block of three digits, then write it again.": "Here's the question. Write a block of three digits, then write it again.",
+  "Like one, two, three, then one, two, three. We call the block A B C.": "Like 123, then 123. We call the block abc.",
+  "So the number is A B C, A B C. Its digits repeat in a block of three.": "So the number is abcabc. Its digits repeat in a block of 3.",
+  "Six-digit means the first digit, A, can't be zero.": "Six-digit means the first digit, a, can't be zero.",
+  "One hundred twenty-three thousand, one hundred twenty-three is one hundred twenty-three thousand, plus one hundred twenty-three.": "123123 is 123000, plus 123.",
+  "This works for every block. A B C, A B C equals A B C times one thousand one.": "This works for every block. abcabc equals abc times 1001.",
+  "So the eight must come from the block. A B C must be a multiple of eight.": "So the 8 must come from the block. abc must be a multiple of 8.",
+  "Eight times twelve is ninety-six. That's only two digits, too small.": "8 times 12 is 96. That's only two digits, too small.",
+  "Eight times one hundred twenty-five is one thousand. That's four digits, too big.": "8 times 125 is 1000. That's four digits, too big.",
+  "To count from thirteen to one hundred twenty-four, take the difference and add one.": "To count from 13 to 124, take the difference and add 1.",
+  "Why add one? One, two, three is three numbers, but three minus one is only two.": "Why add 1? 1, 2, 3 is 3 numbers, but 3 minus 1 is only 2.",
+  "The rule for eight: check the last three digits. Here, those are A B C!": "The rule for 8: check the last three digits. Here, those are abc!",
+  "A minus B plus C minus A plus B minus C. Every letter cancels out, so we get zero!": "a − b + c − a + b − c. Every letter cancels out, so we get zero!",
+  "It's what you'd get if the block could start with zero: from zero up to nine hundred ninety-two.": "It's what you'd get if the block could start with 0, from 000 up to 992.",
+  "But a block that starts with zero gives something like eight thousand eight. That's not six digits.": "But 008008 isn't six digits. It's just 8008.",
+  "One more trap that isn't a choice: making A B C itself a multiple of eighty-eight.": "One more trap that isn't a choice: making abc itself a multiple of 88.",
+  "Your turn! How many six-digit numbers A B C, A B C are multiples of fifty-two?": "Your turn! How many six-digit numbers abcabc are multiples of 52?",
+  "One thousand one is odd, so the four must come from A B C.": "1001 is odd, so the 4 must come from abc."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "Write three digits twice, and it's always a multiple of seven, eleven and thirteen!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Write a block of three digits, then write it again.",
+    "Like one, two, three, then one, two, three. We call the block A B C.",
+    "How many six-digit numbers like this are multiples of eighty-eight?",
+    "Is it one hundred, one hundred eleven, or one hundred twelve?",
+    "Or is it one hundred thirteen, or one hundred twenty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So the number is A B C, A B C. Its digits repeat in a block of three.",
+    "Six-digit means the first digit, A, can't be zero.",
+    "Our goal: count the blocks that make the whole number a multiple of eighty-eight."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "split",
+   "chapter": "Solution 1: the 1001 trick",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's split one example into two parts.",
+    "One hundred twenty-three thousand, one hundred twenty-three is one hundred twenty-three thousand, plus one hundred twenty-three.",
+    "That's one hundred twenty-three times one thousand, plus one hundred twenty-three times one.",
+    "So it's one hundred twenty-three times one thousand one!",
+    "This works for every block. A B C, A B C equals A B C times one thousand one."
+   ]
+  },
+  {
+   "id": "factor",
+   "hold": 0.8,
+   "lines": [
+    "Now let's break both numbers into small factors.",
+    "One thousand one is seven times eleven times thirteen. And eighty-eight is eight times eleven.",
+    "Look! The eleven is already inside one thousand one. That part comes for free.",
+    "What about the eight? One thousand one is odd, so it has no twos to share.",
+    "So the eight must come from the block. A B C must be a multiple of eight.",
+    "Our job shrinks: count the three-digit multiples of eight."
+   ]
+  },
+  {
+   "id": "count",
+   "hold": 1.0,
+   "lines": [
+    "Eight times twelve is ninety-six. That's only two digits, too small.",
+    "So the smallest is eight times thirteen, which is one hundred four.",
+    "Eight times one hundred twenty-five is one thousand. That's four digits, too big.",
+    "So the largest is eight times one hundred twenty-four, which is nine hundred ninety-two.",
+    "So the list runs eight times thirteen, eight times fourteen, all the way to eight times one hundred twenty-four.",
+    "To count from thirteen to one hundred twenty-four, take the difference and add one.",
+    "Why add one? One, two, three is three numbers, but three minus one is only two.",
+    "One hundred twenty-four minus thirteen is one hundred eleven. Plus one: <short pause> one hundred twelve! Choice C."
+   ]
+  },
+  {
+   "id": "rules",
+   "chapter": "Solution 2: divisibility rules",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way, with divisibility rules.",
+    "Eight and eleven share no factor. So a multiple of both is a multiple of eighty-eight.",
+    "The rule for eight: check the last three digits. Here, those are A B C!",
+    "The rule for eleven: subtract and add the digits in turn.",
+    "A minus B plus C minus A plus B minus C. Every letter cancels out, so we get zero!",
+    "Zero is a multiple of eleven, so the eleven test always passes. Again, only the eight matters!",
+    "Let's count a new way. Up to nine hundred ninety-nine, there are one hundred twenty-four multiples of eight.",
+    "Up to ninety-nine, there are twelve. Those blocks are too short, so take them away.",
+    "One hundred twenty-four minus twelve is one hundred twelve. Same answer!",
+    "When would you pick this one? When you know your divisibility rules by heart."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, one hundred twenty-five, is the trap from the start.",
+    "It's what you'd get if the block could start with zero: from zero up to nine hundred ninety-two.",
+    "But a block that starts with zero gives something like eight thousand eight. That's not six digits.",
+    "Choice B, one hundred eleven, is what you'd get if you forgot the plus one.",
+    "Choice D, one hundred thirteen, is what you'd get if you mixed both ways: minus twelve, AND plus one.",
+    "Choice A, one hundred, is too low. About one block in eight works: nine hundred divided by eight is about one hundred twelve, more than one hundred.",
+    "One more trap that isn't a choice: making A B C itself a multiple of eighty-eight.",
+    "That finds only ten blocks. It forgets the eleven that comes for free inside one thousand one.",
+    "So here's a great habit. When a block repeats, pull out the repeat as a factor first."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many six-digit numbers A B C, A B C are multiples of fifty-two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Fifty-two is four times thirteen. Thirteen is inside one thousand one, so it's free!",
+    "One thousand one is odd, so the four must come from A B C.",
+    "The three-digit multiples of four run from one hundred to nine hundred ninety-six.",
+    "That's four times twenty-five, up to four times two hundred forty-nine.",
+    "Two hundred forty-nine minus twenty-five, plus one, is <short pause> two hundred twenty-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: writing a block twice multiplies it by one thousand one.",
+    "And one thousand one hands you a seven, an eleven and a thirteen for free.",
+    "So the block only has to supply the rest of the divisor.",
+    "Happy factoring, and see you at the next one!"
+   ]
+  }
+ ]
+}

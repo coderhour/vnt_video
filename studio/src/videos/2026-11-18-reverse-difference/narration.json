@@ -1,0 +1,190 @@
+{
+ "title": "Flip It, Subtract: What Always Divides? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Flip any five-digit number and subtract. Every result hides the same big factor."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's the AMC 8-style question. Take a five-digit number N. Reverse its digits to get R.",
+    "What is the largest whole number that divides N minus R, for every five-digit N?",
+    "Choice A is nine, B is eleven, C is ninety-nine, D is one hundred one, and E is nine thousand nine hundred ninety-nine.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So: one number that divides N minus R, for every N.",
+    "One catch: reverse ten thousand, and you get zero, zero, zero, zero, one. That's just one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: place value",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's give the digits letters: a, b, c, d, e.",
+    "N equals ten thousand a, plus one thousand b, plus one hundred c, plus ten d, plus e.",
+    "R has the same digits backwards: ten thousand e, plus one thousand d, plus one hundred c, plus ten b, plus a."
+   ]
+  },
+  {
+   "id": "sol1-subtract",
+   "hold": 0.8,
+   "lines": [
+    "Now subtract, place by place. Digit c is in the hundreds place both times. It cancels!",
+    "For digit a: ten thousand a, minus one a, leaves nine thousand nine hundred ninety-nine a.",
+    "Digit e goes the other way: we lose nine thousand nine hundred ninety-nine e.",
+    "Digits b and d work the same way. One thousand minus ten is nine hundred ninety.",
+    "Put it all together, and here's N minus R."
+   ]
+  },
+  {
+   "id": "sol1-factor",
+   "hold": 0.8,
+   "lines": [
+    "Now look for a factor both numbers share. Nine thousand nine hundred ninety-nine is ninety-nine times one hundred one.",
+    "And nine hundred ninety is ninety-nine times ten.",
+    "So ninety-nine goes into both parts. It divides N minus R, every single time!"
+   ]
+  },
+  {
+   "id": "sol1-largest",
+   "chapter": "Solution 1: nothing bigger",
+   "hold": 1.0,
+   "lines": [
+    "But is ninety-nine the LARGEST? Let's test two numbers.",
+    "Reverse ten thousand to get one. The difference, nine thousand nine hundred ninety-nine, is ninety-nine times one hundred one.",
+    "Next, eleven thousand one. Reverse it, and you get ten thousand eleven.",
+    "The difference is nine hundred ninety: ninety-nine times ten.",
+    "Our answer must divide both. So it also divides nine thousand nine hundred ninety-nine, minus ten times nine hundred ninety.",
+    "That's exactly ninety-nine! So nothing bigger works.",
+    "The answer is <short pause> ninety-nine! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: divisibility rules",
+   "hold": 0.8,
+   "lines": [
+    "Here's a quicker way, with two divisibility rules.",
+    "First, nine. Ten, one hundred, one thousand: each place value is one more than a multiple of nine.",
+    "So any number, minus the sum of its digits, is a multiple of nine.",
+    "N and R have the same digits, so the same digit sum. Nine divides N minus R!",
+    "Next, eleven. Ten is one less than eleven, and one hundred is one more than ninety-nine. The place values take turns.",
+    "So start at the ones digit, and take turns adding and subtracting the digits.",
+    "Here's the eleven rule: any number, minus that alternating sum, is a multiple of eleven.",
+    "With five digits, the first and last digits both get a plus. So reversing keeps the same alternating sum, and eleven divides N minus R!",
+    "Nine and eleven share no factor except one, so nine times eleven, ninety-nine, divides it.",
+    "The same two tests rule out anything bigger. Know the rules? Skip the algebra."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, nine, comes from the digit-sum rule alone. It works, but it's not the largest.",
+    "Choice B, eleven, is what you'd get if you used only the alternating-sum rule.",
+    "Choice D, one hundred one, divides nine thousand nine hundred ninety-nine, but not nine hundred ninety.",
+    "Choice E, nine thousand nine hundred ninety-nine, is what you'd get from testing only ten thousand. Eleven thousand one breaks it.",
+    "Here's the habit: place value first, then test examples."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! FOUR-digit numbers now. What's the largest number that always divides N minus R?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Place value again. For a and d: one thousand minus one is nine hundred ninety-nine. For b and c: one hundred minus ten is ninety.",
+    "So N minus R is nine hundred ninety-nine times a minus d, plus ninety times b minus c.",
+    "Nine hundred ninety-nine is nine times one hundred eleven. Ninety is nine times ten. So nine always divides.",
+    "Test it. One thousand flips to one: the difference is nine hundred ninety-nine.",
+    "One thousand one hundred one flips to one thousand eleven. The difference is ninety.",
+    "Anything dividing both divides nine hundred ninety-nine minus eleven times ninety, which is nine. So the answer is <short pause> nine!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: place value finds the shared factor. Examples rule out anything bigger.",
+    "Now go flip some numbers of your own. See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice A is nine, B is eleven, C is ninety-nine, D is one hundred one, and E is nine thousand nine hundred ninety-nine.": "Choice A is 9, B is 11, C is 99, D is 101, and E is 9999.",
+  "One catch: reverse ten thousand, and you get zero, zero, zero, zero, one. That's just one.": "One catch: reverse 10000, and you get zero, zero, zero, zero, one. That's just one.",
+  "N equals ten thousand a, plus one thousand b, plus one hundred c, plus ten d, plus e.": "N equals 10000a, plus 1000b, plus 100c, plus 10d, plus e.",
+  "R has the same digits backwards: ten thousand e, plus one thousand d, plus one hundred c, plus ten b, plus a.": "R has the same digits backwards: 10000e, plus 1000d, plus 100c, plus 10b, plus a.",
+  "For digit a: ten thousand a, minus one a, leaves nine thousand nine hundred ninety-nine a.": "For digit a: 10000a, minus one a, leaves 9999a.",
+  "Digits b and d work the same way. One thousand minus ten is nine hundred ninety.": "Digits b and d work the same way. 1000 minus 10 is 990.",
+  "Now look for a factor both numbers share. Nine thousand nine hundred ninety-nine is ninety-nine times one hundred one.": "Now look for a factor both numbers share. 9999 is 99 times 101.",
+  "And nine hundred ninety is ninety-nine times ten.": "And 990 is 99 times 10.",
+  "So ninety-nine goes into both parts. It divides N minus R, every single time!": "So 99 goes into both parts. It divides N minus R, every single time!",
+  "But is ninety-nine the LARGEST? Let's test two numbers.": "But is 99 the LARGEST? Let's test 2 numbers.",
+  "Next, eleven thousand one. Reverse it, and you get ten thousand eleven.": "Next, 11001. Reverse it, and you get 10011.",
+  "Our answer must divide both. So it also divides nine thousand nine hundred ninety-nine, minus ten times nine hundred ninety.": "Our answer must divide both. So it also divides 9999, minus 10 times 990.",
+  "Here's a quicker way, with two divisibility rules.": "Here's a quicker way, with 2 divisibility rules.",
+  "Next, eleven. Ten is one less than eleven, and one hundred is one more than ninety-nine. The place values take turns.": "Next, 11. 10 is one less than 11, and 100 is one more than 99. The places take turns.",
+  "Here's the eleven rule: any number, minus that alternating sum, is a multiple of eleven.": "Here's the 11 rule: any number, minus that alternating sum, is a multiple of 11.",
+  "With five digits, the first and last digits both get a plus. So reversing keeps the same alternating sum, and eleven divides N minus R!": "5 digits: first and last both get a plus. Reversing keeps the sum, so 11 divides N − R!",
+  "Nine and eleven share no factor except one, so nine times eleven, ninety-nine, divides it.": "9 and 11 share no factor except one, so 9 times 11, 99, divides it.",
+  "Choice B, eleven, is what you'd get if you used only the alternating-sum rule.": "Choice B, 11, is what you'd get if you used only the alternating-sum rule.",
+  "Choice E, nine thousand nine hundred ninety-nine, is what you'd get from testing only ten thousand. Eleven thousand one breaks it.": "Choice E, 9999, is what you'd get from testing only 10000. 11001 breaks it.",
+  "Place value again. For a and d: one thousand minus one is nine hundred ninety-nine. For b and c: one hundred minus ten is ninety.": "Place value again. For a and d: 1000 minus one is 999. For b and c: 100 minus 10 is 90.",
+  "So N minus R is nine hundred ninety-nine times a minus d, plus ninety times b minus c.": "So N minus R is 999 times a minus d, plus 90 times b minus c.",
+  "Nine hundred ninety-nine is nine times one hundred eleven. Ninety is nine times ten. So nine always divides.": "999 is 9 times 111. 90 is 9 times 10. So 9 always divides.",
+  "One thousand one hundred one flips to one thousand eleven. The difference is ninety.": "1101 flips to 1011. The difference is 90.",
+  "Anything dividing both divides nine hundred ninety-nine minus eleven times ninety, which is nine. So the answer is <short pause> nine!": "Anything dividing both divides 999 minus 11 times 90, which is 9. So the answer is 9!",
+  "So: one number that divides N minus R, for every N.": "So: one number that divides N − R, for every N.",
+  "Reverse ten thousand to get one. The difference, nine thousand nine hundred ninety-nine, is ninety-nine times one hundred one.": "Reverse 10000 to get one. The difference, 9999, is 99 times 101.",
+  "The difference is nine hundred ninety: ninety-nine times ten.": "The difference is 990: 99 times 10.",
+  "That's exactly ninety-nine! So nothing bigger works.": "That's exactly 99! So nothing bigger works.",
+  "N and R have the same digits, so the same digit sum. Nine divides N minus R!": "N and R have the same digits, so the same digit sum. 9 divides N − R!",
+  "The same two tests rule out anything bigger. Know the rules? Skip the algebra.": "The same 2 tests rule out anything bigger. Know the rules? Skip the algebra.",
+  "Choice A, nine, comes from the digit-sum rule alone. It works, but it's not the largest.": "Choice A, 9, comes from the digit-sum rule alone. It works, but it's not the largest.",
+  "Choice D, one hundred one, divides nine thousand nine hundred ninety-nine, but not nine hundred ninety.": "Choice D, 101, divides 9999, but not 990.",
+  "Here's the habit: place value first, then test examples.": "Here's the habit: place value first, then test examples.",
+  "Your turn! FOUR-digit numbers now. What's the largest number that always divides N minus R?": "Your turn! FOUR-digit numbers now. What's the largest number that always divides N − R?",
+  "Test it. One thousand flips to one: the difference is nine hundred ninety-nine.": "Test it. 1000 flips to one: the difference is 999.",
+  "The big idea: place value finds the shared factor. Examples rule out anything bigger.": "The big idea: place value finds the shared factor. Examples rule out anything bigger.",
+  "Put it all together, and here's N minus R.": "Put it all together, and here's N minus R."
+ }
+}

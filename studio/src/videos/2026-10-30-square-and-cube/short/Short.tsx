@@ -116,12 +116,18 @@ const Hook: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #18</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>50</span>?
+      <Text x={540} y={385} w={1040} size={76} weight={900} align="center">
+        Square AND cube: <span style={{ color: C.red }}>n = 50</span>?
       </Text>
       <PushIn frames={scene.frames} origin="480px 740px">
         <Stage>
           <Rows st={BASE} />
+          {/* the trap move from frame 0: n = 50 = 2 × 5 × 5 drops in */}
+          <Txt x={36} y={YN + 4} text="n =" />
+          {[2, 5, 5].map((p, i) => (
+            <Ball key={i} x={X0 + i * GAP + (i > 0 ? PG : 0)} y={YN} p={p} r={RAD} s={pop(f, 2 + i * 7)} />
+          ))}
+          <Txt x={X0 + 2 * GAP + PG + 90} y={YN + 4} text="= 50" color={C.red} opacity={ease(f, 22, 6)} />
         </Stage>
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
@@ -158,7 +164,7 @@ const QuestionBody: React.FC<{ start: (i: number) => number; pulse?: (i: number)
 
 const Question: SceneComponent = ({ scene }) => (
   <>
-    <QuestionBody start={(i) => at(scene, 0, 0.75 + i * 0.05)} />
+    <QuestionBody start={(i) => at(scene, 0, 0.6 + i * 0.1)} />
     <Sfx at={0} src={SFX.whoosh} volume={0.3} />
   </>
 );

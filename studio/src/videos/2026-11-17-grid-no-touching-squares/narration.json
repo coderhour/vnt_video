@@ -1,0 +1,180 @@
+{
+ "title": "AMC 8 Practice: Choosing Grid Squares That Don't Touch — Is It 62?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Four plus four plus four plus four is sixteen ways in the ring.": "4 + 4 + 4 + 4 = 16 ways in the ring.",
+  "Add the six from case one. Sixteen plus six <short pause> is twenty-two!": "Add the 6 from case 1. 16 + 6 = 22!",
+  "First, all the picks. Nine choices, then eight, then seven. That's five hundred four.": "First, all the picks. 9 choices, then 8, then 7. 9 × 8 × 7 = 504.",
+  "Each group of three comes up in three times two times one, six orders. Divide by six: eighty-four.": "Each group of 3 comes up in 3 × 2 × 1 = 6 orders. 504 ÷ 6 = 84.",
+  "Take a touching pair, and add any of the other seven squares. Twelve times seven is eighty-four.": "Take a touching pair, and add any of the other 7 squares. 12 × 7 = 84.",
+  "Six plus sixteen is twenty-two chains. Subtract each one once, to undo the double count.": "6 + 16 = 22 chains. Subtract each one once, to undo the double count.",
+  "Bad picks: eighty-four minus twenty-two is sixty-two.": "Bad picks: 84 − 22 = 62.",
+  "Good picks: eighty-four minus sixty-two. <short pause> Twenty-two, the same answer!": "Good picks: 84 − 62 = 22, the same answer!",
+  "Twenty is what you'd get with four center picks, missing the two diagonal pairs. Sixteen plus four.": "20 is what you'd get with 4 center picks, missing the 2 diagonal pairs. 16 + 4 = 20.",
+  "Let's count the bad picks. All picks: eight times seven times six, over six, is fifty-six.": "Let's count the bad picks. All picks: 8 × 7 × 6 ÷ 6 = 56.",
+  "Each pair, plus one of the six other squares. Ten times six is sixty.": "Each pair, plus one of the 6 other squares. 10 × 6 = 60.",
+  "Four plus twelve is sixteen chains. The bad picks: sixty minus sixteen is forty-four.": "4 + 12 = 16 chains. The bad picks: 60 − 16 = 44.",
+  "Good picks: fifty-six minus forty-four <short pause> is twelve! Great work if you got it.": "Good picks: 56 − 44 = 12! Great work if you got it.",
+  "Nine times eight is seventy-two, but each pair comes up in two orders. Thirty-six pairs.": "9 × 8 = 72, but each pair comes up in 2 orders. 72 ÷ 2 = 36 pairs.",
+  "Bent chains: the three two by two blocks hold four L shapes each. Twelve.": "Bent chains: the three 2×2 blocks hold 4 L shapes each. 3 × 4 = 12.",
+  "Bent chains are L shapes. Each two by two block holds four, and there are four blocks. Sixteen.": "Bent chains are L shapes. Each 2×2 block holds 4, and there are 4 blocks. 4 × 4 = 16.",
+  "Here's the question. A three by three grid has nine unit squares.": "Here's the question. A 3-by-3 grid has 9 unit squares.",
+  "Case one: we pick the center. It touches all four edge squares, so those are out.": "Case 1: we pick the center. It touches all 4 edge squares, so those are out.",
+  "Sixteen is what you'd get if you forgot case one, the picks with the center.": "16 is what you'd get if you forgot case 1, the picks with the center.",
+  "Your turn: a grid two squares tall and four wide. How many ways to choose three, no two sharing a side?": "Your turn: a grid 2 squares tall and 4 wide. How many ways to choose 3, no 2 sharing a side?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Sixty-two looks like the answer to this grid puzzle. But it counts the WRONG picks."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's the question. A three by three grid has nine unit squares.",
+    "How many ways can you choose three squares, so that no two chosen squares share a side?",
+    "Is it sixteen, twenty, twenty-two, twenty-four, or sixty-two?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.8,
+   "lines": [
+    "Sharing a side means touching edge to edge, like these two squares.",
+    "Touching only at a corner is fine! These two diagonal squares are allowed.",
+    "So we want groups of three squares, with no two touching edge to edge."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "center",
+   "chapter": "Solution 1: cases on the center",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Our first strategy: split into cases, using the center square.",
+    "Let's name the squares. Four corners, four edge squares in the middle of each side, and the center.",
+    "Case one: we pick the center. It touches all four edge squares, so those are out.",
+    "So the other two must be corners. And corners never share a side with each other.",
+    "Four pairs of corners along the sides, plus two diagonal pairs. That's six ways."
+   ]
+  },
+  {
+   "id": "ring",
+   "hold": 1.2,
+   "lines": [
+    "Case two: no center. All three come from the ring of eight squares around it.",
+    "Three corners never touch. Just leave one of the four corners out. Four ways.",
+    "Three edge squares never touch either. Leave one of the four out. Four ways.",
+    "Two corners and one edge square. The top edge square touches both top corners.",
+    "So the corners must be the bottom two. One way for each edge square. Four ways.",
+    "One corner and two edge squares. The top left corner touches the top and left edge squares.",
+    "So the edge squares must be the right and bottom ones. One way per corner. Four ways.",
+    "Four plus four plus four plus four is sixteen ways in the ring.",
+    "Add the six from case one. Sixteen plus six <short pause> is twenty-two!"
+   ]
+  },
+  {
+   "id": "total",
+   "chapter": "Solution 2: count the bad picks",
+   "hold": 0.8,
+   "lines": [
+    "Now a second way. Count the BAD picks, and take them away from all the picks.",
+    "First, all the picks. Nine choices, then eight, then seven. That's five hundred four.",
+    "Each group of three comes up in three times two times one, six orders. Divide by six: eighty-four."
+   ]
+  },
+  {
+   "id": "pairs",
+   "hold": 1,
+   "lines": [
+    "A bad pick has a touching pair. Two in each of three rows, two in each of three columns. Twelve!",
+    "Take a touching pair, and add any of the other seven squares. Twelve times seven is eighty-four.",
+    "Eighty-four bad picks? That's every single pick! Something's off."
+   ]
+  },
+  {
+   "id": "chains",
+   "hold": 1.2,
+   "lines": [
+    "Look at this chain of three squares. It holds TWO touching pairs.",
+    "We counted it once with the left pair, and again with the right pair. Twice!",
+    "Two neighbors of one square never touch each other. So only chains get counted twice.",
+    "Straight chains: three rows and three columns. That's six.",
+    "Bent chains are L shapes. Each two by two block holds four, and there are four blocks. Sixteen.",
+    "Six plus sixteen is twenty-two chains. Subtract each one once, to undo the double count.",
+    "Bad picks: eighty-four minus twenty-two is sixty-two.",
+    "Good picks: eighty-four minus sixty-two. <short pause> Twenty-two, the same answer!",
+    "Twenty-two chains and twenty-two good picks? That match is just a coincidence here.",
+    "When would you pick this way? When breaking the rule is easier to count than following it."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now, the wrong answers. Sixty-two is the count of BAD picks. It answers the opposite question.",
+    "Sixteen is what you'd get if you forgot case one, the picks with the center.",
+    "Twenty is what you'd get with four center picks, missing the two diagonal pairs. Sixteen plus four.",
+    "Twenty-four is the answer for choosing just TWO squares.",
+    "Nine times eight is seventy-two, but each pair comes up in two orders. Thirty-six pairs.",
+    "Minus the twelve touching pairs, that's twenty-four.",
+    "So read what's asked, and check every case, including the center."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a two by four grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn: a grid two squares tall and four wide. How many ways to choose three, no two sharing a side?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two by four: the answer",
+   "hold": 1.5,
+   "lines": [
+    "Let's count the bad picks. All picks: eight times seven times six, over six, is fifty-six.",
+    "Touching pairs: three in each row, so six, plus four in the columns. That's ten.",
+    "Each pair, plus one of the six other squares. Ten times six is sixty.",
+    "Straight chains: two in each row of four, so four. The columns are only two tall, so none there.",
+    "Bent chains: the three two by two blocks hold four L shapes each. Twelve.",
+    "Four plus twelve is sixteen chains. The bad picks: sixty minus sixteen is forty-four.",
+    "Good picks: fifty-six minus forty-four <short pause> is twelve! Great work if you got it."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Here's the big idea. When a rule is easier to break than follow, count the bad picks, then subtract.",
+    "And when you count over pairs, undo anything you counted twice.",
+    "Keep counting carefully, and I'll see you at the next one!"
+   ]
+  }
+ ]
+}

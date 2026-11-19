@@ -52,17 +52,33 @@ const Pic: React.FC = () => (
 
 const Hook: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const hl: [number, number, number] = [
-    pulse(f, at(scene, 0, 0.56), at(scene, 0, 0.72)),
-    pulse(f, at(scene, 0, 0.78), at(scene, 0, 0.88)),
-    pulse(f, at(scene, 0, 0.9), at(scene, 0, 1.0)),
-  ];
+  const nope = at(scene, 0, 0.88);
+  const sw = F(f, nope - 2, 8);
+  const st = pop(f, nope);
+  const trap: Tok[] = [{ tex: tA() }, { tex: '=' }, { tex: tB() }, { tex: tH() }, { tex: '?', color: C.red }];
   return (
     <>
-      <Header hl={hl} />
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
+      </div>
+      <div style={{ opacity: 1 - sw }}>
+        <TokRow x={0} y={385} toks={trap} size={120} center={540} />
+      </div>
+      <div style={{ opacity: sw }}>
+        <TokRow x={0} y={385} toks={[{ tex: tA() }, { tex: '=' }, { tex: HALF, hl: pulse(f, nope + 4, nope + 16) }, { tex: tB() }, { tex: tH() }]} size={120} center={540} />
+      </div>
       <PushIn frames={scene.frames} origin="540px 880px">
-        <Pic />
+        {/* the trap: the whole b x h rectangle is drawn around the triangle from frame 0; on NOPE it splits and half is borrowed */}
+        <Stage>
+          <Proof2Fig m={SM} hgt={F(f, 1, 10)} rect={F(f, 1, 22)} split={F(f, nope, 8)} sp1={F(f, nope + 2, 14)} sp2={F(f, nope + 6, 14)} lab={0} twin={0.16} />
+        </Stage>
       </PushIn>
+      {st > 0 && (
+        <div style={{ position: 'absolute', left: 0, width: 1080, top: 1000, display: 'flex', justifyContent: 'center', transform: `rotate(-8deg) scale(${0.4 + 0.6 * st})`, opacity: Math.min(1, st * 1.6) }}>
+          <div style={{ border: `14px solid ${C.red}`, color: C.red, borderRadius: 28, padding: '0 40px', fontSize: 180, fontWeight: 900, background: 'rgba(255,255,255,0.9)', letterSpacing: 6 }}>NOPE</div>
+        </div>
+      )}
+      <Sfx at={nope} src={SFX.buzz} volume={0.35} />
     </>
   );
 };

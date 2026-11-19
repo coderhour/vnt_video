@@ -1,3 +1,4 @@
+import { CoverFrame } from '../../Cover';
 import { Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { clamp, ease, fadeTo, fadeUp, pop } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
@@ -655,3 +656,8 @@ export const Thumb: React.FC = () => {
     </ThumbFrame>
   );
 };
+
+// WeChat Channels covers (`2026-10-31-scalene-perimeter-36-zh-cover-3x4` / `-4x3`): cover-figure*.png = the question figure, no answer.
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第5级" lines={wide ? ['周长 36，三边各不相同', <>以为是<span style={{ color: C.red }}>27</span>？</>] : ['周长 36', '三边各不相同', <>以为是<span style={{ color: C.red }}>27</span>？</>]} />
+);

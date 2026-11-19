@@ -1,4 +1,5 @@
 import { interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { clamp, ease, fadeTo, fadeUp, range } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
 import { Countdown } from '../../lib/PauseCard';
@@ -626,3 +627,7 @@ const SCENES: Record<string, SceneComponent> = {
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第5级" font={ZH_FONT} /> : null;
 
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第5级" lines={['1 到 50 里', '几个数能写成', <><span style={{ color: C.primary }}>连续整数</span>的和？</>]} />
+);

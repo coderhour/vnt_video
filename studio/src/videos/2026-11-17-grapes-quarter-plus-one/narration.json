@@ -1,0 +1,193 @@
+{
+ "title": "AMC 8 Practice: Fraction Word Problem with Divisibility — Feed the Bird",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four kids, one bag of grapes, and one very lucky bird."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Four kids share a bag of grapes, one at a time.",
+    "On each turn, a kid takes exactly one quarter of the grapes in the bag.",
+    "Then one more grape from the bag goes to a bird.",
+    "Grapes are never cut, and the bag is not empty at the end.",
+    "What is the smallest number of grapes the bag could have held at the start?",
+    "Is it sixty, one hundred ninety-two, two hundred fifty-two, two hundred fifty-six, or one thousand twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "No grape is cut, so on every turn, the bag must split into four equal piles.",
+    "Our goal: the smallest starting number that makes it through all four turns."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-60",
+   "chapter": "Solution 1: test the choices",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's test the choices, starting with the smallest.",
+    "Start with sixty grapes. A quarter of sixty is fifteen.",
+    "Sixty minus fifteen, minus one for the bird, leaves forty-four.",
+    "Turn two: forty-four minus eleven, minus one, leaves thirty-two.",
+    "Turn three: thirty-two minus eight, minus one, leaves twenty-three.",
+    "Now the fourth kid needs a quarter of twenty-three. That's not a whole number. Sixty fails!"
+   ]
+  },
+  {
+   "id": "sol1-192",
+   "hold": 0.6,
+   "lines": [
+    "Next, one hundred ninety-two. A quarter of it is forty-eight.",
+    "One hundred ninety-two minus forty-eight, minus one, leaves one hundred forty-three. That won't split into four. It fails on turn two!"
+   ]
+  },
+  {
+   "id": "sol1-252",
+   "hold": 1.2,
+   "lines": [
+    "Now two hundred fifty-two. A quarter is sixty-three. Minus sixty-three, minus one, leaves one hundred eighty-eight.",
+    "Turn two: a quarter of one hundred eighty-eight is forty-seven. That leaves one hundred forty.",
+    "Turn three: a quarter of one hundred forty is thirty-five. That leaves one hundred four.",
+    "Turn four: a quarter of one hundred four is twenty-six. That leaves seventy-seven.",
+    "Every split was whole, and the bag isn't empty. The answer is <short pause> two hundred fifty-two! Choice C.",
+    "One catch: this only shows it's the smallest CHOICE that works. Can we prove nothing smaller works?"
+   ]
+  },
+  {
+   "id": "sol2-ghosts",
+   "chapter": "Solution 2: four ghost grapes",
+   "hold": 0.6,
+   "lines": [
+    "Here's a clever trick. Each turn takes a quarter, plus one. That plus one gets in the way.",
+    "So imagine four ghost grapes sitting in the bag too. They never leave.",
+    "A quarter of the four ghosts is one. So a quarter of the whole pile is the kid's quarter, plus one for the bird: exactly what leaves!",
+    "With all four ghosts counted, each turn takes away exactly one quarter. Nothing extra."
+   ]
+  },
+  {
+   "id": "sol2-fours",
+   "hold": 1.2,
+   "lines": [
+    "And the real grapes split into four equal piles exactly when real plus four ghosts do. The ghosts just add one grape to each pile.",
+    "After a split, three of the four piles stay. Three piles make a multiple of four only when one pile is a multiple of four.",
+    "So each split needs another four. Four splits: four times four times four times four.",
+    "The smallest total like that is two hundred fifty-six. Take away the four ghosts: two hundred fifty-two real grapes!",
+    "Three quarters stay each turn, so after four turns, the total is eighty-one. Minus the four ghosts: seventy-seven. Not empty!",
+    "When would you pick this one? When there are no choices to test, or the numbers get huge."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, sixty, makes it through three turns, then gets stuck at twenty-three.",
+    "It's what you'd get with only three kids: four times four times four is sixty-four. Minus four ghosts is sixty.",
+    "Choice B, one hundred ninety-two, is a multiple of four, so turn one works. Then one hundred forty-three won't split.",
+    "Choice D, two hundred fifty-six, is what you'd get if you forgot the bird, or forgot to take away the ghosts.",
+    "With the bird, two hundred fifty-six minus sixty-four, minus one, leaves one hundred ninety-one. Stuck!",
+    "Choice E, one thousand twenty, works, but it's not the smallest. It's one split too many: one thousand twenty-four, minus four ghosts."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: two grapes for the bird",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now three kids share the bag. Each takes one quarter, then gives TWO grapes to the bird.",
+    "No grape is cut, and the bag isn't empty at the end. What's the smallest start?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two grapes: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Each turn takes a quarter, plus two. How many ghost grapes turn that into a pure quarter?",
+    "A quarter of eight is two. So this time we need eight ghost grapes!",
+    "Three splits need four times four times four. That's sixty-four.",
+    "Sixty-four minus eight ghosts is <short pause> fifty-six! Great job if you got it!",
+    "Check: fifty-six, minus fourteen, minus two, leaves forty. Then twenty-eight, then nineteen. Not empty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when each turn takes a quarter plus a few extra, add ghosts so it's just a quarter.",
+    "How many ghosts? Four times the extra: one extra, four ghosts. Two extra, eight ghosts.",
+    "Then each split needs another four. Multiply the fours, then take the ghosts back out.",
+    "Share your grapes fairly, and see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Four kids, one bag of grapes, and one very lucky bird.": "4 kids, one bag of grapes, and one very lucky bird.",
+  "Here's the question. Four kids share a bag of grapes, one at a time.": "Here's the question. 4 kids share a bag of grapes, one at a time.",
+  "Is it sixty, one hundred ninety-two, two hundred fifty-two, two hundred fifty-six, or one thousand twenty?": "Is it 60, 192, 252, 256, or 1020?",
+  "No grape is cut, so on every turn, the bag must split into four equal piles.": "No grape is cut, so on every turn, the bag must split into 4 equal piles.",
+  "Our goal: the smallest starting number that makes it through all four turns.": "Our goal: the smallest starting number that makes it through all 4 turns.",
+  "Start with sixty grapes. A quarter of sixty is fifteen.": "Start with 60 grapes. A quarter of 60 is 15.",
+  "Sixty minus fifteen, minus one for the bird, leaves forty-four.": "60 minus 15, minus one for the bird, leaves 44.",
+  "Now the fourth kid needs a quarter of twenty-three. That's not a whole number. Sixty fails!": "Now the fourth kid needs a quarter of 23. That's not a whole number. 60 fails!",
+  "Next, one hundred ninety-two. A quarter of it is forty-eight.": "Next, 192. A quarter of it is 48.",
+  "One hundred ninety-two minus forty-eight, minus one, leaves one hundred forty-three. That won't split into four. It fails on turn two!": "192 minus 48, minus one, leaves 143. That won't split into 4. It fails on turn 2!",
+  "Now two hundred fifty-two. A quarter is sixty-three. Minus sixty-three, minus one, leaves one hundred eighty-eight.": "Now 252. A quarter is 63. Minus 63, minus one, leaves 188.",
+  "Turn two: a quarter of one hundred eighty-eight is forty-seven. That leaves one hundred forty.": "Turn 2: a quarter of 188 is 47. That leaves 140.",
+  "Turn three: a quarter of one hundred forty is thirty-five. That leaves one hundred four.": "Turn 3: a quarter of 140 is 35. That leaves 104.",
+  "Turn four: a quarter of one hundred four is twenty-six. That leaves seventy-seven.": "Turn 4: a quarter of 104 is 26. That leaves 77.",
+  "Every split was whole, and the bag isn't empty. The answer is <short pause> two hundred fifty-two! Choice C.": "Every split was whole, and the bag isn't empty. The answer is 252! Choice C.",
+  "So imagine four ghost grapes sitting in the bag too. They never leave.": "So imagine 4 ghost grapes sitting in the bag too. They never leave.",
+  "The smallest total like that is two hundred fifty-six. Take away the four ghosts: two hundred fifty-two real grapes!": "The smallest total like that is 256. Take away the 4 ghosts: 252 real grapes!",
+  "Choice A, sixty, makes it through three turns, then gets stuck at twenty-three.": "Choice A, 60, makes it through 3 turns, then gets stuck at 23.",
+  "It's what you'd get with only three kids: four times four times four is sixty-four. Minus four ghosts is sixty.": "It's what you'd get with only 3 kids: 4 times 4 times 4 is 64. Minus 4 ghosts is 60.",
+  "Choice D, two hundred fifty-six, is what you'd get if you forgot the bird, or forgot to take away the ghosts.": "Choice D, 256, is what you'd get if you forgot the bird, or forgot to take away the ghosts.",
+  "With the bird, two hundred fifty-six minus sixty-four, minus one, leaves one hundred ninety-one. Stuck!": "With the bird, 256 minus 64, minus one, leaves 191. Stuck!",
+  "Your turn! Now three kids share the bag. Each takes one quarter, then gives TWO grapes to the bird.": "Your turn! Now 3 kids share the bag. Each takes one quarter, then gives 2 grapes to the bird.",
+  "Each turn takes a quarter, plus two. How many ghost grapes turn that into a pure quarter?": "Each turn takes a quarter, plus 2. How many ghost grapes turn that into a pure quarter?",
+  "A quarter of eight is two. So this time we need eight ghost grapes!": "A quarter of 8 is 2. So this time we need 8 ghost grapes!",
+  "Three splits need four times four times four. That's sixty-four.": "3 splits need 4 times 4 times 4. That's 64.",
+  "Sixty-four minus eight ghosts is <short pause> fifty-six! Great job if you got it!": "64 minus 8 ghosts is 56! Great job if you got it!",
+  "Then each split needs another four. Multiply the fours, then take the ghosts back out.": "Then each split needs another 4. Multiply the fours, then take the ghosts back out.",
+  "Turn two: forty-four minus eleven, minus one, leaves thirty-two.": "Turn 2: 44 minus 11, minus one, leaves 32.",
+  "Turn three: thirty-two minus eight, minus one, leaves twenty-three.": "Turn 3: 32 minus 8, minus one, leaves 23.",
+  "A quarter of the four ghosts is one. So a quarter of the whole pile is the kid's quarter, plus one for the bird: exactly what leaves!": "A quarter of the 4 ghosts is one. So a quarter of the whole pile is the kid's quarter, plus one for the bird: exactly what leaves!",
+  "And the real grapes split into four equal piles exactly when real plus four ghosts do. The ghosts just add one grape to each pile.": "And the real grapes split into 4 equal piles exactly when real plus 4 ghosts do. The ghosts just add one grape to each pile.",
+  "After a split, three of the four piles stay. Three piles make a multiple of four only when one pile is a multiple of four.": "After a split, 3 of the 4 piles stay. 3 piles make a multiple of 4 only when one pile is a multiple of 4.",
+  "So each split needs another four. Four splits: four times four times four times four.": "So each split needs another 4. 4 splits: 4 times 4 times 4 times 4.",
+  "Three quarters stay each turn, so after four turns, the total is eighty-one. Minus the four ghosts: seventy-seven. Not empty!": "3 quarters stay each turn, so after 4 turns, the total is 81. Minus the 4 ghosts: 77. Not empty!",
+  "Choice B, one hundred ninety-two, is a multiple of four, so turn one works. Then one hundred forty-three won't split.": "Choice B, 192, is a multiple of 4, so turn one works. Then 143 won't split.",
+  "Choice E, one thousand twenty, works, but it's not the smallest. It's one split too many: one thousand twenty-four, minus four ghosts.": "Choice E, 1020, works, but it's not the smallest. It's one split too many: 1024, minus 4 ghosts.",
+  "How many ghosts? Four times the extra: one extra, four ghosts. Two extra, eight ghosts.": "How many ghosts? 4 times the extra: 1 extra, 4 ghosts. 2 extra, 8 ghosts.",
+  "Check: fifty-six, minus fourteen, minus two, leaves forty. Then twenty-eight, then nineteen. Not empty!": "Check: 56, minus 14, minus 2, leaves 40. Then 28, then 19. Not empty!"
+ }
+}

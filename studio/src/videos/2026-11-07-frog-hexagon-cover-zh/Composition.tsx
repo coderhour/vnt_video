@@ -9,6 +9,7 @@ import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
 import { ThumbFrame } from '../../lib/Thumb';
 import { ZH_FONT } from '../../lib/fonts';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-11-07-frog-hexagon-cover-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -1131,3 +1132,5 @@ export const Thumb: React.FC = () => {
     </ThumbFrame>
   );
 };
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第5级" lines={['青蛙跳遍 6 个角', <>平均要跳<span style={{ color: C.primary }}>几次</span>？</>]} />;

@@ -1,4 +1,5 @@
 import { staticFile, useCurrentFrame } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { ease, fadeTo, fadeUp, pop, range } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
 import { PACIFICO, NUNITO, ZH_FONT } from '../../lib/fonts';
@@ -658,3 +659,7 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['25 个点', <>有几对<span style={{ color: C.primary }}>正好相距 5</span>？</>]} />
+);

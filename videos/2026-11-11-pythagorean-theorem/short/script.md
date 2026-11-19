@@ -1,18 +1,16 @@
 # Pythagorean theorem (short)
 
-AMC eight formula! Why is a squared plus b squared equal to c squared?
+A seventeen-foot ladder, eight feet out. Nine feet high? Nope!
 
-Take a big square with side a plus b. Put a triangle in each corner.
+Big square, side a plus b. A triangle in each corner.
 
-The gap in the middle is a square. Its area is c squared.
+The gap in the middle is a square: c squared.
 
-Now slide the triangles into two rectangles. The gaps are a squared and b squared.
+Slide them into two rectangles: gaps a squared and b squared.
 
-Same big square, same four triangles. So a squared plus b squared equals c squared!
+Same square, same triangles: a squared plus b squared is c squared!
 
-A seventeen-foot ladder leans on a wall, eight feet out. How high does it reach?
-
-Eight squared plus h squared equals seventeen squared. So h is fifteen!
+Eight squared plus h squared equals seventeen squared. So, fifteen! Not nine!
 
 Save this for the AMC eight!
 

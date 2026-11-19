@@ -1,4 +1,5 @@
 import { staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { ease, fadeTo, fadeUp, pop, range } from '../../lib/anim';
 import { Explainer, at, type Scene, type SceneComponent, type Timeline } from '../../lib/Explainer';
 import { Countdown } from '../../lib/PauseCard';
@@ -6,6 +7,7 @@ import { PACIFICO, ZH_FONT } from '../../lib/fonts';
 import { Tex } from '../../lib/Tex';
 import { Answer, Choices, Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
+import { ThumbFrame } from '../../lib/Thumb';
 import { C } from '../../lib/theme';
 
 export const SLUG = '2026-10-30-fibonacci-2024-zh';
@@ -625,3 +627,29 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 10 风格 · 第4级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['第 10 项是 2024', '前两项之和', <><span style={{ color: C.primary }}>最大</span>是多少？</>]} />
+);
+
+// YouTube thumbnail (`2026-10-30-fibonacci-2024-zh-thumb`, render.sh → poster.jpg): the trap + the term boxes ending at 2024, no answer.
+export const Thumb: React.FC = () => {
+  const box = (x: number, y: number, w: number, t: string, c: string, fill = C.card, fs = 96) => (
+    <g>
+      <rect x={x} y={y} width={w} height={150} rx={26} fill={fill} stroke={c} strokeWidth={7} />
+      <text x={x + w / 2} y={y + 106} textAnchor="middle" fontSize={fs} fontWeight={900} fill={c}>{t}</text>
+    </g>
+  );
+  return (
+    <ThumbFrame chip="AMC 10 练习" lines={[<span style={{ fontFamily: ZH_FONT }}>以为是</span>, <span style={{ color: C.red, fontFamily: ZH_FONT }}>71？</span>]}>
+      <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
+        {box(30, 50, 300, 'x', YC)}
+        {box(350, 50, 300, 'y', YC)}
+        {box(30, 230, 300, '?', C.muted)}
+        {box(350, 230, 300, '?', C.muted)}
+        {box(30, 410, 620, '2024', C.primary, C.primarySoft, 110)}
+        <text x={340} y={610} textAnchor="middle" fontSize={44} fontWeight={800} fill={C.muted} fontFamily={ZH_FONT}>每一项 = 前两项之和</text>
+      </svg>
+    </ThumbFrame>
+  );
+};

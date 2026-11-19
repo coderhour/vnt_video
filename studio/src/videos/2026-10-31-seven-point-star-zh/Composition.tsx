@@ -1,3 +1,4 @@
+import { CoverFrame } from '../../Cover';
 import { Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { clamp, ease, fadeTo, fadeUp, pop, range } from '../../lib/anim';
 import { Explainer, at, type Scene, type SceneComponent, type Timeline } from '../../lib/Explainer';
@@ -798,3 +799,8 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+// WeChat Channels covers (`2026-10-31-seven-point-star-zh-cover-3x4` / `-4x3`): cover-figure*.png = the question figure, no answer.
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['7 角星的 7 个尖角', <>加起来<span style={{ color: C.primary }}>多少度</span>？</>]} />
+);

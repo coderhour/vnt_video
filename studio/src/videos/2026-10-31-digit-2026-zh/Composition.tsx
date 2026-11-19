@@ -635,3 +635,9 @@ export const Thumb: React.FC = () => (
     </div>
   </ThumbFrame>
 );
+
+import { CoverFrame } from '../../Cover';
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['把 1、2、3… 连着写', <>第 <span style={{ color: C.primary }}>2026</span> 个数字？</>, <>你觉得是 <span style={{ color: C.red }}>6</span>？</>]} />
+);

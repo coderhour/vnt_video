@@ -1,10 +1,8 @@
 # Square AND Cube? (short)
 
-AMC eight challenge! Think it's fifty? Nope!
+Square and cube. Is n fifty? Nope!
 
-Twenty times n is a perfect square. Fifty times n is a perfect cube.
-
-Find the smallest one!
+Find the smallest n!
 
 Comment your letter, then watch!
 

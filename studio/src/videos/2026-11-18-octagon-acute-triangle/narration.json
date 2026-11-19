@@ -1,0 +1,170 @@
+{
+ "title": "Octagon Triangles: How Rare Is All-Sharp? | AMC 8 Probability",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Take a diameter of an octagon as a triangle side, and the opposite angle is exactly ninety. Always!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 1,
+   "lines": [
+    "Here's an AMC 8-style question. Three different corners of a regular octagon are picked at random.",
+    "What's the probability that all three angles of their triangle are less than ninety degrees?",
+    "The choices are one over fourteen, one over seven, and three over fourteen.",
+    "Then two over seven, and three over seven.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Every angle under ninety degrees means every angle is sharp. That's called an acute triangle.",
+    "So we count the acute triangles, then divide by ALL the triangles."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: count the gaps",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, all the triangles. Pick corners one by one: eight choices, then seven, then six.",
+    "But the same three corners can come in three times two times one orders. That's six.",
+    "Eight times seven times six is three hundred thirty-six. Divide by six: fifty-six triangles."
+   ]
+  },
+  {
+   "id": "sol1-angle",
+   "hold": 0.8,
+   "lines": [
+    "Now the angles. All eight corners sit on one circle.",
+    "Three hundred sixty degrees over eight equal steps: each step is forty-five degrees at the center.",
+    "Here's the key fact. An angle at a corner is HALF the center angle of the arc it faces.",
+    "Why? The center and these two corners make a triangle with two equal sides, both radii.",
+    "Those two equal angles add up to the forty-five outside, so each is half.",
+    "So each step across is worth half of forty-five: twenty-two and a half degrees.",
+    "Check: an octagon corner faces six steps. Six times twenty-two and a half is one hundred thirty-five!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "hold": 0.8,
+   "lines": [
+    "Now give each triangle its gaps: the steps between its corners, going around. They add up to eight.",
+    "Take gaps one, three and four. The four-step gap is a diameter, right through the center.",
+    "Four times twenty-two and a half is ninety. A right angle, so this one is out!",
+    "To stay under ninety, every gap must be three steps or fewer.",
+    "Three gaps of three would make nine. We need eight, so exactly one gap drops to two."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.5,
+   "lines": [
+    "Gaps two, three, three give angles of forty-five, and sixty-seven and a half, twice. All sharp!",
+    "The two-step gap is a short side that skips one corner. The third corner faces the skipped one.",
+    "There are eight corners to skip, so there are eight acute triangles.",
+    "Eight over fifty-six is <short pause> one over seven! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: fix one corner",
+   "hold": 1,
+   "lines": [
+    "Here's a faster way. Every corner looks the same, so let's fix one corner at the top.",
+    "The other two come from the seven left: seven times six over two, which is twenty-one pairs.",
+    "Which pairs make gaps two, three, three? The top corner can be the tip, between the two long gaps.",
+    "Or at either end of the short side. One plus two: three of twenty-one pairs, one over seven again!",
+    "When would you pick this one? When every corner looks the same, so one corner tells the whole story."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Three pairs per corner, times eight corners, is twenty-four. Over fifty-six, that's three over seven.",
+    "But each triangle has three corners, so it got counted three times. Twenty-four over three is eight.",
+    "Twenty-four over two, like handshakes, gives twelve out of fifty-six: three over fourteen.",
+    "Two over seven is sixteen out of fifty-six. Where would sixteen come from?",
+    "Or letting in gaps two, two, four: eight more, one per middle corner. But four steps is ninety!",
+    "Divide three hundred thirty-six by three, not six, and you'd get one hundred twelve triangles.",
+    "Then eight over one hundred twelve is one over fourteen. But three corners have six orders, not three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now pick three different corners of a regular decagon. That's ten sides.",
+    "What's the probability that their triangle is acute?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Post your answer in the comments, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "Ten steps go all the way around. Five steps is half way: a diameter, and a right angle of ninety degrees.",
+    "So every gap must be four or fewer. Three gaps of four make twelve, two too many.",
+    "Take two off one gap: two, four, four. Or one off two gaps: three, three, four.",
+    "Each pattern has one odd gap out, with ten places for it. Ten plus ten is twenty acute triangles.",
+    "All triangles: ten times nine times eight, over six. That's one hundred twenty.",
+    "Twenty over one hundred twenty is <short pause> one over six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "For a triangle with its corners on a circle, measure the gaps between the corners.",
+    "It's acute exactly when every gap is less than half the way around.",
+    "Go find some sharp triangles, and I'll see you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Eight times seven times six is three hundred thirty-six. Divide by six: fifty-six triangles.": "8 times 7 times 6 is 336. Divide by 6: 56 triangles.",
+  "Three hundred sixty degrees over eight equal steps: each step is forty-five degrees at the center.": "360 degrees over 8 equal steps: each step is 45 degrees at the center.",
+  "So each step across is worth half of forty-five: twenty-two and a half degrees.": "So each step across is worth half of 45: 22.5 degrees.",
+  "Check: an octagon corner faces six steps. Six times twenty-two and a half is one hundred thirty-five!": "Check: an octagon corner faces 6 steps. 6 times 22.5 is 135!",
+  "Four times twenty-two and a half is ninety. A right angle, so this one is out!": "4 times 22.5 is 90. A right angle, so this one is out!",
+  "Gaps two, three, three give angles of forty-five, and sixty-seven and a half, twice. All sharp!": "Gaps 2, 3, 3 give angles of 45, and 67.5, twice. All sharp!",
+  "The other two come from the seven left: seven times six over two, which is twenty-one pairs.": "The other 2 come from the 7 left: 7 times 6 over 2, which is 21 pairs.",
+  "Or at either end of the short side. One plus two: three of twenty-one pairs, one over seven again!": "Or at either end of the short side. 1 plus 2: 3 of 21 pairs, 1 over 7 again!",
+  "Three pairs per corner, times eight corners, is twenty-four. Over fifty-six, that's three over seven.": "3 pairs per corner, times 8 corners, is 24. Over 56, that's 3 over 7.",
+  "But each triangle has three corners, so it got counted three times. Twenty-four over three is eight.": "But each triangle has 3 corners, so it got counted 3 times. 24 over 3 is 8.",
+  "Twenty-four over two, like handshakes, gives twelve out of fifty-six: three over fourteen.": "24 over 2, like handshakes, gives 12 out of 56: 3 over 14.",
+  "Divide three hundred thirty-six by three, not six, and you'd get one hundred twelve triangles.": "Divide 336 by 3, not 6, and you'd get 112 triangles.",
+  "Then eight over one hundred twelve is one over fourteen. But three corners have six orders, not three.": "Then 8 over 112 is 1 over 14. But 3 corners have 6 orders, not 3.",
+  "All triangles: ten times nine times eight, over six. That's one hundred twenty.": "All triangles: 10 times 9 times 8, over 6. That's 120.",
+  "Twenty over one hundred twenty is <short pause> one over six!": "20 over 120 is 1 over 6!",
+  "Eight over fifty-six is <short pause> one over seven! Choice B.": "8 over 56 is 1 over 7! Choice B.",
+  "Two over seven is sixteen out of fifty-six. Where would sixteen come from?": "2 over 7 is 16 out of 56. Where would 16 come from?",
+  "Those two equal angles add up to the forty-five outside, so each is half.": "Those 2 equal angles add up to the 45 outside, so each is half.",
+  "Why? The center and these two corners make a triangle with two equal sides, both radii.": "Why? The center and these 2 corners make a triangle with 2 equal sides, both radii."
+ }
+}

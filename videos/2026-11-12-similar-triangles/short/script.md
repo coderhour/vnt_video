@@ -1,18 +1,18 @@
 # Similar triangles (short)
 
-AMC eight formula! Why do triangles with the same angles have scaled sides?
+Double every side of a triangle. Does the area double?
 
-Build a big triangle out of copies. Three slide into the corners.
+Build a big one from copies. Three slide into the corners.
 
-The gap is one more copy, flipped. Twice the sides, four times the area!
+The gap is one more copy, flipped. Twice the sides: four times the area!
 
-Triple every side: one, three, five rows. Nine copies!
+Triple every side: nine copies!
 
-Any line parallel to the base cuts off a scaled copy.
+A line parallel to the base cuts off a scaled copy.
 
-A six-foot girl casts a four-foot shadow. The tree's shadow is eighteen feet.
+A six-foot girl, a four-foot shadow. The tree's shadow: eighteen.
 
-So the tree is six times four and a half: twenty-seven feet!
+So the tree is six times four and a half: twenty-seven!
 
 Save this for the AMC eight!
 

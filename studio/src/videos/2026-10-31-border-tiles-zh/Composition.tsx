@@ -511,3 +511,9 @@ export const Thumb: React.FC = () => (
     </div>
   </ThumbFrame>
 );
+
+import { CoverFrame } from '../../Cover';
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['蓝砖 40 · 白砖 80', <>长比宽多<span style={{ color: C.primary }}>几</span>英尺？</>, <>以为是 <span style={{ color: C.red }}>4</span>？</>]} />
+);

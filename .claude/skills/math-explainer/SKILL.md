@@ -13,8 +13,8 @@ same kind of question alone. The tutor is **Vantee**: warm, patient, a little pl
 - **Correctness is non-negotiable.** Bank questions were auto-reviewed by an LLM, not a human.
   Never script a solution you haven't verified (step 2). If your answer disagrees with
   `correct_index`, stop and report the bank bug to the user. Don't make the video.
-- **Naming:** on screen and in narration say "AMC 8-style" / "AMC 10-style"; in YouTube titles and thumbnails the
-  marker is "AMC 8 Practice" / "AMC 10 Practice" (§7; "AMC 10A/10B Practice" only in a title timed to that sitting). These are Vantee's own questions, so never present
+- **Naming:** on screen and in narration say "AMC 8-style" / "AMC 10-style"; in thumbnails the
+  marker is "AMC 8 Practice" / "AMC 10 Practice", in YouTube titles "| AMC 8 <topic>" at the end (§7; "AMC 10A/10B Practice" only in a title timed to that sitting). These are Vantee's own questions, so never present
   one as a real AMC problem (no year or problem number, no MAA logo). The tutor is "Vantee". Never
   use "Mila" (a retired name). "Vantee AI" is only a byline.
 - **SAT videos:** `pick_question.py --contest sat`; `sat.md` lists what differs (single_select only, "SAT-style", chips, Desmos, tags).
@@ -310,19 +310,21 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   warns when it isn't set.
 - `videos/<slug>/meta.json`:
   ```json
-  {"title": "AMC 8 Practice: Squares on a Dot Grid — Can You Find Them All?",
-   "description": "<one line in search words: contest, topic, method>\n<2–3 kid-friendly lines>\n\n<chapter lines from tts.py>",
+  {"title": "Think This Ladder Is 15 ft? Nope! | AMC 8 Geometry Problem",
+   "description": "<the question as a hook, 1 line>\nFree AMC 8 skill check: https://vantee.ai/math-coach\n\n<one line in search words: contest, topic, method>\n<2–3 kid-friendly lines>\n\n<chapter lines from tts.py>",
    "pinned_comment": "<the pause-card question + \"Comment your answer before you watch the solution!\">",
    "created": "YYYY-MM-DD",
    "question_id": "amc_practice_amc8_geometry_template:c1-010",
    "posts": []}
   ```
-  **Title** (≤ 70 chars, search first): `<Contest> Practice: <topic in search words> — <curiosity hook>`. The topic is what a
-  student or parent types: "Counting Squares on a Grid", "Triangle Inradius", "Integer Roots of a Quadratic",
-  "Probability with Dice". Never put the answer in the title, and no "Level N": end the description's first line with
-  "(Level N of 5)" instead.
-  **Description** line 1: contest + topic + method in plain words ("AMC 10 practice problem on the inradius of a triangle,
-  solved with tangent lengths and Heron's formula."). Search reads the title and description; the six tags barely count.
+  **Title** (≤ 70 chars, hook first): `<hook> | <Contest> <topic in search words>`. The hook = the short's title idea
+  (the trap or the puzzle: "Think It's 81?", "Circles Through 9 Dots: It's Not 76!"); the end = what a parent types
+  ("AMC 10 Geometry", "AMC 8 Counting"). Phone and suggested-video views show only ~40 chars, so the hook goes first
+  (on 2026-11-18 all published titles moved from "<Contest> Practice: …" to this). Never the answer, no "Level N".
+  **Description**: line 1 = the question as a hook (no method, no answer, no invented statistic); line 2 =
+  `Free <Contest> skill check: https://vantee.ai/math-coach` (SAT: `More math practice: https://vantee.ai`); a blank line;
+  then contest + topic + method in plain words, ending "(Level N of 5)" ("AMC 10 practice problem on the inradius of a
+  triangle, solved with tangent lengths and Heron's formula."). Search reads the title and description; tags barely count.
   **`pinned_comment`** is required: post and pin it by hand after publishing (copy row on the site).
   `question_id` = `<bank file name without .json>:<question id>`, the same key `pick_question.py`
   prints. It is **required**: it links the video to its quiz-bank question (ids repeat across banks,
@@ -338,7 +340,7 @@ Send a fresh-context subagent (`model: "opus"`) the video, key frames, `narratio
    overlaps, clipped text, sync drift and loudness.
 5. **Packaging**: the full question is on screen by about 8 s; the hook names a real trap or fact (no invented
    statistic) and isn't the same pattern as the last 3 videos; the thumbnail reads at phone size and doesn't show
-   the answer; the title leads with contest + topic search words and doesn't give the answer away.
+   the answer; the title leads with the hook, ends with contest + topic search words, and doesn't give the answer away.
 
 Fix the findings, then tell the user to preview at `./start.sh` → http://localhost:8000.
 Leave `meta.json` without `status` (= draft). The user reviews it and clicks "Mark ready to publish" or "Needs fix" on the site.

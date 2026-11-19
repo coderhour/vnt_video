@@ -1,0 +1,175 @@
+{
+  "title": "AMC 8 Practice: Painted Cube Counting — What Do 36 Hidden Cubes Tell?",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Two sides become n minus two. The long side, n plus one, loses two and becomes n minus one.": "Two sides become n − 2. The long side, n + 1, loses 2 and becomes n − 1.",
+    "Try n equals three: the block is one by one by two. That's just two cubes.": "Try n = 3: the block is 1 × 1 × 2. That's just 2 cubes.",
+    "Try four: two by two by three is twelve cubes. Still too few.": "Try 4: 2 × 2 × 3 = 12 cubes. Still too few.",
+    "Try five: that's three by three by four, which is <short pause> thirty-six! It fits.": "Try 5: 3 × 3 × 4 = 36! It fits.",
+    "Six would give four by four by five, which is eighty. Too many, and the block only grows from there.": "6 would give 4 × 4 × 5 = 80. Too many, and the block only grows from there.",
+    "So the box is five by five by six, with a three by three by four block hidden inside.": "So the box is 5 × 5 × 6, with a 3 × 3 × 4 block hidden inside.",
+    "Two faces are five by five squares. The other four are five by six rectangles.": "Two faces are 5 × 5 squares. The other four are 5 × 6 rectangles.",
+    "Trim a five by five face: one row off each side leaves three by three. That's nine.": "Trim a 5 × 5 face: one row off each side leaves 3 × 3. That's 9.",
+    "Trim a five by six face the same way. That leaves three by four, which is twelve.": "Trim a 5 × 6 face the same way. That leaves 3 × 4 = 12.",
+    "The two square faces give two times nine, which is eighteen.": "The 2 square faces give 2 × 9 = 18.",
+    "The four long faces give four times twelve, which is forty-eight.": "The 4 long faces give 4 × 12 = 48.",
+    "Eighteen plus forty-eight. The answer is <short pause> sixty-six! Choice C.": "18 + 48. The answer is 66! Choice C.",
+    "Here's a slicker way. Look at the hidden three by three by four block again.": "Here's a slicker way. Look at the hidden 3 × 3 × 4 block again.",
+    "Its faces are three by three, three by four, and three by four. That's nine, twelve, and twelve.": "Its faces are 3 × 3, 3 × 4 and 3 × 4. That's 9, 12 and 12.",
+    "Nine plus twelve plus twelve is thirty-three. Each face has a twin on the far side, so double it: sixty-six again!": "9 + 12 + 12 = 33. Each face has a twin on the far side, so double it: 66 again!",
+    "Choice A, fifty-four, is what you'd get with a three by three middle on all six faces. Six times nine.": "Choice A, 54, is what you'd get with a 3 × 3 middle on all six faces. 6 × 9.",
+    "But the four long faces are five by six, so their middles are three by four.": "But the 4 long faces are 5 × 6, so their middles are 3 × 4.",
+    "Choice D, seventy-two, is the opposite slip: a three by four middle on all six faces. Six times twelve.": "Choice D, 72, is the opposite slip: a 3 × 4 middle on all six faces. 6 × 12.",
+    "Nine on each of the four long faces is thirty-six. Twelve on each square end is twenty-four. Total, sixty.": "9 on each of the 4 long faces is 36. 12 on each square end is 24. Total, 60.",
+    "Thirty-six hidden, plus forty on edges, plus eight corners, gives eighty-four. That's the wrong group!": "36 hidden + 40 on edges + 8 corners = 84. That's the wrong group!",
+    "The whole box has five times five times six, which is one hundred fifty cubes.": "The whole box has 5 × 5 × 6 = 150 cubes.",
+    "One hundred fifty minus eighty-four is sixty-six. That checks our answer!": "150 − 84 = 66. That checks our answer!",
+    "Your turn! Now the box is n, by n plus one, by n plus two.": "Your turn! Now the box is n × (n + 1) × (n + 2).",
+    "Peel one layer off every side. The hidden block is n minus two, by n minus one, by n.": "Peel one layer off every side. The hidden block is (n − 2) × (n − 1) × n.",
+    "Try three: one by two by three is six. Try four: two by three by four is twenty-four. Got it!": "Try 3: 1 × 2 × 3 = 6. Try 4: 2 × 3 × 4 = 24. Got it!",
+    "Five would give three by four by five, which is sixty. So n is four, and the box is four by five by six.": "5 would give 3 × 4 × 5 = 60. So n = 4, and the box is 4 × 5 × 6.",
+    "Trim the faces. Four by five leaves two by three, which is six. Four by six leaves two by four, which is eight.": "Trim the faces. 4 × 5 leaves 2 × 3 = 6. 4 × 6 leaves 2 × 4 = 8.",
+    "Five by six leaves three by four, which is twelve. Each kind of face comes in a pair.": "5 × 6 leaves 3 × 4 = 12. Each kind of face comes in a pair.",
+    "Two sixes, two eights and two twelves: twelve plus sixteen plus twenty-four. That's <short pause> fifty-two!": "Two 6s, two 8s and two 12s: 12 + 16 + 24 = 52!"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Only thirty-six cubes have no paint, and that alone tells us the box's size."
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's the question. A box is n by n by n plus one. It's painted on all six faces.",
+        "Then it's cut into unit cubes. Exactly thirty-six of the cubes have no paint at all.",
+        "How many of the cubes have exactly one painted face?",
+        "Is it fifty-four, sixty, sixty-six, seventy-two, or eighty-four?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "A cube in the middle of a face gets paint on one side only. Edge cubes get two, and corners get three."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "find",
+      "chapter": "Find the box",
+      "hold": 0.8,
+      "lines": [
+        "Welcome back! First, let's find n. The thirty-six unpainted cubes are the key.",
+        "They're hidden inside. Peel one layer off every side, and each length gets two cubes shorter.",
+        "Two sides become n minus two. The long side, n plus one, loses two and becomes n minus one.",
+        "Try n equals three: the block is one by one by two. That's just two cubes.",
+        "Try four: two by two by three is twelve cubes. Still too few.",
+        "Try five: that's three by three by four, which is <short pause> thirty-six! It fits.",
+        "Six would give four by four by five, which is eighty. Too many, and the block only grows from there.",
+        "So the box is five by five by six, with a three by three by four block hidden inside."
+      ]
+    },
+    {
+      "id": "sol1",
+      "chapter": "Solution 1: face by face",
+      "hold": 1.2,
+      "lines": [
+        "Now let's count face by face. Unfold the box into its six faces.",
+        "Two faces are five by five squares. The other four are five by six rectangles.",
+        "A face's border cubes sit on an edge of the box. So the one-face cubes fill each face's middle.",
+        "Trim a five by five face: one row off each side leaves three by three. That's nine.",
+        "Trim a five by six face the same way. That leaves three by four, which is twelve.",
+        "The two square faces give two times nine, which is eighteen.",
+        "The four long faces give four times twelve, which is forty-eight.",
+        "Eighteen plus forty-eight. The answer is <short pause> sixty-six! Choice C."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: the hidden block's skin",
+      "hold": 1.0,
+      "lines": [
+        "Here's a slicker way. Look at the hidden three by three by four block again.",
+        "Each one-face cube sits flat on one little square of the block's outside.",
+        "And every little square on the outside of the block has exactly one of them on it.",
+        "So we just count the squares on the outside of the block. That's its surface area.",
+        "Its faces are three by three, three by four, and three by four. That's nine, twelve, and twelve.",
+        "Nine plus twelve plus twelve is thirty-three. Each face has a twin on the far side, so double it: sixty-six again!",
+        "When would you pick this one? When you already know the hidden block, like right here."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice A, fifty-four, is what you'd get with a three by three middle on all six faces. Six times nine.",
+        "But the four long faces are five by six, so their middles are three by four.",
+        "Choice D, seventy-two, is the opposite slip: a three by four middle on all six faces. Six times twelve.",
+        "Choice B, sixty, is what you'd get if you mixed up which faces are the squares.",
+        "Nine on each of the four long faces is thirty-six. Twelve on each square end is twenty-four. Total, sixty.",
+        "Choice E, eighty-four, is what you'd get if you counted the cubes that are NOT one-face.",
+        "Each edge of length five has three middle cubes. There are eight such edges, so that's twenty-four.",
+        "The four edges of length six have four middle cubes each. That's sixteen more, so forty edge cubes.",
+        "Thirty-six hidden, plus forty on edges, plus eight corners, gives eighty-four. That's the wrong group!",
+        "The whole box has five times five times six, which is one hundred fifty cubes.",
+        "One hundred fifty minus eighty-four is sixty-six. That checks our answer!"
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: three different sides",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Now the box is n, by n plus one, by n plus two.",
+        "It's painted and cut. Twenty-four cubes have no paint. How many have exactly one painted face?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and go for it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Three sides: the answer",
+      "hold": 1.2,
+      "lines": [
+        "Peel one layer off every side. The hidden block is n minus two, by n minus one, by n.",
+        "Try three: one by two by three is six. Try four: two by three by four is twenty-four. Got it!",
+        "Five would give three by four by five, which is sixty. So n is four, and the box is four by five by six.",
+        "Trim the faces. Four by five leaves two by three, which is six. Four by six leaves two by four, which is eight.",
+        "Five by six leaves three by four, which is twelve. Each kind of face comes in a pair.",
+        "Two sixes, two eights and two twelves: twelve plus sixteen plus twenty-four. That's <short pause> fifty-two!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: peel one layer off every side to find the hidden block.",
+        "The one-face cubes are the middles of the faces. Trim each face's border, then add them up.",
+        "And when there's a hidden block, they match the squares on its outside, one for one.",
+        "Grab some sugar cubes, build a box, and count it yourself. Bye for now!"
+      ]
+    }
+  ]
+}

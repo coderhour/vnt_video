@@ -8,6 +8,7 @@ import { Tex } from '../../lib/Tex';
 import { Answer, Check, Choices, Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-10-30-rectangle-midpoint-area-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -659,3 +660,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline: raw }
   return timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" /> : null;
 
 };
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['长方形 12 × 8', 'M 是 CD 中点', <>涂色<span style={{ color: C.primary }}>面积</span>是多少？</>]} />
+);

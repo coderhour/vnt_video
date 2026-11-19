@@ -19,13 +19,13 @@ const H: Pt = [540, 985];
 const HR = 285;
 const K = range(8);
 
-const Header: React.FC = () => (
+const Header: React.FC<{ title?: React.ReactNode }> = ({ title }) => (
   <>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
     </div>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap' }}>
-      <Tex tex={FORM} size={96} />
+      {title ?? <Tex tex={FORM} size={96} />}
     </div>
   </>
 );
@@ -50,14 +50,23 @@ const P8: React.FC<{ c: Pt; R: number; blue?: number[]; blueO?: number; crust?: 
 
 const Hook: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const p = pul(f, wd(scene, 0, 'one slice') - 6, 40);
+  const p = ease(f, 0, 14);
+  const spin = ease(f, 6, 30);
   return (
     <>
-      <Header />
+      <Header
+        title={
+          <div style={{ fontSize: 80, fontWeight: 900, color: C.ink }}>
+            45° slice = <span style={{ color: C.red }}>¼</span> pizza?
+          </div>
+        }
+      />
       <PushIn frames={scene.frames} origin={`${H[0]}px ${H[1]}px`}>
         <Stage>
           <P8 c={H} R={HR} blue={[0]} blueO={0.9 * p} />
-          <Lbl p={PT(H, HR * 0.62, 22.5)} text="?" size={90} color={C.blue} o={p} />
+          <Slice c={H} R={HR} a0={0} a1={45} fill={VIO} fo={0.22} rc={VIO} rw={9} ao={0} o={F(f, 4, 5) * (1 - F(f, 40, 8))} tf={`rotate(${-45 * spin} ${H[0]} ${H[1]})`} />
+          <AngleArc c={H} R={110} a0={2} a1={43} o={F(f, 2, 10)} w={10} />
+          <Lbl p={PT(H, HR * 0.62, 22.5)} text="45°" size={60} color={AMB} o={F(f, 6, 10)} />
         </Stage>
       </PushIn>
     </>

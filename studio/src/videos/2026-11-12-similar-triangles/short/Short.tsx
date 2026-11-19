@@ -21,13 +21,13 @@ const S2 = view(590, 800, 85); // the stamp T, same scale
 const B3 = view(65, 1250, 60); // x3 triangle: 900 x 540
 const S3 = view(690, 690, 60);
 
-const Header: React.FC = () => (
+const Header: React.FC<{ title?: React.ReactNode }> = ({ title }) => (
   <>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
     </div>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap' }}>
-      <Tex tex={FORM} size={96} />
+      {title ?? <Tex tex={FORM} size={96} />}
     </div>
   </>
 );
@@ -39,14 +39,32 @@ const Fig0: React.FC = () => (
   </Stage>
 );
 
-const Hook: SceneComponent = ({ scene }) => (
-  <>
-    <Header />
-    <PushIn frames={scene.frames} origin="540px 1000px">
-      <Fig0 />
-    </PushIn>
-  </>
-);
+const Hook: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  // frame 0: copies of T slide into the corners of the doubled outline
+  const V: Pt[] = [[0, 0], [5, 0], [2, 3]];
+  const mv = V.map((_, i) => ease(f, i * 14, 22));
+  return (
+    <>
+      <Header
+        title={
+          <div style={{ fontSize: 84, fontWeight: 900, color: C.ink }}>
+            Sides <span style={{ color: C.red }}>×2</span>: area ×2?
+          </div>
+        }
+      />
+      <PushIn frames={scene.frames} origin="540px 1000px">
+        <Stage>
+          <Piece p={T} m={S2} fo={0.28} stroke={AMB} w={8} />
+          <Pg p={BIG2} m={B2} fill={BLU} fo={0.06} stroke={BLU} w={9} />
+          {V.map((v, i) => (
+            <Mover key={i} from={S2} to={B2} tgt={shift(T, v)} mvS={mv[i]} o={mv[i] > 0 ? 1 : 0} />
+          ))}
+        </Stage>
+      </PushIn>
+    </>
+  );
+};
 
 const Count: React.FC<{ x: number; y: number; text: string; o: number }> = ({ x, y, text, o }) =>
   o <= 0 ? null : (

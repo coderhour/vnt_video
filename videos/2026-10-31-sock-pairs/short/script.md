@@ -1,10 +1,8 @@
 # Sock Pairs (short)
 
-AMC eight challenge! Think it's one hundred forty? Nope!
+Pull four socks from five pairs. A match: one hundred forty? Nope!
 
-Five pairs of socks, each a different color. Pull out four.
-
-How many sets of four contain at least one matching pair?
+How many sets of four have a matching pair?
 
 Comment your letter, then watch!
 

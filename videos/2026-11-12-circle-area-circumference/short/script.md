@@ -1,8 +1,8 @@
 # Circle area (short)
 
-AMC eight formula! Why is a circle's area pi r squared?
+Circle area: two pi r? Nope!
 
-Cut it into sixteen pizza slices. Half the crust is on top, half on the bottom.
+Sixteen pizza slices: half the crust on top, half on the bottom.
 
 Line up the top slices, tips down. Fit the bottom ones in between.
 
@@ -10,9 +10,9 @@ Thinner slices make a rectangle: pi r wide, r tall.
 
 Base times height: pi r times r. Pi r squared!
 
-Area thirty-six pi? Then r squared is thirty-six, so r is six.
+Area thirty-six pi? So r squared is thirty-six: r is six.
 
-The circumference is two pi times six: twelve pi!
+Circumference: two pi times six, twelve pi!
 
 Save this for the AMC eight!
 

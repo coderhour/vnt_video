@@ -8,6 +8,7 @@ import { Tex } from '../../lib/Tex';
 import { Answer, Check, Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 import { ThumbFrame } from '../../lib/Thumb';
 
 export const SLUG = '2026-10-31-tree-in-yard-zh';
@@ -528,4 +529,8 @@ export const Thumb: React.FC = () => (
       <Yard L={16} W={8} u={52} ox={964} oy={718} ex={6} dot={0} eLab={0} tree={1} ea={1} ec={1} ecDash={false} />
     </div>
   </ThumbFrame>
+);
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['树到 A、C 一样远', <>离 A 有<span style={{ color: C.primary }}>几米</span>？</>, <>你觉得是 <span style={{ color: C.red }}>6 米</span>？</>]} />
 );

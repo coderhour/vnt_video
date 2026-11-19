@@ -1,0 +1,494 @@
+{
+ "fps": 30,
+ "durationInFrames": 12466,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 215,
+   "lines": [
+    {
+     "text": "First tile red, neighbors different. More rows end in red, or in blue?",
+     "caption": "First tile red, neighbors different. More rows end in red, or in blue?",
+     "file": "2026-11-17-tiles-three-colors/audio/90a2cb58a1fc47c0.wav",
+     "from": 0,
+     "frames": 185
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 215,
+   "frames": 822,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Here's the question. Eight tiles are in a row. Each tile is red, white, or blue.",
+     "caption": "Here's the question. 8 tiles are in a row. Each tile is red, white, or blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/09fa1a46ef148728.wav",
+     "from": 74,
+     "frames": 184
+    },
+    {
+     "text": "Tiles next to each other must be different colors. The first tile is red, and the last tile is blue.",
+     "caption": "Tiles next to each other must be different colors. The first tile is red, and the last tile is blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/872a3e3d95720a35.wav",
+     "from": 268,
+     "frames": 202
+    },
+    {
+     "text": "How many ways can the row be colored? Is it forty-two, forty-three, sixty-four, eighty-five, or one hundred twenty-eight?",
+     "caption": "How many ways can the row be colored? Is it 42, 43, 64, 85, or 128?",
+     "file": "2026-11-17-tiles-three-colors/audio/f41ed8829d4ad0a8.wav",
+     "from": 480,
+     "frames": 294
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1037,
+   "frames": 621,
+   "lines": [
+    {
+     "text": "Tile one is red and tile eight is blue. Tiles two to seven can be any color.",
+     "caption": "Tile 1 is red and tile 8 is blue. Tiles 2 to 7 can be any color.",
+     "file": "2026-11-17-tiles-three-colors/audio/37b9b1d3e7354ace.wav",
+     "from": 0,
+     "frames": 206
+    },
+    {
+     "text": "But two neighbors can never match. Red next to red is not allowed, and the same for white and blue.",
+     "caption": "But 2 neighbors can never match. Red next to red is not allowed, and the same for white and blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/9331e69d187fb188.wav",
+     "from": 216,
+     "frames": 228
+    },
+    {
+     "text": "Our goal: count every row that follows all the rules.",
+     "caption": "Our goal: count every row that follows all the rules.",
+     "file": "2026-11-17-tiles-three-colors/audio/5818322a27e8b5bf.wav",
+     "from": 454,
+     "frames": 128
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1658,
+   "frames": 294,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-11-17-tiles-three-colors/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 120
+    }
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "kind": "scene",
+   "chapter": "Solution 1: a tile-by-tile table",
+   "from": 1952,
+   "frames": 819,
+   "lines": [
+    {
+     "text": "Welcome back! Let's build the row one tile at a time, and keep score.",
+     "caption": "Welcome back! Let's build the row one tile at a time, and keep score.",
+     "file": "2026-11-17-tiles-three-colors/audio/128d136b7fc6d93c.wav",
+     "from": 0,
+     "frames": 173
+    },
+    {
+     "text": "After each tile, we count the rows so far that end in red, in white, and in blue.",
+     "caption": "After each tile, we count the rows so far that end in red, in white, and in blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/80250f67ee22447c.wav",
+     "from": 183,
+     "frames": 196
+    },
+    {
+     "text": "Tile one is red. That's one row ending in red, and zero ending in white or blue.",
+     "caption": "Tile one is red. That's one row ending in red, and zero ending in white or blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/60932e363dcb5af2.wav",
+     "from": 389,
+     "frames": 221
+    },
+    {
+     "text": "Tile two can't be red. It's white or blue, so one row each.",
+     "caption": "Tile 2 can't be red. It's white or blue, so one row each.",
+     "file": "2026-11-17-tiles-three-colors/audio/d1b3cda40d87c818.wav",
+     "from": 620,
+     "frames": 160
+    }
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2771,
+   "frames": 2455,
+   "lines": [
+    {
+     "text": "Here's the key. A row can end in red only if the tile before it was white or blue.",
+     "caption": "Here's the key. A row can end in red only if the tile before it was white or blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/5b509f74cd7e3990.wav",
+     "from": 0,
+     "frames": 203
+    },
+    {
+     "text": "So the new red count is the old white plus the old blue. The same idea works for each color.",
+     "caption": "So the new red count is the old white plus the old blue. The same idea works for each color.",
+     "file": "2026-11-17-tiles-three-colors/audio/e4dd87d13ffb397f.wav",
+     "from": 213,
+     "frames": 213
+    },
+    {
+     "text": "Tile three: red is one plus one, two. White is red plus blue, zero plus one, one. Blue is one too.",
+     "caption": "Tile 3: red is 1 + 1 = 2. White is red + blue, 0 + 1 = 1. Blue is 1 too.",
+     "file": "2026-11-17-tiles-three-colors/audio/2685370033926025.wav",
+     "from": 436,
+     "frames": 317
+    },
+    {
+     "text": "Tile four: red is one plus one, two. White and blue are each two plus one, three.",
+     "caption": "Tile 4: red is 1 + 1 = 2. White and blue are each 2 + 1 = 3.",
+     "file": "2026-11-17-tiles-three-colors/audio/8984087380d78e2d.wav",
+     "from": 763,
+     "frames": 248
+    },
+    {
+     "text": "Notice that white and blue always tie. Swap those two colors in any row, and you get another good row.",
+     "caption": "Notice that white and blue always tie. Swap those 2 colors in any row, and you get another good row.",
+     "file": "2026-11-17-tiles-three-colors/audio/f0215c4ad3941913.wav",
+     "from": 1021,
+     "frames": 222
+    },
+    {
+     "text": "Tile five: red is three plus three, six. White and blue are each two plus three, five.",
+     "caption": "Tile 5: red is 3 + 3 = 6. White and blue are each 2 + 3 = 5.",
+     "file": "2026-11-17-tiles-three-colors/audio/c04e843ca4b7fb1d.wav",
+     "from": 1253,
+     "frames": 266
+    },
+    {
+     "text": "Tile six: red is five plus five, ten. White and blue are each six plus five, eleven.",
+     "caption": "Tile 6: red is 5 + 5 = 10. White and blue are each 6 + 5 = 11.",
+     "file": "2026-11-17-tiles-three-colors/audio/d9b5f196ef855980.wav",
+     "from": 1529,
+     "frames": 248
+    },
+    {
+     "text": "Tile seven: red is eleven plus eleven, twenty-two. White and blue are each ten plus eleven, twenty-one.",
+     "caption": "Tile 7: red is 11 + 11 = 22. White and blue are each 10 + 11 = 21.",
+     "file": "2026-11-17-tiles-three-colors/audio/1488d607b671bcfe.wav",
+     "from": 1787,
+     "frames": 297
+    },
+    {
+     "text": "Tile eight: red is twenty-one plus twenty-one, forty-two. White and blue are each twenty-two plus twenty-one, forty-three.",
+     "caption": "Tile 8: red is 21 + 21 = 42. White and blue are each 22 + 21 = 43.",
+     "file": "2026-11-17-tiles-three-colors/audio/8808066abc74735e.wav",
+     "from": 2094,
+     "frames": 314
+    }
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5226,
+   "frames": 946,
+   "lines": [
+    {
+     "text": "Back to our guess! Forty-two rows end in red, and forty-three end in blue. Blue wins by just one!",
+     "caption": "Back to our guess! 42 rows end in red, and 43 end in blue. Blue wins by just one!",
+     "file": "2026-11-17-tiles-three-colors/audio/b5d44b6f8cda5311.wav",
+     "from": 0,
+     "frames": 234
+    },
+    {
+     "text": "The last tile must be blue. The answer is <short pause> forty-three! Choice B.",
+     "caption": "The last tile must be blue. The answer is 43! Choice B.",
+     "file": "2026-11-17-tiles-three-colors/audio/1113c0974b68e34b.wav",
+     "from": 244,
+     "frames": 177
+    },
+    {
+     "text": "Quick check: each new tile has two choices, so the total doubles every time, up to one hundred twenty-eight.",
+     "caption": "Quick check: each new tile has 2 choices, so the total doubles every time, up to 128.",
+     "file": "2026-11-17-tiles-three-colors/audio/a12cbd740ea5fec7.wav",
+     "from": 431,
+     "frames": 230
+    },
+    {
+     "text": "And forty-two plus forty-three plus forty-three is one hundred twenty-eight. It matches!",
+     "caption": "And 42 + 43 + 43 = 128. It matches!",
+     "file": "2026-11-17-tiles-three-colors/audio/088b1656eab0b719.wav",
+     "from": 671,
+     "frames": 215
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: take away the bad rows",
+   "from": 6172,
+   "frames": 2478,
+   "lines": [
+    {
+     "text": "Here's a slicker way. Forget the last tile for a moment.",
+     "caption": "Here's a slicker way. Forget the last tile for a moment.",
+     "file": "2026-11-17-tiles-three-colors/audio/12da9ada39c99d3f.wav",
+     "from": 0,
+     "frames": 124
+    },
+    {
+     "text": "Tiles two to seven each have two choices. Six twos multiplied together make sixty-four rows.",
+     "caption": "Tiles 2 to 7 each have 2 choices. 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 = 64 rows.",
+     "file": "2026-11-17-tiles-three-colors/audio/cc776ba8849204a3.wav",
+     "from": 134,
+     "frames": 262
+    },
+    {
+     "text": "Now put blue on tile eight. That works, unless tile seven is already blue.",
+     "caption": "Now put blue on tile 8. That works, unless tile 7 is already blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/a7c9f4c0bacdfa74.wav",
+     "from": 406,
+     "frames": 215
+    },
+    {
+     "text": "So the answer is sixty-four, minus the seven-tile rows that end in blue.",
+     "caption": "So the answer is 64, minus the 7-tile rows that end in blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/d9e098db4a27179c.wav",
+     "from": 631,
+     "frames": 165
+    },
+    {
+     "text": "Same trick for those. Six-tile rows: five twos multiplied make thirty-two. Take away the ones ending in blue.",
+     "caption": "Same trick for those. Six-tile rows: 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 = 32. Take away the ones ending in blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/56b9ce5eba83c360.wav",
+     "from": 806,
+     "frames": 231
+    },
+    {
+     "text": "Keep going, all the way down to two tiles. Red, then blue, makes just one row.",
+     "caption": "Keep going, all the way down to 2 tiles. Red, then blue, makes just one row.",
+     "file": "2026-11-17-tiles-three-colors/audio/ebd88c3f4ca245fb.wav",
+     "from": 1047,
+     "frames": 214
+    },
+    {
+     "text": "Written as brackets, it nests. Taking away a take-away adds it back, so the signs flip.",
+     "caption": "Written as brackets, it nests. Taking away a take-away adds it back, so the signs flip.",
+     "file": "2026-11-17-tiles-three-colors/audio/2421c03a06b3fbe4.wav",
+     "from": 1271,
+     "frames": 218
+    },
+    {
+     "text": "Each count is half the one before, and the signs take turns: sixty-four minus thirty-two, plus sixteen, minus eight, plus four, minus two, plus one.",
+     "caption": "Each count is half the one before, and the signs take turns: 64 \u2212 32 + 16 \u2212 8 + 4 \u2212 2 + 1.",
+     "file": "2026-11-17-tiles-three-colors/audio/33ff4379bc2759b0.wav",
+     "from": 1499,
+     "frames": 423
+    },
+    {
+     "text": "That's forty-three again!",
+     "caption": "That's 43 again!",
+     "file": "2026-11-17-tiles-three-colors/audio/73bc6335308220bb.wav",
+     "from": 1932,
+     "frames": 60
+    },
+    {
+     "text": "Check with the table: tile seven had twenty-one rows ending in blue. Sixty-four minus twenty-one is forty-three.",
+     "caption": "Check with the table: tile 7 had 21 rows ending in blue. 64 \u2212 21 = 43.",
+     "file": "2026-11-17-tiles-three-colors/audio/7f0aa020463a4a6d.wav",
+     "from": 2002,
+     "frames": 263
+    },
+    {
+     "text": "When would you pick this one? When only the last tile has a special rule.",
+     "caption": "When would you pick this one? When only the last tile has a special rule.",
+     "file": "2026-11-17-tiles-three-colors/audio/72fc7dc0bad925e6.wav",
+     "from": 2276,
+     "frames": 149
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 8650,
+   "frames": 1826,
+   "lines": [
+    {
+     "text": "Choice A, forty-two, is the red count at tile eight. Those rows end in red, but we need blue.",
+     "caption": "Choice A, 42, is the red count at tile 8. Those rows end in red, but we need blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/0b825adf1d202f49.wav",
+     "from": 0,
+     "frames": 252
+    },
+    {
+     "text": "Choice E, one hundred twenty-eight, is what you'd get if you ignored the last-tile rule.",
+     "caption": "Choice E, 128, is what you'd get if you ignored the last-tile rule.",
+     "file": "2026-11-17-tiles-three-colors/audio/70f765fb4c6406dc.wav",
+     "from": 263,
+     "frames": 189
+    },
+    {
+     "text": "Seven tiles after the first, two choices each. Seven twos multiplied make one hundred twenty-eight.",
+     "caption": "7 tiles after the first, 2 choices each. 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 = 128.",
+     "file": "2026-11-17-tiles-three-colors/audio/db506803c1960c9d.wav",
+     "from": 462,
+     "frames": 237
+    },
+    {
+     "text": "Choice C, sixty-four, counts the seven-tile rows, then assumes blue always fits at the end.",
+     "caption": "Choice C, 64, counts the 7-tile rows, then assumes blue always fits at the end.",
+     "file": "2026-11-17-tiles-three-colors/audio/336bc8435d292163.wav",
+     "from": 709,
+     "frames": 222
+    },
+    {
+     "text": "But our table says twenty-one of those rows end in blue at tile seven. Blue can't sit next to blue!",
+     "caption": "But our table says 21 of those rows end in blue at tile 7. Blue can't sit next to blue!",
+     "file": "2026-11-17-tiles-three-colors/audio/160344da3be72816.wav",
+     "from": 941,
+     "frames": 213
+    },
+    {
+     "text": "Choice D, eighty-five, is what you'd get if you flipped the rule, and counted rows that DON'T end in blue.",
+     "caption": "Choice D, 85, is what you'd get if you flipped the rule, and counted rows that DON'T end in blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/79face9eeb9d745f.wav",
+     "from": 1164,
+     "frames": 202
+    },
+    {
+     "text": "All one hundred twenty-eight rows, minus the forty-three that end in blue, is eighty-five.",
+     "caption": "All 128 rows \u2212 the 43 that end in blue = 85.",
+     "file": "2026-11-17-tiles-three-colors/audio/5aa50a63e53c6cd5.wav",
+     "from": 1376,
+     "frames": 184
+    },
+    {
+     "text": "So here's a great habit: when the last tile has a rule, keep a count for each ending color.",
+     "caption": "So here's a great habit: when the last tile has a rule, keep a count for each ending color.",
+     "file": "2026-11-17-tiles-three-colors/audio/aafcb018b9f8b0e4.wav",
+     "from": 1570,
+     "frames": 202
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: nine tiles",
+   "from": 10476,
+   "frames": 347,
+   "lines": [
+    {
+     "text": "Your turn! Now there are nine tiles. The first tile is red, and the last tile is red too. Neighbors still differ. How many rows?",
+     "caption": "Your turn! Now there are 9 tiles. The first tile is red, and the last tile is red too. Neighbors still differ. How many rows?",
+     "file": "2026-11-17-tiles-three-colors/audio/bf630ff1403ddf95.wav",
+     "from": 0,
+     "frames": 309
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 10823,
+   "frames": 292,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and go for it!",
+     "caption": "Comment your answer, then pause the video and go for it!",
+     "file": "2026-11-17-tiles-three-colors/audio/1a28d23242f0b6ac.wav",
+     "from": 0,
+     "frames": 118
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Nine tiles: the answer",
+   "from": 11115,
+   "frames": 791,
+   "lines": [
+    {
+     "text": "Add one more column to our table. Tile nine ends in red if tile eight was white or blue.",
+     "caption": "Add one more column to our table. Tile 9 ends in red if tile 8 was white or blue.",
+     "file": "2026-11-17-tiles-three-colors/audio/1949b7b500b12cae.wav",
+     "from": 0,
+     "frames": 234
+    },
+    {
+     "text": "Tile eight had forty-three white and forty-three blue. Forty-three plus forty-three is <short pause> eighty-six!",
+     "caption": "Tile 8 had 43 white and 43 blue. 43 + 43 = 86!",
+     "file": "2026-11-17-tiles-three-colors/audio/fda1cf003d883d91.wav",
+     "from": 244,
+     "frames": 232
+    },
+    {
+     "text": "Or take away: one hundred twenty-eight eight-tile rows, minus the forty-two that end in red. Eighty-six again!",
+     "caption": "Or take away: 128 8-tile rows \u2212 the 42 that end in red. 86 again!",
+     "file": "2026-11-17-tiles-three-colors/audio/57112f3bf1dd1207.wav",
+     "from": 487,
+     "frames": 245
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 11906,
+   "frames": 560,
+   "lines": [
+    {
+     "text": "The big idea: grow the row one tile at a time, and keep a count for each ending color.",
+     "caption": "The big idea: grow the row one tile at a time, and keep a count for each ending color.",
+     "file": "2026-11-17-tiles-three-colors/audio/054d7bf14444b1df.wav",
+     "from": 0,
+     "frames": 213
+    },
+    {
+     "text": "Each new count adds up the counts of the other two colors, from the tile before.",
+     "caption": "Each new count adds up the counts of the other 2 colors, from the tile before.",
+     "file": "2026-11-17-tiles-three-colors/audio/de5581e9a85da62e.wav",
+     "from": 223,
+     "frames": 154
+    },
+    {
+     "text": "Go color a row of your own, and I'll see you next time!",
+     "caption": "Go color a row of your own, and I'll see you next time!",
+     "file": "2026-11-17-tiles-three-colors/audio/90f05c27f3f3e844.wav",
+     "from": 387,
+     "frames": 104
+    }
+   ]
+  }
+ ]
+}

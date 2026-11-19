@@ -1,0 +1,171 @@
+{
+ "title": "AMC 8 Practice: Counting Arrangements in a Row — Keep Cal Away!",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Six times five times four times three times two times one is seven hundred twenty.": "6 × 5 × 4 × 3 × 2 × 1 = 720.",
+  "Seven hundred twenty times two is fourteen hundred forty orders with Ann and Ben together.": "720 × 2 = 1440 orders with Ann and Ben together.",
+  "How many ways inside? Cal goes on the left or the right end, and Ann and Ben swap. Two times two is four.": "How many ways inside? Cal on the left or right end, and Ann and Ben swap. 2 × 2 = 4.",
+  "Five times four times three times two times one is one hundred twenty.": "5 × 4 × 3 × 2 × 1 = 120.",
+  "Four inside orders times one hundred twenty is four hundred eighty bad orders.": "4 inside orders × 120 = 480 bad orders.",
+  "Take the bad ones away. Fourteen hundred forty minus four hundred eighty is <short pause> nine hundred sixty! Choice C.": "Take the bad ones away. 1440 − 480 = 960! Choice C.",
+  "Four times three times two times one is twenty-four orders.": "4 × 3 × 2 × 1 = 24 orders.",
+  "Twenty-four times five times four times two is <short pause> nine hundred sixty again!": "24 × 5 × 4 × 2 = 960 again!",
+  "Cal on the left end only, with Ann and Ben swapping, is two times one hundred twenty. That's two hundred forty.": "Cal on the left end only, with Ann and Ben swapping: 2 × 120 = 240.",
+  "Fourteen hundred forty minus two hundred forty is twelve hundred. But Cal can stand at the right end as well!": "1440 − 240 = 1200. But Cal can stand at the right end as well!",
+  "Three times two times one is six orders. Six times one hundred twenty is seven hundred twenty.": "3 × 2 × 1 = 6 orders. 6 × 120 = 720.",
+  "Fourteen hundred forty minus seven hundred twenty leaves seven hundred twenty.": "1440 − 720 = 720.",
+  "Glue Ann and Ben. That's five things in a row: five times four times three times two times one is one hundred twenty.": "Glue Ann and Ben: 5 things in a row. 5 × 4 × 3 × 2 × 1 = 120.",
+  "Times two for the swap makes two hundred forty.": "× 2 for the swap = 240.",
+  "Four times three times two times one is twenty-four. Four inside orders times twenty-four is ninety-six.": "4 × 3 × 2 × 1 = 24. 4 inside orders × 24 = 96.",
+  "Two hundred forty minus ninety-six is <short pause> one hundred forty-four!": "240 − 96 = 144!",
+  "Check with gaps. The three other kids line up in three times two times one, six ways, with four gaps.": "Check with gaps. The 3 other kids line up 3 × 2 × 1 = 6 ways, with 4 gaps.",
+  "Six times four times three times two is one hundred forty-four. It matches!": "6 × 4 × 3 × 2 = 144. It matches!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "The tempting answer is fourteen hundred forty. It skips one sneaky rule."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Seven kids stand in a row.",
+    "Two of them, Ann and Ben, must stand next to each other.",
+    "Also, Cal must not stand next to either Ann or Ben. How many orders are possible?",
+    "Is it four hundred eighty, seven hundred twenty, nine hundred sixty, twelve hundred, or fourteen hundred forty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Next to means right beside, with nobody in between.",
+    "So Ann and Ben touch, and at least one kid stands between Cal and that pair.",
+    "The kids are all different, so swapping any two makes a new order."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-glue",
+   "chapter": "Solution 1: glue, then subtract",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's forget Cal's rule for a moment, and glue Ann and Ben into one block.",
+    "Now we're lining up six things: the block, and the five other kids.",
+    "Six choices for the first spot, then five, then four, three, two, and one.",
+    "Six times five times four times three times two times one is seven hundred twenty.",
+    "Inside the block, Ann can be on the left or on the right. That's two ways.",
+    "Seven hundred twenty times two is fourteen hundred forty orders with Ann and Ben together.",
+    "That's our tempting choice E. But some of these orders break Cal's rule!"
+   ]
+  },
+  {
+   "id": "sol1-bad",
+   "hold": 0.5,
+   "lines": [
+    "Now count the bad orders, where Cal touches the block.",
+    "Cal can only touch the block at one of its ends. Glue him on, and we get a block of three.",
+    "How many ways inside? Cal goes on the left or the right end, and Ann and Ben swap. Two times two is four.",
+    "Cal is only one kid, so he can't touch both ends at once. Nothing is counted twice.",
+    "Now line up five things: the big block, plus the four other kids.",
+    "Five times four times three times two times one is one hundred twenty.",
+    "Four inside orders times one hundred twenty is four hundred eighty bad orders."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Take the bad ones away. Fourteen hundred forty minus four hundred eighty is <short pause> nine hundred sixty! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: use the gaps",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way. Line up the four other kids first.",
+    "Four times three times two times one is twenty-four orders.",
+    "Now look at the gaps: one at each end, and three between the kids. That's five gaps.",
+    "Drop the Ann and Ben block into one gap. Five choices.",
+    "Cal goes into a different gap, so a kid stands between him and the block. Four choices left.",
+    "In the same gap, Cal would stand right beside the block. Not allowed!",
+    "Inside the block, Ann and Ben can still swap. Two ways.",
+    "Twenty-four times five times four times two is <short pause> nine hundred sixty again!",
+    "When would you pick this one? When someone must be kept apart. Place everyone else first."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, fourteen hundred forty, forgets Cal's rule. It counts every order with Ann and Ben together.",
+    "Choice A, four hundred eighty, counts the bad orders, where Cal stands next to the block. We wanted the rest!",
+    "Choice D, twelve hundred, is what you'd get if Cal could touch only one end of the block.",
+    "Cal on the left end only, with Ann and Ben swapping, is two times one hundred twenty. That's two hundred forty.",
+    "Fourteen hundred forty minus two hundred forty is twelve hundred. But Cal can stand at the right end as well!",
+    "Choice B is what you'd get if the block of three could line up in any order.",
+    "Three times two times one is six orders. Six times one hundred twenty is seven hundred twenty.",
+    "Fourteen hundred forty minus seven hundred twenty leaves seven hundred twenty.",
+    "But in the orders where Cal sits in the middle, the pair is split. Those orders were never in the fourteen hundred forty!",
+    "So here's a great habit: only take away orders you counted in the first place."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: six kids",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now SIX kids stand in a row, with the same rules for Ann, Ben and Cal. How many orders?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six kids: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Glue Ann and Ben. That's five things in a row: five times four times three times two times one is one hundred twenty.",
+    "Times two for the swap makes two hundred forty.",
+    "Bad orders: the block of three still has four inside orders, and now it lines up with three other kids.",
+    "Four times three times two times one is twenty-four. Four inside orders times twenty-four is ninety-six.",
+    "Two hundred forty minus ninety-six is <short pause> one hundred forty-four!",
+    "Check with gaps. The three other kids line up in three times two times one, six ways, with four gaps.",
+    "The block has four gaps. Then Cal has three gaps left. Last, the swap is two ways.",
+    "Six times four times three times two is one hundred forty-four. It matches!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: glue the kids who must touch, then take away the orders where the third kid touches them.",
+    "Or line up everyone else first, and use the gaps to keep kids apart.",
+    "Line up for the next one, and keep exploring!"
+   ]
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+import { CoverFrame } from '../../Cover';
 import { Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { ease, fadeTo, fadeUp, pop } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
@@ -487,3 +488,8 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第5级" font={ZH_FONT} /> : null;
+
+// WeChat Channels covers (`2026-10-31-hill-average-speed-zh-cover-3x4` / `-4x3`): cover-figure*.png = the question figure, no answer.
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第5级" lines={['上坡 12 km/h', '下坡 10 m/s', <><span style={{ color: C.primary }}>平均速度</span>是多少？</>]} />
+);

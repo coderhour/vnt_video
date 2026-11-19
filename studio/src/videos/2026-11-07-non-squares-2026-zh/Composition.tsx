@@ -8,6 +8,7 @@ import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
 import { ThumbFrame } from '../../lib/Thumb';
 import { ZH_FONT } from '../../lib/fonts';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-11-07-non-squares-2026-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -797,3 +798,5 @@ export const Thumb: React.FC = () => (
     </div>
   </ThumbFrame>
 );
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['划掉完全平方数', '剩下的排成一列', <>第 2026 个<span style={{ color: C.primary }}>是几</span>？</>]} />;

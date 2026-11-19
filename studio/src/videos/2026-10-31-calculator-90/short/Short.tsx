@@ -99,10 +99,11 @@ const Hook: SceneComponent = ({ scene }) => {
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #13</div>
       </div>
       <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>9</span>?
+        3 → 90 in <span style={{ color: C.red }}>9</span> presses?
       </Text>
       <PushIn frames={scene.frames} origin="540px 800px">
-        <BigCalc value="3" />
+        {/* the trap from frame 0: presses ×2 over and over, the display racing up */}
+        <Calc x={CALC_X} y={CALC_Y} value={['3', '6', '12', '24', '48'][Math.min(4, Math.floor(f / 8))]} scale={CALC_SCALE} presses={[0, 8, 16, 24].map((p) => ({ key: '×2' as const, f: p }))} />
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 700, display: 'flex', justifyContent: 'center', opacity: ease(f, nope, 4) }}>
@@ -136,7 +137,7 @@ const QuestionBody: React.FC<{ start: (i: number) => number; pulse?: (i: number)
 
 const Question: SceneComponent = ({ scene }) => (
   <>
-    <QuestionBody start={(i) => at(scene, 1, 0.3 + i * 0.1)} />
+    <QuestionBody start={(i) => at(scene, 0, 0.75 + i * 0.04)} />
     <Sfx at={0} src={SFX.whoosh} volume={0.3} />
   </>
 );

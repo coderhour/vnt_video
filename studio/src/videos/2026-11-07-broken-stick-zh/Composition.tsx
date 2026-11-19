@@ -8,6 +8,7 @@ import { Tex } from '../../lib/Tex';
 import { Choices, Confetti, Mark, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 import { ThumbFrame } from '../../lib/Thumb';
 
 export const SLUG = '2026-11-07-broken-stick-zh';
@@ -944,3 +945,7 @@ export const Thumb: React.FC = () => {
     </ThumbFrame>
   );
 };
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['木棍随机折三段', <><span style={{ color: C.primary }}>概率</span>是多少？</>, <>你觉得是 <span style={{ color: C.red }}>1/4</span>？</>]} />
+);

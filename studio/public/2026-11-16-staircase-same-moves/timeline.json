@@ -1,0 +1,506 @@
+{
+ "fps": 30,
+ "durationInFrames": 12005,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 215,
+   "lines": [
+    {
+     "text": "Two kids, one staircase. Same number of moves: better or worse than a coin flip?",
+     "caption": "Two kids, one staircase. Same number of moves: better or worse than a coin flip?",
+     "file": "2026-11-16-staircase-same-moves/audio/8203004139ce4e56.wav",
+     "from": 0,
+     "frames": 191
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 215,
+   "frames": 1191,
+   "lines": [
+    {
+     "text": "This is a hard AMC 8-style question.",
+     "caption": "This is a hard AMC 8-style question.",
+     "file": "2026-11-16-staircase-same-moves/audio/0d6afe42c59c1e47.wav",
+     "from": 0,
+     "frames": 106
+    },
+    {
+     "text": "Amy and Ben each climb a six-step staircase, going up one or two steps each move.",
+     "caption": "Amy and Ben each climb a six-step staircase, going up one or two steps each move.",
+     "file": "2026-11-16-staircase-same-moves/audio/039891ef6ef9736a.wav",
+     "from": 116,
+     "frames": 201
+    },
+    {
+     "text": "Each of them picks one of all the possible ways at random, every way equally likely.",
+     "caption": "Each of them picks one of all the possible ways at random, every way equally likely.",
+     "file": "2026-11-16-staircase-same-moves/audio/9af0bebcfcf429d5.wav",
+     "from": 327,
+     "frames": 200
+    },
+    {
+     "text": "What is the probability that they make the same number of moves?",
+     "caption": "What is the probability that they make the same number of moves?",
+     "file": "2026-11-16-staircase-same-moves/audio/3dffd8f5fc121d1a.wav",
+     "from": 537,
+     "frames": 140
+    },
+    {
+     "text": "The choices are one over thirteen, one over four, four over thirteen,",
+     "caption": "The choices are one over thirteen, one over four, four over thirteen,",
+     "file": "2026-11-16-staircase-same-moves/audio/1a63a8947a6c6690.wav",
+     "from": 686,
+     "frames": 194
+    },
+    {
+     "text": "sixty-three over one hundred sixty-nine, and one over two.",
+     "caption": "sixty-three over one hundred sixty-nine, and one over two.",
+     "file": "2026-11-16-staircase-same-moves/audio/f487df94721cb627.wav",
+     "from": 890,
+     "frames": 173
+    },
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 1073,
+     "frames": 64
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1406,
+   "frames": 537,
+   "lines": [
+    {
+     "text": "Let's call a one-step move a single, and a two-step move a double.",
+     "caption": "Let's call a one-step move a single, and a two-step move a double.",
+     "file": "2026-11-16-staircase-same-moves/audio/8748342cd0542235.wav",
+     "from": 0,
+     "frames": 156
+    },
+    {
+     "text": "A way up is a list of moves, like single, double, double, single.",
+     "caption": "A way up is a list of moves, like single, double, double, single.",
+     "file": "2026-11-16-staircase-same-moves/audio/246b5a08c1b725b2.wav",
+     "from": 166,
+     "frames": 161
+    },
+    {
+     "text": "We want the chance that their lists have the same LENGTH, not the same moves.",
+     "caption": "We want the chance that their lists have the same LENGTH, not the same moves.",
+     "file": "2026-11-16-staircase-same-moves/audio/31be10a8dbca3d88.wav",
+     "from": 338,
+     "frames": 146
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1943,
+   "frames": 288,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-11-16-staircase-same-moves/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 114
+    }
+   ]
+  },
+  {
+   "id": "sol1-ways",
+   "kind": "scene",
+   "chapter": "Solution 1: count the pairs",
+   "from": 2231,
+   "frames": 1362,
+   "lines": [
+    {
+     "text": "Welcome back! First, let's list every way up, sorted by how many doubles it uses.",
+     "caption": "Welcome back! First, let's list every way up, sorted by how many doubles it uses.",
+     "file": "2026-11-16-staircase-same-moves/audio/c748da1291a88f63.wav",
+     "from": 0,
+     "frames": 196
+    },
+    {
+     "text": "No doubles: six singles. That's one way, and it takes six moves.",
+     "caption": "No doubles: six singles. That's one way, and it takes six moves.",
+     "file": "2026-11-16-staircase-same-moves/audio/ae3cc4348fa5a19e.wav",
+     "from": 206,
+     "frames": 177
+    },
+    {
+     "text": "One double plus four singles makes five moves. The double can be any of the five: five ways.",
+     "caption": "One double plus four singles makes five moves. The double can be any of the five: five ways.",
+     "file": "2026-11-16-staircase-same-moves/audio/24c3a1f8bf440c67.wav",
+     "from": 393,
+     "frames": 244
+    },
+    {
+     "text": "Two doubles plus two singles makes four moves. Here's where the doubles can go: six ways.",
+     "caption": "Two doubles plus two singles makes four moves. Here's where the doubles can go: six ways.",
+     "file": "2026-11-16-staircase-same-moves/audio/037abd37f932de28.wav",
+     "from": 647,
+     "frames": 212
+    },
+    {
+     "text": "Three doubles: two plus two plus two is six, in three moves. Just one way.",
+     "caption": "Three doubles: two plus two plus two is six, in three moves. Just one way.",
+     "file": "2026-11-16-staircase-same-moves/audio/f6208473d78821d2.wav",
+     "from": 869,
+     "frames": 225
+    },
+    {
+     "text": "One plus five plus six plus one is thirteen ways in all.",
+     "caption": "One plus five plus six plus one is thirteen ways in all.",
+     "file": "2026-11-16-staircase-same-moves/audio/24542a4188312332.wav",
+     "from": 1103,
+     "frames": 204
+    }
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3593,
+   "frames": 1796,
+   "lines": [
+    {
+     "text": "Now Amy picks one of the thirteen ways, and Ben picks one of the thirteen.",
+     "caption": "Now Amy picks one of the thirteen ways, and Ben picks one of the thirteen.",
+     "file": "2026-11-16-staircase-same-moves/audio/1b596a49847b7bc7.wav",
+     "from": 0,
+     "frames": 161
+    },
+    {
+     "text": "Thirteen times thirteen is one hundred sixty-nine pairs, and each pair is equally likely.",
+     "caption": "Thirteen times thirteen is one hundred sixty-nine pairs, and each pair is equally likely.",
+     "file": "2026-11-16-staircase-same-moves/audio/f5b671e72f7157f6.wav",
+     "from": 171,
+     "frames": 214
+    },
+    {
+     "text": "Which pairs match? Both use six moves: one way times one way is one pair.",
+     "caption": "Which pairs match? Both use six moves: one way times one way is one pair.",
+     "file": "2026-11-16-staircase-same-moves/audio/95f83c19c4acef9b.wav",
+     "from": 395,
+     "frames": 216
+    },
+    {
+     "text": "Both use five moves: five ways for Amy, five for Ben. Five times five is twenty-five.",
+     "caption": "Both use five moves: five ways for Amy, five for Ben. Five times five is twenty-five.",
+     "file": "2026-11-16-staircase-same-moves/audio/5c5e63a589ce7b1e.wav",
+     "from": 621,
+     "frames": 243
+    },
+    {
+     "text": "Four moves: six times six is thirty-six. Three moves: one times one, one more pair.",
+     "caption": "Four moves: six times six is thirty-six. Three moves: one times one, one more pair.",
+     "file": "2026-11-16-staircase-same-moves/audio/8841ba1d035858fe.wav",
+     "from": 874,
+     "frames": 239
+    },
+    {
+     "text": "One plus twenty-five plus thirty-six plus one is sixty-three matching pairs.",
+     "caption": "One plus twenty-five plus thirty-six plus one is sixty-three matching pairs.",
+     "file": "2026-11-16-staircase-same-moves/audio/5cb7f2030b8f6ef7.wav",
+     "from": 1124,
+     "frames": 216
+    },
+    {
+     "text": "So the chance is <short pause> sixty-three over one hundred sixty-nine! Choice D.",
+     "caption": "So the chance is sixty-three over one hundred sixty-nine! Choice D.",
+     "file": "2026-11-16-staircase-same-moves/audio/ebd0d59f199bc5a9.wav",
+     "from": 1350,
+     "frames": 179
+    },
+    {
+     "text": "Sixty-three is less than half of one hundred sixty-nine. So it's worse than a coin flip!",
+     "caption": "Sixty-three is less than half of one hundred sixty-nine. So it's worse than a coin flip!",
+     "file": "2026-11-16-staircase-same-moves/audio/b622bf343e0f617d.wav",
+     "from": 1539,
+     "frames": 188
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: the square picture",
+   "from": 5389,
+   "frames": 2022,
+   "lines": [
+    {
+     "text": "Here's a picture of the same count. Draw a thirteen by thirteen grid of cells.",
+     "caption": "Here's a picture of the same count. Draw a thirteen by thirteen grid of cells.",
+     "file": "2026-11-16-staircase-same-moves/audio/b0a30873d2a4eb8d.wav",
+     "from": 0,
+     "frames": 178
+    },
+    {
+     "text": "Each row is one of Amy's ways. Each column is one of Ben's ways.",
+     "caption": "Each row is one of Amy's ways. Each column is one of Ben's ways.",
+     "file": "2026-11-16-staircase-same-moves/audio/0778d5ccad6b8a86.wav",
+     "from": 188,
+     "frames": 168
+    },
+    {
+     "text": "Sort both sides by number of moves: the six-move way, then five, then four, then three.",
+     "caption": "Sort both sides by number of moves: the six-move way, then five, then four, then three.",
+     "file": "2026-11-16-staircase-same-moves/audio/6e303daafc977475.wav",
+     "from": 366,
+     "frames": 221
+    },
+    {
+     "text": "The matching cells form squares on the diagonal: one by one, five by five, six by six, one by one.",
+     "caption": "The matching cells form squares on the diagonal: one by one, five by five, six by six, one by one.",
+     "file": "2026-11-16-staircase-same-moves/audio/224e06ee2a3c9f93.wav",
+     "from": 598,
+     "frames": 269
+    },
+    {
+     "text": "Their areas add up: one plus twenty-five plus thirty-six plus one is sixty-three cells.",
+     "caption": "Their areas add up: one plus twenty-five plus thirty-six plus one is sixty-three cells.",
+     "file": "2026-11-16-staircase-same-moves/audio/5b97ba8bff585e20.wav",
+     "from": 877,
+     "frames": 246
+    },
+    {
+     "text": "In chances: Amy uses four moves with chance six over thirteen, and so does Ben.",
+     "caption": "In chances: Amy uses four moves with chance six over thirteen, and so does Ben.",
+     "file": "2026-11-16-staircase-same-moves/audio/4f40cfb6988c24f9.wav",
+     "from": 1133,
+     "frames": 176
+    },
+    {
+     "text": "Six over thirteen times six over thirteen is thirty-six over one hundred sixty-nine.",
+     "caption": "Six over thirteen times six over thirteen is thirty-six over one hundred sixty-nine.",
+     "file": "2026-11-16-staircase-same-moves/audio/b69e1c0bc46ef83f.wav",
+     "from": 1319,
+     "frames": 213
+    },
+    {
+     "text": "That's the big square! So square each group's chance, and add them up.",
+     "caption": "That's the big square! So square each group's chance, and add them up.",
+     "file": "2026-11-16-staircase-same-moves/audio/25980bacb4e895fb.wav",
+     "from": 1542,
+     "frames": 154
+    },
+    {
+     "text": "This picture shows why we square: the matches are the squares on the diagonal, and their total area is the answer.",
+     "caption": "This picture shows why we square: the matches are the squares on the diagonal, and their total area is the answer.",
+     "file": "2026-11-16-staircase-same-moves/audio/fc1eb3c6e30de45a.wav",
+     "from": 1706,
+     "frames": 248
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 7411,
+   "frames": 1945,
+   "lines": [
+    {
+     "text": "Now the traps. Choice A, one over thirteen, is what you'd get if they had to pick the SAME way.",
+     "caption": "Now the traps. Choice A, one over thirteen, is what you'd get if they had to pick the SAME way.",
+     "file": "2026-11-16-staircase-same-moves/audio/f7f2400b7b273df8.wav",
+     "from": 0,
+     "frames": 224
+    },
+    {
+     "text": "Only thirteen pairs pick the very same way. But the same number of moves is all we need!",
+     "caption": "Only thirteen pairs pick the very same way. But the same number of moves is all we need!",
+     "file": "2026-11-16-staircase-same-moves/audio/1fb238f1199421e1.wav",
+     "from": 234,
+     "frames": 209
+    },
+    {
+     "text": "Choice B, one over four, is what you'd get if all four move counts were equally likely.",
+     "caption": "Choice B, one over four, is what you'd get if all four move counts were equally likely.",
+     "file": "2026-11-16-staircase-same-moves/audio/86f3ee84aac5e7c7.wav",
+     "from": 453,
+     "frames": 191
+    },
+    {
+     "text": "Then Ben would match Amy one time in four. But four moves has six ways, three moves just one.",
+     "caption": "Then Ben would match Amy one time in four. But four moves has six ways, three moves just one.",
+     "file": "2026-11-16-staircase-same-moves/audio/fe042224fb756cba.wav",
+     "from": 655,
+     "frames": 219
+    },
+    {
+     "text": "Choice C, four over thirteen, is what you'd get from four move counts over thirteen ways.",
+     "caption": "Choice C, four over thirteen, is what you'd get from four move counts over thirteen ways.",
+     "file": "2026-11-16-staircase-same-moves/audio/98c3b002645ff89c.wav",
+     "from": 883,
+     "frames": 200
+    },
+    {
+     "text": "But a move count isn't a way up, so that fraction isn't a chance.",
+     "caption": "But a move count isn't a way up, so that fraction isn't a chance.",
+     "file": "2026-11-16-staircase-same-moves/audio/3521881011968c81.wav",
+     "from": 1093,
+     "frames": 165
+    },
+    {
+     "text": "Choice E, one over two, is what you'd get by treating match or no match like a coin flip.",
+     "caption": "Choice E, one over two, is what you'd get by treating match or no match like a coin flip.",
+     "file": "2026-11-16-staircase-same-moves/audio/5b3b319f87f5997a.wav",
+     "from": 1268,
+     "frames": 198
+    },
+    {
+     "text": "Even for four moves, the most common count, Ben matches only six times in thirteen.",
+     "caption": "Even for four moves, the most common count, Ben matches only six times in thirteen.",
+     "file": "2026-11-16-staircase-same-moves/audio/6f6f12e26215732d.wav",
+     "from": 1477,
+     "frames": 202
+    },
+    {
+     "text": "Every other count is even less. So the full chance is under one over two too.",
+     "caption": "Every other count is even less. So the full chance is under one over two too.",
+     "file": "2026-11-16-staircase-same-moves/audio/7e2b799dd99c781b.wav",
+     "from": 1689,
+     "frames": 203
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: five steps",
+   "from": 9356,
+   "frames": 333,
+   "lines": [
+    {
+     "text": "Your turn! Same game, but now the staircase has five steps.",
+     "caption": "Your turn! Same game, but now the staircase has five steps.",
+     "file": "2026-11-16-staircase-same-moves/audio/2500c42896d92c93.wav",
+     "from": 0,
+     "frames": 153
+    },
+    {
+     "text": "What's the chance that Amy and Ben make the same number of moves?",
+     "caption": "What's the chance that Amy and Ben make the same number of moves?",
+     "file": "2026-11-16-staircase-same-moves/audio/1e1d151df4ee1dde.wav",
+     "from": 163,
+     "frames": 131
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 9689,
+   "frames": 266,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and work it out!",
+     "caption": "Comment your answer, then pause and work it out!",
+     "file": "2026-11-16-staircase-same-moves/audio/80bc1d2acdb5eb79.wav",
+     "from": 0,
+     "frames": 93
+    }
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "kind": "scene",
+   "chapter": null,
+   "from": 9955,
+   "frames": 1455,
+   "lines": [
+    {
+     "text": "No doubles: five singles, one way, five moves.",
+     "caption": "No doubles: five singles, one way, five moves.",
+     "file": "2026-11-16-staircase-same-moves/audio/1f4f61a1cdaf5e07.wav",
+     "from": 0,
+     "frames": 148
+    },
+    {
+     "text": "One double plus three singles makes four moves. The double can be any of them: four ways.",
+     "caption": "One double plus three singles makes four moves. The double can be any of them: four ways.",
+     "file": "2026-11-16-staircase-same-moves/audio/632ed0390112bd63.wav",
+     "from": 159,
+     "frames": 206
+    },
+    {
+     "text": "Two doubles plus one single makes three moves. The single is first, middle or last: three ways.",
+     "caption": "Two doubles plus one single makes three moves. The single is first, middle or last: three ways.",
+     "file": "2026-11-16-staircase-same-moves/audio/cc3dfc58edf61472.wav",
+     "from": 374,
+     "frames": 282
+    },
+    {
+     "text": "One plus four plus three is eight ways. Eight times eight is sixty-four pairs.",
+     "caption": "One plus four plus three is eight ways. Eight times eight is sixty-four pairs.",
+     "file": "2026-11-16-staircase-same-moves/audio/ca8b29b21a8a7b1f.wav",
+     "from": 667,
+     "frames": 208
+    },
+    {
+     "text": "Square each group's number of ways: one, sixteen and nine. That's twenty-six matching pairs.",
+     "caption": "Square each group's number of ways: one, sixteen and nine. That's twenty-six matching pairs.",
+     "file": "2026-11-16-staircase-same-moves/audio/9021970973ab8d8b.wav",
+     "from": 885,
+     "frames": 233
+    },
+    {
+     "text": "Twenty-six over sixty-four, with top and bottom divided by two, is <short pause> thirteen over thirty-two!",
+     "caption": "Twenty-six over sixty-four, with top and bottom divided by two, is thirteen over thirty-two!",
+     "file": "2026-11-16-staircase-same-moves/audio/d893654e97aaf52f.wav",
+     "from": 1128,
+     "frames": 258
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 11410,
+   "frames": 595,
+   "lines": [
+    {
+     "text": "First, group the ways by what must match. Here, that's the number of moves.",
+     "caption": "First, group the ways by what must match. Here, that's the number of moves.",
+     "file": "2026-11-16-staircase-same-moves/audio/ba7d86677c95cc5e.wav",
+     "from": 0,
+     "frames": 170
+    },
+    {
+     "text": "Two people pick on their own from one list? Match chance: each group's chance, squared, then added.",
+     "caption": "Two people pick on their own from one list? Match chance: each group's chance, squared, then added.",
+     "file": "2026-11-16-staircase-same-moves/audio/feffa09a6dee56fd.wav",
+     "from": 180,
+     "frames": 222
+    },
+    {
+     "text": "Keep climbing, and see you at the next one!",
+     "caption": "Keep climbing, and see you at the next one!",
+     "file": "2026-11-16-staircase-same-moves/audio/c040c19416e0db62.wav",
+     "from": 412,
+     "frames": 84
+    }
+   ]
+  }
+ ]
+}

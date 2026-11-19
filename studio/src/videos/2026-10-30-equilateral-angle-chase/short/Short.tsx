@@ -34,13 +34,13 @@ const Hook: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #21</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>40°</span>?
+      <Text x={540} y={385} w={1040} size={84} weight={900} align="center">
+        Equilateral: x = <span style={{ color: C.red }}>40°</span>?
       </Text>
       <PushIn frames={scene.frames} origin="485px 900px">
         <Stage>
           <Framed {...HERO}>
-            <Fig g={g} ticks={1} angs={[angBAD(g, { color: GIVEN, op: 1, label: '20°', size: LS }), angDAE(g, { color: TRAP, op: 1, label: '40°', size: LS }), angX(g, { color: ANSWER, op: 1, label: 'x°', size: LS })]} />
+            <Fig g={g} ticks={1} angs={[angBAD(g, { color: GIVEN, op: ease(f, 0, 6), label: '20°', size: LS }), angDAE(g, { color: TRAP, op: ease(f, 5, 8), label: '40°', size: LS }), angX(g, { color: ANSWER, op: ease(f, 14, 8), label: 'x°', size: LS })]} />
           </Framed>
         </Stage>
       </PushIn>
@@ -84,7 +84,7 @@ const Question: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   return (
     <>
-      <QuestionBody start={(i) => at(scene, 1, 0.5 + i * 0.08)} mark={ease(f, at(scene, 0, 0.6), 12)} />
+      <QuestionBody start={(i) => at(scene, 0, 0.5 + i * 0.08)} mark={ease(f, at(scene, 0, 0.3), 12)} />
       <Sfx at={0} src={SFX.whoosh} volume={0.3} />
     </>
   );

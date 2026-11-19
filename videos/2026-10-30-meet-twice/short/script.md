@@ -1,10 +1,8 @@
 # Meet Twice (short)
 
-AMC eight challenge! Think it's twenty-two? Nope!
+They meet at twelve, then ten. Twenty-two kilometers apart? Nope!
 
-Ann and Bo meet twelve kilometers from A, then turn back at the far towns.
-
-They meet again ten kilometers from A. How far apart are the towns?
+How far apart are the towns?
 
 Comment your letter, then watch!
 

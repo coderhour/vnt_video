@@ -1,0 +1,166 @@
+{
+ "title": "AMC 8 Practice: 3x3 Grid Moves Puzzle — Can You Find the Hidden Sum?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Top: one plus two is three. Bottom: three plus four plus seven is fourteen.": "Top: 1 + 2 = 3. Bottom: 3 + 4 + 7 = 14.",
+  "Three plus fourteen plus zero plus zero <short pause> is seventeen!": "3 + 14 + 0 + 0 = 17!",
+  "Green total: one plus two plus three plus four, plus seven. That's seventeen.": "Green total: 1 + 2 + 3 + 4 + 7 = 17.",
+  "Two plus three plus four plus seven is sixteen.": "2 + 3 + 4 + 7 = 16.",
+  "Ten times two is twenty. But each corner move feeds only ONE edge square.": "10 × 2 = 20. But each corner move feeds only ONE edge square.",
+  "Choice E, thirty-four, is seventeen times two. That's the whole grid's total, not the edge squares.": "Choice E, 34, is 17 × 2. That's the whole grid's total, not the edge squares.",
+  "Green is two plus three plus five plus six, which is sixteen, plus the center.": "Green is 2 + 3 + 5 + 6 = 16, plus the center.",
+  "So the center is thirty minus sixteen, <short pause> fourteen! Great work if you got it.": "So the center is 30 − 16 = 14! Great work if you got it.",
+  "Quick odd-even check: sixteen plus fourteen plus thirty is sixty. Even. Good!": "Quick odd-even check: 16 + 14 + 30 = 60. Even. Good!",
+  "One plus two plus three plus four is ten. That forgets the center's seven moves.": "1 + 2 + 3 + 4 = 10. That forgets the center's 7 moves.",
+  "Next, the wrong answers. Choice A, ten, adds only the four corners.": "Next, the wrong answers. Choice A, 10, adds only the 4 corners."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Five numbers on this grid lock in the total of the other four squares."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's the question. A three by three grid starts with zero in every square.",
+    "A move adds one to each of two squares that share a side.",
+    "After some moves, the four corners show one, two, three and four. The center shows seven.",
+    "What is the sum of the other four squares? Ten, sixteen, seventeen, twenty, or thirty-four?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.8,
+   "lines": [
+    "So each move picks two side-by-side squares, and adds one to both of them.",
+    "The other four squares sit in the middle of each side. Let's call them edge squares.",
+    "We can't see the edge squares. We only need their total."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "example",
+   "chapter": "Solution 1: build one example",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Our first strategy: build one real set of moves, and see what we get.",
+    "The question doesn't say which corner is which. Let's go clockwise from the top left.",
+    "The top left corner needs one. Do one move with it and the top edge square.",
+    "The top right corner needs a two. Do two moves with it and the same top edge square.",
+    "The bottom corners need three and four. Pair each one with the bottom edge square.",
+    "The center needs seven. Do seven moves with it and the bottom edge square.",
+    "Now read the edge squares. The left and right ones never moved, so they're still zero.",
+    "Top: one plus two is three. Bottom: three plus four plus seven is fourteen.",
+    "Three plus fourteen plus zero plus zero <short pause> is seventeen!"
+   ]
+  },
+  {
+   "id": "shift",
+   "hold": 1,
+   "lines": [
+    "But would other moves give a different sum? Let's test one.",
+    "Take one center move away from the bottom edge square, and give it to the left one.",
+    "Bottom drops to thirteen. Left goes up to one. The sum is still seventeen! Let's find out why."
+   ]
+  },
+  {
+   "id": "color",
+   "chapter": "Solution 2: color it like a checkerboard",
+   "hold": 1,
+   "lines": [
+    "Let's color the grid like a checkerboard. Corners and center are green. Edge squares are purple.",
+    "Look at any two squares that share a side. One is green, and the other is purple.",
+    "So every move adds one to a green square, and one to a purple square.",
+    "Both colors start at zero, and each move adds one to each. So their totals always stay equal!",
+    "Green total: one plus two plus three plus four, plus seven. That's seventeen.",
+    "So the purple total, the four edge squares, is <short pause> seventeen too! Choice C.",
+    "And it doesn't matter which corner shows which number. Green still adds up to seventeen.",
+    "Pick this way when each move touches two squares. Look for two groups that grow together."
+   ]
+  },
+  {
+   "id": "parity",
+   "chapter": "Solution 3: an odd-even check",
+   "hold": 1,
+   "lines": [
+    "Here's a speedy check that uses the answer choices.",
+    "Each move adds one to two squares. So the whole grid's total goes up by two.",
+    "It starts at zero and only grows in twos. So the grand total is always even.",
+    "The five squares we know add up to seventeen. That's odd.",
+    "Seventeen plus the edge squares must be even. So the edge squares' sum must be odd.",
+    "Ten, sixteen, twenty and thirty-four are all even. Only seventeen is odd!",
+    "It only rules choices out. Without choices, you'd still need the coloring.",
+    "Pick it on a timed test, as a fast double check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Next, the wrong answers. Choice A, ten, adds only the four corners.",
+    "One plus two plus three plus four is ten. That forgets the center's seven moves.",
+    "Choice B, sixteen, is what you'd get if you skipped the corner showing one.",
+    "Two plus three plus four plus seven is sixteen.",
+    "Choice D, twenty, is what you'd get by doubling the corners, since each touches two edge squares.",
+    "Ten times two is twenty. But each corner move feeds only ONE edge square.",
+    "Choice E, thirty-four, is seventeen times two. That's the whole grid's total, not the edge squares.",
+    "And the odd-even check catches all four. Every one of them is even."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: find the center",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same grid, same moves, starting from all zeros.",
+    "This time the corners show two, three, five and six. The four edge squares add up to thirty.",
+    "What number is in the center square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Find the center: the answer",
+   "hold": 1.5,
+   "lines": [
+    "Color it like a checkerboard again. Purple, the edge squares, adds up to thirty.",
+    "Green is two plus three plus five plus six, which is sixteen, plus the center.",
+    "The two color totals match. So sixteen plus the center is thirty.",
+    "So the center is thirty minus sixteen, <short pause> fourteen! Great work if you got it.",
+    "Quick odd-even check: sixteen plus fourteen plus thirty is sixty. Even. Good!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Here's the big idea. Color the grid like a checkerboard. Every move adds one to each color.",
+    "So the two color totals always stay equal. Know one total, and you know the other.",
+    "Keep hunting for hidden patterns, and I'll see you at the next one!"
+   ]
+  }
+ ]
+}

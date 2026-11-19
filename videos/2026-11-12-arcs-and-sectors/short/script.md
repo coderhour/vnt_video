@@ -1,20 +1,20 @@
 # Arcs and sectors (short)
 
-AMC eight formula! What fraction of the pizza is one slice?
+A slice is forty-five degrees. Is that a quarter of the pizza?
 
-Cut a pizza into eight equal slices. Spin one onto the next: all match.
+Eight equal slices. Spin one onto the next: all match.
 
-The eight tips make three hundred sixty degrees: forty-five each.
+Eight tips make three hundred sixty degrees: forty-five each.
 
-Forty-five over three hundred sixty is one eighth!
+Forty-five over three hundred sixty is one eighth. Not a quarter!
 
 Three slices: one hundred thirty-five degrees, three eighths.
 
-So a sector is theta over three hundred sixty of the circle!
+So a sector is theta over three hundred sixty!
 
-Radius nine, a tip of eighty degrees. Eighty over three hundred sixty is two ninths.
+Radius nine, eighty degrees: eighty over three hundred sixty is two ninths.
 
-The crust is eighteen pi. Two ninths of it is four pi!
+The crust is eighteen pi. Two ninths is four pi!
 
 Save this for the AMC eight!
 

@@ -35,18 +35,27 @@ const before = () => -100;
 const Hook: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const nope = at(scene, 0, 0.84);
+  const PULL: [number, number, number][] = [[0, 0, 0], [0, 1, 6], [1, 0, 12], [2, 0, 18]];
+  const trapPull = (c: number, v: number): Over | undefined => {
+    const j = PULL.findIndex(([pc, pv]) => pc === c && pv === v);
+    return j < 0 ? undefined : { to: [290 + j * 170, 1090, 0.9], p: ease(f, PULL[j][2], 10) };
+  };
   return (
     <>
       <Row y={280}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #22</div>
       </Row>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>140</span>?
+      <Text x={540} y={385} w={1040} size={80} weight={900} align="center">
+        4 socks, a match: <span style={{ color: C.red }}>140</span>?
       </Text>
       <PushIn frames={scene.frames} origin="540px 750px">
         <VSvg>
-          <Drawer x={DX} y={HOOK_Y} n={5} cell={CELL} />
+          <Drawer x={DX} y={HOOK_Y} n={5} cell={CELL} over={trapPull} />
         </VSvg>
+        {/* the trap move from frame 0: a pair first, then two more socks: 5 × 28 = 140 */}
+        <Row y={1180} style={{ ...fadeUp(f, 18, 8) }}>
+          <Chip color={C.red}>5 × 28 = 140</Chip>
+        </Row>
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <Row y={660} style={{ opacity: ease(f, nope, 4) }}>
@@ -82,7 +91,7 @@ const QuestionBody: React.FC<{ start: (i: number) => number; pulse?: (i: number)
 
 const Question: SceneComponent = ({ scene }) => (
   <>
-    <QuestionBody start={(i) => at(scene, 1, 0.45 + i * 0.08)} />
+    <QuestionBody start={(i) => at(scene, 0, 0.5 + i * 0.08)} />
     <Sfx at={0} src={SFX.whoosh} volume={0.3} />
   </>
 );

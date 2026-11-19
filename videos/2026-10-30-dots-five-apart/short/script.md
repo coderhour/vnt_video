@@ -1,10 +1,8 @@
 # Dots Exactly 5 Apart (short)
 
-AMC eight challenge! Think it's sixteen? Nope!
+Dots five units apart. Sixteen pairs? Nope!
 
-Twenty-five dots, one unit apart in rows and columns.
-
-How many pairs of dots are exactly five units apart?
+How many pairs are exactly five apart?
 
 Comment your letter, then watch!
 

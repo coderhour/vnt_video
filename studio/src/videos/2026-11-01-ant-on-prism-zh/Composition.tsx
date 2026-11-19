@@ -8,6 +8,7 @@ import { Tex } from '../../lib/Tex';
 import { Confetti, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-11-01-ant-on-prism-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -894,3 +895,7 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 10 风格 · 第4级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['蚂蚁在三棱柱上乱爬', <>先到<span style={{ color: C.primary }}>终点</span>的概率？</>]} />
+);

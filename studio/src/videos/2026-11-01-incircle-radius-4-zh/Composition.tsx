@@ -8,6 +8,7 @@ import { SignOff } from '../../lib/Brand';
 import { Tex } from '../../lib/Tex';
 import { Answer, Check, Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-11-01-incircle-radius-4-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -829,3 +830,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 10 风格 · 第4级" font={ZH_FONT} /> : null;
 
 export type { Scene };
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['内切圆半径 4', '三边都是整数', <>周长<span style={{ color: C.primary }}>最大</span>是多少？</>]} />
+);

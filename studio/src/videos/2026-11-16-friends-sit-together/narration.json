@@ -1,0 +1,181 @@
+{
+ "title": "AMC 8 Practice: Counting Seating Arrangements — Nobody Sits Alone",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Now seat the friends. Four friends can take the first chair, then three, then two, then one.": "Now seat the friends. 4 friends can take the first chair, then 3, then 2, then 1.",
+  "Four times three times two times one is twenty-four ways, for every set of chairs.": "4 × 3 × 2 × 1 = 24 ways, for every set of chairs.",
+  "Ten sets times twenty-four. The answer is <short pause> two hundred forty! Choice C.": "10 sets × 24. The answer is 240! Choice C.",
+  "Pick two of the five spots for the dominoes: five times four, over two, since their order doesn't matter.": "Pick 2 of the 5 spots for the dominoes: (5 × 4) ÷ 2, since their order doesn't matter.",
+  "That's ten again! Ten times twenty-four is two hundred forty.": "That's 10 again! 10 × 24 = 240.",
+  "Seven times six times five times four is eight hundred forty.": "7 × 6 × 5 × 4 = 840.",
+  "Back to our guess! Eight hundred forty minus two hundred forty is six hundred.": "Back to our guess! 840 − 240 = 600.",
+  "Six two-pair layouts, times two, times twenty-four, is two hundred eighty-eight. But twenty-four already swaps them!": "6 two-pair layouts × 2 × 24 = 288. But 24 already swaps them!",
+  "Five times four times three times two times one is one hundred twenty.": "5 × 4 × 3 × 2 × 1 = 120.",
+  "Pick two of the six spots: six times five, over two. That's fifteen sets of chairs.": "Pick 2 of the 6 spots: (6 × 5) ÷ 2 = 15 sets of chairs.",
+  "Fifteen times twenty-four is <short pause> three hundred sixty!": "15 × 24 = 360!",
+  "Then three starts plus six two-pair layouts is nine sets. Nine times twenty-four is two hundred sixteen.": "Then 3 starts + 6 two-pair layouts = 9 sets. 9 × 24 = 216.",
+  "Use dominoes! Eight chairs minus four friends leaves four empty. With two dominoes, that's six pieces.": "Use dominoes! 8 chairs − 4 friends leaves 4 empty. With 2 dominoes, that's 6 pieces.",
+  "Your turn! The same four friends, but now EIGHT chairs. Each friend still needs a neighbor. How many seatings?": "Your turn! Same 4 friends, now 8 chairs. Each friend still needs a neighbor. How many seatings?",
+  "Let's make a list. Put the left pair in chairs one and two.": "Let's make a list. Put the left pair in chairs 1 and 2.",
+  "Left pair in chairs three and four: only six and seven is left. One way.": "Left pair in chairs 3 and 4: only 6 and 7 is left. 1 way.",
+  "Three plus two plus one is six layouts with two pairs.": "3 + 2 + 1 = 6 layouts with 2 pairs.",
+  "Three and one fails, because the one is alone.": "3 and 1 fails, because the one is alone.",
+  "Check with groups. A group of four starts at chairs one to five. Five ways.": "Check with groups. A group of four starts at chairs 1 to 5. 5 ways.",
+  "Two pairs, listed by the left pair: four, three, two, one. That's ten. Five plus ten is fifteen!": "2 pairs, listed by the left pair: 4, 3, 2, 1. That's 10. 5 + 10 = 15!",
+  "Count the chair sets for each group shape, then times the ways to seat the people.": "Count the chair sets for each group shape, then × the ways to seat the people."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Four friends, seven chairs. More seatings: everyone has a neighbor, or someone alone?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Four friends sit in a row of seven chairs.",
+    "Each friend must sit next to at least one of the other friends. How many seatings are possible?",
+    "Is it one hundred twenty, two hundred sixteen, two hundred forty, two hundred eighty-eight, or eight hundred forty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Next to means the chair right beside you, on the left or on the right.",
+    "An empty chair between two friends means they're not next to each other.",
+    "The friends are different people, so swapping two of them makes a new seating."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-groups",
+   "chapter": "Solution 1: groups of friends",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's split the job. First choose the four chairs, then seat the friends.",
+    "Friends sitting side by side form a group.",
+    "A group of one means a friend with nobody beside them. That breaks the rule!",
+    "So every group needs two or more friends.",
+    "With four friends, that leaves one group of four, or two groups of two.",
+    "Three and one fails, because the one is alone."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.5,
+   "lines": [
+    "One group of four can start at chair one, two, three, or four.",
+    "Start at chair five, and you'd need a chair eight. There isn't one! So four ways."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 0.8,
+   "lines": [
+    "Two groups of two need an empty chair between them. Otherwise they'd make one group of four.",
+    "Let's make a list. Put the left pair in chairs one and two.",
+    "The right pair can take four and five, five and six, or six and seven. Three ways.",
+    "Left pair in chairs two and three: the right pair takes five and six, or six and seven. Two ways.",
+    "Left pair in chairs three and four: only six and seven is left. One way.",
+    "Three plus two plus one is six layouts with two pairs.",
+    "Add the four groups of four. That's ten sets of chairs in all."
+   ]
+  },
+  {
+   "id": "sol1-people",
+   "hold": 1.2,
+   "lines": [
+    "Now seat the friends. Four friends can take the first chair, then three, then two, then one.",
+    "Four times three times two times one is twenty-four ways, for every set of chairs.",
+    "Ten sets times twenty-four. The answer is <short pause> two hundred forty! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: every seating is two pairs",
+   "hold": 1.0,
+   "lines": [
+    "Here's a slicker way. Look at the friend sitting farthest to the left.",
+    "That friend needs a neighbor, and it can only be on the right. So the first two friends touch.",
+    "The same goes for the friend farthest to the right. So the last two friends touch too.",
+    "So every seating is two pairs! In a group of four, the two pairs just touch.",
+    "Glue each pair into a domino. Two dominoes and three empty chairs make five pieces.",
+    "Pick two of the five spots for the dominoes: five times four, over two, since their order doesn't matter.",
+    "That's ten again! Ten times twenty-four is two hundred forty.",
+    "When would you pick this one? When the rule forces the same pieces every time."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E ignores the rule. Seven chairs for the first friend, then six, then five, then four.",
+    "Seven times six times five times four is eight hundred forty.",
+    "Back to our guess! Eight hundred forty minus two hundred forty is six hundred.",
+    "So in six hundred seatings, someone sits alone. Lonely wins, by a lot!",
+    "Choice B is what you'd get if a group of four had seven minus four, three start spots.",
+    "Then three starts plus six two-pair layouts is nine sets. Nine times twenty-four is two hundred sixteen.",
+    "But the start spots are chairs one, two, three, and four. That's four, not three.",
+    "Choice D is what you'd get if you skipped the group of four, then doubled to swap the pairs.",
+    "Six two-pair layouts, times two, times twenty-four, is two hundred eighty-eight. But twenty-four already swaps them!",
+    "Choice A is what you'd get if you shuffled the five pieces as if they were all different.",
+    "Five times four times three times two times one is one hundred twenty.",
+    "But swapping two empty chairs changes nothing. And the friends aren't even seated yet!",
+    "So here's a great habit: choose the chairs first, check the rule, then seat the people."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight chairs",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The same four friends, but now EIGHT chairs. Each friend still needs a neighbor. How many seatings?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight chairs: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Use dominoes! Eight chairs minus four friends leaves four empty. With two dominoes, that's six pieces.",
+    "Pick two of the six spots: six times five, over two. That's fifteen sets of chairs.",
+    "Check with groups. A group of four starts at chairs one to five. Five ways.",
+    "Two pairs, listed by the left pair: four, three, two, one. That's ten. Five plus ten is fifteen!",
+    "Fifteen times twenty-four is <short pause> three hundred sixty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when everyone needs a neighbor, the chosen chairs form groups of two or more.",
+    "Count the chair sets for each group shape, then times the ways to seat the people.",
+    "Pull up a chair next time, and keep exploring!"
+   ]
+  }
+ ]
+}

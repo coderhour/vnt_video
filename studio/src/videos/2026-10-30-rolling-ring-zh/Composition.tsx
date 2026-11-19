@@ -756,3 +756,9 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第5级" font={ZH_FONT} /> : null;
+
+import { CoverFrame } from '../../Cover';
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={'2026-10-30-rolling-ring-zh'} wide={wide} chip="AMC 8 风格 · 第5级" lines={['小环沿大环滚一圈', <>自己转了<span style={{ color: C.primary }}>几圈</span>？</>]} />
+);

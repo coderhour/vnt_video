@@ -1,0 +1,159 @@
+{
+ "title": "Tens Digit of 3 to the 2026th | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Next, forty-seven, forty-one, twenty-three, sixty-nine, zero seven, twenty-one.": "Next, 47, 41, 23, 69, 07, 21.",
+  "Then sixty-three, eighty-nine, sixty-seven, and <short pause> zero one! That's three to the twentieth.": "Then 63, 89, 67, and 01! That's 3 to the twentieth.",
+  "Zero one times three is zero three. That's how we started, with three!": "01 times 3 is 03. That's how we started, with 3!",
+  "It ends in zero one. Multiply numbers that end in zero one, and the answer still ends in zero one.": "It ends in 01. Multiply numbers that end in 01, and the answer still ends in 01.",
+  "Three to the two thousand twenty is one hundred one of those multiplied together. So it ends in zero one too!": "3 to the 2020 is 101 of those multiplied together. So it ends in 01 too!",
+  "Zero one times twenty-nine ends in twenty-nine. The tens digit is two again!": "01 times 29 ends in 29. The tens digit is 2 again!",
+  "Choice A, zero, is what you'd get if you stopped at three to the two thousand twenty. That ends in zero one.": "Choice A, 0, is what you'd get if you stopped at 3 to the 2020. That ends in 01.",
+  "Forty-three times seven is three hundred one. That ends in zero one already! So this loop is only four long.": "43 times 7 is 301. That ends in 01 already! So this loop is only 4 long.",
+  "Two steps from zero one: zero seven, then forty-nine. The tens digit is <short pause> four!": "2 steps from 01: 07, then 49. The tens digit is 4!",
+  "Once the endings reach zero one, they start over. So take whole laps off the power, and count what's left.": "Once the endings reach 01, they start over. So take whole laps off the power, and count what's left."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two thousand twenty-six threes, multiplied together. Guess its tens digit before we start!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. What is the tens digit of three to the power two thousand twenty-six?",
+    "Is it zero, two, four, eight, or nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The tens digit is the second digit from the right. In three hundred sixty-five, it's the six.",
+    "This number is far too big to write out. So we need a way to find just its last two digits."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "keep",
+   "chapter": "Solution 1: keep two digits",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's list the powers of three, but keep only the last two digits.",
+    "Three, nine, twenty-seven, eighty-one. Next, eighty-one times three is two hundred forty-three.",
+    "Keep just the forty-three. Can we really drop the two hundred?",
+    "Yes! Two hundred times three is six hundred. Whole hundreds times any whole number stay whole hundreds.",
+    "So forty-three times three is one hundred twenty-nine. Keep twenty-nine."
+   ]
+  },
+  {
+   "id": "list",
+   "hold": 0.8,
+   "lines": [
+    "Keep going: eighty-seven, sixty-one, eighty-three, forty-nine. That's three to the tenth.",
+    "Next, forty-seven, forty-one, twenty-three, sixty-nine, zero seven, twenty-one.",
+    "Then sixty-three, eighty-nine, sixty-seven, and <short pause> zero one! That's three to the twentieth.",
+    "Zero one times three is zero three. That's how we started, with three!",
+    "So the endings repeat every twenty powers, like a clock with twenty spots."
+   ]
+  },
+  {
+   "id": "laps",
+   "hold": 1.0,
+   "lines": [
+    "How many full laps fit in two thousand twenty-six? Twenty times one hundred one is two thousand twenty.",
+    "That's one hundred one full laps, with six steps left over.",
+    "So three to the two thousand twenty-six ends just like three to the sixth.",
+    "Three to the sixth ends in twenty-nine. So the tens digit is <short pause> two! Choice B."
+   ]
+  },
+  {
+   "id": "square",
+   "chapter": "Solution 2: square to jump ahead",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way, with no long list. Let's jump ahead by squaring.",
+    "Three to the fifth is five threes multiplied together: two hundred forty-three.",
+    "Five threes times five threes is ten threes, three to the tenth. For the ending, just square the forty-three.",
+    "Forty-three times forty-three is one thousand eight hundred forty-nine. So three to the tenth ends in forty-nine.",
+    "Square again for three to the twentieth. Forty-nine times forty-nine is two thousand four hundred one."
+   ]
+  },
+  {
+   "id": "jump",
+   "hold": 1.0,
+   "lines": [
+    "It ends in zero one. Multiply numbers that end in zero one, and the answer still ends in zero one.",
+    "Three to the two thousand twenty is one hundred one of those multiplied together. So it ends in zero one too!",
+    "Last, three to the sixth is two hundred forty-three times three, seven hundred twenty-nine.",
+    "Zero one times twenty-nine ends in twenty-nine. The tens digit is two again!",
+    "When would you pick this one? When the list would be long, squaring jumps ahead fast."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, zero, is what you'd get if you stopped at three to the two thousand twenty. That ends in zero one.",
+    "But two thousand twenty-six is six steps further. Don't drop the leftover!",
+    "Choice C, four, is what you'd get if you stopped one step early, at forty-three, the ending of three to the fifth.",
+    "Choice D, eight, is what you'd get one step too far, at eighty-seven, the ending of three to the seventh.",
+    "Choice E, nine, is the last digit of twenty-nine. That's the units digit, not the tens digit!",
+    "So here's a great habit: number every ending in your list, so you never land one spot off."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: powers of seven",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the tens digit of seven to the power two thousand twenty-six?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Powers of seven: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Same plan: keep the last two digits. Seven, then seven times seven is forty-nine.",
+    "Forty-nine times seven is three hundred forty-three. Keep forty-three.",
+    "Forty-three times seven is three hundred one. That ends in zero one already! So this loop is only four long.",
+    "Four times five hundred six is two thousand twenty-four. That leaves two more steps.",
+    "Two steps from zero one: zero seven, then forty-nine. The tens digit is <short pause> four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: to find the last two digits, keep only the last two digits as you multiply.",
+    "Once the endings reach zero one, they start over. So take whole laps off the power, and count what's left.",
+    "Happy loop counting, and see you at the next puzzle!"
+   ]
+  }
+ ]
+}

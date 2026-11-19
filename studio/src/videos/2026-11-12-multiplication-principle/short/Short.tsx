@@ -48,15 +48,25 @@ const Fig0: React.FC = () => (
   </Stage>
 );
 
-const Hook: SceneComponent = ({ scene }) => (
-  <>
-    <Header />
-    <Card />
-    <PushIn frames={scene.frames} origin="540px 900px">
-      <Fig0 />
-    </PushIn>
-  </>
-);
+const Hook: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  // frame 0: the tree grows (root -> shirts -> pants)
+  return (
+    <>
+      <Header />
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', fontSize: 96, fontWeight: 900, color: C.ink }}>
+        <span style={{ color: C.red }}>2 + 3 = 5</span>&nbsp;outfits?
+      </div>
+      <PushIn frames={scene.frames} origin="540px 900px">
+        <Fig0 />
+        <Stage>
+          {SH.map((p, i) => <VEdge key={`s${i}`} a={ROOT} b={[p[0], p[1] - 60]} color={BLU} p={ease(f, i * 6, 16)} />)}
+          {PA.map((p, i) => <VEdge key={`p${i}`} a={SH[Math.floor(i / 3)]} b={[p[0], p[1] - 50]} color={VIO} p={ease(f, 14 + i * 4, 16)} w={6} />)}
+        </Stage>
+      </PushIn>
+    </>
+  );
+};
 
 const Pill: React.FC<{ y: number; o: number; children: React.ReactNode }> = ({ y, o, children }) => (
   <div style={{ position: 'absolute', left: 0, width: 1080, top: y, display: 'flex', justifyContent: 'center', opacity: o, whiteSpace: 'nowrap' }}>{children}</div>

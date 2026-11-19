@@ -1,0 +1,181 @@
+{
+ "title": "AMC 8 Practice: Tiling a 3×5 Board with Squares",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Cover this three by five board with small squares and big two by two squares.": "Cover this 3×5 board with small squares and big 2×2 squares.",
+  "Are there more ways with ONE big square, or with TWO? Guess now!": "More ways with ONE big square, or with TWO? Guess now!",
+  "Here's the question. How many ways can we cover this three by five board?": "Here's the question. How many ways can we cover this 3×5 board?",
+  "Use one by one and two by two squares, with no gaps or overlaps. Same-size tiles look alike.": "Use 1×1 and 2×2 squares, with no gaps or overlaps. Same-size tiles look alike.",
+  "Now TWO big squares. Can they share a column?": "Now TWO big squares. Can they share a column?",
+  "Then each big square picks top or bottom on its own. Two times two is four.": "Then each big square picks top or bottom on its own. 2 × 2 is 4.",
+  "So TWO wins, twelve to eight! Did you guess right?": "So TWO wins, 12 to 8! Did you guess right?",
+  "One, plus eight, plus twelve. <short pause> That's twenty-one ways! Choice D.": "1 + 8 + 12. That's 21 ways! Choice D.",
+  "A three by one board has one way: three small squares.": "A 3×1 board has one way: 3 small squares.",
+  "A three by two board has three ways: all small, a big square on top, or on the bottom.": "A 3×2 board has 3 ways: all small, a big square on top, or on the bottom.",
+  "The rule: the ways for one column shorter, plus TWO times the ways for two columns shorter.": "The rule: (ways for 1 column shorter) + 2 × (ways for 2 columns shorter).",
+  "Three columns: three, plus two times one, is five.": "3 columns: 3 + 2 × 1 = 5.",
+  "Four columns: five, plus two times three, is eleven.": "4 columns: 5 + 2 × 3 = 11.",
+  "Five columns: eleven, plus two times five, is twenty-one. It matches!": "5 columns: 11 + 2 × 5 = 21. It matches!",
+  "Choice B, eleven, is what you'd get if you counted one column short: the three by four board.": "Choice B, 11, is what you'd get if you counted one column short: the 3×4 board.",
+  "Choice C, sixteen, is what you'd get if you thought a three by two board has only two ways.": "Choice C, 16, is what you'd get if you thought a 3×2 board has only 2 ways.",
+  "Choice E, forty-three, is what you'd get for a three by six board: twenty-one, plus two times eleven.": "Choice E, 43, is what you'd get for a 3×6 board: 21 + 2 × 11.",
+  "Your turn! Same tiles, but now the board is three by seven.": "Your turn! Same tiles, but now the board is 3×7.",
+  "Seven columns: forty-three, plus two times twenty-one. <short pause> That's eighty-five!": "7 columns: 43 + 2 × 21. That's 85!",
+  "Three big squares each pick top or bottom: eight choices. Four times eight is thirty-two.": "3 big squares each pick top or bottom: 8 choices. 4 × 8 is 32.",
+  "One, plus twelve, plus forty, plus thirty-two. Eighty-five again! Amazing work if you got it!": "1 + 12 + 40 + 32. 85 again! Amazing work if you got it!",
+  "On a three-row board, big squares can't share a column. So line them up side by side.": "On a 3-row board, big squares can't share a column. So line them up side by side."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One big square, or two: which gives more ways to cover this board? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. How many ways can we cover this three by five board?",
+    "Use one by one and two by two squares, with no gaps or overlaps. Same-size tiles look alike.",
+    "Is it eight, eleven, sixteen, twenty-one, or forty-three?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The board has three rows and five columns. That's fifteen little cells.",
+    "Every cell gets covered exactly once. Using only small squares counts too.",
+    "Small squares all look alike. So a covering is set by where the big squares go."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "chapter": "Solution 1: count the big squares",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the coverings by how many big squares they use.",
+    "Zero big squares? Then small squares fill every cell. That's one way.",
+    "Now ONE big square. It's two rows tall, so it sits at the top, or at the bottom.",
+    "Across, it can start in column one, two, three, or four. That's four spots.",
+    "Four spots, times top or bottom, gives eight ways with one big square."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.8,
+   "lines": [
+    "Now TWO big squares. Can they share a column?",
+    "Look at the middle row. Every big square covers part of it, top or bottom.",
+    "So two big squares in the same column would overlap. They must sit side by side.",
+    "Together they use four of the five columns. That leaves ONE spare column.",
+    "Column two can't be the spare, and neither can column four. Each would strand a lone column, too thin for a big square.",
+    "The spare column can be on the left, in the middle, or on the right. Three ways.",
+    "Then each big square picks top or bottom on its own. Two times two is four.",
+    "Three arrangements, times four, gives twelve ways with two big squares.",
+    "So TWO wins, twelve to eight! Did you guess right?"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Could three big squares fit? They'd need six columns. We only have five.",
+    "One, plus eight, plus twelve. <short pause> That's twenty-one ways! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: grow the board",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way: start with tiny boards, and grow them one column at a time.",
+    "A three by one board has one way: three small squares.",
+    "A three by two board has three ways: all small, a big square on top, or on the bottom.",
+    "Now take a longer board, and look at its left column.",
+    "If three small squares fill it, a board one column shorter is left.",
+    "Or a big square covers it, on top or on the bottom. That's two choices.",
+    "The two cells left in those columns must be small. So a board two columns shorter is left.",
+    "The rule: the ways for one column shorter, plus TWO times the ways for two columns shorter."
+   ]
+  },
+  {
+   "id": "sol2-table",
+   "hold": 1.0,
+   "lines": [
+    "Three columns: three, plus two times one, is five.",
+    "Four columns: five, plus two times three, is eleven.",
+    "Five columns: eleven, plus two times five, is twenty-one. It matches!",
+    "When would you pick this way? For long boards. The rule keeps going, with no messy cases."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, eight, counts only the coverings with one big square. It leaves out the other cases.",
+    "Choice B, eleven, is what you'd get if you counted one column short: the three by four board.",
+    "Choice C, sixteen, is what you'd get if you thought a three by two board has only two ways.",
+    "Miss the all-small cover there, and the chain goes one, two, four, eight, sixteen.",
+    "Choice E, forty-three, is what you'd get for a three by six board: twenty-one, plus two times eleven.",
+    "So here's a great habit: check your rule on the tiniest boards first."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a longer board",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same tiles, but now the board is three by seven.",
+    "How many ways can you cover it?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Longer board: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Let's use the rule. Five columns gave twenty-one, and six columns gave forty-three.",
+    "Seven columns: forty-three, plus two times twenty-one. <short pause> That's eighty-five!",
+    "Now check with cases. No big squares: one way. One big square: six spots, times two, is twelve.",
+    "Two big squares leave three spare columns. Let's list the spots: there are ten.",
+    "Each of the ten has four top-or-bottom choices. That's forty.",
+    "Three big squares leave one spare column. It has four places to go.",
+    "Three big squares each pick top or bottom: eight choices. Four times eight is thirty-two.",
+    "One, plus twelve, plus forty, plus thirty-two. Eighty-five again! Amazing work if you got it!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: count the coverings by how many big squares they use.",
+    "On a three-row board, big squares can't share a column. So line them up side by side.",
+    "Then let each one pick top or bottom, and multiply.",
+    "Happy tiling! See you at the next one!"
+   ]
+  }
+ ]
+}

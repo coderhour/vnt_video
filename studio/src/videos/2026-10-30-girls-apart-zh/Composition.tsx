@@ -7,7 +7,9 @@ import { NUNITO, PACIFICO, ZH_FONT } from '../../lib/fonts';
 import { Tex } from '../../lib/Tex';
 import { Answer, Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
+import { ThumbFrame } from '../../lib/Thumb';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-10-30-girls-apart-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -861,3 +863,26 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['5个男生 3个女生', '随机站成一排', <>女生<span style={{ color: C.primary }}>不挨着</span>的概率？</>]} />
+);
+
+// YouTube thumbnail (`<slug>-thumb`, render.sh -> poster.jpg): the trap + the 8 kids in a line, two girls touching?, no answer.
+export const Thumb: React.FC = () => {
+  const kinds: ('G' | 'B')[] = ['B', 'G', 'B', 'B', 'G', 'G', 'B', 'B'];
+  const sp = 82;
+  const x = (i: number) => 340 + (i - 3.5) * sp;
+  return (
+    <ThumbFrame chip="AMC 8 练习" lines={[<span style={{ fontFamily: ZH_FONT }}>以为是</span>, <span style={{ color: C.red, fontFamily: ZH_FONT }}>5/28？</span>]}>
+      <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
+        <rect x={x(4) - 46} y={290 - 46} width={sp + 92} height={92} rx={34} fill="none" stroke={C.red} strokeWidth={8} />
+        {kinds.map((k, i) => (
+          <Tok key={i} x={x(i)} y={290} k={k} r={38} />
+        ))}
+        <text x={x(4.5)} y={420} fill={C.red} fontFamily={ZH_FONT} fontWeight={900} fontSize={64} textAnchor="middle">挨在一起？</text>
+        <text x={340} y={560} fill={C.muted} fontFamily={ZH_FONT} fontWeight={900} fontSize={52} textAnchor="middle">5 个男生，3 个女生</text>
+      </svg>
+    </ThumbFrame>
+  );
+};

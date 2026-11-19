@@ -40,11 +40,14 @@ const Hook: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #15</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>4</span>?
+      <Text x={540} y={385} w={1040} size={72} weight={900} align="center">
+        <span style={{ whiteSpace: 'nowrap' }}>40 + 80 tiles: <span style={{ color: C.red }}>4</span> feet longer?</span>
       </Text>
       <PushIn frames={scene.frames} origin={`${BOX_CX}px 860px`}>
-        <MainPlain />
+        {/* the floor builds from frame 0: it grows out of the middle */}
+        <div style={{ position: 'absolute', inset: 0, transformOrigin: `${BOX_CX}px 860px`, transform: `scale(${0.5 + 0.5 * ease(f, 0, 14)})`, opacity: 0.3 + 0.7 * ease(f, 0, 10) }}>
+          <MainPlain />
+        </div>
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <div style={{ position: 'absolute', left: 0, width: 980, top: 760, display: 'flex', justifyContent: 'center', opacity: ease(f, nope, 4) }}>
@@ -78,7 +81,7 @@ const QuestionBody: React.FC<{ start: (i: number) => number; pulse?: (i: number)
 
 const Question: SceneComponent = ({ scene }) => (
   <>
-    <QuestionBody start={(i) => at(scene, 1, 0.35 + i * 0.1)} />
+    <QuestionBody start={(i) => at(scene, 0, 0.7 + i * 0.04)} />
     <Sfx at={0} src={SFX.whoosh} volume={0.3} />
   </>
 );

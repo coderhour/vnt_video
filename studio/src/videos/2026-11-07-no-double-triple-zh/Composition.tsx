@@ -9,6 +9,7 @@ import { SignOff } from '../../lib/Brand';
 import { ThumbFrame } from '../../lib/Thumb';
 import { C } from '../../lib/theme';
 import { ZH_FONT } from '../../lib/fonts';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-11-07-no-double-triple-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -976,3 +977,5 @@ export const Thumb: React.FC = () => (
     </div>
   </ThumbFrame>
 );
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第5级" lines={['从 1 到 100 选数', '不能有 2 倍或 3 倍', <>最多选<span style={{ color: C.primary }}>几个</span>？</>]} />;

@@ -14,7 +14,8 @@ const fromTimeline = (slug: string) => async () => {
 // `SLUG` and `Video: React.FC<{ timeline: Timeline | null }>`, so no one edits this file per video.
 declare const require: { context: (dir: string, deep: boolean, re: RegExp) => { keys(): string[]; (k: string): any } };
 // Optional `Thumb` export (a still built on lib/Thumb.tsx ThumbFrame) is registered as `<slug>-thumb` (1280×720): render.sh makes poster.jpg from it.
-type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }> };
+// Optional `Portrait` export (same timeline, composed for 9:16) is registered as `<slug>-portrait` (1080×1920).
+type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Portrait?: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }> };
 // Vertical shorts: videos/<slug>/short/Short.tsx exports SLUG + Short, registered as `<slug>-short` (1080×1920).
 type ShortModule = { SLUG: string; Short: React.FC<{ timeline: Timeline | null }> };
 const ctx = require.context(
@@ -53,6 +54,10 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{ timeline: null }}
         calculateMetadata={fromTimeline(SLUG)}
       />
+    ))}
+    {VIDEOS.filter((v) => v.Portrait).map(({ SLUG, Portrait }) => (
+      <Composition key={`${SLUG}-portrait`} id={`${SLUG}-portrait`} component={Portrait!} durationInFrames={1} fps={30} width={1080} height={1920}
+        defaultProps={{ timeline: null }} calculateMetadata={fromTimeline(SLUG)} />
     ))}
     {SHORTS.map(({ SLUG, Short }) => (
       <Composition

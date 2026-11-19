@@ -1,10 +1,8 @@
 # +1 and x2 Only: 3 to 90 (short)
 
-AMC eight challenge! Think it's nine? Nope!
+Three to ninety in nine presses? Nope!
 
-A calculator shows three. One key adds one. The other key doubles.
-
-What's the fewest presses to make ninety?
+Fewest presses to make ninety?
 
 Comment your letter, then watch!
 

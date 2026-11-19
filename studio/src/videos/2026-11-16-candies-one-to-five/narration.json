@@ -1,0 +1,167 @@
+{
+ "title": "AMC 8 Practice: Stars and Bars with a Limit — 12 Candies, 4 Kids",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Start with a five. The rest share twelve minus five, which is seven: five, one, one. Four, two, one. Three, three, one. Three, two, two.": "Start with a 5. The rest share 12 − 5 = 7: (5, 1, 1), (4, 2, 1), (3, 3, 1), (3, 2, 2).",
+  "Biggest share four: the rest share eight, each at most four. Four, three, one. Four, two, two. Three, three, two.": "Biggest share 4: the rest share 8, each at most 4: (4, 3, 1), (4, 2, 2), (3, 3, 2).",
+  "Four different numbers, like five, four, two, one: four times three times two times one. Twenty-four orders.": "4 different numbers, like 5, 4, 2, 1: 4 × 3 × 2 × 1 = 24 orders.",
+  "Two pairs, like five, five, one, one: four times three ways to pick two kids, but each pair is counted twice. Six orders.": "2 pairs, like 5, 5, 1, 1: 4 × 3 ways to pick 2 kids, but each pair is counted twice. 6 orders.",
+  "Starting with five: six plus twenty-four plus twelve plus twelve is fifty-four.": "Starting with 5: 6 + 24 + 12 + 12 = 54.",
+  "Starting with four: twelve plus six plus twelve is thirty.": "Starting with 4: 12 + 6 + 12 = 30.",
+  "Fifty-four plus thirty plus one. The answer is <short pause> eighty-five! Choice C.": "54 + 30 + 1. The answer is 85! Choice C.",
+  "Choose three of them: six times five times four, over three times two times one. Twenty bad ways.": "Choose 3 of them: (6 × 5 × 4) ÷ (3 × 2 × 1) = 20 bad ways.",
+  "Any of the four kids could be the one who goes over. Four times twenty is eighty.": "Any of the 4 kids could be the one who goes over. 4 × 20 = 80.",
+  "One hundred sixty-five minus eighty. Eighty-five again!": "165 − 80 = 85 again!",
+  "Choice B, eighty, is what you'd get if you kept only the bad ways, four times twenty, instead of taking them away.": "Choice B, 80, is what you'd get if you kept only the bad ways, 4 × 20, instead of taking them away.",
+  "Choice A, sixty-five, is what you would get if you took away twenty one time too many: five times twenty.": "Choice A, 65, is what you would get if you took away 20 one time too many: 5 × 20.",
+  "Six candies plus three dividers: nine spots. Nine times eight times seven, over three times two times one, is eighty-four.": "6 candies + 3 dividers: 9 spots. (9 × 8 × 7) ÷ (3 × 2 × 1) = 84.",
+  "Five times four times three, over three times two times one. Ten bad ways for each kid.": "(5 × 4 × 3) ÷ (3 × 2 × 1) = 10 bad ways for each kid.",
+  "Four kids times ten is forty. Two kids over would need eight extras, but we only have six.": "4 kids × 10 = 40. 2 kids over would need 8 extras, but we only have 6.",
+  "Eighty-four minus forty. That's <short pause> forty-four!": "84 − 40 = 44!",
+  "A kid goes over with four extras or more. Hand out four: two candies are left, with three dividers. Five spots.": "A kid goes over with 4 extras or more. Hand out 4: 2 candies are left, with 3 dividers. 5 spots.",
+  "Choose three spots for the dividers: eleven times ten times nine, over three times two times one: one hundred sixty-five, with no limit.": "Choose 3 spots for the dividers: (11 × 10 × 9) ÷ (3 × 2 × 1): 165, with no limit.",
+  "Then a kid is over only at six extras or more: ten ways each. One hundred sixty-five minus forty is one hundred twenty-five.": "Then a kid is over only at 6 extras or more: 10 ways each. 165 − 40 = 125."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "One hundred sixty-five looks right here. But it lets one kid grab nine candies!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Four kids share twelve identical candies.",
+    "Each kid gets at least one and at most five candies. In how many ways can the candies be shared?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Identical candies means only HOW MANY each kid gets matters, not which ones.",
+    "But the kids are different. Five for the first kid and one for the second is not the same as one and five.",
+    "So a way to share is a list of four numbers, one to five each, that add up to twelve."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: make a list",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's make a list. First, forget who gets what. List the shares, biggest first.",
+    "Start with a five. The rest share twelve minus five, which is seven: five, one, one. Four, two, one. Three, three, one. Three, two, two.",
+    "Biggest share four: the rest share eight, each at most four. Four, three, one. Four, two, two. Three, three, two.",
+    "Biggest share three: every kid gets three. A biggest share of two is too small, since four twos make only eight.",
+    "That's eight sets of shares. Now let's hand them out."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 1.0,
+   "lines": [
+    "Four different numbers, like five, four, two, one: four times three times two times one. Twenty-four orders.",
+    "One pair, like five, three, three, one: four kids can get the five, then three can get the one. Twelve orders.",
+    "Two pairs, like five, five, one, one: four times three ways to pick two kids, but each pair is counted twice. Six orders.",
+    "And three, three, three, three has just one order.",
+    "Starting with five: six plus twenty-four plus twelve plus twelve is fifty-four.",
+    "Starting with four: twelve plus six plus twelve is thirty.",
+    "Fifty-four plus thirty plus one. The answer is <short pause> eighty-five! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-dividers",
+   "chapter": "Solution 2: candies and dividers",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster way. First, hand every kid one candy. That uses four, so eight extras are left.",
+    "Each kid can take at most four more, since one plus four is five.",
+    "Forget that limit for a moment. Line up the eight candies with three dividers.",
+    "The dividers cut the row into four piles, one per kid. This trick is called stars and bars.",
+    "Eight candies plus three dividers make eleven spots in the row.",
+    "Choose three spots for the dividers: eleven times ten times nine, over three times two times one: one hundred sixty-five, with no limit."
+   ]
+  },
+  {
+   "id": "sol2-remove",
+   "hold": 1.0,
+   "lines": [
+    "Now take away the bad ones. Say the first kid gets five or more extras. That's six candies or more.",
+    "Hand that kid five extras right away. Three candies are left, with three dividers. That's six spots.",
+    "Choose three of them: six times five times four, over three times two times one. Twenty bad ways.",
+    "Any of the four kids could be the one who goes over. Four times twenty is eighty.",
+    "Could two kids both go over? That needs five plus five, ten extras. We only have eight.",
+    "One hundred sixty-five minus eighty. Eighty-five again!",
+    "When would you pick this one? When the list would be long, with more kids or more candies."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, one hundred sixty-five, forgets the limit. It even counts one kid taking all eight extras: nine candies!",
+    "Choice B, eighty, is what you'd get if you kept only the bad ways, four times twenty, instead of taking them away.",
+    "Choice D, one hundred twenty-five, is what you'd get if you kept the limit at five EXTRAS.",
+    "Then a kid is over only at six extras or more: ten ways each. One hundred sixty-five minus forty is one hundred twenty-five.",
+    "Choice A, sixty-five, is what you would get if you took away twenty one time too many: five times twenty.",
+    "So here's a great habit: after you hand out the minimum, rewrite the limit for what's left."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ten candies",
+   "hold": 0.5,
+   "lines": [
+    "Your turn. Now four kids share TEN identical candies.",
+    "Each kid gets at least one and at most FOUR. In how many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Ten candies: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Hand out one each. Ten minus four leaves six, and each kid takes at most three more.",
+    "Six candies plus three dividers: nine spots. Nine times eight times seven, over three times two times one, is eighty-four.",
+    "A kid goes over with four extras or more. Hand out four: two candies are left, with three dividers. Five spots.",
+    "Five times four times three, over three times two times one. Ten bad ways for each kid.",
+    "Four kids times ten is forty. Two kids over would need eight extras, but we only have six.",
+    "Eighty-four minus forty. That's <short pause> forty-four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: hand out the minimum first, then count with dividers and no limit.",
+    "Then take away the ways where a kid goes over, once for each kid.",
+    "Check that two kids can't go over at once. If they can, you need one more step.",
+    "Enjoy your candy, and I'll see you next time!"
+   ]
+  }
+ ]
+}

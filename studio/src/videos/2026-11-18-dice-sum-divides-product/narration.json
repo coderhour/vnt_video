@@ -1,0 +1,169 @@
+{
+  "title": "Doubles or Sum Divides Product: Which Wins? | AMC 8 Probability",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Is it one over twelve, one over nine, five over thirty-six, one over six, or seven over thirty-six?": "Is it 1/12, 1/9, 5/36, 1/6, or 7/36?",
+    "Each has six faces, so six times six is thirty-six rolls, all equally likely.": "Each has 6 faces, so 6 × 6 = 36 rolls, all equally likely.",
+    "Five out of thirty-six. The probability is <short pause> five over thirty-six! Choice C.": "5 out of 36. The probability is 5/36! Choice C.",
+    "Product over sum is twenty-five over ten, which is five over two. Not a whole number!": "Product over sum is 25/10, which is 5/2. Not a whole number!",
+    "In fact, product over sum is always half the number. So only even doubles work: two, four and six.": "In fact, product over sum is always half the number. So only even doubles work: 2, 4 and 6.",
+    "Choice A, one over twelve, is what you'd get if you missed three and six: just three doubles out of thirty-six.": "Choice A, 1/12, is what you'd get if you missed 3 and 6: just 3 doubles out of 36.",
+    "Choice B, one over nine, is what you'd get if you counted three and six only once: four out of thirty-six.": "Choice B, 1/9, is what you'd get if you counted 3 and 6 only once: 4 out of 36.",
+    "Choice D, one over six, is what you'd get if every double worked: six out of thirty-six.": "Choice D, 1/6, is what you'd get if every double worked: 6 out of 36.",
+    "Choice E, seven over thirty-six, is what you'd get if you took all six doubles, plus three and six just once.": "Choice E, 7/36, is what you'd get if you took all 6 doubles, plus 3 and 6 just once.",
+    "Eight times eight is sixty-four rolls.": "8 × 8 = 64 rolls.",
+    "Six out of sixty-four. Divide both by two: <short pause> three over thirty-two!": "6 out of 64. Divide both by 2: 3/32!",
+    "The sum is four: one and three gives three. No. Two and two gives four. Yes, our first winner!": "The sum is 4: 1 and 3 gives 3. No. 2 and 2 gives 4. Yes, our first winner!",
+    "The sum is five: one and four gives four, two and three gives six. No multiples of five.": "The sum is 5: 1 and 4 gives 4, 2 and 3 gives 6. No multiples of 5.",
+    "Back to our guess. Double one up to double six makes six rolls. So doubles are ahead, by just one roll!": "Back to our guess. Double 1 up to double 6 makes 6 rolls. So doubles are ahead, by just 1 roll!",
+    "Look at a prime sum, like seven. A prime has no factors except one and itself.": "Look at a prime sum, like 7. A prime has no factors except 1 and itself.",
+    "Your turn! Roll two fair eight-sided dice, numbered one to eight. Now what's the probability?": "Your turn! Roll 2 fair eight-sided dice, numbered 1 to 8. Now what's the probability?",
+    "The sum now reaches eight plus eight, sixteen. Prime sums are still out, and now that includes thirteen.": "The sum now reaches 8 + 8 = 16. Prime sums are still out, and now that includes 13.",
+    "Four plus two is six rolls.": "4 + 2 = 6 rolls.",
+    "Let's list the rolls, sorted by the sum, from two up to twelve.": "Let's list the rolls, sorted by the sum, from 2 up to 12.",
+    "Sums two and three give products one and two. Both too small!": "Sums 2 and 3 give products 1 and 2. Both too small!",
+    "The sum is six: products five, eight and nine. No multiples of six.": "The sum is 6: products 5, 8 and 9. No multiples of 6.",
+    "The sum is seven: products six, ten and twelve. No sevens there.": "The sum is 7: products 6, 10 and 12. No sevens there.",
+    "A prime can't be split up, so seven must go into one die. But each die is smaller than seven!": "A prime can't be split up, so 7 must go into one die. But each die is smaller than 7!"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Roll two dice. Which is more likely: doubles, or the sum dividing the product?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.4,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's the question. Two fair six-sided dice are rolled.",
+        "What is the probability that the sum of the two numbers divides their product?",
+        "Is it one over twelve, one over nine, five over thirty-six, one over six, or seven over thirty-six?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.4,
+      "lines": [
+        "Divides means goes in evenly. Roll two and two: the sum is four, the product is four. That works!",
+        "Roll two and three: the sum is five, the product is six. Five doesn't go into six. That one fails."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-total",
+      "chapter": "Solution 1: list by the sum",
+      "hold": 0.3,
+      "lines": [
+        "Welcome back! First, how many rolls are there? Picture one green die and one purple die.",
+        "Each has six faces, so six times six is thirty-six rolls, all equally likely."
+      ]
+    },
+    {
+      "id": "sol1-list",
+      "hold": 0.4,
+      "lines": [
+        "Let's list the rolls, sorted by the sum, from two up to twelve.",
+        "Swapping the dice keeps the same sum and product. So we list each pair once, smaller number first.",
+        "Sums two and three give products one and two. Both too small!",
+        "The sum is four: one and three gives three. No. Two and two gives four. Yes, our first winner!",
+        "The sum is five: one and four gives four, two and three gives six. No multiples of five.",
+        "The sum is six: products five, eight and nine. No multiples of six.",
+        "The sum is seven: products six, ten and twelve. No sevens there.",
+        "The sum is eight: two and six gives twelve, three and five gives fifteen. Four and four gives sixteen. Yes!",
+        "The sum is nine: three and six gives eighteen. Nine goes into eighteen twice. Yes! Four and five gives twenty. No.",
+        "The sum is ten: four and six gives twenty-four, five and five gives twenty-five. Neither works.",
+        "Last, a sum of eleven: five and six gives thirty. No. Twelve: six and six gives thirty-six. Yes!"
+      ]
+    },
+    {
+      "id": "sol1-count",
+      "hold": 0.8,
+      "lines": [
+        "The winners are double two, double four, double six, and three with six. That last one rolls two ways!",
+        "Five out of thirty-six. The probability is <short pause> five over thirty-six! Choice C.",
+        "Back to our guess. Double one up to double six makes six rolls. So doubles are ahead, by just one roll!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: knock out batches",
+      "hold": 0.8,
+      "lines": [
+        "Here's a faster way: knock out whole batches of rolls at once.",
+        "Look at a prime sum, like seven. A prime has no factors except one and itself.",
+        "A prime can't be split up, so seven must go into one die. But each die is smaller than seven!",
+        "The same goes for every prime sum: two, three, five, seven and eleven. All out!",
+        "Next batch: doubles. Double five has a sum of two times five, and a product of five times five.",
+        "Product over sum is twenty-five over ten, which is five over two. Not a whole number!",
+        "In fact, product over sum is always half the number. So only even doubles work: two, four and six.",
+        "Twelve only comes from double six. So for different numbers, the sum is four, six, eight, nine or ten: just eight pairs.",
+        "Only three and six works: nine goes into eighteen. Three doubles, plus three and six both ways: five rolls again!",
+        "When would you pick this one? When the list gets long, like with dice that have more faces."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.8,
+      "lines": [
+        "Choice A, one over twelve, is what you'd get if you missed three and six: just three doubles out of thirty-six.",
+        "Choice B, one over nine, is what you'd get if you counted three and six only once: four out of thirty-six.",
+        "Choice D, one over six, is what you'd get if every double worked: six out of thirty-six.",
+        "But double three fails: six doesn't go into nine. Odd doubles never work.",
+        "Choice E, seven over thirty-six, is what you'd get if you took all six doubles, plus three and six just once."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: eight-sided dice",
+      "hold": 0.3,
+      "lines": [
+        "Your turn! Roll two fair eight-sided dice, numbered one to eight. Now what's the probability?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause the video and give it a try!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Eight-sided dice: the answer",
+      "hold": 1.0,
+      "lines": [
+        "Eight times eight is sixty-four rolls.",
+        "The sum now reaches eight plus eight, sixteen. Prime sums are still out, and now that includes thirteen.",
+        "Even doubles work: two, four, six, and now eight too. That's four doubles.",
+        "Check the pairs of different numbers with the other sums. Still only three and six works, rolled two ways.",
+        "Four plus two is six rolls.",
+        "Six out of sixty-four. Divide both by two: <short pause> three over thirty-two!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.2,
+      "lines": [
+        "The big idea: test every dice roll against the rule, but test them in batches.",
+        "A prime sum never works. A double works only when its number is even. Different numbers roll two ways.",
+        "Now grab two dice, test a few rolls yourself, and I'll see you next time!"
+      ]
+    }
+  ]
+}

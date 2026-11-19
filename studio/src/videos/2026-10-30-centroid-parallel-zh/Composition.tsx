@@ -1,4 +1,5 @@
 import { Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { ease, fadeTo, fadeUp, pop, range } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
 import { Countdown } from '../../lib/PauseCard';
@@ -7,6 +8,7 @@ import { NUNITO, PACIFICO, ZH_FONT } from '../../lib/fonts';
 import { Tex } from '../../lib/Tex';
 import { Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
+import { ThumbFrame } from '../../lib/Thumb';
 import { C } from '../../lib/theme';
 
 export const SLUG = '2026-10-30-centroid-parallel-zh';
@@ -819,3 +821,18 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['BC = 24', '过点 G 作平行线', <>EF <span style={{ color: C.primary }}>有多长</span>？</>]} />
+);
+
+// YouTube thumbnail (`2026-10-30-centroid-parallel-zh-thumb`, render.sh -> poster.jpg): the trap + the bank figure (medians, G, EF), no answer.
+export const Thumb: React.FC = () => (
+  <ThumbFrame chip="AMC 8 练习" lines={[<span style={{ fontFamily: ZH_FONT }}>以为是</span>, <span style={{ color: C.red, fontFamily: ZH_FONT }}>12？</span>]}>
+    <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
+      <g transform="translate(-27 40) scale(0.62)">
+        <BankFig g={T} draw={1} meds={1} gOp={1} efOp={1} />
+      </g>
+    </svg>
+  </ThumbFrame>
+);

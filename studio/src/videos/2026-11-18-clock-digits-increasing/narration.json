@@ -1,0 +1,177 @@
+{
+ "title": "Clock Digits in Increasing Order | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Six, seven, eight, nine goes up. But sixty-seven o'clock isn't a time!": "6, 7, 8, 9 goes up. But 67 o'clock isn't a time!",
+  "A twenty-four hour clock shows every time from midnight to twenty-three fifty-nine.": "A 24-hour clock shows every time from midnight to 23:59.",
+  "How many times show four digits in strictly increasing order, like zero one twenty-three, or fourteen fifty-nine?": "How many times show 4 digits in strictly increasing order, like 01:23 or 14:59?",
+  "Strictly increasing means each digit is bigger than the one before. No ties, so eleven twenty-three is out.": "Strictly increasing means each digit is bigger than the one before. No ties, so 11:23 is out.",
+  "Hours stop at twenty-three, so the first digit is zero, one or two.": "Hours stop at 23, so the first digit is 0, 1 or 2.",
+  "Case zero. The other three digits must climb, so they come from one to nine.": "Case 0. The other 3 digits must climb, so they come from 1 to 9.",
+  "After it, the last digit is five, six, seven, eight or nine. Three times five is fifteen.": "After it, the last digit is 5, 6, 7, 8 or 9. 3 × 5 is 15.",
+  "Case one. The second digit must be bigger than one, so the hour is twelve or more.": "Case 1. The second digit must be bigger than 1, so the hour is 12 or more.",
+  "Case two. The second digit must be bigger than two, but hours stop at twenty-three. Only hour twenty-three!": "Case 2. The second digit must be bigger than 2, but hours stop at 23. Only hour 23!",
+  "For a two, the only hour is zero one, times seven endings. Seven.": "For a 2, the only hour is 01, times 7 endings. 7.",
+  "With a three: zero one, zero two and twelve. Three hours times six endings is eighteen.": "With a 3: 01, 02 and 12. 3 hours × 6 endings is 18.",
+  "With a four: pick two of zero, one, two, three. Six hours, times five endings, is thirty.": "With a 4: pick 2 of 0, 1, 2, 3. 6 hours, × 5 endings, is 30.",
+  "With a five: two of zero to four make ten pairs. But the hours twenty-four and thirty-four don't exist!": "With a 5: 2 of 0 to 4 make 10 pairs. But the hours 24 and 34 don't exist!",
+  "So eight hours, times four endings, is thirty-two. And seven, eighteen, thirty, thirty-two make eighty-seven again!": "So 8 hours × 4 endings is 32. And 7 + 18 + 30 + 32 makes 87 again!",
+  "Choice A, fifty, is just the zero case. It forgets the hours that start with one or two.": "Choice A, 50, is just the 0 case. It forgets the hours that start with 1 or 2.",
+  "Choice C, eighty-four, counts only the zero case, and forgets that minutes start with five or less.": "Choice C, 84, counts only the 0 case, and forgets that minutes start with 5 or less.",
+  "Those would add five times three, six times two, and seven times one: thirty-four more. Fifty plus thirty-four!": "Those would add 5 × 3, 6 × 2, and 7 × 1: 34 more. 50 + 34!",
+  "Choice E, two hundred ten, sorts any four different digits. But six, seven, eight, nine isn't a time!": "Choice E, 210, sorts any 4 different digits. But 67:89 isn't a time!",
+  "Picking four digits one by one gives ten times nine times eight times seven ways.": "Picking 4 digits one by one gives 10 × 9 × 8 × 7 ways.",
+  "Each set comes up four times three times two times one ways, so divide. That's two hundred ten.": "Each set comes up 4 × 3 × 2 × 1 ways, so divide. That's 210.",
+  "Your turn! A twelve-hour clock has no zero in front. It shows one twenty-three, not zero one twenty-three.": "Your turn! A 12-hour clock has no 0 in front. It shows 1:23, not 01:23.",
+  "How many of its times, from one o'clock to twelve fifty-nine, have digits in strictly increasing order?": "How many of its times, from 1:00 to 12:59, have digits in strictly increasing order?",
+  "Hours one to nine show three digits. That's our zero case, with the zero dropped. Fifty!": "Hours 1 to 9 show 3 digits. That's our 0 case, with the 0 dropped. 50!",
+  "Hour thirteen: minutes start with four or five. Five plus four endings, nine. Hour fourteen: fifty-six to fifty-nine, just four.": "Hour 13: minutes start with 4 or 5. 5 + 4 endings, 9. Hour 14: 14:56 to 14:59, just 4.",
+  "Same way, a third digit of two, three or five gives one times seven, two times six, and four times four.": "Same way, a third digit of 2, 3 or 5 gives 1 × 7, 2 × 6, and 4 × 4."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "Six, seven, eight, nine goes up. But sixty-seven o'clock isn't a time!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "A twenty-four hour clock shows every time from midnight to twenty-three fifty-nine.",
+    "How many times show four digits in strictly increasing order, like zero one twenty-three, or fourteen fifty-nine?",
+    "Is it fifty, seventy-eight, eighty-four, eighty-seven, or two hundred ten?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Strictly increasing means each digit is bigger than the one before. No ties, so eleven twenty-three is out.",
+    "And it must be a real time: hours up to twenty-three, minutes up to fifty-nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "setup",
+   "chapter": "Solution 1: cases by first digit",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Our strategy: split into cases by the first digit.",
+    "Hours stop at twenty-three, so the first digit is zero, one or two."
+   ]
+  },
+  {
+   "id": "case0",
+   "hold": 0.8,
+   "lines": [
+    "Case zero. The other three digits must climb, so they come from one to nine.",
+    "The third digit starts the minutes, so it's at most five.",
+    "Let's sort by that third digit. Say it's a four.",
+    "In front of it, the hour ends in one, two or three. Three choices.",
+    "After it, the last digit is five, six, seven, eight or nine. Three times five is fifteen.",
+    "Same way, a third digit of two, three or five gives one times seven, two times six, and four times four.",
+    "Seven, twelve, fifteen and sixteen. Together that's fifty!"
+   ]
+  },
+  {
+   "id": "case1",
+   "hold": 0.8,
+   "lines": [
+    "Case one. The second digit must be bigger than one, so the hour is twelve or more.",
+    "But from hour fifteen on, the minutes would have to start above five. That leaves twelve, thirteen and fourteen.",
+    "Hour twelve: minutes start with three, four or five. That's six, five or four endings: fifteen.",
+    "Hour thirteen: minutes start with four or five. Five plus four endings, nine. Hour fourteen: fifty-six to fifty-nine, just four.",
+    "Fifteen plus nine plus four is twenty-eight."
+   ]
+  },
+  {
+   "id": "case2",
+   "hold": 1.0,
+   "lines": [
+    "Case two. The second digit must be bigger than two, but hours stop at twenty-three. Only hour twenty-three!",
+    "Its minutes start with four or five, giving five plus four endings: nine.",
+    "Fifty plus twenty-eight plus nine is <short pause> eighty-seven! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: focus on the third digit",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Focus on the third digit, the first digit of the minutes.",
+    "It needs two smaller digits in front, and it's at most five. So it's two, three, four or five.",
+    "For each one, count the real hours in front, times the endings after.",
+    "For a two, the only hour is zero one, times seven endings. Seven.",
+    "With a three: zero one, zero two and twelve. Three hours times six endings is eighteen.",
+    "With a four: pick two of zero, one, two, three. Six hours, times five endings, is thirty.",
+    "With a five: two of zero to four make ten pairs. But the hours twenty-four and thirty-four don't exist!",
+    "So eight hours, times four endings, is thirty-two. And seven, eighteen, thirty, thirty-two make eighty-seven again!",
+    "When would you pick this one? When one digit is squeezed from both sides."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, fifty, is just the zero case. It forgets the hours that start with one or two.",
+    "Choice B, seventy-eight, is fifty plus twenty-eight. That's what you'd get if you missed the hour twenty-three.",
+    "Choice C, eighty-four, counts only the zero case, and forgets that minutes start with five or less.",
+    "Those would add five times three, six times two, and seven times one: thirty-four more. Fifty plus thirty-four!",
+    "Choice E, two hundred ten, sorts any four different digits. But six, seven, eight, nine isn't a time!",
+    "Picking four digits one by one gives ten times nine times eight times seven ways.",
+    "Each set comes up four times three times two times one ways, so divide. That's two hundred ten."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a 12-hour clock",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A twelve-hour clock has no zero in front. It shows one twenty-three, not zero one twenty-three.",
+    "How many of its times, from one o'clock to twelve fifty-nine, have digits in strictly increasing order?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "12-hour clock: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Hours one to nine show three digits. That's our zero case, with the zero dropped. Fifty!",
+    "Hours ten and eleven fail, since their second digit isn't bigger than the first.",
+    "Hour twelve gives six plus five plus four, fifteen, like before. Fifty plus fifteen is <short pause> sixty-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: split into cases by the first digit. Each case limits the digits after it.",
+    "And check both limits: minutes start with five or less, and hours stop at twenty-three.",
+    "Now go spot a time with rising digits on a real clock. See you soon!"
+   ]
+  }
+ ]
+}

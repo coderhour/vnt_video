@@ -27,7 +27,7 @@ const UNION: Pt[] = [[0, 0], [10, 0], [12, 4], [2, 4]];
 const COPY: Pt[] = rotAll(TP, MID, 180);
 
 /** Chip + formula row, identical on the hook and the reveal so the loop cuts cleanly. */
-const Header: React.FC<{ hl?: [number, number, number] }> = ({ hl = [0, 0, 0] }) => {
+const Header: React.FC<{ hl?: [number, number, number]; title?: React.ReactNode }> = ({ hl = [0, 0, 0], title }) => {
   const toks: Tok[] = [
     { tex: tA() },
     { tex: '=' },
@@ -44,7 +44,11 @@ const Header: React.FC<{ hl?: [number, number, number] }> = ({ hl = [0, 0, 0] })
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
       </div>
-      <TokRow x={0} y={385} toks={toks} size={104} center={540} />
+      {title ? (
+        <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', fontSize: 100, fontWeight: 900, color: C.ink }}>{title}</div>
+      ) : (
+        <TokRow x={0} y={385} toks={toks} size={104} center={540} />
+      )}
     </>
   );
 };
@@ -60,16 +64,24 @@ const Pic: React.FC = () => (
 
 const Hook: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const hl: [number, number, number] = [
-    pulse(f, at(scene, 0, 0.5), at(scene, 0, 0.64)),
-    pulse(f, at(scene, 0, 0.68), at(scene, 0, 0.86)),
-    pulse(f, at(scene, 0, 0.88), at(scene, 0, 1.0)),
-  ];
+  // the proof picture builds from frame 0: the copy turns half a turn onto the trapezoid
+  const spin = ease(f, 0, 44);
   return (
     <>
-      <Header hl={hl} />
+      <Header
+        title={
+          <span>
+            Area = <span style={{ color: C.red }}>16 × 8</span>?
+          </span>
+        }
+      />
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 500, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', fontSize: 58, fontWeight: 800, color: '#64748b' }}>bases 5 and 11, height 8</div>
       <PushIn frames={scene.frames} origin="540px 850px">
-        <Pic />
+        <Stage>
+          <Pg p={rotAll(TP, MID, 180 * spin)} m={PM} fill={PINK} fo={0.2} stroke={PINK} w={7} />
+          <Pg p={TP} m={PM} fill={BLUE} fo={0.2} stroke={BLUE} w={7} />
+          <Poly pts={UNION.map((p) => PM(p))} color={GRN} width={9} progress={ease(f, 40, 20)} />
+        </Stage>
       </PushIn>
     </>
   );

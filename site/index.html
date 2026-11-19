@@ -227,7 +227,7 @@ function render() {
   // Search: every word must appear in the title, slug, question id or description.
   const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = (want === 'all' ? videos : counts[want] || []).filter(v => {
-    const text = [v.title, v.slug, v.question_id, v.description].join(' ').toLowerCase();
+    const text = [v.title, v.old_title, v.slug, v.question_id, v.description].join(' ').toLowerCase();
     return words.every(w => text.includes(w));
   });
   // One folder per quiz bank (question_id = "<bank>:<id>"), or per short series in challenge order (the publish order).
@@ -241,7 +241,7 @@ function render() {
   // A Chinese video shows its English twin's challenge # (a zh short reuses that number anyway).
   const chal = v => v.short?.challenge ?? (v.slug.endsWith('-zh') ? videos.find(e => e.slug === v.slug.slice(0, -3))?.short?.challenge : undefined);
   const banks = Map.groupBy(bySeries ? [...shown].sort((a, b) => (chal(a) ?? 1e9) - (chal(b) ?? 1e9)) : shown,
-    v => bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? formula(v) : 'Other'));
+    v => v.folder || (bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? formula(v) : 'Other')));  // meta.json "folder" pins a video to a named folder
   // YouTube-only promo cuts (videos/<slug>/promo/) get their own folder on top, besides their usual one.
   const promos = [...shown].filter(v => v.promo_short).sort((a, b) => (a.formula ? 0 : 1) - (b.formula ? 0 : 1) || (chal(a) ?? 1e9) - (chal(b) ?? 1e9));
   const PROMO = '🦃 YouTube promo (THANKS50)';
@@ -265,6 +265,7 @@ function render() {
       el('p', { className: 'meta' }, 'Publish to YouTube uploads this cut and the promo texts below until then; TikTok and China keep short.mp4.'),
       el('video', { src: v.promo_short, controls: true, style: 'width: auto; height: 70vh' })] : []),
     el('h1', {}, v.title || v.slug),
+    ...(v.old_title ? [el('p', { className: 'meta' }, `Old title: ${v.old_title}`)] : []),
     el('p', { className: 'meta' }, `Created ${v.created || '—'} · ${v.slug}${v.question_id ? ` · Question ${v.question_id}` : ''}`),
     el('p', {}, badge(v), ...(v.posts?.length ? [] : Object.entries({
         ready: 'Mark ready to publish', fix: 'Needs fix', draft: 'Back to draft' })

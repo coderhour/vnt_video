@@ -1,6 +1,6 @@
 import { useCurrentFrame } from 'remotion';
 import { ease, pop } from '../../../lib/anim';
-import { type SceneComponent, type Timeline } from '../../../lib/Explainer';
+import { at, type SceneComponent, type Timeline } from '../../../lib/Explainer';
 import { Stage } from '../../../lib/grid';
 import { CtaPill, MUSIC, PushIn, SFX, Sfx, ShortFrame } from '../../../lib/Short';
 import { Tex } from '../../../lib/Tex';
@@ -10,7 +10,7 @@ import { F, FORM, L, T, clamp01 } from '../common';
 import { proj, pts } from '../iso';
 import { AMB, Chime, GRN, Lbl, SLUG, TokRow, VIO, type Tok } from '../parts';
 import { layerCubes } from '../proof';
-import { BoxSolid, Cubes, Cyl, Line3, Prism, SLATE, gridCubes, type CubeSpec } from '../solids';
+import { BoxSolid, Cubes, Cyl, gridCubes, type CubeSpec } from '../solids';
 import { Glass, TankF, WaterBox } from '../tank';
 
 export { SLUG };
@@ -22,33 +22,56 @@ const G = proj(240, 900, 110); // hook / reveal base grid
 const PS = proj(230, 1180, 100); // proof box
 const cell = (p: typeof G, cx: number, cz: number) => [p(cx, 0, cz), p(cx + 1, 0, cz), p(cx + 1, 0, cz + 1), p(cx, 0, cz + 1)];
 
-const Header: React.FC = () => (
+const Header: React.FC<{ title?: React.ReactNode }> = ({ title }) => (
   <>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
     </div>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap' }}>
-      <Tex tex={FORM} size={110} />
+      {title ?? <Tex tex={FORM} size={110} />}
     </div>
   </>
 );
 
-const BaseGrid: React.FC<{ p?: typeof G; o?: number }> = ({ p = G, o = 1 }) => (
+const BaseGrid: React.FC<{ p?: typeof G; o?: number; lit?: number }> = ({ p = G, o = 1, lit = 0 }) => (
   <g opacity={o}>
-    {[0, 1, 2].flatMap((z) => [0, 1, 2, 3].map((x) => <polygon key={`${x}${z}`} points={pts(cell(p, x, z))} fill={C.violetSoft} stroke={VIO} strokeWidth={5} strokeLinejoin="round" />))}
+    {[0, 1, 2].flatMap((z) => [0, 1, 2, 3].map((x) => <polygon key={`${x}${z}`} points={pts(cell(p, x, z))} fill={z * 4 + x < lit ? AMB : C.violetSoft} stroke={VIO} strokeWidth={5} strokeLinejoin="round" />))}
   </g>
 );
 
-const Hook: SceneComponent = ({ scene }) => (
-  <>
-    <Header />
-    <PushIn frames={scene.frames} origin="540px 850px">
-      <Stage>
-        <BaseGrid />
-      </Stage>
-    </PushIn>
-  </>
-);
+const LEAN = 0.35; // screen shear: x += LEAN * height above the base
+const lean = (p: typeof PS, t: number, children: React.ReactNode) => {
+  const y0 = p(0, 0, 0)[1];
+  return <g transform={`matrix(1 0 ${-t} 1 ${t * y0} 0)`}>{children}</g>;
+};
+
+const Hook: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  // the 4 x 3 x 5 stack leans over from frame 0 (shear: every layer slides sideways, still 12 cubes each)
+  const t = LEAN * ease(f, 0, 44);
+  const nope = at(scene, 0, 0.86);
+  const st = pop(f, nope);
+  return (
+    <>
+      <Header
+        title={
+          <div style={{ fontSize: 72, fontWeight: 900, color: C.ink }}>
+            Lean it: <span style={{ color: C.red }}>fewer</span> cubes?
+          </div>
+        }
+      />
+      <PushIn frames={scene.frames} origin="540px 850px">
+        <Stage>{lean(PS, t, <BoxSolid p={PS} x1={4} y1={5} z1={3} layers={[1, 2, 3, 4]} />)}</Stage>
+      </PushIn>
+      {st > 0 && (
+        <div style={{ position: 'absolute', left: 0, width: 1080, top: 640, display: 'flex', justifyContent: 'center', transform: `rotate(-8deg) scale(${0.4 + 0.6 * st})`, opacity: Math.min(1, st * 1.6) }}>
+          <div style={{ border: `14px solid ${C.red}`, color: C.red, borderRadius: 28, padding: '0 40px', fontSize: 170, fontWeight: 900, background: 'rgba(255,255,255,0.9)', letterSpacing: 6 }}>NOPE</div>
+        </div>
+      )}
+      <Sfx at={nope} src={SFX.buzz} volume={0.35} />
+    </>
+  );
+};
 
 const Pill: React.FC<{ text: React.ReactNode; o?: number; y?: number; bg?: string }> = ({ text, o = 1, y = 290, bg = C.card }) =>
   o <= 0 ? null : (
@@ -56,10 +79,6 @@ const Pill: React.FC<{ text: React.ReactNode; o?: number; y?: number; bg?: strin
       <div style={{ background: bg, borderRadius: 999, padding: '4px 54px 8px', fontSize: 96, fontWeight: 900, boxShadow: '0 8px 26px rgba(30,40,80,0.10)', whiteSpace: 'nowrap', color: bg === C.card ? C.ink : '#fff' }}>{text}</div>
     </div>
   );
-
-const T1: [number, number][] = [[0, 0], [4, 0], [4, 3]];
-const T2: [number, number][] = [[0, 0], [4, 3], [0, 3]];
-const sh = (b: [number, number][], dx: number): [number, number][] => b.map(([x, z]) => [x + dx, z]);
 
 const Proof: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
@@ -79,39 +98,34 @@ const Proof: SceneComponent = ({ scene }) => {
   }
   const landed = 1 + land.filter((l) => f >= l).length;
   const ruler = [1, ...land.map((l, i) => (f >= l ? i + 2 : 0)).filter(Boolean)];
-  // P3: cut
+  // P3: lean (shear): each layer slides sideways, still 12 cubes
   const tcut = L(scene, 3, 0.08);
-  const cut1 = F(f, tcut, 20);
-  const plane = F(f, tcut + 14, 10);
-  const sepAt = L(scene, 3, 0.38);
-  const sep = F(f, sepAt, 26);
-  const split = f >= sepAt;
+  const leanT = LEAN * F(f, tcut, 30);
   const inCubes = f < L(scene, 3, 0);
   const inBox = f >= L(scene, 3, 0) && f < L(scene, 4, 0);
   const l4 = L(scene, 4, 0);
   const boxO = 1 - F(f, l4, 8);
-  const along = (t: number, y: number) => PS(4 * t, y, 3 * t);
   // P4: coins
   const CXc = 540;
   const CYc = 1180;
   const coinT = (k: number) => L(scene, 4, 0.06) + k * 12;
   const lastCoin = coinT(4) + 12;
-  const cnt = f >= L(scene, 4, 0) ? null : f >= L(scene, 3, 0.85) ? '30' : f < L(scene, 2, 0) ? String(f < t1 ? nLit : nDrop) : String(landed * 12);
-  const pillLabel = f < t1 ? 'base squares' : f < L(scene, 3, 0) ? 'cubes' : 'cubic units';
+  const cnt = f >= L(scene, 4, 0) ? null : f < L(scene, 2, 0) ? String(f < t1 ? nLit : nDrop) : String(landed * 12);
+  const pillLabel = f < t1 ? 'base squares' : 'cubes';
   const pillColor = f < t1 ? VIO : C.ink;
   const cx = f >= L(scene, 4, 0) ? 0 : 1;
-  const six = F(f, L(scene, 3, 0.6), 10);
+  const six = F(f, L(scene, 3, 0.5), 10);
   const piRow = F(f, L(scene, 4, 0.55), 10);
   return (
     <>
       <Sfx at={0} src={SFX.whoosh} />
       {[0, 3, 6, 9].map((i) => <Sfx key={i} at={t1 + i * 5} src={SFX.click} volume={0.22} />)}
       {land.map((l, i) => <Sfx key={`l${i}`} at={l - 6} src={SFX.click} volume={0.25} />)}
-      <Sfx at={sepAt} src={SFX.whoosh} volume={0.25} />
+      <Sfx at={tcut} src={SFX.whoosh} volume={0.25} />
       <Sfx at={coinT(0)} src={SFX.click} volume={0.25} />
       <Sfx at={coinT(2)} src={SFX.click} volume={0.25} />
       <Sfx at={coinT(4)} src={SFX.click} volume={0.25} />
-      {cnt !== null && <Pill o={cx} text={<><span style={{ color: pillColor }}>{cnt}</span> <span style={{ fontSize: 50, color: C.muted }}>{cnt === '30' ? 'cubic units' : pillLabel}</span></>} />}
+      {cnt !== null && <Pill o={cx} text={<><span style={{ color: pillColor }}>{cnt}</span> <span style={{ fontSize: 50, color: C.muted }}>{pillLabel}</span></>} />}
       <Stage>
         {/* P1 grid */}
         {f < L(scene, 2, 0) && (
@@ -123,20 +137,7 @@ const Proof: SceneComponent = ({ scene }) => {
         {inCubes && <RulerS n={nDrop >= 12 ? ruler : []} p={PS} />}
         {inBox && (
           <g opacity={boxO}>
-            {!split && <BoxSolid p={PS} x1={4} y1={5} z1={3} layers={[1, 2, 3, 4]} />}
-            {split && (
-              <>
-                <Prism p={PS} base={T2} y1={5} stroke={SLATE} layers={[1, 2, 3, 4]} />
-                <Prism p={PS} base={sh(T1, 1.9 * sep)} y1={5} stroke={VIO} sw={5} layers={[1, 2, 3, 4]} />
-              </>
-            )}
-            {!split && (
-              <>
-                <Line3 a={PS(0, 5, 0)} b={along(cut1, 5)} color={C.ink} w={6} dash="12 9" />
-                <Line3 a={PS(0, 0, 0)} b={along(cut1, 0)} color={C.ink} w={6} dash="12 9" />
-                <polygon points={pts([PS(0, 0, 0), PS(4, 0, 3), PS(4, 5, 3), PS(0, 5, 0)])} fill={C.ink} fillOpacity={0.2 * plane} />
-              </>
-            )}
+            {lean(PS, leanT, <BoxSolid p={PS} x1={4} y1={5} z1={3} layers={[1, 2, 3, 4]} />)}
             <RulerS n={[1, 2, 3, 4, 5]} p={PS} />
           </g>
         )}
@@ -148,7 +149,7 @@ const Proof: SceneComponent = ({ scene }) => {
         {f >= lastCoin && <Lbl p={[CXc, CYc - 62 * 5 + 10]} text="" size={10} />}
       </Stage>
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 445, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', opacity: six * (f < l4 ? 1 : 0) }}>
-        <Tex tex="6 \times 5 = 30" size={84} />
+        <Tex tex="5 \times 12 = 60" size={84} />
       </div>
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 300, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', opacity: piRow }}>
         <Tex tex={`${T.V} = \\pi ${T.r}^2 \\times ${T.h}`} size={110} />

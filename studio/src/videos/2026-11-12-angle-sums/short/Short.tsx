@@ -15,7 +15,6 @@ export { SLUG };
 // Every number comes from the long video (verify.py: 180, 4 x 180 = 720, 9-gon: 360 / 9 = 40, 180 - 40 = 140).
 
 const F = (f: number, a: number, d = 12) => ease(f, a, d);
-const FORM = `${tA()} + ${tB()} + ${tCc()} = ${tG('180^\\circ')}`;
 const HM = view(112, 1080, 95);
 
 const Row: React.FC<{ y: number; tex: string; start: number; size?: number; out?: number }> = ({ y, tex, start, size = 76, out }) => {
@@ -28,31 +27,47 @@ const Row: React.FC<{ y: number; tex: string; start: number; size?: number; out?
   );
 };
 
+const PM0 = view(230, 940, 68);
+
+/** Chip + title (the hook in digits), identical on the hook and the reveal so the loop cuts cleanly. */
 const Header: React.FC = () => (
   <>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
     </div>
-    <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap' }}>
-      <Tex tex={FORM} size={76} />
+    <div style={{ position: 'absolute', left: 0, width: 1080, top: 370, textAlign: 'center', whiteSpace: 'nowrap', fontSize: 80, fontWeight: 900, lineHeight: 1.1 }}>
+      Tear off the <span style={{ color: VIO }}>3</span> corners.
+      <br />
+      A <span style={{ color: GRN }}>straight</span> line?
     </div>
   </>
 );
 
 const Fig0: React.FC = () => (
   <Stage>
-    <FigA m={HM} t={[0, 0, 0]} sectors={1} />
+    <FigA m={PM0} t={[0, 0, 0]} sectors={1} />
   </Stage>
 );
 
-const Hook: SceneComponent = ({ scene }) => (
-  <>
-    <Header />
-    <PushIn frames={scene.frames} origin="540px 800px">
-      <Fig0 />
-    </PushIn>
-  </>
-);
+const Hook: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  // the tear from frame 0: three corners fly to the line, which lights up on "straight"
+  const s0 = [4, 24, 44];
+  const t = s0.map((x) => F(f, x, 26));
+  const lift = s0.map((x) => F(f, x - 6, 6) * (1 - F(f, x + 26, 6)));
+  const line = F(f, at(scene, 0, 0.5), 14);
+  return (
+    <>
+      <Header />
+      {s0.map((x, i) => <Sfx key={i} at={x} src={SFX.click} volume={0.25} />)}
+      <PushIn frames={scene.frames} origin="540px 800px">
+        <Stage>
+          <FigA m={PM0} t={t} lift={lift} line={line} glow={F(f, at(scene, 0, 0.55), 12)} ghostO={1 - 0.5 * Math.max(...t)} />
+        </Stage>
+      </PushIn>
+    </>
+  );
+};
 
 // ---------------- proof ----------------
 const PM = view(230, 940, 68);
@@ -62,17 +77,11 @@ const HF = view(190, 1070, 90);
 
 const Proof: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const L2 = at(scene, 1, 0);
-  const L3 = at(scene, 2, 0);
-  const L4 = at(scene, 3, 0);
-  const a = 1 - F(f, L2, 8);
-  const b = F(f, L2, 8) * (1 - F(f, L4, 8));
+  const L2 = at(scene, 0, 0);
+  const L3 = at(scene, 1, 0);
+  const L4 = at(scene, 2, 0);
+  const b = F(f, 2, 8) * (1 - F(f, L4, 8));
   const c = F(f, L4, 8);
-  // A: tear
-  const s0 = [at(scene, 0, 0.1), at(scene, 0, 0.1) + 22, at(scene, 0, 0.1) + 44];
-  const t = s0.map((s) => F(f, s, 28));
-  const lift = s0.map((s) => F(f, s - 6, 6) * (1 - F(f, s + 28, 6)));
-  const line = F(f, at(scene, 0, 0.62), 14);
   // B: Z copies
   const p = PM;
   const vA = p(A_);
@@ -82,35 +91,28 @@ const Proof: SceneComponent = ({ scene }) => {
   const [a0, a1] = inside(TRI, 0);
   const [b0, b1] = inside(TRI, 1);
   const [c0, c1] = inside(TRI, 2);
-  const lineP = F(f, at(scene, 1, 0.04), 20);
-  const sp1 = F(f, at(scene, 1, 0.3), 36);
-  const sp2 = F(f, at(scene, 1, 0.6), 36);
-  const glow = F(f, at(scene, 2, 0.45), 12);
-  const zoom = 1 + 0.15 * (F(f, at(scene, 2, 0.2), 14) - F(f, at(scene, 2, 0.85), 14));
+  const lineP = F(f, at(scene, 0, 0.04), 20);
+  const sp1 = F(f, at(scene, 0, 0.3), 36);
+  const sp2 = F(f, at(scene, 0, 0.6), 36);
+  const glow = F(f, at(scene, 1, 0.45), 12);
+  const zoom = 1 + 0.15 * (F(f, at(scene, 1, 0.2), 14) - F(f, at(scene, 1, 0.85), 14));
   const zLines = 1 - F(f, L3, 10);
   const m1 = p(M1);
   const m2 = p(M2);
   // C: fan
-  const d = [at(scene, 3, 0.12), at(scene, 3, 0.32), at(scene, 3, 0.52)];
+  const d = [at(scene, 2, 0.12), at(scene, 2, 0.32), at(scene, 2, 0.52)];
   const dg = d.map((x) => F(f, x, 14));
   const tintAt = [d[0] + 12, d[1] + 12, d[2] + 12, d[2] + 24];
   const tris = [0, 1, 2, 3].map((k) => fanTri(k));
   return (
     <>
       <Sfx at={0} src={SFX.whoosh} />
-      {t.map((_, i) => <Sfx key={i} at={s0[i]} src={SFX.click} volume={0.25} />)}
       <Sfx at={L2} src={SFX.whoosh} volume={0.2} />
-      <Sfx at={at(scene, 1, 0.3)} src={SFX.click} volume={0.25} />
-      <Sfx at={at(scene, 1, 0.6)} src={SFX.click} volume={0.25} />
-      <Sfx at={at(scene, 2, 0.2)} src={SFX.whoosh} volume={0.2} />
+      <Sfx at={at(scene, 0, 0.3)} src={SFX.click} volume={0.25} />
+      <Sfx at={at(scene, 0, 0.6)} src={SFX.click} volume={0.25} />
+      <Sfx at={at(scene, 1, 0.2)} src={SFX.whoosh} volume={0.2} />
       <Sfx at={L4} src={SFX.whoosh} volume={0.2} />
       {tintAt.map((x, i) => <Sfx key={`t${i}`} at={x} src={SFX.click} volume={0.25} />)}
-      {/* A */}
-      <div style={{ position: 'absolute', inset: 0, opacity: a }}>
-        <Stage>
-          <FigA m={PM} t={t} lift={lift} line={line} glow={F(f, at(scene, 0, 0.7), 12)} ghostO={1 - 0.5 * Math.max(...t)} />
-        </Stage>
-      </div>
       {/* B */}
       <div style={{ position: 'absolute', inset: 0, opacity: b, transform: `scale(${zoom})`, transformOrigin: `${vC[0]}px ${vC[1]}px` }}>
         <Stage>
@@ -122,23 +124,23 @@ const Proof: SceneComponent = ({ scene }) => {
           <polygon points={TRI.map((q) => p(q).join(',')).join(' ')} fill="none" stroke={C.ink} strokeWidth={8} strokeLinejoin="round" />
           <Ac c={vA} r={60} a0={a0} a1={a1} color={VIO} w={10} />
           <Ac c={vB} r={60} a0={b0} a1={b1} color={PINK} w={10} />
-          <g opacity={F(f, at(scene, 1, 0.25), 8) * zLines} transform={`rotate(${-180 * sp1} ${m1[0]} ${m1[1]})`}>
+          <g opacity={F(f, at(scene, 0, 0.25), 8) * zLines} transform={`rotate(${-180 * sp1} ${m1[0]} ${m1[1]})`}>
             <Ln a={vA} b={p([4, 0])} color={VIO} w={12} />
             <Ln a={vA} b={vC} color={VIO} w={12} />
             <Ln a={vC} b={p([-1, 6])} color={VIO} w={12} />
           </g>
-          <g opacity={F(f, at(scene, 1, 0.55), 8) * zLines} transform={`rotate(${-180 * sp2} ${m2[0]} ${m2[1]})`}>
+          <g opacity={F(f, at(scene, 0, 0.55), 8) * zLines} transform={`rotate(${-180 * sp2} ${m2[0]} ${m2[1]})`}>
             <Ln a={vB} b={p([5, 0])} color={PINK} w={12} />
             <Ln a={vB} b={vC} color={PINK} w={12} />
             <Ln a={vC} b={p([7, 6])} color={PINK} w={12} />
           </g>
           <g transform={`rotate(${-180 * sp1} ${m1[0]} ${m1[1]})`}>
-            <Sec c={vA} r={R} a0={a0} a1={a1} fill={VIO} fo={0.5} w={3} o={F(f, at(scene, 1, 0.25), 8)} />
+            <Sec c={vA} r={R} a0={a0} a1={a1} fill={VIO} fo={0.5} w={3} o={F(f, at(scene, 0, 0.25), 8)} />
           </g>
           <g transform={`rotate(${-180 * sp2} ${m2[0]} ${m2[1]})`}>
-            <Sec c={vB} r={R} a0={b0} a1={b1} fill={PINK} fo={0.5} w={3} o={F(f, at(scene, 1, 0.55), 8)} />
+            <Sec c={vB} r={R} a0={b0} a1={b1} fill={PINK} fo={0.5} w={3} o={F(f, at(scene, 0, 0.55), 8)} />
           </g>
-          <Sec c={vC} r={R} a0={c0} a1={c1} fill={BLU} fo={0.45} w={3} o={F(f, at(scene, 2, 0.1), 8)} />
+          <Sec c={vC} r={R} a0={c0} a1={c1} fill={BLU} fo={0.45} w={3} o={F(f, at(scene, 1, 0.1), 8)} />
           <Txt p={p([-0.7, -0.55])} text="A" size={56} color={VIO} />
           <Txt p={p([9.7, -0.55])} text="B" size={56} color={PINK} />
           <Txt p={p([3, 6.75])} text="C" size={56} color={BLU} />
@@ -155,8 +157,8 @@ const Proof: SceneComponent = ({ scene }) => {
           {[2, 3, 4].map((i, k) => <Ln key={i} a={HF(HEX[0])} b={HF(HEX[i])} p={dg[k]} color={C.ink} w={6} />)}
         </Stage>
       </div>
-      <Row y={300} tex={`${tA()} + ${tCc()} + ${tB()} = ${tG('180^\\circ')}`} start={at(scene, 2, 0.3)} out={L4} />
-      <Row y={300} tex={`4 \\times 180^\\circ = ${tG('720^\\circ')}`} start={at(scene, 3, 0.55)} />
+      <Row y={300} tex={`${tA()} + ${tCc()} + ${tB()} = ${tG('180^\\circ')}`} start={at(scene, 1, 0.3)} out={L4} />
+      <Row y={300} tex={`4 \\times 180^\\circ = ${tG('720^\\circ')}`} start={at(scene, 2, 0.55)} />
     </>
   );
 };

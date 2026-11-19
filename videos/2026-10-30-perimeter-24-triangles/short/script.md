@@ -1,10 +1,8 @@
 # Perimeter 24 Triangles (short)
 
-AMC eight challenge! Think it's eleven? Nope!
+Perimeter twenty-four. Eleven triangles? Nope!
 
-How many triangles have whole-number sides and a perimeter of twenty-four?
-
-Same three sides count only once.
+How many such triangles are there?
 
 Comment your letter, then watch!
 

@@ -1,4 +1,5 @@
 import { staticFile, useCurrentFrame } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { ease, fadeTo, fadeUp, range } from '../../lib/anim';
 import { Explainer, at, type Scene, type SceneComponent, type Timeline } from '../../lib/Explainer';
 import { Countdown } from '../../lib/PauseCard';
@@ -738,3 +739,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 void stateDots;
 export type { Scene };
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['蚂蚁在正方体上', '随机走 3 步', <>走到<span style={{ color: C.primary }}>最远角</span>的概率？</>]} />
+);

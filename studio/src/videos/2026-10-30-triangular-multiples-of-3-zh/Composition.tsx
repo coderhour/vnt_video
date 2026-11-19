@@ -710,3 +710,9 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+import { CoverFrame } from '../../Cover';
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={'2026-10-30-triangular-multiples-of-3-zh'} wide={wide} chip="AMC 8 风格 · 第4级" lines={['这串数的前 100 个', <>有几个是 <span style={{ color: C.primary }}>3 的倍数</span>？</>]} />
+);

@@ -36,7 +36,7 @@ const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
 
 /** Punchy captions: 1–3 words at a time, big, no box, the word being said in green.
  * ponytail: word timing is estimated from character counts across the line; use STT word timestamps if it drifts. */
-const WordCaptions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
+export const WordCaptions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
   const f = useCurrentFrame();
   for (const s of timeline.scenes) {
     for (const l of s.lines) {

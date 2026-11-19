@@ -1,18 +1,16 @@
 # Angle sums (short)
 
-AMC eight formula! Why do a triangle's three angles always add up to one hundred eighty?
+Tear off a triangle's corners. Line them up: straight! Why?
 
-Tear off the corners, and they make a straight line. But why?
+Draw a line through the top, parallel to the bottom. Z shapes copy the bottom corners.
 
-Draw a line through the top, parallel to the bottom. The Z shapes copy both bottom corners.
+Three corners, one straight line: one hundred eighty!
 
-Three corners on one straight line: one hundred eighty, every time!
+A hexagon fans into four triangles: four times one hundred eighty, seven hundred twenty!
 
-A hexagon fans into four triangles. Four times one hundred eighty: seven hundred twenty!
+Nine equal sides? Outside turns share three hundred sixty: forty each.
 
-A regular nine-sided polygon? Its outside turns share three hundred sixty: forty each.
-
-So each inside angle is one hundred eighty minus forty: one hundred forty!
+Each inside angle: one hundred eighty minus forty, one hundred forty!
 
 Save this for the AMC eight!
 

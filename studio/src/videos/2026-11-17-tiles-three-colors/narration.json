@@ -1,0 +1,168 @@
+{
+ "title": "AMC 8 Practice: Counting Colorings of a Row of Tiles — Red or Blue?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Tile three: red is one plus one, two. White is red plus blue, zero plus one, one. Blue is one too.": "Tile 3: red is 1 + 1 = 2. White is red + blue, 0 + 1 = 1. Blue is 1 too.",
+  "Tile four: red is one plus one, two. White and blue are each two plus one, three.": "Tile 4: red is 1 + 1 = 2. White and blue are each 2 + 1 = 3.",
+  "Tile five: red is three plus three, six. White and blue are each two plus three, five.": "Tile 5: red is 3 + 3 = 6. White and blue are each 2 + 3 = 5.",
+  "Tile six: red is five plus five, ten. White and blue are each six plus five, eleven.": "Tile 6: red is 5 + 5 = 10. White and blue are each 6 + 5 = 11.",
+  "Tile seven: red is eleven plus eleven, twenty-two. White and blue are each ten plus eleven, twenty-one.": "Tile 7: red is 11 + 11 = 22. White and blue are each 10 + 11 = 21.",
+  "And forty-two plus forty-three plus forty-three is one hundred twenty-eight. It matches!": "And 42 + 43 + 43 = 128. It matches!",
+  "Tiles two to seven each have two choices. Six twos multiplied together make sixty-four rows.": "Tiles 2 to 7 each have 2 choices. 2 × 2 × 2 × 2 × 2 × 2 = 64 rows.",
+  "Check with the table: tile seven had twenty-one rows ending in blue. Sixty-four minus twenty-one is forty-three.": "Check with the table: tile 7 had 21 rows ending in blue. 64 − 21 = 43.",
+  "Seven tiles after the first, two choices each. Seven twos multiplied make one hundred twenty-eight.": "7 tiles after the first, 2 choices each. 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128.",
+  "Tile eight had forty-three white and forty-three blue. Forty-three plus forty-three is <short pause> eighty-six!": "Tile 8 had 43 white and 43 blue. 43 + 43 = 86!",
+  "Or take away: one hundred twenty-eight eight-tile rows, minus the forty-two that end in red. Eighty-six again!": "Or take away: 128 8-tile rows − the 42 that end in red. 86 again!",
+  "Each count is half the one before, and the signs take turns: sixty-four minus thirty-two, plus sixteen, minus eight, plus four, minus two, plus one.": "Each count is half the one before, and the signs take turns: 64 − 32 + 16 − 8 + 4 − 2 + 1.",
+  "Same trick for those. Six-tile rows: five twos multiplied make thirty-two. Take away the ones ending in blue.": "Same trick for those. Six-tile rows: 2 × 2 × 2 × 2 × 2 = 32. Take away the ones ending in blue.",
+  "Tile eight: red is twenty-one plus twenty-one, forty-two. White and blue are each twenty-two plus twenty-one, forty-three.": "Tile 8: red is 21 + 21 = 42. White and blue are each 22 + 21 = 43.",
+  "But our table says twenty-one of those rows end in blue at tile seven. Blue can't sit next to blue!": "But our table says 21 of those rows end in blue at tile 7. Blue can't sit next to blue!",
+  "All one hundred twenty-eight rows, minus the forty-three that end in blue, is eighty-five.": "All 128 rows − the 43 that end in blue = 85.",
+  "Tile one is red and tile eight is blue. Tiles two to seven can be any color.": "Tile 1 is red and tile 8 is blue. Tiles 2 to 7 can be any color.",
+  "So the answer is sixty-four, minus the seven-tile rows that end in blue.": "So the answer is 64, minus the 7-tile rows that end in blue.",
+  "Choice C, sixty-four, counts the seven-tile rows, then assumes blue always fits at the end.": "Choice C, 64, counts the 7-tile rows, then assumes blue always fits at the end."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "First tile red, neighbors different. More rows end in red, or in blue?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Eight tiles are in a row. Each tile is red, white, or blue.",
+    "Tiles next to each other must be different colors. The first tile is red, and the last tile is blue.",
+    "How many ways can the row be colored? Is it forty-two, forty-three, sixty-four, eighty-five, or one hundred twenty-eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Tile one is red and tile eight is blue. Tiles two to seven can be any color.",
+    "But two neighbors can never match. Red next to red is not allowed, and the same for white and blue.",
+    "Our goal: count every row that follows all the rules."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: a tile-by-tile table",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's build the row one tile at a time, and keep score.",
+    "After each tile, we count the rows so far that end in red, in white, and in blue.",
+    "Tile one is red. That's one row ending in red, and zero ending in white or blue.",
+    "Tile two can't be red. It's white or blue, so one row each."
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "hold": 0.8,
+   "lines": [
+    "Here's the key. A row can end in red only if the tile before it was white or blue.",
+    "So the new red count is the old white plus the old blue. The same idea works for each color.",
+    "Tile three: red is one plus one, two. White is red plus blue, zero plus one, one. Blue is one too.",
+    "Tile four: red is one plus one, two. White and blue are each two plus one, three.",
+    "Notice that white and blue always tie. Swap those two colors in any row, and you get another good row.",
+    "Tile five: red is three plus three, six. White and blue are each two plus three, five.",
+    "Tile six: red is five plus five, ten. White and blue are each six plus five, eleven.",
+    "Tile seven: red is eleven plus eleven, twenty-two. White and blue are each ten plus eleven, twenty-one.",
+    "Tile eight: red is twenty-one plus twenty-one, forty-two. White and blue are each twenty-two plus twenty-one, forty-three."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Back to our guess! Forty-two rows end in red, and forty-three end in blue. Blue wins by just one!",
+    "The last tile must be blue. The answer is <short pause> forty-three! Choice B.",
+    "Quick check: each new tile has two choices, so the total doubles every time, up to one hundred twenty-eight.",
+    "And forty-two plus forty-three plus forty-three is one hundred twenty-eight. It matches!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: take away the bad rows",
+   "hold": 1.0,
+   "lines": [
+    "Here's a slicker way. Forget the last tile for a moment.",
+    "Tiles two to seven each have two choices. Six twos multiplied together make sixty-four rows.",
+    "Now put blue on tile eight. That works, unless tile seven is already blue.",
+    "So the answer is sixty-four, minus the seven-tile rows that end in blue.",
+    "Same trick for those. Six-tile rows: five twos multiplied make thirty-two. Take away the ones ending in blue.",
+    "Keep going, all the way down to two tiles. Red, then blue, makes just one row.",
+    "Written as brackets, it nests. Taking away a take-away adds it back, so the signs flip.",
+    "Each count is half the one before, and the signs take turns: sixty-four minus thirty-two, plus sixteen, minus eight, plus four, minus two, plus one.",
+    "That's forty-three again!",
+    "Check with the table: tile seven had twenty-one rows ending in blue. Sixty-four minus twenty-one is forty-three.",
+    "When would you pick this one? When only the last tile has a special rule."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, forty-two, is the red count at tile eight. Those rows end in red, but we need blue.",
+    "Choice E, one hundred twenty-eight, is what you'd get if you ignored the last-tile rule.",
+    "Seven tiles after the first, two choices each. Seven twos multiplied make one hundred twenty-eight.",
+    "Choice C, sixty-four, counts the seven-tile rows, then assumes blue always fits at the end.",
+    "But our table says twenty-one of those rows end in blue at tile seven. Blue can't sit next to blue!",
+    "Choice D, eighty-five, is what you'd get if you flipped the rule, and counted rows that DON'T end in blue.",
+    "All one hundred twenty-eight rows, minus the forty-three that end in blue, is eighty-five.",
+    "So here's a great habit: when the last tile has a rule, keep a count for each ending color."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: nine tiles",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now there are nine tiles. The first tile is red, and the last tile is red too. Neighbors still differ. How many rows?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine tiles: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Add one more column to our table. Tile nine ends in red if tile eight was white or blue.",
+    "Tile eight had forty-three white and forty-three blue. Forty-three plus forty-three is <short pause> eighty-six!",
+    "Or take away: one hundred twenty-eight eight-tile rows, minus the forty-two that end in red. Eighty-six again!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: grow the row one tile at a time, and keep a count for each ending color.",
+    "Each new count adds up the counts of the other two colors, from the tile before.",
+    "Go color a row of your own, and I'll see you next time!"
+   ]
+  }
+ ]
+}

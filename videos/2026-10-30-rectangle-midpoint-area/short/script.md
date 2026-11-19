@@ -1,10 +1,8 @@
 # Big Triangle, Minus a Small One (short)
 
-AMC eight challenge! Think it's forty-eight? Nope!
+Twelve by eight rectangle. Shaded area forty-eight? Nope!
 
-The rectangle is twelve by eight, and M is the midpoint of the top.
-
-What's the area of the shaded shape, A P M D?
+What's the area of the shaded shape?
 
 Comment your letter, then watch!
 

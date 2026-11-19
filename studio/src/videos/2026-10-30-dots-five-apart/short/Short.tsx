@@ -37,13 +37,16 @@ const Hook: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #16</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>16</span>?
+      <Text x={540} y={385} w={1040} size={80} weight={900} align="center">
+        <span style={{ whiteSpace: 'nowrap' }}>Dots 5 apart: <span style={{ color: C.red }}>16</span> pairs?</span>
       </Text>
       <PushIn frames={scene.frames} origin="540px 850px">
-        <Stage>
-          <Grid />
-        </Stage>
+        {/* the grid builds from frame 0: it grows out of the middle */}
+        <div style={{ position: 'absolute', inset: 0, transformOrigin: '540px 850px', transform: `scale(${0.5 + 0.5 * ease(f, 0, 14)})`, opacity: 0.3 + 0.7 * ease(f, 0, 10) }}>
+          <Stage>
+            <Grid />
+          </Stage>
+        </div>
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 740, display: 'flex', justifyContent: 'center', opacity: ease(f, nope, 4) }}>
@@ -85,7 +88,7 @@ const Question: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   return (
     <>
-      <QuestionBody start={(i) => at(scene, 1, 0.5 + i * 0.08)} mark={ease(f, at(scene, 0, 0.4), 10)} />
+      <QuestionBody start={(i) => at(scene, 0, 0.75 + i * 0.04)} mark={ease(f, at(scene, 0, 0.4), 10)} />
       <Sfx at={0} src={SFX.whoosh} volume={0.3} />
     </>
   );

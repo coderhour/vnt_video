@@ -1,0 +1,464 @@
+{
+ "fps": 30,
+ "durationInFrames": 11152,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 183,
+   "lines": [
+    {
+     "text": "A hungry ant spots a crumb on the far corner of a box.",
+     "caption": "A hungry ant spots a crumb on the far corner of a box.",
+     "file": "2026-11-17-ant-two-cubes/audio/b60841a2216489a0.wav",
+     "from": 0,
+     "frames": 150
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 183,
+   "frames": 784,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Here's the question. Two cubes are glued face to face to make this box.",
+     "caption": "Here's the question. 2 cubes are glued face to face to make this box.",
+     "file": "2026-11-17-ant-two-cubes/audio/5a89e1e1be1bd98c.wav",
+     "from": 74,
+     "frames": 168
+    },
+    {
+     "text": "An ant crawls along the edges from corner A to corner B, using as few edges as possible.",
+     "caption": "An ant crawls along the edges from corner A to corner B, using as few edges as possible.",
+     "file": "2026-11-17-ant-two-cubes/audio/e156503093473ca6.wav",
+     "from": 253,
+     "frames": 222
+    },
+    {
+     "text": "How many different routes can it take? Is it six, eight, ten, twelve, or twenty-four?",
+     "caption": "How many different routes can it take? Is it 6, 8, 10, 12, or 24?",
+     "file": "2026-11-17-ant-two-cubes/audio/204aa10e0ff6b3e2.wav",
+     "from": 485,
+     "frames": 251
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 967,
+   "frames": 383,
+   "lines": [
+    {
+     "text": "The ant walks only along edges, never across a face. And it takes the shortest trip.",
+     "caption": "The ant walks only along edges, never across a face. And it takes the shortest trip.",
+     "file": "2026-11-17-ant-two-cubes/audio/a74ccc12c36ae2b6.wav",
+     "from": 0,
+     "frames": 208
+    },
+    {
+     "text": "Our goal: count every shortest route from A to B.",
+     "caption": "Our goal: count every shortest route from A to B.",
+     "file": "2026-11-17-ant-two-cubes/audio/3881daf725cdfd7d.wav",
+     "from": 218,
+     "frames": 126
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1350,
+   "frames": 290,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-11-17-ant-two-cubes/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 117
+    }
+   ]
+  },
+  {
+   "id": "sol1-moves",
+   "kind": "scene",
+   "chapter": "Solution 1: spell the route",
+   "from": 1640,
+   "frames": 1425,
+   "lines": [
+    {
+     "text": "Welcome back! Every edge of the box points one of three ways: right, up, or back.",
+     "caption": "Welcome back! Every edge of the box points one of 3 ways: right, up, or back.",
+     "file": "2026-11-17-ant-two-cubes/audio/e269873d464b33a5.wav",
+     "from": 0,
+     "frames": 228
+    },
+    {
+     "text": "To get from A to B, the ant must go right two edges, up one edge, and back one edge.",
+     "caption": "To get from A to B, the ant must go right 2 edges, up 1 edge, and back 1 edge.",
+     "file": "2026-11-17-ant-two-cubes/audio/301586c89901af8e.wav",
+     "from": 239,
+     "frames": 222
+    },
+    {
+     "text": "Each edge moves it just one step, in one direction. So it needs at least four edges.",
+     "caption": "Each edge moves it just one step, in one direction. So it needs at least 4 edges.",
+     "file": "2026-11-17-ant-two-cubes/audio/bf42654406678e9f.wav",
+     "from": 471,
+     "frames": 201
+    },
+    {
+     "text": "A four-edge route has no step to waste on going left, down, or forward.",
+     "caption": "A four-edge route has no step to waste on going left, down, or forward.",
+     "file": "2026-11-17-ant-two-cubes/audio/487eb0eb1127a7e7.wav",
+     "from": 682,
+     "frames": 209
+    },
+    {
+     "text": "So every shortest route is a list of four moves: right, right, up, back, in some order.",
+     "caption": "So every shortest route is a list of 4 moves: right, right, up, back, in some order.",
+     "file": "2026-11-17-ant-two-cubes/audio/7f802975cb184cc3.wav",
+     "from": 902,
+     "frames": 269
+    },
+    {
+     "text": "For example: right, up, right, back. Let's trace it on the box.",
+     "caption": "For example: right, up, right, back. Let's trace it on the box.",
+     "file": "2026-11-17-ant-two-cubes/audio/00766ba67c39b40e.wav",
+     "from": 1181,
+     "frames": 206
+    }
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3065,
+   "frames": 1112,
+   "lines": [
+    {
+     "text": "So let's count the orders. Make four slots, one for each move.",
+     "caption": "So let's count the orders. Make 4 slots, one for each move.",
+     "file": "2026-11-17-ant-two-cubes/audio/a7b19d7c3ed8c729.wav",
+     "from": 0,
+     "frames": 143
+    },
+    {
+     "text": "First, pick a slot for up. There are four choices.",
+     "caption": "First, pick a slot for up. There are 4 choices.",
+     "file": "2026-11-17-ant-two-cubes/audio/70ff557c4f87e9a3.wav",
+     "from": 153,
+     "frames": 126
+    },
+    {
+     "text": "Next, pick a slot for back. Only three slots are left, so three choices.",
+     "caption": "Next, pick a slot for back. Only 3 slots are left, so 3 choices.",
+     "file": "2026-11-17-ant-two-cubes/audio/c3880d46127f06d2.wav",
+     "from": 290,
+     "frames": 180
+    },
+    {
+     "text": "The two empty slots both get right. There's just one way to fill them.",
+     "caption": "The 2 empty slots both get right. There's just one way to fill them.",
+     "file": "2026-11-17-ant-two-cubes/audio/5c41a1d3bd0f361e.wav",
+     "from": 480,
+     "frames": 150
+    },
+    {
+     "text": "Four choices for up, times three for back. That's <short pause> twelve! Choice D.",
+     "caption": "4 choices for up \u00d7 3 for back = 12! Choice D.",
+     "file": "2026-11-17-ant-two-cubes/audio/5924cc6a5ff3b8be.wav",
+     "from": 641,
+     "frames": 189
+    },
+    {
+     "text": "Here are all twelve routes, in four groups of three, one group for each place the up move can go.",
+     "caption": "Here are all 12 routes, in 4 groups of 3, 1 group for each place the up move can go.",
+     "file": "2026-11-17-ant-two-cubes/audio/6c0a53e7f9407aee.wav",
+     "from": 840,
+     "frames": 219
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: number the corners",
+   "from": 4177,
+   "frames": 2262,
+   "lines": [
+    {
+     "text": "Here's another way. On each corner, let's write how many shortest routes reach it from A.",
+     "caption": "Here's another way. On each corner, let's write how many shortest routes reach it from A.",
+     "file": "2026-11-17-ant-two-cubes/audio/5b26b5784bfcb4d1.wav",
+     "from": 0,
+     "frames": 203
+    },
+    {
+     "text": "A gets a one. So do the corners you reach going just one way: all right, all up, or all back.",
+     "caption": "A gets a one. So do the corners you reach going just one way: all right, all up, or all back.",
+     "file": "2026-11-17-ant-two-cubes/audio/e3573a778ddc8831.wav",
+     "from": 213,
+     "frames": 242
+    },
+    {
+     "text": "Here's the key. The last step into a corner comes from the left, from below, or from the front.",
+     "caption": "Here's the key. The last step into a corner comes from the left, from below, or from the front.",
+     "file": "2026-11-17-ant-two-cubes/audio/0d635d50698c689c.wav",
+     "from": 465,
+     "frames": 243
+    },
+    {
+     "text": "So each corner's number is the sum of the numbers on the corners one step before it.",
+     "caption": "So each corner's number is the sum of the numbers on the corners one step before it.",
+     "file": "2026-11-17-ant-two-cubes/audio/2e15df9f2cc79be9.wav",
+     "from": 718,
+     "frames": 204
+    },
+    {
+     "text": "The front face: the top middle corner is one plus one, two. The next one is two plus one, three.",
+     "caption": "The front face: the top middle corner is 1 + 1 = 2. The next one is 2 + 1 = 3.",
+     "file": "2026-11-17-ant-two-cubes/audio/c800c94e5e503841.wav",
+     "from": 933,
+     "frames": 279
+    },
+    {
+     "text": "The bottom face works the same way along its back edge: two, then three.",
+     "caption": "The bottom face works the same way along its back edge: 2, then 3.",
+     "file": "2026-11-17-ant-two-cubes/audio/ea61fb3eb250c780.wav",
+     "from": 1221,
+     "frames": 172
+    },
+    {
+     "text": "The left face: its top back corner is one plus one, two.",
+     "caption": "The left face: its top back corner is 1 + 1 = 2.",
+     "file": "2026-11-17-ant-two-cubes/audio/919646382f6703c3.wav",
+     "from": 1404,
+     "frames": 155
+    },
+    {
+     "text": "The middle corner on the back top edge has three corners before it: two plus two plus two, six.",
+     "caption": "The middle corner on the back top edge has three corners before it: 2 + 2 + 2 = 6.",
+     "file": "2026-11-17-ant-two-cubes/audio/905459c282991412.wav",
+     "from": 1569,
+     "frames": 255
+    },
+    {
+     "text": "And B: six plus three plus three is <short pause> twelve again!",
+     "caption": "And B: 6 + 3 + 3 = 12 again!",
+     "file": "2026-11-17-ant-two-cubes/audio/30afec7f12e6535b.wav",
+     "from": 1834,
+     "frames": 200
+    },
+    {
+     "text": "When would you pick this one? When some edges are blocked, or the shape is strange.",
+     "caption": "When would you pick this one? When some edges are blocked, or the shape is strange.",
+     "file": "2026-11-17-ant-two-cubes/audio/63feac44f175f58d.wav",
+     "from": 2043,
+     "frames": 165
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 6439,
+   "frames": 2133,
+   "lines": [
+    {
+     "text": "Choice A, six, is what you'd get for ONE cube: three different moves, so three slots, then two, then one.",
+     "caption": "Choice A, 6, is what you'd get for ONE cube: 3 different moves, so 3 slots, then 2, then 1.",
+     "file": "2026-11-17-ant-two-cubes/audio/9b1cd4854e9caaa2.wav",
+     "from": 0,
+     "frames": 258
+    },
+    {
+     "text": "But our box is two cubes long, so the ant needs a second right move.",
+     "caption": "But our box is 2 cubes long, so the ant needs a second right move.",
+     "file": "2026-11-17-ant-two-cubes/audio/ffcc7d0d847f642b.wav",
+     "from": 268,
+     "frames": 158
+    },
+    {
+     "text": "Choice E, twenty-four, is what you'd get if you treated the two rights as different moves.",
+     "caption": "Choice E, 24, is what you'd get if you treated the 2 rights as different moves.",
+     "file": "2026-11-17-ant-two-cubes/audio/952175fa3ea1e351.wav",
+     "from": 436,
+     "frames": 190
+    },
+    {
+     "text": "Four different moves: four choices for the first slot, then three, two, one. That's twenty-four.",
+     "caption": "Four different moves: 4 choices for the first slot, then 3, 2, 1. 4 \u00d7 3 \u00d7 2 \u00d7 1 = 24.",
+     "file": "2026-11-17-ant-two-cubes/audio/8a974d9f098fdc23.wav",
+     "from": 636,
+     "frames": 243
+    },
+    {
+     "text": "But swapping the two rights gives the same route. Each route got counted twice. Twenty-four over two is twelve.",
+     "caption": "But swapping the two rights gives the same route. Each route got counted twice: 24 \u00f7 2 = 12.",
+     "file": "2026-11-17-ant-two-cubes/audio/a19e61f4d5762ff4.wav",
+     "from": 889,
+     "frames": 249
+    },
+    {
+     "text": "Choice C, ten, is what you'd get if you added four, three, two and one, instead of multiplying.",
+     "caption": "Choice C, 10, is what you'd get if you added 4 + 3 + 2 + 1, instead of multiplying.",
+     "file": "2026-11-17-ant-two-cubes/audio/ed8671a83333e545.wav",
+     "from": 1148,
+     "frames": 220
+    },
+    {
+     "text": "Choice B, eight, is what you'd get if the corners below B and in front of B had one route each.",
+     "caption": "Choice B, 8, is what you'd get if the corners below B and in front of B had one route each.",
+     "file": "2026-11-17-ant-two-cubes/audio/9084aebd901af72a.wav",
+     "from": 1378,
+     "frames": 213
+    },
+    {
+     "text": "The middle corner's six, plus one, plus one, is eight. But those two corners really have three routes each.",
+     "caption": "The middle corner's 6 + 1 + 1 = 8. But those two corners really have 3 routes each.",
+     "file": "2026-11-17-ant-two-cubes/audio/a0223026b189f92c.wav",
+     "from": 1601,
+     "frames": 268
+    },
+    {
+     "text": "So here's a great habit: when a move repeats, swapping its copies never makes a new route.",
+     "caption": "So here's a great habit: when a move repeats, swapping its copies never makes a new route.",
+     "file": "2026-11-17-ant-two-cubes/audio/56a51a4d8265bbf0.wav",
+     "from": 1879,
+     "frames": 201
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: three cubes",
+   "from": 8572,
+   "frames": 272,
+   "lines": [
+    {
+     "text": "Your turn! Three cubes are glued in a row. How many shortest routes go from A to the far corner?",
+     "caption": "Your turn! 3 cubes are glued in a row. How many shortest routes go from A to the far corner?",
+     "file": "2026-11-17-ant-two-cubes/audio/e109b05bec643719.wav",
+     "from": 0,
+     "frames": 233
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 8844,
+   "frames": 306,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and go for it!",
+     "caption": "Comment your answer, then pause the video and go for it!",
+     "file": "2026-11-17-ant-two-cubes/audio/1a28d23242f0b6ac.wav",
+     "from": 0,
+     "frames": 132
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Three cubes: the answer",
+   "from": 9150,
+   "frames": 1369,
+   "lines": [
+    {
+     "text": "Now the ant needs three rights, one up and one back. That's five moves, so five slots.",
+     "caption": "Now the ant needs 3 rights, one up and one back. That's 5 moves, so 5 slots.",
+     "file": "2026-11-17-ant-two-cubes/audio/cb88a532e9ed7eea.wav",
+     "from": 0,
+     "frames": 243
+    },
+    {
+     "text": "Up has five slots to choose from. Then back has four left. The rights fill the rest.",
+     "caption": "Up has 5 slots to choose from. Then back has 4 left. The rights fill the rest.",
+     "file": "2026-11-17-ant-two-cubes/audio/add80aac736bf023.wav",
+     "from": 253,
+     "frames": 216
+    },
+    {
+     "text": "Five times four is <short pause> twenty ways!",
+     "caption": "5 \u00d7 4 = 20 ways!",
+     "file": "2026-11-17-ant-two-cubes/audio/48d74d55ed12d4a1.wav",
+     "from": 480,
+     "frames": 105
+    },
+    {
+     "text": "Check with corner numbers. Adding one each time, the front face's top edge counts one, two, three, four.",
+     "caption": "Check with corner numbers. Adding 1 each time, the front face's top edge counts 1, 2, 3, 4.",
+     "file": "2026-11-17-ant-two-cubes/audio/17b27c3f28bb07b2.wav",
+     "from": 595,
+     "frames": 269
+    },
+    {
+     "text": "The bottom face's back edge counts one, two, three, four too.",
+     "caption": "The bottom face's back edge counts 1, 2, 3, 4 too.",
+     "file": "2026-11-17-ant-two-cubes/audio/ef9451b94ebc0662.wav",
+     "from": 874,
+     "frames": 167
+    },
+    {
+     "text": "The old corner B still has twelve. So the far corner gets twelve plus four plus four: twenty again!",
+     "caption": "The old corner B still has 12. So the far corner gets 12 + 4 + 4 = 20 again!",
+     "file": "2026-11-17-ant-two-cubes/audio/8bca45162ed73ae4.wav",
+     "from": 1051,
+     "frames": 258
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 10519,
+   "frames": 633,
+   "lines": [
+    {
+     "text": "The big idea: write each route as a list of moves, then count the orders.",
+     "caption": "The big idea: write each route as a list of moves, then count the orders.",
+     "file": "2026-11-17-ant-two-cubes/audio/e39771827e4d94b7.wav",
+     "from": 0,
+     "frames": 179
+    },
+    {
+     "text": "If only one move repeats, place the others first. Its copies fill the leftover slots in one way.",
+     "caption": "If only one move repeats, place the others first. Its copies fill the leftover slots in one way.",
+     "file": "2026-11-17-ant-two-cubes/audio/7db057f46b2527af.wav",
+     "from": 189,
+     "frames": 216
+    },
+    {
+     "text": "Now go find the paths on a box of your own. See you at the next one!",
+     "caption": "Now go find the paths on a box of your own. See you at the next one!",
+     "file": "2026-11-17-ant-two-cubes/audio/4c3ae882f3458f5b.wav",
+     "from": 416,
+     "frames": 148
+    }
+   ]
+  }
+ ]
+}

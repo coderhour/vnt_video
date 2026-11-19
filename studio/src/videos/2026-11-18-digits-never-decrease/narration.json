@@ -1,0 +1,178 @@
+{
+ "title": "Digits That Never Decrease | AMC 8-Style Level 5",
+ "fps": 30,
+ "captions": {
+  "How many positive whole numbers less than ten thousand have digits that never decrease, left to right?": "How many positive whole numbers less than 10,000 have digits that never decrease, left to right?",
+  "Like one two two four, or just seven. Here are the choices.": "Like 1 2 2 4, or just 7. Here are the choices.",
+  "Starting with two: eight ways. Then seven, six, down to one. Nine plus eight, down to one, is forty-five.": "Starting with 2: 8 ways. Then 7, 6, down to 1. 9 plus 8, down to 1, is 45.",
+  "Then comes a pair that starts with seven, eight or nine. The two-digit row says three, two, one. Six!": "Then comes a pair that starts with 7, 8 or 9. The two-digit row says 3, 2, 1. Six!",
+  "Running totals from the right: one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six, forty-five.": "Running totals from the right: 1, 3, 6, 10, 15, 21, 28, 36, 45.",
+  "That's one, four, ten, twenty, thirty-five, fifty-six, eighty-four, one hundred twenty, one hundred sixty-five.": "That's 1, 4, 10, 20, 35, 56, 84, 120, 165.",
+  "Nine, plus forty-five, plus one hundred sixty-five, plus four hundred ninety-five, is <short pause> seven hundred fourteen! Choice C.": "9, plus 45, plus 165, plus 495, is 714! Choice C.",
+  "Seven becomes zero, zero, zero, seven. The digits one, two, two, four don't change.": "Seven becomes 0 0 0 7. The digits 1 2 2 4 don't change.",
+  "One two two four has one dot in box one, two in box two, and one in box four.": "1 2 2 4 has one dot in box 1, two in box 2, and one in box 4.",
+  "But each set of four spots shows up in four times three times two times one orders. That's twenty-four.": "But each set of 4 spots shows up in 4 times 3 times 2 times 1 orders. That's 24.",
+  "Twelve cancels four times three, and ten over two is five. Thirteen times eleven times five is seven hundred fifteen.": "12 cancels 4 times 3, and 10 over 2 is 5. 13 times 11 times 5 is 715.",
+  "But one string is zero zero zero zero, and zero isn't positive. Seven hundred fifteen minus one is seven hundred fourteen!": "But one string is 0 0 0 0, and zero isn't positive. 715 minus 1 is 714!",
+  "Choice A, four hundred ninety-five, counts only the four-digit numbers. It misses all the shorter ones.": "Choice A, 495, counts only the four-digit numbers. It misses all the shorter ones.",
+  "Choice B, six hundred sixty-nine, is what you'd get if you skipped the forty-five two-digit numbers.": "Choice B, 669, is what you'd get if you skipped the 45 two-digit numbers.",
+  "Choice D, seven hundred fifteen, is what you'd get if you forgot to take out the all-zero string.": "Choice D, 715, is what you'd get if you forgot to take out the all-zero string.",
+  "Choice E, one thousand one, is what you'd get with ten dividers: fourteen spots, and the same division.": "Choice E, 1001, is what you'd get with 10 dividers: 14 spots, and the same division.",
+  "That's fourteen times thirteen times twelve times eleven times ten, over five times four times three times two times one.": "That's 14 times 13 times 12 times 11 times 10, over 5 times 4 times 3 times 2 times 1.",
+  "Twelve cancels four times three, and ten cancels five times two. Fourteen times thirteen times eleven is two thousand two.": "12 cancels 4 times 3, and 10 cancels 5 times 2. 14 times 13 times 11 is 2002.",
+  "Take away zero zero zero zero zero, and the answer is <short pause> two thousand one!": "Take away 0 0 0 0 0, and the answer is 2001!",
+  "Below ten thousand means one, two, three or four digits. We count every length.": "Below 10,000 means 1, 2, 3 or 4 digits. We count every length.",
+  "Four hundred ninety-five counts only the four-digit numbers. Shorter numbers count too!": "495 counts only the four-digit numbers. Shorter numbers count too!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four hundred ninety-five counts only the four-digit numbers. Shorter numbers count too!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "How many positive whole numbers less than ten thousand have digits that never decrease, left to right?",
+    "Like one two two four, or just seven. Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Never decrease means each digit is the same as the one before it, or bigger.",
+    "Below ten thousand means one, two, three or four digits. We count every length."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "zero",
+   "chapter": "Solution 1: build a table",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, can a zero ever show up?",
+    "The first digit can't be zero, and no digit after it can be smaller. So no zeros at all!"
+   ]
+  },
+  {
+   "id": "table-short",
+   "hold": 0.5,
+   "lines": [
+    "Let's build a table. Each row is a length, and each column is the first digit.",
+    "With one digit, all nine digits one through nine work. That's nine numbers, one in each column.",
+    "Two digits starting with one: the second digit can be one through nine. Nine ways.",
+    "Starting with two: eight ways. Then seven, six, down to one. Nine plus eight, down to one, is forty-five."
+   ]
+  },
+  {
+   "id": "table-trick",
+   "hold": 0.6,
+   "lines": [
+    "Here's the trick for longer numbers. Take three digits that start with seven.",
+    "Then comes a pair that starts with seven, eight or nine. The two-digit row says three, two, one. Six!",
+    "So each entry adds up the row above, from its own column to the right.",
+    "Running totals from the right: one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six, forty-five.",
+    "Add the row: one hundred sixty-five three-digit numbers."
+   ]
+  },
+  {
+   "id": "table-four",
+   "hold": 1.0,
+   "lines": [
+    "Four digits, same trick: running totals of the three-digit row, from the right.",
+    "That's one, four, ten, twenty, thirty-five, fifty-six, eighty-four, one hundred twenty, one hundred sixty-five.",
+    "Those add up to four hundred ninety-five. That's the four-digit count.",
+    "Nine, plus forty-five, plus one hundred sixty-five, plus four hundred ninety-five, is <short pause> seven hundred fourteen! Choice C."
+   ]
+  },
+  {
+   "id": "pad",
+   "chapter": "Solution 2: dots and dividers",
+   "hold": 0.5,
+   "lines": [
+    "Here's a slicker way. Put zeros in front, so every number has four digits.",
+    "Seven becomes zero, zero, zero, seven. The digits one, two, two, four don't change.",
+    "Zero is the smallest digit, so the order still works.",
+    "Zeros only ever sit at the front, so we can strip them off.",
+    "Now the order is forced. All that matters is how many of each digit we use."
+   ]
+  },
+  {
+   "id": "dots",
+   "hold": 0.6,
+   "lines": [
+    "Picture ten boxes, for the digits zero to nine. Drop four dots into them.",
+    "One two two four has one dot in box one, two in box two, and one in box four.",
+    "Write the dots in a row, with nine dividers between the ten boxes. That's thirteen spots.",
+    "Choose the four dot spots one at a time: thirteen, then twelve, eleven and ten choices.",
+    "But each set of four spots shows up in four times three times two times one orders. That's twenty-four.",
+    "Twelve cancels four times three, and ten over two is five. Thirteen times eleven times five is seven hundred fifteen.",
+    "But one string is zero zero zero zero, and zero isn't positive. Seven hundred fifteen minus one is seven hundred fourteen!",
+    "When would you pick this one? For long numbers: one calculation counts every length.",
+    "It's called stars and bars."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, four hundred ninety-five, counts only the four-digit numbers. It misses all the shorter ones.",
+    "Choice B, six hundred sixty-nine, is what you'd get if you skipped the forty-five two-digit numbers.",
+    "Choice D, seven hundred fifteen, is what you'd get if you forgot to take out the all-zero string.",
+    "Choice E, one thousand one, is what you'd get with ten dividers: fourteen spots, and the same division.",
+    "But ten boxes in a row need only nine walls between them.",
+    "A good habit: after a slick trick, check the edges. Is every string you counted really allowed?"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: below one hundred thousand",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rule, but now count the positive whole numbers below one hundred thousand."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Pad to five digits. Five dots and nine dividers make fourteen spots.",
+    "That's fourteen times thirteen times twelve times eleven times ten, over five times four times three times two times one.",
+    "Twelve cancels four times three, and ten cancels five times two. Fourteen times thirteen times eleven is two thousand two.",
+    "Take away zero zero zero zero zero, and the answer is <short pause> two thousand one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: a never-decreasing number is decided by how many of each digit it uses.",
+    "So pad with zeros, count dots and dividers, and remove the all-zero string.",
+    "Sort your digits, stack your dots, and see you at the next puzzle!"
+   ]
+  }
+ ]
+}

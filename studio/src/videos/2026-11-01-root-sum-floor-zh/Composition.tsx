@@ -8,6 +8,7 @@ import { Tex } from '../../lib/Tex';
 import { Answer, Choices, Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 import { ThumbFrame } from '../../lib/Thumb';
 
 export const SLUG = '2026-11-01-root-sum-floor-zh';
@@ -713,4 +714,8 @@ export const Thumb: React.FC = () => (
       <Tex tex={'+\\dfrac{1}{\\sqrt{100}}'} size={68} color={C.primary} />
     </div>
   </ThumbFrame>
+);
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['100 个分数相加', <>和的<span style={{ color: C.primary }}>整数部分</span>？</>, <>以为是 <span style={{ color: C.red }}>19</span>？</>]} />
 );

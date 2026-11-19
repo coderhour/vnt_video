@@ -87,9 +87,11 @@ explain every wrong choice of a multiple-choice example, direction words match t
 
 ## Packaging
 
-- **Title** (≤ 70 chars): `<Contest> Core Formula: <Formula name> — <hook>`,
-  e.g. `AMC 8 Core Formula: The Pythagorean Theorem — Proof + 3 Problems`.
-- **Description** line 1: `<Contest> core formula: <formula name>, with a visual proof and AMC-style practice problems (basic to hard).`
+- **Title** (≤ 70 chars, hook first): `<the short's trap/question> | <Contest> <Formula name> Formula`,
+  e.g. `Up 20%, Then Down 20%: Back to Start? | AMC 8 Percent Formula`. Not "Core Formula: … — Proof + 3 Problems":
+  102 identical-looking titles read as a catalogue, and "Core Formula" is our label, not a search term.
+- **Description** line 1: the hook question; line 2: `Free <Contest> skill check: https://vantee.ai/math-coach`; a blank line;
+  then `<Contest> core formula: <formula name>, with a visual proof and AMC-style practice problems (basic to hard).`
   Then 2–3 kid-friendly lines, the chapter list from `tts.py`, then the same footer as the guide videos:
   `Vantee is not affiliated with the MAA. AMC is a trademark of the Mathematical Association of America.` and the SFX credit.
 - **`tags`**: `["<Contest>", "<Contest> formulas", "<formula name>", "math competition", "Vantee", "math for kids"]`.

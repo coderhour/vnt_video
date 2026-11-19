@@ -7,6 +7,7 @@ import { Tex } from '../../lib/Tex';
 import { Confetti, Mark } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
+import { CoverFrame } from '../../Cover';
 import { ThumbFrame } from '../../lib/Thumb';
 
 export const SLUG = '2026-11-01-triangle-sum-2024-zh';
@@ -711,4 +712,8 @@ export const Thumb: React.FC = () => (
       <div style={{ fontSize: 56, fontWeight: 800, color: DARKGREY, fontFamily: ZH_FONT }}>整除</div>
     </div>
   </ThumbFrame>
+);
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['和能被 2024 整除', <>n <span style={{ color: C.primary }}>最小</span>是几？</>, <>以为是 <span style={{ color: C.red }}>253</span>？</>]} />
 );

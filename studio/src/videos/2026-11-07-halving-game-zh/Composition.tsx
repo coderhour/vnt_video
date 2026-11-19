@@ -9,6 +9,7 @@ import { Answer, Check, Choices, Confetti, Mark, Pill, Text } from '../../lib/ui
 import { SignOff } from '../../lib/Brand';
 import { C } from '../../lib/theme';
 import { ThumbFrame } from '../../lib/Thumb';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-11-07-halving-game-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -929,3 +930,5 @@ export const Thumb: React.FC = () => (
     </div>
   </ThumbFrame>
 );
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['每次减 1 或除以 2', '写出 0 就赢', <><span style={{ color: C.primary }}>几个</span> n 让后手必胜？</>]} />;

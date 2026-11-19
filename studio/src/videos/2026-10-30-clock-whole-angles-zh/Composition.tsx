@@ -1,4 +1,5 @@
 import { staticFile, useCurrentFrame } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { ease, fadeTo, fadeUp, range } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
 import { Countdown } from '../../lib/PauseCard';
@@ -651,3 +652,7 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['1:00 到 1:59', <>夹角是<span style={{ color: C.primary }}>整数度</span></>, '有几个时刻？']} />
+);

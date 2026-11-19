@@ -29,35 +29,51 @@ const PM = view(150, 1165, 88);
 const LM = view(250, 1230, 44);
 
 /** Chip + title row, identical on the hook and the reveal so the loop cuts cleanly. */
-const Header: React.FC<{ question: boolean }> = ({ question }) => (
+const Header: React.FC<{ question: boolean; hidden?: boolean }> = ({ hidden }) => (
   <>
     <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
       <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
     </div>
-    <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24, whiteSpace: 'nowrap' }}>
-      {question && <span style={{ fontSize: 100, fontWeight: 900 }}>Why</span>}
-      <Tex tex={FORM} size={question ? 100 : 116} />
-      {question && <span style={{ fontSize: 100, fontWeight: 900, color: C.red }}>?</span>}
-    </div>
+    {!hidden && (
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap' }}>
+        <Tex tex={FORM} size={116} />
+      </div>
+    )}
   </>
 );
 
-/** Opens on the figure (no fade-in), squares glow in turn while the question is asked. */
+/** The trap first: a 17 ft ladder, 8 ft out. "9 high?" (17 − 8) from frame 0, then NOPE. */
 const Hook: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const g: [number, number, number] = [
-    pulse(f, at(scene, 0, 0.3), at(scene, 0, 0.48)),
-    pulse(f, at(scene, 0, 0.48), at(scene, 0, 0.66)),
-    pulse(f, at(scene, 0, 0.66), at(scene, 0, 0.98)),
-  ];
+  const nope = at(scene, 0, 0.86);
+  const st = pop(f, nope);
+  const gr = F(f, 0, 10);
+  const chip = pop(f, 10);
   return (
     <>
-      <Header question />
+      <Header question={false} hidden />
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 20, whiteSpace: 'nowrap', fontSize: 78, fontWeight: 900, color: C.ink }}>
+        <span>17 ft ladder, 8 out:</span>
+        <span><span style={{ color: C.red }}>9</span> high?</span>
+      </div>
       <PushIn frames={scene.frames} origin="540px 900px">
         <Stage>
-          <TriSquares m={M1} glow={g} />
+          <g opacity={0.35 + 0.65 * gr}>
+            <Ladder m={LM} rm={1} lad={gr} lab={1} h="9?" />
+          </g>
+          <circle cx={LM([0, 9])[0]} cy={LM([0, 9])[1]} r={16} fill={C.red} opacity={F(f, 10, 8)} />
         </Stage>
       </PushIn>
+      <div style={{ position: 'absolute', left: 430, width: 420, top: 640, display: 'flex', justifyContent: 'center', opacity: Math.min(1, chip * 2), transform: `scale(${chip})` }}>
+        <div style={{ background: C.red, color: '#fff', borderRadius: 40, padding: '10px 40px', fontSize: 84, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 16px 40px rgba(239,68,68,0.35)' }}>17 − 8 = 9</div>
+      </div>
+      {st > 0 && (
+        <div style={{ position: 'absolute', left: 0, width: 1080, top: 900, display: 'flex', justifyContent: 'center', transform: `rotate(-8deg) scale(${0.4 + 0.6 * st})`, opacity: Math.min(1, st * 1.6) }}>
+          <div style={{ border: `14px solid ${C.red}`, color: C.red, borderRadius: 28, padding: '0 40px', fontSize: 170, fontWeight: 900, background: 'rgba(255,255,255,0.9)', letterSpacing: 6 }}>NOPE</div>
+        </div>
+      )}
+      <Sfx at={0} src={SFX.whoosh} volume={0.3} />
+      <Sfx at={nope} src={SFX.buzz} volume={0.35} />
     </>
   );
 };
@@ -132,7 +148,7 @@ const Proof4: SceneComponent = ({ scene }) => {
 
 const Use: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const hit = at(scene, 1, 0.88);
+  const hit = at(scene, 0, 0.88);
   const done = F(f, hit, 8);
   const chipPop = pop(f, hit);
   const R = LM([0, 0]);
@@ -141,14 +157,14 @@ const Use: SceneComponent = ({ scene }) => {
     <>
       <Sfx at={0} src={SFX.whoosh} />
       <Sfx at={hit - 31} src={SFX.riser} />
-      <Chime at={at(scene, 1, 0.97)} />
+      <Chime at={at(scene, 0, 0.97)} />
       <Stage>
-        <Ladder m={LM} rm={1} lad={F(f, 6, 22)} lab={0} leg={F(f, at(scene, 1, 0.3))} h={done > 0.5 ? '15' : 'h'} hGlow={done} />
-        <Lbl p={LM([5.7, 8.3])} text="17" color={C.primary} o={F(f, at(scene, 0, 0.3))} size={60} />
-        <Lbl p={LM([4, -1.4])} text="8" o={F(f, at(scene, 0, 0.6))} size={60} />
-        <Lbl p={LM([-1.7, 7.5])} text="h" o={F(f, at(scene, 0, 0.8))} size={60} />
+        <Ladder m={LM} rm={1} lad={F(f, 6, 22)} lab={0} leg={F(f, at(scene, 0, 0.3))} h={done > 0.5 ? '15' : 'h'} hGlow={done} />
+        <Lbl p={LM([5.7, 8.3])} text="17" color={C.primary} o={1} size={60} />
+        <Lbl p={LM([4, -1.4])} text="8" o={1} size={60} />
+        <Lbl p={LM([-1.7, 7.5])} text="h" o={1} size={60} />
       </Stage>
-      <div style={{ position: 'absolute', left: 0, width: 1080, top: 290, display: 'flex', justifyContent: 'center', ...fadeUp(f, at(scene, 1, 0.3)) }}>
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 290, display: 'flex', justifyContent: 'center', ...fadeUp(f, at(scene, 0, 0.3)) }}>
         <Tex tex={`${tA('8')}^2 + ${cl('#f59f0a', 'h')}^2 = ${tC('17')}^2`} size={88} />
       </div>
       <div style={{ position: 'absolute', left: 680, width: 240, top: 740, display: 'flex', justifyContent: 'center', opacity: Math.min(1, chipPop * 2), transform: `scale(${chipPop})` }}>
@@ -157,7 +173,7 @@ const Use: SceneComponent = ({ scene }) => {
           <div style={{ fontSize: 48, fontWeight: 900, marginTop: -8 }}>feet</div>
         </div>
       </div>
-      <Confetti x={800} y={820} start={at(scene, 1, 0.97)} seed={5} />
+      <Confetti x={800} y={820} start={at(scene, 0, 0.97)} seed={5} />
     </>
   );
 };

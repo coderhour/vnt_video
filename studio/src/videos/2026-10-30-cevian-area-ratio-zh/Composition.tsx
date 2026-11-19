@@ -1,4 +1,5 @@
 import { staticFile, useCurrentFrame } from 'remotion';
+import { CoverFrame } from '../../Cover';
 import { ease, fadeTo, fadeUp, range } from '../../lib/anim';
 import { Explainer, at, type SceneComponent, type Timeline } from '../../lib/Explainer';
 import { Countdown } from '../../lib/PauseCard';
@@ -7,6 +8,7 @@ import { NUNITO, PACIFICO, ZH_FONT } from '../../lib/fonts';
 import { Tex } from '../../lib/Tex';
 import { Answer, Check, Confetti, Mark, Pill, Text } from '../../lib/ui';
 import { SignOff } from '../../lib/Brand';
+import { ThumbFrame } from '../../lib/Thumb';
 import { C } from '../../lib/theme';
 
 export const SLUG = '2026-10-30-cevian-area-ratio-zh';
@@ -714,6 +716,17 @@ const Recap: SceneComponent = ({ scene }) => {
   );
 };
 
+// YouTube thumbnail (`2026-10-30-cevian-area-ratio-zh-thumb`, render.sh -> poster.jpg): the trap (20) + the bank figure, no answer.
+export const Thumb: React.FC = () => (
+  <ThumbFrame chip="AMC 8 练习" lines={[<span style={{ fontFamily: ZH_FONT }}>以为是</span>, <span style={{ color: C.red, fontFamily: ZH_FONT }}>20？</span>]}>
+    <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
+      <g transform="translate(62 105) scale(0.8)">
+        <Fig g={main(0, 0)} />
+      </g>
+    </svg>
+  </ThumbFrame>
+);
+
 const SCENES: Record<string, SceneComponent> = {
   intro: Intro,
   question: Question,
@@ -733,3 +746,7 @@ const SCENES: Record<string, SceneComponent> = {
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8 风格 · 第4级" font={ZH_FONT} /> : null;
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['三角形面积 60', '两条线一交', <>涂色部分<span style={{ color: C.primary }}>多大</span>？</>]} />
+);

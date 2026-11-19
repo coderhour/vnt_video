@@ -1,10 +1,8 @@
 # Goldfish Pond (short)
 
-AMC eight challenge! Think it's ten? Nope!
+Ninety percent goldfish. Remove ten to make it eighty? Nope!
 
-A pond has two hundred fish, and ninety percent are goldfish.
-
-How many goldfish must go, so that eighty percent of the fish left are goldfish?
+Two hundred fish. How many goldfish must go, so that eighty percent of the fish left are goldfish?
 
 Comment your letter, then watch!
 

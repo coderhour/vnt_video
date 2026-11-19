@@ -42,18 +42,23 @@ const Mid: React.FC<{ y: number; start: number; end?: number; tex: string; size?
 const Hook: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const nope = at(scene, 0, 0.84);
+  const tri = ease(f, 0, 22);
   return (
     <>
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #19</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>48</span>?
+      <Text x={540} y={385} w={1040} size={80} weight={900} align="center">
+        12 by 8: shaded area <span style={{ color: C.red }}>48</span>?
       </Text>
       <PushIn frames={scene.frames} origin="494px 844px">
         <Stage>
-          <Figure g={Q} m={M} letterSize={LS} />
+          {/* the trap move from frame 0: the whole triangle ACD (half of 96 = 48) draws over the shape */}
+          <Figure g={Q} m={M} letterSize={LS} shade={1 - 0.75 * tri}>
+            <Poly pts={[Q.A, Q.C, Q.D].map(M)} color={C.violet} width={8} fill={C.violet} fillOpacity={0.2} progress={tri} />
+          </Figure>
         </Stage>
+        <TexAt p={[(M(Q.A)[0] + M(Q.C)[0] + M(Q.D)[0]) / 3, (M(Q.A)[1] + M(Q.C)[1] + M(Q.D)[1]) / 3]} tex="48" size={84} color={C.violet} opacity={ease(f, 8, 8)} />
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 740, display: 'flex', justifyContent: 'center', opacity: ease(f, nope, 4) }}>
@@ -91,7 +96,7 @@ const QuestionBody: React.FC<{ start: (i: number) => number; pulse?: (i: number)
 
 const Question: SceneComponent = ({ scene }) => (
   <>
-    <QuestionBody start={(i) => at(scene, 1, 0.5 + i * 0.08)} />
+    <QuestionBody start={(i) => at(scene, 0, 0.5 + i * 0.08)} />
     <Sfx at={0} src={SFX.whoosh} volume={0.3} />
   </>
 );

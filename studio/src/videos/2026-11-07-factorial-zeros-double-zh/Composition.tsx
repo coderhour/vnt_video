@@ -9,6 +9,7 @@ import { Tex } from '../../lib/Tex';
 import { C } from '../../lib/theme';
 import { ThumbFrame } from '../../lib/Thumb';
 import { Answer, Choices, Confetti, Mark, Pill, Text } from '../../lib/ui';
+import { CoverFrame } from '../../Cover';
 
 export const SLUG = '2026-11-07-factorial-zeros-double-zh';
 export const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
@@ -816,3 +817,5 @@ export const Thumb: React.FC = () => (
     </div>
   </ThumbFrame>
 );
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => <CoverFrame slug={SLUG} wide={wide} chip="AMC 10 风格 · 第4级" lines={['(2n)! 末尾的零', <>正好是 n! 的<span style={{ color: C.primary }}>两倍</span></>, '这样的 n 有几个？']} />;

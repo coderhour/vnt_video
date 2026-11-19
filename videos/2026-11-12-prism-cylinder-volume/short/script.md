@@ -1,18 +1,18 @@
 # Prism and cylinder volume (short)
 
-AMC eight formula! Why is a prism's volume base times height?
+Lean the stack over. Does it hold fewer cubes? Nope!
 
-A four by three base has twelve squares. One layer holds twelve cubes.
+Twelve squares: one layer holds twelve cubes.
 
-Stack five layers: twelve, twenty-four, thirty-six, forty-eight, sixty!
+Five layers: twelve, twenty-four, thirty-six, forty-eight, sixty!
 
-Cut it in half, corner to corner. Each half is six times five: thirty!
+Lean it: still five layers of twelve. Still sixty!
 
 Round base? Stack coins. Pi r squared, times h!
 
 A tank fifty by thirty, water twenty deep.
 
-One thousand five hundred times twenty is thirty thousand cubic centimeters: thirty liters!
+Fifteen hundred times twenty: thirty thousand cubic centimeters, thirty liters!
 
 Save this for the AMC eight!
 

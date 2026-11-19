@@ -1,10 +1,8 @@
 # The Tiny Angle Inside a Triangle (short)
 
-AMC eight challenge! Think it's forty? Nope!
+Equilateral triangle. Is x forty degrees? Nope!
 
-The big triangle is equilateral. A D equals A E.
-
-Angle B A D is twenty degrees. What is x, the angle E D C?
+What is x?
 
 Comment your letter, then watch!
 

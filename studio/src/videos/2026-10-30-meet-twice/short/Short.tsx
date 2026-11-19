@@ -74,11 +74,12 @@ const Hook: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
         <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Challenge #17</div>
       </div>
-      <Text x={540} y={385} w={1000} size={96} weight={900} align="center">
-        Think it's <span style={{ color: C.red }}>22</span>?
+      <Text x={540} y={385} w={1040} size={72} weight={900} align="center">
+        <span style={{ whiteSpace: 'nowrap' }}>Meet at 12, then 10: <span style={{ color: C.red }}>22</span> km?</span>
       </Text>
       <PushIn frames={scene.frames} origin="525px 800px">
-        <QFigure />
+        {/* the two meeting spots land on the road from frame 0 */}
+        <QFigure mark={ease(f, 0, 10)} mark2={ease(f, 14, 10)} />
       </PushIn>
       <Sfx at={nope} src={SFX.buzz} volume={0.35} />
       <div style={{ position: 'absolute', left: 0, width: 1080, top: 660, display: 'flex', justifyContent: 'center', opacity: ease(f, nope, 4) }}>
@@ -114,7 +115,7 @@ const Question: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   return (
     <>
-      <QuestionBody start={(i) => at(scene, 1, 0.65 + i * 0.05)} mark={ease(f, at(scene, 0, 0.35), 10)} mark2={ease(f, at(scene, 1, 0.3), 10)} />
+      <QuestionBody start={(i) => at(scene, 0, 0.7 + i * 0.04)} mark={1} mark2={1} />
       <Sfx at={0} src={SFX.whoosh} volume={0.3} />
     </>
   );

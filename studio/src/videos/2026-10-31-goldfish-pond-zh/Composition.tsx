@@ -523,3 +523,9 @@ export const Thumb: React.FC = () => {
     </ThumbFrame>
   );
 };
+
+import { CoverFrame } from '../../Cover';
+
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+  <CoverFrame slug={SLUG} wide={wide} chip="AMC 8 风格 · 第4级" lines={['200 条鱼 90% 金鱼', <>捞走<span style={{ color: C.primary }}>多少条</span>变 80%？</>, <>你觉得是 <span style={{ color: C.red }}>10</span>？</>]} />
+);

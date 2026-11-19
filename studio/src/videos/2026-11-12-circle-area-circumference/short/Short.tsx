@@ -6,7 +6,7 @@ import { CtaPill, MUSIC, PushIn, SFX, Sfx, ShortFrame } from '../../../lib/Short
 import { Tex } from '../../../lib/Tex';
 import { C } from '../../../lib/theme';
 import { Confetti } from '../../../lib/ui';
-import { Bracket, CutLines, Disc, Ln, Slices, Strip48, pzGeom, type PzCfg } from '../figs';
+import { Bracket, CutLines, Disc, Ln, Rim, Slices, Strip48, pzGeom, type PzCfg } from '../figs';
 import { Chime, DISC, GRN, SLATE, SLUG, TexAt, VIO, pulse, tAa, tCc, tr } from '../parts';
 
 export { SLUG };
@@ -37,14 +37,40 @@ const Fig0: React.FC = () => (
   </Stage>
 );
 
-const Hook: SceneComponent = ({ scene }) => (
-  <>
-    <Header />
-    <PushIn frames={scene.frames} origin="540px 880px">
-      <Fig0 />
-    </PushIn>
-  </>
-);
+/** The trap first: "A = 2πr?" (that's the rim) from frame 0, the rim draws itself, NOPE, then A = πr² (the reveal's header). */
+const Hook: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  const nope = at(scene, 0, 0.88);
+  const sw = F(f, nope - 2, 8);
+  const st = pop(f, nope);
+  const rim = F(f, 2, Math.max(10, nope - 8));
+  return (
+    <>
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 280, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '10px 40px', fontSize: 52, fontWeight: 900 }}>AMC 8 · Core Formula</div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20, whiteSpace: 'nowrap', opacity: 1 - sw }}>
+        <Tex tex={`${tAa('A')} = 2\\pi ${tr('r')}`} size={110} />
+        <span style={{ fontSize: 110, fontWeight: 900, color: C.red }}>?</span>
+      </div>
+      <div style={{ position: 'absolute', left: 0, width: 1080, top: 385, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', opacity: sw }}>
+        <Tex tex={FORM} size={96} />
+      </div>
+      <PushIn frames={scene.frames} origin="540px 880px">
+        <Stage>
+          <Slices g={HG} />
+          <Rim c={[HG.cx, HG.cy]} r={HG.r + 12} color={C.red} w={14} p={rim} o={1 - sw} />
+        </Stage>
+      </PushIn>
+      {st > 0 && (
+        <div style={{ position: 'absolute', left: 0, width: 1080, top: 760, display: 'flex', justifyContent: 'center', transform: `rotate(-8deg) scale(${0.4 + 0.6 * st})`, opacity: Math.min(1, st * 1.6) }}>
+          <div style={{ border: `14px solid ${C.red}`, color: C.red, borderRadius: 28, padding: '0 40px', fontSize: 170, fontWeight: 900, background: 'rgba(255,255,255,0.9)', letterSpacing: 6 }}>NOPE</div>
+        </div>
+      )}
+      <Sfx at={nope} src={SFX.buzz} volume={0.35} />
+    </>
+  );
+};
 
 const Proof: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();

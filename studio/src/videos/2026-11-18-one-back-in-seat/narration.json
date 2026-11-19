@@ -1,0 +1,171 @@
+{
+ "title": "Why Isn't It 44? Counting Seat Swaps | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Recess is over. Five students scramble back to their seats, a little too fast."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Five students each have their own seat.",
+    "After a break, they sit down again, one student in each seat.",
+    "Exactly one student is back in his or her own seat. How many ways can this happen?",
+    "Choice A, forty. B, forty-four. C, forty-five. D, sixty. Or E, one hundred twenty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "So exactly ONE student is home. Not zero, not two. Just one.",
+    "Everyone else must land in somebody else's seat."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: Make a list",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's split the job into two steps.",
+    "Step one: pick one lucky student to stay home. There are five students, so five choices.",
+    "Say it's student E. Now A, B, C and D must ALL move."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.5,
+   "lines": [
+    "Let's make a list. Student A can take seat B, seat C or seat D. Three choices.",
+    "Try putting A in seat B. Where can B go? Seat A, seat C or seat D.",
+    "If B takes A's seat, then C and D just swap. One way.",
+    "If B takes C's seat, C must not take A's seat, or D would be stuck at home.",
+    "So C takes D's seat, and D takes A's. One way again.",
+    "If B sits down in seat D, the same thinking gives one way.",
+    "So putting A in seat B gives three ways. By the same thinking, seat C or seat D for A gives three each."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Three seats for A, times three ways each, makes nine ways for the four movers.",
+    "Five choices for the lucky student, times nine. Five times nine is forty-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Swaps and loops",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way. When four students all move, they make one of just two shapes.",
+    "Shape one: two pairs swap seats. A's partner can be B, C or D, so three double swaps.",
+    "Shape two: one big loop. A takes B's seat, B takes C's, C takes D's, and D takes A's.",
+    "Start at A. Three choices for the next student in the loop, then two, then one. Six loops.",
+    "Why no other shapes? A loop of three, or just one swap, leaves someone home.",
+    "Three swaps plus six loops is nine. Times five is forty-five again!",
+    "When would you pick this one? When you spot the shapes, it beats a long list."
+   ]
+  },
+  {
+   "id": "trap120",
+   "chapter": "Common traps",
+   "hold": 0.3,
+   "lines": [
+    "Now the traps. Choice E, one hundred twenty, counts every seating, with no rule at all.",
+    "That's five times four times three times two times one."
+   ]
+  },
+  {
+   "id": "trap-table",
+   "hold": 0.5,
+   "lines": [
+    "For the other traps, let's sort all one hundred twenty ways to sit by how many students are home.",
+    "All five home: one way. Four home: ZERO ways. The last seat left would be the fifth student's own!",
+    "Three home: pick the two who move, five times four over two, ten pairs. They swap: ten ways.",
+    "Two home: ten pairs stay. The other three all move, in a loop one way round or the other. Twenty.",
+    "One hundred twenty, minus one, ten, twenty and our forty-five, leaves forty-four with NOBODY home."
+   ]
+  },
+  {
+   "id": "trap44-40",
+   "hold": 0.5,
+   "lines": [
+    "So choice B, forty-four, answers a different question: what if nobody is back?",
+    "Choice A, forty, is a table slip: write five instead of zero for four home.",
+    "Take forty-four, one, five, ten and twenty from one hundred twenty: forty. That five should be zero!"
+   ]
+  },
+  {
+   "id": "trap60",
+   "hold": 0.8,
+   "lines": [
+    "Choice D, sixty, is what you'd get picking a pair to swap: four times three over two, six pairs.",
+    "But A and B with C and D is the same seating as C and D with A and B.",
+    "So every double swap is counted twice. Six plus six loops is twelve. Five times twelve is sixty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Six students, six seats, and exactly TWO back in their own seats. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "First, pick the two lucky students. Six times five over two is fifteen pairs.",
+    "The other four must all move. That's the same nine again!",
+    "Fifteen times nine is one hundred thirty-five."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: first pick who stays home.",
+    "Then count the ways everyone else can ALL move to a wrong seat.",
+    "And remember: four students can all switch to wrong seats in exactly nine ways.",
+    "Next time you swap seats, check who's home. See you at the next puzzle!"
+   ]
+  }
+ ],
+ "captions": {
+  "So exactly ONE student is home. Not zero, not two. Just one.": "So exactly ONE student is home. Not zero, not two. Just one.",
+  "Welcome back! Let's split the job into two steps.": "Welcome back! Let's split the job into two steps.",
+  "Step one: pick one lucky student to stay home. There are five students, so five choices.": "Step one: pick one lucky student to stay home. There are five students, so 5 choices.",
+  "Here's a faster way. When four students all move, they make one of just two shapes.": "Here's a faster way. When four students all move, they make one of just two shapes.",
+  "Shape one: two pairs swap seats. A's partner can be B, C or D, so three double swaps.": "Shape one: two pairs swap seats. A's partner can be B, C or D, so 3 double swaps.",
+  "Shape two: one big loop. A takes B's seat, B takes C's, C takes D's, and D takes A's.": "Shape two: one big loop. A takes B's seat, B takes C's, C takes D's, and D takes A's.",
+  "Why no other shapes? A loop of three, or just one swap, leaves someone home.": "Why no other shapes? A loop of three, or just one swap, leaves someone home.",
+  "Five choices for the lucky student, times nine. Five times nine is forty-five!": "5 choices for the lucky student, times 9. 5 times 9 is 45!"
+ }
+}
