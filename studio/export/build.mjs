@@ -1,4 +1,4 @@
-// node export/build.mjs <slug> <outfile>: one self-contained, minified IIFE player bundle for a video.
+// node export/build.mjs <slug> <outfile> [timeline.json]: one self-contained, minified IIFE player bundle for a video.
 // Called by tools/export_vnt.py. Offline by design: fonts, KaTeX and the logo are data URIs.
 import { build } from 'esbuild';
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
-const [slug, outfile] = process.argv.slice(2);
+const [slug, outfile, timelineArg] = process.argv.slice(2);  // timelineArg: the app cut (export_vnt.app_timeline)
 if (!slug || !outfile) throw new Error('usage: build.mjs <slug> <outfile>');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const studio = path.join(here, '..');
@@ -35,7 +35,7 @@ const plugin = {
       if (a.path === 'vnt-video:composition')
         return { contents: `export * from ${JSON.stringify(path.join(studio, 'src/videos', slug, 'Composition.tsx'))}`, loader: 'ts', resolveDir: studio };
       if (a.path === 'vnt-video:timeline')
-        return { contents: `export { default } from ${JSON.stringify(path.join(studio, 'public', slug, 'timeline.json'))}`, loader: 'js', resolveDir: studio };
+        return { contents: `export { default } from ${JSON.stringify(timelineArg ? path.resolve(timelineArg) : path.join(studio, 'public', slug, 'timeline.json'))}`, loader: 'js', resolveDir: studio };
       if (a.path === 'vnt-video:nunito')
         return { contents: fontModule('Nunito', '@fontsource/nunito', 'nunito', [400, 600, 700, 800, 900]), loader: 'js', resolveDir: studio };
       if (a.path === 'vnt-video:pacifico')

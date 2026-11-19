@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Deliver explainer videos to the Vantee app (contract: vnt openspec/changes/quiz-video-explainer/design.md, D1).
 Usage: python3 tools/export_vnt.py <vnt repo> [--slug SLUG ...] [--dry-run]
-Writes only <vnt>/priv/static/video_explainers/, <vnt>/priv/video_explainers/ and <vnt>/tmp/video_explainers/."""
+Writes only <vnt>/priv/static/video_explainers/, <vnt>/priv/video_explainers/ and <vnt>/tmp/video_explainers/.
+Core Formula videos (meta "formula") go out as `"kind": "formula"` files linked to the questions in
+videos/formula_links.json (tools/formula_tags.py). Every video plays its app cut (app_timeline: no challenge chain)."""
 import argparse
+import copy
 import hashlib
 import functools
+import math
 import json
 import re
 import shutil
@@ -17,6 +21,60 @@ VIDEOS = ROOT / "videos"
 STUDIO = ROOT / "studio"
 CJK = re.compile("[぀-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]")
 STAGE_EXT = {".mp3", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+FORMULA_TAGS = VIDEOS / "formula_tags.json"
+FORMULA_LINKS = VIDEOS / "formula_links.json"
+APP_TIMELINES = STUDIO / "out/app-timelines"
+# App cut (vnt change `quiz-formula-videos`): the YouTube-only challenge chain ("last video's challenge", "your
+# challenge") is dropped, and lines that talk to YouTube viewers are re-voiced with one shared clip each.
+APP_DROP_SCENES = {"last-answer", "challenge"}
+APP_LINES = {
+    "Pause the video and try it. Comment your answer!": "Pause the video and try it.",
+    "See sixty degrees, or a regular hexagon? Think equilateral. Now go try the challenge again without me!":
+        "See sixty degrees, or a regular hexagon? Think equilateral.",
+}
+MAX_FORMULAS = 3
+
+
+def app_clip(text):
+    """-> (staticFile path, seconds) of the shared app clip for `text`, synthesized once (Gemini TTS, the narration
+    voice) and checked by transcribing it back. ponytail: 4 takes, then give up loudly."""
+    sys.path.insert(0, str(ROOT / ".claude/skills/math-explainer/scripts"))
+    import tts  # noqa: E402  (needs GOOGLE_API_KEY only when a clip is missing)
+
+    rel = f"brand/voice/app/{hashlib.sha1(text.encode()).hexdigest()[:16]}.wav"
+    f = STUDIO / "public" / rel
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        for _ in range(4):
+            f.write_bytes(tts.synth(text, tts.DEFAULT_VOICE, tts.line_style(text, tts.DEFAULT_STYLE)))
+            if not tts.diff(text, tts.transcribe(f)):  # tts.py --check's comparison (numbers, plurals)
+                break
+        else:
+            f.unlink()
+            sys.exit(f"no clean take for app line {text!r}")
+    return rel, tts.wav_seconds(f)
+
+
+def app_timeline(timeline, clip=app_clip):
+    """The timeline the app plays: challenge scenes dropped (later scenes moved up), APP_LINES re-voiced."""
+    tl = copy.deepcopy(timeline)
+    scenes, shift = [], 0
+    for s in tl["scenes"]:
+        if s["id"] in APP_DROP_SCENES:
+            shift += s["frames"]
+            continue
+        s["from"] -= shift
+        for l in s["lines"]:
+            new = APP_LINES.get(l["text"])
+            if new:
+                rel, secs = clip(new)
+                frames = math.ceil(secs * tl["fps"])
+                assert frames <= l["frames"], f"app clip longer than {l['text']!r}"
+                l.update(text=new, caption=new, file=rel, frames=frames)
+        scenes.append(s)
+    tl["scenes"] = scenes
+    tl["durationInFrames"] -= shift
+    return tl
 
 
 def qualifies(meta):
@@ -41,8 +99,8 @@ def find_question(bank_dir, question_id):
     return _bank(str(f), f.stat().st_mtime).get(qid)
 
 
-def explainer_json(slug, meta, timeline, question, brief):
-    scenes = [
+def _scenes(timeline):
+    return [
         {
             "id": s["id"],
             "chapter": s.get("chapter"),
@@ -52,6 +110,9 @@ def explainer_json(slug, meta, timeline, question, brief):
         }
         for s in timeline["scenes"]
     ]
+
+
+def explainer_json(slug, meta, timeline, question, brief):
     return {
         "slug": slug,
         "question_id": meta["question_id"],
@@ -59,9 +120,38 @@ def explainer_json(slug, meta, timeline, question, brief):
         "title": meta["title"],
         "fps": timeline["fps"],
         "duration_frames": timeline["durationInFrames"],
-        "scenes": scenes,
+        "scenes": _scenes(timeline),
         "brief": brief,
     }
+
+
+def formula_json(slug, meta, timeline, tag, links, brief):
+    """A formula video (`"kind": "formula"`) linked to every question tagged with it (`links` from formula_links)."""
+    return {
+        "slug": slug,
+        "kind": "formula",
+        "formula": tag["tag"],
+        "formula_name": tag["name"],
+        "title": meta["title"],
+        "fps": timeline["fps"],
+        "duration_frames": timeline["durationInFrames"],
+        "scenes": _scenes(timeline),
+        "brief": brief,
+        "questions": links,
+    }
+
+
+def formula_links(tag, links, bank_dir):
+    """-> [{question_id, prompt_sha256, rank}] for questions tagged `tag` whose bank prompt still matches the tag run."""
+    out = []
+    for qid, v in sorted(links.items()):
+        if tag not in v["formulas"][:MAX_FORMULAS]:
+            continue
+        q = find_question(bank_dir, qid)
+        sha = q and hashlib.sha256(q["prompt"].encode("utf-8")).hexdigest()
+        if sha and sha == v["prompt_sha256"]:
+            out.append({"question_id": qid, "prompt_sha256": sha, "rank": v["formulas"].index(tag) + 1})
+    return out
 
 
 def dump(obj):
@@ -76,8 +166,15 @@ def candidates(explicit):
     return [(s, s in explicit or qualifies(json.loads((VIDEOS / s / "meta.json").read_text()))) for s in slugs]
 
 
+def formula_tag(meta):
+    """The formula_tags.json entry of a Core Formula video, or None."""
+    f = meta.get("formula")
+    tags = json.loads(FORMULA_TAGS.read_text()) if f and FORMULA_TAGS.exists() else []
+    return next((t for t in tags if t["tag"] == f), None)
+
+
 def check(slug, bank_dir):
-    """-> (meta, timeline, question, None) or (..., reason to skip)."""
+    """-> (meta, timeline, question, None) or (..., reason to skip). A formula video's `question` is its tag entry."""
     meta = json.loads((VIDEOS / slug / "meta.json").read_text())
     tl_file = STUDIO / "public" / slug / "timeline.json"
     if not tl_file.exists() or not (STUDIO / "src/videos" / slug / "Composition.tsx").exists():
@@ -85,6 +182,9 @@ def check(slug, bank_dir):
     timeline = json.loads(tl_file.read_text())
     if has_cjk(timeline):
         return meta, timeline, None, "not English"
+    if meta.get("formula"):
+        tag = formula_tag(meta)
+        return meta, timeline, tag, None if tag else f"formula {meta['formula']} not in formula_tags.json"
     q = find_question(bank_dir, meta.get("question_id", ""))
     if q is None:
         return meta, timeline, None, f"question {meta.get('question_id')} not in bank"
@@ -131,16 +231,28 @@ def export(vnt, explicit=(), dry_run=False):
         if why:
             skipped.append((slug, why))
             continue
+        links = None
+        if meta.get("formula"):
+            all_links = json.loads(FORMULA_LINKS.read_text()) if FORMULA_LINKS.exists() else {}
+            links = formula_links(q["tag"], all_links, bank_dir)
+            if not links:
+                skipped.append((slug, "no linked questions"))
+                continue
         if dry_run:
             exported.append((slug, None))
             continue
+        timeline = app_timeline(timeline)
+        tl_path = APP_TIMELINES / f"{slug}.json"
+        tl_path.parent.mkdir(parents=True, exist_ok=True)
+        tl_path.write_text(json.dumps(timeline))
         out = static / slug / "player.min.js"
         out.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["node", "export/build.mjs", slug, str(out)], cwd=STUDIO, check=True)
+        subprocess.run(["node", "export/build.mjs", slug, str(out), str(tl_path)], cwd=STUDIO, check=True)
         brief_f = STUDIO / "src/videos" / slug / "brief.md"
         brief = brief_f.read_text() if brief_f.exists() else None
         (priv / slug).mkdir(parents=True, exist_ok=True)
-        (priv / slug / "explainer.json").write_text(dump(explainer_json(slug, meta, timeline, q, brief)))
+        doc = formula_json(slug, meta, timeline, q, links, brief) if links is not None else explainer_json(slug, meta, timeline, q, brief)
+        (priv / slug / "explainer.json").write_text(dump(doc))
         staged = stage(slug, timeline, tmp)
         exported.append((slug, (out.stat().st_size, staged)))
     keep = {s for s, _ in exported}

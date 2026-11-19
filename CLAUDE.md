@@ -44,3 +44,9 @@ Vantee app delivery (quiz review player, vnt change `quiz-video-explainer`): `py
 writes each English video's (all except `status: fix`) offline Remotion Player bundle (`studio/export/`) to `vnt/priv/static/video_explainers/<slug>/`,
 its `explainer.json` to `vnt/priv/video_explainers/<slug>/`, and mp3 audio to `vnt/tmp/video_explainers/` (then `mix vnt.video_explainers.upload`
 in vnt with the public-bucket key). Test: `cd tools && python3 test_export_vnt.py`. vnt never depends on this repo at runtime.
+Every exported video plays its app cut (`app_timeline` in `export_vnt.py`): the `last-answer` / `challenge` scenes are dropped and
+YouTube-only lines (`APP_LINES`, e.g. "Comment your answer!") are re-voiced with shared clips in `studio/public/brand/voice/app/`.
+Core Formula videos (meta `"formula"`) go out as `"kind": "formula"` files linked to many questions (vnt change `quiz-formula-videos`,
+"Learn the formula: <name>" on the quiz review): tags + button names in `videos/formula_tags.json`, question → tags (0–3, most important
+first) in `videos/formula_links.json`, made by Haiku agents via `tools/formula_tags.py` (`batches` → one agent per batch file → `merge`;
+a rerun only tags new or changed questions). AMC 8 questions get only `amc8-*` tags; AMC 10 questions get both.

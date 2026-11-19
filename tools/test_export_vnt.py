@@ -36,4 +36,29 @@ with tempfile.TemporaryDirectory() as d:
 assert not ex.has_cjk(tl)
 zh = json.loads(json.dumps(tl)); zh["scenes"][1]["lines"][0]["caption"] = "P10 在哪里"
 assert ex.has_cjk(zh)
+# app cut: challenge scenes dropped, later scenes moved up, YouTube lines re-voiced (fake clip, no TTS)
+yt = {"fps": 30, "durationInFrames": 600, "scenes": [
+    {"id": "try2", "chapter": None, "from": 0, "frames": 200, "lines": [{"text": "Pause the video and try it. Comment your answer!", "caption": "Pause the video and try it. Comment your answer!", "file": "x/audio/p.wav", "from": 0, "frames": 90}]},
+    {"id": "last-answer", "chapter": "Last", "from": 200, "frames": 100, "lines": []},
+    {"id": "challenge", "chapter": "Your challenge", "from": 300, "frames": 150, "lines": []},
+    {"id": "summary", "chapter": "Summary", "from": 450, "frames": 150, "lines": [{"text": "Bye", "caption": "Bye", "file": "x/audio/b.wav", "from": 3, "frames": 20}]},
+]}
+app = ex.app_timeline(yt, clip=lambda t: ("brand/voice/app/p.wav", 1.5))
+assert [(s["id"], s["from"]) for s in app["scenes"]] == [("try2", 0), ("summary", 200)] and app["durationInFrames"] == 350
+assert app["scenes"][0]["lines"][0] == {"text": "Pause the video and try it.", "caption": "Pause the video and try it.", "file": "brand/voice/app/p.wav", "from": 0, "frames": 45}
+assert yt["scenes"][1]["id"] == "last-answer" and ex.app_timeline(tl, clip=None) == tl  # input untouched; no-op without them
+
+# formula links: rank, stale prompt skipped, untagged skipped; formula file shape
+with tempfile.TemporaryDirectory() as d:
+    (Path(d) / "bank1.json").write_text(json.dumps({"questions": [q, {"id": "q-2", "prompt": "p"}, {"id": "q-3", "prompt": "new"}]}))
+    h = lambda t: hashlib.sha256(t.encode()).hexdigest()
+    links = {"bank1:q-1": {"prompt_sha256": h(q["prompt"]), "formulas": ["amc8-ratio", "amc8-mean"]},
+             "bank1:q-2": {"prompt_sha256": h("p"), "formulas": ["amc8-mean"]},
+             "bank1:q-3": {"prompt_sha256": h("old"), "formulas": ["amc8-mean"]},
+             "bank1:q-9": {"prompt_sha256": h("x"), "formulas": ["amc8-mean"]}}
+    got = ex.formula_links("amc8-mean", links, d)
+    assert got == [{"question_id": "bank1:q-1", "prompt_sha256": h(q["prompt"]), "rank": 2}, {"question_id": "bank1:q-2", "prompt_sha256": h("p"), "rank": 1}]
+    fj = ex.formula_json("x", meta, tl, {"tag": "amc8-mean", "name": "Mean and sum"}, got, None)
+    assert (fj["kind"], fj["formula"], fj["formula_name"], fj["questions"]) == ("formula", "amc8-mean", "Mean and sum", got)
+    assert "question_id" not in fj and fj["scenes"] == out["scenes"]
 print("ok")
