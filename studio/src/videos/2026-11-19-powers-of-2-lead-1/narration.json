@@ -1,0 +1,159 @@
+{
+ "title": "Powers of 2: Why Does 1 Keep Leading? | AMC 8 Number Theory",
+ "caption_digits": true,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "Of these thirty powers of two, more start with one than with any other digit."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 1,
+   "lines": [
+    "Here's an AMC 8-style question. Take two to the first, two to the second, and so on, up to two to the thirtieth.",
+    "How many of these thirty numbers have one as their first digit?",
+    "The choices are seven, eight, nine, ten, and eleven.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each power of two is double the one before. Two, four, eight, sixteen, and so on.",
+    "The first digit is the one on the far left. Sixteen starts with one. Thirty-two starts with three.",
+    "So we count the powers whose far-left digit is a one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: double and list",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's make a list. Start at two and keep doubling.",
+    "Here's the trick: put powers with the same number of digits in the same row.",
+    "Two, four, eight: one digit. Sixteen, thirty-two, sixty-four: two digits.",
+    "One hundred twenty-eight, two hundred fifty-six, five hundred twelve: three digits.",
+    "Then one thousand twenty-four starts the four-digit row. Keep doubling, row by row, up to two to the thirtieth."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1,
+   "lines": [
+    "Now circle every number that starts with one.",
+    "Sixteen, one hundred twenty-eight, and one thousand twenty-four. That's three.",
+    "Then two to the fourteenth, seventeenth, twentieth, twenty-fourth, twenty-seventh and thirtieth. That's six more.",
+    "Three plus six is <short pause> nine! Choice C.",
+    "And our opening fact checks out. Six start with two, and no other digit gets more than three."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one per row",
+   "hold": 0.5,
+   "lines": [
+    "Look at the rows again. Each one has exactly ONE circle, and it's always the first number. Why?",
+    "Take one thousand twenty-four, the first four-digit power. The one before, five hundred twelve, is under one thousand.",
+    "Double a number under one thousand, and you get under two thousand. A four-digit number under two thousand starts with one!",
+    "Same with sixteen. The one before, eight, is under ten. So sixteen is under twenty.",
+    "The next power doubles one thousand or more, so it's two thousand or more. The numbers only grow: no more ones.",
+    "And doubling never skips a row. A three-digit number doubles to under two thousand: four digits at most.",
+    "So every row gets exactly one circle, except the one-digit row.",
+    "That row starts at two, not with a doubling from a shorter row. So two, four and eight have no one."
+   ]
+  },
+  {
+   "id": "sol2-rows",
+   "hold": 1,
+   "lines": [
+    "Now we just need the number of digits in two to the thirtieth.",
+    "Two to the tenth is one thousand twenty-four. Two to the thirtieth is that, times itself, times itself again.",
+    "That comes to one billion, seventy-three million, and a bit more. Ten digits!",
+    "So the rows run from two digits to ten digits. Ten minus two, plus one, is nine rows. Nine circles!",
+    "When would you pick this one? When the list is too long to write. Just find the last power's digits."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, seven, is what you would get by doubling only the first digit. Two, four, eight, then sixteen gives one.",
+    "Then two, four, eight, one again: a one every fourth power, up to two to the twenty-eighth. That's seven.",
+    "But two to the fifth is thirty-two. It starts with three, not two. The other digits matter!",
+    "Choice B, eight, is ten digits minus two digits. But rows two through ten make NINE rows. Count the rows!",
+    "Choice D, ten, gives every row a circle, the one-digit row too. But two, four and eight have no one.",
+    "Choice E, eleven, makes the slip from D, AND gives two to the thirtieth eleven digits: rows one to eleven. It has ten."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Go a little further: two to the first, all the way up to two to the thirty-fifth.",
+    "How many of these thirty-five numbers start with one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause, work it out, and put your answer in the comments!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "Thirty-five is thirty plus five. So two to the thirty-fifth is two to the thirtieth, times two to the fifth: thirty-two.",
+    "A bit over one billion, times thirty-two, is over thirty-two billion, but under a hundred billion. That's eleven digits.",
+    "The eleven-digit row's first number, two to the thirty-fourth, made it in. It's half: about seventeen billion.",
+    "So the rows run from two digits to eleven digits. Eleven minus two, plus one, is <short pause> ten!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: sort the powers of two into rows by how many digits they have.",
+    "From two digits on, each row's first number starts with one, and the rest of that row doesn't.",
+    "So from two to the first up to any power, count the last power's digits and take away one.",
+    "Keep doubling, keep wondering, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style question. Take two to the first, two to the second, and so on, up to two to the thirtieth.": "Here's an AMC 8-style question. Take 2¹, 2², and so on, up to 2³⁰.",
+  "Then one thousand twenty-four starts the four-digit row. Keep doubling, row by row, up to two to the thirtieth.": "Then 1024 starts the four-digit row. Keep doubling, row by row, up to 2³⁰.",
+  "Then two to the fourteenth, seventeenth, twentieth, twenty-fourth, twenty-seventh and thirtieth. That's six more.": "Then 2¹⁴, 2¹⁷, 2²⁰, 2²⁴, 2²⁷ and 2³⁰. That's six more.",
+  "Now we just need the number of digits in two to the thirtieth.": "Now we just need the number of digits in 2³⁰.",
+  "Two to the tenth is one thousand twenty-four. Two to the thirtieth is that, times itself, times itself again.": "2¹⁰ is 1024. 2³⁰ is that, times itself, times itself again.",
+  "That comes to one billion, seventy-three million, and a bit more. Ten digits!": "That comes to 1,073,741,824. Ten digits!",
+  "Then two, four, eight, one again: a one every fourth power, up to two to the twenty-eighth. That's seven.": "Then 2, 4, 8, 1 again: a 1 every fourth power, up to 2²⁸. That's 7.",
+  "But two to the fifth is thirty-two. It starts with three, not two. The other digits matter!": "But 2⁵ is 32. It starts with 3, not 2. The other digits matter!",
+  "Choice E, eleven, makes the slip from D, AND gives two to the thirtieth eleven digits: rows one to eleven. It has ten.": "Choice E, 11, makes the slip from D, AND gives 2³⁰ eleven digits: rows 1 to 11. It has ten.",
+  "Your turn! Go a little further: two to the first, all the way up to two to the thirty-fifth.": "Your turn! Go a little further: 2¹, all the way up to 2³⁵.",
+  "Thirty-five is thirty plus five. So two to the thirty-fifth is two to the thirtieth, times two to the fifth: thirty-two.": "35 is 30 + 5. So 2³⁵ is 2³⁰ times 2⁵: 32.",
+  "A bit over one billion, times thirty-two, is over thirty-two billion, but under a hundred billion. That's eleven digits.": "A bit over 1 billion, times 32, is over 32 billion, but under 100 billion. That's eleven digits.",
+  "So from two to the first up to any power, count the last power's digits and take away one.": "So from 2¹ up to any power, count the last power's digits and take away one.",
+  "The eleven-digit row's first number, two to the thirty-fourth, made it in. It's half: about seventeen billion.": "The eleven-digit row's first number, 2³⁴, made it in. It's half: about 17 billion.",
+  "Double a number under one thousand, and you get under two thousand. A four-digit number under two thousand starts with one!": "Double a number under 1000: you get under 2000. A 4-digit number under 2000 starts with 1!"
+ }
+}

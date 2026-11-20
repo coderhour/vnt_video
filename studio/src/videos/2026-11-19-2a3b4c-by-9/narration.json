@@ -1,0 +1,166 @@
+{
+ "title": "Three Hidden Digits, Divisible by 9 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three hidden digits must make this divisible by nine. Guess first: how many numbers work?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle is the six-digit number two, A, three, B, four, C.",
+    "The letters A, B and C are three different digits, and the number is divisible by nine.",
+    "How many such numbers are there? Forty-two, seventy-two, eighty-four, ninety, or one hundred twenty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Here's the test for nine: add up all the digits. That total must be a multiple of nine.",
+    "Different means no repeats among the three letters. Zero is allowed too, because the number already starts with two."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-totals",
+   "chapter": "Solution 1: list the digit sets",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The fixed digits two, three and four add up to nine. The letters add the rest.",
+    "The smallest the letters can make is zero plus one plus two, three. The biggest is nine plus eight plus seven, twenty-four.",
+    "So the whole digit total runs from nine plus three, twelve, up to nine plus twenty-four, thirty-three.",
+    "The multiples of nine in that range are eighteen and twenty-seven. Take away our nine: the letters add to nine, or eighteen!"
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list for nine. Write each set from small to big. Start with zero: the other two add to nine.",
+    "Zero, one, eight. Zero, two, seven. Zero, three, six. Zero, four, five.",
+    "Start with one: the other two add to eight, and must be bigger than one. One, two, six, and one, three, five.",
+    "Start with two: only two, three, four. Starting with three, even three, four, five makes twelve. Too big!",
+    "Four plus two plus one: that's seven sets that add to nine."
+   ]
+  },
+  {
+   "id": "sol1-eighteen",
+   "hold": 0.6,
+   "lines": [
+    "Now eighteen. Start with the biggest digit, nine: the other two add to nine. Nine, eight, one. Nine, seven, two.",
+    "Nine, six, three. Nine, five, four. Then biggest digit eight: eight, seven, three, and eight, six, four.",
+    "Biggest digit seven: only seven, six, five. With biggest digit six, six, five, four is just fifteen, so we stop.",
+    "Seven sets for eighteen too. Seven plus seven is fourteen sets in all."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 1.2,
+   "lines": [
+    "Each set can fill the three letter spots in several orders. Take zero, one, eight.",
+    "Three spots for the first digit, two for the next, one for the last. Three times two times one is six.",
+    "Fourteen sets times six orders each.",
+    "The answer is <short pause> eighty-four!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the mirror trick",
+   "hold": 0.8,
+   "lines": [
+    "Writing a second list takes time. Here's a shortcut: swap every digit for nine minus that digit.",
+    "The set zero, one, eight becomes the set nine, eight, one. Its total jumps from nine to eighteen!",
+    "Why? Three digits, each taken away from nine. Three nines make twenty-seven, minus the old total nine, leaves eighteen.",
+    "Different digits stay different, and swapping twice brings you back. So the nine sets and eighteen sets pair up exactly.",
+    "When would you pick this one? When there are three digits and the two totals add to twenty-seven, like nine and eighteen."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "If you stop at nine, you get forty-two: seven sets times six orders.",
+    "But eighteen counts too: nine plus eighteen makes a digit total of twenty-seven, a multiple of nine.",
+    "One hundred twenty-six is what you'd get by counting one more total, twenty-seven, giving forty-two numbers each: forty-two times three.",
+    "But the letters top out at nine plus eight plus seven, twenty-four. Twenty-seven is out of reach.",
+    "Ninety is what you'd get if you said: ten choices for the letter A, nine for B, and C is forced.",
+    "Say A is one and B is four. For nine, C must be four, a repeat. For eighteen, thirteen. No number at all!",
+    "Seventy-two is what you'd get from that idea with zero kept out of A and B: nine times eight. But zero is allowed."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: two hidden digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The four-digit number seven, A, five, B uses two different digits, A and B.",
+    "It's divisible by nine. How many such numbers are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two hidden digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Seven plus five is twelve. The two letters add to at least zero plus one, one, and at most nine plus eight, seventeen.",
+    "The total runs from thirteen to twenty-nine, so only eighteen and twenty-seven fit. Take away twelve: the letters add to six, or fifteen.",
+    "Six: zero and six, one and five, two and four. Three and three is a repeat, so it's out.",
+    "Fifteen: six and nine, seven and eight. Three plus two is five pairs, two orders each.",
+    "That's <short pause> ten numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find EVERY multiple of nine the digit total can reach. Each one is a target.",
+    "Then list the digit sets for each total, and multiply by the number of orders.",
+    "Try the nine test on your own phone number. Happy digit hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Three hidden digits must make this divisible by nine. Guess first: how many numbers work?": "Three hidden digits must make this divisible by 9. Guess first: how many numbers work?",
+  "Today's AMC 8-style puzzle is the six-digit number two, A, three, B, four, C.": "Today's AMC 8-style puzzle is the six-digit number 2A3B4C.",
+  "The letters A, B and C are three different digits, and the number is divisible by nine.": "The letters A, B and C are 3 different digits, and the number is divisible by 9.",
+  "The smallest the letters can make is zero plus one plus two, three. The biggest is nine plus eight plus seven, twenty-four.": "The smallest the letters can make is 0 plus 1 plus 2, 3. The biggest is 9 plus 8 plus 7, 24.",
+  "Let's make a list for nine. Write each set from small to big. Start with zero: the other two add to nine.": "Let's make a list for 9. Write each set from small to big. Start with 0: the other two add to 9.",
+  "Zero, one, eight. Zero, two, seven. Zero, three, six. Zero, four, five.": "0, 1, 8. 0, 2, 7. 0, 3, 6. 0, 4, 5.",
+  "Start with one: the other two add to eight, and must be bigger than one. One, two, six, and one, three, five.": "Start with 1: the other two add to 8, and must be bigger than 1. 1, 2, 6, and 1, 3, 5.",
+  "Four plus two plus one: that's seven sets that add to nine.": "4 plus 2 plus 1: that's 7 sets that add to 9.",
+  "Now eighteen. Start with the biggest digit, nine: the other two add to nine. Nine, eight, one. Nine, seven, two.": "Now 18. Start with the biggest digit, 9: the other two add to 9. 9, 8, 1. 9, 7, 2.",
+  "Seven sets for eighteen too. Seven plus seven is fourteen sets in all.": "7 sets for 18 too. 7 plus 7 is 14 sets in all.",
+  "Each set can fill the three letter spots in several orders. Take zero, one, eight.": "Each set can fill the 3 letter spots in several orders. Take 0, 1, 8.",
+  "Three spots for the first digit, two for the next, one for the last. Three times two times one is six.": "3 spots for the first digit, 2 for the next, 1 for the last. 3 times 2 times 1 is 6.",
+  "The set zero, one, eight becomes the set nine, eight, one. Its total jumps from nine to eighteen!": "The set 0, 1, 8 becomes the set 9, 8, 1. Its total jumps from 9 to 18!",
+  "Say A is one and B is four. For nine, C must be four, a repeat. For eighteen, thirteen. No number at all!": "Say A is 1 and B is 4. For 9, C must be 4, a repeat. For 18, 13. No number at all!",
+  "Seven plus five is twelve. The two letters add to at least zero plus one, one, and at most nine plus eight, seventeen.": "7 plus 5 is 12. The 2 letters add to at least 0 plus 1, 1, and at most 9 plus 8, 17.",
+  "Six: zero and six, one and five, two and four. Three and three is a repeat, so it's out.": "6: 0 and 6, 1 and 5, 2 and 4. 3 and 3 is a repeat, so it's out."
+ }
+}

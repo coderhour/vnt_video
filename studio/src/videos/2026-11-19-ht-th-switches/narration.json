@@ -1,0 +1,181 @@
+{
+ "title": "HT vs TH: How Often Do They Tie? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Seven flips: how often do H T and T H tie? Guess!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "A fair coin is flipped seven times.",
+    "Count the places where a head is followed right away by a tail.",
+    "Then count the places where a tail is followed right away by a head.",
+    "What is the probability that the two counts are equal? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Take this row of seven flips. Every place where the coin changes face is a switch.",
+    "Heads to tails is an H T switch. Tails to heads is a T H switch.",
+    "This row has two H T switches and one T H switch.",
+    "We want the chance that the H T count equals the T H count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: start small",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Each flip doubles the number of possible rows. Seven flips give one hundred twenty-eight rows.",
+    "That's a lot to check. So let's start small, with four flips. That's sixteen rows.",
+    "In every row, mark the switches. Green for H T, purple for T H.",
+    "Now keep only the rows where the two counts are equal. Eight of the sixteen rows stay.",
+    "Look closely at those eight. Each one ends on the same face it started on!"
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "hold": 0.8,
+   "lines": [
+    "Why? Walk along a row. After an H T switch, you're on tails.",
+    "So the next switch has to be T H. Then H T, then T H. The switches take turns!",
+    "Taking turns means the two counts are equal exactly when the number of switches is even.",
+    "And each switch changes the face. An even number of changes lands you back on the starting face.",
+    "So the counts are equal exactly when the first and last flips match.",
+    "Back to seven flips. Whatever the first flip is, the last flip is a fresh, fair coin.",
+    "It matches the first flip with a chance of one over two. The answer is <short pause> one over two! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair them up",
+   "hold": 0.6,
+   "lines": [
+    "Here's a slick way to see the half. Take any row of seven flips, and change only its last flip.",
+    "If the ends matched, now they don't. If they didn't match, now they do.",
+    "So the one hundred twenty-eight rows pair up into sixty-four pairs. Each pair has one equal row.",
+    "That's sixty-four equal rows out of one hundred twenty-eight. One over two again!",
+    "When would you pick this one? When you'd rather count than think about chances: every row has a partner, so it's exactly half."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one over four, is what you'd get if you kept only the rows that start and end with heads.",
+    "Half of the one hundred twenty-eight rows start with heads: sixty-four. Half of those end with heads: thirty-two.",
+    "Thirty-two of one hundred twenty-eight is one over four. But tails at both ends works too!",
+    "Choice E, three over four, is what you'd get if you only threw out rows that start with heads and end with tails.",
+    "Half of the sixty-four heads-first rows end in tails: thirty-two. One hundred twenty-eight minus thirty-two leaves ninety-six.",
+    "Ninety-six of one hundred twenty-eight is three over four. But tails-first rows ending in heads fail too!",
+    "Choice B, three over eight, is what you'd get if you stopped at four flips, found the eight equal rows, then threw out all heads and all tails, because they have no switches.",
+    "That leaves six of the sixteen rows. But zero and zero are equal counts too!",
+    "Choice D, five over eight, is what you'd get if you stopped at four flips, and thought only one-switch rows fail.",
+    "One switch fits in three gaps, starting with heads or tails: six rows. That leaves ten of sixteen.",
+    "But heads, tails, heads, tails has three switches, so it fails too!",
+    "Here's a great habit: when two kinds of switches must take turns, compare how the row starts and ends."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: at least two each",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now flip the coin eight times. What's the chance the counts are equal, AND each count is at least two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "At least two each: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Equal counts means the ends match. That's half of the two hundred fifty-six rows: one hundred twenty-eight.",
+    "Each count must be at least two. So throw out the rows with no switches: all heads, and all tails. That's two rows.",
+    "Also throw out rows with exactly two switches, because then each count is only one. Two switches fit in two of the seven gaps: seven times six over two is twenty-one ways.",
+    "Start with heads or tails: twenty-one times two is forty-two rows.",
+    "One hundred twenty-eight minus two minus forty-two leaves eighty-four. Eighty-four over two hundred fifty-six is <short pause> twenty-one over sixty-four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: H T and T H switches take turns, so their counts are never more than one apart.",
+    "They're equal exactly when the first and last flips match: a one over two chance, for two or more flips.",
+    "Now flip a real coin seven times, and count your switches. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "A fair coin is flipped seven times.": "A fair coin is flipped 7 times.",
+  "Take this row of seven flips. Every place where the coin changes face is a switch.": "Take this row of 7 flips. Every place where the coin changes face is a switch.",
+  "We want the chance that the H T count equals the T H count.": "We want the chance that the HT count equals the TH count.",
+  "Welcome back! Each flip doubles the number of possible rows. Seven flips give one hundred twenty-eight rows.": "Welcome back! Each flip doubles the number of possible rows. 7 flips give 128 rows.",
+  "That's a lot to check. So let's start small, with four flips. That's sixteen rows.": "That's a lot to check. So let's start small, with 4 flips. That's 16 rows.",
+  "In every row, mark the switches. Green for H T, purple for T H.": "In every row, mark the switches. Green for HT, purple for TH.",
+  "Now keep only the rows where the two counts are equal. Eight of the sixteen rows stay.": "Now keep only the rows where the two counts are equal. 8 of the 16 rows stay.",
+  "Look closely at those eight. Each one ends on the same face it started on!": "Look closely at those 8. Each one ends on the same face it started on!",
+  "Why? Walk along a row. After an H T switch, you're on tails.": "Why? Walk along a row. After an HT switch, you're on tails.",
+  "So the next switch has to be T H. Then H T, then T H. The switches take turns!": "So the next switch has to be TH. Then HT, then TH. The switches take turns!",
+  "Back to seven flips. Whatever the first flip is, the last flip is a fresh, fair coin.": "Back to 7 flips. Whatever the first flip is, the last flip is a fresh, fair coin.",
+  "It matches the first flip with a chance of one over two. The answer is <short pause> one over two! Choice C.": "It matches the first flip with a chance of 1/2. The answer is 1/2! Choice C.",
+  "Here's a slick way to see the half. Take any row of seven flips, and change only its last flip.": "Here's a slick way to see the half. Take any row of 7 flips, and change only its last flip.",
+  "So the one hundred twenty-eight rows pair up into sixty-four pairs. Each pair has one equal row.": "So the 128 rows pair up into 64 pairs. Each pair has one equal row.",
+  "That's sixty-four equal rows out of one hundred twenty-eight. One over two again!": "That's 64 equal rows out of 128. 1/2 again!",
+  "Choice A, one over four, is what you'd get if you kept only the rows that start and end with heads.": "Choice A, 1/4, is what you'd get if you kept only the rows that start and end with heads.",
+  "That leaves six of the sixteen rows. But zero and zero are equal counts too!": "That leaves 6 of the 16 rows. But 0 and 0 are equal counts too!",
+  "Choice D, five over eight, is what you'd get if you stopped at four flips, and thought only one-switch rows fail.": "Choice D, 5/8, is what you'd get if you stopped at 4 flips, and thought only one-switch rows fail.",
+  "One switch fits in three gaps, starting with heads or tails: six rows. That leaves ten of sixteen.": "One switch fits in 3 gaps, starting with heads or tails: 6 rows. That leaves 10 of 16.",
+  "But heads, tails, heads, tails has three switches, so it fails too!": "But HTHT has 3 switches, so it fails too!",
+  "The big idea: H T and T H switches take turns, so their counts are never more than one apart.": "The big idea: HT and TH switches take turns, so their counts are never more than 1 apart.",
+  "Now flip a real coin seven times, and count your switches. See you next time!": "Now flip a real coin 7 times, and count your switches. See you next time!",
+  "Heads to tails is an H T switch. Tails to heads is a T H switch.": "Heads to tails is an HT switch. Tails to heads is a TH switch.",
+  "This row has two H T switches and one T H switch.": "This row has 2 HT switches and 1 TH switch.",
+  "Thirty-two of one hundred twenty-eight is one over four. But tails at both ends works too!": "32 of 128 is 1/4. But tails at both ends works too!",
+  "Choice E, three over four, is what you'd get if you only threw out rows that start with heads and end with tails.": "Choice E, 3/4, is what you'd get if you only threw out rows that start with heads and end with tails.",
+  "They're equal exactly when the first and last flips match: a one over two chance, for two or more flips.": "They're equal exactly when the first and last flips match: a 1/2 chance, for 2 or more flips.",
+  "Half of the one hundred twenty-eight rows start with heads: sixty-four. Half of those end with heads: thirty-two.": "Half of the 128 rows start with heads: 64. Half of those end with heads: 32.",
+  "Half of the sixty-four heads-first rows end in tails: thirty-two. One hundred twenty-eight minus thirty-two leaves ninety-six.": "Half of the 64 heads-first rows end in tails: 32. 128 − 32 leaves 96.",
+  "Ninety-six of one hundred twenty-eight is three over four. But tails-first rows ending in heads fail too!": "96 of 128 is 3/4. But tails-first rows ending in heads fail too!",
+  "What is the probability that the two counts are equal? Here are the choices.": "What is the probability that the two counts are equal? Here are the choices.",
+  "Taking turns means the two counts are equal exactly when the number of switches is even.": "Taking turns means the two counts are equal exactly when the number of switches is even.",
+  "Here's a great habit: when two kinds of switches must take turns, compare how the row starts and ends.": "Here's a great habit: when 2 kinds of switches must take turns, compare how the row starts and ends.",
+  "Choice B, three over eight, is what you'd get if you stopped at four flips, found the eight equal rows, then threw out all heads and all tails, because they have no switches.": "Choice B, 3/8, is what you'd get if you stopped at 4 flips, found the 8 equal rows, then threw out all heads and all tails, because they have no switches.",
+  "Your turn! Now flip the coin eight times. What's the chance the counts are equal, AND each count is at least two?": "Your turn! Now flip the coin 8 times. What's the chance the counts are equal, AND each count is at least 2?",
+  "Equal counts means the ends match. That's half of the two hundred fifty-six rows: one hundred twenty-eight.": "Equal counts means the ends match. That's half of the 256 rows: 128.",
+  "Each count must be at least two. So throw out the rows with no switches: all heads, and all tails. That's two rows.": "Each count must be at least 2. So throw out the rows with no switches: all heads, and all tails. That's 2 rows.",
+  "Also throw out rows with exactly two switches, because then each count is only one. Two switches fit in two of the seven gaps: seven times six over two is twenty-one ways.": "Also throw out rows with exactly 2 switches, because then each count is only 1. 2 switches fit in 2 of the 7 gaps: 7 × 6/2 = 21 ways.",
+  "Start with heads or tails: twenty-one times two is forty-two rows.": "Start with heads or tails: 21 × 2 = 42 rows.",
+  "One hundred twenty-eight minus two minus forty-two leaves eighty-four. Eighty-four over two hundred fifty-six is <short pause> twenty-one over sixty-four!": "128 − 2 − 42 leaves 84. 84/256 = 21/64!",
+  "Seven flips: how often do H T and T H tie? Guess!": "7 flips: how often do HT and TH tie? Guess!"
+ }
+}

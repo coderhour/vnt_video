@@ -1,0 +1,169 @@
+{
+ "title": "Movie Night Dice Race: Who Wins? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "It's movie night, and Ana and Ben roll a die to see who picks."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "They take turns rolling a fair six-sided die, and Ana goes first.",
+    "If Ana rolls a five or a six, she wins. If Ben rolls a six, he wins.",
+    "They keep taking turns until someone wins. What is the probability that Ana wins?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "So Ana has two winning numbers, five and six. Ben has just one, the six.",
+    "The game could last many turns. Our job: Ana's chance of winning the whole game."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rounds",
+   "chapter": "Solution 1: a grid of rounds",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's group the turns into rounds: first Ana rolls, then Ben rolls.",
+    "A round can end three ways. Ana wins, Ben wins, or nobody wins and they go again."
+   ]
+  },
+  {
+   "id": "sol1-grid",
+   "hold": 0.5,
+   "lines": [
+    "Let's make a grid. Ana's roll goes down the side, and Ben's roll goes across the top.",
+    "Six times six is thirty-six squares, and each one is equally likely.",
+    "If Ana wins, Ben doesn't need to roll. Let's pretend he rolls anyway. It changes nothing.",
+    "In the rows for five and six, Ana wins. That's two rows of six: twelve squares.",
+    "Ben wins when Ana misses with a one to four, and then he rolls a six. That's four squares.",
+    "Everything else is a round with no winner: four misses for Ana, times five for Ben. Twenty squares."
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "hold": 1.2,
+   "lines": [
+    "Here's the key. A round with no winner just starts the game over, exactly the same.",
+    "So those twenty squares never decide anything. Let's cross them out!",
+    "Twelve plus four: just sixteen squares finish the game. Ana owns twelve of them, and Ben owns four.",
+    "So when a round ends the game, Ana wins it with chance twelve over sixteen. That's <short pause> three over four! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-restart",
+   "chapter": "Solution 2: the game restarts",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Let's call Ana's chance of winning the game p.",
+    "On her first roll, Ana wins with chance two over six, which is one over three.",
+    "Or say she misses: chance four over six, or two over three. Then Ben misses with chance five over six.",
+    "So both miss: two over three, times five over six, is five over nine.",
+    "Then the game is back at the start. So Ana's chance from there is the same as before: p."
+   ]
+  },
+  {
+   "id": "sol2-solve",
+   "hold": 1.0,
+   "lines": [
+    "So p equals one over three, plus five over nine times p.",
+    "Take five over nine p from both sides. That leaves four over nine p equals one over three.",
+    "Multiply both sides by nine over four, the flip. One over three times nine over four is three over four. Same answer!",
+    "Adding up the chances round by round works too, but it never ends. The equation adds every round at once.",
+    "When would you pick this one? When a grid would be huge, like rolling two dice on every turn."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, two over three, is what you'd get comparing single rolls: two winning numbers against one, so two out of three.",
+    "But Ben only rolls if Ana missed. Two of the six squares in Ben's six column were already Ana's wins. So it's twelve to four, not twelve to six.",
+    "Two over three is also Ana's chance of missing her first roll. That's a chance of missing, not of winning.",
+    "Choice E, five over six, is what you'd get from Ben's chance of missing a roll. Again, not a winning chance.",
+    "Choice A, one over two, is what you'd get if you thought taking turns makes the game fair.",
+    "But Ana has twice as many winning numbers, AND she rolls first. The race leans her way.",
+    "Choice D, four over five, means four Ana wins for each Ben win. But twelve to four is three to one.",
+    "So here's a great habit: when a round can end in a do-over, cross out the do-overs and compare what's left."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: equal targets",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now Ben also wins on a five or a six, and Ana still goes first. What's her chance now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Equal targets: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Make the grid again. The rows for five and six still belong to Ana: twelve squares.",
+    "Ben wins in the four rows where Ana misses, and in the columns marked five and six. Four times two: eight squares.",
+    "So Ana wins twelve out of twelve plus eight. Twelve over twenty is <short pause> three over five!",
+    "Let's check with the restart trick. Both miss with chance two over three, times two over three. That's four over nine.",
+    "So p equals one over three, plus four over nine p.",
+    "Take four over nine p from both sides: five over nine p is one over three. So p is three over five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when every round is the same, a round with no winner just starts the game over.",
+    "So cross out the do-overs, and compare only the rounds that end the game.",
+    "Grab a die, race a friend, and I'll see you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "So when a round ends the game, Ana wins it with chance twelve over sixteen. That's <short pause> three over four! Choice C.": "So when a round ends the game, Ana wins it with chance 12/16. That's 3/4! Choice C.",
+  "On her first roll, Ana wins with chance two over six, which is one over three.": "On her first roll, Ana wins with chance 2/6, which is 1/3.",
+  "So both miss: two over three, times five over six, is five over nine.": "So both miss: 2/3, times 5/6, is 5/9.",
+  "So p equals one over three, plus five over nine times p.": "So p equals 1/3, plus 5/9 times p.",
+  "Take five over nine p from both sides. That leaves four over nine p equals one over three.": "Take 5/9 p from both sides. That leaves 4/9 p equals 1/3.",
+  "Multiply both sides by nine over four, the flip. One over three times nine over four is three over four. Same answer!": "Multiply both sides by 9/4, the flip. 1/3 times 9/4 is 3/4. Same answer!",
+  "Choice B, two over three, is what you'd get comparing single rolls: two winning numbers against one, so two out of three.": "Choice B, 2/3, is what you'd get comparing single rolls: 2 winning numbers against 1, so 2 out of 3.",
+  "Two over three is also Ana's chance of missing her first roll. That's a chance of missing, not of winning.": "2/3 is also Ana's chance of missing her first roll. That's a chance of missing, not of winning.",
+  "Choice E, five over six, is what you'd get from Ben's chance of missing a roll. Again, not a winning chance.": "Choice E, 5/6, is what you'd get from Ben's chance of missing a roll. Again, not a winning chance.",
+  "Choice A, one over two, is what you'd get if you thought taking turns makes the game fair.": "Choice A, 1/2, is what you'd get if you thought taking turns makes the game fair.",
+  "Choice D, four over five, means four Ana wins for each Ben win. But twelve to four is three to one.": "Choice D, 4/5, means 4 Ana wins for each Ben win. But 12 to 4 is 3 to 1.",
+  "So Ana wins twelve out of twelve plus eight. Twelve over twenty is <short pause> three over five!": "So Ana wins 12 out of 12 plus 8. 12/20 is 3/5!",
+  "Let's check with the restart trick. Both miss with chance two over three, times two over three. That's four over nine.": "Let's check with the restart trick. Both miss with chance 2/3, times 2/3. That's 4/9.",
+  "So p equals one over three, plus four over nine p.": "So p equals 1/3, plus 4/9 p.",
+  "Take four over nine p from both sides: five over nine p is one over three. So p is three over five!": "Take 4/9 p from both sides: 5/9 p is 1/3. So p is 3/5!",
+  "Or say she misses: chance four over six, or two over three. Then Ben misses with chance five over six.": "Or say she misses: chance 4/6, or 2/3. Then Ben misses with chance 5/6.",
+  "But Ben only rolls if Ana missed. Two of the six squares in Ben's six column were already Ana's wins. So it's twelve to four, not twelve to six.": "But Ben only rolls if Ana missed. Two of the 6 squares in Ben's 6 column were already Ana's wins. So it's 12 to 4, not 12 to 6.",
+  "Ben wins when Ana misses with a one to four, and then he rolls a six. That's four squares.": "Ben wins when Ana misses with a 1 to 4, and then he rolls a 6. That's 4 squares."
+ }
+}

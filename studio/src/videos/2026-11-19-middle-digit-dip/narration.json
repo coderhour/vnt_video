@@ -1,0 +1,173 @@
+{
+ "title": "The 330 Trap: Count the Middle-Digit Dips | AMC 8 Counting",
+ "caption_digits": true,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "Three hundred thirty is the answer that feels safe here. It's wrong."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's an AMC 8-style question about three-digit numbers.",
+    "How many have a middle digit that is smaller than both the first digit and the last digit?",
+    "The choices are two hundred four, two hundred forty, two hundred eighty-five, three hundred thirty, and four hundred five.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Take five hundred twenty-seven. Its middle digit, two, is smaller than five AND smaller than seven. It counts!",
+    "Five hundred seventy-two does not. Its middle digit, seven, is the biggest of the three.",
+    "A tie fails too. In four hundred forty-six, the middle four is not smaller than the first four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: sort by the middle digit",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the numbers into groups by their middle digit, starting with zero.",
+    "Middle zero: the first digit must be bigger than zero, so one to nine. That's nine choices.",
+    "The last digit must be bigger than zero too: nine choices again. Nine times nine is eighty-one.",
+    "Notice: the last digit CAN be zero, but zero never beats the middle. So both ends get the same choices."
+   ]
+  },
+  {
+   "id": "sol1-groups",
+   "hold": 1,
+   "lines": [
+    "Middle one: each end must be two to nine. Eight choices each, and eight times eight is sixty-four.",
+    "Middle two: three to nine, seven choices each. Seven times seven is forty-nine.",
+    "See the pattern? Each step up takes away one choice at BOTH ends.",
+    "Middle three gives six times six, thirty-six. Then twenty-five, sixteen, nine, and four for middle seven.",
+    "Middle eight: only nine is bigger. One times one, just nine hundred eighty-nine. Middle nine: no digit is bigger."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1.5,
+   "lines": [
+    "Pair them up to add. Eighty-one plus nine is ninety. Sixty-four plus sixteen is eighty.",
+    "Forty-nine plus one is fifty. Thirty-six plus four is forty. And twenty-five is left over.",
+    "Ninety plus eighty plus fifty plus forty plus twenty-five is <short pause> two hundred eighty-five! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pick the digits first",
+   "hold": 0.5,
+   "lines": [
+    "Here's a slicker way. The middle digit is always the smallest. So let's pick the digits first!",
+    "Case one: all three digits are different, like two, five and seven.",
+    "The smallest goes in the middle. The other two go either way: five hundred twenty-seven, or seven hundred twenty-five.",
+    "Zero is safe here. If it's picked, it's the smallest, so it lands in the middle, never in front.",
+    "How many groups of three digits? Ten choices, then nine, then eight. That's seven hundred twenty picks in order.",
+    "Each group shows up in six orders: three spots, then two, then one. Seven hundred twenty over six is one hundred twenty groups.",
+    "Each group makes two numbers. One hundred twenty times two is two hundred forty."
+   ]
+  },
+  {
+   "id": "sol2-case2",
+   "hold": 1,
+   "lines": [
+    "Case two: the first and last digits match, like four hundred fourteen.",
+    "Pick two different digits. Ten times nine is ninety picks in order, and each pair is picked twice. Forty-five pairs.",
+    "The smaller digit goes in the middle, the bigger one at both ends. That's forty-five numbers.",
+    "Two hundred forty plus forty-five is two hundred eighty-five. It matches!",
+    "When would you pick this one? When the rule only cares about which digit is the smallest."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, two hundred four, is what you'd get if you skipped middle zero. That's two hundred eighty-five minus eighty-one.",
+    "Choice B, two hundred forty, is what you'd get if no digit could repeat. That misses the forty-five with matching ends.",
+    "Choice D, three hundred thirty, is what you'd get if you gave the last digit an extra choice: zero.",
+    "Middle zero would give nine times ten, middle one gives eight times nine, and so on. But zero never beats the middle!",
+    "Choice E, four hundred five, is what you'd get if the middle only had to beat the last digit.",
+    "Then the first digit is free: nine choices. And nine plus eight, down to one, is forty-five middle-and-last pairs."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ties allowed",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same idea, but now ties are allowed.",
+    "How many three-digit numbers have a middle digit less than or equal to both the first and last digits?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Type your answer in the comments, then pause and work it out!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "Middle zero: now zero matters! The first digit is one to nine: nine choices. The last is zero to nine: ten.",
+    "Nine times ten is ninety. Middle one: each end is one to nine, so nine times nine, eighty-one.",
+    "Middles one to nine give the same squares as before, eighty-one down to one. That's two hundred eighty-five.",
+    "Ninety plus two hundred eighty-five is <short pause> three hundred seventy-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: sort by the middle digit, count the choices at each end, then add up the groups.",
+    "Before you give zero a choice, check that zero really fits there.",
+    "Now try sorting by the middle digit on other digit-rule questions. Happy counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Five hundred seventy-two does not. Its middle digit, seven, is the biggest of the three.": "572 does not. Its middle digit, 7, is the biggest of the three.",
+  "Welcome back! Let's sort the numbers into groups by their middle digit, starting with zero.": "Welcome back! Let's sort the numbers into groups by their middle digit, starting with 0.",
+  "Middle zero: the first digit must be bigger than zero, so one to nine. That's nine choices.": "Middle 0: the first digit must be bigger than 0, so 1 to 9. That's 9 choices.",
+  "The last digit must be bigger than zero too: nine choices again. Nine times nine is eighty-one.": "The last digit must be bigger than 0 too: 9 choices again. 9 times 9 is 81.",
+  "Notice: the last digit CAN be zero, but zero never beats the middle. So both ends get the same choices.": "Notice: the last digit CAN be 0, but 0 never beats the middle. So both ends get the same choices.",
+  "Middle one: each end must be two to nine. Eight choices each, and eight times eight is sixty-four.": "Middle 1: each end must be 2 to 9. 8 choices each, and 8 times 8 is 64.",
+  "Middle eight: only nine is bigger. One times one, just nine hundred eighty-nine. Middle nine: no digit is bigger.": "Middle 8: only 9 is bigger. 1 times 1, just 989. Middle 9: no digit is bigger.",
+  "Forty-nine plus one is fifty. Thirty-six plus four is forty. And twenty-five is left over.": "49 plus 1 is 50. 36 plus 4 is 40. And 25 is left over.",
+  "Case one: all three digits are different, like two, five and seven.": "Case 1: all three digits are different, like 2, 5 and 7.",
+  "The smallest goes in the middle. The other two go either way: five hundred twenty-seven, or seven hundred twenty-five.": "The smallest goes in the middle. The other two go either way: 527, or 725.",
+  "Zero is safe here. If it's picked, it's the smallest, so it lands in the middle, never in front.": "0 is safe here. If it's picked, it's the smallest, so it lands in the middle, never in front.",
+  "How many groups of three digits? Ten choices, then nine, then eight. That's seven hundred twenty picks in order.": "How many groups of three digits? 10 choices, then 9, then 8. That's 720 picks in order.",
+  "Each group shows up in six orders: three spots, then two, then one. Seven hundred twenty over six is one hundred twenty groups.": "Each group shows up in 6 orders: 3 spots, then 2, then 1. 720 over 6 is 120 groups.",
+  "Choice A, two hundred four, is what you'd get if you skipped middle zero. That's two hundred eighty-five minus eighty-one.": "Choice A, 204, is what you'd get if you skipped middle 0. That's 285 minus 81.",
+  "Choice D, three hundred thirty, is what you'd get if you gave the last digit an extra choice: zero.": "Choice D, 330, is what you'd get if you gave the last digit an extra choice: 0.",
+  "Middle zero would give nine times ten, middle one gives eight times nine, and so on. But zero never beats the middle!": "Middle 0 would give 9 times 10, middle 1 gives 8 times 9, and so on. But 0 never beats the middle!",
+  "Then the first digit is free: nine choices. And nine plus eight, down to one, is forty-five middle-and-last pairs.": "Then the first digit is free: 9 choices. And 9 + 8 + … + 1 is 45 middle-and-last pairs.",
+  "Middle zero: now zero matters! The first digit is one to nine: nine choices. The last is zero to nine: ten.": "Middle 0: now 0 matters! The first digit is 1 to 9: 9 choices. The last is 0 to 9: 10.",
+  "Nine times ten is ninety. Middle one: each end is one to nine, so nine times nine, eighty-one.": "9 times 10 is 90. Middle 1: each end is 1 to 9, so 9 times 9, 81.",
+  "Middles one to nine give the same squares as before, eighty-one down to one. That's two hundred eighty-five.": "Middles 1 to 9 give the same squares as before, 81 down to 1. That's 285.",
+  "Before you give zero a choice, check that zero really fits there.": "Before you give 0 a choice, check that 0 really fits there.",
+  "Pick two different digits. Ten times nine is ninety picks in order, and each pair is picked twice. Forty-five pairs.": "Pick two different digits. 10 times 9 is 90 picks in order, and each pair is picked twice. 45 pairs.",
+  "Choice B, two hundred forty, is what you'd get if no digit could repeat. That misses the forty-five with matching ends.": "Choice B, 240, is what you'd get if no digit could repeat. That misses the 45 with matching ends."
+ }
+}
