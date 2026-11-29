@@ -1,0 +1,96 @@
+import { AbsoluteFill, Img, staticFile } from 'remotion';
+import { BrandMark } from './lib/Brand';
+import { ZH_FONT } from './lib/fonts';
+import { C } from './lib/theme';
+
+// Xiaohongshu image notes (图文), 3:4 cards: cover, one card per formula video (its 总结 frame, public/xhs/<slug>.png,
+// rendered by tools/xhs_cards.py), a discussion card. Registered as `xhs-<note>-<nn>`; render all with tools/xhs_cards.py.
+// No domain, no link (Brand CN rules); the logo stays.
+type Item = { slug: string; name: string; q: string; trap: string };
+type Note = { id: string; chip: string; title: React.ReactNode[]; sub: string; items: Item[]; quiz: { q: string; choices: string[] }; ask: string };
+
+const hl = (t: string) => <span style={{ color: C.primary }}>{t}</span>;
+
+export const XHS_NOTES: Note[] = [
+  {
+    id: 'amc8-9-formulas',
+    chip: 'AMC 8 核心公式',
+    title: [<>AMC 8 最常考的</>, <>{hl('9')} 个公式</>],
+    sub: '每个都配一道「一看就错」的题',
+    items: [
+      { slug: '2026-11-11-distance-rate-time-zh', name: '路程 = 速度 × 时间', q: '去程每小时30，回程每小时60，平均速度是45吗？', trap: '平均速度 = 总路程 ÷ 总时间，不是速度的平均数' },
+      { slug: '2026-11-11-percent-change-zh', name: '百分比与百分比变化', q: '先涨20%，再降20%，回到原价了吗？', trap: '连续变化要相乘，每次都按变化前的量来算' },
+      { slug: '2026-11-11-ratio-parts-zh', name: '比和比例', q: '男女比 3 : 5，一共40人，男生几个？', trap: '3 : 5 是男比女，男生占全班 3/8，不是 3/5' },
+      { slug: '2026-11-11-mean-sum-zh', name: '平均数与总和', q: '4次考试平均75，再考1次平均提高2分，这次考了多少？', trap: '人数不同的两组，平均数不能直接再平均' },
+      { slug: '2026-11-11-pythagorean-theorem-zh', name: '勾股定理', q: '为什么两个小正方形加起来正好等于大正方形？', trap: 'c 永远是最长边；没有直角，就不能用' },
+      { slug: '2026-11-11-triangle-area-zh', name: '三角形面积', q: '同底、夹在同样两条平行线之间，哪个三角形更大？', trap: '高要和底垂直，它可以落在三角形外面' },
+      { slug: '2026-11-12-angle-sums-zh', name: '内角和与外角和', q: '六边形内角和是 6 × 180° 吗？', trap: 'n 边形内角和 (n − 2) × 180°，外角和永远 360°' },
+      { slug: '2026-11-12-arcs-and-sectors-zh', name: '弧长和扇形', q: '1/4 块披萨的周长，只是饼边的 1/4 吗？', trap: '扇形周长 = 弧长 + 两条半径' },
+      { slug: '2026-11-12-circle-area-circumference-zh', name: '圆的面积和周长', q: '绳子绕地球一圈，加长多少能处处离地1英尺？', trap: '圆环面积是 π(R² − r²)，不是 π(R − r)²' },
+    ],
+    quiz: { q: '一件衣服先涨价20%，再降价20%，现在是原价的多少？', choices: ['A. 100%', 'B. 96%', 'C. 104%', 'D. 80%'] },
+    ask: '你觉得哪个公式最难？还漏了哪个？',
+  },
+];
+
+const Frame: React.FC<{ children: React.ReactNode; brand?: boolean }> = ({ children, brand = true }) => (
+  <AbsoluteFill style={{ background: C.bg, fontFamily: ZH_FONT, color: C.ink, alignItems: 'center', padding: '80px 60px 60px', gap: brand ? 40 : 30 }}>
+    {children}
+    <div style={{ flex: 1 }} />
+    {brand && <BrandMark size={64} />}
+  </AbsoluteFill>
+);
+const Chip: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg = C.violet }) => (
+  <div style={{ background: bg, color: '#fff', borderRadius: 999, padding: '12px 36px', fontSize: 44, fontWeight: 800 }}>{children}</div>
+);
+const Box: React.FC<{ children: React.ReactNode; color: string; bg: string }> = ({ children, color, bg }) => (
+  <div style={{ width: '100%', boxSizing: 'border-box', background: bg, color, borderRadius: 24, padding: '26px 34px', fontSize: 42, fontWeight: 800, lineHeight: 1.35 }}>{children}</div>
+);
+
+export const XhsCard: React.FC<{ note: number; card: number }> = ({ note, card }) => {
+  const n = XHS_NOTES[note];
+  const k = n.items.length;
+  if (card === 0)
+    return (
+      <Frame>
+        <Chip>{n.chip}</Chip>
+        <div style={{ textAlign: 'center', fontSize: 120, fontWeight: 900, lineHeight: 1.2 }}>{n.title.map((l, i) => <div key={i}>{l}</div>)}</div>
+        <div style={{ fontSize: 50, fontWeight: 800, color: C.muted }}>{n.sub}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 22, marginTop: 20 }}>
+          {n.items.map((it, i) => (
+            <div key={i} style={{ background: C.card, borderRadius: 20, padding: '16px 26px', fontSize: 40, fontWeight: 800, boxShadow: '0 4px 14px rgba(0,0,0,0.06)' }}>
+              <span style={{ color: C.violet }}>{i + 1}</span> {it.name}
+            </div>
+          ))}
+        </div>
+      </Frame>
+    );
+  if (card > k)
+    return (
+      <Frame>
+        <Chip bg={C.primary}>考考你</Chip>
+        <div style={{ textAlign: 'center', fontSize: 72, fontWeight: 900, lineHeight: 1.3 }}>{n.quiz.q}</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, width: '100%' }}>
+          {n.quiz.choices.map((c) => (
+            <div key={c} style={{ background: C.card, borderRadius: 24, padding: '30px 0', textAlign: 'center', fontSize: 64, fontWeight: 900, boxShadow: '0 4px 14px rgba(0,0,0,0.06)' }}>{c}</div>
+          ))}
+        </div>
+        <div style={{ fontSize: 56, fontWeight: 900, color: C.primary, marginTop: 20 }}>评论区打字母，我每条都回 👇</div>
+        <div style={{ fontSize: 48, fontWeight: 800, color: C.muted }}>{n.ask}</div>
+      </Frame>
+    );
+  const it = n.items[card - 1];
+  return (
+    <Frame brand={false}>
+      <Chip>{n.chip} · {card}/{k}</Chip>
+      <div style={{ fontSize: 96, fontWeight: 900 }}>{it.name}</div>
+      <Box color={C.blue} bg="rgba(60,131,246,0.10)">🤔 {it.q}</Box>
+      {/* 960 px wide = half scale: crop the 1080 frame's chip row and the logo (y 124…894) */}
+      <div style={{ width: '100%', height: 385, overflow: 'hidden', borderRadius: 24, boxShadow: '0 6px 20px rgba(0,0,0,0.08)', flexShrink: 0 }}>
+        <Img src={staticFile(`xhs/${it.slug}.png`)} style={{ width: '100%', marginTop: -62 }} />
+      </div>
+      <Box color={C.red} bg="rgba(239,67,67,0.08)">⚠️ 最容易错：{it.trap}</Box>
+      <div style={{ fontSize: 40, fontWeight: 800, color: C.muted }}>主页合集有完整讲解：证明 + 3 道题</div>
+    </Frame>
+  );
+};

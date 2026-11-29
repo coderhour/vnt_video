@@ -1,4 +1,4 @@
-import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Img, Sequence, getInputProps, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { clamp, ease } from './anim';
 import { CN, GRAD } from './Brand';
 import { CHALLENGE_SCENES } from './Challenge';
@@ -126,7 +126,7 @@ export const Explainer: React.FC<{ timeline: Timeline; scenes: Record<string, Sc
       );
     })}
     <ChapterPill timeline={timeline} badge={badge} />
-    <Captions timeline={timeline} />
+    {!getInputProps().nocap && <Captions timeline={timeline} />}{/* nocap: clean stills (tools/xhs_cards.py) */}
     <Watermark />
   </AbsoluteFill>
 );

@@ -160,6 +160,30 @@ def parse_range(header, size):
     return (start, end) if start <= end else None
 
 
+def xhs_zip(note):
+    """All cards of a note, renamed 01-<note>.png, 02-… in upload order (cards are rendered as 00.png…)."""
+    import io, zipfile
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:  # PNGs are already compressed
+        for i, p in enumerate(sorted((ROOT / "xhs" / note).glob("*.png")), 1):
+            z.write(p, f"{i:02d}-{note}.png")
+    return buf.getvalue()
+
+
+def xhs_page():
+    """Xiaohongshu image notes (tools/xhs_cards.py): each note's cards in upload order + its note.md."""
+    from html import escape
+    out = ['<!doctype html><meta charset="utf-8"><title>小红书图文</title><style>body{font-family:sans-serif;margin:24px;background:#f6f7fb}'
+           '.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.row img{height:480px;border-radius:12px}'
+           'pre{white-space:pre-wrap;background:#fff;padding:16px;border-radius:12px;max-width:900px}</style>'
+           '<p><a href="/">← Vantee Videos</a></p><h1>小红书图文</h1>']
+    for d in sorted((ROOT / "xhs").glob("*/"), reverse=True):
+        imgs = "".join(f'<a href="/xhs/{d.name}/{p.name}" target="_blank"><img src="/xhs/{d.name}/{p.name}"></a>' for p in sorted(d.glob("*.png")))
+        md = d / "note.md"
+        out.append(f'<h2>{escape(d.name)} <a href="/xhs/{d.name}.zip" style="font-size:16px">⬇ 下载全部图片</a></h2><div class="row">{imgs}</div><pre>{escape(md.read_text()) if md.exists() else ""}</pre>')
+    return "".join(out)
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -193,9 +217,26 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if (m := re.fullmatch(r"/xhs/([\w-]+)\.zip", path)) and (ROOT / "xhs" / m[1]).is_dir():
+            body = xhs_zip(m[1])
+            self.send_response(200)
+            self.send_header("Content-Type", "application/zip")
+            self.send_header("Content-Disposition", f'attachment; filename="{m[1]}.zip"')
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if path == "/xhs":
+            body = xhs_page().encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path == "/":
             self.path = "/site/index.html"
-        elif not path.startswith(("/site/", "/videos/", "/studio/public/")):  # keep .env etc. unreachable
+        elif not path.startswith(("/site/", "/videos/", "/studio/public/", "/xhs/")):  # keep .env etc. unreachable
             return self.send_error(404)
         if "Range" in self.headers:
             return self.send_range()
