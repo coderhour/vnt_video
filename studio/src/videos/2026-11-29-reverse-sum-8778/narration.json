@@ -1,0 +1,158 @@
+{
+ "title": "Number Plus Its Reverse Makes 8778 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Owen's number plus its reverse: eight thousand seven hundred seventy-eight. How many?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: take a four-digit number whose ones digit is not zero.",
+    "Then add the number you get by reversing its digits. The sum is eight thousand seven hundred seventy-eight.",
+    "How many such numbers are there? Forty-eight, forty-nine, fifty-six, sixty-three, or sixty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Reversing means reading the digits backward: one, two, three, four becomes four, three, two, one.",
+    "The ones digit can't be zero, so the reverse is a real four-digit number too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-outer",
+   "chapter": "Solution 1: add column by column",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's stack the number on top of its reverse and add, column by column.",
+    "Call the first and last digits the outer pair. The middle two digits are the inner pair.",
+    "In the ones column, the last digit sits on top of the first. So the outer pair is added there.",
+    "The sum ends in eight, so the outer pair adds to eight, or to eighteen.",
+    "Nine plus nine makes the thousands column eighteen thousand. Too big! So the outer pair adds to eight."
+   ]
+  },
+  {
+   "id": "sol1-inner",
+   "hold": 0.6,
+   "lines": [
+    "No carry, so the tens column adds just the inner pair. Its digit is seven: they add to seven or seventeen.",
+    "If it's seventeen, a one carries. The hundreds column adds the same inner pair: seventeen plus one is eighteen.",
+    "That puts an eight in the hundreds place, but the sum has a seven there. Seventeen is out!",
+    "So the inner pair adds to seven. The thousands column gets eight, with no carry. It all checks out!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Now let's count. The outer pair adds to eight, and neither digit can be zero.",
+    "One and seven, two and six, all the way to seven and one. That's seven pairs.",
+    "The inner pair adds to seven. Zero is fine there: zero and seven, up to seven and zero. Eight pairs.",
+    "Any outer pair goes with any inner pair. So we multiply seven times eight, and get…",
+    "Fifty-six! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: place value",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. The first digit counts a thousand in the number, but just one in the reverse.",
+    "So each outer digit counts one thousand one times. Each inner digit counts one hundred ten times.",
+    "The sum is one thousand one times the outer total, plus one hundred ten times the inner total.",
+    "One hundred ten times anything ends in zero. So the outer total ends in eight. Eighteen is too big, so it's eight.",
+    "Take away one thousand one times eight, eight thousand eight. Seven hundred seventy is left: one hundred ten times seven!",
+    "When would you pick this one? Any time a number meets its own reverse."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Sixty-four comes from letting the last digit be zero. Then eight and zero is one more outer pair.",
+    "Eight outer pairs times eight inner pairs is sixty-four. But the question bans zero in the ones place.",
+    "Forty-nine is what you'd get if you missed the inner pair zero and seven: seven times seven.",
+    "But a middle zero is fine: one thousand seventy-seven plus seven thousand seven hundred one is eight thousand seven hundred seventy-eight.",
+    "Forty-eight is what you'd get if you thought the outer digits must be different: six pairs times eight.",
+    "But four and four is fine: four thousand seventy-four plus four thousand seven hundred four works too.",
+    "Sixty-three is what you'd get if you gave the inner pair nine options, as if it added to eight.",
+    "Seven times nine is sixty-three. But the inner pair adds to seven, so it has eight options, not nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new sum",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules: a four-digit number, ones digit not zero, plus its reverse.",
+    "This time the sum is six thousand three hundred twenty-five. How many numbers work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New sum: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The sum ends in five, so the outer pair adds to five. Fifteen would be way too big.",
+    "Take away one thousand one times five, five thousand five. One thousand three hundred twenty is left: one hundred ten times twelve!",
+    "So the inner pair adds to twelve: three and nine, up to nine and three. That's seven pairs.",
+    "The outer pair adds to five with no zeros: one and four, up to four and one. Four pairs.",
+    "Four outer pairs times seven inner pairs makes…",
+    "Twenty-eight numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when a number meets its reverse, the digits team up in pairs.",
+    "Each pair has a fixed total. Count the pairs for each total, then multiply.",
+    "Read your house number backward, then add the two. Happy reversing!"
+   ]
+  }
+ ],
+ "captions": {
+  "Reversing means reading the digits backward: one, two, three, four becomes four, three, two, one.": "Reversing means reading the digits backward: 1234 becomes 4321.",
+  "If it's seventeen, a one carries. The hundreds column adds the same inner pair: seventeen plus one is eighteen.": "If it's 17, a 1 carries. The hundreds column adds the same inner pair: 17 plus 1 is 18.",
+  "One and seven, two and six, all the way to seven and one. That's seven pairs.": "1 and 7, 2 and 6, all the way to 7 and 1. That's 7 pairs.",
+  "The inner pair adds to seven. Zero is fine there: zero and seven, up to seven and zero. Eight pairs.": "The inner pair adds to 7. 0 is fine there: 0 and 7, up to 7 and 0. 8 pairs.",
+  "Here's a faster way. The first digit counts a thousand in the number, but just one in the reverse.": "Here's a faster way. The first digit counts 1000 in the number, but just 1 in the reverse.",
+  "So each outer digit counts one thousand one times. Each inner digit counts one hundred ten times.": "So each outer digit counts 1001 times. Each inner digit counts 110 times.",
+  "The sum is one thousand one times the outer total, plus one hundred ten times the inner total.": "The sum is 1001 times the outer total, plus 110 times the inner total.",
+  "One hundred ten times anything ends in zero. So the outer total ends in eight. Eighteen is too big, so it's eight.": "110 times anything ends in 0. So the outer total ends in 8. 18 is too big, so it's 8.",
+  "Take away one thousand one times eight, eight thousand eight. Seven hundred seventy is left: one hundred ten times seven!": "Take away 1001 times 8, 8008. 770 is left: 110 times 7!",
+  "Sixty-four comes from letting the last digit be zero. Then eight and zero is one more outer pair.": "64 comes from letting the last digit be 0. Then 8 and 0 is one more outer pair.",
+  "Forty-nine is what you'd get if you missed the inner pair zero and seven: seven times seven.": "49 is what you'd get if you missed the inner pair 0 and 7: 7 times 7.",
+  "Take away one thousand one times five, five thousand five. One thousand three hundred twenty is left: one hundred ten times twelve!": "Take away 1001 times 5, 5005. 1320 is left: 110 times 12!",
+  "The outer pair adds to five with no zeros: one and four, up to four and one. Four pairs.": "The outer pair adds to 5 with no zeros: 1 and 4, up to 4 and 1. 4 pairs.",
+  "Read your house number backward, then add the two. Happy reversing!": "Read your house number backward, then add the two. Happy reversing!"
+ }
+}

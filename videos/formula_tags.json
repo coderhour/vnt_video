@@ -1,68 +1,405 @@
 [
-  {"tag": "amc8-percent", "name": "Percent change", "slug": "2026-11-11-percent-change", "use_when": "A percent of a whole, or an amount that goes up or down by a percent: new = old × (1 ± p/100), and successive changes multiply (not add)."},
-  {"tag": "amc8-ratio", "name": "Ratios", "slug": "2026-11-11-ratio-parts", "use_when": "Quantities in a ratio a:b = m:n split a total into m + n equal parts; a ratio that changes after adding or removing some."},
-  {"tag": "amc8-mean", "name": "Mean and sum", "slug": "2026-11-11-mean-sum", "use_when": "An average (mean): sum = mean × count; a missing value, or how adding/removing a value changes the mean."},
-  {"tag": "amc8-rate", "name": "Distance, rate and time", "slug": "2026-11-11-distance-rate-time", "use_when": "Motion or work at a rate: distance = rate × time, average speed = total distance / total time, meeting or catching up."},
-  {"tag": "amc8-triangle-area", "name": "Triangle area", "slug": "2026-11-11-triangle-area", "use_when": "Area of a triangle (½ × base × height), including on a grid by subtracting corner triangles from a box, or two triangles with the same height."},
-  {"tag": "amc8-angle-sums", "name": "Angle sums", "slug": "2026-11-12-angle-sums", "use_when": "Angles of a triangle (180°), of an n-sided polygon ((n − 2) × 180°), exterior angles (360°), angles of a regular polygon."},
-  {"tag": "amc8-pythagorean", "name": "Pythagorean theorem", "slug": "2026-11-11-pythagorean-theorem", "use_when": "A missing side of a right triangle (a² + b² = c²) or a straight-line distance that forms one; Pythagorean triples like 3-4-5, 5-12-13."},
-  {"tag": "amc8-circle", "name": "Circle area and circumference", "slug": "2026-11-12-circle-area-circumference", "use_when": "Area πr² or circumference 2πr of a whole circle, a ring between two circles, or wheels/distance rolled."},
-  {"tag": "amc8-sectors", "name": "Arcs and sectors", "slug": "2026-11-12-arcs-and-sectors", "use_when": "A fraction of a circle: arc length θ/360 × 2πr or sector area θ/360 × πr²; quarter or half circles."},
-  {"tag": "amc8-trapezoid", "name": "Trapezoid area", "slug": "2026-11-12-trapezoid-area", "use_when": "Area of a trapezoid ½(b₁ + b₂)h or a parallelogram b × h."},
-  {"tag": "amc8-similar", "name": "Similar triangles", "slug": "2026-11-12-similar-triangles", "use_when": "Two triangles with the same angles (a parallel line, an altitude, shadows), so their sides share one ratio; scale factor k gives area × k²."},
-  {"tag": "amc8-volume", "name": "Volume of prisms and cylinders", "slug": "2026-11-12-prism-cylinder-volume", "use_when": "Volume of a box, prism or cylinder (base area × height), filling or pouring between containers."},
-  {"tag": "amc8-multiplication", "name": "Multiplication principle", "slug": "2026-11-12-multiplication-principle", "use_when": "Counting choices made in steps: multiply the number of options at each step (outfits, codes, license plates, digits with conditions)."},
-  {"tag": "amc8-probability", "name": "Probability", "slug": "2026-11-12-probability-complement", "use_when": "A probability as favorable / total equally likely outcomes, or P(not A) = 1 − P(A) (\"at least one\")."},
-  {"tag": "amc8-combinations", "name": "Combinations", "slug": "2026-11-12-combinations", "use_when": "Choosing a group where order doesn't matter: C(n, k) = n!/(k!(n − k)!); handshakes or games n(n − 1)/2."},
-  {"tag": "amc8-inclusion-exclusion", "name": "Inclusion–exclusion", "slug": "2026-11-12-inclusion-exclusion", "use_when": "Two overlapping groups (a Venn diagram): |A or B| = |A| + |B| − |both|; counting multiples of 2 or 3."},
-  {"tag": "amc8-arithmetic-series", "name": "Arithmetic sequences", "slug": "2026-11-12-arithmetic-series", "use_when": "Numbers going up by the same step: nth term a₁ + (n − 1)d, how many terms, or the sum n × (first + last)/2."},
-  {"tag": "amc8-divisibility", "name": "Divisibility rules", "slug": "2026-11-12-divisibility-rules", "use_when": "Testing divisibility from digits: 3 and 9 by digit sum, 4 by the last two digits, 8 by the last three, 11 by the alternating sum; missing digits."},
-  {"tag": "amc8-gcd-lcm", "name": "GCD and LCM", "slug": "2026-11-12-gcd-lcm", "use_when": "Prime factorization, greatest common divisor or least common multiple (min/max exponents); things that repeat and line up again."},
-  {"tag": "amc8-divisor-count", "name": "Counting divisors", "slug": "2026-11-12-divisor-count", "use_when": "How many divisors a number has: n = pᵃqᵇ gives (a + 1)(b + 1); numbers with an odd number of divisors (squares)."},
-  {"tag": "amc8-units-digits", "name": "Units digits", "slug": "2026-11-12-units-digits", "use_when": "The last digit (or a small remainder) of a big power or product: the last digits repeat in a cycle of at most 4."},
-  {"tag": "amc8-diff-squares", "name": "Difference of squares", "slug": "2026-11-12-difference-of-squares", "use_when": "a² − b² = (a − b)(a + b): quick products like 49 × 51, factoring, or numbers written as a difference of two squares."},
-  {"tag": "amc10-scaling", "name": "Area and volume scaling", "slug": "2026-11-11-area-volume-scaling", "use_when": "Shapes scaled by k: lengths × k, areas × k², volumes × k³; ratio of areas of similar figures or of cut pieces."},
-  {"tag": "amc10-equilateral", "name": "Equilateral triangles", "slug": "2026-11-11-equilateral-triangle", "use_when": "Height (√3/2)s or area (√3/4)s² of an equilateral triangle; regular hexagons split into equilateral triangles."},
-  {"tag": "amc10-special-right", "name": "Special right triangles", "slug": "2026-11-11-special-right-triangles", "use_when": "45-45-90 triangles (1 : 1 : √2) and 30-60-90 triangles (1 : √3 : 2); squares' diagonals, 60° or 30° angles."},
-  {"tag": "amc10-sectors", "name": "Sectors and segments", "slug": "2026-11-11-sectors-segments", "use_when": "Curved regions built from sectors and triangles: segment = sector − triangle, lens and petal shapes, shaded circle regions."},
-  {"tag": "amc10-factoring", "name": "Factoring identities", "slug": "2026-11-11-factoring-identities", "use_when": "(a ± b)², a² − b², a³ ± b³ to simplify or factor; finding x² + y² from x + y and xy."},
-  {"tag": "amc10-angle-bisector", "name": "Angle bisector theorem", "slug": "2026-11-12-angle-bisector-theorem", "use_when": "A line bisecting a triangle's angle splits the opposite side in the ratio of the other two sides: BD/DC = AB/AC."},
-  {"tag": "amc10-repeats", "name": "Arrangements with repeats", "slug": "2026-11-12-arrangements-with-repeats", "use_when": "Arranging letters or objects where some are identical: n!/(a! b! …) (like the letters of a word)."},
-  {"tag": "amc10-complement", "name": "Complementary counting", "slug": "2026-11-12-complementary-counting", "use_when": "Counting what you want as all − what you don't want (\"at least one\", \"not all\", \"no two together\")."},
-  {"tag": "amc10-divisibility-11", "name": "Divisibility by 3, 9 and 11", "slug": "2026-11-12-divisibility-3-9-11", "use_when": "Digit sums for 3 and 9, alternating digit sums for 11, and 1001 = 7 × 11 × 13 for repeating patterns like abcabc."},
-  {"tag": "amc10-divisors-legendre", "name": "Divisors and trailing zeros", "slug": "2026-11-12-divisors-trailing-zeros", "use_when": "Counting divisors from a prime factorization, or trailing zeros / prime powers in n! by adding ⌊n/5⌋ + ⌊n/25⌋ + …"},
-  {"tag": "amc10-expected-value", "name": "Expected value", "slug": "2026-11-12-expected-value", "use_when": "An average outcome: E = Σ value × probability, and linearity (add the expected values of parts)."},
-  {"tag": "amc10-floor", "name": "Floor function", "slug": "2026-11-12-floor-function", "use_when": "Greatest integer ⌊x⌋ and fractional part {x}: x = ⌊x⌋ + {x} with 0 ≤ {x} < 1; sums or equations with floors."},
-  {"tag": "amc10-gcd-lcm", "name": "GCD and LCM toolkit", "slug": "2026-11-12-gcd-lcm-toolkit", "use_when": "gcd × lcm = ab, gcd(a, b) = gcd(a − b, b) (Euclid), pairs with a given gcd or lcm."},
-  {"tag": "amc10-geometric-prob", "name": "Geometric probability", "slug": "2026-11-12-geometric-probability", "use_when": "A probability from lengths or areas: a random point or random times, P = favorable area / total area."},
-  {"tag": "amc10-geometric-series", "name": "Geometric sequences", "slug": "2026-11-12-geometric-series", "use_when": "Numbers multiplied by the same ratio: nth term arⁿ⁻¹, finite sum a(rⁿ − 1)/(r − 1), infinite sum a/(1 − r)."},
-  {"tag": "amc10-inscribed-angle", "name": "Inscribed angles", "slug": "2026-11-12-inscribed-angle", "use_when": "An angle with its vertex on a circle is half the central angle on the same arc; an angle in a semicircle is 90°."},
-  {"tag": "amc10-mod", "name": "Modular arithmetic", "slug": "2026-11-12-modular-arithmetic", "use_when": "Remainders: ≡ works with +, −, ×; powers repeat in cycles; remainders of big expressions or days of the week."},
-  {"tag": "amc10-bases", "name": "Number bases", "slug": "2026-11-12-number-bases", "use_when": "Numbers written in base b: digits times powers of b; converting between bases."},
-  {"tag": "amc10-combinations", "name": "Pascal's triangle and lattice paths", "slug": "2026-11-12-pascal-lattice-paths", "use_when": "C(n, k) and Pascal's rule; counting grid paths moving only right/up: C(a + b, a); paths through or avoiding a point."},
-  {"tag": "amc10-quadratic", "name": "Quadratic formula", "slug": "2026-11-12-quadratic-formula", "use_when": "Solving ax² + bx + c = 0 with x = (−b ± √(b² − 4ac))/2a; the discriminant tells how many real roots."},
-  {"tag": "amc10-recursion", "name": "Recursion", "slug": "2026-11-12-recursion", "use_when": "Counting by building from smaller cases: aₙ from aₙ₋₁ and aₙ₋₂ (tilings, stairs, strings with no two in a row)."},
-  {"tag": "amc10-sfft", "name": "Simon's Favorite Factoring Trick", "slug": "2026-11-12-simons-factoring-trick", "use_when": "Integer solutions of xy + ax + by = c by adding ab to factor: (x + b)(y + a) = c + ab."},
-  {"tag": "amc10-lines", "name": "Slope, distance and midpoint", "slug": "2026-11-12-slope-distance-midpoint", "use_when": "Coordinate geometry: slope Δy/Δx, perpendicular slopes multiply to −1, distance √(Δx² + Δy²), midpoint, line equations."},
-  {"tag": "amc10-stars-bars", "name": "Stars and bars", "slug": "2026-11-12-stars-and-bars", "use_when": "Splitting n identical things among k groups: C(n + k − 1, k − 1); solutions of x₁ + … + xₖ = n."},
-  {"tag": "amc10-sums", "name": "Sum formulas", "slug": "2026-11-12-sum-formulas", "use_when": "Sums 1 + 2 + … + n, of squares, of cubes; the first n odd numbers add to n²."},
-  {"tag": "amc10-telescoping", "name": "Telescoping", "slug": "2026-11-12-telescoping", "use_when": "A sum or product whose terms cancel in a chain, e.g. 1/(k(k + 1)) = 1/k − 1/(k + 1), or products like (1 + 1/k)."},
-  {"tag": "amc10-pie3", "name": "Three-set inclusion–exclusion", "slug": "2026-11-12-three-set-inclusion-exclusion", "use_when": "Three overlapping groups: |A ∪ B ∪ C| = singles − pairs + triple; three-circle Venn diagrams."},
-  {"tag": "amc10-triangle-inequality", "name": "Triangle inequality", "slug": "2026-11-12-triangle-inequality", "use_when": "Whether three lengths make a triangle (each side less than the sum of the other two); counting possible side lengths."},
-  {"tag": "amc10-vieta", "name": "Vieta's formulas", "slug": "2026-11-12-vietas-formulas", "use_when": "Sum and product of a polynomial's roots without solving: r + s = −b/a, rs = c/a."},
-  {"tag": "amc8-repeating-decimals", "name": "Repeating decimals and fractions", "slug": "2026-11-19-repeating-decimals", "use_when": "A repeating decimal written as a fraction (0.ababab… = ab/99, multiply by a power of 10 and subtract), or whether a fraction's decimal terminates (denominator only 2s and 5s)."},
-  {"tag": "amc8-parallel-angles", "name": "Parallel lines and angles", "slug": "2026-11-19-parallel-lines-angles", "use_when": "Parallel lines cut by a transversal: corresponding and alternate (Z) angles are equal, co-interior angles add to 180°; also vertical angles, angles on a line, and clock-hand angles."},
-  {"tag": "amc8-place-value", "name": "Place value and digit equations", "slug": "2026-11-19-place-value-digits", "use_when": "Equations about a number's digits: write abc as 100a + 10b + c; reversing digits changes the number by a multiple of 9 (ab − ba = 9(a − b)); a number related to its digit sum."},
-  {"tag": "amc8-pigeonhole", "name": "Pigeonhole principle", "slug": "2026-11-19-pigeonhole-principle", "use_when": "The fewest picks that GUARANTEE something (two the same, one of each): take the worst case, then one more; n + 1 items in n boxes means two share; some box has at least ⌈N/k⌉."},
-  {"tag": "amc8-grid-rectangles", "name": "Counting squares and rectangles in a grid", "slug": "2026-11-19-grid-rectangles", "use_when": "How many rectangles or squares (of all sizes) in a grid or figure: choose 2 vertical and 2 horizontal lines, C(m+1, 2)·C(n+1, 2); squares by size k: (m − k + 1)(n − k + 1)."},
-  {"tag": "amc8-exponents", "name": "Laws of exponents", "slug": "2026-11-19-laws-of-exponents", "use_when": "Simplifying or comparing powers: aᵐ·aⁿ = aᵐ⁺ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ; rewriting with a common base (8 = 2³) to compare or solve 2ˣ = 32."},
-  {"tag": "amc8-painted-cubes", "name": "Painted cubes", "slug": "2026-11-19-painted-cubes", "use_when": "A painted n×n×n (or box) cube cut into unit cubes: 8 corners with 3 painted faces, 12(n − 2) with 2, 6(n − 2)² with 1, (n − 2)³ unpainted; counting faces showing on a solid."},
-  {"tag": "amc10-frobenius", "name": "Coin problems (Chicken McNugget theorem)", "slug": "2026-11-19-coin-problems", "use_when": "Which amounts can or can't be made from coins or packs of coprime sizes a and b: the largest that can't is ab − a − b; how many amounts can't be made."},
-  {"tag": "amc10-conditional-prob", "name": "Conditional probability", "slug": "2026-11-19-conditional-probability", "use_when": "A probability given that something already happened: P(A | B) = P(A and B)/P(B); tree diagrams, picking a random box or coin then drawing, \"given that…\"."},
-  {"tag": "amc10-remainder-crt", "name": "Remainder theorem and Chinese remainder theorem", "slug": "2026-11-19-remainder-theorem-crt", "use_when": "The remainder of a polynomial p(x) divided by x − a is p(a); or a number with given remainders for two or more divisors (find the one residue mod their product)."},
-  {"tag": "amc10-power-of-point", "name": "Power of a point", "slug": "2026-11-19-power-of-a-point", "use_when": "Two chords, two secants or a secant and tangent through one point: PA·PB = PC·PD = PT²; two tangents from a point are equal."},
-  {"tag": "amc10-divisor-sum", "name": "Sum of divisors", "slug": "2026-11-19-sum-of-divisors", "use_when": "The SUM of a number's divisors (not how many): σ(pᵃqᵇ) = (1 + p + … + pᵃ)(1 + q + … + qᵇ); sum of odd or even divisors, perfect numbers."},
-  {"tag": "amc10-am-gm", "name": "AM-GM inequality", "slug": "2026-11-19-am-gm", "use_when": "The minimum or maximum of a sum or product: (a + b)/2 ≥ √(ab), equal when a = b; e.g. min of x + 1/x, max area with a fixed perimeter."},
-  {"tag": "amc10-completing-square", "name": "Completing the square", "slug": "2026-11-19-completing-the-square", "use_when": "Rewriting ax² + bx + c as a(x − h)² + k: the vertex, minimum or maximum value of a quadratic, a circle's center and radius from its equation."},
-  {"tag": "amc10-pick-shoelace", "name": "Pick's theorem and the shoelace formula", "slug": "2026-11-19-pick-shoelace", "use_when": "Area of a polygon from its vertex coordinates (shoelace ½|Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|) or from lattice points (Pick: A = I + B/2 − 1)."}
+ {
+  "tag": "amc8-percent",
+  "name": "Percent change",
+  "slug": "2026-11-11-percent-change",
+  "use_when": "A percent of a whole, or an amount that goes up or down by a percent: new = old × (1 ± p/100), and successive changes multiply (not add)."
+ },
+ {
+  "tag": "amc8-ratio",
+  "name": "Ratios",
+  "slug": "2026-11-11-ratio-parts",
+  "use_when": "Quantities in a ratio a:b = m:n split a total into m + n equal parts; a ratio that changes after adding or removing some."
+ },
+ {
+  "tag": "amc8-mean",
+  "name": "Mean and sum",
+  "slug": "2026-11-11-mean-sum",
+  "use_when": "An average (mean): sum = mean × count; a missing value, or how adding/removing a value changes the mean."
+ },
+ {
+  "tag": "amc8-rate",
+  "name": "Distance, rate and time",
+  "slug": "2026-11-11-distance-rate-time",
+  "use_when": "Motion or work at a rate: distance = rate × time, average speed = total distance / total time, meeting or catching up."
+ },
+ {
+  "tag": "amc8-triangle-area",
+  "name": "Triangle area",
+  "slug": "2026-11-11-triangle-area",
+  "use_when": "Area of a triangle (½ × base × height), including on a grid by subtracting corner triangles from a box, or two triangles with the same height."
+ },
+ {
+  "tag": "amc8-angle-sums",
+  "name": "Angle sums",
+  "slug": "2026-11-12-angle-sums",
+  "use_when": "Angles of a triangle (180°), of an n-sided polygon ((n − 2) × 180°), exterior angles (360°), angles of a regular polygon."
+ },
+ {
+  "tag": "amc8-pythagorean",
+  "name": "Pythagorean theorem",
+  "slug": "2026-11-11-pythagorean-theorem",
+  "use_when": "A missing side of a right triangle (a² + b² = c²) or a straight-line distance that forms one; Pythagorean triples like 3-4-5, 5-12-13."
+ },
+ {
+  "tag": "amc8-circle",
+  "name": "Circle area and circumference",
+  "slug": "2026-11-12-circle-area-circumference",
+  "use_when": "Area πr² or circumference 2πr of a whole circle, a ring between two circles, or wheels/distance rolled."
+ },
+ {
+  "tag": "amc8-sectors",
+  "name": "Arcs and sectors",
+  "slug": "2026-11-12-arcs-and-sectors",
+  "use_when": "A fraction of a circle: arc length θ/360 × 2πr or sector area θ/360 × πr²; quarter or half circles."
+ },
+ {
+  "tag": "amc8-trapezoid",
+  "name": "Trapezoid area",
+  "slug": "2026-11-12-trapezoid-area",
+  "use_when": "Area of a trapezoid ½(b₁ + b₂)h or a parallelogram b × h."
+ },
+ {
+  "tag": "amc8-similar",
+  "name": "Similar triangles",
+  "slug": "2026-11-12-similar-triangles",
+  "use_when": "Two triangles with the same angles (a parallel line, an altitude, shadows), so their sides share one ratio; scale factor k gives area × k²."
+ },
+ {
+  "tag": "amc8-volume",
+  "name": "Volume of prisms and cylinders",
+  "slug": "2026-11-12-prism-cylinder-volume",
+  "use_when": "Volume of a box, prism or cylinder (base area × height), filling or pouring between containers."
+ },
+ {
+  "tag": "amc8-multiplication",
+  "name": "Multiplication principle",
+  "slug": "2026-11-12-multiplication-principle",
+  "use_when": "Counting choices made in steps: multiply the number of options at each step (outfits, codes, license plates, digits with conditions)."
+ },
+ {
+  "tag": "amc8-probability",
+  "name": "Probability",
+  "slug": "2026-11-12-probability-complement",
+  "use_when": "A probability as favorable / total equally likely outcomes, or P(not A) = 1 − P(A) (\"at least one\")."
+ },
+ {
+  "tag": "amc8-combinations",
+  "name": "Combinations",
+  "slug": "2026-11-12-combinations",
+  "use_when": "Choosing a group where order doesn't matter: C(n, k) = n!/(k!(n − k)!); handshakes or games n(n − 1)/2."
+ },
+ {
+  "tag": "amc8-inclusion-exclusion",
+  "name": "Inclusion–exclusion",
+  "slug": "2026-11-12-inclusion-exclusion",
+  "use_when": "Two overlapping groups (a Venn diagram): |A or B| = |A| + |B| − |both|; counting multiples of 2 or 3."
+ },
+ {
+  "tag": "amc8-arithmetic-series",
+  "name": "Arithmetic sequences",
+  "slug": "2026-11-12-arithmetic-series",
+  "use_when": "Numbers going up by the same step: nth term a₁ + (n − 1)d, how many terms, or the sum n × (first + last)/2."
+ },
+ {
+  "tag": "amc8-divisibility",
+  "name": "Divisibility rules",
+  "slug": "2026-11-12-divisibility-rules",
+  "use_when": "Testing divisibility from digits: 3 and 9 by digit sum, 4 by the last two digits, 8 by the last three, 11 by the alternating sum; missing digits."
+ },
+ {
+  "tag": "amc8-gcd-lcm",
+  "name": "GCD and LCM",
+  "slug": "2026-11-12-gcd-lcm",
+  "use_when": "Prime factorization, greatest common divisor or least common multiple (min/max exponents); things that repeat and line up again."
+ },
+ {
+  "tag": "amc8-divisor-count",
+  "name": "Counting divisors",
+  "slug": "2026-11-12-divisor-count",
+  "use_when": "How many divisors a number has: n = pᵃqᵇ gives (a + 1)(b + 1); numbers with an odd number of divisors (squares)."
+ },
+ {
+  "tag": "amc8-units-digits",
+  "name": "Units digits",
+  "slug": "2026-11-12-units-digits",
+  "use_when": "The last digit (or a small remainder) of a big power or product: the last digits repeat in a cycle of at most 4."
+ },
+ {
+  "tag": "amc8-diff-squares",
+  "name": "Difference of squares",
+  "slug": "2026-11-12-difference-of-squares",
+  "use_when": "a² − b² = (a − b)(a + b): quick products like 49 × 51, factoring, or numbers written as a difference of two squares."
+ },
+ {
+  "tag": "amc10-scaling",
+  "name": "Area and volume scaling",
+  "slug": "2026-11-11-area-volume-scaling",
+  "use_when": "Shapes scaled by k: lengths × k, areas × k², volumes × k³; ratio of areas of similar figures or of cut pieces."
+ },
+ {
+  "tag": "amc10-equilateral",
+  "name": "Equilateral triangles",
+  "slug": "2026-11-11-equilateral-triangle",
+  "use_when": "Height (√3/2)s or area (√3/4)s² of an equilateral triangle; regular hexagons split into equilateral triangles."
+ },
+ {
+  "tag": "amc10-special-right",
+  "name": "Special right triangles",
+  "slug": "2026-11-11-special-right-triangles",
+  "use_when": "45-45-90 triangles (1 : 1 : √2) and 30-60-90 triangles (1 : √3 : 2); squares' diagonals, 60° or 30° angles."
+ },
+ {
+  "tag": "amc10-sectors",
+  "name": "Sectors and segments",
+  "slug": "2026-11-11-sectors-segments",
+  "use_when": "Curved regions built from sectors and triangles: segment = sector − triangle, lens and petal shapes, shaded circle regions."
+ },
+ {
+  "tag": "amc10-factoring",
+  "name": "Factoring identities",
+  "slug": "2026-11-11-factoring-identities",
+  "use_when": "(a ± b)², a² − b², a³ ± b³ to simplify or factor; finding x² + y² from x + y and xy."
+ },
+ {
+  "tag": "amc10-angle-bisector",
+  "name": "Angle bisector theorem",
+  "slug": "2026-11-12-angle-bisector-theorem",
+  "use_when": "A line bisecting a triangle's angle splits the opposite side in the ratio of the other two sides: BD/DC = AB/AC."
+ },
+ {
+  "tag": "amc10-repeats",
+  "name": "Arrangements with repeats",
+  "slug": "2026-11-12-arrangements-with-repeats",
+  "use_when": "Arranging letters or objects where some are identical: n!/(a! b! …) (like the letters of a word)."
+ },
+ {
+  "tag": "amc10-complement",
+  "name": "Complementary counting",
+  "slug": "2026-11-12-complementary-counting",
+  "use_when": "Counting what you want as all − what you don't want (\"at least one\", \"not all\", \"no two together\")."
+ },
+ {
+  "tag": "amc10-divisibility-11",
+  "name": "Divisibility by 3, 9 and 11",
+  "slug": "2026-11-12-divisibility-3-9-11",
+  "use_when": "Digit sums for 3 and 9, alternating digit sums for 11, and 1001 = 7 × 11 × 13 for repeating patterns like abcabc."
+ },
+ {
+  "tag": "amc10-divisors-legendre",
+  "name": "Divisors and trailing zeros",
+  "slug": "2026-11-12-divisors-trailing-zeros",
+  "use_when": "Counting divisors from a prime factorization, or trailing zeros / prime powers in n! by adding ⌊n/5⌋ + ⌊n/25⌋ + …"
+ },
+ {
+  "tag": "amc10-expected-value",
+  "name": "Expected value",
+  "slug": "2026-11-12-expected-value",
+  "use_when": "An average outcome: E = Σ value × probability, and linearity (add the expected values of parts)."
+ },
+ {
+  "tag": "amc10-floor",
+  "name": "Floor function",
+  "slug": "2026-11-12-floor-function",
+  "use_when": "Greatest integer ⌊x⌋ and fractional part {x}: x = ⌊x⌋ + {x} with 0 ≤ {x} < 1; sums or equations with floors."
+ },
+ {
+  "tag": "amc10-gcd-lcm",
+  "name": "GCD and LCM toolkit",
+  "slug": "2026-11-12-gcd-lcm-toolkit",
+  "use_when": "gcd × lcm = ab, gcd(a, b) = gcd(a − b, b) (Euclid), pairs with a given gcd or lcm."
+ },
+ {
+  "tag": "amc10-geometric-prob",
+  "name": "Geometric probability",
+  "slug": "2026-11-12-geometric-probability",
+  "use_when": "A probability from lengths or areas: a random point or random times, P = favorable area / total area."
+ },
+ {
+  "tag": "amc10-geometric-series",
+  "name": "Geometric sequences",
+  "slug": "2026-11-12-geometric-series",
+  "use_when": "Numbers multiplied by the same ratio: nth term arⁿ⁻¹, finite sum a(rⁿ − 1)/(r − 1), infinite sum a/(1 − r)."
+ },
+ {
+  "tag": "amc10-inscribed-angle",
+  "name": "Inscribed angles",
+  "slug": "2026-11-12-inscribed-angle",
+  "use_when": "An angle with its vertex on a circle is half the central angle on the same arc; an angle in a semicircle is 90°."
+ },
+ {
+  "tag": "amc10-mod",
+  "name": "Modular arithmetic",
+  "slug": "2026-11-12-modular-arithmetic",
+  "use_when": "Remainders: ≡ works with +, −, ×; powers repeat in cycles; remainders of big expressions or days of the week."
+ },
+ {
+  "tag": "amc10-bases",
+  "name": "Number bases",
+  "slug": "2026-11-12-number-bases",
+  "use_when": "Numbers written in base b: digits times powers of b; converting between bases."
+ },
+ {
+  "tag": "amc10-combinations",
+  "name": "Pascal's triangle and lattice paths",
+  "slug": "2026-11-12-pascal-lattice-paths",
+  "use_when": "C(n, k) and Pascal's rule; counting grid paths moving only right/up: C(a + b, a); paths through or avoiding a point."
+ },
+ {
+  "tag": "amc10-quadratic",
+  "name": "Quadratic formula",
+  "slug": "2026-11-12-quadratic-formula",
+  "use_when": "Solving ax² + bx + c = 0 with x = (−b ± √(b² − 4ac))/2a; the discriminant tells how many real roots."
+ },
+ {
+  "tag": "amc10-recursion",
+  "name": "Recursion",
+  "slug": "2026-11-12-recursion",
+  "use_when": "Counting by building from smaller cases: aₙ from aₙ₋₁ and aₙ₋₂ (tilings, stairs, strings with no two in a row)."
+ },
+ {
+  "tag": "amc10-sfft",
+  "name": "Simon's Favorite Factoring Trick",
+  "slug": "2026-11-12-simons-factoring-trick",
+  "use_when": "Integer solutions of xy + ax + by = c by adding ab to factor: (x + b)(y + a) = c + ab."
+ },
+ {
+  "tag": "amc10-lines",
+  "name": "Slope, distance and midpoint",
+  "slug": "2026-11-12-slope-distance-midpoint",
+  "use_when": "Coordinate geometry: slope Δy/Δx, perpendicular slopes multiply to −1, distance √(Δx² + Δy²), midpoint, line equations."
+ },
+ {
+  "tag": "amc10-stars-bars",
+  "name": "Stars and bars",
+  "slug": "2026-11-12-stars-and-bars",
+  "use_when": "Splitting n identical things among k groups: C(n + k − 1, k − 1); solutions of x₁ + … + xₖ = n."
+ },
+ {
+  "tag": "amc10-sums",
+  "name": "Sum formulas",
+  "slug": "2026-11-12-sum-formulas",
+  "use_when": "Sums 1 + 2 + … + n, of squares, of cubes; the first n odd numbers add to n²."
+ },
+ {
+  "tag": "amc10-telescoping",
+  "name": "Telescoping",
+  "slug": "2026-11-12-telescoping",
+  "use_when": "A sum or product whose terms cancel in a chain, e.g. 1/(k(k + 1)) = 1/k − 1/(k + 1), or products like (1 + 1/k)."
+ },
+ {
+  "tag": "amc10-pie3",
+  "name": "Three-set inclusion–exclusion",
+  "slug": "2026-11-12-three-set-inclusion-exclusion",
+  "use_when": "Three overlapping groups: |A ∪ B ∪ C| = singles − pairs + triple; three-circle Venn diagrams."
+ },
+ {
+  "tag": "amc10-triangle-inequality",
+  "name": "Triangle inequality",
+  "slug": "2026-11-12-triangle-inequality",
+  "use_when": "Whether three lengths make a triangle (each side less than the sum of the other two); counting possible side lengths."
+ },
+ {
+  "tag": "amc10-vieta",
+  "name": "Vieta's formulas",
+  "slug": "2026-11-12-vietas-formulas",
+  "use_when": "Sum and product of a polynomial's roots without solving: r + s = −b/a, rs = c/a."
+ },
+ {
+  "tag": "amc8-repeating-decimals",
+  "name": "Repeating decimals and fractions",
+  "slug": "2026-11-19-repeating-decimals",
+  "use_when": "A repeating decimal written as a fraction (0.ababab… = ab/99, multiply by a power of 10 and subtract), or whether a fraction's decimal terminates (denominator only 2s and 5s)."
+ },
+ {
+  "tag": "amc8-parallel-angles",
+  "name": "Parallel lines and angles",
+  "slug": "2026-11-19-parallel-lines-angles",
+  "use_when": "Parallel lines cut by a transversal: corresponding and alternate (Z) angles are equal, co-interior angles add to 180°; also vertical angles, angles on a line, and clock-hand angles."
+ },
+ {
+  "tag": "amc8-place-value",
+  "name": "Place value and digit equations",
+  "slug": "2026-11-19-place-value-digits",
+  "use_when": "Equations about a number's digits: write abc as 100a + 10b + c; reversing digits changes the number by a multiple of 9 (ab − ba = 9(a − b)); a number related to its digit sum."
+ },
+ {
+  "tag": "amc8-pigeonhole",
+  "name": "Pigeonhole principle",
+  "slug": "2026-11-19-pigeonhole-principle",
+  "use_when": "The fewest picks that GUARANTEE something (two the same, one of each): take the worst case, then one more; n + 1 items in n boxes means two share; some box has at least ⌈N/k⌉."
+ },
+ {
+  "tag": "amc8-grid-rectangles",
+  "name": "Counting squares and rectangles in a grid",
+  "slug": "2026-11-19-grid-rectangles",
+  "use_when": "How many rectangles or squares (of all sizes) in a grid or figure: choose 2 vertical and 2 horizontal lines, C(m+1, 2)·C(n+1, 2); squares by size k: (m − k + 1)(n − k + 1)."
+ },
+ {
+  "tag": "amc8-exponents",
+  "name": "Laws of exponents",
+  "slug": "2026-11-19-laws-of-exponents",
+  "use_when": "Simplifying or comparing powers: aᵐ·aⁿ = aᵐ⁺ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ; rewriting with a common base (8 = 2³) to compare or solve 2ˣ = 32."
+ },
+ {
+  "tag": "amc8-painted-cubes",
+  "name": "Painted cubes",
+  "slug": "2026-11-19-painted-cubes",
+  "use_when": "A painted n×n×n (or box) cube cut into unit cubes: 8 corners with 3 painted faces, 12(n − 2) with 2, 6(n − 2)² with 1, (n − 2)³ unpainted; counting faces showing on a solid."
+ },
+ {
+  "tag": "amc10-frobenius",
+  "name": "Coin problems (Chicken McNugget theorem)",
+  "slug": "2026-11-19-coin-problems",
+  "use_when": "Which amounts can or can't be made from coins or packs of coprime sizes a and b: the largest that can't is ab − a − b; how many amounts can't be made."
+ },
+ {
+  "tag": "amc10-conditional-prob",
+  "name": "Conditional probability",
+  "slug": "2026-11-19-conditional-probability",
+  "use_when": "A probability given that something already happened: P(A | B) = P(A and B)/P(B); tree diagrams, picking a random box or coin then drawing, \"given that…\"."
+ },
+ {
+  "tag": "amc10-remainder-crt",
+  "name": "Remainder theorem and Chinese remainder theorem",
+  "slug": "2026-11-19-remainder-theorem-crt",
+  "use_when": "The remainder of a polynomial p(x) divided by x − a is p(a); or a number with given remainders for two or more divisors (find the one residue mod their product)."
+ },
+ {
+  "tag": "amc10-power-of-point",
+  "name": "Power of a point",
+  "slug": "2026-11-19-power-of-a-point",
+  "use_when": "Two chords, two secants or a secant and tangent through one point: PA·PB = PC·PD = PT²; two tangents from a point are equal."
+ },
+ {
+  "tag": "amc10-divisor-sum",
+  "name": "Sum of divisors",
+  "slug": "2026-11-19-sum-of-divisors",
+  "use_when": "The SUM of a number's divisors (not how many): σ(pᵃqᵇ) = (1 + p + … + pᵃ)(1 + q + … + qᵇ); sum of odd or even divisors, perfect numbers."
+ },
+ {
+  "tag": "amc10-am-gm",
+  "name": "AM-GM inequality",
+  "slug": "2026-11-19-am-gm",
+  "use_when": "The minimum or maximum of a sum or product: (a + b)/2 ≥ √(ab), equal when a = b; e.g. min of x + 1/x, max area with a fixed perimeter."
+ },
+ {
+  "tag": "amc10-completing-square",
+  "name": "Completing the square",
+  "slug": "2026-11-19-completing-the-square",
+  "use_when": "Rewriting ax² + bx + c as a(x − h)² + k: the vertex, minimum or maximum value of a quadratic, a circle's center and radius from its equation."
+ },
+ {
+  "tag": "amc10-pick-shoelace",
+  "name": "Pick's theorem and the shoelace formula",
+  "slug": "2026-11-19-pick-shoelace",
+  "use_when": "Area of a polygon from its vertex coordinates (shoelace ½|Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|) or from lattice points (Pick: A = I + B/2 − 1)."
+ },
+ {
+  "tag": "amc8-strat-casework",
+  "kind": "strategy",
+  "name": "Casework",
+  "slug": "2026-11-22-casework",
+  "use_when": "The main move of the solution is splitting into cases by ONE deciding feature (a first digit, which angle is given, how many of the biggest coin, which group an item is in), counting or solving each case, then adding. Not when the main move is counting the opposite (complement) or a single formula."
+ }
 ]

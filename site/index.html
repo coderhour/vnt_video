@@ -168,12 +168,12 @@ What happens:
 // kind: video | short | both | republish. The short goes up after the video, so its description can link to it.
 async function uploadYouTube(v, btn, kind, site = 'youtube') {
   const what = { video: `"${v.title}"`, short: `the short "${v.short?.title}"`, both: `"${v.title}" and its short (now: both go public now; scheduled: the short goes public 5 min after the video)` }[kind];
-  const name = { youtube: 'YouTube', tiktok: 'TikTok' }[site];
+  const name = { youtube: 'YouTube', tiktok: 'TikTok', facebook: 'Facebook' }[site];
   let at = null;  // null = publish now; a Date = YouTube publishes the private upload then
-  if (kind === 'republish' || site !== 'youtube') {
+  if (kind === 'republish' || site === 'tiktok') {
     if (!confirm(kind === 'republish' ? REPUBLISH(v) : `Upload ${what} to ${name}?`)) return;
   } else {
-    at = await askWhen(`Publish ${what} to YouTube`, kind);
+    at = await askWhen(`Publish ${what} to ${name}` + (site === 'facebook' ? ' (the short goes up as a Reel, with a comment linking the full video)' : ''), kind);
     if (at === undefined) return;
   }
   const label = btn.textContent;
@@ -183,9 +183,29 @@ async function uploadYouTube(v, btn, kind, site = 'youtube') {
   videos = await fetch('/api/videos').then(r => r.json());  // meta.json may have changed even on failure ("both")
   render();
   if (!r.ok) { btn.disabled = false; btn.textContent = label; alert(name + ' upload failed: ' + d.error); }
-  else if ((at && !d.scheduled) || (kind === 'both' && at && !d.short_scheduled)) alert('The server ignored the schedule and published NOW (restart ./start.sh to load the new code). Set it private in YouTube Studio if needed.');
+  else if ((at && !d.scheduled) || (kind === 'both' && at && !d.short_scheduled)) alert(`The server ignored the schedule and published NOW (restart ./start.sh to load the new code). Take it down on ${name} if needed.`);
   else { const m = [d.warning, d.short_scheduled && 'Short scheduled for ' + fmt(new Date(d.short_scheduled)) + ', 5 min after the video.'].filter(Boolean).join('\n\n'); if (m) alert(m); }
 }
+// Audience retention (YouTube Analytics, tools/youtube.py retention): where viewers leave, by scene; saved in meta.json.
+async function checkRetention(v, btn, kind) {
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Checking…';
+  const r = await fetch('/api/retention', { method: 'POST', body: JSON.stringify({ slug: v.slug, kind }) });
+  const d = await r.json().catch(() => ({ error: 'bad response (restart ./start.sh to load the new code?)' }));
+  btn.disabled = false; btn.textContent = label;
+  if (!r.ok) return alert('Retention check failed: ' + d.error);
+  videos = await fetch('/api/videos').then(r => r.json());
+  render();
+}
+const retentionCard = (rt, name) => el('section', { className: 'card' },
+  el('h2', {}, `Retention: ${name}`, el('small', { style: 'font-weight: normal' }, ` · checked ${fmt(new Date(rt.checked_at))}`)),
+  el('p', {}, el('strong', {}, 'Fix first: '), rt.fix_first),
+  el('p', {}, [`${rt.hook_lost}% gone by ${rt.hook_s} s`, `${rt.end_kept}% at the end`,
+    rt.vs_similar != null && `vs similar videos: ${rt.vs_similar} (0.5 = typical)`].filter(Boolean).join(' · ')),
+  ...(rt.cliffs.length ? [el('p', {}, el('strong', {}, 'Cliffs'), el('ul', {}, ...rt.cliffs.map(c =>
+    el('li', {}, `−${c.lost}% at ${c.at} s (${c.scene}): “${c.said}”`))))] : []),
+  el('table', {}, el('tr', {}, ...['Scene', 'Starts', 'Watching', 'Lost', 'Per min'].map(h => el('th', {}, h))),
+    ...rt.scenes.map(sc => el('tr', {}, ...[sc.chapter ? `${sc.scene} (${sc.chapter})` : sc.scene, `${sc.start} s`, `${sc.kept}%`, `${sc.lost}%`, `${sc.per_min}%`].map(c => el('td', {}, c))))));
 // The API can't set a short's Related video, so it's done by hand in YouTube Studio and ticked off here.
 async function markRelated(v) {
   if (!confirm(`In YouTube Studio, set the Related video of the short "${v.short.title}" to "${v.title}". Done?`)) return;
@@ -266,7 +286,7 @@ function publishFields(v) {
   const hook = (v.description || '').split('\n')[0];
   const xpost = `${v.title}\n\n${hook}`;
   return [
-    ['Title', v.title || ''], ['Description', v.publish_description || v.description || ''], ['Tags', tags.join(', ')],
+    ['Title', v.publish_title || v.title || ''], ['Description', v.publish_description || v.description || ''], ['Tags', tags.join(', ')],
     ['Hashtags', tags.slice(0, 3).map(t => '#' + t.replace(/\W/g, '')).join(' ')],
     ['X post', xpost.length > 280 ? xpost.slice(0, 279) + '…' : xpost],
     ['Category', 'Education'], ['Language', 'English'],
@@ -339,21 +359,23 @@ function render() {
   const bySeries = sort.value === 'challenge';
   // ponytail: a "-zh" slug is the Chinese series; store a series field in meta.json if more languages come
   // A Chinese video without a short yet still goes in its contest's Chinese folder (after the numbered ones).
-  const contest = v => v.contest || v.short?.tags?.[0] || (v.question_id?.includes('_amc10_') ? 'AMC 10' : 'AMC 8');
+  const contest = v => v.contest || (v.question_id?.startsWith('science_') ? 'Science' : null) || v.short?.tags?.[0] || (v.question_id?.includes('_amc10_') ? 'AMC 10' : 'AMC 8');
   const zh = v => v.slug.endsWith('-zh') ? ' Chinese' : '';
   const formula = v => `${v.contest} Core Formulas${zh(v)}`;
-  const series = v => v.formula ? formula(v) : !v.short?.challenge && !zh(v) ? 'No short' : `${contest(v)}${zh(v)} challenges`;
+  const strategy = v => `${v.contest} Core Strategies${zh(v)}`;
+  const series = v => v.formula ? formula(v) : v.strategy ? strategy(v) : !v.short?.challenge && !zh(v) ? 'No short' : `${contest(v)}${zh(v)} challenges`;
   // A Chinese video shows its English twin's challenge # (a zh short reuses that number anyway).
   const chal = v => v.short?.challenge ?? (v.slug.endsWith('-zh') ? videos.find(e => e.slug === v.slug.slice(0, -3))?.short?.challenge : undefined);
+  const num = v => +(v.title?.match(/#(\d+)/)?.[1] ?? 1e9);  // "#N" in a title: the order inside a named folder
   const banks = Map.groupBy(bySeries ? [...shown].sort((a, b) => (chal(a) ?? 1e9) - (chal(b) ?? 1e9)) : shown,
-    v => v.folder || (bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? formula(v) : 'Other')));  // meta.json "folder" pins a video to a named folder
+    v => v.folder || (bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? formula(v) : v.strategy ? strategy(v) : 'Other')));  // meta.json "folder" pins a video to a named folder
   // YouTube-only promo cuts (videos/<slug>/promo/) get their own folder on top, besides their usual one.
   const promos = [...shown].filter(v => v.promo_short).sort((a, b) => (a.formula ? 0 : 1) - (b.formula ? 0 : 1) || (chal(a) ?? 1e9) - (chal(b) ?? 1e9));
   const PROMO = '🦃 YouTube promo (THANKS50)';
   list.replaceChildren(...[...(promos.length ? [[PROMO, promos]] : []), ...[...banks].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))].map(([bank, vs]) =>
     el('details', { open: words.length > 0 || opened.has(bank) || vs.some(v => v.slug === slug), ontoggle: e => opened[e.target.open ? 'add' : 'delete'](bank) },
       el('summary', { title: bank }, bank.replace(/^amc_practice_|_template$/g, ''), el('span', { className: 'n' }, vs.length)),
-      ...vs.map(v => el('a',
+      ...(vs[0]?.folder ? [...vs].sort((a, b) => num(a) - num(b)) : vs).map(v => el('a',
         { href: '#' + encodeURIComponent(v.slug), className: v.slug === slug ? 'active' : '', ...(v.slug === slug && { ariaCurrent: 'page' }) },
         el('span', { className: 't' }, bySeries && chal(v) ? el('span', { className: 'num' }, `#${chal(v)} `) : '', bank === PROMO ? (v.formula ? 'Formula · ' : 'Challenge · ') : '', v.title || v.slug),
         el('span', { className: 'sub' }, badge(v), el('small', {}, [v.question_id?.split(':')[1], v.created].filter(Boolean).join(' · '))))))));
@@ -363,19 +385,30 @@ function render() {
   const v = videos.find(v => v.slug === slug);
   if (live.slug && live.slug !== v?.slug) { live.handle?.cleanup(); live = {}; }
   if (!v) return detail.replaceChildren(el('p', { className: 'placeholder' }, videos.length ? 'Pick a video on the left.' : 'No videos yet. Add a folder under videos/ with a meta.json.'));
+  // a short with no long video at all (youtube.short_only): it publishes on its own
+  const shortOnly = v => !v.video && !v.player && v.mp4 !== 'pending';
   const btn = (label, onclick, primary) => el('button', { onclick, ...(primary && { className: 'primary' }) }, label);
   const publish = [['video', 'Publish to YouTube', !v.youtube_id && v.video],
       ['both', 'Publish video + short', !v.youtube_id && v.video && v.short_video && v.short],
-      ['short', 'Publish short', v.youtube_id && v.short_video && v.short && !v.short.youtube_id],
+      ['short', 'Publish short', (v.youtube_id || shortOnly(v)) && v.short_video && v.short && !v.short.youtube_id],
       ['republish', 'Republish short', v.short_video && v.short?.youtube_id]]
     .filter(([, , show]) => show)
     .map(([kind, label]) => btn(label, e => uploadYouTube(v, e.target, kind), kind !== 'republish'));
+  // Facebook Page (tools/facebook.py): the video, the short as a Reel (after the video, if there is one: it links to it)
+  const fb = v.facebook?.video_id, reel = v.short?.facebook?.reel_id;
+  publish.push(...[['both', 'Facebook: video + Reel', !fb && v.video && v.short_video && v.short],
+      ['video', 'Facebook: video', !fb && v.video],
+      ['short', 'Facebook: Reel', !reel && v.short_video && v.short && (fb || !v.video)]]
+    .filter(([, , show]) => show)
+    .map(([kind, label]) => btn(label, e => uploadYouTube(v, e.target, kind, 'facebook'))));
   const manual = [
     // ponytail: TikTok's API only posts privately until the app is audited, so shorts go up by hand and get marked here
     ...(v.short_video && v.short && !v.short.posts?.some(p => p.platform === 'TikTok')
       ? [btn('Mark short on TikTok', () => markPosted(v, 'tiktok-posted', `TikTok link of the short "${v.short.title}" (Share → Copy link):`,
           'the link must start with https://www.tiktok.com/ or https://vm.tiktok.com/'))] : []),
-    ...(v.short?.youtube_id && !v.short.related_set ? [btn('Mark Related video set', () => markRelated(v))] : []),
+    ...(v.short?.youtube_id && !v.short.related_set && !shortOnly(v) ? [btn('Mark Related video set', () => markRelated(v))] : []),
+    ...(v.youtube_id ? [btn('Check retention', e => checkRetention(v, e.target, 'video'))] : []),
+    ...(v.short?.youtube_id ? [btn('Check short retention', e => checkRetention(v, e.target, 'short'))] : []),
     // ponytail: the YouTube API can't create Posts, so the quiz post (copy row below) goes up by hand and gets marked here
     ...(v.youtube_id && v.youtube_quiz && !v.posts?.some(p => p.platform === 'YouTube quiz post')
       ? [btn('Mark quiz posted', () => markPosted(v, 'quiz-posted', 'Link of the YouTube quiz post (⋮ → Copy link):',
@@ -390,20 +423,21 @@ function render() {
     const node = el('div', {}, el('p', { className: 'preview-only' }, '⚠ PREVIEW ONLY · NOT PUBLISHABLE',
       el('small', {}, `Live Remotion render of the source, not a video file. Render video.mp4 first: .claude/skills/math-explainer/scripts/render.sh ${v.slug}`)), box);
     live = { slug: v.slug, node };
-    window.remotion_inputProps ??= '{}';  // Brand.tsx calls getInputProps() at import (vnt's host does the same)
+    window.VntVideoExplainer = undefined;  // else a bundle that fails to load would mount the previous video
     const s = document.createElement('script');
     s.src = v.player + '?t=' + Date.now();
     s.onload = () => {
       s.remove();
       if (live.node !== node) return;  // switched away while building
       box.replaceChildren(); box.style.display = 'block';
+      if (!window.VntVideoExplainer) { box.textContent = 'Player failed to load: see the browser console.'; return; }
       live.handle = window.VntVideoExplainer.mount(box, { assetBase: '/studio/public/', keepWav: true });
     };
     s.onerror = () => { box.textContent = 'Player build failed: see the serve.py log.'; };
     document.head.appendChild(s);
     return node;
   };
-  const vert = (src, cap) => el('figure', { className: 'vert' }, el('video', { src: src + '#t=0.1', controls: true, preload: 'metadata' }), el('figcaption', {}, cap));
+  const vert = (src, cap, poster) => el('figure', { className: 'vert' }, el('video', { src: src + '#t=0.1', controls: true, preload: 'metadata', ...(poster && { poster }) }), el('figcaption', {}, cap));
   detail.replaceChildren(
     el('header', { className: 'head' },
       el('h1', {}, v.title || v.slug),
@@ -412,17 +446,27 @@ function render() {
       ...(v.youtube_id && v.thumbnail !== 'set' ? [el('p', { className: 'notice warn' }, `⚠ YouTube thumbnail ${v.thumbnail || 'unknown (uploaded before tracking)'}: python3 tools/youtube.py thumb ${v.slug}`)] : []),
       ...(v.fixes?.length ? [el('div', { className: 'notice warn' }, el('strong', {}, 'To fix'), el('ul', {}, ...v.fixes.map(f => el('li', {}, f))))] : [])),
     el('div', { className: 'media' },
-      el('figure', { className: 'wide' }, v.video
+      ...(!v.video && !v.player && v.short_video ? [] : [el('figure', { className: 'wide' }, v.video  // a short-only entry (no long video) shows just the short
         ? el('video', { src: v.video, controls: true, preload: 'metadata', ...(v.poster && { poster: v.poster }) })
         : v.player ? livePlayer(v)
-        : el('div', { className: 'placeholder' }, v.mp4 === 'pending' ? 'In the Vantee app (vnt). video.mp4 not rendered yet.' : 'video.mp4 not found')),
+        : el('div', { className: 'placeholder' }, v.mp4 === 'pending' ? 'In the Vantee app (vnt). video.mp4 not rendered yet.' : 'video.mp4 not found'))]),
       ...(v.short_video || v.promo_short ? [el('div', { className: 'verts' },
-        ...(v.short_video ? [vert(v.short_video, 'Short' + (v.short?.title ? `: ${v.short.title}` : ''))] : []),
+        ...(v.short_video ? [vert(v.short_video, 'Short' + (v.short?.title ? `: ${v.short.title}` : ''), v.short_cover)] : []),
+        ...(v.short_cover ? [el('figure', { className: 'vert' }, el('a', { href: v.short_cover, download: '' }, el('img', { src: v.short_cover, style: 'width: 100%; border-radius: var(--r)' })), el('figcaption', {}, 'Cover (short-cover.jpg): set it as the Shorts / TikTok cover by hand')) ] : []),
         ...(v.promo_short ? [vert(v.promo_short, `🦃 Promo short (YouTube only, until ${v.promo?.ends}). Publish to YouTube uploads this cut and the promo texts; TikTok and China keep short.mp4.`)] : []))] : [])),
     ...(v.posts?.length ? [el('section', { className: 'card' }, el('h2', {}, 'Published'), el('ul', {}, ...[...v.posts, ...(v.short?.posts || [])].map(p =>
       el('li', {}, el('a', { href: p.url, target: '_blank', rel: 'noopener' }, p.platform || p.url),
         p.published_at ? (p.scheduled_at && new Date(p.published_at) > new Date() ? ' · goes public ' : ' · ') + fmt(new Date(p.published_at)) : '',
         p.scheduled_at ? ` (scheduled ${fmt(new Date(p.scheduled_at))})` : ''))))] : []),
+    // Facebook covers: darkened copies (Facebook writes the view count in white), made on request by serve.py /fb-cover/
+    ...(Object.keys(v.fb_covers || {}).length ? [el('section', { className: 'card' }, el('h2', {}, 'Facebook covers'),
+      el('div', { style: 'display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap' },
+        ...[['video', 'Video (poster.jpg as 9:16: Facebook shows it as a Reel)', '180px'], ['short', 'Reel (short-cover.jpg, else its first frame)', '180px']].filter(([k]) => v.fb_covers[k]).map(([k, cap, w]) =>
+          el('figure', { style: `margin: 0; width: ${w}; max-width: 100%` }, el('a', { href: v.fb_covers[k], target: '_blank' },
+            el('img', { src: v.fb_covers[k], loading: 'lazy', style: 'width: 100%; border-radius: var(--r); display: block' })), el('figcaption', {}, cap,
+            el('br'), el('a', { href: v.fb_covers[k], download: `${v.slug}-facebook-${k}.jpg`, title: 'Download' }, `Download ${v.slug}-facebook-${k}.jpg`))))))] : []),
+    ...(v.retention ? [retentionCard(v.retention, 'video')] : []),
+    ...(v.short?.retention ? [retentionCard(v.short.retention, 'short')] : []),
     el('section', { className: 'card' }, el('h2', {}, 'Publish metadata'), copyTable(publishFields(v))),
     ...(v.video_cn || v.short_video_cn || v.cn || v.covers.length ? [cnSection(v)] : []),
     el('details', { className: 'card' }, el('summary', {}, 'Script'), el('pre', {}, v.script || '(no script.md)')));

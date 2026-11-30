@@ -1,0 +1,162 @@
+{
+ "title": "n² Has 15 Divisors: How Many for n³? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Tara's mystery number, squared, has fifteen divisors. How many does its cube have?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a positive integer n has exactly two different prime factors.",
+    "Its square, n squared, has exactly fifteen positive divisors. How many positive divisors does n cubed have?",
+    "Twenty, twenty-four, twenty-eight, thirty, or forty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So n is built from exactly two primes. We don't know which ones, or how many of each.",
+    "We know one divisor count, for n squared. We want another count, for n cubed."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: work back to n",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, the divisor rule. Take twelve: two squared times three.",
+    "A divisor of twelve takes zero, one or two twos, and zero or one three. That's three times two choices.",
+    "Six divisors: one, two, three, four, six, twelve. So add one to each exponent, then multiply!"
+   ]
+  },
+  {
+   "id": "sol1-square",
+   "hold": 0.6,
+   "lines": [
+    "Now call the two primes p and q, so n is p to the a, times q to the b.",
+    "Squaring doubles every exponent: n squared is p to the two a, times q to the two b.",
+    "Its divisor count is two a plus one, times two b plus one. That must be fifteen.",
+    "Each factor is odd, and at least three, because both primes really appear in n.",
+    "Fifteen is one times fifteen, or three times five. A factor of one would mean a prime is missing.",
+    "So it's three times five. Two a plus one is three, so a is one. Two b plus one is five, so b is two."
+   ]
+  },
+  {
+   "id": "sol1-cube",
+   "hold": 1.2,
+   "lines": [
+    "That makes n equal to p times q squared. Twelve fits: three times two squared!",
+    "Cubing triples every exponent: n cubed is p cubed, times q to the sixth.",
+    "Add one to each exponent: three plus one is four, and six plus one is seven.",
+    "Multiply them, and the number of divisors of n cubed is…",
+    "Twenty-eight!",
+    "Check it on twelve. Twelve squared is one hundred forty-four: two to the fourth times three squared. Five times three, fifteen.",
+    "Twelve cubed is one thousand seven hundred twenty-eight: two to the sixth times three cubed. Seven times four, twenty-eight!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the cube check",
+   "hold": 0.8,
+   "lines": [
+    "Here's a fast check. In any cube, every exponent is a multiple of three.",
+    "So each plus-one factor is one more than a multiple of three: four, seven, ten, and so on.",
+    "Why does the product stay that way? Picture four times seven as three plus one, times six plus one.",
+    "Every piece of that product is a multiple of three, except one times one. Twenty-eight is twenty-seven plus one!",
+    "Twenty is eighteen plus two. Twenty-four, thirty and forty-five are multiples of three. They all fail!",
+    "When would you pick this one? To double-check any cube's divisor count in seconds."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Twenty-four comes from forgetting the plus one on the six: four times six.",
+    "A divisor can use zero up to six copies of q. That's seven choices, not six.",
+    "Forty-five is what you'd get if you multiplied fifteen by three, because of the cube.",
+    "Thirty is what you'd get if you doubled fifteen, thinking one more power doubles the count.",
+    "But a count never just scales. Change the exponents first, then add one to each, then multiply.",
+    "Twenty is what you'd get if you cubed p, but left q at the fourth power from n squared: four times five."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: twenty-one divisors",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Again, n has exactly two different prime factors. This time, n squared has twenty-one divisors.",
+    "How many positive divisors does n cubed have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Twenty-one divisors: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Twenty-one is three times seven. One times twenty-one would leave a prime out.",
+    "Two a plus one is three, so a is one. Two b plus one is seven, so b is three.",
+    "Cubing gives exponents three and nine. Add one to each: four and ten.",
+    "Multiply them, and the number of divisors of n cubed is…",
+    "Forty!",
+    "Forty is thirty-nine plus one, so the cube check passes too."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: work back from the count for n squared to the exponents, then rebuild the cube.",
+    "Each count is the same rule: add one to each exponent, then multiply.",
+    "Cube a number of your own, and test the cube check. Talk soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "A divisor of twelve takes zero, one or two twos, and zero or one three. That's three times two choices.": "A divisor of 12 takes 0, 1 or 2 twos, and 0 or 1 three. That's 3 × 2 choices.",
+  "Its square, n squared, has exactly fifteen positive divisors. How many positive divisors does n cubed have?": "Its square, n², has exactly 15 positive divisors. How many positive divisors does n³ have?",
+  "We know one divisor count, for n squared. We want another count, for n cubed.": "We know one divisor count, for n². We want another count, for n³.",
+  "Now call the two primes p and q, so n is p to the a, times q to the b.": "Now call the two primes p and q, so n is pᵃ × qᵇ.",
+  "Squaring doubles every exponent: n squared is p to the two a, times q to the two b.": "Squaring doubles every exponent: n² is p²ᵃ × q²ᵇ.",
+  "Its divisor count is two a plus one, times two b plus one. That must be fifteen.": "Its divisor count is (2a + 1) × (2b + 1). That must be 15.",
+  "So it's three times five. Two a plus one is three, so a is one. Two b plus one is five, so b is two.": "So it's 3 × 5. 2a + 1 is 3, so a is 1. 2b + 1 is 5, so b is 2.",
+  "That makes n equal to p times q squared. Twelve fits: three times two squared!": "That makes n equal to p × q². 12 fits: 3 × 2²!",
+  "Cubing triples every exponent: n cubed is p cubed, times q to the sixth.": "Cubing triples every exponent: n³ is p³ × q⁶.",
+  "Multiply them, and the number of divisors of n cubed is…": "Multiply them, and the number of divisors of n³ is…",
+  "Check it on twelve. Twelve squared is one hundred forty-four: two to the fourth times three squared. Five times three, fifteen.": "Check it on 12. 12² is 144: 2⁴ × 3². 5 times 3, 15.",
+  "Twelve cubed is one thousand seven hundred twenty-eight: two to the sixth times three cubed. Seven times four, twenty-eight!": "12³ is 1728: 2⁶ × 3³. 7 times 4, 28!",
+  "Why does the product stay that way? Picture four times seven as three plus one, times six plus one.": "Why does the product stay that way? Picture 4 × 7 as (3 + 1) × (6 + 1).",
+  "Twenty-four comes from forgetting the plus one on the six: four times six.": "24 comes from forgetting the +1 on the 6: 4 × 6.",
+  "Twenty is what you'd get if you cubed p, but left q at the fourth power from n squared: four times five.": "20 is what you'd get if you cubed p, but left q at the fourth power from n²: 4 × 5.",
+  "Your turn! Again, n has exactly two different prime factors. This time, n squared has twenty-one divisors.": "Your turn! Again, n has exactly 2 different prime factors. This time, n² has 21 divisors.",
+  "How many positive divisors does n cubed have?": "How many positive divisors does n³ have?",
+  "Two a plus one is three, so a is one. Two b plus one is seven, so b is three.": "2a + 1 is 3, so a is 1. 2b + 1 is 7, so b is 3."
+ }
+}

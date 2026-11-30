@@ -1,0 +1,194 @@
+{
+ "title": "25 Dots, 2 Picks: a Whole Number Apart? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twenty-five dots, two picked at random. What are the chances they land a whole number apart?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: twenty-five dots form a square array, five rows of five.",
+    "Neighboring dots are one unit apart. Two different dots are picked at random.",
+    "What is the probability that the distance between them is a whole number?",
+    "Is it one over three, twenty-six over seventy-five, nine over twenty-five, two over five, or one over two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Probability is good pairs over all pairs. And whole number means one, two, three, and so on."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: sort the pairs",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, all the pairs. Pick a dot: twenty-five choices. Then another: twenty-four.",
+    "Twenty-five times twenty-four is six hundred. But each pair shows up twice, once in each order.",
+    "Six hundred over two: three hundred pairs in all."
+   ]
+  },
+  {
+   "id": "sol1-rows",
+   "hold": 0.5,
+   "lines": [
+    "Now the good pairs. Two dots in the same row are easy: their distance is the gap, from one to four.",
+    "A row has five dots, so five times four over two, ten pairs. Five rows make fifty pairs.",
+    "Columns work the same way: fifty more. That's one hundred straight pairs, all whole."
+   ]
+  },
+  {
+   "id": "sol1-slants",
+   "hold": 0.6,
+   "lines": [
+    "Now the slanted pairs. Each is the long side of a right triangle: some steps across, some down.",
+    "Across and down can each be one, two, three or four. Their squares are one, four, nine and sixteen.",
+    "By Pythagoras, distance squared is across squared plus down squared. It must be a perfect square.",
+    "One plus one is two, not a square. Keep trying, and the only winner is nine plus sixteen, twenty-five!",
+    "So a slant is whole only for three across and four down, or four across and three down. Distance five!",
+    "Take a box three across and four down. It fits in two spots side to side, and one spot top to bottom.",
+    "Each box has two diagonals, and each diagonal is one pair. Two boxes, four pairs.",
+    "Turn the box sideways, four across and three down: four more. That's eight slanted pairs."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "One hundred plus eight is one hundred eight good pairs, out of three hundred.",
+    "Divide the top and bottom by twelve, and the probability is <short pause>",
+    "Nine over twenty-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: dot by dot",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: stand on each dot and count its partners. Four in its row, four in its column.",
+    "That's eight for every dot. Twenty-five dots times eight is two hundred.",
+    "Slanted partners hide near the corners. Each corner has two. The eight dots beside a corner have one each.",
+    "Four corners times two, plus eight times one, is sixteen. Two hundred plus sixteen is two hundred sixteen.",
+    "That counts every pair from both ends, so compare it with six hundred ordered picks. Nine over twenty-five again!",
+    "When would you pick this way? When pairs are easier to see from a single dot."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "One over three is one hundred out of three hundred: rows and columns only.",
+    "The slanted three, four, five pairs are easy to miss, but their distance is whole too.",
+    "Twenty-six over seventy-five is one hundred four over three hundred. That's what you get using only one diagonal per box.",
+    "Each box has two diagonals. Forget a diagonal, and you find four slanted pairs instead of eight.",
+    "Two over five is one hundred twenty over three hundred. That's what you'd get treating the two long diagonals like rows.",
+    "Two long diagonals, ten pairs each, makes twenty. But diagonal neighbors are root two apart, not whole.",
+    "One over two is what you'd get thinking: it's whole or it isn't, so it must be an even split.",
+    "But two outcomes don't have to be equally likely. Half of three hundred is one hundred fifty, not one hundred eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a four by four array",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now sixteen dots form a four by four array, still one unit apart.",
+    "Two different dots are picked at random. What's the probability their distance is a whole number?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four by four: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Sixteen times fifteen over two: one hundred twenty pairs.",
+    "Each row of four makes four times three over two, six pairs. Four rows: twenty-four. Columns: twenty-four more.",
+    "Now the slants. Every gap is at most three, and no pair from one, four, nine adds to a square. No slants this time!",
+    "So it's forty-eight good pairs out of one hundred twenty. That's <short pause>",
+    "Two over five! A trap last time, but right for this grid."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: straight pairs are always whole. Slants need a whole-number right triangle, like three, four, five.",
+    "Count both kinds, then divide by all the pairs.",
+    "Next time you see a dot grid, go hunting for three, four, five triangles!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: twenty-five dots form a square array, five rows of five.": "Today's AMC 8-style puzzle: 25 dots form a square array, 5 rows of 5.",
+  "Neighboring dots are one unit apart. Two different dots are picked at random.": "Neighboring dots are 1 unit apart. 2 different dots are picked at random.",
+  "Is it one over three, twenty-six over seventy-five, nine over twenty-five, two over five, or one over two?": "Is it 1/3, 26/75, 9/25, 2/5, or 1/2?",
+  "Probability is good pairs over all pairs. And whole number means one, two, three, and so on.": "Probability is good pairs over all pairs. And whole number means 1, 2, 3, and so on.",
+  "Welcome back! First, all the pairs. Pick a dot: twenty-five choices. Then another: twenty-four.": "Welcome back! First, all the pairs. Pick a dot: 25 choices. Then another: 24.",
+  "Twenty-five times twenty-four is six hundred. But each pair shows up twice, once in each order.": "25 times 24 is 600. But each pair shows up twice, once in each order.",
+  "Six hundred over two: three hundred pairs in all.": "600 over 2: 300 pairs in all.",
+  "Now the good pairs. Two dots in the same row are easy: their distance is the gap, from one to four.": "Now the good pairs. 2 dots in the same row are easy: their distance is the gap, from 1 to 4.",
+  "A row has five dots, so five times four over two, ten pairs. Five rows make fifty pairs.": "A row has 5 dots, so 5 times 4 over 2, 10 pairs. 5 rows make 50 pairs.",
+  "Columns work the same way: fifty more. That's one hundred straight pairs, all whole.": "Columns work the same way: 50 more. That's 100 straight pairs, all whole.",
+  "Across and down can each be one, two, three or four. Their squares are one, four, nine and sixteen.": "Across and down can each be 1, 2, 3 or 4. Their squares are 1, 4, 9 and 16.",
+  "One plus one is two, not a square. Keep trying, and the only winner is nine plus sixteen, twenty-five!": "1 plus 1 is 2, not a square. Keep trying, and the only winner is 9 plus 16, 25!",
+  "So a slant is whole only for three across and four down, or four across and three down. Distance five!": "So a slant is whole only for 3 across and 4 down, or 4 across and 3 down. Distance 5!",
+  "Take a box three across and four down. It fits in two spots side to side, and one spot top to bottom.": "Take a box 3 across and 4 down. It fits in 2 spots side to side, and 1 spot top to bottom.",
+  "Each box has two diagonals, and each diagonal is one pair. Two boxes, four pairs.": "Each box has 2 diagonals, and each diagonal is 1 pair. 2 boxes, 4 pairs.",
+  "Turn the box sideways, four across and three down: four more. That's eight slanted pairs.": "Turn the box sideways, 4 across and 3 down: 4 more. That's 8 slanted pairs.",
+  "One hundred plus eight is one hundred eight good pairs, out of three hundred.": "100 plus 8 is 108 good pairs, out of 300.",
+  "Divide the top and bottom by twelve, and the probability is <short pause>": "Divide the top and bottom by 12, and the probability is…",
+  "Nine over twenty-five!": "9/25!",
+  "Here's another way: stand on each dot and count its partners. Four in its row, four in its column.": "Here's another way: stand on each dot and count its partners. 4 in its row, 4 in its column.",
+  "That's eight for every dot. Twenty-five dots times eight is two hundred.": "That's 8 for every dot. 25 dots times 8 is 200.",
+  "Slanted partners hide near the corners. Each corner has two. The eight dots beside a corner have one each.": "Slanted partners hide near the corners. Each corner has 2. The 8 dots beside a corner have 1 each.",
+  "Four corners times two, plus eight times one, is sixteen. Two hundred plus sixteen is two hundred sixteen.": "4 corners times 2, plus 8 times 1, is 16. 200 plus 16 is 216.",
+  "That counts every pair from both ends, so compare it with six hundred ordered picks. Nine over twenty-five again!": "That counts every pair from both ends, so compare it with 600 ordered picks. 9/25 again!",
+  "One over three is one hundred out of three hundred: rows and columns only.": "1/3 is 100 out of 300: rows and columns only.",
+  "The slanted three, four, five pairs are easy to miss, but their distance is whole too.": "The slanted 3-4-5 pairs are easy to miss, but their distance is whole too.",
+  "Twenty-six over seventy-five is one hundred four over three hundred. That's what you get using only one diagonal per box.": "26/75 is 104 over 300. That's what you get using only 1 diagonal per box.",
+  "Each box has two diagonals. Forget a diagonal, and you find four slanted pairs instead of eight.": "Each box has 2 diagonals. Forget a diagonal, and you find 4 slanted pairs instead of 8.",
+  "Two long diagonals, ten pairs each, makes twenty. But diagonal neighbors are root two apart, not whole.": "2 long diagonals, 10 pairs each, makes 20. But diagonal neighbors are √2 apart, not whole.",
+  "But two outcomes don't have to be equally likely. Half of three hundred is one hundred fifty, not one hundred eight.": "But 2 outcomes don't have to be equally likely. Half of 300 is 150, not 108.",
+  "Your turn! Now sixteen dots form a four by four array, still one unit apart.": "Your turn! Now 16 dots form a 4 by 4 array, still 1 unit apart.",
+  "Two different dots are picked at random. What's the probability their distance is a whole number?": "2 different dots are picked at random. What's the probability their distance is a whole number?",
+  "Sixteen times fifteen over two: one hundred twenty pairs.": "16 times 15 over 2: 120 pairs.",
+  "Each row of four makes four times three over two, six pairs. Four rows: twenty-four. Columns: twenty-four more.": "Each row of 4 makes 4 times 3 over 2, 6 pairs. 4 rows: 24. Columns: 24 more.",
+  "Now the slants. Every gap is at most three, and no pair from one, four, nine adds to a square. No slants this time!": "Now the slants. Every gap is at most 3, and no pair from 1, 4, 9 adds to a square. No slants this time!",
+  "So it's forty-eight good pairs out of one hundred twenty. That's <short pause>": "So it's 48 good pairs out of 120. That's…",
+  "The big idea: straight pairs are always whole. Slants need a whole-number right triangle, like three, four, five.": "The big idea: straight pairs are always whole. Slants need a whole-number right triangle, like 3-4-5.",
+  "Next time you see a dot grid, go hunting for three, four, five triangles!": "Next time you see a dot grid, go hunting for 3-4-5 triangles!",
+  "Twenty-five dots, two picked at random. What are the chances they land a whole number apart?": "25 dots, 2 picked at random. What are the chances they land a whole number apart?",
+  "Two over five is one hundred twenty over three hundred. That's what you'd get treating the two long diagonals like rows.": "2/5 is 120 over 300. That's what you'd get treating the 2 long diagonals like rows.",
+  "One over two is what you'd get thinking: it's whole or it isn't, so it must be an even split.": "1/2 is what you'd get thinking: it's whole or it isn't, so it must be an even split.",
+  "Two over five! A trap last time, but right for this grid.": "2/5! A trap last time, but right for this grid."
+ }
+}

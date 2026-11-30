@@ -302,7 +302,9 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   from `Composition.tsx` built on `lib/Thumb.tsx` `ThumbFrame` (example: `2026-11-01-incircle-radius-4`):
   chip "AMC 8 Practice" / "AMC 10 Practice", a 2–5 word hook at 96 px (the trap in red: "Think it's 81?", or the
   question in a few words: "How many squares?"), and the video's own figure, big, drawn with its helpers. Never the answer,
-  no captions, no paragraph text, no choice row. `render.sh` renders it (`<slug>-thumb`, 1280×720) into `poster.jpg`;
+  no captions, no paragraph text, no choice row. **Title and thumbnail are one unit: the thumb hook must not repeat the
+  title's words** (same promise, different words: title "Equal Areas, One Cut: How Long Is It?" → thumb "Split It Fair?",
+  not "How Long?"). At most 3–4 words on it; a 4th–5th word is a grey smear at feed size. `render.sh` renders it (`<slug>-thumb`, 1280×720) into `poster.jpg`;
   without a `Thumb` it falls back to a frame grab at `<poster_seconds>`. Look at it at phone size (scale 0.25): is the
   hook readable and the figure clear? For a published video, re-render with
   `npx remotion still src/index.ts <slug>-thumb ../videos/<slug>/poster.jpg --image-format=jpeg` (from `studio/`) and
@@ -317,7 +319,10 @@ In `studio/src/videos/<slug>/Composition.tsx`:
    "question_id": "amc_practice_amc8_geometry_template:c1-010",
    "posts": []}
   ```
-  **Title** (≤ 70 chars, hook first): `<hook> | <Contest> <topic in search words>`. The hook = the short's title idea
+  **Title** (≤ 60 chars, hook first): `<hook> | <Contest> <topic in search words>`. Desktop search cuts at ~60,
+  so past that the search words at the end disappear exactly where they matter; the hook should read on its own in ~40
+  (mobile feed). Write 5 title + thumb-hook pairs, pick the best, and say in one line why it beat the runner-up. At most
+  one ALL-CAPS word. A number or a name from the problem beats an adjective ("Seven Stairs", not "Tricky Stairs"). The hook = the short's title idea
   (the trap or the puzzle: "Think It's 81?", "Circles Through 9 Dots: It's Not 76!"); the end = what a parent types
   ("AMC 10 Geometry", "AMC 8 Counting"). Phone and suggested-video views show only ~40 chars, so the hook goes first
   (on 2026-11-18 all published titles moved from "<Contest> Practice: …" to this). Never the answer, no "Level N".
@@ -325,6 +330,9 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   `Free <Contest> skill check: https://vantee.ai/math-coach` (SAT: `More math practice: https://vantee.ai`); a blank line;
   then contest + topic + method in plain words, ending "(Level N of 5)" ("AMC 10 practice problem on the inradius of a
   triangle, solved with tangent lengths and Heron's formula."). Search reads the title and description; tags barely count.
+  **Query test**: write the 2–3 searches a parent or kid would type for this video ("AMC 8 inradius problem", "circle
+  inside triangle radius"); their key words must appear in the title or the first 3 description lines. If they don't,
+  fix the title, not the description.
   **`pinned_comment`** is required: post and pin it by hand after publishing (copy row on the site).
   `question_id` = `<bank file name without .json>:<question id>`, the same key `pick_question.py`
   prints. It is **required**: it links the video to its quiz-bank question (ids repeat across banks,
@@ -340,7 +348,8 @@ Send a fresh-context subagent (`model: "opus"`) the video, key frames, `narratio
    overlaps, clipped text, sync drift and loudness.
 5. **Packaging**: the full question is on screen by about 8 s; the hook names a real trap or fact (no invented
    statistic) and isn't the same pattern as the last 3 videos; the thumbnail reads at phone size and doesn't show
-   the answer; the title leads with the hook, ends with contest + topic search words, and doesn't give the answer away.
+   the answer; the title leads with the hook, ends with contest + topic search words, is ≤ 60 chars, and doesn't give
+   the answer away; the thumb hook shares no key word with the title; the query test passes.
 
 Fix the findings, then tell the user to preview at `./start.sh` → http://localhost:8000.
 Leave `meta.json` without `status` (= draft). The user reviews it and clicks "Mark ready to publish" or "Needs fix" on the site.

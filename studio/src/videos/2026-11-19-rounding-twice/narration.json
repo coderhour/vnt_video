@@ -1,0 +1,171 @@
+{
+ "title": "Round Once or Round Twice: Same Answer? | AMC 8 Arithmetic",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Jan and Tim start with the same number: zero point zero zero, zero point zero one, and so on, up to nine point nine nine.": "Jan and Tim start with the same number: 0.00, 0.01, and so on, up to 9.99.",
+  "Take two point three seven. Jan rounds it to two point four, then to two.": "Take 2.37. Jan rounds it to 2.4, then to 2.",
+  "Tim rounds two point three seven straight to two. Same answer, so it doesn't count.": "Tim rounds 2.37 straight to 2. Same answer, so it doesn't count.",
+  "Welcome back! Let's make a table for one block first: two point zero zero up to two point nine nine.": "Welcome back! Let's make a table for one block first: 2.00 up to 2.99.",
+  "Tim's rule is short. Below two point five, he gets two. From two point five up, he gets three.": "Tim's rule is short. Below 2.5, he gets 2. From 2.5 up, he gets 3.",
+  "Jan's first step sorts the numbers by tenths. Two point three five up to two point four four all become two point four.": "Jan's first step sorts the numbers by tenths. 2.35 up to 2.44 all become 2.4.",
+  "Then two point four rounds down to two. Tim gets two for all of those too.": "Then 2.4 rounds down to 2. Tim gets 2 for all of those too.",
+  "Next row: two point four five up to two point five four. All ten become two point five.": "Next row: 2.45 up to 2.54. All 10 become 2.5.",
+  "And two point five rounds UP. So Jan gets three for every number in this row.": "And 2.5 rounds UP. So Jan gets 3 for every number in this row.",
+  "But Tim gets three only from two point five. Below that, from two point four five to two point four nine, he gets two!": "But Tim gets 3 only from 2.5. Below that, from 2.45 to 2.49, he gets 2!",
+  "There are ten blocks, for whole parts zero through nine. Five troublemakers per block, times ten blocks.": "There are 10 blocks, for whole parts 0 through 9. Five troublemakers per block, times 10 blocks.",
+  "Tim switches at two point five. That's his cut-off.": "Tim switches at 2.5. That's his cut-off.",
+  "Work backwards: the smallest number that rounds to two point five is two point four five. That's Jan's cut-off.": "Work backwards: the smallest number that rounds to 2.5 is 2.45. That's Jan's cut-off.",
+  "They only split between the cut-offs: two point four five up to two point four nine. Five numbers, times ten blocks. Fifty again!": "They only split between the cut-offs: 2.45 up to 2.49. 5 numbers, times 10 blocks. 50 again!",
+  "Choice B, ten, is what you'd get if only the tie number itself, like two point four five, caused trouble.": "Choice B, 10, is what you'd get if only the tie number itself, like 2.45, caused trouble.",
+  "Choice C, forty-five, is what you'd get if you counted whole parts one to nine. That's only nine blocks.": "Choice C, 45, is what you'd get if you counted whole parts 1 to 9. That's only 9 blocks.",
+  "But zero counts too! Zero point four five: Jan gets one, and Tim gets zero.": "But zero counts too! 0.45: Jan gets 1, and Tim gets 0.",
+  "Choice E, fifty-five, is what you'd get if you counted zero through ten. That's eleven blocks.": "Choice E, 55, is what you'd get if you counted 0 through 10. That's 11 blocks.",
+  "But the list stops at nine point nine nine, so there's no ten block.": "But the list stops at 9.99, so there's no 10 block.",
+  "Your turn! Now the numbers go up by thousandths, from zero point zero zero zero to four point nine nine nine.": "Your turn! Now the numbers go up by thousandths, from 0.000 to 4.999.",
+  "Tim's cut-off is still two point five. So they split from two point four four five up to two point four nine nine.": "Tim's cut-off is still 2.5. So they split from 2.445 up to 2.499.",
+  "Four hundred ninety-nine minus four hundred forty-five, plus one, is fifty-five per block.": "499 minus 445, plus 1, is 55 per block.",
+  "Whole parts zero to four make five blocks. Fifty-five times five.": "Whole parts 0 to 4 make 5 blocks. 55 times 5.",
+  "Every other row matches. Even two point nine five goes to three point zero, then three. Tim gets three too.": "Every other row matches. Even 2.95 goes to 3.0, then 3. Tim gets 3 too.",
+  "That's one per block. But the number two point four six splits them too: Jan gets three, and Tim gets two.": "That's one per block. But the number 2.46 splits them too: Jan gets 3, and Tim gets 2.",
+  "Jan rounds up whenever her tenth reaches the number two point five.": "Jan rounds up whenever her tenth reaches the number 2.5.",
+  "The answer is <short pause>": "The answer is...",
+  "Fifty! Choice D.": "50! Choice D.",
+  "Two hundred seventy-five!": "275!",
+  "Work backwards. Jan's last step rounds up from two point five. That needs a hundredth of the number two point four five or more.": "Work backwards. Jan's last step rounds up from 2.5. That needs a hundredth of the number 2.45 or more.",
+  "And that needs a thousandth of two point four four five or more.": "And that needs a thousandth of 2.445 or more."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Rounding a number twice can land on a different whole number than rounding once."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Jan and Tim start with the same number: zero point zero zero, zero point zero one, and so on, up to nine point nine nine.",
+    "Jan rounds it to the nearest tenth. Then she rounds that to the nearest whole number.",
+    "Tim rounds it straight to the nearest whole number. A number ending in exactly five always rounds up.",
+    "For how many of the numbers do they get different answers?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Take two point three seven. Jan rounds it to two point four, then to two.",
+    "Tim rounds two point three seven straight to two. Same answer, so it doesn't count.",
+    "Our job: count the numbers where their answers DON'T match."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "chapter": "Solution 1: make a table",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's make a table for one block first: two point zero zero up to two point nine nine.",
+    "Tim's rule is short. Below two point five, he gets two. From two point five up, he gets three.",
+    "Jan's first step sorts the numbers by tenths. Two point three five up to two point four four all become two point four.",
+    "Then two point four rounds down to two. Tim gets two for all of those too.",
+    "Next row: two point four five up to two point five four. All ten become two point five.",
+    "And two point five rounds UP. So Jan gets three for every number in this row.",
+    "But Tim gets three only from two point five. Below that, from two point four five to two point four nine, he gets two!",
+    "Every other row matches. Even two point nine five goes to three point zero, then three. Tim gets three too."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "So each block has exactly five troublemakers. The whole number part doesn't change that.",
+    "There are ten blocks, for whole parts zero through nine. Five troublemakers per block, times ten blocks.",
+    "The answer is <short pause>",
+    "Fifty! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: find the cut-offs",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster way. Where does each friend switch from rounding down to rounding up?",
+    "Tim switches at two point five. That's his cut-off.",
+    "Jan rounds up whenever her tenth reaches the number two point five.",
+    "Work backwards: the smallest number that rounds to two point five is two point four five. That's Jan's cut-off.",
+    "Below both cut-offs, both round down. At or above both, both round up.",
+    "They only split between the cut-offs: two point four five up to two point four nine. Five numbers, times ten blocks. Fifty again!",
+    "When would you pick this one? When the rounding has more steps, so a table gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, five, is what you'd get if you counted just one block and stopped.",
+    "Choice B, ten, is what you'd get if only the tie number itself, like two point four five, caused trouble.",
+    "That's one per block. But the number two point four six splits them too: Jan gets three, and Tim gets two.",
+    "Choice C, forty-five, is what you'd get if you counted whole parts one to nine. That's only nine blocks.",
+    "But zero counts too! Zero point four five: Jan gets one, and Tim gets zero.",
+    "Choice E, fifty-five, is what you'd get if you counted zero through ten. That's eleven blocks.",
+    "But the list stops at nine point nine nine, so there's no ten block.",
+    "Here's a great habit: always check the blocks at both ends of the list."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: round three times",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now the numbers go up by thousandths, from zero point zero zero zero to four point nine nine nine.",
+    "Jan rounds to the nearest hundredth, then tenth, then whole number. Fives still round up.",
+    "Tim still rounds straight to a whole number. How many numbers give different answers?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three times: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Work backwards. Jan's last step rounds up from two point five. That needs a hundredth of the number two point four five or more.",
+    "And that needs a thousandth of two point four four five or more.",
+    "Tim's cut-off is still two point five. So they split from two point four four five up to two point four nine nine.",
+    "Four hundred ninety-nine minus four hundred forty-five, plus one, is fifty-five per block.",
+    "Whole parts zero to four make five blocks. Fifty-five times five.",
+    "The answer is <short pause>",
+    "Two hundred seventy-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: find each rule's cut-off. Count between them in one block, then multiply.",
+    "Keep your rounding careful, and see you at the next puzzle!"
+   ]
+  }
+ ]
+}

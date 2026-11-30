@@ -1,0 +1,171 @@
+{
+ "title": "Multiply the Digits or Add Them: Same Answer? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Multiply the digits, or add them: same answer. Twenty-four numbers? Write them out!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "How many four-digit numbers have a digit product equal to their digit sum?",
+    "Here are the choices: four, six, twelve, eighteen, or twenty-four.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Take the number one, two, three, one. Multiply its digits: six. Add them: seven. So close, but no!",
+    "Our job: find every four-digit number where the two answers match, and count them."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-bound",
+   "chapter": "Solution 1: the biggest digit",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! First, no digit can be zero. A zero makes the product zero, but the first digit makes the sum at least one.",
+    "Now line up the digits from smallest to biggest, and call the biggest one d.",
+    "Each digit is at most d, so the sum is at most four times d.",
+    "The product is d times the other three digits. It equals the sum, so those three multiply to four or less!"
+   ]
+  },
+  {
+   "id": "sol1-test",
+   "hold": 0.6,
+   "lines": [
+    "Three digits that multiply to four or less: one, one, one, or one, one, two, or one, one, three.",
+    "Or one, one, four, or one, two, two. Let's test each with d.",
+    "One, one, one: the product is d, but the sum is d plus three. Never equal!",
+    "One, one, two: two d equals d plus four. So d is four!",
+    "One, one, three: three d equals d plus five. Then d is two and a half. Not a digit!",
+    "One, one, four: four d equals d plus six, so d is two. But d is the biggest, so it must be at least four. That fails!",
+    "Last, one, two, two: four d equals d plus five. That's not a whole number either.",
+    "So only one set works: one, one, two, four. Its product is eight, and its sum is eight too!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.8,
+   "lines": [
+    "Now let's make a list, sorted by the first digit.",
+    "Starting with one: the other three are one, two and four, in any order. Three times two times one is six numbers.",
+    "Starting with two: the four can sit in any of the last three spots. That's three numbers.",
+    "Starting with four: the two can sit in any of the last three spots. Three more.",
+    "Six plus three plus three is...",
+    "Twelve! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: place the big digits",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster count. Place the four first. It has four spots to choose from.",
+    "Then the two picks one of the three spots left. The matching ones fill the rest, in just one way.",
+    "Four times three is twelve. Same answer!",
+    "When would you pick this one? When a list would get too long to write out."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, twenty-four, is four times three times two times one, as if all four digits were different.",
+    "But swapping the two ones gives the very same number. So each number got counted twice. Twenty-four over two is twelve.",
+    "Choice B, six, is what you'd get if you divided by two twice, as if two digits repeated. Only the one repeats.",
+    "Choice A, four, is what you'd get if you slid the four around, but kept one, one, two stuck in that order.",
+    "Choice D, eighteen, is what you'd get if you also counted the digits one, one, three, three.",
+    "Its product is nine, but its sum is only eight. Two ones and two threes make six orders, listed here.",
+    "Adding them would push twelve up to eighteen."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five digits",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! How many FIVE-digit numbers have a digit product equal to their digit sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five digits: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Same plan. With five digits, the sum is at most five times the biggest digit d.",
+    "So the other four digits multiply to five or less. Testing each case, three sets work.",
+    "One, one, one, two, five makes ten both ways. One, one, one, three, three makes nine both ways.",
+    "And one, one, two, two, two makes eight both ways.",
+    "First set: the five has five spots, then the two has four. Five times four is twenty numbers.",
+    "Second set: five spots for the first three, then four for the other. But swapping the threes changes nothing. Twenty over two is ten.",
+    "Last set: choose two spots for the digit one, the same way. Ten more.",
+    "Twenty plus ten plus ten is...",
+    "Forty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when product equals sum, the digits besides the biggest multiply to at most the number of digits.",
+    "Find the digit sets, count their orders, and divide out swaps of repeated digits.",
+    "Try six digits on your own, and see you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice E, twenty-four, is four times three times two times one, as if all four digits were different.": "Choice E, 24, is 4 times 3 times 2 times 1, as if all 4 digits were different.",
+  "Welcome back! First, no digit can be zero. A zero makes the product zero, but the first digit makes the sum at least one.": "No digit can be 0: a 0 makes the product 0, but the first digit makes the sum at least 1.",
+  "Our job: find every four-digit number where the two answers match, and count them.": "Our job: find every four-digit number where the two answers match, and count them.",
+  "Three digits that multiply to four or less: one, one, one, or one, one, two, or one, one, three.": "3 digits that multiply to 4 or less: 1, 1, 1, or 1, 1, 2, or 1, 1, 3.",
+  "Or one, one, four, or one, two, two. Let's test each with d.": "Or 1, 1, 4, or 1, 2, 2. Let's test each with d.",
+  "One, one, one: the product is d, but the sum is d plus three. Never equal!": "1, 1, 1: the product is d, but the sum is d + 3. Never equal!",
+  "One, one, two: two d equals d plus four. So d is four!": "1, 1, 2: 2d = d + 4. So d is 4!",
+  "One, one, three: three d equals d plus five. Then d is two and a half. Not a digit!": "1, 1, 3: 3d = d + 5. Then d is 2 and a half. Not a digit!",
+  "One, one, four: four d equals d plus six, so d is two. But d is the biggest, so it must be at least four. That fails!": "1, 1, 4: 4d = d + 6, so d is 2. But d is the biggest, so it must be at least 4. That fails!",
+  "Last, one, two, two: four d equals d plus five. That's not a whole number either.": "Last, 1, 2, 2: 4d = d + 5. That's not a whole number either.",
+  "So only one set works: one, one, two, four. Its product is eight, and its sum is eight too!": "So only one set works: 1, 1, 2, 4. Its product is 8, and its sum is 8 too!",
+  "Starting with one: the other three are one, two and four, in any order. Three times two times one is six numbers.": "Starting with 1: the other 3 are 1, 2 and 4, in any order. 3 times 2 times 1 is 6 numbers.",
+  "Starting with two: the four can sit in any of the last three spots. That's three numbers.": "Starting with 2: the 4 can sit in any of the last 3 spots. That's 3 numbers.",
+  "Starting with four: the two can sit in any of the last three spots. Three more.": "Starting with 4: the 2 can sit in any of the last 3 spots. 3 more.",
+  "Then the two picks one of the three spots left. The matching ones fill the rest, in just one way.": "Then the 2 picks one of the 3 spots left. The matching 1s fill the rest, in just one way.",
+  "But swapping the two ones gives the very same number. So each number got counted twice. Twenty-four over two is twelve.": "Swapping the two 1s gives the same number, so each was counted twice. 24 over 2 is 12.",
+  "Choice B, six, is what you'd get if you divided by two twice, as if two digits repeated. Only the one repeats.": "Choice B, 6, is what you'd get if you divided by 2 twice, as if 2 digits repeated. Only the 1 repeats.",
+  "Choice A, four, is what you'd get if you slid the four around, but kept one, one, two stuck in that order.": "Choice A, 4, is what you'd get if you slid the 4 around, but kept 1, 1, 2 stuck in that order.",
+  "Choice D, eighteen, is what you'd get if you also counted the digits one, one, three, three.": "Choice D, 18, is what you'd get if you also counted the digits 1, 1, 3, 3.",
+  "Its product is nine, but its sum is only eight. Two ones and two threes make six orders, listed here.": "Its product is 9, but its sum is only 8. Two 1s and two 3s make 6 orders, listed here.",
+  "One, one, one, two, five makes ten both ways. One, one, one, three, three makes nine both ways.": "1, 1, 1, 2, 5 makes 10 both ways. 1, 1, 1, 3, 3 makes 9 both ways.",
+  "And one, one, two, two, two makes eight both ways.": "And 1, 1, 2, 2, 2 makes 8 both ways.",
+  "Second set: five spots for the first three, then four for the other. But swapping the threes changes nothing. Twenty over two is ten.": "Second set: 5 spots for the first 3, then 4 for the other. But swapping the 3s changes nothing. 20 over 2 is 10.",
+  "Last set: choose two spots for the digit one, the same way. Ten more.": "Last set: choose 2 spots for the digit 1, the same way. 10 more.",
+  "The big idea: when product equals sum, the digits besides the biggest multiply to at most the number of digits.": "If product equals sum, the digits besides the biggest multiply to at most the number of digits."
+ }
+}

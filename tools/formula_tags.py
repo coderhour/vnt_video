@@ -5,7 +5,12 @@ Usage: python3 tools/formula_tags.py batches <vnt repo> [--size N]   # questions
        python3 tools/formula_tags.py merge <vnt repo>                # tagger outputs -> videos/formula_links.json
        python3 tools/formula_tags.py stats                           # questions per tag
 
-Tags: videos/formula_tags.json (tag, name, slug, use_when). Every question sees every tag (both contests).
+Tags: videos/formula_tags.json (tag, name, slug, use_when). Every question sees every formula tag (both contests).
+Strategies (entries with "kind": "strategy", math-strategy skill) are tagged in their own pass: `batches --strategy TAG
+[--grep REGEX]` offers ONE strategy tag to AMC 8 questions not yet judged for it (optionally only those whose
+prompt/explanation matches REGEX), `merge --strategy TAG` writes videos/strategy_links.json (same shape as
+formula_links.json, at most one strategy per question; the first tag that claims a question keeps it).
+ponytail: one strategy per pass; a combined pass over all strategies is cheaper once several exist.
 Batches: tools/.formula_tags/in/<n>.json; a tagger (a Haiku agent) writes tools/.formula_tags/out/<n>.json as
 {"results": [{"q": "<bank>:<id>", "formulas": [{"tag", "why"}]}]} (0-3 tags, most important first).
 videos/formula_links.json: {"<bank>:<id>": {"prompt_sha256", "formulas": [tag...], "why": [...]}}. A question whose
@@ -15,12 +20,14 @@ a scratch script; a re-batched question is tagged by Haiku alone, so rerun such 
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TAGS = ROOT / "videos/formula_tags.json"
 LINKS = ROOT / "videos/formula_links.json"
+STRATEGY_LINKS = ROOT / "videos/strategy_links.json"
 WORK = Path(__file__).resolve().parent / ".formula_tags"
 MAX_TAGS = 3
 EXPLANATION_CHARS = 1500
@@ -35,7 +42,7 @@ def contest(bank):
 
 
 def tags_for(c, tags):
-    return list(tags)  # both contests see every tag (AMC 10 videos on AMC 8 questions too, 2026-11-19)
+    return [t for t in tags if t.get("kind") != "strategy"]  # both contests see every formula tag (2026-11-19)
 
 
 def load_json(p, default):
@@ -52,12 +59,19 @@ def questions(vnt):
     return out
 
 
-def batches(vnt, size):
+def batches(vnt, size, strategy=None, grep=None):
     tags = json.loads(TAGS.read_text())
-    links = load_json(LINKS, {})
+    links = load_json(STRATEGY_LINKS if strategy else LINKS, {})
+    judged = load_json(WORK / "judged.json", {}).get(strategy, {}) if strategy else {}
     todo = {"amc8": [], "amc10": []}
     for key, c, q in questions(vnt):
-        if links.get(key, {}).get("prompt_sha256") != sha(q["prompt"]):
+        if strategy:
+            text = q["prompt"] + " " + q.get("explanation", "") + " " + q.get("key_idea", "")
+            if c != "amc8" or key in links or judged.get(key) == sha(q["prompt"]) or (grep and not re.search(grep, text, re.I)):
+                continue
+            todo[c].append({"q": key, "prompt": q["prompt"], "key_idea": q.get("key_idea", ""),
+                            "explanation": q.get("explanation", "")[:EXPLANATION_CHARS]})
+        elif links.get(key, {}).get("prompt_sha256") != sha(q["prompt"]):
             todo[c].append({"q": key, "prompt": q["prompt"], "key_idea": q.get("key_idea", ""),
                             "explanation": q.get("explanation", "")[:EXPLANATION_CHARS]})
     inp = WORK / "in"
@@ -67,16 +81,20 @@ def batches(vnt, size):
             old.unlink()
     n = 0
     for c, qs in todo.items():
-        tl = [{"tag": t["tag"], "use_when": t["use_when"]} for t in tags_for(c, tags)]
+        tl = [{"tag": t["tag"], "use_when": t["use_when"]} for t in (
+            [x for x in tags if x["tag"] == strategy] if strategy else tags_for(c, tags))]
+        assert tl, f"unknown tag {strategy}"
         for i in range(0, len(qs), size):
             (inp / f"{n:04d}.json").write_text(json.dumps({"contest": c, "tags": tl, "questions": qs[i:i + size]}, ensure_ascii=False))
             n += 1
     print(json.dumps({"batches": n, "amc8": len(todo["amc8"]), "amc10": len(todo["amc10"]), "dir": str(inp)}))
 
 
-def merge(vnt):
-    tags = {t["tag"] for t in json.loads(TAGS.read_text())}
-    links = load_json(LINKS, {})
+def merge(vnt, strategy=None):
+    tags = {strategy} if strategy else {t["tag"] for t in json.loads(TAGS.read_text()) if t.get("kind") != "strategy"}
+    links = load_json(STRATEGY_LINKS if strategy else LINKS, {})
+    judged_all = load_json(WORK / "judged.json", {})
+    judged = judged_all.setdefault(strategy, {}) if strategy else {}
     prompts = {key: (c, q["prompt"]) for key, c, q in questions(vnt)}
     done = bad = missing = 0
     for f in sorted((WORK / "in").glob("*.json")):
@@ -98,16 +116,22 @@ def merge(vnt):
                 if ok:
                     seen.add(t)
                     fs.append((t, str(x.get("why", ""))[:200]))
-            fs = fs[:MAX_TAGS]
-            links[key] = {"prompt_sha256": sha(prompt), "formulas": [t for t, _ in fs], "why": [w for _, w in fs]}
+            fs = fs[:1 if strategy else MAX_TAGS]
             done += 1
-    LINKS.write_text(json.dumps(dict(sorted(links.items())), indent=1, ensure_ascii=False) + "\n")
+            if strategy:  # only questions that got the strategy go in strategy_links; every judged one is remembered
+                judged[key] = sha(prompt)
+                if not fs:
+                    continue
+            links[key] = {"prompt_sha256": sha(prompt), "formulas": [t for t, _ in fs], "why": [w for _, w in fs]}
+    (STRATEGY_LINKS if strategy else LINKS).write_text(json.dumps(dict(sorted(links.items())), indent=1, ensure_ascii=False) + "\n")
+    if strategy:
+        (WORK / "judged.json").write_text(json.dumps(judged_all, indent=1) + "\n")
     print(json.dumps({"merged": done, "missing": missing, "invalid_tags_dropped": bad, "total": len(links)}))
     return missing
 
 
 def stats():
-    links = load_json(LINKS, {})
+    links = {**load_json(LINKS, {}), **{k + " (strategy)": v for k, v in load_json(STRATEGY_LINKS, {}).items()}}
     count = {}
     for v in links.values():
         for t in v["formulas"]:
@@ -122,13 +146,17 @@ def main():
     b = sub.add_parser("batches")
     b.add_argument("vnt")
     b.add_argument("--size", type=int, default=100)
-    sub.add_parser("merge").add_argument("vnt")
+    b.add_argument("--strategy")
+    b.add_argument("--grep")
+    m = sub.add_parser("merge")
+    m.add_argument("vnt")
+    m.add_argument("--strategy")
     sub.add_parser("stats")
     a = ap.parse_args()
     if a.cmd == "batches":
-        batches(a.vnt, a.size)
+        batches(a.vnt, a.size, a.strategy, a.grep)
     elif a.cmd == "merge":
-        sys.exit(1 if merge(a.vnt) else 0)
+        sys.exit(1 if merge(a.vnt, a.strategy) else 0)
     else:
         stats()
 

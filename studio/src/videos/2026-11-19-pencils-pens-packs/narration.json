@@ -1,0 +1,176 @@
+{
+ "title": "Pencils, Pens and Identical Packs | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Mr. Cho is packing pencils and pens into matching gift packs for his class."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 8-style puzzle, he has sixty pencils and n pens.",
+    "The number n is a whole number from one to one hundred.",
+    "The greatest number of identical packs he can make, using all of them, is six.",
+    "How many values of n are possible? Three, four, five, six, or sixteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Identical means every pack gets the same number of pencils and the same number of pens,",
+    "with nothing left over.",
+    "And six is the MOST packs possible.",
+    "In math words, six is the greatest common factor of sixty and the letter n."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: list and cross out",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! The number of packs must split sixty AND split n evenly.",
+    "Six packs works, so n is a multiple of six. Let's make a list: six, twelve, eighteen, all the way to ninety-six.",
+    "That's sixteen numbers, because six times sixteen is ninety-six. Six times seventeen is one hundred two, too big."
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "hold": 0.6,
+   "lines": [
+    "But six must be the MOST packs. Which bigger numbers of packs split sixty evenly?",
+    "Ten, twelve, fifteen, twenty, thirty and sixty. If one of these also splits n, it beats six.",
+    "With twelve packs, every multiple of twelve splits evenly.",
+    "Cross out twelve, twenty-four, and so on up to ninety-six. That's eight numbers.",
+    "Ten, fifteen, twenty, thirty and sixty are all multiples of five. They only split numbers ending in zero or five.",
+    "Sixty is already out. Thirty and ninety end in zero, and ten packs split both. Cross them out too.",
+    "Sixteen numbers, minus eight, minus two more.",
+    "That leaves...",
+    "Six values! Choice D.",
+    "They are six, eighteen, forty-two, fifty-four, sixty-six and seventy-eight."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: open the packs",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Sixty pencils in six packs means ten pencils in each pack.",
+    "Say each pack also gets k pens. Then n is six times k, and k is at most sixteen, like our list.",
+    "If the pen count k and ten both have a factor of two, cut every pack in half. That makes twelve packs!",
+    "If they both have a factor of five, cut every pack into five smaller ones. That makes thirty packs!",
+    "Ten is two times five. So k must be odd, and not a multiple of five.",
+    "Then six is the most packs, just like our list showed.",
+    "The odd numbers up to sixteen are one, three, five, seven, nine, eleven, thirteen and fifteen.",
+    "Cross out five and fifteen. Six values of k are left, so six values of n. Same answer!",
+    "When would you pick this one? When the limit is big, and a list of multiples would get long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, sixteen, is what you'd get if you kept every multiple of six. But twelve pens allow twelve packs!",
+    "Choice B, four, is what you'd get if k had to share no factor with sixty. That crosses out eighteen and fifty-four.",
+    "But try eighteen pens. The bigger factors of eighteen are nine and eighteen, and neither splits sixty. Six is still the most!",
+    "Choice A, three, is what you'd get if you also dropped six from that list of four. Six pens, one per pack, is fine!",
+    "Choice C, five, is what you'd get if you checked k against six, the number of packs, instead of the ten pencils.",
+    "That keeps thirty, but thirty pens allow thirty packs. And it wrongly drops eighteen and fifty-four.",
+    "So here's a great habit.",
+    "Compare the pens per pack with the pencils INSIDE each pack, not with the number of packs."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ninety pencils",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now Mr. Cho has ninety pencils, and n is still a whole number from one to one hundred.",
+    "The greatest number of identical packs is still six. How many values of n are possible?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Ninety pencils: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Ninety pencils in six packs is fifteen pencils per pack. Again n is six times k, with k up to sixteen.",
+    "Fifteen is three times five. So k can't be a multiple of three, or a multiple of five.",
+    "This time even numbers are fine! Cross out three, six, nine, twelve and fifteen. That's five numbers.",
+    "Then cross out five and ten. Fifteen is already gone. Sixteen minus five, minus two.",
+    "That leaves...",
+    "Nine values of n!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: write n as six times k, the number of packs times the pens in each pack.",
+    "Six stays the most packs exactly when k shares no factor bigger than one with the pencils per pack.",
+    "Count those values of k.",
+    "Next time you share snacks, count the packs first. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "In this AMC 8-style puzzle, he has sixty pencils and n pens.": "In this AMC 8-style puzzle, he has 60 pencils and n pens.",
+  "Welcome back! The number of packs must split sixty AND split n evenly.": "Welcome back! The number of packs must split 60 AND split n evenly.",
+  "Six packs works, so n is a multiple of six. Let's make a list: six, twelve, eighteen, all the way to ninety-six.": "6 packs works, so n is a multiple of 6. Let's make a list: 6, 12, 18, all the way to 96.",
+  "That's sixteen numbers, because six times sixteen is ninety-six. Six times seventeen is one hundred two, too big.": "That's 16 numbers, because 6 times 16 is 96. 6 times 17 is 102, too big.",
+  "But six must be the MOST packs. Which bigger numbers of packs split sixty evenly?": "But 6 must be the MOST packs. Which bigger numbers of packs split 60 evenly?",
+  "Ten, twelve, fifteen, twenty, thirty and sixty. If one of these also splits n, it beats six.": "10, 12, 15, 20, 30 and 60. If one of these also splits n, it beats 6.",
+  "Sixteen numbers, minus eight, minus two more.": "16 numbers, minus 8, minus 2 more.",
+  "Six values! Choice D.": "6 values! Choice D.",
+  "They are six, eighteen, forty-two, fifty-four, sixty-six and seventy-eight.": "They are 6, 18, 42, 54, 66 and 78.",
+  "Here's a faster way. Sixty pencils in six packs means ten pencils in each pack.": "Here's a faster way. 60 pencils in 6 packs means 10 pencils in each pack.",
+  "Say each pack also gets k pens. Then n is six times k, and k is at most sixteen, like our list.": "Say each pack also gets k pens. Then n is 6 times k, and k is at most 16, like our list.",
+  "If the pen count k and ten both have a factor of two, cut every pack in half. That makes twelve packs!": "If the pen count k and 10 both have a factor of 2, cut every pack in half. That makes 12 packs!",
+  "If they both have a factor of five, cut every pack into five smaller ones. That makes thirty packs!": "If they both have a factor of 5, cut every pack into 5 smaller ones. That makes 30 packs!",
+  "Ten is two times five. So k must be odd, and not a multiple of five.": "10 is 2 times 5. So k must be odd, and not a multiple of 5.",
+  "Then six is the most packs, just like our list showed.": "Then 6 is the most packs, just like our list showed.",
+  "The odd numbers up to sixteen are one, three, five, seven, nine, eleven, thirteen and fifteen.": "The odd numbers up to 16 are 1, 3, 5, 7, 9, 11, 13 and 15.",
+  "Cross out five and fifteen. Six values of k are left, so six values of n. Same answer!": "Cross out 5 and 15. 6 values of k are left, so 6 values of n. Same answer!",
+  "Choice E, sixteen, is what you'd get if you kept every multiple of six. But twelve pens allow twelve packs!": "Choice E, 16, is what you'd get if you kept every multiple of 6. But 12 pens allow 12 packs!",
+  "But try eighteen pens. The bigger factors of eighteen are nine and eighteen, and neither splits sixty. Six is still the most!": "But try 18 pens. The bigger factors of 18 are 9 and 18, and neither splits 60. 6 is still the most!",
+  "Choice A, three, is what you'd get if you also dropped six from that list of four. Six pens, one per pack, is fine!": "Choice A, 3, is what you'd get if you also dropped 6 from that list of 4. 6 pens, one per pack, is fine!",
+  "Choice C, five, is what you'd get if you checked k against six, the number of packs, instead of the ten pencils.": "Choice C, 5, is what you'd get if you checked k against 6, the number of packs, instead of the 10 pencils.",
+  "That keeps thirty, but thirty pens allow thirty packs. And it wrongly drops eighteen and fifty-four.": "That keeps 30, but 30 pens allow 30 packs. And it wrongly drops 18 and 54.",
+  "Ninety pencils in six packs is fifteen pencils per pack. Again n is six times k, with k up to sixteen.": "90 pencils in 6 packs is 15 pencils per pack. Again n is 6 times k, with k up to 16.",
+  "Fifteen is three times five. So k can't be a multiple of three, or a multiple of five.": "15 is 3 times 5. So k can't be a multiple of 3, or a multiple of 5.",
+  "This time even numbers are fine! Cross out three, six, nine, twelve and fifteen. That's five numbers.": "This time even numbers are fine! Cross out 3, 6, 9, 12 and 15. That's 5 numbers.",
+  "Then cross out five and ten. Fifteen is already gone. Sixteen minus five, minus two.": "Then cross out 5 and 10. 15 is already gone. 16 minus 5, minus 2.",
+  "Nine values of n!": "9 values of n!",
+  "The big idea: write n as six times k, the number of packs times the pens in each pack.": "The big idea: write n as 6 times k, the number of packs times the pens in each pack.",
+  "Ten, fifteen, twenty, thirty and sixty are all multiples of five. They only split numbers ending in zero or five.": "10, 15, 20, 30 and 60 are all multiples of 5. They only split numbers ending in 0 or 5.",
+  "Sixty is already out. Thirty and ninety end in zero, and ten packs split both. Cross them out too.": "60 is already out. 30 and 90 end in 0, and 10 packs split both. Cross them out too.",
+  "The number n is a whole number from one to one hundred.": "The number n is a whole number from 1 to 100.",
+  "Your turn! Now Mr. Cho has ninety pencils, and n is still a whole number from one to one hundred.": "Your turn! Now Mr. Cho has 90 pencils, and n is still a whole number from 1 to 100."
+ }
+}

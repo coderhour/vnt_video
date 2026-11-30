@@ -1,0 +1,164 @@
+{
+ "title": "Three Different Digits, Divisible by 3 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Mia has nine digit cards and wants a multiple of three. Count every number she could build!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: Mia picks three different digits from one to nine.",
+    "She arranges them to make a three-digit number. How many different ones are divisible by three?",
+    "Thirty, eighty-four, ninety, one hundred sixty-eight, or one hundred eighty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So: no zero, no repeats, and the number must be a multiple of three.",
+    "Here's the test for three: add the digits. If the total is a multiple of three, so is the number."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-groups",
+   "chapter": "Solution 1: sort by remainder",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's not test every number. Sort the digits by their remainder when divided by three.",
+    "Three, six and nine leave remainder zero. One, four and seven leave remainder one.",
+    "Two, five and eight leave remainder two. That's three groups of three digits.",
+    "For the digit total, the remainders are all we need. So which remainder mixes make a multiple of three?"
+   ]
+  },
+  {
+   "id": "sol1-mixes",
+   "hold": 0.6,
+   "lines": [
+    "All three from the zero group: zero plus zero plus zero is zero. That works!",
+    "All three from the one group: one plus one plus one is three. Works too!",
+    "All three from the two group: two plus two plus two is six. Also a multiple of three!",
+    "One from each group: zero plus one plus two is three. Yes! Any other mix fails.",
+    "The six other mixes total one, two, two, four, four or five. None is a multiple of three."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Now count the digit sets. All three from one group: each group gives just one set, so three sets.",
+    "One from each group: three choices, times three, times three. That's twenty-seven sets.",
+    "Three plus twenty-seven is thirty good sets of digits.",
+    "Each set makes three times two times one, six orders, all with the same digit total.",
+    "Thirty sets, six orders each. Thirty times six is…",
+    "One hundred eighty!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: build it digit by digit",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: build the number one digit at a time, and let the last digit fix the total.",
+    "Case one: the first two digits come from the same group, like one and four.",
+    "Two ones need a third one: one, one, one is the only good mix. So the last digit is seven. One choice.",
+    "Nine first digits, two groupmates each: eighteen pairs. One last digit each: eighteen numbers.",
+    "Case two: the first two digits come from different groups, like one and two.",
+    "Now the mix must be one from each group, so the last digit is any of the third group: three, six or nine.",
+    "Nine first digits, six picks from other groups: fifty-four pairs. Times three: one hundred sixty-two numbers.",
+    "Eighteen plus one hundred sixty-two gives one hundred eighty again!",
+    "When would you pick this one? When you'd rather count numbers directly than sets and orders."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Thirty is what you get if you count the digit sets but forget the orders.",
+    "But one, two, three and three, two, one are different numbers. Each set gives six.",
+    "Eighty-four is every set of three different digits: nine times eight times seven, over six.",
+    "That skips the test for three. A set like one, two, four totals seven, and fails.",
+    "Ninety gives each set only three orders: thirty times three. But three digits have six orders.",
+    "One hundred sixty-eight is what you'd get from a shortcut. Mia can make nine times eight times seven, five hundred four numbers.",
+    "A third of that is one hundred sixty-eight. But one in three only holds when digits may repeat. Here the count is more."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: digits one to eight",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules, but now Mia's digits run from one to eight.",
+    "How many different three-digit numbers divisible by three can she make?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to eight: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Regroup the eight cards. Three and six leave zero. One, four, seven leave one. Two, five, eight leave two.",
+    "The zero group has only two digits, so it can't give a set. The other two groups give one set each.",
+    "One from each group: two times three times three, eighteen sets.",
+    "Two plus eighteen is twenty sets, six orders each. That's…",
+    "One hundred twenty numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: sort the digits by remainder first. Then only a few remainder mixes can work.",
+    "Count the digit sets for each mix, then multiply by the orders.",
+    "Deal yourself three digit cards, add them up, and catch you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: Mia picks three different digits from one to nine.": "Today's AMC 8-style puzzle: Mia picks 3 different digits from 1 to 9.",
+  "So: no zero, no repeats, and the number must be a multiple of three.": "So: no 0, no repeats, and the number must be a multiple of 3.",
+  "Three, six and nine leave remainder zero. One, four and seven leave remainder one.": "3, 6 and 9 leave remainder 0. 1, 4 and 7 leave remainder 1.",
+  "Two, five and eight leave remainder two. That's three groups of three digits.": "2, 5 and 8 leave remainder 2. That's 3 groups of 3 digits.",
+  "All three from the zero group: zero plus zero plus zero is zero. That works!": "All 3 from the 0 group: 0 plus 0 plus 0 is 0. That works!",
+  "All three from the one group: one plus one plus one is three. Works too!": "All 3 from the 1 group: 1 plus 1 plus 1 is 3. Works too!",
+  "All three from the two group: two plus two plus two is six. Also a multiple of three!": "All 3 from the 2 group: 2 plus 2 plus 2 is 6. Also a multiple of 3!",
+  "Each set makes three times two times one, six orders, all with the same digit total.": "Each set makes 3 times 2 times 1, 6 orders, all with the same digit total.",
+  "Case one: the first two digits come from the same group, like one and four.": "Case 1: the first 2 digits come from the same group, like 1 and 4.",
+  "Case two: the first two digits come from different groups, like one and two.": "Case 2: the first 2 digits come from different groups, like 1 and 2.",
+  "Your turn! Same rules, but now Mia's digits run from one to eight.": "Your turn! Same rules, but now Mia's digits run from 1 to 8.",
+  "The zero group has only two digits, so it can't give a set. The other two groups give one set each.": "The 0 group has only 2 digits, so it can't give a set. The other 2 groups give one set each.",
+  "A third of that is one hundred sixty-eight. But one in three only holds when digits may repeat. Here the count is more.": "A third of that is 168. But 1 in 3 only holds when digits may repeat. Here the count is more.",
+  "One from each group: zero plus one plus two is three. Yes! Any other mix fails.": "One from each group: 0 plus 1 plus 2 is 3. Yes! Any other mix fails.",
+  "The six other mixes total one, two, two, four, four or five. None is a multiple of three.": "The 6 other mixes total 1, 2, 2, 4, 4 or 5. None is a multiple of 3.",
+  "Two ones need a third one: one, one, one is the only good mix. So the last digit is seven. One choice.": "Two 1s need a third 1: 1, 1, 1 is the only good mix. So the last digit is 7. One choice.",
+  "Regroup the eight cards. Three and six leave zero. One, four, seven leave one. Two, five, eight leave two.": "Regroup the 8 cards. 3 and 6 leave 0. 1, 4, 7 leave 1. 2, 5, 8 leave 2.",
+  "One hundred sixty-eight is what you'd get from a shortcut. Mia can make nine times eight times seven, five hundred four numbers.": "168 is what you'd get from a shortcut. Mia can make 9 times 8 times 7, 504 numbers."
+ }
+}

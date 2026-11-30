@@ -1,36 +1,60 @@
-# Core Strategies series: plan and spec (not started)
+# Core Strategies series: plan and spec (AMC 8 first; scripts written)
 
-Status: plan only, 2026-11-19. Nothing here is built yet. When starting, turn this into a `math-strategy` skill
-(copy the shape of `math-formula/SKILL.md`) and run the vnt part through `v-spec` / `v-ship` in `/home/brad/code/vnt`.
+Status, updated 2026-11-24: #1 casework made (video + short, not yet published or exported to vnt). #2–10 have scripts (narration.json, verify.py, brief.md, meta.json, challenges.json entries) but no voice or scenes yet. The vnt change and the tagging pass are still to do.
+Skill: `.claude/skills/math-strategy/SKILL.md`. Run the vnt part through `v-spec` / `v-ship` in `/home/brad/code/vnt`.
+Evidence: `strategies-research-amc8.md` beside this file (past-AMC 8 frequency, prep programs, test facts, real problems).
 
 ## Why
 
 The 2026-11-19 gap scan (Haiku read every AMC 8 / AMC 10 bank question with no formula video and named the one
-reusable idea it needs) found that the biggest gaps are **methods, not formulas**: casework alone unlocks 260
-questions. A Core Formula video can't teach these, because there is no statement to prove. A strategy video instead teaches
-*when to reach for the method* and *how to run it without losing cases*. Counts below are questions that need the
-strategy AND have no formula video; many already-tagged questions use these strategies too, so they are lower bounds.
+reusable idea it needs) found that the biggest gaps are **methods, not formulas**: casework alone unlocks 119 AMC 8
+questions. A Core Formula video can't teach these, because there is no statement to prove. A strategy video teaches
+*when to reach for the method* and *how to run it without losing cases*. On YouTube, nobody runs a one-method-per-video
+AMC 8 series: there is no AMC 8 video on parity, symmetry, extremal reasoning, logic puzzles or pairing (research §5).
 
-## Series list
+## Decisions
 
-One series for both contests ("AMC Core Strategies"; strategies aren't contest-specific). Examples come from both
-banks, with the ladder ending on an AMC 10-level example. Ids are `strat-<name>`. Order = questions served, prerequisites first.
+- **One series per contest**, like the formulas: "AMC 8 Core Strategies" first, AMC 10 later. Ids `amc8-strat-<name>`,
+  playlist "AMC 8 Core Strategies" (+ "… Shorts") in `videos/playlists.json`. Examples climb to AMC 8 level 5, not AMC 10.
+- **Complementary counting, pigeonhole, inclusion-exclusion stay formula videos** (already made); strategy videos link them.
+- **Test format and scoring are not re-taught**: the channel's "AMC 8 Explained: Format, Scoring and Test-Day Strategy" (`2026-11-05-amc8-guide`)
+  covers them; the answer-choice video links it.
 
-| id | strategy | gap Qs (AMC 8 / AMC 10) | difficulty 4–5 | core move | status |
-|---|---|---|---|---|---|
-| strat-casework | Casework | 260 (119 / 141) | 99 | split by one deciding feature; cases cover everything, never overlap | todo |
-| strat-parity | Parity (odd and even) | 107 (52 / 55) | 34 | track only odd/even; an impossible parity ends the search | todo |
-| strat-working-backward | Working backward | 75 (58 / 17) | 12 | start from the end state, undo each step in reverse | todo |
-| strat-estimate-bound | Estimation and bounding | 77 (48 / 29) | 17 | squeeze the answer between easy bounds, then test what's left | todo |
-| strat-restricted-arrangements | Arrangements with restrictions (glue and gap methods) | 70 (35 / 35) | 30 | glue "together" items; place others first and drop "apart" items in gaps | todo |
-| strat-patterns | Patterns and small cases | 60 (36 / 24) | 10 | try n = 1, 2, 3, 4, spot the cycle or rule, then justify it | todo |
-| strat-symmetry | Symmetry | 58 (14 / 44) | 18 | find the swap or reflection that leaves the problem unchanged; use it to halve or match | todo |
-| strat-substitution | Substitution (change of variables) | 55 (5 / 50) | 11 | rename the repeated chunk, solve the simpler problem, change back | todo |
-| strat-overcounting | Overcounting and double counting | 40 (11 / 29) | 26 | count each thing from the side that's easy, then divide by the repeats | todo |
-| strat-logic-games | Logic puzzles and games | 34 (23 / 11) | 10 | knights/liars by assuming one case; games by working back from losing positions | todo |
-| strat-invariants | Invariants and coloring | 31 (10 / 21) | 17 | find a quantity (or a checkerboard colouring) no move can change | todo |
+## AMC 8 Core Strategies (10 videos)
 
-Not planned: extremal principle (10 questions), "Other". Pigeonhole is a formula row (`amc8-pigeonhole`) in `formulas.md`.
+Evidence columns:
+- **past** = past AMC 8 problems with the strategy tag on Po-Shen Loh's LIVE concept index: 2015–2026 / all time
+  (1,025 problems, 1985–2026). Tags lean to topics, so these are lower bounds.
+- **bank** = Vantee AMC 8 bank (6,263 questions) supply: `gap` = questions with no formula video that need it (gap scan),
+  `skill` = questions with the matching bank skill tag.
+
+Order: the counting pair first (most app value), then the contest tactics that apply to almost every question,
+then the rest by past-contest frequency.
+
+| # | id | strategy | past (recent / all) | bank | signals in the question | core move | model problems (research §4) | status |
+|---|---|---|---|---|---|---|---|---|
+| 1 | amc8-strat-casework | Casework | 18 / 61 | gap 119; skill 499 (cases or complement) | "how many", a condition that changes with one choice | split by one deciding feature; cases cover everything, never overlap | 2022 #3, 2024 #17 (kings), 2013 #14 | 2026-11-22-casework |
+| 2 | amc8-strat-lists | Organized lists and trees | 5 / 20 | skill 285 (paths and lists) | small totals, "how many different", repeated steps | list in a fixed order (or a tree), cross out repeats | 2013 #8, 2024 #8, 2015 #13 | 2026-11-24-organized-lists |
+| 3 | amc8-strat-extreme | Push to the extreme | 22 / 70 | gap 10 (undercounted) | "least / greatest possible", "at most", "at least" | make everything else as big (or small) as allowed, then check it can happen | 2019 #7, 2012 #7, 2014 #24 | 2026-11-24-push-to-extreme |
+| 4 | amc8-strat-answer-choices | Use the answer choices (test, work backward, eliminate) | not tagged; working backward 1 / 13 | gap 58 (working backward) | "which of the following", five numbers, a process with a known end | plug in from the middle choice; undo the steps from the end; cross out what can't be | 2024 #5, 2016 #7, 2010 #21, 2013 #6 | 2026-11-24-answer-choices |
+| 5 | amc8-strat-estimate | Estimate and eliminate | 6 / 34 | skill 211 (compute and estimate) | "closest to", huge or ugly numbers, choices far apart | round to one digit / powers of 10, keep track of over or under | 2017 #4, 2023 #11, 2024 #22 | 2026-11-24-estimate |
+| 6 | amc8-strat-parity | Parity (odd and even) | 5 / 27 | gap 52; skill 134 | sums of primes, "is it possible", "even / odd" | track only odd/even; an impossible parity ends the search | 2014 #4, 2019 #18, 2014 #13, 2024 #7 | 2026-11-24-parity |
+| 7 | amc8-strat-patterns | Find the pattern | 3 / 14 | gap 36; skill 418 | huge position ("the 2026th"), repeating figures | try the first few, spot the cycle or rule, check it, then jump | 2009 #18, 2023 #16, 2023 #4 | 2026-11-24-find-the-pattern |
+| 8 | amc8-strat-logic | Logic puzzles | 9 / 28 | gap 23; skill 95 | clues, liars, who / which, win-loss tables | place the most fixed fact first; assume one case and look for a contradiction | 2017 #13, 2026 #10, 2020 #6, 2017 #8 | 2026-11-24-logic-puzzles |
+| 9 | amc8-strat-symmetry | Symmetry | 7 / 18 | gap 14 | "first ≥ second", folding, figures with mirror lines | find the swap that leaves it unchanged; use it to halve or match | 2011 #18, 2019 #6, 2023 #2 | 2026-11-24-symmetry |
+| 10 | amc8-strat-pairing | Pairing and grouping | 5 / 13 | – | long alternating sums, 1 + 2 + … with signs | pair terms that cancel or repeat, then count the pairs | 2018 #5, 2016 #8, 2026 #1 | 2026-11-24-pairing |
+
+Model problems are for shape only: examples come from the Vantee bank (`pick_question.py --grep`), never copied from MAA.
+
+Dropped for the AMC 8 (move to the AMC 10 list): invariants and coloring (5 / 0 past), substitution (gap 5),
+overcounting (gap 11), restricted arrangements (gap 35, but a counting technique: revisit as a formula row).
+Candidates if the series does well: "Draw a picture / make a table" (every program teaches it, no LIVE tag).
+
+## AMC 10 Core Strategies (later)
+
+Rows from the first plan, with AMC 10 gap counts: casework 141, symmetry 44, substitution 50, parity 55,
+overcounting 29, restricted arrangements 35, invariants and coloring 21, working backward 17, patterns 24, logic 11,
+estimate/bound 29. Research the AMC 10 the same way before fixing the list; reuse AMC 8 videos where the method is the same.
 
 ## Lesson structure (differences from math-formula)
 
@@ -56,11 +80,11 @@ cut needs no re-voicing (or keep the comment line and add it to `export_vnt.APP_
 
 ## vnt_video changes
 
-- `meta.json`: `"strategy": "strat-casework"` instead of `"formula"`, `"contest": "AMC"` for the playlist/tags (new
-  "AMC Core Strategies" playlist in `videos/playlists.json`, tags `AMC 8`, `AMC 10`, `math strategies`).
+- `meta.json`: `"strategy": "strat-casework"` instead of `"formula"`, `"contest": "AMC 8"`, playlist "AMC 8 Core Strategies"
+  (new id in `videos/playlists.json`), tags `AMC 8`, `math strategies`, the strategy name.
 - `videos/formula_tags.json`: add one entry per strategy with `"kind": "strategy"` (`tag`, `name`, `slug`, `use_when`).
   `use_when` names the signals, not the topic (casework fits almost everything if worded loosely).
-- Tagging (`tools/formula_tags.py`): strategy tags are offered to both contests. Rules for the tagger:
+- Tagging (`tools/formula_tags.py`): AMC 8 strategy tags are offered to AMC 8 questions (AMC 10 questions only once the AMC 10 list is decided). Rules for the tagger:
   - at most ONE strategy tag per question, and only when the explanation's main move IS that strategy;
   - formulas first, then the strategy; still at most 3 tags in total.
 
@@ -75,12 +99,17 @@ Builds on `quiz-formula-videos` (formula files, `formula_videos`, `watchFormula`
 - **Requirement: formula files carry a series.** A `"kind": "formula"` file MAY carry `"series"`: `"formula"` (default) or
   `"strategy"`. Any other value drops the file (`dropped/0`).
   - *Scenario:* a strategy file is registered and its links indexed like any formula file.
-- **Requirement: review entries say which series.** Each `formula_videos` entry carries `"series"`. The 3-entry cap is
-  shared, with formulas ranked before strategies when ranks tie.
-  - *Scenario:* a question tagged with Pythagorean (rank 1) and Casework (rank 2) reports both, the formula first.
-- **Requirement: button label per series.** The quiz challenge shows "Learn the formula: <name>" for formula entries
-  and "Learn the strategy: <name>" for strategy entries. The panel title matches.
-  - *Scenario:* the row shows "Learn the strategy: Casework", and the panel opens titled the same with no Ask.
+- **Requirement: review entries say which series.** Each `formula_videos` entry carries `"series"`. Order on the
+  review row (user's decision, 2026-11-22): the question's own video first ("Watch Vantee explain", step 1), then formula
+  videos, then strategy videos (both in step 2, before the lessons). Strategies sort after every formula regardless of
+  rank; the 3-entry cap counts formulas first, so a strategy shows only when fewer than 3 formulas are linked.
+  - *Scenario:* a question tagged with Pythagorean (rank 2) and Casework (rank 1) shows "Video: Pythagorean theorem"
+    before "Strategy: Casework".
+- **Requirement: button label per series.** Since the 2026-11-19 review redesign, formula buttons sit in step 2 "Practise
+  the skill" as "Video: <name>" (panel "Learn the formula: <name>"). Strategy entries show "Strategy: <name>" in the
+  same step, and the panel title is "Learn the strategy: <name>".
+  - *Scenario:* the row shows "Strategy: Casework" under Practise the skill, and the panel opens titled
+    "Learn the strategy: Casework" with no Ask.
 - **Requirement: tracking.** `quiz_video_opened` carries kind `formula` for both series, plus a `series` property.
   - *Scenario:* opening a strategy video tracks `series: "strategy"`.
 - **Tasks:** loader validation, `formula_videos_for` adds `series`, SDK sanitizer keeps it and `watchFormula` uses it
@@ -88,15 +117,14 @@ Builds on `quiz-formula-videos` (formula files, `formula_videos`, `watchFormula`
 
 ## Order of work
 
-1. Pilot one video (`strat-casework`) end to end, including the vnt change, before batching the rest.
-2. Then the tagging pass and the Sonnet check, then export. Measure precision before adding more strategies.
-3. Then the remaining rows in table order.
+1. Pilot `amc8-strat-casework` end to end (YouTube cut, app cut, the vnt change) before batching.
+2. Strategy tagging pass over all AMC 8 questions + the Sonnet re-check; measure precision before adding more tags.
+3. Then rows 2–10 in table order (each new video: tag pass for its strategy only, then export).
 
-Cost guide: about 750K tokens and 1.5 h of agent time per video (app-first explainer pilot). 11 videos ≈ 8M tokens.
+Cost guide: about 750K tokens and 1.5 h of agent time per video (app-first explainer pilot). 10 videos ≈ 7.5M tokens.
 
 ## Open questions
 
-- One series for both contests (planned), or AMC 8 / AMC 10 strategy series like the formula ones?
-- Should strategy buttons show on questions that already have a formula button, or only where no formula fits?
-- The 400 AMC 8 questions whose confirmed best video is an AMC 10 one (modular arithmetic and others; held, see the
-  2026-11-19 gap scan): allow AMC 10 videos for AMC 8 questions, or make AMC 8 versions?
+- Answer-choice video: the research found A and E are correct about half as often as B, C, D (14% vs 24%). Mention it as
+  a last-resort tiebreak for a blind guess, or leave it out as gaming the test?
+- The 400 AMC 8 questions whose best video is an AMC 10 one (held from the gap scan) are still undecided.

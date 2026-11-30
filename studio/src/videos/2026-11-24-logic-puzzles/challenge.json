@@ -1,0 +1,35 @@
+{
+ "source": "amc_practice_amc8_mock_test_template:c2-778",
+ "question": "Five people sit around a round table. Each is either a knight, who always tells the truth, or a liar, who always lies. Each person says, \"Both of my neighbors are liars.\" How many knights are at the table?",
+ "choices": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4"
+ ],
+ "answer": "C",
+ "say": "Five people sit around a round table. Each is a knight or a liar. Each one says, both of my neighbors are liars. How many knights are there?",
+ "explain": [
+  "A knight's neighbors are both liars, so no two knights sit side by side. Around five seats, that's at most two knights.",
+  "Zero or one knight fails: some liar would sit between two liars, and that liar's claim would be true.",
+  "Knight, liar, knight, liar, liar works for everyone. Two knights. The answer is C!"
+ ],
+ "steps": [
+  "$\\text{no two knights side by side} \\Rightarrow \\le 2$",
+  "$0 \\text{ or } 1 \\text{ knight: a liar tells the truth}$",
+  "$\\text{K L K L L} \\Rightarrow 2$"
+ ],
+ "short": {
+  "question": "Ava, Bob, Cora and Dan are each a knight, who always tells the truth, or a liar, who always lies. Ava says, \"Bob and Cora are the same type.\" Bob says, \"Dan is a liar.\" Cora says, \"Ava is a knight.\" Dan says, \"Exactly one of us four is a knight.\" How many of them are knights?",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": "D",
+  "say": "Now try this one! Ava, Bob, Cora and Dan are knights or liars. How many of them are knights?"
+ }
+}

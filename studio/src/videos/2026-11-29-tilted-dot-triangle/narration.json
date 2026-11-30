@@ -1,0 +1,164 @@
+{
+ "title": "Biggest Tilted Triangle on 16 Dots | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Rosa has a triangle with no level or upright side. How big can it get?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a grid has four rows of four dots, one unit apart.",
+    "A triangle has all three corners on these dots, and none of its sides is horizontal or vertical.",
+    "What is the largest possible area? Three, three and a half, four, four and a half, or five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Horizontal means level, like a shelf. Vertical means upright, like a wall.",
+    "So no two corners may share a row, and no two may share a column."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-box",
+   "chapter": "Solution 1: box it in",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Tilted triangles are hard to measure. So let's draw a level, upright box around one.",
+    "The triangle's area is the box's area, minus the leftover pieces around it.",
+    "The biggest box on this grid is three by three, with area nine.",
+    "A smaller box, like two by three, has area six. A triangle covers at most half its box, so three at most."
+   ]
+  },
+  {
+   "id": "sol1-corner",
+   "hold": 0.5,
+   "lines": [
+    "Now take the big box. It has four walls, but the triangle has only three corners.",
+    "The box hugs the triangle, so every wall touches a corner. So one corner touches two walls. It sits in a box corner!",
+    "Turn the grid so that corner is at the bottom left. The rule still works after turning.",
+    "The other two corners must touch the top wall and the right wall.",
+    "If one takes the top-right spot, the third is stuck inside, and the best is a thin sliver: area one and a half."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.0,
+   "lines": [
+    "Otherwise, the top corner sits one or two dots from the left. The right corner sits one or two up.",
+    "Top at two, right at two: cut off three, three, and one half. Only two and a half is left.",
+    "Top at one, right at two: cut off one and a half, three, and one. Three and a half is left. Flipped, the same.",
+    "Top at one, right at one: cut off one and a half, one and a half, and two. That's five in all.",
+    "Nine minus five leaves the largest possible area. <short pause>",
+    "Four!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the gap shortcut",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. The first gap is how far the top corner sits from the left wall.",
+    "The second gap is how far the right corner sits up from the bottom wall.",
+    "Double each cut-off piece into a rectangle. They cover the box, plus this corner patch twice.",
+    "The box is nine, so twice the triangle is eighteen, minus all that: nine, minus the two gaps multiplied.",
+    "To make the triangle bigger, make both gaps smaller. A gap of zero would give an area of four and a half.",
+    "But a zero gap puts a corner right above or beside the first: an upright or level side.",
+    "Not allowed!",
+    "The smallest legal gaps are one and one.",
+    "Nine minus one is eight. Half of eight is four. Same answer!",
+    "When would you pick this one? When you know the box and need the best corners fast."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, four and a half, is the biggest area on this grid if you ignore the rule.",
+    "But every triangle with that area has a level or upright side, like this one. Ruled out!",
+    "It's also what you would get if you read the top-right piece as one and a half instead of two.",
+    "That piece has sides two and two, so its area is half of four: two.",
+    "Choice E, five, is more than half of the nine-square box. No triangle here gets that big.",
+    "Choice B, three and a half, is what you'd get if you stopped at top one, right two. Close, but not the best.",
+    "Choice A, three, is what you'd get if you used a two by three box: half of six. The big box does better."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the grid has five rows of five dots, one unit apart.",
+    "Same rule: no level or upright sides. What is the largest possible area?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Bigger grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The biggest box is now four by four, area sixteen. One corner goes in a box corner again.",
+    "The smallest legal gaps are still one and one. Twice the area is sixteen minus one, fifteen.",
+    "Half of fifteen gives the largest area. <short pause>",
+    "Seven and a half!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: box the triangle in, then subtract the corner pieces.",
+    "To make it as big as you can, keep both gaps small, but never zero.",
+    "Stretch a rubber band over a peg board, and see how big a tilted triangle you can make!"
+   ]
+  }
+ ],
+ "captions": {
+  "What is the largest possible area? Three, three and a half, four, four and a half, or five?": "What is the largest possible area? 3, 3½, 4, 4½, or 5?",
+  "The biggest box on this grid is three by three, with area nine.": "The biggest box on this grid is 3 × 3, with area 9.",
+  "A smaller box, like two by three, has area six. A triangle covers at most half its box, so three at most.": "A smaller box, like 2 × 3, has area 6. A triangle covers at most half its box, so 3 at most.",
+  "If one takes the top-right spot, the third is stuck inside, and the best is a thin sliver: area one and a half.": "If one takes the top-right spot, the third is stuck inside, and the best is a thin sliver: area 1½.",
+  "Top at two, right at two: cut off three, three, and one half. Only two and a half is left.": "Top at 2, right at 2: cut off 3, 3, and ½. Only 2½ is left.",
+  "Top at one, right at two: cut off one and a half, three, and one. Three and a half is left. Flipped, the same.": "Top at 1, right at 2: cut off 1½, 3, and 1. 3½ is left. Flipped, the same.",
+  "Top at one, right at one: cut off one and a half, one and a half, and two. That's five in all.": "Top at 1, right at 1: cut off 1½, 1½, and 2. That's 5 in all.",
+  "To make the triangle bigger, make both gaps smaller. A gap of zero would give an area of four and a half.": "To make the triangle bigger, make both gaps smaller. A gap of 0 would give an area of 4½.",
+  "Choice D, four and a half, is the biggest area on this grid if you ignore the rule.": "Choice D, 4½, is the biggest area on this grid if you ignore the rule.",
+  "It's also what you would get if you read the top-right piece as one and a half instead of two.": "It's also what you would get if you read the top-right piece as 1½ instead of 2.",
+  "Choice B, three and a half, is what you'd get if you stopped at top one, right two. Close, but not the best.": "Choice B, 3½, is what you'd get if you stopped at top 1, right 2. Close, but not the best.",
+  "Choice A, three, is what you'd get if you used a two by three box: half of six. The big box does better.": "Choice A, 3, is what you'd get if you used a 2 × 3 box: half of 6. The big box does better.",
+  "The biggest box is now four by four, area sixteen. One corner goes in a box corner again.": "The biggest box is now 4 × 4, area 16. One corner goes in a box corner again.",
+  "Seven and a half!": "7½!",
+  "Otherwise, the top corner sits one or two dots from the left. The right corner sits one or two up.": "Otherwise, the top corner sits 1 or 2 dots from the left. The right corner sits 1 or 2 up.",
+  "The smallest legal gaps are one and one.": "The smallest legal gaps are 1 and 1.",
+  "Nine minus one is eight. Half of eight is four. Same answer!": "9 minus 1 is 8. Half of 8 is 4. Same answer!",
+  "The smallest legal gaps are still one and one. Twice the area is sixteen minus one, fifteen.": "The smallest legal gaps are still 1 and 1. Twice the area is 16 minus 1, 15."
+ }
+}

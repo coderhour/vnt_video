@@ -53,11 +53,15 @@ T = {
 
 
 def chains():
-    """{"AMC 8": [slug, …], "AMC 10": [...]} in formulas.md order (rows whose status is a slug)."""
+    """{"AMC 8": [slug, …], "AMC 10": [...], "AMC 8 Strategies": [...]} in formulas.md / strategies.md row order
+    (rows whose last column is a slug). Each series is its own chain."""
     out, cur = {}, None
-    for line in (HERE.parent / "formulas.md").read_text().splitlines():
-        if m := re.match(r"## (AMC \d+) Core Formulas", line):
-            cur = out.setdefault(m[1], [])
+    lines = (HERE.parent / "formulas.md").read_text().splitlines() + (HERE.parent / "strategies.md").read_text().splitlines()
+    for line in lines:
+        if m := re.match(r"## (AMC \d+) Core (Formulas|Strategies)", line):
+            cur = out.setdefault(m[1] + (" Strategies" if m[2] == "Strategies" else ""), [])
+        elif line.startswith("## "):
+            cur = None
         elif cur is not None and (m := re.search(r"\| (\d{4}-\d\d-\d\d-[a-z0-9-]+) \|$", line)):
             cur.append(m[1])
     out["AMC 8 zh"] = [s + "-zh" for s in out.get("AMC 8", [])]
@@ -103,8 +107,10 @@ def apply(slug, contest, n, prev, last):
     if p.exists() and "short" in c:
         sn = json.loads(p.read_text())
         rv = next(s for s in sn["scenes"] if s["id"] == "reveal")
-        name = contest.replace(" zh", "") if t["ui"] else contest.replace("10", "ten").replace("8", "eight")
-        rv["lines"] = [t["save"].format(c=name), c["short"]["say"], t["full"]]
+        name = contest.replace(" Strategies", "")
+        name = name.replace(" zh", "") if t["ui"] else name.replace("10", "ten").replace("8", "eight")
+        save = "Save this for your next contest!" if "Strategies" in contest else t["save"].format(c=name)  # strategy content names no contest
+        rv["lines"] = [save, c["short"]["say"], t["full"]]
         if c["short"].get("captions"):
             sn.setdefault("captions", {}).update(c["short"]["captions"])
         if t["ui"]:  # zh box captions grow to 3-5 lines and cover the logo pill; the question card already shows the full text
@@ -145,7 +151,7 @@ def main():
         for contest, slugs in ch.items():
             if contest.endswith("zh"):
                 continue  # same order as its English chain
-            print(f"\n{contest} Core Formulas")
+            print(f"\n{contest.replace(' Strategies', ' Core Strategies') if contest.endswith('Strategies') else contest + ' Core Formulas'}")
             print("\n".join(f"{i:2}. {s}" for i, s in enumerate(slugs, 1)))
         return
     for contest, slugs in ch.items():

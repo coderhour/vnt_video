@@ -1,0 +1,182 @@
+{
+ "title": "Mirror Domino Coverings of a 2 by 8 Board | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Mirror this domino board across the dashed line. How many coverings stay unchanged?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a two by eight board is covered with one by two dominoes.",
+    "No gaps, no overlaps. Then we flip the board over the dashed line down the middle.",
+    "How many coverings look exactly the same after the flip?",
+    "Five, eight, ten, thirteen, or thirty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we want mirror coverings: the right half must be the left half's reflection.",
+    "The dashed line runs between the fourth and fifth columns. That's four columns on each side."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "chapter": "Solution 1: does a domino cross the line?",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the coverings by one question: does any domino cross the middle line?",
+    "A standing domino fits inside one column, so it can't cross. Only a lying domino can.",
+    "And a lying domino across the line is its own mirror image. Its two squares just swap."
+   ]
+  },
+  {
+   "id": "sol1-case1",
+   "hold": 0.6,
+   "lines": [
+    "Case one: nothing crosses. Then the left half is a two by four block, covered on its own.",
+    "The right half must be its mirror copy. So we only get to choose the left half!",
+    "Let's make a list. Four standing dominoes. That's one.",
+    "One lying pair, at the left end, in the middle, or at the right end. That's three more.",
+    "And two lying pairs, filling all four columns. That's five coverings for case one."
+   ]
+  },
+  {
+   "id": "sol1-case2",
+   "hold": 0.6,
+   "lines": [
+    "Case two: a domino crosses the line. Say it's in the top row.",
+    "The left half now has seven squares left to cover. But each domino covers two at a time!",
+    "Seven is odd, so that can't work. The bottom row needs a crossing domino too.",
+    "The crossing pair fills the two middle columns. That leaves a two by three block on the left.",
+    "Its coverings: three standing, a lying pair then one standing, or one standing then a lying pair.",
+    "That's three coverings, and again the right side just copies the left."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 2.5,
+   "lines": [
+    "Five plus three. So the number of mirror coverings is…",
+    "Eight!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the domino staircase",
+   "hold": 0.8,
+   "lines": [
+    "Listing works, but here's a faster way to count the blocks.",
+    "In a block's first column, either one domino stands, or two lying dominoes fill the first two columns.",
+    "So each block's count is the sum of the two counts before it.",
+    "One column: one way. Two columns: two ways. Then three, five, eight, thirteen. The Fibonacci numbers!",
+    "The two blocks are four columns wide and three columns wide. Their counts are five and three. Five plus three is eight again.",
+    "A bonus: the whole board, all eight columns, has thirty-four coverings. Only eight of them are mirrors.",
+    "When would you pick this one? When the blocks get long, and listing gets messy."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Five is what you'd get if you forgot case two, the crossing pair.",
+    "Thirty-four counts every covering of the board. It ignores the mirror rule completely.",
+    "Ten is what you'd get by counting the left half's five, then the right half's five again.",
+    "But the right half is a copy. It brings no new choices.",
+    "Thirteen is what you'd get by counting the left side as five columns in case two: eight ways, and five plus eight is thirteen.",
+    "But the crossing pair uses up the fourth column. Only three columns are left, so three ways."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a longer board",
+   "hold": 0.5,
+   "lines": [
+    "Your turn. Now the board is two by twelve, with the dashed line down the middle.",
+    "How many domino coverings look the same after the flip?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Longer board: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Six columns on each side. Case one: nothing crosses, so we cover a two by six block.",
+    "The staircase goes one, two, three, five, eight, thirteen. Thirteen ways.",
+    "Case two: the crossing pair leaves a two by five block. That's eight ways.",
+    "Thirteen plus eight. So the answer is…",
+    "Twenty-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split the cases by whether a domino crosses the middle line.",
+    "Then count one side only, because the other side is its mirror copy.",
+    "Grab some dominoes and build your own mirror covering. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: a two by eight board is covered with one by two dominoes.": "Today's AMC 8-style puzzle: a 2 × 8 board is covered with 1 × 2 dominoes.",
+  "Five, eight, ten, thirteen, or thirty-four?": "5, 8, 10, 13, or 34?",
+  "The dashed line runs between the fourth and fifth columns. That's four columns on each side.": "The dashed line runs between the 4th and 5th columns. That's 4 columns on each side.",
+  "Case one: nothing crosses. Then the left half is a two by four block, covered on its own.": "Case 1: nothing crosses. Then the left half is a 2 × 4 block, covered on its own.",
+  "Let's make a list. Four standing dominoes. That's one.": "Let's make a list. 4 standing dominoes. That's 1.",
+  "One lying pair, at the left end, in the middle, or at the right end. That's three more.": "1 lying pair, at the left end, in the middle, or at the right end. That's 3 more.",
+  "And two lying pairs, filling all four columns. That's five coverings for case one.": "And 2 lying pairs, filling all 4 columns. That's 5 coverings for case 1.",
+  "Case two: a domino crosses the line. Say it's in the top row.": "Case 2: a domino crosses the line. Say it's in the top row.",
+  "The left half now has seven squares left to cover. But each domino covers two at a time!": "The left half now has 7 squares left to cover. But each domino covers 2 at a time!",
+  "Seven is odd, so that can't work. The bottom row needs a crossing domino too.": "7 is odd, so that can't work. The bottom row needs a crossing domino too.",
+  "The crossing pair fills the two middle columns. That leaves a two by three block on the left.": "The crossing pair fills the 2 middle columns. That leaves a 2 × 3 block on the left.",
+  "Its coverings: three standing, a lying pair then one standing, or one standing then a lying pair.": "Its coverings: 3 standing, a lying pair then 1 standing, or 1 standing then a lying pair.",
+  "That's three coverings, and again the right side just copies the left.": "That's 3 coverings, and again the right side just copies the left.",
+  "Five plus three. So the number of mirror coverings is…": "5 plus 3. So the number of mirror coverings is…",
+  "Eight!": "8!",
+  "In a block's first column, either one domino stands, or two lying dominoes fill the first two columns.": "In a block's first column, either 1 domino stands, or 2 lying dominoes fill the first 2 columns.",
+  "So each block's count is the sum of the two counts before it.": "So each block's count is the sum of the 2 counts before it.",
+  "One column: one way. Two columns: two ways. Then three, five, eight, thirteen. The Fibonacci numbers!": "1 column: 1 way. 2 columns: 2 ways. Then 3, 5, 8, 13. The Fibonacci numbers!",
+  "A bonus: the whole board, all eight columns, has thirty-four coverings. Only eight of them are mirrors.": "A bonus: the whole board, all 8 columns, has 34 coverings. Only 8 of them are mirrors.",
+  "Five is what you'd get if you forgot case two, the crossing pair.": "5 is what you'd get if you forgot case 2, the crossing pair.",
+  "Thirty-four counts every covering of the board. It ignores the mirror rule completely.": "34 counts every covering of the board. It ignores the mirror rule completely.",
+  "Ten is what you'd get by counting the left half's five, then the right half's five again.": "10 is what you'd get by counting the left half's 5, then the right half's 5 again.",
+  "Thirteen is what you'd get by counting the left side as five columns in case two: eight ways, and five plus eight is thirteen.": "13 is what you'd get by counting the left side as 5 columns in case 2: 8 ways, and 5 plus 8 is 13.",
+  "But the crossing pair uses up the fourth column. Only three columns are left, so three ways.": "But the crossing pair uses up the 4th column. Only 3 columns are left, so 3 ways.",
+  "Your turn. Now the board is two by twelve, with the dashed line down the middle.": "Your turn. Now the board is 2 × 12, with the dashed line down the middle.",
+  "Six columns on each side. Case one: nothing crosses, so we cover a two by six block.": "6 columns on each side. Case 1: nothing crosses, so we cover a 2 × 6 block.",
+  "The staircase goes one, two, three, five, eight, thirteen. Thirteen ways.": "The staircase goes 1, 2, 3, 5, 8, 13. 13 ways.",
+  "Case two: the crossing pair leaves a two by five block. That's eight ways.": "Case 2: the crossing pair leaves a 2 × 5 block. That's 8 ways.",
+  "Thirteen plus eight. So the answer is…": "13 plus 8. So the answer is…",
+  "Twenty-one!": "21!",
+  "The two blocks are four columns wide and three columns wide. Their counts are five and three. Five plus three is eight again.": "The 2 blocks are 4 columns wide and 3 columns wide. Their counts are 5 and 3. 5 plus 3 is 8 again."
+ }
+}

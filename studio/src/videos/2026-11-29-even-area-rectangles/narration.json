@@ -1,0 +1,152 @@
+{
+ "title": "Even-Area Rectangles in a 4 by 4 Grid | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Wes traces rectangles along this grid's lines. How many have an even area?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a four by four grid of small squares is drawn.",
+    "How many rectangles with sides on the grid lines have an even area? Squares count too.",
+    "Is it thirty-six, fifty, sixty, sixty-four, or seventy?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each small square is one by one, so a rectangle's area is its width times its height.",
+    "We want every rectangle where that product is even, like two, four or six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-widths",
+   "chapter": "Solution 1: split by the width",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, where can a rectangle's width go?",
+    "A rectangle's left and right sides sit on two of the five upright grid lines.",
+    "A width of four fits one way. A width of three, two ways. A width of two, three ways. A width of one, four ways.",
+    "One plus two plus three plus four: ten widths. Heights work the same way, so ten heights too."
+   ]
+  },
+  {
+   "id": "sol1-parity",
+   "hold": 1.0,
+   "lines": [
+    "When is width times height even? When at least one of them is even.",
+    "Only odd times odd gives an odd area, like one times three, three."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 1.2,
+   "lines": [
+    "Case one: the width is even. Width two has three spots, width four has one. Four even widths.",
+    "Any of the ten heights works with them. Four times ten: forty rectangles.",
+    "Case two: the width is odd. Then the height has to be even.",
+    "Odd widths: four spots for width one, two for width three. That's six.",
+    "There are four even heights, just like the even widths. Six times four: twenty-four.",
+    "Every rectangle lands in exactly one case. So we add forty and twenty-four.",
+    "Sixty-four even areas! Choice D is our answer."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the odd ones",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way: the odd areas are rarer, so count those and take them away.",
+    "All of them first: ten widths times ten heights is one hundred.",
+    "An odd area needs both sides odd. Here's a trick for spotting odd sides.",
+    "Number the upright lines zero to four. Color the even ones blue and the odd ones orange.",
+    "A width is the gap between two line numbers, like three minus zero.",
+    "That gap is odd exactly when one line is blue and the other is orange.",
+    "Three blue lines times two orange lines: six odd widths, just like before.",
+    "Six odd widths times six odd heights: thirty-six odd rectangles.",
+    "Take thirty-six from one hundred: sixty-four, same as before!",
+    "When would you pick this one? When the odd case is one narrow case, count it and subtract."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Thirty-six counts the odd-area rectangles. The question asks for even ones, so that's the wrong pile.",
+    "Fifty is what you'd get if you guessed half are even and half are odd.",
+    "But odd needs both sides odd, while even needs just one even side. So even wins by a lot.",
+    "Sixty would mean forty odd rectangles. Seventy would mean thirty.",
+    "But the odd ones are exactly six times six, thirty-six. So neither one fits."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a 5 by 5 grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Grow the grid to five by five.",
+    "How many rectangles with sides on the grid lines have an even area?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "5 by 5 grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Now there are six lines each way, numbered zero to five. Three are even, three are odd.",
+    "Three times three: nine odd widths, and nine odd heights. Nine times nine is eighty-one odd rectangles.",
+    "Widths five down to one fit one, two, three, four, five ways: fifteen in all. Fifteen times fifteen is two hundred twenty-five.",
+    "Two hundred twenty-five minus eighty-one is…",
+    "One hundred forty-four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: a product of whole numbers is odd only when every factor is odd.",
+    "So count the odd case, which is small, then subtract it from the total.",
+    "Look for a tiled floor today, and spot rectangles with odd areas. Happy rectangle hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each small square is one by one, so a rectangle's area is its width times its height.": "Each small square is 1 by 1, so a rectangle's area is its width times its height.",
+  "One plus two plus three plus four: ten widths. Heights work the same way, so ten heights too.": "1 plus 2 plus 3 plus 4: 10 widths. Heights work the same way, so 10 heights too.",
+  "Only odd times odd gives an odd area, like one times three, three.": "Only odd times odd gives an odd area, like 1 times 3, 3.",
+  "Case one: the width is even. Width two has three spots, width four has one. Four even widths.": "Case 1: the width is even. Width 2 has 3 spots, width 4 has 1. 4 even widths.",
+  "Number the upright lines zero to four. Color the even ones blue and the odd ones orange.": "Number the upright lines 0 to 4. Color the even ones blue and the odd ones orange.",
+  "A width is the gap between two line numbers, like three minus zero.": "A width is the gap between two line numbers, like 3 minus 0.",
+  "Now there are six lines each way, numbered zero to five. Three are even, three are odd.": "Now there are 6 lines each way, numbered 0 to 5. 3 are even, 3 are odd.",
+  "A width of four fits one way. A width of three, two ways. A width of two, three ways. A width of one, four ways.": "A width of 4 fits 1 way. A width of 3, 2 ways. A width of 2, 3 ways. A width of 1, 4 ways.",
+  "Widths five down to one fit one, two, three, four, five ways: fifteen in all. Fifteen times fifteen is two hundred twenty-five.": "Widths 5 down to 1 fit 1, 2, 3, 4, 5 ways: 15 in all. 15 times 15 is 225."
+ }
+}

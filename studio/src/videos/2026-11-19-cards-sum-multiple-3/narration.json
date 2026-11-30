@@ -1,0 +1,178 @@
+{
+ "title": "Three Cards, One Sum: What Are the Odds? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three of nine cards: how likely is their sum a multiple of three? Your guess?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Nine cards, numbered one to nine, are in a box.",
+    "Three cards are drawn, without putting any back.",
+    "What is the probability that the sum of the three numbers is a multiple of three? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Draw two, four and nine: the sum is fifteen, a multiple of three. Draw one, two and four: seven. No good.",
+    "We want the fraction of all three-card draws whose sum is a multiple of three."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: sort by remainder",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, how many sets of three cards are there?",
+    "In order: nine choices, then eight, then seven. Nine times eight times seven is five hundred four.",
+    "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets."
+   ]
+  },
+  {
+   "id": "sol1-groups",
+   "hold": 0.5,
+   "lines": [
+    "Now the key move. Only each card's remainder after dividing by three matters.",
+    "Three, six and nine leave remainder zero. One, four and seven leave one. Two, five and eight leave two.",
+    "The cards add to a multiple of three exactly when their remainders do.",
+    "Each remainder is zero, one or two, so three of them total zero to six. Zero, three and six work.",
+    "Zero is zero, zero, zero. Six is two, two, two. Three is one, one, one, or zero, one, two.",
+    "So the three cards come all from one group, or one from each group."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "All from one group: a group of three cards makes just one set. Three groups give three sets.",
+    "One from each group: three choices, times three, times three. That's twenty-seven sets.",
+    "Twenty-seven plus three is thirty good sets, out of eighty-four. Divide both by six.",
+    "The answer is <short pause>",
+    "five over fourteen! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one card at a time",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way: draw one card at a time. The first card can be anything, say a four.",
+    "Eight cards are left. Two share its group: one and seven. The other six don't.",
+    "If the second card matches, say a seven, only card one works now. That's one of the seven cards left.",
+    "That path is two over eight, times one over seven: two over fifty-six.",
+    "If the second card is from a new group, say a five, the third must be a three, six or nine.",
+    "That's three of seven. Six over eight, times three over seven, is eighteen over fifty-six.",
+    "Two plus eighteen is twenty, so twenty over fifty-six. That's five over fourteen again!",
+    "When would you pick this one? When following the cards one by one feels easier than counting sets."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one over twenty-eight, is what you'd get if you only counted the three all-one-group sets.",
+    "Three over eighty-four is one over twenty-eight. But one from each group works too!",
+    "Choice B, nine over twenty-eight, is what you'd get if you only counted the twenty-seven one-from-each sets.",
+    "Twenty-seven over eighty-four is nine over twenty-eight. But the three all-one-group sets work too!",
+    "Choice C, one over three, is what you'd get treating it like one card: three of nine cards are multiples of three.",
+    "But one third of eighty-four is twenty-eight sets, and we found thirty. Close, but not equal!",
+    "Choice E, three over seven, is what you'd get stopping at Solution Two's last step: three good cards of seven left.",
+    "But that's only when the first two cards come from different groups: six times in eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ten cards",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now the box holds ten cards, numbered one to ten.",
+    "Three are drawn. What's the chance their sum is a multiple of three?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Ten cards: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Ten times nine times eight, over six orders, is one hundred twenty sets.",
+    "Ten leaves remainder one, so that group grows to four cards: one, four, seven and ten.",
+    "One from each group: three times four times three is thirty-six sets.",
+    "All from one group: one set of zeros, one set of twos. The four ones give four sets: leave one card out.",
+    "Thirty-six plus one plus one plus four is forty-two, out of one hundred twenty. Divide both by six.",
+    "The chance is <short pause>",
+    "seven over twenty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: sort by remainder, then count the sets whose remainders add to a multiple of three.",
+    "For three cards and the number three, that means all from one group, or one from each.",
+    "Shuffle some number cards, draw three, and test it yourself. Happy counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "The answer is <short pause>": "The answer is...",
+  "five over fourteen! Choice D.": "5/14! Choice D.",
+  "That path is two over eight, times one over seven: two over fifty-six.": "That path is 2/8 × 1/7 = 2/56.",
+  "That's three of seven. Six over eight, times three over seven, is eighteen over fifty-six.": "That's 3 of 7. 6/8 × 3/7 = 18/56.",
+  "Two plus eighteen is twenty, so twenty over fifty-six. That's five over fourteen again!": "2 + 18 = 20, so 20/56. That's 5/14 again!",
+  "Choice A, one over twenty-eight, is what you'd get if you only counted the three all-one-group sets.": "Choice A, 1/28, is what you'd get if you only counted the 3 all-one-group sets.",
+  "Three over eighty-four is one over twenty-eight. But one from each group works too!": "3/84 = 1/28. But one from each group works too!",
+  "Choice B, nine over twenty-eight, is what you'd get if you only counted the twenty-seven one-from-each sets.": "Choice B, 9/28, is what you'd get if you only counted the 27 one-from-each sets.",
+  "Twenty-seven over eighty-four is nine over twenty-eight. But the three all-one-group sets work too!": "27/84 = 9/28. But the 3 all-one-group sets work too!",
+  "But one third of eighty-four is twenty-eight sets, and we found thirty. Close, but not equal!": "But 1/3 of 84 is 28 sets, and we found 30. Close, but not equal!",
+  "The chance is <short pause>": "The chance is...",
+  "seven over twenty!": "7/20!",
+  "Ten times nine times eight, over six orders, is one hundred twenty sets.": "10 × 9 × 8, over 6 orders, is 120 sets.",
+  "Thirty-six plus one plus one plus four is forty-two, out of one hundred twenty. Divide both by six.": "36 + 1 + 1 + 4 = 42, out of 120. Divide both by 6.",
+  "One from each group: three times four times three is thirty-six sets.": "One from each group: 3 × 4 × 3 = 36 sets.",
+  "In order: nine choices, then eight, then seven. Nine times eight times seven is five hundred four.": "In order: 9 choices, then 8, then 7. 9 × 8 × 7 = 504.",
+  "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets.": "But each set comes out in 6 orders: 3 × 2 × 1. 504/6 = 84 sets.",
+  "One from each group: three choices, times three, times three. That's twenty-seven sets.": "One from each group: 3 choices, × 3, × 3. That's 27 sets.",
+  "Choice C, one over three, is what you'd get treating it like one card: three of nine cards are multiples of three.": "Choice C, 1/3, is what you'd get treating it like one card: 3 of 9 cards are multiples of 3.",
+  "Nine cards, numbered one to nine, are in a box.": "9 cards, numbered 1 to 9, are in a box.",
+  "Three, six and nine leave remainder zero. One, four and seven leave one. Two, five and eight leave two.": "3, 6 and 9 leave remainder 0. 1, 4 and 7 leave 1. 2, 5 and 8 leave 2.",
+  "Each remainder is zero, one or two, so three of them total zero to six. Zero, three and six work.": "Each remainder is 0, 1 or 2, so 3 of them total 0 to 6. 0, 3 and 6 work.",
+  "Zero is zero, zero, zero. Six is two, two, two. Three is one, one, one, or zero, one, two.": "0 is 0 + 0 + 0. 6 is 2 + 2 + 2. 3 is 1 + 1 + 1, or 0 + 1 + 2.",
+  "Eight cards are left. Two share its group: one and seven. The other six don't.": "8 cards are left. 2 share its group: 1 and 7. The other 6 don't.",
+  "If the second card matches, say a seven, only card one works now. That's one of the seven cards left.": "If the second card matches, say a 7, only card 1 works now. That's 1 of the 7 cards left.",
+  "Choice E, three over seven, is what you'd get stopping at Solution Two's last step: three good cards of seven left.": "Choice E, 3/7, is what you'd get stopping at Solution 2's last step: 3 good cards of 7 left.",
+  "But that's only when the first two cards come from different groups: six times in eight.": "But that's only when the first 2 cards come from different groups: 6 times in 8.",
+  "Your turn! Now the box holds ten cards, numbered one to ten.": "Your turn! Now the box holds 10 cards, numbered 1 to 10.",
+  "Ten leaves remainder one, so that group grows to four cards: one, four, seven and ten.": "10 leaves remainder 1, so that group grows to 4 cards: 1, 4, 7 and 10.",
+  "All from one group: one set of zeros, one set of twos. The four ones give four sets: leave one card out.": "All from one group: 1 set of 0s, 1 set of 2s. The four 1s give 4 sets: leave one card out.",
+  "Three of nine cards: how likely is their sum a multiple of three? Your guess?": "3 of 9 cards: how likely is their sum a multiple of 3? Your guess?"
+ }
+}

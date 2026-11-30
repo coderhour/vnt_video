@@ -60,5 +60,9 @@ with tempfile.TemporaryDirectory() as d:
     assert got == [{"question_id": "bank1:q-1", "prompt_sha256": h(q["prompt"]), "rank": 2}, {"question_id": "bank1:q-2", "prompt_sha256": h("p"), "rank": 1}]
     fj = ex.formula_json("x", meta, tl, {"tag": "amc8-mean", "name": "Mean and sum"}, got, None)
     assert (fj["kind"], fj["formula"], fj["formula_name"], fj["questions"]) == ("formula", "amc8-mean", "Mean and sum", got)
+    assert "series" not in fj
+    sj = ex.formula_json("y", meta, tl, {"tag": "amc8-strat-casework", "name": "Casework", "kind": "strategy"}, got, None)
+    assert (sj["kind"], sj["series"], sj["formula_name"]) == ("formula", "strategy", "Casework")
+    assert not ex.qualifies({"strategy": "amc8-strat-casework"}) and ex.qualifies({"formula": "amc8-mean"})
     assert "question_id" not in fj and fj["scenes"] == out["scenes"]
 print("ok")

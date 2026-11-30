@@ -11,6 +11,7 @@ import urllib.parse
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import facebook
 import tiktok
 import youtube
 
@@ -38,6 +39,21 @@ def player_bundle(slug):
     return out
 
 
+def fb_cover(slug, kind):
+    """The darkened Facebook cover (facebook.darken) of a video ("video": poster.jpg) or its Reel ("short"), cached in
+    studio/out/fb-cover/ and rebuilt when its source changes. None if there is no source."""
+    d = VIDEOS / slug
+    src, at = (d / "poster.jpg", None) if kind == "video" else facebook.reel_cover_source(d)
+    if not src.exists():
+        return None
+    out = STUDIO / "out/fb-cover" / f"{slug}-{kind}.jpg"
+    # stale when the source or the cover recipe (facebook.py: PORTRAIT / DARKEN) is newer
+    if not out.exists() or out.stat().st_mtime < max(src.stat().st_mtime, Path(facebook.__file__).stat().st_mtime):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        facebook.darken(src, out, at, portrait=kind == "video")
+    return out
+
+
 def list_videos():
     out = []
     for meta in VIDEOS.glob("*/meta.json"):
@@ -55,6 +71,10 @@ def list_videos():
             player=f"/player/{d.name}.js" if (STUDIO / "src/videos" / d.name / "Composition.tsx").is_file() else None,
             poster=f"/videos/{d.name}/poster.jpg" if (d / "poster.jpg").exists() else None,
             short_video=f"/videos/{d.name}/short.mp4" if (d / "short.mp4").exists() else None,
+            short_cover=f"/videos/{d.name}/short-cover.jpg" if (d / "short-cover.jpg").exists() else None,
+            # what Facebook gets (darkened, built on request by /fb-cover/): the video's poster and the Reel's cover
+            fb_covers={k: f"/fb-cover/{d.name}/{k}.jpg" for k, ok in (("video", (d / "poster.jpg").exists()),
+                       ("short", (d / "short-cover.jpg").exists() or (d / "short.mp4").exists())) if ok},  # ShortCover still: upload as the Shorts/TikTok cover
             # YouTube-only promo cut (tools/promo.py): published instead of short.mp4 / meta texts until promo.json "ends"
             promo_short=f"/videos/{d.name}/promo/short.mp4" if (d / "promo/short.mp4").exists() else None,
             promo=json.loads((d / "promo/promo.json").read_text()) if (d / "promo/promo.json").exists() else None,
@@ -63,7 +83,10 @@ def list_videos():
             short_video_cn=next((f"/videos/{d.name}/{f}" for f in ["short-cn.mp4", *(["short.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
             covers=[f"/videos/{d.name}/{f}" for f in ("cover-3x4.jpg", "cover-4x3.jpg") if (d / f).exists()],  # WeChat Channels
             publish_tags=youtube.tags(v),
-            publish_description=v.get("description", "") + youtube.footer(d.name, "video", v),
+            # a short-only entry goes up as just its short (youtube.upload_short): show that text, not the label
+            **({"publish_title": youtube.short_title(v), "publish_description": youtube.short_description(v) + youtube.footer(d.name, "short", v)}
+               if v.get("short") and youtube.short_only(d.name, v) else
+               {"publish_description": v.get("description", "") + youtube.footer(d.name, "video", v)}),
             tiktok_caption=tiktok.caption(v) if v.get("short") else None,
             youtube_quiz=youtube.quiz_post(v),
         )
@@ -160,6 +183,25 @@ def parse_range(header, size):
     return (start, end) if start <= end else None
 
 
+def download_name(path):
+    """Save-as name for a video file: its title (meta.json; the short's title for short*.mp4, the China title for *-cn / -zh),
+    spaces -> "_", characters files can't hold dropped; extra parts of the file name ("portrait", "promo") appended. None if not a video."""
+    m = re.fullmatch(r"/videos/([^/]+)/(promo/)?([^/]+)\.mp4", path)
+    if not m or not valid_slug(m[1]):
+        return None
+    try:
+        meta = json.loads((VIDEOS / m[1] / "meta.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        meta = {}
+    kind, *parts = m[3].split("-")
+    cn = "cn" in parts or m[1].endswith("-zh")
+    short = kind == "short"
+    title = ((meta.get("cn") or {}).get("short" if short else "video") or {}).get("title") if cn else None
+    title = title or ((meta.get("short") or {}).get("title") if short else None) or meta.get("title") or m[1]
+    name = "_".join([re.sub(r'[\\/:*?"<>|#]', "", title).strip(), *[p for p in parts if p != "cn"], *(["promo"] if m[2] else [])])
+    return re.sub(r"_+", "_", re.sub(r"\s+", "_", name)).strip("_") + ".mp4"
+
+
 def xhs_zip(note):
     """All cards of a note, renamed 01-<note>.png, 02-… in upload order (cards are rendered as 00.png…)."""
     import io, zipfile
@@ -191,6 +233,9 @@ class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
         if self.path.startswith("/site/"):  # the page changes often: always revalidate (304 when unchanged)
             self.send_header("Cache-Control", "no-cache")
+        if name := download_name(posixpath.normpath(urllib.parse.unquote(self.path.split("?")[0]))):  # player "Download" saves as the title
+            ascii_name = name.encode("ascii", "ignore").decode() or "video.mp4"
+            self.send_header("Content-Disposition", f"inline; filename=\"{ascii_name}\"; filename*=UTF-8''{urllib.parse.quote(name)}")
         super().end_headers()
 
     def do_GET(self):
@@ -199,6 +244,20 @@ class Handler(SimpleHTTPRequestHandler):
             body = json.dumps(list_videos()).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if m := re.fullmatch(r"/fb-cover/([^/]+)/(video|short)\.jpg", path):
+            try:
+                f = fb_cover(m[1], m[2]) if valid_slug(m[1]) else None
+            except subprocess.CalledProcessError:
+                f = None
+            if not f:
+                return self.send_error(404)
+            body = f.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/jpeg")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -243,8 +302,10 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
-        if self.path in ("/api/youtube", "/api/tiktok"):
+        if self.path in ("/api/youtube", "/api/tiktok", "/api/facebook"):
             return self.post_youtube()
+        if self.path == "/api/retention":
+            return self.post_retention()
         if self.path not in ("/api/status", "/api/tiktok-posted", "/api/quiz-posted", "/api/wechat-posted", "/api/related-set"):
             return self.send_error(404)
         try:
@@ -265,9 +326,19 @@ class Handler(SimpleHTTPRequestHandler):
             slug, kind = d["slug"], d.get("kind", "video")  # video | short | both
             if not valid_slug(slug) or kind not in ("video", "short", "both", "republish"):
                 raise RuntimeError("bad slug or kind")
-            at = youtube.schedule(d.get("publish_at")) if self.path == "/api/youtube" else None  # None = publish now
+            at = youtube.schedule(d.get("publish_at")) if self.path != "/api/tiktok" else None  # None = publish now
             body = {"scheduled": at} if at else {}  # the page checks this: a stale server would publish right away
-            if self.path == "/api/tiktok":  # ponytail: shorts only; the 16:9 videos don't suit TikTok
+            if self.path == "/api/facebook":  # video, then the Reel (5 min later when scheduled), which links to it
+                if kind == "republish":
+                    raise RuntimeError("Facebook has no republish")
+                if kind in ("video", "both"):
+                    body["id"] = facebook.upload(slug, at)
+                if kind in ("short", "both"):
+                    sat = youtube.later(at) if kind == "both" and at else at
+                    body["short_id"] = facebook.upload_reel(slug, sat)
+                    if kind == "both" and sat:
+                        body["short_scheduled"] = sat
+            elif self.path == "/api/tiktok":  # ponytail: shorts only; the 16:9 videos don't suit TikTok
                 body["short_id"] = tiktok.upload_short(slug)
             elif kind in ("video", "both"):
                 body["id"] = youtube.upload(slug, at)
@@ -289,6 +360,22 @@ class Handler(SimpleHTTPRequestHandler):
                         body["warning"] = f"uploaded, but not added to the playlist: {e}"
             code = 200
         except Exception as e:  # report every failure (auth, quota, network) to the page
+            body, code = {"error": str(e)}, 500
+        body = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def post_retention(self):
+        # Fetches YouTube Analytics retention for the video or short and saves the scene report in meta.json.
+        try:
+            d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+            if not valid_slug(d.get("slug")):
+                raise RuntimeError("bad slug")
+            body, code = youtube.retention(d["slug"], d.get("kind") == "short"), 200
+        except Exception as e:  # auth, scope, no data yet: show it on the page
             body, code = {"error": str(e)}, 500
         body = json.dumps(body).encode()
         self.send_response(code)
@@ -337,6 +424,8 @@ def comment_loop():
         try:
             for slug in youtube.comments():
                 print("comment posted:", slug)
+            for slug in facebook.comments():
+                print("facebook comment posted:", slug)
         except Exception as e:  # no token / network: try again next round
             print("comments:", e)
         time.sleep(900)

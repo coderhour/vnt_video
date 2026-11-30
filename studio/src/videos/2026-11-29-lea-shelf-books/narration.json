@@ -1,0 +1,159 @@
+{
+ "title": "Eight Books, No Two Side by Side | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Lea can take books from this shelf, but never two side by side. How many ways?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: eight books stand on a shelf. Lea takes at least one book.",
+    "She never takes two books that stand next to each other. How many ways can she choose her books?",
+    "Thirty-three, thirty-four, fifty-four, fifty-five, or eighty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Only WHICH books she takes matters, not the order she picks them up.",
+    "Books one and three are fine together. Books three and four are not. And taking nothing doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: one book per gap",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's sort her choices by how many books she takes.",
+    "Here's a picture. Line up the books that she leaves behind.",
+    "There's a gap between each pair, and one at each end.",
+    "Each book she takes slips into its own gap. One per gap, so two taken books never touch.",
+    "And every way of filling the gaps gives a different allowed pick. So we just count gap choices."
+   ]
+  },
+  {
+   "id": "sol1-sizes",
+   "hold": 0.6,
+   "lines": [
+    "One book: seven stay behind, making eight gaps. Eight ways.",
+    "Two books: six stay behind. Five gaps between them, plus two ends: seven gaps.",
+    "Seven choices for one book, six for the other. Each pair got counted twice, so seven times six, over two. Twenty-one ways.",
+    "Three books: five stay, six gaps. Six times five times four.",
+    "Each group of three came up in six orders, so divide by six. Twenty ways.",
+    "Four books: four stay, five gaps. Choosing four gaps is the same as skipping one. Five ways.",
+    "Five books: three stay, making just four gaps. Five books won't fit, so we stop."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Add them up: eight plus twenty-one plus twenty plus five makes <short pause>",
+    "Fifty-four!"
+   ]
+  },
+  {
+   "id": "sol2-rules",
+   "chapter": "Solution 2: walk along the shelf",
+   "hold": 0.6,
+   "lines": [
+    "Here's a second way. Walk along the shelf, one book at a time, and keep two counts.",
+    "Taken counts the picks so far that take the book you're on. Skipped counts the picks that leave it.",
+    "Taking nothing counts for now. We'll take it out at the very end.",
+    "Book one: take it, or skip it. One and one.",
+    "On to the next book. You may take it only if the last one was skipped. So new Taken is old Skipped.",
+    "You may always skip it. So new Skipped is old Taken plus old Skipped."
+   ]
+  },
+  {
+   "id": "sol2-table",
+   "hold": 1.0,
+   "lines": [
+    "Book two: one taken, two skipped. Book three: two and three. Book four: three and five.",
+    "Book five: five and eight. Book six: eight and thirteen. Book seven: thirteen and twenty-one.",
+    "Book eight: twenty-one taken, thirty-four skipped. Together, fifty-five.",
+    "Take away the one choice with no books at all. Fifty-five minus one is <short pause>",
+    "Fifty-four again!",
+    "When would you pick this one? When the shelf is long and counting each size gets slow."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Fifty-five is the trap next door. It counts taking nothing, but Lea takes at least one book.",
+    "Thirty-four is what you'd get if you read only the Skipped column for book eight.",
+    "That misses all twenty-one picks that take book eight, and it still counts taking nothing.",
+    "Thirty-three is what you'd get if you forgot one end gap: seven, fifteen, ten and one.",
+    "That's really the count for a shelf of seven books. One book short.",
+    "Eighty-nine is what you'd get if you walked one book too far, to a ninth book, and kept the empty pick.",
+    "Book nine: thirty-four and fifty-five. Together, eighty-nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: twelve books",
+   "hold": 0.5,
+   "lines": [
+    "Now it's your turn! Twelve books stand on a shelf. Lea takes exactly four, never two side by side.",
+    "How many ways can she choose them?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Twelve books: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Four taken means eight stay behind. Eight books make nine gaps: seven between, plus two ends.",
+    "Choose four of the nine gaps. Nine times eight times seven times six is three thousand twenty-four.",
+    "Each group of four came up in four times three times two times one, twenty-four orders. So divide by twenty-four <short pause>",
+    "One hundred twenty-six ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: give each taken book its own gap among the books left behind, ends included.",
+    "Count the gaps for each number of books, choose, and add. Then ask: does taking nothing count?",
+    "Pull a few books from your own shelf, and picture the gaps. Happy reading!"
+   ]
+  }
+ ],
+ "captions": {
+  "Books one and three are fine together. Books three and four are not. And taking nothing doesn't count.": "Books 1 and 3 are fine together. Books 3 and 4 are not. And taking nothing doesn't count.",
+  "Book one: take it, or skip it. One and one.": "Book 1: take it, or skip it. 1 and 1.",
+  "Book two: one taken, two skipped. Book three: two and three. Book four: three and five.": "Book 2: 1 taken, 2 skipped. Book 3: 2 and 3. Book 4: 3 and 5.",
+  "Thirty-three is what you'd get if you forgot one end gap: seven, fifteen, ten and one.": "33 is what you'd get if you forgot one end gap: 7, 15, 10 and 1.",
+  "Take away the one choice with no books at all. Fifty-five minus one is <short pause>": "Take away the one choice with no books at all. 55 minus 1 is…",
+  "Add them up: eight plus twenty-one plus twenty plus five makes <short pause>": "Add them up: 8 plus 21 plus 20 plus 5 makes…"
+ }
+}

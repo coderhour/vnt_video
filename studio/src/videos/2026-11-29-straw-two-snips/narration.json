@@ -1,0 +1,190 @@
+{
+ "title": "Can 3 Straw Pieces Make a Triangle? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Priya snips her straw at two marks. Will the three pieces close into a triangle?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A straw is twelve centimeters long.",
+    "It has marks at one, two, three, and so on, up to eleven centimeters.",
+    "Two different marks are picked at random, and the straw is cut at both marks.",
+    "What's the probability that the three pieces can form a triangle?",
+    "Choice A: one over eleven. Choice B: two over eleven. Choice C: one over five. Choice D: one over four. Choice E: one over three."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Three pieces make a triangle only when any two of them, together, are longer than the third.",
+    "So we count the cut pairs that work, out of all the pairs of marks."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: walk the left cut",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's turn the triangle rule into one test on the longest piece.",
+    "The longest piece must be shorter than the other two put together. And all three add to twelve.",
+    "So the longest piece is shorter than half of twelve. Every piece is five centimeters or less.",
+    "A piece of exactly six? The other two add to six too, and the triangle lies flat. No good."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 0.6,
+   "lines": [
+    "Now, how many pairs of marks are there? Pick the first mark: eleven choices. Then the second: ten.",
+    "Each pair got counted twice, in both orders. Eleven times ten over two is fifty-five pairs."
+   ]
+  },
+  {
+   "id": "sol1-walk",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list. The left cut makes the first piece, so it sits at five or less.",
+    "The right cut makes the last piece. That piece is five or less, so the right cut sits at seven or more.",
+    "Left cut at one? The other two pieces add to eleven, so one of them is six or more. No good.",
+    "Left cut at two: the middle piece can't pass five, so the right cut is at seven. One pair: two, five, five.",
+    "Left cut at three: right cut at seven or eight. Two pairs. Left cut at four: seven, eight or nine. Three pairs.",
+    "Left cut at five: seven, eight, nine or ten. Four pairs.",
+    "One plus two plus three plus four: ten good pairs!"
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "So the probability is ten good pairs out of fifty-five.",
+    "Ten over fifty-five. Divide the top and the bottom by five, and that's…",
+    "Two over eleven! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: list the shapes",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: list the piece lengths first. Three whole numbers, each five or less, adding to twelve.",
+    "The biggest they can be is five, five, five, which makes fifteen. We need to take three away.",
+    "Take all three from one piece: two, five, five. Or spread them out: three, four, five, or four, four, four.",
+    "Now the orders along the straw. Two, five, five has three orders, and three, four, five has six. Four, four, four has one.",
+    "Three plus six plus one is ten good pairs, again!",
+    "When would you pick this one? When the total is small, and only a few shapes work."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "One over four is the famous answer when a stick breaks at two spots, anywhere at all.",
+    "Here the cuts land only on marks. Fifty-five pairs can't split into quarters, so one over four can't happen.",
+    "The same goes for one over three: fifty-five pairs can't split into thirds either.",
+    "One over eleven is what you'd get if you forgot to halve the total, and kept one hundred ten pairs.",
+    "Ten over one hundred ten is one over eleven. But each pair of marks is just one choice.",
+    "One over five would need eleven good pairs out of fifty-five. We found exactly ten, so that's one too many."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a ten-centimeter straw",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the straw is ten centimeters long, with marks at one through nine.",
+    "Cut it at two different random marks. What's the probability that the three pieces form a triangle?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Post your answer in the comments, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Ten centimeters: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Every piece is shorter than half of ten, which is five, so four or less. All pairs: nine times eight over two, thirty-six.",
+    "Shapes: four, four, four makes twelve. Take two away: two, four, four, or three, three, four.",
+    "Each shape has three orders along the straw. Three plus three is six good pairs.",
+    "Six good pairs out of thirty-six. That's…",
+    "One over six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: three pieces form a triangle when every piece is shorter than half the total.",
+    "Count the cut pairs that pass that test, then divide by all the pairs.",
+    "Grab a straw and some scissors, and test a few cuts yourself. Happy snipping!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style question. A straw is twelve centimeters long.": "Here's an AMC 8-style question. A straw is 12 cm long.",
+  "It has marks at one, two, three, and so on, up to eleven centimeters.": "It has marks at 1, 2, 3, and so on, up to 11 cm.",
+  "What's the probability that the three pieces can form a triangle?": "What's the probability that the 3 pieces can form a triangle?",
+  "Choice A: one over eleven. Choice B: two over eleven. Choice C: one over five. Choice D: one over four. Choice E: one over three.": "Choice A: 1/11. Choice B: 2/11. Choice C: 1/5. Choice D: 1/4. Choice E: 1/3.",
+  "Three pieces make a triangle only when any two of them, together, are longer than the third.": "3 pieces make a triangle only when any two of them, together, are longer than the third.",
+  "The longest piece must be shorter than the other two put together. And all three add to twelve.": "The longest piece must be shorter than the other two put together. And all three add to 12.",
+  "So the longest piece is shorter than half of twelve. Every piece is five centimeters or less.": "So the longest piece is shorter than half of 12. Every piece is 5 cm or less.",
+  "A piece of exactly six? The other two add to six too, and the triangle lies flat. No good.": "A piece of exactly 6? The other two add to 6 too, and the triangle lies flat. No good.",
+  "Now, how many pairs of marks are there? Pick the first mark: eleven choices. Then the second: ten.": "Now, how many pairs of marks are there? Pick the first mark: 11 choices. Then the second: 10.",
+  "Each pair got counted twice, in both orders. Eleven times ten over two is fifty-five pairs.": "Each pair got counted twice, in both orders. 11 times 10 over 2 is 55 pairs.",
+  "Let's make a list. The left cut makes the first piece, so it sits at five or less.": "Let's make a list. The left cut makes the first piece, so it sits at 5 or less.",
+  "The right cut makes the last piece. That piece is five or less, so the right cut sits at seven or more.": "The right cut makes the last piece. That piece is 5 or less, so the right cut sits at 7 or more.",
+  "Left cut at one? The other two pieces add to eleven, so one of them is six or more. No good.": "Left cut at 1? The other two pieces add to 11, so one of them is 6 or more. No good.",
+  "Left cut at two: the middle piece can't pass five, so the right cut is at seven. One pair: two, five, five.": "Left cut at 2: the middle piece can't pass 5, so the right cut is at 7. One pair: 2, 5, 5.",
+  "Left cut at three: right cut at seven or eight. Two pairs. Left cut at four: seven, eight or nine. Three pairs.": "Left cut at 3: right cut at 7 or 8. 2 pairs. Left cut at 4: 7, 8 or 9. 3 pairs.",
+  "Left cut at five: seven, eight, nine or ten. Four pairs.": "Left cut at 5: 7, 8, 9 or 10. 4 pairs.",
+  "One plus two plus three plus four: ten good pairs!": "1 plus 2 plus 3 plus 4: 10 good pairs!",
+  "So the probability is ten good pairs out of fifty-five.": "So the probability is 10 good pairs out of 55.",
+  "Ten over fifty-five. Divide the top and the bottom by five, and that's…": "10/55. Divide the top and the bottom by 5, and that's…",
+  "Two over eleven! Choice B.": "2/11! Choice B.",
+  "Here's another way: list the piece lengths first. Three whole numbers, each five or less, adding to twelve.": "Here's another way: list the piece lengths first. 3 whole numbers, each 5 or less, adding to 12.",
+  "The biggest they can be is five, five, five, which makes fifteen. We need to take three away.": "The biggest they can be is 5, 5, 5, which makes 15. We need to take 3 away.",
+  "Take all three from one piece: two, five, five. Or spread them out: three, four, five, or four, four, four.": "Take all 3 from one piece: 2, 5, 5. Or spread them out: 3, 4, 5, or 4, 4, 4.",
+  "Now the orders along the straw. Two, five, five has three orders, and three, four, five has six. Four, four, four has one.": "Now the orders along the straw. 2, 5, 5 has 3 orders, and 3, 4, 5 has 6. 4, 4, 4 has 1.",
+  "Three plus six plus one is ten good pairs, again!": "3 plus 6 plus 1 is 10 good pairs, again!",
+  "One over four is the famous answer when a stick breaks at two spots, anywhere at all.": "1/4 is the famous answer when a stick breaks at two spots, anywhere at all.",
+  "Here the cuts land only on marks. Fifty-five pairs can't split into quarters, so one over four can't happen.": "Here the cuts land only on marks. 55 pairs can't split into quarters, so 1/4 can't happen.",
+  "The same goes for one over three: fifty-five pairs can't split into thirds either.": "The same goes for 1/3: 55 pairs can't split into thirds either.",
+  "One over eleven is what you'd get if you forgot to halve the total, and kept one hundred ten pairs.": "1/11 is what you'd get if you forgot to halve the total, and kept 110 pairs.",
+  "Ten over one hundred ten is one over eleven. But each pair of marks is just one choice.": "10/110 is 1/11. But each pair of marks is just one choice.",
+  "One over five would need eleven good pairs out of fifty-five. We found exactly ten, so that's one too many.": "1/5 would need 11 good pairs out of 55. We found exactly 10, so that's one too many.",
+  "Your turn! Now the straw is ten centimeters long, with marks at one through nine.": "Your turn! Now the straw is 10 cm long, with marks at 1 through 9.",
+  "Cut it at two different random marks. What's the probability that the three pieces form a triangle?": "Cut it at two different random marks. What's the probability that the 3 pieces form a triangle?",
+  "Every piece is shorter than half of ten, which is five, so four or less. All pairs: nine times eight over two, thirty-six.": "Every piece is shorter than half of 10, which is 5, so 4 or less. All pairs: 9 times 8 over 2, 36.",
+  "Shapes: four, four, four makes twelve. Take two away: two, four, four, or three, three, four.": "Shapes: 4, 4, 4 makes 12. Take 2 away: 2, 4, 4, or 3, 3, 4.",
+  "Each shape has three orders along the straw. Three plus three is six good pairs.": "Each of those shapes has 3 orders along the straw. 3 plus 3 is 6 good pairs.",
+  "Six good pairs out of thirty-six. That's…": "6 good pairs out of 36. That's…",
+  "One over six!": "1/6!",
+  "The big idea: three pieces form a triangle when every piece is shorter than half the total.": "The big idea: 3 pieces form a triangle when every piece is shorter than half the total."
+ }
+}

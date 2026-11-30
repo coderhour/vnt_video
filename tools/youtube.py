@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """Upload videos/<slug> to YouTube (stdlib only).
 
-One-time setup: python3 tools/youtube.py auth   (needs YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET in the environment)
+One-time setup: python3 tools/youtube.py auth [science]   (needs YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET in the environment;
+                "science" = the @VanteeScience channel: pick it on Google's account chooser. Every call for a video
+                whose contest is "Science" uses that login, all others the main AMC channel.)
 Over SSH: connect with `ssh -L 8765:localhost:8765 <server>`, run auth there, open the printed URL in your local browser.
 Upload from the shell: python3 tools/youtube.py upload <slug>   (the preview site's button calls upload() too)
                        python3 tools/youtube.py upload-short <slug>   (needs the full video uploaded first; its URL
-                       fills {full_video_url} in meta.json short.description)
+                       fills {full_video_url} in meta.json short.description. A short-only entry, with no long
+                       video at all, publishes on its own)
                        python3 tools/youtube.py republish-short <slug>   (upload the current short.mp4 as a NEW short,
                        set the old one private; YouTube can't replace a video's file)
                        python3 tools/youtube.py meta <slug>   (push meta.json title + description to a published video)
                        python3 tools/youtube.py thumb <slug>   (re-upload poster.jpg as a published video's thumbnail)
                        python3 tools/youtube.py comments   (post the pending comments of scheduled videos that are now live;
                        serve.py does this every 15 min)
+                       python3 tools/youtube.py retention <slug> [short]   (audience retention by scene -> meta.json
+                       "retention"; needs the yt-analytics.readonly scope: re-run auth if the token predates it)
                        python3 tools/youtube.py playlists   (add every published video / short to its AMC 8 / AMC 10 (Shorts) playlist;
                        uploads do this too. Needs the "youtube" scope: re-run auth if the token predates it)
 Schedule: append an ISO time with offset, e.g. upload <slug> 2026-11-08T16:00-08:00 (also upload-short; the site has a
@@ -21,6 +26,8 @@ videos/<slug>/promo/promo.json pinned_comment / short_pinned_comment). The API c
 upload is private until it goes live and can't take comments, so its comment waits ("comment": {"status": "pending"}).
 Promo (tools/promo.py): until promo.json "ends", uploads use its descriptions and promo/short.mp4.
 Optional env: YOUTUBE_PRIVACY (public | unlisted | private, default public), YOUTUBE_MADE_FOR_KIDS=1."""
+import contextvars
+import functools
 import http.server
 import json
 from datetime import datetime, timedelta, timezone
@@ -34,8 +41,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = ROOT / ".youtube-token.json"  # refresh token, gitignored
+# one login per channel (a refresh token is bound to the channel chosen at consent); science = @VanteeScience
+CHANNELS = {"main": TOKEN, "science": ROOT / ".youtube-token-science.json"}
+CHANNEL = contextvars.ContextVar("channel", default="main")  # per thread: serve.py publishes from request threads
 # upload + playlists (youtube.upload alone can't manage playlists) + comments (commentThreads.insert needs force-ssl)
-SCOPE = "https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl"
+SCOPE = ("https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl"
+         " https://www.googleapis.com/auth/yt-analytics.readonly")  # analytics: retention()
 PLAYLISTS = ROOT / "videos" / "playlists.json"  # {"AMC 8": playlist id, "AMC 10": ...}, created on first use
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -56,8 +67,8 @@ def form(url, **fields):
     return call(url, urllib.parse.urlencode(fields).encode())[1]
 
 
-def auth():
-    """Browser consent on a loopback redirect; saves the refresh token."""
+def auth(channel="main"):
+    """Browser consent on a loopback redirect; saves the refresh token for `channel` and prints which channel it got."""
     cid, secret = os.environ["YOUTUBE_CLIENT_ID"], os.environ["YOUTUBE_CLIENT_SECRET"]
     got = {}
 
@@ -72,22 +83,27 @@ def auth():
     redirect = f"http://127.0.0.1:{srv.server_port}"
     print("Open this URL, sign in with the channel's Google account and allow access:\n" + AUTH_URL + "?" + urllib.parse.urlencode(dict(
             client_id=cid, redirect_uri=redirect, response_type="code", scope=SCOPE,
-            access_type="offline", prompt="consent")))
+            access_type="offline", prompt="select_account consent")))  # select_account: show the channel chooser
     while "code" not in got and "error" not in got:
         srv.handle_request()
     if "error" in got:
         sys.exit(f"denied: {got['error'][0]}")
     tok = form(TOKEN_URL, code=got["code"][0], client_id=cid, client_secret=secret,
                redirect_uri=redirect, grant_type="authorization_code")
-    TOKEN.write_text(json.dumps({"refresh_token": tok["refresh_token"]}))
-    TOKEN.chmod(0o600)
-    print(f"saved {TOKEN.name}")
+    f = CHANNELS[channel]
+    f.write_text(json.dumps({"refresh_token": tok["refresh_token"]}))
+    f.chmod(0o600)
+    CHANNEL.set(channel)
+    ch = call("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+              headers={"Authorization": f"Bearer {access_token()}"})[1].get("items", [{}])[0].get("snippet", {})
+    print(f"saved {f.name}: channel {ch.get('title')} ({ch.get('customUrl')}). Wrong channel? Run auth {channel} again.")
 
 
 def access_token():
-    if not TOKEN.exists():
-        raise RuntimeError("not authorized yet: run python3 tools/youtube.py auth")
-    return form(TOKEN_URL, refresh_token=json.loads(TOKEN.read_text())["refresh_token"],
+    ch = CHANNEL.get()
+    if not CHANNELS[ch].exists():  # never fall back to another channel's login
+        raise RuntimeError(f"not authorized for the {ch} channel yet: run python3 tools/youtube.py auth {'' if ch == 'main' else ch}".strip())
+    return form(TOKEN_URL, refresh_token=json.loads(CHANNELS[ch].read_text())["refresh_token"],
                 client_id=os.environ["YOUTUBE_CLIENT_ID"], client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
                 grant_type="refresh_token")["access_token"]
 
@@ -118,16 +134,37 @@ def post(platform, url, publish_at=None):
 def contest(meta):
     """meta.json "contest" (videos without a quiz question, e.g. the contest guides), else from question_id."""
     qid = meta.get("question_id", "")
-    return meta.get("contest") or ("SAT" if qid.startswith("sat_") else "AMC 10" if "amc10" in qid else "AMC 8")
+    return meta.get("contest") or ("SAT" if qid.startswith("sat_") else "Science" if qid.startswith("science_")
+                                   else "AMC 10" if "amc10" in qid else "AMC 8")
 
 
 def series(meta):
-    """Playlist name: "AMC 8" / "AMC 10", or "<contest> Core Formulas" for the formula series (meta.json "formula")."""
-    return f"{contest(meta)} Core Formulas" if meta.get("formula") else contest(meta)
+    """Playlist name: "AMC 8" / "AMC 10", or "<contest> Core Formulas" / "<contest> Core Strategies" for the series
+    (meta.json "formula" / "strategy")."""
+    return f"{contest(meta)} Core Formulas" if meta.get("formula") else f"{contest(meta)} Core Strategies" if meta.get("strategy") else contest(meta)
+
+
+def channel(meta):
+    """Which YouTube channel a video belongs on: "science" (@VanteeScience) for Science videos, else "main"."""
+    return "science" if contest(meta) == "Science" else "main"
+
+
+def on_channel(fn):
+    """For functions taking a slug first: every API call inside uses that video's channel login."""
+    @functools.wraps(fn)
+    def run(slug, *a, **k):
+        t = CHANNEL.set(channel(json.loads((ROOT / "videos" / slug / "meta.json").read_text())))
+        try:
+            return fn(slug, *a, **k)
+        finally:
+            CHANNEL.reset(t)
+    return run
 
 
 def tags(meta):
     """meta.json "tags", else defaults from the contest in question_id (the site shows these too)."""
+    if contest(meta) == "Science":
+        return meta.get("tags") or ["science", "fun science", "fun facts", "Vantee"]
     return meta.get("tags") or [contest(meta), "math competition", "math olympiad", "problem solving", "Vantee", "math for kids"]
 
 
@@ -142,12 +179,23 @@ def playlist_id(name, short=False):
     ids = json.loads(PLAYLISTS.read_text()) if PLAYLISTS.exists() else {}
     key = f"{name} Shorts" if short else name
     if key not in ids:
-        contest_name = name.removesuffix(" Core Formulas")
-        if name != contest_name:  # the formula series, e.g. "AMC 8 Core Formulas" (see series())
+        contest_name = name.removesuffix(" Core Formulas").removesuffix(" Core Strategies")
+        if name.endswith(" Core Strategies"):
+            title, desc = (f"{name} in 60 Seconds", f"One {contest_name} problem-solving strategy per short: when to use it "
+                           f"and how. Full lessons in the {name} playlist.") if short else (
+                           f"{name}: When and How to Use Them", f"The problem-solving strategies behind {contest_name} "
+                           f"questions, one per video: the signals that tell you to use it, the steps, and practice problems "
+                           f"from basic to hard, with Vantee.")
+        elif name != contest_name:  # the formula series, e.g. "AMC 8 Core Formulas" (see series())
             title, desc = (f"{name} in 60 Seconds", f"One {contest_name} core formula per short: why it's true and when "
                            f"to use it. Full lessons in the {name} playlist.") if short else (
                            f"{name}: Proofs + Practice Problems", f"Every formula you need for the {contest_name}, one per "
                            f"video: what it says, a visual proof, and practice problems from basic to hard, with Vantee.")
+        elif name == "Science":  # science explainers + fun-science shorts (science-explainer / science-short skills)
+            title, desc = ("Fun Science in 60 Seconds", "Surprising science questions in under a minute: guess in the "
+                           "comments, then see why.") if short else (
+                           "Science Explained: Surprising Questions for Curious Kids", "Middle school science questions, "
+                           "explained step by step by Vantee: guess first, see why, learn the common mix-ups.")
         else:
             title, desc = (f"{name} Math Challenges", f"Numbered {name}-style challenges in under a minute: spot the trap, "
                            f"guess in the comments, then watch the full lesson.") if short else (
@@ -160,6 +208,7 @@ def playlist_id(name, short=False):
     return ids[key]
 
 
+@on_channel
 def add_to_playlist(slug, short=False):
     """Add the published full video (or its short) to its contest playlist, once: saves playlist_id in meta.json
     (or meta.json short). Returns True if added."""
@@ -167,6 +216,8 @@ def add_to_playlist(slug, short=False):
     meta = json.loads((d / "meta.json").read_text())
     item = meta.get("short", {}) if short else meta
     if not item.get("youtube_id") or item.get("playlist_id"):
+        return False
+    if not meta.get("question_id") and not meta.get("contest"):  # e.g. the screen-time shorts: no contest playlist
         return False
     pid = playlist_id(series(meta), short)
     snippet = {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": item["youtube_id"]}}
@@ -197,8 +248,15 @@ More math practice, with a tutor that helps step by step: https://www.vantee.ai/
 SAT® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this video. This is original practice material by Vantee."""
 
 
+# Science videos: no contest trademark, and no promise of science practice in the app (it has none yet).
+SCIENCE_FOOTER = """
+
+Made by Vantee: original science for curious minds, and a math tutor app that helps step by step: https://www.vantee.ai/?utm_source=youtube&utm_medium={medium}&utm_campaign={slug}"""
+
+
 def footer(slug, medium, meta=None):
-    return (SAT_FOOTER if meta and contest(meta) == "SAT" else FOOTER).format(slug=slug, medium=medium)
+    c = contest(meta) if meta else None
+    return {"SAT": SAT_FOOTER, "Science": SCIENCE_FOOTER}.get(c, FOOTER).format(slug=slug, medium=medium)
 
 
 def put(file, title, description, tags, publish_at=None):
@@ -233,6 +291,7 @@ def set_thumbnail(vid, jpg):
         return f"failed: {e}"[:300]
 
 
+@on_channel
 def thumb(slug):
     """Re-upload poster.jpg as the published full video's thumbnail (e.g. after a new designed thumbnail)."""
     d = ROOT / "videos" / slug
@@ -244,6 +303,7 @@ def thumb(slug):
     return meta["thumbnail"]
 
 
+@on_channel
 def sync_meta(slug):
     """Push meta.json title + description (+ footer) to the published full video. videos.update replaces the whole
     snippet, so the current one is fetched and only title/description change (tags, category, language kept)."""
@@ -376,7 +436,11 @@ def comments():
     done = []
     for m in sorted((ROOT / "videos").glob("*/meta.json")):
         meta = json.loads(m.read_text())
-        hits = [k for k, item in (("", meta), ("/short", meta.get("short", {}))) if post_comment(item)]
+        t = CHANNEL.set(channel(meta))
+        try:
+            hits = [k for k, item in (("", meta), ("/short", meta.get("short", {}))) if post_comment(item)]
+        finally:
+            CHANNEL.reset(t)
         if hits or any(i.get("comment", {}).get("error") for i in (meta, meta.get("short", {}))):
             save(m.parent, meta)
         done += [m.parent.name + k for k in hits]
@@ -387,6 +451,7 @@ def save(d, meta):
     (d / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
 
 
+@on_channel
 def upload(slug, publish_at=None):
     """Upload video.mp4 (+ poster.jpg as thumbnail), then save youtube_id and a post in meta.json. Returns the id."""
     d = ROOT / "videos" / slug
@@ -407,10 +472,25 @@ def upload(slug, publish_at=None):
 
 
 def short_description(meta, desc=None):
-    """The short's description (or desc, e.g. the promo one) with {full_video_url} filled in (appended if the token is missing)."""
-    url = watch_url(meta["youtube_id"])
+    """The short's description (or desc, e.g. the promo one) with {full_video_url} filled in (appended if the token is missing).
+    A short-only entry has no full video: the token (and a "Full lesson:" line) is dropped."""
     desc = meta["short"].get("description", "") if desc is None else desc
+    if not meta.get("youtube_id"):
+        return re.sub(r"\n{3,}", "\n\n", desc.replace(f"Full lesson: {FULL}", "").replace(FULL, "")).strip()
+    url = watch_url(meta["youtube_id"])
     return desc.replace(FULL, url) if FULL in desc else f"{desc}\n\nFull lesson: {url}".strip()
+
+
+def short_title(meta):
+    t = meta["short"]["title"]
+    return t if "#shorts" in t.lower() else f"{t} #Shorts"
+
+
+def short_only(slug, meta):
+    """A short with no long video at all (no video.mp4, no Remotion source, not "mp4": "pending"), e.g. the fun-science
+    and screen-time shorts: it publishes on its own instead of waiting for (and linking to) a full video."""
+    return not ((ROOT / "videos" / slug / "video.mp4").exists() or meta.get("mp4") == "pending"
+                or (ROOT / "studio/src/videos" / slug / "Composition.tsx").exists())
 
 
 FULL = "{full_video_url}"
@@ -420,13 +500,14 @@ def shorts_url(vid):
     return f"https://www.youtube.com/shorts/{vid}"
 
 
+@on_channel
 def upload_short(slug, replace=False, publish_at=None):
     """Upload short.mp4 after the full video is on YouTube; saves short.youtube_id and short.posts. Returns the id.
     replace=True re-uploads a short that is already up (YouTube can't swap a video's file): the new one gets the
     current short.mp4/title/description, the old one is set to private (kept, not deleted) and moves to short.replaced."""
     d = ROOT / "videos" / slug
     meta = json.loads((d / "meta.json").read_text())
-    if not meta.get("youtube_id"):
+    if not meta.get("youtube_id") and not short_only(slug, meta):
         raise RuntimeError("publish the full video first: the short links to it")
     short = meta.get("short")
     pr = promo(d) or {}
@@ -440,7 +521,7 @@ def upload_short(slug, replace=False, publish_at=None):
         raise RuntimeError("no short on YouTube to replace: use Publish short")
     if replace and publish_at:  # the old short goes private now, so a scheduled new one would leave a gap
         raise RuntimeError("Republish short can't be scheduled")
-    title = short["title"] if "#shorts" in short["title"].lower() else f"{short['title']} #Shorts"
+    title = short_title(meta)
     vid = put(mp4, title, short_description(meta, pr.get("short_description")) + footer(slug, "short", meta), tags(meta), publish_at=publish_at)
     meta = json.loads((d / "meta.json").read_text())
     s = meta["short"]
@@ -474,9 +555,77 @@ def set_private(vid):
          {**auth_h, "Content-Type": "application/json"}, "PUT")
 
 
+def analyze_retention(rows, timeline):
+    """rows: YouTube Analytics [elapsedVideoTimeRatio, audienceWatchRatio, relativeRetentionPerformance] (100 points),
+    timeline: the video's timeline.json -> where viewers leave, named by scene and line (what was on screen)."""
+    fps, dur = timeline["fps"], timeline["durationInFrames"] / timeline["fps"]
+    pts = [(r[0] * dur, r[1] * 100) for r in rows]
+    lines = [(sc, (sc["from"] + ln["from"]) / fps, ln.get("caption") or ln["text"]) for sc in timeline["scenes"] for ln in sc.get("lines", [])]
+
+    def kept(t):  # % still watching at t seconds (nearest point)
+        return min(pts, key=lambda p: abs(p[0] - t))[1]
+
+    def said(t):
+        return next((txt for sc, at, txt in reversed(lines) if at <= t), "")
+
+    def scene_at(t):
+        return next((sc["id"] for sc in reversed(timeline["scenes"]) if sc["from"] / fps <= t), "")
+
+    hook_s = 3 if dur <= 75 else 30  # a short is won or lost in ~3 s, a long video in its first 30
+    scenes = []
+    for i, sc in enumerate(timeline["scenes"]):
+        a, b = sc["from"] / fps, (sc["from"] + sc["frames"]) / fps
+        lost = kept(a) - kept(b)
+        scenes.append({"scene": sc["id"], "chapter": sc.get("chapter"), "start": round(a, 1), "kept": round(kept(a), 1),
+                       "lost": round(lost, 1), "per_min": round(lost / max(b - a, 1) * 60, 1)})
+    drops = sorted(((pts[i - 1][1] - pts[i][1], pts[i - 1][0]) for i in range(1, len(pts))), reverse=True)
+    cliffs = [{"at": round(t, 1), "lost": round(d, 1), "scene": scene_at(t), "said": said(t)[:120]}
+              for d, t in drops[:3] if d >= 2]
+    rel = [r[2] for r in rows if len(r) > 2 and r[2] is not None]
+    worst = max(scenes[:-1] or scenes, key=lambda s: s["per_min"])  # the last scene always loses people at the end
+    hook = round(100 - kept(hook_s), 1)
+    fix = (f"the opening: {hook}% gone by {hook_s} s, so change the first line or first frame" if hook > (30 if hook_s == 3 else 25)
+           else f"the biggest cliff at {cliffs[0]['at']} s in '{cliffs[0]['scene']}' (\"{cliffs[0]['said']}\")" if cliffs
+           else f"the '{worst['scene']}' scene, the fastest leak ({worst['per_min']}% per minute): tighten it")
+    return {"duration": round(dur, 1), "hook_s": hook_s, "hook_lost": hook, "end_kept": round(pts[-1][1], 1),
+            "vs_similar": round(sum(rel) / len(rel), 2) if rel else None,  # 0.5 = typical for videos this long
+            "fix_first": fix, "cliffs": cliffs, "scenes": scenes}
+
+
+@on_channel
+def retention(slug, short=False):
+    """Fetch a published video's (or short's) audience retention and save the scene-by-scene report in meta.json."""
+    d = ROOT / "videos" / slug
+    meta = json.loads((d / "meta.json").read_text())
+    item = meta["short"] if short else meta
+    if not item.get("youtube_id"):
+        raise RuntimeError("not on YouTube yet")
+    tl = ROOT / "studio/public" / slug / ("short/timeline.json" if short else "timeline.json")
+    if not tl.exists():
+        raise RuntimeError(f"no {tl.relative_to(ROOT)}: can't name the scenes")
+    q = urllib.parse.urlencode({"ids": "channel==MINE", "startDate": "2020-01-01", "endDate": datetime.now().strftime("%Y-%m-%d"),
+                                "metrics": "audienceWatchRatio,relativeRetentionPerformance", "dimensions": "elapsedVideoTimeRatio",
+                                "filters": f"video=={item['youtube_id']}"})
+    try:
+        rows = call(f"https://youtubeanalytics.googleapis.com/v2/reports?{q}",
+                    headers={"Authorization": f"Bearer {access_token()}"})[1].get("rows") or []
+    except RuntimeError as e:
+        if "has not been used" in str(e) or "disabled" in str(e):
+            raise RuntimeError("turn on the YouTube Analytics API in the Google Cloud project of YOUTUBE_CLIENT_ID "
+                               "(console.cloud.google.com → APIs & Services → Library), wait a few minutes, then re-run auth") from None
+        if "insufficient" in str(e).lower() or "scope" in str(e).lower():
+            raise RuntimeError(f"this login can't read analytics yet: run python3 tools/youtube.py auth {'' if CHANNEL.get() == 'main' else CHANNEL.get()}".strip()) from None
+        raise
+    if len(rows) < 10:
+        raise RuntimeError("YouTube has no retention data for it yet (it needs more views; try again in a few days)")
+    item["retention"] = analyze_retention(rows, json.loads(tl.read_text())) | {"checked_at": now()}
+    (d / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n")
+    return item["retention"]
+
+
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["auth"]:
-        auth()
+    if sys.argv[1:2] == ["auth"] and sys.argv[2:3] in ([], ["science"]):
+        auth(sys.argv[2] if len(sys.argv) > 2 else "main")
     elif sys.argv[1:2] == ["upload"] and len(sys.argv) in (3, 4):
         print(upload(sys.argv[2], schedule(sys.argv[3] if len(sys.argv) == 4 else None)))
     elif sys.argv[1:2] == ["upload-short"] and len(sys.argv) in (3, 4):
@@ -487,6 +636,8 @@ if __name__ == "__main__":
         print(sync_meta(sys.argv[2]))
     elif sys.argv[1:2] == ["thumb"] and len(sys.argv) == 3:
         print(thumb(sys.argv[2]))
+    elif sys.argv[1:2] == ["retention"] and len(sys.argv) in (3, 4):
+        print(json.dumps(retention(sys.argv[2], sys.argv[3:4] == ["short"]), indent=1, ensure_ascii=False))
     elif sys.argv[1:2] == ["comments"]:
         print("\n".join(comments()) or "nothing to post")
     elif sys.argv[1:2] == ["playlists"]:  # backfill: every published video into its contest playlist

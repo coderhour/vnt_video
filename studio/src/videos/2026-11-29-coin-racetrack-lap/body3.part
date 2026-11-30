@@ -1,0 +1,285 @@
+
+// ---------- solution 2: the bonus turn ----------
+const Sol2: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  const w = Wd(scene);
+  const g = G1;
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4), L6 = at(scene, 5), L7 = at(scene, 6);
+  const rr = g.R + g.rc;
+  const s0 = g.half - 70, s1 = g.half + PI * rr + 70;
+  const cs = s0 + (s1 - s0) * ease(f, L4 + 8, 150);
+  const coinO = ease(f, L4, 10);
+  const half = (start: number) => w(4, 'half', 0, 0) + 0 * start;
+  const glow = 0.45 + 0.2 * Math.sin(f / 7);
+  const circ = w(1, 'one circle');
+  const end6 = lineEnd(scene, 5);
+  const cen: [number, number] = [1700, 330];
+  return (
+    <>
+      <Fig g={g} v={FULL} glow={glow}>
+        <Halves g={g} off={0} start={circ} dur={44} to={cen} ts={0.75} color={VIO} w={10} />
+        <Seg x1={cen[0]} y1={cen[1]} x2={cen[0] + 90} y2={cen[1]} start={w(1, 'radius three', 1)} color={C.blue} w={8} />
+        {coinO > 0 && <CoinSvg g={g} s={cs} opacity={coinO} arrow />}
+      </Fig>
+      <Label x={cen[0] + 45} y={cen[1] - 72} start={w(1, 'radius three', 1)} size={52} weight={900} color={C.blue}>3</Label>
+      <EqSplit x={60} y={170} parts={[[T`4\pi`, w(1, 'four pi')], [T`+`, w(1, 'plus')], [T`4\pi`, w(1, 'plus', 0, 14)], [T`= 8\pi`, w(1, 'eight')]]} />
+      <EqSplit x={60} y={265} parts={[[T`2\pi \times 3 =`, w(1, 'six', 0, -30)], [T`6\pi`, w(1, 'six')]]} />
+      <EqSplit x={60} y={375} parts={[[T`8\pi + 6\pi`, w(2, 'fourteen')], [T`= 14\pi`, w(2, 'pi', 0, 4)]]} />
+      <EqSplit x={60} y={470} parts={[[T`14\pi \div 2\pi`, w(2, 'over')], [T`= 7`, w(2, 'seven')]]} />
+      <Chip x={g.cx + g.half} y={g.cy - 36} center start={w(4, 'half')} color={VIO} size={52}>½ turn</Chip>
+      <Chip x={g.cx - g.half} y={g.cy - 36} center start={w(4, 'two bends')} color={VIO} size={52}>½ turn</Chip>
+      <EqSplit x={60} y={585} parts={[[T`\dfrac12`, w(4, 'half')], [T`+`, w(4, 'two')], [T`\dfrac12`, w(4, 'bends')], [T`= 1`, w(4, 'one')], [W('bonus turn'), w(4, 'bonus')]]} size={64} />
+      <EqSplit x={60} y={690} size={72} lastColor={OK} parts={[[T`7 + 1`, w(5, 'seven')], [T`= 8`, w(5, 'eight')]]} />
+      <Chip x={1250} y={775} center start={w(6, 'when')} color={GRN} soft size={50}>Track length is easy → add the bonus turn</Chip>
+      <Chime start={end6} />
+    </>
+  );
+};
+
+// ---------- traps ----------
+const TW = 620, TH = 350;
+const TX = [60, 700, 60, 700];
+const TY = [130, 130, 495, 495];
+const TLET = ['B', 'D', 'A', 'E'];
+const TVAL = ['7', '9', '6', '10'];
+const TrapCard: React.FC<{ i: number; start: number; active: boolean }> = ({ i, start, active }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <>
+      <div style={{ position: 'absolute', left: TX[i], top: TY[i], width: TW, height: TH, boxSizing: 'border-box', background: '#fff', border: `6px solid ${RED}`, borderRadius: 30, boxShadow: '0 6px 24px rgba(30,40,80,0.08)', opacity: ease(f, start, 8) * (active ? 1 : 0.35) }} />
+      <div style={{ position: 'absolute', left: TX[i] + 26, top: TY[i] + 14, fontSize: 56, fontWeight: 900, color: RED, opacity: ease(f, start, 8) * (active ? 1 : 0.35) }}>{TLET[i]} · {TVAL[i]}</div>
+    </>
+  );
+};
+const TRow: React.FC<{ i: number; k: number; parts: Part[]; act: boolean; end?: number }> = ({ i, k, parts, act, end = INF }) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{ opacity: act ? 1 : 0.35 }}>
+      <EqSplit x={TX[i] + 30} y={TY[i] + 88 + k * 82} parts={parts} size={60} end={end} />
+    </div>
+  );
+  void f;
+};
+const Traps: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  const w = Wd(scene);
+  const g = G1;
+  const L = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => at(scene, i));
+  const act = (i: number) => {
+    const a = [0, 0, 1, 1, 2, 2, 3, 3][[0, 1, 2, 3, 4, 5, 6, 7].filter((k) => f >= L[k]).pop() ?? 0];
+    return a === i;
+  };
+  const cur = [0, 1, 2, 3, 4, 5, 6, 7].filter((k) => f >= L[k]).pop() ?? 0;
+  const V: View = { x: 1610, y: 330, k: 0.5 };
+  const m = mp(g, V);
+  const sk = (i: number, k: number, x: number, ww: number, st: number) => <Strike x={TX[i] + x} y={TY[i] + 88 + k * 82 + 28} w={ww} start={st} />;
+  const [bx, by] = m(g.cx + g.half, g.cy);
+  const [lx] = m(g.cx - g.half, g.cy);
+  return (
+    <>
+      <TrapCard i={0} start={0} active={act(0)} />
+      <TrapCard i={1} start={L[2] - 4} active={act(1)} />
+      <TrapCard i={2} start={L[4] - 4} active={act(2)} />
+      <TrapCard i={3} start={L[6] - 4} active={act(3)} />
+      {/* B */}
+      <TRow i={0} k={0} act={act(0)} parts={[[T`8\pi + 6\pi =`, w(0, 'radius three')], [T`14\pi`, w(0, 'fourteen')]]} />
+      <TRow i={0} k={1} act={act(0)} parts={[[T`\to 7`, w(0, 'fourteen', 0, 20)]]} />
+      {sk(0, 1, 20, 130, w(1, 'skips'))}
+      {/* D */}
+      <TRow i={1} k={0} act={act(1)} parts={[[T`3 +`, w(2, 'diameter')], [T`2`, w(2, 'two')], [T`= 5`, w(2, 'five')]]} />
+      <TRow i={1} k={1} act={act(1)} parts={[[T`2\pi \times 5 =`, w(3, 'bends')], [T`10\pi`, w(3, 'ten')]]} />
+      <TRow i={1} k={2} act={act(1)} parts={[[T`8\pi + 10\pi =`, w(3, 'eight')], [T`18\pi`, w(3, 'eighteen')], [T`\to 9`, w(3, 'nine')]]} />
+      {sk(1, 2, 20, 500, w(3, 'but'))}
+      {/* A */}
+      <TRow i={2} k={0} act={act(2)} parts={[[T`3 - 1`, w(4, 'subtracted', 0, 14)], [T`= 2`, w(4, 'two')]]} />
+      <TRow i={2} k={1} act={act(2)} parts={[[T`2\pi \times 2 =`, w(5, 'plus')], [T`4\pi`, w(5, 'four')]]} />
+      <TRow i={2} k={2} act={act(2)} parts={[[T`8\pi + 4\pi =`, w(5, 'four')], [T`12\pi`, w(5, 'twelve')], [T`\to 6`, w(5, 'six')]]} />
+      {sk(2, 2, 20, 480, w(5, 'inside'))}
+      {/* E */}
+      <TRow i={3} k={0} act={act(3)} parts={[[T`8`, w(6, 'eight')], [T`+ 1`, w(6, 'bonus')], [T`+ 1`, w(6, 'bend')], [T`= 10`, w(6, 'bend', 0, 12)]]} />
+      {sk(3, 0, 20, 330, w(7, 'already'))}
+      <Fig g={g} v={V}>
+        <CoinSvg g={g} s={0} />
+        <Arcs g={g} off={0} start={w(0, 'radius three')} end={L[2]} color={RED} />
+        <Arcs g={g} off={g.rc} start={w(1, 'four')} end={L[2]} color={GRN} />
+        <Arcs g={g} off={112} start={w(2, 'diameter')} end={L[4]} color={RED} />
+        <Arcs g={g} off={g.rc} start={w(3, 'but')} end={L[4]} color={GRN} />
+        <Arcs g={g} off={-g.rc} start={w(4, 'bends')} end={L[6]} color={RED} />
+        <DPath g={g} off={g.rc} p={f >= w(6, 'eight') ? 1 : 0} id="dp3" opacity={f >= w(6, 'eight') && f < L[7] + 400 ? 1 : 0} />
+      </Fig>
+      <Chip x={1610} y={430} center start={w(1, 'not')} end={L[2]} color={GRN} size={52}>4, not 3</Chip>
+      <Chip x={1700} y={398} center start={w(3, 'one')} end={L[4]} color={GRN} size={52}>1</Chip>
+      <Chip x={bx} y={by - 34} center start={w(6, 'bonus')} end={L[7]} color={RED} size={48}>+1</Chip>
+      <Chip x={lx} y={by - 34} center start={w(6, 'bend')} end={L[7]} color={RED} size={48}>+1</Chip>
+      {/* A: inside vs outside insets */}
+      {cur >= 5 && <TrapInset a={w(5, 'inside')} b={w(5, 'ours')} />}
+      {/* E notes */}
+      <Label x={1350} y={520} center={false} w={540} start={w(7, 'center', 0)} size={52} weight={900} color={OK}>center path = rolling + swing</Label>
+      <Label x={1350} y={690} center={false} w={540} start={w(7, 'only')} size={52} weight={900} color={OK}>bonus turn → only with the edge</Label>
+    </>
+  );
+};
+const TrapInset: React.FC<{ a: number; b: number }> = ({ a, b }) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: 'absolute', left: 0, top: 0 }}>
+        <g opacity={ease(f, a, 10)}>
+          <circle cx={1450} cy={640} r={70} fill={TRACK} stroke={EDGE} strokeWidth={6} />
+          <circle cx={1450 - 44} cy={640} r={26} fill={VIO} />
+          <circle cx={1450 - 44} cy={640 + 16} r={7} fill="#fff" />
+        </g>
+        <g opacity={ease(f, b, 10)}>
+          <circle cx={1730} cy={640} r={70} fill={TRACK} stroke={EDGE} strokeWidth={6} />
+          <circle cx={1730 + 96} cy={640} r={26} fill={VIO} />
+          <circle cx={1730 + 96 - 16} cy={640} r={7} fill="#fff" />
+        </g>
+      </svg>
+      <Label x={1450} y={735} start={a} size={52} weight={900} color={RED}>inside</Label>
+      <Label x={1760} y={735} start={b} size={52} weight={900} color={OK}>outside</Label>
+    </>
+  );
+};
+
+// ---------- variant ----------
+const Variant: SceneComponent = ({ scene }) => {
+  const w = Wd(scene);
+  const g = G2;
+  const rr = g.R + g.rc;
+  const [cx, cy] = [g.cx, g.cy - rr];
+  const two = w(0, 'two');
+  const sixpi = w(1, 'six pi');
+  const four = w(1, 'four');
+  return (
+    <>
+      <Chip x={60} y={140} start={0} color={GRN} size={56}>Your turn!</Chip>
+      <Fig g={g} v={{ x: 960, y: 480, k: 1 }}>
+        <CoinSvg g={g} s={0} />
+        <Seg x1={cx} y1={cy} x2={cx + g.rc} y2={cy} start={two} color={AMB} w={7} cap="butt" />
+        <Seg x1={g.cx + g.half} y1={g.cy} x2={g.cx + g.half + g.R} y2={g.cy} start={four} color={C.blue} w={9} />
+      </Fig>
+      <Label x={cx + g.rc + 40} y={cy + 30 - 30 + 30} start={two} center={false} size={56} weight={900} color={AMB}>2</Label>
+      <Eq x={960} y={400} center start={sixpi} tex={T`6\pi`} size={64} />
+      <Label x={g.cx + g.half + g.R / 2} y={g.cy + 30 - 62 + 30 - 30} start={four} size={56} weight={900} color={C.blue}>4</Label>
+      <Chip x={960} y={790} center start={w(1, 'how many')} color={GRN} size={56}>How many full turns?</Chip>
+    </>
+  );
+};
+const Pause2: SceneComponent = ({ scene }) => (
+  <>
+    <Fig g={G2} v={{ x: 1130, y: 450, k: 0.55 }}>
+      <CoinSvg g={G2} s={0} />
+    </Fig>
+    <QCardVar />
+    <Countdown scene={scene} seconds={5} x={1640} y={560} tick={TICK} />
+  </>
+);
+
+// ---------- variant answer ----------
+const VarAnswer: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  const w = Wd(scene);
+  const g = G2;
+  const L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4), L6 = at(scene, 5);
+  const end = lineEnd(scene, 4);
+  const V2: View = { x: 1440, y: 380, k: 0.7 };
+  const rr = g.R + g.rc;
+  const m = mp(g, V2);
+  const pth = ease(f, w(0, 'center'), 40);
+  const two = w(0, 'two');
+  const [bx, by] = m(g.cx + 100, g.cy - rr + g.rc / 2);
+  return (
+    <>
+      <Fig g={g} v={V2}>
+        <DPath g={g} off={g.rc} p={pth} id="dp4" />
+        <CoinSvg g={g} s={0} />
+        <Seg x1={g.cx + 100} y1={g.cy - rr} x2={g.cx + 100} y2={g.cy - g.R} start={two} color={AMB} w={9} />
+      </Fig>
+      <Label x={bx + 14} y={by - 32} start={two + 6} center={false} size={52} weight={900} color={AMB}>2</Label>
+      <Win from={0} to={L6}>
+        <EqSplit x={60} y={165} parts={[[T`6\pi`, w(0, 'six pi')], [T`+ 6\pi`, w(0, 'plus')], [T`= 12\pi`, w(0, 'twelve')]]} />
+        <EqSplit x={60} y={250} parts={[[T`4`, w(1, 'four')], [T`+ 2`, w(1, 'plus')], [T`= 6`, w(1, 'six')]]} />
+        <EqSplit x={60} y={335} parts={[[T`2\pi`, w(1, 'two pi')], [T`\times 6`, w(1, 'times')], [T`= 12\pi`, w(1, 'twelve', 0, 4)]]} />
+        <EqSplit x={60} y={425} parts={[[T`12\pi + 12\pi`, L3 + 2], [T`= 24\pi`, w(2, 'twenty-four')]]} />
+        <Card x={50} y={515} w={900} h={96} start={w(2, 'careful')} />
+        <EqSplit x={80} y={530} size={64} parts={[[W('1 turn ='), w(2, 'one')], [T`2\pi \times 2`, w(2, 'two pi')], [T`= 4\pi`, w(2, 'four')]]} />
+        <EqSplit x={60} y={640} parts={[[T`24\pi`, w(3, 'twenty-four')], [T`\div`, w(3, 'over')], [T`4\pi`, w(3, 'four')], [T`=`, w(3, 'gives')]]} />
+        <EqSplit x={60} y={725} size={100} lastColor={OK} parts={[[T`= 6`, w(4, 'six')]]} />
+      </Win>
+      <Win from={L6} to={INF}>
+        <EqSplit x={60} y={190} parts={[[T`20\pi`, w(5, 'twenty')], [W('of edge'), w(5, 'twenty', 0, 12)], [T`\to 5`, w(5, 'five')]]} />
+        <EqSplit x={60} y={320} parts={[[T`5`, w(5, 'turns')], [T`+ 1`, w(5, 'plus', 0, 8)], [T`= 6`, w(5, 'makes')], [<span key="c" style={{ color: OK }}>✓</span>, w(5, 'six')]]} />
+      </Win>
+      {f >= w(4, 'six') && <Chip x={1440} y={700} center start={w(4, 'six')} color={OK} size={66}>6 full turns</Chip>}
+      <Confetti x={1440} y={640} start={w(4, 'six')} seed={5} />
+      <Chime start={end} />
+    </>
+  );
+};
+
+// ---------- recap ----------
+const Recap: SceneComponent = ({ scene }) => {
+  const w = Wd(scene);
+  const g = G1;
+  const L2 = at(scene, 1), L3 = at(scene, 2);
+  const Vr: View = { x: 1400, y: 400, k: 0.7 };
+  return (
+    <>
+      <Fig g={g} v={Vr} end={L3}>
+        <DPath g={g} off={g.rc} p={ease(useCurrentFrame(), w(0, 'center'), 40)} id="dp5" />
+        <CoinSvg g={g} s={0} />
+      </Fig>
+      <Label x={60} y={230} center={false} w={780} start={w(0, 'big')} end={L2} size={64} weight={900}>A rolling coin's center rides a path one coin radius from the track</Label>
+      <Label x={60} y={230} center={false} w={780} start={w(1, 'measure')} end={L3} size={64} weight={900} color={GRN}>Turns = center path ÷ coin's circumference</Label>
+      <SignOff start={at(scene, 2, 0.1)} text="Follow the center. Happy rolling!" />
+    </>
+  );
+};
+
+const SCENES: Record<string, SceneComponent> = {
+  intro: Intro,
+  question: Question,
+  asked: Asked,
+  try1: Pause,
+  'sol1-flat': Flat,
+  'sol1-path': SolPath,
+  'sol1-total': SolTotal,
+  sol2: Sol2,
+  traps: Traps,
+  variant: Variant,
+  try2: Pause2,
+  'variant-answer': VarAnswer,
+  recap: Recap,
+};
+
+export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
+  timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8-style · Level 5" /> : null;
+
+// YouTube thumbnail (`<slug>-thumb`, render.sh -> poster.jpg): the off-scale stadium track, the coin and a spin arrow. No answer, no choices.
+export const Thumb: React.FC = () => {
+  const g = G1;
+  const rr = g.R + g.rc;
+  return (
+    <ThumbFrame chip="AMC 8 Practice" lines={['Count the', <span key="u" style={{ color: RED }}>Spins?</span>]}>
+      <svg width={680} height={470} viewBox="610 190 700 480">
+        <path d={stad(g, 0)} fill={TRACK} stroke={EDGE} strokeWidth={9} strokeLinejoin="round" />
+        <circle cx={g.cx} cy={g.cy - rr} r={g.rc} fill={VIO} stroke="#5b43dd" strokeWidth={5} />
+        <line x1={g.cx} y1={g.cy - rr} x2={g.cx} y2={g.cy - rr + 40} stroke="#fff" strokeWidth={7} strokeLinecap="round" />
+        <circle cx={g.cx} cy={g.cy - rr + 40} r={11} fill="#fff" />
+        <path d={`M ${g.cx + 70} ${g.cy - rr + 30} A 74 74 0 0 0 ${g.cx + 70} ${g.cy - rr - 40}`} fill="none" stroke={AMB} strokeWidth={9} strokeLinecap="round" />
+        <polygon points={`${g.cx + 70},${g.cy - rr - 62} ${g.cx + 70},${g.cy - rr - 18} ${g.cx + 100},${g.cy - rr - 40}`} fill={AMB} />
+        <text x={g.cx + 132} y={g.cy - rr - 4} fontSize={88} fontWeight={900} fill={AMB} fontFamily="inherit">?</text>
+        <text x={g.cx} y={g.cy - 38} fontSize={58} fontWeight={900} textAnchor="middle" fill={C.ink}>4π</text>
+        <line x1={g.cx + g.half} y1={g.cy + 10} x2={g.cx + g.half + g.R} y2={g.cy + 10} stroke={C.blue} strokeWidth={9} strokeLinecap="round" />
+        <text x={g.cx + g.half + g.R / 2} y={g.cy - 4} fontSize={60} fontWeight={900} textAnchor="middle" fill={C.blue}>3</text>
+        <text x={g.cx + g.rc + 12} y={g.cy - rr + 14} fontSize={52} fontWeight={900} fill="#fff" opacity={0}>1</text>
+      </svg>
+    </ThumbFrame>
+  );
+};
+
+export type { Scene };
+void interpolate;
+void clamp;
+void fadeUp;

@@ -1,0 +1,183 @@
+{
+ "title": "Seven Stairs, One Big Leap | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Seven stairs up to the treehouse, and Dev's giant three-step leap only works once."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Here's the puzzle. Dev climbs seven steps. Each move, he goes up one, two, or three steps.",
+    "He makes at most one three-step move.",
+    "In how many ways can he reach the top? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "A route is a list of moves that adds up to seven, like one, two, one, three.",
+    "Order matters, so two, one is different from one, two. And two leaps, like three, three, one, break the rule."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-noleap",
+   "chapter": "Solution 1: split into cases",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's split the routes into two cases: no leap, or exactly one leap.",
+    "Case one, no leap. Every move is one step or two steps.",
+    "Think about the last move. It came from one step below, or from two steps below.",
+    "So each step's count is the count one step below, plus the count two steps below.",
+    "Step one: just one way. Step two: one plus one, or a single two. That's two ways.",
+    "Now add as we climb: one plus two is three, two plus three is five, then eight, thirteen, twenty-one. Twenty-one routes with no leap!"
+   ]
+  },
+  {
+   "id": "sol1-leap",
+   "hold": 1.0,
+   "lines": [
+    "Case two: exactly one leap. Take it out, and the other moves climb four steps.",
+    "Our ladder shows four steps take five routes: one, one, one, one, and two, two,",
+    "and three more with a single two: two, one, one, then one, two, one, then one, one, two.",
+    "Now slot the leap back in. One, one, one, one has five spots: before, between, or after the moves.",
+    "A route with three moves has four spots. Three routes times four spots is twelve.",
+    "Two, two has two moves, so three spots. That's three more routes.",
+    "Five plus twelve plus three is twenty routes with one leap.",
+    "Both cases together: twenty-one plus twenty is...",
+    "Forty-one! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-all",
+   "chapter": "Solution 2: count all, then fix",
+   "hold": 0.4,
+   "lines": [
+    "Here's a clever way: forget the rule, count every route, then remove the bad ones.",
+    "With leaps allowed anytime, the last move came from one, two, or three steps below. So add those three.",
+    "The ground has one way: standing still. Step one has one way, and step two has two.",
+    "Step three: one plus one plus two is four. Then seven, thirteen, twenty-four, and forty-four."
+   ]
+  },
+  {
+   "id": "sol2-fix",
+   "hold": 1.0,
+   "lines": [
+    "Forty-four routes with no rule. Now remove the ones with two or more leaps.",
+    "Two leaps make six steps, so one hop of one step is left.",
+    "The hop goes first, in the middle, or last. That's three bad routes.",
+    "Three leaps would be nine steps, too many. So there are no others.",
+    "Forty-four minus three is forty-one. Same answer!",
+    "When would you pick this one? When the ways that break the rule are few and easy to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twenty-one, is what you'd get if you forgot the leap routes. That's case one alone.",
+    "Choice B, thirty-six, is what you'd get if you forgot the spot after the last move.",
+    "You'd count four, plus three times three, plus two. That's fifteen, and twenty-one plus fifteen is thirty-six.",
+    "Choice D, forty-four, counts every route and ignores the at-most-one rule.",
+    "Choice E, forty-seven, is what you'd get if you ADDED the three bad ways to forty-four, instead of taking them away."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight steps",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now the stairs have eight steps. Same moves, and still at most one leap. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight steps: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Let's count all, then fix. Extend the ladder: thirteen plus twenty-four plus forty-four is eighty-one.",
+    "Two leaps make six steps, so two steps are left: one move of two, or two hops of one.",
+    "With a two, there are three moves, and the two goes first, in the middle, or last. Three routes.",
+    "With two hops, there are four moves. List where the two hops can go: six routes.",
+    "So nine bad routes. Eighty-one minus nine is...",
+    "Seventy-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: split by how many special moves you use. Count the rest, then slot the special move in.",
+    "Or count every route, and take away the ones that break the rule.",
+    "Now go count your own stairs at home, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Seven stairs up to the treehouse, and Dev's giant three-step leap only works once.": "7 stairs up to the treehouse, and Dev's giant three-step leap only works once.",
+  "Here's the puzzle. Dev climbs seven steps. Each move, he goes up one, two, or three steps.": "Here's the puzzle. Dev climbs 7 steps. Each move, he goes up 1, 2, or 3 steps.",
+  "A route is a list of moves that adds up to seven, like one, two, one, three.": "A route is a list of moves that adds up to 7, like 1, 2, 1, 3.",
+  "Order matters, so two, one is different from one, two. And two leaps, like three, three, one, break the rule.": "Order matters, so 2, 1 is different from 1, 2. And 2 leaps, like 3, 3, 1, break the rule.",
+  "Welcome back! Let's split the routes into two cases: no leap, or exactly one leap.": "Welcome back! Let's split the routes into 2 cases: no leap, or exactly one leap.",
+  "Case one, no leap. Every move is one step or two steps.": "Case 1, no leap. Every move is 1 step or 2 steps.",
+  "Think about the last move. It came from one step below, or from two steps below.": "Think about the last move. It came from 1 step below, or from 2 steps below.",
+  "So each step's count is the count one step below, plus the count two steps below.": "So each step's count is the count 1 step below, plus the count 2 steps below.",
+  "Step one: just one way. Step two: one plus one, or a single two. That's two ways.": "Step 1: just 1 way. Step 2: 1 plus 1, or a single 2. That's 2 ways.",
+  "Now add as we climb: one plus two is three, two plus three is five, then eight, thirteen, twenty-one. Twenty-one routes with no leap!": "Now add as we climb: 1 plus 2 is 3, 2 plus 3 is 5, then 8, 13, 21. 21 routes with no leap!",
+  "Case two: exactly one leap. Take it out, and the other moves climb four steps.": "Case 2: exactly 1 leap. Take it out, and the other moves climb 4 steps.",
+  "Now slot the leap back in. One, one, one, one has five spots: before, between, or after the moves.": "Now slot the leap back in. 1, 1, 1, 1 has 5 spots: before, between, or after the moves.",
+  "A route with three moves has four spots. Three routes times four spots is twelve.": "A route with 3 moves has 4 spots. 3 routes times 4 spots is 12.",
+  "Two, two has two moves, so three spots. That's three more routes.": "2, 2 has 2 moves, so 3 spots. That's 3 more routes.",
+  "Five plus twelve plus three is twenty routes with one leap.": "5 plus 12 plus 3 is 20 routes with 1 leap.",
+  "With leaps allowed anytime, the last move came from one, two, or three steps below. So add those three.": "With leaps allowed anytime, the last move came from 1, 2, or 3 steps below. So add those 3.",
+  "The ground has one way: standing still. Step one has one way, and step two has two.": "The ground has 1 way: standing still. Step 1 has 1 way, and step 2 has 2.",
+  "Step three: one plus one plus two is four. Then seven, thirteen, twenty-four, and forty-four.": "Step 3: 1 plus 1 plus 2 is 4. Then 7, 13, 24, and 44.",
+  "Forty-four routes with no rule. Now remove the ones with two or more leaps.": "44 routes with no rule. Now remove the ones with 2 or more leaps.",
+  "Two leaps make six steps, so one hop of one step is left.": "2 leaps make 6 steps, so 1 hop of 1 step is left.",
+  "The hop goes first, in the middle, or last. That's three bad routes.": "The hop goes first, in the middle, or last. That's 3 bad routes.",
+  "Three leaps would be nine steps, too many. So there are no others.": "3 leaps would be 9 steps, too many. So there are no others.",
+  "Forty-four minus three is forty-one. Same answer!": "44 minus 3 is 41. Same answer!",
+  "Choice A, twenty-one, is what you'd get if you forgot the leap routes. That's case one alone.": "Choice A, 21, is what you'd get if you forgot the leap routes. That's case one alone.",
+  "Choice B, thirty-six, is what you'd get if you forgot the spot after the last move.": "Choice B, 36, is what you'd get if you forgot the spot after the last move.",
+  "You'd count four, plus three times three, plus two. That's fifteen, and twenty-one plus fifteen is thirty-six.": "You'd count 4, plus 3 times 3, plus 2. That's 15, and 21 plus 15 is 36.",
+  "Choice D, forty-four, counts every route and ignores the at-most-one rule.": "Choice D, 44, counts every route and ignores the at-most-one rule.",
+  "Your turn! Now the stairs have eight steps. Same moves, and still at most one leap. How many ways?": "Your turn! Now the stairs have 8 steps. Same moves, and still at most one leap. How many ways?",
+  "Let's count all, then fix. Extend the ladder: thirteen plus twenty-four plus forty-four is eighty-one.": "Let's count all, then fix. Extend the ladder: 13 plus 24 plus 44 is 81.",
+  "Two leaps make six steps, so two steps are left: one move of two, or two hops of one.": "2 leaps make 6 steps, so 2 steps are left: 1 move of 2, or 2 hops of 1.",
+  "With a two, there are three moves, and the two goes first, in the middle, or last. Three routes.": "With a 2, there are 3 moves, and the 2 goes first, in the middle, or last. 3 routes.",
+  "With two hops, there are four moves. List where the two hops can go: six routes.": "With 2 hops, there are 4 moves. List where the 2 hops can go: 6 routes.",
+  "So nine bad routes. Eighty-one minus nine is...": "So 9 bad routes. 81 minus 9 is...",
+  "Our ladder shows four steps take five routes: one, one, one, one, and two, two,": "Our ladder says 4 steps take 5 routes: 1, 1, 1, 1, and 2, 2,",
+  "and three more with a single two: two, one, one, then one, two, one, then one, one, two.": "and 3 more with a single 2: 2, 1, 1, then 1, 2, 1, then 1, 1, 2.",
+  "Both cases together: twenty-one plus twenty is...": "Both cases together: 21 plus 20 is...",
+  "Forty-one! Choice C.": "41! Choice C.",
+  "Choice E, forty-seven, is what you'd get if you ADDED the three bad ways to forty-four, instead of taking them away.": "Choice E, 47, is what you'd get if you ADDED the 3 bad ways to 44, instead of taking them away."
+ }
+}

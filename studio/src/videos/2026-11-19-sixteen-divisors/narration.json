@@ -1,0 +1,190 @@
+{
+ "title": "The Smallest Number With 16 Divisors | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Two to the fifteenth is a giant number, yet it has just sixteen divisors!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. What is the smallest positive integer with exactly sixteen positive divisors?",
+    "Choice A is one hundred twenty, B is two hundred ten, C is two hundred sixteen,",
+    "D is three hundred eighty-four, and E is four hundred eighty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes into a number evenly. Six has four of them: one, two, three and six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-recipe",
+   "chapter": "Solution 1: build it from primes",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Checking numbers one by one takes forever, so let's build one. First, a recipe, using twenty-four.",
+    "Its divisors are one, two, three, four, six, eight, twelve and twenty-four. Eight in all!",
+    "In primes, twenty-four is two times two times two, times three.",
+    "A divisor uses zero, one, two or three of the twos: four options. The three is in or out: two options.",
+    "Four times two is eight! The recipe: add one to how many times each prime appears, then multiply."
+   ]
+  },
+  {
+   "id": "sol1-shapes",
+   "hold": 0.5,
+   "lines": [
+    "So each prime we use gives one of those plus-one numbers. Together, they must multiply to sixteen.",
+    "List every way, using numbers two or bigger: sixteen alone, eight times two, and four times four.",
+    "Then four times two times two, and two times two times two times two. That's five shapes!"
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 0.5,
+   "lines": [
+    "Sixteen alone means one prime used fifteen times. The smallest prime, two, gives our giant from the start!",
+    "Eight times two means one prime seven times, and another prime once. Use the smallest primes, two and three.",
+    "Give the seven to the two: two to the seventh is one hundred twenty-eight. Times three is three hundred eighty-four.",
+    "Shape four times four means two primes, each used three times. Two cubed times three cubed: eight times twenty-seven, two hundred sixteen.",
+    "Four times two times two means one prime three times, and two more primes once each.",
+    "Two cubed times three times five. That's eight times fifteen: one hundred twenty.",
+    "Two times two times two times two means four different primes. The four smallest make two hundred ten."
+   ]
+  },
+  {
+   "id": "sol1-compare",
+   "hold": 1.0,
+   "lines": [
+    "Every number with sixteen divisors fits one of these five shapes. So line up the five smallest.",
+    "The winner is...",
+    "One hundred twenty! Choice A."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: check with divisor pairs",
+   "hold": 0.8,
+   "lines": [
+    "On test day, try a quick check. One hundred twenty is the smallest choice. Does it have sixteen divisors?",
+    "Divisors come in pairs that multiply to one hundred twenty. One and one hundred twenty. Two and sixty.",
+    "Three and forty. Four and thirty. Five and twenty-four. Six and twenty.",
+    "Seven doesn't go in evenly. Eight and fifteen. Nine doesn't either. Ten and twelve.",
+    "Eleven times eleven is already past one hundred twenty, so the list is done. Eight pairs: sixteen divisors!",
+    "The smallest choice works, so on a multiple-choice test, it must be the answer. Handy when time is short!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, two hundred ten, is what you'd get if you used four different primes. It DOES have sixteen divisors.",
+    "But swap its seven for two more twos. Times four instead of times seven: still sixteen divisors, and smaller!",
+    "Choice C, two hundred sixteen, is two cubed times three cubed. Its shape is four times four. Too big.",
+    "Choice D, three hundred eighty-four, is the smallest of shape eight times two. Too big.",
+    "Choice E, four hundred eighty, has twenty-four divisors, not sixteen.",
+    "Remember this: having sixteen divisors isn't enough. The answer must beat every other shape."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eighteen divisors",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the smallest positive integer with exactly EIGHTEEN positive divisors?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eighteen divisors: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Shapes for eighteen: eighteen alone, nine times two, six times three, and three times three times two.",
+    "Next, nine times two: two to the eighth, times three. That's two hundred fifty-six times three, seven hundred sixty-eight.",
+    "Six times three: two to the fifth, times three squared. Thirty-two times nine is two hundred eighty-eight.",
+    "Three times three times two: two squared, times three squared, times five. That's four times nine times five.",
+    "The smallest is...",
+    "One hundred eighty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: write the divisor count as a product, with one plus-one number for each prime.",
+    "To keep the number small, give the biggest powers to the smallest primes. Then compare every shape.",
+    "Now find the smallest number with twelve divisors, all on your own. Happy hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "So each prime we use gives one of those plus-one numbers. Together, they must multiply to sixteen.": "So each prime we use gives one of those plus‑one numbers. Together, they must multiply to 16.",
+  "The big idea: write the divisor count as a product, with one plus-one number for each prime.": "The big idea: write the divisor count as a product, with one plus‑one number for each prime.",
+  "Two to the fifteenth is a giant number, yet it has just sixteen divisors!": "2 to the fifteenth is a giant number, yet it has just 16 divisors!",
+  "Here's an AMC 8-style puzzle. What is the smallest positive integer with exactly sixteen positive divisors?": "Here's an AMC 8-style puzzle. What is the smallest positive integer with exactly 16 positive divisors?",
+  "Choice A is one hundred twenty, B is two hundred ten, C is two hundred sixteen,": "Choice A is 120, B is 210, C is 216,",
+  "D is three hundred eighty-four, and E is four hundred eighty.": "D is 384, and E is 480.",
+  "A divisor goes into a number evenly. Six has four of them: one, two, three and six.": "A divisor goes into a number evenly. 6 has 4 of them: 1, 2, 3 and 6.",
+  "Its divisors are one, two, three, four, six, eight, twelve and twenty-four. Eight in all!": "Its divisors are 1, 2, 3, 4, 6, 8, 12 and 24. 8 in all!",
+  "In primes, twenty-four is two times two times two, times three.": "In primes, 24 is 2 times 2 times 2, times 3.",
+  "A divisor uses zero, one, two or three of the twos: four options. The three is in or out: two options.": "A divisor uses zero, 1, 2 or 3 of the twos: 4 options. The 3 is in or out: 2 options.",
+  "Four times two is eight! The recipe: add one to how many times each prime appears, then multiply.": "4 times 2 is 8! The recipe: add one to how many times each prime appears, then multiply.",
+  "List every way, using numbers two or bigger: sixteen alone, eight times two, and four times four.": "List every way, using numbers 2 or bigger: 16 alone, 8 times 2, and 4 times 4.",
+  "Then four times two times two, and two times two times two times two. That's five shapes!": "Then 4 times 2 times 2, and 2 times 2 times 2 times 2. That's 5 shapes!",
+  "Sixteen alone means one prime used fifteen times. The smallest prime, two, gives our giant from the start!": "16 alone means one prime used 15 times. The smallest prime, 2, gives our giant from the start!",
+  "Eight times two means one prime seven times, and another prime once. Use the smallest primes, two and three.": "8 times 2 means one prime 7 times, and another prime once. Use the smallest primes, 2 and 3.",
+  "Give the seven to the two: two to the seventh is one hundred twenty-eight. Times three is three hundred eighty-four.": "Give the 7 to the 2: 2 to the seventh is 128. Times 3 is 384.",
+  "Shape four times four means two primes, each used three times. Two cubed times three cubed: eight times twenty-seven, two hundred sixteen.": "Shape 4 times 4 means 2 primes, each used 3 times. 2 cubed times 3 cubed: 8 times 27, 216.",
+  "Four times two times two means one prime three times, and two more primes once each.": "4 times 2 times 2 means one prime 3 times, and 2 more primes once each.",
+  "Two cubed times three times five. That's eight times fifteen: one hundred twenty.": "2 cubed times 3 times 5. That's 8 times 15: 120.",
+  "Two times two times two times two means four different primes. The four smallest make two hundred ten.": "2 times 2 times 2 times 2 means 4 different primes. The 4 smallest make 210.",
+  "Every number with sixteen divisors fits one of these five shapes. So line up the five smallest.": "Every number with 16 divisors fits one of these 5 shapes. So line up the 5 smallest.",
+  "On test day, try a quick check. One hundred twenty is the smallest choice. Does it have sixteen divisors?": "On test day, try a quick check. 120 is the smallest choice. Does it have 16 divisors?",
+  "Divisors come in pairs that multiply to one hundred twenty. One and one hundred twenty. Two and sixty.": "Divisors come in pairs that multiply to 120. One and 120. 2 and 60.",
+  "Three and forty. Four and thirty. Five and twenty-four. Six and twenty.": "3 and 40. 4 and 30. 5 and 24. 6 and 20.",
+  "Seven doesn't go in evenly. Eight and fifteen. Nine doesn't either. Ten and twelve.": "7 doesn't go in evenly. 8 and 15. 9 doesn't either. 10 and 12.",
+  "Eleven times eleven is already past one hundred twenty, so the list is done. Eight pairs: sixteen divisors!": "11 times 11 is already past 120, so the list is done. 8 pairs: 16 divisors!",
+  "Choice B, two hundred ten, is what you'd get if you used four different primes. It DOES have sixteen divisors.": "Choice B, 210, is what you'd get if you used 4 different primes. It DOES have 16 divisors.",
+  "But swap its seven for two more twos. Times four instead of times seven: still sixteen divisors, and smaller!": "But swap its 7 for 2 more twos. Times 4 instead of times 7: still 16 divisors, and smaller!",
+  "Choice C, two hundred sixteen, is two cubed times three cubed. Its shape is four times four. Too big.": "Choice C, 216, is 2 cubed times 3 cubed. Its shape is 4 times 4. Too big.",
+  "Remember this: having sixteen divisors isn't enough. The answer must beat every other shape.": "Remember this: having 16 divisors isn't enough. The answer must beat every other shape.",
+  "Your turn! What is the smallest positive integer with exactly EIGHTEEN positive divisors?": "Your turn! What is the smallest positive integer with exactly 18 positive divisors?",
+  "Shapes for eighteen: eighteen alone, nine times two, six times three, and three times three times two.": "Shapes for 18: 18 alone, 9 times 2, 6 times 3, and 3 times 3 times 2.",
+  "Next, nine times two: two to the eighth, times three. That's two hundred fifty-six times three, seven hundred sixty-eight.": "Next, 9 times 2: 2 to the eighth, times 3. That's 256 times 3, 768.",
+  "Six times three: two to the fifth, times three squared. Thirty-two times nine is two hundred eighty-eight.": "6 times 3: 2 to the fifth, times 3². 32 times 9 is 288.",
+  "Three times three times two: two squared, times three squared, times five. That's four times nine times five.": "3 times 3 times 2: 2², times 3², times 5. That's 4 times 9 times 5.",
+  "Now find the smallest number with twelve divisors, all on your own. Happy hunting!": "Now find the smallest number with 12 divisors, all on your own. Happy hunting!",
+  "Choice D, three hundred eighty-four, is the smallest of shape eight times two. Too big.": "Choice D, 384, is the smallest of shape 8 times 2. Too big.",
+  "Choice E, four hundred eighty, has twenty-four divisors, not sixteen.": "Choice E, 480, has 24 divisors, not 16.",
+  "One hundred twenty! Choice A.": "120! Choice A.",
+  "One hundred eighty!": "180!"
+ }
+}

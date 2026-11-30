@@ -1,0 +1,171 @@
+{
+ "title": "Four-Digit Even Numbers, Digits Add to 9 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Grace's number: four digits, even, digits adding to nine. How many could it be?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question: how many four-digit even numbers have digits that add up to nine?",
+    "Is it forty-five, seventy, ninety-five, one hundred twenty-five, or one hundred sixty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Four digits means the first digit can't be zero. Even means the last digit is zero, two, four, six or eight.",
+    "And all four digits together must add up to exactly nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: fix the last digit",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The last digit has only five options, so let's fix it first.",
+    "If the last digit is zero, the first three digits add to nine. If it's two, they add to seven.",
+    "A last digit of four leaves five, six leaves three, and eight leaves just one."
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "hold": 0.6,
+   "lines": [
+    "Start with a total of nine. The first digit can be anything from one to nine. Let's make a table.",
+    "First digit one: the other two add to eight. Zero and eight, one and seven, up to eight and zero. Nine ways!",
+    "First digit two: the other two add to seven. That's eight ways: one fewer, since seven is one less than eight.",
+    "So the counts go nine, eight, seven, all the way down to one, when the first digit is nine and the other two are zeros.",
+    "Nine plus eight plus seven, down to one, makes forty-five."
+   ]
+  },
+  {
+   "id": "sol1-rest",
+   "hold": 0.6,
+   "lines": [
+    "Same idea for a total of seven: the counts go seven, six, down to one. That's twenty-eight.",
+    "A total of five gives five plus four plus three plus two plus one, fifteen.",
+    "A total of three gives three plus two plus one, six.",
+    "And a total of one? The first digit must be one, and the rest are zeros: one thousand eight. Just one way."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Now add all five cases: forty-five plus twenty-eight plus fifteen plus six plus one.",
+    "So the number of four-digit even numbers whose digits add to nine is <short pause>",
+    "Ninety-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: shift, then dots and dividers",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Take one away from the first digit, so it can start at zero too.",
+    "For a last digit of zero, the first three digits now add to eight. Picture eight dots in a row.",
+    "Drop in two dividers. The dots before, between and after them are the three digits.",
+    "Eight dots plus two dividers make ten spots. Two of those spots hold the dividers.",
+    "Ten choices, then nine, but each pair gets counted twice. Ten times nine over two is forty-five.",
+    "The other cases have eight spots, six, four and two. That gives twenty-eight, fifteen, six and one.",
+    "It's safe here: with at most eight dots, no digit can go past nine.",
+    "When would you pick this one? When the totals get big and a table gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Forty-five is the zero case alone. But two, four, six and eight work as last digits too.",
+    "Seventy counts the numbers that end in an odd digit instead: one, three, five, seven or nine.",
+    "Those leave totals of eight, six, four, two and zero, giving thirty-six, twenty-one, ten, three, and none.",
+    "One hundred twenty-five lets the first digit be zero. That's thirty more than ninety-five, and they're all too short.",
+    "Like zero, three, six, zero. That's just three hundred sixty, a three-digit number!",
+    "And one hundred sixty-five counts every four-digit number whose digits add to nine, even or odd.",
+    "In fact, ninety-five even plus seventy odd makes exactly one hundred sixty-five!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: digits that add to six",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many four-digit even numbers have digits that add up to six?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Digits that add to six: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Fix the last digit. Zero, two and four leave totals of six, four and two for the first three digits.",
+    "Six gives six plus five, down to one: twenty-one. Four gives ten, and two gives three.",
+    "A last digit of six leaves zero, but the first digit can't be zero. And eight is too big.",
+    "Twenty-one plus ten plus three makes <short pause>",
+    "Thirty-four numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: fix the last digit first, then count how the other digits share what's left.",
+    "And never let the first digit be zero, or your number shrinks to three digits.",
+    "Next time you see a house number, add up its digits. Happy counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Like zero, three, six, zero. That's just three hundred sixty, a three-digit number!": "Like 0360. That's just 360, a 3-digit number!",
+  "And a total of one? The first digit must be one, and the rest are zeros: one thousand eight. Just one way.": "And a total of 1? The first digit must be 1, and the rest are zeros: 1008. Just one way.",
+  "If the last digit is zero, the first three digits add to nine. If it's two, they add to seven.": "If the last digit is 0, the first 3 digits add to 9. If it's 2, they add to 7.",
+  "A last digit of four leaves five, six leaves three, and eight leaves just one.": "A last digit of 4 leaves 5, 6 leaves 3, and 8 leaves just 1.",
+  "Start with a total of nine. The first digit can be anything from one to nine. Let's make a table.": "Start with a total of 9. The first digit can be anything from 1 to 9. Let's make a table.",
+  "First digit one: the other two add to eight. Zero and eight, one and seven, up to eight and zero. Nine ways!": "First digit 1: the other 2 add to 8. 0 and 8, 1 and 7, up to 8 and 0. 9 ways!",
+  "Nine plus eight plus seven, down to one, makes forty-five.": "9 plus 8 plus 7, down to 1, makes 45.",
+  "Same idea for a total of seven: the counts go seven, six, down to one. That's twenty-eight.": "Same idea for a total of 7: the counts go 7, 6, down to 1. That's 28.",
+  "Now add all five cases: forty-five plus twenty-eight plus fifteen plus six plus one.": "Now add all 5 cases: 45 plus 28 plus 15 plus 6 plus 1.",
+  "Here's a faster way. Take one away from the first digit, so it can start at zero too.": "Here's a faster way. Take 1 away from the first digit, so it can start at 0 too.",
+  "For a last digit of zero, the first three digits now add to eight. Picture eight dots in a row.": "For a last digit of 0, the first 3 digits now add to 8. Picture 8 dots in a row.",
+  "The other cases have eight spots, six, four and two. That gives twenty-eight, fifteen, six and one.": "The other cases have 8 spots, 6, 4 and 2. That gives 28, 15, 6 and 1.",
+  "Forty-five is the zero case alone. But two, four, six and eight work as last digits too.": "45 is the 0 case alone. But 2, 4, 6 and 8 work as last digits too.",
+  "Those leave totals of eight, six, four, two and zero, giving thirty-six, twenty-one, ten, three, and none.": "Those leave totals of 8, 6, 4, 2 and 0, giving 36, 21, 10, 3, and none.",
+  "Six gives six plus five, down to one: twenty-one. Four gives ten, and two gives three.": "6 gives 6 plus 5, down to 1: 21. 4 gives 10, and 2 gives 3.",
+  "A last digit of six leaves zero, but the first digit can't be zero. And eight is too big.": "A last digit of 6 leaves 0, but the first digit can't be 0. And 8 is too big.",
+  "Four digits means the first digit can't be zero. Even means the last digit is zero, two, four, six or eight.": "4 digits means the first digit can't be 0. Even means the last digit is 0, 2, 4, 6 or 8.",
+  "First digit two: the other two add to seven. That's eight ways: one fewer, since seven is one less than eight.": "First digit 2: the other 2 add to 7. That's 8 ways: 1 fewer, since 7 is 1 less than 8.",
+  "So the counts go nine, eight, seven, all the way down to one, when the first digit is nine and the other two are zeros.": "So the counts go 9, 8, 7, all the way down to 1, when the first digit is 9 and the other 2 are 0s.",
+  "One hundred twenty-five lets the first digit be zero. That's thirty more than ninety-five, and they're all too short.": "125 lets the first digit be 0. That's 30 more than 95, and they're all too short.",
+  "Eight dots plus two dividers make ten spots. Two of those spots hold the dividers.": "8 dots plus 2 dividers make 10 spots. 2 of those spots hold the dividers.",
+  "Ten choices, then nine, but each pair gets counted twice. Ten times nine over two is forty-five.": "10 choices, then 9, but each pair gets counted twice. 10 times 9 over 2 is 45."
+ }
+}

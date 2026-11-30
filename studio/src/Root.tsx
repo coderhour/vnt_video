@@ -18,7 +18,9 @@ declare const require: { context: (dir: string, deep: boolean, re: RegExp) => { 
 // Optional `Portrait` export (same timeline, composed for 9:16) is registered as `<slug>-portrait` (1080×1920).
 type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Portrait?: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }> };
 // Vertical shorts: videos/<slug>/short/Short.tsx exports SLUG + Short, registered as `<slug>-short` (1080×1920).
-type ShortModule = { SLUG: string; Short: React.FC<{ timeline: Timeline | null }> };
+// Optional `ShortCover` export = the short's cover still, `<slug>-short-cover` (1080×1920) -> videos/<slug>/short-cover.jpg.
+// Optional `ShortCover34` = a 3:4 cover (Xiaohongshu), `<slug>-cover-3x4` (1080×1440).
+type ShortModule = { SLUG: string; Short: React.FC<{ timeline: Timeline | null }>; ShortCover?: React.FC; ShortCover34?: React.FC };
 const ctx = require.context(
   './videos',
   true,
@@ -62,6 +64,12 @@ export const RemotionRoot: React.FC = () => (
     {VIDEOS.filter((v) => v.Portrait).map(({ SLUG, Portrait }) => (
       <Composition key={`${SLUG}-portrait`} id={`${SLUG}-portrait`} component={Portrait!} durationInFrames={1} fps={30} width={1080} height={1920}
         defaultProps={{ timeline: null }} calculateMetadata={fromTimeline(SLUG)} />
+    ))}
+    {SHORTS.filter((m) => m.ShortCover).map(({ SLUG, ShortCover }) => (
+      <Composition key={`${SLUG}-short-cover`} id={`${SLUG}-short-cover`} component={ShortCover!} durationInFrames={1} fps={30} width={1080} height={1920} />
+    ))}
+    {SHORTS.filter((m) => m.ShortCover34).map(({ SLUG, ShortCover34 }) => (
+      <Composition key={`${SLUG}-cover-3x4`} id={`${SLUG}-cover-3x4`} component={ShortCover34!} durationInFrames={1} fps={30} width={1080} height={1440} />
     ))}
     {SHORTS.map(({ SLUG, Short }) => (
       <Composition

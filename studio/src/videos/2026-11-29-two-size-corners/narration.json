@@ -1,0 +1,170 @@
+{
+ "title": "Corners of 108 or 162 Degrees | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Which shapes have corners of only one hundred eight and one hundred sixty-two degrees? Guess how many sides!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Every inside angle of a convex polygon is either one hundred eight degrees or one hundred sixty-two degrees.",
+    "Both sizes are used. What is the sum of all the possible numbers of sides?",
+    "Forty-two, fifty, fifty-five, seventy, or seventy-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Convex means no dents: every inside angle is less than one hundred eighty degrees.",
+    "We need every side count that works with at least one corner of each size. Then we add them."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-turns",
+   "chapter": "Solution 1: count the turns",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Picture walking around the edge of the shape. At each corner, you turn.",
+    "At a corner of one hundred eight degrees, you turn one hundred eighty minus one hundred eight. That's seventy-two degrees.",
+    "At a corner of one hundred sixty-two degrees, you turn one hundred eighty minus one hundred sixty-two. Just eighteen degrees.",
+    "Back at the start, you face the same way again.",
+    "So all your turns add up to one full turn: three hundred sixty degrees."
+   ]
+  },
+  {
+   "id": "sol1-equation",
+   "hold": 0.6,
+   "lines": [
+    "Let X count the turns of seventy-two degrees, and Y count the turns of eighteen degrees.",
+    "Then seventy-two times X, plus eighteen times Y, equals three hundred sixty.",
+    "Every number here is a multiple of eighteen. Divide by eighteen: four X plus Y equals twenty.",
+    "Both sizes are used, so X and Y are each at least one. The number of sides is X plus Y."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.2,
+   "lines": [
+    "Let's make a list. When X is one, four plus Y is twenty, so Y is sixteen. One plus sixteen is seventeen sides.",
+    "When X is two, Y is twelve: fourteen sides. When X is three, Y is eight: eleven sides.",
+    "When X is four, Y is four: eight sides. When X is five, Y is zero. No eighteen degree turns, so that's out.",
+    "Any bigger X, and Y goes below zero.",
+    "So the possible side counts are seventeen, fourteen, eleven and eight.",
+    "Now the total: seventeen, plus fourteen, plus eleven, plus eight makes…",
+    "Fifty! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: trade small turns for big ones",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. Start with the shape where every corner is one hundred sixty-two degrees.",
+    "Every turn is eighteen degrees, and eighteen times twenty is three hundred sixty. It has twenty sides.",
+    "Now trade four small turns for one big turn. Four times eighteen is seventy-two, so the total stays the same.",
+    "But four corners became one, so each trade takes away three sides: twenty, seventeen, fourteen, eleven, eight, five.",
+    "The twenty-sided shape has no turns of seventy-two degrees, and the five-sided one has no turns of eighteen degrees. Both are out.",
+    "That leaves seventeen, fourteen, eleven and eight. Pair them from the outside in.",
+    "Seventeen plus eight is twenty-five. Fourteen plus eleven is twenty-five too. Two twenty-fives make fifty."
+   ]
+  },
+  {
+   "id": "sol2-check",
+   "hold": 0.8,
+   "lines": [
+    "Let's check the eight-sided shape: four times one hundred eight plus four times one hundred sixty-two is one thousand eighty.",
+    "Any eight-sided shape's angles add to six times one hundred eighty. That's one thousand eighty too!",
+    "When does this work best? When eighteen divides evenly into seventy-two."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Seventy-five is what you'd get if you kept the twenty and the five too: fifty plus twenty plus five.",
+    "But the twenty-sided shape has no one hundred eight degree corner, and the five-sided one has no one hundred sixty-two.",
+    "Seventy is what you'd get if you added the twenty-sided shape, but not the five-sided one.",
+    "Fifty-five is what you'd get if you added the five-sided one, but not the twenty.",
+    "Forty-two is what you'd get if you stopped one case early: seventeen plus fourteen plus eleven.",
+    "But four corners of each size work too. That's the eight-sided shape we just checked."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 90° or 150°",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Every inside angle of a convex polygon is ninety degrees or one hundred fifty degrees.",
+    "Both sizes are used. What is the sum of all the possible numbers of sides?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "90° or 150°: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The turns are one hundred eighty minus ninety, ninety degrees, and one hundred eighty minus one hundred fifty, thirty degrees.",
+    "Ninety times X plus thirty times Y is three hundred sixty. Divide by thirty: three X plus Y equals twelve.",
+    "So X can be one, two or three, and Y is nine, six or three. When X is four, Y would be zero.",
+    "The side counts are ten, eight and six. Ten plus eight plus six makes…",
+    "Twenty-four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: one trip around a convex shape is one full turn, three hundred sixty degrees.",
+    "Count the turns of each size, list every whole-number mix, and add the side counts.",
+    "Next time you see a stop sign, find its corner angle with the turn trick. Take care!"
+   ]
+  }
+ ],
+ "captions": {
+  "Let's make a list. When X is one, four plus Y is twenty, so Y is sixteen. One plus sixteen is seventeen sides.": "Let's make a list. When X is 1, 4 plus Y is 20, so Y is 16. 1 plus 16 is 17 sides.",
+  "Every number here is a multiple of eighteen. Divide by eighteen: four X plus Y equals twenty.": "Every number here is a multiple of 18. Divide by 18: 4X plus Y equals 20.",
+  "Both sizes are used, so X and Y are each at least one. The number of sides is X plus Y.": "Both sizes are used, so X and Y are each at least 1. The number of sides is X plus Y.",
+  "Now trade four small turns for one big turn. Four times eighteen is seventy-two, so the total stays the same.": "Now trade 4 small turns for 1 big turn. 4 times 18 is 72, so the total stays the same.",
+  "But four corners became one, so each trade takes away three sides: twenty, seventeen, fourteen, eleven, eight, five.": "But 4 corners became 1, so each trade takes away 3 sides: 20, 17, 14, 11, 8, 5.",
+  "Seventeen plus eight is twenty-five. Fourteen plus eleven is twenty-five too. Two twenty-fives make fifty.": "17 plus 8 is 25. 14 plus 11 is 25 too. Two 25s make 50.",
+  "Let's check the eight-sided shape: four times one hundred eight plus four times one hundred sixty-two is one thousand eighty.": "Let's check the 8-sided shape: 4 times 108 plus 4 times 162 is 1080.",
+  "Any eight-sided shape's angles add to six times one hundred eighty. That's one thousand eighty too!": "Any 8-sided shape's angles add to 6 times 180. That's 1080 too!",
+  "But the twenty-sided shape has no one hundred eight degree corner, and the five-sided one has no one hundred sixty-two.": "But the 20-sided shape has no 108° corner, and the 5-sided one has no 162°.",
+  "But four corners of each size work too. That's the eight-sided shape we just checked.": "But 4 corners of each size work too. That's the 8-sided shape we just checked.",
+  "Ninety times X plus thirty times Y is three hundred sixty. Divide by thirty: three X plus Y equals twelve.": "90 times X plus 30 times Y is 360. Divide by 30: 3X plus Y equals 12.",
+  "Seventy-five is what you'd get if you kept the twenty and the five too: fifty plus twenty plus five.": "75 is what you'd get if you kept the 20 and the 5 too: 50 plus 20 plus 5.",
+  "When X is four, Y is four: eight sides. When X is five, Y is zero. No eighteen degree turns, so that's out.": "When X is 4, Y is 4: 8 sides. When X is 5, Y is 0. No 18° turns, so that's out.",
+  "The twenty-sided shape has no turns of seventy-two degrees, and the five-sided one has no turns of eighteen degrees. Both are out.": "The 20-sided shape has no turns of 72°, and the 5-sided one has no turns of 18°. Both are out.",
+  "So X can be one, two or three, and Y is nine, six or three. When X is four, Y would be zero.": "So X can be 1, 2 or 3, and Y is 9, 6 or 3. When X is 4, Y would be 0.",
+  "Seventy is what you'd get if you added the twenty-sided shape, but not the five-sided one.": "70 is what you'd get if you added the 20-sided shape, but not the 5-sided one.",
+  "Fifty-five is what you'd get if you added the five-sided one, but not the twenty.": "55 is what you'd get if you added the 5-sided one, but not the 20."
+ }
+}

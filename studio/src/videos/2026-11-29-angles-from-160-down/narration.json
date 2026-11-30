@@ -1,0 +1,151 @@
+{
+ "title": "160°, 155°, 150°… How Many Sides? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This shape's angles drop five degrees at a time, from one hundred sixty. How many sides?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The inside angles of a convex polygon, in degrees, form an arithmetic sequence with common difference five.",
+    "The largest angle is one hundred sixty degrees. How many sides does the polygon have?",
+    "Is it eight, nine, ten, twelve, or sixteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Arithmetic sequence means each angle is five less than the one before: one hundred sixty, one hundred fifty-five, and so on.",
+    "Convex means no dents: every inside angle is under one hundred eighty. Our job is to count the angles."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-turn",
+   "chapter": "Solution 1: walk the outside",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Picture a tiny car driving along the edges. At every corner, it steers left.",
+    "The turn and the inside angle together make a straight line, one hundred eighty degrees.",
+    "So at the widest corner, you turn one hundred eighty minus one hundred sixty. Just twenty degrees!",
+    "Inside angles go DOWN by five, so the turns go UP by five: twenty, twenty-five, thirty, and so on."
+   ]
+  },
+  {
+   "id": "sol1-walk",
+   "hold": 0.5,
+   "lines": [
+    "One full trip around brings you back facing the same way. That's one whole turn, three hundred sixty degrees.",
+    "So let's add up the turns, until we reach three hundred sixty."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.0,
+   "lines": [
+    "Twenty. Plus twenty-five, forty-five. Plus thirty, seventy-five. Plus thirty-five, one hundred ten.",
+    "Plus forty, one hundred fifty. Plus forty-five, one hundred ninety-five. Plus fifty, two hundred forty-five.",
+    "Plus fifty-five, three hundred. Plus sixty: three hundred sixty exactly!",
+    "Count the turns we added: one turn for every corner. So the polygon has…",
+    "Nine sides!",
+    "Check: the last turn, sixty, means an inside angle of one hundred twenty. Every angle is under one hundred eighty. Convex!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: stack the list",
+   "hold": 0.8,
+   "lines": [
+    "Adding one by one works. But what if the list were much longer? Here's a faster way.",
+    "Say there are n turns. Write them in a row: twenty, twenty-five, and so on, up to the last turn.",
+    "The final turn is twenty plus five for each step after the first. That's five times n, plus fifteen.",
+    "Now write the same row backward, right under it.",
+    "Top row grows by five, bottom row shrinks by five. So every column adds to twenty plus the last turn.",
+    "Two rows make two full trips, seven hundred twenty degrees. So n times that column total is seven hundred twenty.",
+    "Column total: twenty plus five n plus fifteen, five n plus thirty-five. Divide everything by five.",
+    "That leaves n, times n plus seven, equals one hundred forty-four.",
+    "Which two numbers, seven apart, multiply to one hundred forty-four? Nine and sixteen!",
+    "The number of sides is the smaller one, nine. Same answer!",
+    "When would you pick this one? When the list is long, and adding term by term would take forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Eight is what you'd get if you counted the steps instead of the angles.",
+    "One hundred sixty minus one hundred twenty is forty. Forty over five is eight steps. But count the dots: nine angles!",
+    "Eight turns only add up to three hundred, short of a full trip.",
+    "Sixteen is what you'd get if you took the wrong number from nine times sixteen.",
+    "Sixteen is n plus seven, not n. Sixteen turns, from twenty up to ninety-five, add to nine hundred twenty!",
+    "Ten and twelve are just too many. Ten turns, from twenty up to sixty-five, already add to four hundred twenty-five.",
+    "Twelve turns reach five hundred seventy. Only nine lands exactly on three hundred sixty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: down by twenties",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A convex polygon's inside angles go down by twenty degrees each step.",
+    "The largest angle is one hundred seventy degrees. How many sides does it have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Down by twenties: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The widest corner turns one hundred eighty minus one hundred seventy, ten degrees. Each turn after that grows by twenty.",
+    "Ten. Plus thirty, forty. Plus fifty, ninety. Plus seventy, one hundred sixty.",
+    "Plus ninety, two hundred fifty. Plus one hundred ten: three hundred sixty!",
+    "Count those turns, one per corner. So the polygon has…",
+    "Six sides!",
+    "Check: the smallest angle is one hundred eighty minus one hundred ten, seventy. No dents!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: in a convex polygon, the outside turns always add to three hundred sixty.",
+    "When the inside angles step by a fixed amount, so do the turns. Add them up, or stack the list.",
+    "Next time you trace a shape, count the turns. Happy turning!"
+   ]
+  }
+ ],
+ "captions": {
+  "The number of sides is the smaller one, nine. Same answer!": "The number of sides is the smaller one, 9. Same answer!",
+  "The final turn is twenty plus five for each step after the first. That's five times n, plus fifteen.": "The last turn is 20 plus 5 for each step after the first. That's 5n + 15.",
+  "Column total: twenty plus five n plus fifteen, five n plus thirty-five. Divide everything by five.": "Column total: 20 + 5n + 15 = 5n + 35. Divide everything by 5.",
+  "That leaves n, times n plus seven, equals one hundred forty-four.": "That leaves n × (n + 7) = 144.",
+  "Sixteen is n plus seven, not n. Sixteen turns, from twenty up to ninety-five, add to nine hundred twenty!": "16 is n + 7, not n. 16 turns, from 20 up to 95, add to 920!"
+ }
+}

@@ -1888,5 +1888,363 @@
    "answer": "C",
    "say": "Now try this one! How many real numbers x make x squared equal ten times the fractional part of x?"
   }
+ },
+ "2026-11-22-casework": {
+  "source": "amc_practice_amc8_mock_test_template:c2-918",
+  "question": "In how many ways can you make 30 cents using pennies, nickels and dimes? You do not have to use every kind of coin.",
+  "choices": [
+   "12",
+   "14",
+   "16",
+   "18",
+   "20"
+  ],
+  "answer": "C",
+  "say": "In how many ways can you make thirty cents with pennies, nickels and dimes? You don't need every kind of coin.",
+  "explain": [
+   "Split by the biggest coin: zero, one, two, or three dimes.",
+   "The nickels fill what's left: seven ways, then five, three, and one. Pennies make up the rest.",
+   "Seven plus five plus three plus one is sixteen. The answer is C!"
+  ],
+  "steps": [
+   "$\\text{dimes} = 0,\\ 1,\\ 2,\\ 3$",
+   "$7 + 5 + 3 + 1$",
+   "$= 16$"
+  ],
+  "short": {
+   "question": "A digital clock runs from 00:00 to 23:59. How many times a day are its four digits strictly increasing, like 12:34?",
+   "choices": [
+    "50",
+    "78",
+    "84",
+    "87",
+    "210"
+   ],
+   "answer": "D",
+   "say": "Now try this one! How many times a day are a clock's four digits strictly increasing, like twelve thirty-four?"
+  }
+ },
+ "2026-11-24-organized-lists": {
+  "source": "amc_practice_amc8_mock_test_template:c2-167",
+  "question": "How many rectangles with whole-number side lengths have perimeter 36 and an area that is a multiple of 5? Count a rectangle and the same rectangle turned sideways as one.",
+  "choices": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "9"
+  ],
+  "answer": "B",
+  "say": "How many rectangles with whole-number sides have perimeter thirty-six, and an area that's a multiple of five? Turning one sideways doesn't make a new one.",
+  "explain": [
+   "The two sides add to eighteen. List them shorter side first: one by seventeen, up to nine by nine.",
+   "The area is a multiple of five only when a side is: three by fifteen, five by thirteen, and eight by ten.",
+   "That's three rectangles. The answer is B!"
+  ],
+  "steps": [
+   "$a + b = 18,\\ a \\le b$",
+   "$3 \\times 15,\\ 5 \\times 13,\\ 8 \\times 10$",
+   "$= 3$"
+  ],
+  "short": {
+   "question": "If a number is even, halve it. If it is odd, triple it and add 1. How many starting numbers give exactly 1 after the 6th step?",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": "D",
+   "say": "Now try this one! Halve it if it's even; triple it and add one if it's odd. How many starting numbers give one after exactly six steps?"
+  }
+ },
+ "2026-11-24-push-to-extreme": {
+  "source": "amc_practice_amc8_mock_test_template:c2-050",
+  "question": "Five students took a test. Each score is a whole number from 0 to 100. The mean score is 80, the median is 85, and 90 is the only mode. What is the lowest possible score?",
+  "choices": [
+   "45",
+   "50",
+   "51",
+   "55",
+   "60"
+  ],
+  "answer": "C",
+  "say": "Five test scores have a mean of eighty and a median of eighty-five, and ninety is the only mode. What is the lowest possible score?",
+  "explain": [
+   "The five scores add to four hundred. Ninety must appear twice, so the top two are ninety and ninety.",
+   "That leaves one hundred thirty-five for the lowest two. Push the second-lowest up: eighty-five would tie the mode, so eighty-four.",
+   "One hundred thirty-five minus eighty-four is fifty-one. The answer is C!"
+  ],
+  "steps": [
+   "$400 - 85 - 90 - 90 = 135$",
+   "$\\text{second-lowest} \\le 84$",
+   "$135 - 84 = 51$"
+  ],
+  "short": {
+   "question": "Seven positive whole numbers have a mean of 10 and a median of 9. The number 12 appears more often than any other number. What is the greatest possible value of the smallest number?",
+   "choices": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "answer": "D",
+   "say": "Now try this one! Seven numbers have mean ten and median nine, and twelve is the most common. How big can the smallest be?"
+  }
+ },
+ "2026-11-24-answer-choices": {
+  "source": "amc_practice_amc8_number_theory_template:c1-853",
+  "question": "At a party of 9 people, each person shakes hands with exactly k of the others. Which of these could be k?",
+  "choices": [
+   "1",
+   "3",
+   "4",
+   "5",
+   "7"
+  ],
+  "answer": "C",
+  "say": "At a party of nine people, each person shakes hands with exactly k of the others. Which of these could be k?",
+  "explain": [
+   "Test the choices with one rule. Add up everyone's handshakes: nine times k.",
+   "That counts each handshake twice, once from each end. So nine times k must be even, and k must be even.",
+   "One, three, five and seven are odd. Out! Only four is left.",
+   "And four works: seat everyone in a circle, and each person shakes hands with the two people on each side. The answer is C!"
+  ],
+  "steps": [
+   "$9 \\times k = 2 \\times \\text{handshakes}$",
+   "$k$ even: $\\cancel{1},\\ \\cancel{3},\\ 4,\\ \\cancel{5},\\ \\cancel{7}$",
+   "$k = 4$"
+  ],
+  "short": {
+   "question": "Grandpa's age is a two-digit number. Swapping its digits gives his grandson's age, and Grandpa is 54 years older. Next year, Grandpa will be exactly 4 times as old as his grandson. How old is Grandpa now?",
+   "choices": [
+    "60",
+    "71",
+    "72",
+    "82",
+    "93"
+   ],
+   "answer": "B",
+   "say": "Now try this one! Grandpa is fifty-four years older than his grandson, and their ages are the same two digits, swapped. Next year, he'll be four times as old. How old is he?"
+  }
+ },
+ "2026-11-24-estimate": {
+  "source": "amc_practice_amc8_arithmetic_template:c1-718",
+  "question": "Which is closest to the number of seconds in 100 years?",
+  "choices": [
+   "$3 \\times 10^{7}$",
+   "$3 \\times 10^{8}$",
+   "$3 \\times 10^{9}$",
+   "$3 \\times 10^{10}$",
+   "$3 \\times 10^{11}$"
+  ],
+  "values": [
+   30000000,
+   300000000,
+   3000000000,
+   30000000000,
+   300000000000
+  ],
+  "answer": "C",
+  "say": "Which is closest to the number of seconds in one hundred years?",
+  "explain": [
+   "A day has twenty-four times thirty-six hundred seconds: about ninety thousand.",
+   "A year is about three hundred sixty-five times ninety thousand: roughly thirty million, three times ten to the seventh.",
+   "A hundred years is a hundred times that: three times ten to the ninth. The answer is C!"
+  ],
+  "steps": [
+   "$24 \\times 3600 = 86{,}400 \\approx 90{,}000$",
+   "$365 \\times 90{,}000 \\approx 3 \\times 10^{7}$",
+   "$100 \\times 3 \\times 10^{7} = 3 \\times 10^{9}$"
+  ],
+  "short": {
+   "question": "Which is closest to $\\frac{1}{2} \\times \\frac{3}{4} \\times \\frac{5}{6} \\times \\cdots \\times \\frac{99}{100}$?",
+   "choices": [
+    "0.0001",
+    "0.01",
+    "0.08",
+    "0.5",
+    "1"
+   ],
+   "answer": "C",
+   "say": "Now try this one! Which is closest to one half, times three quarters, all the way to ninety-nine hundredths?"
+  }
+ },
+ "2026-11-24-parity": {
+  "source": "amc_practice_amc8_number_theory_template:c1-973",
+  "question": "Five different prime numbers add up to 50. What is the largest prime that can be one of the five?",
+  "choices": [
+   "19",
+   "23",
+   "29",
+   "31",
+   "37"
+  ],
+  "answer": "C",
+  "say": "Five different prime numbers add up to fifty. What is the largest prime that can be one of them?",
+  "explain": [
+   "Five odd primes would add up to an odd number, but fifty is even. So one of the primes is two.",
+   "The other four add up to forty-eight. With thirty-one, three different odd primes would have to make seventeen. They can't, and bigger primes leave even less.",
+   "Three, five and eleven leave twenty-nine, which is prime. The answer is C!"
+  ],
+  "steps": [
+   "$5 \\text{ odd primes} \\Rightarrow \\text{odd sum} \\ne 50,\\ \\text{so } 2 \\text{ is used}$",
+   "$48 - 31 = 17$: no three different odd primes",
+   "$3 + 5 + 11 + 29 = 48$"
+  ],
+  "short": {
+   "question": "The numbers 1 to 11 are placed around a circle, and each two neighbors are added, giving 11 sums. What is the largest possible number of odd sums?",
+   "choices": [
+    "5",
+    "6",
+    "9",
+    "10",
+    "11"
+   ],
+   "answer": "D",
+   "say": "Now try this one! Put one to eleven around a circle and add each pair of neighbors. What's the largest number of odd sums?"
+  }
+ },
+ "2026-11-24-find-the-pattern": {
+  "source": "amc_practice_amc8_mock_test_template:c3-153",
+  "question": "A list begins 5, 3. After that, each term is the term before it minus the term before that: 5, 3, −2, −5, … What is the sum of the first 100 terms?",
+  "choices": [
+   "-3",
+   "0",
+   "1",
+   "3",
+   "5"
+  ],
+  "answer": "C",
+  "say": "A list begins five, three. After that, each term is the term before it, minus the term before that. What is the sum of the first one hundred terms?",
+  "explain": [
+   "Write a few out: five, three, minus two, minus five, minus three, two, and then five, three again.",
+   "Each term comes from the two before, so the list repeats every six terms, and each block adds up to zero.",
+   "Sixteen blocks make ninety-six terms, adding to zero. The last four: five plus three minus two minus five is one. The answer is C!"
+  ],
+  "steps": [
+   "$5,\\ 3,\\ -2,\\ -5,\\ -3,\\ 2 \\;\\to\\; \\text{sum } 0$",
+   "$100 = 16 \\times 6 + 4$",
+   "$5 + 3 - 2 - 5 = 1$"
+  ],
+  "short": {
+   "question": "A list starts 1, 3, and each number after that is the sum of the two before it: 1, 3, 4, 7, 11, 18, … How many of the first 60 numbers are multiples of 3?",
+   "choices": [
+    "12",
+    "14",
+    "15",
+    "16",
+    "20"
+   ],
+   "answer": "C",
+   "say": "Now try this one! Each number is the sum of the two before: one, three, four, seven. How many of the first sixty are multiples of three?"
+  }
+ },
+ "2026-11-24-logic-puzzles": {
+  "source": "amc_practice_amc8_mock_test_template:c2-778",
+  "question": "Five people sit around a round table. Each is either a knight, who always tells the truth, or a liar, who always lies. Each person says, \"Both of my neighbors are liars.\" How many knights are at the table?",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": "C",
+  "say": "Five people sit around a round table. Each is a knight or a liar. Each one says, both of my neighbors are liars. How many knights are there?",
+  "explain": [
+   "A knight's neighbors are both liars, so no two knights sit side by side. Around five seats, that's at most two knights.",
+   "Zero or one knight fails: some liar would sit between two liars, and that liar's claim would be true.",
+   "Knight, liar, knight, liar, liar works for everyone. Two knights. The answer is C!"
+  ],
+  "steps": [
+   "$\\text{no two knights side by side} \\Rightarrow \\le 2$",
+   "$0 \\text{ or } 1 \\text{ knight: a liar tells the truth}$",
+   "$\\text{K L K L L} \\Rightarrow 2$"
+  ],
+  "short": {
+   "question": "Ava, Bob, Cora and Dan are each a knight, who always tells the truth, or a liar, who always lies. Ava says, \"Bob and Cora are the same type.\" Bob says, \"Dan is a liar.\" Cora says, \"Ava is a knight.\" Dan says, \"Exactly one of us four is a knight.\" How many of them are knights?",
+   "choices": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": "D",
+   "say": "Now try this one! Ava, Bob, Cora and Dan are knights or liars. How many of them are knights?"
+  }
+ },
+ "2026-11-24-symmetry": {
+  "source": "amc_practice_amc8_mixed_template:c1-507",
+  "question": "Maya rolls a fair six-sided die twice. What is the probability that her second number is greater than her first number?",
+  "choices": [
+   "$\\frac{1}{6}$",
+   "$\\frac{1}{3}$",
+   "$\\frac{5}{12}$",
+   "$\\frac{1}{2}$",
+   "$\\frac{7}{12}$"
+  ],
+  "answer": "C",
+  "say": "Maya rolls a fair die twice. What is the chance that her second number is greater than her first?",
+  "explain": [
+   "The swap: trade the two rolls. Second bigger turns into first bigger.",
+   "Six of the thirty-six rolls are ties, the doubles. The other thirty split in half: fifteen.",
+   "Fifteen out of thirty-six is five twelfths. The answer is C!"
+  ],
+  "steps": [
+   "$36 - 6 = 30$",
+   "$30 \\div 2 = 15$",
+   "$\\frac{15}{36} = \\frac{5}{12}$"
+  ],
+  "short": {
+   "question": "Ann, Ben and Cy share 8 identical candies. A kid may get none. In how many ways can they share the candies so that Ann gets more than Ben?",
+   "choices": [
+    "10",
+    "20",
+    "25",
+    "40",
+    "45"
+   ],
+   "answer": "B",
+   "say": "Now try this one! Ann, Ben and Cy share eight candies. In how many ways does Ann get more than Ben?"
+  }
+ },
+ "2026-11-24-pairing": {
+  "source": "amc_practice_amc8_mock_test_template:c2-127",
+  "question": "A palindrome reads the same forwards and backwards, like 121. What is the sum of all three-digit palindromes?",
+  "choices": [
+   "45,450",
+   "49,500",
+   "49,950",
+   "54,450",
+   "99,000"
+  ],
+  "answer": "B",
+  "say": "What is the sum of all the three-digit palindromes? Those are numbers that read the same both ways, like one hundred twenty-one.",
+  "explain": [
+   "Pair each palindrome with a partner: change the outer digit a to ten minus a, and the middle digit b to nine minus b.",
+   "Like one hundred twenty-one and nine hundred seventy-nine: every pair adds up to eleven hundred, and no palindrome is its own partner.",
+   "Ninety palindromes make forty-five pairs. Forty-five times eleven hundred is forty-nine thousand five hundred. The answer is B!"
+  ],
+  "steps": [
+   "$121 + 979 = 1100$",
+   "$90 \\div 2 = 45\\ \\text{pairs}$",
+   "$45 \\times 1100 = 49{,}500$"
+  ],
+  "short": {
+   "question": "The product of all the positive divisors of 144 equals $2^x \\times 3^y$. What is $x + y$?",
+   "choices": [
+    "6",
+    "15",
+    "30",
+    "45",
+    "90"
+   ],
+   "answer": "D",
+   "say": "Now try this one! Multiply all the divisors of one hundred forty-four. You get two to the x, times three to the y. What is x plus y?"
+  }
  }
 }

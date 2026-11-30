@@ -1,0 +1,148 @@
+{
+ "title": "Out and Back, Never the Same Block | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Out on one path, home on another, and not one block walked twice. How many ways?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Leo walks from A to B, then back to A. Going, he moves only right or up.",
+    "Coming back, he moves only left or down. He never walks along the same block of street twice.",
+    "How many different round trips can he make? Ten, twenty, forty, ninety, or one hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A block is one piece of street, from one corner to the next.",
+    "The trip there and the trip home may meet at a corner. They just can't share a block."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "chapter": "Solution 1: cross off blocks",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Each route out is five blocks long: three rights and two ups.",
+    "Pick which two of the five moves go up. That gives ten routes out, all shown here.",
+    "Now a neat trick. Walk the way home backwards, and it goes right and up, from A to B.",
+    "So every way home is one of these same ten routes, just walked in reverse."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.2,
+   "lines": [
+    "Take the route out along the bottom street, then up the right side. Cross off all five of its blocks.",
+    "Which routes miss them all? They must leave A going up, and reach B along the top street.",
+    "Only three routes do that. So this route out has three ways home.",
+    "The zigzag, right, up, right, up, right, blocks every way home. Zero!",
+    "Do this for all ten. The four routes that start by going up give three, three, two and two.",
+    "The six that start by going right give three, three, two, one, one and zero.",
+    "Add up all ten counts. The number of round trips is…",
+    "Twenty!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: split at the corners",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Corner A has only two blocks: one going right, one going up.",
+    "The trip out and the trip home can't share one, so each takes its own. Corner B works the same.",
+    "So one route starts up, and the other starts right. Let's count these pairs of routes.",
+    "Case one: the up-first route ends by going right. Then the right-first route ends by going up.",
+    "Each one has one more up to place among its three middle moves: three choices. Three times three is nine pairs.",
+    "Between their corner blocks, up-first routes stay in the top half, and right-first routes in the bottom half.",
+    "They can only meet on the middle street, and just one pair shares a block there. So eight pairs work.",
+    "Case two: the up-first route ends by going up. Then it must run along the whole middle street.",
+    "The right-first route ends by going right: three choices. The zigzag shares a block. So two routes work.",
+    "Eight plus two is ten pairs. Either route in a pair can be the trip out, so we double.",
+    "Twenty again!",
+    "When would you pick this one? When every route must squeeze through the same few corner blocks."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Ten is the number of routes out. It forgets the ways back home.",
+    "Ten is also what you'd get if you counted each pair once, without picking which route goes out.",
+    "One hundred pairs every route out with every route home, even pairs that share blocks.",
+    "Ninety is what you'd get if you only banned the exact same route home: ten times nine.",
+    "But different routes can still share a block, like these two.",
+    "Forty is what you'd get by doubling twice: once for which route goes out, once for which one starts up.",
+    "That's the same choice, so double once."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a closed block",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same grid, same rules, but the block marked here is closed for repairs.",
+    "Nobody can walk on it, going or coming back. How many round trips are there now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A closed block: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Corner trick, case one: one up-first route uses the closed block, so two are left.",
+    "The three right-first routes all still work. Two times three is six pairs.",
+    "One of them shares the middle block, so five work.",
+    "Case two: one of the two good partners uses the closed block. One pair is left.",
+    "Five plus one is six pairs, two round trips each. That makes…",
+    "Twelve round trips!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: walk the way home backwards, and it becomes a second route out.",
+    "Then count pairs of routes that share no block, and split the cases at the corners.",
+    "Map out a few streets near your home, and count your own round trips. Enjoy the walk!"
+   ]
+  }
+ ],
+ "captions": {
+  "The six that start by going right give three, three, two, one, one and zero.": "The six that start by going right give 3, 3, 2, 1, 1 and 0.",
+  "The zigzag, right, up, right, up, right, blocks every way home. Zero!": "The zigzag, right, up, right, up, right, blocks every way home. 0!",
+  "Case one: the up-first route ends by going right. Then the right-first route ends by going up.": "Case 1: the up-first route ends by going right. Then the right-first route ends by going up.",
+  "Case two: the up-first route ends by going up. Then it must run along the whole middle street.": "Case 2: the up-first route ends by going up. Then it must run along the whole middle street.",
+  "Corner trick, case one: one up-first route uses the closed block, so two are left.": "Corner trick, case 1: one up-first route uses the closed block, so 2 are left.",
+  "Case two: one of the two good partners uses the closed block. One pair is left.": "Case 2: one of the 2 good partners uses the closed block. 1 pair is left.",
+  "Five plus one is six pairs, two round trips each. That makes…": "5 plus 1 is 6 pairs, 2 round trips each. That makes…"
+ }
+}

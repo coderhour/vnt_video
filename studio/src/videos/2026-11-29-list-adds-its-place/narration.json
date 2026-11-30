@@ -1,0 +1,167 @@
+{
+ "title": "Sum of the First 100 Numbers in a Rule-Built List | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One rule builds this whole list. Can you add up its first hundred numbers?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style list starts with one, then two.",
+    "Each new number is the last one, minus the one before that, plus its own place in the list.",
+    "So the third number is two minus one plus three, four. The fourth is four minus two plus four, six.",
+    "What is the sum of the first hundred numbers? Five thousand forty-seven, five thousand fifty, five thousand one hundred forty-nine, five thousand one hundred fifty, or five thousand two hundred fifty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we need the total of all hundred numbers, and each new one needs the two before it."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: blocks of six",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's write out more of the list and look for a pattern.",
+    "Fifth: six minus four plus five, seven. Sixth: seven minus six plus six, seven.",
+    "Seventh: seven minus seven plus seven, seven again! Then eight, ten, twelve, thirteen, thirteen.",
+    "Compare each number with the number six places earlier. One and seven, two and eight, four and ten.",
+    "Each is six more! It stays this way all down the list. Solution two shows why."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 1.2,
+   "lines": [
+    "So let's cut the list into blocks of six. One plus two plus four plus six plus seven plus seven is twenty-seven.",
+    "Every number in the next block is six more, so the block sum grows by thirty-six: twenty-seven, sixty-three, ninety-nine.",
+    "How many full blocks fit? Sixteen blocks of six make ninety-six numbers, with four left over.",
+    "The sixteenth block sum is twenty-seven plus fifteen jumps of thirty-six: five hundred sixty-seven.",
+    "To add the sixteen block sums, pair the first with the last: twenty-seven plus five hundred sixty-seven is five hundred ninety-four.",
+    "Eight such pairs: eight times five hundred ninety-four is four thousand seven hundred fifty-two.",
+    "The four leftovers are ninety-six more than one, two, four, six: ninety-seven, ninety-eight, one hundred, one hundred two.",
+    "They add up to three hundred ninety-seven.",
+    "Four thousand seven hundred fifty-two plus three hundred ninety-seven makes <short pause>",
+    "Five thousand one hundred forty-nine, choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: subtract the place",
+   "hold": 1.0,
+   "lines": [
+    "Here's a second way. Subtract each number's place: one minus one, zero. Two minus two, zero.",
+    "Four minus three, one. Six minus four, two. Seven minus five, two. Seven minus six, one.",
+    "Then seven minus seven, zero, and eight minus eight, zero. The extras start over!",
+    "Why? The extras have their own rule: the last extra, minus the one before it, plus one.",
+    "So the extras run zero, zero, one, two, two, one, again and again. That's why the numbers climb six per block!",
+    "The places, one to one hundred, make fifty pairs of one hundred one: five thousand fifty.",
+    "Each block of extras adds zero plus zero plus one plus two plus two plus one, six. Sixteen blocks give ninety-six.",
+    "The last four extras are zero, zero, one, two: three more.",
+    "Five thousand fifty, plus ninety-six, plus three. Again we get <short pause>",
+    "Five thousand one hundred forty-nine!",
+    "When would you pick this one? When a rule adds the place, compare each number with its place."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Five thousand forty-seven adds only the first ninety-nine numbers. It's missing the one hundredth number: one hundred two.",
+    "Five thousand fifty treats each number as just its place: one plus two, all the way to one hundred. Every extra is dropped.",
+    "Five thousand one hundred fifty is the sneaky one. It treats each number as its place plus one, and skips the ups and downs.",
+    "The extras do average one per number over a full block. But the last four add to three, not four. One short!",
+    "Five thousand two hundred fifty-two adds one number too many: the hundred-first number, one hundred three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new start",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rule, but now the list starts with one, then three.",
+    "What is the sum of its first forty numbers?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New start: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The list goes one, three, five, six, six, six. Subtract the places: zero, one, two, two, one, zero.",
+    "Same extras rule, so they repeat every six, and each block of extras adds to six.",
+    "Forty is six blocks of six, plus four. The places, one to forty, add to eight hundred twenty.",
+    "Six blocks of extras give thirty-six. The last four extras, zero, one, two, two, add five. So the sum is <short pause>",
+    "Eight hundred sixty-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: if a list keeps its shape as it climbs, cut it into repeating blocks and add them.",
+    "Write out a few numbers of any list, and hunt for the repeat. Catch you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style list starts with one, then two.": "Today's AMC 8-style list starts with 1, then 2.",
+  "So the third number is two minus one plus three, four. The fourth is four minus two plus four, six.": "So the 3rd number is 2 − 1 + 3 = 4. The 4th is 4 − 2 + 4 = 6.",
+  "So we need the total of all hundred numbers, and each new one needs the two before it.": "So we need the total of all 100 numbers, and each new one needs the two before it.",
+  "Compare each number with the number six places earlier. One and seven, two and eight, four and ten.": "Compare each number with the number 6 places earlier. 1 and 7, 2 and 8, 4 and 10.",
+  "Fifth: six minus four plus five, seven. Sixth: seven minus six plus six, seven.": "5th: 6 − 4 + 5 = 7. 6th: 7 − 6 + 6 = 7.",
+  "Seventh: seven minus seven plus seven, seven again! Then eight, ten, twelve, thirteen, thirteen.": "7th: 7 − 7 + 7 = 7 again! Then 8, 10, 12, 13, 13.",
+  "So let's cut the list into blocks of six. One plus two plus four plus six plus seven plus seven is twenty-seven.": "So let's cut the list into blocks of 6. 1 + 2 + 4 + 6 + 7 + 7 = 27.",
+  "The sixteenth block sum is twenty-seven plus fifteen jumps of thirty-six: five hundred sixty-seven.": "The 16th block sum is 27 plus 15 jumps of 36: 567.",
+  "Here's a second way. Subtract each number's place: one minus one, zero. Two minus two, zero.": "Here's a second way. Subtract each number's place: 1 − 1 = 0. 2 − 2 = 0.",
+  "Four minus three, one. Six minus four, two. Seven minus five, two. Seven minus six, one.": "4 − 3 = 1. 6 − 4 = 2. 7 − 5 = 2. 7 − 6 = 1.",
+  "Then seven minus seven, zero, and eight minus eight, zero. The extras start over!": "Then 7 − 7 = 0, and 8 − 8 = 0. The extras start over!",
+  "Why? The extras have their own rule: the last extra, minus the one before it, plus one.": "Why? The extras have their own rule: the last extra, minus the one before it, plus 1.",
+  "So the extras run zero, zero, one, two, two, one, again and again. That's why the numbers climb six per block!": "So the extras run 0, 0, 1, 2, 2, 1, again and again. That's why the numbers climb 6 per block!",
+  "The places, one to one hundred, make fifty pairs of one hundred one: five thousand fifty.": "The places, 1 to 100, make 50 pairs of 101: 5050.",
+  "Each block of extras adds zero plus zero plus one plus two plus two plus one, six. Sixteen blocks give ninety-six.": "Each block of extras adds 0 + 0 + 1 + 2 + 2 + 1 = 6. 16 blocks give 96.",
+  "The last four extras are zero, zero, one, two: three more.": "The last 4 extras are 0, 0, 1, 2: 3 more.",
+  "Five thousand forty-seven adds only the first ninety-nine numbers. It's missing the one hundredth number: one hundred two.": "5047 adds only the first 99 numbers. It's missing the 100th number: 102.",
+  "Five thousand fifty treats each number as just its place: one plus two, all the way to one hundred. Every extra is dropped.": "5050 treats each number as just its place: 1 + 2 + … + 100. Every extra is dropped.",
+  "Five thousand one hundred fifty is the sneaky one. It treats each number as its place plus one, and skips the ups and downs.": "5150 is the sneaky one. It treats each number as its place plus 1, and skips the ups and downs.",
+  "The extras do average one per number over a full block. But the last four add to three, not four. One short!": "The extras do average 1 per number over a full block. But the last 4 add to 3, not 4. One short!",
+  "Five thousand two hundred fifty-two adds one number too many: the hundred-first number, one hundred three.": "5252 adds one number too many: the 101st number, 103.",
+  "Your turn! Same rule, but now the list starts with one, then three.": "Your turn! Same rule, but now the list starts with 1, then 3.",
+  "The list goes one, three, five, six, six, six. Subtract the places: zero, one, two, two, one, zero.": "The list goes 1, 3, 5, 6, 6, 6. Subtract the places: 0, 1, 2, 2, 1, 0.",
+  "Forty is six blocks of six, plus four. The places, one to forty, add to eight hundred twenty.": "40 is 6 blocks of 6, plus 4. The places, 1 to 40, add to 820.",
+  "Six blocks of extras give thirty-six. The last four extras, zero, one, two, two, add five. So the sum is <short pause>": "6 blocks of extras give 36. The last 4 extras, 0, 1, 2, 2, add 5. So the sum is…",
+  "Four thousand seven hundred fifty-two plus three hundred ninety-seven makes <short pause>": "4752 + 397 makes…",
+  "Five thousand fifty, plus ninety-six, plus three. Again we get <short pause>": "5050 + 96 + 3. Again we get…",
+  "Each is six more! It stays this way all down the list. Solution two shows why.": "Each is 6 more! It stays this way all down the list. Solution 2 shows why."
+ }
+}

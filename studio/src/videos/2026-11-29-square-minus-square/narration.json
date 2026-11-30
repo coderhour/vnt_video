@@ -1,0 +1,171 @@
+{
+ "title": "Square Minus Square, 1 to 100 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Jonah subtracts square numbers. How many whole numbers up to one hundred can he make?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. Take the whole numbers from one to one hundred.",
+    "How many can be written as a squared minus b squared, with a and b whole numbers?",
+    "Zero is allowed for b. Is it fifty, seventy-three, seventy-five, seventy-six, or one hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we want numbers that are one square minus another, like nine minus four, which is five.",
+    "Zero counts as a square here, so a square on its own works too, like sixteen minus zero."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: gaps between squares",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's list the squares: zero, one, four, nine, sixteen, twenty-five, and so on.",
+    "Now subtract neighbors. One minus zero is one. Four minus one is three. Nine minus four is five.",
+    "The gaps go one, three, five, seven… every odd number, one after another!",
+    "So all fifty odd numbers up to ninety-nine work. Ninety-nine is fifty squared minus forty-nine squared."
+   ]
+  },
+  {
+   "id": "sol1-skip",
+   "hold": 0.6,
+   "lines": [
+    "Next, skip one square. Four minus zero is four. Nine minus one is eight. Sixteen minus four is twelve.",
+    "These jump by four each time, so every multiple of four shows up!",
+    "One hundred is twenty-six squared minus twenty-four squared. That's twenty-five multiples of four, from four to one hundred.",
+    "Fifty plus twenty-five: seventy-five numbers work for sure."
+   ]
+  },
+  {
+   "id": "sol1-never",
+   "hold": 1.2,
+   "lines": [
+    "What's left? Two, six, ten, fourteen… each is two more than a multiple of four. Can any of them work?",
+    "Let's factor. Square minus square equals the difference of the two numbers, times their sum.",
+    "The sum and difference are twice the smaller number apart. So they match: odd with odd, even with even.",
+    "Both odd? The product is odd. Both even? Each has a two inside, so the product is a multiple of four.",
+    "Either way, it's never two more than a multiple of four. Those twenty-five numbers can't be made.",
+    "So the count of numbers that work is…",
+    "Seventy-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: leftovers after dividing by four",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way to see the \"never\" part. Divide each square by four, and look at what's left over.",
+    "An even number is two times something, so its square is four times something squared. Nothing left over.",
+    "An odd square is one more than a multiple of four. Nine is eight plus one. Twenty-five is twenty-four plus one.",
+    "So every square is either a multiple of four, or one more than a multiple of four.",
+    "Subtract two squares, and you land on a multiple of four, one more, or one less. Never two more!",
+    "Twenty-five numbers up to one hundred are two more than a multiple of four. One hundred minus twenty-five is seventy-five.",
+    "When would you pick this one? To rule numbers out fast. The gaps still show the rest work."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Fifty counts only the odd numbers, the gaps between neighbor squares.",
+    "But skipping a square gives the multiples of four too, like nine minus one, which is eight.",
+    "Seventy-three is what you'd get if you didn't allow zero as the smaller square.",
+    "Then one and four look impossible. But one is one minus zero, and four is four minus zero.",
+    "Seventy-six is what you'd get if you counted the multiples of four starting from zero: that's twenty-six of them.",
+    "Fifty plus twenty-six is seventy-six. But zero isn't between one and one hundred.",
+    "One hundred counts every number. But two can't be made: no two squares are two apart.",
+    "Six fails too. Its factor pairs, one and six, and two and three, each mix odd and even."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to fifty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now take the whole numbers from one to fifty.",
+    "How many can be written as a squared minus b squared? Again, zero is allowed for b."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to fifty: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The odd numbers from one to forty-nine: that's twenty-five of them.",
+    "The multiples of four from four to forty-eight: twelve more.",
+    "The rest, like two, six and fifty, are two more than a multiple of four. They're out.",
+    "Twenty-five plus twelve. So the count is…",
+    "Thirty-seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the difference and the sum of two numbers are both odd, or both even.",
+    "So square minus square is never two more than a multiple of four.",
+    "Every other whole number can be made.",
+    "Pick a number and test it: odd, or a multiple of four? Have fun squaring off!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's today's AMC 8-style puzzle. Take the whole numbers from one to one hundred.": "Here's today's AMC 8-style puzzle. Take the whole numbers from 1 to 100.",
+  "How many can be written as a squared minus b squared, with a and b whole numbers?": "How many can be written as a² − b², with a and b whole numbers?",
+  "Zero is allowed for b. Is it fifty, seventy-three, seventy-five, seventy-six, or one hundred?": "0 is allowed for b. Is it 50, 73, 75, 76, or 100?",
+  "Zero counts as a square here, so a square on its own works too, like sixteen minus zero.": "0 counts as a square here, so a square on its own works too, like 16 minus 0.",
+  "Welcome back! Let's list the squares: zero, one, four, nine, sixteen, twenty-five, and so on.": "Welcome back! Let's list the squares: 0, 1, 4, 9, 16, 25, and so on.",
+  "Now subtract neighbors. One minus zero is one. Four minus one is three. Nine minus four is five.": "Now subtract neighbors. 1 minus 0 is 1. 4 minus 1 is 3. 9 minus 4 is 5.",
+  "So all fifty odd numbers up to ninety-nine work. Ninety-nine is fifty squared minus forty-nine squared.": "So all 50 odd numbers up to 99 work. 99 is 50² − 49².",
+  "Next, skip one square. Four minus zero is four. Nine minus one is eight. Sixteen minus four is twelve.": "Next, skip one square. 4 minus 0 is 4. 9 minus 1 is 8. 16 minus 4 is 12.",
+  "One hundred is twenty-six squared minus twenty-four squared. That's twenty-five multiples of four, from four to one hundred.": "100 is 26² − 24². That's 25 multiples of 4, from 4 to 100.",
+  "Let's factor. Square minus square equals the difference of the two numbers, times their sum.": "Let's factor. Square minus square equals the difference of the two numbers, times their sum.",
+  "An odd square is one more than a multiple of four. Nine is eight plus one. Twenty-five is twenty-four plus one.": "An odd square is 1 more than a multiple of 4. 9 is 8 plus 1. 25 is 24 plus 1.",
+  "So every square is either a multiple of four, or one more than a multiple of four.": "So every square is either a multiple of 4, or 1 more than a multiple of 4.",
+  "Subtract two squares, and you land on a multiple of four, one more, or one less. Never two more!": "Subtract two squares, and you land on a multiple of 4, 1 more, or 1 less. Never 2 more!",
+  "But skipping a square gives the multiples of four too, like nine minus one, which is eight.": "But skipping a square gives the multiples of 4 too, like 9 minus 1, which is 8.",
+  "Seventy-three is what you'd get if you didn't allow zero as the smaller square.": "73 is what you'd get if you didn't allow 0 as the smaller square.",
+  "Then one and four look impossible. But one is one minus zero, and four is four minus zero.": "Then 1 and 4 look impossible. But 1 is 1 minus 0, and 4 is 4 minus 0.",
+  "Seventy-six is what you'd get if you counted the multiples of four starting from zero: that's twenty-six of them.": "76 is what you'd get if you counted the multiples of 4 starting from 0: that's 26 of them.",
+  "Fifty plus twenty-six is seventy-six. But zero isn't between one and one hundred.": "50 plus 26 is 76. But 0 isn't between 1 and 100.",
+  "One hundred counts every number. But two can't be made: no two squares are two apart.": "100 counts every number. But 2 can't be made: no two squares are 2 apart.",
+  "Six fails too. Its factor pairs, one and six, and two and three, each mix odd and even.": "6 fails too. Its factor pairs, 1 and 6, and 2 and 3, each mix odd and even.",
+  "Your turn! Now take the whole numbers from one to fifty.": "Your turn! Now take the whole numbers from 1 to 50.",
+  "How many can be written as a squared minus b squared? Again, zero is allowed for b.": "How many can be written as a² − b²? Again, 0 is allowed for b.",
+  "The odd numbers from one to forty-nine: that's twenty-five of them.": "The odd numbers from 1 to 49: that's 25 of them.",
+  "The big idea: the difference and the sum of two numbers are both odd, or both even.": "The big idea: the difference and the sum of two numbers are both odd, or both even.",
+  "So square minus square is never two more than a multiple of four.": "So square minus square is never 2 more than a multiple of 4."
+ }
+}

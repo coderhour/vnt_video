@@ -628,6 +628,126 @@ def v_floor_function():
     return xs[0], count
 
 
+
+def v_casework():
+    ways = sum(1 for d in range(4) for n in range(7) if 10 * d + 5 * n <= 30)
+    times = [f"{h:02d}{m:02d}" for h in range(24) for m in range(60)]
+    return ways, sum(all(t[i] < t[i + 1] for i in range(3)) for t in times)
+
+
+# 2026-11-24-organized-lists
+def v_organized_lists():
+    rects = sum(1 for a in range(1, 10) if (a * (18 - a)) % 5 == 0)  # a <= b, a + b = 18
+    def run(n):
+        for _ in range(6):
+            n = n // 2 if n % 2 == 0 else 3 * n + 1
+        return n
+    return rects, sum(1 for n in range(1, 10000) if run(n) == 1)
+
+
+# 2026-11-24-push-to-extreme
+def v_push_to_extreme():
+    from collections import Counter
+    from itertools import combinations_with_replacement as cwr
+
+    def only_mode(L, m):
+        c = Counter(L)
+        return all(c[m] > v for k, v in c.items() if k != m)
+
+    # challenge: five scores 0..100, sum 400, median 85, 90 the only mode -> lowest possible score
+    low = min(lo[0] for lo in cwr(range(86), 2) for hi in cwr(range(85, 101), 2)
+              if sum(lo) + 85 + sum(hi) == 400 and only_mode(lo + (85,) + hi, 90))
+    # short (= Example 3): seven positive whole numbers, sum 70, median 9, 12 strictly most often -> greatest smallest
+    small = max(lo[0] for lo in cwr(range(1, 10), 3) for hi in cwr(range(9, 71), 3)
+                if sum(lo) + 9 + sum(hi) == 70 and only_mode(lo + (9,) + hi, 12))
+    return low, small
+
+
+# 2026-11-24-answer-choices
+def v_answer_choices():
+    # challenge: 9 people, each shakes exactly k hands -> a k-regular graph on 9 vertices.
+    # Odd k: the degree sum 9k is odd, impossible. Even k: the circulant (i ~ i±1..i±k/2) works.
+    def possible(n, k):
+        if n * k % 2:
+            return False
+        edges = {frozenset((i, (i + d) % n)) for i in range(n) for d in range(1, k // 2 + 1)}
+        return all(sum(i in e for e in edges) == k for i in range(n))
+    ok = [k for k in (1, 3, 4, 5, 7) if possible(9, k)]
+    assert len(ok) == 1
+    # short (= Example 3): two-digit G, grandson = digits swapped, G - g = 54, G + 1 = 4 (g + 1)
+    swap = lambda n: (n % 10) * 10 + n // 10
+    gs = [G for G in range(10, 100) if G - swap(G) == 54 and G + 1 == 4 * (swap(G) + 1)]
+    assert len(gs) == 1
+    return ok[0], gs[0]
+
+
+# 2026-11-24-estimate
+def v_estimate():
+    def near(x, vals):
+        return min(vals, key=lambda v: abs(v - x))
+    sec = 100 * 365 * 24 * 3600
+    P = math.prod(F(2 * k - 1, 2 * k) for k in range(1, 51))
+    return (near(sec, [3e7, 3e8, 3e9, 3e10, 3e11]),
+            near(P, [F(1, 10000), F(1, 100), F(8, 100), F(1, 2), F(1)]))
+
+
+# 2026-11-24-parity
+def v_parity():
+    def prime(n):
+        return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+    primes = [p for p in range(2, 50) if prime(p)]
+    largest = max(max(c) for c in combinations(primes, 5) if sum(c) == 50)
+    best = 0
+    for evens in combinations(range(11), 5):  # 1..11: 5 evens, 6 odds; only the parity pattern matters
+        pat = [0 if i in evens else 1 for i in range(11)]
+        best = max(best, sum((pat[i] + pat[(i + 1) % 11]) % 2 for i in range(11)))
+    return largest, best
+
+
+# 2026-11-24-find-the-pattern
+def v_find_the_pattern():
+    c = [5, 3]
+    while len(c) < 100:
+        c.append(c[-1] - c[-2])
+    a = [1, 3]
+    while len(a) < 60:
+        a.append(a[-1] + a[-2])
+    return sum(c), sum(x % 3 == 0 for x in a)
+
+
+# 2026-11-24-logic-puzzles
+def v_logic_puzzles():
+    """challenge: five around a table, each says "both my neighbours are liars" (knights) -> 2;
+    short (= Example 3): Ava / Bob / Cora / Dan knights and liars -> 3 knights."""
+    table = {sum(t) for t in product([True, False], repeat=5)
+             if all(t[n] == ((not t[n - 1]) and (not t[(n + 1) % 5])) for n in range(5))}
+    four = {sum(t) for t in product([True, False], repeat=4)
+            if (t[0], t[1], t[2], t[3]) == (t[1] == t[2], not t[3], t[0], sum(t) == 1)}
+    assert len(table) == 1 and len(four) == 1
+    return table.pop(), four.pop()
+
+
+# 2026-11-24-symmetry
+def v_symmetry():
+    rolls = list(product(range(1, 7), repeat=2))
+    from fractions import Fraction as F
+    p = F(sum(b > a for a, b in rolls), len(rolls))
+    ways = [(a, b) for a in range(9) for b in range(9 - a)]
+    return p, sum(a > b for a, b in ways)
+
+
+# 2026-11-24-pairing
+def v_pairing():
+    pal = [n for n in range(100, 1000) if str(n) == str(n)[::-1]]
+    divs = [d for d in range(1, 145) if 144 % d == 0]
+    p = math.prod(divs)
+    x = y = 0
+    while p % 2 == 0: p //= 2; x += 1
+    while p % 3 == 0: p //= 3; y += 1
+    assert p == 1
+    return sum(pal), x + y
+
+
 CHECKS = {k: v for k, v in globals().items() if k.startswith("v_")}
 
 if __name__ == "__main__":

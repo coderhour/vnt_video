@@ -1,0 +1,225 @@
+{
+ "title": "AMC 8 Core Strategy: Find the Pattern",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The sixtieth number has thirteen digits. You'll never write them all out, and you don't need to.": "The 60th number has 13 digits. You'll never write them all out, and you don't need to.",
+  "Signal one: a huge position, like the hundredth number, or the first one hundred seconds.": "Signal 1: a huge position, like the 100th number, or the first 100 seconds.",
+  "Step one: write out the first few. Step two: find the repeat, where it starts and how long it is.": "Step 1: write out the first few. Step 2: find the repeat, where it starts and how long it is.",
+  "So the second number is four plus zero plus four plus twenty-five: thirty-three. What is the hundredth number?": "So the second number is 4 + 0 + 4 + 25: 33. What is the 100th number?",
+  "Sixteen gives one plus thirty-six: thirty-seven again! That's our repeat.": "16 gives 1 + 36: 37 again! That's our repeat.",
+  "From the sixth number to the hundredth is ninety-four steps. Ninety-four divided by eight is eleven, remainder six.": "From the 6th number to the 100th is 94 steps. 94 divided by 8 is 11, remainder 6.",
+  "But notice: the loop starts at the sixth number, not the first.": "But notice: the loop starts at the 6th number, not the 1st.",
+  "The hundredth number is four. The answer is A!": "The 100th number is 4. The answer is A!",
+  "Choice D, thirty-seven, is where the loop starts, not where the hundredth number lands.": "Choice D, 37, is where the loop starts, not where the 100th number lands.",
+  "One, three, four, seven, eleven, eighteen give remainders one, zero, one, one, two, zero.": "1, 3, 4, 7, 11, 18 give remainders 1, 0, 1, 1, 2, 0.",
+  "Keep adding the two before. Two plus two is four, remainder one. The next remainders are two, two, one, zero.": "Keep adding the 2 before. 2 + 2 is 4, remainder 1. The next remainders are 2, 2, 1, 0.",
+  "Look: one, zero is back, at the ninth and tenth places!": "Look: 1, 0 is back, at the 9th and 10th places!",
+  "Why must it repeat? Each remainder comes from the two before it. The pair one, zero started the list, so it all repeats every eight.": "Why must it repeat? Each remainder comes from the 2 before it. The pair 1, 0 started the list, so it all repeats every 8.",
+  "In each block of eight, two remainders are zero: two multiples of three.": "In each block of 8, 2 remainders are 0: 2 multiples of 3.",
+  "Seven full blocks give seven times two: fourteen. The last four places go one, zero, one, one: one more.": "7 full blocks give 7 × 2: 14. The last 4 places go 1, 0, 1, 1: 1 more.",
+  "Fourteen plus one is fifteen. The answer is C!": "14 + 1 is 15. The answer is C!",
+  "Four traps. Trap one: remainder zero. The word MATH repeats: M, A, T, H, M, A, T, H, and so on.": "4 traps. Trap 1: remainder 0. The word MATH repeats: M, A, T, H, M, A, T, H, and so on.",
+  "What's the forty-eighth letter? Forty-eight divided by four is twelve, remainder zero.": "What's the 48th letter? 48 divided by 4 is 12, remainder 0.",
+  "Remainder zero doesn't mean the first letter. It means the end of a block: the forty-eighth letter is H.": "Remainder 0 doesn't mean the 1st letter. It means the end of a block: the 48th letter is H.",
+  "Two points make two pieces. Three make four, four make eight, five make sixteen.": "2 points make 2 pieces. 3 make 4, 4 make 8, 5 make 16.",
+  "The hundredth number of three, seven, eleven? That's an arithmetic sequence: three plus ninety-nine fours, three hundred ninety-nine.": "The 100th number of 3, 7, 11? That's an arithmetic sequence: 3 + 99 × 4 = 399.",
+  "Pro tip one: keep only what the question asks about, like the last digit or the remainder. The numbers stay tiny.": "Pro tip 1: keep only what the question asks about, like the last digit or the remainder. The numbers stay tiny.",
+  "Pro tip two: for a total, add up one full block, multiply by the number of blocks, then add the leftovers one by one.": "Pro tip 2: for a total, add up 1 full block, multiply by the number of blocks, then add the leftovers one by one.",
+  "And remainder zero means the end of a block.": "And remainder 0 means the end of a block.",
+  "Sixteen full blocks give sixteen times three: forty-eight seconds on.": "16 full blocks give 16 × 3: 48 seconds on.",
+  "Seven days from now, it's Saturday again. The repeat is seven days long.": "7 days from now, it's Saturday again. The repeat is 7 days long."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The strategy",
+   "lines": [
+    "Each number is the sum of the two before: one, three, four, seven, eleven. How many of the first sixty are multiples of three?",
+    "The sixtieth number has thirteen digits. You'll never write them all out, and you don't need to.",
+    "Hi, I'm Vantee.",
+    "Today's strategy is find the pattern: spot what repeats, then jump straight to the answer. It shows up again and again in contest problems."
+   ]
+  },
+  {
+   "id": "signals",
+   "chapter": "When to use it",
+   "hold": 0.5,
+   "lines": [
+    "Signal one: a huge position, like the hundredth number, or the first one hundred seconds.",
+    "Signal two: something repeats, like a light that blinks on, on, off, and then starts over.",
+    "Signal three: a rule that builds each number from the ones before. Write a few out and watch."
+   ]
+  },
+  {
+   "id": "steps",
+   "chapter": "How it works",
+   "hold": 0.5,
+   "lines": [
+    "Step one: write out the first few. Step two: find the repeat, where it starts and how long it is.",
+    "Step three: say why it must repeat. Step four: divide, and let the remainder tell you your spot."
+   ]
+  },
+  {
+   "id": "demo",
+   "hold": 0.5,
+   "lines": [
+    "Let's try it. Today is Saturday. What day of the week is it one hundred days from now?",
+    "Write the first few. One day from now is Sunday, two days is Monday, and so on.",
+    "Seven days from now, it's Saturday again. The repeat is seven days long.",
+    "Why must it repeat? Every week has exactly seven days, so the days cycle forever.",
+    "One hundred divided by seven is fourteen, remainder two. Fourteen full weeks land back on Saturday.",
+    "Then two more days: Sunday, Monday. One hundred days from now is a Monday."
+   ]
+  },
+  {
+   "id": "safe",
+   "hold": 0.5,
+   "lines": [
+    "Why can we trust a pattern? Only when we know WHY it repeats.",
+    "If each number comes only from the one before, then once a number comes back, everything after it repeats too."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: the blinking light",
+   "hold": 1,
+   "lines": [
+    "Example one. A sign light goes on, on, off, on, off, off, one step each second, and then repeats.",
+    "In the first one hundred seconds, for how many seconds is the light on?",
+    "Here's the signal: a pattern that repeats, and a big number of steps.",
+    "One block is six seconds long, with three seconds on.",
+    "One hundred divided by six is sixteen, remainder four.",
+    "Sixteen full blocks give sixteen times three: forty-eight seconds on.",
+    "The last four seconds go on, on, off, on. That's three more.",
+    "Forty-eight plus three: the light is on for fifty-one seconds."
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: squares of digits",
+   "lines": [
+    "Example two is contest-style. Start with two thousand twenty-five.",
+    "Each new number is the sum of the squares of the digits of the number before.",
+    "So the second number is four plus zero plus four plus twenty-five: thirty-three. What is the hundredth number?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it."
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1,
+   "lines": [
+    "The signal: a rule that builds each number from the one before, and a huge position.",
+    "Write them out. Thirty-three gives nine plus nine: eighteen. Then sixty-five, then sixty-one.",
+    "Then thirty-seven, fifty-eight, eighty-nine, one hundred forty-five, forty-two, twenty, four, and sixteen.",
+    "Sixteen gives one plus thirty-six: thirty-seven again! That's our repeat.",
+    "Why must it repeat? Each number comes only from the one before. So after thirty-seven, the same eight numbers come forever.",
+    "But notice: the loop starts at the sixth number, not the first.",
+    "From the sixth number to the hundredth is ninety-four steps. Ninety-four divided by eight is eleven, remainder six.",
+    "Eleven full laps land back on thirty-seven. Then six more steps around the loop land on four.",
+    "The hundredth number is four. The answer is A!"
+   ]
+  },
+  {
+   "id": "ex2-check",
+   "hold": 0.5,
+   "lines": [
+    "Choice B, sixteen, is one step too far. Choice C, twenty, is one step short.",
+    "Choice D, thirty-seven, is where the loop starts, not where the hundredth number lands.",
+    "And choice E, forty-two, divides one hundred by eight, and forgets that the loop starts late."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: multiples of three",
+   "lines": [
+    "Example three is a challenge: back to our list. One, three, four, seven, eleven, eighteen, and so on.",
+    "Each number is the sum of the two before. How many of the first sixty numbers are multiples of three?"
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it."
+   ]
+  },
+  {
+   "id": "ex3-remainders",
+   "hold": 0.5,
+   "lines": [
+    "The signal: a huge position, and numbers far too big to write.",
+    "Here's the trick. We only care about multiples of three, so keep just the remainders when you divide by three.",
+    "The remainder of a sum depends only on the remainders you add. So the same rule works on remainders.",
+    "One, three, four, seven, eleven, eighteen give remainders one, zero, one, one, two, zero.",
+    "Keep adding the two before. Two plus two is four, remainder one. The next remainders are two, two, one, zero.",
+    "Look: one, zero is back, at the ninth and tenth places!"
+   ]
+  },
+  {
+   "id": "ex3-jump",
+   "hold": 1.5,
+   "lines": [
+    "Why must it repeat? Each remainder comes from the two before it. The pair one, zero started the list, so it all repeats every eight.",
+    "In each block of eight, two remainders are zero: two multiples of three.",
+    "Sixty divided by eight is seven, remainder four.",
+    "Seven full blocks give seven times two: fourteen. The last four places go one, zero, one, one: one more.",
+    "Fourteen plus one is fifteen. The answer is C!"
+   ]
+  },
+  {
+   "id": "ex3-check",
+   "hold": 0.5,
+   "lines": [
+    "Fourteen forgets the four leftover places. Sixteen counts eight full blocks, but sixty places only fill seven.",
+    "Twenty is sixty divided by three. It assumes every third number works, and it doesn't!",
+    "And twelve is too few: the seven full blocks already give fourteen."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Four traps. Trap one: remainder zero. The word MATH repeats: M, A, T, H, M, A, T, H, and so on.",
+    "What's the forty-eighth letter? Forty-eight divided by four is twelve, remainder zero.",
+    "Remainder zero doesn't mean the first letter. It means the end of a block: the forty-eighth letter is H.",
+    "Trap two: a loop that starts late, like two thousand twenty-five in example two. Count from where the loop begins.",
+    "Trap three: a pattern with no reason. Put points on a circle, join every pair, and count the pieces.",
+    "Two points make two pieces. Three make four, four make eight, five make sixteen.",
+    "Six points? Thirty-one pieces at most, never thirty-two! The doubling was a guess with no reason behind it.",
+    "Trap four: when NOT to use a pattern. If a formula fits, it's faster.",
+    "The hundredth number of three, seven, eleven? That's an arithmetic sequence: three plus ninety-nine fours, three hundred ninety-nine.",
+    "Our Core Formula videos on arithmetic sequences and on units digits cover those."
+   ]
+  },
+  {
+   "id": "tips",
+   "chapter": "Pro tips",
+   "hold": 0.5,
+   "lines": [
+    "Pro tip one: keep only what the question asks about, like the last digit or the remainder. The numbers stay tiny.",
+    "Pro tip two: for a total, add up one full block, multiply by the number of blocks, then add the leftovers one by one."
+   ]
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up. The signals: a huge position, something that repeats, or a rule that builds each number.",
+    "The steps: write a few, find the repeat, say why it repeats, then divide and use the remainder.",
+    "And remainder zero means the end of a block.",
+    "A pattern you can explain is a shortcut you can trust. Keep looking, and see you next time!"
+   ]
+  }
+ ]
+}

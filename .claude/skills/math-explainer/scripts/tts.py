@@ -41,8 +41,9 @@ PRONOUNCE = {"144": "the cardinal number one hundred forty-four (Mandarin: yì b
              "Ali": '/ˈɑː.li/ (AH-lee, as in the boxer Muhammad Ali: first syllable "ah" like "father", never "al" or "oll")', "Bea": '/ˈbiː.ə/ (BEE-uh, as in the name Beatrice without "trice": two syllables, never just the letter B)'}
 
 
-# The only line that says the name: recorded once, checked (name_check.py), and reused by every video, because
-# fresh takes keep coming out as "Banti", "Vancy" or "Van Johnson". Re-record: delete the WAV and run make_name_lines.py.
+# The only line an explainer says the name in: recorded once, checked (name_check.py), and reused by every video, because
+# fresh takes keep coming out as "Banti", "Vancy" or "Van Johnson". Any other new line with the name (marketing shorts) is
+# re-rolled in main() until name_check passes. Re-record: delete the WAV and run make_name_lines.py.
 NAME_LINES = {"Hi, I'm Vantee.": "brand/voice/en-hi-im-vantee.wav", "你好，我是Vantee！": "brand/voice/zh-hi-im-vantee.wav"}
 
 
@@ -96,7 +97,7 @@ def transcribe(path, lang="en"):
             {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(path.read_bytes()).decode()}},
             {"text": ASK[lang]},
         ]}]})
-        if resp.get("candidates"):
+        if resp.get("candidates") and resp["candidates"][0].get("content", {}).get("parts"):
             return resp["candidates"][0]["content"]["parts"][0]["text"].strip()
     return "BLOCKED"
 
@@ -131,7 +132,7 @@ MATH_WORDS = [  # what a transcriber writes -> how a script line says it
     (r"−|(?<=[\d)²])\s*-\s*(?=[\d√(])|\s-\s", " minus "), (r"(?<=[\d)])\s*/\s*(?=\d)|(?<=squared)\s*/\s*(?=\d)", " over "),
     (r"(\d)\s*x\s*(\d)", r"\1 by \2"), (r"[×*]", " times "), (r"\+", " plus "), (r"=", " equals "),
     (r"'s\b", " is "), (r"'re\b", " are "), (r"'ll\b", " will "), (r"'m\b", " am "),  # here's = here is
-    (r"\bkm\s*/\s*h\b", " kilometers per hour "), (r"\bm\s*/\s*s\b", " meters per second "), (r"(?<=\d)\s*m\b", " meters "),
+    (r"\bkm\s*/\s*h\b", " kilometers per hour "), (r"\bm\s*/\s*s\b", " meters per second "), (r"(?<=\d)\s*m\b", " meters "), (r"(?<=\d)\s*j\b", " joules "),
     (r"%", " percent "), (r"\bequal to\b", " equals "), (r"(?<!\d)\s*/\s*(?=[a-z])", " divided "), (r"(?<=\d)\s*cm\b", " centimeters "), (r"\bcm\b", " centimeters "), (r"\bml\b|\bmilliliter\b", " milliliters "), (r"\b1\s*l\b", " 1 liter "), (r"(?<=\d)\s*l\b", " liters "), (r"\bft\b", " feet "), (r"\[laugh\]", " LAUGH "), (r"neighbour", "neighbor"),
     (r"\ba (third|quarter|fourth|fifth)", r"one \1"),  # "two thirds" vs "2/3"
     (r"\b(one|two|three|four|five|six|seven|eight|nine|ten) (?:thirds?)\b", r"\1 over three"),
@@ -351,6 +352,17 @@ def main():
             if not f.exists():
                 print("tts:", text[:70], file=sys.stderr)
                 f.write_bytes(synth(text, voice, st))
+                if lang == "en" and "Vantee" in text:  # fresh takes drift to Banti/Vancy: re-roll until name_check passes
+                    import name_check
+                    for take in range(1, 9):
+                        ok, got = name_check.check(f)
+                        print(f"  name take {take}: {'ok' if ok else 'BAD'} {got}", file=sys.stderr)
+                        if ok:
+                            break
+                        f.write_bytes(synth(text, voice, st))
+                    else:
+                        f.unlink()
+                        sys.exit(f"no take of {text!r} says VAN-tee; reword or retry")
             tempo = n.get("tempo", 1)  # >1 = faster speech (ffmpeg atempo, pitch kept), e.g. 1.2 to fit a short in 40 s
             if tempo != 1:
                 fast = f.with_name(f"{f.stem}-x{tempo}.wav")

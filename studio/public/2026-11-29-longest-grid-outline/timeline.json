@@ -1,0 +1,457 @@
+{
+ "fps": 30,
+ "durationInFrames": 9622,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 201,
+   "lines": [
+    {
+     "text": "Quinn shades one connected piece on this grid. How long can its outline get?",
+     "caption": "Quinn shades one connected piece on this grid. How long can its outline get?",
+     "file": "2026-11-29-longest-grid-outline/audio/b7c576371007d8a8.wav",
+     "from": 0,
+     "frames": 169
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 201,
+   "frames": 703,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 8-style puzzle: some squares of a four by four grid are shaded.",
+     "caption": "Today's AMC 8-style puzzle: some squares of a 4 by 4 grid are shaded.",
+     "file": "2026-11-29-longest-grid-outline/audio/df2626a05205e6a9.wav",
+     "from": 74,
+     "frames": 179
+    },
+    {
+     "text": "One piece, joined along full sides, no holes. What's the largest possible perimeter?",
+     "caption": "One piece, joined along full sides, no holes. What's the largest possible perimeter?",
+     "file": "2026-11-29-longest-grid-outline/audio/f76e7ffac77b27ad.wav",
+     "from": 264,
+     "frames": 198
+    },
+    {
+     "text": "Is it sixteen, twenty, twenty-two, twenty-four, or twenty-six?",
+     "caption": "Is it 16, 20, 22, 24, or 26?",
+     "file": "2026-11-29-longest-grid-outline/audio/5bc32380bc0e5602.wav",
+     "from": 472,
+     "frames": 183
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 904,
+   "frames": 433,
+   "lines": [
+    {
+     "text": "One piece means you can walk from any shaded square to any other, crossing full sides.",
+     "caption": "One piece means you can walk from any shaded square to any other, crossing full sides.",
+     "file": "2026-11-29-longest-grid-outline/audio/f8fc41ac3df65040.wav",
+     "from": 0,
+     "frames": 204
+    },
+    {
+     "text": "No holes means the piece never boxes in an empty square. We want the longest outline.",
+     "caption": "No holes means the piece never boxes in an empty square. We want the longest outline.",
+     "file": "2026-11-29-longest-grid-outline/audio/8d5bf43cb8e56b0e.wav",
+     "from": 214,
+     "frames": 181
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1337,
+   "frames": 282,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-11-29-longest-grid-outline/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 108
+    }
+   ]
+  },
+  {
+   "id": "sol1-cost",
+   "kind": "scene",
+   "chapter": "Solution 1: count the shared sides",
+   "from": 1619,
+   "frames": 1023,
+   "lines": [
+    {
+     "text": "Welcome back! Every shaded square brings four sides of its own.",
+     "caption": "Welcome back! Every shaded square brings 4 sides of its own.",
+     "file": "2026-11-29-longest-grid-outline/audio/8b0c047a5e6b1ca7.wav",
+     "from": 0,
+     "frames": 146
+    },
+    {
+     "text": "When two shaded squares share a side, it's inside the piece, so it drops out of the outline.",
+     "caption": "When 2 shaded squares share a side, it's inside the piece, so it drops out of the outline.",
+     "file": "2026-11-29-longest-grid-outline/audio/39d8c489074b5eba.wav",
+     "from": 155,
+     "frames": 188
+    },
+    {
+     "text": "So each shared side costs two: one side from each square.",
+     "caption": "So each shared side costs 2: one side from each square.",
+     "file": "2026-11-29-longest-grid-outline/audio/44cf00d8738e4c07.wav",
+     "from": 354,
+     "frames": 132
+    },
+    {
+     "text": "Shade the whole grid: sixteen squares bring sixty-four sides, but forty-eight are hidden inside.",
+     "caption": "Shade the whole grid: 16 squares bring 64 sides, but 48 are hidden inside.",
+     "file": "2026-11-29-longest-grid-outline/audio/302b77190f55f3d6.wav",
+     "from": 495,
+     "frames": 246
+    },
+    {
+     "text": "Sixty-four minus forty-eight leaves just sixteen. Lots of squares, but way too much sharing!",
+     "caption": "64 minus 48 leaves just 16. Lots of squares, but way too much sharing!",
+     "file": "2026-11-29-longest-grid-outline/audio/cc5dbfab6438b410.wav",
+     "from": 752,
+     "frames": 230
+    }
+   ]
+  },
+  {
+   "id": "sol1-comb",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2642,
+   "frames": 1709,
+   "lines": [
+    {
+     "text": "Let's grow a piece one square at a time, and watch the perimeter.",
+     "caption": "Let's grow a piece one square at a time, and watch the perimeter.",
+     "file": "2026-11-29-longest-grid-outline/audio/a1671fabd652fc29.wav",
+     "from": 0,
+     "frames": 132
+    },
+    {
+     "text": "A new square touching one shaded square adds four sides and loses two. That's plus two!",
+     "caption": "A new square touching 1 shaded square adds 4 sides and loses 2. That's plus 2!",
+     "file": "2026-11-29-longest-grid-outline/audio/940a5966fd1f06df.wav",
+     "from": 143,
+     "frames": 216
+    },
+    {
+     "text": "Touching two shaded squares, it adds four and loses four. No gain at all.",
+     "caption": "Touching 2 shaded squares, it adds 4 and loses 4. No gain at all.",
+     "file": "2026-11-29-longest-grid-outline/audio/e11c9d7db815fbf3.wav",
+     "from": 369,
+     "frames": 191
+    },
+    {
+     "text": "So every new square should touch just one. Let's build a comb!",
+     "caption": "So every new square should touch just one. Let's build a comb!",
+     "file": "2026-11-29-longest-grid-outline/audio/48e52c701fcaf234.wav",
+     "from": 570,
+     "frames": 159
+    },
+    {
+     "text": "A bar of four across the top, two long teeth hanging down, and one little foot.",
+     "caption": "A bar of 4 across the top, 2 long teeth hanging down, and 1 little foot.",
+     "file": "2026-11-29-longest-grid-outline/audio/9e760d6594a32000.wav",
+     "from": 739,
+     "frames": 188
+    },
+    {
+     "text": "That's eleven squares. The first gives four, and the other ten add two each.",
+     "caption": "That's 11 squares. The first gives 4, and the other 10 add 2 each.",
+     "file": "2026-11-29-longest-grid-outline/audio/f13e0a8f1f4b5532.wav",
+     "from": 938,
+     "frames": 179
+    },
+    {
+     "text": "Four plus twenty gives a perimeter of <short pause>",
+     "caption": "4 plus 20 gives a perimeter of\u2026",
+     "file": "2026-11-29-longest-grid-outline/audio/0944d636d86adc5a.wav",
+     "from": 1127,
+     "frames": 103
+    },
+    {
+     "text": "Twenty-four!",
+     "caption": "24!",
+     "file": "2026-11-29-longest-grid-outline/audio/bf4f5f4cce6d6d16.wav",
+     "from": 1240,
+     "frames": 42
+    },
+    {
+     "text": "Could a twelfth square help? Every empty spot touches at least two shaded squares. No gain.",
+     "caption": "Could a 12th square help? Every empty spot touches at least 2 shaded squares. No gain.",
+     "file": "2026-11-29-longest-grid-outline/audio/18b62dccb30e2963.wav",
+     "from": 1291,
+     "frames": 227
+    },
+    {
+     "text": "But could a totally different shape do better? Let's prove it can't.",
+     "caption": "But could a totally different shape do better? Let's prove it can't.",
+     "file": "2026-11-29-longest-grid-outline/audio/01e1883bf6f8f5d8.wav",
+     "from": 1528,
+     "frames": 128
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: walk the fence",
+   "from": 4351,
+   "frames": 2057,
+   "lines": [
+    {
+     "text": "Picture the outline as a fence: one closed loop along the grid lines, from dot to dot.",
+     "caption": "Picture the outline as a fence: one closed loop along the grid lines, from dot to dot.",
+     "file": "2026-11-29-longest-grid-outline/audio/8be21943808c5b40.wav",
+     "from": 0,
+     "frames": 182
+    },
+    {
+     "text": "A four by four grid has five rows of five dots: twenty-five dots in all.",
+     "caption": "A 4 by 4 grid has 5 rows of 5 dots: 25 dots in all.",
+     "file": "2026-11-29-longest-grid-outline/audio/3d545fdcbdf5f297.wav",
+     "from": 192,
+     "frames": 171
+    },
+    {
+     "text": "The fence visits a dot twice only at a criss-cross: shaded, empty, shaded, empty around it.",
+     "caption": "The fence visits a dot twice only at a criss-cross: shaded, empty, shaded, empty around it.",
+     "file": "2026-11-29-longest-grid-outline/audio/4a62dc8a2f428e06.wav",
+     "from": 373,
+     "frames": 248
+    },
+    {
+     "text": "One piece means those two shaded squares connect some other way. That loop boxes in a hole!",
+     "caption": "One piece means those 2 shaded squares connect some other way. That loop boxes in a hole!",
+     "file": "2026-11-29-longest-grid-outline/audio/fea47118b3c25841.wav",
+     "from": 631,
+     "frames": 195
+    },
+    {
+     "text": "So with one piece and no holes, the fence never visits a dot twice.",
+     "caption": "So with one piece and no holes, the fence never visits a dot twice.",
+     "file": "2026-11-29-longest-grid-outline/audio/4b9df9e05aeb6573.wav",
+     "from": 837,
+     "frames": 170
+    },
+    {
+     "text": "Now color the dots like a checkerboard: thirteen green and twelve purple.",
+     "caption": "Now color the dots like a checkerboard: 13 green and 12 purple.",
+     "file": "2026-11-29-longest-grid-outline/audio/9a7455be1b9f2cd0.wav",
+     "from": 1017,
+     "frames": 158
+    },
+    {
+     "text": "Each fence step switches color, one step per dot. A closed loop needs as many green as purple.",
+     "caption": "Each fence step switches color, one step per dot. A closed loop needs as many green as purple.",
+     "file": "2026-11-29-longest-grid-outline/audio/92f78136cfa3d867.wav",
+     "from": 1184,
+     "frames": 215
+    },
+    {
+     "text": "Only twelve purple dots, so at most twelve green. That's twelve plus twelve, twenty-four steps at most.",
+     "caption": "Only 12 purple dots, so at most 12 green. That's 12 plus 12, 24 steps at most.",
+     "file": "2026-11-29-longest-grid-outline/audio/b0fe92458bd93d49.wav",
+     "from": 1409,
+     "frames": 237
+    },
+    {
+     "text": "Our comb's fence uses every dot but one. It hits the limit!",
+     "caption": "Our comb's fence uses every dot but one. It hits the limit!",
+     "file": "2026-11-29-longest-grid-outline/audio/22605ee47292058a.wav",
+     "from": 1656,
+     "frames": 142
+    },
+    {
+     "text": "When would you pick this one? When a grid puzzle asks for the longest outline: color the dots.",
+     "caption": "When would you pick this one? When a grid puzzle asks for the longest outline: color the dots.",
+     "file": "2026-11-29-longest-grid-outline/audio/393465c352c76adf.wav",
+     "from": 1808,
+     "frames": 196
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 6408,
+   "frames": 1087,
+   "lines": [
+    {
+     "text": "Sixteen comes from shading the whole grid as one solid square. Way too much sharing!",
+     "caption": "16 comes from shading the whole grid as one solid square. Way too much sharing!",
+     "file": "2026-11-29-longest-grid-outline/audio/a41ef002aa2c7286.wav",
+     "from": 0,
+     "frames": 185
+    },
+    {
+     "text": "Twenty-two comes from taking one square off the end of the comb. Ten squares: four plus nine twos.",
+     "caption": "22 comes from taking one square off the end of the comb. 10 squares: 4 plus nine 2s.",
+     "file": "2026-11-29-longest-grid-outline/audio/25650d9e9dafc161.wav",
+     "from": 195,
+     "frames": 228
+    },
+    {
+     "text": "Twenty? You would get that if you built a chain of only nine squares, like two rows joined by one.",
+     "caption": "20? You would get that if you built a chain of only 9 squares, like 2 rows joined by 1.",
+     "file": "2026-11-29-longest-grid-outline/audio/f0215061d69dd9fc.wav",
+     "from": 434,
+     "frames": 208
+    },
+    {
+     "text": "Twenty-six? That's what you'd get if you let the piece wrap around a hole. The hole's edges count too.",
+     "caption": "26? That's what you'd get if you let the piece wrap around a hole. The hole's edges count too.",
+     "file": "2026-11-29-longest-grid-outline/audio/d952e73aaf83211e.wav",
+     "from": 652,
+     "frames": 198
+    },
+    {
+     "text": "But holes break the rules, and without one, the dots cap the fence at twenty-four.",
+     "caption": "But holes break the rules, and without one, the dots cap the fence at 24.",
+     "file": "2026-11-29-longest-grid-outline/audio/424f22b4f5291e51.wav",
+     "from": 860,
+     "frames": 174
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a 4 by 5 grid",
+   "from": 7495,
+   "frames": 382,
+   "lines": [
+    {
+     "text": "Your turn! Same rules, but now the grid is four squares tall and five squares wide.",
+     "caption": "Your turn! Same rules, but now the grid is 4 squares tall and 5 squares wide.",
+     "file": "2026-11-29-longest-grid-outline/audio/1cd6272d8ef375ef.wav",
+     "from": 0,
+     "frames": 194
+    },
+    {
+     "text": "What's the largest possible perimeter of one piece with no holes?",
+     "caption": "What's the largest possible perimeter of one piece with no holes?",
+     "file": "2026-11-29-longest-grid-outline/audio/74bab15e8122a0f8.wav",
+     "from": 204,
+     "frames": 139
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 7877,
+   "frames": 267,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and try it!",
+     "caption": "Comment your answer, then pause and try it!",
+     "file": "2026-11-29-longest-grid-outline/audio/ae838743359228c2.wav",
+     "from": 0,
+     "frames": 94
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "4 by 5 grid: the answer",
+   "from": 8144,
+   "frames": 852,
+   "lines": [
+    {
+     "text": "Build a comb: a bar of five across the top, and three teeth of three squares hanging down.",
+     "caption": "Build a comb: a bar of 5 across the top, and 3 teeth of 3 squares hanging down.",
+     "file": "2026-11-29-longest-grid-outline/audio/7b97797ebdfe53a9.wav",
+     "from": 0,
+     "frames": 216
+    },
+    {
+     "text": "That's fourteen squares. The first gives four, and the other thirteen add two each.",
+     "caption": "That's 14 squares. The first gives 4, and the other 13 add 2 each.",
+     "file": "2026-11-29-longest-grid-outline/audio/4c01624aa49bac65.wav",
+     "from": 226,
+     "frames": 173
+    },
+    {
+     "text": "Four plus twenty-six gives a perimeter of <short pause>",
+     "caption": "4 plus 26 gives a perimeter of\u2026",
+     "file": "2026-11-29-longest-grid-outline/audio/df9b5ccafc96c101.wav",
+     "from": 410,
+     "frames": 114
+    },
+    {
+     "text": "Thirty!",
+     "caption": "30!",
+     "file": "2026-11-29-longest-grid-outline/audio/fb8997c6058ab60b.wav",
+     "from": 533,
+     "frames": 25
+    },
+    {
+     "text": "Can anything beat it? The dots split into fifteen green and fifteen purple. Two times fifteen is thirty.",
+     "caption": "Can anything beat it? The dots split into 15 green and 15 purple. 2 times 15 is 30.",
+     "file": "2026-11-29-longest-grid-outline/audio/41683d6521777722.wav",
+     "from": 568,
+     "frames": 236
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 8996,
+   "frames": 626,
+   "lines": [
+    {
+     "text": "The big idea: each shared side costs two, so spread the squares out like a comb.",
+     "caption": "The big idea: each shared side costs 2, so spread the squares out like a comb.",
+     "file": "2026-11-29-longest-grid-outline/audio/f69bababed626b0d.wav",
+     "from": 0,
+     "frames": 189
+    },
+    {
+     "text": "No holes? Then color the dots: the fence gets at most two steps per dot of the rarer color.",
+     "caption": "No holes? Then color the dots: the fence gets at most 2 steps per dot of the rarer color.",
+     "file": "2026-11-29-longest-grid-outline/audio/0e6bf217653c84d1.wav",
+     "from": 198,
+     "frames": 218
+    },
+    {
+     "text": "Sketch a comb of your own on squared paper. See how far your fence goes!",
+     "caption": "Sketch a comb of your own on squared paper. See how far your fence goes!",
+     "file": "2026-11-29-longest-grid-outline/audio/814bdf8919ab25cc.wav",
+     "from": 427,
+     "frames": 152
+    }
+   ]
+  }
+ ]
+}

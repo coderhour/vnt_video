@@ -1,0 +1,177 @@
+{
+ "title": "Chess Knight, Five Moves From a Corner | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nia's knight makes five hops from the corner. Which squares could it end on?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A chess knight starts on a corner square of an eight by eight board.",
+    "After exactly five moves, how many different squares could it be on?",
+    "Sixteen, thirty-one, thirty-two, sixty-three, or sixty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A knight moves in an L shape: two squares one way, then one square to the side.",
+    "Exactly five means we count where the knight stands right after its fifth move."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-colour",
+   "chapter": "Solution 1: color the board",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's use the board's colors. The knight starts on a dark corner.",
+    "Any step to a side-by-side square switches the color, dark to light or light to dark.",
+    "Each knight move is three of those steps: two one way, then one the other way.",
+    "Dark, light, dark, light: an odd number of switches always flips the color.",
+    "So every move flips the knight's color. Five moves, five flips: it ends on a light square.",
+    "A dark square is out of the question. Only light squares are left."
+   ]
+  },
+  {
+   "id": "sol1-map",
+   "hold": 0.6,
+   "lines": [
+    "But can the knight really reach every light square? Let's build a map of fewest moves.",
+    "The two squares one move away get a one. New squares one move from those get a two, and so on.",
+    "Look at the light squares: they only get odd numbers. One, three, or five.",
+    "The biggest number on a light square is five. Only the far corner needs six, and it's dark."
+   ]
+  },
+  {
+   "id": "sol1-wiggle",
+   "hold": 1.2,
+   "lines": [
+    "What if the knight gets to a square early, in three moves?",
+    "Hop away and hop right back. Two extra moves, same square. So three becomes five.",
+    "A one becomes a three, then a five. Every light square works in exactly five moves.",
+    "Half of the sixty-four squares are light. So the number of squares is…",
+    "Thirty-two!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: spread move by move",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: shade every square the knight could be on, one move at a time.",
+    "After one move, two squares. After two moves, ten. After three moves, twenty-two.",
+    "After four moves, thirty-one dark squares: every dark one except the far corner.",
+    "Now move five. Every square has at least two knight moves, even a corner.",
+    "So each light square has at least two dark squares one knight move away.",
+    "At most one of them is the far corner, so another one is shaded. Every light square fills in!",
+    "When would you pick this one? When there are few moves, and some squares may be out of reach."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Sixty-four counts every square on the board. But the dark half is the wrong color after five moves.",
+    "Sixty-three counts every square except the start. The other dark squares are still the wrong color.",
+    "Thirty-one is what you'd get if you stopped one move early. Four moves cover thirty-one dark squares.",
+    "But the fifth move still has to happen, and it jumps to the light squares.",
+    "Sixteen is what you'd get if you thought five hops can't take the knight past the middle.",
+    "The bottom four rows hold sixteen light squares. But the map puts a five on the light squares in the top row."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a seven by seven board",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A knight starts in the corner of a seven by seven board.",
+    "After exactly seven moves, how many different squares could it be on?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Seven by seven: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Seven moves is an odd number, so the knight ends on the other color.",
+    "Careful: forty-nine squares don't split evenly. All four corners share the starting color.",
+    "So the corner color has twenty-five squares, and the other color has the rest.",
+    "The fewest-moves map puts a one, three, or five on each of those. Wiggles stretch each one to seven.",
+    "Forty-nine minus twenty-five leaves…",
+    "Twenty-four squares!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: every knight move flips the color, so the number of moves decides the color.",
+    "Then check every square of that color is in reach. Back-and-forth hops fill in extra moves.",
+    "Set up a chessboard and send a knight on a five-hop trip of your own. Happy hopping!"
+   ]
+  }
+ ],
+ "captions": {
+  "A chess knight starts on a corner square of an eight by eight board.": "A chess knight starts on a corner square of an 8 × 8 board.",
+  "After exactly five moves, how many different squares could it be on?": "After exactly 5 moves, how many different squares could it be on?",
+  "Sixteen, thirty-one, thirty-two, sixty-three, or sixty-four?": "16, 31, 32, 63, or 64?",
+  "A knight moves in an L shape: two squares one way, then one square to the side.": "A knight moves in an L shape: 2 squares one way, then 1 square to the side.",
+  "Exactly five means we count where the knight stands right after its fifth move.": "Exactly 5 means we count where the knight stands right after its fifth move.",
+  "Each knight move is three of those steps: two one way, then one the other way.": "Each knight move is 3 of those steps: 2 one way, then 1 the other way.",
+  "So every move flips the knight's color. Five moves, five flips: it ends on a light square.": "So every move flips the knight's color. 5 moves, 5 flips: it ends on a light square.",
+  "Look at the light squares: they only get odd numbers. One, three, or five.": "Look at the light squares: they only get odd numbers. 1, 3, or 5.",
+  "The biggest number on a light square is five. Only the far corner needs six, and it's dark.": "The biggest number on a light square is 5. Only the far corner needs 6, and it's dark.",
+  "What if the knight gets to a square early, in three moves?": "What if the knight gets to a square early, in 3 moves?",
+  "Hop away and hop right back. Two extra moves, same square. So three becomes five.": "Hop away and hop right back. 2 extra moves, same square. So 3 becomes 5.",
+  "A one becomes a three, then a five. Every light square works in exactly five moves.": "A 1 becomes a 3, then a 5. Every light square works in exactly 5 moves.",
+  "Half of the sixty-four squares are light. So the number of squares is…": "Half of the 64 squares are light. So the number of squares is…",
+  "Thirty-two!": "32!",
+  "After one move, two squares. After two moves, ten. After three moves, twenty-two.": "After 1 move, 2 squares. After 2 moves, 10. After 3 moves, 22.",
+  "After four moves, thirty-one dark squares: every dark one except the far corner.": "After 4 moves, 31 dark squares: every dark one except the far corner.",
+  "Now move five. Every square has at least two knight moves, even a corner.": "Now move 5. Every square has at least 2 knight moves, even a corner.",
+  "So each light square has at least two dark squares one knight move away.": "So each light square has at least 2 dark squares one knight move away.",
+  "Sixty-four counts every square on the board. But the dark half is the wrong color after five moves.": "64 counts every square on the board. But the dark half is the wrong color after 5 moves.",
+  "Sixty-three counts every square except the start. The other dark squares are still the wrong color.": "63 counts every square except the start. The other dark squares are still the wrong color.",
+  "Thirty-one is what you'd get if you stopped one move early. Four moves cover thirty-one dark squares.": "31 is what you'd get if you stopped one move early. 4 moves cover 31 dark squares.",
+  "But the fifth move still has to happen, and it jumps to the light squares.": "But the 5th move still has to happen, and it jumps to the light squares.",
+  "Sixteen is what you'd get if you thought five hops can't take the knight past the middle.": "16 is what you'd get if you thought 5 hops can't take the knight past the middle.",
+  "The bottom four rows hold sixteen light squares. But the map puts a five on the light squares in the top row.": "The bottom 4 rows hold 16 light squares. But the map puts a 5 on the light squares in the top row.",
+  "Your turn! A knight starts in the corner of a seven by seven board.": "Your turn! A knight starts in the corner of a 7 × 7 board.",
+  "After exactly seven moves, how many different squares could it be on?": "After exactly 7 moves, how many different squares could it be on?",
+  "Seven moves is an odd number, so the knight ends on the other color.": "7 moves is an odd number, so the knight ends on the other color.",
+  "Careful: forty-nine squares don't split evenly. All four corners share the starting color.": "Careful: 49 squares don't split evenly. All 4 corners share the starting color.",
+  "So the corner color has twenty-five squares, and the other color has the rest.": "So the corner color has 25 squares, and the other color has the rest.",
+  "The fewest-moves map puts a one, three, or five on each of those. Wiggles stretch each one to seven.": "The fewest-moves map puts a 1, 3, or 5 on each of those. Wiggles stretch each one to 7.",
+  "Forty-nine minus twenty-five leaves…": "49 minus 25 leaves…",
+  "Twenty-four squares!": "24 squares!",
+  "The two squares one move away get a one. New squares one move from those get a two, and so on.": "The 2 squares one move away get a 1. New squares one move from those get a 2, and so on."
+ }
+}

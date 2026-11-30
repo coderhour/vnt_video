@@ -40,6 +40,8 @@ export const COVERS: CoverSpec[] = [
   { slug: '2026-11-12-prism-cylinder-volume-zh', chip: 'AMC 8 核心公式', lines: [<span style={{ color: C.primary }}>棱柱与圆柱的体积</span>, '证明 + 3道题'] },
   { slug: '2026-11-12-probability-complement-zh', chip: 'AMC 8 核心公式', lines: [<span style={{ color: C.primary }}>概率与对立事件</span>, '证明 + 3道题'] },
   { slug: '2026-11-12-inclusion-exclusion-zh', chip: 'AMC 8 核心公式', lines: [<span style={{ color: C.primary }}>容斥原理</span>, '证明 + 3道题'] },
+  { slug: '2026-11-12-inclusion-exclusion-part1-zh', chip: 'AMC 8 核心公式 · 上集', lines: [<span style={{ color: C.primary }}>容斥原理</span>, '为什么要减去重叠？'] },
+  { slug: '2026-11-12-inclusion-exclusion-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['4位密码', <>最小 <span style={{ color: C.primary }}>2</span>，最大 <span style={{ color: C.primary }}>7</span></>, '有几个？'] },
   { slug: '2026-11-11-area-volume-scaling-zh', chip: 'AMC 10 核心公式', lines: [<span style={{ color: C.primary }}>面积与体积的缩放</span>, '证明 + 3道题'] },
   { slug: '2026-11-11-equilateral-triangle-zh', chip: 'AMC 10 核心公式', lines: [<span style={{ color: C.primary }}>等边三角形</span>, '证明 + 3道题'] },
   { slug: '2026-11-11-factoring-identities-zh', chip: 'AMC 10 核心公式', lines: [<span style={{ color: C.primary }}>乘法公式与因式分解</span>, '证明 + 3道题'] },

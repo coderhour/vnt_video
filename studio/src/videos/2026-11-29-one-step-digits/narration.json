@@ -1,0 +1,164 @@
+{
+  "title": "Like 3454: How Many Step Numbers? | AMC 8 Counting",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Three, four, five, four.",
+        "How many four-digit ones?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's today's AMC 8-style puzzle. Each digit is exactly one more or one less than the digit on its left.",
+        "Like three, four, five, four. How many four-digit numbers work?",
+        "Fifty-six, sixty-one, sixty-four, sixty-nine, or seventy-two?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "So each move from one digit to the next is a step up or a step down.",
+        "Every digit must stay between zero and nine, and the first digit can't be zero."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-patterns",
+      "chapter": "Solution 1: split by the first digit",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Let's split the count by the first digit. After it come three moves.",
+        "Each move is up or down. Two times two times two: eight step patterns.",
+        "Start in the middle, at three. The lowest you can reach is zero, the highest is six. All eight patterns work!",
+        "The same goes for four, five and six. Six plus three is nine, still a digit. Four first digits times eight is thirty-two."
+      ]
+    },
+    {
+      "id": "sol1-low",
+      "hold": 0.6,
+      "lines": [
+        "Now the edges. Start at one. Down twice goes one, zero, then minus one. Not a digit!",
+        "That kills two patterns: down, down, then either move. So one gives six.",
+        "Start at two. Only down, down, down breaks, because it reaches minus one. So two gives seven."
+      ]
+    },
+    {
+      "id": "sol1-high",
+      "hold": 0.6,
+      "lines": [
+        "The top edge works the same way. Seven fails only with up, up, up, which hits ten. Seven gives seven.",
+        "Eight fails with up, up, then anything. Eight gives six.",
+        "Nine is the tightest. Any first move up hits ten, so four patterns die at once.",
+        "Down to eight, then up, up hits ten again. Five patterns break, so nine gives just three."
+      ]
+    },
+    {
+      "id": "sol1-total",
+      "hold": 1.2,
+      "lines": [
+        "Add it all up: thirty-two, plus six, seven, seven, six and three.",
+        "That's thirty-two plus twenty-nine, so the count is",
+        "Sixty-one!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: the step table",
+      "hold": 0.8,
+      "lines": [
+        "Here's a second way that never writes out patterns. Make a table with a column for each digit, zero to nine.",
+        "Row one is the first digit. Digits one to nine each get a one. Zero gets nothing, since it can't lead.",
+        "You can only step onto a digit from a neighbor. So add the two counts above it, one on each side.",
+        "Row two: zero, one and nine get one each. Two through eight get two each.",
+        "Row three: one, three, three, four, four, four, four, four, three, two.",
+        "Row four: three, four, seven, seven, eight, eight, eight, seven, six, three.",
+        "Row four counts the numbers by their last digit. Its total is sixty-one again!",
+        "When would you pick this one? When the numbers get longer. Each new row is just more adding."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Seventy-two is the tempting one: nine first digits times eight patterns.",
+        "But that lets the digits wander past the edges, like nine, ten, eleven, ten.",
+        "Sixty-nine is what you'd get if you only guarded the bottom edge and forgot that no digit goes above nine.",
+        "Sixty-four is what you'd get if you only looked at the last digit.",
+        "But a middle digit can escape too: one, zero, minus one, zero ends on a digit and still breaks.",
+        "Fifty-six is what you'd get if you kept zero out completely. But zero is fine later, like one, zero, one, zero."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: digits one to five",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Now only the digits one to five are allowed, like the keys on a tiny keypad.",
+        "Each digit is still one more or one less than the one before. How many four-digit numbers work?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Digits one to five: the answer",
+      "hold": 0.8,
+      "lines": [
+        "Let's use the table. Row one: a one under each digit, one to five.",
+        "Row two: one, two, two, two, one. Row three: two, three, four, three, two.",
+        "Row four: three, six, six, six, three. Add them up, and you get",
+        "Twenty-four!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 0.8,
+      "lines": [
+        "The big idea: split by the first digit, then count the step patterns that stay inside the digits.",
+        "Near zero and nine, fewer patterns survive, so check every step, not just the last one.",
+        "Now go invent a step number of your own. Until the next puzzle!"
+      ]
+    }
+  ],
+  "captions": {
+    "Here's today's AMC 8-style puzzle. Each digit is exactly one more or one less than the digit on its left.": "Here's today's AMC 8-style puzzle. Each digit is exactly 1 more or 1 less than the digit on its left.",
+    "Every digit must stay between zero and nine, and the first digit can't be zero.": "Every digit must stay between 0 and 9, and the first digit can't be 0.",
+    "Start in the middle, at three. The lowest you can reach is zero, the highest is six. All eight patterns work!": "Start in the middle, at 3. The lowest you can reach is 0, the highest is 6. All 8 patterns work!",
+    "Now the edges. Start at one. Down twice goes one, zero, then minus one. Not a digit!": "Now the edges. Start at 1. Down twice goes 1, 0, then −1. Not a digit!",
+    "That kills two patterns: down, down, then either move. So one gives six.": "That kills 2 patterns: down, down, then either move. So 1 gives 6.",
+    "Start at two. Only down, down, down breaks, because it reaches minus one. So two gives seven.": "Start at 2. Only down, down, down breaks, because it reaches −1. So 2 gives 7.",
+    "Here's a second way that never writes out patterns. Make a table with a column for each digit, zero to nine.": "Here's a second way that never writes out patterns. Make a table with a column for each digit, 0 to 9.",
+    "Row one is the first digit. Digits one to nine each get a one. Zero gets nothing, since it can't lead.": "Row 1 is the first digit. Digits 1 to 9 each get a 1. Zero gets nothing, since it can't lead.",
+    "Row two: zero, one and nine get one each. Two through eight get two each.": "Row 2: 0, 1 and 9 get 1 each. 2 through 8 get 2 each.",
+    "But a middle digit can escape too: one, zero, minus one, zero ends on a digit and still breaks.": "But a middle digit can escape too: 1, 0, −1, 0 ends on a digit and still breaks.",
+    "Fifty-six is what you'd get if you kept zero out completely. But zero is fine later, like one, zero, one, zero.": "56 is what you'd get if you kept 0 out completely. But 0 is fine later, like 1, 0, 1, 0.",
+    "Your turn! Now only the digits one to five are allowed, like the keys on a tiny keypad.": "Your turn! Now only the digits 1 to 5 are allowed, like the keys on a tiny keypad.",
+    "Each digit is still one more or one less than the one before. How many four-digit numbers work?": "Each digit is still 1 more or 1 less than the one before. How many four-digit numbers work?",
+    "Let's use the table. Row one: a one under each digit, one to five.": "Let's use the table. Row 1: a 1 under each digit, 1 to 5.",
+    "Near zero and nine, fewer patterns survive, so check every step, not just the last one.": "Near 0 and 9, fewer patterns survive, so check every step, not just the last one."
+  }
+}

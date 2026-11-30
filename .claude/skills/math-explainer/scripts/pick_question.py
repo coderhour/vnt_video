@@ -2,7 +2,7 @@
 """List hard AMC-style questions from the Vantee quiz bank that have no video yet.
 
 Usage:
-  pick_question.py [--contest amc8|amc10|sat] [--min-difficulty 4] [--figure] [--grep REGEX] [--limit 15]
+  pick_question.py [--contest amc8|amc10|sat|science] [--min-difficulty 4] [--figure] [--grep REGEX] [--limit 15]
   pick_question.py --show <bank>:<id>      # full question JSON
 """
 import argparse
@@ -14,6 +14,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 BANKS = Path(os.environ.get("VNT_REPO", "/home/brad/code/vnt")) / "priv/quiz_banks"
+LOCAL_BANKS = ROOT / "banks"  # science pilot banks, not in vnt yet (science-explainer skill)
+
+
+def bank_dir(bank):
+    return LOCAL_BANKS if bank.startswith("science_") else BANKS
 
 
 def used_keys():
@@ -24,8 +29,8 @@ def used_keys():
 
 
 def load(contest):
-    pat = "sat_math_*" if contest == "sat" else f"amc_practice_{contest or 'amc*'}_*"
-    for f in sorted(BANKS.glob(f"{pat}.json")):
+    pat = {"sat": "sat_math_*", "science": "science_*"}.get(contest) or f"amc_practice_{contest or 'amc*'}_*"
+    for f in sorted(bank_dir(pat).glob(f"{pat}.json")):
         if contest == "amc8" and "amc10" in f.name:
             continue
         for q in json.loads(f.read_text())["questions"]:
@@ -34,7 +39,7 @@ def load(contest):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--contest", choices=["amc8", "amc10", "sat"])
+    p.add_argument("--contest", choices=["amc8", "amc10", "sat", "science"])
     p.add_argument("--min-difficulty", type=int, default=4)
     p.add_argument("--figure", action="store_true", help="only questions with an SVG figure")
     p.add_argument("--grep", help="regex over prompt + explanation + key_idea (case-insensitive), e.g. pythagor")
@@ -44,7 +49,7 @@ def main():
 
     if a.show:
         bank, qid = a.show.split(":")
-        q = next(q for q in json.loads((BANKS / f"{bank}.json").read_text())["questions"] if q["id"] == qid)
+        q = next(q for q in json.loads((bank_dir(bank) / f"{bank}.json").read_text())["questions"] if q["id"] == qid)
         print(json.dumps(q, indent=1, ensure_ascii=False))
         return
 

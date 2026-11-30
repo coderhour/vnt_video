@@ -1,0 +1,153 @@
+{
+  "title": "Ruby's Square Maker: When Is m = k? | AMC 8-Style Level 5",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Ruby turns each number into a perfect square. Sometimes the multiplier is the number itself!"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's today's AMC 8-style puzzle. Pick any positive whole number, and call it k.",
+        "Let the multiplier m be the smallest positive whole number that makes k times m a perfect square.",
+        "For how many values of k from one to one hundred is the multiplier m equal to k?",
+        "Thirty-nine, fifty-eight, sixty-one, sixty-three, or sixty-six?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Let's test one. Take twelve. Twelve times three is thirty-six, a perfect square, so the multiplier is three.",
+        "Now take six. Six times six is thirty-six, and nothing smaller works. The multiplier is six itself, so six counts!",
+        "Even one counts: one times one is one, a perfect square. We're hunting for every number like six."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-why",
+      "chapter": "Solution 1: cross out the square factors",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Why did twelve need only three? Twelve is four times three, and four is already a square.",
+        "The square part is done for us. We only fix the leftover three: give it a partner three. Three times three is nine.",
+        "Four times nine is thirty-six. Now look at six: it's two times three, and no square hides inside.",
+        "A square needs every prime in pairs. So the multiplier needs its own two AND its own three. That's six.",
+        "So the multiplier equals the number exactly when no square bigger than one divides it.",
+        "Which squares do we check? Four, nine, twenty-five and forty-nine. Eleven squared is one hundred twenty-one, too big.",
+        "Squares like sixteen or eighty-one need no check of their own. Sixteen hides a four, and eighty-one hides a nine."
+      ]
+    },
+    {
+      "id": "sol1-sieve",
+      "hold": 0.8,
+      "lines": [
+        "Let's lay out one to one hundred on a grid, and cross out every multiple of four.",
+        "One hundred divided by four is twenty-five, so that's twenty-five numbers gone.",
+        "Next, multiples of nine. There are eleven, but thirty-six and seventy-two are already crossed out.",
+        "So the nines cross out just nine new numbers.",
+        "Multiples of twenty-five: twenty-five, fifty, seventy-five and one hundred. One hundred is already gone, so three new ones.",
+        "Multiples of forty-nine: forty-nine and ninety-eight. Both are new, so two more.",
+        "Crossed out: twenty-five plus nine plus three plus two makes thirty-nine.",
+        "One hundred minus thirty-nine. The numbers left standing come to…",
+        "Sixty-one!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: subtract, then add back",
+      "hold": 0.8,
+      "lines": [
+        "Here's a way without the grid. Start with all one hundred, and subtract each square's multiples.",
+        "Twenty-five for four, eleven for nine, four for twenty-five, and two for forty-nine.",
+        "But some numbers got subtracted twice. Thirty-six and seventy-two are multiples of both four and nine.",
+        "And one hundred is a multiple of both four and twenty-five. Add those three back.",
+        "Every other pair, like nine times twenty-five, lands past one hundred. So those are all the overlaps.",
+        "One hundred, minus twenty-five, eleven, four and two, plus two plus one, gives…",
+        "Sixty-one again!",
+        "When would you pick this one? When the list is too long to cross out by hand."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice A, thirty-nine, counts the numbers we crossed out: the ones WITH a square factor. Flip it!",
+        "Choice B, fifty-eight, comes from subtracting all the multiples but never adding the overlaps back.",
+        "Then thirty-six, seventy-two and one hundred get taken away twice.",
+        "Choice D, sixty-three, is what you'd get if you forgot forty-nine. Forty-nine and ninety-eight would slip through.",
+        "Choice E, sixty-six, is what you'd get if you only checked four and nine: one hundred minus twenty-five, minus eleven, plus two.",
+        "Then twenty-five, fifty and seventy-five, plus forty-nine and ninety-eight, would all sneak through."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: one to fifty",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Same rule for the multiplier. Now count the values of k from one to fifty.",
+        "For how many of them is the multiplier m equal to k?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "One to fifty: the answer",
+      "hold": 0.8,
+      "lines": [
+        "Same squares to check: four, nine, twenty-five and forty-nine. That's twelve multiples of four, and five of nine.",
+        "Two of twenty-five, and one of forty-nine. Thirty-six got subtracted twice, so add one back.",
+        "Fifty, minus twelve, five, two and one, plus one, gives…",
+        "Thirty-one!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 0.8,
+      "lines": [
+        "The big idea: the multiplier equals the number exactly when no square bigger than one divides it.",
+        "To count those, subtract each square's multiples, then add back the overlaps.",
+        "Try it on your house number: peel off the square part, and see what's left. Enjoy!"
+      ]
+    }
+  ],
+  "captions": {
+    "Here's today's AMC 8-style puzzle. Pick any positive whole number, and call it k.": "Here's today's AMC 8-style puzzle. Pick any positive whole number, and call it k.",
+    "Let the multiplier m be the smallest positive whole number that makes k times m a perfect square.": "Let the multiplier m be the smallest positive whole number that makes k × m a perfect square.",
+    "For how many values of k from one to one hundred is the multiplier m equal to k?": "For how many values of k from 1 to 100 is the multiplier m equal to k?",
+    "Thirty-nine, fifty-eight, sixty-one, sixty-three, or sixty-six?": "39, 58, 61, 63, or 66?",
+    "Which squares do we check? Four, nine, twenty-five and forty-nine. Eleven squared is one hundred twenty-one, too big.": "Which squares do we check? 4, 9, 25 and 49. 11 squared is 121, too big.",
+    "Your turn! Same rule for the multiplier. Now count the values of k from one to fifty.": "Your turn! Same rule for the multiplier. Now count the values of k from 1 to 50.",
+    "For how many of them is the multiplier m equal to k?": "For how many of them is the multiplier m equal to k?",
+    "Even one counts: one times one is one, a perfect square. We're hunting for every number like six.": "Even 1 counts: 1 times 1 is 1, a perfect square. We're hunting for every number like 6.",
+    "Let's lay out one to one hundred on a grid, and cross out every multiple of four.": "Let's lay out 1 to 100 on a grid, and cross out every multiple of 4.",
+    "One hundred, minus twenty-five, eleven, four and two, plus two plus one, gives…": "100, minus 25, 11, 4 and 2, plus 2 plus 1, gives…",
+    "Two of twenty-five, and one of forty-nine. Thirty-six got subtracted twice, so add one back.": "2 of 25, and 1 of 49. 36 got subtracted twice, so add 1 back.",
+    "Fifty, minus twelve, five, two and one, plus one, gives…": "50, minus 12, 5, 2 and 1, plus 1, gives…",
+    "Squares like sixteen or eighty-one need no check of their own. Sixteen hides a four, and eighty-one hides a nine.": "Squares like 16 or 81 need no check of their own. 16 hides a 4, and 81 hides a 9."
+  }
+}

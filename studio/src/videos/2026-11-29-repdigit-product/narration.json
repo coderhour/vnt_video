@@ -1,0 +1,173 @@
+{
+ "title": "AB × C = DDD: How Many Ways? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Every letter here hides a different digit. How many ways can this multiplication work?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The two-digit number A B, times the digit C, equals the three-digit number D D D.",
+    "Each letter is a digit, different letters are different digits, and no number starts with zero.",
+    "How many ways can we choose the digits? Two, three, four, five, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So D D D is three matching digits, like one hundred eleven, or nine hundred ninety-nine.",
+    "So A, B, C and D are four different digits."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-factor",
+   "chapter": "Solution 1: find the thirty-seven",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's peek inside D D D.",
+    "Three matching digits is always that digit times one hundred eleven. Two hundred twenty-two is two times one hundred eleven.",
+    "And one hundred eleven is three times thirty-seven. So D D D is three times thirty-seven times D.",
+    "Thirty-seven is prime, so it can't be split. It has to land inside A B, or inside C.",
+    "But C is a single digit, at most nine. Thirty-seven can't fit there. So A B is a multiple of thirty-seven!"
+   ]
+  },
+  {
+   "id": "sol1-ab",
+   "hold": 0.6,
+   "lines": [
+    "Two-digit multiples of thirty-seven: thirty-seven, and two times thirty-seven, seventy-four. Three times is one hundred eleven, too big.",
+    "So A B is thirty-seven or seventy-four. Just two options!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.6,
+   "lines": [
+    "With thirty-seven: thirty-seven times C must equal three times thirty-seven times D. So C is three times D: three, six or nine.",
+    "Thirty-seven times three, one hundred eleven. Times six, two hundred twenty-two. Times nine, three hundred thirty-three.",
+    "Seventy-four is two times thirty-seven, so two times C equals three times D. Again C is three, six or nine.",
+    "Seventy-four times three, two hundred twenty-two. Times six, four hundred forty-four. Times nine, six hundred sixty-six.",
+    "Six equations. Now check the different-digits rule."
+   ]
+  },
+  {
+   "id": "sol1-check",
+   "hold": 0.8,
+   "lines": [
+    "In thirty-seven times three, C is three, and so is A. That's out!",
+    "In thirty-seven times nine, D is three, the same as A. Out!",
+    "In seventy-four times six, D is four, the same as B. That's out!",
+    "The survivors: thirty-seven times six, seventy-four times three, and seventy-four times nine. So the number of ways is <short pause>",
+    "Three!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: work backwards",
+   "hold": 0.8,
+   "lines": [
+    "Another way: work backwards. D D D can only be nine different numbers.",
+    "One hundred eleven is thirty-seven times three. Two hundred twenty-two is thirty-seven times six, or seventy-four times three.",
+    "Three hundred thirty-three is thirty-seven times nine. Four hundred forty-four is seventy-four times six. Six hundred sixty-six is seventy-four times nine.",
+    "Five hundred fifty-five, seven hundred seventy-seven, eight hundred eighty-eight and nine hundred ninety-nine can't be a two-digit number times one digit.",
+    "Cross out the same three repeats, and the same three equations survive.",
+    "When would you pick this one? When the answer side can only be a handful of numbers."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Six is what you get if two letters may share a digit. All six equations would count.",
+    "But three of them reuse a digit, and the rules say no repeats.",
+    "Five? That's what you would get if you forgot to check D against A and B. Three hundred thirty-three and four hundred forty-four sneak back in.",
+    "Four? That's what you'd get if you checked D but forgot C. Then one hundred eleven sneaks in, with C and A both three.",
+    "Two? That's what you'd get if you counted the different products: two hundred twenty-two and six hundred sixty-six.",
+    "But two hundred twenty-two comes from two equations with different digits. We're counting digit choices, not products."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: two two-digit numbers",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now A B times C D equals E E E. Five letters, five different digits.",
+    "And A B is the smaller number. How many ways can the digits be chosen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two two-digit numbers: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Same start: E E E is three times thirty-seven times E. The thirty-seven goes into A B or into C D.",
+    "The other number is at most three times nine, twenty-seven. That's under thirty-seven, so the bigger one, C D, holds the thirty-seven.",
+    "If C D is thirty-seven, A B is three times E: twelve, fifteen, eighteen, twenty-one, twenty-four or twenty-seven.",
+    "Fifteen makes five hundred fifty-five, a repeated five. Twenty-one and twenty-seven repeat the seven. Twelve, eighteen and twenty-four work.",
+    "If C D is seventy-four, A B is half of three times E. Only twelve has two digits: twelve times seventy-four is eight hundred eighty-eight.",
+    "Three plus one. The number of ways is <short pause>",
+    "Four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: three matching digits always hide one hundred eleven, which is three times thirty-seven.",
+    "Find where the big prime must go, list the few options, and check the different-digits rule last.",
+    "Next time, go find the hidden prime. Happy multiplying!"
+   ]
+  }
+ ],
+ "captions": {
+  "So D D D is three matching digits, like one hundred eleven, or nine hundred ninety-nine.": "So DDD is three matching digits, like 111, or 999.",
+  "And one hundred eleven is three times thirty-seven. So D D D is three times thirty-seven times D.": "And 111 is 3 times 37. So DDD is 3 times 37 times D.",
+  "Thirty-seven is prime, so it can't be split. It has to land inside A B, or inside C.": "37 is prime, so it can't be split. It has to land inside AB, or inside C.",
+  "But C is a single digit, at most nine. Thirty-seven can't fit there. So A B is a multiple of thirty-seven!": "But C is a single digit, at most 9. 37 can't fit there. So AB is a multiple of 37!",
+  "So A B is thirty-seven or seventy-four. Just two options!": "So AB is 37 or 74. Just two options!",
+  "The survivors: thirty-seven times six, seventy-four times three, and seventy-four times nine. So the number of ways is <short pause>": "The survivors: 37 times 6, 74 times 3, and 74 times 9. So the number of ways is…",
+  "Your turn! Now A B times C D equals E E E. Five letters, five different digits.": "Your turn! Now AB times CD equals EEE. 5 letters, 5 different digits.",
+  "And A B is the smaller number. How many ways can the digits be chosen?": "And AB is the smaller number. How many ways can the digits be chosen?",
+  "Same start: E E E is three times thirty-seven times E. The thirty-seven goes into A B or into C D.": "Same start: EEE is 3 times 37 times E. The 37 goes into AB or into CD.",
+  "The other number is at most three times nine, twenty-seven. That's under thirty-seven, so the bigger one, C D, holds the thirty-seven.": "The other number is at most 3 times 9, 27. That's under 37, so the bigger one, CD, holds the 37.",
+  "If C D is thirty-seven, A B is three times E: twelve, fifteen, eighteen, twenty-one, twenty-four or twenty-seven.": "If CD is 37, AB is 3 times E: 12, 15, 18, 21, 24 or 27.",
+  "Three plus one. The number of ways is <short pause>": "3 plus 1. The number of ways is…",
+  "If C D is seventy-four, A B is half of three times E. Only twelve has two digits: twelve times seventy-four is eight hundred eighty-eight.": "If CD is 74, AB is half of 3 times E. Only 12 has two digits: 12 times 74 is 888.",
+  "Three matching digits is always that digit times one hundred eleven. Two hundred twenty-two is two times one hundred eleven.": "Three matching digits is always that digit times 111. 222 is 2 times 111.",
+  "The big idea: three matching digits always hide one hundred eleven, which is three times thirty-seven.": "The big idea: three matching digits always hide 111, which is 3 times 37.",
+  "Cross out the same three repeats, and the same three equations survive.": "Cross out the same three repeats, and the same three equations survive.",
+  "The two-digit number A B, times the digit C, equals the three-digit number D D D.": "The two-digit number AB, times the digit C, equals the three-digit number DDD.",
+  "Welcome back! Let's peek inside D D D.": "Welcome back! Let's peek inside DDD.",
+  "Another way: work backwards. D D D can only be nine different numbers.": "Another way: work backwards. DDD can only be 9 different numbers.",
+  "Five hundred fifty-five, seven hundred seventy-seven, eight hundred eighty-eight and nine hundred ninety-nine can't be a two-digit number times one digit.": "555, 777, 888 and 999 can't be a two-digit number times one digit.",
+  "Next time, go find the hidden prime. Happy multiplying!": "Next time, go find the hidden prime. Happy multiplying!"
+ }
+}

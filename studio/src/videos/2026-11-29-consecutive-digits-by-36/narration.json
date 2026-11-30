@@ -1,0 +1,159 @@
+{
+ "title": "Four Consecutive Digits, Divisible by 36 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Can any shuffle of five, six, seven, eight be a multiple of thirty-six?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a four-digit number uses four consecutive digits, in some order.",
+    "For example, five, six, seven, eight. How many such numbers are divisible by thirty-six?",
+    "Is it two, three, four, six, or twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Consecutive means back to back, with no gaps, like two, three, four, five.",
+    "Any run of four digits counts, in any order. We count the numbers that thirty-six divides."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: test 9, then test 4",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Thirty-six is four times nine, and four and nine share no factor bigger than one.",
+    "So we need both tests. For nine, the digit sum must be a multiple of nine."
+   ]
+  },
+  {
+   "id": "sol1-sums",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list of every run. Zero to three adds to six. One to four adds to ten.",
+    "Then fourteen, eighteen, twenty-two, twenty-six, and six to nine adds to thirty.",
+    "Only one sum is a multiple of nine: eighteen, from three, four, five, six. Every other run is out!"
+   ]
+  },
+  {
+   "id": "sol1-endings",
+   "hold": 0.6,
+   "lines": [
+    "Now the test for four: the last two digits must make a multiple of four.",
+    "Four choices for the tens digit, then three for the ones digit. That's twelve endings to check.",
+    "Thirty-four, thirty-five, thirty-six. Only thirty-six passes: it's four times nine.",
+    "Forty-three, forty-five, forty-six. Not one passes. Forty-six is four times eleven, plus two.",
+    "Fifty-three, fifty-four, fifty-six. Fifty-six passes: four times fourteen.",
+    "Sixty-three, sixty-four, sixty-five. Sixty-four passes: four times sixteen.",
+    "Three good endings: thirty-six, fifty-six and sixty-four."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Each ending uses two digits. The other two digits go in front, in either order.",
+    "Ending thirty-six leaves four and five: forty-five thirty-six, and fifty-four thirty-six.",
+    "Fifty-six and sixty-four leave two orders each as well. That's three endings times two orders.",
+    "So the count of numbers divisible by thirty-six is…",
+    "Six!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the shortcut rules",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Call the smallest digit n. The four digits add to four n plus six.",
+    "That sum runs from six to thirty, and it's always even. The only even multiple of nine in there is eighteen.",
+    "Four n plus six equals eighteen gives n equals three: the digits three, four, five, six.",
+    "For the endings, pick the last digit first. It must be even: four or six.",
+    "Ending in four needs an even tens digit. The only even one left is six: sixty-four.",
+    "Ending in six needs an odd tens digit: three or five. That's thirty-six and fifty-six.",
+    "When would you pick this one? When the list is long, or the clock is ticking."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, twenty-four, counts every order of three, four, five, six: four times three times two times one.",
+    "But that skips the test for four. A number ending in sixty-five is odd, so four can't divide it.",
+    "Choice B, three, counts the good endings, but forgets the two orders in front of each one.",
+    "Choice C, four, misses the ending sixty-four. That happens if you only try endings with the smaller digit first.",
+    "Those endings are thirty-four, thirty-five, thirty-six, forty-five, forty-six and fifty-six. Two of them work, and two times two is four.",
+    "Choice A, two, is what you'd get if you think a multiple of thirty-six must end in thirty-six.",
+    "Those two do work. But three thousand four hundred fifty-six is thirty-six times ninety-six, and it ends in fifty-six!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: divisible by 18",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules: four consecutive digits, in any order.",
+    "This time, how many such numbers are divisible by eighteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Divisible by 18: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Eighteen is two times nine. The test for nine still leaves only three, four, five, six.",
+    "Now the test for two: the last digit must be even. So the number ends in four or six.",
+    "The other three digits fill the front in three times two times one, six orders.",
+    "Two endings times six orders. That makes…",
+    "Twelve numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split thirty-six into four times nine, and run the digit-sum test first.",
+    "The digit sum picks the digits. The ending test picks the last two. Then count the orders in front.",
+    "Next time a big divisor shows up, break it into small tests. Happy shuffling, everyone!"
+   ]
+  }
+ ],
+ "captions": {
+  "Let's make a list of every run. Zero to three adds to six. One to four adds to ten.": "Let's make a list of every run. 0 to 3 adds to 6. 1 to 4 adds to 10.",
+  "Ending thirty-six leaves four and five: forty-five thirty-six, and fifty-four thirty-six.": "Ending 36 leaves 4 and 5: 4536, and 5436.",
+  "Here's a faster way. Call the smallest digit n. The four digits add to four n plus six.": "Here's a faster way. Call the smallest digit n. The 4 digits add to 4n + 6.",
+  "Four n plus six equals eighteen gives n equals three: the digits three, four, five, six.": "4n + 6 = 18 gives n = 3: the digits 3, 4, 5, 6.",
+  "Choice E, twenty-four, counts every order of three, four, five, six: four times three times two times one.": "Choice E, 24, counts every order of 3, 4, 5, 6: 4 times 3 times 2 times 1.",
+  "Those two do work. But three thousand four hundred fifty-six is thirty-six times ninety-six, and it ends in fifty-six!": "Those 2 do work. But 3456 is 36 times 96, and it ends in 56!",
+  "Welcome back! Thirty-six is four times nine, and four and nine share no factor bigger than one.": "Welcome back! 36 is 4 times 9, and 4 and 9 share no factor bigger than 1."
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "title": "Round Trip, No Road Twice | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Zoe's round trip can't reuse a single road. How many journeys can she plan?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. Zoe travels from town A to town C, then back to town A.",
+    "On each trip she visits no town twice, and she never uses the same road twice in the whole journey.",
+    "How many different journeys are possible? Eighteen, twenty-four, thirty-six, forty-two, or forty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's read the map. Three roads join A and B, two join B and C, and one goes straight from A to C.",
+    "No town twice means each trip goes straight across, or passes through town B once.",
+    "And no road twice covers the whole journey: a road used going there is closed for the ride home."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-trips",
+   "chapter": "Solution 1: split into cases",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, count the ways to get from A to C on a single trip.",
+    "Straight across: just one road. Through B: three roads to B, then two roads to C. Three times two is six.",
+    "So one trip has one plus six, seven ways. The trip home has the same seven."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 0.6,
+   "lines": [
+    "Now split the journey into cases. Each trip is straight, or through B. That makes four cases.",
+    "Case one: straight there and straight back. There's only one straight road, so it repeats. Zero journeys.",
+    "Case two: straight there, through B on the way home. No B road is used yet, so all six ways work.",
+    "Case three: through B there, straight home. Six ways there, and the straight road is still free. Six again."
+   ]
+  },
+  {
+   "id": "sol1-both-b",
+   "hold": 0.6,
+   "lines": [
+    "Case four, the tricky one: through B both ways. Say she takes the top road to B, then the top one to C.",
+    "Coming home, that road to C is used, so only one road between B and C is left.",
+    "The road she took from A is used too, so two roads are left between B and A.",
+    "One times two is two ways home for each way there. Six ways there, times two, is twelve."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Add the cases: zero plus six plus six plus twelve. The number of journeys is…",
+    "Twenty-four!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the loops",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: every journey is one loop that starts and ends at town A.",
+    "Some loops are triangles: a road from A to B, a road from B to C, and the straight road.",
+    "Three times two is six triangles. Zoe can ride each one in two directions, so that's twelve.",
+    "The other loops go through B both ways, on different roads each time.",
+    "Roads between A and B, in order: three times two, six. Roads between B and C: two times one, two.",
+    "Six times two is twelve. Twelve plus twelve is twenty-four again!",
+    "When would you pick this one? When a trip there and back can't reuse roads: think of one loop."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Forty-nine is what you'd get if you ignore the road rule: seven ways there times seven ways back.",
+    "But those forty-nine include journeys that reuse a road, like straight there and straight back.",
+    "Forty-two is what you'd get if you only rule out coming home the exact same way: seven there, six back.",
+    "But sharing even one road breaks the rule, like the top road to B used both ways.",
+    "Thirty-six is what you'd get if you count only trips through B and let roads repeat: six times six.",
+    "That forgets the straight road, and it counts rides home on roads already used.",
+    "Eighteen is what you'd get if you count case four and only one mixed case: twelve plus six.",
+    "Going straight first, or through B first: those are different journeys. Both count!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: more roads",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now two roads join A and B, three roads join B and C, and two straight roads join A and C.",
+    "Same rules: no town twice on each trip, and no road twice in the journey. How many journeys?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "More roads: the answer",
+   "hold": 0.8,
+   "lines": [
+    "One trip straight across: two ways. Through B: two times three, six ways.",
+    "Straight both ways works now: one road there, the other one back. Two times one is two.",
+    "Straight one way and through B the other: two times six, plus six times two. Twelve plus twelve.",
+    "Through B both ways: six ways there, then two roads left from C to B, and one from B to A. Six times two, twelve.",
+    "Add the cases: two plus twelve plus twelve plus twelve. That's…",
+    "Thirty-eight journeys!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split the round trip into cases by which roads each trip uses.",
+    "Count each case, crossing off the roads already used, then add the cases up.",
+    "Next time you plan a trip, try a new road home. Safe travels!"
+   ]
+  }
+ ],
+ "captions": {
+  "How many different journeys are possible? Eighteen, twenty-four, thirty-six, forty-two, or forty-nine?": "How many different journeys are possible? 18, 24, 36, 42, or 49?",
+  "Let's read the map. Three roads join A and B, two join B and C, and one goes straight from A to C.": "Let's read the map. 3 roads join A and B, 2 join B and C, and 1 goes straight from A to C.",
+  "Straight across: just one road. Through B: three roads to B, then two roads to C. Three times two is six.": "Straight across: just 1 road. Through B: 3 roads to B, then 2 roads to C. 3 times 2 is 6.",
+  "So one trip has one plus six, seven ways. The trip home has the same seven.": "So one trip has 1 plus 6, 7 ways. The trip home has the same 7.",
+  "Now split the journey into cases. Each trip is straight, or through B. That makes four cases.": "Now split the journey into cases. Each trip is straight, or through B. That makes 4 cases.",
+  "Case one: straight there and straight back. There's only one straight road, so it repeats. Zero journeys.": "Case 1: straight there and straight back. There's only 1 straight road, so it repeats. 0 journeys.",
+  "Case two: straight there, through B on the way home. No B road is used yet, so all six ways work.": "Case 2: straight there, through B on the way home. No B road is used yet, so all 6 ways work.",
+  "Case three: through B there, straight home. Six ways there, and the straight road is still free. Six again.": "Case 3: through B there, straight home. 6 ways there, and the straight road is still free. 6 again.",
+  "Case four, the tricky one: through B both ways. Say she takes the top road to B, then the top one to C.": "Case 4, the tricky one: through B both ways. Say she takes the top road to B, then the top one to C.",
+  "Coming home, that road to C is used, so only one road between B and C is left.": "Coming home, that road to C is used, so only 1 road between B and C is left.",
+  "The road she took from A is used too, so two roads are left between B and A.": "The road she took from A is used too, so 2 roads are left between B and A.",
+  "One times two is two ways home for each way there. Six ways there, times two, is twelve.": "1 times 2 is 2 ways home for each way there. 6 ways there, times 2, is 12.",
+  "Add the cases: zero plus six plus six plus twelve. The number of journeys is…": "Add the cases: 0 plus 6 plus 6 plus 12. The number of journeys is…",
+  "Twenty-four!": "24!",
+  "Three times two is six triangles. Zoe can ride each one in two directions, so that's twelve.": "3 times 2 is 6 triangles. Zoe can ride each one in 2 directions, so that's 12.",
+  "Roads between A and B, in order: three times two, six. Roads between B and C: two times one, two.": "Roads between A and B, in order: 3 times 2, 6. Roads between B and C: 2 times 1, 2.",
+  "Six times two is twelve. Twelve plus twelve is twenty-four again!": "6 times 2 is 12. 12 plus 12 is 24 again!",
+  "Forty-nine is what you'd get if you ignore the road rule: seven ways there times seven ways back.": "49 is what you'd get if you ignore the road rule: 7 ways there times 7 ways back.",
+  "But those forty-nine include journeys that reuse a road, like straight there and straight back.": "But those 49 include journeys that reuse a road, like straight there and straight back.",
+  "Forty-two is what you'd get if you only rule out coming home the exact same way: seven there, six back.": "42 is what you'd get if you only rule out coming home the exact same way: 7 there, 6 back.",
+  "But sharing even one road breaks the rule, like the top road to B used both ways.": "But sharing even 1 road breaks the rule, like the top road to B used both ways.",
+  "Thirty-six is what you'd get if you count only trips through B and let roads repeat: six times six.": "36 is what you'd get if you count only trips through B and let roads repeat: 6 times 6.",
+  "Eighteen is what you'd get if you count case four and only one mixed case: twelve plus six.": "18 is what you'd get if you count case 4 and only 1 mixed case: 12 plus 6.",
+  "Your turn! Now two roads join A and B, three roads join B and C, and two straight roads join A and C.": "Your turn! Now 2 roads join A and B, 3 roads join B and C, and 2 straight roads join A and C.",
+  "One trip straight across: two ways. Through B: two times three, six ways.": "One trip straight across: 2 ways. Through B: 2 times 3, 6 ways.",
+  "Straight both ways works now: one road there, the other one back. Two times one is two.": "Straight both ways works now: one road there, the other one back. 2 times 1 is 2.",
+  "Straight one way and through B the other: two times six, plus six times two. Twelve plus twelve.": "Straight one way and through B the other: 2 times 6, plus 6 times 2. 12 plus 12.",
+  "Through B both ways: six ways there, then two roads left from C to B, and one from B to A. Six times two, twelve.": "Through B both ways: 6 ways there, then 2 roads left from C to B, and 1 from B to A. 6 times 2, 12.",
+  "Add the cases: two plus twelve plus twelve plus twelve. That's…": "Add the cases: 2 plus 12 plus 12 plus 12. That's…",
+  "Thirty-eight journeys!": "38 journeys!"
+ }
+}

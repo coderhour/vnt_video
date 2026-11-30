@@ -23,6 +23,7 @@ CJK = re.compile("[぀-ヿ㐀-䶿一-鿿가-힯豈-﫿＀-￯]")
 STAGE_EXT = {".mp3", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 FORMULA_TAGS = VIDEOS / "formula_tags.json"
 FORMULA_LINKS = VIDEOS / "formula_links.json"
+STRATEGY_LINKS = VIDEOS / "strategy_links.json"  # Core Strategy videos (meta "strategy"): same shape, one tag per question
 APP_TIMELINES = STUDIO / "out/app-timelines"
 # App cut (vnt change `quiz-formula-videos`): the YouTube-only challenge chain ("last video's challenge", "your
 # challenge") is dropped, and lines that talk to YouTube viewers are re-voiced with one shared clip each.
@@ -78,8 +79,9 @@ def app_timeline(timeline, clip=app_clip):
 
 
 def qualifies(meta):
-    """Every video goes out unless it's flagged for a fix (drafts too: quality is trusted now)."""
-    return meta.get("status") != "fix"
+    """Every video goes out unless it's flagged for a fix (drafts too: quality is trusted now).
+    ponytail: Core Strategy videos only with --slug until vnt ships `quiz-strategy-videos` (it reads "series")."""
+    return meta.get("status") != "fix" and not meta.get("strategy")
 
 
 def has_cjk(timeline):
@@ -130,6 +132,7 @@ def formula_json(slug, meta, timeline, tag, links, brief):
     return {
         "slug": slug,
         "kind": "formula",
+        **({"series": "strategy"} if tag.get("kind") == "strategy" else {}),  # vnt change quiz-strategy-videos
         "formula": tag["tag"],
         "formula_name": tag["name"],
         "title": meta["title"],
@@ -168,7 +171,7 @@ def candidates(explicit):
 
 def formula_tag(meta):
     """The formula_tags.json entry of a Core Formula video, or None."""
-    f = meta.get("formula")
+    f = meta.get("formula") or meta.get("strategy")
     tags = json.loads(FORMULA_TAGS.read_text()) if f and FORMULA_TAGS.exists() else []
     return next((t for t in tags if t["tag"] == f), None)
 
@@ -182,9 +185,9 @@ def check(slug, bank_dir):
     timeline = json.loads(tl_file.read_text())
     if has_cjk(timeline):
         return meta, timeline, None, "not English"
-    if meta.get("formula"):
+    if meta.get("formula") or meta.get("strategy"):
         tag = formula_tag(meta)
-        return meta, timeline, tag, None if tag else f"formula {meta['formula']} not in formula_tags.json"
+        return meta, timeline, tag, None if tag else f"{meta.get('formula') or meta.get('strategy')} not in formula_tags.json"
     q = find_question(bank_dir, meta.get("question_id", ""))
     if q is None:
         return meta, timeline, None, f"question {meta.get('question_id')} not in bank"
@@ -232,8 +235,9 @@ def export(vnt, explicit=(), dry_run=False):
             skipped.append((slug, why))
             continue
         links = None
-        if meta.get("formula"):
-            all_links = json.loads(FORMULA_LINKS.read_text()) if FORMULA_LINKS.exists() else {}
+        if meta.get("formula") or meta.get("strategy"):
+            lf = STRATEGY_LINKS if meta.get("strategy") else FORMULA_LINKS
+            all_links = json.loads(lf.read_text()) if lf.exists() else {}
             links = formula_links(q["tag"], all_links, bank_dir)
             if not links:
                 skipped.append((slug, "no linked questions"))

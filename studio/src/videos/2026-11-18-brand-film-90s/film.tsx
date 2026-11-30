@@ -11,13 +11,15 @@ import { loadFont as loadCaveat } from '@remotion/google-fonts/Caveat';
 import { NUNITO } from '../../lib/fonts';
 import type { Scene, Timeline } from '../../lib/Explainer';
 import { CtaPill, WordCaptions } from '../../lib/Short';
+import { BrandMark } from '../../lib/Brand';
+import { C } from '../../lib/theme';
 import { EASE, mix, ramp, softShadow, innerHighlight } from '../2026-11-06-vantee-intro/polish';
 
-const { fontFamily: BALOO } = loadBaloo('normal', { weights: ['700', '800'], subsets: ['latin'] });
+export const { fontFamily: BALOO } = loadBaloo('normal', { weights: ['700', '800'], subsets: ['latin'] });
 const { fontFamily: CAVEAT } = loadCaveat('normal', { weights: ['600', '700'], subsets: ['latin'] });
 const BOOTH = '2026-11-06-vantee-intro';
-// card:*.png = UI states rebuilt from the app's own markup + compiled CSS (asset-audit.md); else a booth capture
-const tex = (p: string) => (p.startsWith('card:') ? staticFile(`2026-11-18-brand-film-90s/img/${p.slice(5)}`) : staticFile(`${BOOTH}/tex/${p}`));
+// card:*.png = UI states rebuilt from the app's own markup + compiled CSS (asset-audit.md); a path with '/' = any public file; else a booth capture
+const tex = (p: string) => (p.startsWith('card:') ? staticFile(`2026-11-18-brand-film-90s/img/${p.slice(5)}`) : p.includes('/') ? staticFile(p) : staticFile(`${BOOTH}/tex/${p}`));
 const img = (p: string) => staticFile(`${BOOTH}/img/${p}`);
 const props = getInputProps() as { bgm?: boolean; captions?: boolean };
 
@@ -26,7 +28,8 @@ export const T = { g500: '#0cc281', g800: '#05472f', ink: '#191936', sub: '#5154
 
 // Shorts mode: the platform UI covers the top ~200 px, the right ~160 px and the bottom ~360 px (lib/Short.tsx SAFE)
 const ShortCtx = React.createContext(false);
-const useV = () => {
+const BadgeCtx = React.createContext(false); // a series header (logo + badge) sits at the top: headlines move down
+export const useV = () => {
   const { width, height } = useVideoConfig();
   return { v: height > width, W: width, H: height };
 };
@@ -37,7 +40,7 @@ export const atL = (s: Scene, i: number, t = 0) => {
 };
 
 // ------------------------------------------------------------------ primitives
-const Backdrop: React.FC = () => {
+export const Backdrop: React.FC = () => {
   const fr = useCurrentFrame();
   const { W, H } = useV();
   const drift = Math.sin(fr / 240) * 12;
@@ -128,7 +131,7 @@ export const Swap: React.FC<{ items: { at: number; node: React.ReactNode }[] }> 
   </div>
 );
 /** Screen that fades out just before the next Swap item comes in. */
-const outBefore = (next: number) => next - 14;
+export const outBefore = (next: number) => next - 14;
 
 export const Mascot: React.FC<{ start: number; size: number; style?: React.CSSProperties }> = ({ start, size, style }) => {
   const fr = useCurrentFrame();
@@ -138,21 +141,23 @@ export const Mascot: React.FC<{ start: number; size: number; style?: React.CSSPr
 };
 
 /** Caption (kicker + headline + sub) beside (landscape) or above (portrait) the visual. */
-const Layout: React.FC<{ kicker?: string; head: Seg[]; size?: number; sub?: string; children?: React.ReactNode; center?: boolean }> = ({ kicker, head, size, sub, children, center }) => {
+const Layout: React.FC<{ kicker?: string; head: Seg[]; size?: number; sub?: string; children?: React.ReactNode; center?: boolean; at0?: boolean }> = ({ kicker, head, size, sub, children, center, at0 }) => {
+  const d = at0 ? -60 : 0; // at0: already on screen at the scene's first frame (a film's opening frame / thumbnail)
   const { v } = useV();
   const short = React.useContext(ShortCtx);
+  const badged = React.useContext(BadgeCtx);
   const cap = (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: v || center ? 'center' : 'flex-start' }}>
-      {kicker && <Kicker text={kicker} start={4} />}
-      <Words segs={head} start={8} size={size ?? (v ? 104 : 92)} align={v || center ? 'center' : 'left'} maxWidth={v ? 960 : center ? 1500 : 720} />
-      {sub && <div style={{ marginTop: 24 }}><Words segs={[sub]} start={26} size={v ? 38 : 34} weight={700} font={NUNITO} color={T.sub} gap={2} dur={20} lineHeight={1.36} align={v || center ? 'center' : 'left'} maxWidth={v ? 900 : 720} /></div>}
+      {kicker && <Kicker text={kicker} start={4 + d} />}
+      <Words segs={head} start={8 + d} size={size ?? (v ? 104 : 92)} align={v || center ? 'center' : 'left'} maxWidth={v ? 960 : center ? 1500 : 720} />
+      {sub && <div style={{ marginTop: 24 }}><Words segs={[sub]} start={26 + d} size={v ? 38 : 34} weight={700} font={NUNITO} color={T.sub} gap={2} dur={20} lineHeight={1.36} align={v || center ? 'center' : 'left'} maxWidth={v ? 900 : 720} /></div>}
     </div>
   );
   if (!children) return <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>{cap}</AbsoluteFill>;
   if (v && short)
     return (
       <AbsoluteFill>
-        <div style={{ position: 'absolute', left: 50, width: 870, top: 250, display: 'flex', justifyContent: 'center' }}>{cap}</div>
+        <div style={{ position: 'absolute', left: 50, width: 870, top: badged ? 310 : 250, display: 'flex', justifyContent: 'center' }}>{cap}</div>
         <div style={{ position: 'absolute', left: 50, width: 870, top: 600, height: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ transform: 'scale(0.8)' }}>{children}</div>
         </div>
@@ -443,7 +448,7 @@ export const EndCard: React.FC<{ lines: Seg[][] }> = ({ lines }) => {
 };
 
 // ------------------------------------------------------------------ film assembly
-export type Def = { kicker?: string; head?: Seg[]; size?: number; sub?: string; center?: boolean; view?: React.FC<VP>; full?: React.FC<VP> };
+export type Def = { kicker?: string; head?: Seg[]; size?: number; sub?: string; center?: boolean; at0?: boolean; view?: React.FC<VP>; full?: React.FC<VP> };
 const XF = 12; // cross-dissolve between scenes
 
 const SceneFrame: React.FC<{ s: Scene; first: boolean; last: boolean; children: React.ReactNode }> = ({ s, first, last, children }) => {
@@ -474,13 +479,16 @@ const Captions: React.FC<{ tl: Timeline }> = ({ tl }) => {
 
 const BGM = staticFile('brand/music/piano-reflections.mp3'); // Mixkit "Piano Reflections" (Ahjay Stelino), Mixkit Free License (brand/music/CREDITS.md)
 
-/** short: a YouTube Short / Reel cut (Shorts safe zone, word captions, vantee.ai pill over the last scene). */
-export const makeFilm = (defs: Record<string, Def>, short = false) => {
+/** burn: captions always burned in (tutorials: understandable muted). short: a YouTube Short / Reel cut (Shorts safe zone, word captions, vantee.ai pill over the last scene).
+ * badge: a series header at the top left: a string = the AMC shorts' Vantee.ai lockup + that text (lib/Short.tsx ShortFrame), a node = drawn as is.
+ * music: a bed instead of the piano ({ src, volume }). */
+export const makeFilm = (defs: Record<string, Def>, short = false, cta = 'Get started free at vantee.ai', badge?: React.ReactNode, music?: { src: string; volume: number }, burn = false) => {
   const Film: React.FC<{ timeline: Timeline | null }> = ({ timeline: tl }) => {
     if (!tl) return null;
     const N = tl.durationInFrames;
     return (
       <ShortCtx.Provider value={short}>
+      <BadgeCtx.Provider value={!!badge}>
       <AbsoluteFill style={{ fontFamily: NUNITO }}>
         <Backdrop />
         {tl.scenes.map((s, i) => {
@@ -491,7 +499,7 @@ export const makeFilm = (defs: Record<string, Def>, short = false) => {
           return (
             <Sequence key={s.id} from={s.from} durationInFrames={s.frames + (last ? 0 : XF)} name={s.id}>
               <SceneFrame s={s} first={i === 0} last={last}>
-                {Full ? <Full s={s} /> : <Layout kicker={d.kicker} head={d.head ?? []} size={d.size} sub={d.sub} center={d.center}>{View && <View s={s} />}</Layout>}
+                {Full ? <Full s={s} /> : <Layout kicker={d.kicker} head={d.head ?? []} size={d.size} sub={d.sub} center={d.center} at0={d.at0}>{View && <View s={s} />}</Layout>}
               </SceneFrame>
             </Sequence>
           );
@@ -501,11 +509,17 @@ export const makeFilm = (defs: Record<string, Def>, short = false) => {
             <Audio src={staticFile(l.file)} />
           </Sequence>
         )))}
-        {props.bgm !== false && <Audio src={BGM} volume={(fr) => Math.min(1, fr / 20) * Math.min(1, (N - fr) / 45) * 0.16} />}
-        {props.captions && !short && <Captions tl={tl} />}
+        {props.bgm !== false && <Audio src={music?.src ?? BGM} loop={!!music} volume={(fr) => Math.min(1, fr / 20) * Math.min(1, (N - fr) / 45) * (music?.volume ?? 0.16)} />}
+        {(props.captions || burn) && !short && <Captions tl={tl} />}
         {short && <WordCaptions timeline={tl} />}
-        {short && <Sequence from={tl.scenes[tl.scenes.length - 1].from} layout="none"><CtaPill start={20} y={1160} text="Get started free at vantee.ai" /></Sequence>}
+        {badge && (
+          <div style={{ position: 'absolute', left: 50, top: 200, display: 'flex', alignItems: 'center', gap: 24 }}>
+            {typeof badge === 'string' ? <><BrandMark size={50} /><span style={{ fontSize: 30, fontWeight: 800, color: C.muted }}>{badge}</span></> : badge}
+          </div>
+        )}
+        {short && cta && <Sequence from={tl.scenes[tl.scenes.length - 1].from} layout="none"><CtaPill start={20} y={1160} text={cta} /></Sequence>}
       </AbsoluteFill>
+      </BadgeCtx.Provider>
       </ShortCtx.Provider>
     );
   };

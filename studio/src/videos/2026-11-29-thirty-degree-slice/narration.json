@@ -1,0 +1,183 @@
+{
+ "title": "Two 30° Lines in a Square: Triangle Area? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ever cut a pizza slice from the corner of a square? Guess this slice's area!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Square A B C D has side length six. Point E is on side B C, and point F is on side C D.",
+    "Angle B A E and angle D A F are both thirty degrees. What is the area of triangle A E F?",
+    "Is it six, twelve, eighteen, twenty-four, or forty-eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So two lines leave corner A, each tilted thirty degrees away from a side of the square.",
+    "They stop at the far sides. We want the area of the shaded triangle between them."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-plan",
+   "chapter": "Solution 1: cut off the corners",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! The shaded triangle is the whole square, minus three right triangles around it.",
+    "The square's area is six times six, thirty-six. Now let's measure the three corner pieces."
+   ]
+  },
+  {
+   "id": "sol1-legs",
+   "hold": 0.6,
+   "lines": [
+    "Look at triangle A B E: a right angle at B, and thirty degrees at A. That's a thirty-sixty-ninety triangle.",
+    "It's half of an equilateral triangle, so its longest side is twice its short leg.",
+    "Say the short leg is one, so the longest is two. Then two squared minus one squared is three.",
+    "So the long leg is root three: root three times the short leg.",
+    "Here the long leg A B is six, so the short leg B E is six over root three: two root three.",
+    "On the other side, the same shape is flipped over. So D F is two root three as well."
+   ]
+  },
+  {
+   "id": "sol1-corners",
+   "hold": 0.6,
+   "lines": [
+    "Triangle A B E has area one over two, times six, times two root three: six root three.",
+    "Triangle A D F matches it: six root three again.",
+    "The last corner, E C F, has two legs of six minus two root three each.",
+    "Squared, six minus two root three is thirty-six, minus twenty-four root three, plus twelve.",
+    "Cut that in half, and the corner's area is twenty-four minus twelve root three."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Now take all three pieces away: thirty-six, minus twelve root three, minus twenty-four, plus twelve root three.",
+    "The root threes cancel out! Thirty-six minus twenty-four gives an area of…",
+    "Twelve! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a thirty-degree height",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Angle E A F is ninety, minus thirty, minus thirty: thirty degrees too!",
+    "Side A E is the longest side of triangle A B E: twice two root three, so four root three. So is side A F.",
+    "Take side A E as the base. Drop a line from F that meets A E at a right angle. That's the height.",
+    "It makes another thirty-sixty-ninety triangle, and the height sits across from the thirty-degree angle.",
+    "So the height is the short leg: half of A F. Four root three over two is two root three.",
+    "Area: one over two, times four root three, times two root three. That's twelve again!",
+    "When would you pick this one? When two sides meet at thirty degrees, the height is half of one of them."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, twenty-four, comes from leaving out the one over two in the triangle area formula.",
+    "Base times height, twenty-four, fills a rectangle. A triangle covers exactly half of it.",
+    "Choice E, forty-eight, is what you'd get from four root three times four root three: two slanted sides, and no one over two.",
+    "Choice C, eighteen, is what you'd get if you guessed the triangle fills half the square.",
+    "Half the square is the triangle a diagonal cuts off. Ours is thinner: one third of the square.",
+    "Choice A, six, is what you'd get if you used two root three for both the base and the height.",
+    "But the base, side A E, is four root three, twice as long."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger square",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same picture, but now the square has side length nine.",
+    "Angle B A E and angle D A F are still thirty degrees. What's the area of triangle A E F?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Bigger square: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The short leg B E is nine over root three, which is three root three. So side A E is twice that, six root three.",
+    "Side A F is six root three too, so the height from F is half of it: three root three.",
+    "Six root three times three root three is fifty-four. Take one over two of that, and the area is…",
+    "Twenty-seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: pick a side as the base, then find the height with a thirty-sixty-ninety triangle.",
+    "In a thirty-sixty-ninety triangle, the leg across from thirty degrees is always half the longest side.",
+    "Cut a corner slice from a paper square, and check it using a ruler. Keep slicing!"
+   ]
+  }
+ ],
+ "captions": {
+  "Square A B C D has side length six. Point E is on side B C, and point F is on side C D.": "Square ABCD has side length 6. Point E is on side BC, and point F is on side CD.",
+  "Angle B A E and angle D A F are both thirty degrees. What is the area of triangle A E F?": "∠BAE and ∠DAF are both 30°. What is the area of triangle AEF?",
+  "Is it six, twelve, eighteen, twenty-four, or forty-eight?": "Is it 6, 12, 18, 24, or 48?",
+  "So two lines leave corner A, each tilted thirty degrees away from a side of the square.": "So two lines leave corner A, each tilted 30° away from a side of the square.",
+  "Look at triangle A B E: a right angle at B, and thirty degrees at A. That's a thirty-sixty-ninety triangle.": "Look at triangle ABE: a right angle at B, and 30° at A. That's a 30-60-90 triangle.",
+  "Here the long leg A B is six, so the short leg B E is six over root three: two root three.": "Here the long leg AB is 6, so the short leg BE is 6/√3: 2√3.",
+  "On the other side, the same shape is flipped over. So D F is two root three as well.": "On the other side, the same shape is flipped over. So DF is 2√3 as well.",
+  "Triangle A B E has area one over two, times six, times two root three: six root three.": "Triangle ABE has area ½ × 6 × 2√3: 6√3.",
+  "Triangle A D F matches it: six root three again.": "Triangle ADF matches it: 6√3 again.",
+  "The last corner, E C F, has two legs of six minus two root three each.": "The last corner, ECF, has two legs of 6 − 2√3 each.",
+  "Squared, six minus two root three is thirty-six, minus twenty-four root three, plus twelve.": "Squared, 6 − 2√3 is 36 − 24√3 + 12.",
+  "Cut that in half, and the corner's area is twenty-four minus twelve root three.": "Cut that in half, and the corner's area is 24 − 12√3.",
+  "Now take all three pieces away: thirty-six, minus twelve root three, minus twenty-four, plus twelve root three.": "Now take all three pieces away: 36 − 12√3 − 24 + 12√3.",
+  "The root threes cancel out! Thirty-six minus twenty-four gives an area of…": "The √3s cancel out! 36 − 24 gives an area of…",
+  "Here's a faster way. Angle E A F is ninety, minus thirty, minus thirty: thirty degrees too!": "Here's a faster way. ∠EAF is 90° − 30° − 30°: 30° too!",
+  "Side A E is the longest side of triangle A B E: twice two root three, so four root three. So is side A F.": "Side AE is the longest side of triangle ABE: twice 2√3, so 4√3. So is side AF.",
+  "Take side A E as the base. Drop a line from F that meets A E at a right angle. That's the height.": "Take side AE as the base. Drop a line from F that meets AE at a right angle. That's the height.",
+  "It makes another thirty-sixty-ninety triangle, and the height sits across from the thirty-degree angle.": "It makes another 30-60-90 triangle, and the height sits across from the 30° angle.",
+  "So the height is the short leg: half of A F. Four root three over two is two root three.": "So the height is the short leg: half of AF. 4√3 / 2 = 2√3.",
+  "Area: one over two, times four root three, times two root three. That's twelve again!": "Area: ½ × 4√3 × 2√3. That's 12 again!",
+  "When would you pick this one? When two sides meet at thirty degrees, the height is half of one of them.": "When would you pick this one? When two sides meet at 30°, the height is half of one of them.",
+  "Choice D, twenty-four, comes from leaving out the one over two in the triangle area formula.": "Choice D, 24, comes from leaving out the ½ in the triangle area formula.",
+  "Choice E, forty-eight, is what you'd get from four root three times four root three: two slanted sides, and no one over two.": "Choice E, 48, is what you'd get from 4√3 × 4√3: two slanted sides, and no ½.",
+  "Choice A, six, is what you'd get if you used two root three for both the base and the height.": "Choice A, 6, is what you'd get if you used 2√3 for both the base and the height.",
+  "But the base, side A E, is four root three, twice as long.": "But the base, side AE, is 4√3, twice as long.",
+  "Angle B A E and angle D A F are still thirty degrees. What's the area of triangle A E F?": "∠BAE and ∠DAF are still 30°. What's the area of triangle AEF?",
+  "The short leg B E is nine over root three, which is three root three. So side A E is twice that, six root three.": "The short leg BE is 9/√3, which is 3√3. So side AE is twice that, 6√3.",
+  "Side A F is six root three too, so the height from F is half of it: three root three.": "Side AF is 6√3 too, so the height from F is half of it: 3√3.",
+  "Six root three times three root three is fifty-four. Take one over two of that, and the area is…": "6√3 × 3√3 = 54. Take ½ of that, and the area is…",
+  "The big idea: pick a side as the base, then find the height with a thirty-sixty-ninety triangle.": "The big idea: pick a side as the base, then find the height with a 30-60-90 triangle.",
+  "In a thirty-sixty-ninety triangle, the leg across from thirty degrees is always half the longest side.": "In a 30-60-90 triangle, the leg across from 30° is always half the longest side.",
+  "Say the short leg is one, so the longest is two. Then two squared minus one squared is three.": "Say the short leg is 1, so the longest is 2. Then 2² − 1² = 3.",
+  "So the long leg is root three: root three times the short leg.": "So the long leg is √3: √3 times the short leg."
+ }
+}

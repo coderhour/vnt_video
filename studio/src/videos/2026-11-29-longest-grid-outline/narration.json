@@ -1,0 +1,169 @@
+{
+ "title": "Longest Outline in a 4 by 4 Grid | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Quinn shades one connected piece on this grid. How long can its outline get?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: some squares of a four by four grid are shaded.",
+    "One piece, joined along full sides, no holes. What's the largest possible perimeter?",
+    "Is it sixteen, twenty, twenty-two, twenty-four, or twenty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "One piece means you can walk from any shaded square to any other, crossing full sides.",
+    "No holes means the piece never boxes in an empty square. We want the longest outline."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cost",
+   "chapter": "Solution 1: count the shared sides",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Every shaded square brings four sides of its own.",
+    "When two shaded squares share a side, it's inside the piece, so it drops out of the outline.",
+    "So each shared side costs two: one side from each square.",
+    "Shade the whole grid: sixteen squares bring sixty-four sides, but forty-eight are hidden inside.",
+    "Sixty-four minus forty-eight leaves just sixteen. Lots of squares, but way too much sharing!"
+   ]
+  },
+  {
+   "id": "sol1-comb",
+   "hold": 1.0,
+   "lines": [
+    "Let's grow a piece one square at a time, and watch the perimeter.",
+    "A new square touching one shaded square adds four sides and loses two. That's plus two!",
+    "Touching two shaded squares, it adds four and loses four. No gain at all.",
+    "So every new square should touch just one. Let's build a comb!",
+    "A bar of four across the top, two long teeth hanging down, and one little foot.",
+    "That's eleven squares. The first gives four, and the other ten add two each.",
+    "Four plus twenty gives a perimeter of <short pause>",
+    "Twenty-four!",
+    "Could a twelfth square help? Every empty spot touches at least two shaded squares. No gain.",
+    "But could a totally different shape do better? Let's prove it can't."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: walk the fence",
+   "hold": 1.0,
+   "lines": [
+    "Picture the outline as a fence: one closed loop along the grid lines, from dot to dot.",
+    "A four by four grid has five rows of five dots: twenty-five dots in all.",
+    "The fence visits a dot twice only at a criss-cross: shaded, empty, shaded, empty around it.",
+    "One piece means those two shaded squares connect some other way. That loop boxes in a hole!",
+    "So with one piece and no holes, the fence never visits a dot twice.",
+    "Now color the dots like a checkerboard: thirteen green and twelve purple.",
+    "Each fence step switches color, one step per dot. A closed loop needs as many green as purple.",
+    "Only twelve purple dots, so at most twelve green. That's twelve plus twelve, twenty-four steps at most.",
+    "Our comb's fence uses every dot but one. It hits the limit!",
+    "When would you pick this one? When a grid puzzle asks for the longest outline: color the dots."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Sixteen comes from shading the whole grid as one solid square. Way too much sharing!",
+    "Twenty-two comes from taking one square off the end of the comb. Ten squares: four plus nine twos.",
+    "Twenty? You would get that if you built a chain of only nine squares, like two rows joined by one.",
+    "Twenty-six? That's what you'd get if you let the piece wrap around a hole. The hole's edges count too.",
+    "But holes break the rules, and without one, the dots cap the fence at twenty-four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a 4 by 5 grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules, but now the grid is four squares tall and five squares wide.",
+    "What's the largest possible perimeter of one piece with no holes?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "4 by 5 grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Build a comb: a bar of five across the top, and three teeth of three squares hanging down.",
+    "That's fourteen squares. The first gives four, and the other thirteen add two each.",
+    "Four plus twenty-six gives a perimeter of <short pause>",
+    "Thirty!",
+    "Can anything beat it? The dots split into fifteen green and fifteen purple. Two times fifteen is thirty."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: each shared side costs two, so spread the squares out like a comb.",
+    "No holes? Then color the dots: the fence gets at most two steps per dot of the rarer color.",
+    "Sketch a comb of your own on squared paper. See how far your fence goes!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: some squares of a four by four grid are shaded.": "Today's AMC 8-style puzzle: some squares of a 4 by 4 grid are shaded.",
+  "Is it sixteen, twenty, twenty-two, twenty-four, or twenty-six?": "Is it 16, 20, 22, 24, or 26?",
+  "Welcome back! Every shaded square brings four sides of its own.": "Welcome back! Every shaded square brings 4 sides of its own.",
+  "So each shared side costs two: one side from each square.": "So each shared side costs 2: one side from each square.",
+  "Shade the whole grid: sixteen squares bring sixty-four sides, but forty-eight are hidden inside.": "Shade the whole grid: 16 squares bring 64 sides, but 48 are hidden inside.",
+  "Sixty-four minus forty-eight leaves just sixteen. Lots of squares, but way too much sharing!": "64 minus 48 leaves just 16. Lots of squares, but way too much sharing!",
+  "A new square touching one shaded square adds four sides and loses two. That's plus two!": "A new square touching 1 shaded square adds 4 sides and loses 2. That's plus 2!",
+  "Touching two shaded squares, it adds four and loses four. No gain at all.": "Touching 2 shaded squares, it adds 4 and loses 4. No gain at all.",
+  "A bar of four across the top, two long teeth hanging down, and one little foot.": "A bar of 4 across the top, 2 long teeth hanging down, and 1 little foot.",
+  "That's eleven squares. The first gives four, and the other ten add two each.": "That's 11 squares. The first gives 4, and the other 10 add 2 each.",
+  "Four plus twenty gives a perimeter of <short pause>": "4 plus 20 gives a perimeter of…",
+  "Twenty-four!": "24!",
+  "Could a twelfth square help? Every empty spot touches at least two shaded squares. No gain.": "Could a 12th square help? Every empty spot touches at least 2 shaded squares. No gain.",
+  "A four by four grid has five rows of five dots: twenty-five dots in all.": "A 4 by 4 grid has 5 rows of 5 dots: 25 dots in all.",
+  "Now color the dots like a checkerboard: thirteen green and twelve purple.": "Now color the dots like a checkerboard: 13 green and 12 purple.",
+  "Only twelve purple dots, so at most twelve green. That's twelve plus twelve, twenty-four steps at most.": "Only 12 purple dots, so at most 12 green. That's 12 plus 12, 24 steps at most.",
+  "Sixteen comes from shading the whole grid as one solid square. Way too much sharing!": "16 comes from shading the whole grid as one solid square. Way too much sharing!",
+  "Twenty-two comes from taking one square off the end of the comb. Ten squares: four plus nine twos.": "22 comes from taking one square off the end of the comb. 10 squares: 4 plus nine 2s.",
+  "Twenty? You would get that if you built a chain of only nine squares, like two rows joined by one.": "20? You would get that if you built a chain of only 9 squares, like 2 rows joined by 1.",
+  "Twenty-six? That's what you'd get if you let the piece wrap around a hole. The hole's edges count too.": "26? That's what you'd get if you let the piece wrap around a hole. The hole's edges count too.",
+  "But holes break the rules, and without one, the dots cap the fence at twenty-four.": "But holes break the rules, and without one, the dots cap the fence at 24.",
+  "Your turn! Same rules, but now the grid is four squares tall and five squares wide.": "Your turn! Same rules, but now the grid is 4 squares tall and 5 squares wide.",
+  "Build a comb: a bar of five across the top, and three teeth of three squares hanging down.": "Build a comb: a bar of 5 across the top, and 3 teeth of 3 squares hanging down.",
+  "That's fourteen squares. The first gives four, and the other thirteen add two each.": "That's 14 squares. The first gives 4, and the other 13 add 2 each.",
+  "Four plus twenty-six gives a perimeter of <short pause>": "4 plus 26 gives a perimeter of…",
+  "Thirty!": "30!",
+  "Can anything beat it? The dots split into fifteen green and fifteen purple. Two times fifteen is thirty.": "Can anything beat it? The dots split into 15 green and 15 purple. 2 times 15 is 30.",
+  "The big idea: each shared side costs two, so spread the squares out like a comb.": "The big idea: each shared side costs 2, so spread the squares out like a comb.",
+  "No holes? Then color the dots: the fence gets at most two steps per dot of the rarer color.": "No holes? Then color the dots: the fence gets at most 2 steps per dot of the rarer color.",
+  "Sketch a comb of your own on squared paper. See how far your fence goes!": "Sketch a comb of your own on squared paper. See how far your fence goes!"
+ }
+}

@@ -1,0 +1,182 @@
+{
+  "title": "Cut at Every Mark: How Many Shortest Pieces? | AMC 8 Number Theory",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.2,
+      "lines": [
+        "A carpenter marks one stick in red and in blue, then saws at every mark."
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.5,
+      "lines": [
+        "In this AMC 8-style question, red marks split the stick into twenty equal parts.",
+        "Blue marks split the same stick into twenty-eight equal parts.",
+        "The stick is cut at every mark. How many of the pieces have the shortest length?",
+        "The choices are two, four, eight, twelve, and forty-four.",
+        "Hi, I'm Vantee."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Two kinds of marks, with two different spacings. So some pieces come out longer, and some shorter.",
+        "Our job: find the shortest length, then count how many pieces have it."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-ruler",
+      "chapter": "Solution 1: one shared ruler",
+      "hold": 0.5,
+      "lines": [
+        "Welcome back! Fractions like one twentieth get messy. Let's use a ruler that fits both colors.",
+        "Twenty is four times five. Twenty-eight is four times seven.",
+        "So make the stick four times five times seven: one hundred forty units long.",
+        "Each red part is one hundred forty over twenty: seven units.",
+        "Each blue part is one hundred forty over twenty-eight: five units.",
+        "So red marks sit on multiples of seven, and blue marks on multiples of five."
+      ]
+    },
+    {
+      "id": "sol1-stretch",
+      "hold": 0.5,
+      "lines": [
+        "Where do the colors meet? On multiples of both seven and five: thirty-five, seventy, and one hundred five.",
+        "Those three shared marks make four matching stretches of thirty-five. Let's zoom into the first one.",
+        "Blue marks: five, ten, fifteen, twenty, twenty-five, and thirty.",
+        "Red marks: seven, fourteen, twenty-one, and twenty-eight."
+      ]
+    },
+    {
+      "id": "sol1-gaps",
+      "hold": 1.0,
+      "lines": [
+        "Now read the gaps from left to right: five, two, three, four, one, five.",
+        "Then one, four, three, two, and five.",
+        "Every mark sits on a whole number, so no piece can be shorter than one unit.",
+        "One unit shows up twice: fourteen to fifteen, and twenty to twenty-one.",
+        "Two shortest pieces in each stretch, times four stretches.",
+        "The answer is <short pause>",
+        "eight! Choice C."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: hunt for neighbors",
+      "hold": 1.0,
+      "lines": [
+        "Here's a faster hunt. A one-unit piece needs a red mark right next to a blue mark.",
+        "Blue marks are multiples of five, so they end in zero or five.",
+        "Seven misses: six and eight aren't blue. But fourteen sits by fifteen, and twenty-one by twenty.",
+        "Twenty red parts means nineteen red marks inside, from seven up to one hundred thirty-three.",
+        "Hits: fourteen, twenty-one, forty-nine, fifty-six, eighty-four, ninety-one, one hundred nineteen, one hundred twenty-six.",
+        "No red mark has blue on both sides, because blue marks are five apart. So that's eight pieces again!",
+        "When would you pick this one? When you only need the shortest pieces, not every gap."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice A, two, is the count inside just one stretch. Don't forget the other three!",
+        "Choice E, forty-four, counts every piece, short or long.",
+        "Nineteen red plus twenty-seven blue, minus three shared, is forty-three marks. That cuts forty-four pieces.",
+        "Choice B, four, is what you'd get if you counted the stretches instead of the short pieces.",
+        "Choice D, twelve, is what you'd get counting the LONGEST pieces, five units: three per stretch, times four."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: fifteen and nine",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! New stick: red marks split it into fifteen equal parts, and blue marks into nine.",
+        "It's cut at every mark. How many pieces have the shortest length?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and work it out!"
+      ]
+    },
+    {
+      "id": "variant-sol",
+      "hold": 1.2,
+      "lines": [
+        "Fifteen is three times five, and nine is three times three. Three times five times three is forty-five.",
+        "So use forty-five units. Red parts are three units long, and blue parts are five.",
+        "Shared marks land on multiples of fifteen: fifteen and thirty. That makes three stretches.",
+        "In the first stretch, blue marks are at five and ten, and red marks are at three, six, nine and twelve.",
+        "The gaps are three, two, one, three, one, two, three. Two one-unit pieces per stretch.",
+        "Two per stretch, times three stretches.",
+        "That's <short pause>",
+        "six!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 2.5,
+      "lines": [
+        "The big idea: measure both splits with one shared unit, so every mark lands on a whole number.",
+        "Find where the pattern repeats, count the shortest pieces in one stretch, then multiply by the stretches.",
+        "Grab a ruler and two colors, and invent your own. See you next time!"
+      ]
+    }
+  ],
+  "captions": {
+    "In this AMC 8-style question, red marks split the stick into twenty equal parts.": "In this AMC 8-style question, red marks split the stick into 20 equal parts.",
+    "Blue marks split the same stick into twenty-eight equal parts.": "Blue marks split the same stick into 28 equal parts.",
+    "The choices are two, four, eight, twelve, and forty-four.": "The choices are 2, 4, 8, 12, and 44.",
+    "Two kinds of marks, with two different spacings. So some pieces come out longer, and some shorter.": "Two kinds of marks, with two different spacings. So some pieces come out longer, and some shorter.",
+    "Twenty is four times five. Twenty-eight is four times seven.": "20 is 4 times 5. 28 is 4 times 7.",
+    "So make the stick four times five times seven: one hundred forty units long.": "So make the stick 4 times 5 times 7: 140 units long.",
+    "Each red part is one hundred forty over twenty: seven units.": "Each red part is 140 over 20: 7 units.",
+    "Each blue part is one hundred forty over twenty-eight: five units.": "Each blue part is 140 over 28: 5 units.",
+    "So red marks sit on multiples of seven, and blue marks on multiples of five.": "So red marks sit on multiples of 7, and blue marks on multiples of 5.",
+    "Those three shared marks make four matching stretches of thirty-five. Let's zoom into the first one.": "Those 3 shared marks make 4 matching stretches of 35. Let's zoom into the first one.",
+    "Blue marks: five, ten, fifteen, twenty, twenty-five, and thirty.": "Blue marks: 5, 10, 15, 20, 25, and 30.",
+    "Red marks: seven, fourteen, twenty-one, and twenty-eight.": "Red marks: 7, 14, 21, and 28.",
+    "Then one, four, three, two, and five.": "Then 1, 4, 3, 2, and 5.",
+    "One unit shows up twice: fourteen to fifteen, and twenty to twenty-one.": "One unit shows up twice: 14 to 15, and 20 to 21.",
+    "Two shortest pieces in each stretch, times four stretches.": "Two shortest pieces in each stretch, times 4 stretches.",
+    "Blue marks are multiples of five, so they end in zero or five.": "Blue marks are multiples of 5, so they end in zero or 5.",
+    "Seven misses: six and eight aren't blue. But fourteen sits by fifteen, and twenty-one by twenty.": "Seven misses: 6 and 8 aren't blue. But 14 sits by 15, and 21 by 20.",
+    "Twenty red parts means nineteen red marks inside, from seven up to one hundred thirty-three.": "20 red parts means 19 red marks inside, from 7 up to 133.",
+    "No red mark has blue on both sides, because blue marks are five apart. So that's eight pieces again!": "No red mark has blue on both sides, because blue marks are 5 apart. So that's 8 pieces again!",
+    "Choice A, two, is the count inside just one stretch. Don't forget the other three!": "Choice A, 2, is the count inside just one stretch. Don't forget the other 3!",
+    "Choice E, forty-four, counts every piece, short or long.": "Choice E, 44, counts every piece, short or long.",
+    "Nineteen red plus twenty-seven blue, minus three shared, is forty-three marks. That cuts forty-four pieces.": "19 red plus 27 blue, minus 3 shared, is 43 marks. That cuts 44 pieces.",
+    "Choice B, four, is what you'd get if you counted the stretches instead of the short pieces.": "Choice B, 4, is what you'd get if you counted the stretches instead of the short pieces.",
+    "Choice D, twelve, is what you'd get counting the LONGEST pieces, five units: three per stretch, times four.": "Choice D, 12, is what you'd get counting the LONGEST pieces, 5 units: 3 per stretch, times 4.",
+    "Your turn! New stick: red marks split it into fifteen equal parts, and blue marks into nine.": "Your turn! New stick: red marks split it into 15 equal parts, and blue marks into 9.",
+    "Fifteen is three times five, and nine is three times three. Three times five times three is forty-five.": "15 is 3 times 5, and 9 is 3 times 3. 3 times 5 times 3 is 45.",
+    "So use forty-five units. Red parts are three units long, and blue parts are five.": "So use 45 units. Red parts are 3 units long, and blue parts are 5.",
+    "Shared marks land on multiples of fifteen: fifteen and thirty. That makes three stretches.": "Shared marks land on multiples of 15: 15 and 30. That makes 3 stretches.",
+    "In the first stretch, blue marks are at five and ten, and red marks are at three, six, nine and twelve.": "In the first stretch, blue marks are at 5 and 10, and red marks are at 3, 6, 9 and 12.",
+    "The gaps are three, two, one, three, one, two, three. Two one-unit pieces per stretch.": "The gaps are 3, 2, 1, 3, 1, 2, 3. Two one-unit pieces per stretch.",
+    "Two per stretch, times three stretches.": "Two per stretch, times 3 stretches.",
+    "Grab a ruler and two colors, and invent your own. See you next time!": "Grab a ruler and two colors, and invent your own. See you next time!",
+    "Where do the colors meet? On multiples of both seven and five: thirty-five, seventy, and one hundred five.": "Where do the colors meet? On multiples of both 7 and 5: 35, 70, and 105.",
+    "The answer is <short pause>": "The answer is...",
+    "That's <short pause>": "That's..."
+  }
+}

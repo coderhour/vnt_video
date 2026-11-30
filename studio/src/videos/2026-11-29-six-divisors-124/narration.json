@@ -1,0 +1,192 @@
+{
+ "title": "Six Divisors That Add Up to 124 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Guess the number: its six divisors add up to exactly one hundred twenty-four."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a number has exactly six positive divisors, and they add up to one hundred twenty-four.",
+    "What is the number? Forty-five, forty-eight, seventy-five, ninety-two, or ninety-eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor divides the number with nothing left over. One and the number itself both count.",
+    "So we need two things at once: exactly six divisors, and a total of one hundred twenty-four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-grid",
+   "chapter": "Solution 1: the divisor grid",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, what does a number with six divisors look like? Take twelve: two times two times three.",
+    "Make a grid. Rows for one, two and four, columns for one and three. Each cell multiplies its row by its column.",
+    "Three rows times two columns: six cells. They're the six divisors of twelve: one, two, three, four, six, twelve.",
+    "Six cells can be three by two, or one long strip of six. A third prime would already make eight cells.",
+    "Three by two means a prime squared times a different prime. A strip of six means a prime to the fifth power."
+   ]
+  },
+  {
+   "id": "sol1-strip",
+   "hold": 0.6,
+   "lines": [
+    "Try the strip first. Two to the fifth: one, two, four, eight, sixteen, thirty-two. They add to only sixty-three.",
+    "Three to the fifth is two hundred forty-three, already past one hundred twenty-four. So it's the three by two grid."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 0.6,
+   "lines": [
+    "Call the squared prime p, and the other prime q. The rows are one, p, p squared. Columns: one and q.",
+    "The first column adds to one plus p plus p squared. The second column is each of those times q.",
+    "So the whole grid adds to one plus p plus p squared, times one plus q. That must be one hundred twenty-four.",
+    "Check it on twelve: seven times four is twenty-eight, and its six divisors add to twenty-eight too!"
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 1.2,
+   "lines": [
+    "Now split one hundred twenty-four into factors: two times two times thirty-one.",
+    "Look at p squared plus p. That's p times the next number up. Two neighbors, so one of them is even.",
+    "Add one, and one plus p plus p squared is always odd. The odd factors of one hundred twenty-four are one and thirty-one.",
+    "One is too small, so it's thirty-one. Then p squared plus p is thirty, and five times six is thirty. So p is five.",
+    "One plus q is one hundred twenty-four over thirty-one, which is four. So q is three.",
+    "The number is five squared times three, which is…",
+    "Seventy-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: test the choices",
+   "hold": 0.8,
+   "lines": [
+    "Got choices? Test them, but count the divisors before you add. Counting is quicker.",
+    "Forty-eight is two to the fourth times three: five rows times two columns, ten divisors. Out!",
+    "Forty-five, ninety-two and ninety-eight each have six divisors. Their totals are seventy-eight, one hundred sixty-eight and one hundred seventy-one.",
+    "Seventy-five: one, three, five, fifteen, twenty-five, seventy-five. Those add to one hundred twenty-four!",
+    "When would you pick this one? When the choices are small and quick to factor."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Here's the sneakiest trap. Add up the divisors of forty-eight.",
+    "One, two, three, four, six, eight, twelve, sixteen, twenty-four, forty-eight. That's one hundred twenty-four too!",
+    "The sum matches, but those are ten divisors, not six. Always check BOTH conditions.",
+    "Forty-five uses the same primes, three and five. That's what you'd get if you squared the wrong one.",
+    "Three squared times five: thirteen times six, so its divisors add to seventy-eight.",
+    "Ninety-two and ninety-eight are even, so half of each is a divisor. Ninety-two plus forty-six is already one hundred thirty-eight.",
+    "Ninety-eight plus forty-nine is one hundred forty-seven. Both pass one hundred twenty-four before we even finish."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new total",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A number has exactly six positive divisors, and they add up to eighty-four. What is the number?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New total: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Two to the fifth adds up to sixty-three, which is too small. Three to the fifth is too big. So it's the grid again.",
+    "Eighty-four is two times two times three times seven. Its odd factors are one, three, seven and twenty-one.",
+    "One plus p plus p squared can be seven, thirteen, thirty-one, and so on. Only seven is on the list, so p is two.",
+    "One plus q is eighty-four over seven, which is twelve. So q is eleven.",
+    "The number is two squared times eleven, which is…",
+    "Forty-four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: six divisors means a prime squared times another prime, or a prime to the fifth.",
+    "For the grid shape, the total is one plus p plus p squared, times one plus q. Match it to the target.",
+    "And always check both: the count and the sum. Forty-eight passes only one!",
+    "Next time you meet a number, draw its divisor grid. Happy factoring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Guess the number: its six divisors add up to exactly one hundred twenty-four.": "Guess the number: its 6 divisors add up to exactly 124.",
+  "Today's AMC 8-style puzzle: a number has exactly six positive divisors, and they add up to one hundred twenty-four.": "Today's AMC 8-style puzzle: a number has exactly 6 positive divisors, and they add up to 124.",
+  "What is the number? Forty-five, forty-eight, seventy-five, ninety-two, or ninety-eight?": "What is the number? 45, 48, 75, 92, or 98?",
+  "So we need two things at once: exactly six divisors, and a total of one hundred twenty-four.": "So we need two things at once: exactly 6 divisors, and a total of 124.",
+  "Welcome back! First, what does a number with six divisors look like? Take twelve: two times two times three.": "Welcome back! First, what does a number with 6 divisors look like? Take 12: 2 times 2 times 3.",
+  "Make a grid. Rows for one, two and four, columns for one and three. Each cell multiplies its row by its column.": "Make a grid. Rows for 1, 2 and 4, columns for 1 and 3. Each cell multiplies its row by its column.",
+  "Three rows times two columns: six cells. They're the six divisors of twelve: one, two, three, four, six, twelve.": "3 rows times 2 columns: 6 cells. They're the 6 divisors of 12: 1, 2, 3, 4, 6, 12.",
+  "Six cells can be three by two, or one long strip of six. A third prime would already make eight cells.": "6 cells can be 3 by 2, or one long strip of 6. A third prime would already make 8 cells.",
+  "Three by two means a prime squared times a different prime. A strip of six means a prime to the fifth power.": "3 by 2 means a prime squared times a different prime. A strip of 6 means a prime to the fifth power.",
+  "Try the strip first. Two to the fifth: one, two, four, eight, sixteen, thirty-two. They add to only sixty-three.": "Try the strip first. 2 to the fifth: 1, 2, 4, 8, 16, 32. They add to only 63.",
+  "Three to the fifth is two hundred forty-three, already past one hundred twenty-four. So it's the three by two grid.": "3 to the fifth is 243, already past 124. So it's the 3 by 2 grid.",
+  "Call the squared prime p, and the other prime q. The rows are one, p, p squared. Columns: one and q.": "Call the squared prime p, and the other prime q. The rows are 1, p, p squared. Columns: 1 and q.",
+  "The first column adds to one plus p plus p squared. The second column is each of those times q.": "The first column adds to 1 plus p plus p squared. The second column is each of those times q.",
+  "So the whole grid adds to one plus p plus p squared, times one plus q. That must be one hundred twenty-four.": "So the whole grid adds to 1 plus p plus p squared, times 1 plus q. That must be 124.",
+  "Check it on twelve: seven times four is twenty-eight, and its six divisors add to twenty-eight too!": "Check it on 12: 7 times 4 is 28, and its 6 divisors add to 28 too!",
+  "Now split one hundred twenty-four into factors: two times two times thirty-one.": "Now split 124 into factors: 2 times 2 times 31.",
+  "Add one, and one plus p plus p squared is always odd. The odd factors of one hundred twenty-four are one and thirty-one.": "Add 1, and 1 plus p plus p squared is always odd. The odd factors of 124 are 1 and 31.",
+  "One is too small, so it's thirty-one. Then p squared plus p is thirty, and five times six is thirty. So p is five.": "1 is too small, so it's 31. Then p squared plus p is 30, and 5 times 6 is 30. So p is 5.",
+  "One plus q is one hundred twenty-four over thirty-one, which is four. So q is three.": "1 plus q is 124 over 31, which is 4. So q is 3.",
+  "The number is five squared times three, which is…": "The number is 5 squared times 3, which is…",
+  "Seventy-five!": "75!",
+  "Forty-eight is two to the fourth times three: five rows times two columns, ten divisors. Out!": "48 is 2 to the fourth times 3: 5 rows times 2 columns, 10 divisors. Out!",
+  "Forty-five, ninety-two and ninety-eight each have six divisors. Their totals are seventy-eight, one hundred sixty-eight and one hundred seventy-one.": "45, 92 and 98 each have 6 divisors. Their totals are 78, 168 and 171.",
+  "Seventy-five: one, three, five, fifteen, twenty-five, seventy-five. Those add to one hundred twenty-four!": "75: 1, 3, 5, 15, 25, 75. Those add to 124!",
+  "Here's the sneakiest trap. Add up the divisors of forty-eight.": "Here's the sneakiest trap. Add up the divisors of 48.",
+  "One, two, three, four, six, eight, twelve, sixteen, twenty-four, forty-eight. That's one hundred twenty-four too!": "1, 2, 3, 4, 6, 8, 12, 16, 24, 48. That's 124 too!",
+  "The sum matches, but those are ten divisors, not six. Always check BOTH conditions.": "The sum matches, but those are 10 divisors, not 6. Always check BOTH conditions.",
+  "Forty-five uses the same primes, three and five. That's what you'd get if you squared the wrong one.": "45 uses the same primes, 3 and 5. That's what you'd get if you squared the wrong one.",
+  "Three squared times five: thirteen times six, so its divisors add to seventy-eight.": "3 squared times 5: 13 times 6, so its divisors add to 78.",
+  "Ninety-two and ninety-eight are even, so half of each is a divisor. Ninety-two plus forty-six is already one hundred thirty-eight.": "92 and 98 are even, so half of each is a divisor. 92 plus 46 is already 138.",
+  "Ninety-eight plus forty-nine is one hundred forty-seven. Both pass one hundred twenty-four before we even finish.": "98 plus 49 is 147. Both pass 124 before we even finish.",
+  "Your turn! A number has exactly six positive divisors, and they add up to eighty-four. What is the number?": "Your turn! A number has exactly 6 positive divisors, and they add up to 84. What is the number?",
+  "Two to the fifth adds up to sixty-three, which is too small. Three to the fifth is too big. So it's the grid again.": "2 to the fifth adds up to 63, which is too small. 3 to the fifth is too big. So it's the grid again.",
+  "Eighty-four is two times two times three times seven. Its odd factors are one, three, seven and twenty-one.": "84 is 2 times 2 times 3 times 7. Its odd factors are 1, 3, 7 and 21.",
+  "One plus p plus p squared can be seven, thirteen, thirty-one, and so on. Only seven is on the list, so p is two.": "1 plus p plus p squared can be 7, 13, 31, and so on. Only 7 is on the list, so p is 2.",
+  "One plus q is eighty-four over seven, which is twelve. So q is eleven.": "1 plus q is 84 over 7, which is 12. So q is 11.",
+  "The number is two squared times eleven, which is…": "The number is 2 squared times 11, which is…",
+  "Forty-four!": "44!",
+  "The big idea: six divisors means a prime squared times another prime, or a prime to the fifth.": "The big idea: 6 divisors means a prime squared times another prime, or a prime to the fifth.",
+  "For the grid shape, the total is one plus p plus p squared, times one plus q. Match it to the target.": "For the grid shape, the total is 1 plus p plus p squared, times 1 plus q. Match it to the target.",
+  "And always check both: the count and the sum. Forty-eight passes only one!": "And always check both: the count and the sum. 48 passes only one!"
+ }
+}

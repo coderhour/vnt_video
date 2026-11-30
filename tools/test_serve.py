@@ -55,6 +55,12 @@ with tempfile.TemporaryDirectory() as tmp:  # full video not on YouTube yet -> r
     real_root, youtube.ROOT = youtube.ROOT, Path(tmp)
     (Path(tmp) / "videos/s").mkdir(parents=True)
     (Path(tmp) / "videos/s/meta.json").write_text('{"short": {"title": "t"}}')
+    try:  # short-only entry (no long video at all): not blocked on a full video, stops only at the missing short.mp4
+        youtube.upload_short("s")
+        raise AssertionError("uploaded without a short.mp4")
+    except RuntimeError as e:
+        assert "no short.mp4" in str(e)
+    (Path(tmp) / "videos/s/video.mp4").write_bytes(b"")
     try:
         youtube.upload_short("s")
         raise AssertionError("short uploaded before the full video")
@@ -77,6 +83,20 @@ assert "utm_campaign=x-y" in youtube.footer("x-y", "video") and "{" not in youtu
 assert "College Board" in youtube.footer("x", "video", {"question_id": "sat_math_mixed_template:c1-1"}) and "MAA" not in youtube.footer("x", "video", {"contest": "SAT"})
 assert youtube.contest({"question_id": "amc_practice_amc8_x:c1"}) == "AMC 8"
 assert youtube.contest({"contest": "AMC 10"}) == "AMC 10"
+sci = {"question_id": "science_fun_facts:f-001"}
+assert youtube.contest(sci) == "Science" and "AMC" not in youtube.footer("x", "short", sci) and "MAA" not in youtube.footer("x", "video", sci)
+assert "AMC 8" not in youtube.tags(sci) and youtube.tags({**sci, "tags": ["t"]}) == ["t"]
+assert youtube.channel(sci) == "science" and youtube.channel({"question_id": "amc_practice_amc8_x:c1"}) == "main"
+youtube.CHANNEL.set("science")  # a science call never borrows the main login
+if not youtube.CHANNELS["science"].exists():
+    try:
+        youtube.access_token(); raise AssertionError("science fell back to main")
+    except RuntimeError as e:
+        assert "auth science" in str(e)
+youtube.CHANNEL.set("main")
+assert youtube.short_description({"short": {"description": "Hi\n\nFull lesson: {full_video_url}\n\n#x"}}) == "Hi\n\n#x"
+assert youtube.short_description({"youtube_id": "v", "short": {"description": "a {full_video_url}"}}) == "a https://www.youtube.com/watch?v=v"
+assert youtube.short_only("no-such-slug", {}) and not youtube.short_only("no-such-slug", {"mp4": "pending"})
 print("ok youtube")
 
 with tempfile.TemporaryDirectory() as tmp:  # republish: new short saved, old one private and kept under short.replaced
@@ -189,3 +209,29 @@ s = next(m.parent.name for m in serve.VIDEOS.glob("*/meta.json") if '"pending"' 
 f = serve.player_bundle(s); f.unlink(); f = serve.player_bundle(s)
 t = f.stat().st_mtime; assert serve.player_bundle(s).stat().st_mtime == t and b"VntVideoExplainer" in f.read_bytes()
 print("ok review player")
+with tempfile.TemporaryDirectory() as d:  # download names
+    serve.VIDEOS = Path(d)
+    (Path(d) / "a").mkdir()
+    (Path(d) / "a" / "meta.json").write_text(json.dumps({"title": "Five More: Minutes?", "short": {"title": '"Five more minutes." Sound familiar? #Shorts'},
+                                                        "cn": {"video": {"title": "多五分钟"}}}))
+    assert serve.download_name("/videos/a/video.mp4") == "Five_More_Minutes.mp4"
+    assert serve.download_name("/videos/a/short.mp4") == "Five_more_minutes._Sound_familiar_Shorts.mp4"
+    assert serve.download_name("/videos/a/video-portrait.mp4") == "Five_More_Minutes_portrait.mp4"
+    assert serve.download_name("/videos/a/promo/short.mp4") == "Five_more_minutes._Sound_familiar_Shorts_promo.mp4"
+    assert serve.download_name("/videos/a/video-cn.mp4") == "多五分钟.mp4"
+    assert serve.download_name("/videos/a/poster.jpg") is None and serve.download_name("/videos/../x/video.mp4") is None
+    assert serve.download_name("/videos/nometa/video.mp4") is None  # no such video folder
+print("ok download names")
+
+# retention: a 100 s video, 2 scenes; flat 100% then a 10-point cliff at 60 s in the second scene's line
+tl = {"fps": 10, "durationInFrames": 1000, "scenes": [
+    {"id": "intro", "chapter": "The question", "from": 0, "frames": 500, "lines": [{"text": "Hi", "from": 0, "frames": 100}]},
+    {"id": "solve", "from": 500, "frames": 500, "lines": [{"text": "a", "from": 0, "frames": 50}, {"text": "the long setup", "caption": "the long setup", "from": 50, "frames": 450}]}]}
+rows = [[i / 100, (1.0 if i <= 60 else 0.9) - 0.001 * i, 0.4] for i in range(1, 101)]
+r = youtube.analyze_retention(rows, tl)
+assert r["hook_s"] == 30 and r["hook_lost"] < 5 and r["vs_similar"] == 0.4, r
+assert r["cliffs"][0]["scene"] == "solve" and r["cliffs"][0]["said"] == "the long setup" and r["cliffs"][0]["at"] == 60.0, r["cliffs"]
+assert "60.0 s in 'solve'" in r["fix_first"] and [s["scene"] for s in r["scenes"]] == ["intro", "solve"], r
+r = youtube.analyze_retention([[i / 100, 1.0 - 0.006 * i] for i in range(1, 101)], tl | {"durationInFrames": 400})  # a 40 s short leaking early
+assert r["hook_s"] == 3 and r["vs_similar"] is None and r["cliffs"] == [], r
+print("ok retention")

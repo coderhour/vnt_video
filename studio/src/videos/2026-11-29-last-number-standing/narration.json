@@ -1,0 +1,162 @@
+{
+ "title": "Erase 2, Write the Difference: What's Left? | AMC 8 Parity",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Trade two numbers for their difference, over and over. Which can end up last?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The numbers one to eight are on a board. Omar erases two and writes their positive difference.",
+    "If the two are equal, he writes zero. He keeps going until one number is left.",
+    "How many different final numbers are possible? Four, five, eight, nine, or eighteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we don't want one answer. We want every number that could be the last one left.",
+    "Equal numbers leave a zero on the board. That zero stays in the game like any other number."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: odd or even, then build",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The board changes every step. So let's hunt for something that doesn't.",
+    "Look at the total of the board. One plus two, and so on up to eight, makes thirty-six.",
+    "Say Omar erases seven and three. The total loses ten, and gains their difference, four.",
+    "Now the total is thirty. It dropped by six: twice the smaller number, three.",
+    "That happens every time: the total drops by twice the smaller number. Twice anything is even.",
+    "So the total stays even. At the end, the total is just the last number, so it's even too!"
+   ]
+  },
+  {
+   "id": "sol1-max",
+   "hold": 0.6,
+   "lines": [
+    "How big can it get? A difference is never bigger than the larger of the two numbers.",
+    "So nothing on the board ever passes eight.",
+    "That leaves zero, two, four, six and eight. But can Omar really make each one?"
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 1.2,
+   "lines": [
+    "Start with zero. Pair up neighbors: two minus one, four minus three, six minus five, eight minus seven.",
+    "That's four ones. One minus one is zero, twice. Then zero minus zero is zero!",
+    "Now a trick for the others. Set your target aside, say six, and shrink the rest down to zero.",
+    "The rest are one, two, three, four, five, seven and eight. Pair three with two, five with four, eight with seven.",
+    "Those make three ones, plus the one already there. Four ones make zero, like before.",
+    "Last step: six minus zero is six. It works!",
+    "The same trick works for two, four and eight. Take out an even number, and neat neighbor pairs are left.",
+    "Every candidate can be made. So the number of different final numbers is…",
+    "Five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: plus and minus signs",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way to see the even rule. Every step is a subtraction.",
+    "Say eight minus seven, then five minus that. That's five, minus eight, plus seven.",
+    "So the last number is one, two, three, up to eight, each with a plus or a minus sign in front.",
+    "With all plus signs, that's thirty-six. Flip plus five to minus five, and it drops by ten, twice five.",
+    "Every flip is an even jump. So every sign pattern lands on an even number.",
+    "When would you pick it? When a process only adds and subtracts, and you want odd or even."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, four, counts two, four, six and eight, but forgets zero. We made zero with four ones!",
+    "Choice C, eight, counts every number from one to eight. Choice D, nine, counts zero to eight.",
+    "Both forget the even rule. A final seven, or any odd number, can never happen.",
+    "Choice E, eighteen, comes from halving the total, thirty-six. But every result sits between zero and eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to six",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same game, but now the board has the numbers one to six.",
+    "How many different final numbers are possible?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to six: the answer",
+   "hold": 0.8,
+   "lines": [
+    "One plus two, and so on up to six, makes twenty-one. That total is odd, so the last number is odd too.",
+    "Nothing passes six, so the candidates are one, three and five. Let's build them.",
+    "For five: five minus four, and three minus two, make two ones. They cancel. Then six minus one is five.",
+    "For three: six minus three. Then five minus four and two minus one make two ones. Three is left.",
+    "For one: pair neighbors into three ones. One minus one is zero, and one minus zero is one.",
+    "All of them work. So the number of different final numbers is…",
+    "Three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find what never changes. Here, the total never switches between odd and even.",
+    "Then add a size limit, and build every candidate to prove it really happens.",
+    "Grab eight number cards and play it out yourself. May your last number be even!"
+   ]
+  }
+ ],
+ "captions": {
+  "The numbers one to eight are on a board. Omar erases two and writes their positive difference.": "The numbers 1 to 8 are on a board. Omar erases 2 and writes their positive difference.",
+  "If the two are equal, he writes zero. He keeps going until one number is left.": "If the 2 are equal, he writes 0. He keeps going until one number is left.",
+  "Equal numbers leave a zero on the board. That zero stays in the game like any other number.": "Equal numbers leave a 0 on the board. That 0 stays in the game like any other number.",
+  "Look at the total of the board. One plus two, and so on up to eight, makes thirty-six.": "Look at the total of the board. 1 plus 2, and so on up to 8, makes 36.",
+  "Start with zero. Pair up neighbors: two minus one, four minus three, six minus five, eight minus seven.": "Start with 0. Pair up neighbors: 2 minus 1, 4 minus 3, 6 minus 5, 8 minus 7.",
+  "That's four ones. One minus one is zero, twice. Then zero minus zero is zero!": "That's 4 ones. 1 minus 1 is 0, twice. Then 0 minus 0 is 0!",
+  "Now a trick for the others. Set your target aside, say six, and shrink the rest down to zero.": "Now a trick for the others. Set your target aside, say 6, and shrink the rest down to 0.",
+  "Those make three ones, plus the one already there. Four ones make zero, like before.": "Those make 3 ones, plus the 1 already there. 4 ones make 0, like before.",
+  "Last step: six minus zero is six. It works!": "Last step: 6 minus 0 is 6. It works!",
+  "Choice A, four, counts two, four, six and eight, but forgets zero. We made zero with four ones!": "Choice A, 4, counts 2, 4, 6 and 8, but forgets 0. We made 0 with 4 ones!",
+  "Choice C, eight, counts every number from one to eight. Choice D, nine, counts zero to eight.": "Choice C, 8, counts every number from 1 to 8. Choice D, 9, counts 0 to 8.",
+  "Choice E, eighteen, comes from halving the total, thirty-six. But every result sits between zero and eight.": "Choice E, 18, comes from halving the total, 36. But every result sits between 0 and 8.",
+  "Your turn! Same game, but now the board has the numbers one to six.": "Your turn! Same game, but now the board has the numbers 1 to 6.",
+  "One plus two, and so on up to six, makes twenty-one. That total is odd, so the last number is odd too.": "1 plus 2, and so on up to 6, makes 21. That total is odd, so the last number is odd too.",
+  "For five: six minus one. Then three minus two and five minus four make two ones. They cancel: five is left.": "For 5: 6 minus 1. Then 3 minus 2 and 5 minus 4 make 2 ones. They cancel: 5 is left.",
+  "For three: six minus three. Then five minus four and two minus one make two ones. Three is left.": "For 3: 6 minus 3. Then 5 minus 4 and 2 minus 1 make 2 ones. 3 is left.",
+  "For one: pair neighbors into three ones. One minus one is zero, and one minus zero is one.": "For 1: pair neighbors into 3 ones. 1 minus 1 is 0, and 1 minus 0 is 1."
+ }
+}
