@@ -1,0 +1,192 @@
+{
+ "title": "Cube Corners 1 to 8: Smallest Edge Sum | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Tag a cube's corners one to eight. How low can the edge score go?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 10-style puzzle. Put the numbers one through eight on the corners of a cube.",
+    "For each of the twelve edges, multiply the two numbers at its ends.",
+    "What is the smallest possible sum of the twelve products?",
+    "Choice A: one hundred eighty-four. B: one hundred ninety. C: one hundred ninety-six. D: two hundred. E: two hundred four."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So each corner gets its own number, and each edge scores its two end numbers multiplied.",
+    "Add up all twelve edge scores. We want that total as small as we can make it."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: keep the big numbers apart",
+   "hold": 0.5,
+   "lines": [
+    "Big times big is expensive. Eight times seven alone is fifty-six.",
+    "So let's try to keep five, six, seven and eight from ever sharing an edge.",
+    "Color the corners like a checkerboard. Every edge joins a purple corner to an orange one.",
+    "Four corners are purple and four are orange. No two purple corners share an edge.",
+    "So put one, two, three and four on purple, and five, six, seven and eight on orange.",
+    "Now every edge joins a small number to a big number. No big times big!"
+   ]
+  },
+  {
+   "id": "sol1-skip",
+   "hold": 0.5,
+   "lines": [
+    "Look at the corner with the eight. It touches three purple corners.",
+    "It misses just one purple corner: the one straight across the cube, its opposite corner.",
+    "Every corner works this way. It touches every corner of the other color except its opposite.",
+    "So which small number should eight skip? Every skipped product comes off the total.",
+    "Eight should skip four, the biggest small number. That saves eight times four, thirty-two.",
+    "In the same way, seven skips three, six skips two, and five skips one."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 2.0,
+   "lines": [
+    "Eight touches one, two and three. Eight times six is forty-eight.",
+    "Seven touches one, two and four. Seven times seven is forty-nine.",
+    "Six touches one, three and four. Six times eight is forty-eight.",
+    "Five touches two, three and four. Five times nine is forty-five.",
+    "Forty-eight plus forty-nine plus forty-eight plus forty-five. That's…",
+    "One hundred ninety!"
+   ]
+  },
+  {
+   "id": "sol2-formula",
+   "chapter": "Solution 2: one big product",
+   "hold": 0.5,
+   "lines": [
+    "Same checkerboard. Now multiply the purple total by the orange total.",
+    "That multiplies every purple number by every orange number: sixteen products in a four by four table.",
+    "Twelve of them are the edges. The other four pair up opposite corners.",
+    "So the edge sum is purple total times orange total, minus the four opposite-corner products."
+   ]
+  },
+  {
+   "id": "sol2-best",
+   "hold": 1.5,
+   "lines": [
+    "The two totals always add to thirty-six. Their product is smallest when they're far apart.",
+    "The smallest purple total is one plus two plus three plus four, which is ten. Orange gets twenty-six.",
+    "Ten times twenty-six is two hundred sixty.",
+    "Now we want the opposite-corner part BIG, so pair big with big: one with five, up to four with eight.",
+    "Five plus twelve plus twenty-one plus thirty-two is seventy.",
+    "Two hundred sixty minus seventy. One hundred ninety again!",
+    "What about a less lopsided split, like one, two, three and five on purple?",
+    "That's eleven times twenty-five, which is two hundred seventy-five.",
+    "Pair big with big again: four, twelve, twenty-one and forty make seventy-seven.",
+    "Two hundred seventy-five minus seventy-seven is one hundred ninety-eight. That is worse.",
+    "Check every split, and the others all land at one hundred ninety-eight or more.",
+    "When would you pick this one? When a messy sum of products folds into one big product."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Two hundred is the sneaky one. It's what you'd get by putting eight opposite one.",
+    "Those opposite products are eight, fourteen, eighteen and twenty. That's sixty, and two hundred sixty minus sixty is two hundred.",
+    "But skipping eight times one saves only eight. Eight should skip four instead.",
+    "One hundred eighty-four is what you'd get if three times seven slipped to twenty-seven. You'd subtract seventy-six.",
+    "One hundred ninety-six is what you'd get if two multiplied by six slipped to six. You'd subtract only sixty-four.",
+    "Two hundred four is what you'd get if three times seven slipped to seven. You'd subtract fifty-six.",
+    "So check the four opposite products: five, twelve, twenty-one and thirty-two make seventy."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: numbers two to nine",
+   "hold": 0.5,
+   "lines": [
+    "Your turn. Now put the numbers two through nine on the corners of the cube.",
+    "Same rule: multiply along each edge. What's the smallest possible sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two to nine: the answer",
+   "hold": 2.0,
+   "lines": [
+    "Small numbers on purple: two, three, four and five make fourteen. Orange makes thirty.",
+    "Fourteen times thirty is four hundred twenty.",
+    "Pair big with big: twelve plus twenty-one plus thirty-two plus forty-five is one hundred ten.",
+    "Four hundred twenty minus one hundred ten. So the answer is…",
+    "Three hundred ten!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: color the corners like a checkerboard.",
+    "Then the edge sum is one big product minus the opposite corners. Make the totals lopsided!",
+    "Keep that pencil moving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's the AMC 10-style puzzle. Put the numbers one through eight on the corners of a cube.": "Here's the AMC 10-style puzzle. Put the numbers 1 through 8 on the corners of a cube.",
+  "Big times big is expensive. Eight times seven alone is fifty-six.": "Big × big is expensive. 8 × 7 alone is 56.",
+  "Eight should skip four, the biggest small number. That saves eight times four, thirty-two.": "8 should skip 4, the biggest small number. That saves 8 × 4 = 32.",
+  "In the same way, seven skips three, six skips two, and five skips one.": "In the same way, 7 skips 3, 6 skips 2, and 5 skips 1.",
+  "Eight touches one, two and three. Eight times six is forty-eight.": "8 touches 1, 2 and 3. 8 × 6 = 48.",
+  "Seven touches one, two and four. Seven times seven is forty-nine.": "7 touches 1, 2 and 4. 7 × 7 = 49.",
+  "Six touches one, three and four. Six times eight is forty-eight.": "6 touches 1, 3 and 4. 6 × 8 = 48.",
+  "Five touches two, three and four. Five times nine is forty-five.": "5 touches 2, 3 and 4. 5 × 9 = 45.",
+  "Forty-eight plus forty-nine plus forty-eight plus forty-five. That's…": "48 + 49 + 48 + 45. That's…",
+  "That multiplies every purple number by every orange number: sixteen products in a four by four table.": "That multiplies every purple number by every orange number: 16 products in a 4 × 4 table.",
+  "So the edge sum is purple total times orange total, minus the four opposite-corner products.": "So the edge sum is purple total × orange total, minus the 4 opposite-corner products.",
+  "The smallest purple total is one plus two plus three plus four, which is ten. Orange gets twenty-six.": "The smallest purple total is 1 + 2 + 3 + 4 = 10. Orange gets 26.",
+  "Ten times twenty-six is two hundred sixty.": "10 × 26 = 260.",
+  "Now we want the opposite-corner part BIG, so pair big with big: one with five, up to four with eight.": "Now we want the opposite-corner part BIG, so pair big with big: 1 with 5, up to 4 with 8.",
+  "Five plus twelve plus twenty-one plus thirty-two is seventy.": "5 + 12 + 21 + 32 = 70.",
+  "Two hundred sixty minus seventy. One hundred ninety again!": "260 − 70. 190 again!",
+  "Two hundred is the sneaky one. It's what you'd get by putting eight opposite one.": "200 is the sneaky one. It's what you'd get by putting 8 opposite 1.",
+  "Those opposite products are eight, fourteen, eighteen and twenty. That's sixty, and two hundred sixty minus sixty is two hundred.": "Those opposite products are 8, 14, 18 and 20. That's 60, and 260 − 60 = 200.",
+  "But skipping eight times one saves only eight. Eight should skip four instead.": "But skipping 8 × 1 saves only 8. 8 should skip 4 instead.",
+  "One hundred eighty-four is what you'd get if three times seven slipped to twenty-seven. You'd subtract seventy-six.": "184 is what you'd get if 3 × 7 slipped to 27. You'd subtract 76.",
+  "One hundred ninety-six is what you'd get if two multiplied by six slipped to six. You'd subtract only sixty-four.": "196 is what you'd get if 2 × 6 slipped to 6. You'd subtract only 64.",
+  "Two hundred four is what you'd get if three times seven slipped to seven. You'd subtract fifty-six.": "204 is what you'd get if 3 × 7 slipped to 7. You'd subtract 56.",
+  "Fourteen times thirty is four hundred twenty.": "14 × 30 = 420.",
+  "Pair big with big: twelve plus twenty-one plus thirty-two plus forty-five is one hundred ten.": "Pair big with big: 12 + 21 + 32 + 45 = 110.",
+  "Four hundred twenty minus one hundred ten. So the answer is…": "420 − 110. So the answer is…",
+  "Tag a cube's corners one to eight. How low can the edge score go?": "Tag a cube's corners 1 to 8. How low can the edge score go?",
+  "That's eleven times twenty-five, which is two hundred seventy-five.": "That's 11 × 25 = 275.",
+  "Pair big with big again: four, twelve, twenty-one and forty make seventy-seven.": "Pair big with big again: 4 + 12 + 21 + 40 = 77.",
+  "Two hundred seventy-five minus seventy-seven is one hundred ninety-eight. That is worse.": "275 − 77 = 198. That is worse."
+ }
+}

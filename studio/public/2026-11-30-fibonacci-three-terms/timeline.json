@@ -1,0 +1,554 @@
+{
+ "fps": 30,
+ "durationInFrames": 11742,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 239,
+   "lines": [
+    {
+     "text": "Use these coins, never two neighbours. How many amounts up to one hundred take exactly three?",
+     "caption": "Use these coins, never 2 neighbours. How many amounts up to 100 take exactly 3?",
+     "file": "2026-11-30-fibonacci-three-terms/audio/a0c559ae0cfd094d.wav",
+     "from": 0,
+     "frames": 216
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 239,
+   "frames": 1145,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Here's the list, up to eighty-nine.",
+     "caption": "Here's the list, up to 89.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/7d3bb1974d5d291a.wav",
+     "from": 75,
+     "frames": 73
+    },
+    {
+     "text": "Every positive integer is a sum of different numbers from this list, in exactly one way,",
+     "caption": "Every positive integer is a sum of different numbers from this list, in exactly one way,",
+     "file": "2026-11-30-fibonacci-three-terms/audio/0f5d8d5b8c07dbc2.wav",
+     "from": 158,
+     "frames": 172
+    },
+    {
+     "text": "if no two of them are neighbours in the list.",
+     "caption": "if no 2 of them are neighbours in the list.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/99dcaa3b31e1852a.wav",
+     "from": 340,
+     "frames": 96
+    },
+    {
+     "text": "For example, one hundred is eighty-nine plus eight plus three.",
+     "caption": "For example, 100 is 89 plus 8 plus 3.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/5c8e77ab2a674b1b.wav",
+     "from": 446,
+     "frames": 157
+    },
+    {
+     "text": "For how many integers from one to one hundred does this sum have exactly three terms?",
+     "caption": "For how many integers from one to 100 does this sum have exactly 3 terms?",
+     "file": "2026-11-30-fibonacci-three-terms/audio/d629441c33eccf3f.wav",
+     "from": 613,
+     "frames": 195
+    },
+    {
+     "text": "Choice A: thirty-six. B: thirty-nine. C: forty-one. D: forty-three. E: forty-five.",
+     "caption": "Choice A: 36. B: 39. C: 41. D: 43. E: 45.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/e9e6a60393c806d4.wav",
+     "from": 818,
+     "frames": 279
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1384,
+   "frames": 822,
+   "lines": [
+    {
+     "text": "Each list number is used at most once, and neighbours like five and eight can't team up.",
+     "caption": "Each list number is used at most once, and neighbours like 5 and 8 can't team up.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/858b7b6791860720.wav",
+     "from": 0,
+     "frames": 196
+    },
+    {
+     "text": "Careful: one and two are neighbours too. So are two and three.",
+     "caption": "Careful: one and 2 are neighbours too. So are 2 and 3.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/8380055b020e8c08.wav",
+     "from": 205,
+     "frames": 150
+    },
+    {
+     "text": "Each amount has only one way. So instead of counting amounts, we count picks of three numbers.",
+     "caption": "Each amount has only one way. So instead of counting amounts, we count picks of 3 numbers.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/1a3d045e125e0c60.wav",
+     "from": 366,
+     "frames": 204
+    },
+    {
+     "text": "Three non-neighbours with a sum of one hundred or less. Each such pick is one amount.",
+     "caption": "3 non-neighbours with a sum of 100 or less. Each such pick is one amount.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/d881a34991739f49.wav",
+     "from": 579,
+     "frames": 201
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 2206,
+   "frames": 277,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-11-30-fibonacci-three-terms/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 104
+    }
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "kind": "scene",
+   "chapter": "Solution 1: sort by the biggest",
+   "from": 2483,
+   "frames": 1139,
+   "lines": [
+    {
+     "text": "Welcome back! Let's make a table, sorted by the biggest number in the pick.",
+     "caption": "Welcome back! Let's make a table, sorted by the biggest number in the pick.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/266d8f76772c401d.wav",
+     "from": 0,
+     "frames": 150
+    },
+    {
+     "text": "If the biggest is five or less, there's no room for two smaller non-neighbours.",
+     "caption": "If the biggest is 5 or less, there's no room for 2 smaller non-neighbours.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/44178902f709a7a8.wav",
+     "from": 161,
+     "frames": 149
+    },
+    {
+     "text": "Biggest eight: its neighbour five is out, so the others come from one, two, three.",
+     "caption": "Biggest 8: its neighbour 5 is out, so the others come from 1, 2, 3.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/1930e1f4e65292c6.wav",
+     "from": 320,
+     "frames": 200
+    },
+    {
+     "text": "One and two are neighbours, and so are two and three. Only one and three work. One pick.",
+     "caption": "One and 2 are neighbours, and so are 2 and 3. Only one and 3 work. One pick.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/6e141da303df504d.wav",
+     "from": 530,
+     "frames": 197
+    },
+    {
+     "text": "Biggest thirteen: the others come from one, two, three, five.",
+     "caption": "Biggest 13: the others come from 1, 2, 3, 5.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/7dda650700f1f2ff.wav",
+     "from": 737,
+     "frames": 183
+    },
+    {
+     "text": "One and three, one and five, two and five. Three picks.",
+     "caption": "One and 3, 1 and 5, 2 and 5. 3 picks.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/e46f67e9de852268.wav",
+     "from": 930,
+     "frames": 167
+    }
+   ]
+  },
+  {
+   "id": "sol1-pattern",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3622,
+   "frames": 1545,
+   "lines": [
+    {
+     "text": "Next, the biggest is twenty-one: one and three, one and five, one and eight, two and five, two and eight, three and eight. Six picks.",
+     "caption": "Next, the biggest is 21: one and 3, 1 and 5, 1 and 8, 2 and 5, 2 and 8, 3 and 8. 6 picks.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/c431c858ae4d3776.wav",
+     "from": 0,
+     "frames": 355
+    },
+    {
+     "text": "One, three, six. See a pattern? Each time, the pool of smaller numbers grows by one.",
+     "caption": "1, 3, 6. See a pattern? Each time, the pool of smaller numbers grows by one.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/34efa8dfee8761e5.wav",
+     "from": 365,
+     "frames": 258
+    },
+    {
+     "text": "The new number pairs with every older one except its neighbour.",
+     "caption": "The new number pairs with every older one except its neighbour.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/f71e43f5db79b179.wav",
+     "from": 633,
+     "frames": 122
+    },
+    {
+     "text": "So we add two, then three, then four, then five: one, three, six, ten, fifteen.",
+     "caption": "So we add 2, then 3, then 4, then 5: 1, 3, 6, 10, 15.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/00c70a25033d9fdf.wav",
+     "from": 765,
+     "frames": 328
+    },
+    {
+     "text": "Biggest thirty-four gives ten picks. Biggest fifty-five gives fifteen.",
+     "caption": "Biggest 34 gives 10 picks. Biggest 55 gives 15.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/34638d8efaedab45.wav",
+     "from": 1103,
+     "frames": 159
+    },
+    {
+     "text": "Their sums are safe: the largest is fifty-five plus twenty-one plus eight, eighty-four.",
+     "caption": "Their sums are safe: the largest is 55 plus 21 plus 8, 84.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/8a70f8dcd47e415a.wav",
+     "from": 1272,
+     "frames": 225
+    }
+   ]
+  },
+  {
+   "id": "sol1-89",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5167,
+   "frames": 913,
+   "lines": [
+    {
+     "text": "Now the biggest is eighty-nine. The other two must add to eleven or less.",
+     "caption": "Now the biggest is 89. The other 2 must add to 11 or less.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/40a7ccc95f9beade.wav",
+     "from": 0,
+     "frames": 163
+    },
+    {
+     "text": "Fifty-five is its neighbour, and thirteen or more is too big. So the pool is one, two, three, five, eight.",
+     "caption": "55 is its neighbour, and 13 or more is too big. So the pool is 1, 2, 3, 5, 8.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/024a9089e7129294.wav",
+     "from": 173,
+     "frames": 294
+    },
+    {
+     "text": "The non-neighbour pairs are the same six as before. The biggest, three plus eight, makes eleven.",
+     "caption": "The non-neighbour pairs are the same 6 as before. The biggest, 3 plus 8, makes 11.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/78c1bb607f65cf93.wav",
+     "from": 477,
+     "frames": 192
+    },
+    {
+     "text": "All six fit! And eighty-nine plus eight plus three is our example, one hundred.",
+     "caption": "All 6 fit! And 89 plus 8 plus 3 is our example, 100.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/981bb3bf05dabc30.wav",
+     "from": 680,
+     "frames": 185
+    }
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "kind": "scene",
+   "chapter": null,
+   "from": 6080,
+   "frames": 414,
+   "lines": [
+    {
+     "text": "Add the table: one plus three plus six plus ten plus fifteen plus six.",
+     "caption": "Add the table: one plus 3 plus 6 plus 10 plus 15 plus 6.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/fff00a0926c6b268.wav",
+     "from": 0,
+     "frames": 243
+    },
+    {
+     "text": "That makes\u2026",
+     "caption": "That makes\u2026",
+     "file": "2026-11-30-fibonacci-three-terms/audio/b1b534b95918c501.wav",
+     "from": 253,
+     "frames": 23
+    },
+    {
+     "text": "Forty-one! Choice C.",
+     "caption": "41! Choice C.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/397949f3db84ab76.wav",
+     "from": 286,
+     "frames": 74
+    }
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "kind": "scene",
+   "chapter": "Solution 2: the spacer trick",
+   "from": 6494,
+   "frames": 740,
+   "lines": [
+    {
+     "text": "Here's a faster way. Ask one question first: is eighty-nine used?",
+     "caption": "Here's a faster way. Ask one question first: is 89 used?",
+     "file": "2026-11-30-fibonacci-three-terms/audio/d1d71428f6d87f04.wav",
+     "from": 0,
+     "frames": 149
+    },
+    {
+     "text": "Without eighty-nine, the biggest sum is fifty-five plus twenty-one plus eight, eighty-four.",
+     "caption": "Without 89, the biggest sum is 55 plus 21 plus 8, 84.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/0347553af8e7d5a8.wav",
+     "from": 159,
+     "frames": 221
+    },
+    {
+     "text": "That's under one hundred, so EVERY pick of three non-neighbours works.",
+     "caption": "That's under 100, so EVERY pick of 3 non-neighbours works.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/346e3194cd94179c.wav",
+     "from": 389,
+     "frames": 146
+    },
+    {
+     "text": "So we just count picks of three non-neighbours from nine numbers in a row.",
+     "caption": "So we just count picks of 3 non-neighbours from 9 numbers in a row.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/962df25783be2000.wav",
+     "from": 545,
+     "frames": 153
+    }
+   ]
+  },
+  {
+   "id": "sol2-spacer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 7234,
+   "frames": 1365,
+   "lines": [
+    {
+     "text": "Here's the trick. After each of the first two picks, there must be a gap.",
+     "caption": "Here's the trick. After each of the first 2 picks, there must be a gap.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/a469afc0a96bc99a.wav",
+     "from": 0,
+     "frames": 159
+    },
+    {
+     "text": "Pull out one gap spot after each of them. Nine spots shrink to seven.",
+     "caption": "Pull out one gap spot after each of them. 9 spots shrink to 7.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/0a51ac9aac229673.wav",
+     "from": 168,
+     "frames": 167
+    },
+    {
+     "text": "Now ANY three of the seven spots work. Put the gaps back, and you get a different pick each time.",
+     "caption": "Now ANY 3 of the 7 spots work. Put the gaps back, and you get a different pick each time.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/57a5344a9b37d1fb.wav",
+     "from": 345,
+     "frames": 205
+    },
+    {
+     "text": "Three from seven is seven times six times five, over six. That's thirty-five.",
+     "caption": "3 from 7 is 7 times 6 times 5, over 6. That's 35.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/8e858c5f988e4ccc.wav",
+     "from": 560,
+     "frames": 192
+    },
+    {
+     "text": "And look: one plus three plus six plus ten plus fifteen is thirty-five too!",
+     "caption": "And look: one plus 3 plus 6 plus 10 plus 15 is 35 too!",
+     "file": "2026-11-30-fibonacci-three-terms/audio/ad956bef89de95db.wav",
+     "from": 762,
+     "frames": 202
+    },
+    {
+     "text": "Add the six picks with eighty-nine. Thirty-five plus six is forty-one again!",
+     "caption": "Add the 6 picks with 89. 35 plus 6 is 41 again!",
+     "file": "2026-11-30-fibonacci-three-terms/audio/d1c364dbf5549a10.wav",
+     "from": 974,
+     "frames": 163
+    },
+    {
+     "text": "When would you pick this one? When almost every pick fits, count them all at once.",
+     "caption": "When would you pick this one? When almost every pick fits, count them all at once.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/3a50720e719b431d.wav",
+     "from": 1147,
+     "frames": 164
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 8599,
+   "frames": 1013,
+   "lines": [
+    {
+     "text": "Choice A, thirty-six, is what you'd get if eighty-nine only counted the example, one hundred.",
+     "caption": "Choice A, 36, is what you'd get if 89 only counted the example, 100.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/e6838ec93b510527.wav",
+     "from": 0,
+     "frames": 190
+    },
+    {
+     "text": "Choice E, forty-five, is what you'd get if eighty-nine took all ten pairs from one, two, three, five, eight.",
+     "caption": "Choice E, 45, is what you'd get if 89 took all 10 pairs from 1, 2, 3, 5, 8.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/31a596341c3f6e74.wav",
+     "from": 200,
+     "frames": 244
+    },
+    {
+     "text": "That forgets the neighbour rule: four of those pairs are neighbours, like two and three.",
+     "caption": "That forgets the neighbour rule: 4 of those pairs are neighbours, like 2 and 3.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/6595dada7b6e0542.wav",
+     "from": 453,
+     "frames": 157
+    },
+    {
+     "text": "Choices B and D, thirty-nine and forty-three, are just two away from forty-one.",
+     "caption": "Choices B and D, 39 and 43, are just 2 away from 41.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/c04f4de9d30ede46.wav",
+     "from": 621,
+     "frames": 156
+    },
+    {
+     "text": "Two missed picks, or two extra ones, land there. A tidy table keeps you safe.",
+     "caption": "2 missed picks, or 2 extra ones, land there. A tidy table keeps you safe.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/749f6a91d8f86be7.wav",
+     "from": 787,
+     "frames": 172
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: up to sixty",
+   "from": 9612,
+   "frames": 326,
+   "lines": [
+    {
+     "text": "Your turn! Same list, same rules.",
+     "caption": "Your turn! Same list, same rules.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/339091a0836e7b79.wav",
+     "from": 0,
+     "frames": 95
+    },
+    {
+     "text": "For how many integers from one to sixty does the sum have exactly three terms?",
+     "caption": "For how many integers from one to 60 does the sum have exactly 3 terms?",
+     "file": "2026-11-30-fibonacci-three-terms/audio/aade90ecca19af46.wav",
+     "from": 104,
+     "frames": 183
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 9938,
+   "frames": 266,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and try it!",
+     "caption": "Comment your answer, then pause and try it!",
+     "file": "2026-11-30-fibonacci-three-terms/audio/ae838743359228c2.wav",
+     "from": 0,
+     "frames": 93
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Up to sixty: the answer",
+   "from": 10204,
+   "frames": 1036,
+   "lines": [
+    {
+     "text": "Eighty-nine is too big. So ask: is fifty-five used?",
+     "caption": "89 is too big. So ask: is 55 used?",
+     "file": "2026-11-30-fibonacci-three-terms/audio/1d67c689c14ff514.wav",
+     "from": 0,
+     "frames": 140
+    },
+    {
+     "text": "Without it, the biggest sum is thirty-four plus thirteen plus five, fifty-two. Under sixty, so all picks work.",
+     "caption": "Without it, the biggest sum is 34 plus 13 plus 5, 52. Under 60, so all picks work.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/507fc76e7370e1d6.wav",
+     "from": 150,
+     "frames": 279
+    },
+    {
+     "text": "Three non-neighbours from eight numbers: spacers shrink eight spots to six. Three from six is twenty.",
+     "caption": "3 non-neighbours from 8 numbers: spacers shrink 8 spots to 6. 3 from 6 is 20.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/15370b18848ae38a.wav",
+     "from": 439,
+     "frames": 221
+    },
+    {
+     "text": "With fifty-five, the other two add to five or less. Only one and three work.",
+     "caption": "With 55, the other 2 add to 5 or less. Only one and 3 work.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/0d6ba60407f38a50.wav",
+     "from": 670,
+     "frames": 167
+    },
+    {
+     "text": "Twenty plus one. The answer is twenty-one!",
+     "caption": "20 plus one. The answer is 21!",
+     "file": "2026-11-30-fibonacci-three-terms/audio/379d3bd67c2670d7.wav",
+     "from": 846,
+     "frames": 136
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 11240,
+   "frames": 502,
+   "lines": [
+    {
+     "text": "When each amount has exactly one way, count the picks instead of the amounts.",
+     "caption": "When each amount has exactly one way, count the picks instead of the amounts.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/cbfb29d41b2d1169.wav",
+     "from": 0,
+     "frames": 159
+    },
+    {
+     "text": "Sort the picks by their biggest number, or squeeze out the gaps and count all at once.",
+     "caption": "Sort the picks by their biggest number, or squeeze out the gaps and count all at once.",
+     "file": "2026-11-30-fibonacci-three-terms/audio/af3c34fedfe89012.wav",
+     "from": 169,
+     "frames": 183
+    },
+    {
+     "text": "Keep that pencil moving!",
+     "caption": "Keep that pencil moving!",
+     "file": "2026-11-30-fibonacci-three-terms/audio/57ac7eb24fca144a.wav",
+     "from": 362,
+     "frames": 42
+    }
+   ]
+  }
+ ]
+}

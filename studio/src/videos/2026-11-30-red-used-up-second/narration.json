@@ -1,0 +1,169 @@
+{
+ "title": "Which Marble Color Runs Out Second? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Red has the fewest marbles, yet it runs out first less than half the time.",
+    "So how often is red the SECOND color to run out?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style puzzle. A bag has three red, four white and five blue marbles.",
+    "All twelve are drawn one at a time, at random, and none go back in.",
+    "A color is used up when its last marble is drawn.",
+    "What is the chance that red is the second color to be used up?",
+    "Is it one over four, seventeen over fifty-six, one over three, twenty-five over fifty-six, or thirty-one over fifty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Picture all twelve marbles in a row, in the order they come out.",
+    "Each color runs out at its own last marble. That ranks the colors: first, second, last.",
+    "We want red in the middle spot of that ranking."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-last",
+   "chapter": "Solution 1: read it backward",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Here's the trick: read the row from the END.",
+    "The very last marble's color is the last color used up. The other two ran out earlier.",
+    "Each of the twelve marbles is equally likely to be the last one.",
+    "So the last marble is red three times in twelve, white four in twelve, and blue five in twelve.",
+    "If it's red, red is used up last, not second. That case is out."
+   ]
+  },
+  {
+   "id": "sol1-white",
+   "hold": 0.5,
+   "lines": [
+    "Case one: the last marble is white. Cover up the white marbles.",
+    "Now red is second exactly when red runs out after blue.",
+    "So among the red and blue marbles, the latest one must be red.",
+    "A white last marble doesn't change how the red and blue marbles are mixed.",
+    "Eight red and blue marbles, three of them red. The latest is red with chance three over eight.",
+    "Four over twelve, times three over eight, gives one over eight."
+   ]
+  },
+  {
+   "id": "sol1-blue",
+   "hold": 0.5,
+   "lines": [
+    "Case two: the last marble is blue. Cover blue, and look at red and white.",
+    "Seven marbles, three red. The latest is red with chance three over seven.",
+    "Five over twelve, times three over seven, gives five over twenty-eight."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "Add the two cases. One over eight is seven over fifty-six, and five over twenty-eight is ten over fifty-six.",
+    "Seven plus ten makes…",
+    "Seventeen over fifty-six! The answer is choice B."
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "chapter": "Solution 2: first, last, and the rest",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way. Red is used up first, second, or last.",
+    "Those three chances add up to one. So let's find first and last, and take them away.",
+    "Red last: the last marble is red. That's three over twelve, which is fourteen over fifty-six."
+   ]
+  },
+  {
+   "id": "sol2-first",
+   "hold": 1.0,
+   "lines": [
+    "Red first means both other colors outlast red.",
+    "Last marble white, and then blue outlasts red: four over twelve, times five over eight. That's five over twenty-four.",
+    "Last marble blue, and then white outlasts red: five over twelve, times four over seven. That's five over twenty-one.",
+    "Over one hundred sixty-eight, that's thirty-five plus forty, or seventy-five.",
+    "Seventy-five over one hundred sixty-eight is twenty-five over fifty-six.",
+    "So red second is fifty-six, minus twenty-five, minus fourteen, all over fifty-six.",
+    "That's seventeen over fifty-six again!",
+    "Use this way when the first and last places are easier to find than the middle one."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one over four: that's the chance red is used up LAST.",
+    "Choice D, twenty-five over fifty-six: that's the chance red is used up FIRST.",
+    "Choice E, thirty-one over fifty-six: that's red NOT first. It adds red second and red last.",
+    "Choice C, one over three, is what you'd get if all three places were equally likely.",
+    "They aren't. Blue, with the most marbles, is used up last five times in twelve, not four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a smaller bag",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the bag has two red, three white and five blue marbles.",
+    "What is the chance that red is the second color used up?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Smaller bag: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Read it backward. Last marble white: three over ten. Then red must last longer than blue: two over seven.",
+    "Three over ten, times two over seven, is six over seventy.",
+    "Last marble blue: five over ten. Then red outlasts white: two over five. That's fourteen over seventy.",
+    "Six plus fourteen is twenty over seventy, which is…",
+    "Two over seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "When groups run out one by one, read the order backward.",
+    "The last item names the group that runs out last. Then cover that group and look again.",
+    "Next time a bag empties out, start at the end. Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Is it one over four, seventeen over fifty-six, one over three, twenty-five over fifty-six, or thirty-one over fifty-six?": "Is it 1 over 4, 17 over 56, 1 over 3, 25 over 56, or 31 over 56?",
+  "Four over twelve, times three over eight, gives one over eight.": "4 over 12, times 3 over 8, gives 1 over 8.",
+  "Add the two cases. One over eight is seven over fifty-six, and five over twenty-eight is ten over fifty-six.": "Add the 2 cases. 1 over 8 is 7 over 56, and 5 over 28 is 10 over 56.",
+  "Choice A, one over four: that's the chance red is used up LAST.": "Choice A, 1 over 4: that's the chance red is used up LAST.",
+  "Choice C, one over three, is what you'd get if all three places were equally likely.": "Choice C, 1 over 3, is what you'd get if all 3 places were equally likely."
+ }
+}

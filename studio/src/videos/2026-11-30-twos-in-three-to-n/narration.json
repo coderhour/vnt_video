@@ -1,0 +1,219 @@
+{
+ "title": "3ⁿ − 1 Divisible by 2²⁰: Smallest n? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Guess first! Three to the n, minus one. We want twenty factors of two inside it.": "Guess first! 3ⁿ − 1. We want twenty factors of 2 inside it.",
+  "Is the number n about twenty, or way bigger? Guess now!": "Is the number n about 20, or way bigger? Guess now!",
+  "so that three to the n, minus one, is divisible by two to the twentieth?": "so that 3ⁿ − 1 is divisible by 2²⁰?",
+  "The choices: two to the sixteenth, seventeenth, eighteenth, nineteenth, or twentieth.": "The choices: 2¹⁶, 2¹⁷, 2¹⁸, 2¹⁹ or 2²⁰.",
+  "Two to the twentieth is twenty twos, all multiplied together.": "2²⁰ is twenty 2s, all multiplied together.",
+  "So three to the n, minus one, needs at least twenty factors of two. Let's count twos!": "So 3ⁿ − 1 needs at least twenty factors of 2. Let's count 2s!",
+  "Welcome back! Let's make a table, and count the twos for small n.": "Welcome back! Let's make a table, and count the 2s for small n.",
+  "When n equals one, three minus one is two. Just one two.": "When n = 1, 3 − 1 = 2. Just one 2.",
+  "n equals two: nine minus one is eight. That's two times two times two, so three twos.": "n = 2: 9 − 1 = 8. That's 2 × 2 × 2, so three 2s.",
+  "n equals three: twenty-seven minus one is twenty-six. That's two times thirteen, one two.": "n = 3: 27 − 1 = 26. That's 2 × 13, one 2.",
+  "When n equals four, eighty-one minus one is eighty. That's sixteen times five, four twos.": "When n = 4, 81 − 1 = 80. That's 16 × 5, four 2s.",
+  "Every odd n gives just one two. So n must be even.": "Every odd n gives just one 2. So n must be even.",
+  "Now let's keep doubling n. n equals eight gives six thousand five hundred sixty.": "Now let's keep doubling n. n = 8 gives 6560.",
+  "That's thirty-two times two hundred five. Five twos!": "That's 32 × 205. Five 2s!",
+  "Look down the column: n equals two, four, eight give three, four, five twos.": "Look down the column: n = 2, 4, 8 give three, four, five 2s.",
+  "Each time n doubles, we gain just ONE more two. That's slow!": "Each time n doubles, we gain just ONE more 2. That's slow!",
+  "Remember our guess? n equals twenty gives only four twos. Not even close!": "Remember our guess? n = 20 gives only four 2s. Not even close!",
+  "Could an odd factor in n help? Try n equals six, which is two times three.": "Could an odd factor in n help? Try n = 6, which is 2 × 3.",
+  "Seven hundred twenty-nine minus one is seven hundred twenty-eight. That's eight times ninety-one.": "729 − 1 = 728. That's 8 × 91.",
+  "Three twos, the same as n equals two. The odd three added nothing.": "Three 2s, the same as n = 2. The odd 3 added nothing.",
+  "So only the twos inside n matter. n equals two to the k gives k plus two twos.": "So only the 2s inside n matter. n = 2ᵏ gives k + 2 twos (k ≥ 1).",
+  "We need k plus two to reach twenty. So n needs eighteen twos of its own.": "We need k + 2 to reach 20. So n needs eighteen 2s of its own.",
+  "The smallest such n is <short pause> two to the eighteenth! Choice C.": "The smallest such n is 2¹⁸! Choice C.",
+  "Difference of squares: a squared minus one is a minus one, times a plus one.": "Difference of squares: a² − 1 = (a − 1)(a + 1).",
+  "So three to the two n, minus one, is three to the n minus one, times three to the n plus one.": "So 3²ⁿ − 1 = (3ⁿ − 1)(3ⁿ + 1).",
+  "Keep splitting the left part! Three to the eighth, minus one, becomes a chain of four links.": "Keep splitting the left part! 3⁸ − 1 becomes a chain of four links.",
+  "Three minus one is two: one two. Three plus one is four: two twos.": "3 − 1 = 2: one 2. 3 + 1 = 4: two 2s.",
+  "Three squared plus one is ten. Three to the fourth plus one is eighty-two. One factor of two each.": "3² + 1 = 10. 3⁴ + 1 = 82. One factor of 2 each.",
+  "Why always one? Three to an even power is an odd number, squared.": "Why always one? 3 to an even power is an odd number, squared.",
+  "An odd number squared is always a multiple of four, plus one.": "An odd number squared is always a multiple of 4, plus 1.",
+  "Add one more, and it's a multiple of four, plus two.": "Add 1 more, and it's a multiple of 4, plus 2.",
+  "That's even, but not a multiple of four. Exactly one two.": "That's even, but not a multiple of 4. Exactly one 2.",
+  "For n equals two to the k, the chain starts with three minus one.": "For n = 2ᵏ, the chain starts with 3 − 1.",
+  "Then come k links that each end in plus one.": "Then come k links that each end in + 1.",
+  "One two, plus two twos, plus one for each of the other k minus one links.": "One 2, plus two 2s, plus one for each of the other k − 1 links.",
+  "That's k plus two twos. Twenty twos needs k equals eighteen. Two to the eighteenth again!": "That's k + 2 twos. Twenty 2s needs k = 18. 2¹⁸ again!",
+  "What about an odd factor in n, like three? Then the number three to the n, minus one, is x cubed minus one.": "What about an odd factor in n, like 3? Then 3ⁿ − 1 is x³ − 1.",
+  "That's x minus one, times x squared plus x plus one. Odd plus odd plus odd is odd, so no new twos.": "That's (x − 1)(x² + x + 1). Odd + odd + odd is odd, so no new 2s.",
+  "When would you pick this one? When the exponent is a power of two, split it into a chain.": "When would you pick this one? When the exponent is a power of 2, split it into a chain.",
+  "Choice A, two to the sixteenth, gives sixteen plus two, so eighteen twos. That is short by two.": "Choice A, 2¹⁶, gives 16 + 2, so eighteen 2s. That is short by two.",
+  "Choice B, two to the seventeenth, gives nineteen twos. Just one short!": "Choice B, 2¹⁷, gives nineteen 2s. Just one short!",
+  "Choice D, two to the nineteenth, is what you'd get if you counted three plus one as only one two.": "Choice D, 2¹⁹, is what you'd get if you counted 3 + 1 as only one 2.",
+  "It does work, with twenty-one twos. But it's not the smallest.": "It does work, with twenty-one 2s. But it's not the smallest.",
+  "Choice E, two to the twentieth, is what you'd get if you thought n itself needs twenty twos.": "Choice E, 2²⁰, is what you'd get if you thought n itself needs twenty 2s.",
+  "It works too, but it's four times bigger than needed.": "It works too, but it's 4 times bigger than needed.",
+  "so that seven to the n, minus one, is divisible by two to the tenth.": "so that 7ⁿ − 1 is divisible by 2¹⁰.",
+  "Seven minus one is six: one two. Seven plus one is eight: three twos!": "7 − 1 = 6: one 2. 7 + 1 = 8: three 2s!",
+  "Every later link is an odd square plus one, like forty-nine plus one, which is fifty. One factor of two each.": "Every later link is an odd square plus 1, like 49 + 1 = 50. One factor of 2 each.",
+  "So n equals two to the k gives one, plus three, plus k minus one. That's k plus three twos.": "So n = 2ᵏ gives 1 + 3 + (k − 1). That's k + 3 twos.",
+  "k plus three equals ten, so k is seven. n is two to the seventh, one hundred twenty-eight!": "k + 3 = 10, so k = 7. n = 2⁷ = 128!",
+  "Big idea: split the power with difference of squares, then count the twos link by link.": "Big idea: split the power with difference of squares, then count the 2s link by link.",
+  "Once n is even, doubling n adds exactly one two. That's why n gets so big!": "Once n is even, doubling n adds exactly one 2. That's why n gets so big!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Three to the n, minus one, needs twenty twos. Is n about twenty, or way bigger?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. What is the smallest positive whole number n,",
+    "so that three to the n, minus one, is divisible by two to the twentieth?",
+    "The choices: two to the sixteenth, seventeenth, eighteenth, nineteenth, or twentieth."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Two to the twentieth is twenty twos, all multiplied together.",
+    "So three to the n, minus one, needs at least twenty factors of two. Let's count twos!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "lines": [
+    "Welcome back! Let's make a table, and count the twos for small n.",
+    "When n equals one, three minus one is two. Just one two.",
+    "n equals two: nine minus one is eight. That's two times two times two, so three twos.",
+    "n equals three: twenty-seven minus one is twenty-six. That's two times thirteen, one two.",
+    "When n equals four, eighty-one minus one is eighty. That's sixteen times five, four twos.",
+    "Every odd n gives just one two. So n must be even."
+   ],
+   "chapter": "Solution 1: spot the pattern"
+  },
+  {
+   "id": "sol1-double",
+   "hold": 0.5,
+   "lines": [
+    "Now let's keep doubling n. n equals eight gives six thousand five hundred sixty.",
+    "That's thirty-two times two hundred five. Five twos!",
+    "Look down the column: n equals two, four, eight give three, four, five twos.",
+    "Each time n doubles, we gain just ONE more two. That's slow!"
+   ]
+  },
+  {
+   "id": "sol1-odd",
+   "lines": [
+    "Could an odd factor in n help? Try n equals six, which is two times three.",
+    "Seven hundred twenty-nine minus one is seven hundred twenty-eight. That's eight times ninety-one.",
+    "Three twos, the same as n equals two. The odd three added nothing.",
+    "So only the twos inside n matter. n equals two to the k gives k plus two twos.",
+    "Remember our guess? Twenty is four times five, so it acts like n equals four. That gives just four twos. Not even close!",
+    "We need k plus two to reach twenty. So n needs eighteen twos of its own."
+   ]
+  },
+  {
+   "id": "sol1-reveal",
+   "hold": 1.2,
+   "lines": [
+    "The smallest such n is <short pause> two to the eighteenth! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "chapter": "Solution 2: the doubling chain",
+   "lines": [
+    "A pattern is a great guess, but let's see WHY it works.",
+    "Difference of squares: a squared minus one is a minus one, times a plus one.",
+    "So three to the two n, minus one, is three to the n minus one, times three to the n plus one.",
+    "Keep splitting the left part! Three to the eighth, minus one, becomes a chain of four links."
+   ]
+  },
+  {
+   "id": "sol2-links",
+   "lines": [
+    "Three minus one is two: one two. Three plus one is four: two twos.",
+    "Three squared plus one is ten. Three to the fourth plus one is eighty-two. One factor of two each.",
+    "Why always one? Three to an even power is an odd number, squared.",
+    "An odd number squared is always a multiple of four, plus one.",
+    "Add one more, and it's a multiple of four, plus two.",
+    "That's even, but not a multiple of four. Exactly one two."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.6,
+   "lines": [
+    "For n equals two to the k, the chain starts with three minus one.",
+    "Then come k links that each end in plus one.",
+    "One two, plus two twos, plus one for each of the other k minus one links.",
+    "That's k plus two twos. Twenty twos needs k equals eighteen. Two to the eighteenth again!",
+    "What about an odd factor in n, like three? Call three to the n over three x.",
+    "Then three to the n, minus one, is x cubed minus one.",
+    "That's x minus one, times x squared plus x plus one.",
+    "Now x is a power of three, so x is odd. Odd plus odd plus odd is odd, so no new twos.",
+    "When would you pick this one? When the exponent is a power of two, split it into a chain."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, two to the sixteenth, gives sixteen plus two, so eighteen twos. That is short by two.",
+    "Choice B, two to the seventeenth, gives nineteen twos. Just one short!",
+    "Choice D, two to the nineteenth, is what you'd get if you counted three plus one as only one two.",
+    "It does work, with twenty-one twos. But it's not the smallest.",
+    "Choice E, two to the twentieth, is what you'd get if you thought n itself needs twenty twos.",
+    "It works too, but it's four times bigger than needed."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Same idea, new base. Find the smallest n",
+    "so that seven to the n, minus one, is divisible by two to the tenth."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and build the chain!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Seven minus one is six: one two. Seven plus one is eight: three twos!",
+    "Every later link is an odd square plus one, like forty-nine plus one, which is fifty. One factor of two each.",
+    "So n equals two to the k gives one, plus three, plus k minus one. That's k plus three twos.",
+    "k plus three equals ten, so k is seven. n is two to the seventh, one hundred twenty-eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 3,
+   "lines": [
+    "Big idea: split the power with difference of squares, then count the twos link by link.",
+    "Once n is even, doubling n adds exactly one two. That's why n gets so big!",
+    "You have got this!"
+   ]
+  }
+ ]
+}

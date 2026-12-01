@@ -1,0 +1,536 @@
+{
+ "fps": 30,
+ "durationInFrames": 12214,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 249,
+   "lines": [
+    {
+     "text": "Add a three-digit number to its reverse.",
+     "caption": "Add a three-digit number to its reverse.",
+     "file": "2026-11-30-carry-or-no-carry/audio/076902167c28a972.wav",
+     "from": 0,
+     "frames": 95
+    },
+    {
+     "text": "Three-digit or four-digit sums: more palindromes?",
+     "caption": "Three-digit or four-digit sums: more palindromes?",
+     "file": "2026-11-30-carry-or-no-carry/audio/11563e3841c821ac.wav",
+     "from": 105,
+     "frames": 120
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 249,
+   "frames": 822,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 10-style puzzle: take a three-digit number whose ones digit is not zero.",
+     "caption": "Today's AMC 10-style puzzle: take a three-digit number whose ones digit is not zero.",
+     "file": "2026-11-30-carry-or-no-carry/audio/5244560f326d9c24.wav",
+     "from": 74,
+     "frames": 217
+    },
+    {
+     "text": "Add the number formed by reversing its digits. For how many such numbers is the sum a palindrome?",
+     "caption": "Add the number formed by reversing its digits. For how many such numbers is the sum a palindrome?",
+     "file": "2026-11-30-carry-or-no-carry/audio/c011fb4a918803e5.wav",
+     "from": 301,
+     "frames": 201
+    },
+    {
+     "text": "Is it one hundred forty-four, one hundred eighty, one hundred eighty-eight, one hundred ninety-six, or two hundred twenty-five?",
+     "caption": "Is it 144, 180, 188, 196, or 225?",
+     "file": "2026-11-30-carry-or-no-carry/audio/2a6b32a851d2b4b5.wav",
+     "from": 511,
+     "frames": 263
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1071,
+   "frames": 560,
+   "lines": [
+    {
+     "text": "A palindrome reads the same both ways. One hundred twenty-three plus three hundred twenty-one is four hundred forty-four. Yes!",
+     "caption": "A palindrome reads the same both ways. 123 plus 321 is 444. Yes!",
+     "file": "2026-11-30-carry-or-no-carry/audio/d2bd6f7a2f6b98fa.wav",
+     "from": 0,
+     "frames": 285
+    },
+    {
+     "text": "But one hundred nineteen plus nine hundred eleven is one thousand thirty. Not a palindrome.",
+     "caption": "But 119 plus 911 is 1030. Not a palindrome.",
+     "file": "2026-11-30-carry-or-no-carry/audio/b16a48fc4e67511a.wav",
+     "from": 295,
+     "frames": 226
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1631,
+   "frames": 274,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-11-30-carry-or-no-carry/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 100
+    }
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "kind": "scene",
+   "chapter": "Solution 1: add column by column",
+   "from": 1905,
+   "frames": 715,
+   "lines": [
+    {
+     "text": "Welcome back! Let's stack the number on top of its reverse and add, column by column.",
+     "caption": "Welcome back! Let's stack the number on top of its reverse and add, column by column.",
+     "file": "2026-11-30-carry-or-no-carry/audio/266088734030f786.wav",
+     "from": 0,
+     "frames": 177
+    },
+    {
+     "text": "The first and last digits swap places. Let's call them the outer pair.",
+     "caption": "The first and last digits swap places. Let's call them the outer pair.",
+     "file": "2026-11-30-carry-or-no-carry/audio/d6f2fb59c6d99c9a.wav",
+     "from": 188,
+     "frames": 145
+    },
+    {
+     "text": "The tens column adds the middle digit to itself. The other two columns both add the outer pair.",
+     "caption": "The tens column adds the middle digit to itself. The other 2 columns both add the outer pair.",
+     "file": "2026-11-30-carry-or-no-carry/audio/529e62cf5d0720f9.wav",
+     "from": 343,
+     "frames": 184
+    },
+    {
+     "text": "So everything depends on one question: does any column carry?",
+     "caption": "So everything depends on one question: does any column carry?",
+     "file": "2026-11-30-carry-or-no-carry/audio/5657fecd6575eb91.wav",
+     "from": 537,
+     "frames": 137
+    }
+   ]
+  },
+  {
+   "id": "sol1-nocarry",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2620,
+   "frames": 1458,
+   "lines": [
+    {
+     "text": "Case one: no carries at all. The hundreds and ones digits are both the outer total.",
+     "caption": "Case one: no carries at all. The hundreds and ones digits are both the outer total.",
+     "file": "2026-11-30-carry-or-no-carry/audio/75bc56294ff84dd3.wav",
+     "from": 0,
+     "frames": 198
+    },
+    {
+     "text": "So the two ends match. It's a palindrome every time!",
+     "caption": "So the 2 ends match. It's a palindrome every time!",
+     "file": "2026-11-30-carry-or-no-carry/audio/7d3fb457bdfc5443.wav",
+     "from": 208,
+     "frames": 134
+    },
+    {
+     "text": "No carry means the outer total is at most nine, and twice the middle digit is at most nine.",
+     "caption": "No carry means the outer total is at most 9, and twice the middle digit is at most 9.",
+     "file": "2026-11-30-carry-or-no-carry/audio/0a199d56e7059886.wav",
+     "from": 352,
+     "frames": 189
+    },
+    {
+     "text": "So the middle digit is zero, one, two, three, or four. Five options in all.",
+     "caption": "So the middle digit is zero, 1, 2, 3, or 4. 5 options in all.",
+     "file": "2026-11-30-carry-or-no-carry/audio/148faebe8fcb75b0.wav",
+     "from": 551,
+     "frames": 232
+    },
+    {
+     "text": "Now the outer pairs, with no zeros. A total of two has one pair: one and one.",
+     "caption": "Now the outer pairs, with no zeros. A total of 2 has one pair: one and one.",
+     "file": "2026-11-30-carry-or-no-carry/audio/5f3604b11e6f9684.wav",
+     "from": 794,
+     "frames": 200
+    },
+    {
+     "text": "A total of three has two pairs, and so on, up to a total of nine with eight pairs.",
+     "caption": "A total of 3 has 2 pairs, and so on, up to a total of 9 with 8 pairs.",
+     "file": "2026-11-30-carry-or-no-carry/audio/e897a3b20b15cf5c.wav",
+     "from": 1004,
+     "frames": 176
+    },
+    {
+     "text": "One plus two, all the way to eight, is thirty-six pairs. Times five middle digits: one hundred eighty.",
+     "caption": "One plus 2, all the way to 8, is 36 pairs. Times 5 middle digits: 180.",
+     "file": "2026-11-30-carry-or-no-carry/audio/e246a21c77bf307b.wav",
+     "from": 1190,
+     "frames": 220
+    }
+   ]
+  },
+  {
+   "id": "sol1-carry",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4078,
+   "frames": 2100,
+   "lines": [
+    {
+     "text": "Case two: only the tens column carries. The hundreds digit gains one, so the ends don't match.",
+     "caption": "Case 2: only the tens column carries. The hundreds digit gains one, so the ends don't match.",
+     "file": "2026-11-30-carry-or-no-carry/audio/b02393a9c0d9b88e.wav",
+     "from": 0,
+     "frames": 231
+    },
+    {
+     "text": "Case three: the ones column carries. The outer total is ten or more, and the sum has four digits.",
+     "caption": "Case 3: the ones column carries. The outer total is 10 or more, and the sum has 4 digits.",
+     "file": "2026-11-30-carry-or-no-carry/audio/a99e1b9b41e8bb51.wav",
+     "from": 241,
+     "frames": 235
+    },
+    {
+     "text": "The sum is under two thousand, so it starts with one. The palindrome must end in one too.",
+     "caption": "The sum is under 2000, so it starts with one. The palindrome must end in one too.",
+     "file": "2026-11-30-carry-or-no-carry/audio/6da4675beb4d87f1.wav",
+     "from": 486,
+     "frames": 183
+    },
+    {
+     "text": "The ones digit is the outer total's last digit. So the outer total is eleven.",
+     "caption": "The ones digit is the outer total's last digit. So the outer total is 11.",
+     "file": "2026-11-30-carry-or-no-carry/audio/558d87fd2c3a31e0.wav",
+     "from": 679,
+     "frames": 159
+    },
+    {
+     "text": "The tens column gets twice the middle digit, plus the carried one. That's always odd!",
+     "caption": "The tens column gets twice the middle digit, plus the carried one. That's always odd!",
+     "file": "2026-11-30-carry-or-no-carry/audio/7638f9d700b05814.wav",
+     "from": 848,
+     "frames": 174
+    },
+    {
+     "text": "No carry from the tens? The hundreds digit is one, so the tens digit must be one. The middle is zero.",
+     "caption": "No carry from the tens? Hundreds digit 1, so the tens digit must be 1. The middle is 0.",
+     "file": "2026-11-30-carry-or-no-carry/audio/7464e3197d6b903a.wav",
+     "from": 1032,
+     "frames": 253
+    },
+    {
+     "text": "If it does carry, the hundreds digit is two. An odd tens digit can't match it.",
+     "caption": "If it does carry, the hundreds digit is 2. An odd tens digit can't match it.",
+     "file": "2026-11-30-carry-or-no-carry/audio/cd811d93b38ebc9d.wav",
+     "from": 1295,
+     "frames": 175
+    },
+    {
+     "text": "Eleven splits as two and nine, up to nine and two. That's eight more numbers.",
+     "caption": "11 splits as 2 and 9, up to 9 and 2. That's 8 more numbers.",
+     "file": "2026-11-30-carry-or-no-carry/audio/d22c9c3ff6238706.wav",
+     "from": 1480,
+     "frames": 159
+    },
+    {
+     "text": "One hundred eighty plus eight is\u2026",
+     "caption": "180 plus 8 is\u2026",
+     "file": "2026-11-30-carry-or-no-carry/audio/e5ce8c5ff7499322.wav",
+     "from": 1650,
+     "frames": 117
+    },
+    {
+     "text": "One hundred eighty-eight! That's choice C.",
+     "caption": "188! That's choice C.",
+     "file": "2026-11-30-carry-or-no-carry/audio/7c4cde706b004db9.wav",
+     "from": 1777,
+     "frames": 91
+    },
+    {
+     "text": "And your guess? Three-digit sums win, one hundred eighty to eight.",
+     "caption": "And your guess? Three-digit sums win, 180 to 8.",
+     "file": "2026-11-30-carry-or-no-carry/audio/dc52a8ad13143627.wav",
+     "from": 1878,
+     "frames": 162
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: place value",
+   "from": 6178,
+   "frames": 2223,
+   "lines": [
+    {
+     "text": "Here's a faster way. In the number plus its reverse, each outer digit counts one hundred one times.",
+     "caption": "Here's a faster way. In the number plus its reverse, each outer digit counts 101 times.",
+     "file": "2026-11-30-carry-or-no-carry/audio/ecf677f8dad2d60b.wav",
+     "from": 0,
+     "frames": 226
+    },
+    {
+     "text": "The middle digit counts ten, twice. That's twenty times.",
+     "caption": "The middle digit counts 10, twice. That's 20 times.",
+     "file": "2026-11-30-carry-or-no-carry/audio/a23508c1ee967357.wav",
+     "from": 236,
+     "frames": 142
+    },
+    {
+     "text": "So the sum is one hundred one times the outer total, plus twenty times the middle digit.",
+     "caption": "So the sum is 101 times the outer total, plus 20 times the middle digit.",
+     "file": "2026-11-30-carry-or-no-carry/audio/3ba64702acdca2c0.wav",
+     "from": 388,
+     "frames": 194
+    },
+    {
+     "text": "With an outer total of five, the sum is five hundred five, plus twenty times the middle digit.",
+     "caption": "With an outer total of 5, the sum is 505, plus 20 times the middle digit.",
+     "file": "2026-11-30-carry-or-no-carry/audio/b87596e43b18ffff.wav",
+     "from": 592,
+     "frames": 225
+    },
+    {
+     "text": "A middle digit up to four puts an even digit in the middle, like five hundred eighty-five. Five or more spills into the front.",
+     "caption": "A middle digit up to 4 puts an even digit in the middle, like 585. 5 or more spills into the front.",
+     "file": "2026-11-30-carry-or-no-carry/audio/50a92b0c79c84660.wav",
+     "from": 827,
+     "frames": 284
+    },
+    {
+     "text": "Say the outer total is ten or more. The sum starts with one and ends in the total's last digit. So it's eleven.",
+     "caption": "Say the outer total is 10 or more. The sum starts with one and ends in the total's last digit. So it's 11.",
+     "file": "2026-11-30-carry-or-no-carry/audio/5082627f53cf341c.wav",
+     "from": 1122,
+     "frames": 264
+    },
+    {
+     "text": "That's one thousand one hundred eleven, plus twenty times the middle digit, at most one hundred eighty.",
+     "caption": "That's 1111, plus 20 times the middle digit, at most 180.",
+     "file": "2026-11-30-carry-or-no-carry/audio/6381d06ecf27a3ca.wav",
+     "from": 1395,
+     "frames": 219
+    },
+    {
+     "text": "The only other palindrome in reach is one thousand two hundred twenty-one. One hundred ten more isn't a multiple of twenty!",
+     "caption": "The only other palindrome in reach is 1221. 110 more isn't a multiple of 20!",
+     "file": "2026-11-30-carry-or-no-carry/audio/3d4c9b7e67a50099.wav",
+     "from": 1624,
+     "frames": 250
+    },
+    {
+     "text": "So the middle digit is zero again: the same eight numbers.",
+     "caption": "So the middle digit is zero again: the same 8 numbers.",
+     "file": "2026-11-30-carry-or-no-carry/audio/0532c4e52c32c9f3.wav",
+     "from": 1884,
+     "frames": 135
+    },
+    {
+     "text": "When would you pick this one? When you want every sum in one formula.",
+     "caption": "When would you pick this one? When you want every sum in one formula.",
+     "file": "2026-11-30-carry-or-no-carry/audio/366b3a8a9bd0bb5c.wav",
+     "from": 2029,
+     "frames": 147
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 8401,
+   "frames": 1603,
+   "lines": [
+    {
+     "text": "One hundred forty-four is what you'd get if you stopped the middle digit at three. Thirty-six times four.",
+     "caption": "144 is what you'd get if you stopped the middle digit at 3. 36 times 4.",
+     "file": "2026-11-30-carry-or-no-carry/audio/9afc4729d18a724c.wav",
+     "from": 0,
+     "frames": 199
+    },
+    {
+     "text": "But four works: one hundred forty-three plus three hundred forty-one is four hundred eighty-four.",
+     "caption": "But 4 works: 143 plus 341 is 484.",
+     "file": "2026-11-30-carry-or-no-carry/audio/1acfcc77f0e57dba.wav",
+     "from": 210,
+     "frames": 224
+    },
+    {
+     "text": "One hundred eighty is what you'd get if you stopped after the no-carry case.",
+     "caption": "180 is what you'd get if you stopped after the no-carry case.",
+     "file": "2026-11-30-carry-or-no-carry/audio/edae4cc81c41c9d4.wav",
+     "from": 444,
+     "frames": 125
+    },
+    {
+     "text": "It misses numbers like two hundred nine. Plus nine hundred two, that's one thousand one hundred eleven!",
+     "caption": "It misses numbers like 209. Plus 902, that's 1111!",
+     "file": "2026-11-30-carry-or-no-carry/audio/a161fc9c35b9d0dd.wav",
+     "from": 578,
+     "frames": 246
+    },
+    {
+     "text": "One hundred ninety-six is what you'd get if you counted the eight carry numbers twice. One hundred eighty plus sixteen.",
+     "caption": "196 is what you'd get if you counted the 8 carry numbers twice. 180 plus 16.",
+     "file": "2026-11-30-carry-or-no-carry/audio/c4d5748921ae5f3f.wav",
+     "from": 834,
+     "frames": 229
+    },
+    {
+     "text": "Two hundred twenty-five is what you'd get if an outer total of ten counted as no carry. That makes forty-five pairs, times five.",
+     "caption": "225 is what you'd get if an outer total of 10 counted as no carry. That makes 45 pairs, times 5.",
+     "file": "2026-11-30-carry-or-no-carry/audio/4a6774044e4ee7af.wav",
+     "from": 1073,
+     "frames": 277
+    },
+    {
+     "text": "But one hundred nine plus nine hundred one is one thousand ten. Not a palindrome.",
+     "caption": "But 109 plus 901 is 1010. Not a palindrome.",
+     "file": "2026-11-30-carry-or-no-carry/audio/e7048b878ce6fc49.wav",
+     "from": 1360,
+     "frames": 189
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a variant",
+   "from": 10004,
+   "frames": 361,
+   "lines": [
+    {
+     "text": "Your turn! Take a two-digit number whose ones digit is not zero, and add its reverse.",
+     "caption": "Your turn! Take a two-digit number whose ones digit is not zero, and add its reverse.",
+     "file": "2026-11-30-carry-or-no-carry/audio/efedac7a9a2b1043.wav",
+     "from": 0,
+     "frames": 206
+    },
+    {
+     "text": "For how many such numbers is the sum a palindrome?",
+     "caption": "For how many such numbers is the sum a palindrome?",
+     "file": "2026-11-30-carry-or-no-carry/audio/f6ee06c720777cec.wav",
+     "from": 216,
+     "frames": 107
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 10365,
+   "frames": 250,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and try it!",
+     "caption": "Comment your answer, then pause and try it!",
+     "file": "2026-11-30-carry-or-no-carry/audio/ae838743359228c2.wav",
+     "from": 0,
+     "frames": 77
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Variant: the answer",
+   "from": 10615,
+   "frames": 1023,
+   "lines": [
+    {
+     "text": "Both columns add the same pair. So the sum is eleven times the pair's total.",
+     "caption": "Both columns add the same pair. So the sum is 11 times the pair's total.",
+     "file": "2026-11-30-carry-or-no-carry/audio/b69abed83463c86d.wav",
+     "from": 0,
+     "frames": 171
+    },
+    {
+     "text": "No carry: the total is at most nine, and the sum is a double digit, like seventy-seven. That's thirty-six pairs.",
+     "caption": "No carry: the total is at most 9, and the sum is a double digit, like 77. That's 36 pairs.",
+     "file": "2026-11-30-carry-or-no-carry/audio/e30211121d990b7e.wav",
+     "from": 181,
+     "frames": 256
+    },
+    {
+     "text": "With a carry, the sum starts with one, so it ends in one. The total is eleven: one hundred twenty-one. Eight pairs.",
+     "caption": "With a carry, the sum starts with one, so it ends in one. The total is 11: 121. 8 pairs.",
+     "file": "2026-11-30-carry-or-no-carry/audio/fd06b6deed22fa67.wav",
+     "from": 447,
+     "frames": 273
+    },
+    {
+     "text": "Thirty-six plus eight makes\u2026",
+     "caption": "36 plus 8 makes\u2026",
+     "file": "2026-11-30-carry-or-no-carry/audio/b68c38a4444c6327.wav",
+     "from": 730,
+     "frames": 97
+    },
+    {
+     "text": "Forty-four numbers! The same thirty-six and eight as before.",
+     "caption": "44 numbers! The same 36 and 8 as before.",
+     "file": "2026-11-30-carry-or-no-carry/audio/45b2449cbfa7a4d6.wav",
+     "from": 837,
+     "frames": 138
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 11638,
+   "frames": 576,
+   "lines": [
+    {
+     "text": "The big idea: write the sum in terms of the digits.",
+     "caption": "The big idea: write the sum in terms of the digits.",
+     "file": "2026-11-30-carry-or-no-carry/audio/5066d4ba46e17ae6.wav",
+     "from": 0,
+     "frames": 130
+    },
+    {
+     "text": "Then split the count into cases: no carry, and a carry. Check each case, then add them up.",
+     "caption": "Then split the count into cases: no carry, and a carry. Check each case, then add them up.",
+     "file": "2026-11-30-carry-or-no-carry/audio/37492ed201e56311.wav",
+     "from": 140,
+     "frames": 222
+    },
+    {
+     "text": "Flip a number, add, and look for the mirror. You have got this!",
+     "caption": "Flip a number, add, and look for the mirror. You have got this!",
+     "file": "2026-11-30-carry-or-no-carry/audio/975b28fcb6c3f909.wav",
+     "from": 372,
+     "frames": 150
+    }
+   ]
+  }
+ ]
+}

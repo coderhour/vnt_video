@@ -1,0 +1,197 @@
+{
+ "title": "Largest Circle in a Parabola Lens | AMC 10-Style Level 5",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The tempting answer here is one. It's wrong, and here's the trap."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: the parabolas y equals x squared minus four x plus three,",
+    "and y equals negative x squared plus four x minus three, enclose the shaded region.",
+    "What is the radius of the largest circle that fits inside this region?",
+    "Choice A: one over two. Choice B: root two over two. Choice C: root three over two.",
+    "Choice D: one. Choice E: root five over two."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So two curves make a lens. One opens up, and one opens down.",
+    "We want the biggest circle that squeezes inside, without poking out anywhere."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: make a table",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, let's tidy the curves by completing the square.",
+    "x squared minus four x plus three equals x minus two, squared, minus one.",
+    "So the bottom curve's lowest point is two, negative one. The top curve is its mirror, peaking at two, one.",
+    "Let's slide the picture two to the left, so the middle of the lens sits at the origin.",
+    "Now the top curve is y equals one minus x squared. It crosses the x-axis at negative one and one.",
+    "The lens is balanced: left matches right, and top matches bottom.",
+    "Any circle off to one side has a mirror twin on the other side.",
+    "The lens has no dents, so a circle halfway between twins fits too. The best one is in the middle."
+   ]
+  },
+  {
+   "id": "sol1-poke",
+   "hold": 0.6,
+   "lines": [
+    "Now the tempting move. The peak is one above the middle. Radius one?",
+    "Step three fifths to the right. By the three-four-five triangle, the circle is four fifths high there.",
+    "The curve there is one minus nine over twenty-five, which is sixteen over twenty-five. That's lower than twenty over twenty-five!",
+    "So the radius-one circle pokes out through the sides. The nearest point is NOT the peak."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 1.0,
+   "lines": [
+    "Let's search. Take a point on the top curve at height y.",
+    "Since y equals one minus x squared, its sideways distance squared is one minus y.",
+    "By Pythagoras, its distance squared from the middle is one minus y, plus y squared.",
+    "Let's make a table. At height zero, the tip, the distance squared is one.",
+    "At height one over four: three over four plus one over sixteen. That's thirteen over sixteen.",
+    "At height one over two: one over two plus one over four. That's twelve over sixteen, smaller!",
+    "At height three over four, it's thirteen over sixteen again. At the peak, one again.",
+    "The table is symmetric around one over two. To be sure that's the smallest, complete the square.",
+    "y squared minus y plus one equals y minus one over two, squared, plus three over four.",
+    "A square is never negative, so the distance squared is never below three over four.",
+    "It equals three over four at height one over two. The bottom curve is the mirror, so it's the same there.",
+    "So the radius is the square root of three over four. That's…",
+    "Root three over two. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: touch at one height",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Put the circle x squared plus y squared equals r squared in the middle.",
+    "Where does it meet the top curve? Swap x squared for one minus y.",
+    "We get y squared minus y, plus one minus r squared, equals zero.",
+    "A circle that's too big crosses the curve at two heights. Just right, it touches at one height.",
+    "One solution means the discriminant, b squared minus four a c, is zero.",
+    "One minus four times, one minus r squared, equals zero. So r squared is three over four.",
+    "The radius is root three over two again, touching at height one over two. Same answer!",
+    "When would you pick this one? When a circle must just touch a curve: ask for exactly one solution."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "The touch point is one over two up and root two over two across. That's a right triangle.",
+    "Choice A, one over two, is the height of the touch point. That's only one leg.",
+    "Choice B, root two over two, is the sideways leg. Also only one leg.",
+    "The radius is the slanted side. One over four plus one over two is three over four: root three over two.",
+    "Choice D, one, reaches the peak. We saw that circle poke out through the sides.",
+    "Choice E, root five over two, is more than one. Its diameter would be taller than the lens, which stands two units tall."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a taller lens",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the curves are y equals x squared minus two, and y equals two minus x squared.",
+    "What is the radius of the largest circle that fits inside?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Taller lens: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The middle is the origin again. On the top curve, x squared equals two minus y.",
+    "So the distance squared is two minus y, plus y squared.",
+    "Complete the square: y minus one over two, squared, plus seven over four.",
+    "The smallest is seven over four, at height one over two. The peak is two away, much farther!",
+    "So the radius is root seven over two."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: a balanced region with no dents puts the biggest circle in the middle.",
+    "The radius is the SHORTEST distance to the curve, and the nearest point may not be the peak.",
+    "Keep exploring, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 10-style puzzle: the parabolas y equals x squared minus four x plus three,": "Today's AMC 10-style puzzle: the parabolas y = x² − 4x + 3",
+  "and y equals negative x squared plus four x minus three, enclose the shaded region.": "and y = −x² + 4x − 3 enclose the shaded region.",
+  "Choice A: one over two. Choice B: root two over two. Choice C: root three over two.": "Choice A: 1/2. Choice B: √2/2. Choice C: √3/2.",
+  "Choice D: one. Choice E: root five over two.": "Choice D: 1. Choice E: √5/2.",
+  "The tempting answer here is one. It's wrong, and here's the trap.": "The tempting answer here is 1. It's wrong, and here's the trap.",
+  "x squared minus four x plus three equals x minus two, squared, minus one.": "x² − 4x + 3 = (x − 2)² − 1.",
+  "Now the top curve is y equals one minus x squared. It crosses the x-axis at negative one and one.": "Now the top curve is y = 1 − x². It crosses the x-axis at −1 and 1.",
+  "Now the tempting move. The peak is one above the middle. Radius one?": "Now the tempting move. The peak is 1 above the middle. Radius 1?",
+  "Step three fifths to the right. By the three-four-five triangle, the circle is four fifths high there.": "Step 3/5 to the right. By the 3-4-5 triangle, the circle is 4/5 high there.",
+  "The curve there is one minus nine over twenty-five, which is sixteen over twenty-five. That's lower than twenty over twenty-five!": "The curve there is 1 − 9/25 = 16/25. That's lower than 20/25!",
+  "So the radius-one circle pokes out through the sides. The nearest point is NOT the peak.": "So the radius-1 circle pokes out through the sides. The nearest point is NOT the peak.",
+  "Since y equals one minus x squared, its sideways distance squared is one minus y.": "Since y = 1 − x², its sideways distance squared is 1 − y.",
+  "By Pythagoras, its distance squared from the middle is one minus y, plus y squared.": "By Pythagoras, its distance squared from the middle is 1 − y + y².",
+  "Let's make a table. At height zero, the tip, the distance squared is one.": "Let's make a table. At height 0, the tip, the distance squared is 1.",
+  "At height one over four: three over four plus one over sixteen. That's thirteen over sixteen.": "At height 1/4: 3/4 + 1/16. That's 13/16.",
+  "At height one over two: one over two plus one over four. That's twelve over sixteen, smaller!": "At height 1/2: 1/2 + 1/4. That's 12/16, smaller!",
+  "At height three over four, it's thirteen over sixteen again. At the peak, one again.": "At height 3/4, it's 13/16 again. At the peak, 1 again.",
+  "The table is symmetric around one over two. To be sure that's the smallest, complete the square.": "The table is symmetric around 1/2. To be sure that's the smallest, complete the square.",
+  "y squared minus y plus one equals y minus one over two, squared, plus three over four.": "y² − y + 1 = (y − 1/2)² + 3/4.",
+  "A square is never negative, so the distance squared is never below three over four.": "A square is never negative, so the distance squared is never below 3/4.",
+  "It equals three over four at height one over two. The bottom curve is the mirror, so it's the same there.": "It equals 3/4 at height 1/2. The bottom curve is the mirror, so it's the same there.",
+  "So the radius is the square root of three over four. That's…": "So the radius is √(3/4). That's…",
+  "Root three over two. Choice C!": "√3/2. Choice C!",
+  "Here's a faster way. Put the circle x squared plus y squared equals r squared in the middle.": "Here's a faster way. Put the circle x² + y² = r² in the middle.",
+  "Where does it meet the top curve? Swap x squared for one minus y.": "Where does it meet the top curve? Swap x² for 1 − y.",
+  "We get y squared minus y, plus one minus r squared, equals zero.": "We get y² − y + (1 − r²) = 0.",
+  "One solution means the discriminant, b squared minus four a c, is zero.": "One solution means the discriminant, b² − 4ac, is zero.",
+  "One minus four times, one minus r squared, equals zero. So r squared is three over four.": "1 − 4(1 − r²) = 0. So r² = 3/4.",
+  "The radius is root three over two again, touching at height one over two. Same answer!": "The radius is √3/2 again, touching at height 1/2. Same answer!",
+  "The touch point is one over two up and root two over two across. That's a right triangle.": "The touch point is 1/2 up and √2/2 across. That's a right triangle.",
+  "Choice A, one over two, is the height of the touch point. That's only one leg.": "Choice A, 1/2, is the height of the touch point. That's only one leg.",
+  "Choice B, root two over two, is the sideways leg. Also only one leg.": "Choice B, √2/2, is the sideways leg. Also only one leg.",
+  "The radius is the slanted side. One over four plus one over two is three over four: root three over two.": "The radius is the slanted side. 1/4 + 1/2 = 3/4: √3/2.",
+  "Choice D, one, reaches the peak. We saw that circle poke out through the sides.": "Choice D, 1, reaches the peak. We saw that circle poke out through the sides.",
+  "Your turn! Now the curves are y equals x squared minus two, and y equals two minus x squared.": "Your turn! Now the curves are y = x² − 2 and y = 2 − x².",
+  "The middle is the origin again. On the top curve, x squared equals two minus y.": "The middle is the origin again. On the top curve, x² = 2 − y.",
+  "So the distance squared is two minus y, plus y squared.": "So the distance squared is 2 − y + y².",
+  "Complete the square: y minus one over two, squared, plus seven over four.": "Complete the square: (y − 1/2)² + 7/4.",
+  "The smallest is seven over four, at height one over two. The peak is two away, much farther!": "The smallest is 7/4, at height 1/2. The peak is 2 away, much farther!",
+  "So the radius is root seven over two.": "So the radius is √7/2.",
+  "So the bottom curve's lowest point is two, negative one. The top curve is its mirror, peaking at two, one.": "So the bottom curve's lowest point is (2, −1). The top curve is its mirror, peaking at (2, 1).",
+  "Choice E, root five over two, is more than one. Its diameter would be taller than the lens, which stands two units tall.": "Choice E, √5/2, is more than 1. Its diameter would be taller than the lens, which stands 2 units tall."
+ }
+}

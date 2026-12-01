@@ -1,0 +1,529 @@
+{
+ "fps": 30,
+ "durationInFrames": 11018,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 210,
+   "lines": [
+    {
+     "text": "Three random numbers from zero to one make a triangle exactly half the time.",
+     "caption": "Three random numbers from zero to one make a triangle exactly half the time.",
+     "file": "2026-11-30-random-triangle-cube/audio/c1c6170f3ee83a9b.wav",
+     "from": 0,
+     "frames": 177
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 210,
+   "frames": 1026,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 10-style question: x, y and z are picked at random from zero to one.",
+     "caption": "Today's AMC 10-style question: x, y and z are picked at random from zero to one.",
+     "file": "2026-11-30-random-triangle-cube/audio/dc0588dff9fa373d.wav",
+     "from": 74,
+     "frames": 194
+    },
+    {
+     "text": "Each number is chosen on its own, independently.",
+     "caption": "Each number is chosen on its own, independently.",
+     "file": "2026-11-30-random-triangle-cube/audio/9207efe9b6c3815d.wav",
+     "from": 278,
+     "frames": 115
+    },
+    {
+     "text": "What's the probability they are the sides of a triangle with perimeter at most two?",
+     "caption": "What's the probability they are the sides of a triangle with perimeter at most two?",
+     "file": "2026-11-30-random-triangle-cube/audio/910ed7d7170fa7a5.wav",
+     "from": 404,
+     "frames": 157
+    },
+    {
+     "text": "Choice A: one over six. Choice B: one over four. Choice C: one over three.",
+     "caption": "Choice A: one over six. Choice B: one over four. Choice C: one over three.",
+     "file": "2026-11-30-random-triangle-cube/audio/b5c6e59cd9953688.wav",
+     "from": 571,
+     "frames": 237
+    },
+    {
+     "text": "Choice D: one over two. Choice E: two over three.",
+     "caption": "Choice D: one over two. Choice E: two over three.",
+     "file": "2026-11-30-random-triangle-cube/audio/7af7a7b021b71f33.wav",
+     "from": 818,
+     "frames": 161
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1236,
+   "frames": 634,
+   "lines": [
+    {
+     "text": "So we need two things at once: a real triangle, and x plus y plus z at most two.",
+     "caption": "So we need two things at once: a real triangle, and x plus y plus z at most two.",
+     "file": "2026-11-30-random-triangle-cube/audio/d26d35dfd549ad0a.wav",
+     "from": 0,
+     "frames": 227
+    },
+    {
+     "text": "Here's the trick: three numbers make one point inside a cube with side one.",
+     "caption": "Here's the trick: three numbers make one point inside a cube with side one.",
+     "file": "2026-11-30-random-triangle-cube/audio/a686030da92e93f2.wav",
+     "from": 238,
+     "frames": 178
+    },
+    {
+     "text": "The probability is the volume of the good part, because the whole cube has volume one.",
+     "caption": "The probability is the volume of the good part, because the whole cube has volume one.",
+     "file": "2026-11-30-random-triangle-cube/audio/64a15281fd9dcd65.wav",
+     "from": 426,
+     "frames": 170
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1870,
+   "frames": 290,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-11-30-random-triangle-cube/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 117
+    }
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "kind": "scene",
+   "chapter": "Solution 1: Opposite, then cut",
+   "from": 2160,
+   "frames": 598,
+   "lines": [
+    {
+     "text": "First, when do three lengths make a triangle?",
+     "caption": "First, when do three lengths make a triangle?",
+     "file": "2026-11-30-random-triangle-cube/audio/b6ec3fb0bee24cb9.wav",
+     "from": 0,
+     "frames": 119
+    },
+    {
+     "text": "Each side must be shorter than the other two added together.",
+     "caption": "Each side must be shorter than the other two added together.",
+     "file": "2026-11-30-random-triangle-cube/audio/9d17a7bdcad9a6fe.wav",
+     "from": 129,
+     "frames": 124
+    },
+    {
+     "text": "It fails if one side is at least as long as the other two together.",
+     "caption": "It fails if one side is at least as long as the other two together.",
+     "file": "2026-11-30-random-triangle-cube/audio/ddc9563503c59dd2.wav",
+     "from": 263,
+     "frames": 159
+    },
+    {
+     "text": "Let's use the opposite: find when it fails, then take that away.",
+     "caption": "Let's use the opposite: find when it fails, then take that away.",
+     "file": "2026-11-30-random-triangle-cube/audio/e3a5dc33c45dfbab.wav",
+     "from": 431,
+     "frames": 128
+    }
+   ]
+  },
+  {
+   "id": "sol1-corner",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2758,
+   "frames": 1606,
+   "lines": [
+    {
+     "text": "Look at z at least x plus y. In the cube, that's a corner piece.",
+     "caption": "Look at z at least x plus y. In the cube, that's a corner piece.",
+     "file": "2026-11-30-random-triangle-cube/audio/3d256144e226e6e8.wav",
+     "from": 0,
+     "frames": 157
+    },
+    {
+     "text": "Its top is a triangle with legs one and one, so its area is one over two.",
+     "caption": "Its top is a triangle with legs one and one, so its area is one over two.",
+     "file": "2026-11-30-random-triangle-cube/audio/6cd7594c394e950c.wav",
+     "from": 167,
+     "frames": 161
+    },
+    {
+     "text": "It shrinks to a single point at the bottom corner, so it's a pyramid with height one.",
+     "caption": "It shrinks to a single point at the bottom corner, so it's a pyramid with height one.",
+     "file": "2026-11-30-random-triangle-cube/audio/d07312600dd2c2b0.wav",
+     "from": 339,
+     "frames": 177
+    },
+    {
+     "text": "Pyramid volume is one over three, times base, times height. That's one over six.",
+     "caption": "Pyramid volume is one over three, times base, times height. That's one over six.",
+     "file": "2026-11-30-random-triangle-cube/audio/b3b76e66cd036087.wav",
+     "from": 525,
+     "frames": 193
+    },
+    {
+     "text": "The same goes for x at least y plus z, and y at least x plus z. One over six each.",
+     "caption": "The same goes for x at least y plus z, and y at least x plus z. One over six each.",
+     "file": "2026-11-30-random-triangle-cube/audio/c8c8e88f371f0a48.wav",
+     "from": 729,
+     "frames": 242
+    },
+    {
+     "text": "Two failures at once would force a number to be zero. That's a flat sheet with no volume.",
+     "caption": "Two failures at once would force a number to be zero. That's a flat sheet with no volume.",
+     "file": "2026-11-30-random-triangle-cube/audio/45b8728de53c4272.wav",
+     "from": 981,
+     "frames": 176
+    },
+    {
+     "text": "So it fails with probability three over six, which is one over two.",
+     "caption": "So it fails with probability three over six, which is one over two.",
+     "file": "2026-11-30-random-triangle-cube/audio/991d54b582233e73.wav",
+     "from": 1167,
+     "frames": 158
+    },
+    {
+     "text": "And it's a triangle with probability one minus one over two, also one over two.",
+     "caption": "And it's a triangle with probability one minus one over two, also one over two.",
+     "file": "2026-11-30-random-triangle-cube/audio/90aa461f39585973.wav",
+     "from": 1335,
+     "frames": 223
+    }
+   ]
+  },
+  {
+   "id": "sol1-perim",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4364,
+   "frames": 1754,
+   "lines": [
+    {
+     "text": "Now the perimeter. Which points have x plus y plus z bigger than two?",
+     "caption": "Now the perimeter. Which points have x plus y plus z bigger than two?",
+     "file": "2026-11-30-random-triangle-cube/audio/e03682781275ba7d.wav",
+     "from": 0,
+     "frames": 181
+    },
+    {
+     "text": "That's another corner, around the top point one, one, one.",
+     "caption": "That's another corner, around the top point one, one, one.",
+     "file": "2026-11-30-random-triangle-cube/audio/ffd67ca46b0e5f53.wav",
+     "from": 191,
+     "frames": 177
+    },
+    {
+     "text": "Three edges of length one meet there, just like before. So its volume is one over six too.",
+     "caption": "Three edges of length one meet there, just like before. So its volume is one over six too.",
+     "file": "2026-11-30-random-triangle-cube/audio/e3be711a7181a7aa.wav",
+     "from": 379,
+     "frames": 205
+    },
+    {
+     "text": "Is every point in that corner a triangle? Let's check.",
+     "caption": "Is every point in that corner a triangle? Let's check.",
+     "file": "2026-11-30-random-triangle-cube/audio/bff8b9c250bde68b.wav",
+     "from": 593,
+     "frames": 113
+    },
+    {
+     "text": "Suppose z is at least x plus y. Then the sum is at most z plus z, which is two z.",
+     "caption": "Suppose z is at least x plus y. Then the sum is at most z plus z, which is two z.",
+     "file": "2026-11-30-random-triangle-cube/audio/6b455f6ecad3b5a1.wav",
+     "from": 716,
+     "frames": 223
+    },
+    {
+     "text": "And two z is at most two, since z is at most one. So the sum can't pass two.",
+     "caption": "And two z is at most two, since z is at most one. So the sum can't pass two.",
+     "file": "2026-11-30-random-triangle-cube/audio/1c67b1d824b9ff3b.wav",
+     "from": 950,
+     "frames": 198
+    },
+    {
+     "text": "So every point with a sum over two is a triangle. We remove that whole corner.",
+     "caption": "So every point with a sum over two is a triangle. We remove that whole corner.",
+     "file": "2026-11-30-random-triangle-cube/audio/0b8c7ac98d08f68a.wav",
+     "from": 1157,
+     "frames": 166
+    },
+    {
+     "text": "One over two minus one over six is three over six minus one over six, which is two over six.",
+     "caption": "One over two minus one over six is three over six minus one over six, which is two over six.",
+     "file": "2026-11-30-random-triangle-cube/audio/8a82711c6e5745c7.wav",
+     "from": 1334,
+     "frames": 254
+    },
+    {
+     "text": "That's one over three. The answer is C!",
+     "caption": "That's one over three. The answer is C!",
+     "file": "2026-11-30-random-triangle-cube/audio/ae775e6b7c9332e7.wav",
+     "from": 1598,
+     "frames": 103
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: Cut four corners",
+   "from": 6118,
+   "frames": 1248,
+   "lines": [
+    {
+     "text": "Now let's see the whole picture at once.",
+     "caption": "Now let's see the whole picture at once.",
+     "file": "2026-11-30-random-triangle-cube/audio/65209b901b0167a1.wav",
+     "from": 0,
+     "frames": 99
+    },
+    {
+     "text": "The cube has eight corners. We cut off four of them, every other corner.",
+     "caption": "The cube has eight corners. We cut off four of them, every other corner.",
+     "file": "2026-11-30-random-triangle-cube/audio/49980abd321069f4.wav",
+     "from": 109,
+     "frames": 157
+    },
+    {
+     "text": "Three corners are the not-a-triangle pieces. The fourth is the sum-over-two piece.",
+     "caption": "Three corners are the not-a-triangle pieces. The fourth is the sum-over-two piece.",
+     "file": "2026-11-30-random-triangle-cube/audio/1143b52423615f85.wav",
+     "from": 276,
+     "frames": 195
+    },
+    {
+     "text": "All four are the same pyramid, one over six each, and they don't overlap.",
+     "caption": "All four are the same pyramid, one over six each, and they don't overlap.",
+     "file": "2026-11-30-random-triangle-cube/audio/8fb8146206da2cca.wav",
+     "from": 480,
+     "frames": 181
+    },
+    {
+     "text": "What's left is one minus four over six, which is one over three.",
+     "caption": "What's left is one minus four over six, which is one over three.",
+     "file": "2026-11-30-random-triangle-cube/audio/8aa882029a00643b.wav",
+     "from": 671,
+     "frames": 149
+    },
+    {
+     "text": "Look at the shape that's left. Every edge is a diagonal of a square face.",
+     "caption": "Look at the shape that's left. Every edge is a diagonal of a square face.",
+     "file": "2026-11-30-random-triangle-cube/audio/a8b775f723b8b6f3.wav",
+     "from": 830,
+     "frames": 152
+    },
+    {
+     "text": "Pick this way when every rule is a flat cut: draw the cube, then chop the corners.",
+     "caption": "Pick this way when every rule is a flat cut: draw the cube, then chop the corners.",
+     "file": "2026-11-30-random-triangle-cube/audio/872700eb968c2cfa.wav",
+     "from": 991,
+     "frames": 203
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 7366,
+   "frames": 1246,
+   "lines": [
+    {
+     "text": "Choice A, one over six, is the top corner, where x plus y plus z is over two. That's the piece we threw away.",
+     "caption": "Choice A, one over six, is the top corner, where x plus y plus z is over two. That's the piece we threw away.",
+     "file": "2026-11-30-random-triangle-cube/audio/760db237111f802a.wav",
+     "from": 0,
+     "frames": 264
+    },
+    {
+     "text": "Choice D, one over two, is the triangle chance with the perimeter rule left out.",
+     "caption": "Choice D, one over two, is the triangle chance with the perimeter rule left out.",
+     "file": "2026-11-30-random-triangle-cube/audio/a61d35334baf156f.wav",
+     "from": 274,
+     "frames": 152
+    },
+    {
+     "text": "Choice E, two over three, is what you'd get by adding one over six instead of subtracting it.",
+     "caption": "Choice E, two over three, is what you'd get by adding one over six instead of subtracting it.",
+     "file": "2026-11-30-random-triangle-cube/audio/3e2a61f42fdf7f56.wav",
+     "from": 437,
+     "frames": 203
+    },
+    {
+     "text": "Choice B, one over four, is the famous broken-stick answer.",
+     "caption": "Choice B, one over four, is the famous broken-stick answer.",
+     "file": "2026-11-30-random-triangle-cube/audio/55bd25ce98fb5320.wav",
+     "from": 649,
+     "frames": 155
+    },
+    {
+     "text": "There, one stick is cut in two places, so the three pieces always add up to one.",
+     "caption": "There, one stick is cut in two places, so the three pieces always add up to one.",
+     "file": "2026-11-30-random-triangle-cube/audio/278d384e66fb7f42.wav",
+     "from": 814,
+     "frames": 199
+    },
+    {
+     "text": "Here each number is picked on its own. That's a different shape, and a different answer.",
+     "caption": "Here each number is picked on its own. That's a different shape, and a different answer.",
+     "file": "2026-11-30-random-triangle-cube/audio/c7eec91852fe99c0.wav",
+     "from": 1024,
+     "frames": 174
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a variant",
+   "from": 8612,
+   "frames": 475,
+   "lines": [
+    {
+     "text": "Your turn! Pick two numbers, x and y, at random from zero to one.",
+     "caption": "Your turn! Pick two numbers, x and y, at random from zero to one.",
+     "file": "2026-11-30-random-triangle-cube/audio/9856af4a5324c8c2.wav",
+     "from": 0,
+     "frames": 178
+    },
+    {
+     "text": "What's the probability that one, x and y make a triangle,",
+     "caption": "What's the probability that one, x and y make a triangle,",
+     "file": "2026-11-30-random-triangle-cube/audio/db602806b962805f.wav",
+     "from": 188,
+     "frames": 154
+    },
+    {
+     "text": "with perimeter at most five over two?",
+     "caption": "with perimeter at most five over two?",
+     "file": "2026-11-30-random-triangle-cube/audio/2f351edb9323e372.wav",
+     "from": 351,
+     "frames": 85
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 9087,
+   "frames": 242,
+   "lines": [
+    {
+     "text": "Pause the video and try it now!",
+     "caption": "Pause the video and try it now!",
+     "file": "2026-11-30-random-triangle-cube/audio/241276f0f370b288.wav",
+     "from": 0,
+     "frames": 69
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 9329,
+   "frames": 1174,
+   "lines": [
+    {
+     "text": "Now x and y make a point in a square with side one.",
+     "caption": "Now x and y make a point in a square with side one.",
+     "file": "2026-11-30-random-triangle-cube/audio/c060fc7213497c46.wav",
+     "from": 0,
+     "frames": 140
+    },
+    {
+     "text": "Both are under one, so the only thing to check is x plus y bigger than one.",
+     "caption": "Both are under one, so the only thing to check is x plus y bigger than one.",
+     "file": "2026-11-30-random-triangle-cube/audio/39066a89ec30f4f2.wav",
+     "from": 151,
+     "frames": 196
+    },
+    {
+     "text": "That's the half of the square above the diagonal. Its area is one over two.",
+     "caption": "That's the half of the square above the diagonal. Its area is one over two.",
+     "file": "2026-11-30-random-triangle-cube/audio/7426aa4c0a7befa6.wav",
+     "from": 357,
+     "frames": 144
+    },
+    {
+     "text": "Perimeter at most five over two means x plus y at most three over two.",
+     "caption": "Perimeter at most five over two means x plus y at most three over two.",
+     "file": "2026-11-30-random-triangle-cube/audio/a8f6e1b4b14fa005.wav",
+     "from": 511,
+     "frames": 189
+    },
+    {
+     "text": "That cuts off a corner triangle with legs one over two. Its area is one over eight.",
+     "caption": "That cuts off a corner triangle with legs one over two. Its area is one over eight.",
+     "file": "2026-11-30-random-triangle-cube/audio/5bd59f120e2a5b69.wav",
+     "from": 710,
+     "frames": 191
+    },
+    {
+     "text": "So the answer is one over two minus one over eight, which is three over eight.",
+     "caption": "So the answer is one over two minus one over eight, which is three over eight.",
+     "file": "2026-11-30-random-triangle-cube/audio/3c1270e97e7c9d4f.wav",
+     "from": 911,
+     "frames": 210
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 10503,
+   "frames": 515,
+   "lines": [
+    {
+     "text": "Random numbers from zero to one are points in a square or a cube.",
+     "caption": "Random numbers from zero to one are points in a square or a cube.",
+     "file": "2026-11-30-random-triangle-cube/audio/da1c0044a651dbf8.wav",
+     "from": 0,
+     "frames": 174
+    },
+    {
+     "text": "Each rule cuts off a corner. Find its volume, then take it away.",
+     "caption": "Each rule cuts off a corner. Find its volume, then take it away.",
+     "file": "2026-11-30-random-triangle-cube/audio/f78fd6003bf4ed46.wav",
+     "from": 184,
+     "frames": 146
+    },
+    {
+     "text": "Happy solving, and see you at the next one!",
+     "caption": "Happy solving, and see you at the next one!",
+     "file": "2026-11-30-random-triangle-cube/audio/be22d2c48a7a2bf8.wav",
+     "from": 340,
+     "frames": 92
+    }
+   ]
+  }
+ ]
+}

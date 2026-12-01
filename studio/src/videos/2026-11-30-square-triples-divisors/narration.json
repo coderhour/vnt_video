@@ -1,0 +1,211 @@
+{
+ "title": "144² Has 3× the Divisors. Who Else? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "For each positive integer m, let d of m be the number of positive divisors of m.": "For each positive integer m, let d(m) be the number of positive divisors of m.",
+  "What is the sum of all positive integers n, up to one thousand, for which d of n squared equals three times d of n?": "What is the sum of all positive integers n ≤ 1000 for which d(n²) = 3·d(n)?",
+  "So squaring n must multiply its divisor count by exactly three.": "So squaring n must multiply its divisor count by exactly 3.",
+  "We find every such n up to one thousand, then add them up.": "We find every such n up to 1000, then add them up.",
+  "Take seventy-two, which is two cubed times three squared.": "Take 72 = 2³ × 3².",
+  "A divisor picks a power of two, from zero to three. That's four options.": "A divisor picks a power of 2, from 0 to 3. That's 4 options.",
+  "And a power of three, from zero to two: three options. Four times three is twelve divisors.": "And a power of 3, from 0 to 2: 3 options. 4 × 3 = 12 divisors.",
+  "So each exponent e gives a factor of e plus one.": "So each exponent e gives a factor of e + 1.",
+  "Squaring n doubles every exponent. So that factor becomes two e plus one.": "Squaring n doubles every exponent. So that factor becomes 2e + 1.",
+  "Each prime multiplies the count by its own growth factor: two e plus one, over e plus one.": "Each prime multiplies the count by its own growth factor: (2e + 1)/(e + 1).",
+  "Let's make a table. Exponent one: two becomes three, a factor of three over two.": "Let's make a table. Exponent 1: 2 becomes 3, a factor of 3/2.",
+  "Exponent two: three becomes five. Exponent three: four becomes seven. Exponent four: five becomes nine.": "Exponent 2: 3 → 5. Exponent 3: 4 → 7. Exponent 4: 5 → 9.",
+  "The factors grow, but stay below two, since two e plus one is less than two e plus two.": "The factors grow, but stay below 2, since 2e + 1 < 2e + 2.",
+  "Three or more primes give at least three over two, cubed. That's twenty-seven over eight, more than three.": "3 or more primes give at least (3/2)³ = 27/8, more than 3.",
+  "So n has exactly two different primes.": "So n has exactly 2 different primes.",
+  "Now find two growth factors that multiply to exactly three.": "Now find two growth factors that multiply to exactly 3.",
+  "Three over two and five over three pass. Seven over four squared is forty-nine over sixteen, more than three.": "3/2 and 5/3 pass. (7/4)² = 49/16, more than 3.",
+  "With three over two, the partner must be exactly two. No factor ever reaches two.": "With 3/2, the partner must be exactly 2. No factor ever reaches 2.",
+  "With five over three, the partner is nine over five. That's exponent four!": "With 5/3, the partner is 9/5. That's exponent 4!",
+  "So n is one prime to the fourth, times a different prime squared.": "So n = p⁴ × q², with two different primes p and q.",
+  "Sixteen times nine, twenty-five and forty-nine gives one hundred forty-four, four hundred and seven hundred eighty-four.": "16 × 9, 25 and 49 gives 144, 400 and 784.",
+  "Three to the fourth is eighty-one. Times four is three hundred twenty-four. Times twenty-five is too big.": "3⁴ = 81. Times 4 is 324. Times 25 is too big.",
+  "Five to the fourth is six hundred twenty-five. Times four is already two thousand five hundred.": "5⁴ = 625. Times 4 is already 2500.",
+  "Add them up: one hundred forty-four, three hundred twenty-four, four hundred and seven hundred eighty-four.": "Add them up: 144 + 324 + 400 + 784.",
+  "That's one thousand six hundred fifty-two. The answer is A!": "That's 1652. The answer is A!",
+  "We need two a plus one, times two b plus one, to equal three times a plus one, times b plus one.": "We need (2a + 1)(2b + 1) = 3(a + 1)(b + 1).",
+  "Move everything to one side: a b, minus a, minus b, equals two.": "Move everything to one side: ab − a − b = 2.",
+  "Add one to both sides. Now the left side factors: a minus one, times b minus one, equals three.": "Add 1 to both sides. Now it factors: (a − 1)(b − 1) = 3.",
+  "Both pieces are zero or more. So they must be one and three.": "Both pieces are 0 or more. So they must be 1 and 3.",
+  "So the exponents are two and four, the same as before.": "So the exponents are 2 and 4, the same as before.",
+  "Each wrong choice adds one extra number to the true sum, one thousand six hundred fifty-two.": "Each wrong choice adds one extra number to the true sum, 1652.",
+  "Choice B adds eighty-one, which is three to the fourth. One prime only: five divisors become nine.": "Choice B adds 81 = 3⁴. One prime only: 5 divisors become 9.",
+  "Choice D adds six hundred twenty-five, five to the fourth. Same story: nine over five, not three.": "Choice D adds 625 = 5⁴. Same story: 9/5, not 3.",
+  "Choice C adds five hundred seventy-six, which is two to the sixth times three squared.": "Choice C adds 576 = 2⁶ × 3².",
+  "Twenty-one divisors turn into sixty-five. Three times twenty-one is sixty-three. So close, but no!": "21 divisors become 65. 3 × 21 = 63. So close, but no!",
+  "Choice E adds nine hundred: two squared, three squared, five squared. That's three primes.": "Choice E adds 900 = 2² × 3² × 5². That's 3 primes.",
+  "Twenty-seven divisors become one hundred twenty-five, far more than eighty-one.": "27 divisors become 125, far more than 3 × 27 = 81.",
+  "One more trap: forgetting the flipped pair, three to the fourth times two squared.": "One more trap: forgetting the flipped pair, 3⁴ × 2² = 324.",
+  "Your turn. How many n up to one hundred have d of n cubed equal to five times d of n?": "Your turn. How many n ≤ 100 have d(n³) = 5·d(n)?",
+  "Cubing turns e plus one into three e plus one. The factors run two, seven over three, five over two, and so on.": "Cubing turns e + 1 into 3e + 1. The factors run 2, 7/3, 5/2, …",
+  "They stay below three. One prime is too small, and three primes give at least eight.": "They stay below 3. One prime is too small, and 3 primes give at least 2³ = 8.",
+  "Two primes: seven over three, squared, is more than five. So the smaller factor is two.": "Two primes: (7/3)² is more than 5. So the smaller factor is 2.",
+  "Its partner is five over two, which is exponent three. So n is a prime cubed times another prime.": "Its partner is 5/2, which is exponent 3. So n = q³ × p.",
+  "And twenty-seven times two is fifty-four. That's five numbers!": "And 27 × 2 = 54. That's 5 numbers!",
+  "One prime alone gives less than two, and n equals one gives just one. Neither reaches three.": "One prime alone gives less than 2, and n = 1 gives just 1. Neither reaches 3.",
+  "Call the smaller factor A. Its partner is at least A, so A times A is at most three.": "Call the smaller factor A. Its partner is at least A, so A × A ≤ 3.",
+  "Let's make a list. Two to the fourth is sixteen, so the other prime squared is at most sixty-two. Eleven squared, one hundred twenty-one, is too big.": "Let's make a list. 2⁴ = 16, so the other prime squared is at most 62. 11² = 121 is too big.",
+  "Eight times three, five, seven and eleven: twenty-four, forty, fifty-six and eighty-eight. Eight times thirteen is already one hundred four.": "8 × 3, 5, 7 and 11: 24, 40, 56 and 88. 8 × 13 = 104 is already too big.",
+  "One hundred forty-four squared: fifteen divisors become forty-five.": "144²: 15 divisors become 45.",
+  "Who else?": "Who else?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One hundred forty-four squared: fifteen divisors become forty-five.",
+    "Who else?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "For each positive integer m, let d of m be the number of positive divisors of m.",
+    "What is the sum of all positive integers n, up to one thousand, for which d of n squared equals three times d of n?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So squaring n must multiply its divisor count by exactly three.",
+    "We find every such n up to one thousand, then add them up."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "Solution 1: a growth table",
+   "lines": [
+    "First, how do we count divisors? Let's use the prime factorization.",
+    "Take seventy-two, which is two cubed times three squared.",
+    "A divisor picks a power of two, from zero to three. That's four options.",
+    "And a power of three, from zero to two: three options. Four times three is twelve divisors.",
+    "So each exponent e gives a factor of e plus one.",
+    "Squaring n doubles every exponent. So that factor becomes two e plus one."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "lines": [
+    "Each prime multiplies the count by its own growth factor: two e plus one, over e plus one.",
+    "Let's make a table. Exponent one: two becomes three, a factor of three over two.",
+    "Exponent two: three becomes five. Exponent three: four becomes seven. Exponent four: five becomes nine.",
+    "The factors grow, but stay below two, since two e plus one is less than two e plus two."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-primes",
+   "lines": [
+    "One prime alone gives less than two, and n equals one gives just one. Neither reaches three.",
+    "Three or more primes give at least three over two, cubed. That's twenty-seven over eight, more than three.",
+    "So n has exactly two different primes."
+   ]
+  },
+  {
+   "id": "sol1-pair",
+   "lines": [
+    "Now find two growth factors that multiply to exactly three.",
+    "Call the smaller factor A. Its partner is at least A, so A times A is at most three.",
+    "Three over two and five over three pass. Seven over four squared is forty-nine over sixteen, more than three.",
+    "With three over two, the partner must be exactly two. No factor ever reaches two.",
+    "With five over three, the partner is nine over five. That's exponent four!",
+    "So n is one prime to the fourth, times a different prime squared."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-list",
+   "lines": [
+    "Let's make a list. Two to the fourth is sixteen, so the other prime squared is at most sixty-two. Eleven squared, one hundred twenty-one, is too big.",
+    "Sixteen times nine, twenty-five and forty-nine gives one hundred forty-four, four hundred and seven hundred eighty-four.",
+    "Three to the fourth is eighty-one. Times four is three hundred twenty-four. Times twenty-five is too big.",
+    "Five to the fourth is six hundred twenty-five. Times four is already two thousand five hundred.",
+    "Add them up: one hundred forty-four, three hundred twenty-four, four hundred and seven hundred eighty-four.",
+    "That's one thousand six hundred fifty-two. The answer is A!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: factor the equation",
+   "lines": [
+    "Here's an algebra way for the two-prime step. Call the exponents a and b.",
+    "We need two a plus one, times two b plus one, to equal three times a plus one, times b plus one.",
+    "Multiply out both sides.",
+    "Move everything to one side: a b, minus a, minus b, equals two.",
+    "Add one to both sides. Now the left side factors: a minus one, times b minus one, equals three.",
+    "Both pieces are zero or more. So they must be one and three.",
+    "So the exponents are two and four, the same as before.",
+    "Pick this way when a table feels slow. Factoring finds every pair at once."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Each wrong choice adds one extra number to the true sum, one thousand six hundred fifty-two.",
+    "Choice B adds eighty-one, which is three to the fourth. One prime only: five divisors become nine.",
+    "Choice D adds six hundred twenty-five, five to the fourth. Same story: nine over five, not three.",
+    "Choice C adds five hundred seventy-six, which is two to the sixth times three squared.",
+    "Twenty-one divisors turn into sixty-five. Three times twenty-one is sixty-three. So close, but no!",
+    "Choice E adds nine hundred: two squared, three squared, five squared. That's three primes.",
+    "Twenty-seven divisors become one hundred twenty-five, far more than eighty-one.",
+    "One more trap: forgetting the flipped pair, three to the fourth times two squared."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn. How many n up to one hundred have d of n cubed equal to five times d of n?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your count, then pause and build the growth table!"
+   ]
+  },
+  {
+   "id": "var-sol",
+   "lines": [
+    "Cubing turns e plus one into three e plus one. The factors run two, seven over three, five over two, and so on.",
+    "They stay below three. One prime is too small, and three primes give at least eight.",
+    "Two primes: seven over three, squared, is more than five. So the smaller factor is two.",
+    "Its partner is five over two, which is exponent three. So n is a prime cubed times another prime.",
+    "Eight times three, five, seven and eleven: twenty-four, forty, fifty-six and eighty-eight. Eight times thirteen is already one hundred four.",
+    "And twenty-seven times two is fifty-four. That's five numbers!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Raise n to a power, and each prime multiplies the divisor count by its own growth factor.",
+    "Count how many primes can fit, then match the factors.",
+    "See you at the next one!"
+   ],
+   "hold": 3
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "title": "Base 6 Shuffle: How Many Divide by 35? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Shuffle zero to five into base six.",
+    "Do more than fifty divide by thirty-five? Take a guess!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question: a six-digit base-six number uses each digit, zero to five, exactly once.",
+    "It can't start with zero. How many of these numbers are divisible by thirty-five?",
+    "Is it twelve, twenty-four, thirty-six, sixty, or seventy-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Quick base-six refresher. Each place is worth six times the place to its right.",
+    "From the right, the places are worth one, six, thirty-six, two hundred sixteen, and so on.",
+    "We want the shuffles that are multiples of thirty-five. And thirty-five is five times seven."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "chapter": "Solution 1: test five, then seven",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's split the job. First we test five, then we test seven.",
+    "Here's the key: six is five plus one. Thirty-six is thirty-five plus one.",
+    "Look at all six place values. Each one ends in a one or a six.",
+    "So each one is a multiple of five, plus one. For five, only the digit sum matters.",
+    "The digit sum is zero plus one, up to five: fifteen. That's a multiple of five!",
+    "So EVERY shuffle divides by five. The five test is free. All the work is in seven."
+   ]
+  },
+  {
+   "id": "sol1-seven",
+   "hold": 0.8,
+   "lines": [
+    "Now seven. Six is seven minus one, so six is one SHORT of a multiple of seven.",
+    "Thirty-six is thirty-five plus one: one OVER. Two hundred sixteen is two hundred seventeen minus one: one short.",
+    "Why does it flip? Six times one over is six over, and that's one short of the next seven.",
+    "So the places go over, short, over, short, just like the eleven test in base ten.",
+    "Call the six digits a, b, c, d, e, f. The digits a, c and e sit on the short places.",
+    "So it divides by seven exactly when this gap does: b plus d plus f, minus the sum of a, c and e."
+   ]
+  },
+  {
+   "id": "sol1-gap",
+   "hold": 0.8,
+   "lines": [
+    "Let's call a plus c plus e the odd sum. The other three digits make fifteen minus the odd sum.",
+    "The odd places hold three different digits, so the odd sum is between three and twelve.",
+    "Odd sum four: the even sum is eleven, a gap of seven. Odd sum eleven: the gap is minus seven.",
+    "The gap is always odd, so it can never be zero. Only four and eleven work!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Which digits add to four? Only zero, one and three. The partner set, two, four and five, makes eleven.",
+    "Case one: two, four and five in the odd places. Three times two times one: six orders.",
+    "Zero, one and three fill the even places, in six orders too. Six times six is thirty-six.",
+    "Case two: zero, one and three in the odd places. But a is the first digit, so it can't be zero.",
+    "So a is one or three: two choices. Then c and e go in two orders. That's four.",
+    "The even places take two, four and five in six orders. Four times six is twenty-four.",
+    "Thirty-six plus twenty-four makes <short pause>",
+    "Sixty numbers! That's more than fifty. Did your guess win?"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: cut it into pairs",
+   "hold": 1.0,
+   "lines": [
+    "Here's a faster way, which checks five and seven at once.",
+    "Thirty-six is thirty-five plus one. And thirty-six times thirty-six is a multiple of thirty-five, plus one.",
+    "So cut the number into three pairs: the first two digits, the middle two and the last two.",
+    "For thirty-five, the number acts just like the sum of the three pairs.",
+    "Each pair is six times its left digit, plus its right digit.",
+    "So the pairs add to six times the odd sum, plus fifteen minus it: five times the odd sum, plus fifteen.",
+    "That's between thirty and seventy-five. So it's thirty-five or seventy: odd sums four and eleven!",
+    "Same cases, same sixty. Pick this way when the base squared is one more than your divisor."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice C, thirty-six, counts only case one: two, four and five in the odd places.",
+    "Choice B, twenty-four, counts only case two. Each one alone misses the other case.",
+    "Choice E, seventy-two, forgets that the first digit can't be zero. Then case two would count thirty-six.",
+    "Choice A, twelve, is far too few. Case one alone already gives thirty-six numbers."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: base four",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A four-digit base-four number uses zero, one, two and three exactly once.",
+    "It can't start with zero. How many of these are divisible by fifteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Base four: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Fifteen is three times five. Four is three plus one, and the digits add to six. The three test is free!",
+    "Four is five minus one, so for five the places flip. The gap is six minus twice the odd sum, a plus c.",
+    "That gap is between minus four and four, so it must be zero. The odd sum is three.",
+    "So a and c are one and two, or zero and three.",
+    "One and two: two orders, times two orders for the rest. That's four.",
+    "Zero and three: the three must lead. One way, times two. That's two.",
+    "Four plus two makes <short pause>",
+    "Six numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: in base b, divisibility by b minus one only needs the digit sum.",
+    "Divisibility by b plus one needs the alternating sum: plus, minus, plus, minus.",
+    "Keep exploring, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 10-style question: a six-digit base-six number uses each digit, zero to five, exactly once.": "Today's AMC 10-style question: a six-digit base-6 number uses each digit, 0 to 5, exactly once.",
+  "From the right, the places are worth one, six, thirty-six, two hundred sixteen, and so on.": "From the right, the places are worth 1, 6, 36, 216, and so on.",
+  "Thirty-six is thirty-five plus one: one OVER. Two hundred sixteen is two hundred seventeen minus one: one short.": "36 is 35 plus 1: one OVER. 216 is 217 minus 1: one short.",
+  "So it divides by seven exactly when this gap does: b plus d plus f, minus the sum of a, c and e.": "So it divides by 7 exactly when this gap does: (b + d + f) − (a + c + e).",
+  "Let's call a plus c plus e the odd sum. The other three digits make fifteen minus the odd sum.": "Let's call a + c + e the odd sum. The other 3 digits make 15 minus the odd sum.",
+  "The digit sum is zero plus one, up to five: fifteen. That's a multiple of five!": "The digit sum is 0 + 1 + … + 5 = 15. That's a multiple of 5!",
+  "Case one: two, four and five in the odd places. Three times two times one: six orders.": "Case 1: 2, 4 and 5 in the odd places. 3 × 2 × 1 = 6 orders.",
+  "Thirty-six is thirty-five plus one. And thirty-six times thirty-six is a multiple of thirty-five, plus one.": "36 is 35 plus 1. And 36 × 36 = 1,296 is a multiple of 35, plus 1.",
+  "So the pairs add to six times the odd sum, plus fifteen minus it: five times the odd sum, plus fifteen.": "So the pairs add to 6 × odd sum + (15 − odd sum) = 5 × odd sum + 15.",
+  "Four is five minus one, so for five the places flip. The gap is six minus twice the odd sum, a plus c.": "4 is 5 minus 1, so for 5 the places flip. The gap is 6 − 2 × (a + c).",
+  "Here's the key: six is five plus one. Thirty-six is thirty-five plus one.": "Here's the key: 6 is 5 plus 1. 36 is 35 plus 1.",
+  "Look at all six place values. Each one ends in a one or a six.": "Look at all six place values. Each one ends in a 1 or a 6.",
+  "Which digits add to four? Only zero, one and three. The partner set, two, four and five, makes eleven.": "Which digits add to 4? Only 0, 1 and 3. The partner set, 2, 4 and 5, makes 11.",
+  "Zero, one and three fill the even places, in six orders too. Six times six is thirty-six.": "0, 1 and 3 fill the even places, in 6 orders too. 6 × 6 = 36.",
+  "Case two: zero, one and three in the odd places. But a is the first digit, so it can't be zero.": "Case 2: 0, 1 and 3 in the odd places. But a is the first digit, so it can't be 0.",
+  "So a is one or three: two choices. Then c and e go in two orders. That's four.": "So a is 1 or 3: 2 choices. Then c and e go in 2 orders. That's 4.",
+  "Choice C, thirty-six, counts only case one: two, four and five in the odd places.": "Choice C, 36, counts only case 1: 2, 4 and 5 in the odd places.",
+  "Choice E, seventy-two, forgets that the first digit can't be zero. Then case two would count thirty-six.": "Choice E, 72, forgets that the first digit can't be 0. Then case 2 would count 36.",
+  "Choice A, twelve, is far too few. Case one alone already gives thirty-six numbers.": "Choice A, 12, is far too few. Case 1 alone already gives 36 numbers.",
+  "Your turn! A four-digit base-four number uses zero, one, two and three exactly once.": "Your turn! A four-digit base-4 number uses 0, 1, 2 and 3 exactly once.",
+  "So a and c are one and two, or zero and three.": "So a and c are 1 and 2, or 0 and 3.",
+  "One and two: two orders, times two orders for the rest. That's four.": "1 and 2: 2 orders, times 2 orders for the rest. That's 4.",
+  "Zero and three: the three must lead. One way, times two. That's two.": "0 and 3: the 3 must lead. 1 way, times 2. That's 2."
+ }
+}

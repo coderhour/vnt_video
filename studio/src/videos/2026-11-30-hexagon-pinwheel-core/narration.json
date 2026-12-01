@@ -1,0 +1,212 @@
+{
+ "title": "Hexagon Pinwheel Core | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The tempting answer is one over seven, from a famous triangle puzzle. It's wrong here."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: in regular hexagon A B C D E F, each corner is joined to a midpoint.",
+    "Corner A goes to the middle of side C D. Corner B goes to the middle of side D E. The rest follow around.",
+    "The six segments enclose a small shaded hexagon. What fraction of the big hexagon is shaded?",
+    "Choice A, four over one hundred sixty-nine. Choice B, one over thirteen. Choice C, one over seven.",
+    "Choice D, two over thirteen. Or choice E, root thirteen over thirteen."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "From A, skip sides A B and B C, and aim at the middle of C D. Every corner does the same.",
+    "We want the small hexagon's area as a fraction of the big hexagon's area."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: find the small side",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, turn the picture sixty degrees. Each segment lands on the next one.",
+    "So the small hexagon has six equal sides and six equal angles. It's regular, just like the big one.",
+    "Let's give the big hexagon side two, with its center at the origin.",
+    "A is at two, zero. C is at minus one, root three. D is at minus two, zero.",
+    "So M, the middle of C D, is at minus three over two, root three over two."
+   ]
+  },
+  {
+   "id": "sol1-am",
+   "hold": 0.5,
+   "lines": [
+    "From A to M, we go seven over two across and root three over two up.",
+    "Pythagoras: forty-nine over four plus three over four is fifty-two over four. That's thirteen.",
+    "So A M is root thirteen. That's longer than a side, which is only two."
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "hold": 0.8,
+   "lines": [
+    "Two neighbors cut across the segment A M. The one from F goes to N, the middle of B C. The one from B goes to K, the middle of D E.",
+    "Every height in this picture is a number times root three, so let's write the lines that way.",
+    "Line A M: height equals root three, times two minus x, over seven.",
+    "It's zero at A, and root three over two at M.",
+    "F's line: height equals root three, times one minus two x.",
+    "It's minus root three at F, and root three at N.",
+    "Set them equal: two minus x equals seven minus fourteen x. So x is five over thirteen.",
+    "B's line: height equals root three, times three x plus two, over five.",
+    "It's root three at B, and minus root three over two at K.",
+    "Set it equal to line A M, and x is minus two over thirteen."
+   ]
+  },
+  {
+   "id": "sol1-ratio",
+   "hold": 1.0,
+   "lines": [
+    "Walking from A to M, x drops from two to minus three over two. That's seven over two in all.",
+    "From x equals two, the first crossing is twenty-one over thirteen along, out of seven over two. That's six over thirteen.",
+    "The other crossing is twenty-eight over thirteen along. That's eight over thirteen.",
+    "The small side is the piece between them: two over thirteen of the segment from A to M.",
+    "Times root thirteen, that's two over root thirteen. The big side is two, so the ratio is one over root thirteen.",
+    "Shrink every length by a factor, and the area shrinks by that factor squared.",
+    "One over root thirteen, squared, is one over thirteen. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a parallel strip",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Look at A's segment and D's segment, which goes to the middle of F A.",
+    "Spin the picture half a turn about the center. A's segment lands on D's, so they're parallel.",
+    "Two opposite sides of the small hexagon lie on them. So the gap is its flat-to-flat height.",
+    "The big hexagon's height, from B C down to E F, is two triangle heights: two root three.",
+    "Now take the parallelogram with corners A, M, D, and the middle of F A.",
+    "Cut it along A D, which is four long. M sits root three over two above A D.",
+    "Each half is one over two, times four, times root three over two. Together, two root three: the big height!",
+    "The parallelogram's area is also base A M times the gap. So root thirteen times the gap is two root three.",
+    "The gap is the big height divided by root thirteen. Square it: one over thirteen. Same answer!",
+    "When would you pick this one? When opposite lines are parallel, measure the gap, not the side."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice C, one over seven, is a famous triangle fact, with sides cut into thirds. Not our hexagon.",
+    "Choice D, two over thirteen, is the small side as a fraction of A M. That's a length, not an area.",
+    "Choice A, four over one hundred sixty-nine, squares that fraction.",
+    "But A M is root thirteen, not two. Compare with a side of the big hexagon instead.",
+    "Choice E, root thirteen over thirteen, is one over root thirteen. That's the side ratio, not squared."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: the next midpoint",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same hexagon, but join each corner to the middle of the NEXT side.",
+    "Corner A goes to the middle of side B C. Corner B goes to the middle of side C D. What fraction is the small hexagon?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The next midpoint: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Use the strip. The segments from A and from D are parallel again.",
+    "From A to the middle of B C: two across and root three up. Four plus three is seven, so root seven.",
+    "The parallelogram splits along A D into two triangles, each with height root three.",
+    "Its area is four root three. That's twice the big height, two root three.",
+    "So root seven times the gap is two times the big height.",
+    "The gap is two over root seven of the big height. Square it: four over seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: symmetry makes the inner hexagon regular, so one length tells you everything.",
+    "Find a side, or the gap between parallel lines. Compare with the big hexagon, then square.",
+    "Keep exploring, and see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice A, four over one hundred sixty-nine. Choice B, one over thirteen. Choice C, one over seven.": "Choice A, 4/169. Choice B, 1/13. Choice C, 1/7.",
+  "Choice D, two over thirteen. Or choice E, root thirteen over thirteen.": "Choice D, 2/13. Or choice E, √13/13.",
+  "Welcome back! First, turn the picture sixty degrees. Each segment lands on the next one.": "Welcome back! First, turn the picture 60°. Each segment lands on the next one.",
+  "Let's give the big hexagon side two, with its center at the origin.": "Let's give the big hexagon side 2, with its center at the origin.",
+  "A is at two, zero. C is at minus one, root three. D is at minus two, zero.": "A is at (2, 0). C is at (−1, √3). D is at (−2, 0).",
+  "So M, the middle of C D, is at minus three over two, root three over two.": "So M, the middle of CD, is at (−3/2, √3/2).",
+  "From A to M, we go seven over two across and root three over two up.": "From A to M, we go 7/2 across and √3/2 up.",
+  "Pythagoras: forty-nine over four plus three over four is fifty-two over four. That's thirteen.": "Pythagoras: 49/4 + 3/4 = 52/4. That's 13.",
+  "So A M is root thirteen. That's longer than a side, which is only two.": "So AM is √13. That's longer than a side, which is only 2.",
+  "Every height in this picture is a number times root three, so let's write the lines that way.": "Every height in this picture is a number times √3, so let's write the lines that way.",
+  "Line A M: height equals root three, times two minus x, over seven.": "Line AM: height = √3 · (2 − x)/7.",
+  "F's line: height equals root three, times one minus two x.": "F's line: height = √3 · (1 − 2x).",
+  "Set them equal: two minus x equals seven minus fourteen x. So x is five over thirteen.": "Set them equal: 2 − x = 7 − 14x. So x = 5/13.",
+  "B's line: height equals root three, times three x plus two, over five.": "B's line: height = √3 · (3x + 2)/5.",
+  "Set it equal to line A M, and x is minus two over thirteen.": "Set it equal to line AM, and x = −2/13.",
+  "Walking from A to M, x drops from two to minus three over two. That's seven over two in all.": "Walking from A to M, x drops from 2 to −3/2. That's 7/2 in all.",
+  "The small side is the piece between them: two over thirteen of the segment from A to M.": "The small side is the piece between them: 2/13 of the segment from A to M.",
+  "One over root thirteen, squared, is one over thirteen. Choice B!": "(1/√13)² = 1/13. Choice B!",
+  "Cut it along A D, which is four long. M sits root three over two above A D.": "Cut it along AD, which is 4 long. M sits √3/2 above AD.",
+  "The parallelogram's area is also base A M times the gap. So root thirteen times the gap is two root three.": "Area is also base AM × gap. So √13 × gap = 2√3.",
+  "The gap is the big height divided by root thirteen. Square it: one over thirteen. Same answer!": "The gap is the big height ÷ √13. Square it: 1/13. Same answer!",
+  "Choice D, two over thirteen, is the small side as a fraction of A M. That's a length, not an area.": "Choice D, 2/13, is the small side as a fraction of AM. That's a length, not an area.",
+  "Choice A, four over one hundred sixty-nine, squares that fraction.": "Choice A, 4/169, squares that fraction.",
+  "But A M is root thirteen, not two. Compare with a side of the big hexagon instead.": "But AM is √13, not 2. Compare with a side of the big hexagon instead.",
+  "Choice E, root thirteen over thirteen, is one over root thirteen. That's the side ratio, not squared.": "Choice E, √13/13, is 1/√13. That's the side ratio, not squared.",
+  "From A to the middle of B C: two across and root three up. Four plus three is seven, so root seven.": "From A to the middle of BC: 2 across and √3 up. 4 + 3 = 7, so √7.",
+  "The parallelogram splits along A D into two triangles, each with height root three.": "The parallelogram splits along AD into 2 triangles, each with height √3.",
+  "Its area is four root three. That's twice the big height, two root three.": "Its area is 4√3. That's twice the big height, 2√3.",
+  "So root seven times the gap is two times the big height.": "So √7 × gap = 2 × big height.",
+  "The gap is two over root seven of the big height. Square it: four over seven!": "The gap is 2/√7 of the big height. Square it: 4/7!",
+  "The big hexagon's height, from B C down to E F, is two triangle heights: two root three.": "The big hexagon's height, BC down to EF, is two triangle heights: 2√3.",
+  "Each half is one over two, times four, times root three over two. Together, two root three: the big height!": "Each half: ½ × 4 × √3/2. Together, 2√3: the big height!",
+  "Choice C, one over seven, is a famous triangle fact, with sides cut into thirds. Not our hexagon.": "Choice C, 1/7, is a famous triangle fact, with sides cut into thirds. Not our hexagon.",
+  "Times root thirteen, that's two over root thirteen. The big side is two, so the ratio is one over root thirteen.": "2/13 × √13 = 2/√13. The big side is 2, so the ratio is 1/√13.",
+  "Today's AMC 10-style puzzle: in regular hexagon A B C D E F, each corner is joined to a midpoint.": "Today's AMC 10-style puzzle: in regular hexagon ABCDEF, each corner is joined to a midpoint.",
+  "Corner A goes to the middle of side C D. Corner B goes to the middle of side D E. The rest follow around.": "Corner A goes to the middle of side CD. Corner B goes to the middle of side DE. The rest follow around.",
+  "From A, skip sides A B and B C, and aim at the middle of C D. Every corner does the same.": "From A, skip sides AB and BC, and aim at the middle of CD. Every corner does the same.",
+  "Here's a faster way. Look at A's segment and D's segment, which goes to the middle of F A.": "Here's a faster way. Look at A's segment and D's segment, which goes to the middle of FA.",
+  "Now take the parallelogram with corners A, M, D, and the middle of F A.": "Now take the parallelogram with corners A, M, D, and the middle of FA.",
+  "Corner A goes to the middle of side B C. Corner B goes to the middle of side C D. What fraction is the small hexagon?": "A goes to the middle of BC, B to the middle of CD. What fraction is the small hexagon?",
+  "Two opposite sides of the small hexagon lie on them. So the gap is its flat-to-flat height.": "Two opposite sides of the small hexagon lie on them. So the gap is its flat-to-flat height.",
+  "The tempting answer is one over seven, from a famous triangle puzzle. It's wrong here.": "The tempting answer is 1/7, from a famous triangle puzzle. It's wrong here.",
+  "It's zero at A, and root three over two at M.": "It's 0 at A, and √3/2 at M.",
+  "It's minus root three at F, and root three at N.": "It's −√3 at F, and √3 at N.",
+  "It's root three at B, and minus root three over two at K.": "It's √3 at B, and −√3/2 at K.",
+  "From x equals two, the first crossing is twenty-one over thirteen along, out of seven over two. That's six over thirteen.": "From x = 2, the first crossing is 21/13 along, out of 7/2. That's 6/13.",
+  "The other crossing is twenty-eight over thirteen along. That's eight over thirteen.": "The other crossing is 28/13 along. That's 8/13.",
+  "Two neighbors cut across the segment A M. The one from F goes to N, the middle of B C. The one from B goes to K, the middle of D E.": "Two neighbors cut across AM. F's goes to N, the middle of BC. B's goes to K, the middle of DE."
+ }
+}

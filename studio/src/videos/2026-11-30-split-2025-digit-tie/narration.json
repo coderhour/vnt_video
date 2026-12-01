@@ -1,0 +1,204 @@
+{
+ "title": "Split 2025, Same Digit Sum? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Both pairs make two thousand twenty-five. Whose digits add up to more?",
+    "Guess now, before we start!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question: for how many n from one to two thousand twenty-four",
+    "does n have the same digit sum as two thousand twenty-five minus n?",
+    "Is it forty-two, sixty-two, ninety-eight, one hundred four, or six hundred forty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Split two thousand twenty-five into n and its partner. We want the digit sums to tie.",
+    "Nine and two thousand sixteen tie: both digit sums are nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-carry",
+   "chapter": "Solution 1: count the carries",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! One thousand plus one thousand twenty-five: the digits add up to nine.",
+    "Nine hundred ninety-nine plus one thousand twenty-six: the digits add up to thirty-six!",
+    "Same total, so why the jump? Add in columns. Nine plus six is fifteen: write five, carry one.",
+    "A ten became a one, so the digit total dropped by nine. Every carry costs exactly nine.",
+    "This pair has three carries. Nine plus three nines makes thirty-six."
+   ]
+  },
+  {
+   "id": "sol1-odd",
+   "hold": 0.6,
+   "lines": [
+    "So for every split, the two digit sums add to nine, plus nine for each carry.",
+    "Only three columns can carry. A carry out of the thousands would make a fifth digit.",
+    "Tied digit sums need an even total. Zero to three carries give nine, eighteen, twenty-seven, thirty-six.",
+    "So it's one carry with digit sums of nine each, or three carries with eighteen each."
+   ]
+  },
+  {
+   "id": "sol1-columns",
+   "hold": 0.6,
+   "lines": [
+    "Each column must end in the matching digit of two thousand twenty-five.",
+    "Ones make five or fifteen. Tens make two or twelve, counting a carry in.",
+    "Hundreds make zero or ten. Thousands make exactly two.",
+    "One carry out of the tens only? The hundreds would make ten and carry again. Impossible!"
+   ]
+  },
+  {
+   "id": "sol1-case1",
+   "hold": 0.6,
+   "lines": [
+    "Case one: the only carry is out of the ones.",
+    "From the ones up, the digit pairs add to fifteen, one, zero and two.",
+    "So n's ones digit is six to nine, its tens zero or one, hundreds zero, thousands zero to two.",
+    "Digit sum nine leaves just six numbers, from nine up to two thousand sixteen."
+   ]
+  },
+  {
+   "id": "sol1-case2",
+   "hold": 0.6,
+   "lines": [
+    "Case two: the only carry is out of the hundreds. The pairs add to five, two, ten and one.",
+    "So n has thousands digit zero or one, tens zero to two, and ones zero to five.",
+    "That's two times three times six, thirty-six choices.",
+    "The hundreds digit then tops the digit sum up to nine.",
+    "It always lands from one to nine, so all thirty-six work!"
+   ]
+  },
+  {
+   "id": "sol1-case3",
+   "hold": 0.6,
+   "lines": [
+    "Case three: all three carries, so each digit sum is eighteen.",
+    "The pairs add to fifteen, eleven, nine and one. So ones are six to nine, tens two to nine.",
+    "Fix the thousands and ones digits. Then hundreds plus tens must hit a target.",
+    "Thousands zero, ones six: hundreds plus tens must make twelve. Tens three to nine, seven ways.",
+    "Targets nine, ten and eleven allow any tens digit from two to nine: eight ways each.",
+    "Thousands zero gives seven plus eight plus eight plus eight: thirty-one.",
+    "Thousands one gives eight, eight, eight, then seven for target eight. Thirty-one again: sixty-two in all."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Six plus thirty-six plus sixty-two is one hundred four. The answer is D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the nines check",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second view. A number and its digit sum leave the same remainder when divided by nine.",
+    "Tied digit sums mean n and its partner have equal remainders.",
+    "They add up to two thousand twenty-five, a multiple of nine. So the remainders add to zero or nine.",
+    "Nine is odd, so both remainders are zero. Both digit sums are multiples of nine!",
+    "Twenty-seven can't tie: those four numbers all have partners with digit sum nine.",
+    "So only nine and eighteen are left. Use this check first whenever digit sums must match."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, forty-two, is what you'd get counting only the one-carry cases: six plus thirty-six.",
+    "Choice B, sixty-two, counts only the cases with three carries.",
+    "Choice C, ninety-eight, is one hundred four minus six. It misses case one, like the pair nine, two thousand sixteen.",
+    "Choice E, six hundred forty, counts every number with three carries: two times ten times eight times four.",
+    "But one thousand nine hundred ninety-nine has three carries and digit sum twenty-eight.",
+    "Its partner, twenty-six, has only eight. Not a tie!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many n from one to two hundred twenty-four tie with two hundred twenty-five minus n?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, then find the carries!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Welcome back! Only two columns can carry, and we need an odd number, so exactly one.",
+    "One carry out of the ones gives six numbers, from nine up to two hundred sixteen.",
+    "One carry out of the tens: hundreds zero or one, ones zero to five, and tens tops up to nine. Twelve!",
+    "Six plus twelve is eighteen."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Remember: every carry costs nine from the digit total.",
+    "Tied digit sums meant an odd number of carries. The rest was careful counting.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 10-style question: for how many n from one to two thousand twenty-four": "Today's AMC 10-style question: for how many n from 1 to 2024",
+  "A ten became a one, so the digit total dropped by nine. Every carry costs exactly nine.": "A 10 became a 1, so the digit total dropped by 9. Every carry costs exactly 9.",
+  "This pair has three carries. Nine plus three nines makes thirty-six.": "This pair has 3 carries. 9 plus three 9s makes 36.",
+  "Tied digit sums need an even total. Zero to three carries give nine, eighteen, twenty-seven, thirty-six.": "Tied digit sums need an even total. 0 to 3 carries give 9, 18, 27, 36.",
+  "So it's one carry with digit sums of nine each, or three carries with eighteen each.": "So it's 1 carry with digit sums of 9 each, or 3 carries with 18 each.",
+  "Hundreds make zero or ten. Thousands make exactly two.": "Hundreds make 0 or 10. Thousands make exactly 2.",
+  "Case one: the only carry is out of the ones.": "Case 1: the only carry is out of the ones.",
+  "From the ones up, the digit pairs add to fifteen, one, zero and two.": "From the ones up, the digit pairs add to 15, 1, 0 and 2.",
+  "Case two: the only carry is out of the hundreds. The pairs add to five, two, ten and one.": "Case 2: the only carry is out of the hundreds. The pairs add to 5, 2, 10 and 1.",
+  "So n has thousands digit zero or one, tens zero to two, and ones zero to five.": "So n has thousands digit 0 or 1, tens 0 to 2, and ones 0 to 5.",
+  "It always lands from one to nine, so all thirty-six work!": "It always lands from 1 to 9, so all 36 work!",
+  "The pairs add to fifteen, eleven, nine and one. So ones are six to nine, tens two to nine.": "The pairs add to 15, 11, 9 and 1. So ones are 6 to 9, tens 2 to 9.",
+  "Thousands zero, ones six: hundreds plus tens must make twelve. Tens three to nine, seven ways.": "Thousands 0, ones 6: hundreds plus tens must make 12. Tens 3 to 9, 7 ways.",
+  "Thousands zero gives seven plus eight plus eight plus eight: thirty-one.": "Thousands 0 gives 7 + 8 + 8 + 8: 31.",
+  "Thousands one gives eight, eight, eight, then seven for target eight. Thirty-one again: sixty-two in all.": "Thousands 1 gives 8, 8, 8, then 7 for target 8. 31 again: 62 in all.",
+  "They add up to two thousand twenty-five, a multiple of nine. So the remainders add to zero or nine.": "They add up to 2025, a multiple of 9. So the remainders add to 0 or 9.",
+  "Nine is odd, so both remainders are zero. Both digit sums are multiples of nine!": "9 is odd, so both remainders are 0. Both digit sums are multiples of 9!",
+  "Choice C, ninety-eight, is one hundred four minus six. It misses case one, like the pair nine, two thousand sixteen.": "Choice C, 98, is 104 minus 6. It misses case 1, like the pair 9, 2016.",
+  "Choice A, forty-two, is what you'd get counting only the one-carry cases: six plus thirty-six.": "Choice A, 42, is what you'd get counting only the 1-carry cases: 6 plus 36.",
+  "Choice B, sixty-two, counts only the cases with three carries.": "Choice B, 62, counts only the cases with 3 carries.",
+  "Choice E, six hundred forty, counts every number with three carries: two times ten times eight times four.": "Choice E, 640, counts every number with 3 carries: 2 × 10 × 8 × 4.",
+  "Your turn! How many n from one to two hundred twenty-four tie with two hundred twenty-five minus n?": "Your turn! How many n from 1 to 224 tie with 225 minus n?",
+  "Welcome back! Only two columns can carry, and we need an odd number, so exactly one.": "Welcome back! Only 2 columns can carry, and we need an odd number, so exactly 1.",
+  "One carry out of the ones gives six numbers, from nine up to two hundred sixteen.": "1 carry out of the ones gives 6 numbers, from 9 up to 216.",
+  "One carry out of the tens: hundreds zero or one, ones zero to five, and tens tops up to nine. Twelve!": "1 carry out of the tens: hundreds 0 or 1, ones 0 to 5, and tens tops up to 9. 12!"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "title": "4 Picks, No Neighbors: How Many Even Sums? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four numbers, no two neighbors. Even sums and odd sums? Not half and half!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's the question. Four different numbers are chosen from one to sixteen.",
+    "No two of them are consecutive. How many such choices have an even sum?",
+    "Here are your five choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Two, five, nine, fourteen works. No two sit side by side, and the sum is thirty, even.",
+    "But two, five, six, fourteen is out, because five and six are neighbors."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "squeeze",
+   "chapter": "Solution 1: squeeze, then count odds",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! The no-neighbor rule is a pain. Let's squeeze it away.",
+    "From smallest to biggest, take off zero, one, two and three.",
+    "Two, five, nine, fourteen becomes two, four, seven, eleven.",
+    "Each gap was at least two. It shrinks by one, so it's still at least one.",
+    "So the new numbers are still all different, and neighbors are fine now.",
+    "The biggest was at most sixteen, so now it's at most thirteen."
+   ]
+  },
+  {
+   "id": "back",
+   "hold": 0.8,
+   "lines": [
+    "Going back, add zero, one, two and three. Three, four, eight, thirteen becomes three, five, ten, sixteen.",
+    "So each no-neighbor pick matches exactly one ordinary group of four from one to thirteen.",
+    "Does the squeeze change the sum? We took off zero plus one plus two plus three. That's six.",
+    "Six is even, so even stays even and odd stays odd. Thirty became twenty-four: still even!",
+    "So now we count groups of four from one to thirteen with an even sum."
+   ]
+  },
+  {
+   "id": "cases",
+   "hold": 1.0,
+   "lines": [
+    "One to thirteen has seven odd numbers and six even ones.",
+    "A sum is even when it has an even count of odd numbers: zero, two or four of them.",
+    "Zero odds: four of the six evens. In order, six times five times four times three.",
+    "Each group shows up in twenty-four orders: four times three times two times one. That gives fifteen.",
+    "Two odds: seven times six over two is twenty-one. Two evens: six times five over two is fifteen.",
+    "Twenty-one times fifteen is three hundred fifteen.",
+    "Four odds: seven times six times five times four, over twenty-four, is thirty-five.",
+    "Fifteen plus three hundred fifteen plus thirty-five is <short pause> three hundred sixty-five! Choice C."
+   ]
+  },
+  {
+   "id": "pairs",
+   "chapter": "Solution 2: partner swap",
+   "hold": 0.5,
+   "lines": [
+    "Here's a clever second way. Squeeze first, just like before.",
+    "Groups of four from one to thirteen: thirteen times twelve times eleven times ten, over twenty-four. Seven hundred fifteen!",
+    "Now give the numbers partners: one with two, three with four, up to eleven with twelve. Thirteen is alone.",
+    "Take two, three, four, nine. Find the first pair where we chose just one partner.",
+    "That's one and two: we have two, but not one. Swap two for its partner, one.",
+    "The sum drops by one, from eighteen to seventeen. Even flips to odd!"
+   ]
+  },
+  {
+   "id": "couples",
+   "hold": 1.0,
+   "lines": [
+    "Swap back, and odd flips to even. Always use the first split pair, so the swap back undoes it.",
+    "So these groups come in couples: one even, one odd.",
+    "Which groups have no split pair? Only groups made of whole pairs, like one, two, seven, eight.",
+    "Thirteen can't join one: the other three numbers can't make whole pairs.",
+    "Two whole pairs out of six: six times five over two is fifteen groups.",
+    "Each pair adds to an odd number, and two odds make an even. So all fifteen are even!",
+    "Even sums beat odd sums by fifteen. Add fifteen to seven hundred fifteen, then halve.",
+    "Seven hundred thirty over two is <short pause> three hundred sixty-five again! Choice C.",
+    "When would you pick this way? When you only need even versus odd, and the total is easy."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, three hundred fifty, counts the odd sums: seven hundred fifteen minus three hundred sixty-five.",
+    "Choice B, three hundred fifty-eight, is half of seven hundred fifteen, rounded up. But the even sums are ahead by fifteen!",
+    "Choice D, three hundred eighty-five, is what you'd get picking the all-even group from seven numbers, not six.",
+    "That makes thirty-five instead of fifteen, and the total grows by twenty.",
+    "Choice E, seven hundred fifteen, counts every pick, even sums and odd sums together."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three numbers",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now choose three different numbers from one to eleven.",
+    "Again, no two are consecutive. How many choices have an even sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three numbers: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Squeeze: take off zero, one and two. Now it's any three numbers from one to nine.",
+    "But careful! We took off three in total. Three is odd, so even and odd swap!",
+    "An even sum before means an odd sum after. So count odd sums from one to nine.",
+    "One to nine has five odd numbers and four even ones.",
+    "One odd with two evens: five times six, which is thirty. Three odds: five times four times three over six, ten.",
+    "Thirty plus ten is <short pause> forty! Forget the flip, and you'd count forty-four instead."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: squeeze out the no-neighbor rule, then check what the squeeze did to the sum.",
+    "Take off an even total, and even stays even. Take off an odd total, and they swap!",
+    "Keep checking those sums, and see you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's the question. Four different numbers are chosen from one to sixteen.": "Here's the question. 4 different numbers are chosen from 1 to 16.",
+  "From smallest to biggest, take off zero, one, two and three.": "From smallest to biggest, take off 0, 1, 2 and 3.",
+  "Each gap was at least two. It shrinks by one, so it's still at least one.": "Each gap was at least 2. It shrinks by 1, so it's still at least 1.",
+  "Going back, add zero, one, two and three. Three, four, eight, thirteen becomes three, five, ten, sixteen.": "Going back, add 0, 1, 2 and 3. 3, 4, 8, 13 becomes 3, 5, 10, 16.",
+  "So each no-neighbor pick matches exactly one ordinary group of four from one to thirteen.": "So each no-neighbor pick matches exactly one ordinary group of 4 from 1 to 13.",
+  "Does the squeeze change the sum? We took off zero plus one plus two plus three. That's six.": "Does the squeeze change the sum? We took off 0 plus 1 plus 2 plus 3. That's 6.",
+  "So now we count groups of four from one to thirteen with an even sum.": "So now we count groups of 4 from 1 to 13 with an even sum.",
+  "One to thirteen has seven odd numbers and six even ones.": "1 to 13 has 7 odd numbers and 6 even ones.",
+  "Zero odds: four of the six evens. In order, six times five times four times three.": "0 odds: 4 of the 6 evens. In order, 6 times 5 times 4 times 3.",
+  "Groups of four from one to thirteen: thirteen times twelve times eleven times ten, over twenty-four. Seven hundred fifteen!": "Groups of 4 from 1 to 13: 13 times 12 times 11 times 10, over 24. 715!",
+  "Now give the numbers partners: one with two, three with four, up to eleven with twelve. Thirteen is alone.": "Now give the numbers partners: 1 with 2, 3 with 4, up to 11 with 12. 13 is alone.",
+  "That's one and two: we have two, but not one. Swap two for its partner, one.": "That's 1 and 2: we have 2, but not 1. Swap 2 for its partner, 1.",
+  "The sum drops by one, from eighteen to seventeen. Even flips to odd!": "The sum drops by 1, from 18 to 17. Even flips to odd!",
+  "Thirteen can't join one: the other three numbers can't make whole pairs.": "13 can't join 1: the other 3 numbers can't make whole pairs.",
+  "Your turn! Now choose three different numbers from one to eleven.": "Your turn! Now choose 3 different numbers from 1 to 11.",
+  "Squeeze: take off zero, one and two. Now it's any three numbers from one to nine.": "Squeeze: take off 0, 1 and 2. Now it's any 3 numbers from 1 to 9.",
+  "An even sum before means an odd sum after. So count odd sums from one to nine.": "An even sum before means an odd sum after. So count odd sums from 1 to 9.",
+  "One to nine has five odd numbers and four even ones.": "1 to 9 has 5 odd numbers and 4 even ones.",
+  "One odd with two evens: five times six, which is thirty. Three odds: five times four times three over six, ten.": "1 odd with 2 evens: 5 times 6, which is 30. 3 odds: 5 times 4 times 3 over 6, 10.",
+  "Each group shows up in twenty-four orders: four times three times two times one. That gives fifteen.": "Each group shows up in 24 orders: 4 times 3 times 2 times 1. That gives 15."
+ }
+}

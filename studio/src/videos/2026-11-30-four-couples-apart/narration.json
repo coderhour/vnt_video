@@ -1,0 +1,190 @@
+{
+  "title": "Keep 4 Couples Apart in 8 Chairs | AMC 10 Probability",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "lines": [
+        "Each of four couples sits together one time in four.",
+        "Four quarters make one. Yet often, no couple touches!"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Four couples sit in a row of eight chairs, in a random order.",
+        "What is the probability that no couple sits next to each other?",
+        "Is it one over three, twelve over thirty-five, three over seven, sixteen over thirty-five, or one over two?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "So eight different people, and every order is equally likely.",
+        "We win only when all four couples are split up. Probability is good orders over all orders."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-total",
+      "chapter": "Solution 1: Glue the couples",
+      "lines": [
+        "First, all the orders. Eight choices for the first chair, seven for the next, and so on.",
+        "That's eight factorial: forty thousand three hundred twenty orders."
+      ]
+    },
+    {
+      "id": "sol1-plan",
+      "lines": [
+        "Counting good orders head-on is hard. Let's count the bad ones and subtract.",
+        "Bad means at least one couple sits together."
+      ]
+    },
+    {
+      "id": "sol1-one",
+      "hold": 0.8,
+      "lines": [
+        "Say couple A sits together. Glue them into one block.",
+        "Now we arrange seven things: seven factorial, which is five thousand forty ways.",
+        "The block can flip two ways, so ten thousand eighty. Each couple gets the same count.",
+        "Four couples: forty thousand three hundred twenty. That's every order! Something is off."
+      ]
+    },
+    {
+      "id": "sol1-overlap",
+      "lines": [
+        "A seating with couples A and B both together got subtracted twice: once for A, once for B.",
+        "So we add those seatings back once. This fix-up is called inclusion-exclusion."
+      ]
+    },
+    {
+      "id": "sol1-two",
+      "lines": [
+        "Glue two couples: six things, so six factorial is seven hundred twenty. Times two flips, times two flips.",
+        "There are six ways to pick the two couples. That's seventeen thousand two hundred eighty to add back."
+      ]
+    },
+    {
+      "id": "sol1-three",
+      "lines": [
+        "Seatings with three couples together were subtracted three times, then added back three times.",
+        "So we subtract them once more. Five factorial, times eight flips, times four choices of couples.",
+        "That's three thousand eight hundred forty."
+      ]
+    },
+    {
+      "id": "sol1-four",
+      "hold": 0.5,
+      "lines": [
+        "Last, all four couples glued: four factorial times sixteen flips is three hundred eighty-four. Add it back."
+      ]
+    },
+    {
+      "id": "sol1-end",
+      "hold": 1.2,
+      "lines": [
+        "Now combine: subtract the singles, add the pairs, subtract the triples, add the four.",
+        "That leaves thirteen thousand eight hundred twenty-four good orders.",
+        "Divide both counts by five hundred seventy-six: twenty-four over seventy.",
+        "That's twelve over thirty-five. The answer is twelve over thirty-five!"
+      ]
+    },
+    {
+      "id": "sol2-letters",
+      "chapter": "Solution 2: Just letters",
+      "lines": [
+        "Here's a lighter way. Only couples matter, so call each couple by one letter.",
+        "Each seating becomes a word with the letters A, B, C and D, each one used twice.",
+        "Eight factorial, divided by two four times over: two thousand five hundred twenty words.",
+        "Each word matches exactly sixteen seatings, because each couple can swap seats.",
+        "So every word is equally likely."
+      ]
+    },
+    {
+      "id": "sol2-glue",
+      "hold": 1.2,
+      "lines": [
+        "Glue both copies of letter A together: seven letters, three of them doubled. That's six hundred thirty words.",
+        "Two couples glued: one hundred eighty words. Three glued: sixty. All four glued: twenty-four.",
+        "Subtract four times six hundred thirty, add six times one hundred eighty.",
+        "Subtract four times sixty, add twenty-four. That's eight hundred sixty-four good words.",
+        "Eight hundred sixty-four over two thousand five hundred twenty is twelve over thirty-five again!",
+        "Pick this way when only the groups matter: no flips, and smaller numbers."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.5,
+      "lines": [
+        "As shares of all orders, the steps are one, one, three over seven, two over twenty-one, and one over one hundred five.",
+        "Stop after the singles, and you get zero. Impossible: plenty of orders work.",
+        "Stop after the pairs, and you'd get three over seven. Some bad orders still count as good.",
+        "Skip the last step, and you'd get one over three. The all-four orders got knocked out once too often.",
+        "Stopping right after the pair step lands too high. So anything above three over seven is too big.",
+        "That rules out sixteen over thirty-five, and one over two, the coin-flip guess."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn",
+      "lines": [
+        "Your turn. Three couples sit in a row of six chairs, in a random order.",
+        "What's the probability that no couple sits together?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause the video and try it with either method!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "hold": 1.2,
+      "lines": [
+        "With letters, A, B and C each used twice, six factorial over eight gives ninety words.",
+        "Glue one couple: thirty words, times three couples is ninety. The whole set again!",
+        "Two couples glued: twelve words, times three is thirty-six. All three glued: six.",
+        "Ninety minus ninety, plus thirty-six, minus six: thirty good words. The chance is one over three."
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 2,
+      "lines": [
+        "To keep couples apart, first glue them together, and count the bad seatings.",
+        "Then fix the overlaps: subtract singles, add pairs, subtract triples, all the way to the end.",
+        "Keep that pencil moving!"
+      ]
+    }
+  ],
+  "captions": {
+    "Is it one over three, twelve over thirty-five, three over seven, sixteen over thirty-five, or one over two?": "Is it 1/3, 12/35, 3/7, 16/35, or 1/2?",
+    "That's twelve over thirty-five. The answer is twelve over thirty-five!": "That's 12/35. The answer is 12/35!",
+    "Eight hundred sixty-four over two thousand five hundred twenty is twelve over thirty-five again!": "864 over 2,520 is 12/35 again!",
+    "As shares of all orders, the steps are one, one, three over seven, two over twenty-one, and one over one hundred five.": "As shares of all orders, the steps are 1, 1, 3/7, 2/21, and 1/105.",
+    "Stop after the pairs, and you'd get three over seven. Some bad orders still count as good.": "Stop after the pairs, and you'd get 3/7. Some bad orders still count as good.",
+    "Skip the last step, and you'd get one over three. The all-four orders got knocked out once too often.": "Skip the last step, and you'd get 1/3. The all‑4 orders got knocked out once too often.",
+    "Stopping right after the pair step lands too high. So anything above three over seven is too big.": "Stopping right after the pair step lands too high. So anything above 3/7 is too big.",
+    "That rules out sixteen over thirty-five, and one over two, the coin-flip guess.": "That rules out 16/35, and 1/2, the coin-flip guess.",
+    "Ninety minus ninety, plus thirty-six, minus six: thirty good words. The chance is one over three.": "90 − 90 + 36 − 6 = 30 good words. The chance is 1/3.",
+    "Glue both copies of letter A together: seven letters, three of them doubled. That's six hundred thirty words.": "Glue both A's together: 7 letters, 3 of them doubled. That's 630 words.",
+    "With letters, A, B and C each used twice, six factorial over eight gives ninety words.": "With letters AABBCC, 6! over 8 gives 90 words."
+  }
+}
