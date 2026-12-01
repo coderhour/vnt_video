@@ -5,7 +5,7 @@
 
 1. For each formula video in the note, grabs its 总结 frame (the last summary line, captions off) into
    studio/public/xhs/<slug>.png (skipped if it exists; delete it to redo).
-2. Renders every `xhs-<note>-NN` composition (3:4, CN brand) into xhs/<note>/NN.png.
+2. Renders every `xhs-<note>-NN` composition (CN brand; a `-en` note keeps the full logo) into xhs/<note>/NN.png.
 """
 import json, re, subprocess, sys
 from pathlib import Path
@@ -43,7 +43,7 @@ def main():
         out = ROOT / 'xhs' / note / f'{nn}.png'
         out.parent.mkdir(parents=True, exist_ok=True)
         print('card', note, nn)
-        still(f'xhs-{note}-{nn}', out)
+        still(f'xhs-{note}-{nn}', out, props={'cn': False} if note.endswith('-en') else None)  # -en notes: Instagram / Facebook, full logo
 
 
 if __name__ == '__main__':

@@ -217,12 +217,14 @@ def xhs_page():
     from html import escape
     out = ['<!doctype html><meta charset="utf-8"><title>小红书图文</title><style>body{font-family:sans-serif;margin:24px;background:#f6f7fb}'
            '.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.row img{height:480px;border-radius:12px}'
-           'pre{white-space:pre-wrap;background:#fff;padding:16px;border-radius:12px;max-width:900px}</style>'
+           '.note{background:#fff;padding:16px;border-radius:12px;max-width:900px}.note p{margin:0;line-height:1.5;white-space:pre-wrap}</style>'
            '<p><a href="/">← Vantee Videos</a></p><h1>小红书图文</h1>']
     for d in sorted((ROOT / "xhs").glob("*/"), reverse=True):
         imgs = "".join(f'<a href="/xhs/{d.name}/{p.name}" target="_blank"><img src="/xhs/{d.name}/{p.name}"></a>' for p in sorted(d.glob("*.png")))
         md = d / "note.md"
-        out.append(f'<h2>{escape(d.name)} <a href="/xhs/{d.name}.zip" style="font-size:16px">⬇ 下载全部图片</a></h2><div class="row">{imgs}</div><pre>{escape(md.read_text()) if md.exists() else ""}</pre>')
+        # one <p> per line, not a <pre>: a selection pasted into Xiaohongshu's rich-text editor keeps its line breaks
+        note = "".join(f"<p>{escape(l) or '<br>'}</p>" for l in md.read_text().splitlines()) if md.exists() else ""
+        out.append(f'<h2>{escape(d.name)} <a href="/xhs/{d.name}.zip" style="font-size:16px">⬇ 下载全部图片</a></h2><div class="row">{imgs}</div><div class="note">{note}</div>')
     return "".join(out)
 
 

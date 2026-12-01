@@ -3,6 +3,7 @@ import { Banner } from './Banner';
 import { COVERS, Cover } from './Cover';
 import { FontCheck } from './FontCheck';
 import { XHS_NOTES, XhsCard } from './XhsCards';
+import { BATTLES_NOTES, BattlesCard } from './BattlesCards';
 import type { Timeline } from './lib/Explainer';
 
 /** Duration comes from the video's timeline.json, written by tts.py. */
@@ -39,6 +40,9 @@ export const RemotionRoot: React.FC = () => (
     ])}
     {XHS_NOTES.flatMap((n, note) => Array.from({ length: n.items.length + 2 }, (_, card) => (
       <Composition key={`xhs-${n.id}-${card}`} id={`xhs-${n.id}-${String(card).padStart(2, '0')}`} component={XhsCard} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ note, card }} />
+    )))}
+    {BATTLES_NOTES.flatMap((n, note) => n.cards.map((_, card) => (
+      <Composition key={`xhs-${n.id}-${card}`} id={`xhs-${n.id}-${String(card + 1).padStart(2, '0')}`} component={BattlesCard} durationInFrames={1} fps={30} width={1080} height={n.lang === 'zh' ? 1440 : 1350} defaultProps={{ note, card }} />
     )))}
     <Composition id="FontCheck" component={FontCheck} durationInFrames={1} fps={30} width={1920} height={1080} />
     {VIDEOS.filter((v) => v.Cover).flatMap(({ SLUG, Cover: C }) => [

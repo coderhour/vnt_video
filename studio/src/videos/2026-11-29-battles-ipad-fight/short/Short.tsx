@@ -39,7 +39,7 @@ const Photo: React.FC<{ src: string; len: number; kb: [number, number, number][]
 };
 
 /** Headline: lines rise in one by one; *word* = Vantee green. */
-const Head: React.FC<{ text: string; lang: Lang; size?: number }> = ({ text, lang, size = lang === 'zh' ? 92 : 98 }) => {
+export const Head: React.FC<{ text: string; lang: Lang; size?: number }> = ({ text, lang, size = lang === 'zh' ? 92 : 98 }) => {
   const fr = useCurrentFrame();
   return (
     <div style={{ position: 'absolute', left: 60, width: 880, top: 300 }}>
@@ -114,7 +114,7 @@ export const makeBattles = (defs: Record<string, Def>, lang: Lang): React.FC<{ t
 };
 
 // ------------------------------------------------------------------ overlays (shared by both languages)
-const lineAt = (s: Scene, i: number) => s.lines[Math.min(i, s.lines.length - 1)]?.from ?? 0;
+export const lineAt = (s: Scene, i: number) => s.lines[Math.min(i, s.lines.length - 1)]?.from ?? 0;
 
 /** Two chat bubbles: the parent's "time's up", the kid's "five more minutes". */
 export const Bubbles: React.FC<{ s: Scene; parent: string; kid: string; lang: Lang; line?: number }> = ({ s, parent, kid, lang, line = 1 }) => {
