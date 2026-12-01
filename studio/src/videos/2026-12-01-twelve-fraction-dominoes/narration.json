@@ -1,0 +1,216 @@
+{
+ "title": "Twelve Fraction Dominoes | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Your calculator just died, and you still have twelve fractions to add.",
+    "Can you finish without it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle is a sum of twelve fractions.",
+    "Each one is four n, over four n to the fourth plus one, for n from one to twelve.",
+    "The first is four over five. The last is forty-eight over eighty-two thousand, nine hundred forty-five.",
+    "Choice A, one hundred fifty-six over one hundred fifty-seven. Choice B, two hundred sixty-four over two hundred sixty-five.",
+    "Choice C, two hundred eighty-eight over two hundred eighty-nine. Choice D, three hundred twelve over three hundred thirteen.",
+    "Or choice E, six hundred twenty-five over six hundred twenty-six."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Every choice is one, minus one over something. So the whole job is to find that something.",
+    "Adding these by hand would take forever. Let's hunt for a shortcut."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: make a list",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Our strategy: add the first few terms, and look for a pattern.",
+    "When n is one, it's four, over four plus one. That's four over five.",
+    "When n is two, it's eight, over four times sixteen plus one. That's eight over sixty-five.",
+    "Four over five is fifty-two over sixty-five. Add eight: sixty over sixty-five, which is twelve over thirteen.",
+    "When n is three, it's twelve, over four times eighty-one plus one. That's twelve over three hundred twenty-five.",
+    "Twelve over thirteen is three hundred over three hundred twenty-five.",
+    "Add twelve: three hundred twelve over three hundred twenty-five. That's twenty-four over twenty-five!"
+   ]
+  },
+  {
+   "id": "sol1-pattern",
+   "hold": 0.6,
+   "lines": [
+    "Look at the totals: each top is one less than its bottom. So each total is one, minus one over the bottom.",
+    "Now the tops: four, twelve, twenty-four. That's four times one, four times three, four times six.",
+    "One, three and six are triangle numbers: one, then one plus two, then one plus two plus three.",
+    "Let's test the guess at n equals four. Four times ten is forty, so we expect forty over forty-one.",
+    "The fourth term is sixteen over one thousand twenty-five. Add it, and we really get forty over forty-one!"
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "For twelve terms, add one plus two, up to twelve. That's six pairs of thirteen: seventy-eight.",
+    "Four times seventy-eight is three hundred twelve. Add one for the bottom: three hundred thirteen.",
+    "So the sum is three hundred twelve over three hundred thirteen. That's choice D!"
+   ]
+  },
+  {
+   "id": "sol2-factor",
+   "chapter": "Solution 2: split and cancel",
+   "hold": 0.6,
+   "lines": [
+    "A pattern isn't a proof, though. Let's see WHY it works, starting with the bottom.",
+    "Four n to the fourth is two n squared, squared. Add four n squared to make a perfect square.",
+    "Four n to the fourth, plus four n squared, plus one, is two n squared plus one, all squared.",
+    "We added four n squared, so take it away again. And four n squared is two n, squared.",
+    "That's a difference of two squares: p squared minus q squared is p minus q, times p plus q.",
+    "So the bottom is two n squared minus two n plus one, times two n squared plus two n plus one.",
+    "Check with n equals two: eight minus four plus one is five, and eight plus four plus one is thirteen.",
+    "Five times thirteen is sixty-five. It works!"
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "hold": 0.6,
+   "lines": [
+    "Call the small factor A, and the big factor B. Their gap is four n, exactly our top!",
+    "One over A minus one over B is B minus A, over A times B. That's four n over the bottom!",
+    "So every term splits in two. Four over five is one over one, minus one over five.",
+    "And eight over sixty-five is one over five, minus one over thirteen."
+   ]
+  },
+  {
+   "id": "sol2-chain",
+   "hold": 1.0,
+   "lines": [
+    "See the dominoes? Each term's B is the next term's A. Minus one fifth meets plus one fifth.",
+    "Everything in the middle cancels. Only the first piece, one over one, and the very last piece survive.",
+    "The last B is two times one hundred forty-four, plus twenty-four, plus one. That's three hundred thirteen.",
+    "So the sum is one minus one over three hundred thirteen: three hundred twelve over three hundred thirteen.",
+    "When would you pick this one? When the bottom factors, and the gap equals the top."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice B, two hundred sixty-four over two hundred sixty-five, stops one term early.",
+    "When n is eleven, the last bottom is two hundred sixty-five. But we go all the way to twelve.",
+    "Choice C, two hundred eighty-eight over two hundred eighty-nine, uses two n squared plus one.",
+    "That's the square we built halfway, not a factor. It forgets the two n.",
+    "Choice A is what you would get if you left out the twos. Twelve squared plus twelve plus one is one hundred fifty-seven.",
+    "Choice E is what you'd get by doubling the last bottom. But the last piece is one over three hundred thirteen."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Add two n, over four n to the fourth plus one, for n from one to nine.",
+    "Same bottoms, but every top is half as big. What's the sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Two n is half of four n. So each term is one over two, times one over A minus one over B.",
+    "The dominoes fall the same way. Inside, we get one, minus one over the last B.",
+    "The last B is two times eighty-one, plus eighteen, plus one. That's one hundred eighty-one.",
+    "One minus one over one hundred eighty-one is one hundred eighty over one hundred eighty-one.",
+    "Cut it in half, and the answer is ninety over one hundred eighty-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "A scary fourth power on the bottom? Add and subtract a square to factor it.",
+    "If the factors differ by the top, each term splits, and the pieces cancel like dominoes.",
+    "Keep that pencil moving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each one is four n, over four n to the fourth plus one, for n from one to twelve.": "Each one is 4n / (4n⁴ + 1), for n from 1 to 12.",
+  "The first is four over five. The last is forty-eight over eighty-two thousand, nine hundred forty-five.": "The first is 4/5. The last is 48/82,945.",
+  "Choice A, one hundred fifty-six over one hundred fifty-seven. Choice B, two hundred sixty-four over two hundred sixty-five.": "Choice A, 156/157. Choice B, 264/265.",
+  "Choice C, two hundred eighty-eight over two hundred eighty-nine. Choice D, three hundred twelve over three hundred thirteen.": "Choice C, 288/289. Choice D, 312/313.",
+  "Or choice E, six hundred twenty-five over six hundred twenty-six.": "Or choice E, 625/626.",
+  "Every choice is one, minus one over something. So the whole job is to find that something.": "Every choice is 1 − 1/something. So the whole job is to find that something.",
+  "When n is one, it's four, over four plus one. That's four over five.": "When n is 1, it's 4 / (4 + 1). That's 4/5.",
+  "When n is two, it's eight, over four times sixteen plus one. That's eight over sixty-five.": "When n is 2, it's 8 / (4 × 16 + 1). That's 8/65.",
+  "Four over five is fifty-two over sixty-five. Add eight: sixty over sixty-five, which is twelve over thirteen.": "4/5 is 52/65. Add 8: 60/65, which is 12/13.",
+  "When n is three, it's twelve, over four times eighty-one plus one. That's twelve over three hundred twenty-five.": "When n is 3, it's 12 / (4 × 81 + 1). That's 12/325.",
+  "Twelve over thirteen is three hundred over three hundred twenty-five.": "12/13 is 300/325.",
+  "Add twelve: three hundred twelve over three hundred twenty-five. That's twenty-four over twenty-five!": "Add 12: 312/325. That's 24/25!",
+  "Now the tops: four, twelve, twenty-four. That's four times one, four times three, four times six.": "Now the tops: 4, 12, 24. That's 4 × 1, 4 × 3, 4 × 6.",
+  "One, three and six are triangle numbers: one, then one plus two, then one plus two plus three.": "1, 3 and 6 are triangle numbers: 1, then 1 + 2, then 1 + 2 + 3.",
+  "The fourth term is sixteen over one thousand twenty-five. Add it, and we really get forty over forty-one!": "The 4th term is 16/1025. Add it, and we really get 40/41!",
+  "Four times seventy-eight is three hundred twelve. Add one for the bottom: three hundred thirteen.": "4 × 78 is 312. Add 1 for the bottom: 313.",
+  "So the sum is three hundred twelve over three hundred thirteen. That's choice D!": "So the sum is 312/313. That's choice D!",
+  "Four n to the fourth is two n squared, squared. Add four n squared to make a perfect square.": "4n⁴ is (2n²)². Add 4n² to make a perfect square.",
+  "Four n to the fourth, plus four n squared, plus one, is two n squared plus one, all squared.": "4n⁴ + 4n² + 1 is (2n² + 1)².",
+  "We added four n squared, so take it away again. And four n squared is two n, squared.": "We added 4n², so take it away again. And 4n² is (2n)².",
+  "That's a difference of two squares: p squared minus q squared is p minus q, times p plus q.": "That's a difference of two squares: p² − q² is (p − q)(p + q).",
+  "So the bottom is two n squared minus two n plus one, times two n squared plus two n plus one.": "So the bottom is (2n² − 2n + 1)(2n² + 2n + 1).",
+  "Call the small factor A, and the big factor B. Their gap is four n, exactly our top!": "Call the small factor A, and the big factor B. Their gap is 4n, exactly our top!",
+  "One over A minus one over B is B minus A, over A times B. That's four n over the bottom!": "1/A − 1/B is (B − A)/(A × B). That's 4n over the bottom!",
+  "So every term splits in two. Four over five is one over one, minus one over five.": "So every term splits in two. 4/5 is 1/1 − 1/5.",
+  "And eight over sixty-five is one over five, minus one over thirteen.": "And 8/65 is 1/5 − 1/13.",
+  "See the dominoes? Each term's B is the next term's A. Minus one fifth meets plus one fifth.": "See the dominoes? Each term's B is the next term's A. −1/5 meets +1/5.",
+  "Everything in the middle cancels. Only the first piece, one over one, and the very last piece survive.": "Everything in the middle cancels. Only the first piece, 1/1, and the very last piece survive.",
+  "The last B is two times one hundred forty-four, plus twenty-four, plus one. That's three hundred thirteen.": "The last B is 2 × 144 + 24 + 1. That's 313.",
+  "So the sum is one minus one over three hundred thirteen: three hundred twelve over three hundred thirteen.": "So the sum is 1 − 1/313 = 312/313.",
+  "Choice B, two hundred sixty-four over two hundred sixty-five, stops one term early.": "Choice B, 264/265, stops one term early.",
+  "When n is eleven, the last bottom is two hundred sixty-five. But we go all the way to twelve.": "When n is 11, the last bottom is 265. But we go all the way to 12.",
+  "Choice C, two hundred eighty-eight over two hundred eighty-nine, uses two n squared plus one.": "Choice C, 288/289, uses 2n² + 1.",
+  "That's the square we built halfway, not a factor. It forgets the two n.": "That's the square we built halfway, not a factor. It forgets the 2n.",
+  "Choice E is what you'd get by doubling the last bottom. But the last piece is one over three hundred thirteen.": "Choice E is what you'd get by doubling the last bottom. But the last piece is 1/313.",
+  "Your turn! Add two n, over four n to the fourth plus one, for n from one to nine.": "Your turn! Add 2n / (4n⁴ + 1), for n from 1 to 9.",
+  "Two n is half of four n. So each term is one over two, times one over A minus one over B.": "2n is half of 4n. So each term is ½ × (1/A − 1/B).",
+  "The dominoes fall the same way. Inside, we get one, minus one over the last B.": "The dominoes fall the same way. Inside, we get 1 − 1/(last B).",
+  "The last B is two times eighty-one, plus eighteen, plus one. That's one hundred eighty-one.": "The last B is 2 × 81 + 18 + 1. That's 181.",
+  "One minus one over one hundred eighty-one is one hundred eighty over one hundred eighty-one.": "1 − 1/181 is 180/181.",
+  "Cut it in half, and the answer is ninety over one hundred eighty-one!": "Cut it in half, and the answer is 90/181!",
+  "Look at the totals: each top is one less than its bottom. So each total is one, minus one over the bottom.": "Look at the totals: each top is 1 less than its bottom. So each total is 1 − 1/bottom.",
+  "Check with n equals two: eight minus four plus one is five, and eight plus four plus one is thirteen.": "Check with n = 2: 8 − 4 + 1 is 5, and 8 + 4 + 1 is 13.",
+  "Five times thirteen is sixty-five. It works!": "5 × 13 is 65. It works!",
+  "Let's test the guess at n equals four. Four times ten is forty, so we expect forty over forty-one.": "Test n = 4: 4 × 10 = 40, so we expect 40/41.",
+  "For twelve terms, add one plus two, up to twelve. That's six pairs of thirteen: seventy-eight.": "For 12 terms, add 1 + 2 + … + 12. That's 6 pairs of 13: 78.",
+  "Choice A is what you would get if you left out the twos. Twelve squared plus twelve plus one is one hundred fifty-seven.": "Choice A is what you'd get if you left out the 2s. 12² + 12 + 1 is 157."
+ }
+}

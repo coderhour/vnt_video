@@ -1,0 +1,80 @@
+{"title": "Add 500 Square Roots, Rounded Down | AMC 10 Floor Function", "fps": 30, "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0, "lines": [
+    "Your calculator just died, and five hundred square roots are left to add.",
+    "A box of dots can do it."]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "Here's the AMC 10-style question.",
+    "Take root five, root ten, root fifteen, and so on, up to root two thousand five hundred.",
+    "Round each one down to a whole number. Then add all five hundred of them.",
+    "Choice A: sixteen thousand four hundred fifteen. Choice B: sixteen thousand four hundred thirty-five.",
+    "Choice C: sixteen thousand four hundred forty-five. Choice D: sixteen thousand four hundred fifty-five.",
+    "Choice E: sixteen thousand four hundred sixty-five."]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "Hi, I'm Vantee.",
+    "These floor brackets mean round down. Root five is a bit more than two, so it counts as two.",
+    "The choices are only ten apart, so every single term matters."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-gaps", "chapter": "Solution 1: Count each value", "hold": 0.5, "lines": [
+    "Welcome back! Let's ask a friendlier question. How many times does each whole number show up?",
+    "Root of a number rounds down to seven when the number is at least forty-nine, but below sixty-four.",
+    "Our numbers are multiples of five. Between forty-nine and sixty-four sit fifty, fifty-five and sixty.",
+    "So seven shows up three times. Every value counts the multiples of five in one gap between squares."]},
+  {"id": "sol1-block", "hold": 0.5, "lines": [
+    "Let's list the values five to nine. The squares are twenty-five, thirty-six, forty-nine, sixty-four, eighty-one, one hundred.",
+    "Twenty-five, thirty, thirty-five are below thirty-six. So five shows up three times.",
+    "Then six appears twice, seven appears three times, eight appears four times, and nine appears three times."]},
+  {"id": "sol1-pattern", "hold": 0.8, "lines": [
+    "Now jump five values ahead. Each gap between squares gets exactly ten longer.",
+    "Both ends of the gap move by a multiple of five, so each count goes up by exactly two.",
+    "So the values ten to fourteen show up five, four, five, six, five times.",
+    "The first block is special. Root five to root twenty give two, three, three, four. That adds to twelve."]},
+  {"id": "sol1-balance", "hold": 0.8, "lines": [
+    "Now a block total. In the block five to nine, pretend every number is the middle value, seven.",
+    "Fifteen numbers, so that's seven times fifteen, one hundred five.",
+    "Five and nine both show up three times, so they cancel around seven.",
+    "Six is one below seven, twice. Eight is one above, four times. That's two extra.",
+    "So the block total is one hundred seven. Every block gets the same two extra, since every count grew by two."]},
+  {"id": "sol1-total", "hold": 1.2, "lines": [
+    "Each block total is middle value times block size, plus two.",
+    "Block sizes go fifteen, twenty-five, up to ninety-five. Middle values go seven, twelve, up to forty-seven.",
+    "With the first block's twelve, the ten block totals add to sixteen thousand three hundred ninety-five.",
+    "One term is left: root two thousand five hundred is exactly fifty.",
+    "Add fifty, and the total is sixteen thousand four hundred forty-five. The answer is C!"]},
+  {"id": "sol2-dots", "chapter": "Solution 2: Flip the grid", "hold": 0.5, "lines": [
+    "Now the clever way. Draw each rounded root as a column of dots.",
+    "Column number j gets as many dots as root of five times j, rounded down. So our sum counts the dots.",
+    "Five hundred columns, none taller than fifty. They fit in a box with twenty-five thousand spots.",
+    "So let's count the empty spots instead, one row at a time."]},
+  {"id": "sol2-rows", "hold": 0.5, "lines": [
+    "Row k is empty in column j when five times j is below k squared.",
+    "Row four: five, ten and fifteen are below sixteen. So row four has three empty spots.",
+    "In general, take k squared minus one, divide by five, and round down."]},
+  {"id": "sol2-sum", "hold": 1.2, "lines": [
+    "Squares from one to fifty add to forty-two thousand nine hundred twenty-five. The minus ones take away fifty.",
+    "Rounding down drops remainders zero, three, three, zero, four in every block of five. That's one hundred in all.",
+    "Empty spots: forty-two thousand nine hundred twenty-five, minus fifty, minus one hundred, over five. That's eight thousand five hundred fifty-five.",
+    "Twenty-five thousand minus eight thousand five hundred fifty-five is sixteen thousand four hundred forty-five. Same answer!",
+    "When would you pick this one? When the list is long, flip it, and count by rows instead."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1, "lines": [
+    "Now the traps. Each wrong choice is a slip in the empty-spot count.",
+    "Choice A is what you'd get with k squared over five and no rounding at all. That's eight thousand five hundred eighty-five empty.",
+    "Choice B is what you'd get counting multiples of five up to AND including k squared. That's eight thousand five hundred sixty-five.",
+    "But if k squared is a multiple of five, that spot is on the curve, and it's filled. Ten rows have one.",
+    "You'd get choice D by taking those ten spots back twice, and E by taking back thirty."]},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! Add up root of two times j, rounded down, for j from one to fifty.",
+    "That's root two, root four, root six, up to root one hundred."]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause and try it!"]},
+  {"id": "variant-sol", "hold": 1.2, "lines": [
+    "The box is fifty by ten, so five hundred spots.",
+    "Row k has empty spots equal to k squared minus one, cut in half, then rounded down.",
+    "Rows one to ten: zero, one, four, seven, twelve, seventeen, twenty-four, thirty-one, forty, forty-nine.",
+    "Those add to one hundred eighty-five. Five hundred minus one hundred eighty-five is three hundred fifteen!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+    "To add rounded-down roots, count dots under the curve. Or flip it, and count empty spots by row.",
+    "Watch the spots right on the curve. They're filled, not empty.",
+    "Thanks for watching, and see you at the next one!"]}
+ ]}

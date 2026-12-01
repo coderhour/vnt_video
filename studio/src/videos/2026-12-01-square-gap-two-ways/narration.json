@@ -1,0 +1,169 @@
+{
+ "title": "Difference of Squares in Exactly Two Ways | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How many whole numbers n from one to one hundred can be written as x squared minus y squared,": "How many whole numbers n from 1 to 100 can be written as x² − y²,",
+  "It's also four squared minus one squared: sixteen minus one. Two ways!": "It's also 4² − 1²: 16 − 1. Two ways!",
+  "Sixteen is five squared minus three squared: twenty-five minus nine. Can it do that twice?": "16 is 5² − 3²: 25 − 9. Can it do that twice?",
+  "So x squared minus y squared is always the gap times the sum.": "So x² − y² is always the gap × the sum.",
+  "x squared minus y squared is the gap times the sum. Both factors odd, or both even.": "x² − y² is the gap × the sum. Both factors odd, or both even.",
+  "Family three: multiples of four. Write n as four times m. Both factors are even: two a times two b.": "Family 3: multiples of 4. Write n as 4m. Both factors are even: 2a × 2b.",
+  "Back to the hook. Fifteen is eight squared minus seven squared: sixty-four minus forty-nine.": "Back to the hook. 15 is 8² − 7²: 64 − 49."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Square minus square: does fifteen or sixteen have more ways? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "How many whole numbers n from one to one hundred can be written as x squared minus y squared,",
+    "with x and y positive whole numbers, in exactly two different ways?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A way is a pair x and y, with x bigger than y, and y at least one.",
+    "We're hunting numbers with exactly two such pairs. Not one, not three."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-key",
+   "chapter": "Solution 1: Gap rows",
+   "hold": 0.5,
+   "lines": [
+    "Back to the hook. Fifteen is eight squared minus seven squared: sixty-four minus forty-nine.",
+    "It's also four squared minus one squared: sixteen minus one. Two ways!",
+    "Sixteen is five squared minus three squared: twenty-five minus nine. Can it do that twice?",
+    "Look at eight and seven. The gap, x minus y, is one. The sum, x plus y, is fifteen.",
+    "And one times fifteen is fifteen! Four and one: gap three, sum five. Three times five is fifteen.",
+    "So x squared minus y squared is always the gap times the sum.",
+    "The sum minus the gap is two y. So the sum is bigger, and it's odd when the gap is odd."
+   ]
+  },
+  {
+   "id": "sol1-rows",
+   "hold": 1,
+   "lines": [
+    "Let's make an organized list, gap by gap. Gap one: one times three, one times five, and so on.",
+    "That's every odd number from three to ninety-nine. Each one gets a dot on our hundred chart.",
+    "Gap two: two times four, two times six, and up. Every multiple of four from eight to one hundred.",
+    "Gap three: three times five, three times seven, up to three times thirty-three.",
+    "Gaps four to nine add shorter rows. Gap nine has just one: nine times eleven, ninety-nine.",
+    "Gap ten would start at ten times twelve, one hundred twenty. Too big, so we stop."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.5,
+   "lines": [
+    "Now the dots on a number count its ways. Sixteen has one dot. Fifteen has two. Fifteen wins!",
+    "Some have three dots, like forty-five. Ninety-six even has four!",
+    "Let's light up the numbers with exactly two dots, and count them row by row.",
+    "The answer is <short pause> C, twenty-six!"
+   ]
+  },
+  {
+   "id": "sol2-families",
+   "chapter": "Solution 2: Factor pairs",
+   "lines": [
+    "Here's a faster way. Every way is a factor pair of n: a smaller gap times a bigger sum.",
+    "And the two factors match: both odd or both even. So let's sort n into three families.",
+    "Family one: numbers two more than a multiple of four, like six or ten.",
+    "Odd times odd is odd, and even times even is a multiple of four. So these have no ways at all."
+   ]
+  },
+  {
+   "id": "sol2-odd",
+   "lines": [
+    "Family two: odd numbers. Every factor pair is odd times odd, so every pair works.",
+    "Fifteen has two pairs: one times fifteen, and three times five. Exactly two ways.",
+    "Which odd numbers have exactly two pairs? Two different odd primes multiplied, like three times five.",
+    "Three times five, up to three times thirty-one, makes nine. Five times seven, up to five times nineteen, makes five.",
+    "Seven times eleven and seven times thirteen add two more. That's sixteen.",
+    "Also twenty-seven: one times twenty-seven, and three times nine.",
+    "And eighty-one: one times eighty-one, and three times twenty-seven.",
+    "Nine times nine doesn't count. It's a tie, so y would be zero, and y must be positive.",
+    "So the odd family gives eighteen numbers."
+   ]
+  },
+  {
+   "id": "sol2-four",
+   "hold": 1,
+   "lines": [
+    "Family three: multiples of four. Write n as four times m. Both factors are even: two a times two b.",
+    "Then a times b is m. So n has two ways when m has two factor pairs, smaller times bigger.",
+    "Sixteen is four times four, and four is one times four, plus a tie. Just one way.",
+    "Since m is at most twenty-five, m is six, eight, ten, fourteen, fifteen, sixteen, twenty-one or twenty-two.",
+    "That's eight numbers, from twenty-four up to eighty-eight.",
+    "Eighteen plus eight is twenty-six. Same answer!",
+    "When would you pick this one? When the range is big, and listing every gap row takes too long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice E, thirty, is what you'd get if you let ties count, like three times three.",
+    "That adds six squares: nine, sixteen, twenty-five, thirty-six, forty-nine and one hundred.",
+    "And sixty-four and eighty-one jump to three ways. Twenty-six plus six, minus two, is thirty.",
+    "Choice D, twenty-eight, counts ties in the odd family only: plus nine, twenty-five, forty-nine, minus eighty-one.",
+    "Choice B, twenty-four, is what you'd get if you dropped the squares sixty-four and eighty-one.",
+    "But the tie is just skipped. Eighty-one still has two real ways.",
+    "Choice A, twenty-two, is what you'd get if you only hunted two different primes.",
+    "That misses twenty-seven, eighty-one, thirty-two and sixty-four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! From one to one hundred, how many numbers have exactly THREE ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and use factor pairs!"
+   ]
+  },
+  {
+   "id": "variant-solve",
+   "hold": 1,
+   "lines": [
+    "Odd numbers need three pairs: forty-five, sixty-three, seventy-five and ninety-nine.",
+    "Multiples of four need their quarter to have three pairs: twelve, eighteen and twenty.",
+    "That gives forty-eight, seventy-two and eighty. Four plus three is seven. Did you get seven?"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "x squared minus y squared is the gap times the sum. Both factors odd, or both even.",
+    "So count factor pairs. Odd n uses n, multiples of four use n over four, and the rest have none.",
+    "Keep exploring, and try a bigger range on your own!"
+   ]
+  }
+ ]
+}

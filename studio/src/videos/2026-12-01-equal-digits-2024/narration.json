@@ -1,0 +1,196 @@
+{
+ "title": "Equal Digits for 2024: How Many Bases? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In base b, every digit is a whole number less than b. Base ten uses zero to nine.": "In base b, every digit is a whole number less than b. Base 10 uses 0 to 9.",
+  "So forty-four is one single digit in base forty-five. We draw it in a box.": "So 44 is one single digit in base 45. We draw it in a box.",
+  "In base ten, seventy-seven is seven tens plus seven. That's seven times eleven.": "In base 10, 77 is 7 tens + 7. That's 7 × 11.",
+  "So two thousand twenty-four must equal a times b plus one.": "So 2024 must equal a × (b + 1).",
+  "Two thousand twenty-four is two cubed, times eleven, times twenty-three.": "2024 = 2³ × 11 × 23.",
+  "Its divisors: one, two, four, eight, eleven, twenty-two, twenty-three, forty-four,": "Its divisors: 1, 2, 4, 8, 11, 22, 23, 44,",
+  "Sixteen divisors, and each one could be b plus one. Let's test them.": "16 divisors, and each one could be b + 1. Let's test them.",
+  "Try b plus one equal to forty-six. Then b is forty-five, and a is forty-four.": "Try b + 1 = 46. Then b is 45, and a is 44.",
+  "Try b plus one equal to forty-four. Then b is forty-three, but a is forty-six.": "Try b + 1 = 44. Then b is 43, but a is 46.",
+  "Smaller divisors make b even smaller and a even bigger, so they all fail.": "Smaller divisors make b even smaller and a even bigger, so they all fail.",
+  "Now, b squared plus b is b times b plus one: two numbers in a row, so it's even.": "Now, b² + b is b × (b + 1): two numbers in a row, so it's even.",
+  "Add one, and b squared plus b plus one is always odd.": "Add 1, and b² + b + 1 is always odd.",
+  "Two thousand twenty-four is eight times two hundred fifty-three. Its odd divisors are one, eleven, twenty-three and two hundred fifty-three.": "2024 = 8 × 253. Its odd divisors are 1, 11, 23 and 253.",
+  "Four or more digits needs b cubed at most two thousand twenty-four. So b is twelve or less.": "Four or more digits needs b³ ≤ 2024. So b is 12 or less.",
+  "Our closest pair is forty-four and forty-six, two apart. Forty-four is less than forty-five. Safe!": "Our closest pair is 44 and 46, two apart. 44 is less than 45. Safe!",
+  "Choice C, nine, is what you'd get if you let b plus one be forty-four.": "Choice C, 9, is what you'd get if you let b + 1 be 44.",
+  "Choice D, fifteen, is what you'd get if you used every divisor above one as b plus one.": "Choice D, 15, is what you'd get if you used every divisor above 1 as b + 1.",
+  "Equal digits a, a in base b means a times b plus one. So match b plus one to a divisor.": "Equal digits (a)(a) in base b means a × (b + 1). So match b + 1 to a divisor.",
+  "Hint: two thousand twenty-five is forty-five squared.": "Hint: 2025 = 45².",
+  "The odd one out is forty-five times forty-five. That's base forty-four, with digit forty-five. Too big!": "The odd one out is 45 × 45. That's base 44, with digit 45. Too big!",
+  "Today's AMC 10-style puzzle: for how many whole numbers b, at least two, is two thousand twenty-four, written in base b,": "Today's AMC 10-style puzzle: for how many whole numbers b ≥ 2 is 2024, written in base b,",
+  "Choice E, sixteen, uses all sixteen divisors as b plus one. But one and two give base zero or one!": "Choice E, 16, uses all 16 divisors as b + 1. But 1 and 2 give base 0 or 1!",
+  "But b squared plus b plus one starts at seven, then thirteen, twenty-one... It skips eleven, twenty-three and two hundred fifty-three.": "But b² + b + 1 starts at 7, then 13, 21… It skips 11, 23 and 253.",
+  "For divisors, two cubed gives four choices, eleven gives two, twenty-three gives two. Four times two times two is sixteen.": "For divisors, 2³ gives 4 choices, 11 gives 2, 23 gives 2. 4 × 2 × 2 = 16.",
+  "In that base, the digit is one, and b plus one is two thousand twenty-four. So it counts!": "In that base, the digit is 1, and b + 1 = 2024. So it counts!",
+  "One catch: the two can't be next-door numbers, or the digit would equal the base.": "One catch: the two can't be next-door numbers, or the digit would equal the base.",
+  "In base forty-five, two thousand twenty-four is forty-four, forty-four.": "In base 45, 2024 is (44)(44).",
+  "Surprise: in base two thousand twenty-three, it's just one, one!": "Surprise: in base 2023, it's just (1)(1)!",
+  "In base b, the digits a, a mean a times b, plus a. That's a times the sum b plus one.": "In base b, the digits (a)(a) mean a × b + a. That's a × (b + 1).",
+  "Three digits a, a, a mean a times b squared, plus a times b, plus a.": "Three digits (a)(a)(a) mean a × b² + a × b + a.",
+  "That's a times the sum b squared plus b plus one.": "That's a × (b² + b + 1).",
+  "That's choice B. And base two thousand twenty-three from the start is one of the eight!": "That's choice B. And base 2023 from the start is one of the 8!",
+  "The digit is less than b, so it's the smaller one. The bigger one is b plus one.": "The digit is less than b, so it's the smaller one. The bigger one is b + 1.",
+  "Two thousand twenty-five is forty-five squared, so it's three to the fourth times five squared.": "2025 = 45², so it's 3⁴ × 5².",
+  "Three to the fourth gives five choices, five squared gives three. Five times three is fifteen divisors.": "3⁴ gives 5 choices, 5² gives 3. 5 × 3 = 15 divisors.",
+  "Fifteen is odd, so one divisor has no partner.": "15 is odd, so one divisor has no partner.",
+  "That leaves seven pairs, like one and two thousand twenty-five. Each pair gives one base.": "That leaves 7 pairs, like 1 and 2025. Each pair gives one base."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "In base forty-five, two thousand twenty-four is forty-four, forty-four.",
+    "Surprise: in base two thousand twenty-three, it's just one, one!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: for how many whole numbers b, at least two, is two thousand twenty-four, written in base b,",
+    "a number with at least two digits that are all the same?",
+    "Choice A: seven. Choice B: eight. Choice C: nine. Choice D: fifteen. Choice E: sixteen."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "In base b, every digit is a whole number less than b. Base ten uses zero to nine.",
+    "So forty-four is one single digit in base forty-five. We draw it in a box.",
+    "Our goal: count every base where two thousand twenty-four has two or more digits, all equal."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "chapter": "Solution 1: test the divisors",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's start with two equal digits. Call the digit a, in base b.",
+    "In base ten, seventy-seven is seven tens plus seven. That's seven times eleven.",
+    "In base b, the digits a, a mean a times b, plus a. That's a times the sum b plus one.",
+    "So two thousand twenty-four must equal a times b plus one.",
+    "And remember the rule: the digit a must be less than the base b."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.8,
+   "lines": [
+    "Two thousand twenty-four is two cubed, times eleven, times twenty-three.",
+    "Its divisors: one, two, four, eight, eleven, twenty-two, twenty-three, forty-four,",
+    "then forty-six, eighty-eight, ninety-two, one hundred eighty-four, two hundred fifty-three, five hundred six, one thousand twelve, two thousand twenty-four.",
+    "Sixteen divisors, and each one could be b plus one. Let's test them.",
+    "Try b plus one equal to forty-six. Then b is forty-five, and a is forty-four.",
+    "Forty-four is less than forty-five. It works!",
+    "Try b plus one equal to forty-four. Then b is forty-three, but a is forty-six.",
+    "That digit is bigger than the base. It fails!",
+    "Smaller divisors make b even smaller and a even bigger, so they all fail.",
+    "From forty-six up, b gets bigger and a gets smaller, so all eight of those divisors work."
+   ]
+  },
+  {
+   "id": "sol1-more",
+   "hold": 0.8,
+   "lines": [
+    "But wait! Could two thousand twenty-four have three or more equal digits?",
+    "Three digits a, a, a mean a times b squared, plus a times b, plus a.",
+    "That's a times the sum b squared plus b plus one.",
+    "Now, b squared plus b is b times b plus one: two numbers in a row, so it's even.",
+    "Add one, and b squared plus b plus one is always odd.",
+    "Two thousand twenty-four is eight times two hundred fifty-three. Its odd divisors are one, eleven, twenty-three and two hundred fifty-three.",
+    "But b squared plus b plus one starts at seven, then thirteen, twenty-one... It skips eleven, twenty-three and two hundred fifty-three.",
+    "Four or more digits needs b cubed at most two thousand twenty-four. So b is twelve or less.",
+    "Here's two thousand twenty-four in bases two to twelve. No row has all its digits equal.",
+    "So only the two-digit bases count. The answer is <short pause> eight!",
+    "That's choice B. And base two thousand twenty-three from the start is one of the eight!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair up the divisors",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to count. Pair each divisor with its partner, like forty-four and forty-six.",
+    "The digit is less than b, so it's the smaller one. The bigger one is b plus one.",
+    "One catch: the two can't be next-door numbers, or the digit would equal the base.",
+    "Our closest pair is forty-four and forty-six, two apart. Forty-four is less than forty-five. Safe!",
+    "For divisors, two cubed gives four choices, eleven gives two, twenty-three gives two. Four times two times two is sixteen.",
+    "Sixteen divisors make eight pairs, and each pair gives exactly one base. Eight again!",
+    "When would you pick this way? When a number has too many divisors to test one by one."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, seven, is what you'd get if you skipped base two thousand twenty-three.",
+    "In that base, the digit is one, and b plus one is two thousand twenty-four. So it counts!",
+    "Choice C, nine, is what you'd get if you let b plus one be forty-four.",
+    "But then the digit is forty-six, and base forty-three only has digits up to forty-two.",
+    "Choice D, fifteen, is what you'd get if you used every divisor above one as b plus one.",
+    "That forgets to check that the digit is less than the base.",
+    "Choice E, sixteen, uses all sixteen divisors as b plus one. But one and two give base zero or one!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 2025",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many bases is two thousand twenty-five written with exactly two digits, both the same?",
+    "Hint: two thousand twenty-five is forty-five squared."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "2025: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Two thousand twenty-five is forty-five squared, so it's three to the fourth times five squared.",
+    "Three to the fourth gives five choices, five squared gives three. Five times three is fifteen divisors.",
+    "Fifteen is odd, so one divisor has no partner.",
+    "That leaves seven pairs, like one and two thousand twenty-five. Each pair gives one base.",
+    "The odd one out is forty-five times forty-five. That's base forty-four, with digit forty-five. Too big!",
+    "So the answer is <short pause> seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "Here's the big idea.",
+    "Equal digits a, a in base b means a times b plus one. So match b plus one to a divisor.",
+    "Then check that the digit is less than the base.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ]
+}

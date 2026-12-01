@@ -1,0 +1,192 @@
+{
+ "title": "Divides the Sum of the Other Two? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Call them x, y, z, with x no bigger than y, and y no bigger than z.": "Call them x, y, z, with x ≤ y ≤ z.",
+  "But x plus y is at most z plus z, which is two z.": "But x + y is at most z + z, which is 2z.",
+  "So x plus y is a multiple of z, no bigger than two z. It's z or two z.": "So x + y is a multiple of z, no bigger than 2z. It's z or 2z.",
+  "So y divides two x. And two x is at most two y.": "So y divides 2x. And 2x is at most 2y.",
+  "So two x equals y, or two x equals two y.": "So 2x = y, or 2x = 2y.",
+  "If y equals two x, we get k, two k, three k.": "If y = 2x, we get k, 2k, 3k.",
+  "If y equals x, we get k, k, two k.": "If y = x, we get k, k, 2k.",
+  "Divide by T: one over p, plus one over q, plus one over r, equals one.": "Divide by T: 1/p + 1/q + 1/r = 1.",
+  "Add them up: T over p, plus T over q, plus T over r, equals T.": "Add them up: T/p + T/q + T/r = T.",
+  "If p is three, all three must be three: one third each.": "If p is 3, all three must be 3: 1/3 each.",
+  "If p is two, the other two fractions add to one over two.": "If p is 2, the other two fractions add to 1/2.",
+  "Thirds, thirds, thirds. A half and two quarters. A half, a third and a sixth.": "1/3, 1/3, 1/3.  1/2, 1/4, 1/4.  1/2, 1/3, 1/6.",
+  "Otherwise x plus y equals z. Then y divides x plus z, which is two x plus y.": "Otherwise x + y = z. Then y divides x + z, which is 2x + y.",
+  "Make p the smallest. If p were four or more, the sum is at most three quarters. Too small!": "Make p the smallest. If p were 4 or more, the sum is at most 3/4. Too small!",
+  "Then q can't be two, and five or more is too small. So q is three or four.": "Then q can't be 2, and 5 or more is too small. So q is 3 or 4.",
+  "Three gives r equals six. Four gives r equals four.": "3 gives r = 6. 4 gives r = 4.",
+  "Check one, two, three: one divides five, two divides four, and three divides three.": "Check 1, 2, 3: 1 divides 5, 2 divides 4, and 3 divides 3.",
+  "Ordered means one, one, two and two, one, one count as different triples.": "Ordered means 1, 1, 2 and 2, 1, 1 count as different triples.",
+  "The biggest one, z, must divide x plus y.": "The biggest one, z, must divide x + y.",
+  "If x plus y is two z, then x and y must both equal z.": "If x + y is 2z, then x and y must both equal z.",
+  "In both, x divides y plus z, since they're multiples of x.": "In both, x divides y + z, since they're multiples of x.",
+  "So every answer is a copy of one, one, one; one, one, two; or one, two, three.": "So every answer is a copy of 1, 1, 1; 1, 1, 2; or 1, 2, 3.",
+  "Next, one, one, two times k has sum four k. So k goes up to seven.": "Next, 1, 1, 2 times k has sum 4k. So k goes up to 7.",
+  "If x divides y plus z, it also divides y plus z plus x. That's T!": "If x divides y + z, it also divides y + z + x. That's T!",
+  "All-equal: three k at most forty means k up to thirteen. Thirteen triples.": "All-equal: 3k at most 40 means k up to 13. 13 triples.",
+  "One, one, two: four times k can be at most forty. That's ten sizes, times three orders. Thirty.": "1, 1, 2: 4k at most 40. That's 10 sizes, times 3 orders. 30.",
+  "One, two, three: six k at most forty gives six sizes, times six orders. Thirty-six.": "1, 2, 3: 6k at most 40 gives 6 sizes, times 6 orders. 36.",
+  "Thirteen plus thirty plus thirty-six is <short pause> seventy-nine!": "13 + 30 + 36 is 79!",
+  "Ten plus twenty-one plus thirty is <short pause> sixty-one. The answer is C!": "10 + 21 + 30 is 61. The answer is C!",
+  "Choice A, twenty-two, is ten plus seven plus five: each shape and size counted once.": "Choice A, 22, is 10 + 7 + 5: each shape and size counted once.",
+  "One, two, three works. So does one, one, two. Which family is bigger?": "1, 2, 3 works. So does 1, 1, 2. Which family is bigger?",
+  "Times twelve, that's four, four, four; six, three, three; and six, four, two.": "Times 12, that's 4, 4, 4; 6, 3, 3; and 6, 4, 2.",
+  "Shrink them: one, one, one; two, one, one; three, two, one. Same three shapes!": "Shrink them: 1, 1, 1; 2, 1, 1; 3, 2, 1. Same 3 shapes!",
+  "So k goes from one to ten. That's ten triples, each with only one order.": "So k goes from 1 to 10. That's 10 triples, each with only one order."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One, two, three works. So does one, one, two. Which family is bigger?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "How many ordered triples x, y, z of positive whole numbers have a sum of thirty or less,",
+    "with each number dividing the sum of the other two?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Check one, two, three: one divides five, two divides four, and three divides three.",
+    "Ordered means one, one, two and two, one, one count as different triples.",
+    "Our goal: count every such triple with a sum of at most thirty."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-sort",
+   "chapter": "Solution 1: Squeeze the biggest",
+   "lines": [
+    "Let's sort the numbers first, and bring the orders back at the end.",
+    "Call them x, y, z, with x no bigger than y, and y no bigger than z.",
+    "The biggest one, z, must divide x plus y.",
+    "But x plus y is at most z plus z, which is two z.",
+    "So x plus y is a multiple of z, no bigger than two z. It's z or two z."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-cases",
+   "lines": [
+    "If x plus y is two z, then x and y must both equal z.",
+    "That's the all-equal family: k, k, k. Each k divides two k.",
+    "Otherwise x plus y equals z. Then y divides x plus z, which is two x plus y.",
+    "So y divides two x. And two x is at most two y.",
+    "So two x equals y, or two x equals two y.",
+    "If y equals x, we get k, k, two k.",
+    "If y equals two x, we get k, two k, three k.",
+    "In both, x divides y plus z, since they're multiples of x.",
+    "So every answer is a copy of one, one, one; one, one, two; or one, two, three."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "count",
+   "chapter": "Count sizes and orders",
+   "lines": [
+    "Now let's count. The all-equal family has sum three k, at most thirty.",
+    "So k goes from one to ten. That's ten triples, each with only one order.",
+    "Next, one, one, two times k has sum four k. So k goes up to seven.",
+    "Seven sizes, and the big number can sit in three spots. Seven times three is twenty-one.",
+    "Last, one, two, three times k has a total of six k. So k goes up to five.",
+    "Three different numbers have six orders. Five times six is thirty.",
+    "Remember your guess? One, two, three wins, thirty to twenty-one, thanks to its extra orders.",
+    "Ten plus twenty-one plus thirty is <short pause> sixty-one. The answer is C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Fractions of the total",
+   "lines": [
+    "Here's a slicker way to find the shapes. Call the total T.",
+    "If x divides y plus z, it also divides y plus z plus x. That's T!",
+    "So x, y and z each divide the total.",
+    "Then x is T over a whole number p. Same for y and z, with q and r.",
+    "Add them up: T over p, plus T over q, plus T over r, equals T.",
+    "Divide by T: one over p, plus one over q, plus one over r, equals one."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2-fractions",
+   "lines": [
+    "Make p the smallest. If p were four or more, the sum is at most three quarters. Too small!",
+    "If p is three, all three must be three: one third each.",
+    "If p is two, the other two fractions add to one over two.",
+    "Then q can't be two, and five or more is too small. So q is three or four.",
+    "Three gives r equals six. Four gives r equals four.",
+    "Thirds, thirds, thirds. A half and two quarters. A half, a third and a sixth.",
+    "Times twelve, that's four, four, four; six, three, three; and six, four, two.",
+    "Shrink them: one, one, one; two, one, one; three, two, one. Same three shapes!",
+    "Reach for this way when a number divides a sum: add it back and use the total."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, twenty-two, is ten plus seven plus five: each shape and size counted once.",
+    "That forgets the orders. The question asks for ordered triples.",
+    "Choice B, fifty-one, is what you'd get if you dropped the all-equal triples.",
+    "But two, two, two works: two divides four. Those ten triples count.",
+    "Choices D and E, sixty-two and sixty-six, are too many.",
+    "Our three shapes are the only ones, so nothing else can sneak in."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Same rule, but now the sum is at most forty."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-solve",
+   "lines": [
+    "All-equal: three k at most forty means k up to thirteen. Thirteen triples.",
+    "One, one, two: four times k can be at most forty. That's ten sizes, times three orders. Thirty.",
+    "One, two, three: six k at most forty gives six sizes, times six orders. Thirty-six.",
+    "Thirteen plus thirty plus thirty-six is <short pause> seventy-nine!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Move each divisibility onto the total, and find the few shapes that work.",
+    "Then, for each shape, count the sizes times the orders.",
+    "Keep exploring, and I'll see you next time!"
+   ],
+   "hold": 2
+  }
+ ]
+}
