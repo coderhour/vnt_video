@@ -2,7 +2,7 @@
 tts.py --check normalizes the name's spelling away, so it can't hear VON-tee, Banti or Vancy. This asks the check model
 three questions (first vowel /æ/, first consonant /v/, second syllable starts with /t/), each twice; a line passes only if
 all six answers are right. The check model is a little noisy: a single miss on a re-run of the same WAV is noise, a repeat is not.
-Normal videos say the name only in the shared tts.NAME_LINES clip (already checked), so this mostly guards that clip.
+Normal videos say the name only in the shared tts.NAME_LINES clip, checked once when recorded (make_name_lines.py), so it is skipped here.
 Fix a failing line by deleting its WAV and re-running tts.py <slug> --check (it regenerates just that line)."""
 import json, sys
 from pathlib import Path
@@ -35,14 +35,16 @@ def check(wav):
 
 
 if __name__ == "__main__":
-    bad = 0
+    bad = checked = 0
     for slug in sys.argv[1:]:
         tl = json.loads((ROOT / "studio/public" / slug / "timeline.json").read_text())
         for s in tl["scenes"]:
             for i, l in enumerate(s["lines"]):
-                if "Vantee" in l["text"]:
+                if "Vantee" in l["text"] and l["file"] not in tts.NAME_LINES.values():  # the shared clip was checked when recorded
                     wav = ROOT / "studio/public" / l["file"]
                     ok, got = check(wav)
                     bad += not ok
+                    checked += 1
                     print(f"{'ok ' if ok else 'BAD'} {slug} {s['id']}[{i}] {got} {wav.name}")
+    print(f"name check: {checked} line(s) checked, {bad} BAD" + ("" if checked else " (only the shared, pre-checked name clip says Vantee)"))
     sys.exit(1 if bad else 0)
