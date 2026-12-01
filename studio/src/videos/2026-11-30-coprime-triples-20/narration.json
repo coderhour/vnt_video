@@ -1,0 +1,182 @@
+{
+ "title": "Triples Adding to 20 With No Common Factor | AMC 10-Style Level 5",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "Three whole numbers sum to twenty.",
+    "Which wins: a shared factor, or none? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: how many ordered triples x, y, z of positive integers add up to twenty,",
+    "and have no common factor greater than one?",
+    "The choices: one hundred thirty-two, one hundred thirty-five, one hundred thirty-eight,",
+    "one hundred sixty-eight, or one hundred seventy-one."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Ordered means order matters: one, two, seventeen and two, one, seventeen are different triples.",
+    "Four, six, ten is out: the number two divides all three of them.",
+    "But three, six, eleven is fine. Three and six share a factor, but eleven doesn't join in."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: count all, remove the bad",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Our strategy: count everything first, then remove the triples we don't want.",
+    "Picture twenty dots in a row. There are nineteen gaps between them.",
+    "Drop two dividers into two different gaps: three groups, each with at least one dot.",
+    "Nineteen choices for the first divider, eighteen for the second.",
+    "The order we drop them in doesn't matter, so divide by two: one hundred seventy-one triples."
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "hold": 0.6,
+   "lines": [
+    "Now, which triples are bad? Say some number d divides x, y and z.",
+    "Then d also divides their sum, twenty.",
+    "So any shared factor bigger than one has two or five inside it. We only check those two primes."
+   ]
+  },
+  {
+   "id": "sol1-even",
+   "hold": 0.6,
+   "lines": [
+    "The first bad group: all three numbers are even.",
+    "Cut each one in half. Now they're positive and add up to ten.",
+    "Ten dots, nine gaps: nine times eight, over two, is thirty-six.",
+    "A triple like four, then eight, then eight is all multiples of four, so it's already inside these thirty-six."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.6,
+   "lines": [
+    "The second bad group: all three numbers are multiples of five.",
+    "Divide by five, and they add up to four.",
+    "Four dots, three gaps: three times two, over two, is three. That's five, five, ten in any order."
+   ]
+  },
+  {
+   "id": "sol1-both",
+   "hold": 0.6,
+   "lines": [
+    "Could a triple be in both bad groups? Then all three numbers are multiples of ten.",
+    "Three multiples of ten add up to at least thirty. Too big! So no triple is removed twice."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.5,
+   "lines": [
+    "One hundred seventy-one, minus thirty-six, minus three. <short pause> That's one hundred thirty-two!",
+    "The answer is A, one hundred thirty-two.",
+    "And your guess? Thirty-nine triples share a factor, and one hundred thirty-two don't."
+   ]
+  },
+  {
+   "id": "sol2-buckets",
+   "chapter": "Solution 2: sort into buckets",
+   "hold": 0.6,
+   "lines": [
+    "Here's a second way: sort all one hundred seventy-one triples into buckets.",
+    "Each triple goes in the bucket of its greatest common factor, which must divide twenty.",
+    "So the buckets are labeled one, two, four, five, ten and twenty.",
+    "Buckets ten and twenty are empty: those triples would add up to at least thirty."
+   ]
+  },
+  {
+   "id": "sol2-fill",
+   "hold": 0.8,
+   "lines": [
+    "Bucket five: divide by five, and the sum is four. Those three triples share nothing.",
+    "Bucket four: divide by four, and the sum is five.",
+    "That's one, one, three or one, two, two, in any order. Six triples, none sharing a factor.",
+    "Bucket two: divide by two, and the sum is ten. That's thirty-six triples.",
+    "Six of them can be cut in half again, to a sum of five: those are bucket four's six. Bucket two holds thirty."
+   ]
+  },
+  {
+   "id": "sol2-answer",
+   "hold": 1.2,
+   "lines": [
+    "Bucket one gets everything else: one hundred seventy-one, minus thirty, minus six, minus three.",
+    "That's one hundred thirty-two again!",
+    "When would you pick this way? When you want to see that every triple lands in exactly one place."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, one hundred thirty-five, is what you'd get by removing only the even triples.",
+    "Choice C, one hundred thirty-eight, is what you'd get by adding the three back, not removing them.",
+    "Adding back only fixes double counting, and here nothing was removed twice.",
+    "Choice D, one hundred sixty-eight, is what you'd get by removing only the multiples of five.",
+    "Choice E, one hundred seventy-one, counts every triple, with no condition at all."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Now you try. How many ordered triples of positive integers add up to eighteen,",
+    "with no common factor greater than one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.5,
+   "lines": [
+    "Seventeen gaps: seventeen times sixteen, over two, is one hundred thirty-six triples.",
+    "Eighteen's primes are two and three.",
+    "All even: halve them, and the sum is nine. Eight times seven, over two, is twenty-eight.",
+    "All multiples of three: divide by three, and the sum is six. Five times four, over two, is ten.",
+    "Both means multiples of six: only six, six, six. It got removed twice, so add it back once!",
+    "One hundred thirty-six, minus twenty-eight, minus ten, plus one. <short pause> That's ninety-nine."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Count every triple, then remove the ones that share each prime of the total.",
+    "If a triple got removed twice, add it back once.",
+    "Keep exploring, and I'll see you next time!"
+   ]
+  }
+ ]
+}

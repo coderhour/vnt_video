@@ -1,0 +1,206 @@
+{
+ "title": "Do 1, 2, 3 Share a Cycle? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.4,
+   "lines": [
+    "Shuffle nine numbers or ninety. The answer to this puzzle stays the same!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: a permutation of the numbers one to nine is picked at random.",
+    "All nine factorial permutations are equally likely. Think of it as a rule called sigma.",
+    "Sigma sends each number to a number, and no two numbers go to the same place.",
+    "Start at any number and follow the arrows, sigma again and again, until you're back. That's the cycle.",
+    "What's the chance that one, two and three are all in the same cycle?",
+    "One sixth, one fourth, one third, three eighths, or one half?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "So every number has one arrow out and one arrow in. The arrows close up into loops, like necklaces.",
+    "We want one, two and three on the same necklace. The other six numbers can be anywhere.",
+    "In our example, three is on a different necklace, so this one doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-length",
+   "chapter": "Solution 1: follow the cycle of 1",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's build the cycle of one, one arrow at a time.",
+    "Where does one go? Nine targets, all equally likely. Only one itself closes the loop right away.",
+    "So the cycle has length one with chance one over nine.",
+    "If not, we land on a new number. Its arrow has eight targets left, and one of them goes back to one.",
+    "Length two: eight over nine, times one over eight. That's one over nine again!",
+    "Now a cycle of length three: eight over nine, times seven over eight, times one over seven. One over nine, again!",
+    "The fractions cancel like dominoes. Every length from one to nine has chance one over nine."
+   ]
+  },
+  {
+   "id": "sol1-members",
+   "hold": 0.6,
+   "lines": [
+    "Which numbers join the cycle? Nothing favors two or three over the others.",
+    "Say the cycle has length k. Besides one, it holds k minus one numbers, a random group from the other eight.",
+    "Two is in the group with chance k minus one over eight.",
+    "If two is in, three needs one of the k minus two spots left, among seven numbers: k minus two over seven.",
+    "Multiply: k minus one, times k minus two, over fifty-six."
+   ]
+  },
+  {
+   "id": "sol1-average",
+   "hold": 1.0,
+   "lines": [
+    "Now average over the nine lengths, since each one has the same chance.",
+    "The tops are zero, zero, two, six, twelve, twenty, thirty, forty-two and fifty-six.",
+    "They add up to one hundred sixty-eight.",
+    "Divide by nine times fifty-six, which is five hundred four. One hundred sixty-eight goes in three times.",
+    "So the chance is <short pause> one third. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: erase the big numbers",
+   "hold": 0.6,
+   "lines": [
+    "Here's a slicker way. Let's erase the number nine from its cycle.",
+    "If an arrow goes into nine and then on to b, just send it straight to b. If nine is alone, remove it.",
+    "Now we have a permutation of one to eight. One, two and three stay in the same cycles as before.",
+    "Is it still fair? Each permutation of one to eight comes from exactly nine permutations of one to nine.",
+    "Nine could have sat right after any of the eight numbers, or alone. That's nine ways, every time.",
+    "So every permutation of one to eight is still equally likely."
+   ]
+  },
+  {
+   "id": "sol2-three",
+   "hold": 1.0,
+   "lines": [
+    "Erase eight, then seven, and so on, down to just one, two and three.",
+    "Three numbers have six permutations. Only two of them make one big cycle.",
+    "One goes to two, two to three, three back to one. Or one to three, three to two, two back to one.",
+    "Two out of six is one third. Same answer!",
+    "When would you pick this one? When only a few numbers matter. It's why nine or ninety gives the same answer."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, one half, is the chance that just two given numbers share a cycle.",
+    "Let's erase down to one and two: two permutations, and only one joins them. But we need three numbers together.",
+    "Choice B, one fourth, is what you'd get by multiplying a half by a half.",
+    "That treats two joins one and three joins one as independent. They aren't.",
+    "Once one and two share a cycle, three can sit after one, after two, or alone.",
+    "Two of those three join them: chance two over three, not one half.",
+    "Check: one half times two over three is one third, our answer.",
+    "Choice A is one in six. That's what you'd get if you counted only the loop one, two, three.",
+    "But one, three, two is a different loop. That makes two of the six, not one.",
+    "Choice D, three eighths, is what you'd get by splitting the difference between one fourth and one half."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 4 numbers out of 12",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now a permutation of the numbers one to twelve is picked at random.",
+    "What's the chance that one, two, three and four are all in the same cycle?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "4 out of 12: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Erase twelve, eleven, and so on, down to five. It stays fair at every step.",
+    "One, two, three and four have twenty-four permutations.",
+    "For one big cycle, start at one. Then the next three come in some order: three times two times one, six cycles.",
+    "Six out of twenty-four. The chance is one fourth!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: follow the cycle of one number. Every length is equally likely, and its members are a random group.",
+    "Or erase the extra numbers. The chance stays the same, so only the numbers you care about matter.",
+    "See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 10-style puzzle: a permutation of the numbers one to nine is picked at random.": "Today's AMC 10-style puzzle: a permutation of the numbers 1 to 9 is picked at random.",
+  "All nine factorial permutations are equally likely. Think of it as a rule called sigma.": "All 9! permutations are equally likely. Think of it as a rule called σ.",
+  "Sigma sends each number to a number, and no two numbers go to the same place.": "σ sends each number to a number, and no two numbers go to the same place.",
+  "Start at any number and follow the arrows, sigma again and again, until you're back. That's the cycle.": "Start at any number and follow the arrows, σ again and again, until you're back. That's the cycle.",
+  "One sixth, one fourth, one third, three eighths, or one half?": "1/6, 1/4, 1/3, 3/8, or 1/2?",
+  "So the cycle has length one with chance one over nine.": "So the cycle has length 1 with chance 1/9.",
+  "Length two: eight over nine, times one over eight. That's one over nine again!": "Length 2: 8/9 × 1/8. That's 1/9 again!",
+  "Now a cycle of length three: eight over nine, times seven over eight, times one over seven. One over nine, again!": "Now a cycle of length 3: 8/9 × 7/8 × 1/7. 1/9, again!",
+  "The fractions cancel like dominoes. Every length from one to nine has chance one over nine.": "The fractions cancel like dominoes. Every length from 1 to 9 has chance 1/9.",
+  "Two is in the group with chance k minus one over eight.": "2 is in the group with chance (k − 1)/8.",
+  "Multiply: k minus one, times k minus two, over fifty-six.": "Multiply: (k − 1)(k − 2) over 56.",
+  "So the chance is <short pause> one third. That's choice C!": "So the chance is 1/3. That's choice C!",
+  "Two out of six is one third. Same answer!": "2 out of 6 is 1/3. Same answer!",
+  "Choice E, one half, is the chance that just two given numbers share a cycle.": "Choice E, 1/2, is the chance that just two given numbers share a cycle.",
+  "Choice B, one fourth, is what you'd get by multiplying a half by a half.": "Choice B, 1/4, is what you'd get by multiplying 1/2 by 1/2.",
+  "Choice A is one in six. That's what you'd get if you counted only the loop one, two, three.": "Choice A is 1 in 6. That's what you'd get if you counted only the loop 1, 2, 3.",
+  "Choice D, three eighths, is what you'd get by splitting the difference between one fourth and one half.": "Choice D, 3/8, is what you'd get by splitting the difference between 1/4 and 1/2.",
+  "Six out of twenty-four. The chance is one fourth!": "6 out of 24. The chance is 1/4!",
+  "If two is in, three needs one of the k minus two spots left, among seven numbers: k minus two over seven.": "If 2 is in, 3 needs one of the k − 2 spots left, among 7 numbers: (k − 2)/7.",
+  "Check: one half times two over three is one third, our answer.": "Check: 1/2 × 2/3 is 1/3, our answer.",
+  "Say the cycle has length k. Besides one, it holds k minus one numbers, a random group from the other eight.": "Say the cycle has length k. Besides 1, it holds k − 1 numbers, a random group from the other 8.",
+  "When would you pick this one? When only a few numbers matter. It's why nine or ninety gives the same answer.": "When would you pick this one? When only a few numbers matter: 9 or 90, same answer.",
+  "Let's erase down to one and two: two permutations, and only one joins them. But we need three numbers together.": "Erase down to 1 and 2: 2 permutations, only 1 joins them. But we need 3 numbers together.",
+  "That treats two joins one and three joins one as independent. They aren't.": "That treats 2 joins 1 and 3 joins 1 as independent. They aren't.",
+  "The tops are zero, zero, two, six, twelve, twenty, thirty, forty-two and fifty-six.": "The tops are 0, 0, 2, 6, 12, 20, 30, 42 and 56.",
+  "The big idea: follow the cycle of one number. Every length is equally likely, and its members are a random group.": "The big idea: follow one cycle. Every length is equally likely, its members a random group.",
+  "Once one and two share a cycle, three can sit after one, after two, or alone.": "Once 1 and 2 share a cycle, 3 can sit after 1, after 2, or alone.",
+  "Two of those three join them: chance two over three, not one half.": "Two of those three join them: chance 2/3, not 1/2.",
+  "In our example, three is on a different necklace, so this one doesn't count.": "In our example, 3 is on a different necklace, so this one doesn't count.",
+  "What's the chance that one, two and three are all in the same cycle?": "What's the chance that 1, 2 and 3 are all in the same cycle?",
+  "We want one, two and three on the same necklace. The other six numbers can be anywhere.": "We want 1, 2 and 3 on the same necklace. The other 6 numbers can be anywhere.",
+  "Welcome back! Let's build the cycle of one, one arrow at a time.": "Welcome back! Let's build the cycle of 1, one arrow at a time.",
+  "Where does one go? Nine targets, all equally likely. Only one itself closes the loop right away.": "Where does 1 go? 9 targets, all equally likely. Only 1 itself closes the loop right away.",
+  "If not, we land on a new number. Its arrow has eight targets left, and one of them goes back to one.": "If not, we land on a new number. Its arrow has 8 targets left, and one of them goes back to 1.",
+  "Now we have a permutation of one to eight. One, two and three stay in the same cycles as before.": "Now we have a permutation of 1 to 8. 1, 2 and 3 stay in the same cycles as before.",
+  "Is it still fair? Each permutation of one to eight comes from exactly nine permutations of one to nine.": "Is it still fair? Each permutation of 1 to 8 comes from exactly 9 permutations of 1 to 9.",
+  "So every permutation of one to eight is still equally likely.": "So every permutation of 1 to 8 is still equally likely.",
+  "Erase eight, then seven, and so on, down to just one, two and three.": "Erase 8, then 7, and so on, down to just 1, 2 and 3.",
+  "One goes to two, two to three, three back to one. Or one to three, three to two, two back to one.": "1 goes to 2, 2 to 3, 3 back to 1. Or 1 to 3, 3 to 2, 2 back to 1.",
+  "But one, three, two is a different loop. That makes two of the six, not one.": "But 1, 3, 2 is a different loop. That makes 2 of the 6, not 1.",
+  "Your turn! Now a permutation of the numbers one to twelve is picked at random.": "Your turn! Now a permutation of the numbers 1 to 12 is picked at random.",
+  "What's the chance that one, two, three and four are all in the same cycle?": "What's the chance that 1, 2, 3 and 4 are all in the same cycle?",
+  "One, two, three and four have twenty-four permutations.": "1, 2, 3 and 4 have 24 permutations.",
+  "For one big cycle, start at one. Then the next three come in some order: three times two times one, six cycles.": "For one big cycle, start at 1. Then the next 3 come in some order: 3 × 2 × 1, 6 cycles."
+ }
+}

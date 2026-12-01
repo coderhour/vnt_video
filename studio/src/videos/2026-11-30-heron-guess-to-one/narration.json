@@ -1,0 +1,193 @@
+{
+ "title": "Heron's Guesses Racing to One | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Heron's two-thousand-year-old trick averages guesses. How fast does it reach one?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A sequence starts at two. Each next term is the term squared plus one, all divided by two times the term.",
+    "What's the smallest n where the nth term is less than one plus ten to the minus ten?",
+    "Choice A: five. B: six. C: seven. D: twenty-two. E: thirty-five."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Call the term a. Then a squared plus one, all divided by two a, is the average of a and one over a.",
+    "Start at two. The average of two and one half is five over four. Closer to one!",
+    "We need the gap above one to drop below one ten-billionth."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: spot the pattern",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's make a list of the first few terms.",
+    "The first term is two. Then five over four. Then forty-one over forty.",
+    "The fourth term is three thousand two hundred eighty-one over three thousand two hundred eighty.",
+    "These look random. So let's double the top and bottom of each fraction.",
+    "Five over four becomes ten over eight. Forty-one over forty becomes eighty-two over eighty.",
+    "And the fourth becomes six thousand five hundred sixty-two over six thousand five hundred sixty.",
+    "And two is three plus one, over three minus one."
+   ]
+  },
+  {
+   "id": "sol1-pattern",
+   "hold": 0.6,
+   "lines": [
+    "Look at the middle numbers: three, nine, eighty-one, six thousand five hundred sixty-one.",
+    "Each one is the one before, squared! Let's name it: k, the big number.",
+    "So every term is k plus one, over k minus one. Why does squaring happen?",
+    "Put k plus one over k minus one into the rule. Out comes k squared plus one, over k squared minus one.",
+    "So each step squares the big number. And the gap above one is two over k minus one."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "The fraction two over k minus one must be under one ten-billionth. So k minus one must be more than twenty billion.",
+    "Term five has k equal to three to the sixteenth. That's about forty-three million. Too small!",
+    "Square it once more: three to the thirty-second, more than a thousand trillion. Way past twenty billion!",
+    "Count them: three, nine, eighty-one, six thousand five hundred sixty-one, three to the sixteenth, three to the thirty-second.",
+    "That's the sixth term. So the answer is…",
+    "Six!"
+   ]
+  },
+  {
+   "id": "sol2-rule",
+   "chapter": "Solution 2: watch the gap",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. Let's track only the gap: how far each term sits above one.",
+    "Take the rule and subtract one. The top becomes a squared, minus two a, plus one.",
+    "That top is a minus one, squared! So the new gap is the old gap squared, over two a.",
+    "Since a is more than one, the new gap is less than the old gap squared, then halved."
+   ]
+  },
+  {
+   "id": "sol2-gaps",
+   "hold": 1.2,
+   "lines": [
+    "The gaps so far: one, then one over four, one over forty, one over three thousand two hundred eighty.",
+    "Next gap: one over three thousand two hundred eighty, squared, over two times the fourth term.",
+    "That's one over about twenty-one million. Still bigger than one ten-billionth. Term five fails.",
+    "That gap is less than one over twenty million. Square it and halve it.",
+    "Now the gap is less than one over eight hundred trillion. Far below one ten-billionth!",
+    "So term six is the first one close enough. Six again!",
+    "When would you pick this one? When you only care how close you are, not the exact fractions."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Five is an off-by-one slip: starting the big number at nine instead of three.",
+    "Seven is what you'd get if you squared each gap but forgot the over two a part.",
+    "From one over four, you'd get one over sixteen, then one over two hundred fifty-six, then one over sixty-five thousand five hundred thirty-six.",
+    "Term six would be one over about four billion. Not small enough, so you'd say seven.",
+    "Twenty-two is what you'd get if the big number were tripled each step, instead of squared.",
+    "Thirty-five is what you would get if the gap were only halved each step. That's far too slow."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: start at three",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rule, but now the sequence starts at three.",
+    "What's the smallest n where the nth term is less than one plus one over one thousand?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Start at three: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Three equals the top two plus one, over the bottom two minus one. So the big number starts at two.",
+    "Square it each step: two, four, sixteen, two hundred fifty-six, sixty-five thousand five hundred thirty-six.",
+    "The gap is two over k minus one, so k minus one must be more than two thousand.",
+    "Two hundred fifty-five is too small. Sixty-five thousand five hundred thirty-five works.",
+    "That's the fifth big number. So n is…",
+    "Five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: write each term as k plus one, over k minus one.",
+    "Each step squares k, so the gap above one shrinks incredibly fast.",
+    "Count the squarings carefully, and watch for off by one slips. Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "A sequence starts at two. Each next term is the term squared plus one, all divided by two times the term.": "A sequence starts at 2. Each next term is (term² + 1) / (2 × term).",
+  "What's the smallest n where the nth term is less than one plus ten to the minus ten?": "What's the smallest n where the nth term is less than 1 + 10⁻¹⁰?",
+  "Start at two. The average of two and one half is five over four. Closer to one!": "Start at 2. The average of 2 and 1/2 is 5/4. Closer to 1!",
+  "We need the gap above one to drop below one ten-billionth.": "We need the gap above 1 to drop below 1 ten-billionth.",
+  "The first term is two. Then five over four. Then forty-one over forty.": "The first term is 2. Then 5/4. Then 41/40.",
+  "The fourth term is three thousand two hundred eighty-one over three thousand two hundred eighty.": "The fourth term is 3281/3280.",
+  "Five over four becomes ten over eight. Forty-one over forty becomes eighty-two over eighty.": "5/4 becomes 10/8. 41/40 becomes 82/80.",
+  "And two is three plus one, over three minus one.": "And 2 is (3 + 1)/(3 − 1).",
+  "Look at the middle numbers: three, nine, eighty-one, six thousand five hundred sixty-one.": "Look at the middle numbers: 3, 9, 81, 6561.",
+  "So every term is k plus one, over k minus one. Why does squaring happen?": "So every term is (k + 1)/(k − 1). Why does squaring happen?",
+  "Put k plus one over k minus one into the rule. Out comes k squared plus one, over k squared minus one.": "Put (k + 1)/(k − 1) into the rule. Out comes (k² + 1)/(k² − 1).",
+  "So each step squares the big number. And the gap above one is two over k minus one.": "So each step squares the big number. And the gap above 1 is 2/(k − 1).",
+  "The fraction two over k minus one must be under one ten-billionth. So k minus one must be more than twenty billion.": "2/(k − 1) must be under 1 ten-billionth. So k − 1 must beat 20 billion.",
+  "Term five has k equal to three to the sixteenth. That's about forty-three million. Too small!": "Term 5 has k = 3¹⁶. That's about 43 million. Too small!",
+  "Square it once more: three to the thirty-second, more than a thousand trillion. Way past twenty billion!": "Square it once more: 3³², more than a thousand trillion. Way past 20 billion!",
+  "Take the rule and subtract one. The top becomes a squared, minus two a, plus one.": "Take the rule and subtract 1. The top becomes a² − 2a + 1.",
+  "That top is a minus one, squared! So the new gap is the old gap squared, over two a.": "That top is (a − 1)²! So the new gap is the old gap squared, over 2a.",
+  "The gaps so far: one, then one over four, one over forty, one over three thousand two hundred eighty.": "The gaps so far: 1, then 1/4, 1/40, 1/3280.",
+  "Next gap: one over three thousand two hundred eighty, squared, over two times the fourth term.": "Next gap: (1/3280)², over 2 times the fourth term.",
+  "That's one over about twenty-one million. Still bigger than one ten-billionth. Term five fails.": "That's 1 over about 21 million. Still bigger than 1 ten-billionth. Term 5 fails.",
+  "That gap is less than one over twenty million. Square it and halve it.": "That gap is less than 1 over 20 million. Square it and halve it.",
+  "Now the gap is less than one over eight hundred trillion. Far below one ten-billionth!": "Now the gap is less than 1 over 800 trillion. Far below 1 ten-billionth!",
+  "Seven is what you'd get if you squared each gap but forgot the over two a part.": "7 is what you'd get if you squared each gap but forgot the \"over 2a\" part.",
+  "What's the smallest n where the nth term is less than one plus one over one thousand?": "What's the smallest n where the nth term is less than 1 + 1/1000?",
+  "Three equals the top two plus one, over the bottom two minus one. So the big number starts at two.": "3 is (2 + 1)/(2 − 1). So the big number starts at 2.",
+  "Square it each step: two, four, sixteen, two hundred fifty-six, sixty-five thousand five hundred thirty-six.": "Square it each step: 2, 4, 16, 256, 65536.",
+  "The gap is two over k minus one, so k minus one must be more than two thousand.": "The gap is 2/(k − 1), so k − 1 must beat 2000.",
+  "Two hundred fifty-five is too small. Sixty-five thousand five hundred thirty-five works.": "255 is too small. 65535 works.",
+  "The big idea: write each term as k plus one, over k minus one.": "The big idea: write each term as (k + 1)/(k − 1).",
+  "From one over four, you'd get one over sixteen, then one over two hundred fifty-six, then one over sixty-five thousand five hundred thirty-six.": "From 1/4, you'd get 1/16, then 1/256, then 1/65536.",
+  "Count them: three, nine, eighty-one, six thousand five hundred sixty-one, three to the sixteenth, three to the thirty-second.": "Count them: 3, 9, 81, 6561, 3¹⁶, 3³².",
+  "Call the term a. Then a squared plus one, all divided by two a, is the average of a and one over a.": "Call the term a. Then (a² + 1) / 2a is the average of a and 1/a.",
+  "And the fourth becomes six thousand five hundred sixty-two over six thousand five hundred sixty.": "And the fourth becomes 6562/6560.",
+  "Heron's two-thousand-year-old trick averages guesses. How fast does it reach one?": "Heron's 2000-year-old trick averages guesses. How fast does it reach 1?",
+  "Twenty-two is what you'd get if the big number were tripled each step, instead of squared.": "22 is what you'd get if the big number were tripled each step, instead of squared."
+ }
+}

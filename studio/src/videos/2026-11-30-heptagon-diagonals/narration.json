@@ -1,0 +1,200 @@
+{
+ "title": "Heptagon Side Over Diagonals | AMC 10-Style Level 5",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "Think diagonal A C is two sides long? Then A B over A C is one over two. It's NOT!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Today's AMC 10-style puzzle: A B C D E F G is a regular heptagon, with seven equal sides and seven equal angles.",
+    "Diagonals A C and A D are drawn. What is A B over A C, plus A B over A D?",
+    "The choices: one over three, one over two, two over three, three over four, or one."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's give the lengths short names. Call each side s.",
+    "Call the short diagonal A C x, and the long diagonal A D y.",
+    "So we want s over x, plus s over y."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-slices",
+   "chapter": "Solution 1: angle slices",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! A regular heptagon's angles add to nine hundred degrees, so each corner is nine hundred over seven.",
+    "Let's call one hundred eighty over seven degrees one slice. Then each corner is exactly five slices.",
+    "Look at triangle A B C. Angle B is five slices, and every triangle adds up to seven slices.",
+    "So the two equal base angles share two slices: one slice each.",
+    "All seven corners sit on one circle. On a circle, every corner sees the same side at the same angle.",
+    "From any corner, each side of the heptagon looks exactly one slice wide."
+   ]
+  },
+  {
+   "id": "sol1-cut",
+   "hold": 0.8,
+   "lines": [
+    "Now the clever move: draw diagonal C G. It crosses A D at a point. Call it P.",
+    "Look at triangle A G P. At A, the angle sees sides D E, E F and F G: three slices.",
+    "At G, the angle sees sides A B and B C: two slices.",
+    "That leaves seven minus five, two slices at P. Two equal angles mean two equal sides!",
+    "So A P equals A G, which is a side: s.",
+    "Now triangle C P D. At D, two slices. At C, three slices. So P gets two slices too.",
+    "Equal angles again! So C P equals C D, another side: s."
+   ]
+  },
+  {
+   "id": "sol1-similar",
+   "hold": 1.0,
+   "lines": [
+    "Here's the aha. Triangle C P D has a three-slice top, and two legs of length s.",
+    "Triangle A C E also has a three-slice top at C, with two legs of length x.",
+    "Its base, A E, is a long diagonal, so it has length y.",
+    "Same angles, same shape, just scaled. So P D over s equals y over x.",
+    "Multiply both sides by s: P D is s times y, over x.",
+    "Now walk along A D. A P plus P D makes the whole diagonal, which has length y.",
+    "So s, plus s y over x, equals y.",
+    "Divide everything by y: s over y, plus s over x, equals one.",
+    "So the answer is <short pause> E, one!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Ptolemy's theorem",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way, if you know Ptolemy's theorem.",
+    "For four corners on a circle, multiply the two diagonals.",
+    "That equals each pair of opposite sides multiplied, then added together.",
+    "Take corners A, C, D and E. All four sit on the same circle as the heptagon.",
+    "Its sides: A C is x, C D is s, D E is s, and E A is y.",
+    "Its diagonals: A D is y, and C E is x.",
+    "Ptolemy says y times x equals x times s, plus s times y.",
+    "Divide everything by x y: one equals s over y, plus s over x. The same answer, one!",
+    "When would you pick this one? When four corners on a circle hold all your lengths."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the trap from the start. A C cuts across two sides, so it's shorter than two sides.",
+    "That means s over x is MORE than one over two.",
+    "A D cuts across three sides, so s over y is more than one over three.",
+    "Add them: the answer must be more than one over two plus one over three, which is five over six.",
+    "Choice B, one over two, is what you'd get if A C were exactly two sides, and you forgot the second fraction.",
+    "Choice A, one over three, is what s over y would be if A D were three full sides.",
+    "Choices C and D, two over three and three over four, are both less than five over six. Too small!",
+    "Only choice E, one, is more than five over six. A great check on test day!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same regular heptagon, but now each side has length two.",
+    "What is A C squared, minus two times A D?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Use Ptolemy on corners A, B, C and D.",
+    "Its diagonals, A C and B D, are both short diagonals. Multiplied, they make A C squared.",
+    "Opposite sides: A B times C D is two times two, and B C times D A is two times A D.",
+    "So A C squared equals four, plus two times A D.",
+    "Take away two times A D from both sides. The answer is <short pause> four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: in a regular polygon, measure angles in slices, then hunt for equal angles.",
+    "Two equal angles make a triangle isosceles. Matching angles make two triangles similar.",
+    "Draw a heptagon yourself, find the slices, and keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Treat diagonal A C as two sides glued together, and you fall into the trap.": "Treat diagonal AC as two sides glued together, and you fall into the trap.",
+  "That makes A B over A C exactly one over two. It's NOT!": "That makes AB/AC exactly 1/2. It's NOT!",
+  "Today's AMC 10-style puzzle: A B C D E F G is a regular heptagon, with seven equal sides and seven equal angles.": "Today's AMC 10-style puzzle: ABCDEFG is a regular heptagon, with 7 equal sides and 7 equal angles.",
+  "Diagonals A C and A D are drawn. What is A B over A C, plus A B over A D?": "Diagonals AC and AD are drawn. What is AB/AC + AB/AD?",
+  "The choices: one over three, one over two, two over three, three over four, or one.": "The choices: 1/3, 1/2, 2/3, 3/4, or 1.",
+  "Call the short diagonal A C x, and the long diagonal A D y.": "Call the short diagonal AC x, and the long diagonal AD y.",
+  "So we want s over x, plus s over y.": "So we want s/x + s/y.",
+  "Welcome back! A regular heptagon's angles add to nine hundred degrees, so each corner is nine hundred over seven.": "Welcome back! A regular heptagon's angles add to 900°, so each corner is 900/7 degrees.",
+  "Let's call one hundred eighty over seven degrees one slice. Then each corner is exactly five slices.": "Let's call 180/7 degrees one slice. Then each corner is exactly 5 slices.",
+  "Look at triangle A B C. Angle B is five slices, and every triangle adds up to seven slices.": "Look at triangle ABC. Angle B is 5 slices, and every triangle adds up to 7 slices.",
+  "So the two equal base angles share two slices: one slice each.": "So the two equal base angles share 2 slices: 1 slice each.",
+  "All seven corners sit on one circle, so this works everywhere.": "All 7 corners sit on one circle, so this works everywhere.",
+  "From any corner, each side of the heptagon looks exactly one slice wide.": "From any corner, each side of the heptagon looks exactly 1 slice wide.",
+  "Now the clever move: draw diagonal C G. It crosses A D at a point. Call it P.": "Now the clever move: draw diagonal CG. It crosses AD at a point. Call it P.",
+  "Look at triangle A G P. At A, the angle sees sides D E, E F and F G: three slices.": "Look at triangle AGP. At A, the angle sees sides DE, EF and FG: 3 slices.",
+  "At G, the angle sees sides A B and B C: two slices.": "At G, the angle sees sides AB and BC: 2 slices.",
+  "That leaves seven minus five, two slices at P. Two equal angles mean two equal sides!": "That leaves 7 − 5 = 2 slices at P. Two equal angles mean two equal sides!",
+  "So A P equals A G, which is a side: s.": "So AP = AG, which is a side: s.",
+  "Now triangle C P D. At D, two slices. At C, three slices. So P gets two slices too.": "Now triangle CPD. At D, 2 slices. At C, 3 slices. So P gets 2 slices too.",
+  "Equal angles again! So C P equals C D, another side: s.": "Equal angles again! So CP = CD, another side: s.",
+  "Here's the aha. Triangle C P D has a three-slice top, and two legs of length s.": "Here's the aha. Triangle CPD has a 3-slice top, and two legs of length s.",
+  "Triangle A C E also has a three-slice top at C, with two legs of length x.": "Triangle ACE also has a 3-slice top at C, with two legs of length x.",
+  "Its base, A E, is a long diagonal, so it has length y.": "Its base, AE, is a long diagonal, so it has length y.",
+  "Same angles, same shape, just scaled. So P D over s equals y over x.": "Same angles, same shape, just scaled. So PD/s = y/x.",
+  "Multiply both sides by s: P D is s times y, over x.": "Multiply both sides by s: PD = sy/x.",
+  "So s, plus s y over x, equals y.": "So s + sy/x = y.",
+  "Divide everything by y: s over y, plus s over x, equals one.": "Divide everything by y: s/y + s/x = 1.",
+  "So the answer is <short pause> E, one!": "So the answer is E, 1!",
+  "Its sides: A C is x, C D is s, D E is s, and E A is y.": "Its sides: AC is x, CD is s, DE is s, and EA is y.",
+  "Its diagonals: A D is y, and C E is x.": "Its diagonals: AD is y, and CE is x.",
+  "Ptolemy says y times x equals x times s, plus s times y.": "Ptolemy says y · x = x · s + s · y.",
+  "Now the trap from the start. A C cuts across two sides, so it's shorter than two sides.": "Now the trap from the start. AC cuts across two sides, so it's shorter than two sides.",
+  "That means s over x is MORE than one over two.": "That means s/x is MORE than 1/2.",
+  "A D cuts across three sides, so s over y is more than one over three.": "AD cuts across three sides, so s/y is more than 1/3.",
+  "Add them: the answer must be more than one over two plus one over three, which is five over six.": "Add them: the answer must be more than 1/2 + 1/3, which is 5/6.",
+  "Choice B, one over two, is what you'd get if A C were exactly two sides, and you forgot the second fraction.": "Choice B, 1/2, is what you'd get if AC were exactly two sides, and you forgot the second fraction.",
+  "Choice A, one over three, is what s over y would be if A D were three full sides.": "Choice A, 1/3, is what s/y would be if AD were three full sides.",
+  "Choices C and D, two over three and three over four, are both less than five over six. Too small!": "Choices C and D, 2/3 and 3/4, are both less than 5/6. Too small!",
+  "Only choice E, one, is more than five over six. A great check on test day!": "Only choice E, 1, is more than 5/6. A great check on test day!",
+  "Your turn! Same regular heptagon, but now each side has length two.": "Your turn! Same regular heptagon, but now each side has length 2.",
+  "What is A C squared, minus two times A D?": "What is AC² − 2 · AD?",
+  "Its diagonals, A C and B D, are both short diagonals. Multiplied, they make A C squared.": "Its diagonals, AC and BD, are both short diagonals. Multiplied, they make AC².",
+  "Opposite sides: A B times C D is two times two, and B C times D A is two times A D.": "Opposite sides: AB · CD is 2 · 2, and BC · DA is 2 · AD.",
+  "So A C squared equals four, plus two times A D.": "So AC² = 4 + 2 · AD.",
+  "Take away two times A D from both sides. The answer is <short pause> four!": "Take away 2 · AD from both sides. The answer is 4!",
+  "Now walk along A D. A P plus P D makes the whole diagonal, which has length y.": "Now walk along AD. AP + PD makes the whole diagonal, which has length y.",
+  "Divide everything by x y: one equals s over y, plus s over x. The same answer, one!": "Divide everything by xy: 1 = s/y + s/x. The same answer, 1!"
+ }
+}

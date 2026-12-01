@@ -1,0 +1,197 @@
+{
+ "title": "Two Obtuse Angles in a Rectangle | AMC 10-Style Level 5",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two obtuse angles at once. The answer hides two circles nobody drew."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: rectangle A B C D has side A B equal to eight, and side B C equal to four root three.",
+    "Point P is inside the rectangle. Angle A P B and angle C P D are both obtuse.",
+    "What is the area of the region of all such points P?",
+    "Choice A: eight pi over three, minus four root three. Choice B: sixteen pi over three, minus eight root three.",
+    "Choice C: eight pi over three. Choice D: sixteen pi over three, minus four root three. Choice E: sixteen pi over three."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Obtuse means bigger than ninety degrees. So from P, the side A B must look wide open.",
+    "At the same time, from P, the side C D must look wide open too. We want the area of all such spots."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-circle",
+   "chapter": "Solution 1: two circles",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, where is angle A P B exactly ninety degrees?",
+    "Draw the circle with A B as its diameter. From any point on it, A B makes a right angle.",
+    "That's the theorem of Thales: an angle in a semicircle is a right angle.",
+    "Move P inside the circle, closer to A B, and the angle opens wider than ninety. Obtuse!",
+    "Move P outside the circle, farther away, and the angle closes below ninety.",
+    "So angle A P B is obtuse exactly when P is inside the circle on diameter A B.",
+    "The same goes for C D. So P must be inside BOTH circles: we want their overlap.",
+    "Each circle has radius four, half of eight. The centers are the midpoints of A B and C D.",
+    "The centers are four root three apart. Two radii make eight, and four root three is less than eight.",
+    "So the circles overlap in a lens shape, right in the middle of the rectangle."
+   ]
+  },
+  {
+   "id": "sol1-lens",
+   "hold": 1.0,
+   "lines": [
+    "Now let's find the area of the lens. Draw the chord where the two circles cross.",
+    "By symmetry, the chord sits halfway up, two root three above the lower center.",
+    "Join that center to one end of the chord. That's a radius, length four.",
+    "Pythagoras: four squared minus two root three squared is sixteen minus twelve is four. That's half the chord, squared.",
+    "Half the chord is root four, which is two. The whole chord is four.",
+    "Two radii and the chord are all four long. An equilateral triangle!",
+    "So the angle at the center is sixty degrees.",
+    "The lens is two equal pieces, one from each circle. Each piece is a circular segment.",
+    "A segment is a pizza slice minus its triangle.",
+    "The whole circle is pi times four squared: sixteen pi.",
+    "A slice of sixty degrees is a sixth of it: eight pi over three.",
+    "The equilateral triangle with side four has area root three over four, times sixteen. That's four root three.",
+    "So one segment is eight pi over three, minus four root three.",
+    "Double it for the two segments. The area is…",
+    "Sixteen pi over three, minus eight root three. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: slices minus a rhombus",
+   "hold": 0.8,
+   "lines": [
+    "Here's another view. Draw both sixty-degree slices, one from each center.",
+    "Together they cover a rhombus. Its corners are the two centers and the two ends of the chord.",
+    "Where do the two slices overlap? Exactly on the lens!",
+    "So slice plus slice counts the lens twice. Slice plus slice equals rhombus plus lens.",
+    "The rhombus is two equilateral triangles, so its area is eight root three.",
+    "Lens equals two slices minus the rhombus: sixteen pi over three, minus eight root three. Same answer!",
+    "When would you pick this one?",
+    "When two shapes overlap: add them, then take away what they share."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, sixteen pi over three, is our tempting answer: two slices, with nothing taken away.",
+    "But each slice includes its triangle. Two slices cover the whole rhombus, not just the lens.",
+    "Choice C, eight pi over three, is just one slice, with no triangle taken away.",
+    "Choice D, sixteen pi over three, minus four root three, takes away only one triangle. Each slice has its own.",
+    "Choice A, eight pi over three, minus four root three, is one segment. That's only half the lens."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: height 4 root 2",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now side A B is still eight, but side B C is four root two.",
+    "What is the area where angle A P B and angle C P D are both obtuse?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Height 4 root 2: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Same two circles, radius four. Now the centers are four root two apart.",
+    "The chord sits halfway, two root two from each center. Sixteen minus eight is eight, so half the chord is two root two.",
+    "Both legs are two root two, so the half angle is forty-five degrees. The center angle is ninety!",
+    "A slice of ninety degrees is a quarter circle: four pi. Its triangle has legs four and four, so area eight.",
+    "One segment is four pi minus eight. Two segments make the lens…",
+    "Eight pi minus sixteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: for P in the rectangle, angle A P B is obtuse exactly inside the circle on diameter A B.",
+    "Two obtuse angles mean two circles. Their overlap is two segments: slice minus triangle, twice.",
+    "Next time you see the word obtuse, look for the hidden circle. You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "The tempting answer here is sixteen pi over three. It's wrong, and here's the trap.": "The tempting answer here is 16π/3. It's wrong, and here's the trap.",
+  "Today's AMC 10-style puzzle: rectangle A B C D has side A B equal to eight, and side B C equal to four root three.": "Today's AMC 10-style puzzle: rectangle ABCD has side AB equal to 8, and side BC equal to 4√3.",
+  "Point P is inside the rectangle. Angle A P B and angle C P D are both obtuse.": "Point P is inside the rectangle. Angle APB and angle CPD are both obtuse.",
+  "Choice A: eight pi over three, minus four root three. Choice B: sixteen pi over three, minus eight root three.": "Choice A: 8π/3 − 4√3. Choice B: 16π/3 − 8√3.",
+  "Choice C: eight pi over three. Choice D: sixteen pi over three, minus four root three. Choice E: sixteen pi over three.": "Choice C: 8π/3. Choice D: 16π/3 − 4√3. Choice E: 16π/3.",
+  "Obtuse means bigger than ninety degrees. So from P, the side A B must look wide open.": "Obtuse means bigger than 90°. So from P, the side AB must look wide open.",
+  "At the same time, from P, the side C D must look wide open too. We want the area of all such spots.": "At the same time, from P, the side CD must look wide open too. We want the area of all such spots.",
+  "Welcome back! First, where is angle A P B exactly ninety degrees?": "Welcome back! First, where is angle APB exactly 90°?",
+  "Draw the circle with A B as its diameter. From any point on it, A B makes a right angle.": "Draw the circle with AB as its diameter. From any point on it, AB makes a right angle.",
+  "Move P inside the circle, closer to A B, and the angle opens wider than ninety. Obtuse!": "Move P inside the circle, closer to AB, and the angle opens wider than 90. Obtuse!",
+  "Move P outside the circle, farther away, and the angle closes below ninety.": "Move P outside the circle, farther away, and the angle closes below 90.",
+  "So angle A P B is obtuse exactly when P is inside the circle on diameter A B.": "So angle APB is obtuse exactly when P is inside the circle on diameter AB.",
+  "The same goes for C D. So P must be inside BOTH circles: we want their overlap.": "The same goes for CD. So P must be inside BOTH circles: we want their overlap.",
+  "Each circle has radius four, half of eight. The centers are the midpoints of A B and C D.": "Each circle has radius 4, half of 8. The centers are the midpoints of AB and CD.",
+  "The centers are four root three apart. Two radii make eight, and four root three is less than eight.": "The centers are 4√3 apart. Two radii make 8, and 4√3 is less than 8.",
+  "Now let's find the area of the lens. Draw the chord where the two circles cross.": "Now the lens's area. Draw the chord where the 2 circles cross.",
+  "By symmetry, the chord sits halfway up, two root three above the lower center.": "By symmetry, the chord sits halfway up, 2√3 above the lower center.",
+  "Join that center to one end of the chord. That's a radius, length four.": "Join that center to one end of the chord. That's a radius, length 4.",
+  "Pythagoras: four squared minus two root three squared is sixteen minus twelve. That's four.": "Pythagoras: 4² − (2√3)² is 16 minus 12. That's 4.",
+  "So half the chord is two, and the whole chord is four.": "So half the chord is 2, and the whole chord is 4.",
+  "Two radii and the chord are all four long. An equilateral triangle!": "Two radii and the chord are all 4 long. An equilateral triangle!",
+  "So the angle at the center is sixty degrees.": "So the angle at the center is 60°.",
+  "The lens is two equal pieces, one from each circle. Each piece is a circular segment.": "The lens is 2 equal pieces, one from each circle. Each piece is a circular segment.",
+  "A sixty-degree slice is a sixth of the circle. Sixteen pi over six is eight pi over three.": "A 60° slice is a sixth of the circle. 16π/6 is 8π/3.",
+  "The equilateral triangle with side four has area root three over four, times sixteen. That's four root three.": "The equilateral triangle with side 4 has area √3/4, times 16. That's 4√3.",
+  "So one segment is eight pi over three, minus four root three.": "So one segment is 8π/3 − 4√3.",
+  "Double it for the two segments. The area is…": "Double it for the 2 segments. The area is…",
+  "Sixteen pi over three, minus eight root three. Choice B!": "16π/3 − 8√3. Choice B!",
+  "Here's another view. Draw both sixty-degree slices, one from each center.": "Here's another view. Draw both 60° slices, one from each center.",
+  "Together they cover a rhombus. Its corners are the two centers and the two ends of the chord.": "Together they cover a rhombus. Its corners are the 2 centers and the 2 ends of the chord.",
+  "Where do the two slices overlap? Exactly on the lens!": "Where do the 2 slices overlap? Exactly on the lens!",
+  "The rhombus is two equilateral triangles, so its area is eight root three.": "The rhombus is 2 equilateral triangles, so its area is 8√3.",
+  "Lens equals two slices minus the rhombus: sixteen pi over three, minus eight root three. Same answer!": "Lens equals 2 slices minus the rhombus: 16π/3 − 8√3. Same answer!",
+  "When would you pick this one? When two shapes overlap: add them, then take away what they cover together.": "When would you pick this one? When 2 shapes overlap: add them, then take away what they cover together.",
+  "Choice E, sixteen pi over three, is our tempting answer: two slices, with nothing taken away.": "Choice E, 16π/3, is our tempting answer: 2 slices, with nothing taken away.",
+  "Choice C, eight pi over three, is just one slice, with no triangle taken away.": "Choice C, 8π/3, is just one slice, with no triangle taken away.",
+  "Choice D, sixteen pi over three, minus four root three, takes away only one triangle. Each slice has its own.": "Choice D, 16π/3 − 4√3, takes away only one triangle. Each slice has its own.",
+  "Choice A, eight pi over three, minus four root three, is one segment. That's only half the lens.": "Choice A, 8π/3 − 4√3, is one segment. That's only half the lens.",
+  "Your turn! Now side A B is still eight, but side B C is four root two.": "Your turn! Now side AB is still 8, but side BC is 4√2.",
+  "What is the area where angle A P B and angle C P D are both obtuse?": "What is the area where angle APB and angle CPD are both obtuse?",
+  "Same two circles, radius four. Now the centers are four root two apart.": "Same 2 circles, radius 4. Now the centers are 4√2 apart.",
+  "The chord sits halfway, two root two from each center. Sixteen minus eight is eight, so half the chord is two root two.": "The chord sits halfway, 2√2 from each center. 16 minus 8 is 8, so half the chord is 2√2.",
+  "Both legs are two root two, so the half angle is forty-five degrees. The center angle is ninety!": "Both legs are 2√2, so the half angle is 45°. The center angle is 90!",
+  "A slice of ninety degrees is a quarter circle: four pi. Its triangle has legs four and four, so area eight.": "A 90° slice is a quarter circle: 4π. Its triangle has legs 4 and 4, so area 8.",
+  "One segment is four pi minus eight. Two segments make the lens…": "One segment is 4π − 8. Two segments make the lens…",
+  "Eight pi minus sixteen!": "8π − 16!",
+  "The big idea: for P in the rectangle, angle A P B is obtuse exactly inside the circle on diameter A B.": "The big idea: for P in the rectangle, angle APB is obtuse exactly inside the circle on diameter AB.",
+  "Two obtuse angles mean two circles. Their overlap is two segments: slice minus triangle, twice.": "Two obtuse angles mean 2 circles. Their overlap is 2 segments: slice minus triangle, twice."
+ }
+}

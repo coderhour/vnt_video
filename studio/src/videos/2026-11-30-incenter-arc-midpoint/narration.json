@@ -1,0 +1,209 @@
+{
+ "title": "Incenter Meets the Circumcircle: Find ID | AMC 10 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The tempting answer is two root three. But it measures the wrong segment!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Triangle A B C has sides A B equals five, A C equals eight, and B C equals seven.",
+    "Point I is the center of the circle inscribed in the triangle.",
+    "Ray A I meets the circle through A, B and C again, at point D. What is I D?",
+    "The choices: two root three, seven over two, seven root three over three, seven root three over two, or thirteen root three over three."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "I is the incenter, where the angle bisectors meet. So ray A I cuts angle A in half.",
+    "The ray hits the big circle at D. We want the short piece from I to D."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-angle",
+   "chapter": "Solution 1: chase the angles",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Step one: find angle A. Drop a height from C onto side A B, and call its foot H.",
+    "Let A H be x. Then H B is five minus x.",
+    "Height squared, two ways by Pythagoras: sixty-four minus x squared equals forty-nine minus the square of five minus x.",
+    "The x squared terms cancel, leaving sixty-four equals twenty-four plus ten x. So x is four.",
+    "A H is four, exactly half of the hypotenuse A C, which is eight.",
+    "A leg that's half the hypotenuse means a thirty-sixty-ninety triangle. So angle A is sixty degrees!"
+   ]
+  },
+  {
+   "id": "sol1-arc",
+   "hold": 0.6,
+   "lines": [
+    "Now the bisector. Ray A D cuts sixty degrees into two angles of thirty.",
+    "Angle D A C and angle D B C both look at the same arc, D C. So angle D B C is thirty degrees too.",
+    "The same way, angle D C B matches angle D A B. Also thirty.",
+    "Two equal base angles, so triangle D B C is isosceles: D B equals D C.",
+    "Draw a line from D to M, the middle of B C. B M is seven over two.",
+    "Triangle D M B is thirty-sixty-ninety again, with B M as the long leg.",
+    "Divide the long leg by root three for the short leg. Then double that for the hypotenuse.",
+    "So D B is seven over root three, which is seven root three over three."
+   ]
+  },
+  {
+   "id": "sol1-incenter",
+   "hold": 1.2,
+   "lines": [
+    "Now the key move. Is I D the same as D B? Let's compare two angles.",
+    "B I cuts angle B in half. Call each half y.",
+    "Angle D B I is angle D B C plus angle C B I. That's thirty plus y.",
+    "Angle D I B is an outside angle of triangle A B I.",
+    "So it equals the two far inside angles: thirty at A, plus y at B.",
+    "Both angles are thirty plus y! So triangle D B I is isosceles, and I D equals D B.",
+    "So I D is…",
+    "Seven root three over three!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: whole chord minus AI",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: find the whole chord A D, then take away A I.",
+    "First, A I. The incircle touches side A B at F. Two tangents from one point are equal.",
+    "Call the tangent pieces from A t. Then from B they are five minus t, and from C eight minus t.",
+    "The pieces from B and C make side B C: five minus t, plus eight minus t, is seven. So t is three.",
+    "Triangle A F I has a right angle at F and thirty degrees at A. Its long leg A F is three.",
+    "So A I is six over root three, which is two root three.",
+    "Next, the whole chord A D. Ptolemy's theorem is for four points in order around a circle.",
+    "Diagonal times diagonal equals the opposite sides, multiplied in pairs and then added.",
+    "A D times B C equals A B times C D, plus A C times B D.",
+    "C D and B D are both seven root three over three. So seven times A D is thirteen times that.",
+    "A D is thirteen root three over three. Take away two root three, which is six root three over three.",
+    "Seven root three over three again!",
+    "When would you pick this one? When you know Ptolemy, and the angle trick won't come."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Two root three is A I, the piece from A to I. We want the other piece, I D.",
+    "Thirteen root three over three is the whole chord A D. It's too long by A I, the first piece.",
+    "Seven over two is what you'd get if you took D B to be half of B C.",
+    "But half of B C is B M, a leg of the right triangle. D B is the hypotenuse, so it's longer.",
+    "Seven root three over two is what you'd get if you treated B M as the short leg: times root three gives the other leg, not D B.",
+    "Remember: the short leg is the long leg divided by root three, never times."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a wider angle",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now A B is three, A C is five, and B C is seven.",
+    "Same setup: I is the incenter, and ray A I meets the circle again at D. What is I D?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Wider angle: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Drop the height from C again. This time its foot H lands past A, and A H is five over two.",
+    "That's half of A C, so the outside angle at A is sixty. Angle A is one hundred twenty degrees!",
+    "Half of that is sixty, so angles D B C and D C B are sixty degrees. Triangle D B C is equilateral!",
+    "So D B is seven, and the same angle chase gives I D equals D B. So I D is…",
+    "Seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: follow the bisector from A until it meets the circle again, at D.",
+    "D is equally far from B, from C, and from the incenter I.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "The tempting answer is two root three. But it measures the wrong segment!": "The tempting answer is 2√3. But it measures the wrong segment!",
+  "Triangle A B C has sides A B equals five, A C equals eight, and B C equals seven.": "Triangle ABC has sides AB = 5, AC = 8, and BC = 7.",
+  "Ray A I meets the circle through A, B and C again, at point D. What is I D?": "Ray AI meets the circle through A, B and C again, at point D. What is ID?",
+  "The choices: two root three, seven over two, seven root three over three, seven root three over two, or thirteen root three over three.": "The choices: 2√3, 7/2, 7√3/3, 7√3/2, or 13√3/3.",
+  "Welcome back! Step one: find angle A. Drop a height from C onto side A B, and call its foot H.": "Welcome back! Step one: find angle A. Drop a height from C onto side AB, and call its foot H.",
+  "Let A H be x. Then H B is five minus x.": "Let AH be x. Then HB is 5 − x.",
+  "The x squared terms cancel, leaving sixty-four equals twenty-four plus ten x. So x is four.": "The x² terms cancel, leaving 64 = 24 + 10x. So x is 4.",
+  "A H is four, exactly half of the hypotenuse A C, which is eight.": "AH is 4, exactly half of the hypotenuse AC, which is 8.",
+  "A leg that's half the hypotenuse means a thirty-sixty-ninety triangle. So angle A is sixty degrees!": "A leg that's half the hypotenuse means a 30-60-90 triangle. So angle A is 60°!",
+  "Now the bisector. Ray A D cuts sixty degrees into two angles of thirty.": "Now the bisector. Ray AD cuts 60° into two angles of 30°.",
+  "Angle D A C and angle D B C both look at the same arc, D C. So angle D B C is thirty degrees too.": "Angle DAC and angle DBC both look at the same arc, DC. So angle DBC is 30° too.",
+  "The same way, angle D C B matches angle D A B. Also thirty.": "The same way, angle DCB matches angle DAB. Also 30°.",
+  "Two equal base angles, so triangle D B C is isosceles: D B equals D C.": "Two equal base angles, so triangle DBC is isosceles: DB = DC.",
+  "Draw a line from D to M, the middle of B C. B M is seven over two.": "Draw a line from D to M, the middle of BC. BM is 7/2.",
+  "Triangle D M B is thirty-sixty-ninety again, with B M as the long leg.": "Triangle DMB is 30-60-90 again, with BM as the long leg.",
+  "Divide the long leg by root three for the short leg. Then double that for the hypotenuse.": "Divide the long leg by √3 for the short leg. Then double that for the hypotenuse.",
+  "So D B is seven over root three, which is seven root three over three.": "So DB is 7/√3, which is 7√3/3.",
+  "Now the key move. Is I D the same as D B? Let's compare two angles.": "Now the key move. Is ID the same as DB? Let's compare two angles.",
+  "B I cuts angle B in half. Call each half y.": "BI cuts angle B in half. Call each half y.",
+  "Angle D B I is angle D B C plus angle C B I. That's thirty plus y.": "Angle DBI is angle DBC plus angle CBI. That's 30° + y.",
+  "Angle D I B is an outside angle of triangle A B I.": "Angle DIB is an outside angle of triangle ABI.",
+  "So it equals the two far inside angles: thirty at A, plus y at B.": "So it equals the two far inside angles: 30° at A, plus y at B.",
+  "Both angles are thirty plus y! So triangle D B I is isosceles, and I D equals D B.": "Both angles are 30° + y! So triangle DBI is isosceles, and ID = DB.",
+  "So I D is…": "So ID is…",
+  "Seven root three over three!": "7√3/3!",
+  "Here's a second way: find the whole chord A D, then take away A I.": "Here's a second way: find the whole chord AD, then take away AI.",
+  "First, A I. The incircle touches side A B at F. Two tangents from one point are equal.": "First, AI. The incircle touches side AB at F. Two tangents from one point are equal.",
+  "Call the tangent pieces from A t. Then from B they are five minus t, and from C eight minus t.": "Call the tangent pieces from A t. Then from B they are 5 − t, and from C 8 − t.",
+  "The pieces from B and C make side B C: five minus t, plus eight minus t, is seven. So t is three.": "The pieces from B and C make side BC: (5 − t) + (8 − t) = 7. So t is 3.",
+  "Triangle A F I has a right angle at F and thirty degrees at A. Its long leg A F is three.": "Triangle AFI has a right angle at F and 30° at A. Its long leg AF is 3.",
+  "So A I is six over root three, which is two root three.": "So AI is 6/√3, which is 2√3.",
+  "A D times B C equals A B times C D, plus A C times B D.": "AD × BC = AB × CD + AC × BD",
+  "C D and B D are both seven root three over three. So seven times A D is thirteen times that.": "CD and BD are both 7√3/3. So 7 × AD is 13 times that.",
+  "A D is thirteen root three over three. Take away two root three, which is six root three over three.": "AD is 13√3/3. Take away 2√3, which is 6√3/3.",
+  "Seven root three over three again!": "7√3/3 again!",
+  "Two root three is A I, the piece from A to I. We want the other piece, I D.": "2√3 is AI, the piece from A to I. We want the other piece, ID.",
+  "Seven over two is what you'd get if you took D B to be half of B C.": "7/2 is what you'd get if you took DB to be half of BC.",
+  "But half of B C is B M, a leg of the right triangle. D B is the hypotenuse, so it's longer.": "But half of BC is BM, a leg of the right triangle. DB is the hypotenuse, so it's longer.",
+  "Remember: the short leg is the long leg divided by root three, never times.": "Remember: the short leg is the long leg divided by √3, never times.",
+  "Your turn! Now A B is three, A C is five, and B C is seven.": "Your turn! Now AB = 3, AC = 5, and BC = 7.",
+  "Same setup: I is the incenter, and ray A I meets the circle again at D. What is I D?": "Same setup: I is the incenter, and ray AI meets the circle again at D. What is ID?",
+  "Drop the height from C again. This time its foot H lands past A, and A H is five over two.": "Drop the height from C again. This time its foot H lands past A, and AH is 5/2.",
+  "That's half of A C, so the outside angle at A is sixty. Angle A is one hundred twenty degrees!": "That's half of AC, so the outside angle at A is 60°. Angle A is 120°!",
+  "Half of that is sixty, so angles D B C and D C B are sixty degrees. Triangle D B C is equilateral!": "Half of that is 60°, so angles DBC and DCB are 60°. Triangle DBC is equilateral!",
+  "So D B is seven, and the same angle chase gives I D equals D B. So I D is…": "So DB is 7, and the same angle chase gives ID = DB. So ID is…",
+  "Seven!": "7!",
+  "I is the incenter, where the angle bisectors meet. So ray A I cuts angle A in half.": "I is the incenter, where the angle bisectors meet. So ray AI cuts angle A in half.",
+  "The ray hits the big circle at D. We want the short piece from I to D.": "The ray hits the big circle at D. We want the short piece from I to D.",
+  "Height squared, two ways by Pythagoras: sixty-four minus x squared equals forty-nine minus the square of five minus x.": "Height² two ways by Pythagoras: 64 − x² = 49 − (5 − x)²",
+  "Seven root three over two is what you'd get if you treated B M as the short leg: times root three gives the other leg, not D B.": "7√3/2 is what you'd get if you treated BM as the short leg: times √3 gives the other leg, not DB.",
+  "Next, the whole chord A D. Ptolemy's theorem is for four points in order around a circle.": "Next, the whole chord AD. Ptolemy's theorem is for four points in order around a circle.",
+  "Thirteen root three over three is the whole chord A D. It's too long by A I, the first piece.": "13√3/3 is the whole chord AD. It's too long by AI, the first piece."
+ }
+}

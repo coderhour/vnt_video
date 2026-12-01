@@ -1,0 +1,192 @@
+{
+ "title": "Six Digits, Sum 13, Divisible by 11 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Six digits, digit sum thirteen, divisible by eleven.",
+    "More than two hundred, or fewer? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question: how many six-digit numbers are divisible by eleven,",
+    "and have digits that add up to thirteen?",
+    "Is it one hundred ninety-eight, two hundred sixty-three, two hundred seventy-one, two hundred seventy-three, or three hundred forty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Six digits means the first digit can't be zero.",
+    "All six digits must add to exactly thirteen, and the number must be a multiple of eleven."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: the eleven rule, then tables",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, the test for eleven. Number the places one to six, from the left.",
+    "Add the digits in the odd places: one, three and five. Then add the digits in the even places.",
+    "The number divides by eleven exactly when those two sums differ by zero, eleven, twenty-two, and so on.",
+    "It works because ten is eleven minus one, a hundred is ninety-nine plus one, and so on."
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "hold": 0.8,
+   "lines": [
+    "Now, the odd sum and the even sum together make thirteen.",
+    "Thirteen is odd, so the two sums can't be equal. Their difference can't be zero.",
+    "And the difference can't reach twenty-two, since it's at most thirteen. So it must be eleven.",
+    "Two numbers that add to thirteen and differ by eleven: twelve and one.",
+    "So one set of places adds to twelve, and the other adds to one. Two cases!",
+    "Example: nine hundred thirteen thousand. Its odd places give twelve, and its even places give one."
+   ]
+  },
+  {
+   "id": "sol1-case1",
+   "hold": 0.6,
+   "lines": [
+    "Case one: the odd places add to twelve, and the even places add to one.",
+    "The even places hold a single one and two zeros. The one can sit in any of three places: three ways.",
+    "Now the odd places: three digits adding to twelve, and the first can't be zero. Let's make a table.",
+    "First digit one: the other two add to eleven. Two and nine, up to nine and two. Eight ways.",
+    "First digit two: the other two add to ten. One and nine, up to nine and one. Nine ways.",
+    "First digit three: they add to nine. Zero and nine, up to nine and zero. Ten ways!",
+    "After that, each row loses one: nine, eight, seven, down to four ways when the first digit is nine.",
+    "Eight plus nine plus ten plus nine, down to four, makes sixty-six.",
+    "Sixty-six choices for the odd places, times three for the even places: one hundred ninety-eight."
+   ]
+  },
+  {
+   "id": "sol1-case2",
+   "hold": 0.6,
+   "lines": [
+    "Case two flips it: the odd places add to one, and the even places add to twelve.",
+    "The first digit can't be zero, so it must be the one. The odd places are one, zero, zero. Just one way.",
+    "The even places add to twelve, but now a zero CAN go first. Same table, plus a row for zero.",
+    "Zero first: the other two add to twelve. Three and nine, up to nine and three. Seven ways.",
+    "So that's sixty-six plus seven, seventy-three ways."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "One hundred ninety-eight plus seventy-three makes <short pause>",
+    "Two hundred seventy-one numbers! That's more than two hundred. Did your guess win?"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: dots and dividers",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to count three digits that add to twelve.",
+    "Line up twelve dots and drop in two dividers. The three groups of dots are the three digits.",
+    "That's fourteen spots, and the dividers take two of them.",
+    "Fourteen choices, then thirteen, then halve it, since the dividers look alike: ninety-one.",
+    "But a group of ten or more dots isn't a digit. Say the first group has at least ten.",
+    "Set ten dots aside. The other two dots split three ways. Same trick: four times three over two, six ways.",
+    "Two groups can't both be that big. So six for each group makes eighteen bad ones.",
+    "Ninety-one minus eighteen is seventy-three. For the odd places, drop the seven with a zero first: sixty-six.",
+    "Same numbers as the tables! When would you pick this one? When totals get big and tables get long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one hundred ninety-eight, is case one alone. It forgets the flip, where the even places add to twelve.",
+    "Choice B, two hundred sixty-three, is eight short. That's what you'd get if case two's table lost a row of eight.",
+    "Choice D, two hundred seventy-three, is ninety-one times three: no bad groups removed, and no case two.",
+    "Choice E, three hundred forty-six, adds case two's seventy-three to that.",
+    "But ninety-one still counts a digit of twelve, or a zero up front. Those numbers don't exist!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many four-digit numbers are divisible by eleven and have digits that add up to thirteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Now the odd places are one and three, and the even places are two and four. Again, the sums are twelve and one.",
+    "Odd sum twelve: three and nine, up to nine and three. Seven ways. The one goes in either even place: two ways.",
+    "That's seven times two, fourteen.",
+    "Flip it: the first digit is one, place three is zero, and the even places add to twelve in seven ways.",
+    "Fourteen plus seven makes <short pause>",
+    "Twenty-one numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the eleven rule decides how the digit total splits between odd and even places.",
+    "Then count each split, and keep the first digit away from zero.",
+    "Now go try that four-digit puzzle again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "Example: nine hundred thirteen thousand. Its odd places give twelve, and its even places give one.": "Example: 913,000. Its odd places give 9 + 3 + 0 = 12, and its even places give 1 + 0 + 0 = 1.",
+  "It works because ten is eleven minus one, a hundred is ninety-nine plus one, and so on.": "It works because 10 is 11 minus 1, 100 is 99 plus 1, and so on.",
+  "The even places hold a single one and two zeros. The one can sit in any of three places: three ways.": "The even places hold a single 1 and two 0s. The 1 can sit in any of 3 places: 3 ways.",
+  "The first digit can't be zero, so it must be the one. The odd places are one, zero, zero. Just one way.": "The first digit can't be 0, so it must be the 1. The odd places are 1, 0, 0. Just one way.",
+  "Choice D, two hundred seventy-three, is ninety-one times three: no bad groups removed, and no case two.": "Choice D, 273, is 91 × 3: no bad groups removed, and no case 2.",
+  "Odd sum twelve: three and nine, up to nine and three. Seven ways. The one goes in either even place: two ways.": "Odd sum 12: 3 and 9, up to 9 and 3. 7 ways. The 1 goes in either even place: 2 ways.",
+  "Fourteen choices, then thirteen, then halve it, since the dividers look alike: ninety-one.": "14 choices, then 13, then halve it, since the dividers look alike: 14 × 13 ÷ 2 = 91.",
+  "Set ten dots aside. The other two dots split three ways. Same trick: four times three over two, six ways.": "Set 10 dots aside. The other 2 dots split 3 ways. Same trick: 4 × 3 ÷ 2 = 6 ways.",
+  "Choice B, two hundred sixty-three, is eight short. That's what you'd get if case two's table lost a row of eight.": "Choice B, 263, is 8 short. That's what you'd get if case 2's table lost a row of 8.",
+  "Welcome back! First, the test for eleven. Number the places one to six, from the left.": "Welcome back! First, the test for 11. Number the places 1 to 6, from the left.",
+  "Two numbers that add to thirteen and differ by eleven: twelve and one.": "2 numbers that add to 13 and differ by 11: 12 and 1.",
+  "So one set of places adds to twelve, and the other adds to one. Two cases!": "So one set of places adds to 12, and the other adds to 1. 2 cases!",
+  "Case one: the odd places add to twelve, and the even places add to one.": "Case 1: the odd places add to 12, and the even places add to 1.",
+  "Now the odd places: three digits adding to twelve, and the first can't be zero. Let's make a table.": "Now the odd places: 3 digits adding to 12, and the first can't be 0. Let's make a table.",
+  "First digit one: the other two add to eleven. Two and nine, up to nine and two. Eight ways.": "First digit 1: the other 2 add to 11. 2 and 9, up to 9 and 2. 8 ways.",
+  "First digit two: the other two add to ten. One and nine, up to nine and one. Nine ways.": "First digit 2: the other 2 add to 10. 1 and 9, up to 9 and 1. 9 ways.",
+  "First digit three: they add to nine. Zero and nine, up to nine and zero. Ten ways!": "First digit 3: they add to 9. 0 and 9, up to 9 and 0. 10 ways!",
+  "Case two flips it: the odd places add to one, and the even places add to twelve.": "Case 2 flips it: the odd places add to 1, and the even places add to 12.",
+  "The even places add to twelve, but now a zero CAN go first. Same table, plus a row for zero.": "The even places add to 12, but now a 0 CAN go first. Same table, plus a row for 0.",
+  "Zero first: the other two add to twelve. Three and nine, up to nine and three. Seven ways.": "0 first: the other 2 add to 12. 3 and 9, up to 9 and 3. 7 ways.",
+  "Thirteen is odd, so the two sums can't be equal. Their difference can't be zero.": "13 is odd, so the 2 sums can't be equal. Their difference can't be 0.",
+  "Choice A, one hundred ninety-eight, is case one alone. It forgets the flip, where the even places add to twelve.": "Choice A, 198, is case 1 alone. It forgets the flip, where the even places add to 12.",
+  "Now the odd places are one and three, and the even places are two and four. Again, the sums are twelve and one.": "Now the odd places are 1 and 3, and the even places are 2 and 4. Again, the sums are 12 and 1.",
+  "Flip it: the first digit is one, place three is zero, and the even places add to twelve in seven ways.": "Flip it: the first digit is 1, place 3 is 0, and the even places add to 12 in 7 ways."
+ }
+}

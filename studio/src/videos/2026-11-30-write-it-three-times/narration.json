@@ -1,0 +1,194 @@
+{
+ "title": "Write n Three Times: Divisible by n²? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "For example, forty-seven becomes four seven four seven four seven.": "For example, 47 becomes 474747.",
+  "So n can have one, two or three digits. Anything from one to nine hundred ninety-nine.": "So n can have 1, 2 or 3 digits. Anything from 1 to 999.",
+  "Welcome back! Let's use place value. Look at four seven four seven four seven.": "Welcome back! Let's use place value. Look at 474747.",
+  "It's forty-seven times ten thousand, plus forty-seven times one hundred, plus forty-seven.": "It's 47 × 10,000, plus 47 × 100, plus 47.",
+  "Pull out the forty-seven: forty-seven times ten thousand one hundred one.": "Pull out the 47: 47 × 10,101.",
+  "Every two-digit n works the same way: the big number is n times ten thousand one hundred one.": "Every two-digit n works the same way: the big number is n × 10,101.",
+  "One digit? It's n times one hundred eleven. Take five times one hundred eleven. That is five hundred fifty-five.": "One digit? It's n × 111. Take 5 × 111: that is 555.",
+  "Three digits? Then the multiplier is one million, one thousand, one.": "Three digits? Then the multiplier is 1,001,001.",
+  "Back to our guess. Forty-seven into ten thousand one hundred one leaves a remainder. So forty-seven fails.": "Back to our guess. 47 into 10,101 leaves a remainder. So 47 fails.",
+  "But ten thousand one hundred one is thirteen times seven hundred seventy-seven. So thirteen works!": "But 10,101 = 13 × 777. So 13 works!",
+  "Now factor each multiplier. One hundred eleven is three times thirty-seven.": "Now factor each multiplier. 111 = 3 × 37.",
+  "Which one-digit values of n divide it? Just one and three. Thirty-seven is too long, with two digits.": "Which one-digit values of n divide it? Just 1 and 3. 37 is too long, with 2 digits.",
+  "Ten thousand one hundred one: its digits add to three, so divide by three. That gives three thousand three hundred sixty-seven.": "10,101: its digits add to 3, so divide by 3. That gives 3367.",
+  "That's seven times four hundred eighty-one, and four hundred eighty-one is thirteen times thirty-seven.": "That's 7 × 481, and 481 = 13 × 37.",
+  "Now build two-digit divisors: thirteen, thirty-seven, three times seven is twenty-one, three times thirteen is thirty-nine.": "Now build two-digit divisors: 13, 37, 3 × 7 = 21, 3 × 13 = 39.",
+  "And seven times thirteen is ninety-one. Three times thirty-seven is one hundred eleven, too big. That's five.": "And 7 × 13 = 91. 3 × 37 = 111, too big. That's 5.",
+  "Last, one million, one thousand, one. Its digits add to three, so three divides it.": "Last, 1,001,001. Its digits add to 3, so 3 divides it.",
+  "It's three times three hundred thirty-three thousand, six hundred sixty-seven. And that number is prime.": "It's 3 × 333,667. And that number is prime.",
+  "So its only divisors are one, three, and two huge numbers. None has three digits.": "So its only divisors are 1, 3, and two huge numbers. None has three digits.",
+  "Total: two, plus five, plus zero. The answer is…": "Total: 2 + 5 + 0. The answer is…",
+  "Ninety-nine times ten thousand one hundred one is nine hundred ninety-nine thousand, nine hundred ninety-nine. Six nines!": "99 × 10,101 = 999,999. Six nines!",
+  "And six nines is nine hundred ninety-nine times one thousand one.": "And six nines is 999 × 1001.",
+  "Choice B, four, is what you'd get if the multiplier were always one hundred eleven: one, three, thirty-seven, one hundred eleven.": "Choice B, 4, is what you'd get if the multiplier were always 111: 1, 3, 37, 111.",
+  "But forty-seven times one hundred eleven is just five thousand two hundred seventeen. The multiplier grows with the digits.": "But 47 × 111 is just 5217. The multiplier grows with the digits.",
+  "Choice C, five, is just the two-digit list. Don't forget the one-digit numbers, one and three.": "Choice C, 5, is just the two-digit list. Don't forget the one-digit numbers, 1 and 3.",
+  "Choice D, six, is what you'd get if you dropped n equals one. But one hundred eleven is a multiple of one squared.": "Choice D, 6, is what you'd get if you dropped n = 1. But 111 is a multiple of 1².",
+  "Your turn! Same question, but write n just twice. So forty-seven becomes four thousand seven hundred forty-seven.": "Your turn! Same question, but write n just twice. So 47 becomes 4747.",
+  "One digit: eleven is prime, so only n equals one.": "One digit: 11 is prime, so only n = 1.",
+  "Two digits: one hundred one is prime too. No two-digit divisor.": "Two digits: 101 is prime too. No two-digit divisor.",
+  "Three digits: one thousand one is seven times eleven times thirteen. Eleven times thirteen is one hundred forty-three!": "Three digits: 1001 = 7 × 11 × 13. 11 × 13 = 143!",
+  "Seven times eleven, and seven times thirteen, have only two digits. So the count is…": "7 × 11 and 7 × 13 have only 2 digits. So the count is…",
+  "Two! One, and one hundred forty-three.": "2! n = 1, and n = 143.",
+  "Big idea: writing n over and over makes n times a multiplier, like ten thousand one hundred one.": "Big idea: writing n over and over makes n times a multiplier, like 10,101.",
+  "So n squared divides it exactly when n divides the multiplier. Then factor, and keep the right lengths.": "So n² divides it exactly when n divides the multiplier. Then factor, and keep the right lengths.",
+  "Take a positive whole number n, less than one thousand. Write it three times in a row.": "Take a positive whole number n, less than 1000. Write it three times in a row.",
+  "Guess first! Thirteen three times, or forty-seven three times?": "Guess first! 13 three times, or 47 three times?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Guess first! Thirteen three times, or forty-seven three times?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Take a positive whole number n, less than one thousand. Write it three times in a row.",
+    "For example, forty-seven becomes four seven four seven four seven.",
+    "For how many such n is that big number divisible by n squared?",
+    "The choices: three, four, five, six, or seven."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So n can have one, two or three digits. Anything from one to nine hundred ninety-nine.",
+    "Our goal: count every n whose tripled number is a multiple of n squared."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: pull out n",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's use place value. Look at four seven four seven four seven.",
+    "It's forty-seven times ten thousand, plus forty-seven times one hundred, plus forty-seven.",
+    "Pull out the forty-seven: forty-seven times ten thousand one hundred one.",
+    "Every two-digit n works the same way: the big number is n times ten thousand one hundred one.",
+    "One digit? It's n times one hundred eleven. Take five times one hundred eleven. That is five hundred fifty-five.",
+    "Three digits? Then the multiplier is one million, one thousand, one."
+   ]
+  },
+  {
+   "id": "sol1-key",
+   "hold": 0.8,
+   "lines": [
+    "Now the key step. The big number is n times a multiplier. We need n times n.",
+    "One n is already there. So the multiplier must be divisible by n. That's all!",
+    "Back to our guess. Forty-seven into ten thousand one hundred one leaves a remainder. So forty-seven fails.",
+    "But ten thousand one hundred one is thirteen times seven hundred seventy-seven. So thirteen works!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.6,
+   "lines": [
+    "Now factor each multiplier. One hundred eleven is three times thirty-seven.",
+    "Which one-digit values of n divide it? Just one and three. Thirty-seven is too long, with two digits.",
+    "Ten thousand one hundred one: its digits add to three, so divide by three. That gives three thousand three hundred sixty-seven.",
+    "That's seven times four hundred eighty-one, and four hundred eighty-one is thirteen times thirty-seven.",
+    "Now build two-digit divisors: thirteen, thirty-seven, three times seven is twenty-one, three times thirteen is thirty-nine.",
+    "And seven times thirteen is ninety-one. Three times thirty-seven is one hundred eleven, too big. That's five."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 1.2,
+   "lines": [
+    "Last, one million, one thousand, one. Its digits add to three, so three divides it.",
+    "It's three times three hundred thirty-three thousand, six hundred sixty-seven. And that number is prime.",
+    "So its only divisors are one, three, and two huge numbers. None has three digits.",
+    "Total: two, plus five, plus zero. The answer is…",
+    "Seven!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the nines trick",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to factor those multipliers: use nines.",
+    "Ninety-nine times ten thousand one hundred one is nine hundred ninety-nine thousand, nine hundred ninety-nine. Six nines!",
+    "And six nines is nine hundred ninety-nine times one thousand one.",
+    "Nine hundred ninety-nine is twenty-seven times thirty-seven.",
+    "Next, one thousand one splits into seven times eleven times thirteen.",
+    "Now divide by ninety-nine, which is nine times eleven. What's left: three, seven, thirteen, thirty-seven!",
+    "Same trick for one hundred eleven: nine hundred ninety-nine over nine. That's three times thirty-seven.",
+    "When would you pick this one? When you know nine hundred ninety-nine and one thousand one by heart."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice B, four, is what you'd get if the multiplier were always one hundred eleven: one, three, thirty-seven, one hundred eleven.",
+    "But forty-seven times one hundred eleven is just five thousand two hundred seventeen. The multiplier grows with the digits.",
+    "Choice A, three, counts only the primes that work: three, thirteen, thirty-seven.",
+    "But one, twenty-one, thirty-nine and ninety-one count too.",
+    "Choice C, five, is just the two-digit list. Don't forget the one-digit numbers, one and three.",
+    "Choice D, six, is what you'd get if you dropped n equals one. But one hundred eleven is a multiple of one squared."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: write it twice",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same question, but write n just twice. So forty-seven becomes four thousand seven hundred forty-seven.",
+    "For how many positive n below one thousand is that number divisible by n squared?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Write it twice: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Now the multipliers are eleven, one hundred one, and one thousand one.",
+    "One digit: eleven is prime, so only n equals one.",
+    "Two digits: one hundred one is prime too. No two-digit divisor.",
+    "Three digits: one thousand one is seven times eleven times thirteen. Eleven times thirteen is one hundred forty-three!",
+    "Seven times eleven, and seven times thirteen, have only two digits. So the count is…",
+    "Two! One, and one hundred forty-three."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: writing n over and over makes n times a multiplier, like ten thousand one hundred one.",
+    "So n squared divides it exactly when n divides the multiplier. Then factor, and keep the right lengths.",
+    "Keep exploring, and see you next time!"
+   ]
+  }
+ ]
+}

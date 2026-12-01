@@ -1,0 +1,188 @@
+{
+ "title": "Perfect Team or Winless Team? Six-Team Tournament | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "One team winning every game: one in thirty-two.",
+    "SOME team? Six times the chance!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Today's AMC 10-style puzzle: six teams play a tournament. Every two teams play each other once.",
+    "Each game is a fair toss-up, independent of the others, and there are no ties.",
+    "What's the chance that some team wins all its games, or some team loses all its games?",
+    "Choices A to C: three over thirty-two, three over sixteen, or thirty-three over one hundred twenty-eight.",
+    "Choices D and E: eighty-one over two hundred fifty-six, or eighty-seven over two hundred fifty-six."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Each team plays the five other teams. Six times five, halved, gives fifteen games in all.",
+    "Let's call a team that wins every game perfect, and a team that loses every game winless.",
+    "We want the chance of a perfect team, or a winless team, or both."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-perfect",
+   "chapter": "Solution 1: add, then subtract the overlap",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Start with one team: team A. It plays five games, and must win every one.",
+    "Each win has chance one over two. One over two, five times over, is one over thirty-two.",
+    "Now, can two teams both be perfect? No! Those two teams play each other, and one of them loses.",
+    "So two teams are never perfect at once. That means we can just add up the six chances.",
+    "Six times one over thirty-two is six over thirty-two, which is three over sixteen.",
+    "Winless works the same way, with losses instead of wins. That's also three over sixteen."
+   ]
+  },
+  {
+   "id": "sol1-overlap",
+   "hold": 0.6,
+   "lines": [
+    "Adding both gives six over sixteen. But wait: some tournaments have a perfect team AND a winless team.",
+    "Those got counted twice, once in each circle. So we subtract them once.",
+    "Say team A is perfect and team B is winless. Which games are decided?",
+    "All five of team A's games: A wins each one. That includes A against B.",
+    "Team B has four other games, and it must lose all four.",
+    "Five plus four makes nine decided games. One over two, nine times over, is one over five hundred twelve.",
+    "How many ways to pick the pair? Six choices for the perfect team, then five for the winless team.",
+    "That's thirty pairs. No two pairs happen at once: at most one team is perfect, and at most one is winless.",
+    "So the chance of both is thirty over five hundred twelve."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Over five hundred twelve, three over sixteen is ninety-six over five hundred twelve.",
+    "Ninety-six plus ninety-six, minus thirty, gives one hundred sixty-two over five hundred twelve.",
+    "Divide the top and bottom by two, and the answer is <short pause>",
+    "Eighty-one over two hundred fifty-six!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: shrink the tournament",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to find the overlap: shrink the tournament.",
+    "First, some team is perfect. We know that chance: three over sixteen.",
+    "Set the perfect team aside. Five teams are left, and their ten games are still a fair toss-up.",
+    "Each of them already lost to the perfect team. So winless now means losing its four games here.",
+    "One team losing four games has chance one over sixteen. Two can't both do it, so five teams give five over sixteen.",
+    "So both happen with chance three over sixteen times five over sixteen: fifteen over two hundred fifty-six.",
+    "Six over sixteen is ninety-six over two hundred fifty-six. Take away fifteen: eighty-one over two hundred fifty-six, again!",
+    "When would you pick this way? When one event leaves a smaller copy of the same puzzle."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice B, three over sixteen, is only the perfect team part. It forgets winless teams.",
+    "Choice A, three over thirty-two, is the perfect-team part alone, using six games per team instead of five.",
+    "But a team never plays itself, so it plays only five games.",
+    "Choice C, thirty-three over one hundred twenty-eight, is what you'd get subtracting the overlap twice.",
+    "The overlap was counted twice, so subtract it once. Then it's counted exactly once.",
+    "Choice E, eighty-seven over two hundred fifty-six, multiplies three over sixteen by itself for the overlap.",
+    "But the two events are linked. With a perfect team, every other team already has a loss.",
+    "That makes a winless team MORE likely: five over sixteen, not three over sixteen.",
+    "And forgetting to subtract at all gives three over eight, which isn't even a choice."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five teams",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Five teams play, and every two teams play once. Each game is a fair toss-up.",
+    "What's the chance that some team wins all its games, or some team loses all its games?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five teams: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Each team plays four games, so one team is perfect with chance one over sixteen.",
+    "Five teams give five over sixteen for a perfect team, and five over sixteen for a winless team.",
+    "Now the overlap. Set the perfect team aside. Four teams remain, and one losing its three games has chance one over eight.",
+    "That's four times one over eight: four over eight. Times five over sixteen, that's twenty over one hundred twenty-eight, or five over thirty-two.",
+    "Ten over sixteen is twenty over thirty-two. Minus five over thirty-two gives <short pause>",
+    "Fifteen over thirty-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: if at most one team can do it, the chance that some team does it is a plain sum.",
+    "For an either-or question, add both chances, then subtract the overlap once.",
+    "See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choices A to C: three over thirty-two, three over sixteen, or thirty-three over one hundred twenty-eight.": "Choices A to C: 3/32, 3/16, or 33/128.",
+  "Choices D and E: eighty-one over two hundred fifty-six, or eighty-seven over two hundred fifty-six.": "Choices D and E: 81/256, or 87/256.",
+  "Each win has chance one over two. One over two, five times over, is one over thirty-two.": "Each win has chance 1/2. And 1/2, five times over, is 1/32.",
+  "Six times one over thirty-two is six over thirty-two, which is three over sixteen.": "6 × 1/32 is 6/32, which is 3/16.",
+  "Winless works the same way, with losses instead of wins. That's also three over sixteen.": "Winless works the same way, with losses instead of wins. That's also 3/16.",
+  "Adding both gives six over sixteen. But wait: some tournaments have a perfect team AND a winless team.": "Adding both gives 6/16. But wait: some tournaments have a perfect team AND a winless team.",
+  "Five plus four makes nine decided games. One over two, nine times over, is one over five hundred twelve.": "5 + 4 makes 9 decided games. 1/2, nine times over, is 1/512.",
+  "So the chance of both is thirty over five hundred twelve.": "So the chance of both is 30/512.",
+  "Over five hundred twelve, three over sixteen is ninety-six over five hundred twelve.": "Over 512, 3/16 is 96/512.",
+  "Ninety-six plus ninety-six, minus thirty, gives one hundred sixty-two over five hundred twelve.": "96 + 96 − 30 gives 162/512.",
+  "Divide the top and bottom by two, and the answer is <short pause>": "Divide the top and bottom by 2, and the answer is…",
+  "Eighty-one over two hundred fifty-six!": "81/256!",
+  "First, some team is perfect. We know that chance: three over sixteen.": "First, some team is perfect. We know that chance: 3/16.",
+  "One team losing four games has chance one over sixteen. Two can't both do it, so five teams give five over sixteen.": "One team losing 4 games has chance 1/16. Two can't both do it, so 5 teams give 5/16.",
+  "So both happen with chance three over sixteen times five over sixteen: fifteen over two hundred fifty-six.": "So both happen with chance 3/16 × 5/16 = 15/256.",
+  "Six over sixteen is ninety-six over two hundred fifty-six. Take away fifteen: eighty-one over two hundred fifty-six, again!": "6/16 is 96/256. Take away 15: 81/256, again!",
+  "Now the traps. Choice B, three over sixteen, is only the perfect team part. It forgets winless teams.": "Now the traps. Choice B, 3/16, is only the perfect team part. It forgets winless teams.",
+  "Choice C, thirty-three over one hundred twenty-eight, is what you'd get subtracting the overlap twice.": "Choice C, 33/128, is what you'd get subtracting the overlap twice.",
+  "Choice E, eighty-seven over two hundred fifty-six, multiplies three over sixteen by itself for the overlap.": "Choice E, 87/256, multiplies 3/16 by itself for the overlap.",
+  "That makes a winless team MORE likely: five over sixteen, not three over sixteen.": "That makes a winless team MORE likely: 5/16, not 3/16.",
+  "And forgetting to subtract at all gives three over eight, which isn't even a choice.": "And forgetting to subtract at all gives 3/8, which isn't even a choice.",
+  "Each team plays four games, so one team is perfect with chance one over sixteen.": "Each team plays 4 games, so one team is perfect with chance 1/16.",
+  "Five teams give five over sixteen for a perfect team, and five over sixteen for a winless team.": "5 teams give 5/16 for a perfect team, and 5/16 for a winless team.",
+  "Now the overlap. Set the perfect team aside. Four teams remain, and one losing its three games has chance one over eight.": "Now the overlap. Set the perfect team aside. 4 teams remain, and one losing its 3 games has chance 1/8.",
+  "That's four times one over eight: four over eight. Times five over sixteen, that's twenty over one hundred twenty-eight, or five over thirty-two.": "That's 4 times 1/8: 4/8. Times 5/16, that's 20/128, or 5/32.",
+  "Ten over sixteen is twenty over thirty-two. Minus five over thirty-two gives <short pause>": "10/16 is 20/32. Minus 5/32 gives…",
+  "Fifteen over thirty-two!": "15/32!",
+  "Set the perfect team aside. Five teams are left, and their ten games are still a fair toss-up.": "Set the perfect team aside. 5 teams are left, and their 10 games are still a fair toss-up.",
+  "Your turn! Five teams play, and every two teams play once. Each game is a fair toss-up.": "Your turn! 5 teams play, and every two teams play once. Each game is a fair toss-up.",
+  "Each game is a fair toss-up, independent of the others, and there are no ties.": "Each game is a fair toss-up, independent of the others, and there are no ties.",
+  "Choice A, three over thirty-two, is the perfect-team part alone, using six games per team instead of five.": "Choice A, 3/32, is the perfect-team part alone, using 6 games per team instead of 5.",
+  "One team winning every game: one in thirty-two.": "One team winning every game: 1 in 32."
+ }
+}

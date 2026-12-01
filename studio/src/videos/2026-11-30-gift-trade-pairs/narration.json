@@ -1,0 +1,174 @@
+{
+ "title": "Five Friends, Random Gifts: Will Two Trade? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Any two friends trade gifts with chance one in sixteen.",
+    "Yet SOME trade is more likely than not!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: five friends each give one gift to one of the other four.",
+    "Each friend picks at random, and several friends may give to the same person.",
+    "What is the probability that at least one pair of friends give gifts to each other?",
+    "Choice A: one hundred eleven over two hundred fifty-six. Choice B: sixty-five over one hundred twenty-eight.",
+    "Choice C: nine over sixteen. Choice D: one hundred forty-five over two hundred fifty-six. Choice E: five over eight."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's draw each gift as an arrow, from the giver to the friend who gets it.",
+    "Every friend draws exactly one arrow, to any of the other four.",
+    "We want at least one trade: two friends whose arrows point at each other."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pair",
+   "chapter": "Solution 1: add, then fix the overlaps",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Our strategy: look at one pair first, then add up all the pairs.",
+    "Take Ava and Ben. They trade if Ava picks Ben, AND Ben picks Ava.",
+    "Ava picks Ben with chance one over four. Ben picks Ava with chance one over four.",
+    "Both happen with chance one over four times one over four. That's one over sixteen.",
+    "How many pairs? Each of five friends pairs with four others. Five times four is twenty.",
+    "But that counts Ava with Ben, and Ben with Ava, separately. Half of twenty: ten pairs.",
+    "Add them up: ten times one over sixteen is ten over sixteen."
+   ]
+  },
+  {
+   "id": "sol1-overlap",
+   "hold": 1.2,
+   "lines": [
+    "But wait! Some outcomes got counted twice.",
+    "If Ava and Ben trade, AND Cal and Dot trade, we added that outcome once for each pair.",
+    "So we subtract the chance that two pairs both trade gifts.",
+    "Can Ava trade with Ben AND with Cal? Ava would need to give two gifts. Impossible!",
+    "So a double trade uses four different friends. Choose the friend left out: five ways.",
+    "Split the other four into two pairs: three ways. Five times three is fifteen.",
+    "A double trade needs four arrows right: one over sixteen times one over sixteen.",
+    "That's one over two hundred fifty-six, for each of the fifteen.",
+    "Three trades would need six friends. We only have five, so the fixing is done.",
+    "Ten over sixteen is one hundred sixty over two hundred fifty-six. Take away fifteen of those.",
+    "The probability is <short pause>",
+    "One hundred forty-five over two hundred fifty-six! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count every outcome",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way: count outcomes. Each friend has four choices of who gets the gift.",
+    "Five friends: four times four times four times four times four. That's one thousand twenty-four outcomes.",
+    "Case one: two pairs trade. Fifteen ways to pick the pairs, and the friend left out has four choices.",
+    "Fifteen times four is sixty outcomes.",
+    "Case two: exactly one trade, say Ava and Ben. Cal, Dot and Eli each have four choices: sixty-four.",
+    "A second trade could only be among Cal, Dot and Eli. We throw those out.",
+    "If Cal and Dot trade, Eli still has four choices. Three such pairs, four each: twelve.",
+    "Sixty-four minus twelve is fifty-two, for each of the ten pairs. That's five hundred twenty.",
+    "Total: five hundred twenty plus sixty is five hundred eighty, out of one thousand twenty-four.",
+    "Divide the top and bottom by four: one hundred forty-five over two hundred fifty-six. Same answer!",
+    "When would you pick this way? When there are only a few cases, or to double-check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice E, five over eight, is ten over sixteen with no fixing.",
+    "It counts every double trade twice. Remember to subtract the overlaps!",
+    "Choice B, sixty-five over one hundred twenty-eight, is what you'd get if you subtracted the overlaps twice.",
+    "That takes away thirty over two hundred fifty-six, not fifteen. Each overlap goes just once.",
+    "Choice C, nine over sixteen, is what you'd get if you rounded the overlap to one over sixteen.",
+    "But one over sixteen is sixteen over two hundred fifty-six. The overlap is only fifteen.",
+    "Choice A, one hundred eleven over two hundred fifty-six, is the chance that NO pair trades.",
+    "It answers the opposite question. Add it to our answer, and you get exactly one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four friends",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now four friends each give one gift to one of the other three, at random.",
+    "What is the probability that at least one pair of friends trade gifts?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four friends: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Four friends make six pairs. Each pair trades with chance one over three times one over three: one over nine.",
+    "Two separate pairs can both trade in three ways, each with chance one over eighty-one.",
+    "Six over nine is fifty-four over eighty-one. Take away three over eighty-one, and you get <short pause>",
+    "Fifty-one over eighty-one, which is seventeen over twenty-seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: add the chance of each event, then subtract the overlaps where two happen together.",
+    "And check which overlaps can really happen. Pairs that share a friend can never both trade.",
+    "Next time you see at least one, try adding and fixing. Keep that pencil moving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice A: one hundred eleven over two hundred fifty-six. Choice B: sixty-five over one hundred twenty-eight.": "Choice A: 111/256. Choice B: 65/128.",
+  "Ava picks Ben with chance one over four. Ben picks Ava with chance one over four.": "Ava picks Ben with chance 1/4. Ben picks Ava with chance 1/4.",
+  "Both happen with chance one over four times one over four. That's one over sixteen.": "Both happen with chance 1/4 × 1/4. That's 1/16.",
+  "Add them up: ten times one over sixteen is ten over sixteen.": "Add them up: 10 × 1/16 = 10/16.",
+  "A double trade needs four arrows right: one over sixteen times one over sixteen.": "A double trade needs four arrows right: 1/16 × 1/16.",
+  "That's one over two hundred fifty-six, for each of the fifteen.": "That's 1/256, for each of the 15.",
+  "Ten over sixteen is one hundred sixty over two hundred fifty-six. Take away fifteen of those.": "10/16 = 160/256. Take away 15 of those.",
+  "The probability is <short pause>": "The probability is…",
+  "One hundred forty-five over two hundred fifty-six! Choice D.": "145/256! Choice D.",
+  "Five friends: four times four times four times four times four. That's one thousand twenty-four outcomes.": "Five friends: 4 × 4 × 4 × 4 × 4 = 1024 outcomes.",
+  "Divide the top and bottom by four: one hundred forty-five over two hundred fifty-six. Same answer!": "Divide the top and bottom by 4: 145/256. Same answer!",
+  "Now the traps. Choice E, five over eight, is ten over sixteen with no fixing.": "Now the traps. Choice E, 5/8, is 10/16 with no fixing.",
+  "Choice B, sixty-five over one hundred twenty-eight, is what you'd get if you subtracted the overlaps twice.": "Choice B, 65/128, is what you'd get if you subtracted the overlaps twice.",
+  "That takes away thirty over two hundred fifty-six, not fifteen. Each overlap goes just once.": "That takes away 30/256, not 15. Each overlap goes just once.",
+  "Choice C, nine over sixteen, is what you'd get if you rounded the overlap to one over sixteen.": "Choice C, 9/16, is what you'd get if you rounded the overlap to 1/16.",
+  "But one over sixteen is sixteen over two hundred fifty-six. The overlap is only fifteen.": "But 1/16 is 16/256. The overlap is only 15/256.",
+  "Choice A, one hundred eleven over two hundred fifty-six, is the chance that NO pair trades.": "Choice A, 111/256, is the chance that NO pair trades.",
+  "Four friends make six pairs. Each pair trades with chance one over three times one over three: one over nine.": "Four friends make 6 pairs. Each pair trades with chance 1/3 × 1/3 = 1/9.",
+  "Two separate pairs can both trade in three ways, each with chance one over eighty-one.": "Two separate pairs can both trade in 3 ways, each with chance 1/81.",
+  "Six over nine is fifty-four over eighty-one. Take away three over eighty-one, and you get <short pause>": "6/9 = 54/81. Take away 3/81, and you get…",
+  "Fifty-one over eighty-one, which is seventeen over twenty-seven!": "51/81, which is 17/27!",
+  "Next time you see at least one, try adding and fixing. Keep that pencil moving!": "Next time you see \"at least one\", try adding and fixing. Keep that pencil moving!",
+  "Choice C: nine over sixteen. Choice D: one hundred forty-five over two hundred fifty-six. Choice E: five over eight.": "Choice C: 9/16. Choice D: 145/256. Choice E: 5/8.",
+  "Any two friends trade gifts with chance one in sixteen.": "Any two friends trade gifts with chance 1 in 16."
+ }
+}
