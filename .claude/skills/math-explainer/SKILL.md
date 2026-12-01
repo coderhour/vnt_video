@@ -83,8 +83,8 @@ The main session orchestrates and does the thinking. Spend Opus where mistakes a
 
 **Parallel builds without stalls** (a 10-video batch lost hours to agents that went idle):
 - A subagent that ends its turn "waiting for" its own background job is never woken. Builders must not end a turn
-  while their own work runs: run `tts.py --check` in the foreground (timeout 600000, re-run if it times out, because
-  cached lines are skipped), and wait for renders with the blocking loop in step 7.
+  while their own work runs: run `tts.py --check` in the foreground (about 1 min for a new video, seconds on a re-run; timeout 600000, re-run if it times out:
+  lines that passed are saved as they pass), and wait for renders with the blocking loop in step 7.
 - What parallelises: TTS, scene writing and stills (cheap). What doesn't: full renders, which use about 4 cores each.
   `render.sh` queues them for 1 render slot, so builders never `ps`-check or wait by hand.
 - Orchestrator: when a builder's notice says "waiting on its own background work", check its `videos/<slug>/render.*` markers
@@ -207,7 +207,9 @@ fifty" came out as "fifty PERCENT", "Try" as "Tried", and some takes had laughs.
 1. Run `tts.py <slug> --check`. It transcribes every WAV (a flagged line is transcribed a second time and only counts if it fails again, because transcriber slips vary run to run) with `gemini-3.8-flash`, diffs it word by
    word against the script (digits vs words, `2x2`, `+`, `*`, `%`, punctuation and the spelling of
    "Vantee" are normalized away) and prints `MISMATCH: script -> heard` lines. A laugh shows as
-   `- -> LAUGH`. It exits 1 if any line mismatches.
+   `- -> LAUGH`. It exits 1 if any line mismatches. Generation and transcription run 8 lines at a time, and a clip that passed before
+   (same text + same WAV, `studio/public/<slug>/checked.json`) is not transcribed again, so a re-run after one reword checks one line.
+   Don't re-run TTS when `narration.json` didn't change (a title, meta or scene-code fix needs no voice step).
 2. Treat every MISMATCH as a real error in the audio. **Never dismiss one as a transcriber quirk.**
    Reword the line so it is unambiguous: give a bare number its noun ("all fifty squares"), avoid
    words that blur ("Try" → "Use") and avoid a weak first word ("And one big…" → "Last, one big…").
@@ -247,7 +249,8 @@ In `studio/src/videos/<slug>/Composition.tsx`:
 - Put each scene in a `<Sequence from durationInFrames>`, and each line's `<Audio>` at its `from`.
 - Drive animation timing from line frames so the visuals land on the words.
 - Export `SLUG` and `Video` from the Composition.tsx. `Root.tsx` registers every `videos/*/Composition.tsx` automatically; don't edit it.
-- Check key frames with `npx remotion still --frame=N` while building. Don't render the whole
+- Check key frames with `VNT_ONLY=<slug> npx remotion still src/index.ts <slug> out.jpg --frame=N` while building (`VNT_ONLY` bundles
+  only your video: ~5 s instead of ~65 s for all of them; `render.sh` sets it itself). Don't run a full-project `tsc`: it checks every video. Don't render the whole
   video to look at one frame. Render a still near the end of every line (about 2 s each), tile 4 of
   them into one image with ffmpeg `xstack`, and look at every sheet.
 - Layout traps found on the first video:
@@ -307,7 +310,7 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   not "How Long?"). At most 3–4 words on it; a 4th–5th word is a grey smear at feed size. `render.sh` renders it (`<slug>-thumb`, 1280×720) into `poster.jpg`;
   without a `Thumb` it falls back to a frame grab at `<poster_seconds>`. Look at it at phone size (scale 0.25): is the
   hook readable and the figure clear? For a published video, re-render with
-  `npx remotion still src/index.ts <slug>-thumb ../videos/<slug>/poster.jpg --image-format=jpeg` (from `studio/`) and
+  `VNT_ONLY=<slug> npx remotion still src/index.ts <slug>-thumb ../videos/<slug>/poster.jpg --image-format=jpeg` (from `studio/`) and
   run `python3 tools/youtube.py thumb <slug>`. Uploads save `"thumbnail": "set" | "failed: …"` in meta.json; the site
   warns when it isn't set.
 - `videos/<slug>/meta.json`:

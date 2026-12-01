@@ -17,6 +17,7 @@ import hashlib
 import json
 import math
 import os
+import random
 import re
 import subprocess
 import sys
@@ -24,6 +25,7 @@ import time
 import urllib.error
 import urllib.request
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -33,6 +35,7 @@ DEFAULT_STYLE = "warm and encouraging, speaking at a relaxed pace, no laughing" 
 CHECK_MODEL = "gemini-3.8-flash"
 LINE_GAP = 0.35    # seconds of silence between lines
 SCENE_TAIL = 0.8   # seconds after a scene's last line
+WORKERS = 8        # parallel TTS / transcribe calls (429s back off in post())
 # Pronunciation hints, added to the style annotation of every line that uses the word (never spoken).
 # Google's TTS has no IPA/SSML field; a style hint got /ˈvæn.ti/ in 4/4 takes vs 2/4 for spelling it "Van-tee".
 PRONOUNCE = {"144": "the cardinal number one hundred forty-four (Mandarin: yì bǎi sì shí sì), read as one whole number, never digit by digit",
@@ -53,13 +56,13 @@ def post(path, body):
         data=json.dumps(body).encode(),
         headers={"x-goog-api-key": os.environ["GOOGLE_API_KEY"], "Content-Type": "application/json"},
     )
-    for attempt in range(4):
+    for attempt in range(6):  # many builders x WORKERS threads share one quota: back off with jitter
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and attempt < 3:
-                time.sleep(5 * 2 ** attempt)
+            if e.code in (429, 500, 503) and attempt < 5:
+                time.sleep(5 * 2 ** attempt * random.uniform(0.5, 1.5))
                 continue
             sys.exit(f"{path} failed ({e.code}): {e.read().decode()[:500]}")
 
@@ -338,38 +341,42 @@ def main():
     pub = ROOT / "studio/public" / slug
     (pub / "audio").mkdir(parents=True, exist_ok=True)
 
-    audio = {}
-    for s in n["scenes"]:
-        for text in s.get("lines", []):
-            if text in audio:
-                continue
-            if text in NAME_LINES:
-                audio[text] = (NAME_LINES[text], wav_seconds(ROOT / "studio/public" / NAME_LINES[text]))
-                continue
-            st = line_style(text, style)
-            name = hashlib.sha1(f"{MODEL}|{voice}|{st}|{text}".encode()).hexdigest()[:16] + ".wav"
-            f = pub / "audio" / name
-            if not f.exists():
-                print("tts:", text[:70], file=sys.stderr)
-                f.write_bytes(synth(text, voice, st))
-                if lang == "en" and "Vantee" in text:  # fresh takes drift to Banti/Vancy: re-roll until name_check passes
-                    import name_check
-                    for take in range(1, 9):
-                        ok, got = name_check.check(f)
-                        print(f"  name take {take}: {'ok' if ok else 'BAD'} {got}", file=sys.stderr)
-                        if ok:
-                            break
-                        f.write_bytes(synth(text, voice, st))
-                    else:
-                        f.unlink()
-                        sys.exit(f"no take of {text!r} says VAN-tee; reword or retry")
-            tempo = n.get("tempo", 1)  # >1 = faster speech (ffmpeg atempo, pitch kept), e.g. 1.2 to fit a short in 40 s
-            if tempo != 1:
-                fast = f.with_name(f"{f.stem}-x{tempo}.wav")
-                if not fast.exists():
-                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-filter:a", f"atempo={tempo}", str(fast)], check=True)
-                f, name = fast, fast.name
-            audio[text] = (f"{slug}/audio/{name}", wav_seconds(f))
+    def make(text):
+        if text in NAME_LINES:
+            return NAME_LINES[text], wav_seconds(ROOT / "studio/public" / NAME_LINES[text])
+        st = line_style(text, style)
+        name = hashlib.sha1(f"{MODEL}|{voice}|{st}|{text}".encode()).hexdigest()[:16] + ".wav"
+        f = pub / "audio" / name
+        if not f.exists():
+            print("tts:", text[:70], file=sys.stderr)
+            data = synth(text, voice, st)
+            if lang == "en" and "Vantee" in text:  # fresh takes drift to Banti/Vancy: re-roll until name_check passes
+                tmp = f.with_suffix(".take.wav")
+                for take in range(1, 9):
+                    tmp.write_bytes(data)
+                    ok, got = name_check.check(tmp)
+                    print(f"  name take {take}: {'ok' if ok else 'BAD'} {got}", file=sys.stderr)
+                    if ok:
+                        break
+                    data = synth(text, voice, st)
+                else:
+                    tmp.unlink()
+                    sys.exit(f"no take of {text!r} says VAN-tee; reword or retry")
+                tmp.unlink()
+            f.write_bytes(data)  # only a finished (and name-checked) take lands under its cache name
+        tempo = n.get("tempo", 1)  # >1 = faster speech (ffmpeg atempo, pitch kept), e.g. 1.2 to fit a short in 40 s
+        if tempo != 1:
+            fast = f.with_name(f"{f.stem}-x{tempo}.wav")
+            if not fast.exists():
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-filter:a", f"atempo={tempo}", str(fast)], check=True)
+            f, name = fast, fast.name
+        return f"{slug}/audio/{name}", wav_seconds(f)
+
+    texts = list(dict.fromkeys(t for s in n["scenes"] for t in s.get("lines", [])))
+    if lang == "en" and any("Vantee" in t and t not in NAME_LINES for t in texts):
+        import name_check  # imported once here, not inside the worker threads
+    with ThreadPoolExecutor(WORKERS) as pool:
+        audio = dict(zip(texts, pool.map(make, texts)))
 
     tl = build_timeline(n["scenes"], audio, fps, n.get("line_gap", LINE_GAP), n.get("scene_tail", SCENE_TAIL), n.get("caption_digits", False), n.get("captions"))
     (pub / "timeline.json").write_text(json.dumps(tl, indent=1))
@@ -384,20 +391,36 @@ def main():
         print("WARNING:", w, file=sys.stderr)
 
     if "--check" in sys.argv:  # what the kid will actually hear, for comparing with the script
-        print("\n--- check: script / heard ---")
-        bad = 0
-        for text, (file, _) in audio.items():
+        # Clips that passed before are skipped: key = hash of line text + WAV bytes, so a re-take or reword is checked again.
+        passed_file = pub / "checked.json"
+        passed = set(json.loads(passed_file.read_text())) if passed_file.exists() else set()
+
+        def key(text, file):
+            return hashlib.sha1(f"{lang}|{text}|".encode() + (ROOT / "studio/public" / file).read_bytes()).hexdigest()
+
+        def check(item):
+            text, (file, _) = item
             heard = transcribe(ROOT / "studio/public" / file, lang)
             d = diff(text, heard, lang)
+            note = ""
             if d:  # a real audio error repeats; a transcriber slip usually doesn't, so listen twice
                 heard2 = transcribe(ROOT / "studio/public" / file, lang)
                 if not diff(text, heard2, lang):
-                    print(f"(transcriber noise, clean on 2nd listen: {'; '.join(d)})")
-                    d = []
+                    note, d = f"(transcriber noise, clean on 2nd listen: {'; '.join(d)})\n", []
                 else:
                     heard += f"\nheard2: {heard2}"
-            bad += bool(d)
-            print(f"script: {text}\nheard:  {heard}" + "".join(f"\nMISMATCH: {x}" for x in d) + "\n")
+            return note + f"script: {text}\nheard:  {heard}" + "".join(f"\nMISMATCH: {x}" for x in d) + "\n", d
+
+        todo = [(t, a) for t, a in audio.items() if key(t, a[0]) not in passed]
+        print(f"\n--- check: script / heard ({len(audio) - len(todo)} of {len(audio)} lines passed before, skipped) ---")
+        bad = 0
+        with ThreadPoolExecutor(WORKERS) as pool:
+            for (text, (file, _)), (report, d) in zip(todo, pool.map(check, todo)):
+                print(report, flush=True)
+                bad += bool(d)
+                if not d:  # saved per line, so a timed-out or crashed run keeps what passed
+                    passed.add(key(text, file))
+                    passed_file.write_text(json.dumps(sorted(passed)))
         print(f"{bad} line(s) with MISMATCH" if bad else "voice check: all lines match")
         sys.exit(1 if bad else 0)
 

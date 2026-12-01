@@ -10,6 +10,7 @@
 # Ends with videos/<slug>/render.done or render.failed; the log is videos/<slug>/render.log.
 set -uo pipefail
 slug=$1; poster=${2:-30}
+export VNT_ONLY=$slug  # bundle only this video (remotion.config.ts), not all 700+
 comp=$slug; name=video; m=render  # m = marker/log prefix
 [ "${3:-}" = short ] && comp=$slug-short && name=short && m=short.render
 props=()

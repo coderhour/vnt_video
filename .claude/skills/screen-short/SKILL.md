@@ -63,10 +63,10 @@ Slug: `videos/<YYYY-MM-DD>-screen-<slug end>/`. Claims must match what the scree
    - `export const ShortCover` (1080×1920): SeriesTag, the hook in big quotes, a one-line answer, one readable real screen in the iPad
      frame, BrandMark + App Store badge. Only what the app really shows; no outcome promises ("ends the fights").
    Shared pieces live in the pilot `Short.tsx` (SeriesTag, IPad, EndCard): import them, don't copy.
-   Check stills: `npx remotion still src/index.ts <slug>-short out.jpg --frame=N < /dev/null` from `studio/` (without `< /dev/null`
+   Check stills: `VNT_ONLY=<slug> npx remotion still src/index.ts <slug>-short out.jpg --frame=N < /dev/null` from `studio/` (without `< /dev/null`
    a missing id waits on a prompt forever), one per scene, plus `<slug>-short-cover`.
 6. **Render** `.claude/skills/math-explainer/scripts/render.sh <slug> - short` → `videos/<slug>/short.mp4`; cover:
-   `npx remotion still src/index.ts <slug>-short-cover ../videos/<slug>/short-cover.jpg --image-format=jpeg --jpeg-quality=92 < /dev/null`.
+   `VNT_ONLY=<slug> npx remotion still src/index.ts <slug>-short-cover ../videos/<slug>/short-cover.jpg --image-format=jpeg --jpeg-quality=92 < /dev/null`.
    The site shows the cover next to the short (set it as the Shorts / TikTok cover by hand).
 7. **meta.json**: copy the pilot's (`"folder": "Screen Time, Planned"`). `short.title` names the moment + "screen time"; the description
    says what Vantee is, has the App Store link `https://apps.apple.com/app/id6783626914` and `https://vantee.ai`, and the comment question.

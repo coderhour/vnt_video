@@ -49,7 +49,8 @@ Sizes: titles 80–104 px, readouts/chips 60+ px, maths ≥ 56 px, board/grid ce
 Every `Short.tsx` is bundled into the one shared Remotion project, so a syntax error or a missing import in ANY
 short breaks every other builder's stills and renders. Keep it safe:
 - Write each file whole (Write, not partial shell edits) and right after every write run
-  `cd studio && npx tsc --noEmit -p . 2>&1 | grep "videos/<slug>/"`. Fix any error before doing anything else.
+  one still: `cd studio && VNT_ONLY=<slug> npx remotion still src/index.ts <slug>-short out.jpg --frame=30 < /dev/null`
+  (bundles only your video, seconds; a syntax error or missing import fails it). Fix any error before doing anything else.
 - Only touch your own `studio/src/videos/<slug>/` (adding `export` to its `Composition.tsx` is fine) and
   `studio/public/<slug>/short/`, `videos/<slug>/`. Never edit `lib/`, `Root.tsx` or another video. Need a shared
   change? Report it instead.
