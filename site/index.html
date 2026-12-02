@@ -314,6 +314,7 @@ function cnSection(v) {
   };
   return el('details', { className: 'card' }, el('summary', {}, 'China cut (Xiaohongshu / WeChat Channels)'),
     el('p', { className: 'meta' }, 'Post by hand and tick the "AI-generated content" declaration (内容由AI生成).'),
+    ...(v.fanzhuo ? [el('p', {}, el('a', { href: v.fanzhuo, target: '_blank' }, '🍚 饭桌一问 note (小红书 / 微信 image cards + practice sheet) →'))] : []),
     el('div', { className: 'actions', style: 'margin-bottom: 16px' }, ...[['video', v.video_cn], ['short', v.short_video_cn]].filter(([, f]) => f).map(([kind]) => wx(kind)
       ? el('span', { className: 'badge published' }, `${kind} on WeChat · ${fmt(new Date(wx(kind).published_at))}`)
       : el('button', { onclick: () => mark(kind) }, `Mark ${kind} on WeChat`))),

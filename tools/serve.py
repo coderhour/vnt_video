@@ -81,6 +81,8 @@ def list_videos():
             # *-zh videos are rendered without the domain, so they are their own China cut
             video_cn=next((f"/videos/{d.name}/{f}" for f in ["video-cn.mp4", *(["video.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
             short_video_cn=next((f"/videos/{d.name}/{f}" for f in ["short-cn.mp4", *(["short.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
+            # 饭桌一问 note (videos/<slug>/fanzhuo/; a 上/下集 cut links its single video's note) on the 小红书图文 page
+            fanzhuo=next((f"/xhs?n={s}" for s in (d.name, re.sub(r"-part\d-zh$", "-zh", d.name)) if (VIDEOS / s / "fanzhuo/note.md").exists()), None),
             covers=[f"/videos/{d.name}/{f}" for f in ("cover-3x4.jpg", "cover-4x3.jpg") if (d / f).exists()],  # WeChat Channels
             publish_tags=youtube.tags(v),
             # a short-only entry goes up as just its short (youtube.upload_short): show that text, not the label
@@ -202,29 +204,52 @@ def download_name(path):
     return re.sub(r"_+", "_", re.sub(r"\s+", "_", name)).strip("_") + ".mp4"
 
 
-def xhs_zip(note):
+def xhs_zip(note, d=None):
     """All cards of a note, renamed 01-<note>.png, 02-… in upload order (cards are rendered as 00.png…)."""
     import io, zipfile
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:  # PNGs are already compressed
-        for i, p in enumerate(sorted((ROOT / "xhs" / note).glob("*.png")), 1):
+        for i, p in enumerate(sorted((d or ROOT / "xhs" / note).glob("*.png")), 1):
             z.write(p, f"{i:02d}-{note}.png")
     return buf.getvalue()
 
 
-def xhs_page():
-    """Xiaohongshu image notes (tools/xhs_cards.py): each note's cards in upload order + its note.md."""
+def fanzhuo_num(d):
+    """A 饭桌一问 note's series number, from its note.md heading "# AMC 8 · 饭桌一问 #N · topic" (the page lists them in order)."""
+    m = re.search(r"#(\d+)", (d / "note.md").read_text().split("\n", 1)[0]) if (d / "note.md").exists() else None
+    return int(m[1]) if m else 1e9
+
+
+def xhs_notes():
+    """(id, name, dir) of every note: xhs/<note>/ (newest first), then the 饭桌一问 notes saved with their video
+    (videos/<slug>/fanzhuo/, tools/fanzhuo.py; id = the video slug, named by its note.md heading "AMC 8 · 饭桌一问 #N · topic")."""
+    for d in sorted((ROOT / "xhs").glob("*/"), reverse=True):
+        yield d.name, d.name, d
+    for d in sorted((ROOT / "videos").glob("*/fanzhuo/"), key=fanzhuo_num):
+        md = d / "note.md"
+        yield d.parent.name, f"{md.read_text().splitlines()[0].lstrip('# ') if md.exists() else '饭桌一问'} · {d.parent.name}", d
+
+
+def xhs_page(want=None):
+    """Xiaohongshu image notes (tools/xhs_cards.py): /xhs = the list of notes, /xhs?n=<id> = one note's cards in upload order + its note.md."""
     from html import escape
     out = ['<!doctype html><meta charset="utf-8"><title>小红书图文</title><style>body{font-family:sans-serif;margin:24px;background:#f6f7fb}'
            '.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.row img{height:480px;border-radius:12px}'
-           '.note{background:#fff;padding:16px;border-radius:12px;max-width:900px}.note p{margin:0;line-height:1.5;white-space:pre-wrap}</style>'
-           '<p><a href="/">← Vantee Videos</a></p><h1>小红书图文</h1>']
-    for d in sorted((ROOT / "xhs").glob("*/"), reverse=True):
-        imgs = "".join(f'<a href="/xhs/{d.name}/{p.name}" target="_blank"><img src="/xhs/{d.name}/{p.name}"></a>' for p in sorted(d.glob("*.png")))
-        md = d / "note.md"
-        # one <p> per line, not a <pre>: a selection pasted into Xiaohongshu's rich-text editor keeps its line breaks
-        note = "".join(f"<p>{escape(l) or '<br>'}</p>" for l in md.read_text().splitlines()) if md.exists() else ""
-        out.append(f'<h2>{escape(d.name)} <a href="/xhs/{d.name}.zip" style="font-size:16px">⬇ 下载全部图片</a></h2><div class="row">{imgs}</div><div class="note">{note}</div>')
+           'li{margin:6px 0}.note{background:#fff;padding:16px;border-radius:12px;max-width:900px}.note p{margin:0;line-height:1.5;white-space:pre-wrap}</style>']
+    notes = list(xhs_notes())
+    hit = next((n for n in notes if n[0] == want), None)
+    if not hit:
+        out.append('<p><a href="/">← Vantee Videos</a></p><h1>小红书图文</h1><ul>')
+        out += [f'<li><a href="/xhs?n={nid}">{escape(name)}</a></li>' for nid, name, _ in notes]
+        return "".join(out) + "</ul>"
+    nid, name, d = hit
+    rel = d.relative_to(ROOT).as_posix()
+    md = d / "note.md"
+    zip_href = f"/xhs/{d.name}.zip" if d.parent.name == "xhs" else f"/fanzhuo/{d.parent.name}.zip"
+    imgs = "".join(f'<a href="/{rel}/{p.name}" target="_blank"><img src="/{rel}/{p.name}"></a>' for p in sorted(d.glob("*.png")))
+    # one <p> per line, not a <pre>: a selection pasted into Xiaohongshu's rich-text editor keeps its line breaks
+    note = "".join(f"<p>{escape(l) or '<br>'}</p>" for l in md.read_text().splitlines()) if md.exists() else ""
+    out.append(f'<p><a href="/xhs">← 小红书图文</a></p><h2>{escape(name)} <a href="{zip_href}" style="font-size:16px">⬇ 下载全部图片</a></h2><div class="row">{imgs}</div><div class="note">{note}</div>')
     return "".join(out)
 
 
@@ -278,17 +303,19 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if (m := re.fullmatch(r"/xhs/([\w-]+)\.zip", path)) and (ROOT / "xhs" / m[1]).is_dir():
-            body = xhs_zip(m[1])
+        zm = re.fullmatch(r"/(xhs|fanzhuo)/([\w-]+)\.zip", path)
+        zd = zm and (ROOT / "xhs" / zm[2] if zm[1] == "xhs" else ROOT / "videos" / zm[2] / "fanzhuo")
+        if zm and zd.is_dir():
+            body = xhs_zip(zm[2], zd)
             self.send_response(200)
             self.send_header("Content-Type", "application/zip")
-            self.send_header("Content-Disposition", f'attachment; filename="{m[1]}.zip"')
+            self.send_header("Content-Disposition", f'attachment; filename="{zm[2]}.zip"')
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
             return
         if path == "/xhs":
-            body = xhs_page().encode()
+            body = xhs_page(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("n", [None])[0]).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))

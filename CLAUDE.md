@@ -22,6 +22,15 @@ This is the video generation project for Vantee. The Vantee code repo is located
     no link). Shared layout `studio/src/videos/2026-11-29-battles-ipad-fight/short/Short.tsx` (`makeBattles`); family scenes are
     AI stills from `tools/gen_image.py` (Gemini, hook still as the reference for the rest); a short's optional `ShortCover34` export
     = `<slug>-cover-3x4` (1080×1440 Xiaohongshu cover).
+  - optional `fanzhuo/` (AMC 8 · 饭桌一问, *-zh formula videos): Xiaohongshu / WeChat image note for PARENTS: one question
+    a parent can say at dinner (one sentence, small numbers, no paper, a built-in trap), answer, follow-up, a pointer to the
+    video, "回复「练习」" CTA; `NN.png` (XHS), `wechat-04/05.png`, `practice-00/01.png` (DM / 公众号 auto-reply sheet), `note.md`
+    (post text, DM, replies; never a link or "Google" in DMs). Data `studio/src/fanzhuo.json`, cards `studio/src/FanzhuoCards.tsx`,
+    render `python3 tools/xhs_cards.py fanzhuo[-<slug>]`, text `python3 tools/fanzhuo.py`; `num` = the formula's series number
+    (`challenges.py --order`), shown as "饭桌一问 #N"; listed on the site's 小红书图文 page in that order, linked from the video's China cut section.
+  - two-part cuts of a long zh video (`<slug>-part1-zh` / `-part2-zh`, folder "AMC 8 核心公式 · 上下集"): reuse the single
+    video's scenes + hard-linked audio; new scenes = a 上/下集 card, a 下集 teaser (part 1 end = part 2 hook), a 上集 recap and a
+    "◀ 上集" pointer (`studio/src/videos/2026-11-12-inclusion-exclusion-part1-zh/extra.tsx`, `…arithmetic-series-part1-zh/extra.tsx`).
   - optional `short.mp4` (vertical teaser, `.claude/skills/math-short/`) + `"short": {"title", "description", "posts"}` in meta.json
     (short-only entries, e.g. the screen control series `.claude/skills/screen-short/` in folder "Screen Time, Planned": no video.mp4 / Composition.tsx, the site shows just the short; demo-family captures: `tools/screen_demo/`)
 - `studio/` — shared Remotion project (created on first video): `src/videos/<slug>/`, generated `public/<slug>/`.

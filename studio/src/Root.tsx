@@ -4,6 +4,7 @@ import { COVERS, Cover } from './Cover';
 import { FontCheck } from './FontCheck';
 import { XHS_NOTES, XhsCard } from './XhsCards';
 import { BATTLES_NOTES, BattlesCard } from './BattlesCards';
+import { FANZHUO_NOTES, FanzhuoCard, FanzhuoPractice } from './FanzhuoCards';
 import type { Timeline } from './lib/Explainer';
 
 /** Duration comes from the video's timeline.json, written by tts.py. */
@@ -41,6 +42,9 @@ export const RemotionRoot: React.FC = () => (
     {XHS_NOTES.flatMap((n, note) => Array.from({ length: n.items.length + 2 }, (_, card) => (
       <Composition key={`xhs-${n.id}-${card}`} id={`xhs-${n.id}-${String(card).padStart(2, '0')}`} component={XhsCard} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ note, card }} />
     )))}
+    {FANZHUO_NOTES.flatMap((n, note) => [['', FanzhuoCard, [0, 1, 2, 3, 4, 5]], ['-wechat', FanzhuoCard, [4, 5]], ['-practice', FanzhuoPractice, [0, 1]]].flatMap(([kind, C, cards]) => (cards as number[]).map((card) => (
+      <Composition key={`xhs-fanzhuo-${n.slug}${kind}-${card}`} id={`xhs-fanzhuo-${n.slug}${kind}-${String(card).padStart(2, '0')}`} component={C as React.FC<{ note: number; card: number; wechat?: boolean }>} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ note, card, wechat: kind === '-wechat' }} />
+    ))))}
     {BATTLES_NOTES.flatMap((n, note) => n.cards.map((_, card) => (
       <Composition key={`xhs-${n.id}-${card}`} id={`xhs-${n.id}-${String(card + 1).padStart(2, '0')}`} component={BattlesCard} durationInFrames={1} fps={30} width={1080} height={n.lang === 'zh' ? 1440 : 1350} defaultProps={{ note, card }} />
     )))}
