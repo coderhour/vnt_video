@@ -1,0 +1,168 @@
+{
+ "title": "Subsets of 1 to 20 With No Doubles",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Over a million subsets. One rule splits them into ten tiny puzzles."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Take the numbers one, two, three, and so on, up to twenty.",
+    "How many subsets have no two numbers where one is exactly twice the other?",
+    "The empty set counts too. Here are your five choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A banned pair is a number and its double, like three and six, or ten and twenty.",
+    "But three and twelve together are fine. Twelve is four times three, not twice."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "chains",
+   "chapter": "Solution 1: chains and lists",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's sort the numbers into doubling chains.",
+    "Start at one and keep doubling: one, two, four, eight, sixteen. Thirty-two is too big.",
+    "Start at three: three, six, twelve. Start at five: five, ten, twenty.",
+    "After that, seven and fourteen, and nine and eighteen.",
+    "The odd numbers from eleven to nineteen have no double up to twenty. They stand alone.",
+    "Every number is an odd number doubled some times, so it lands in exactly one chain.",
+    "A number and its double always sit side by side in the same chain.",
+    "So different chains never clash. Each chain is its own tiny puzzle, ten in all."
+   ]
+  },
+  {
+   "id": "count",
+   "hold": 0.8,
+   "lines": [
+    "Inside a chain, the rule becomes: never pick two neighbors.",
+    "A loner like eleven: take it or leave it. Two ways.",
+    "Seven and fourteen: nothing, just seven, or just fourteen. Three ways.",
+    "Three, six, twelve: nothing, three, six, twelve, or three with twelve. Five ways.",
+    "Now the long chain, one to sixteen. Let's make a list by size.",
+    "Picking nothing is one way. Picking one number gives five ways.",
+    "Pairs with a gap: one with four, eight or sixteen. Two with eight or sixteen. Four with sixteen.",
+    "That's six pairs. And one triple: one, four and sixteen.",
+    "One plus five plus six plus one is thirteen ways."
+   ]
+  },
+  {
+   "id": "multiply",
+   "hold": 1.2,
+   "lines": [
+    "Choices in different chains don't affect each other, so we multiply.",
+    "Thirteen for the long chain. Five and five for the two chains of three.",
+    "Three and three for the two chains of two. And two for each of the five loners: thirty-two.",
+    "Thirteen times twenty-five is three hundred twenty-five.",
+    "Times nine is two thousand, nine hundred twenty-five.",
+    "Times thirty-two is <short pause> ninety-three thousand, six hundred! Choice D."
+   ]
+  },
+  {
+   "id": "fib",
+   "chapter": "Solution 2: the Fibonacci shortcut",
+   "hold": 0.8,
+   "lines": [
+    "Listing gets slow for long chains. Here's a faster way to count a chain.",
+    "Ask one question: is the LAST number in the chain picked?",
+    "If it's out, we just count the chain without it.",
+    "If it's in, its neighbor must be out, so we count the chain two shorter.",
+    "So each count is the sum of the two before it. One number: two ways. Two numbers: three.",
+    "Then two plus three is five, three plus five is eight, and five plus eight is thirteen.",
+    "These are the Fibonacci numbers! And thirteen matches our list for one to sixteen.",
+    "When would you pick this one? Whenever a chain is too long to list by hand."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A is twenty-seven thousand, six hundred forty-eight.",
+    "That's what you'd get taking at most one number per chain: six, four, four, three, three, thirty-two.",
+    "But one with four, or three with twelve, is allowed. Choice A misses those sets.",
+    "Choice B, forty-six thousand, eight hundred, is exactly half the answer.",
+    "That's what you'd get if you left one loner out: two to the fourth, not two to the fifth.",
+    "Choice C, seventy-two thousand, needs the long chain to give ten ways, not thirteen.",
+    "That's what you'd get if you only counted pairs that skip one, like one and four.",
+    "Choice E is double the answer. That's one loner too many: two to the sixth."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to fifteen",
+   "lines": [
+    "Your turn! How many subsets of one to fifteen have no number with its double?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "var-answer",
+   "chapter": "One to fifteen: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The chains: one, two, four, eight. Three, six, twelve. Five, ten. Seven, fourteen.",
+    "Nine, eleven, thirteen and fifteen stand alone.",
+    "Eight ways for the chain of four. Then five, three and three. Then two to the fourth, sixteen.",
+    "Eight times five is forty. Times nine is three hundred sixty.",
+    "Times sixteen is <short pause> five thousand, seven hundred sixty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "Here's the big idea. Split the numbers into chains where only neighbors clash.",
+    "Count each chain like a row with no two neighbors, using the Fibonacci numbers.",
+    "Then multiply the chains together.",
+    "See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Over a million subsets. One rule splits them into ten tiny puzzles.": "Over a million subsets. One rule splits them into 10 tiny puzzles.",
+  "Now the long chain, one to sixteen. Let's make a list by size.": "Now the long chain, 1 to 16. Let's make a list by size.",
+  "Pairs with a gap: one with four, eight or sixteen. Two with eight or sixteen. Four with sixteen.": "Pairs with a gap: 1 with 4, 8 or 16. 2 with 8 or 16. 4 with 16.",
+  "One plus five plus six plus one is thirteen ways.": "1 + 5 + 6 + 1 = 13 ways.",
+  "Times nine is two thousand, nine hundred twenty-five.": "Times 9 is 2925.",
+  "Times thirty-two is <short pause> ninety-three thousand, six hundred! Choice D.": "Times 32 is 93600! Choice D.",
+  "These are the Fibonacci numbers! And thirteen matches our list for one to sixteen.": "These are the Fibonacci numbers! And 13 matches our list for 1 to 16.",
+  "Choice A is twenty-seven thousand, six hundred forty-eight.": "Choice A is 27648.",
+  "Choice B, forty-six thousand, eight hundred, is exactly half the answer.": "Choice B, 46800, is exactly half the answer.",
+  "Your turn! How many subsets of one to fifteen have no number with its double?": "Your turn! How many subsets of 1 to 15 have no number with its double?",
+  "Times sixteen is <short pause> five thousand, seven hundred sixty!": "Times 16 is 5760!",
+  "Inside a chain, the rule becomes: never pick two neighbors.": "Inside a chain, the rule becomes: never pick two neighbors.",
+  "Count each chain like a row with no two neighbors, using the Fibonacci numbers.": "Count each chain like a row with no two neighbors, using the Fibonacci numbers.",
+  "How many subsets have no two numbers where one is exactly twice the other?": "How many subsets have no two numbers where one is exactly twice the other?",
+  "A banned pair is a number and its double, like three and six, or ten and twenty.": "A banned pair is a number and its double, like 3 and 6, or 10 and 20."
+ }
+}

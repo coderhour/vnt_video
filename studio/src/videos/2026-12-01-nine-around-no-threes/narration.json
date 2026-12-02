@@ -1,0 +1,177 @@
+{
+ "title": "1 to 9 in a Circle, Neighbor Sums Dodge 3 | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.4,
+   "lines": [
+    "Color nine numbers by remainder, and just four circle patterns survive."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's the AMC 10-style question.",
+    "The numbers one to nine go around a circle, one at each of nine equally spaced spots.",
+    "Turning the circle doesn't make a new placement, but a mirror image does.",
+    "In how many placements is the sum of every two neighbors NOT a multiple of three?",
+    "Choice A: two hundred eighty-eight. Choice B: four hundred thirty-two. Choice C: eight hundred sixty-four.",
+    "Choice D: one thousand seven hundred twenty-eight. Choice E: seven thousand seven hundred seventy-six."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "So every pair of neighbors must add up to a number that three does NOT divide.",
+    "Spin the whole circle, and it's the same placement. Flip it over, and it's a new one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "colors",
+   "chapter": "Solution 1: Color by remainder",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's swap each number for its remainder when you divide by three.",
+    "Three, six and nine leave zero. Let's color them gray.",
+    "One, four and seven leave one. They're green.",
+    "Two, five and eight leave two. They're purple.",
+    "To test a sum for three, we only need to add the two remainders."
+   ]
+  },
+  {
+   "id": "rules",
+   "hold": 0.8,
+   "lines": [
+    "Gray plus gray is zero plus zero. That's a multiple of three, so it's banned.",
+    "Green plus purple is one plus two, which makes three. That one is banned too.",
+    "Green plus green makes two, purple plus purple makes four, and gray beside either is fine."
+   ]
+  },
+  {
+   "id": "runs",
+   "hold": 0.8,
+   "lines": [
+    "So no two grays touch. The three grays cut the circle into three runs.",
+    "Inside a run, green and purple can't sit side by side, so each run is all one color.",
+    "The runs fill the other six spots, and each run has at least one spot.",
+    "The green runs must total exactly three spots, and so must the purple runs.",
+    "Runs of two, two and two can't do that. Neither can one, one and four.",
+    "Only one, two and three work: a long run of three, and two short runs that make three."
+   ]
+  },
+  {
+   "id": "pin",
+   "hold": 1.2,
+   "lines": [
+    "Now let's count. Turns don't count as new, so pin the nine at the top. Now it can't spin.",
+    "Clockwise from the nine, the run lengths can come in any order: three times two times one, six orders.",
+    "The other two grays, three and six, can swap. That's two ways.",
+    "The long run is all green or all purple. Two more ways.",
+    "Then one, four and seven fill the green spots in three times two times one, six ways.",
+    "Two, five and eight fill the purple spots in six ways too.",
+    "Six times two times two times six times six is eight hundred sixty-four.",
+    "The answer is C, eight hundred sixty-four!"
+   ]
+  },
+  {
+   "id": "patterns",
+   "chapter": "Solution 2: Patterns first",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way. Let's find the color patterns first, then fill in numbers.",
+    "The run of three is easy to spot, so it works like a landmark. It stops the spinning.",
+    "Choose its color: green or purple. That's two ways.",
+    "Then, walking clockwise past the next gray, that run is one long or two long.",
+    "Two times two: just four patterns, the four from the start."
+   ]
+  },
+  {
+   "id": "fill",
+   "hold": 1.2,
+   "lines": [
+    "Each pattern has three gray spots, three green spots and three purple spots.",
+    "Each color's numbers fill their spots in six ways: six times six times six is two hundred sixteen.",
+    "Four times two hundred sixteen is eight hundred sixty-four again!",
+    "Pick this way when the pattern has a landmark that does the pinning for you."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, seven thousand seven hundred seventy-six, counts every turn as a new placement.",
+    "Each placement has nine turns, all different, so that's nine times too many.",
+    "Choice B, four hundred thirty-two, also treats mirror images as the same. The question says they're different.",
+    "A mirror flips the run order, so no placement matches its mirror. Merging halves the count.",
+    "Choice D, one thousand seven hundred twenty-eight, is what you'd get by doubling for clockwise or counterclockwise.",
+    "But our six run orders already include both directions.",
+    "Choice A, two hundred eighty-eight, is what you'd get by also treating the run order as a circle.",
+    "With the nine already pinned, that divides for turns twice: two orders instead of six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Put one to eight around a circle, with the same rules. How many placements?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause and try it, then comment what you got!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.0,
+   "lines": [
+    "Now there are just two grays, three and six, so they make two runs.",
+    "Three greens and three purples need two runs of three.",
+    "Pin the three at the top. The six must sit straight across, four steps away.",
+    "Choose which of the two runs is green: two ways. Then six ways for the greens and six for the purples.",
+    "Two times six times six is seventy-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "Swap numbers for remainders, find the color pattern, then fill in the numbers.",
+    "Here, four patterns times two hundred sixteen fillings gave the whole count.",
+    "Keep that pencil moving!"
+   ]
+  }
+ ],
+ "captions": {
+  "The numbers one to nine go around a circle, one at each of nine equally spaced spots.": "The numbers 1 to 9 go around a circle, one at each of 9 equally spaced spots.",
+  "Three, six and nine leave zero. Let's color them gray.": "3, 6 and 9 leave 0. Let's color them gray.",
+  "One, four and seven leave one. They're green.": "1, 4 and 7 leave 1. They're green.",
+  "Gray plus gray is zero plus zero. That's a multiple of three, so it's banned.": "Gray plus gray is 0 plus 0. That's a multiple of 3, so it's banned.",
+  "Green plus purple is one plus two, which makes three. That one is banned too.": "Green plus purple is 1 plus 2, which makes 3. That one is banned too.",
+  "Runs of two, two and two can't do that. Neither can one, one and four.": "Runs of 2, 2 and 2 can't do that. Neither can 1, 1 and 4.",
+  "Clockwise from the nine, the run lengths can come in any order: three times two times one, six orders.": "Clockwise from the 9, the run lengths can come in any order: 3 times 2 times 1, 6 orders.",
+  "Then, walking clockwise past the next gray, that run is one long or two long.": "Then, walking clockwise past the next gray, that run is 1 long or 2 long.",
+  "Your turn! Put one to eight around a circle, with the same rules. How many placements?": "Your turn! Put 1 to 8 around a circle, with the same rules. How many placements?",
+  "The runs fill the other six spots, and each run has at least one spot.": "The runs fill the other 6 spots, and each run has at least 1 spot."
+ }
+}

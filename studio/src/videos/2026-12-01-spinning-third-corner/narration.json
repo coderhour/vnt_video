@@ -1,0 +1,207 @@
+{
+ "title": "Spinning Third Corner | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "The tempting answer is four. It's wrong, and here's the trap.",
+    "Some corners hide where you won't look."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle lives in three dimensions.",
+    "A lattice point is a point in space whose three coordinates are all integers.",
+    "An equilateral triangle has corners at zero, zero, zero and three, three, zero.",
+    "Its third corner is also a lattice point. How many lattice points could that third corner be?",
+    "Choice A, two. Choice B, four. Choice C, six. Choice D, eight. Or choice E, twelve."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So all three sides must be equal, and the new corner needs integer coordinates.",
+    "Integers include negative numbers and zero. Keep that in mind!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-eq",
+   "chapter": "Solution 1: subtract and list",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, how long is each side?",
+    "We move three in x and three in y, so the side squared is nine plus nine, which is eighteen.",
+    "Call the third corner x, y, z. Its distance squared to zero, zero, zero must be eighteen.",
+    "Its distance squared to three, three, zero must be eighteen too.",
+    "Expand the squares: x squared minus six x plus nine, and the same for y."
+   ]
+  },
+  {
+   "id": "sol1-subtract",
+   "hold": 0.6,
+   "lines": [
+    "Now the trick: subtract the first equation from the second.",
+    "The x squared, the y squared and the z squared all cancel!",
+    "What's left: negative six x, minus six y, plus eighteen, equals zero.",
+    "Divide by six, and x plus y equals three. That's a flat wall halfway between the two corners."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 0.6,
+   "lines": [
+    "Now let's make a table. Since y is three minus x, z squared is eighteen minus x squared minus y squared.",
+    "Try x equals zero. Then y is three, and zero plus nine is nine. So z squared is nine: z is three or negative three.",
+    "When x is one or two, the squares add to five, so z squared is thirteen. Not a perfect square!",
+    "When x is three, y is zero. z squared is nine again: two more points.",
+    "Now don't stop! When x is negative one, y is four.",
+    "One plus sixteen is seventeen, so z squared is one. z is one or negative one!",
+    "When x is four, y is negative one. Same seventeen: two more points.",
+    "When x is negative two or five, the squares add to twenty-nine. That's more than eighteen, so z squared is negative. Further out is bigger still."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Four good rows, with two points each. That's eight lattice points.",
+    "The answer is D, eight."
+   ]
+  },
+  {
+   "id": "sol2-hinge",
+   "chapter": "Solution 2: spin around the side",
+   "hold": 0.5,
+   "lines": [
+    "Here's a picture way. On flat paper, a side has only two spots for the third corner.",
+    "In space, the triangle can spin around that side, like a door on its hinge.",
+    "So the third corner traces a circle around the midpoint, one and a half, one and a half, zero.",
+    "Its radius is the triangle's height. Half the side, squared, is a quarter of eighteen: four and a half.",
+    "By Pythagoras, height squared is eighteen minus four and a half: thirteen and a half."
+   ]
+  },
+  {
+   "id": "sol2-odd",
+   "hold": 0.6,
+   "lines": [
+    "Let d be how far x steps from one and a half. On the wall, y steps the same amount the other way.",
+    "So d squared, plus d squared, plus z squared, equals thirteen and a half.",
+    "Double it: four d squared plus two z squared is twenty-seven.",
+    "Four d squared is two d, squared. Call two d k. It's two x minus three, an odd number.",
+    "So k squared plus two z squared is twenty-seven.",
+    "The odd squares up to twenty-seven are one, nine and twenty-five.",
+    "Twenty-seven minus one is twenty-six. Half of that is thirteen, not a square.",
+    "Twenty-seven minus nine is eighteen. Half is nine, so z is three or negative three.",
+    "Twenty-seven minus twenty-five is two. Half is one, so z is one or negative one.",
+    "Two good rows. Each k can be plus or minus, and so can each z. Two times two times two is eight."
+   ]
+  },
+  {
+   "id": "sol2-when",
+   "hold": 0.8,
+   "lines": [
+    "When would you pick this one? When a shape can spin around an edge, think circle."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, four, is the trap from the start. It's what you'd get if you only try x and y from zero to three.",
+    "You'd find the four points where z is three or negative three, and miss the negative coordinates.",
+    "Choice C, six, is what you'd get counting x from zero up. You'd catch four, negative one, but miss negative one, four.",
+    "Choice A, two, is flat-paper thinking: picture the triangle lying flat and count its two spots.",
+    "You'd count them without checking. Neither one is a lattice point.",
+    "Choice E, twelve, is what you'd get if you also counted x equals one and two. But thirteen isn't a perfect square."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Same idea, new numbers. The corners are now zero, zero, zero and five, five, zero.",
+    "How many lattice points could be the third corner of the equilateral triangle?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The side squared is fifty, and subtracting gives x plus y equals five.",
+    "When x is zero or five, z squared is fifty minus twenty-five: twenty-five. So z is five or negative five.",
+    "When x is one or four, z squared is thirty-three. When x is two or three, it's thirty-seven. Not squares.",
+    "When x is negative one or six, z squared is thirteen. At negative two or seven, the squares add to fifty-three: too big.",
+    "So this time the answer is four. The negative side gave nothing, but you still needed to check it!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Two distance equations with the same squared terms? Subtract them, and the squares cancel.",
+    "Then a short table finishes the job. Just remember that coordinates can be negative.",
+    "Keep exploring, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice B, four, is the trap from the start. It's what you'd get if you only try x and y from zero to three.": "Choice B, 4, is the trap from the start. It's what you'd get if you only try x and y from 0 to 3.",
+  "Choice C, six, is what you'd get counting x from zero up. You'd catch four, negative one, but miss negative one, four.": "Choice C, 6, is what you'd get counting x from 0 up. You'd catch (4, -1), but miss (-1, 4).",
+  "Choice E, twelve, is what you'd get if you also counted x equals one and two. But thirteen isn't a perfect square.": "Choice E, 12, is what you'd get if you also counted x = 1 and 2. But 13 isn't a perfect square.",
+  "Expand the squares: x squared minus six x plus nine, and the same for y.": "Expand the squares: x² − 6x + 9, and the same for y.",
+  "What's left: negative six x, minus six y, plus eighteen, equals zero.": "What's left: -6x - 6y + 18 = 0.",
+  "Try x equals zero. Then y is three, and zero plus nine is nine. So z squared is nine: z is three or negative three.": "Try x = 0. Then y is 3, and 0 + 9 is 9. So z² is 9: z is 3 or -3.",
+  "When x is one or two, the squares add to five, so z squared is thirteen. Not a perfect square!": "When x is 1 or 2, the squares add to 5, so z² is 13. Not a perfect square!",
+  "When x is three, y is zero. z squared is nine again: two more points.": "When x is 3, y is 0. z² is 9 again: 2 more points.",
+  "Now don't stop! When x is negative one, y is four.": "Now don't stop! When x is -1, y is 4.",
+  "One plus sixteen is seventeen, so z squared is one. z is one or negative one!": "1 + 16 is 17, so z² is 1. z is 1 or -1!",
+  "When x is four, y is negative one. Same seventeen: two more points.": "When x is 4, y is -1. Same 17: 2 more points.",
+  "Twenty-seven minus one is twenty-six. Half of that is thirteen, not a square.": "27 - 1 is 26. Half of that is 13, not a square.",
+  "Twenty-seven minus nine is eighteen. Half is nine, so z is three or negative three.": "27 - 9 is 18. Half is 9, so z is 3 or -3.",
+  "Twenty-seven minus twenty-five is two. Half is one, so z is one or negative one.": "27 - 25 is 2. Half is 1, so z is 1 or -1.",
+  "Two good rows. Each k can be plus or minus, and so can each z. Two times two times two is eight.": "2 good rows. Each k can be plus or minus, and so can each z. 2 × 2 × 2 is 8.",
+  "When x is zero or five, z squared is fifty minus twenty-five: twenty-five. So z is five or negative five.": "When x is 0 or 5, z² is 50 - 25: 25. So z is 5 or -5.",
+  "When x is one or four, z squared is thirty-three. When x is two or three, it's thirty-seven. Not squares.": "When x is 1 or 4, z² is 33. When x is 2 or 3, it's 37. Not squares.",
+  "When x is negative one or six, z squared is thirteen. At negative two or seven, the squares add to fifty-three: too big.": "When x is -1 or 6, z² is 13. At -2 or 7, the squares add to 53: too big.",
+  "Two distance equations with the same squared terms? Subtract them, and the squares cancel.": "Two distance equations with the same squared terms? Subtract them, and the squares cancel.",
+  "Four good rows, with two points each. That's eight lattice points.": "4 good rows, with 2 points each. That's 8 lattice points.",
+  "So the third corner traces a circle around the midpoint, one and a half, one and a half, zero.": "So the third corner traces a circle around the midpoint (1.5, 1.5, 0).",
+  "When x is negative two or five, the squares add to twenty-nine. That's more than eighteen, so z squared is negative. Further out is bigger still.": "When x is -2 or 5, the squares add to 29. That's more than 18, so z² is negative. Further out is bigger still.",
+  "Double it: four d squared plus two z squared is twenty-seven.": "Double it: 4d² + 2z² = 27.",
+  "Four d squared is two d, squared. Call two d k. It's two x minus three, an odd number.": "4d² is (2d)². Call 2d k. It's 2x - 3, an odd number.",
+  "So k squared plus two z squared is twenty-seven.": "So k² + 2z² = 27.",
+  "An equilateral triangle has corners at zero, zero, zero and three, three, zero.": "An equilateral triangle has corners at (0, 0, 0) and (3, 3, 0).",
+  "Same idea, new numbers. The corners are now zero, zero, zero and five, five, zero.": "Same idea, new numbers. The corners are now (0, 0, 0) and (5, 5, 0).",
+  "Call the third corner x, y, z. Its distance squared to zero, zero, zero must be eighteen.": "Call the third corner (x, y, z). Its distance² to (0, 0, 0) must be 18.",
+  "Its distance squared to three, three, zero must be eighteen too.": "Its distance² to (3, 3, 0) must be 18 too.",
+  "Choice A, two, is flat-paper thinking: picture the triangle lying flat and count its two spots.": "Choice A, 2, is flat-paper thinking: picture the triangle lying flat and count its 2 spots."
+ }
+}

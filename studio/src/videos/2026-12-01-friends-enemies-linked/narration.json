@@ -1,0 +1,211 @@
+{
+ "title": "Friends or Enemies: Can Both Link Everyone? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Six people, friends or enemies by coin flips.",
+    "Surprise: they can't both split."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: six people are at a party.",
+    "Each of the fifteen pairs is friends with chance one over two, or else enemies, each pair on its own.",
+    "What is the probability that any two people are joined by a chain of friends,",
+    "and also any two people are joined by a chain of enemies?",
+    "Choice A: three hundred seventy-nine over two thousand forty-eight. Choice B: six hundred forty-five over two thousand forty-eight.",
+    "Choice C: twenty-seven over sixty-four. Choice D: six hundred forty-five over one thousand twenty-four. Choice E: one thousand six hundred sixty-nine over two thousand forty-eight."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's draw the people as dots: a green line for friends, a purple line for enemies.",
+    "We want BOTH: green paths reach from anyone to anyone, and purple paths do too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "idea",
+   "chapter": "The big idea: one side always links",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! Let's check that surprise. Suppose the friends do NOT link everyone.",
+    "Then the friends split into groups. Inside each group, green paths connect everyone.",
+    "Take two people in different groups. Could they be friends? No! Then they'd be in the same group.",
+    "So every pair across two groups is enemies. Purple lines join every group to every other group.",
+    "Two people in one group? Both are enemies of anyone outside, so a two-step purple path joins them.",
+    "Swap the colors, and it works the same way: if the enemies split, the friends link everyone.",
+    "So the friends and the enemies can never BOTH be split. At least one side always links."
+   ]
+  },
+  {
+   "id": "count",
+   "chapter": "Count the split patterns",
+   "hold": 0.5,
+   "lines": [
+    "Now we count. Fifteen pairs, two colors each: two to the fifteenth, or thirty-two thousand seven hundred sixty-eight patterns.",
+    "Each pattern is equally likely. Let's count the ones where the friends split.",
+    "Our strategy: look at Ava's group, everyone she can reach along green lines.",
+    "If the friends split, her group leaves someone out. Every line from it to the outside is purple.",
+    "So we choose her group, link it inside with green, and color the pairs outside any way.",
+    "That needs the linked counts for smaller groups. Let's build a table, starting small."
+   ]
+  },
+  {
+   "id": "table",
+   "hold": 0.8,
+   "lines": [
+    "One person or two people: one linked pattern each, since two people must be friends.",
+    "Three people, eight patterns. Ava alone: the last pair is free, two ways. Ava plus one friend: two ways.",
+    "That's four split, so four are linked: all three green lines, or any two of them.",
+    "Four people, sixty-four patterns. The split ones: eight, six and twelve, so thirty-eight are linked.",
+    "Five people, one thousand twenty-four patterns. Same recipe: two hundred ninety-six split, seven hundred twenty-eight linked."
+   ]
+  },
+  {
+   "id": "six",
+   "hold": 1.2,
+   "lines": [
+    "Now all six. Ava alone: the other five make ten free pairs. Two to the tenth: one thousand twenty-four.",
+    "Ava plus one: five choices, and six free pairs outside, sixty-four ways. Three hundred twenty.",
+    "Ava plus two more: ten choices, times four linked, times eight outside. Three hundred twenty again.",
+    "Ava plus three: ten choices, times thirty-eight linked, times two. Seven hundred sixty.",
+    "Ava plus four: five choices, times seven hundred twenty-eight linked. Three thousand six hundred forty.",
+    "Add them up: six thousand sixty-four patterns where the friends split."
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: cross out the bad patterns",
+   "hold": 1.2,
+   "lines": [
+    "Friends and enemies are equally likely, so the enemies split in six thousand sixty-four patterns too.",
+    "No pattern has both splits, so we cross out twice six thousand sixty-four: twelve thousand one hundred twenty-eight.",
+    "That leaves twenty thousand six hundred forty good patterns. Divide by the total. The probability is <short pause>",
+    "six hundred forty-five over one thousand twenty-four! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add the chances",
+   "hold": 1.0,
+   "lines": [
+    "Another way: let P be the chance the friends link everyone. The enemies link with chance P too.",
+    "At least one side always links. So P plus P equals one, plus the chance that both link.",
+    "The friends link in twenty-six thousand seven hundred four patterns. Two P minus one gives the same answer!",
+    "When would you pick this way? When two events can never both fail."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice E, one thousand six hundred sixty-nine over two thousand forty-eight, is the chance the friends link.",
+    "It forgets the enemies! We need both sides linked at the same time.",
+    "Choice A, three hundred seventy-nine over two thousand forty-eight, is the chance the friends split: six thousand sixty-four over the total.",
+    "Choice C, twenty-seven over sixty-four, is what you'd get if you stopped the table at five people.",
+    "Two times seven hundred twenty-eight, over one thousand twenty-four, minus one, is twenty-seven over sixty-four. Right method, wrong party!",
+    "Choice B, six hundred forty-five over two thousand forty-eight, is half the answer: what you'd get if you halved it at the end."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four people",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Four people, same coin flips. What's the chance both colors link everyone?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four people: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Our table says thirty-eight of sixty-four patterns link the friends. Two P minus one: seventy-six over sixty-four, minus one.",
+    "That's twelve over sixty-four, which is three over sixteen!",
+    "Check: linking four people takes at least three lines. Six pairs, so each color gets exactly three. Three lines that link four people make a star or a chain, nothing else.",
+    "A star leaves its center with no purple line. But a chain's purple lines form a chain too!",
+    "Twenty-four orders, halved for reading backwards: twelve chains. Twelve over sixty-four again!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when two events can never both fail, both happen with chance: the sum minus one.",
+    "And to count linked patterns, split off one person's group, and build up from small parties.",
+    "See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each of the fifteen pairs is friends with chance one over two, or else enemies, each pair on its own.": "Each of the 15 pairs is friends with chance 1/2, or else enemies, each pair on its own.",
+  "Choice A: three hundred seventy-nine over two thousand forty-eight. Choice B: six hundred forty-five over two thousand forty-eight.": "Choice A: 379/2048. Choice B: 645/2048.",
+  "Choice C: twenty-seven over sixty-four. Choice D: six hundred forty-five over one thousand twenty-four. Choice E: one thousand six hundred sixty-nine over two thousand forty-eight.": "Choice C: 27/64. Choice D: 645/1024. Choice E: 1669/2048.",
+  "Now we count. Fifteen pairs, two colors each: two to the fifteenth, or thirty-two thousand seven hundred sixty-eight patterns.": "Now we count. 15 pairs, 2 colors each: 2¹⁵ = 32,768 patterns.",
+  "Now all six. Ava alone: the other five make ten free pairs. Two to the tenth: one thousand twenty-four.": "Now all 6. Ava alone: the other 5 make 10 free pairs. 2¹⁰ = 1024.",
+  "That leaves twenty thousand six hundred forty good patterns. Divide by the total. The probability is <short pause>": "That leaves 20,640 good patterns. Divide by the total. The probability is…",
+  "six hundred forty-five over one thousand twenty-four! Choice D.": "645/1024! Choice D.",
+  "Now the traps. Choice E, one thousand six hundred sixty-nine over two thousand forty-eight, is the chance the friends link.": "Now the traps. Choice E, 1669/2048, is the chance the friends link.",
+  "Choice A, three hundred seventy-nine over two thousand forty-eight, is the chance the friends split: six thousand sixty-four over the total.": "Choice A, 379/2048, is the chance the friends split: 6064 over the total.",
+  "Choice C, twenty-seven over sixty-four, is what you'd get if you stopped the table at five people.": "Choice C, 27/64, is what you'd get if you stopped the table at 5 people.",
+  "Two times seven hundred twenty-eight, over one thousand twenty-four, minus one, is twenty-seven over sixty-four. Right method, wrong party!": "2 × 728/1024 − 1 = 27/64. Right method, wrong party!",
+  "Choice B, six hundred forty-five over two thousand forty-eight, is half the answer: what you'd get if you halved it at the end.": "Choice B, 645/2048, is half the answer: what you'd get if you halved it at the end.",
+  "Our table says thirty-eight of sixty-four patterns link the friends. Two P minus one: seventy-six over sixty-four, minus one.": "Our table says 38 of 64 patterns link the friends. 2P − 1 = 76/64 − 1.",
+  "That's twelve over sixty-four, which is three over sixteen!": "That's 12/64, which is 3/16!",
+    "Today's AMC 10-style puzzle: six people are at a party.": "Today's AMC 10-style puzzle: six people are at a party.",
+  "What is the probability that any two people are joined by a chain of friends,": "What is the probability that any two people are joined by a chain of friends,",
+  "and also any two people are joined by a chain of enemies?": "and also any two people are joined by a chain of enemies?",
+  "Take two people in different groups. Could they be friends? No! Then they'd be in the same group.": "Take two people in different groups. Could they be friends? No! Then they'd be in the same group.",
+  "So every pair across two groups is enemies. Purple lines join every group to every other group.": "So every pair across two groups is enemies. Purple lines join every group to every other group.",
+  "Two people in one group? Both are enemies of anyone outside, so a two-step purple path joins them.": "Two people in one group? Both are enemies of anyone outside, so a two-step purple path joins them.",
+  "One person or two people: one linked pattern each, since two people must be friends.": "One person or two people: one linked pattern each, since two people must be friends.",
+  "Three people, eight patterns. Ava alone: the last pair is free, two ways. Ava plus one friend: two ways.": "3 people, 8 patterns. Ava alone: the last pair is free, 2 ways. Ava + 1 friend: 2 ways.",
+  "That's four split, so four are linked: all three green lines, or any two of them.": "That's 4 split, so 4 are linked: all 3 green lines, or any 2 of them.",
+  "Four people, sixty-four patterns. The split ones: eight, six and twelve, so thirty-eight are linked.": "4 people, 64 patterns. The split ones: 8, 6 and 12, so 38 are linked.",
+  "Five people, one thousand twenty-four patterns. Same recipe: two hundred ninety-six split, seven hundred twenty-eight linked.": "5 people, 1024 patterns. Same recipe: 296 split, 728 linked.",
+  "Ava plus one: five choices, and six free pairs outside, sixty-four ways. Three hundred twenty.": "Ava + 1: 5 choices, and 6 free pairs outside, 64 ways. 320.",
+  "Ava plus two more: ten choices, times four linked, times eight outside. Three hundred twenty again.": "Ava + 2 more: 10 choices, × 4 linked, × 8 outside. 320 again.",
+  "Ava plus three: ten choices, times thirty-eight linked, times two. Seven hundred sixty.": "Ava + 3: 10 choices, × 38 linked, × 2. 760.",
+  "Ava plus four: five choices, times seven hundred twenty-eight linked. Three thousand six hundred forty.": "Ava + 4: 5 choices, × 728 linked. 3640.",
+  "Add them up: six thousand sixty-four patterns where the friends split.": "Add them up: 6064 patterns where the friends split.",
+  "Another way: let P be the chance the friends link everyone. The enemies link with chance P too.": "Another way: let P be the chance the friends link everyone. The enemies link with chance P too.",
+  "At least one side always links. So P plus P equals one, plus the chance that both link.": "At least one side always links. So P\u00a0+\u00a0P\u00a0=\u00a01 + the chance that both link.",
+  "The friends link in twenty-six thousand seven hundred four patterns. Two P minus one gives the same answer!": "The friends link in 26,704 patterns. 2P − 1 gives the same answer!",
+  "When would you pick this way? When two events can never both fail.": "When would you pick this way? When two events can never both fail.",
+  "It forgets the enemies! We need both sides linked at the same time.": "It forgets the enemies! We need both sides linked at the same time.",
+  "Your turn! Four people, same coin flips. What's the chance both colors link everyone?": "Your turn! 4 people, same coin flips. What's the chance both colors link everyone?",
+  "Check: linking four people takes at least three lines. Six pairs, so each color gets exactly three. Three lines that link four people make a star or a chain, nothing else.": "Check: linking 4 people takes at least 3 lines. 6 pairs, so each color gets exactly 3. Three lines that link 4 people make a star or a chain, nothing else.",
+  "Twenty-four orders, halved for reading backwards: twelve chains. Twelve over sixty-four again!": "24 orders, halved for reading backwards: 12 chains. 12/64 again!",
+  "The big idea: when two events can never both fail, both happen with chance: the sum minus one.": "The big idea: when two events can never both fail, both happen with chance: the sum minus one.",
+  "Friends and enemies are equally likely, so the enemies split in six thousand sixty-four patterns too.": "Friends and enemies are equally likely, so the enemies split in 6064 patterns too.",
+  "No pattern has both splits, so we cross out twice six thousand sixty-four: twelve thousand one hundred twenty-eight.": "No pattern has both splits, so we cross out 2 × 6064 = 12,128."
+ }
+}

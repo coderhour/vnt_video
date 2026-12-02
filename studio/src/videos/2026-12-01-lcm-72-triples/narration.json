@@ -1,0 +1,209 @@
+{
+  "title": "Every Pair LCM 72: How Many Triples? | AMC 10 Number Theory",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Thirty-five pairs have L C M seventy-two.": "35 pairs have LCM 72.",
+    "Triples where every pair works: more or fewer?": "Triples where every pair works: more or fewer?",
+    "How many ordered triples a, b, c of positive integers satisfy": "How many ordered triples (a, b, c) of positive integers satisfy",
+    "The L C M of a and b, the L C M of b and c, and the L C M of c and a all equal seventy-two?": "lcm(a, b) = lcm(b, c) = lcm(c, a) = 72?",
+    "So we pick three numbers and check all three pairs. Each L C M must be exactly seventy-two.": "So we pick three numbers and check all three pairs. Each LCM must be exactly 72.",
+    "Order matters. Seventy-two, eight, nine is one triple. Eight, seventy-two, nine is another.": "Order matters. (72, 8, 9) is one triple. (8, 72, 9) is another.",
+    "Let's split seventy-two into primes. It's two cubed times three squared.": "Let's split 72 into primes: 72 = 2³ × 3².",
+    "Each number divides its pair's L C M, so each one divides seventy-two.": "Each number divides its pair's LCM, so each one divides 72.",
+    "The L C M keeps the bigger power of each prime.": "An LCM keeps the bigger power of each prime.",
+    "So every pair needs someone with three twos, and someone with two threes.": "So every pair needs someone with three 2s, and someone with two 3s.",
+    "An L C M handles each prime on its own. So let's count twos and threes separately, then multiply.": "An LCM handles each prime on its own. Count 2s and 3s separately, then multiply.",
+    "Twos first. Give each number a score: how many twos it has, from zero to three.": "2s first. Give each number a score: how many 2s it has, from 0 to 3.",
+    "No! That pair has no three, so its L C M has too few twos.": "No! That pair has no 3, so its LCM has too few 2s.",
+    "Or one is below: pick which one, three ways, and its score, zero, one or two. That's nine.": "Or one is below: pick which one (3 ways) and its score (0, 1 or 2). 3 × 3 = 9.",
+    "One plus nine: ten ways for the twos.": "1 + 9 = 10 ways for the 2s.",
+    "Threes work the same way, with scores from zero to two.": "3s work the same way, with scores from 0 to 2.",
+    "All on top: one way. One below: three spots times two scores, six ways.": "All on top: 1 way. One below: 3 spots × 2 scores = 6 ways.",
+    "One plus six: seven ways for the threes.": "1 + 6 = 7 ways for the 3s.",
+    "Every pattern of twos pairs with every pattern of threes.": "Every 2s pattern pairs with every 3s pattern.",
+    "For example, take twos scores three, three, zero, and threes scores two, zero, two.": "For example: 2s scores (3, 3, 0) and 3s scores (2, 0, 2).",
+    "Together they build seventy-two, eight and nine.": "Together they build (72, 8, 9).",
+    "Ten times seven is seventy. The answer is seventy!": "10 × 7 = 70. The answer is 70!",
+    "Any divisor of seventy-two below seventy-two is missing something.": "Any divisor of 72 below 72 is missing something.",
+    "It lacks the full eight, or the full nine. With both, it would be a multiple of seventy-two.": "It lacks the full 8, or the full 9. With both, it would be a multiple of 72.",
+    "Suppose none of a, b, c is seventy-two. Each one misses an eight or a nine.": "Suppose none of a, b, c is 72. Each one misses an 8 or a 9.",
+    "Then that pair's L C M misses it too. So someone MUST be seventy-two!": "Then that pair's LCM misses it too. So someone MUST be 72!",
+    "Case one: all three are seventy-two. That's one triple.": "Case 1: all three are 72. That's 1 triple.",
+    "Case two: exactly two are seventy-two. Every pair includes a seventy-two, so the third can be any of the other eleven divisors.": "Case 2: exactly two are 72. Every pair includes a 72, so the third can be any of the other 11 divisors.",
+    "It can sit in three spots, so three times eleven is thirty-three.": "It can sit in 3 spots: 3 × 11 = 33.",
+    "Case three: exactly one is seventy-two. The other two must cover the eight and the nine.": "Case 3: exactly one is 72. The other two must cover the 8 and the 9.",
+    "One has the eight but not the nine: eight or twenty-four.": "One has the 8 but not the 9: 8 or 24.",
+    "The other has the nine but not the eight: nine, eighteen or thirty-six.": "The other has the 9 but not the 8: 9, 18 or 36.",
+    "That's two times three, six pairs, and two orders each. Twelve.": "2 × 3 = 6 pairs, and 2 orders each: 12.",
+    "The seventy-two can sit in three spots. Three times twelve is thirty-six.": "The 72 can sit in 3 spots: 3 × 12 = 36.",
+    "One plus thirty-three plus thirty-six is seventy. Same answer!": "1 + 33 + 36 = 70. Same answer!",
+    "When would you pick this one? When the L C M has just two primes, like here.": "When would you pick this one? When the LCM has just two primes, like here.",
+    "With three primes, three numbers could each miss a different one. Then go prime by prime.": "With three primes, three numbers could each miss a different one. Then go prime by prime.",
+    "Choice A, fifty-four, is what you'd get if you forget the all-on-top case. Nine times six.": "Choice A, 54: forget the all-on-top case. 9 × 6 = 54.",
+    "Choice B, sixty-three, is what you'd get if you forget it for the twos only. Nine times seven.": "Choice B, 63: forget it for the 2s only. 9 × 7 = 63.",
+    "Choice E, one hundred eight: pick the pair on top, three ways, then let the third score be anything.": "Choice E, 108: pick the pair on top (3 ways), then let the third score be anything.",
+    "That counts all-on-top three times, once for each pair. Twelve times nine is one hundred eight.": "That counts all-on-top 3 times, once per pair. 12 × 9 = 108.",
+    "Choice D, eighty-four, is that same overcount for the twos only. Twelve times seven.": "Choice D, 84: that same overcount for the 2s only. 12 × 7 = 84.",
+    "Your turn! Now every pair must have L C M one hundred.": "Your turn! Now every pair must have LCM 100.",
+    "How many ordered triples? Here, one hundred is two squared times five squared.": "How many ordered triples? Here, 100 = 2² × 5².",
+    "For twos, scores go from zero to two. All on top, one way. One below, three times two, six. Seven.": "For 2s, scores go 0 to 2. All on top: 1. One below: 3 × 2 = 6. Total 7.",
+    "Fives work exactly the same way: seven ways.": "5s work exactly the same way: 7 ways.",
+    "Seven times seven is forty-nine!": "7 × 7 = 49!",
+    "Check it the other way: one plus twenty-four plus twenty-four. Forty-nine again!": "Check by cases: 1 + 24 + 24 = 49 again!",
+    "Count each prime's patterns, one plus three times the top power, then multiply.": "Count each prime's patterns, 1 + 3 × (top power), then multiply."
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "lines": [
+        "Thirty-five pairs have L C M seventy-two.",
+        "Triples where every pair works: more or fewer?"
+      ]
+    },
+    {
+      "id": "question",
+      "lines": [
+        "How many ordered triples a, b, c of positive integers satisfy",
+        "The L C M of a and b, the L C M of b and c, and the L C M of c and a all equal seventy-two?",
+        "Hi, I'm Vantee."
+      ]
+    },
+    {
+      "id": "asked",
+      "lines": [
+        "So we pick three numbers and check all three pairs. Each L C M must be exactly seventy-two.",
+        "Order matters. Seventy-two, eight, nine is one triple. Eight, seventy-two, nine is another."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "sol1-split",
+      "chapter": "Solution 1: prime by prime",
+      "lines": [
+        "Let's split seventy-two into primes. It's two cubed times three squared.",
+        "Each number divides its pair's L C M, so each one divides seventy-two.",
+        "The L C M keeps the bigger power of each prime.",
+        "So every pair needs someone with three twos, and someone with two threes.",
+        "An L C M handles each prime on its own. So let's count twos and threes separately, then multiply."
+      ]
+    },
+    {
+      "id": "sol1-twos",
+      "lines": [
+        "Twos first. Give each number a score: how many twos it has, from zero to three.",
+        "Every pair needs a score of three. Could two scores be below three?",
+        "No! That pair has no three, so its L C M has too few twos.",
+        "So at most one score can be below three.",
+        "All three on top is one way.",
+        "Or one is below: pick which one, three ways, and its score, zero, one or two. That's nine.",
+        "One plus nine: ten ways for the twos."
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "sol1-threes",
+      "lines": [
+        "Threes work the same way, with scores from zero to two.",
+        "All on top: one way. One below: three spots times two scores, six ways.",
+        "One plus six: seven ways for the threes."
+      ]
+    },
+    {
+      "id": "sol1-answer",
+      "lines": [
+        "Every pattern of twos pairs with every pattern of threes.",
+        "For example, take twos scores three, three, zero, and threes scores two, zero, two.",
+        "Together they build seventy-two, eight and nine.",
+        "Ten times seven is seventy. The answer is seventy!"
+      ],
+      "hold": 1.5
+    },
+    {
+      "id": "sol2-pigeon",
+      "chapter": "Solution 2: someone must be 72",
+      "lines": [
+        "Here's another way. Let's look at the numbers themselves.",
+        "Any divisor of seventy-two below seventy-two is missing something.",
+        "It lacks the full eight, or the full nine. With both, it would be a multiple of seventy-two.",
+        "Suppose none of a, b, c is seventy-two. Each one misses an eight or a nine.",
+        "Three numbers, but only two things to miss. So two of them miss the same thing.",
+        "Then that pair's L C M misses it too. So someone MUST be seventy-two!"
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "sol2-cases",
+      "lines": [
+        "Case one: all three are seventy-two. That's one triple.",
+        "Case two: exactly two are seventy-two. Every pair includes a seventy-two, so the third can be any of the other eleven divisors.",
+        "It can sit in three spots, so three times eleven is thirty-three.",
+        "Case three: exactly one is seventy-two. The other two must cover the eight and the nine.",
+        "One has the eight but not the nine: eight or twenty-four.",
+        "The other has the nine but not the eight: nine, eighteen or thirty-six.",
+        "That's two times three, six pairs, and two orders each. Twelve.",
+        "The seventy-two can sit in three spots. Three times twelve is thirty-six.",
+        "One plus thirty-three plus thirty-six is seventy. Same answer!",
+        "When would you pick this one? When the L C M has just two primes, like here.",
+        "With three primes, three numbers could each miss a different one. Then go prime by prime."
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "lines": [
+        "Choice A, fifty-four, is what you'd get if you forget the all-on-top case. Nine times six.",
+        "Choice B, sixty-three, is what you'd get if you forget it for the twos only. Nine times seven.",
+        "Choice E, one hundred eight: pick the pair on top, three ways, then let the third score be anything.",
+        "That counts all-on-top three times, once for each pair. Twelve times nine is one hundred eight.",
+        "Choice D, eighty-four, is that same overcount for the twos only. Twelve times seven."
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "lines": [
+        "Your turn! Now every pair must have L C M one hundred.",
+        "How many ordered triples? Here, one hundred is two squared times five squared."
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "lines": [
+        "Pause the video and give it a go!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "variant-answer",
+      "lines": [
+        "For twos, scores go from zero to two. All on top, one way. One below, three times two, six. Seven.",
+        "Fives work exactly the same way: seven ways.",
+        "Seven times seven is forty-nine!",
+        "Check it the other way: one plus twenty-four plus twenty-four. Forty-nine again!"
+      ],
+      "hold": 1
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "lines": [
+        "Here's the big idea. For each prime, at least two of the three numbers must reach the top power.",
+        "Count each prime's patterns, one plus three times the top power, then multiply.",
+        "You have got this!"
+      ],
+      "hold": 2
+    }
+  ]
+}

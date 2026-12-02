@@ -1,0 +1,207 @@
+{
+ "title": "Whole Outputs, Fraction Coefficient? | AMC 10 Polynomials",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Whole-number outputs. How tiny can the x to the fourth coefficient be?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: a polynomial P has degree at most four and real coefficients.",
+    "P gives an integer at x equals zero, one, two, three and four.",
+    "What is the smallest positive value its x to the fourth coefficient can have?",
+    "Choice A, one over forty-eight. Choice B, one over twenty-four. Choice C, one over twelve.",
+    "Choice D, one over six. Or choice E, one over four."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we know five outputs, and every one is a whole number.",
+    "The coefficients do NOT have to be whole. They can be fractions.",
+    "We want the x to the fourth coefficient as small as possible, but still above zero."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "chapter": "Solution 1: a difference table",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's use a strategy called a difference table.",
+    "x to the fourth alone gives zero, one, sixteen, eighty-one, two hundred fifty-six.",
+    "Subtract each pair of neighbors: one, fifteen, sixty-five, one hundred seventy-five.",
+    "Subtract again: fourteen, fifty, one hundred ten.",
+    "Again: thirty-six, sixty. One last time leaves a single number, twenty-four.",
+    "Twenty-four is four times three times two times one. We call that four factorial."
+   ]
+  },
+  {
+   "id": "sol1-lower",
+   "hold": 0.6,
+   "lines": [
+    "Now x cubed: zero, one, eight, twenty-seven, sixty-four.",
+    "Its third row is six, six. So its fourth row is zero.",
+    "Each row knocks the degree down by one. So x cubed and everything lower is zero by row four."
+   ]
+  },
+  {
+   "id": "sol1-bound",
+   "hold": 0.6,
+   "lines": [
+    "Now let P be c times x to the fourth, plus lower terms.",
+    "Scaling scales every row, and sums add row by row. So P's last number is twenty-four c.",
+    "But P's outputs are whole numbers, and whole minus whole is whole.",
+    "So twenty-four times c is a whole number. It's positive, so it's at least one.",
+    "That means c is at least one over twenty-four."
+   ]
+  },
+  {
+   "id": "sol1-reach",
+   "hold": 1.0,
+   "lines": [
+    "Can we hit it exactly? We need a last number of exactly one.",
+    "Use outputs zero, zero, zero, zero, one. The table ends in one!",
+    "That's x, times x minus one, times x minus two, times x minus three, all over twenty-four.",
+    "It's zero at zero, one, two and three. At four, it's twenty-four over twenty-four, which is one.",
+    "Its top coefficient is one over twenty-four. <short pause> The answer is B!"
+   ]
+  },
+  {
+   "id": "sol2-spikes",
+   "chapter": "Solution 2: building blocks",
+   "hold": 0.6,
+   "lines": [
+    "Here's a second way: build P out of spikes.",
+    "A spike is zero at four of our points and exactly one at the fifth.",
+    "For the spike at two, multiply x, x minus one, x minus three and x minus four.",
+    "At x equals two, that's two times one times negative one times negative two. That's four.",
+    "So divide by four. This spike's top coefficient is one over four.",
+    "The five spikes have top coefficients one over twenty-four, minus one over six, one over four, minus one over six, one over twenty-four."
+   ]
+  },
+  {
+   "id": "sol2-combine",
+   "hold": 0.8,
+   "lines": [
+    "Now stack them: P of zero times the first spike, plus P of one times the second, and so on.",
+    "This stack matches P at all five points.",
+    "Their difference has degree at most four, yet five zeros. Only zero itself can do that.",
+    "So P's top coefficient is P of zero over twenty-four, minus P of one over six, and so on.",
+    "Over twenty-four, the top is P of zero, minus four P of one, plus six P of two, minus four P of three, plus P of four.",
+    "That's a whole number over twenty-four. If it's positive, it's at least one over twenty-four.",
+    "Both ways give twenty-four c. So this top IS the table's last number, written with P's.",
+    "When would you pick this one? When the points aren't evenly spaced, spikes still work."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice C, one over twelve, is what you'd get dividing by four times three, not four factorial.",
+    "Choice E, one over four, is what you'd get dividing by the degree, four.",
+    "Choice D, one over six, uses three factorial. That's the answer for a cubic, not a quartic.",
+    "Choice A, one over forty-eight, is too small. P's last row would be one over two. Not whole!",
+    "The hidden trap: whole-number outputs never force whole-number coefficients."
+   ]
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A polynomial of degree at most three gives integers at x equals zero, one, two and three.",
+    "What is the smallest positive value of its x cubed coefficient?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-a",
+   "hold": 1.0,
+   "lines": [
+    "The table for x cubed at zero, one, two, three ends at six. That's three factorial.",
+    "So six times c is a positive whole number, and c is at least one over six.",
+    "x, times x minus one, times x minus two, all over six, hits it. The answer is one over six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "Here's the big idea.",
+    "Take x from zero up to the degree, one step at a time.",
+    "Then the table's last row is the top coefficient times the degree factorial.",
+    "Whole-number outputs make that row a whole number, and that sets the smallest coefficient.",
+    "Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "x to the fourth alone gives zero, one, sixteen, eighty-one, two hundred fifty-six.": "x⁴ alone gives 0, 1, 16, 81, 256.",
+  "The five spikes have top coefficients one over twenty-four, minus one over six, one over four, minus one over six, one over twenty-four.": "The five spikes have top coefficients 1/24, −1/6, 1/4, −1/6, 1/24.",
+  "Over twenty-four, the top is P of zero, minus four P of one, plus six P of two, minus four P of three, plus P of four.": "Over 24, the top is P(0) − 4P(1) + 6P(2) − 4P(3) + P(4).",
+  "So P's top coefficient is P of zero over twenty-four, minus P of one over six, and so on.": "So P's top coefficient is P(0)/24 − P(1)/6 + … and so on.",
+  "Now stack them: P of zero times the first spike, plus P of one times the second, and so on.": "Now stack them: P(0) × first spike + P(1) × second spike + … and so on.",
+  "That's x, times x minus one, times x minus two, times x minus three, all over twenty-four.": "That's x(x − 1)(x − 2)(x − 3) / 24.",
+  "x, times x minus one, times x minus two, all over six, hits it. The answer is one over six!": "x(x − 1)(x − 2) / 6 hits it. The answer is 1/6!",
+  "For the spike at two, multiply x, x minus one, x minus three and x minus four.": "For the spike at 2, multiply x, x − 1, x − 3 and x − 4.",
+  "At x equals two, that's two times one times negative one times negative two. That's four.": "At x = 2, that's 2 × 1 × (−1) × (−2). That's 4.",
+  "Whole-number outputs. How tiny can the x to the fourth coefficient be?": "Whole-number outputs. How tiny can the x⁴ coefficient be?",
+  "P gives an integer at x equals zero, one, two, three and four.": "P gives an integer at x = 0, 1, 2, 3 and 4.",
+  "What is the smallest positive value its x to the fourth coefficient can have?": "What is the smallest positive value its x⁴ coefficient can have?",
+  "Choice A, one over forty-eight. Choice B, one over twenty-four. Choice C, one over twelve.": "Choice A: 1/48. Choice B: 1/24. Choice C: 1/12.",
+  "Choice D, one over six. Or choice E, one over four.": "Choice D: 1/6. Or choice E: 1/4.",
+  "We want the x to the fourth coefficient as small as possible, but still above zero.": "We want the x⁴ coefficient as small as possible, but still above 0.",
+  "Twenty-four is four times three times two times one. We call that four factorial.": "24 is 4 × 3 × 2 × 1. We call that 4 factorial: 4!",
+  "Now x cubed: zero, one, eight, twenty-seven, sixty-four.": "Now x³: 0, 1, 8, 27, 64.",
+  "Its third row is six, six. So its fourth row is zero.": "Its third row is 6, 6. So its fourth row is 0.",
+  "Each row knocks the degree down by one. So x cubed and everything lower is zero by row four.": "Each row knocks the degree down by 1. So x³ and everything lower is 0 by row 4.",
+  "Now let P be c times x to the fourth, plus lower terms.": "Now let P be c · x⁴, plus lower terms.",
+  "So twenty-four times c is a whole number. It's positive, so it's at least one.": "So 24 × c is a whole number. It's positive, so it's at least 1.",
+  "That means c is at least one over twenty-four.": "That means c is at least 1/24.",
+  "Can we hit it exactly? We need a last number of exactly one.": "Can we hit it exactly? We need a last number of exactly 1.",
+  "Use outputs zero, zero, zero, zero, one. The table ends in one!": "Use outputs 0, 0, 0, 0, 1. The table ends in 1!",
+  "It's zero at zero, one, two and three. At four, it's twenty-four over twenty-four, which is one.": "It's 0 at 0, 1, 2 and 3. At 4, it's 24/24, which is 1.",
+  "Its top coefficient is one over twenty-four. <short pause> The answer is B!": "Its top coefficient is 1/24. The answer is B!",
+  "A spike is zero at four of our points and exactly one at the fifth.": "A spike is 0 at 4 of our points and exactly 1 at the fifth.",
+  "So divide by four. This spike's top coefficient is one over four.": "So divide by 4. This spike's top coefficient is 1/4.",
+  "Their difference has degree at most four, yet five zeros. Only zero itself can do that.": "Their difference has degree at most 4, yet 5 zeros. Only 0 itself can do that.",
+  "That's a whole number over twenty-four. If it's positive, it's at least one over twenty-four.": "That's a whole number over 24. If it's positive, it's at least 1/24.",
+  "Both ways give twenty-four c. So this top IS the table's last number, written with P's.": "Both ways give 24c. So this top IS the table's last number, written with P's.",
+  "Choice C, one over twelve, is what you'd get dividing by four times three, not four factorial.": "Choice C, 1/12, is what you'd get dividing by 4 × 3, not 4 factorial.",
+  "Choice E, one over four, is what you'd get dividing by the degree, four.": "Choice E, 1/4, is what you'd get dividing by the degree, 4.",
+  "Choice D, one over six, uses three factorial. That's the answer for a cubic, not a quartic.": "Choice D, 1/6, uses 3 factorial. That's the answer for a cubic, not a quartic.",
+  "Choice A, one over forty-eight, is too small. P's last row would be one over two. Not whole!": "Choice A, 1/48, is too small. P's last row would be 1/2. Not whole!",
+  "Your turn! A polynomial of degree at most three gives integers at x equals zero, one, two and three.": "Your turn! A polynomial of degree at most 3 gives integers at x = 0, 1, 2 and 3.",
+  "What is the smallest positive value of its x cubed coefficient?": "What is the smallest positive value of its x³ coefficient?",
+  "The table for x cubed at zero, one, two, three ends at six. That's three factorial.": "The table for x³ at 0, 1, 2, 3 ends at 6. That's 3 factorial.",
+  "So six times c is a positive whole number, and c is at least one over six.": "So 6 × c is a positive whole number, and c is at least 1/6.",
+  "Take x from zero up to the degree, one step at a time.": "Take x from 0 up to the degree, 1 step at a time."
+ }
+}

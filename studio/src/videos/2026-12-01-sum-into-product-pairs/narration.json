@@ -1,0 +1,159 @@
+{
+ "title": "When Does a + b Divide ab?",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Twenty-one plus twenty-eight is forty-nine, and forty-nine goes into twenty-one times twenty-eight!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. How many ordered pairs of positive integers a and b, each at most fifty,",
+    "make a plus b divide a times b?",
+    "Is it seventy-one, seventy-three, ninety-six, one hundred seventeen, or one hundred forty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Divides means goes in evenly. Three and six works: nine goes into eighteen.",
+    "Ordered means three, six and six, three count as two pairs. And a can equal b, like two, two."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-gcd",
+   "chapter": "Solution 1: Divide out the GCD",
+   "lines": [
+    "Welcome back! Our strategy: pull out the greatest common divisor. Call it g.",
+    "Write a as g times x, and b as g times y. Now x and y share no factor.",
+    "For twenty-one and twenty-eight, g is seven, x is three, and y is four."
+   ]
+  },
+  {
+   "id": "sol1-key",
+   "lines": [
+    "Now the sum is g times x plus y. The product is g squared times x y.",
+    "Cancel one g. So x plus y must go into g times x y.",
+    "Here's the key. Anything dividing both x plus y and x also divides the difference, y.",
+    "But x and y share no factor. So x plus y shares nothing with x, or with y.",
+    "So x plus y gets no help from x y. It must go into g by itself."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-family",
+   "lines": [
+    "So g is a multiple of x plus y. Say g equals k times x plus y.",
+    "Then a is k times x times x plus y, and b is k times y times x plus y.",
+    "Check: x three, y four, k one. Seven times three is twenty-one, seven times four is twenty-eight!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "Now count. Each base pair gives a ladder: the pair, then two times it, three times it, and so on.",
+    "If a equals b, then x and y are both one. The base pair is two, two.",
+    "Its ladder climbs up to the pair fifty and fifty. That's twenty-five equal pairs.",
+    "Next, x one, y two. The base pair is three, six. Six climbs by six, so eight rungs fit.",
+    "With x one, y three, the base is four, twelve. Twelve fits four times.",
+    "Then five, twenty fits twice. Six, thirty and seven, forty-two fit once.",
+    "With x two, y three, the base is ten, fifteen. Fifteen fits three times.",
+    "The last four fit once each: fourteen, thirty-five, and twenty-one, twenty-eight.",
+    "Then twenty-four, forty, and thirty-six, forty-five.",
+    "Every other base pair goes past fifty, like x two, y seven: eighteen and sixty-three.",
+    "Count the unequal pairs: eight, four, two, one, one, three, and four more ones. That's twenty-three.",
+    "Each one flips, too: six, three works just like three, six. That makes forty-six.",
+    "Add the twenty-five equal pairs. Forty-six plus twenty-five is <short pause> seventy-one! Choice A."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-setup",
+   "chapter": "Solution 2: The factoring trick",
+   "lines": [
+    "Here's a second way. Call the quotient m, so a times b is m times a, plus m times b.",
+    "Subtract both m terms, then add m squared to each side.",
+    "The left side factors! a minus m, times b minus m, equals m squared.",
+    "Both brackets are positive. a times b beats m times b, so a beats m. Same for b."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2-split",
+   "lines": [
+    "Next, split m squared into two factors.",
+    "Equal factors give a and b both equal to two times m. Those are our twenty-five equal pairs.",
+    "Try m equals six. Then m squared is thirty-six.",
+    "Thirty-six is one times thirty-six, two times eighteen, three times twelve, or four times nine.",
+    "Add six to each factor. That gives seven, forty-two, and eight, twenty-four.",
+    "Then nine, eighteen, and ten, fifteen. All four fit under fifty!",
+    "Do this for every m. The unequal pairs add up to twenty-three again.",
+    "Twenty-three pairs, flipped both ways, plus twenty-five equal pairs: seventy-one again!",
+    "When would you pick this one? When the quotient m is fixed, like six."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice C, ninety-six, is what you'd get if you counted each equal pair twice.",
+    "That's seventy-one plus twenty-five. But two, two flipped is still two, two.",
+    "Choice E, one hundred forty-two, is seventy-one doubled: what you'd get counting both orders twice.",
+    "Choice D, one hundred seventeen, is what you'd get if you flipped the forty-six again.",
+    "Choice B, seventy-three, is just too many. Both methods find the same seventy-one pairs."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Same question, but a and b are each at most thirty. How many ordered pairs now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a try!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Equal pairs run from two, two up to thirty, thirty. That's fifteen.",
+    "Three, six climbs by six: five rungs. Four, twelve fits twice.",
+    "Five, twenty and six, thirty fit once. Ten, fifteen fits twice. Twenty-one, twenty-eight fits once.",
+    "That's twelve unequal pairs, so twenty-four flipped both ways.",
+    "Twenty-four plus fifteen is <short pause> thirty-nine!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: pull out the GCD, so the leftover parts share no factor.",
+    "Then x plus y shares nothing with x times y, so it must go into the GCD.",
+    "See you at the next one!"
+   ],
+   "hold": 2
+  }
+ ]
+}

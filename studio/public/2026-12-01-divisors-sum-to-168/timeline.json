@@ -1,0 +1,536 @@
+{
+ "fps": 30,
+ "durationInFrames": 13465,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 360,
+   "lines": [
+    {
+     "text": "Guess first: how many numbers have divisors that add up to exactly one hundred sixty-eight?",
+     "caption": "Guess first: how many numbers have divisors that add up to exactly 168?",
+     "file": "2026-12-01-divisors-sum-to-168/audio/cb08e4a7d4f82625.wav",
+     "from": 0,
+     "frames": 212
+    },
+    {
+     "text": "More than five, or fewer? Guess now!",
+     "caption": "More than 5, or fewer? Guess now!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/0d957b7fe107f2c3.wav",
+     "from": 222,
+     "frames": 105
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 360,
+   "frames": 910,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 10-style puzzle: sigma of n is the sum of all the positive divisors of n.",
+     "caption": "Today's AMC 10-style puzzle: \u03c3(n) is the sum of all the positive divisors of n.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/c50091e5fbd42d92.wav",
+     "from": 74,
+     "frames": 236
+    },
+    {
+     "text": "How many positive integers n have sigma of n equal to one hundred sixty-eight?",
+     "caption": "How many positive integers n have \u03c3(n) = 168?",
+     "file": "2026-12-01-divisors-sum-to-168/audio/1ffc3169c1bdbfcb.wav",
+     "from": 320,
+     "frames": 180
+    },
+    {
+     "text": "Choice A: six. Choice B: seven. Choice C: eight. Choice D: nine. Choice E: ten.",
+     "caption": "Choice A: 6. Choice B: 7. Choice C: 8. Choice D: 9. Choice E: 10.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/a7e54086a33bc167.wav",
+     "from": 510,
+     "frames": 353
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1270,
+   "frames": 798,
+   "lines": [
+    {
+     "text": "For example, the divisors of six are one, two, three and six. They add up to twelve.",
+     "caption": "For example, the divisors of 6 are 1, 2, 3 and 6. They add up to 12.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/1f7763c2a300cc9a.wav",
+     "from": 0,
+     "frames": 240
+    },
+    {
+     "text": "So sigma of six is twelve. We want every n with sigma of n equal to one hundred sixty-eight.",
+     "caption": "So \u03c3(6) = 12. We want every n with \u03c3(n) = 168.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/11887c34f2283da7.wav",
+     "from": 251,
+     "frames": 288
+    },
+    {
+     "text": "Since n is one of its own divisors, n is below one hundred sixty-eight. Trying them all is slow!",
+     "caption": "Since n is one of its own divisors, n is below 168. Trying them all is slow!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/2631d0a42bdb7cd8.wav",
+     "from": 549,
+     "frames": 210
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 2068,
+   "frames": 280,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 107
+    }
+   ]
+  },
+  {
+   "id": "sol1-formula",
+   "kind": "scene",
+   "chapter": "Solution 1: building blocks",
+   "from": 2348,
+   "frames": 1154,
+   "lines": [
+    {
+     "text": "Let's start with one example. Sixty is four times three times five.",
+     "caption": "Let's start with one example. 60 is 4 \u00d7 3 \u00d7 5.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/da2a9d5799f2f3f3.wav",
+     "from": 0,
+     "frames": 183
+    },
+    {
+     "text": "Make one bracket per prime power: one plus two plus four, one plus three, one plus five.",
+     "caption": "Make one bracket per prime power: (1 + 2 + 4), (1 + 3), (1 + 5).",
+     "file": "2026-12-01-divisors-sum-to-168/audio/0166acb33aa72b5b.wav",
+     "from": 193,
+     "frames": 253
+    },
+    {
+     "text": "Multiply the brackets out, and you get every divisor of sixty exactly once.",
+     "caption": "Multiply the brackets out, and you get every divisor of 60 exactly once.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/9805f3b7e2164cf8.wav",
+     "from": 456,
+     "frames": 155
+    },
+    {
+     "text": "So the divisor sum is seven times four times six. That's one hundred sixty-eight! Sixty works.",
+     "caption": "So the divisor sum is 7 \u00d7 4 \u00d7 6. That's 168! 60 works.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/8280a79b74e49fa0.wav",
+     "from": 621,
+     "frames": 252
+    },
+    {
+     "text": "So each bracket is a building block: one plus p, or one plus p plus p squared, and so on.",
+     "caption": "So each bracket is a building block: 1 + p, or 1 + p + p\u00b2, and so on.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/59eaf2d144f28433.wav",
+     "from": 882,
+     "frames": 230
+    }
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3502,
+   "frames": 2061,
+   "lines": [
+    {
+     "text": "Our blocks must multiply to one hundred sixty-eight, so each block divides it.",
+     "caption": "Our blocks must multiply to 168, so each block divides it.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/08b8e411bb88b26a.wav",
+     "from": 0,
+     "frames": 168
+    },
+    {
+     "text": "One hundred sixty-eight is two cubed times three times seven. Let's test its divisors.",
+     "caption": "168 is 2\u00b3 \u00d7 3 \u00d7 7. Let's test its divisors.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/f2712bb8e52c1f0e.wav",
+     "from": 178,
+     "frames": 207
+    },
+    {
+     "text": "Three is one plus two. Four, six and eight are one plus three, five and seven.",
+     "caption": "3 is 1 + 2. 4, 6 and 8 are 1 + 3, 1 + 5 and 1 + 7.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/c8e8513725b0cb1c.wav",
+     "from": 395,
+     "frames": 259
+    },
+    {
+     "text": "Twelve, fourteen and twenty-four are one plus eleven, thirteen and twenty-three. Primes again!",
+     "caption": "12, 14 and 24 are 1 + 11, 1 + 13 and 1 + 23. Primes again!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/6c4fdca9fcd8ae04.wav",
+     "from": 665,
+     "frames": 261
+    },
+    {
+     "text": "Forty-two, eighty-four and one hundred sixty-eight are one plus forty-one, eighty-three and one hundred sixty-seven. All prime!",
+     "caption": "42, 84 and 168 are 1 + 41, 1 + 83 and 1 + 167. All prime!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/a3ed6f73c8ff4be2.wav",
+     "from": 936,
+     "frames": 335
+    },
+    {
+     "text": "Longer blocks? One plus two plus four is seven, and it divides! Thirteen, fifteen, thirty-one, forty and the rest don't.",
+     "caption": "Longer blocks? 1 + 2 + 4 is 7, and it divides! 13, 15, 31, 40 and the rest don't.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/2d99387b72a276eb.wav",
+     "from": 1282,
+     "frames": 342
+    },
+    {
+     "text": "Twenty-one, twenty-eight and fifty-six fail: twenty, twenty-seven and fifty-five aren't prime.",
+     "caption": "21, 28 and 56 fail: 20, 27 and 55 aren't prime.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/bc505c6437fa78a0.wav",
+     "from": 1634,
+     "frames": 228
+    },
+    {
+     "text": "And two is one plus one, but one is not a prime.",
+     "caption": "And 2 is 1 + 1, but 1 is not a prime.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/dadbda691e5c6d24.wav",
+     "from": 1872,
+     "frames": 147
+    }
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5563,
+   "frames": 2180,
+   "lines": [
+    {
+     "text": "Last rule: one prime, one block. Three and seven both belong to the prime two.",
+     "caption": "Last rule: one prime, one block. 3 and 7 both belong to the prime 2.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/d423283539631cb9.wav",
+     "from": 0,
+     "frames": 196
+    },
+    {
+     "text": "One block: one hundred sixty-eight itself. So n is one hundred sixty-seven.",
+     "caption": "One block: 168 itself. So n is 167.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/2cafe2782ed1d65a.wav",
+     "from": 206,
+     "frames": 192
+    },
+    {
+     "text": "Two blocks: twelve times fourteen. That's n equals eleven times thirteen, one hundred forty-three.",
+     "caption": "Two blocks: 12 \u00d7 14. That's n = 11 \u00d7 13, 143.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/a6c9919d71b5db37.wav",
+     "from": 407,
+     "frames": 228
+    },
+    {
+     "text": "Four times forty-two gives three times forty-one, one hundred twenty-three.",
+     "caption": "4 \u00d7 42 gives 3 \u00d7 41, 123.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/5879fa895e4f6658.wav",
+     "from": 645,
+     "frames": 169
+    },
+    {
+     "text": "Seven times twenty-four gives two squared times twenty-three, ninety-two.",
+     "caption": "7 \u00d7 24 gives 2\u00b2 \u00d7 23, 92.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/c82541c780f6951f.wav",
+     "from": 824,
+     "frames": 196
+    },
+    {
+     "text": "Three blocks: three times four times fourteen gives two times three times thirteen, seventy-eight.",
+     "caption": "Three blocks: 3 \u00d7 4 \u00d7 14 gives 2 \u00d7 3 \u00d7 13, 78.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/402818a238a32330.wav",
+     "from": 1030,
+     "frames": 232
+    },
+    {
+     "text": "Four times six times seven gives three times five times two squared. That's sixty, our old friend!",
+     "caption": "4 \u00d7 6 \u00d7 7 gives 3 \u00d7 5 \u00d7 2\u00b2. That's 60, our old friend!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/d9806c792f52fded.wav",
+     "from": 1273,
+     "frames": 226
+    },
+    {
+     "text": "Three times seven times eight is out: three and seven both use the prime two.",
+     "caption": "3 \u00d7 7 \u00d7 8 is out: 3 and 7 both use the prime 2.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/d1113fd20739aaa9.wav",
+     "from": 1509,
+     "frames": 185
+    },
+    {
+     "text": "Four blocks? The smallest choice, three times four times six times eight, is already five hundred seventy-six.",
+     "caption": "Four blocks? The smallest choice, 3 \u00d7 4 \u00d7 6 \u00d7 8, is already 576.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/8ad7449561e7a963.wav",
+     "from": 1704,
+     "frames": 249
+    },
+    {
+     "text": "So six numbers in all. The answer is <short pause> A, six!",
+     "caption": "So six numbers in all. The answer is A, 6!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/5db3821b88042847.wav",
+     "from": 1963,
+     "frames": 164
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: sort by shape",
+   "from": 7743,
+   "frames": 1961,
+   "lines": [
+    {
+     "text": "Second way: sort the numbers by their shape, and check each shape.",
+     "caption": "Second way: sort the numbers by their shape, and check each shape.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/337160e0b0808c15.wav",
+     "from": 0,
+     "frames": 131
+    },
+    {
+     "text": "A prime p has divisor sum p plus one. One hundred sixty-seven is prime, so that's one.",
+     "caption": "A prime p has divisor sum p + 1. 167 is prime, so that's one.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/8c339d284555943e.wav",
+     "from": 141,
+     "frames": 227
+    },
+    {
+     "text": "For p times q, we need two factors of one hundred sixty-eight, each one more than a prime.",
+     "caption": "For p \u00d7 q, we need two factors of 168, each one more than a prime.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/82253a2e069a0b76.wav",
+     "from": 378,
+     "frames": 211
+    },
+    {
+     "text": "Of the six factor pairs, only four and forty-two, and twelve and fourteen, work.",
+     "caption": "Of the six factor pairs, only 4 and 42, and 12 and 14, work.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/593dd2fb5de6204f.wav",
+     "from": 599,
+     "frames": 187
+    },
+    {
+     "text": "With a square, one plus p plus p squared must divide one hundred sixty-eight. Only seven does, from two squared.",
+     "caption": "With a square, 1 + p + p\u00b2 must divide 168. Only 7 does, from 2\u00b2.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/a8808e43bea76773.wav",
+     "from": 796,
+     "frames": 294
+    },
+    {
+     "text": "Then twenty-four is left: one plus twenty-three, or four times six. That gives ninety-two and sixty.",
+     "caption": "Then 24 is left: 1 + 23, or 4 \u00d7 6. That gives 92 and 60.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/d08cd2fee2642aa5.wav",
+     "from": 1100,
+     "frames": 228
+    },
+    {
+     "text": "Three times eight is out. That three uses the prime two a second time.",
+     "caption": "3 \u00d7 8 is out. That 3 uses the prime 2 a second time.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/dc0e414e615fd05c.wav",
+     "from": 1339,
+     "frames": 162
+    },
+    {
+     "text": "Three different primes: only three, four and fourteen works. That gives seventy-eight.",
+     "caption": "Three different primes: only 3, 4 and 14 works. That gives 78.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/237bc3dd57965b67.wav",
+     "from": 1511,
+     "frames": 201
+    },
+    {
+     "text": "Same six numbers! When would you pick this way? To double-check that no shape is missed.",
+     "caption": "Same six numbers! When would you pick this way? To double-check that no shape is missed.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/42c4ec91e5fbd880.wav",
+     "from": 1722,
+     "frames": 185
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 9704,
+   "frames": 1776,
+   "lines": [
+    {
+     "text": "Choice B, seven, is what you'd get if you allowed three times seven times eight.",
+     "caption": "Choice B, 7, is what you'd get if you allowed 3 \u00d7 7 \u00d7 8.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/91d3ab697ed69795.wav",
+     "from": 0,
+     "frames": 181
+    },
+    {
+     "text": "But three and seven are both blocks of the prime two. One prime, one block!",
+     "caption": "But 3 and 7 are both blocks of the prime 2. One prime, one block!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/112c81e467acb5bd.wav",
+     "from": 191,
+     "frames": 192
+    },
+    {
+     "text": "Choice C, eight, is what you'd get if you also counted six times twenty-eight, and eight times twenty-one.",
+     "caption": "Choice C, 8, is what you'd get if you also counted 6 \u00d7 28, and 8 \u00d7 21.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/08164135f41919cb.wav",
+     "from": 392,
+     "frames": 235
+    },
+    {
+     "text": "Twenty-eight looks like one plus twenty-seven. Twenty-one looks like one plus four plus sixteen.",
+     "caption": "28 looks like 1 + 27. 21 looks like 1 + 4 + 16.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/2b2770ed67b9d188.wav",
+     "from": 637,
+     "frames": 254
+    },
+    {
+     "text": "But twenty-seven and four aren't prime, so neither one is a block.",
+     "caption": "But 27 and 4 aren't prime, so neither one is a block.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/96f94c10d5e56ba0.wav",
+     "from": 901,
+     "frames": 165
+    },
+    {
+     "text": "Choice D, nine, also lets in three times fifty-six. But fifty-six is one plus fifty-five, not a prime.",
+     "caption": "Choice D, 9, also lets in 3 \u00d7 56. But 56 is 1 + 55, not a prime.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/b1409480aa7a937e.wav",
+     "from": 1076,
+     "frames": 270
+    },
+    {
+     "text": "Choice E, ten, also counts two times eighty-four, as if two were a block.",
+     "caption": "Choice E, 10, also counts 2 \u00d7 84, as if 2 were a block.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/a077fc575ddb114c.wav",
+     "from": 1356,
+     "frames": 182
+    },
+    {
+     "text": "But two would need the prime one. And the divisor sum of one is just one.",
+     "caption": "But 2 would need the prime 1. And \u03c3(1) is just 1.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/90498d3cf0b798b5.wav",
+     "from": 1548,
+     "frames": 180
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: forty-two",
+   "from": 11480,
+   "frames": 227,
+   "lines": [
+    {
+     "text": "Your turn! How many positive integers n have sigma of n equal to forty-two?",
+     "caption": "Your turn! How many positive integers n have \u03c3(n) = 42?",
+     "file": "2026-12-01-divisors-sum-to-168/audio/d1a7cb8519767699.wav",
+     "from": 0,
+     "frames": 189
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 11707,
+   "frames": 239,
+   "lines": [
+    {
+     "text": "Pause the video and give it a go!",
+     "caption": "Pause the video and give it a go!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/aeb44623cef87e42.wav",
+     "from": 0,
+     "frames": 65
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Forty-two: the answer",
+   "from": 11946,
+   "frames": 964,
+   "lines": [
+    {
+     "text": "The blocks that divide forty-two are three, six, seven, fourteen and forty-two. Twenty-one is the trap again.",
+     "caption": "The blocks that divide 42 are 3, 6, 7, 14 and 42. 21 is the trap again.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/27aca85f0faa43bb.wav",
+     "from": 0,
+     "frames": 278
+    },
+    {
+     "text": "Forty-two alone gives forty-one. Three times fourteen gives two times thirteen, twenty-six.",
+     "caption": "42 alone gives 41. 3 \u00d7 14 gives 2 \u00d7 13, 26.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/05c3f77d41d97b8d.wav",
+     "from": 289,
+     "frames": 240
+    },
+    {
+     "text": "Six times seven gives five times two squared, twenty.",
+     "caption": "6 \u00d7 7 gives 5 \u00d7 2\u00b2, 20.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/47b52389b80fac23.wav",
+     "from": 539,
+     "frames": 173
+    },
+    {
+     "text": "So the answer is three numbers: twenty, twenty-six and forty-one!",
+     "caption": "So the answer is three numbers: 20, 26 and 41!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/952a13efc3220367.wav",
+     "from": 722,
+     "frames": 183
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 12910,
+   "frames": 555,
+   "lines": [
+    {
+     "text": "To undo a divisor sum, find the blocks, one plus p plus p squared and so on, that divide the target.",
+     "caption": "To undo a divisor sum, find the blocks (1 + p + p\u00b2 + \u2026) that divide the target.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/edc756f5d6cd31d5.wav",
+     "from": 0,
+     "frames": 256
+    },
+    {
+     "text": "Then multiply blocks to make the target, using each prime only once.",
+     "caption": "Then multiply blocks to make the target, using each prime only once.",
+     "file": "2026-12-01-divisors-sum-to-168/audio/765f7dc5859925b4.wav",
+     "from": 266,
+     "frames": 145
+    },
+    {
+     "text": "You have got this!",
+     "caption": "You have got this!",
+     "file": "2026-12-01-divisors-sum-to-168/audio/fe4895242fdabe4b.wav",
+     "from": 421,
+     "frames": 51
+    }
+   ]
+  }
+ ]
+}

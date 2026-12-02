@@ -1,0 +1,196 @@
+{
+ "title": "Sum of Divisors = 168: Find Every n | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 10-style puzzle: sigma of n is the sum of all the positive divisors of n.": "Today's AMC 10-style puzzle: σ(n) is the sum of all the positive divisors of n.",
+  "How many positive integers n have sigma of n equal to one hundred sixty-eight?": "How many positive integers n have σ(n) = 168?",
+  "So sigma of six is twelve. We want every n with sigma of n equal to one hundred sixty-eight.": "So σ(6) = 12. We want every n with σ(n) = 168.",
+  "Your turn! How many positive integers n have sigma of n equal to forty-two?": "Your turn! How many positive integers n have σ(n) = 42?",
+  "Make one bracket per prime power: one plus two plus four, one plus three, one plus five.": "Make one bracket per prime power: (1 + 2 + 4), (1 + 3), (1 + 5).",
+  "So each bracket is a building block: one plus p, or one plus p plus p squared, and so on.": "So each bracket is a building block: 1 + p, or 1 + p + p², and so on.",
+  "One hundred sixty-eight is two cubed times three times seven. Let's test its divisors.": "168 is 2³ × 3 × 7. Let's test its divisors.",
+  "With a square, one plus p plus p squared must divide one hundred sixty-eight. Only seven does, from two squared.": "With a square, 1 + p + p² must divide 168. Only 7 does, from 2².",
+  "To undo a divisor sum, find the blocks, one plus p plus p squared and so on, that divide the target.": "To undo a divisor sum, find the blocks (1 + p + p² + …) that divide the target.",
+  "Let's start with one example. Sixty is four times three times five.": "Let's start with one example. 60 is 4 × 3 × 5.",
+  "So the divisor sum is seven times four times six. That's one hundred sixty-eight! Sixty works.": "So the divisor sum is 7 × 4 × 6. That's 168! 60 works.",
+  "Three is one plus two. Four, six and eight are one plus three, five and seven.": "3 is 1 + 2. 4, 6 and 8 are 1 + 3, 1 + 5 and 1 + 7.",
+  "Twelve, fourteen and twenty-four are one plus eleven, thirteen and twenty-three. Primes again!": "12, 14 and 24 are 1 + 11, 1 + 13 and 1 + 23. Primes again!",
+  "Forty-two, eighty-four and one hundred sixty-eight are one plus forty-one, eighty-three and one hundred sixty-seven. All prime!": "42, 84 and 168 are 1 + 41, 1 + 83 and 1 + 167. All prime!",
+  "Longer blocks? One plus two plus four is seven, and it divides! Thirteen, fifteen, thirty-one, forty and the rest don't.": "Longer blocks? 1 + 2 + 4 is 7, and it divides! 13, 15, 31, 40 and the rest don't.",
+  "Twenty-one, twenty-eight and fifty-six fail: twenty, twenty-seven and fifty-five aren't prime.": "21, 28 and 56 fail: 20, 27 and 55 aren't prime.",
+  "And two is one plus one, but one is not a prime.": "And 2 is 1 + 1, but 1 is not a prime.",
+  "Two blocks: twelve times fourteen. That's n equals eleven times thirteen, one hundred forty-three.": "Two blocks: 12 × 14. That's n = 11 × 13, 143.",
+  "Four times forty-two gives three times forty-one, one hundred twenty-three.": "4 × 42 gives 3 × 41, 123.",
+  "Seven times twenty-four gives two squared times twenty-three, ninety-two.": "7 × 24 gives 2² × 23, 92.",
+  "Three blocks: three times four times fourteen gives two times three times thirteen, seventy-eight.": "Three blocks: 3 × 4 × 14 gives 2 × 3 × 13, 78.",
+  "Four times six times seven gives three times five times two squared. That's sixty, our old friend!": "4 × 6 × 7 gives 3 × 5 × 2². That's 60, our old friend!",
+  "Three times seven times eight is out: three and seven both use the prime two.": "3 × 7 × 8 is out: 3 and 7 both use the prime 2.",
+  "Four blocks? The smallest choice, three times four times six times eight, is already five hundred seventy-six.": "Four blocks? The smallest choice, 3 × 4 × 6 × 8, is already 576.",
+  "So six numbers in all. The answer is <short pause> A, six!": "So six numbers in all. The answer is A, 6!",
+  "A prime p has divisor sum p plus one. One hundred sixty-seven is prime, so that's one.": "A prime p has divisor sum p + 1. 167 is prime, so that's one.",
+  "For p times q, we need two factors of one hundred sixty-eight, each one more than a prime.": "For p × q, we need two factors of 168, each one more than a prime.",
+  "Of the six factor pairs, only four and forty-two, and twelve and fourteen, work.": "Of the six factor pairs, only 4 and 42, and 12 and 14, work.",
+  "Then twenty-four is left: one plus twenty-three, or four times six. That gives ninety-two and sixty.": "Then 24 is left: 1 + 23, or 4 × 6. That gives 92 and 60.",
+  "Three times eight is out. That three uses the prime two a second time.": "3 × 8 is out. That 3 uses the prime 2 a second time.",
+  "Three different primes: only three, four and fourteen works. That gives seventy-eight.": "Three different primes: only 3, 4 and 14 works. That gives 78.",
+  "Same six numbers! When would you pick this way? To double-check that no shape is missed.": "Same six numbers! When would you pick this way? To double-check that no shape is missed.",
+  "Choice B, seven, is what you'd get if you allowed three times seven times eight.": "Choice B, 7, is what you'd get if you allowed 3 × 7 × 8.",
+  "Choice C, eight, is what you'd get if you also counted six times twenty-eight, and eight times twenty-one.": "Choice C, 8, is what you'd get if you also counted 6 × 28, and 8 × 21.",
+  "Twenty-eight looks like one plus twenty-seven. Twenty-one looks like one plus four plus sixteen.": "28 looks like 1 + 27. 21 looks like 1 + 4 + 16.",
+  "Choice D, nine, also lets in three times fifty-six. But fifty-six is one plus fifty-five, not a prime.": "Choice D, 9, also lets in 3 × 56. But 56 is 1 + 55, not a prime.",
+  "Choice E, ten, also counts two times eighty-four, as if two were a block.": "Choice E, 10, also counts 2 × 84, as if 2 were a block.",
+  "But two would need the prime one. And the divisor sum of one is just one.": "But 2 would need the prime 1. And σ(1) is just 1.",
+  "Forty-two alone gives forty-one. Three times fourteen gives two times thirteen, twenty-six.": "42 alone gives 41. 3 × 14 gives 2 × 13, 26.",
+  "Six times seven gives five times two squared, twenty.": "6 × 7 gives 5 × 2², 20.",
+  "So the answer is three numbers: twenty, twenty-six and forty-one!": "So the answer is three numbers: 20, 26 and 41!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Guess first: how many numbers have divisors that add up to exactly one hundred sixty-eight?",
+    "More than five, or fewer? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: sigma of n is the sum of all the positive divisors of n.",
+    "How many positive integers n have sigma of n equal to one hundred sixty-eight?",
+    "Choice A: six. Choice B: seven. Choice C: eight. Choice D: nine. Choice E: ten."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "For example, the divisors of six are one, two, three and six. They add up to twelve.",
+    "So sigma of six is twelve. We want every n with sigma of n equal to one hundred sixty-eight.",
+    "Since n is one of its own divisors, n is below one hundred sixty-eight. Trying them all is slow!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-formula",
+   "chapter": "Solution 1: building blocks",
+   "hold": 0.6,
+   "lines": [
+    "Let's start with one example. Sixty is four times three times five.",
+    "Make one bracket per prime power: one plus two plus four, one plus three, one plus five.",
+    "Multiply the brackets out, and you get every divisor of sixty exactly once.",
+    "So the divisor sum is seven times four times six. That's one hundred sixty-eight! Sixty works.",
+    "So each bracket is a building block: one plus p, or one plus p plus p squared, and so on."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 0.6,
+   "lines": [
+    "Our blocks must multiply to one hundred sixty-eight, so each block divides it.",
+    "One hundred sixty-eight is two cubed times three times seven. Let's test its divisors.",
+    "Three is one plus two. Four, six and eight are one plus three, five and seven.",
+    "Twelve, fourteen and twenty-four are one plus eleven, thirteen and twenty-three. Primes again!",
+    "Forty-two, eighty-four and one hundred sixty-eight are one plus forty-one, eighty-three and one hundred sixty-seven. All prime!",
+    "Longer blocks? One plus two plus four is seven, and it divides! Thirteen, fifteen, thirty-one, forty and the rest don't.",
+    "Twenty-one, twenty-eight and fifty-six fail: twenty, twenty-seven and fifty-five aren't prime.",
+    "And two is one plus one, but one is not a prime."
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 1.0,
+   "lines": [
+    "Last rule: one prime, one block. Three and seven both belong to the prime two.",
+    "One block: one hundred sixty-eight itself. So n is one hundred sixty-seven.",
+    "Two blocks: twelve times fourteen. That's n equals eleven times thirteen, one hundred forty-three.",
+    "Four times forty-two gives three times forty-one, one hundred twenty-three.",
+    "Seven times twenty-four gives two squared times twenty-three, ninety-two.",
+    "Three blocks: three times four times fourteen gives two times three times thirteen, seventy-eight.",
+    "Four times six times seven gives three times five times two squared. That's sixty, our old friend!",
+    "Three times seven times eight is out: three and seven both use the prime two.",
+    "Four blocks? The smallest choice, three times four times six times eight, is already five hundred seventy-six.",
+    "So six numbers in all. The answer is <short pause> A, six!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by shape",
+   "hold": 1.0,
+   "lines": [
+    "Second way: sort the numbers by their shape, and check each shape.",
+    "A prime p has divisor sum p plus one. One hundred sixty-seven is prime, so that's one.",
+    "For p times q, we need two factors of one hundred sixty-eight, each one more than a prime.",
+    "Of the six factor pairs, only four and forty-two, and twelve and fourteen, work.",
+    "With a square, one plus p plus p squared must divide one hundred sixty-eight. Only seven does, from two squared.",
+    "Then twenty-four is left: one plus twenty-three, or four times six. That gives ninety-two and sixty.",
+    "Three times eight is out. That three uses the prime two a second time.",
+    "Three different primes: only three, four and fourteen works. That gives seventy-eight.",
+    "Same six numbers! When would you pick this way? To double-check that no shape is missed."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, seven, is what you'd get if you allowed three times seven times eight.",
+    "But three and seven are both blocks of the prime two. One prime, one block!",
+    "Choice C, eight, is what you'd get if you also counted six times twenty-eight, and eight times twenty-one.",
+    "Twenty-eight looks like one plus twenty-seven. Twenty-one looks like one plus four plus sixteen.",
+    "But twenty-seven and four aren't prime, so neither one is a block.",
+    "Choice D, nine, also lets in three times fifty-six. But fifty-six is one plus fifty-five, not a prime.",
+    "Choice E, ten, also counts two times eighty-four, as if two were a block.",
+    "But two would need the prime one. And the divisor sum of one is just one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: forty-two",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many positive integers n have sigma of n equal to forty-two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Forty-two: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The blocks that divide forty-two are three, six, seven, fourteen and forty-two. Twenty-one is the trap again.",
+    "Forty-two alone gives forty-one. Three times fourteen gives two times thirteen, twenty-six.",
+    "Six times seven gives five times two squared, twenty.",
+    "So the answer is three numbers: twenty, twenty-six and forty-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "To undo a divisor sum, find the blocks, one plus p plus p squared and so on, that divide the target.",
+    "Then multiply blocks to make the target, using each prime only once.",
+    "You have got this!"
+   ]
+  }
+ ]
+}
