@@ -49,7 +49,7 @@ Slug: `videos/<YYYY-MM-DD>-screen-<slug end>/`. Claims must match what the scree
    Use `"captions"` overrides when digits fight the on-screen words ("five more minutes").
    `python3 .claude/skills/math-explainer/scripts/tts.py <slug>/short --check` (`GOOGLE_API_KEY` must be in the environment).
 4. **"Vantee" pronunciation.** Say the name only in the intro line. tts.py re-rolls any new line containing "Vantee" until
-   `name_check` passes (VAN-tee: /æ/, /v/, /t/), so a WAV that exists has passed. Still run
+   `name_check` passes 3 runs in a row (`NAME_VOTES`, VAN-tee: /æ/, /v/, /t/) and the transcript matches the line, so a WAV that exists has passed. Still run
    `python3 .claude/skills/math-explainer/scripts/name_check.py <slug>/short` twice (a single miss is check-model noise; a repeat is real:
    delete the WAV and rerun tts.py) and ask the user to listen to that line once.
 5. **Short.tsx** `studio/src/videos/<slug>/short/Short.tsx` — the message is "Vantee is a screen time app", never "a video tool":

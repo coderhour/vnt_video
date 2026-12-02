@@ -47,6 +47,7 @@ PRONOUNCE = {"144": "the cardinal number one hundred forty-four (Mandarin: yì b
 # The only line an explainer says the name in: recorded once, checked (name_check.py), and reused by every video, because
 # fresh takes keep coming out as "Banti", "Vancy" or "Van Johnson". Any other new line with the name (marketing shorts) is
 # re-rolled in main() until name_check passes. Re-record: delete the WAV and run make_name_lines.py.
+NAME_VOTES = 3  # a new take with the name is kept only when this many name_check runs in a row pass
 NAME_LINES = {"Hi, I'm Vantee.": "brand/voice/en-hi-im-vantee.wav", "你好，我是Vantee！": "brand/voice/zh-hi-im-vantee.wav"}
 
 
@@ -351,11 +352,18 @@ def main():
             print("tts:", text[:70], file=sys.stderr)
             data = synth(text, voice, st)
             if lang == "en" and "Vantee" in text:  # fresh takes drift to Banti/Vancy: re-roll until name_check passes
+                # ponytail: one pass is not enough: the check model is noisy and passed takes the user heard as wrong
+                # (2026-12-01). A take is kept only if NAME_VOTES checks in a row pass; the first miss re-rolls it.
                 tmp = f.with_suffix(".take.wav")
-                for take in range(1, 9):
+                for take in range(1, 13):
                     tmp.write_bytes(data)
-                    ok, got = name_check.check(tmp)
-                    print(f"  name take {take}: {'ok' if ok else 'BAD'} {got}", file=sys.stderr)
+                    for vote in range(NAME_VOTES):
+                        ok, got = name_check.check(tmp)
+                        if not ok:
+                            break
+                    if ok and (miss := diff(text, transcribe(tmp))):  # the name can pass while running into the next word ("Vantee finds" heard as "identifies")
+                        ok, got = False, miss
+                    print(f"  name take {take}: {'ok' if ok else 'BAD'} ({vote + ok}/{NAME_VOTES}) {got}", file=sys.stderr)
                     if ok:
                         break
                     data = synth(text, voice, st)

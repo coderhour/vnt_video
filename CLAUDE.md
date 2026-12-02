@@ -22,6 +22,10 @@ This is the video generation project for Vantee. The Vantee code repo is located
     no link). Shared layout `studio/src/videos/2026-11-29-battles-ipad-fight/short/Short.tsx` (`makeBattles`); family scenes are
     AI stills from `tools/gen_image.py` (Gemini, hook still as the reference for the rest); a short's optional `ShortCover34` export
     = `<slug>-cover-3x4` (1080×1440 Xiaohongshu cover).
+  - parent series "Math Practice Without the Daily Struggle" (folder of that name, Math Coach acquisition reels, brief with all 8 reels:
+    `videos/2026-12-01-math-plan-workbook/brief.md`): EN short-only, the Battles layout restyled via `makeBattles(defs, 'en', MATH)`
+    (`MATH` = series label / purple accent / navy shade, in `studio/src/videos/2026-12-01-math-plan-workbook/short/Short.tsx`);
+    app beats are real captures cropped to 2360×1640 for `IPad`. No "free math skill check" CTA except for contests (vnt `math-coach-page`).
   - optional `fanzhuo/` (AMC 8 · 饭桌一问, *-zh formula videos): Xiaohongshu / WeChat image note for PARENTS: one question
     a parent can say at dinner (one sentence, small numbers, no paper, a built-in trap), answer, follow-up, a pointer to the
     video, "回复「练习」" CTA; `NN.png` (XHS), `wechat-04/05.png`, `practice-00/01.png` (DM / 公众号 auto-reply sheet), `note.md`

@@ -18,12 +18,13 @@ export const SLUG = '2026-11-29-battles-ipad-fight';
 const PIANO = staticFile('brand/music/piano-reflections.mp3');
 const PILOT = (f: string) => staticFile(`2026-11-23-screen-five-more-minutes/img/${f}.png`);
 type Lang = 'en' | 'zh';
+const GREEN = '#5dffb4';
 const font = (l: Lang) => (l === 'zh' ? ZH_FONT : BALOO);
 
 /** One scene: a still (Ken Burns from `kb[0]` to `kb[1]` = [scale, x%, y%]), a headline (`\n` breaks, `*word*` = green), an overlay. */
 export type Def = { img: string; kb?: [number, number, number][]; dim?: number; blur?: boolean; head?: string; overlay?: React.FC<{ s: Scene }>; full?: React.FC<{ s: Scene }> };
 
-const Photo: React.FC<{ src: string; len: number; kb: [number, number, number][]; dim: number; blur?: boolean }> = ({ src, len, kb, dim, blur }) => {
+const Photo: React.FC<{ src: string; len: number; kb: [number, number, number][]; dim: number; blur?: boolean; tint: string }> = ({ src, len, kb, dim, blur, tint }) => {
   const fr = useCurrentFrame();
   const p = Math.min(1, fr / Math.max(1, len));
   const [a, b] = kb;
@@ -33,13 +34,13 @@ const Photo: React.FC<{ src: string; len: number; kb: [number, number, number][]
     <AbsoluteFill style={{ opacity: inP, overflow: 'hidden' }}>
       <Img src={src} style={{ width: '100%', height: '100%', objectFit: 'cover', transformOrigin: `${x}% ${y}%`, transform: `scale(${z})`, filter: blur ? 'blur(18px) brightness(0.9)' : undefined }} />
       {/* top + bottom shade so white type reads on any still */}
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(20,14,8,${0.55 + dim}) 0%, rgba(20,14,8,${0.15 + dim}) 34%, rgba(20,14,8,${dim}) 55%, rgba(20,14,8,${0.6 + dim}) 82%, rgba(20,14,8,0.85) 100%)` }} />
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(${tint},${0.55 + dim}) 0%, rgba(${tint},${0.15 + dim}) 34%, rgba(${tint},${dim}) 55%, rgba(${tint},${0.6 + dim}) 82%, rgba(${tint},0.85) 100%)` }} />
     </AbsoluteFill>
   );
 };
 
-/** Headline: lines rise in one by one; *word* = Vantee green. */
-export const Head: React.FC<{ text: string; lang: Lang; size?: number }> = ({ text, lang, size = lang === 'zh' ? 92 : 98 }) => {
+/** Headline: lines rise in one by one; *word* = the accent (Vantee green by default). */
+export const Head: React.FC<{ text: string; lang: Lang; size?: number; accent?: string }> = ({ text, lang, size = lang === 'zh' ? 92 : 98, accent = GREEN }) => {
   const fr = useCurrentFrame();
   return (
     <div style={{ position: 'absolute', left: 60, width: 880, top: 300 }}>
@@ -47,7 +48,7 @@ export const Head: React.FC<{ text: string; lang: Lang; size?: number }> = ({ te
         const p = ramp(fr, 4 + i * 8, 20, EASE.out);
         return (
           <div key={i} style={{ fontFamily: font(lang), fontWeight: 900, fontSize: size, lineHeight: 1.12, color: '#fff', textShadow: '0 4px 24px rgba(0,0,0,0.55)', opacity: p, transform: `translateY(${(1 - p) * 30}px)`, filter: p > 0.99 ? undefined : `blur(${(1 - p) * 10}px)` }}>
-            {ln.split(/(\*[^*]+\*)/).map((w, k) => (w.startsWith('*') ? <span key={k} style={{ color: '#5dffb4' }}>{w.slice(1, -1)}</span> : w))}
+            {ln.split(/(\*[^*]+\*)/).map((w, k) => (w.startsWith('*') ? <span key={k} style={{ color: accent }}>{w.slice(1, -1)}</span> : w))}
           </div>
         );
       })}
@@ -56,11 +57,11 @@ export const Head: React.FC<{ text: string; lang: Lang; size?: number }> = ({ te
 };
 
 /** Series header on every frame: the logo (CN render: no ".ai") + the series name. */
-const Header: React.FC<{ lang: Lang }> = ({ lang }) => (
+const Header: React.FC<{ lang: Lang; series?: string }> = ({ lang, series }) => (
   <div style={{ position: 'absolute', left: 60, top: 200, display: 'flex', alignItems: 'center', gap: 22 }}>
     <div style={{ background: '#fff', borderRadius: 999, padding: '10px 26px 16px 18px', display: 'flex' }}><BrandMark size={34} /></div>
     <span style={{ fontFamily: lang === 'zh' ? ZH_FONT : NUNITO, fontSize: 30, fontWeight: 800, color: 'rgba(255,255,255,0.92)', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
-      {lang === 'zh' ? '屏幕时间 · 不再天天吵' : 'Screen Time Without the Daily Battles'}
+      {series ?? (lang === 'zh' ? '屏幕时间 · 不再天天吵' : 'Screen Time Without the Daily Battles')}
     </span>
   </div>
 );
@@ -84,7 +85,8 @@ const LineCaptions: React.FC<{ tl: Timeline; lang: Lang }> = ({ tl, lang }) => {
   return null;
 };
 
-export const makeBattles = (defs: Record<string, Def>, lang: Lang): React.FC<{ timeline: Timeline | null }> => ({ timeline: tl }) => {
+/** `o` restyles the layout for another series (default = the Battles look): header label, headline accent, photo shade rgb. */
+export const makeBattles = (defs: Record<string, Def>, lang: Lang, o: { series?: string; accent?: string; tint?: string } = {}): React.FC<{ timeline: Timeline | null }> => ({ timeline: tl }) => {
   if (!tl) return null;
   return (
     <AbsoluteFill style={{ background: '#140e08', fontFamily: NUNITO }}>
@@ -98,16 +100,16 @@ export const makeBattles = (defs: Record<string, Def>, lang: Lang): React.FC<{ t
         const Full = d.full, Ov = d.overlay;
         return (
           <Sequence key={s.id} from={s.from} durationInFrames={s.frames + (i + 1 < tl.scenes.length ? 12 : 0)} layout="none">
-            <Photo src={d.img} len={s.frames} kb={d.kb ?? [[1.02, 50, 50], [1.12, 50, 40]]} dim={d.dim ?? 0} blur={d.blur} />
+            <Photo src={d.img} len={s.frames} kb={d.kb ?? [[1.02, 50, 50], [1.12, 50, 40]]} dim={d.dim ?? 0} blur={d.blur} tint={o.tint ?? '20,14,8'} />
             {i > 0 && <Sfx at={0} src={SFX.whoosh} volume={0.12} />}
             {Full ? <Full s={s} /> : <>
-              {d.head && <Head text={d.head} lang={lang} />}
+              {d.head && <Head text={d.head} lang={lang} accent={o.accent} />}
               {Ov && <Ov s={s} />}
             </>}
           </Sequence>
         );
       })}
-      <Header lang={lang} />
+      <Header lang={lang} series={o.series} />
       <LineCaptions tl={tl} lang={lang} />
     </AbsoluteFill>
   );
@@ -237,13 +239,13 @@ export const Short = makeBattles({
 }, 'en');
 
 /** Cover (1080x1920): the hook still, the brief's cover title + small line, the brand. */
-export const BattlesCover: React.FC<{ src: string; title: string; sub: string; lang: Lang; h?: number }> = ({ src, title, sub, lang, h = 1920 }) => (
+export const BattlesCover: React.FC<{ src: string; title: string; sub: string; lang: Lang; h?: number; accent?: string; size?: number }> = ({ src, title, sub, lang, h = 1920, accent = GREEN, size = lang === 'zh' ? 124 : 112 }) => (
   <AbsoluteFill style={{ background: '#140e08', fontFamily: NUNITO }}>
     <Img src={src} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 60%' }} />
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(20,14,8,0.75) 0%, rgba(20,14,8,0.25) 45%, rgba(20,14,8,0) 60%, rgba(20,14,8,0.6) 100%)' }} />
     <div style={{ position: 'absolute', left: 60, width: 960, top: h > 1500 ? 260 : 90 }}>
-      <div style={{ fontFamily: font(lang), fontWeight: 900, fontSize: lang === 'zh' ? 124 : 112, lineHeight: 1.1, color: '#fff', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>
-        {title.split('\n').map((l, i) => <div key={i}>{l.split(/(\*[^*]+\*)/).map((w, k) => (w.startsWith('*') ? <span key={k} style={{ color: '#5dffb4' }}>{w.slice(1, -1)}</span> : w))}</div>)}
+      <div style={{ fontFamily: font(lang), fontWeight: 900, fontSize: size, lineHeight: 1.1, color: '#fff', textShadow: '0 6px 30px rgba(0,0,0,0.6)' }}>
+        {title.split('\n').map((l, i) => <div key={i}>{l.split(/(\*[^*]+\*)/).map((w, k) => (w.startsWith('*') ? <span key={k} style={{ color: accent }}>{w.slice(1, -1)}</span> : w))}</div>)}
       </div>
       <div style={{ marginTop: 30, display: 'inline-block', fontFamily: lang === 'zh' ? ZH_FONT : NUNITO, fontWeight: 900, fontSize: lang === 'zh' ? 54 : 48, color: T.ink, background: '#fff', borderRadius: 20, padding: '12px 28px' }}>{sub}</div>
     </div>
