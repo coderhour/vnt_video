@@ -24,6 +24,8 @@ exec >"$out/$m.log" 2>&1
 trap '[ -f "$out/$m.done" ] || touch "$out/$m.failed"' EXIT
 set -e
 
+# safety net: Remotion bundles left in /tmp by killed processes (a killed run never deletes its own; 1.5 TB on 2026-12-01)
+find "${TMPDIR:-/tmp}" -maxdepth 1 -name 'remotion-webpack-bundle-*' -mmin +120 -exec rm -rf {} + 2>/dev/null || true
 locks=/tmp/vnt-render-locks; mkdir -p "$locks"
 echo "waiting for a render slot $(date +%T)"
 long_waiting() {  # a full video whose log still ends at "waiting for a render slot"
@@ -38,7 +40,7 @@ while :; do  # full videos go first, but a short stops yielding after 15 min so 
 done
 echo "rendering $(date +%T)"
 cd "$root/studio"
-npx remotion render src/index.ts "$comp" "$out/$name.raw.mp4" --concurrency=4 "${props[@]}"
+npx remotion render src/index.ts "$comp" "$out/$name.raw.mp4" --concurrency=4 "${props[@]}" < /dev/null
 exec 9>&-  # free the slot before the cheap ffmpeg steps
 
 ffmpeg -y -loglevel error -i "$out/$name.raw.mp4" -c:v copy \
@@ -46,7 +48,7 @@ ffmpeg -y -loglevel error -i "$out/$name.raw.mp4" -c:v copy \
 rm "$out/$name.raw.mp4"
 if [ "$name" = video ]; then  # poster.jpg = the YouTube thumbnail: the designed Thumb still if the video exports one
   if grep -q 'export const Thumb' "src/videos/$slug/Composition.tsx"; then
-    npx remotion still src/index.ts "$slug-thumb" "$out/poster.jpg" --image-format=jpeg --jpeg-quality=92 "${props[@]}" ||
+    npx remotion still src/index.ts "$slug-thumb" "$out/poster.jpg" --image-format=jpeg --jpeg-quality=92 "${props[@]}" < /dev/null ||
       ffmpeg -y -loglevel error -ss "$poster" -i "$out/video.mp4" -frames:v 1 "$out/poster.jpg"  # never lose a finished video to a bad Thumb
   else
     ffmpeg -y -loglevel error -ss "$poster" -i "$out/video.mp4" -frames:v 1 "$out/poster.jpg"

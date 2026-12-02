@@ -249,10 +249,15 @@ In `studio/src/videos/<slug>/Composition.tsx`:
 - Put each scene in a `<Sequence from durationInFrames>`, and each line's `<Audio>` at its `from`.
 - Drive animation timing from line frames so the visuals land on the words.
 - Export `SLUG` and `Video` from the Composition.tsx. `Root.tsx` registers every `videos/*/Composition.tsx` automatically; don't edit it.
-- Check key frames with `VNT_ONLY=<slug> npx remotion still src/index.ts <slug> out.jpg --frame=N` while building (`VNT_ONLY` bundles
-  only your video: ~5 s instead of ~65 s for all of them; `render.sh` sets it itself). Don't run a full-project `tsc`: it checks every video. Don't render the whole
-  video to look at one frame. Render a still near the end of every line (about 2 s each), tile 4 of
-  them into one image with ffmpeg `xstack`, and look at every sheet.
+- Check frames with `studio/stills.mjs` (from `studio/`; one bundle of only your video and one browser for all stills, ~15 s for a whole video):
+  `node stills.mjs <slug> --out <dir> --lines --sheets < /dev/null` renders a half-scale still near the end of every line and tiles them
+  4 per sheet (`sheet-00.jpg`, …); look at every sheet. `--scenes id,id` limits it to scenes you changed, `--frames 120,480` picks frames,
+  `--comp <slug>-thumb --scale 1` checks the Thumb. For one frame, `VNT_ONLY=<slug> npx remotion still src/index.ts <slug> out.jpg --frame=N < /dev/null`
+  is fine (`VNT_ONLY`: only your video is bundled; `render.sh` sets it itself).
+  **Never** call `@remotion/bundler`'s `bundle()` yourself or run `npx remotion bundle`: each deep-copies the 3.9 GB `public/` folder
+  into a new folder, and a killed run never deletes it (1.5 TB filled the disk on 2026-12-01). **Always** give `npx remotion` `< /dev/null`:
+  an unknown composition id otherwise waits on a prompt forever (84 hung processes). Don't run a full-project `tsc`: it checks every video.
+  Don't render the whole video to look at one frame.
 - Layout traps found on the first video:
   - keep the stage above y ≈ 860, because the captions own the bottom;
   - give each piece of text its own slot so labels never overlap;
@@ -310,7 +315,7 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   not "How Long?"). At most 3–4 words on it; a 4th–5th word is a grey smear at feed size. `render.sh` renders it (`<slug>-thumb`, 1280×720) into `poster.jpg`;
   without a `Thumb` it falls back to a frame grab at `<poster_seconds>`. Look at it at phone size (scale 0.25): is the
   hook readable and the figure clear? For a published video, re-render with
-  `VNT_ONLY=<slug> npx remotion still src/index.ts <slug>-thumb ../videos/<slug>/poster.jpg --image-format=jpeg` (from `studio/`) and
+  `VNT_ONLY=<slug> npx remotion still src/index.ts <slug>-thumb ../videos/<slug>/poster.jpg --image-format=jpeg < /dev/null` (from `studio/`) and
   run `python3 tools/youtube.py thumb <slug>`. Uploads save `"thumbnail": "set" | "failed: …"` in meta.json; the site
   warns when it isn't set.
 - `videos/<slug>/meta.json`:
