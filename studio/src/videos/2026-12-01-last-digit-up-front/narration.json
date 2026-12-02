@@ -1,0 +1,164 @@
+{
+ "title": "Last Digit to the Front: 4/3 as Large? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Arjun moves his last digit up front. His number grows by exactly a third!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Move the ones digit of three hundred eighty-five to the front, and you get five hundred thirty-eight.",
+    "Now take every three-digit number whose ones digit isn't zero.",
+    "For how many does that move give a number exactly four over three as large?",
+    "One, seven, eight, nine, or ten?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Four over three as large means the new number is the old one, plus a third of it.",
+    "We're counting numbers. And remember, a three-digit number can't start with zero."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: place value",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's split the number. Call the front two digits F, and the last digit L.",
+    "The old number is ten F plus L. For three hundred eighty-five, that's ten times thirty-eight, plus five.",
+    "After the move, L sits in the hundreds place. The new number is one hundred times L plus F."
+   ]
+  },
+  {
+   "id": "sol1-equation",
+   "hold": 0.6,
+   "lines": [
+    "Four over three as large means three times the new number equals four times the old.",
+    "That's three hundred times L plus three F on one side, and forty F plus four times L on the other.",
+    "Take four times L and three F from both sides. Two hundred ninety-six times L equals thirty-seven F.",
+    "And two hundred ninety-six is eight times thirty-seven! So the front F is eight times the last digit."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.0,
+   "lines": [
+    "Last digit one gives a front of eight, just one digit. Eighty-one isn't a three-digit number.",
+    "Last digit two gives a front of sixteen. One hundred sixty-two becomes two hundred sixteen, a third bigger. It works!",
+    "The rest: two hundred forty-three, three hundred twenty-four, four hundred five, four hundred eighty-six, five hundred sixty-seven, six hundred forty-eight, seven hundred twenty-nine.",
+    "The last digit runs from two up to nine. So the number of answers is…",
+    "Eight!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one seed pair",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster view. F is eight times L, so the number is eighty times L, plus L, which is eighty-one times L.",
+    "And the new number is one hundred times L plus eight times L, which is one hundred eight times L.",
+    "With L equal to one, zero eighty-one becomes one hundred eight. That's our seed pair!",
+    "Times two gives one hundred sixty-two and two hundred sixteen. Times nine gives seven hundred twenty-nine and nine hundred seventy-two.",
+    "Times ten gives eight hundred ten, which ends in zero. So only two times up to nine times work.",
+    "When would you pick this? When one rule links the digits: find the smallest case, then scale up."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, nine, comes from letting L be one, with a front of zero eight.",
+    "But zero eight one is just eighty-one, a two-digit number. It doesn't count.",
+    "Choice E, ten: that's what you'd get if you let L run over all ten digits.",
+    "But L can't be zero, and L equal to one fails too.",
+    "Choice B, seven: that's what you'd get from nine minus two. Counting both ends, it's eight.",
+    "Choice A, one: that's what you'd get if you found one hundred sixty-two and stopped looking.",
+    "The pattern keeps going, all the way up to seven hundred twenty-nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now take four-digit numbers whose ones digit isn't zero.",
+    "Move the ones digit to the front, and the number becomes exactly seven over four as large.",
+    "How many such numbers are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Now the front F has three digits. Old number: ten F plus L. New number: one thousand times L, plus F.",
+    "Four times the new equals seven times the old: four thousand times L plus four F equals seventy F plus seven times L.",
+    "That leaves three thousand nine hundred ninety-three times L equals sixty-six F.",
+    "Both sides share thirty-three. Three thousand nine hundred ninety-three is thirty-three times one hundred twenty-one.",
+    "And sixty-six is thirty-three times two.",
+    "Divide both sides by thirty-three: one hundred twenty-one times L equals two F.",
+    "F is one hundred twenty-one times L, over two. And F has to be a whole number.",
+    "One hundred twenty-one is odd, so the last digit L must be even: two, four, six or eight.",
+    "That gives twelve twelve, twenty-four twenty-four, thirty-six thirty-six, and forty-eight forty-eight. The count is…",
+    "Four numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: write the number by place value, before and after the move.",
+    "Then the ratio becomes one rule linking the digits, like front equals eight times last.",
+    "Pick any three-digit number, move its last digit to the front, and compare. Keep those digits moving!"
+   ]
+  }
+ ],
+ "captions": {
+  "For how many does that move give a number exactly four over three as large?": "For how many does that move give a number exactly 4/3 as large?",
+  "Four over three as large means the new number is the old one, plus a third of it.": "4/3 as large means the new number is the old one, plus a third of it.",
+  "Four over three as large means three times the new number equals four times the old.": "4/3 as large means 3 times the new number equals 4 times the old.",
+  "The rest: two hundred forty-three, three hundred twenty-four, four hundred five, four hundred eighty-six, five hundred sixty-seven, six hundred forty-eight, seven hundred twenty-nine.": "The rest: 243, 324, 405, 486, 567, 648, 729.",
+  "With L equal to one, zero eighty-one becomes one hundred eight. That's our seed pair!": "With L equal to 1, 081 becomes 108. That's our seed pair!",
+  "Choice D, nine, comes from letting L be one, with a front of zero eight.": "Choice D, 9, comes from letting L be 1, with a front of 08.",
+  "But zero eight one is just eighty-one, a two-digit number. It doesn't count.": "But 081 is just 81, a two-digit number. It doesn't count.",
+  "Move the ones digit to the front, and the number becomes exactly seven over four as large.": "Move the ones digit to the front, and the number becomes exactly 7/4 as large.",
+  "That gives twelve twelve, twenty-four twenty-four, thirty-six thirty-six, and forty-eight forty-eight. The count is…": "That gives 1212, 2424, 3636, and 4848. The count is…",
+  "Move the ones digit of three hundred eighty-five to the front, and you get five hundred thirty-eight.": "Move the ones digit of 385 to the front, and you get 538.",
+  "The old number is ten F plus L. For three hundred eighty-five, that's ten times thirty-eight, plus five.": "The old number is 10 F plus L. For 385, that's 10 times 38, plus 5.",
+  "Last digit one gives a front of eight, just one digit. Eighty-one isn't a three-digit number.": "Last digit 1 gives a front of 8, just one digit. 81 isn't a three-digit number.",
+  "Last digit two gives a front of sixteen. One hundred sixty-two becomes two hundred sixteen, a third bigger. It works!": "Last digit 2 gives a front of 16. 162 becomes 216, a third bigger. It works!",
+  "Times two gives one hundred sixty-two and two hundred sixteen. Times nine gives seven hundred twenty-nine and nine hundred seventy-two.": "Times 2 gives 162 and 216. Times 9 gives 729 and 972.",
+  "Times ten gives eight hundred ten, which ends in zero. So only two times up to nine times work.": "Times 10 gives 810, which ends in 0. So only 2 times up to 9 times work.",
+  "Choice A, one: that's what you'd get if you found one hundred sixty-two and stopped looking.": "Choice A, 1: that's what you'd get if you found 162 and stopped looking.",
+  "The pattern keeps going, all the way up to seven hundred twenty-nine.": "The pattern keeps going, all the way up to 729."
+ }
+}

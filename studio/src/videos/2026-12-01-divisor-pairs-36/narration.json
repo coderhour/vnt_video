@@ -1,0 +1,150 @@
+{
+ "title": "Divisor Pairs of 36 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Theo pairs up divisors of thirty-six, so the smaller one divides the bigger one."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. Take two different positive divisors of thirty-six.",
+    "In how many such pairs does the smaller number divide the larger number?",
+    "Is it eighteen, twenty-five, twenty-seven, thirty-six, or forty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So the two divisors can't be the same, and the small one must go into the big one evenly.",
+    "Four and twelve work, because twelve is three fours. Four and six don't work."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-divisors",
+   "chapter": "Solution 1: make a list",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, let's find the divisors of thirty-six, in pairs that multiply to thirty-six.",
+    "One and thirty-six, two and eighteen, three and twelve, four and nine, and six times six.",
+    "That's nine divisors. Now, for each divisor, let's count the bigger ones it divides."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.6,
+   "lines": [
+    "One divides every number, so it pairs with all eight others.",
+    "Two divides four, six, twelve, eighteen and thirty-six. That's five.",
+    "Three divides six, nine, twelve, eighteen and thirty-six. Five again.",
+    "Four divides only twelve and thirty-six: two. Six divides twelve, eighteen and thirty-six: three.",
+    "Nine divides eighteen and thirty-six, so that is two. Twelve and eighteen each divide only thirty-six.",
+    "Thirty-six is the biggest, so it starts no pairs.",
+    "Add eight, five, five, two, three, two, one and one. The total is <short pause>",
+    "Twenty-seven pairs!"
+   ]
+  },
+  {
+   "id": "sol2-grid",
+   "chapter": "Solution 2: the divisor grid",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster way. Thirty-six is two squared times three squared.",
+    "So every divisor is a power of two times a power of three. Let's put them in a grid.",
+    "Across go the powers of two: one, two, four. Down go the powers of three: one, three, nine.",
+    "Each box holds the product. For example, two times nine is eighteen.",
+    "A small number divides a big one when the big one has at least as many twos AND threes.",
+    "So on the grid, the big one is never further left, and never further up."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "Start with the twos. How many twos go in the small number, and how many in the big one?",
+    "Equal counts: zero and zero, one and one, two and two. Going up: zero and one, zero and two, one and two.",
+    "That's six ways for the twos. The threes work the same way, so they have six ways too.",
+    "Six times six is thirty-six pairs. But wait: some of them use the same number twice!",
+    "Same twos AND same threes means the same divisor, like twelve with twelve. That's three times three, nine pairs.",
+    "Take them away: thirty-six minus nine is twenty-seven, the same answer!",
+    "When would you pick this one? When a number has too many divisors to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Thirty-six is the trap next door. It counts each divisor paired with itself, like twelve with twelve.",
+    "But the question says different divisors, so those nine self-pairs must go.",
+    "Forty-five adds the nine self-pairs instead of taking them away: thirty-six plus nine.",
+    "Twenty-five is what you'd get if you threw out one same-count way for each prime: five times five.",
+    "But that throws out good pairs like two and six, where the twos match but the threes don't.",
+    "Eighteen is what you'd get if you halved thirty-six, thinking each pair was counted twice.",
+    "But the smaller number always came first, so every pair was counted just once."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: divisors of twenty-four",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Two different divisors of twenty-four. How many pairs have the smaller dividing the larger?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Twenty-four: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Twenty-four is two cubed times three. The small one gets zero to three twos, the big one at least as many.",
+    "That's four plus three plus two plus one, ten ways. The threes: zero and zero, zero and one, one and one.",
+    "Three ways. Ten times three is thirty. Same twos and same threes: four times two, eight self-pairs. That leaves <short pause>",
+    "Twenty-two pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: write each divisor as prime powers, count each prime's choices, and multiply.",
+    "Then take away the pairs the question doesn't allow.",
+    "Try a grid for your favorite number, and hunt for dividing pairs. Have a great day!"
+   ]
+  }
+ ],
+ "captions": {
+  "Equal counts: zero and zero, one and one, two and two. Going up: zero and one, zero and two, one and two.": "Equal counts: 0 and 0, 1 and 1, 2 and 2. Going up: 0 and 1, 0 and 2, 1 and 2.",
+  "Twenty-four is two cubed times three. The small one gets zero to three twos, the big one at least as many.": "24 is 2 cubed times 3. The small one gets 0 to 3 twos, the big one at least as many.",
+  "That's four plus three plus two plus one, ten ways. The threes: zero and zero, zero and one, one and one.": "That's 4 plus 3 plus 2 plus 1, 10 ways. The threes: 0 and 0, 0 and 1, 1 and 1.",
+  "One and thirty-six, two and eighteen, three and twelve, four and nine, and six times six.": "1 and 36, 2 and 18, 3 and 12, 4 and 9, and 6 times 6.",
+  "One divides every number, so it pairs with all eight others.": "1 divides every number, so it pairs with all 8 others.",
+  "Add eight, five, five, two, three, two, one and one. The total is <short pause>": "Add 8, 5, 5, 2, 3, 2, 1 and 1. The total is"
+ }
+}

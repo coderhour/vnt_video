@@ -1,0 +1,194 @@
+{
+ "title": "Committee of 5 With a Teacher Chair | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Principal Diaz picks five helpers, and one teacher runs the show. How many ways?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A committee of five is chosen from six teachers and four parents.",
+    "It must include at least two parents, and one of the teachers on it is named chair.",
+    "How many ways? One hundred eighty-six, three hundred thirty-six, four hundred eighty, four hundred eighty-six, or nine hundred thirty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "At least two parents means two or more of the four parents sit on it.",
+    "And the chair must be a teacher on the committee. So we pick the members, and then the chair."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "chapter": "Solution 1: split into cases",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's split it into cases by how many parents join: two, three, or four.",
+    "Five parents can't happen. There are only four.",
+    "Teachers fill the other seats. Two parents leave three teachers, three leave two, four leave one."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.6,
+   "lines": [
+    "Case one: two parents. Four parents make six different pairs.",
+    "Next, three of the six teachers. In order, that's six times five times four, one hundred twenty.",
+    "Each group of three shows up in six orders, so divide: twenty groups. Any of the three can be chair.",
+    "Six times twenty times three is three hundred sixty."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.6,
+   "lines": [
+    "Case two: three parents. Pick which parent stays home: four ways.",
+    "Six teachers make fifteen pairs: six times five, halved. Either one can be chair. Four times fifteen times two is one hundred twenty."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.6,
+   "lines": [
+    "Case three: all four parents. That leaves one seat, and six teachers who could take it.",
+    "That one teacher has to be chair. Six times one is six."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Now add the three cases: three hundred sixty, plus one hundred twenty, plus six. The total is",
+    "Four hundred eighty-six!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: crown the chair first",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: crown the chair first. Any of the six teachers can be chair.",
+    "Now fill four more seats from the nine people left: five teachers and four parents.",
+    "We still need two or more parents in those four seats. Let's count the bad picks and subtract.",
+    "Any four of the nine: nine times eight times seven times six, over twenty-four orders. That's one hundred twenty-six.",
+    "No parents at all: leave out one of the five teachers. Five ways.",
+    "Exactly one parent: four choices. Three of five teachers means leaving out two: ten ways. Four times ten is forty.",
+    "One hundred twenty-six minus five minus forty is eighty-one. Six chairs times eighty-one is four hundred eighty-six again!",
+    "When would you pick this one? When one role is forced, fill it first, then count the rest."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Four hundred eighty is what you get if you stop at three parents: three hundred sixty plus one hundred twenty.",
+    "But all four parents can join too, and those six ways count.",
+    "One hundred eighty-six is what you'd get if you forgot the chair: one hundred twenty, plus sixty, plus six.",
+    "But every committee comes with a choice of chair, and each choice is a different way.",
+    "Nine hundred thirty is what you'd get if you let anyone be chair: five choices in every case. One hundred eighty-six times five.",
+    "But a parent can't be chair. Only the teachers on the committee can.",
+    "Three hundred thirty-six is what you'd get if you seat two parents first, then any three of the eight others.",
+    "That's six times fifty-six. It never names a chair, and it counts a three-parent committee three times."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: pick a captain",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A team of four is chosen from five boys and four girls.",
+    "It needs at least two girls, and one of the boys on it is captain. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Pick a captain: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Two girls: six pairs of girls, ten pairs of boys, two choices of captain. That's one hundred twenty.",
+    "Three girls: four ways, then five choices of boy, and he must be captain. That's twenty.",
+    "Four girls? Then no boy is left to be captain. Zero ways!",
+    "One hundred twenty plus twenty plus zero. The team can be picked in",
+    "One hundred forty ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: one case for each number of parents. Then count each case's role choices too.",
+    "And watch for cases that can't happen, or that leave nobody to take the role.",
+    "Next time you form a team, sort it into cases first. See you at the next meeting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Principal Diaz picks five helpers, and one teacher runs the show. How many ways?": "Principal Diaz picks 5 helpers, and one teacher runs the show. How many ways?",
+  "A committee of five is chosen from six teachers and four parents.": "A committee of 5 is chosen from 6 teachers and 4 parents.",
+  "It must include at least two parents, and one of the teachers on it is named chair.": "It must include at least 2 parents, and one of the teachers on it is named chair.",
+  "How many ways? One hundred eighty-six, three hundred thirty-six, four hundred eighty, four hundred eighty-six, or nine hundred thirty?": "How many ways? 186, 336, 480, 486, or 930?",
+  "At least two parents means two or more of the four parents sit on it.": "At least 2 parents means 2 or more of the 4 parents sit on it.",
+  "Welcome back! Let's split it into cases by how many parents join: two, three, or four.": "Welcome back! Let's split it into cases by how many parents join: 2, 3, or 4.",
+  "Five parents can't happen. There are only four.": "5 parents can't happen. There are only 4.",
+  "Teachers fill the other seats. Two parents leave three teachers, three leave two, four leave one.": "Teachers fill the other seats. 2 parents leave 3 teachers, 3 leave 2, 4 leave 1.",
+  "Case one: two parents. Four parents make six different pairs.": "Case 1: 2 parents. 4 parents make 6 different pairs.",
+  "Next, three of the six teachers. In order, that's six times five times four, one hundred twenty.": "Next, 3 of the 6 teachers. In order, that's 6 times 5 times 4, 120.",
+  "Each group of three shows up in six orders, so divide: twenty groups. Any of the three can be chair.": "Each group of 3 shows up in 6 orders, so divide: 20 groups. Any of the 3 can be chair.",
+  "Six times twenty times three is three hundred sixty.": "6 times 20 times 3 is 360.",
+  "Case two: three parents. Pick which parent stays home: four ways.": "Case 2: 3 parents. Pick which parent stays home: 4 ways.",
+  "Case three: all four parents. That leaves one seat, and six teachers who could take it.": "Case 3: all 4 parents. That leaves 1 seat, and 6 teachers who could take it.",
+  "That one teacher has to be chair. Six times one is six.": "That one teacher has to be chair. 6 times 1 is 6.",
+  "Now add the three cases: three hundred sixty, plus one hundred twenty, plus six. The total is": "Now add the 3 cases: 360, plus 120, plus 6. The total is",
+  "Four hundred eighty-six!": "486!",
+  "Here's another way: crown the chair first. Any of the six teachers can be chair.": "Here's another way: crown the chair first. Any of the 6 teachers can be chair.",
+  "Now fill four more seats from the nine people left: five teachers and four parents.": "Now fill 4 more seats from the 9 people left: 5 teachers and 4 parents.",
+  "We still need two or more parents in those four seats. Let's count the bad picks and subtract.": "We still need 2 or more parents in those 4 seats. Let's count the bad picks and subtract.",
+  "One hundred twenty-six minus five minus forty is eighty-one. Six chairs times eighty-one is four hundred eighty-six again!": "126 minus 5 minus 40 is 81. 6 chairs times 81 is 486 again!",
+  "Four hundred eighty is what you get if you stop at three parents: three hundred sixty plus one hundred twenty.": "480 is what you get if you stop at 3 parents: 360 plus 120.",
+  "But all four parents can join too, and those six ways count.": "But all 4 parents can join too, and those 6 ways count.",
+  "One hundred eighty-six is what you'd get if you forgot the chair: one hundred twenty, plus sixty, plus six.": "186 is what you'd get if you forgot the chair: 120, plus 60, plus 6.",
+  "Three hundred thirty-six is what you'd get if you seat two parents first, then any three of the eight others.": "336 is what you'd get if you seat 2 parents first, then any 3 of the 8 others.",
+  "That's six times fifty-six. It never names a chair, and it counts a three-parent committee three times.": "That's 6 times 56. It never names a chair, and it counts a 3-parent committee 3 times.",
+  "Your turn! A team of four is chosen from five boys and four girls.": "Your turn! A team of 4 is chosen from 5 boys and 4 girls.",
+  "It needs at least two girls, and one of the boys on it is captain. How many ways?": "It needs at least 2 girls, and one of the boys on it is captain. How many ways?",
+  "Two girls: six pairs of girls, ten pairs of boys, two choices of captain. That's one hundred twenty.": "2 girls: 6 pairs of girls, 10 pairs of boys, 2 choices of captain. That's 120.",
+  "Three girls: four ways, then five choices of boy, and he must be captain. That's twenty.": "3 girls: 4 ways, then 5 choices of boy, and he must be captain. That's 20.",
+  "Four girls? Then no boy is left to be captain. Zero ways!": "4 girls? Then no boy is left to be captain. 0 ways!",
+  "One hundred twenty plus twenty plus zero. The team can be picked in": "120 plus 20 plus 0. The team can be picked in",
+  "One hundred forty ways!": "140 ways!",
+  "Nine hundred thirty is what you'd get if you let anyone be chair: five choices in every case. One hundred eighty-six times five.": "930 is what you'd get if you let anyone be chair: 5 choices in every case. 186 times 5.",
+  "Exactly one parent: four choices. Three of five teachers means leaving out two: ten ways. Four times ten is forty.": "Exactly 1 parent: 4 choices. 3 of 5 teachers means leaving out 2: 10 ways. 4 times 10 is 40.",
+  "Any four of the nine: nine times eight times seven times six, over twenty-four orders. That's one hundred twenty-six.": "Any 4 of the 9: 9 times 8 times 7 times 6, over 24 orders. That's 126.",
+  "No parents at all: leave out one of the five teachers. Five ways.": "No parents at all: leave out 1 of the 5 teachers. 5 ways.",
+  "Six teachers make fifteen pairs: six times five, halved. Either one can be chair. Four times fifteen times two is one hundred twenty.": "6 teachers make 15 pairs: 6 times 5, halved. Either one can be chair. 4 times 15 times 2 is 120."
+ }
+}

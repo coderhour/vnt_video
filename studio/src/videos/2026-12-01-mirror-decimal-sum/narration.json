@@ -1,0 +1,161 @@
+{
+ "title": "Every Two-Digit Repeating Decimal, Added Up | AMC 8 Decimals",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Marisol lists every repeating decimal with two different digits. What's the grand total?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. Pick two different digits, A and B.",
+    "Make the decimal zero point A, B, A, B, repeating forever.",
+    "Add up every number you can make this way. What's the sum?",
+    "Forty and a half, forty-five, forty-nine and a half, fifty, or ninety?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Different digits means no doubles. Zero point three three, repeating, is not allowed.",
+    "And order matters: zero point one two, repeating, and zero point two one, repeating, both count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-fraction",
+   "chapter": "Solution 1: add by place value",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, let's turn each decimal into a fraction.",
+    "Shift it two places: zero point four seven, repeating, times one hundred is forty-seven point four seven, repeating.",
+    "Take away the original, and everything after the point vanishes.",
+    "Ninety-nine copies make forty-seven, so one copy is forty-seven over ninety-nine.",
+    "Every pair follows that pattern: zero point A, B, repeating, equals A B over ninety-nine.",
+    "So let's add all the two-digit tops first, then divide by ninety-nine just once.",
+    "How many tops are there? Ten choices for A, then nine for B. That's ninety."
+   ]
+  },
+  {
+   "id": "sol1-place",
+   "hold": 1.0,
+   "lines": [
+    "Look at the tens place. Each digit lands there nine times, once with each partner.",
+    "So the tens column adds up to nine times the digit total, zero plus one plus two, up to nine.",
+    "The ones column works the same way: nine times the digit total.",
+    "Ten plus one is eleven, so all the tops add to nine times eleven times the digit total.",
+    "Now divide by ninety-nine, which is nine times eleven. The nine and the eleven cancel!",
+    "The sum is just the digit total: zero plus one, all the way up to nine. It comes to… <short pause>",
+    "Forty-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: mirror pairs",
+   "hold": 0.8,
+   "lines": [
+    "Here's a slicker way. Give each decimal a mirror: swap every digit for nine minus that digit.",
+    "Zero point four seven, repeating, gets the mirror zero point five two, repeating.",
+    "Add them, and every column makes nine: zero point nine nine, repeating. That's exactly one!",
+    "Why one? One third is zero point three, repeating. Three thirds make zero point nine, repeating.",
+    "Mirrors keep the digits different, and nine minus a digit never equals that digit.",
+    "So the ninety decimals split into forty-five pairs, and each pair adds to one.",
+    "When would you pick this one? When every digit's mirror, nine minus it, is allowed too."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Fifty is what you'd get if you kept the doubles, like zero point three three, repeating.",
+    "The doubles, from zero zero up to nine nine, add up to five. Forty-five plus five makes fifty.",
+    "Ninety is what you'd get if you counted the decimals instead of adding them.",
+    "But each one is less than one, so the sum must be less than ninety.",
+    "Forty-nine and a half is what you'd get if you put ninety under each top, not ninety-nine.",
+    "Nine times forty-five times eleven, over ninety, is forty-nine and a half. But a two-digit repeat needs ninety-nine.",
+    "Forty and a half is what you'd get if you added only the tenths digits.",
+    "Each digit sits there nine times: nine times forty-five tenths. But the digits after it count too!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now pick three different digits, A, B and C.",
+    "Add up every decimal zero point A, B, C, repeating forever. What's the sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Count first: ten choices, then nine, then eight. That's seven hundred twenty decimals.",
+    "The mirror trick still works. Each pair makes zero point nine nine nine, repeating, which is one.",
+    "Seven hundred twenty decimals make half as many pairs. The sum is… <short pause>",
+    "Three hundred sixty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: don't list every number. Count how often each digit lands in each place.",
+    "Or pair each number with a partner, so every pair has the same easy total.",
+    "Next time a decimal repeats, go hunting for its mirror. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "Make the decimal zero point A, B, A, B, repeating forever.": "Make the decimal 0.ABAB…, repeating forever.",
+  "Forty and a half, forty-five, forty-nine and a half, fifty, or ninety?": "40.5, 45, 49.5, 50, or 90?",
+  "Different digits means no doubles. Zero point three three, repeating, is not allowed.": "Different digits means no doubles. 0.3333… is not allowed.",
+  "And order matters: zero point one two, repeating, and zero point two one, repeating, both count.": "And order matters: 0.1212… and 0.2121… both count.",
+  "Shift it two places: zero point four seven, repeating, times one hundred is forty-seven point four seven, repeating.": "Shift it two places: 0.4747… × 100 = 47.4747…",
+  "Every pair follows that pattern: zero point A, B, repeating, equals A B over ninety-nine.": "Every pair follows that pattern: 0.ABAB… equals AB over 99.",
+  "Zero point four seven, repeating, gets the mirror zero point five two, repeating.": "0.4747… gets the mirror 0.5252…",
+  "Add them, and every column makes nine: zero point nine nine, repeating. That's exactly one!": "Add them, and every column makes 9: 0.9999… That's exactly 1!",
+  "Why one? One third is zero point three, repeating. Three thirds make zero point nine, repeating.": "Why 1? 1/3 is 0.333… Three thirds make 0.999…",
+  "The doubles, from zero zero up to nine nine, add up to five. Forty-five plus five makes fifty.": "The doubles, from 0.0000… up to 0.9999…, add up to 5. 45 plus 5 makes 50.",
+  "Forty-nine and a half is what you'd get if you put ninety under each top, not ninety-nine.": "49.5 is what you'd get if you put 90 under each top, not 99.",
+  "Forty and a half is what you'd get if you added only the tenths digits.": "40.5 is what you'd get if you added only the tenths digits.",
+  "Each digit sits there nine times: nine times forty-five tenths. But the digits after it count too!": "Each digit sits there 9 times: 9 times 45 tenths. But the digits after it count too!",
+  "Add up every decimal zero point A, B, C, repeating forever. What's the sum?": "Add up every decimal 0.ABCABC…, repeating forever. What's the sum?",
+  "The mirror trick still works. Each pair makes zero point nine nine nine, repeating, which is one.": "The mirror trick still works. Each pair makes 0.999999…, which is 1.",
+  "Fifty is what you'd get if you kept the doubles, like zero point three three, repeating.": "50 is what you'd get if you kept the doubles, like 0.3333…",
+  "Nine times forty-five times eleven, over ninety, is forty-nine and a half. But a two-digit repeat needs ninety-nine.": "9 × 45 × 11, over 90, is 49.5. But a two-digit repeat needs 99.",
+  "So the tens column adds up to nine times the digit total, zero plus one plus two, up to nine.": "So the tens column adds up to 9 times the digit total, 0 + 1 + 2, up to 9.",
+  "Ten plus one is eleven, so all the tops add to nine times eleven times the digit total.": "10 + 1 is 11, so all the tops add to 9 times 11 times the digit total.",
+  "The sum is just the digit total: zero plus one, all the way up to nine. It comes to… <short pause>": "The sum is just the digit total: 0 + 1, all the way up to 9. It comes to…",
+  "So the ninety decimals split into forty-five pairs, and each pair adds to one.": "So the 90 decimals split into 45 pairs, and each pair adds to 1.",
+  "Take away the original, and everything after the point vanishes.": "Take away the original, and everything after the point vanishes.",
+  "Ninety-nine copies make forty-seven, so one copy is forty-seven over ninety-nine.": "99 copies make 47, so one copy is 47/99."
+ }
+}

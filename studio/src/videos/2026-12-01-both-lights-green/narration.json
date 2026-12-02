@@ -1,0 +1,163 @@
+{
+ "title": "Two Traffic Lights, Both Green: How Long? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Odette sees two traffic lights flip green together. Guess: how many seconds are both green?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Light one is green for twenty-five seconds, yellow for five, and red for thirty, over and over.",
+    "Light two is green for twenty seconds, yellow for five, and red for twenty-five, over and over.",
+    "Both turn green at time zero. In the first ten minutes, how many seconds are both lights green?",
+    "Fifty, eighty, one hundred, one hundred twenty, or two hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So light one runs a sixty-second loop, and light two runs a fifty-second loop.",
+    "Ten minutes is six hundred seconds. We want every second when both show green at once."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-repeat",
+   "chapter": "Solution 1: find the repeat",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Light one starts a new loop every sixty seconds, and light two every fifty.",
+    "They restart together at the least common multiple of sixty and fifty.",
+    "Sixty, one hundred twenty, one hundred eighty, two hundred forty, three hundred. Fifty divides three hundred first!",
+    "So every three hundred seconds, that's five minutes, the whole pattern starts over."
+   ]
+  },
+  {
+   "id": "sol1-windows",
+   "hold": 0.6,
+   "lines": [
+    "Let's draw five minutes as two strips. Light one is green from zero to twenty-five, sixty to eighty-five, and so on.",
+    "Light two is green from zero to twenty, fifty to seventy, one hundred to one hundred twenty, and so on.",
+    "Now hunt for overlap. From zero to twenty, both are green: twenty seconds.",
+    "From sixty to seventy: ten more. At one hundred twenty, light two's green ends just as light one's begins: zero.",
+    "From two hundred to two hundred five: five. From two hundred fifty to two hundred sixty-five: fifteen.",
+    "Twenty plus ten plus zero plus five plus fifteen is fifty seconds in each five minutes."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Ten minutes holds two of those repeats. So both lights are green for <short pause>",
+    "One hundred seconds! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: slide the green bar",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Light two turns green every fifty seconds. Where is light one each time?",
+    "At fifty seconds, light one is fifty seconds into its loop. At one hundred, it's forty seconds in.",
+    "Then thirty, twenty, ten. Each time, light two starts ten seconds earlier in light one's minute.",
+    "So picture one minute of light one, green from zero to twenty-five.",
+    "Slide light two's twenty-second green bar to start at zero, ten, twenty, thirty, forty and fifty.",
+    "The overlaps are twenty, fifteen, five, zero, zero and ten. That last one spills into the next green!",
+    "They add to fifty again in each five minutes. Twice that is one hundred.",
+    "When would you pick this one? When the starts make a tidy list, ten seconds apart here."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Fifty counts only one five-minute repeat. The question asks about ten minutes.",
+    "Two hundred is what you would get if you thought both lights restart every minute: twenty seconds, ten times.",
+    "But light two's loop is fifty seconds. At sixty seconds, it's already ten seconds into its green.",
+    "One hundred twenty is what you'd get if you thought they restart together every hundred seconds: twenty, six times.",
+    "But at one hundred seconds, light one is forty seconds into its loop. It's red!",
+    "Eighty is what you'd get if you missed sixty to seventy: forty per repeat, times two.",
+    "That green from light two spills past the minute mark, into light one's next green."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: two new lights",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The first light is green for twenty seconds, yellow for five, and red for fifteen.",
+    "The second is green for fifteen, yellow for five, and red for ten. Both start green at zero.",
+    "In the first six minutes, for how many seconds are both green?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two new lights: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The loops are forty and thirty seconds. They restart together every one hundred twenty seconds.",
+    "The second light turns green at zero, thirty, sixty and ninety.",
+    "In the first light's forty-second loop, those are zero, thirty, twenty and ten seconds in.",
+    "The overlaps are fifteen, five, zero and ten. That's thirty seconds every two minutes.",
+    "Six minutes holds three repeats. So both lights are green for <short pause>",
+    "Ninety seconds!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find when the pattern repeats, count the overlap in one repeat, then multiply.",
+    "Next time you wait at a crosswalk, time one light's loop. Catch you on the green!"
+   ]
+  }
+ ],
+ "captions": {
+  "Light one is green for twenty-five seconds, yellow for five, and red for thirty, over and over.": "Light 1 is green for 25 seconds, yellow for 5, and red for 30, over and over.",
+  "Both turn green at time zero. In the first ten minutes, how many seconds are both lights green?": "Both turn green at time 0. In the first 10 minutes, how many seconds are both lights green?",
+  "So light one runs a sixty-second loop, and light two runs a fifty-second loop.": "So light 1 runs a sixty-second loop, and light 2 runs a fifty-second loop.",
+  "Welcome back! Light one starts a new loop every sixty seconds, and light two every fifty.": "Welcome back! Light 1 starts a new loop every 60 seconds, and light 2 every 50.",
+  "Let's draw five minutes as two strips. Light one is green from zero to twenty-five, sixty to eighty-five, and so on.": "Let's draw 5 minutes as two strips. Light 1 is green from 0 to 25, 60 to 85, and so on.",
+  "Light two is green from zero to twenty, fifty to seventy, one hundred to one hundred twenty, and so on.": "Light 2 is green from 0 to 20, 50 to 70, 100 to 120, and so on.",
+  "Now hunt for overlap. From zero to twenty, both are green: twenty seconds.": "Now hunt for overlap. From 0 to 20, both are green: 20 seconds.",
+  "From sixty to seventy: ten more. At one hundred twenty, light two's green ends just as light one's begins: zero.": "From 60 to 70: 10 more. At 120, light 2's green ends just as light 1's begins: 0.",
+  "Twenty plus ten plus zero plus five plus fifteen is fifty seconds in each five minutes.": "20 plus 10 plus 0 plus 5 plus 15 is 50 seconds in each 5 minutes.",
+  "Ten minutes holds two of those repeats. So both lights are green for <short pause>": "Ten minutes holds 2 of those repeats. So both lights are green for",
+  "Here's a faster way. Light two turns green every fifty seconds. Where is light one each time?": "Here's a faster way. Light 2 turns green every 50 seconds. Where is light 1 each time?",
+  "At fifty seconds, light one is fifty seconds into its loop. At one hundred, it's forty seconds in.": "At 50 seconds, light 1 is 50 seconds into its loop. At 100, it's 40 seconds in.",
+  "Then thirty, twenty, ten. Each time, light two starts ten seconds earlier in light one's minute.": "Then 30, 20, 10. Each time, light 2 starts 10 seconds earlier in light 1's minute.",
+  "So picture one minute of light one, green from zero to twenty-five.": "So picture one minute of light 1, green from 0 to 25.",
+  "The overlaps are twenty, fifteen, five, zero, zero and ten. That last one spills into the next green!": "The overlaps are 20, 15, 5, 0, 0 and 10. That last one spills into the next green!",
+  "But at one hundred seconds, light one is forty seconds into its loop. It's red!": "But at 100 seconds, light 1 is 40 seconds into its loop. It's red!",
+  "That green from light two spills past the minute mark, into light one's next green.": "That green from light 2 spills past the minute mark, into light 1's next green.",
+  "The second is green for fifteen, yellow for five, and red for ten. Both start green at zero.": "The second is green for 15, yellow for 5, and red for 10. Both start green at 0.",
+  "Six minutes holds three repeats. So both lights are green for <short pause>": "Six minutes holds 3 repeats. So both lights are green for"
+ }
+}

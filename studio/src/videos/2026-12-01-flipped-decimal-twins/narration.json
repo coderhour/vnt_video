@@ -1,0 +1,169 @@
+{
+ "title": "Flip the Digits, Get All Sevens | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ingrid flips a repeating decimal's digits, adds both, and gets all sevens. Which digits?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. The digits A and B make two repeating decimals.",
+    "Zero point A, B, repeating, plus zero point B, A, repeating, equals zero point seven, repeating.",
+    "How many ordered pairs A, B are possible? Four, six, seven, eight, or sixteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Ordered means order matters. A equals one, B equals two is a different pair from two, one.",
+    "And either digit may be zero, like zero point zero three, zero three, and so on."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-fraction",
+   "chapter": "Solution 1: turn them into fractions",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's turn each repeating decimal into a fraction. Start with an easy one.",
+    "Call zero point two five, repeating, N. Then one hundred N is twenty-five point two five, repeating.",
+    "Subtract, and the endless tails cancel. Ninety-nine N is twenty-five, so N is twenty-five over ninety-nine.",
+    "The same trick works for any two digits: zero point A, B, repeating, is the number A B over ninety-nine."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 0.6,
+   "lines": [
+    "Careful: the number A B means ten A plus B. And B A means ten B plus A.",
+    "Add them: eleven A plus eleven B. That's eleven times the sum A plus B, all over ninety-nine.",
+    "Same trick, times ten: zero point seven, repeating, becomes seven over nine.",
+    "To match the ninety-nine, scale it up: seven over nine is seventy-seven over ninety-nine.",
+    "So eleven times the sum is seventy-seven. Divide by eleven, and the digits add up to seven!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.0,
+   "lines": [
+    "Let's make a list. Start with A equals zero, so B is seven. Then one and six, two and five, three and four.",
+    "Keep going: four and three, five and two, six and one, seven and zero.",
+    "Can A be eight? Then B would be minus one. That's not a digit, so we stop.",
+    "Quick check: twenty-five plus fifty-two is seventy-seven. It works!",
+    "Count them up. The number of ordered pairs is <short pause>",
+    "Eight!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: look down the columns",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way: stack the two decimals. Every column holds one A and one B.",
+    "Pull out the A's: one sits in every place, so they make A times zero point one, repeating.",
+    "The B's do the same. So the sum is A plus B, times zero point one, repeating.",
+    "And zero point one, repeating, is one over nine. The sum is just A plus B ninths!",
+    "Zero point seven, repeating, is seven ninths. So the digits add up to seven, just like before.",
+    "When would you pick this one? Whenever the flipped digits line up, add down the columns."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Four comes from ignoring order: zero and seven, one and six, two and five, three and four.",
+    "But the question asks for ordered pairs. Two, five and five, two make different decimals.",
+    "Six comes from keeping zero out of both digits. That drops zero, seven and seven, zero.",
+    "But zero point zero seven, repeating, plus zero point seven zero, repeating, really is all sevens.",
+    "Seven comes from banning zero for A only. But the question lets either digit be zero.",
+    "And sixteen? That's what you'd get if you doubled the eight, flipping every pair once more.",
+    "But the list of eight already holds both orders. Flipping three, four just gives four, three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a sum bigger than one",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same flipped decimals: zero point A, B, repeating, plus zero point B, A, repeating.",
+    "This time the sum is one point three, repeating. How many ordered pairs A, B work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Bigger than one: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Use the column trick: the sum is A plus B ninths.",
+    "One point three, repeating, is one plus three ninths. Nine ninths plus three ninths is twelve ninths.",
+    "So the digits add up to twelve. Digits stop at nine, so A runs from three up to nine.",
+    "Three and nine, four and eight, five and seven, six and six, seven and five, eight and four, nine and three.",
+    "Six and six counts too, since the digits may match. So the number of pairs is <short pause>",
+    "Seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: two repeating digits sit over ninety-nine, and one repeating digit sits over nine.",
+    "Flip the digits and add, and every place gets one A and one B. The sum is A plus B ninths.",
+    "Try flipping a repeating decimal of your own, then add the two. Catch you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Zero point A, B, repeating, plus zero point B, A, repeating, equals zero point seven, repeating.": "0.ABAB… plus 0.BABA… equals 0.777…",
+  "Ordered means order matters. A equals one, B equals two is a different pair from two, one.": "Ordered means order matters. A = 1, B = 2 is a different pair from 2, 1.",
+  "And either digit may be zero, like zero point zero three, zero three, and so on.": "And either digit may be 0, like 0.0303…",
+  "Call zero point two five, repeating, N. Then one hundred N is twenty-five point two five, repeating.": "Call 0.2525… N. Then 100N is 25.2525…",
+  "Subtract, and the endless tails cancel. Ninety-nine N is twenty-five, so N is twenty-five over ninety-nine.": "Subtract, and the endless tails cancel. 99N is 25, so N is 25/99.",
+  "The same trick works for any two digits: zero point A, B, repeating, is the number A B over ninety-nine.": "The same trick works for any 2 digits: 0.ABAB… is the number AB over 99.",
+  "Careful: the number A B means ten A plus B. And B A means ten B plus A.": "Careful: the number AB means 10A plus B. And BA means 10B plus A.",
+  "Add them: eleven A plus eleven B. That's eleven times the sum A plus B, all over ninety-nine.": "Add them: 11A plus 11B. That's 11 times the sum A plus B, all over 99.",
+  "Same trick, times ten: zero point seven, repeating, becomes seven over nine.": "Same trick, times 10: 0.777… becomes 7/9.",
+  "To match the ninety-nine, scale it up: seven over nine is seventy-seven over ninety-nine.": "To match the 99, scale it up: 7/9 is 77/99.",
+  "Let's make a list. Start with A equals zero, so B is seven. Then one and six, two and five, three and four.": "Let's make a list. Start with A = 0, so B is 7. Then 1 and 6, 2 and 5, 3 and 4.",
+  "Keep going: four and three, five and two, six and one, seven and zero.": "Keep going: 4 and 3, 5 and 2, 6 and 1, 7 and 0.",
+  "Can A be eight? Then B would be minus one. That's not a digit, so we stop.": "Can A be 8? Then B would be −1. That's not a digit, so we stop.",
+  "Pull out the A's: one sits in every place, so they make A times zero point one, repeating.": "Pull out the A's: one sits in every place, so they make A × 0.111…",
+  "The B's do the same. So the sum is A plus B, times zero point one, repeating.": "The B's do the same. So the sum is (A + B) × 0.111…",
+  "And zero point one, repeating, is one over nine. The sum is just A plus B ninths!": "And 0.111… is 1/9. The sum is just A + B ninths!",
+  "Zero point seven, repeating, is seven ninths. So the digits add up to seven, just like before.": "0.777… is 7 ninths. So the digits add up to 7, just like before.",
+  "Now the traps. Four comes from ignoring order: zero and seven, one and six, two and five, three and four.": "Now the traps. 4 comes from ignoring order: 0 and 7, 1 and 6, 2 and 5, 3 and 4.",
+  "But zero point zero seven, repeating, plus zero point seven zero, repeating, really is all sevens.": "But 0.0707… plus 0.7070… really is all sevens.",
+  "Seven comes from banning zero for A only. But the question lets either digit be zero.": "7 comes from banning 0 for A only. But the question lets either digit be 0.",
+  "Your turn! Same flipped decimals: zero point A, B, repeating, plus zero point B, A, repeating.": "Your turn! Same flipped decimals: 0.ABAB… plus 0.BABA…",
+  "This time the sum is one point three, repeating. How many ordered pairs A, B work?": "This time the sum is 1.333… How many ordered pairs A, B work?",
+  "One point three, repeating, is one plus three ninths. Nine ninths plus three ninths is twelve ninths.": "1.333… is 1 plus 3 ninths. 9 ninths plus 3 ninths is 12 ninths.",
+  "The big idea: two repeating digits sit over ninety-nine, and one repeating digit sits over nine.": "The big idea: 2 repeating digits sit over 99, and 1 repeating digit sits over 9.",
+  "Try flipping a repeating decimal of your own, then add the two. Catch you next time!": "Try flipping a repeating decimal of your own, then add the two. Catch you next time!"
+ }
+}

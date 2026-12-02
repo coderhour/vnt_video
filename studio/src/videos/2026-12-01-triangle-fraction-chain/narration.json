@@ -1,0 +1,166 @@
+{
+ "title": "Triangular Fraction Chain | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Noor multiplies fractions all the way out to five thousand fifty. Guess what's left!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle uses triangular numbers: one, three, six, ten, fifteen. The hundredth is five thousand fifty.",
+    "Multiply one minus one over three, times one minus one over six, times one minus one over ten, and so on.",
+    "The last factor is one minus one over five thousand fifty. What's the product?",
+    "Choice A: one over one hundred. Choice B: one over three. Choice C: one hundred three over three hundred three.",
+    "Choice D: seventeen over fifty. Choice E: one hundred one over two hundred ninety-seven."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each factor is one minus one over a triangular number. The first uses three, the last uses five thousand fifty.",
+    "So the factors run from the second triangular number up to the hundredth one. That makes ninety-nine factors."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: watch the running product",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's multiply one factor at a time. One minus one over three is two over three.",
+    "One minus one over six is five over six. Together they make ten over eighteen, or five over nine.",
+    "Next comes nine over ten. Five over nine times nine over ten is one over two.",
+    "Then fourteen over fifteen. One over two times fourteen over fifteen is seven over fifteen.",
+    "Write two over three as four over six, and one over two as six over twelve. Now look!",
+    "Four over six, five over nine, six over twelve, seven over fifteen. Tops go up by one, bottoms by three.",
+    "Stop at the Nth triangular number, and you get N plus two, over three times N.",
+    "We stop at the hundredth: one hundred two over three hundred. Divide both by six, and the product is…",
+    "Seventeen over fifty!",
+    "That's choice D. But a pattern is just a guess until we see why it works. Let's find out!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: split every factor",
+   "hold": 0.8,
+   "lines": [
+    "Each triangular number is a number times the next number, divided by two. Ten is four times five, divided by two.",
+    "So one minus one over ten is one minus two over twenty. That's eighteen over twenty.",
+    "And eighteen over twenty splits into three over four, times six over five!",
+    "Ten is triangular number four. Three is four minus one, and six is four plus two.",
+    "Every factor splits this way: N minus one over N, times N plus two over N plus one.",
+    "Line up the first parts: one over two, two over three, up to ninety-nine over one hundred.",
+    "Each top cancels the bottom just before it. Only one over one hundred survives.",
+    "Next, line up the second parts: four over three, five over four, up to one hundred two over one hundred one.",
+    "Again it cancels, to one hundred two over three, which is thirty-four. Times one over one hundred: seventeen over fifty!",
+    "When would you pick this one? When every factor splits into pieces that cancel in a chain."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "One over one hundred is what you get if you keep the first parts and drop the second parts.",
+    "But the second parts multiply to thirty-four. Dropping them makes the answer thirty-four times too small.",
+    "One hundred three over three hundred three comes from one factor too many, out to triangular number one hundred one.",
+    "One hundred one over two hundred ninety-seven comes from stopping one factor early, at the ninety-ninth.",
+    "Both are counting slips: the chain runs from the second triangular number to the hundredth.",
+    "One over three is what you'd get if the chain ran forever. It creeps toward one over three, but never reaches it.",
+    "Seventeen over fifty is fifty-one over one hundred fifty. One over three is only fifty over one hundred fifty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: square numbers",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take one minus one over four, times one minus one over nine, using a square number each time.",
+    "Keep going up to one minus one over one hundred. What's the product?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Square numbers: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Split each factor. One minus one over N squared is N minus one over N, times N plus one over N.",
+    "The first parts run from one over two to nine over ten. They cancel to one over ten.",
+    "The second parts run from three over two to eleven over ten. They cancel to eleven over two.",
+    "Multiply one over ten by eleven over two, and the product is…",
+    "Eleven over twenty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split each factor into two simple fractions. Then long chains cancel, end to end.",
+    "Only the first and last pieces survive, so count your factors carefully.",
+    "Next time you see a long product, look for pieces that cancel. Happy multiplying!"
+   ]
+  }
+ ],
+ "captions": {
+  "Multiply one minus one over three, times one minus one over six, times one minus one over ten, and so on.": "Multiply 1 − 1/3, times 1 − 1/6, times 1 − 1/10, and so on.",
+  "The last factor is one minus one over five thousand fifty. What's the product?": "The last factor is 1 − 1/5050. What's the product?",
+  "Choice A: one over one hundred. Choice B: one over three. Choice C: one hundred three over three hundred three.": "Choice A: 1/100. Choice B: 1/3. Choice C: 103/303.",
+  "Choice D: seventeen over fifty. Choice E: one hundred one over two hundred ninety-seven.": "Choice D: 17/50. Choice E: 101/297.",
+  "Each factor is one minus one over a triangular number. The first uses three, the last uses five thousand fifty.": "Each factor is 1 − 1 over a triangular number. The first uses 3, the last uses 5050.",
+  "Welcome back! Let's multiply one factor at a time. One minus one over three is two over three.": "Welcome back! Let's multiply one factor at a time. 1 − 1/3 is 2/3.",
+  "One minus one over six is five over six. Together they make ten over eighteen, or five over nine.": "1 − 1/6 is 5/6. Together they make 10/18, or 5/9.",
+  "Next comes nine over ten. Five over nine times nine over ten is one over two.": "Next comes 9/10. 5/9 times 9/10 is 1/2.",
+  "Then fourteen over fifteen. One over two times fourteen over fifteen is seven over fifteen.": "Then 14/15. 1/2 times 14/15 is 7/15.",
+  "Write two over three as four over six, and one over two as six over twelve. Now look!": "Write 2/3 as 4/6, and 1/2 as 6/12. Now look!",
+  "Four over six, five over nine, six over twelve, seven over fifteen. Tops go up by one, bottoms by three.": "4/6, 5/9, 6/12, 7/15. Tops go up by one, bottoms by 3.",
+  "Stop at the Nth triangular number, and you get N plus two, over three times N.": "Stop at the Nth triangular number, and you get (N + 2)/(3N).",
+  "We stop at the hundredth: one hundred two over three hundred. Divide both by six, and the product is…": "We stop at the hundredth: 102/300. Divide both by 6, and the product is…",
+  "Seventeen over fifty!": "17/50!",
+  "So one minus one over ten is one minus two over twenty. That's eighteen over twenty.": "So 1 − 1/10 is 1 − 2/20. That's 18/20.",
+  "And eighteen over twenty splits into three over four, times six over five!": "And 18/20 splits into 3/4, times 6/5!",
+  "Every factor splits this way: N minus one over N, times N plus two over N plus one.": "Every factor splits this way: (N − 1)/N × (N + 2)/(N + 1).",
+  "Line up the first parts: one over two, two over three, up to ninety-nine over one hundred.": "Line up the first parts: 1/2, 2/3, up to 99/100.",
+  "Each top cancels the bottom just before it. Only one over one hundred survives.": "Each top cancels the bottom just before it. Only 1/100 survives.",
+  "One over one hundred is what you get if you keep the first parts and drop the second parts.": "1/100 is what you get if you keep the first parts and drop the second parts.",
+  "One hundred one over two hundred ninety-seven comes from stopping one factor early, at the ninety-ninth.": "101/297 comes from stopping one factor early, at the 99th.",
+  "One over three is what you'd get if the chain ran forever. It creeps toward one over three, but never reaches it.": "1/3 is what you'd get if the chain ran forever. It creeps toward 1/3, but never reaches it.",
+  "Seventeen over fifty is fifty-one over one hundred fifty. One over three is only fifty over one hundred fifty.": "17/50 is 51/150. 1/3 is only 50/150.",
+  "Your turn! Take one minus one over four, times one minus one over nine, using a square number each time.": "Your turn! Take 1 − 1/4, times 1 − 1/9, using a square number each time.",
+  "Keep going up to one minus one over one hundred. What's the product?": "Keep going up to 1 − 1/100. What's the product?",
+  "Split each factor. One minus one over N squared is N minus one over N, times N plus one over N.": "Split each factor. 1 − 1/N² is (N − 1)/N × (N + 1)/N.",
+  "The first parts run from one over two to nine over ten. They cancel to one over ten.": "The first parts run from 1/2 to 9/10. They cancel to 1/10.",
+  "The second parts run from three over two to eleven over ten. They cancel to eleven over two.": "The second parts run from 3/2 to 11/10. They cancel to 11/2.",
+  "Multiply one over ten by eleven over two, and the product is…": "Multiply 1/10 by 11/2, and the product is…",
+  "Eleven over twenty!": "11/20!",
+  "Next, line up the second parts: four over three, five over four, up to one hundred two over one hundred one.": "Next, line up the second parts: 4/3, 5/4, up to 102/101.",
+  "Again it cancels, to one hundred two over three, which is thirty-four. Times one over one hundred: seventeen over fifty!": "Again it cancels, to 102/3, which is 34. Times 1/100: 17/50!",
+  "One hundred three over three hundred three comes from one factor too many, out to triangular number one hundred one.": "103/303 comes from one factor too many, out to triangular number 101.",
+  "Ten is triangular number four. Three is four minus one, and six is four plus two.": "10 is triangular number 4. 3 is 4 − 1, and 6 is 4 + 2."
+ }
+}

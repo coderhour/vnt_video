@@ -1,0 +1,174 @@
+{
+ "title": "Coin Flips on a Street Grid | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This walker's coin is useless at six corners. Guess her chance of passing P!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: Ava walks the streets of this grid, from corner A to corner B.",
+    "At each corner, a fair coin picks right or up. If one leaves the grid, she takes the other.",
+    "What's the chance that she passes through point P?",
+    "Three over sixteen, one over five, one over four, five over sixteen, or three over eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Point P sits on the right edge, three blocks right and one block up from corner A.",
+    "On the right edge she must go up, and on the top edge, right. Those are the six useless coins."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-ways",
+   "chapter": "Solution 1: two ways into P",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's work backwards. Her last step into P comes from one of two corners.",
+    "She steps right from the corner just left of P, or up from the corner just below it.",
+    "She can't do both, so we find the chance of each way and add them."
+   ]
+  },
+  {
+   "id": "sol1-left",
+   "hold": 0.6,
+   "lines": [
+    "First, the corner left of P, two blocks right and one block up. Three short routes reach it.",
+    "Right, right, up. Right, up, right. And up, right, right.",
+    "No forced moves on the way, so each route is three coin flips, with chance one over eight.",
+    "Three routes, so the chance of reaching that corner is three over eight.",
+    "There she needs one more right. Three over eight times one over two is three over sixteen."
+   ]
+  },
+  {
+   "id": "sol1-below",
+   "hold": 0.6,
+   "lines": [
+    "Now the corner below P. That's the bottom right corner, three blocks right of corner A.",
+    "Only one route reaches it: right, right, right. Three flips, so the chance is one over eight.",
+    "From there, a right would leave the grid. So she goes up to P every time, coin or no coin!"
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1.2,
+   "lines": [
+    "Now add the two chances. One over eight is the same as two over sixteen.",
+    "Three over sixteen plus two over sixteen gives a total of…",
+    "Five over sixteen!"
+   ]
+  },
+  {
+   "id": "sol2-coins",
+   "chapter": "Solution 2: four coins at once",
+   "hold": 0.5,
+   "lines": [
+    "A slicker way: imagine she flips four coins before she starts, then follows them in order.",
+    "If a coin would take her off the grid, she skips it and takes the forced move.",
+    "She passes P exactly when she makes three rights before her second up.",
+    "With four coins, that happens when at least three of them say right."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "Three rights and one up: the up can be first, second, third or fourth. That's four strings.",
+    "Four rights in a row: one more string. So five strings work.",
+    "Four coins make two times two times two times two, sixteen strings, all equally likely.",
+    "Five out of sixteen. Same answer, and no routes to list!",
+    "Pick this way when the question is a race, like three rights before two ups."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "First trap: three over sixteen counts only the way in from the left, not the way from below.",
+    "One over five treats all twenty routes, every order of three rights and three ups, as equally likely. Four of them pass P.",
+    "But routes aren't equally likely. Right, right, right, up, up, up has chance one over eight.",
+    "Right, up, right, up, right, up needs five flips, so its chance is only one over thirty-two.",
+    "One over four is what you'd get if you flipped a coin at the bottom right corner too.",
+    "Then the way from below is one over sixteen. Three over sixteen plus one over sixteen is one over four.",
+    "Three over eight is what you'd get if you stopped at the corner left of P and forgot the last flip."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Same grid, same coin. What's the chance she passes point Q, one block above P?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Two ways into Q again. From the left: the corner two blocks right and two blocks up.",
+    "Six routes reach it, four flips each: six over sixteen. One more right halves it to three over sixteen.",
+    "From below: she must pass P, and then the edge sends her up. That's five over sixteen.",
+    "Three over sixteen plus five over sixteen makes eight over sixteen, which is…",
+    "One over two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Big idea: multiply the chances along each path, then add the paths that reach your point.",
+    "Grab a coin, sketch a street grid, and take a walk of your own. See you at the next corner!"
+   ]
+  }
+ ],
+ "captions": {
+  "Three over sixteen, one over five, one over four, five over sixteen, or three over eight?": "3/16, 1/5, 1/4, 5/16, or 3/8?",
+  "No forced moves on the way, so each route is three coin flips, with chance one over eight.": "No forced moves on the way, so each route is 3 coin flips, with chance 1/8.",
+  "Three routes, so the chance of reaching that corner is three over eight.": "3 routes, so the chance of reaching that corner is 3/8.",
+  "There she needs one more right. Three over eight times one over two is three over sixteen.": "There she needs one more right. 3/8 times 1/2 is 3/16.",
+  "Only one route reaches it: right, right, right. Three flips, so the chance is one over eight.": "Only one route reaches it: right, right, right. 3 flips, so the chance is 1/8.",
+  "Now add the two chances. One over eight is the same as two over sixteen.": "Now add the 2 chances. 1/8 is the same as 2/16.",
+  "Three over sixteen plus two over sixteen gives a total of…": "3/16 plus 2/16 gives a total of…",
+  "Five over sixteen!": "5/16!",
+  "First trap: three over sixteen counts only the way in from the left, not the way from below.": "First trap: 3/16 counts only the way in from the left, not the way from below.",
+  "One over five treats all twenty routes, every order of three rights and three ups, as equally likely. Four of them pass P.": "1/5 treats all 20 routes, every order of 3 rights and 3 ups, as equally likely. 4 of them pass P.",
+  "But routes aren't equally likely. Right, right, right, up, up, up has chance one over eight.": "But routes aren't equally likely. Right, right, right, up, up, up has chance 1/8.",
+  "Right, up, right, up, right, up needs five flips, so its chance is only one over thirty-two.": "Right, up, right, up, right, up needs 5 flips, so its chance is only 1/32.",
+  "One over four is what you'd get if you flipped a coin at the bottom right corner too.": "1/4 is what you'd get if you flipped a coin at the bottom right corner too.",
+  "Then the way from below is one over sixteen. Three over sixteen plus one over sixteen is one over four.": "Then the way from below is 1/16. 3/16 plus 1/16 is 1/4.",
+  "Three over eight is what you'd get if you stopped at the corner left of P and forgot the last flip.": "3/8 is what you'd get if you stopped at the corner left of P and forgot the last flip.",
+  "Six routes reach it, four flips each: six over sixteen. One more right halves it to three over sixteen.": "6 routes reach it, 4 flips each: 6/16. One more right halves it to 3/16.",
+  "From below: she must pass P, and then the edge sends her up. That's five over sixteen.": "From below: she must pass P, and then the edge sends her up. That's 5/16.",
+  "Three over sixteen plus five over sixteen makes eight over sixteen, which is…": "3/16 plus 5/16 makes 8/16, which is…",
+  "One over two!": "1/2!"
+ }
+}

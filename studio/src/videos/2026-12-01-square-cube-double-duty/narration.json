@@ -1,0 +1,178 @@
+{
+ "title": "Square and Cube Under 10,000 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Basil's n faces two tests: square and cube. How many pass under ten thousand?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: twelve times n must be a perfect square, and eighteen times n a perfect cube.",
+    "How many positive integers n less than ten thousand work? One, two, three, four, or five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Thirty-six is a perfect square: six times six.",
+    "Twenty-seven is a perfect cube: three times three times three. The same n must pass both tests."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cubes",
+   "chapter": "Solution 1: list the cubes",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's start with the cube test. Eighteen times n is some whole number, cubed.",
+    "Eighteen is two times three times three, so that cube is a multiple of two, and of three.",
+    "If a prime like two or three divides a cube, it divides the number being cubed.",
+    "So that number is a multiple of six. Call it six k. Six k, cubed, is two hundred sixteen times k cubed.",
+    "Divide by eighteen: n is twelve times k cubed, and it must stay under ten thousand.",
+    "Twelve times nine cubed is eight thousand seven hundred forty-eight. Twelve times ten cubed is twelve thousand, too big.",
+    "So k runs from one to nine: only nine candidates to test."
+   ]
+  },
+  {
+   "id": "sol1-squares",
+   "hold": 1.2,
+   "lines": [
+    "Now the square test. Twelve n is twelve times twelve k cubed: one hundred forty-four times k cubed.",
+    "One hundred forty-four is already a square, twelve times twelve. So k cubed must be a square too.",
+    "Notice that k cubed is k squared times k, and k squared is already a square.",
+    "So k cubed is a square exactly when k is.",
+    "From one to nine, the squares are one, four and nine. So n is twelve, seven hundred sixty-eight, or eight thousand seven hundred forty-eight.",
+    "Let's check twelve. Twelve times twelve is one hundred forty-four, twelve squared. Eighteen times twelve is two hundred sixteen, six cubed.",
+    "So how many values of n work?",
+    "Three!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the twos and threes",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: count prime factors. Twelve is two squared times three. Eighteen is two times three squared.",
+    "Let x count the twos inside n. Twelve n then has x plus two twos: even, for the square. So x is even.",
+    "Eighteen n has x plus one twos: a multiple of three, for the cube. So x is two, eight, fourteen, and so on.",
+    "Same for the threes, with y of them: y plus one is even, and y plus two is a multiple of three.",
+    "So the threes number one, seven, or thirteen.",
+    "Any other prime needs an even count that's a multiple of three: a multiple of six.",
+    "So n is two squared times three, that's twelve, times a sixth power: twelve times t to the sixth.",
+    "One, sixty-four and seven hundred twenty-nine are the sixth powers that fit. Four to the sixth is too big.",
+    "When would you pick this one? For a huge limit: sixth powers grow fast, so lists stay short."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one, is what you'd get if you found the smallest n, twelve, and stopped there.",
+    "Choice B, two, stops at seven hundred sixty-eight and misses eight thousand seven hundred forty-eight.",
+    "Seven hundred twenty-nine looks big, but twelve times it is still under ten thousand.",
+    "Choice D, four, also counts four to the sixth. Twelve times four thousand ninety-six is forty-nine thousand one hundred fifty-two.",
+    "That's way over ten thousand, so it's out.",
+    "Choice E, five, is just too many.",
+    "A fifth value needs t equals five: twelve times five to the sixth is over one hundred eighty thousand."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three n and two n",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now three times n must be a perfect square, and two times n a perfect cube.",
+    "How many positive integers n less than ten thousand work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three n and two n: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Cube first. Two n is a cube with a factor of two, so it's two p, cubed: eight p cubed. So n is four p cubed.",
+    "Four times p cubed under ten thousand means p cubed under two thousand five hundred. So p goes up to thirteen.",
+    "Square test: three n is twelve p cubed. That's four times three p cubed.",
+    "Four is a square, so three p cubed must be a square too.",
+    "Three p cubed is three p times p squared. So three p is a square.",
+    "Then p is three times a square: three, twelve, twenty-seven… and twenty-seven is past thirteen.",
+    "So n is four times three cubed, one hundred eight, or four times twelve cubed, six thousand nine hundred twelve. How many is that?",
+    "Two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: write n as a fixed part times a power, then count the powers under the limit.",
+    "A square that is also a cube is a sixth power. Pass one test first, then check the other.",
+    "Next time a square and a cube team up, think sixth powers. Have fun exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Basil's n makes a square AND a cube. How many work under ten thousand?": "Basil's n makes a square AND a cube. How many work under 10,000?",
+  "Today's AMC 8-style puzzle: twelve times n must be a perfect square, and eighteen times n a perfect cube.": "Today's AMC 8-style puzzle: 12 times n must be a perfect square, and 18 times n a perfect cube.",
+  "How many positive integers n less than ten thousand work? One, two, three, four, or five?": "How many positive integers n less than 10,000 work? 1, 2, 3, 4, or 5?",
+  "A perfect square is a whole number times itself, like six times six, thirty-six.": "A perfect square is a whole number times itself, like 6 times 6, 36.",
+  "A perfect cube uses it three times, like three times three times three, twenty-seven. The same n must pass both tests.": "A perfect cube uses it 3 times, like 3 times 3 times 3, 27. The same n must pass both tests.",
+  "Welcome back! Let's start with the cube test. Eighteen times n is some whole number, cubed.": "Welcome back! Let's start with the cube test. 18 times n is some whole number, cubed.",
+  "Eighteen is two times three times three, so that cube is a multiple of two, and of three.": "18 is 2 times 3 times 3, so that cube is a multiple of 2, and of 3.",
+  "If a prime like two or three divides a cube, it divides the number being cubed.": "If a prime like 2 or 3 divides a cube, it divides the number being cubed.",
+  "So that number is a multiple of six. Call it six k. Six k, cubed, is two hundred sixteen times k cubed.": "So that number is a multiple of 6. Call it 6k. 6k, cubed, is 216 times k cubed.",
+  "Divide by eighteen: n is twelve times k cubed, and it must stay under ten thousand.": "Divide by 18: n is 12 times k cubed, and it must stay under 10,000.",
+  "Twelve times nine cubed is eight thousand seven hundred forty-eight. Twelve times ten cubed is twelve thousand, too big.": "12 times 9 cubed is 8,748. 12 times 10 cubed is 12,000, too big.",
+  "So k runs from one to nine: only nine candidates to test.": "So k runs from 1 to 9: only 9 candidates to test.",
+  "Now the square test. Twelve n is twelve times twelve k cubed: one hundred forty-four times k cubed.": "Now the square test. 12n is 12 times 12k cubed: 144 times k cubed.",
+  "One hundred forty-four is already a square, twelve times twelve. So k cubed must be a square too.": "144 is already a square, 12 times 12. So k cubed must be a square too.",
+  "From one to nine, the squares are one, four and nine. So n is twelve, seven hundred sixty-eight, or eight thousand seven hundred forty-eight.": "From 1 to 9, the squares are 1, 4 and 9. So n is 12, 768, or 8,748.",
+  "Let's check twelve. Twelve times twelve is one hundred forty-four, twelve squared. Eighteen times twelve is two hundred sixteen, six cubed.": "Let's check 12. 12 times 12 is 144, 12 squared. 18 times 12 is 216, 6 cubed.",
+  "Here's a second way: count prime factors. Twelve is two squared times three. Eighteen is two times three squared.": "Here's a second way: count prime factors. 12 is 2 squared times 3. 18 is 2 times 3 squared.",
+  "Let x count the twos inside n. Twelve n then has x plus two twos: even, for the square. So x is even.": "Let x count the twos inside n. 12n then has x plus 2 twos: even, for the square. So x is even.",
+  "Eighteen n has x plus one twos: a multiple of three, for the cube. So x is two, eight, fourteen, and so on.": "18n has x plus 1 twos: a multiple of 3, for the cube. So x is 2, 8, 14, and so on.",
+  "Same for the threes: n needs one, seven, thirteen of them. Any other prime needs a multiple of six.": "Same for the threes: n needs 1, 7, 13 of them. Any other prime needs a multiple of 6.",
+  "So n is two squared times three, that's twelve, times a sixth power: twelve times t to the sixth.": "So n is 2 squared times 3, that's 12, times a sixth power: 12 times t to the sixth.",
+  "One, sixty-four and seven hundred twenty-nine are the sixth powers that fit. Four to the sixth is too big.": "1, 64 and 729 are the sixth powers that fit. 4 to the sixth is too big.",
+  "Choice A, one, is what you'd get if you found the smallest n, twelve, and stopped there.": "Choice A, 1, is what you'd get if you found the smallest n, 12, and stopped there.",
+  "Choice B, two, stops at seven hundred sixty-eight and misses eight thousand seven hundred forty-eight.": "Choice B, 2, stops at 768 and misses 8,748.",
+  "Seven hundred twenty-nine looks big, but twelve times it is still under ten thousand.": "729 looks big, but 12 times it is still under 10,000.",
+  "Choice D, four, also counts four to the sixth. Twelve times four thousand ninety-six is forty-nine thousand one hundred fifty-two.": "Choice D, 4, also counts 4 to the sixth. 12 times 4,096 is 49,152.",
+  "That's way over ten thousand, so it's out.": "That's way over 10,000, so it's out.",
+  "Choice E, five, is just too many. A fifth value needs the number t to be five, and that's over one hundred eighty thousand.": "Choice E, 5, is just too many. A fifth value needs the number t to be 5, and that's over 180,000.",
+  "Your turn! Now three times n must be a perfect square, and two times n a perfect cube.": "Your turn! Now 3 times n must be a perfect square, and 2 times n a perfect cube.",
+  "How many positive integers n less than ten thousand work?": "How many positive integers n less than 10,000 work?",
+  "Cube first. Two n is a cube with a factor of two, so it's two p, cubed: eight p cubed. So n is four p cubed.": "Cube first. 2n is a cube with a factor of 2, so it's 2p, cubed: 8p cubed. So n is 4p cubed.",
+  "Four times p cubed under ten thousand means p cubed under two thousand five hundred. So p goes up to thirteen.": "4 times p cubed under 10,000 means p cubed under 2,500. So p goes up to 13.",
+  "Square test: three n is twelve p cubed. That's four times three p cubed.": "Square test: 3n is 12p cubed. That's 4 times 3p cubed.",
+  "Four is a square, so three p cubed must be a square too.": "4 is a square, so 3p cubed must be a square too.",
+  "Three p cubed is three p times p squared. So three p is a square: p is three, twelve, twenty-seven… and twenty-seven is past thirteen.": "3p cubed is 3p times p squared. So 3p is a square: p is 3, 12, 27… and 27 is past 13.",
+  "So n is four times three cubed, one hundred eight, or four times twelve cubed, six thousand nine hundred twelve. How many is that?": "So n is 4 times 3 cubed, 108, or 4 times 12 cubed, 6,912. How many is that?"
+ }
+}

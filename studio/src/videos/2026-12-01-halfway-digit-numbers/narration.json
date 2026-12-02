@@ -1,0 +1,158 @@
+{
+ "title": "Digit = Mean of the Other Two: How Many? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ezra's house number, four hundred thirty-two, hides a halfway digit. How common is that trick?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many three-digit numbers have one digit that is the mean of the other two?",
+    "For example, four hundred thirty-two works, because three is the mean of four and two. And five hundred fifty-five works.",
+    "Is it one hundred five, one hundred twelve, one hundred twenty, one hundred twenty-one, or one hundred twenty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The mean of two digits is the number exactly halfway between them.",
+    "Three-digit means the first digit can't be zero. And repeats like five hundred fifty-five count too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: list by the gap",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Sort the digits from small to big.",
+    "The mean is the middle one, the same step from each end. Call that step the gap.",
+    "A gap of zero means all three digits match: one hundred eleven up to nine hundred ninety-nine. Nine numbers.",
+    "Gap one: zero, one, two, then one, two, three, sliding up to seven, eight, nine. That's eight sets.",
+    "Gap two: zero, two, four, up to five, seven, nine. Six sets.",
+    "Gap three: four sets, from zero, three, six. Gap four: two sets, zero, four, eight and one, five, nine.",
+    "Gap five would need a digit bigger than nine. So eight plus six plus four plus two: twenty sets."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 1.2,
+   "lines": [
+    "Now arrange each set. Three different digits fit in three times two times one, six orders.",
+    "But zero can't go first. Each gap from one to four has exactly one set with a zero: four sets in all.",
+    "That leaves sixteen sets without a zero. Sixteen times six is ninety-six numbers.",
+    "A set with zero, like zero, two, four, has two choices up front, then two orders: four numbers.",
+    "Four such sets times four is sixteen. Add up nine, plus ninety-six, plus sixteen.",
+    "One hundred twenty-one! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the even and odd shortcut",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to find the twenty sets. Look only at the smallest and biggest digits.",
+    "The mean is whole when both are even, or both are odd. Then the middle digit is forced.",
+    "Pick two even digits: five times four, over two, since order doesn't matter, is ten. Odd digits: ten more.",
+    "That's twenty sets. Count every order: twenty times six is one hundred twenty.",
+    "Take out the orders that start with zero. Zero pairs with two, four, six or eight: four sets, two orders each.",
+    "That's eight. One hundred twenty minus eight is one hundred twelve. Add the nine repeats: one hundred twenty-one again!",
+    "When would you pick this one? When a mean has to be a whole number, check even and odd first."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one hundred five, is what you get if you skip every number with a zero in it.",
+    "That's nine plus ninety-six. But two hundred four counts: two is the mean of zero and four.",
+    "Choice B, one hundred twelve, is ninety-six plus sixteen, with the nine repeats left out. But the question says five hundred fifty-five works!",
+    "Choice E, one hundred twenty-nine, counts all six orders for the zero sets, even the ones that start with zero.",
+    "That's nine plus ninety-six plus twenty-four. A number can't start with zero, so those eight extra orders don't count.",
+    "Choice C, one hundred twenty, is what you'd get if you gave all twenty sets six orders, and forgot the repeats.",
+    "That counts eight orders that start with zero, and misses the nine repeats."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: digits 0 to 6",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This time, use only the digits zero through six.",
+    "How many three-digit numbers have one digit that is the mean of the other two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Digits 0 to 6: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Repeats first: one hundred eleven up to six hundred sixty-six. That's six.",
+    "Even digits zero, two, four, six give six pairs. Odd digits one, three, five give three. Nine sets.",
+    "Zero pairs with two, four or six: three sets with zero, and six sets without.",
+    "Six sets times six orders is thirty-six. Three sets with zero, times four orders, is twelve.",
+    "Six plus thirty-six plus twelve makes…",
+    "Fifty-four numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when one digit is the mean, the sorted digits are equally spaced.",
+    "List the sets, count the orders, and never let zero go first.",
+    "Check the house numbers on your street for a halfway digit. Have fun hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Ezra's house number, four hundred thirty-two, hides a halfway digit. How common is that trick?": "Ezra's house number, 432, hides a halfway digit. How common is that trick?",
+  "How many three-digit numbers have one digit that is the mean of the other two?": "How many three-digit numbers have one digit that is the mean of the other two?",
+  "For example, four hundred thirty-two works, because three is the mean of four and two. And five hundred fifty-five works.": "For example, 432 works, because 3 is the mean of 4 and 2. And 555 works.",
+  "Three-digit means the first digit can't be zero. And repeats like five hundred fifty-five count too.": "Three-digit means the first digit can't be 0. And repeats like 555 count too.",
+  "A gap of zero means all three digits match: one hundred eleven up to nine hundred ninety-nine. Nine numbers.": "A gap of 0 means all 3 digits match: 111 up to 999. 9 numbers.",
+  "Gap one: zero, one, two, then one, two, three, sliding up to seven, eight, nine. That's eight sets.": "Gap 1: 0, 1, 2, then 1, 2, 3, sliding up to 7, 8, 9. That's 8 sets.",
+  "But zero can't go first. Each gap from one to four has exactly one set with a zero: four sets in all.": "But 0 can't go first. Each gap has exactly one set with a 0: 4 sets in all.",
+  "That leaves sixteen sets without a zero. Sixteen times six is ninety-six numbers.": "That leaves 16 sets without a 0. 16 times 6 is 96 numbers.",
+  "A set with zero, like zero, two, four, has two choices up front, then two orders: four numbers.": "A set with 0, like 0, 2, 4, has 2 choices up front, then 2 orders: 4 numbers.",
+  "Take out the orders that start with zero. Zero pairs with two, four, six or eight: four sets, two orders each.": "Take out the orders that start with 0. 0 pairs with 2, 4, 6 or 8: 4 sets, 2 orders each.",
+  "Choice A, one hundred five, is what you get if you skip every number with a zero in it.": "Choice A, 105, is what you get if you skip every number with a 0 in it.",
+  "That's nine plus ninety-six. But two hundred four counts: two is the mean of zero and four.": "That's 9 plus 96. But 204 counts: 2 is the mean of 0 and 4.",
+  "Choice B, one hundred twelve, is ninety-six plus sixteen, with the nine repeats left out. But the question says five hundred fifty-five works!": "Choice B, 112, is 96 plus 16, with the 9 repeats left out. But the question says 555 works!",
+  "Choice E, one hundred twenty-nine, counts all six orders for the zero sets, even the ones that start with zero.": "Choice E, 129, counts all 6 orders for the 0 sets, even the ones that start with 0.",
+  "That's nine plus ninety-six plus twenty-four. A number can't start with zero, so those eight extra orders don't count.": "That's 9 plus 96 plus 24. A number can't start with 0, so those 8 extra orders don't count.",
+  "That counts eight orders that start with zero, and misses the nine repeats.": "That counts 8 orders that start with 0, and misses the 9 repeats.",
+  "Your turn! This time, use only the digits zero through six.": "Your turn! This time, use only the digits 0 through 6.",
+  "Repeats first: one hundred eleven up to six hundred sixty-six. That's six.": "Repeats first: 111 up to 666. That's 6.",
+  "Zero pairs with two, four or six: three sets with zero, and six sets without.": "0 pairs with 2, 4 or 6: 3 sets with 0, and 6 sets without.",
+  "Six sets times six orders is thirty-six. Three sets with zero, times four orders, is twelve.": "6 sets times 6 orders is 36. 3 sets with 0, times 4 orders, is 12.",
+  "List the sets, count the orders, and never let zero go first.": "List the sets, count the orders, and never let 0 go first."
+ }
+}

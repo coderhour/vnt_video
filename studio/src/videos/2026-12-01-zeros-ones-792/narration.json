@@ -1,0 +1,196 @@
+{
+ "title": "Only 0s and 1s: Multiple of 792? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nico says twelve digits. It's tempting, but it's wrong. Let's find the trap."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: find the smallest positive multiple of seven hundred ninety-two.",
+    "It may use only the digits zero and one. How many digits does it have?",
+    "Twelve, eighteen, twenty, twenty-one, or twenty-seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So every digit is a zero or a one, and the number divides evenly by seven hundred ninety-two."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: one rule at a time",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Seven hundred ninety-two is big, so let's break it into pieces.",
+    "Seven hundred ninety-two is eight times ninety-nine, and ninety-nine is nine times eleven.",
+    "Eight, nine and eleven share no factor except one. So our number must pass all three tests."
+   ]
+  },
+  {
+   "id": "sol1-eight",
+   "hold": 0.6,
+   "lines": [
+    "Start with eight. A number divides by eight when its last three digits do.",
+    "Made of zeros and ones, the last three digits have only eight possible endings.",
+    "One, ten, eleven, one hundred, one hundred one, one hundred ten, one hundred eleven: none divides by eight.",
+    "Only zero zero zero is left. So the number must end in three zeros!"
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "hold": 0.5,
+   "lines": [
+    "Next, nine. Add up the digits: the total must be a multiple of nine.",
+    "Zeros add nothing, so the number of ones must be nine, eighteen, twenty-seven, and so on."
+   ]
+  },
+  {
+   "id": "sol1-eleven",
+   "hold": 0.6,
+   "lines": [
+    "Now eleven, the tricky one. Mark the places from the right: plus, minus, plus, minus.",
+    "Add the ones on plus spots, and take away the ones on minus spots.",
+    "That result must be a multiple of eleven, like zero.",
+    "Try nine ones. Say five land on plus spots and four on minus spots. Five minus four is one. No good!",
+    "Nine ones can't split into two equal piles, so plus and minus never cancel.",
+    "And with only nine ones, the piles can't differ by eleven either. Nine ones always fail."
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 1.2,
+   "lines": [
+    "So we need eighteen ones: nine on plus spots and nine on minus spots.",
+    "Write eighteen ones in a row. Their spots take turns, plus, minus, so that's nine and nine!",
+    "Then the three zeros at the end. Nothing shorter works: we need at least eighteen ones and three zeros.",
+    "So the number of digits is…",
+    "Twenty-one!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: check it in blocks",
+   "hold": 0.8,
+   "lines": [
+    "Let's double-check our number a different way: break it into blocks.",
+    "Eighteen ones are nine ones, written twice. That's nine ones times one billion and one.",
+    "Nine ones have a digit sum of nine, so that block divides by nine.",
+    "One billion and one: plus one at the end, minus one at the front. That's zero, so it divides by eleven!",
+    "The three zeros mean times one thousand, and one thousand is eight times one hundred twenty-five.",
+    "Eight, nine and eleven are all inside! When would you pick this one? When you want proof an answer works."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Twelve is Nico's answer: nine ones and three zeros. It passes eight and nine, but fails eleven.",
+    "Eighteen comes from counting only the ones, and forgetting the three zeros at the end.",
+    "Twenty uses only two zeros at the end. Then the last three digits are one hundred: not a multiple of eight.",
+    "And twenty-seven is just too many. Twenty-one digits already work."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a multiple of 264",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Find the smallest positive multiple of two hundred sixty-four that uses only zeros and ones.",
+    "How many digits does it have? Here's a start: two hundred sixty-four is eight times thirty-three."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Multiple of 264: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Thirty-three is three times eleven. Eight still needs three zeros at the end.",
+    "For three, the number of ones must be a multiple of three: three, six, nine, and so on.",
+    "Three ones can't split evenly or differ by eleven. Six ones can: three plus, three minus.",
+    "Six ones in a row, then three zeros. The number of digits is…",
+    "Nine!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split the divisor into factors that share nothing, and let each rule shape it.",
+    "Eight sets the ending, nine counts the ones, and eleven balances the plus and minus spots.",
+    "Write your own number of ones and zeros, and test it one rule at a time. Keep building!"
+   ]
+  }
+ ],
+ "captions": {
+  "Nico says twelve digits. It's tempting, but it's wrong. Let's find the trap.": "Nico says 12 digits. It's tempting, but it's wrong. Let's find the trap.",
+  "Today's AMC 8-style puzzle: find the smallest positive multiple of seven hundred ninety-two.": "Today's AMC 8-style puzzle: find the smallest positive multiple of 792.",
+  "It may use only the digits zero and one. How many digits does it have?": "It may use only the digits 0 and 1. How many digits does it have?",
+  "Twelve, eighteen, twenty, twenty-one, or twenty-seven?": "12, 18, 20, 21, or 27?",
+  "So every digit is a zero or a one, and the number divides evenly by seven hundred ninety-two.": "So every digit is a 0 or a 1, and the number divides evenly by 792.",
+  "Welcome back! Seven hundred ninety-two is big, so let's break it into pieces.": "Welcome back! 792 is big, so let's break it into pieces.",
+  "Seven hundred ninety-two is eight times ninety-nine, and ninety-nine is nine times eleven.": "792 is 8 times 99, and 99 is 9 times 11.",
+  "Eight, nine and eleven share no factor except one. So our number must pass all three tests.": "8, 9 and 11 share no factor except 1. So our number must pass all 3 tests.",
+  "Start with eight. A number divides by eight when its last three digits do.": "Start with 8. A number divides by 8 when its last 3 digits do.",
+  "Made of zeros and ones, the last three digits have only eight possible endings.": "Made of zeros and ones, the last 3 digits have only 8 possible endings.",
+  "One, ten, eleven, one hundred, one hundred one, one hundred ten, one hundred eleven: none divides by eight.": "1, 10, 11, 100, 101, 110, 111: none divides by 8.",
+  "Only zero zero zero is left. So the number must end in three zeros!": "Only 000 is left. So the number must end in 3 zeros!",
+  "Next, nine. Add up the digits: the total must be a multiple of nine.": "Next, 9. Add up the digits: the total must be a multiple of 9.",
+  "Zeros add nothing, so the number of ones must be nine, eighteen, twenty-seven, and so on.": "Zeros add nothing, so the number of ones must be 9, 18, 27, and so on.",
+  "Now eleven, the tricky one. Mark the places from the right: plus, minus, plus, minus.": "Now 11, the tricky one. Mark the places from the right: plus, minus, plus, minus.",
+  "That result must be a multiple of eleven, like zero.": "That result must be a multiple of 11, like 0.",
+  "Try nine ones. Say five land on plus spots and four on minus spots. Five minus four is one. No good!": "Try 9 ones. Say 5 land on plus spots and 4 on minus spots. 5 minus 4 is 1. No good!",
+  "Nine ones can't split into two equal piles, so plus and minus never cancel.": "9 ones can't split into 2 equal piles, so plus and minus never cancel.",
+  "And with only nine ones, the piles can't differ by eleven either. Nine ones always fail.": "And with only 9 ones, the piles can't differ by 11 either. 9 ones always fail.",
+  "So we need eighteen ones: nine on plus spots and nine on minus spots.": "So we need 18 ones: 9 on plus spots and 9 on minus spots.",
+  "Write eighteen ones in a row. Their spots take turns, plus, minus, so that's nine and nine!": "Write 18 ones in a row. Their spots take turns, plus, minus, so that's 9 and 9!",
+  "Then the three zeros at the end. Nothing shorter works: we need at least eighteen ones and three zeros.": "Then the 3 zeros at the end. Nothing shorter works: we need at least 18 ones and 3 zeros.",
+  "Twenty-one!": "21!",
+  "Eighteen ones are nine ones, written twice. That's nine ones times one billion and one.": "18 ones are 9 ones, written twice. That's 9 ones times 1,000,000,001.",
+  "Nine ones have a digit sum of nine, so that block divides by nine.": "9 ones have a digit sum of 9, so that block divides by 9.",
+  "One billion and one: plus one at the end, minus one at the front. That's zero, so it divides by eleven!": "1,000,000,001: plus 1 at the end, minus 1 at the front. That's 0, so it divides by 11!",
+  "The three zeros mean times one thousand, and one thousand is eight times one hundred twenty-five.": "The 3 zeros mean times 1000, and 1000 is 8 times 125.",
+  "Eight, nine and eleven are all inside! When would you pick this one? When you want proof an answer works.": "8, 9 and 11 are all inside! When would you pick this one? When you want proof an answer works.",
+  "Twelve is Nico's answer: nine ones and three zeros. It passes eight and nine, but fails eleven.": "12 is Nico's answer: 9 ones and 3 zeros. It passes 8 and 9, but fails 11.",
+  "Eighteen comes from counting only the ones, and forgetting the three zeros at the end.": "18 comes from counting only the ones, and forgetting the 3 zeros at the end.",
+  "Twenty uses only two zeros at the end. Then the last three digits are one hundred: not a multiple of eight.": "20 uses only 2 zeros at the end. Then the last 3 digits are 100: not a multiple of 8.",
+  "And twenty-seven is just too many. Twenty-one digits already work.": "And 27 is just too many. 21 digits already work.",
+  "Your turn! Find the smallest positive multiple of two hundred sixty-four that uses only zeros and ones.": "Your turn! Find the smallest positive multiple of 264 that uses only zeros and ones.",
+  "How many digits does it have? Here's a start: two hundred sixty-four is eight times thirty-three.": "How many digits does it have? Here's a start: 264 is 8 times 33.",
+  "Thirty-three is three times eleven. Eight still needs three zeros at the end.": "33 is 3 times 11. 8 still needs 3 zeros at the end.",
+  "For three, the number of ones must be a multiple of three: three, six, nine, and so on.": "For 3, the number of ones must be a multiple of 3: 3, 6, 9, and so on.",
+  "Three ones can't split evenly or differ by eleven. Six ones can: three plus, three minus.": "3 ones can't split evenly or differ by 11. 6 ones can: 3 plus, 3 minus.",
+  "Six ones in a row, then three zeros. The number of digits is…": "6 ones in a row, then 3 zeros. The number of digits is…",
+  "Nine!": "9!",
+  "Eight sets the ending, nine counts the ones, and eleven balances the plus and minus spots.": "8 sets the ending, 9 counts the ones, and 11 balances the plus and minus spots."
+ }
+}

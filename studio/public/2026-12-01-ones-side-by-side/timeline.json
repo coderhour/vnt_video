@@ -1,0 +1,475 @@
+{
+ "fps": 30,
+ "durationInFrames": 10185,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 236,
+   "lines": [
+    {
+     "text": "Guess first: how many seven-digit strings of zeros and ones have two ones touching?",
+     "caption": "Guess first: how many seven-digit strings of zeros and ones have 2 ones touching?",
+     "file": "2026-12-01-ones-side-by-side/audio/bd2c9b42a90d7c39.wav",
+     "from": 0,
+     "frames": 203
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 236,
+   "frames": 724,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 8-style puzzle: a string of seven digits uses only zeros and ones.",
+     "caption": "Today's AMC 8-style puzzle: a string of 7 digits uses only zeros and ones.",
+     "file": "2026-12-01-ones-side-by-side/audio/af72f8e9313a8834.wav",
+     "from": 74,
+     "frames": 210
+    },
+    {
+     "text": "How many such strings have at least two ones next to each other?",
+     "caption": "How many such strings have at least 2 ones next to each other?",
+     "file": "2026-12-01-ones-side-by-side/audio/5ce8eb05057668d1.wav",
+     "from": 294,
+     "frames": 129
+    },
+    {
+     "text": "Is it thirty-four, sixty-four, ninety-four, one hundred seven, or one hundred twenty?",
+     "caption": "Is it 34, 64, 94, 107, or 120?",
+     "file": "2026-12-01-ones-side-by-side/audio/131a6bfc204c3122.wav",
+     "from": 432,
+     "frames": 244
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 960,
+   "frames": 475,
+   "lines": [
+    {
+     "text": "Each spot holds a zero or a one, like zero, one, one, zero, one, zero, zero.",
+     "caption": "Each spot holds a zero or a one, like zero, one, one, zero, one, zero, zero.",
+     "file": "2026-12-01-ones-side-by-side/audio/8cc8225cbd2ed2e6.wav",
+     "from": 0,
+     "frames": 226
+    },
+    {
+     "text": "Here two ones touch, so this string counts. One touching pair anywhere is enough.",
+     "caption": "Here 2 ones touch, so this string counts. One touching pair anywhere is enough.",
+     "file": "2026-12-01-ones-side-by-side/audio/59d52548a46efc40.wav",
+     "from": 236,
+     "frames": 200
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1435,
+   "frames": 285,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-01-ones-side-by-side/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 111
+    }
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "kind": "scene",
+   "chapter": "Solution 1: count the safe strings",
+   "from": 1720,
+   "frames": 762,
+   "lines": [
+    {
+     "text": "Welcome back! Two options per spot gives two to the seventh: one hundred twenty-eight strings.",
+     "caption": "Welcome back! 2 options per spot gives 2 to the seventh: 128 strings.",
+     "file": "2026-12-01-ones-side-by-side/audio/49edf30caeb5c102.wav",
+     "from": 0,
+     "frames": 193
+    },
+    {
+     "text": "Touching pairs can show up anywhere, even several times. That's messy to count head on.",
+     "caption": "Touching pairs can show up anywhere, even several times. That's messy to count head on.",
+     "file": "2026-12-01-ones-side-by-side/audio/5ecb633edeb7d670.wav",
+     "from": 203,
+     "frames": 185
+    },
+    {
+     "text": "So let's count the opposite: strings where no two ones touch. Call them safe strings.",
+     "caption": "So let's count the opposite: strings where no 2 ones touch. Call them safe strings.",
+     "file": "2026-12-01-ones-side-by-side/audio/8e7c12cd757b897f.wav",
+     "from": 398,
+     "frames": 189
+    },
+    {
+     "text": "Then our answer is one hundred twenty-eight minus the safe strings.",
+     "caption": "Then our answer is 128 minus the safe strings.",
+     "file": "2026-12-01-ones-side-by-side/audio/e8cb4d7984b09b80.wav",
+     "from": 598,
+     "frames": 126
+    }
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2482,
+   "frames": 1884,
+   "lines": [
+    {
+     "text": "Let's build safe strings one digit at a time, and sort them by their last digit.",
+     "caption": "Let's build safe strings one digit at a time, and sort them by their last digit.",
+     "file": "2026-12-01-ones-side-by-side/audio/c458a71d095aa8d0.wav",
+     "from": 0,
+     "frames": 169
+    },
+    {
+     "text": "Adding a zero is always safe. Adding a one is safe only right after a zero.",
+     "caption": "Adding a zero is always safe. Adding a one is safe only right after a zero.",
+     "file": "2026-12-01-ones-side-by-side/audio/12b8b7b0bb951efe.wav",
+     "from": 180,
+     "frames": 198
+    },
+    {
+     "text": "Length one: zero, or one. That's one ending in zero, one ending in one. Two safe strings.",
+     "caption": "Length one: zero, or one. That's one ending in zero, one ending in one. 2 safe strings.",
+     "file": "2026-12-01-ones-side-by-side/audio/ee5b3e27831d81ad.wav",
+     "from": 388,
+     "frames": 247
+    },
+    {
+     "text": "Length two: put a zero on both, so two end in zero. Only the zero gets a one after it.",
+     "caption": "Length 2: put a zero on both, so 2 end in zero. Only the zero gets a one after it.",
+     "file": "2026-12-01-ones-side-by-side/audio/b4a65739f8f4d16a.wav",
+     "from": 645,
+     "frames": 231
+    },
+    {
+     "text": "Two plus one: three safe strings. One, one is the only string thrown out.",
+     "caption": "2 plus one: 3 safe strings. One, one is the only string thrown out.",
+     "file": "2026-12-01-ones-side-by-side/audio/6fc64219d8c2e00d.wav",
+     "from": 886,
+     "frames": 200
+    },
+    {
+     "text": "New zero endings equal the last total. New one endings equal the last zero endings.",
+     "caption": "New zero endings equal the last total. New one endings equal the last zero endings.",
+     "file": "2026-12-01-ones-side-by-side/audio/6579f091eb3362f1.wav",
+     "from": 1096,
+     "frames": 190
+    },
+    {
+     "text": "Look: the last zero endings were the total one row earlier. That's two lengths back, in all.",
+     "caption": "Look: the last zero endings were the total one row earlier. That's 2 lengths back, in all.",
+     "file": "2026-12-01-ones-side-by-side/audio/cd136fc953ce2b8b.wav",
+     "from": 1297,
+     "frames": 204
+    },
+    {
+     "text": "Each total adds the two before it: two, three, five, eight, thirteen, twenty-one, thirty-four.",
+     "caption": "Each total adds the 2 before it: 2, 3, 5, 8, 13, 21, 34.",
+     "file": "2026-12-01-ones-side-by-side/audio/596b3ac2c9c5ed64.wav",
+     "from": 1511,
+     "frames": 332
+    }
+   ]
+  },
+  {
+   "id": "sol1-reveal",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4366,
+   "frames": 331,
+   "lines": [
+    {
+     "text": "That's thirty-four safe strings. One hundred twenty-eight minus thirty-four gives\u2026",
+     "caption": "That's 34 safe strings. 128 minus 34 gives\u2026",
+     "file": "2026-12-01-ones-side-by-side/audio/69c7410895571a72.wav",
+     "from": 0,
+     "frames": 188
+    },
+    {
+     "text": "Ninety-four. Choice C!",
+     "caption": "94. Choice C!",
+     "file": "2026-12-01-ones-side-by-side/audio/a8d364e3567a2ac8.wav",
+     "from": 199,
+     "frames": 73
+    }
+   ]
+  },
+  {
+   "id": "sol2-bricks",
+   "kind": "scene",
+   "chapter": "Solution 2: one-zero bricks",
+   "from": 4697,
+   "frames": 787,
+   "lines": [
+    {
+     "text": "Here's a second way to count the safe strings, sorted by how many ones they have.",
+     "caption": "Here's a second way to count the safe strings, sorted by how many ones they have.",
+     "file": "2026-12-01-ones-side-by-side/audio/57407118bf346c41.wav",
+     "from": 0,
+     "frames": 137
+    },
+    {
+     "text": "In a safe string, every one is followed by a zero, except maybe the very last digit.",
+     "caption": "In a safe string, every one is followed by a zero, except maybe the very last digit.",
+     "file": "2026-12-01-ones-side-by-side/audio/cd58b19169ca61f1.wav",
+     "from": 148,
+     "frames": 207
+    },
+    {
+     "text": "So tack one extra zero onto the end. Now every one has its own zero right behind it.",
+     "caption": "So tack one extra zero onto the end. Now every one has its own zero right behind it.",
+     "file": "2026-12-01-ones-side-by-side/audio/e98a71ef0636b2cf.wav",
+     "from": 365,
+     "frames": 184
+    },
+    {
+     "text": "Glue each one to its zero to make a brick. Now it's just bricks and zeros, eight spots long.",
+     "caption": "Glue each one to its zero to make a brick. Now it's just bricks and zeros, 8 spots long.",
+     "file": "2026-12-01-ones-side-by-side/audio/97b42f625670323a.wav",
+     "from": 558,
+     "frames": 190
+    }
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5484,
+   "frames": 1438,
+   "lines": [
+    {
+     "text": "No bricks: all zeros, one string. One brick and six zeros: seven pieces, seven places for the brick.",
+     "caption": "No bricks: all zeros, one string. One brick and 6 zeros: 7 pieces, 7 places for the brick.",
+     "file": "2026-12-01-ones-side-by-side/audio/940cb7a7e8f5940d.wav",
+     "from": 0,
+     "frames": 264
+    },
+    {
+     "text": "Two bricks and four zeros: six pieces. Pick two for bricks: six times five, over two for order. Fifteen.",
+     "caption": "2 bricks and 4 zeros: 6 pieces. Pick 2 for bricks: 6 times 5, over 2 for order. 15.",
+     "file": "2026-12-01-ones-side-by-side/audio/5ff0f8a344975e97.wav",
+     "from": 274,
+     "frames": 280
+    },
+    {
+     "text": "Three bricks and two zeros: five pieces. Pick the two zeros: five times four over two, ten.",
+     "caption": "3 bricks and 2 zeros: 5 pieces. Pick the 2 zeros: 5 times 4 over 2, 10.",
+     "file": "2026-12-01-ones-side-by-side/audio/28b0d540a6992570.wav",
+     "from": 563,
+     "frames": 247
+    },
+    {
+     "text": "Four bricks fill all eight spots: one string.",
+     "caption": "4 bricks fill all 8 spots: one string.",
+     "file": "2026-12-01-ones-side-by-side/audio/cc283d30cf58c327.wav",
+     "from": 821,
+     "frames": 125
+    },
+    {
+     "text": "One plus seven plus fifteen plus ten plus one: thirty-four safe strings again!",
+     "caption": "One plus 7 plus 15 plus 10 plus one: 34 safe strings again!",
+     "file": "2026-12-01-ones-side-by-side/audio/30640ec47c6f15ae.wav",
+     "from": 956,
+     "frames": 246
+    },
+    {
+     "text": "Use the table for long strings. Use bricks to sort them by how many ones they have.",
+     "caption": "Use the table for long strings. Use bricks to sort them by how many ones they have.",
+     "file": "2026-12-01-ones-side-by-side/audio/83b0b59ccce4adbc.wav",
+     "from": 1212,
+     "frames": 178
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 6922,
+   "frames": 1465,
+   "lines": [
+    {
+     "text": "Thirty-four counts the safe strings, with no touching ones. It's the step before the answer.",
+     "caption": "34 counts the safe strings, with no touching ones. It's the step before the answer.",
+     "file": "2026-12-01-ones-side-by-side/audio/c40515773456e461.wav",
+     "from": 0,
+     "frames": 179
+    },
+    {
+     "text": "One hundred seven? That's what you'd get if you used twenty-one, the safe count for six digits.",
+     "caption": "107? That's what you'd get if you used 21, the safe count for 6 digits.",
+     "file": "2026-12-01-ones-side-by-side/audio/a7ff93b0942e6b09.wav",
+     "from": 189,
+     "frames": 179
+    },
+    {
+     "text": "One hundred twenty-eight minus twenty-one is one hundred seven. One row too early!",
+     "caption": "128 minus 21 is 107. One row too early!",
+     "file": "2026-12-01-ones-side-by-side/audio/665e3514ded2b3fa.wav",
+     "from": 378,
+     "frames": 190
+    },
+    {
+     "text": "One hundred twenty? That's what you'd get if you threw out only strings with under two ones.",
+     "caption": "120? That's what you'd get if you threw out only strings with under 2 ones.",
+     "file": "2026-12-01-ones-side-by-side/audio/afccbb7462d4d474.wav",
+     "from": 578,
+     "frames": 176
+    },
+    {
+     "text": "That's all zeros plus seven single ones: eight. One hundred twenty-eight minus eight is one hundred twenty.",
+     "caption": "That's all zeros plus 7 single ones: 8. 128 minus 8 is 120.",
+     "file": "2026-12-01-ones-side-by-side/audio/4af856e72bacb1fa.wav",
+     "from": 763,
+     "frames": 248
+    },
+    {
+     "text": "But one, zero, one, zero, zero, zero, zero has two ones that don't touch. It doesn't count.",
+     "caption": "But one, zero, one, zero, zero, zero, zero has 2 ones that don't touch. It doesn't count.",
+     "file": "2026-12-01-ones-side-by-side/audio/fc58b7a07490ad14.wav",
+     "from": 1021,
+     "frames": 211
+    },
+    {
+     "text": "Sixty-four? That's what you'd get if you guessed half of one hundred twenty-eight. Too few!",
+     "caption": "64? That's what you'd get if you guessed half of 128. Too few!",
+     "file": "2026-12-01-ones-side-by-side/audio/2107a911940fbf0e.wav",
+     "from": 1242,
+     "frames": 181
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: eight digits",
+   "from": 8387,
+   "frames": 320,
+   "lines": [
+    {
+     "text": "Your turn! Same rule, but now the string has eight digits of zeros and ones.",
+     "caption": "Your turn! Same rule, but now the string has 8 digits of zeros and ones.",
+     "file": "2026-12-01-ones-side-by-side/audio/086bb28656009187.wav",
+     "from": 0,
+     "frames": 172
+    },
+    {
+     "text": "How many have at least two ones next to each other?",
+     "caption": "How many have at least 2 ones next to each other?",
+     "file": "2026-12-01-ones-side-by-side/audio/701b1da3939d7ec4.wav",
+     "from": 182,
+     "frames": 105
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 8707,
+   "frames": 264,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and try it!",
+     "caption": "Comment your answer, then pause and try it!",
+     "file": "2026-12-01-ones-side-by-side/audio/ae838743359228c2.wav",
+     "from": 0,
+     "frames": 90
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Eight digits: the answer",
+   "from": 8971,
+   "frames": 621,
+   "lines": [
+    {
+     "text": "Eight digits make two to the eighth, two hundred fifty-six strings.",
+     "caption": "8 digits make 2 to the eighth, 256 strings.",
+     "file": "2026-12-01-ones-side-by-side/audio/8351031d583f0bd6.wav",
+     "from": 0,
+     "frames": 147
+    },
+    {
+     "text": "The safe counts grow one more step: twenty-one plus thirty-four is fifty-five.",
+     "caption": "The safe counts grow one more step: 21 plus 34 is 55.",
+     "file": "2026-12-01-ones-side-by-side/audio/48abc7370990b949.wav",
+     "from": 157,
+     "frames": 217
+    },
+    {
+     "text": "Two hundred fifty-six minus fifty-five leaves\u2026",
+     "caption": "256 minus 55 leaves\u2026",
+     "file": "2026-12-01-ones-side-by-side/audio/8cdfbb4e18ca7cc2.wav",
+     "from": 384,
+     "frames": 129
+    },
+    {
+     "text": "Two hundred one!",
+     "caption": "201!",
+     "file": "2026-12-01-ones-side-by-side/audio/a46da8794332fed0.wav",
+     "from": 523,
+     "frames": 45
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 9592,
+   "frames": 593,
+   "lines": [
+    {
+     "text": "When a pattern can show up anywhere, count the strings that avoid it, then subtract.",
+     "caption": "When a pattern can show up anywhere, count the strings that avoid it, then subtract.",
+     "file": "2026-12-01-ones-side-by-side/audio/4d88be19d64636f9.wav",
+     "from": 0,
+     "frames": 165
+    },
+    {
+     "text": "Grow the safe strings one digit at a time: each count adds the two before it.",
+     "caption": "Grow the safe strings one digit at a time: each count adds the 2 before it.",
+     "file": "2026-12-01-ones-side-by-side/audio/7edaa06fb6e1dbe3.wav",
+     "from": 175,
+     "frames": 186
+    },
+    {
+     "text": "Write a secret code of zeros and ones, and look for touching pairs. Happy coding!",
+     "caption": "Write a secret code of zeros and ones, and look for touching pairs. Happy coding!",
+     "file": "2026-12-01-ones-side-by-side/audio/66c9a1ec74f3376f.wav",
+     "from": 371,
+     "frames": 169
+    }
+   ]
+  }
+ ]
+}

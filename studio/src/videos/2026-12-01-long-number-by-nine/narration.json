@@ -1,0 +1,163 @@
+{
+ "title": "123…2026 ÷ 9: What's the Remainder? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This number is nearly seven thousand digits long. What's left after dividing by nine?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: Anna writes the whole numbers from one to two thousand twenty-six next to each other.",
+    "That makes one long number: one, two, three, four, and so on, ending in two thousand twenty-six.",
+    "What is the remainder when it's divided by nine? Zero, one, two, four, or seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The remainder is what's left after taking out as many nines as you can.",
+    "This number is far too long to divide by hand, so we need a smarter way."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: blocks of nine",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Here's a famous rule for dividing by nine.",
+    "A number leaves the same remainder as its digit sum.",
+    "Take twenty-three. It's two tens plus three, and two tens are two nines plus two extra.",
+    "So twenty-three leaves two plus three, five. A thousand is nine hundred ninety-nine plus one, so bigger places work the same way."
+   ]
+  },
+  {
+   "id": "sol1-pieces",
+   "hold": 0.6,
+   "lines": [
+    "Our long number's digit sum is the digit sums of one, two, three, up to two thousand twenty-six, added up.",
+    "By the rule, each small number leaves the same remainder as its own digit sum.",
+    "So the long number leaves the same remainder as one plus two plus three, all the way to two thousand twenty-six."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 1.2,
+   "lines": [
+    "Now cut that list into blocks of nine numbers in a row: one to nine, ten to eighteen, and so on.",
+    "Any nine numbers in a row leave remainders zero to eight, once each. Those add to thirty-six, a multiple of nine.",
+    "So every full block leaves zero. Two thousand twenty-five is nine times two hundred twenty-five: that's two hundred twenty-five full blocks.",
+    "Only two thousand twenty-six is left over. Two plus zero plus two plus six is ten, and ten divided by nine leaves…",
+    "Choice B: a remainder of one!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair them up",
+   "hold": 0.8,
+   "lines": [
+    "Another way to add one to two thousand twenty-six: pair the first number with the last.",
+    "One plus two thousand twenty-six is two thousand twenty-seven. So is two plus two thousand twenty-five.",
+    "Two thousand twenty-six numbers make one thousand thirteen pairs, so the sum is one thousand thirteen times two thousand twenty-seven.",
+    "The digits of one thousand thirteen add to five. For two thousand twenty-seven, they add to eleven, and eleven leaves two.",
+    "Each is some nines plus a leftover. Multiply: any piece with a nine in it is a multiple of nine.",
+    "Only five times two, ten, is left, and ten leaves one again. Same answer!",
+    "When would you pick this one? When the list ends far from a full block, with lots of leftovers to add."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice C, two, comes from the bigger factor alone: two thousand twenty-seven leaves two.",
+    "But the sum is one thousand thirteen TIMES two thousand twenty-seven, so the five counts too.",
+    "Choice E, seven, is what you'd get if you added the leftovers: five plus two.",
+    "Adding numbers adds their leftovers, but multiplying multiplies them. Five times two, not five plus two.",
+    "Choice A, zero, is what you'd get if you counted the two hundred twenty-five full blocks and forgot two thousand twenty-six.",
+    "Those blocks do leave zero, but the leftover number still adds its own remainder.",
+    "Choice D, four, is what you'd get if you counted the digits instead of adding them.",
+    "The long number has six thousand nine hundred ninety-seven digits, and that count leaves four. The rule needs the digit sum."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to fifty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Elena writes the whole numbers from one to fifty next to each other.",
+    "What is the remainder when her long number is divided by nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to fifty: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Same trick: the long number leaves the same remainder as one plus two plus three, all the way to fifty.",
+    "One to forty-five is five full blocks of nine, so they leave zero.",
+    "The leftovers are forty-six to fifty. Their remainders are one, two, three, four and five, adding to fifteen.",
+    "Now take nine out of fifteen. What's left?",
+    "A remainder of six!",
+    "Pairing agrees: twenty-five pairs of fifty-one make one thousand two hundred seventy-five. Its digits add to fifteen too."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: dividing by nine, any number leaves the same remainder as its digit sum.",
+    "So numbers written side by side leave the same remainder as their sum.",
+    "Next time a giant number shows up, add its digits before you divide. Keep it up!"
+   ]
+  }
+ ],
+ "captions": {
+  "Two thousand twenty-six numbers make one thousand thirteen pairs, so the sum is one thousand thirteen times two thousand twenty-seven.": "2026 numbers make 1013 pairs, so the sum is 1013 times 2027.",
+  "That makes one long number: one, two, three, four, and so on, ending in two thousand twenty-six.": "That makes one long number: 123456789101112… ending in 2026.",
+  "So the long number leaves the same remainder as one plus two plus three, all the way to two thousand twenty-six.": "So the long number leaves the same remainder as 1 + 2 + 3 + … + 2026.",
+  "Today's AMC 8-style puzzle: Anna writes the whole numbers from one to two thousand twenty-six next to each other.": "Today's AMC 8-style puzzle: Anna writes the whole numbers from 1 to 2026 next to each other.",
+  "What is the remainder when it's divided by nine? Zero, one, two, four, or seven?": "What is the remainder when it's divided by 9? 0, 1, 2, 4, or 7?",
+  "Now cut that list into blocks of nine numbers in a row: one to nine, ten to eighteen, and so on.": "Now cut that list into blocks of 9 numbers in a row: 1 to 9, 10 to 18, and so on.",
+  "Any nine numbers in a row leave remainders zero to eight, once each. Those add to thirty-six, a multiple of nine.": "Any 9 numbers in a row leave remainders 0 to 8, once each. Those add to 36, a multiple of 9.",
+  "So every full block leaves zero. Two thousand twenty-five is nine times two hundred twenty-five: that's two hundred twenty-five full blocks.": "So every full block leaves 0. 2025 is 9 times 225: that's 225 full blocks.",
+  "Only two thousand twenty-six is left over. Two plus zero plus two plus six is ten, and ten divided by nine leaves…": "Only 2026 is left over. 2 plus 0 plus 2 plus 6 is 10, and 10 divided by 9 leaves…",
+  "Choice B: a remainder of one!": "Choice B: a remainder of 1!",
+  "Another way to add one to two thousand twenty-six: pair the first number with the last.": "Another way to add 1 to 2026: pair the first number with the last.",
+  "One plus two thousand twenty-six is two thousand twenty-seven. So is two plus two thousand twenty-five.": "1 plus 2026 is 2027. So is 2 plus 2025.",
+  "Each is some nines plus a leftover. Multiply: any piece with a nine in it is a multiple of nine.": "Each is some nines plus a leftover. Multiply: any piece with a 9 in it is a multiple of 9.",
+  "Only five times two, ten, is left, and ten leaves one again. Same answer!": "Only 5 times 2, 10, is left, and 10 leaves 1 again. Same answer!",
+  "Choice A, zero, is what you'd get if you counted the two hundred twenty-five full blocks and forgot two thousand twenty-six.": "Choice A, 0, is what you'd get if you counted the 225 full blocks and forgot 2026.",
+  "Those blocks do leave zero, but the leftover number still adds its own remainder.": "Those blocks do leave 0, but the leftover number still adds its own remainder.",
+  "Your turn! Elena writes the whole numbers from one to fifty next to each other.": "Your turn! Elena writes the whole numbers from 1 to 50 next to each other.",
+  "Same trick: the long number leaves the same remainder as one plus two plus three, all the way to fifty.": "Same trick: the long number leaves the same remainder as 1 + 2 + 3 + … + 50.",
+  "One to forty-five is five full blocks of nine, so they leave zero.": "1 to 45 is 5 full blocks of 9, so they leave 0.",
+  "The digits of one thousand thirteen add to five. For two thousand twenty-seven, they add to eleven, and eleven leaves two.": "The digits of 1013 add to 5. For 2027, they add to 11, and 11 leaves 2."
+ }
+}

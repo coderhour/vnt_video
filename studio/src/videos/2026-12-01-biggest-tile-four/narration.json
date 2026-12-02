@@ -1,0 +1,150 @@
+{
+ "title": "Largest Square Tile Has Side 4 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Asha's rectangle has both sides multiples of four, yet its biggest tile isn't four!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: pick whole numbers a and b, with a at most b, and b at most twenty.",
+    "The largest whole-number square tile that covers an a by b rectangle exactly has side four.",
+    "How many pairs work? Nine, ten, fifteen, nineteen, or twenty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A square tile covers the rectangle exactly when its side divides both a and b.",
+    "So the largest tile is the greatest common factor of a and b. We need it to be exactly four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-shrink",
+   "chapter": "Solution 1: shrink by four",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Four must divide both sides, so a and b are multiples of four.",
+    "Multiples of four up to twenty: four, eight, twelve, sixteen and twenty. Just five of them.",
+    "So write a as four times x, and b as four times y, with x at most y, both from one to five."
+   ]
+  },
+  {
+   "id": "sol1-catch",
+   "hold": 0.6,
+   "lines": [
+    "Here's the catch. If x and y share a factor, a bigger tile fits.",
+    "Take eight by sixteen. Here x is two and y is four, and both are even.",
+    "So a tile of side eight fits, and two of them cover it. Four isn't the largest.",
+    "We need x and y to share no factor except one. Let's make a list, row by row."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.6,
+   "lines": [
+    "When x is one, y can be one, two, three, four or five. One shares nothing. Five pairs.",
+    "When x is two, y can't be two or four: they share a two. Three and five work. Two pairs.",
+    "When x is three, y can't be three. Four and five work. Two more pairs.",
+    "When x is four, only y equals five works. One pair.",
+    "When x is five, y is five too, and they share a five. No pairs.",
+    "Five plus two plus two plus one. So the number of pairs is…",
+    "Ten!",
+    "In real sizes, that's four by four, four by eight, and so on, up to sixteen by twenty."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count by the bigger number",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster count. Fix the bigger number y, and count each x that shares no factor with y.",
+    "When y is one or two, only x equals one works. One pair each.",
+    "When y is three, one and two both work. Two pairs.",
+    "When y is four, only the odd ones work: one and three. Two pairs.",
+    "When y is five, a prime, one through four all work. Four pairs.",
+    "One plus one plus two plus two plus four. Again, the count is…",
+    "Ten!",
+    "Pick this way when the limit gets bigger. Each column is quick to count on its own."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Fifteen counts every pair with x at most y, and skips the shared factor check.",
+    "But pairs like eight by sixteen have a bigger tile, so they don't belong.",
+    "Twenty-five counts all five times five pairs, in either order. But a must be at most b.",
+    "Nineteen is what you'd get if you did the factor check, but counted both orders.",
+    "Each mixed pair counts twice, and four by four once. Nine times two, plus one.",
+    "And nine is what you'd get if you left out four by four. But a can equal b: squares count."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now the largest tile has side three, with a at most b, and b at most eighteen.",
+    "How many pairs work this time?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.6,
+   "lines": [
+    "Divide by three. Now x is at most y, and y is at most six.",
+    "Counting by the letter y gives one, one, two, two, four. For six, only one and five work, so two.",
+    "One plus one plus two plus two plus four plus two. The number of pairs is…",
+    "Twelve!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "Here's the big idea. The largest tile is the greatest common factor of the two sides.",
+    "Divide both sides by it. What's left must share no factor, so count those pairs.",
+    "Cut a few rectangles from graph paper, and find their biggest tiles. Happy tiling!"
+   ]
+  }
+ ],
+ "captions": {
+  "When x is one, y can be one, two, three, four or five. One shares nothing. Five pairs.": "When x is 1, y can be 1, 2, 3, 4 or 5. One shares nothing. 5 pairs.",
+  "Five plus two plus two plus one. So the number of pairs is…": "5 plus 2 plus 2 plus 1. So the number of pairs is…",
+  "When y is one or two, only x equals one works. One pair each.": "When y is 1 or 2, only x equals 1 works. One pair each.",
+  "When y is four, only the odd ones work: one and three. Two pairs.": "When y is 4, only the odd ones work: 1 and 3. 2 pairs.",
+  "When y is five, a prime, one through four all work. Four pairs.": "When y is 5, a prime, 1 through 4 all work. 4 pairs.",
+  "One plus one plus two plus two plus four. Again, the count is…": "1 plus 1 plus 2 plus 2 plus 4. Again, the count is…",
+  "Counting by the letter y gives one, one, two, two, four. For six, only one and five work, so two.": "Counting by the letter y gives 1, 1, 2, 2, 4. For 6, only 1 and 5 work, so 2.",
+  "One plus one plus two plus two plus four plus two. The number of pairs is…": "1 plus 1 plus 2 plus 2 plus 4 plus 2. The number of pairs is…"
+ }
+}

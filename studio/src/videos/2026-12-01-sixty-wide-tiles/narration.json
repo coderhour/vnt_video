@@ -1,0 +1,162 @@
+{
+ "title": "Ten Largest Square Tiles, Side Sixty | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ravi's rectangle takes exactly ten giant square tiles. Guess how long it is!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. A rectangle is n by sixty, where n is a whole number.",
+    "It's covered exactly by the largest possible identical square tiles, with whole-number sides.",
+    "Exactly ten tiles are used. What is the sum of all possible values of n?",
+    "Thirty, one hundred eighty, six hundred thirty, seven hundred fifty, or seven hundred eighty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Largest possible tiles means the tile side is the biggest number that divides both n and sixty.",
+    "That's their greatest common factor. Find every n that gives exactly ten tiles, then add them."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: split the ten",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Say x tiles fit along the side of length n, and y tiles along the sixty side.",
+    "Ten tiles in all, so x times y equals ten.",
+    "One more fact: x and y share no common factor except one.",
+    "If they did, tiles would merge: if both were even, every two by two block makes a bigger square."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list. Ten splits as one times ten, two times five, five times two, or ten times one.",
+    "No pair shares a factor bigger than one, so all four splits can work. Let's turn each one into n.",
+    "First, y is one: one tile fits across sixty, so the tile side is sixty.",
+    "Then x is ten, and n is ten times sixty, six hundred.",
+    "Next, y is two: the tile side is thirty.",
+    "Then x is five, so n is five times thirty, one hundred fifty.",
+    "When y is five, the tile side is twelve. Then x is two, so n is two times twelve, twenty-four.",
+    "When y is ten, the tile side is six. Then x is one, so n is just six."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "Let's add them. Six plus twenty-four is thirty.",
+    "One hundred fifty plus six hundred is seven hundred fifty.",
+    "Thirty plus seven hundred fifty. The sum of all possible values of n is <short pause>",
+    "Seven hundred eighty! That's choice E."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: use the area",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: count area. Call the tile side d. Ten tiles, each d by d, cover n by sixty.",
+    "So sixty times n equals ten times d squared. Divide both sides by ten: six n equals d squared.",
+    "So d squared is a multiple of two and of three. That means d itself is a multiple of six.",
+    "And the side d must divide sixty, so the tiles fit across it exactly.",
+    "The factors of sixty that are multiples of six: six, twelve, thirty, sixty.",
+    "Now n is d squared over six. Thirty-six over six is six.",
+    "One hundred forty-four over six is twenty-four.",
+    "Nine hundred over six is one hundred fifty. Three thousand six hundred over six is six hundred.",
+    "The same four values! And each one's greatest common factor with sixty really is d.",
+    "When would you pick this one? When the tile count is given, area finds every tile size fast."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice B: one hundred eighty. That's six plus twenty-four plus one hundred fifty.",
+    "It leaves out six hundred.",
+    "Six hundred is easy to miss: each tile is the full sixty by sixty, ten in one long row.",
+    "Choice C: six hundred thirty. That's six plus twenty-four plus six hundred.",
+    "That leaves out one hundred fifty, the case with thirty by thirty tiles.",
+    "Choice A: thirty. That's what you'd get if you only kept n smaller than sixty.",
+    "Six plus twenty-four.",
+    "Choice D: seven hundred fifty. That's what you'd get if you only kept n bigger than sixty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: an n by 24 rectangle",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! An n by twenty-four rectangle is covered by the largest possible square tiles.",
+    "Exactly four tiles are used. What is the sum of all possible values of n?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "n by 24: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Four splits as one times four, two times two, or four times one.",
+    "Two times two fails: both are even. Those four tiles would make one bigger square.",
+    "With y equal to one, the tile side is twenty-four, and n is four times twenty-four, ninety-six.",
+    "With y equal to four, the tile side is six, and n is just six.",
+    "Ninety-six plus six. The sum is <short pause>",
+    "One hundred two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split the tile count into two factors whose only common factor is one.",
+    "Turn each split back into a tile size and a length, then add up every n you found.",
+    "Pick a new tile count tonight, and hunt down every length. Keep stepping!"
+   ]
+  }
+ ],
+ "captions": {
+  "Let's make a list. Ten splits as one times ten, two times five, five times two, or ten times one.": "Let's make a list. 10 splits as 1 × 10, 2 × 5, 5 × 2, or 10 × 1.",
+  "First, y is one: one tile fits across sixty, so the tile side is sixty.": "First, y is 1: one tile fits across 60, so the tile side is 60.",
+  "When y is ten, the tile side is six. Then x is one, so n is just six.": "When y is 10, the tile side is 6. Then x is 1, so n is just 6.",
+  "Four splits as one times four, two times two, or four times one.": "4 splits as 1 × 4, 2 × 2, or 4 × 1.",
+  "With y equal to one, the tile side is twenty-four, and n is four times twenty-four, ninety-six.": "With y equal to 1, the tile side is 24, and n is 4 times 24, 96.",
+  "One more fact: x and y share no common factor except one.": "One more fact: x and y share no common factor except 1.",
+  "No pair shares a factor bigger than one, so all four splits can work. Let's turn each one into n.": "No pair shares a factor bigger than 1, so all 4 splits can work. Let's turn each one into n.",
+  "The big idea: split the tile count into two factors whose only common factor is one.": "The big idea: split the tile count into two factors whose only common factor is 1.",
+  "Ravi's rectangle takes exactly ten giant square tiles. Guess how long it is!": "Ravi's rectangle takes exactly 10 giant square tiles. Guess how long it is!",
+  "Choice C: six hundred thirty. That's six plus twenty-four plus six hundred.": "Choice C: 630. That's 6 plus 24 plus 600.",
+  "And the side d must divide sixty, so the tiles fit across it exactly.": "And the side d must divide 60, so the tiles fit across it exactly."
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "title": "Frog Zigzag: How Many Land Below -10? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Pip makes forty zigzag hops. Guess: how many land below minus ten?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. A frog starts at zero on a number line.",
+    "On jump number n, it moves n units: right on odd jumps, left on even jumps.",
+    "So it goes to one, then minus one, then two, and so on.",
+    "Of its first forty jumps, how many land on a number less than minus ten? Nine, ten, eleven, nineteen, or twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we follow where the frog lands after every jump, and check each landing spot.",
+    "Less than minus ten means farther left than minus ten. Landing right on minus ten is not less."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "chapter": "Solution 1: jumps in pairs",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's make a table: the jump number, and where the frog lands.",
+    "Jump one: right one, to one. Jump two: left two, to minus one.",
+    "Jump three: right three, to two. Jump four: left four, to minus two.",
+    "Jump five lands on three. Jump six lands on minus three. Spot the pattern?"
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 0.6,
+   "lines": [
+    "Pair up the jumps: right, then left and one longer. Each pair moves the frog one step left.",
+    "So after an even jump, the frog sits at minus half the jump number. Jump six: minus three.",
+    "After an odd jump? It just leaped right, past zero, so it always lands on a positive number.",
+    "So only the even jumps can land below minus ten."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Jump twenty lands on minus ten. That's not less than minus ten, so it doesn't count.",
+    "Jump twenty-two lands on minus eleven. That's the first one below!",
+    "Then twenty-four, twenty-six, and so on, up to jump forty, which lands on minus twenty.",
+    "So the landings are minus eleven, minus twelve, all the way to minus twenty. Count them up.",
+    "The number of jumps below minus ten is <short pause>",
+    "Ten! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count landing spots",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster picture. Mark every spot the frog lands on, all forty of them.",
+    "The odd jumps land on one, two, three, all the way up to twenty.",
+    "The even jumps land on minus one, minus two, all the way down to minus twenty.",
+    "Each spot gets hit exactly once! So just count the spots from minus eleven to minus twenty.",
+    "Twenty spots on the left side. Take away the ten from minus one to minus ten: ten again!",
+    "When would you pick this one? When each spot gets hit just once, count spots instead of jumps."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice C, eleven, includes jump twenty by mistake. But jump twenty lands right on minus ten, which isn't less.",
+    "Choice E, twenty, counts every even jump. But the first ten even jumps only reach minus one to minus ten.",
+    "Nineteen? That's what you'd get if you counted every jump from twenty-two to forty, odd ones too.",
+    "But the odd jumps land on positive numbers, way over on the right.",
+    "Nine? That's what you'd get if you took forty minus twenty-two, eighteen, then halved it and stopped.",
+    "Dividing by two counts the gaps between the jumps. Add one more for jump twenty-two itself."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: fifty jumps",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same frog, same rules, but now it makes fifty jumps.",
+    "How many of its first fifty jumps land on a number greater than seven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Fifty jumps: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Remember, the even jumps all land on negative numbers, so only odd jumps can work.",
+    "Jump one lands on one, jump three on two, jump five on three. Add one to the jump number, then halve it.",
+    "Jump thirteen lands exactly on seven, so it doesn't count. Jump fifteen lands on eight.",
+    "The last odd jump is forty-nine, landing on twenty-five. So we count the spots from eight to twenty-five.",
+    "Spots one to twenty-five, take away the seven up to seven. Twenty-five minus seven gives <short pause>",
+    "Eighteen jumps!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: take a zigzag in pairs of jumps, and a simple pattern pops out.",
+    "Then check the edge: less than minus ten leaves out a landing right on minus ten.",
+    "Next time a pattern zigzags, pair up the steps. Leap on over to the next puzzle!"
+   ]
+  }
+ ],
+ "captions": {
+  "Pip makes forty zigzag hops. Guess: how many land below minus ten?": "Pip makes 40 zigzag hops. Guess: how many land below −10?",
+  "So it goes to one, then minus one, then two, and so on.": "So it goes to 1, then −1, then 2, and so on.",
+  "Of its first forty jumps, how many land on a number less than minus ten? Nine, ten, eleven, nineteen, or twenty?": "Of its first 40 jumps, how many land on a number less than −10? 9, 10, 11, 19, or 20?",
+  "Less than minus ten means farther left than minus ten. Landing right on minus ten is not less.": "Less than −10 means farther left than −10. Landing right on −10 is not less.",
+  "Jump one: right one, to one. Jump two: left two, to minus one.": "Jump 1: right 1, to 1. Jump 2: left 2, to −1.",
+  "Jump three: right three, to two. Jump four: left four, to minus two.": "Jump 3: right 3, to 2. Jump 4: left 4, to −2.",
+  "Jump five lands on three. Jump six lands on minus three. Spot the pattern?": "Jump 5 lands on 3. Jump 6 lands on −3. Spot the pattern?",
+  "So after an even jump, the frog sits at minus half the jump number. Jump six: minus three.": "So after an even jump, the frog sits at minus half the jump number. Jump 6: −3.",
+  "So only the even jumps can land below minus ten.": "So only the even jumps can land below −10.",
+  "Jump twenty lands on minus ten. That's not less than minus ten, so it doesn't count.": "Jump 20 lands on −10. That's not less than −10, so it doesn't count.",
+  "Jump twenty-two lands on minus eleven. That's the first one below!": "Jump 22 lands on −11. That's the first one below!",
+  "Then twenty-four, twenty-six, and so on, up to jump forty, which lands on minus twenty.": "Then 24, 26, and so on, up to jump 40, which lands on −20.",
+  "So the landings are minus eleven, minus twelve, all the way to minus twenty. Count them up.": "So the landings are −11, −12, all the way to −20. Count them up.",
+  "The number of jumps below minus ten is <short pause>": "The number of jumps below −10 is",
+  "The even jumps land on minus one, minus two, all the way down to minus twenty.": "The even jumps land on −1, −2, all the way down to −20.",
+  "Each spot gets hit exactly once! So just count the spots from minus eleven to minus twenty.": "Each spot gets hit exactly once! So just count the spots from −11 to −20.",
+  "Twenty spots on the left side. Take away the ten from minus one to minus ten: ten again!": "20 spots on the left side. Take away the 10 from −1 to −10: 10 again!",
+  "Choice C, eleven, includes jump twenty by mistake. But jump twenty lands right on minus ten, which isn't less.": "Choice C, 11, includes jump 20 by mistake. But jump 20 lands right on −10, which isn't less.",
+  "Choice E, twenty, counts every even jump. But the first ten even jumps only reach minus one to minus ten.": "Choice E, 20, counts every even jump. But the first 10 even jumps only reach −1 to −10.",
+  "Jump one lands on one, jump three on two, jump five on three. Add one to the jump number, then halve it.": "Jump 1 lands on 1, jump 3 on 2, jump 5 on 3. Add 1 to the jump number, then halve it.",
+  "Then check the edge: less than minus ten leaves out a landing right on minus ten.": "Then check the edge: less than −10 leaves out a landing right on −10.",
+  "Here's an AMC 8-style puzzle. A frog starts at zero on a number line.": "Here's an AMC 8-style puzzle. A frog starts at 0 on a number line."
+ }
+}

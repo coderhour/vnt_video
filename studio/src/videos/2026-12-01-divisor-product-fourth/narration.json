@@ -1,0 +1,154 @@
+{
+ "title": "Divisors That Multiply to n to the Fourth | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Kiran multiplies every divisor of his number, and gets its fourth power!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here is an AMC 8-style question: the product of all positive divisors of n is n to the fourth.",
+    "How many such numbers n are greater than one and less than one hundred?",
+    "Is it five, six, ten, eleven, or fifteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes into n with no remainder. Six has four: one, two, three and six.",
+    "Their product is thirty-six, six squared. We need n to the fourth, with n from two to ninety-nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "chapter": "Solution 1: pair up the divisors",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's pair up divisors. Forty has eight: one, two, four, five, eight, ten, twenty, forty.",
+    "One times forty is forty. Two times twenty, four times ten, five times eight: forty every time!",
+    "No accident: a divisor's partner is forty divided by it. So four pairs make forty to the fourth.",
+    "Each pair gives one n. So n to the fourth needs four pairs: exactly eight divisors.",
+    "A square like forty-nine has a middle divisor, seven, with no partner. Squares never have eight."
+   ]
+  },
+  {
+   "id": "sol1-shapes",
+   "hold": 1.2,
+   "lines": [
+    "Which numbers have eight divisors? Recipe: split n into primes, add one to each power, multiply.",
+    "Forty is two cubed times five. Three plus one is four, one plus one is two. Four times two is eight!",
+    "So eight splits three ways: eight alone, four times two, or two times two times two.",
+    "Eight alone means a prime to the seventh. Two to the seventh is one hundred twenty-eight. Too big!",
+    "Four times two means a prime cubed, times a different prime. Start with two cubed, eight.",
+    "Eight times three, five, seven and eleven: twenty-four, forty, fifty-six, eighty-eight. Times thirteen is too big.",
+    "Three cubed is twenty-seven, and twenty-seven times two is fifty-four. Five cubed is already too big.",
+    "Two times two times two means three different primes. Two times three is six.",
+    "Six times five, seven, eleven and thirteen: thirty, forty-two, sixty-six, seventy-eight. Times seventeen is too big.",
+    "Two times five times seven is seventy. Every other trio of primes passes one hundred.",
+    "Five numbers in each shape. Put them together, and the count is…",
+    "Ten numbers! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by the twos",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: sort n by its twos. First, n can't be odd.",
+    "The smallest odd number with eight divisors is three times five times seven, one hundred five. Too big!",
+    "Now say n is two times an odd number. Each odd divisor shows up twice: alone, and doubled.",
+    "So the odd part needs four divisors. Below fifty: fifteen, twenty-one, twenty-seven, thirty-three, thirty-five, thirty-nine.",
+    "Doubled: thirty, forty-two, fifty-four, sixty-six, seventy, seventy-eight. Six numbers.",
+    "Four times odd triples the count, never eight. Eight times odd quadruples it: the odd part is a prime.",
+    "Eight times three, five, seven, eleven. Four more! Sixteen and up multiply by five, six or seven: never eight.",
+    "Six plus four is ten again! Pick this way when every n that works must be even, so the twos sort them."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, five, is what you get if you count only one shape, like the three-prime numbers.",
+    "Choice D, eleven, is what you'd get if you counted one. One is one to the fourth, but n must be over one.",
+    "Choice B, six, is what you'd get if you stopped Solution 2 after the two times odd numbers.",
+    "Choice E, fifteen, is what you'd get if you doubled every number below fifty with four divisors.",
+    "Even ones too? Doubling an even number breaks the rule. Six has four divisors, but twelve has six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: n to the fifth",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the divisors of n multiply to n to the fifth.",
+    "How many such n are greater than one and less than one hundred seventy?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "n to the fifth: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Five pairs means ten divisors: ten alone, or five times two. Ten alone gives two to the ninth: too big!",
+    "Five times two means a prime to the fourth, times a different prime. Two to the fourth is sixteen.",
+    "Sixteen times three, five and seven: forty-eight, eighty, one hundred twelve. Times eleven is too big.",
+    "Three to the fourth is eighty-one. Times two, that's one hundred sixty-two, just under. So the count is…",
+    "Four numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: divisors pair up to make n. So n to the fourth means four pairs: eight divisors.",
+    "Pick any number you like, pair up its divisors, and see what you get. Happy pairing!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here is an AMC 8-style question: the product of all positive divisors of n is n to the fourth.": "Here is an AMC 8-style question: the product of all positive divisors of n is n⁴.",
+  "How many such numbers n are greater than one and less than one hundred?": "How many such numbers n are greater than 1 and less than 100?",
+  "Which numbers have eight divisors? Recipe: split n into primes, add one to each power, multiply.": "Which numbers have 8 divisors? Recipe: split n into primes, add 1 to each power, multiply.",
+  "Forty is two cubed times five. Three plus one is four, one plus one is two. Four times two is eight!": "40 is 2³ times 5. 3 plus 1 is 4, 1 plus 1 is 2. 4 times 2 is 8!",
+  "Choice D, eleven, is what you'd get if you counted one. One is one to the fourth, but n must be over one.": "Choice D, 11, is what you'd get if you counted 1. 1 is 1⁴, but n must be over 1.",
+  "Each pair gives one n. So n to the fourth needs four pairs: exactly eight divisors.": "Each pair gives one n. So n⁴ needs 4 pairs: exactly 8 divisors.",
+  "How many such n are greater than one and less than one hundred seventy?": "How many such n are greater than 1 and less than 170?",
+  "Two times two times two means three different primes. Two times three is six.": "2 times 2 times 2 means 3 different primes. 2 times 3 is 6.",
+  "Their product is thirty-six, six squared. We need n to the fourth, with n from two to ninety-nine.": "Their product is 36, 6². We need n⁴, with n from 2 to 99.",
+  "No accident: a divisor's partner is forty divided by it. So four pairs make forty to the fourth.": "No accident: a divisor's partner is 40 divided by it. So 4 pairs make 40⁴.",
+  "Eight alone means a prime to the seventh. Two to the seventh is one hundred twenty-eight. Too big!": "8 alone means a prime to the 7th. 2⁷ is 128. Too big!",
+  "Your turn! Now the divisors of n multiply to n to the fifth.": "Your turn! Now the divisors of n multiply to n⁵.",
+  "Five pairs means ten divisors: ten alone, or five times two. Ten alone gives two to the ninth: too big!": "5 pairs means 10 divisors: 10 alone, or 5 times 2. 10 alone gives 2⁹: too big!",
+  "Five times two means a prime to the fourth, times a different prime. Two to the fourth is sixteen.": "5 times 2 means a prime to the 4th, times a different prime. 2⁴ is 16.",
+  "Three to the fourth is eighty-one. Times two, that's one hundred sixty-two, just under. So the count is…": "3⁴ is 81. Times 2, that's 162, just under. So the count is…",
+  "The big idea: divisors pair up to make n. So n to the fourth means four pairs: eight divisors.": "The big idea: divisors pair up to make n. So n⁴ means 4 pairs: 8 divisors."
+ }
+}
