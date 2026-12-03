@@ -118,7 +118,7 @@ def schedule(at):
     YouTube needs a future time; it publishes the private upload then."""
     if not at:
         return None
-    t = datetime.fromisoformat(at)
+    t = datetime.fromisoformat(at.replace("Z", "+00:00"))  # Python < 3.11 rejects "Z"
     if t.tzinfo is None:
         raise ValueError("publish time needs a UTC offset")
     if t <= datetime.now(timezone.utc):
@@ -473,12 +473,21 @@ def upload(slug, publish_at=None):
 
 def short_description(meta, desc=None):
     """The short's description (or desc, e.g. the promo one) with {full_video_url} filled in (appended if the token is missing).
-    A short-only entry has no full video: the token (and a "Full lesson:" line) is dropped."""
+    A short-only entry has no full video: the token (and a "Full lesson:" line) is dropped, unless short.full_video names
+    another video (several shorts cut from one long video, e.g. the AMC 8 all-formulas compilation): then its link."""
     desc = meta["short"].get("description", "") if desc is None else desc
+    meta = {**meta, "youtube_id": meta.get("youtube_id") or linked_video_id(meta)}
     if not meta.get("youtube_id"):
         return re.sub(r"\n{3,}", "\n\n", desc.replace(f"Full lesson: {FULL}", "").replace(FULL, "")).strip()
     url = watch_url(meta["youtube_id"])
     return desc.replace(FULL, url) if FULL in desc else f"{desc}\n\nFull lesson: {url}".strip()
+
+
+def linked_video_id(meta):
+    """The YouTube id of the long video a short-only entry points to (meta.json short.full_video = its slug), or None."""
+    slug = meta.get("short", {}).get("full_video")
+    f = ROOT / "videos" / slug / "meta.json" if slug else None
+    return json.loads(f.read_text()).get("youtube_id") if f and f.exists() else None
 
 
 def short_title(meta):
@@ -509,6 +518,8 @@ def upload_short(slug, replace=False, publish_at=None):
     meta = json.loads((d / "meta.json").read_text())
     if not meta.get("youtube_id") and not short_only(slug, meta):
         raise RuntimeError("publish the full video first: the short links to it")
+    if (meta.get("short") or {}).get("full_video") and not linked_video_id(meta):
+        raise RuntimeError(f"publish {meta['short']['full_video']} first: the short links to it")
     short = meta.get("short")
     pr = promo(d) or {}
     mp4 = d / "promo/short.mp4" if pr and (d / "promo/short.mp4").exists() else d / "short.mp4"

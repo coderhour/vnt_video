@@ -36,7 +36,7 @@ This is the video generation project for Vantee. The Vantee code repo is located
     video's scenes + hard-linked audio; new scenes = a 上/下集 card, a 下集 teaser (part 1 end = part 2 hook), a 上集 recap and a
     "◀ 上集" pointer (`studio/src/videos/2026-11-12-inclusion-exclusion-part1-zh/extra.tsx`, `…arithmetic-series-part1-zh/extra.tsx`).
   - optional `short.mp4` (vertical teaser, `.claude/skills/math-short/`) + `"short": {"title", "description", "posts"}` in meta.json
-    (short-only entries, e.g. the screen control series `.claude/skills/screen-short/` in folder "Screen Time, Planned": no video.mp4 / Composition.tsx, the site shows just the short; demo-family captures: `tools/screen_demo/`)
+    (short-only entries; one with `short.full_video` = another video's slug links that video in `{full_video_url}` and publishes after it, e.g. the AMC 8 "Formula Trap" shorts cut from `2026-12-02-amc8-all-formulas[-zh]`; e.g. the screen control series `.claude/skills/screen-short/` in folder "Screen Time, Planned": no video.mp4 / Composition.tsx, the site shows just the short; demo-family captures: `tools/screen_demo/`)
 - `studio/` — shared Remotion project (created on first video): `src/videos/<slug>/`, generated `public/<slug>/`.
   `VNT_ONLY=<slug>` (env) bundles only that video (`remotion.config.ts`, `studio/vnt-only.mjs`): use it for every still; `render.sh` sets it.
   Many stills / contact sheets: `node studio/stills.mjs <slug> --out DIR --lines --sheets` (one bundle, public/ symlinked, always cleaned up).

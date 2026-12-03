@@ -1,0 +1,1224 @@
+{
+ "title": "AMC 8 必背29个公式（下）：计数与概率 + 数论",
+ "fps": 30,
+ "lang": "zh",
+ "voice": "Zephyr",
+ "style": "warm and encouraging, speaking standard Mainland China Mandarin (Putonghua) with a neutral Beijing-standard broadcast accent, like a mainland primary school teacher, retroflex zh/ch/sh and erhua-free, not a Taiwanese accent, at a relaxed pace, no laughing",
+ "captions": {
+  "每一位都有5个奇数可选。5乘5乘5：一百二十五个！": "每一位都有5个奇数可选。5乘5乘5：125个！",
+  "是九百个，不是一千个。": "是900个，不是1000个。",
+  "七千二百三十六能被9整除吗？": "7236能被9整除吗？",
+  "陷阱：12乘18等于二百一十六。它是公倍数，但不是最小的。": "陷阱：12乘18等于216。它是公倍数，但不是最小的。",
+  "51减49等于2，51加49等于一百。2乘一百：二百！": "51减49等于2，51加49等于100。2乘100：200！"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "chapter": "开场",
+   "hold": 0.5,
+   "lines": [
+    "一个5乘5乘5的立方体，表面涂满颜色，再切成小立方体。",
+    "一面都没涂色的小立方体有几个？是64吗？",
+    "答案就在第23个公式揭晓。"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "上集回顾",
+   "hold": 0.5,
+   "lines": [
+    "这是下集。上集讲了数与代数和几何，一共17个公式。",
+    "今天讲剩下的12个：计数与概率，还有数论。"
+   ],
+   "data": {
+    "cards": [
+     {
+      "key": "percent",
+      "tex": "\\text{new} = \\text{old}\\times\\left(1 \\pm \\dfrac{p}{100}\\right)",
+      "group": "alg"
+     },
+     {
+      "key": "ratio",
+      "tex": "a:b = m:n",
+      "group": "alg"
+     },
+     {
+      "key": "mean",
+      "tex": "\\text{sum} = \\text{mean}\\times\\text{count}",
+      "group": "alg"
+     },
+     {
+      "key": "rate",
+      "tex": "d = r\\times t",
+      "group": "alg"
+     },
+     {
+      "key": "exponents",
+      "tex": "a^m\\cdot a^n = a^{m+n}",
+      "group": "alg"
+     },
+     {
+      "key": "repeating",
+      "tex": "0.\\overline{a} = \\dfrac{a}{9}",
+      "group": "alg"
+     },
+     {
+      "key": "place-value",
+      "tex": "\\overline{ab} = 10a + b",
+      "group": "alg"
+     },
+     {
+      "key": "arith-series",
+      "tex": "a_n = a_1 + (n-1)d",
+      "group": "alg"
+     },
+     {
+      "key": "angle-sums",
+      "tex": "\\text{triangle: } 180^\\circ",
+      "group": "geo"
+     },
+     {
+      "key": "parallel",
+      "tex": "\\text{same-looking angles are equal}",
+      "group": "geo"
+     },
+     {
+      "key": "triangle-area",
+      "tex": "A = \\dfrac{1}{2}\\,b\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "trapezoid",
+      "tex": "A = \\dfrac{1}{2}\\,(b_1 + b_2)\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "pythagorean",
+      "tex": "a^2 + b^2 = c^2",
+      "group": "geo"
+     },
+     {
+      "key": "circle",
+      "tex": "A = \\pi r^2",
+      "group": "geo"
+     },
+     {
+      "key": "sectors",
+      "tex": "\\text{arc} = \\dfrac{\\theta}{360}\\cdot 2\\pi r",
+      "group": "geo"
+     },
+     {
+      "key": "similar",
+      "tex": "\\text{lengths}\\times k",
+      "group": "geo"
+     },
+     {
+      "key": "volume",
+      "tex": "V = B\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "multiplication",
+      "tex": "\\text{steps in a row: } m\\times n",
+      "group": "cnt"
+     },
+     {
+      "key": "combinations",
+      "tex": "\\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}",
+      "group": "cnt"
+     },
+     {
+      "key": "pie",
+      "tex": "|A\\cup B| = |A| + |B| - |A\\cap B|",
+      "group": "cnt"
+     },
+     {
+      "key": "probability",
+      "tex": "P = \\dfrac{\\text{favorable}}{\\text{total}}",
+      "group": "cnt"
+     },
+     {
+      "key": "grid",
+      "tex": "\\text{rectangles in } m\\times n = \\dbinom{m+1}{2}\\dbinom{n+1}{2}",
+      "group": "cnt"
+     },
+     {
+      "key": "painted",
+      "tex": "\\text{3 faces: } 8",
+      "group": "cnt"
+     },
+     {
+      "key": "pigeonhole",
+      "tex": "n + 1 \\text{ pigeons, } n \\text{ holes} \\Rightarrow \\text{two share}",
+      "group": "cnt"
+     },
+     {
+      "key": "divisibility",
+      "tex": "3, 9:\\ \\text{digit sum}",
+      "group": "nt"
+     },
+     {
+      "key": "gcd-lcm",
+      "tex": "\\gcd:\\ \\text{smaller powers}\\quad \\text{lcm}:\\ \\text{bigger powers}",
+      "group": "nt"
+     },
+     {
+      "key": "divisor-count",
+      "tex": "n = p^a q^b \\Rightarrow (a+1)(b+1)",
+      "group": "nt"
+     },
+     {
+      "key": "units-digits",
+      "tex": "\\text{last digits of } a^n \\text{ repeat}",
+      "group": "nt"
+     },
+     {
+      "key": "diff-squares",
+      "tex": "a^2 - b^2 = (a - b)(a + b)",
+      "group": "nt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "f18",
+   "chapter": "18. 乘法原理",
+   "lines": [
+    "乘法原理。分步完成？把每步的选择数相乘。",
+    "分类完成？把各类相加。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 18,
+    "total": 29,
+    "key": "multiplication",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "乘法原理",
+    "tex": [
+     "\\text{steps in a row: } m\\times n",
+     "\\text{separate cases: } m + n"
+    ],
+    "when": "分步相乘，分类相加",
+    "lesson": "2026-11-12-multiplication-principle-zh"
+   }
+  },
+  {
+   "id": "f18-ex",
+   "lines": [
+    "各位数字都是奇数的三位数有多少个？",
+    "每一位都有5个奇数可选。5乘5乘5：一百二十五个！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 18,
+    "total": 29,
+    "key": "multiplication",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "乘法原理",
+    "question": "各位都是奇数的三位数有几个？",
+    "rows": [
+     "5\\times 5\\times 5"
+    ],
+    "answer": "125"
+   }
+  },
+  {
+   "id": "f18-trap",
+   "lines": [
+    "陷阱：首位不能是0。三位数：首位9种，后两位各10种。",
+    "是九百个，不是一千个。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 18,
+    "total": 29,
+    "key": "multiplication",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "乘法原理",
+    "wrong": "10\\times 10\\times 10 = 1000",
+    "right": "9\\times 10\\times 10 = 900",
+    "why": "首位不能是0"
+   }
+  },
+  {
+   "id": "f19",
+   "chapter": "19. 组合",
+   "lines": [
+    "组合。从n个里选k个、不计顺序，就是n选k。",
+    "先按顺序数，再除以k的阶乘，也就是每组的排列数。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 19,
+    "total": 29,
+    "key": "combinations",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "组合",
+    "tex": [
+     "\\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}",
+     "\\text{handshakes: } \\dfrac{n(n-1)}{2}"
+    ],
+    "when": "不计顺序",
+    "lesson": "2026-11-12-combinations-zh"
+   }
+  },
+  {
+   "id": "f19-ex",
+   "lines": [
+    "7个朋友，每两人握一次手。一共握几次？",
+    "7乘6是42个有序对。每次握手算了两遍：21次！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 19,
+    "total": 29,
+    "key": "combinations",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "组合",
+    "question": "7个朋友两两握手，共几次？",
+    "rows": [
+     "\\dbinom{7}{2} = \\dfrac{7\\times 6}{2}"
+    ],
+    "answer": "21"
+   }
+  },
+  {
+   "id": "f19-trap",
+   "lines": [
+    "陷阱：有顺序时也去除。从7个孩子里选正、副班长，是7乘6：42种。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 19,
+    "total": 29,
+    "key": "combinations",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "组合",
+    "wrong": "\\text{president, VP} = \\dbinom{7}{2} = 21",
+    "right": "7\\times 6 = 42",
+    "why": "有分工 → 有顺序"
+   }
+  },
+  {
+   "id": "f20",
+   "chapter": "20. 容斥原理",
+   "lines": [
+    "容斥原理。A或B的个数，等于A加B，减去两者都有的。",
+    "重叠部分被数了两遍，所以要减掉一次。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 20,
+    "total": 29,
+    "key": "pie",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "容斥原理",
+    "tex": [
+     "|A\\cup B| = |A| + |B| - |A\\cap B|"
+    ],
+    "when": "重叠被数两遍",
+    "lesson": "2026-11-12-inclusion-exclusion-zh"
+   }
+  },
+  {
+   "id": "f20-ex",
+   "lines": [
+    "1到30中，是2的倍数或3的倍数的数有几个？",
+    "2的倍数15个，3的倍数10个，6的倍数5个被数了两遍。15加10减5：20个！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 20,
+    "total": 29,
+    "key": "pie",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "容斥原理",
+    "question": "1到30中，2或3的倍数有几个？",
+    "rows": [
+     "15 + 10 - 5"
+    ],
+    "answer": "20"
+   }
+  },
+  {
+   "id": "f20-trap",
+   "lines": [
+    "陷阱：直接相加得25。这样6、12、18、24、30都被数了两遍。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 20,
+    "total": 29,
+    "key": "pie",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "容斥原理",
+    "wrong": "15 + 10 = 25",
+    "right": "15 + 10 - 5 = 20",
+    "why": "重叠减一次"
+   }
+  },
+  {
+   "id": "f21",
+   "chapter": "21. 概率与对立事件",
+   "lines": [
+    "概率。等可能时，概率等于有利结果数除以总数。",
+    "\"A不发生\"的概率，等于1减去A发生的概率。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 21,
+    "total": 29,
+    "key": "probability",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "概率与对立事件",
+    "tex": [
+     "P = \\dfrac{\\text{favorable}}{\\text{total}}",
+     "P(\\text{not }A) = 1 - P(A)"
+    ],
+    "when": "\"至少一个\"？算对立事件",
+    "lesson": "2026-11-12-probability-complement-zh"
+   }
+  },
+  {
+   "id": "f21-ex",
+   "lines": [
+    "抛3枚硬币，至少一个正面的概率是多少？",
+    "对立事件是全是反面：八分之一。1减八分之一：八分之七！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 21,
+    "total": 29,
+    "key": "probability",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "概率与对立事件",
+    "question": "抛3枚硬币，至少一个正面的概率？",
+    "rows": [
+     "P(\\text{TTT}) = \\dfrac{1}{8}",
+     "1 - \\dfrac{1}{8}"
+    ],
+    "answer": "\\dfrac{7}{8}"
+   }
+  },
+  {
+   "id": "f21-trap",
+   "lines": [
+    "陷阱：对立事件找错了。",
+    "\"至少一个正面\"的对立是\"没有正面\"，不是\"至少一个反面\"。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 21,
+    "total": 29,
+    "key": "probability",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "概率与对立事件",
+    "wrong": "\\text{opposite} = \\text{at least one T}",
+    "right": "\\text{opposite} = \\text{no H}",
+    "why": "对立 = 一个都没有"
+   }
+  },
+  {
+   "id": "f22",
+   "chapter": "22. 数长方形",
+   "lines": [
+    "数长方形。每个长方形由两条竖线和两条横线确定。",
+    "m乘n的方格里，有m加1取2，乘以n加1取2个长方形。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 22,
+    "total": 29,
+    "key": "grid",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "数长方形",
+    "tex": [
+     "\\text{rectangles in } m\\times n = \\dbinom{m+1}{2}\\dbinom{n+1}{2}"
+    ],
+    "when": "横竖各选2条线",
+    "lesson": "2026-11-19-grid-rectangles-zh"
+   }
+  },
+  {
+   "id": "f22-ex",
+   "lines": [
+    "3乘3的方格里有多少个长方形？",
+    "横竖各4条线。4选2是6。6乘6：36个！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 22,
+    "total": 29,
+    "key": "grid",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "数长方形",
+    "question": "3 × 3 方格中有几个长方形？",
+    "rows": [
+     "\\dbinom{4}{2}\\times\\dbinom{4}{2} = 6\\times 6"
+    ],
+    "answer": "36"
+   }
+  },
+  {
+   "id": "f22-trap",
+   "lines": [
+    "陷阱：只数了9个小正方形。大的也算：光正方形就有9加4加1，14个。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 22,
+    "total": 29,
+    "key": "grid",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "数长方形",
+    "wrong": "3\\times 3 = 9",
+    "right": "\\text{squares: } 9 + 4 + 1 = 14",
+    "why": "各种大小都要数"
+   }
+  },
+  {
+   "id": "f23",
+   "chapter": "23. 涂色立方体",
+   "lines": [
+    "涂色立方体。把n乘n乘n的大立方体涂色，再切成小立方体。",
+    "8个角块有三面涂色；里面的n减2的立方个，一面都没涂。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 23,
+    "total": 29,
+    "key": "painted",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "涂色立方体",
+    "tex": [
+     "\\text{3 faces: } 8",
+     "\\text{2 faces: } 12(n-2)",
+     "\\text{1 face: } 6(n-2)^2",
+     "\\text{0 faces: } (n-2)^3"
+    ],
+    "when": "剥掉最外层",
+    "lesson": "2026-11-19-painted-cubes-zh"
+   }
+  },
+  {
+   "id": "f23-ex",
+   "lines": [
+    "5乘5乘5的立方体涂色后切开。没有涂色的小立方体有几个？",
+    "剥掉最外层，剩下3乘3乘3：27个！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 23,
+    "total": 29,
+    "key": "painted",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "涂色立方体",
+    "question": "5 × 5 × 5涂色后切开，无色的有几个？",
+    "rows": [
+     "(5 - 2)^3 = 3^3"
+    ],
+    "answer": "27"
+   }
+  },
+  {
+   "id": "f23-trap",
+   "lines": [
+    "陷阱：算成4的立方，64。每条棱两头各去掉一个，所以是n减2，不是n减1。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 23,
+    "total": 29,
+    "key": "painted",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "涂色立方体",
+    "wrong": "(5 - 1)^3 = 64",
+    "right": "(5 - 2)^3 = 27",
+    "why": "两头都涂了色"
+   }
+  },
+  {
+   "id": "f24",
+   "chapter": "24. 抽屉原理",
+   "lines": [
+    "抽屉原理。n加1只鸽子放进n个笼子，一定有两只在同一个笼子里。",
+    "问\"至少要几个才能保证\"，先想最坏的情况。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 24,
+    "total": 29,
+    "key": "pigeonhole",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "抽屉原理",
+    "tex": [
+     "n + 1 \\text{ pigeons, } n \\text{ holes} \\Rightarrow \\text{two share}"
+    ],
+    "when": "\"保证\" → 最坏情况",
+    "lesson": "2026-11-19-pigeonhole-principle-zh"
+   }
+  },
+  {
+   "id": "f24-ex",
+   "lines": [
+    "抽屉里有红、蓝、绿三种袜子。至少拿几只，才能保证有一双同色的？",
+    "最坏情况：每种颜色各一只，3只。下一只一定配对。4只！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 24,
+    "total": 29,
+    "key": "pigeonhole",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "抽屉原理",
+    "question": "红蓝绿三色袜子，至少拿几只保证配对？",
+    "rows": [
+     "\\text{worst: } 1 + 1 + 1 = 3",
+     "3 + 1"
+    ],
+    "answer": "4"
+   }
+  },
+  {
+   "id": "f24-trap",
+   "lines": [
+    "陷阱：答2只是在碰运气。\"保证\"的意思是最坏情况也成立。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 24,
+    "total": 29,
+    "key": "pigeonhole",
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "name": "抽屉原理",
+    "wrong": "2\\ \\text{(lucky)}",
+    "right": "4\\ \\text{(always)}",
+    "why": "保证 = 最坏情况也行"
+   }
+  },
+  {
+   "id": "f25",
+   "chapter": "25. 整除规律",
+   "lines": [
+    "整除规律。被3或9整除：看数字和。被4整除：看末两位。",
+    "被8整除：看末三位。被11整除：看奇偶位数字和的差。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 25,
+    "total": 29,
+    "key": "divisibility",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "整除规律",
+    "tex": [
+     "3, 9:\\ \\text{digit sum}",
+     "4:\\ \\text{last 2 digits}\\quad 8:\\ \\text{last 3}",
+     "11:\\ \\text{alternating sum}"
+    ],
+    "when": "判断，不用真的去除",
+    "lesson": "2026-11-12-divisibility-rules-zh"
+   }
+  },
+  {
+   "id": "f25-ex",
+   "lines": [
+    "七千二百三十六能被9整除吗？",
+    "7加2加3加6等于18。18是9的倍数，所以能！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 25,
+    "total": 29,
+    "key": "divisibility",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "整除规律",
+    "question": "7236能被9整除吗？",
+    "rows": [
+     "7 + 2 + 3 + 6 = 18",
+     "18 = 9\\times 2"
+    ],
+    "answer": "\\text{Yes}"
+   }
+  },
+  {
+   "id": "f25-trap",
+   "lines": [
+    "陷阱：被6整除要过两关：是偶数，并且数字和是3的倍数。15只过了一关，所以不行。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 25,
+    "total": 29,
+    "key": "divisibility",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "整除规律",
+    "wrong": "15:\\ 1 + 5 = 6 \\Rightarrow 6 \\mid 15?",
+    "right": "15 \\text{ is odd} \\Rightarrow 6 \\nmid 15",
+    "why": "6 = 2 和 3"
+   }
+  },
+  {
+   "id": "f26",
+   "chapter": "26. 最大公因数与最小公倍数",
+   "lines": [
+    "最大公因数和最小公倍数。先分解质因数：公因数取较小的次数，公倍数取较大的次数。",
+    "两个数的最大公因数乘最小公倍数，等于这两个数的乘积。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 26,
+    "total": 29,
+    "key": "gcd-lcm",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "最大公因数与最小公倍数",
+    "tex": [
+     "\\gcd:\\ \\text{smaller powers}\\quad \\text{lcm}:\\ \\text{bigger powers}",
+     "\\gcd(a,b)\\cdot\\text{lcm}(a,b) = a\\,b"
+    ],
+    "when": "先分解质因数",
+    "lesson": "2026-11-12-gcd-lcm-zh"
+   }
+  },
+  {
+   "id": "f26-ex",
+   "lines": [
+    "两路公交车分别每12分钟和每18分钟发一班，现在同时发车。",
+    "多少分钟后再次同时发车？",
+    "12是2的平方乘3，18是2乘3的平方。取较大的次数：4乘9，36分钟！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 26,
+    "total": 29,
+    "key": "gcd-lcm",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "最大公因数与最小公倍数",
+    "question": "每12分钟、每18分钟一班，何时再同时发车？",
+    "rows": [
+     "12 = 2^2\\cdot 3,\\quad 18 = 2\\cdot 3^2",
+     "\\text{lcm} = 2^2\\cdot 3^2"
+    ],
+    "answer": "36\\text{ min}"
+   }
+  },
+  {
+   "id": "f26-trap",
+   "lines": [
+    "陷阱：12乘18等于二百一十六。它是公倍数，但不是最小的。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 26,
+    "total": 29,
+    "key": "gcd-lcm",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "最大公因数与最小公倍数",
+    "wrong": "12\\times 18 = 216",
+    "right": "\\text{lcm} = 36",
+    "why": "要最小的公倍数"
+   }
+  },
+  {
+   "id": "f27",
+   "chapter": "27. 因数个数",
+   "lines": [
+    "因数个数。把n分解成质数的幂，每个指数加1，再相乘。",
+    "每个质数的次数可以从0取到它的指数，所以要加1。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 27,
+    "total": 29,
+    "key": "divisor-count",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "因数个数",
+    "tex": [
+     "n = p^a q^b \\Rightarrow (a+1)(b+1)"
+    ],
+    "when": "每个指数加1",
+    "lesson": "2026-11-12-divisor-count-zh"
+   }
+  },
+  {
+   "id": "f27-ex",
+   "lines": [
+    "72有多少个因数？",
+    "72等于2的3次方乘3的2次方。4乘3：12个因数！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 27,
+    "total": 29,
+    "key": "divisor-count",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "因数个数",
+    "question": "72有几个因数？",
+    "rows": [
+     "72 = 2^3\\cdot 3^2",
+     "(3 + 1)(2 + 1)"
+    ],
+    "answer": "12"
+   }
+  },
+  {
+   "id": "f27-trap",
+   "lines": [
+    "陷阱：忘了加1，就得到6。次数为0也算：所以1是每个数的因数。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 27,
+    "total": 29,
+    "key": "divisor-count",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "因数个数",
+    "wrong": "3\\times 2 = 6",
+    "right": "(3 + 1)(2 + 1) = 12",
+    "why": "0次方也算"
+   }
+  },
+  {
+   "id": "f28",
+   "chapter": "28. 幂的个位数",
+   "lines": [
+    "幂的个位数。乘方的个位数会循环，周期最多4。",
+    "找出周期，再看指数除以周期的余数。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 28,
+    "total": 29,
+    "key": "units-digits",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "幂的个位数",
+    "tex": [
+     "\\text{last digits of } a^n \\text{ repeat}",
+     "\\text{cycle length} \\le 4"
+    ],
+    "when": "找周期",
+    "lesson": "2026-11-12-units-digits-zh"
+   }
+  },
+  {
+   "id": "f28-ex",
+   "lines": [
+    "3的20次方的个位数是几？",
+    "3的个位循环是3、9、7、1。20是4的倍数，正好走到循环的最后：1！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 28,
+    "total": 29,
+    "key": "units-digits",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "幂的个位数",
+    "question": "$3^{20}$ 的个位数？",
+    "rows": [
+     "3,\\ 9,\\ 7,\\ 1,\\ 3,\\ 9,\\ \\dots",
+     "20 \\div 4 = 5 \\text{ R } 0"
+    ],
+    "answer": "1"
+   }
+  },
+  {
+   "id": "f28-trap",
+   "lines": [
+    "陷阱：余数是0，对应循环的最后一个，不是第一个。3的20次方个位是1，不是3。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 28,
+    "total": 29,
+    "key": "units-digits",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "幂的个位数",
+    "wrong": "\\text{R } 0 \\Rightarrow 3",
+    "right": "\\text{R } 0 \\Rightarrow 1\\ \\text{(last in cycle)}",
+    "why": "余0 = 周期末尾"
+   }
+  },
+  {
+   "id": "f29",
+   "chapter": "29. 平方差公式",
+   "lines": [
+    "平方差公式。a的平方减b的平方，等于a减b乘以a加b。",
+    "它能把很大的减法，变成简单的乘法。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 29,
+    "total": 29,
+    "key": "diff-squares",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "平方差公式",
+    "tex": [
+     "a^2 - b^2 = (a - b)(a + b)"
+    ],
+    "when": "两个平方相减",
+    "lesson": "2026-11-12-difference-of-squares-zh"
+   }
+  },
+  {
+   "id": "f29-ex",
+   "lines": [
+    "计算51的平方减49的平方。",
+    "51减49等于2，51加49等于一百。2乘一百：二百！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 29,
+    "total": 29,
+    "key": "diff-squares",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "平方差公式",
+    "question": "$51^2 - 49^2 = \\;?$",
+    "rows": [
+     "(51 - 49)(51 + 49)",
+     "2\\times 100"
+    ],
+    "answer": "200"
+   }
+  },
+  {
+   "id": "f29-trap",
+   "lines": [
+    "陷阱：a的平方减b的平方，不等于a减b的平方。那样会算成2的平方：4。错！"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 29,
+    "total": 29,
+    "key": "diff-squares",
+    "group": "nt",
+    "group_name": "数论",
+    "name": "平方差公式",
+    "wrong": "51^2 - 49^2 = (51 - 49)^2 = 4",
+    "right": "(51 - 49)(51 + 49) = 200",
+    "why": "差 × 和"
+   }
+  },
+  {
+   "id": "sheet-cnt",
+   "lines": [
+    "本集的速查表来了，暂停截图吧！"
+   ],
+   "hold": 5,
+   "data": {
+    "group": "cnt",
+    "group_name": "计数与概率",
+    "page": 3,
+    "items": [
+     {
+      "num": 18,
+      "name": "乘法原理",
+      "tex": [
+       "\\text{steps in a row: } m\\times n",
+       "\\text{separate cases: } m + n"
+      ]
+     },
+     {
+      "num": 19,
+      "name": "组合",
+      "tex": [
+       "\\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}",
+       "\\text{handshakes: } \\dfrac{n(n-1)}{2}"
+      ]
+     },
+     {
+      "num": 20,
+      "name": "容斥原理",
+      "tex": [
+       "|A\\cup B| = |A| + |B| - |A\\cap B|"
+      ]
+     },
+     {
+      "num": 21,
+      "name": "概率与对立事件",
+      "tex": [
+       "P = \\dfrac{\\text{favorable}}{\\text{total}}",
+       "P(\\text{not }A) = 1 - P(A)"
+      ]
+     },
+     {
+      "num": 22,
+      "name": "数长方形",
+      "tex": [
+       "\\text{rectangles in } m\\times n = \\dbinom{m+1}{2}\\dbinom{n+1}{2}"
+      ]
+     },
+     {
+      "num": 23,
+      "name": "涂色立方体",
+      "tex": [
+       "\\text{3 faces: } 8",
+       "\\text{2 faces: } 12(n-2)",
+       "\\text{1 face: } 6(n-2)^2",
+       "\\text{0 faces: } (n-2)^3"
+      ]
+     },
+     {
+      "num": 24,
+      "name": "抽屉原理",
+      "tex": [
+       "n + 1 \\text{ pigeons, } n \\text{ holes} \\Rightarrow \\text{two share}"
+      ]
+     }
+    ]
+   },
+   "chapter": "速查表"
+  },
+  {
+   "id": "sheet-nt",
+   "lines": [
+    "第四页：数论。"
+   ],
+   "hold": 5,
+   "data": {
+    "group": "nt",
+    "group_name": "数论",
+    "page": 4,
+    "items": [
+     {
+      "num": 25,
+      "name": "整除规律",
+      "tex": [
+       "3, 9:\\ \\text{digit sum}",
+       "4:\\ \\text{last 2 digits}\\quad 8:\\ \\text{last 3}",
+       "11:\\ \\text{alternating sum}"
+      ]
+     },
+     {
+      "num": 26,
+      "name": "最大公因数与最小公倍数",
+      "tex": [
+       "\\gcd:\\ \\text{smaller powers}\\quad \\text{lcm}:\\ \\text{bigger powers}",
+       "\\gcd(a,b)\\cdot\\text{lcm}(a,b) = a\\,b"
+      ]
+     },
+     {
+      "num": 27,
+      "name": "因数个数",
+      "tex": [
+       "n = p^a q^b \\Rightarrow (a+1)(b+1)"
+      ]
+     },
+     {
+      "num": 28,
+      "name": "幂的个位数",
+      "tex": [
+       "\\text{last digits of } a^n \\text{ repeat}",
+       "\\text{cycle length} \\le 4"
+      ]
+     },
+     {
+      "num": 29,
+      "name": "平方差公式",
+      "tex": [
+       "a^2 - b^2 = (a - b)(a + b)"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "back",
+   "hold": 1,
+   "lines": [
+    "数与代数和几何的17个公式在上集，还没看的话，记得去看上集。"
+   ],
+   "data": {
+    "cards": [
+     {
+      "key": "percent",
+      "tex": "\\text{new} = \\text{old}\\times\\left(1 \\pm \\dfrac{p}{100}\\right)",
+      "group": "alg"
+     },
+     {
+      "key": "ratio",
+      "tex": "a:b = m:n",
+      "group": "alg"
+     },
+     {
+      "key": "mean",
+      "tex": "\\text{sum} = \\text{mean}\\times\\text{count}",
+      "group": "alg"
+     },
+     {
+      "key": "rate",
+      "tex": "d = r\\times t",
+      "group": "alg"
+     },
+     {
+      "key": "exponents",
+      "tex": "a^m\\cdot a^n = a^{m+n}",
+      "group": "alg"
+     },
+     {
+      "key": "repeating",
+      "tex": "0.\\overline{a} = \\dfrac{a}{9}",
+      "group": "alg"
+     },
+     {
+      "key": "place-value",
+      "tex": "\\overline{ab} = 10a + b",
+      "group": "alg"
+     },
+     {
+      "key": "arith-series",
+      "tex": "a_n = a_1 + (n-1)d",
+      "group": "alg"
+     },
+     {
+      "key": "angle-sums",
+      "tex": "\\text{triangle: } 180^\\circ",
+      "group": "geo"
+     },
+     {
+      "key": "parallel",
+      "tex": "\\text{same-looking angles are equal}",
+      "group": "geo"
+     },
+     {
+      "key": "triangle-area",
+      "tex": "A = \\dfrac{1}{2}\\,b\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "trapezoid",
+      "tex": "A = \\dfrac{1}{2}\\,(b_1 + b_2)\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "pythagorean",
+      "tex": "a^2 + b^2 = c^2",
+      "group": "geo"
+     },
+     {
+      "key": "circle",
+      "tex": "A = \\pi r^2",
+      "group": "geo"
+     },
+     {
+      "key": "sectors",
+      "tex": "\\text{arc} = \\dfrac{\\theta}{360}\\cdot 2\\pi r",
+      "group": "geo"
+     },
+     {
+      "key": "similar",
+      "tex": "\\text{lengths}\\times k",
+      "group": "geo"
+     },
+     {
+      "key": "volume",
+      "tex": "V = B\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "multiplication",
+      "tex": "\\text{steps in a row: } m\\times n",
+      "group": "cnt"
+     },
+     {
+      "key": "combinations",
+      "tex": "\\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}",
+      "group": "cnt"
+     },
+     {
+      "key": "pie",
+      "tex": "|A\\cup B| = |A| + |B| - |A\\cap B|",
+      "group": "cnt"
+     },
+     {
+      "key": "probability",
+      "tex": "P = \\dfrac{\\text{favorable}}{\\text{total}}",
+      "group": "cnt"
+     },
+     {
+      "key": "grid",
+      "tex": "\\text{rectangles in } m\\times n = \\dbinom{m+1}{2}\\dbinom{n+1}{2}",
+      "group": "cnt"
+     },
+     {
+      "key": "painted",
+      "tex": "\\text{3 faces: } 8",
+      "group": "cnt"
+     },
+     {
+      "key": "pigeonhole",
+      "tex": "n + 1 \\text{ pigeons, } n \\text{ holes} \\Rightarrow \\text{two share}",
+      "group": "cnt"
+     },
+     {
+      "key": "divisibility",
+      "tex": "3, 9:\\ \\text{digit sum}",
+      "group": "nt"
+     },
+     {
+      "key": "gcd-lcm",
+      "tex": "\\gcd:\\ \\text{smaller powers}\\quad \\text{lcm}:\\ \\text{bigger powers}",
+      "group": "nt"
+     },
+     {
+      "key": "divisor-count",
+      "tex": "n = p^a q^b \\Rightarrow (a+1)(b+1)",
+      "group": "nt"
+     },
+     {
+      "key": "units-digits",
+      "tex": "\\text{last digits of } a^n \\text{ repeat}",
+      "group": "nt"
+     },
+     {
+      "key": "diff-squares",
+      "tex": "a^2 - b^2 = (a - b)(a + b)",
+      "group": "nt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "outro",
+   "lines": [
+    "想看每个公式为什么成立？",
+    "我们的AMC 8核心公式系列里，每个都有完整的讲解和证明。",
+    "你最容易搞混哪个公式？在评论区告诉我。AMC 8加油！"
+   ],
+   "hold": 2
+  }
+ ]
+}

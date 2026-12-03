@@ -1,0 +1,1473 @@
+{
+ "title": "AMC 8 必背29个公式（上）：数与代数 + 几何",
+ "fps": 30,
+ "lang": "zh",
+ "voice": "Zephyr",
+ "style": "warm and encouraging, speaking standard Mainland China Mandarin (Putonghua) with a neutral Beijing-standard broadcast accent, like a mainland primary school teacher, retroflex zh/ch/sh and erhua-free, not a Taiwanese accent, at a relaxed pace, no laughing",
+ "captions": {
+  "一款一百元的游戏，先涨价25%，再降价20%。现在多少钱？": "一款100元的游戏，先涨价25%，再降价20%。现在多少钱？",
+  "涨25%是乘以四分之五：一百二十五元。降20%是乘以五分之四：又回到一百元！": "涨25%是乘以四分之五：125元。降20%是乘以五分之四：又回到100元！",
+  "陷阱：把百分比直接相加。涨25%、降20%，算成涨5%，得到一百零五元。错！": "陷阱：把百分比直接相加。涨25%、降20%，算成涨5%，得到105元。错！",
+  "4乘80是三百二十。5乘82是四百一十。所以要考90分！": "4乘80是320。5乘82是410。所以要考90分！",
+  "陷阱：36除以一百是0.36，它不循环。循环的部分要除以9、99。": "陷阱：36除以100是0.36，它不循环。循环的部分要除以9、99。",
+  "39减1，除以2，再加1：一共20项。20乘40，除以2：四百！": "39减1，除以2，再加1：一共20项。20乘40，除以2：400！",
+  "内角和。三角形内角和一百八十度；n边形的内角和是n减2，乘以一百八十度。": "内角和。三角形内角和180度；n边形的内角和是n减2，乘以180度。",
+  "任何凸多边形的外角和都是三百六十度。": "任何凸多边形的外角和都是360度。",
+  "8减2是6。6乘一百八十是一千零八十。再除以8：一百三十五度！": "8减2是6。6乘180是1080。再除以8：135度！",
+  "陷阱：用n乘一百八十。那每个角都是一百八十度，成一条直线了！是n减2个三角形。": "陷阱：用n乘180。那每个角都是180度，成一条直线了！是n减2个三角形。",
+  "看起来一样的角相等；一个小角加一个大角等于一百八十度。": "看起来一样的角相等；一个小角加一个大角等于180度。",
+  "一个小角，一个大角，加起来是一百八十度。一百八十减70：一百一十度！": "一个小角，一个大角，加起来是180度。180减70：110度！",
+  "陷阱：把直径当半径。用10当r，就得到一百π，大了4倍！先除以2。": "陷阱：把直径当半径。用10当r，就得到100π，大了4倍！先除以2。",
+  "弧长与扇形。圆心角的度数除以三百六十，就是这一块占整个圆的几分之几。": "弧长与扇形。圆心角的度数除以360，就是这一块占整个圆的几分之几。",
+  "90除以三百六十是四分之一。36π的四分之一：9π！": "90除以360是四分之一。36π的四分之一：9π！",
+  "陷阱：把直径6当成r，就得到三百六十π，大了4倍！": "陷阱：把直径6当成r，就得到360π，大了4倍！"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "开场",
+   "lines": [
+    "29个公式，分上下两集讲完，每集最后都有速查表，记得截图！",
+    "你好，我是Vantee！",
+    "每个公式：一句话规则，一道快题，再加一个最容易丢分的陷阱。拿好笔！"
+   ],
+   "hold": 0.5,
+   "data": {
+    "cards": [
+     {
+      "key": "percent",
+      "tex": "\\text{new} = \\text{old}\\times\\left(1 \\pm \\dfrac{p}{100}\\right)",
+      "group": "alg"
+     },
+     {
+      "key": "ratio",
+      "tex": "a:b = m:n",
+      "group": "alg"
+     },
+     {
+      "key": "mean",
+      "tex": "\\text{sum} = \\text{mean}\\times\\text{count}",
+      "group": "alg"
+     },
+     {
+      "key": "rate",
+      "tex": "d = r\\times t",
+      "group": "alg"
+     },
+     {
+      "key": "exponents",
+      "tex": "a^m\\cdot a^n = a^{m+n}",
+      "group": "alg"
+     },
+     {
+      "key": "repeating",
+      "tex": "0.\\overline{a} = \\dfrac{a}{9}",
+      "group": "alg"
+     },
+     {
+      "key": "place-value",
+      "tex": "\\overline{ab} = 10a + b",
+      "group": "alg"
+     },
+     {
+      "key": "arith-series",
+      "tex": "a_n = a_1 + (n-1)d",
+      "group": "alg"
+     },
+     {
+      "key": "angle-sums",
+      "tex": "\\text{triangle: } 180^\\circ",
+      "group": "geo"
+     },
+     {
+      "key": "parallel",
+      "tex": "\\text{same-looking angles are equal}",
+      "group": "geo"
+     },
+     {
+      "key": "triangle-area",
+      "tex": "A = \\dfrac{1}{2}\\,b\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "trapezoid",
+      "tex": "A = \\dfrac{1}{2}\\,(b_1 + b_2)\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "pythagorean",
+      "tex": "a^2 + b^2 = c^2",
+      "group": "geo"
+     },
+     {
+      "key": "circle",
+      "tex": "A = \\pi r^2",
+      "group": "geo"
+     },
+     {
+      "key": "sectors",
+      "tex": "\\text{arc} = \\dfrac{\\theta}{360}\\cdot 2\\pi r",
+      "group": "geo"
+     },
+     {
+      "key": "similar",
+      "tex": "\\text{lengths}\\times k",
+      "group": "geo"
+     },
+     {
+      "key": "volume",
+      "tex": "V = B\\,h",
+      "group": "geo"
+     },
+     {
+      "key": "multiplication",
+      "tex": "\\text{steps in a row: } m\\times n",
+      "group": "cnt"
+     },
+     {
+      "key": "combinations",
+      "tex": "\\dbinom{n}{k} = \\dfrac{n!}{k!\\,(n-k)!}",
+      "group": "cnt"
+     },
+     {
+      "key": "pie",
+      "tex": "|A\\cup B| = |A| + |B| - |A\\cap B|",
+      "group": "cnt"
+     },
+     {
+      "key": "probability",
+      "tex": "P = \\dfrac{\\text{favorable}}{\\text{total}}",
+      "group": "cnt"
+     },
+     {
+      "key": "grid",
+      "tex": "\\text{rectangles in } m\\times n = \\dbinom{m+1}{2}\\dbinom{n+1}{2}",
+      "group": "cnt"
+     },
+     {
+      "key": "painted",
+      "tex": "\\text{3 faces: } 8",
+      "group": "cnt"
+     },
+     {
+      "key": "pigeonhole",
+      "tex": "n + 1 \\text{ pigeons, } n \\text{ holes} \\Rightarrow \\text{two share}",
+      "group": "cnt"
+     },
+     {
+      "key": "divisibility",
+      "tex": "3, 9:\\ \\text{digit sum}",
+      "group": "nt"
+     },
+     {
+      "key": "gcd-lcm",
+      "tex": "\\gcd:\\ \\text{smaller powers}\\quad \\text{lcm}:\\ \\text{bigger powers}",
+      "group": "nt"
+     },
+     {
+      "key": "divisor-count",
+      "tex": "n = p^a q^b \\Rightarrow (a+1)(b+1)",
+      "group": "nt"
+     },
+     {
+      "key": "units-digits",
+      "tex": "\\text{last digits of } a^n \\text{ repeat}",
+      "group": "nt"
+     },
+     {
+      "key": "diff-squares",
+      "tex": "a^2 - b^2 = (a - b)(a + b)",
+      "group": "nt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "series",
+   "hold": 0.5,
+   "lines": [
+    "上集讲数与代数和几何：8加9，一共17个公式。",
+    "下集讲计数与概率和数论：7加5，一共12个。"
+   ],
+   "data": {
+    "groups": [
+     {
+      "group": "alg",
+      "name": "数与代数",
+      "n": 8
+     },
+     {
+      "group": "geo",
+      "name": "几何",
+      "n": 9
+     },
+     {
+      "group": "cnt",
+      "name": "计数与概率",
+      "n": 7
+     },
+     {
+      "group": "nt",
+      "name": "数论",
+      "n": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "f01",
+   "chapter": "1. 百分比变化",
+   "lines": [
+    "百分比变化。",
+    "增加百分之p，就是乘以1加百分之p；减少百分之p，就是乘以1减百分之p。",
+    "连续变化两次？把两次相乘，每次都以变化前的数量为准。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 1,
+    "total": 29,
+    "key": "percent",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "百分比变化",
+    "tex": [
+     "\\text{new} = \\text{old}\\times\\left(1 \\pm \\dfrac{p}{100}\\right)"
+    ],
+    "when": "连续变化要相乘",
+    "lesson": "2026-11-11-percent-change-zh"
+   }
+  },
+  {
+   "id": "f01-ex",
+   "lines": [
+    "一款一百元的游戏，先涨价25%，再降价20%。现在多少钱？",
+    "涨25%是乘以四分之五：一百二十五元。降20%是乘以五分之四：又回到一百元！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 1,
+    "total": 29,
+    "key": "percent",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "百分比变化",
+    "question": "100元的游戏：先涨25%，再降20%。现价？",
+    "rows": [
+     "100\\times\\dfrac{5}{4} = 125",
+     "125\\times\\dfrac{4}{5} = 100"
+    ],
+    "answer": "\\$100"
+   }
+  },
+  {
+   "id": "f01-trap",
+   "lines": [
+    "陷阱：把百分比直接相加。涨25%、降20%，算成涨5%，得到一百零五元。错！"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 1,
+    "total": 29,
+    "key": "percent",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "百分比变化",
+    "wrong": "+25\\% - 20\\% = +5\\% \\;\\Rightarrow\\; 105",
+    "right": "\\times\\dfrac{5}{4}\\times\\dfrac{4}{5} = \\times 1",
+    "why": "百分比要相乘，不能相加"
+   }
+  },
+  {
+   "id": "f02",
+   "chapter": "2. 比例",
+   "lines": [
+    "比例。如果a比b等于m比n，就把总数平均分成m加n份。",
+    "a占m份，b占n份。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 2,
+    "total": 29,
+    "key": "ratio",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "比例",
+    "tex": [
+     "a:b = m:n",
+     "a = \\dfrac{m}{m+n}\\times\\text{total}"
+    ],
+    "when": "画出份数",
+    "lesson": "2026-11-11-ratio-parts-zh"
+   }
+  },
+  {
+   "id": "f02-ex",
+   "lines": [
+    "红球和蓝球的比是2比5，一共35个球。蓝球有几个？",
+    "2加5是7份。35除以7，每份5个。蓝色的球占5份：25个！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 2,
+    "total": 29,
+    "key": "ratio",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "比例",
+    "question": "红 : 蓝 = 2 : 5，共35个。蓝球？",
+    "rows": [
+     "2 + 5 = 7 \\text{ blocks}",
+     "35 \\div 7 = 5",
+     "5\\times 5 = 25"
+    ],
+    "answer": "25"
+   }
+  },
+  {
+   "id": "f02-trap",
+   "lines": [
+    "陷阱：35的五分之二是14。错！五分之二是红比蓝，不是红球占总数的几分之几。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 2,
+    "total": 29,
+    "key": "ratio",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "比例",
+    "wrong": "\\dfrac{2}{5}\\times 35 = 14",
+    "right": "\\text{red} = \\dfrac{2}{7}\\times 35 = 10",
+    "why": "占总数：m除以(m+n)"
+   }
+  },
+  {
+   "id": "f03",
+   "chapter": "3. 平均数与总和",
+   "lines": [
+    "平均数与总和。总和等于平均数乘以个数。",
+    "看到平均数？先把它变成总和。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 3,
+    "total": 29,
+    "key": "mean",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "平均数与总和",
+    "tex": [
+     "\\text{sum} = \\text{mean}\\times\\text{count}"
+    ],
+    "when": "看到平均，先求总和",
+    "lesson": "2026-11-11-mean-sum-zh"
+   }
+  },
+  {
+   "id": "f03-ex",
+   "lines": [
+    "4次考试平均80分。第5次考几分，平均分才能变成82分？",
+    "4乘80是三百二十。5乘82是四百一十。所以要考90分！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 3,
+    "total": 29,
+    "key": "mean",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "平均数与总和",
+    "question": "4次平均80分，第5次考几分平均变82？",
+    "rows": [
+     "4\\times 80 = 320",
+     "5\\times 82 = 410",
+     "410 - 320 = 90"
+    ],
+    "answer": "90"
+   }
+  },
+  {
+   "id": "f03-trap",
+   "lines": [
+    "陷阱：把两个平均数再平均。",
+    "3个孩子平均10，2个孩子平均20，5个人的平均数不是15。",
+    "先求总和：30加40等于70，除以5个人：14。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 3,
+    "total": 29,
+    "key": "mean",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "平均数与总和",
+    "wrong": "\\dfrac{10 + 20}{2} = 15",
+    "right": "\\dfrac{3\\times 10 + 2\\times 20}{5} = 14",
+    "why": "人数相同才能直接平均"
+   }
+  },
+  {
+   "id": "f04",
+   "chapter": "4. 路程、速度、时间",
+   "lines": [
+    "路程等于速度乘以时间。",
+    "平均速度等于总路程除以总时间，不是速度的平均数。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 4,
+    "total": 29,
+    "key": "rate",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "路程、速度、时间",
+    "tex": [
+     "d = r\\times t",
+     "\\text{average speed} = \\dfrac{\\text{total distance}}{\\text{total time}}"
+    ],
+    "when": "总路程 ÷ 总时间",
+    "lesson": "2026-11-11-distance-rate-time-zh"
+   }
+  },
+  {
+   "id": "f04-ex",
+   "lines": [
+    "你以时速12英里骑车12英里，再以时速6英里骑回来。平均速度是多少？",
+    "去程1小时，回程2小时。3小时骑了24英里：时速8英里！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 4,
+    "total": 29,
+    "key": "rate",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "路程、速度、时间",
+    "question": "12英里，去程时速12，回程时速6。平均速度？",
+    "rows": [
+     "12\\div 12 = 1\\text{ h}",
+     "12\\div 6 = 2\\text{ h}",
+     "24\\div 3 = 8"
+    ],
+    "answer": "8\\text{ mph}"
+   }
+  },
+  {
+   "id": "f04-trap",
+   "lines": [
+    "陷阱：把两个速度平均。12和6的平均是9。错！",
+    "慢的那段用时更长，所以占的分量更大。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 4,
+    "total": 29,
+    "key": "rate",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "路程、速度、时间",
+    "wrong": "\\dfrac{12 + 6}{2} = 9",
+    "right": "\\dfrac{24}{3} = 8",
+    "why": "慢的那段用时更长"
+   }
+  },
+  {
+   "id": "f05",
+   "chapter": "5. 指数运算法则",
+   "lines": [
+    "指数运算法则。同底数相乘，指数相加；幂的乘方，指数相乘。",
+    "任何不为0的数的0次方都等于1。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 5,
+    "total": 29,
+    "key": "exponents",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "指数运算法则",
+    "tex": [
+     "a^m\\cdot a^n = a^{m+n}",
+     "(a^m)^n = a^{mn}",
+     "a^0 = 1"
+    ],
+    "when": "先化成同底数",
+    "lesson": "2026-11-19-laws-of-exponents-zh"
+   }
+  },
+  {
+   "id": "f05-ex",
+   "lines": [
+    "把2的3次方乘以4的2次方，写成2的几次方？",
+    "4是2的平方，所以4的平方是2的4次方。2的3次方乘2的4次方，等于2的7次方！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 5,
+    "total": 29,
+    "key": "exponents",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "指数运算法则",
+    "question": "把 $2^3\\cdot 4^2$ 写成2的几次方？",
+    "rows": [
+     "4^2 = (2^2)^2 = 2^4",
+     "2^3\\cdot 2^4 = 2^{3+4}"
+    ],
+    "answer": "2^7"
+   }
+  },
+  {
+   "id": "f05-trap",
+   "lines": [
+    "陷阱：把指数相乘。2的3次方乘2的4次方，不是2的12次方。",
+    "同底数相乘，指数要相加。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 5,
+    "total": 29,
+    "key": "exponents",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "指数运算法则",
+    "wrong": "2^3\\cdot 2^4 = 2^{12}",
+    "right": "2^3\\cdot 2^4 = 2^{7}",
+    "why": "同底相乘 → 指数相加"
+   }
+  },
+  {
+   "id": "f06",
+   "chapter": "6. 循环小数",
+   "lines": [
+    "循环小数。一位数字循环，就写成它除以9。",
+    "两位数字一起循环，就写成它除以99。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 6,
+    "total": 29,
+    "key": "repeating",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "循环小数",
+    "tex": [
+     "0.\\overline{a} = \\dfrac{a}{9}",
+     "0.\\overline{ab} = \\dfrac{ab}{99}"
+    ],
+    "when": "循环几位，分母就几个9",
+    "lesson": "2026-11-19-repeating-decimals-zh"
+   }
+  },
+  {
+   "id": "f06-ex",
+   "lines": [
+    "把循环小数0.3636写成分数。",
+    "99分之36，上下同时除以9，等于11分之4！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 6,
+    "total": 29,
+    "key": "repeating",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "循环小数",
+    "question": "$0.\\overline{36}$ 写成分数？",
+    "rows": [
+     "0.\\overline{36} = \\dfrac{36}{99}",
+     "= \\dfrac{36\\div 9}{99\\div 9}"
+    ],
+    "answer": "\\dfrac{4}{11}"
+   }
+  },
+  {
+   "id": "f06-trap",
+   "lines": [
+    "陷阱：36除以一百是0.36，它不循环。循环的部分要除以9、99。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 6,
+    "total": 29,
+    "key": "repeating",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "循环小数",
+    "wrong": "0.\\overline{36} = \\dfrac{36}{100}",
+    "right": "\\dfrac{36}{100} = 0.36\\ \\text{(stops)}",
+    "why": "循环 → 分母用9，不用10"
+   }
+  },
+  {
+   "id": "f07",
+   "chapter": "7. 位值原理",
+   "lines": [
+    "位值原理。十位是a、个位是b的两位数，等于10a加b。",
+    "所以把两个数字对调，差是9乘以两个数字的差。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 7,
+    "total": 29,
+    "key": "place-value",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "位值原理",
+    "tex": [
+     "\\overline{ab} = 10a + b",
+     "\\overline{ba} - \\overline{ab} = 9(b - a)"
+    ],
+    "when": "数字 → 10a + b",
+    "lesson": "2026-11-19-place-value-digits-zh"
+   }
+  },
+  {
+   "id": "f07-ex",
+   "lines": [
+    "把一个两位数的两个数字对调，它变大了36。两个数字相差多少？",
+    "9乘以差等于36，所以两个数字相差4。比如15和51！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 7,
+    "total": 29,
+    "key": "place-value",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "位值原理",
+    "question": "对调两个数字，数变大36。数字相差几？",
+    "rows": [
+     "9(b - a) = 36",
+     "b - a = 4",
+     "51 - 15 = 36\\ \\checkmark"
+    ],
+    "answer": "4"
+   }
+  },
+  {
+   "id": "f07-trap",
+   "lines": [
+    "陷阱：把ab当成a乘b。15不是1乘5。数字ab表示10a加b。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 7,
+    "total": 29,
+    "key": "place-value",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "位值原理",
+    "wrong": "\\overline{ab} = a\\times b",
+    "right": "\\overline{ab} = 10a + b",
+    "why": "每一位都比右边大10倍"
+   }
+  },
+  {
+   "id": "f08",
+   "chapter": "8. 等差数列",
+   "lines": [
+    "等差数列。第n项等于首项，加上n减1个公差。",
+    "求和：项数乘以首项加末项的和，再除以2。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 8,
+    "total": 29,
+    "key": "arith-series",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "等差数列",
+    "tex": [
+     "a_n = a_1 + (n-1)d",
+     "S = \\dfrac{n\\,(a_1 + a_n)}{2}"
+    ],
+    "when": "先数清项数",
+    "lesson": "2026-11-12-arithmetic-series-zh"
+   }
+  },
+  {
+   "id": "f08-ex",
+   "lines": [
+    "求1到39所有奇数的和。",
+    "39减1，除以2，再加1：一共20项。20乘40，除以2：四百！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 8,
+    "total": 29,
+    "key": "arith-series",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "等差数列",
+    "question": "1 + 3 + 5 + … + 39 = ?",
+    "rows": [
+     "n = \\dfrac{39 - 1}{2} + 1 = 20",
+     "S = \\dfrac{20\\times(1 + 39)}{2}"
+    ],
+    "answer": "400"
+   }
+  },
+  {
+   "id": "f08-trap",
+   "lines": [
+    "陷阱：39减1再除以2，是19。还要加1！第一项也要算上。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 8,
+    "total": 29,
+    "key": "arith-series",
+    "group": "alg",
+    "group_name": "数与代数",
+    "name": "等差数列",
+    "wrong": "n = \\dfrac{39 - 1}{2} = 19",
+    "right": "n = 19 + 1 = 20",
+    "why": "间隔数 + 1 = 项数"
+   }
+  },
+  {
+   "id": "f09",
+   "chapter": "9. 内角和",
+   "lines": [
+    "内角和。三角形内角和一百八十度；n边形的内角和是n减2，乘以一百八十度。",
+    "任何凸多边形的外角和都是三百六十度。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 9,
+    "total": 29,
+    "key": "angle-sums",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "内角和",
+    "tex": [
+     "\\text{triangle: } 180^\\circ",
+     "n\\text{-gon: } (n-2)\\times 180^\\circ",
+     "\\text{outside angles: } 360^\\circ"
+    ],
+    "when": "能分成n−2个三角形",
+    "lesson": "2026-11-12-angle-sums-zh"
+   }
+  },
+  {
+   "id": "f09-ex",
+   "lines": [
+    "正八边形的每个内角是多少度？",
+    "8减2是6。6乘一百八十是一千零八十。再除以8：一百三十五度！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 9,
+    "total": 29,
+    "key": "angle-sums",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "内角和",
+    "question": "正八边形每个内角？",
+    "rows": [
+     "(8 - 2)\\times 180^\\circ = 1080^\\circ",
+     "1080^\\circ\\div 8"
+    ],
+    "answer": "135^\\circ"
+   }
+  },
+  {
+   "id": "f09-trap",
+   "lines": [
+    "陷阱：用n乘一百八十。那每个角都是一百八十度，成一条直线了！是n减2个三角形。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 9,
+    "total": 29,
+    "key": "angle-sums",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "内角和",
+    "wrong": "8\\times 180^\\circ \\div 8 = 180^\\circ",
+    "right": "(8-2)\\times 180^\\circ\\div 8 = 135^\\circ",
+    "why": "从一个顶点出发分三角形"
+   }
+  },
+  {
+   "id": "f10",
+   "chapter": "10. 平行线与角",
+   "lines": [
+    "平行线。一条直线穿过两条平行线，只会形成两种大小的角。",
+    "看起来一样的角相等；一个小角加一个大角等于一百八十度。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 10,
+    "total": 29,
+    "key": "parallel",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "平行线与角",
+    "tex": [
+     "\\text{same-looking angles are equal}",
+     "\\text{small} + \\text{big} = 180^\\circ"
+    ],
+    "when": "只有两种大小",
+    "lesson": "2026-11-19-parallel-lines-angles-zh"
+   }
+  },
+  {
+   "id": "f10-ex",
+   "lines": [
+    "一个角是70度。在两条平行线之间、同一边的那个角是多少度？",
+    "一个小角，一个大角，加起来是一百八十度。一百八十减70：一百一十度！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 10,
+    "total": 29,
+    "key": "parallel",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "平行线与角",
+    "question": "一个角70度，同旁内角是多少？",
+    "rows": [
+     "70^\\circ + x = 180^\\circ"
+    ],
+    "answer": "110^\\circ"
+   }
+  },
+  {
+   "id": "f10-trap",
+   "lines": [
+    "陷阱：没有平行线，这个规律就不成立。先找平行标记，再去对应角。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 10,
+    "total": 29,
+    "key": "parallel",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "平行线与角",
+    "wrong": "\\text{not parallel} \\Rightarrow \\text{equal?}",
+    "right": null,
+    "why": "先确认是平行线"
+   }
+  },
+  {
+   "id": "f11",
+   "chapter": "11. 三角形面积",
+   "lines": [
+    "三角形面积。二分之一，乘底，乘高。",
+    "高要和底垂直，甚至可以落在三角形外面。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 11,
+    "total": 29,
+    "key": "triangle-area",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "三角形面积",
+    "tex": [
+     "A = \\dfrac{1}{2}\\,b\\,h"
+    ],
+    "when": "高 ⟂ 底",
+    "lesson": "2026-11-11-triangle-area-zh"
+   }
+  },
+  {
+   "id": "f11-ex",
+   "lines": [
+    "一个三角形底是8，顶点在底的右端外侧，高5。面积是多少？",
+    "高落在外面也照样算。二分之一乘8乘5：20！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 11,
+    "total": 29,
+    "key": "triangle-area",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "三角形面积",
+    "question": "底8，顶点在外侧，高5。面积？",
+    "rows": [
+     "\\dfrac{1}{2}\\times 8\\times 5"
+    ],
+    "answer": "20"
+   }
+  },
+  {
+   "id": "f11-trap",
+   "lines": [
+    "陷阱：把斜边当成高。高必须垂直于底。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 11,
+    "total": 29,
+    "key": "triangle-area",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "三角形面积",
+    "wrong": "h = \\text{slanted side}",
+    "right": "h \\perp b",
+    "why": "高和底成90度"
+   }
+  },
+  {
+   "id": "f12",
+   "chapter": "12. 梯形面积",
+   "lines": [
+    "梯形面积。上底加下底，除以2，再乘以高。",
+    "平行四边形就是底乘高。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 12,
+    "total": 29,
+    "key": "trapezoid",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "梯形面积",
+    "tex": [
+     "A = \\dfrac{1}{2}\\,(b_1 + b_2)\\,h",
+     "\\text{parallelogram: } A = b\\,h"
+    ],
+    "when": "上下底取平均",
+    "lesson": "2026-11-12-trapezoid-area-zh"
+   }
+  },
+  {
+   "id": "f12-ex",
+   "lines": [
+    "一个梯形的上底6，下底10，高5。面积是多少？",
+    "6加10是16，一半是8。8乘5：40！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 12,
+    "total": 29,
+    "key": "trapezoid",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "梯形面积",
+    "question": "上底6，下底10，高5。面积？",
+    "rows": [
+     "\\dfrac{6 + 10}{2} = 8",
+     "8\\times 5"
+    ],
+    "answer": "40"
+   }
+  },
+  {
+   "id": "f12-trap",
+   "lines": [
+    "陷阱：忘了除以2，就得到80。两个梯形拼成一个平行四边形，所以一个梯形是一半。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 12,
+    "total": 29,
+    "key": "trapezoid",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "梯形面积",
+    "wrong": "(6 + 10)\\times 5 = 80",
+    "right": "\\dfrac{1}{2}\\times 80 = 40",
+    "why": "两个梯形 = 一个平行四边形"
+   }
+  },
+  {
+   "id": "f13",
+   "chapter": "13. 勾股定理",
+   "lines": [
+    "勾股定理。直角三角形中，a的平方加b的平方等于c的平方。",
+    "记住常见勾股数：3、4、5，5、12、13，还有8、15、17。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 13,
+    "total": 29,
+    "key": "pythagorean",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "勾股定理",
+    "tex": [
+     "a^2 + b^2 = c^2",
+     "(3,4,5)\\quad(5,12,13)\\quad(8,15,17)"
+    ],
+    "when": "只用于直角三角形",
+    "lesson": "2026-11-11-pythagorean-theorem-zh"
+   }
+  },
+  {
+   "id": "f13-ex",
+   "lines": [
+    "一个长方形长12、宽9。对角线有多长？",
+    "9和12是3和4的3倍。所以对角线是5的3倍：15！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 13,
+    "total": 29,
+    "key": "pythagorean",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "勾股定理",
+    "question": "9 × 12 的长方形，对角线？",
+    "rows": [
+     "(9, 12, ?) = (3, 4, 5)\\times 3",
+     "9^2 + 12^2 = 225 = 15^2"
+    ],
+    "answer": "15"
+   }
+  },
+  {
+   "id": "f13-trap",
+   "lines": [
+    "陷阱：给勾股数加同一个数。4、5、6不是直角三角形。勾股数只能同乘，不能同加。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 13,
+    "total": 29,
+    "key": "pythagorean",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "勾股定理",
+    "wrong": "4^2 + 5^2 = 41 \\ne 6^2",
+    "right": "(6, 8, 10) = (3, 4, 5)\\times 2",
+    "why": "同乘可以，同加不行"
+   }
+  },
+  {
+   "id": "f14",
+   "chapter": "14. 圆的面积和周长",
+   "lines": [
+    "圆。面积是π乘半径的平方，周长是2乘π乘半径。",
+    "圆环面积是π乘以大半径的平方减小半径的平方。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 14,
+    "total": 29,
+    "key": "circle",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "圆的面积和周长",
+    "tex": [
+     "A = \\pi r^2",
+     "C = 2\\pi r",
+     "\\text{ring: } \\pi\\,(R^2 - r^2)"
+    ],
+    "when": "用半径，不是直径",
+    "lesson": "2026-11-12-circle-area-circumference-zh"
+   }
+  },
+  {
+   "id": "f14-ex",
+   "lines": [
+    "一个圆的周长是10π。它的面积是多少？",
+    "2πr等于10π，所以r是5。面积是π乘5的平方：25π！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 14,
+    "total": 29,
+    "key": "circle",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "圆的面积和周长",
+    "question": "周长 $10\\pi$，面积？",
+    "rows": [
+     "2\\pi r = 10\\pi \\Rightarrow r = 5",
+     "\\pi\\times 5^2"
+    ],
+    "answer": "25\\pi"
+   }
+  },
+  {
+   "id": "f14-trap",
+   "lines": [
+    "陷阱：把直径当半径。用10当r，就得到一百π，大了4倍！先除以2。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 14,
+    "total": 29,
+    "key": "circle",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "圆的面积和周长",
+    "wrong": "\\pi\\times 10^2 = 100\\pi",
+    "right": "\\pi\\times 5^2 = 25\\pi",
+    "why": "r = d ÷ 2"
+   }
+  },
+  {
+   "id": "f15",
+   "chapter": "15. 弧长与扇形",
+   "lines": [
+    "弧长与扇形。圆心角的度数除以三百六十，就是这一块占整个圆的几分之几。",
+    "弧长就是整个圆周长的这一份，扇形面积就是整个圆面积的这一份。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 15,
+    "total": 29,
+    "key": "sectors",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "弧长与扇形",
+    "tex": [
+     "\\text{arc} = \\dfrac{\\theta}{360}\\cdot 2\\pi r",
+     "\\text{sector} = \\dfrac{\\theta}{360}\\cdot \\pi r^2"
+    ],
+    "when": "整块披萨的几分之几",
+    "lesson": "2026-11-12-arcs-and-sectors-zh"
+   }
+  },
+  {
+   "id": "f15-ex",
+   "lines": [
+    "圆的半径是6，圆心角是90度的扇形，面积是多少？",
+    "90除以三百六十是四分之一。36π的四分之一：9π！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 15,
+    "total": 29,
+    "key": "sectors",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "弧长与扇形",
+    "question": "半径6，圆心角 $90^\\circ$，扇形面积？",
+    "rows": [
+     "\\dfrac{90}{360} = \\dfrac{1}{4}",
+     "\\dfrac{1}{4}\\times 36\\pi"
+    ],
+    "answer": "9\\pi"
+   }
+  },
+  {
+   "id": "f15-trap",
+   "lines": [
+    "陷阱：2πr的四分之一是3π。那是弧长，不是面积！"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 15,
+    "total": 29,
+    "key": "sectors",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "弧长与扇形",
+    "wrong": "\\dfrac{1}{4}\\times 12\\pi = 3\\pi",
+    "right": "\\text{area: }\\dfrac{1}{4}\\times 36\\pi = 9\\pi",
+    "why": "弧长用2πr，面积用πr²"
+   }
+  },
+  {
+   "id": "f16",
+   "chapter": "16. 相似与比例",
+   "lines": [
+    "相似图形。如果每条边都放大k倍，面积就放大k的平方倍。",
+    "体积放大k的立方倍。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 16,
+    "total": 29,
+    "key": "similar",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "相似与比例",
+    "tex": [
+     "\\text{lengths}\\times k",
+     "\\text{area}\\times k^2",
+     "\\text{volume}\\times k^3"
+    ],
+    "when": "角相等 → 放大的复制品",
+    "lesson": "2026-11-12-similar-triangles-zh"
+   }
+  },
+  {
+   "id": "f16-ex",
+   "lines": [
+    "一张照片的长和宽都放大到3倍。面积变成原来的几倍？",
+    "边长乘3，面积乘3的平方：9倍！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 16,
+    "total": 29,
+    "key": "similar",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "相似与比例",
+    "question": "照片长宽都放大3倍，面积？",
+    "rows": [
+     "k = 3",
+     "k^2 = 9"
+    ],
+    "answer": "9\\times"
+   }
+  },
+  {
+   "id": "f16-trap",
+   "lines": [
+    "陷阱：面积也按边长放大。边长3倍，面积不是3倍，要用k的平方。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 16,
+    "total": 29,
+    "key": "similar",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "相似与比例",
+    "wrong": "\\text{area}\\times 3",
+    "right": "\\text{area}\\times 3^2 = 9",
+    "why": "面积k²，体积k³"
+   }
+  },
+  {
+   "id": "f17",
+   "chapter": "17. 柱体体积",
+   "lines": [
+    "棱柱和圆柱。体积等于底面积乘高。",
+    "圆柱的底面积是π乘r的平方，再乘高h。"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 17,
+    "total": 29,
+    "key": "volume",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "柱体体积",
+    "tex": [
+     "V = B\\,h",
+     "\\text{cylinder: } V = \\pi r^2 h"
+    ],
+    "when": "上下一样粗",
+    "lesson": "2026-11-12-prism-cylinder-volume-zh"
+   }
+  },
+  {
+   "id": "f17-ex",
+   "lines": [
+    "一个罐子半径3，高10。体积是多少？",
+    "底面积是π乘3的平方：9π。乘10：90π！"
+   ],
+   "hold": 1,
+   "data": {
+    "num": 17,
+    "total": 29,
+    "key": "volume",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "柱体体积",
+    "question": "罐子：半径3，高10。体积？",
+    "rows": [
+     "B = \\pi\\times 3^2 = 9\\pi",
+     "9\\pi\\times 10"
+    ],
+    "answer": "90\\pi"
+   }
+  },
+  {
+   "id": "f17-trap",
+   "lines": [
+    "陷阱：把直径6当成r，就得到三百六十π，大了4倍！"
+   ],
+   "hold": 0.5,
+   "data": {
+    "num": 17,
+    "total": 29,
+    "key": "volume",
+    "group": "geo",
+    "group_name": "几何",
+    "name": "柱体体积",
+    "wrong": "\\pi\\times 6^2\\times 10 = 360\\pi",
+    "right": "\\pi\\times 3^2\\times 10 = 90\\pi",
+    "why": "直径先除以2"
+   }
+  },
+  {
+   "id": "sheet-alg",
+   "lines": [
+    "这是上集的速查表，暂停截图吧！"
+   ],
+   "hold": 6,
+   "data": {
+    "group": "alg",
+    "group_name": "数与代数",
+    "page": 1,
+    "items": [
+     {
+      "num": 1,
+      "name": "百分比变化",
+      "tex": [
+       "\\text{new} = \\text{old}\\times\\left(1 \\pm \\dfrac{p}{100}\\right)"
+      ]
+     },
+     {
+      "num": 2,
+      "name": "比例",
+      "tex": [
+       "a:b = m:n",
+       "a = \\dfrac{m}{m+n}\\times\\text{total}"
+      ]
+     },
+     {
+      "num": 3,
+      "name": "平均数与总和",
+      "tex": [
+       "\\text{sum} = \\text{mean}\\times\\text{count}"
+      ]
+     },
+     {
+      "num": 4,
+      "name": "路程、速度、时间",
+      "tex": [
+       "d = r\\times t",
+       "\\text{average speed} = \\dfrac{\\text{total distance}}{\\text{total time}}"
+      ]
+     },
+     {
+      "num": 5,
+      "name": "指数运算法则",
+      "tex": [
+       "a^m\\cdot a^n = a^{m+n}",
+       "(a^m)^n = a^{mn}",
+       "a^0 = 1"
+      ]
+     },
+     {
+      "num": 6,
+      "name": "循环小数",
+      "tex": [
+       "0.\\overline{a} = \\dfrac{a}{9}",
+       "0.\\overline{ab} = \\dfrac{ab}{99}"
+      ]
+     },
+     {
+      "num": 7,
+      "name": "位值原理",
+      "tex": [
+       "\\overline{ab} = 10a + b",
+       "\\overline{ba} - \\overline{ab} = 9(b - a)"
+      ]
+     },
+     {
+      "num": 8,
+      "name": "等差数列",
+      "tex": [
+       "a_n = a_1 + (n-1)d",
+       "S = \\dfrac{n\\,(a_1 + a_n)}{2}"
+      ]
+     }
+    ]
+   },
+   "chapter": "速查表"
+  },
+  {
+   "id": "sheet-geo",
+   "lines": [
+    "第二页：几何。"
+   ],
+   "hold": 5,
+   "data": {
+    "group": "geo",
+    "group_name": "几何",
+    "page": 2,
+    "items": [
+     {
+      "num": 9,
+      "name": "内角和",
+      "tex": [
+       "\\text{triangle: } 180^\\circ",
+       "n\\text{-gon: } (n-2)\\times 180^\\circ",
+       "\\text{outside angles: } 360^\\circ"
+      ]
+     },
+     {
+      "num": 10,
+      "name": "平行线与角",
+      "tex": [
+       "\\text{same-looking angles are equal}",
+       "\\text{small} + \\text{big} = 180^\\circ"
+      ]
+     },
+     {
+      "num": 11,
+      "name": "三角形面积",
+      "tex": [
+       "A = \\dfrac{1}{2}\\,b\\,h"
+      ]
+     },
+     {
+      "num": 12,
+      "name": "梯形面积",
+      "tex": [
+       "A = \\dfrac{1}{2}\\,(b_1 + b_2)\\,h",
+       "\\text{parallelogram: } A = b\\,h"
+      ]
+     },
+     {
+      "num": 13,
+      "name": "勾股定理",
+      "tex": [
+       "a^2 + b^2 = c^2",
+       "(3,4,5)\\quad(5,12,13)\\quad(8,15,17)"
+      ]
+     },
+     {
+      "num": 14,
+      "name": "圆的面积和周长",
+      "tex": [
+       "A = \\pi r^2",
+       "C = 2\\pi r",
+       "\\text{ring: } \\pi\\,(R^2 - r^2)"
+      ]
+     },
+     {
+      "num": 15,
+      "name": "弧长与扇形",
+      "tex": [
+       "\\text{arc} = \\dfrac{\\theta}{360}\\cdot 2\\pi r",
+       "\\text{sector} = \\dfrac{\\theta}{360}\\cdot \\pi r^2"
+      ]
+     },
+     {
+      "num": 16,
+      "name": "相似与比例",
+      "tex": [
+       "\\text{lengths}\\times k",
+       "\\text{area}\\times k^2",
+       "\\text{volume}\\times k^3"
+      ]
+     },
+     {
+      "num": 17,
+      "name": "柱体体积",
+      "tex": [
+       "V = B\\,h",
+       "\\text{cylinder: } V = \\pi r^2 h"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "next",
+   "chapter": "下集预告",
+   "hold": 1.5,
+   "lines": [
+    "一个5乘5乘5的立方体，表面涂满颜色，再切成小立方体。",
+    "一面都没涂色的小立方体有几个？是64吗？",
+    "答案在下集揭晓，记得关注，下集见！"
+   ]
+  }
+ ]
+}

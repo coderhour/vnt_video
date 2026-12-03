@@ -96,6 +96,10 @@ if not youtube.CHANNELS["science"].exists():
 youtube.CHANNEL.set("main")
 assert youtube.short_description({"short": {"description": "Hi\n\nFull lesson: {full_video_url}\n\n#x"}}) == "Hi\n\n#x"
 assert youtube.short_description({"youtube_id": "v", "short": {"description": "a {full_video_url}"}}) == "a https://www.youtube.com/watch?v=v"
+_lv = youtube.linked_video_id
+youtube.linked_video_id = lambda m: "L" if m["short"].get("full_video") else None  # short-only entry cut from another video
+assert youtube.short_description({"short": {"full_video": "x", "description": "a {full_video_url}"}}) == "a https://www.youtube.com/watch?v=L"
+youtube.linked_video_id = _lv
 assert youtube.short_only("no-such-slug", {}) and not youtube.short_only("no-such-slug", {"mp4": "pending"})
 print("ok youtube")
 
