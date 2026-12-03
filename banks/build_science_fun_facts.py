@@ -68,9 +68,50 @@ q("f-005", "life", "goldfish_memory_myth", 3,
   {0: "That's the myth. Scientists have trained goldfish and tested them much later.",
    1: "Still far too short: trained goldfish still remembered their lesson a month later.",
    3: "Goldfish can learn tricks, like swimming over a barrier when a light comes on, or pressing a lever for food at the right time of day."},
-  "In a lab experiment, goldfish learned to swim over a little barrier whenever a light came on. After a month-long break, they still remembered how. Goldfish can also learn to press a lever for food at the same time each day.",
+  "In a lab experiment (Agranoff and colleagues, 1966), goldfish learned to swim over a little barrier whenever a light came on, to avoid an electric shock. After a break of an hour, a day, a week or even a month, they still remembered how. In another study (Gee and colleagues, 1994), goldfish learned to press a lever for food, and to expect it during a one-hour window at the same time each day.",
   "Don't trust a 'fact' just because everyone repeats it: test it, like scientists did with goldfish.",
   ["https://web.archive.org/web/2/https://deepblue.lib.umich.edu/bitstream/2027.42/33473/1/0000878.pdf", "https://researchportal.plymouth.ac.uk/en/publications/temporal-discrimination-learning-of-operant-feeding-in-goldfish-c/"])
+
+q("f-006", "life", "octopus_three_hearts", 3,
+  "How many hearts does an octopus have?",
+  ["1", "2", "3", "8"], 2,
+  {0: "Like us, you'd think one is enough. But an octopus has extra hearts just for its gills.",
+   1: "Close: two of its hearts pump blood through the two gills, but there's one more.",
+   3: "Eight arms, but not eight hearts: one heart per arm is a guess from the arms, not how octopuses are built."},
+  "An octopus has three hearts. Two small ones each pump blood through one of the two gills, where the blood picks up oxygen. The third heart pumps that blood to the rest of the body. Its blood carries oxygen with a copper-based protein (hemocyanin). When an octopus jet-swims, its heartbeat stops for a moment.",
+  "Two hearts for the gills, one for the body: three hearts in all.",
+  ["https://www.livescience.com/how-many-hearts-does-an-octopus-have", "https://doi.org/10.1242/jeb.131.1.175"])
+
+q("f-007", "physical", "lightning_hotter_than_sun", 3,
+  "Which one is the hottest?",
+  ["Lava from a volcano", "The surface of the Sun", "A lightning bolt"], 2,
+  {0: "Lava is hot (Hawaii's Kilauea erupts at about 2,140 °F, 1,170 °C), but it's the coolest of the three.",
+   1: "The Sun's surface is about 10,000 °F (5,500 °C). A lightning bolt heats the air around it to about 5 times that."},
+  "As lightning passes through air, it can heat the air to about 50,000 °F (about 28,000 °C): about 5 times hotter than the surface of the Sun, which is about 10,000 °F (5,500 °C). Lava from Hawaii's Kilauea erupts at about 2,140 °F (1,170 °C). The sound of thunder travels about a mile every 5 seconds.",
+  "For a split second, a lightning bolt is about 5 times hotter than the surface of the Sun.",
+  ["https://www.weather.gov/safety/lightning-science-overview", "https://science.nasa.gov/sun/facts/",
+   "https://www.usgs.gov/faqs/how-hot-hawaiian-volcano"], ["the Sun's surface = the photosphere; its core is much hotter"])
+
+q("f-008", "life", "banana_is_a_berry", 3,
+  "Botanists (plant scientists) have their own rule for what counts as a berry. Which one of these do they call a berry?",
+  ["Strawberry", "Raspberry", "Banana", "Blackberry"], 2,
+  {0: "The juicy red part of a strawberry grows from the base of the flower, not its ovary, and the 'seeds' on the outside are each a tiny fruit. Not a berry, to a botanist.",
+   1: "A raspberry is an aggregate fruit: a cluster of many tiny fruits, not one berry.",
+   3: "Like the raspberry, a blackberry is an aggregate fruit, not a true berry."},
+  "To a botanist, a berry is a fleshy fruit whose seeds and pulp develop from the ovary of a flower. A banana fits: its soft flesh grows from the flower's ovary (even seedless supermarket bananas count, like seedless grapes). A strawberry's red part grows from the receptacle (the base of the flower), and each 'seed' on the outside is really a tiny dry fruit with one seed inside. Raspberries and blackberries are aggregate fruits. Pumpkins and oranges are berries too.",
+  "A berry's seeds and pulp come from the flower's ovary, so bananas are berries and strawberries aren't.",
+  ["https://www.lsop.colostate.edu/?p=4277", "https://www.mcgill.ca/oss/node/6843"], ["the botanical definition, not the everyday word"])
+
+q("f-009", "earth", "sunlight_travel_time", 3,
+  "Light is the fastest thing in the universe. How long does light from the Sun take to reach Earth?",
+  ["It arrives instantly", "About 8 seconds", "About 8 minutes", "About 8 hours"], 2,
+  {0: "Light is very fast, but not instant: it still needs time to cross the 150 million km to Earth.",
+   1: "8 seconds would get light only about 2.4 million km, a tiny part of the way.",
+   3: "Far too long: in 8 hours light could go about 58 times the distance from the Sun to Earth."},
+  "The Sun is about 150 million km (93 million miles) away. Even so fast, light takes about 8 minutes and 20 seconds to reach us: you always see the Sun as it was about 8 minutes ago. Moonlight is only about 1.3 seconds old when it reaches your eyes.",
+  "Even light takes time: sunlight is about 8 minutes old when it reaches you.",
+  ["https://spaceplace.nasa.gov/all-about-the-sun", "https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time"],
+  ["average Sun-Earth distance"])
 
 out = {"title": "Fun science facts (guess first)", "format": 1, "seed_key": "science_fun_facts", "questions": Q}
 Path(__file__).with_name("science_fun_facts.json").write_text(json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
