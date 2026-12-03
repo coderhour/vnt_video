@@ -80,7 +80,7 @@ const when = t => t ? esc(t.slice(5, 16).replace('T', ' ')) : '';
 
 async function api(act, body) {
   const r = await fetch('/api/jobs/' + act, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
-  const d = await r.json();
+  const d = await r.json().catch(() => ({error: `server answered ${r.status}: restart it (./start.sh) if it predates this page`}));
   if (!r.ok) throw new Error(d.error || r.status);
   return d;
 }
