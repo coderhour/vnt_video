@@ -18,7 +18,7 @@ const fromTimeline = (slug: string) => async () => {
 declare const require: { context: (dir: string, deep: boolean, re: RegExp) => { keys(): string[]; (k: string): any } };
 // Optional `Thumb` export (a still built on lib/Thumb.tsx ThumbFrame) is registered as `<slug>-thumb` (1280×720): render.sh makes poster.jpg from it.
 // Optional `Portrait` export (same timeline, composed for 9:16) is registered as `<slug>-portrait` (1080×1920).
-type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Portrait?: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }> };
+type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Portrait?: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }>; Sheet?: React.FC<{ page: number }>; SHEET_H?: number | Record<string, number>; Print?: React.FC<{ page: number }>; PRINT_SIZE?: Record<string, [number, number]>; Ask?: React.FC<{ wide?: boolean }> };
 // Vertical shorts: videos/<slug>/short/Short.tsx exports SLUG + Short, registered as `<slug>-short` (1080×1920).
 // Optional `ShortCover` export = the short's cover still, `<slug>-short-cover` (1080×1920) -> videos/<slug>/short-cover.jpg.
 // Optional `ShortCover34` = a 3:4 cover (Xiaohongshu), `<slug>-cover-3x4` (1080×1440).
@@ -53,6 +53,20 @@ export const RemotionRoot: React.FC = () => (
       <Composition key={`${SLUG}-cover-3x4`} id={`${SLUG}-cover-3x4`} component={C!} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ wide: false }} />,
       <Composition key={`${SLUG}-cover-4x3`} id={`${SLUG}-cover-4x3`} component={C!} durationInFrames={1} fps={30} width={1440} height={1080} defaultProps={{ wide: true }} />,
     ])}
+    {/* Optional `Print` (+ `PRINT_SIZE`) = printable cheat sheet pages 1–2, `<slug>-print-<n>`; optional `Ask` = "comment to get it" image, `<slug>-ask` (1080 wide) and `<slug>-ask-16x9`. */}
+    {VIDEOS.filter((v) => v.Print).flatMap(({ SLUG, Print, PRINT_SIZE }) => [1, 2].map((page) => (
+      <Composition key={`${SLUG}-print-${page}`} id={`${SLUG}-print-${page}`} component={Print!} durationInFrames={1} fps={30}
+        width={PRINT_SIZE![SLUG.endsWith('-zh') ? 'zh' : 'en'][0]} height={PRINT_SIZE![SLUG.endsWith('-zh') ? 'zh' : 'en'][1]} defaultProps={{ page }} />
+    )))}
+    {VIDEOS.filter((v) => v.Ask).flatMap(({ SLUG, Ask }) => [
+      <Composition key={`${SLUG}-ask`} id={`${SLUG}-ask`} component={Ask!} durationInFrames={1} fps={30} width={1080} height={SLUG.endsWith('-zh') ? 1440 : 1350} defaultProps={{ wide: false }} />,
+      ...(SLUG.endsWith('-zh') ? [] : [<Composition key={`${SLUG}-ask-16x9`} id={`${SLUG}-ask-16x9`} component={Ask!} durationInFrames={1} fps={30} width={1280} height={720} defaultProps={{ wide: true }} />]),
+    ])}
+    {/* Optional `Sheet` export (+ `SHEET_H`, the page height) = portrait cheat-sheet pages 0–4, `<slug>-sheet-<page>` (1080 wide). */}
+    {VIDEOS.filter((v) => v.Sheet).flatMap(({ SLUG, Sheet, SHEET_H }) => [0, 1, 2, 3, 4].map((page) => (
+      <Composition key={`${SLUG}-sheet-${page}`} id={`${SLUG}-sheet-${page}`} component={Sheet!} durationInFrames={1} fps={30} width={1080}
+        height={typeof SHEET_H === 'number' ? SHEET_H : SLUG.endsWith('-zh') ? SHEET_H!.zh : SHEET_H!.en} defaultProps={{ page }} />
+    )))}
     {VIDEOS.filter((v) => v.Thumb).map(({ SLUG, Thumb }) => (
       <Composition key={`${SLUG}-thumb`} id={`${SLUG}-thumb`} component={Thumb!} durationInFrames={1} fps={30} width={1280} height={720} />
     ))}
