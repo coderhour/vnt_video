@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Local preview server for videos/. Usage: python3 tools/serve.py [port]"""
+import base64
 import json
 import posixpath
 import re
@@ -13,6 +14,7 @@ from pathlib import Path
 
 import facebook
 import tiktok
+import trends
 import youtube
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -284,6 +286,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = posixpath.normpath(urllib.parse.unquote(self.path.split("?")[0]))
+        if path == "/api/trends":  # clips (text cut for the list) + the latest briefs
+            return self.send_json({"clips": [{**c, "text": c["text"][:600], "chars": len(c["text"])} for c in reversed(trends.clips())],
+                                   "briefs": trends.briefs()})
         if path == "/api/videos":
             body = json.dumps(list_videos()).encode()
             self.send_response(200)
@@ -352,6 +357,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.post_youtube()
         if self.path == "/api/retention":
             return self.post_retention()
+        if self.path.startswith("/api/trends/"):
+            return self.post_trends()
         if self.path not in ("/api/status", "/api/tiktok-posted", "/api/quiz-posted", "/api/wechat-posted", "/api/related-set"):
             return self.send_error(404)
         try:
@@ -429,6 +436,47 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def user(self):
+        """Who is clicking: the HTTP basic auth user HAProxy checked (it forwards the header), else "local"."""
+        try:
+            kind, cred = self.headers.get("Authorization", "").split(" ", 1)
+            return base64.b64decode(cred).decode().split(":", 1)[0] if kind.lower() == "basic" else "local"
+        except ValueError:
+            return "local"
+
+    def send_json(self, body, code=200):
+        body = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def post_trends(self):
+        # JSON only: a cross-site <form> can't send application/json, so other sites can't post clips (CSRF).
+        if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
+            return self.send_json({"error": "JSON only"}, 415)
+        try:
+            d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+            act = self.path.removeprefix("/api/trends/")
+            if act == "clip":
+                body = trends.add_clip(self.user(), d.get("url"), d.get("title"), d.get("text"))
+            elif act == "delete":
+                body = trends.delete_clip(d.get("id"))
+            elif act == "yt-search":
+                body = trends.yt_search(str(d["q"])[:200], d.get("order") if d.get("order") in ("viewCount", "relevance", "date") else "viewCount",
+                                        min(max(int(d.get("days", 30)), 1), 365))
+            elif act == "yt-save":
+                body = trends.yt_save(self.user(), str(d["id"]))
+            elif act == "summarize":  # blocks ~1 min; ThreadingHTTPServer keeps the site up
+                titles = [m.get("title", "") for m in list_videos()]
+                body = trends.summarize(self.user(), list(d.get("ids", [])), str(d.get("focus", ""))[:500], titles)
+            else:
+                return self.send_json({"error": "unknown"}, 404)
+            self.send_json(body)
+        except Exception as e:  # quota, auth, claude failure: show it on the page
+            self.send_json({"error": str(e)}, 500)
 
     def send_range(self):
         # http.server has no Range support; browsers need it to seek in <video>.

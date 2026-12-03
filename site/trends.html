@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantee Trends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f5fb; --panel: #fff; --ink: #1d1b2e; --muted: #5f5c78; --line: #e4e1f0; --hover: #f0edfb;
+    --accent: #6b4dff; --accent-ink: #fff; --accent-soft: #ece8ff; --red: #d93a3a;
+    --shadow: 0 1px 2px #1d1b2e0d, 0 4px 16px #1d1b2e0a; --r: 12px;
+    font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 1.5; color: var(--ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark;
+      --bg: #121120; --panel: #1b1a2c; --ink: #ecebf5; --muted: #a3a0bd; --line: #2c2a42; --hover: #24223a;
+      --accent: #8f7bff; --accent-ink: #0f0d1c; --accent-soft: #2a2550; --red: #ff6b6b; --shadow: 0 1px 2px #0006, 0 4px 16px #0004; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; display: grid; gap: 20px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1 { font-size: 22px; margin: 0; } h2 { font-size: 17px; margin: 0 0 10px; }
+  header { display: flex; align-items: baseline; gap: 16px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input, select, button { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  input[type=search], input[type=text] { flex: 1; min-width: 220px; }
+  button { cursor: pointer; font-weight: 700; } button:hover { background: var(--hover); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: wait; }
+  .bm { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 800; text-decoration: none; cursor: grab; }
+  .yt { display: grid; grid-template-columns: 120px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .yt img { width: 120px; border-radius: 6px; }
+  .clip { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .clip p { margin: 4px 0 0; font-size: 13px; color: var(--muted); white-space: pre-wrap; max-height: 4.5em; overflow: hidden; }
+  .tag { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 9px; background: var(--accent-soft); margin-right: 6px; }
+  .x { border: 0; background: none; color: var(--muted); font-size: 18px; padding: 0 6px; }
+  .brief { white-space: pre-wrap; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .brief .h { font-weight: 800; font-size: 16px; }
+  .err { color: var(--red); }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-weight: 700; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Trends</h1><a href="/">← Videos</a></header>
+
+  <section>
+    <h2>1. Save pages you read</h2>
+    <div class="row"><a class="bm" id="bm" href="#">＋ Save to Vantee</a>
+      <span class="muted">Drag this to your bookmarks bar. On a Reddit thread (or any page), click it: it saves the text you selected, or the whole page. Open the comments you care about first.</span></div>
+  </section>
+
+  <section>
+    <h2>2. Search YouTube</h2>
+    <form class="row" id="ytf">
+      <input type="search" id="q" placeholder="e.g. AMC 8 prep, kid hates math, screen time fights" required>
+      <select id="order"><option value="viewCount">Most viewed</option><option value="relevance">Relevance</option><option value="date">Newest</option></select>
+      <select id="days"><option value="7">Past week</option><option value="30" selected>Past month</option><option value="365">Past year</option></select>
+      <button class="primary">Search</button>
+    </form>
+    <div class="muted">Each search uses 100 of the channel's 10,000 daily API units (an upload uses ~1,600). "Save" keeps the video plus its 40 top comments.</div>
+    <div id="yt"></div>
+  </section>
+
+  <section>
+    <h2>3. Clips</h2>
+    <div class="row"><button type="button" onclick="pick(true)">Select all</button><button type="button" onclick="pick(false)">None</button><span class="muted" id="count"></span></div>
+    <div id="clips"></div>
+  </section>
+
+  <section>
+    <h2>4. Summarize into angles</h2>
+    <div class="row"><input type="text" id="focus" placeholder="Optional focus, e.g. AMC 8 parents in December">
+      <button class="primary" id="sum">Summarize selected</button></div>
+    <div class="muted">Claude reads the selected clips (no tools, ~1 min, a few cents) and suggests what to make.</div>
+    <div id="briefs"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//.test(u) ? esc(u) : '#';
+const toast = t => { $('toast').textContent = t; $('toast').style.display = 'block'; setTimeout(() => $('toast').style.display = 'none', 3000); };
+const n = x => Intl.NumberFormat('en', {notation: 'compact'}).format(x);
+
+async function api(act, body) {
+  const r = await fetch('/api/trends/' + act, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || r.status);
+  return d;
+}
+
+// Bookmarklet: opens this page with the clip in the URL #fragment (never sent to the server, so no length limit at
+// HAProxy). Reddit's CSP blocks fetch/form posts from its pages, but not opening a new tab.
+$('bm').href = "javascript:(()=>{const t=(getSelection().toString()||document.body.innerText).slice(0,40000);" +
+  "window.open('" + location.origin + "/site/trends.html#clip='+encodeURIComponent(JSON.stringify({url:location.href,title:document.title,text:t})),'_blank')})()";
+$('bm').onclick = e => { e.preventDefault(); toast('Drag it to your bookmarks bar'); };
+
+async function fromBookmarklet() {
+  if (!location.hash.startsWith('#clip=')) return;
+  const c = JSON.parse(decodeURIComponent(location.hash.slice(6)));
+  history.replaceState(null, '', location.pathname);
+  try { await api('clip', c); toast('Saved: ' + c.title.slice(0, 60)); } catch (e) { toast('Not saved: ' + e.message); }
+}
+
+$('ytf').onsubmit = async e => {
+  e.preventDefault();
+  $('yt').innerHTML = '<p class="muted">Searching…</p>';
+  try {
+    const rows = await api('yt-search', {q: $('q').value, order: $('order').value, days: +$('days').value});
+    $('yt').innerHTML = rows.length ? rows.map(v => `<div class="yt"><img src="${safeUrl(v.thumb)}" alt="">
+      <div><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a>
+      <div class="muted">${esc(v.channel)} · ${n(v.views)} views · ${n(v.comments)} comments · ${esc(v.published.slice(0, 10))}</div></div>
+      <button type="button" data-id="${esc(v.id)}" onclick="ytSave(this)">Save</button></div>`).join('') : '<p class="muted">Nothing found.</p>';
+  } catch (e) { $('yt').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+};
+
+async function ytSave(b) {
+  b.disabled = true;
+  try { await api('yt-save', {id: b.dataset.id}); b.textContent = 'Saved ✓'; load(); } catch (e) { b.disabled = false; toast(e.message); }
+}
+
+const picked = () => [...document.querySelectorAll('#clips input:checked')].map(i => i.value);
+function pick(on) { if (on !== null) document.querySelectorAll('#clips input').forEach(i => i.checked = on); $('count').textContent = picked().length + ' selected'; }
+
+async function del(id) { if (confirm('Delete this clip?')) { await api('delete', {id}); load(); } }
+
+// Brief = Markdown from Claude: escaped first, then only **bold** and # headings are styled.
+const md = t => esc(t.replace(/^<!--.*?-->\n/, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#+ (.*)$/gm, '<span class="h">$1</span>');
+
+async function load() {
+  const keep = new Set(picked());
+  const d = await (await fetch('/api/trends')).json();
+  $('clips').innerHTML = d.clips.map(c => `<label class="clip"><input type="checkbox" value="${esc(c.id)}" ${keep.has(c.id) ? 'checked' : ''} onchange="pick(null)">
+    <div><span class="tag">${esc(c.source)}</span><a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>
+      <div class="muted">${esc(c.by)} · ${esc(c.at.slice(0, 16).replace('T', ' '))} · ${n(c.chars)} chars${c.stats ? ` · ${n(c.stats.views)} views · ${n(c.stats.comments)} comments` : ''}</div>
+      <p>${esc(c.text)}</p></div>
+    <button type="button" class="x" title="Delete" onclick="event.preventDefault(); del('${esc(c.id)}')">×</button></label>`).join('') || '<p class="muted">No clips yet.</p>';
+  pick(null);
+  $('briefs').innerHTML = d.briefs.map(b => `<details class="brief" ${b === d.briefs[0] ? 'open' : ''}><summary><b>${esc(b.id)}</b> <span class="muted">${esc((b.text.match(/^<!-- (.*?) -->/) || [])[1] || '')}</span></summary>${md(b.text)}</details>`).join('');
+}
+
+$('sum').onclick = async () => {
+  const ids = picked();
+  if (!ids.length) return toast('Select some clips first');
+  $('sum').disabled = true; $('sum').textContent = 'Summarizing…';
+  try { await api('summarize', {ids, focus: $('focus').value}); await load(); toast('Brief ready'); }
+  catch (e) { toast(e.message); }
+  finally { $('sum').disabled = false; $('sum').textContent = 'Summarize selected'; }
+};
+
+fromBookmarklet().then(load);
+</script>
+</body>
+</html>
