@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantee Jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f5fb; --panel: #fff; --ink: #1d1b2e; --muted: #5f5c78; --line: #e4e1f0; --hover: #f0edfb;
+    --accent: #6b4dff; --accent-ink: #fff; --accent-soft: #ece8ff; --red: #d93a3a; --green: #13a35a;
+    --shadow: 0 1px 2px #1d1b2e0d, 0 4px 16px #1d1b2e0a; --r: 12px;
+    font-family: Nunito, system-ui, sans-serif; font-size: 15px; line-height: 1.5; color: var(--ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark;
+      --bg: #121120; --panel: #1b1a2c; --ink: #ecebf5; --muted: #a3a0bd; --line: #2c2a42; --hover: #24223a;
+      --accent: #8f7bff; --accent-ink: #0f0d1c; --accent-soft: #2a2550; --red: #ff6b6b; --green: #3ccf84; --shadow: 0 1px 2px #0006, 0 4px 16px #0004; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 80px; display: grid; gap: 20px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  h1 { font-size: 22px; margin: 0; } h2 { font-size: 17px; margin: 0 0 10px; }
+  header { display: flex; align-items: baseline; gap: 16px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 18px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  input, select, button, textarea { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+  textarea { width: 100%; min-height: 140px; resize: vertical; margin: 8px 0; }
+  button { cursor: pointer; font-weight: 700; } button:hover { background: var(--hover); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: wait; }
+  details.job { border-top: 1px solid var(--line); padding: 10px 0; }
+  details.job summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .st { font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 9px; background: var(--accent-soft); text-transform: uppercase; }
+  .st.done { background: var(--green); color: #fff; } .st.failed, .st.interrupted { background: var(--red); color: #fff; }
+  .st.running { background: var(--accent); color: var(--accent-ink); }
+  .p { flex: 1; min-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  pre { white-space: pre-wrap; font-size: 12.5px; max-height: 520px; overflow: auto; background: var(--bg); border-radius: 8px; padding: 10px; margin: 8px 0; }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-weight: 700; display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Jobs</h1><a href="/">← Videos</a><a href="/site/trends.html">Trends</a></header>
+
+  <section>
+    <h2>New job</h2>
+    <div class="row"><select id="type">
+      <option value="math-explainer">Math explainer (one quiz-bank question)</option>
+      <option value="math-formula">Core Formula video</option>
+      <option value="math-short">Short for an existing explainer</option>
+      <option value="science-explainer">Science explainer</option>
+      <option value="science-short">Fun-science short</option>
+      <option value="screen-short">Screen-time short</option>
+      <option value="free">Anything else (no skill)</option>
+    </select></div>
+    <textarea id="prompt" placeholder="What to make. E.g. &quot;A math-short for 2026-11-28-…&quot;, &quot;An explainer for amc_practice_amc8_geometry_template:c1-010&quot;, or paste an angle from a Trends brief."></textarea>
+    <div class="row"><button class="primary" id="go">Start</button>
+      <span class="muted">Runs Claude on this machine with full access to the repo, one job at a time. An explainer takes ~1–2 h. Nothing is published or committed: review it on the site.</span></div>
+  </section>
+
+  <section>
+    <h2>Queue</h2>
+    <div id="jobs"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const toast = t => { $('toast').textContent = t; $('toast').style.display = 'block'; setTimeout(() => $('toast').style.display = 'none', 3000); };
+const when = t => t ? esc(t.slice(5, 16).replace('T', ' ')) : '';
+
+async function api(act, body) {
+  const r = await fetch('/api/jobs/' + act, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.error || r.status);
+  return d;
+}
+
+// Trends "Make a job from this brief" opens this page with the brief in the #fragment.
+if (location.hash.startsWith('#prompt=')) {
+  $('prompt').value = decodeURIComponent(location.hash.slice(8));
+  history.replaceState(null, '', location.pathname);
+}
+
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  try { await api('start', {type: $('type').value, prompt: $('prompt').value}); $('prompt').value = ''; toast('Queued'); await load(); }
+  catch (e) { toast(e.message); }
+  finally { $('go').disabled = false; }
+};
+
+async function cancel(id) { if (confirm('Stop this job? Files it already made stay.')) { try { await api('cancel', {id}); load(); } catch (e) { toast(e.message); } } }
+
+async function followUp(id, b) {
+  const t = b.previousElementSibling.value.trim();
+  if (!t) return toast('Write what to change');
+  try { await api('start', {type: 'free', prompt: t, resume_of: id}); toast('Follow-up queued'); load(); } catch (e) { toast(e.message); }
+}
+
+const open = new Set();  // job ids whose log is shown: kept across refreshes
+async function showLog(id) {
+  const el = document.querySelector(`[data-log="${id}"]`);
+  if (!el) return;
+  const d = await (await fetch('/api/jobs/' + id)).json();
+  const atEnd = el.scrollTop + el.clientHeight >= el.scrollHeight - 20;
+  el.textContent = d.log || '(no output yet)';
+  if (atEnd) el.scrollTop = el.scrollHeight;
+}
+
+async function load() {
+  const list = await (await fetch('/api/jobs')).json();
+  $('jobs').innerHTML = list.map(j => `<details class="job" data-id="${esc(j.id)}" ${open.has(j.id) ? 'open' : ''}>
+    <summary><span class="st ${esc(j.status)}">${esc(j.status)}</span><b>${esc(j.type)}</b><span class="p">${esc(j.prompt)}</span>
+      <span class="muted">${esc(j.by)} · ${when(j.created)}${j.cost != null ? ` · ≈$${j.cost.toFixed(2)} API-equivalent` : ''}${j.auth && j.auth !== 'none' ? ` · <b style="color:var(--red)">billed to ${esc(j.auth)}</b>` : ''}</span></summary>
+    ${j.resume_of ? `<div class="muted">Follow-up to ${esc(j.resume_of)}</div>` : ''}
+    ${j.error ? `<div class="muted" style="color:var(--red)">${esc(j.error)}</div>` : ''}
+    ${(j.slugs || []).length ? `<div>Videos: ${j.slugs.map(s => `<a href="/#${encodeURIComponent(s)}">${esc(s)}</a>`).join(', ')}</div>` : ''}
+    <pre data-log="${esc(j.id)}"></pre>
+    <div class="row">${['queued', 'running'].includes(j.status) ? `<button type="button" onclick="cancel('${esc(j.id)}')">Cancel</button>` : ''}</div>
+    ${j.session && !['queued', 'running', 'cancelling'].includes(j.status) ? `<div class="row" style="margin-top:8px">
+      <textarea style="min-height:60px" placeholder="Request changes: continues this job's Claude session"></textarea>
+      <button type="button" onclick="followUp('${esc(j.id)}', this)">Send follow-up</button></div>` : ''}
+  </details>`).join('') || '<p class="muted">No jobs yet.</p>';
+  document.querySelectorAll('details.job').forEach(d => d.ontoggle = () => {
+    d.open ? open.add(d.dataset.id) : open.delete(d.dataset.id);
+    if (d.open) showLog(d.dataset.id);
+  });
+  open.forEach(showLog);
+}
+
+load();
+// don't redraw over a follow-up someone is writing
+setInterval(() => { if (![...document.querySelectorAll('details.job textarea')].some(t => t.value)) load(); }, 5000);
+</script>
+</body>
+</html>

@@ -15,6 +15,7 @@ import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import jobs
 import youtube
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -121,7 +122,7 @@ def summarize(by, ids, focus, titles):
     with tempfile.TemporaryDirectory() as cwd:  # no project CLAUDE.md, no tools, no MCP: text in, text out
         r = subprocess.run(["claude", "-p", prompt, "--tools", "", "--strict-mcp-config", "--model", "sonnet",
                             "--max-budget-usd", "2", "--output-format", "json"],
-                           input=data, capture_output=True, text=True, cwd=cwd, timeout=600)
+                           input=data, capture_output=True, text=True, cwd=cwd, timeout=600, env=jobs.claude_env())
     out = json.loads(r.stdout or "{}")
     if r.returncode or out.get("is_error") or not out.get("result"):
         raise RuntimeError(out.get("result") or r.stderr[-500:] or "claude failed")

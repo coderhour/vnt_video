@@ -13,6 +13,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import facebook
+import jobs
 import tiktok
 import trends
 import youtube
@@ -286,6 +287,13 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = posixpath.normpath(urllib.parse.unquote(self.path.split("?")[0]))
+        if path == "/api/jobs":
+            return self.send_json(jobs.all_jobs()[:100])
+        if m := re.fullmatch(r"/api/jobs/(\w+)", path):
+            try:
+                return self.send_json({"job": jobs.read(m[1]), "log": jobs.log(m[1])})
+            except (ValueError, FileNotFoundError):
+                return self.send_error(404)
         if path == "/api/trends":  # clips (text cut for the list) + the latest briefs
             return self.send_json({"clips": [{**c, "text": c["text"][:600], "chars": len(c["text"])} for c in reversed(trends.clips())],
                                    "briefs": trends.briefs()})
@@ -357,8 +365,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.post_youtube()
         if self.path == "/api/retention":
             return self.post_retention()
-        if self.path.startswith("/api/trends/"):
-            return self.post_trends()
+        if self.path.startswith(("/api/trends/", "/api/jobs/")):
+            return self.post_api()
         if self.path not in ("/api/status", "/api/tiktok-posted", "/api/quiz-posted", "/api/wechat-posted", "/api/related-set"):
             return self.send_error(404)
         try:
@@ -453,7 +461,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def post_trends(self):
+    def post_api(self):  # /api/trends/* and /api/jobs/*
         # JSON only: a cross-site <form> can't send application/json, so other sites can't post clips (CSRF).
         if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
             return self.send_json({"error": "JSON only"}, 415)
@@ -469,6 +477,10 @@ class Handler(SimpleHTTPRequestHandler):
                                         min(max(int(d.get("days", 30)), 1), 365))
             elif act == "yt-save":
                 body = trends.yt_save(self.user(), str(d["id"]))
+            elif act == "/api/jobs/start":
+                body = jobs.start(self.user(), d.get("type"), d.get("prompt"), d.get("resume_of"))
+            elif act == "/api/jobs/cancel":
+                body = jobs.cancel(d.get("id"))
             elif act == "summarize":  # blocks ~1 min; ThreadingHTTPServer keeps the site up
                 titles = [m.get("title", "") for m in list_videos()]
                 body = trends.summarize(self.user(), list(d.get("ids", [])), str(d.get("focus", ""))[:500], titles)
@@ -529,4 +541,5 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     print(f"http://localhost:{port}")
     threading.Thread(target=comment_loop, daemon=True).start()
+    threading.Thread(target=jobs.worker, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

@@ -144,7 +144,7 @@ async function load() {
       <p>${esc(c.text)}</p></div>
     <button type="button" class="x" title="Delete" onclick="event.preventDefault(); del('${esc(c.id)}')">×</button></label>`).join('') || '<p class="muted">No clips yet.</p>';
   pick(null);
-  $('briefs').innerHTML = d.briefs.map(b => `<details class="brief" ${b === d.briefs[0] ? 'open' : ''}><summary><b>${esc(b.id)}</b> <span class="muted">${esc((b.text.match(/^<!-- (.*?) -->/) || [])[1] || '')}</span></summary>${md(b.text)}</details>`).join('');
+  $('briefs').innerHTML = d.briefs.map(b => `<details class="brief" ${b === d.briefs[0] ? 'open' : ''}><summary><b>${esc(b.id)}</b> <span class="muted">${esc((b.text.match(/^<!-- (.*?) -->/) || [])[1] || '')}</span></summary><p><a href="/site/jobs.html#prompt=${encodeURIComponent(b.text.replace(/^<!--.*?-->\n/, ''))}">Make a job from this brief →</a> <span class="muted">(then cut it down to the angle you want)</span></p>${md(b.text)}</details>`).join('');
 }
 
 $('sum').onclick = async () => {
