@@ -204,13 +204,23 @@ def download_name(path):
     return re.sub(r"_+", "_", re.sub(r"\s+", "_", name)).strip("_") + ".mp4"
 
 
+def note_cards(d):
+    """A note's images in upload order. Cheat-sheet folders (videos/<slug>/sheet/) put the ask image first, then the
+    phone cards 00…04, then the print pages; plain notes are just 00.png, 01.png, …"""
+    rank = lambda p: (0 if p.stem.startswith("ask") else 2 if p.stem.startswith("print") else 1, p.name)
+    return sorted(d.glob("*.png"), key=rank)
+
+
 def xhs_zip(note, d=None):
-    """All cards of a note, renamed 01-<note>.png, 02-… in upload order (cards are rendered as 00.png…)."""
+    """All cards of a note, renamed 01-<note>.png, 02-… in upload order (cards are rendered as 00.png…), plus any PDF."""
     import io, zipfile
+    d = d or ROOT / "xhs" / note
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:  # PNGs are already compressed
-        for i, p in enumerate(sorted((d or ROOT / "xhs" / note).glob("*.png")), 1):
-            z.write(p, f"{i:02d}-{note}.png")
+        for i, p in enumerate(note_cards(d), 1):
+            z.write(p, f"{i:02d}-{note}-{p.stem}.png" if d.name == "sheet" else f"{i:02d}-{note}.png")
+        for p in sorted(d.glob("*.pdf")):
+            z.write(p, f"{note}-{p.name}")
     return buf.getvalue()
 
 
@@ -222,7 +232,13 @@ def fanzhuo_num(d):
 
 def xhs_notes():
     """(id, name, dir) of every note: xhs/<note>/ (newest first), then the 饭桌一问 notes saved with their video
-    (videos/<slug>/fanzhuo/, tools/fanzhuo.py; id = the video slug, named by its note.md heading "AMC 8 · 饭桌一问 #N · topic")."""
+    (videos/<slug>/fanzhuo/, tools/fanzhuo.py; id = the video slug, named by its note.md heading "AMC 8 · 饭桌一问 #N · topic").
+    Cheat sheets saved with a video (videos/<slug>/sheet/: phone cards, print pages, PDF, "comment to get it" image) come
+    first, id "sheet-<slug>", named by the video's (China) title."""
+    for d in sorted((ROOT / "videos").glob("*/sheet/"), reverse=True):
+        meta = json.loads((d.parent / "meta.json").read_text()) if (d.parent / "meta.json").exists() else {}
+        title = ((meta.get("cn") or {}).get("video") or {}).get("title") or meta.get("title") or d.parent.name
+        yield f"sheet-{d.parent.name}", f"📄 速查表 · {title}", d
     for d in sorted((ROOT / "xhs").glob("*/"), reverse=True):
         yield d.name, d.name, d
     for d in sorted((ROOT / "videos").glob("*/fanzhuo/"), key=fanzhuo_num):
@@ -245,8 +261,9 @@ def xhs_page(want=None):
     nid, name, d = hit
     rel = d.relative_to(ROOT).as_posix()
     md = d / "note.md"
-    zip_href = f"/xhs/{d.name}.zip" if d.parent.name == "xhs" else f"/fanzhuo/{d.parent.name}.zip"
-    imgs = "".join(f'<a href="/{rel}/{p.name}" target="_blank"><img src="/{rel}/{p.name}"></a>' for p in sorted(d.glob("*.png")))
+    zip_href = f"/xhs/{d.name}.zip" if d.parent.name == "xhs" else f"/{d.name}/{d.parent.name}.zip"
+    imgs = "".join(f'<a href="/{rel}/{p.name}" target="_blank"><img src="/{rel}/{p.name}" title="{p.name}"></a>' for p in note_cards(d))
+    imgs += "".join(f' <a href="/{rel}/{p.name}" target="_blank" style="align-self:center;font-size:18px">📄 {p.name}</a>' for p in sorted(d.glob("*.pdf")))
     # one <p> per line, not a <pre>: a selection pasted into Xiaohongshu's rich-text editor keeps its line breaks
     note = "".join(f"<p>{escape(l) or '<br>'}</p>" for l in md.read_text().splitlines()) if md.exists() else ""
     out.append(f'<p><a href="/xhs">← 小红书图文</a></p><h2>{escape(name)} <a href="{zip_href}" style="font-size:16px">⬇ 下载全部图片</a></h2><div class="row">{imgs}</div><div class="note">{note}</div>')
@@ -303,8 +320,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        zm = re.fullmatch(r"/(xhs|fanzhuo)/([\w-]+)\.zip", path)
-        zd = zm and (ROOT / "xhs" / zm[2] if zm[1] == "xhs" else ROOT / "videos" / zm[2] / "fanzhuo")
+        zm = re.fullmatch(r"/(xhs|fanzhuo|sheet)/([\w-]+)\.zip", path)
+        zd = zm and (ROOT / "xhs" / zm[2] if zm[1] == "xhs" else ROOT / "videos" / zm[2] / zm[1])
         if zm and zd.is_dir():
             body = xhs_zip(zm[2], zd)
             self.send_response(200)
