@@ -34,7 +34,8 @@ def f(key, group, lesson, name, tex, card, ex, trap):
 
 # card = {'en': [line, line], 'zh': [...], 'when_en', 'when_zh'}
 # ex   = {'en': [question, answer], 'zh': [...], 'q_en', 'q_zh' (question text on screen), 'rows': [tex], 'answer': tex}
-# trap = {'en': [...], 'zh': [...], 'wrong': tex (red), 'right': tex (green fix) or None, 'why_en', 'why_zh'}
+# trap = {'en': [...], 'zh': [...], 'wrong': tex (red), 'right': tex (green fix) or None, 'why_en', 'why_zh',
+#         optional 'q_en', 'q_zh': the trap's own question on screen, when it isn't the example's question}
 
 # ───────────────────────────── Numbers & Algebra ─────────────────────────────
 f('percent', 'alg', '2026-11-11-percent-change', ('Percent change', '百分比变化'),
@@ -88,8 +89,9 @@ f('mean', 'alg', '2026-11-11-mean-sum', ('Mean and sum', '平均数与总和'),
            'Find the sums. Thirty plus forty is seventy. Over five kids: fourteen.'],
        zh=['陷阱：把两个平均数再平均。3个孩子平均10，2个孩子平均20，5个人的平均数不是15。',
            '先求总和：30加40等于70，除以5个人：14。'],
+       q_en='3 kids average 10, 2 kids average 20. Average of all 5?', q_zh='3个孩子平均10，2个孩子平均20。5人平均？',
        wrong=r'\dfrac{10 + 20}{2} = 15', right=r'\dfrac{3\times 10 + 2\times 20}{5} = 14',
-       why_en='Only equal-size groups can be averaged', why_zh='人数相同才能直接平均'))
+       why_en='Add totals, not averages', why_zh='人数相同才能直接平均'))
 
 f('rate', 'alg', '2026-11-11-distance-rate-time', ('Distance, rate, time', '路程、速度、时间'),
   [r'd = r\times t', r'\text{average speed} = \dfrac{\text{total distance}}{\text{total time}}'],
@@ -331,8 +333,9 @@ f('multiplication', 'cnt', '2026-11-12-multiplication-principle', ('Multiplicati
        zh=['各位数字都是奇数的三位数有多少个？', '每一位都有5个奇数可选。5乘5乘5：125个！'],
        q_en='3-digit numbers with all odd digits?', q_zh='各位都是奇数的三位数有几个？',
        rows=[r'5\times 5\times 5'], answer='125'),
-  dict(en=['Trap: a number can\'t start with zero. Three-digit numbers: nine choices first, then ten, then ten. Nine hundred, not one thousand.'],
-       zh=['陷阱：首位不能是0。三位数：首位9种，后两位各10种。是900个，不是1000个。'],
+  dict(en=['Trap: how many three-digit numbers are there? Ten times ten times ten, one thousand? No! A number can\'t start with zero. Nine choices first, then ten and ten: nine hundred.'],
+       zh=['陷阱：三位数一共有几个？10乘10乘10，1000个？不对，首位不能是0。首位9种，后两位各10种：900个。'],
+       q_en='How many 3-digit numbers are there?', q_zh='三位数一共有几个？',
        wrong=r'10\times 10\times 10 = 1000', right=r'9\times 10\times 10 = 900',
        why_en='No leading zero', why_zh='首位不能是0'))
 
@@ -348,8 +351,9 @@ f('combinations', 'cnt', '2026-11-12-combinations', ('Combinations', '组合'),
        q_en='7 friends, everyone shakes once. Handshakes?', q_zh='7个朋友两两握手，共几次？',
        rows=[r'\dbinom{7}{2} = \dfrac{7\times 6}{2}'], answer='21'),
   dict(en=['Trap: dividing when order DOES matter. A president and a vice president from seven kids is seven times six: forty-two.'],
-       zh=['陷阱：有顺序时也去除。从7个孩子里选正、副班长，是7乘6：42种。'],
-       wrong=r'\text{president, VP} = \dbinom{7}{2} = 21', right=r'7\times 6 = 42',
+       zh=['陷阱：有分工时还用组合，得到21。正班长和副班长不一样，顺序有关：7乘6，42种。'],
+       q_en='Pick a president and a vice president from 7 kids?', q_zh='7个孩子里选正、副班长，有几种？',
+       wrong=r'\dbinom{7}{2} = 21', right=r'7\times 6 = 42',
        why_en='Jobs → order matters', why_zh='有分工 → 有顺序'))
 
 f('pie', 'cnt', '2026-11-12-inclusion-exclusion', ('Inclusion–exclusion', '容斥原理'),
@@ -446,6 +450,7 @@ f('divisibility', 'nt', '2026-11-12-divisibility-rules', ('Divisibility rules', 
        rows=[r'7 + 2 + 3 + 6 = 18', r'18 = 9\times 2'], answer=r'\text{Yes}'),
   dict(en=['Trap: six needs two tests. It must be even AND have a digit sum divisible by three. Fifteen passes one, so it fails.'],
        zh=['陷阱：被6整除要过两关：是偶数，并且数字和是3的倍数。15只过了一关，所以不行。'],
+       q_en='Is 15 divisible by 6?', q_zh='15能被6整除吗？',
        wrong=r'15:\ 1 + 5 = 6 \Rightarrow 6 \mid 15?', right=r'15 \text{ is odd} \Rightarrow 6 \nmid 15',
        why_en='6 = 2 and 3', why_zh='6 = 2 和 3'))
 
@@ -613,7 +618,8 @@ def build(lang: str):
         scenes.append(dict(id=f'{n}-ex', lines=L(x['ex'][lang]), hold=1,
                            data=dict(**common, question=x['ex']['q_' + lang], rows=x['ex']['rows'], answer=x['ex']['answer'])))
         scenes.append(dict(id=f'{n}-trap', lines=L(x['trap'][lang]), hold=0.5,
-                           data=dict(**common, wrong=x['trap']['wrong'], right=x['trap']['right'], why=x['trap']['why_' + lang])))
+                           data=dict(**common, wrong=x['trap']['wrong'], right=x['trap']['right'], why=x['trap']['why_' + lang],
+                                     question=x['trap'].get('q_' + lang))))
     for j, (g, line) in enumerate(zip(GROUPS, SHEET[lang])):
         sc = dict(id=f'sheet-{g}', lines=L([line]), hold=6 if j == 0 else 5,
                   data=dict(group=g, group_name=GROUPS[g][gi], page=j + 1,

@@ -274,9 +274,9 @@ How many three-digit numbers have only odd digits?
 
 Five odd digits for each place. Five times five times five: one hundred twenty-five!
 
-Trap: a number can't start with zero. Three-digit numbers: nine choices first, then ten, then ten.
+Trap: how many three-digit numbers are there? Ten times ten times ten, one thousand? No!
 
-Nine hundred, not one thousand.
+A number can't start with zero. Nine choices first, then ten and ten: nine hundred.
 
 ## 19. Combinations
 

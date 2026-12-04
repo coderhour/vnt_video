@@ -30,7 +30,7 @@ const ZH_TEXT: Record<string, string> = {
   area: '面积', 'area: ': '面积：', 'average speed': '平均速度', big: '大', 'bigger powers': '取大的指数', count: '个数', 'cycle length': '循环长度',
   'cylinder: ': '圆柱：', 'digit sum': '数字和', 'equal?': '相等？', favorable: '符合要求', 'handshakes: ': '握手：', 'last 2 digits': '末2位',
   'last 3': '末3位', lengths: '长度', mean: '平均数', new: '新', not: '不', 'not ': '不 ', 'not parallel': '不平行', old: '原', opposite: '对立事件',
-  'outside angles: ': '外角：', 'parallelogram: ': '平行四边形：', 'president, VP': '正副组长', red: '红球', 'ring: ': '圆环：',
+  'outside angles: ': '外角：', 'parallelogram: ': '平行四边形：', red: '红球', 'ring: ': '圆环：',
   'same-looking angles are equal': '看起来一样的角相等', sector: '扇形', 'separate cases: ': '分情况：', 'slanted side': '斜边', small: '小',
   'smaller powers': '取小的指数', 'squares: ': '正方形：', 'steps in a row: ': '连续步骤：', sum: '总和', total: '总数', 'total distance': '总路程',
   'total time': '总时间', 'triangle: ': '三角形：', volume: '体积', 'worst: ': '最坏：',
@@ -44,7 +44,7 @@ export const zhTex = (tex: string) => ZH_WHOLE[tex] ?? tex.replace(/\\text\{([^}
 
 type CardData = { num: number; total: number; group: string; group_name: string; name: string; tex: string[]; when: string; lesson: string };
 type ExData = { num: number; total: number; group: string; group_name: string; name: string; question: string; rows: string[]; answer: string };
-type TrapData = { num: number; total: number; group: string; group_name: string; wrong: string; right: string | null; why: string };
+type TrapData = { num: number; total: number; group: string; group_name: string; wrong: string; right: string | null; why: string; question?: string | null };
 type SheetItem = { num: number; name: string; tex: string[] };
 export type SheetData = { group: string; group_name: string; page: number; items: SheetItem[] };
 
@@ -260,6 +260,23 @@ export const Example: React.FC<{ scene: Scene; lang: Lang; formula: string }> = 
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
+/** A trap row: red ✗ (struck through by `strike` 0..1) or green ✓. */
+const TrapRow: React.FC<{ ok: boolean; tex: string; strike?: number; aside?: React.ReactNode; style?: React.CSSProperties }> = ({ ok, tex, strike = 0, aside, style }) => (
+  <div style={{ boxSizing: 'border-box', background: ok ? '#f1fbf5' : '#fff5f5', border: `5px solid ${ok ? C.green : C.red}`, borderRadius: 28, padding: '24px 44px', display: 'flex', alignItems: 'center', gap: 30, ...style }}>
+    <div style={{ fontSize: 96, fontWeight: 900, color: ok ? C.green : C.red, lineHeight: 1 }}>{ok ? '✓' : '✗'}</div>
+    <div style={{ position: 'relative' }}>
+      <FitTex tex={tex} size={68} maxW={aside ? 860 : 1500} />
+      {!ok && <div style={{ position: 'absolute', left: -12, right: -12, top: '50%', height: 8, borderRadius: 4, background: C.red, transformOrigin: 'left center', transform: `scaleX(${strike})`, opacity: strike > 0 ? 1 : 0 }} />}
+    </div>
+    {aside && <div style={{ marginLeft: 'auto' }}>{aside}</div>}
+  </div>
+);
+
+const Why: React.FC<{ text: string; small?: boolean }> = ({ text, small }) => (
+  <div style={{ background: C.card, border: `5px solid ${C.red}`, color: C.red, borderRadius: 999, padding: small ? '8px 32px' : '10px 48px', fontSize: small ? 40 : 50, fontWeight: 900, whiteSpace: 'nowrap' }}>{text}</div>
+);
+
+// ---------------------------------------------------------------------------------------------------------------------
 export const Trap: React.FC<{ scene: Scene; lang: Lang }> = ({ scene, lang }) => {
   const f = useCurrentFrame();
   const d = scene.data as TrapData;
@@ -273,22 +290,24 @@ export const Trap: React.FC<{ scene: Scene; lang: Lang }> = ({ scene, lang }) =>
       <div style={{ position: 'absolute', left: 800, top: 122, ...fadeUp(f, 4, 10) }}>
         <Chip bg={C.red}>{T[lang].trap}</Chip>
       </div>
-      <div style={{ position: 'absolute', left: 80, top: 250, width: 1760, boxSizing: 'border-box', background: '#fff5f5', border: `5px solid ${C.red}`, borderRadius: 28, padding: '24px 44px', display: 'flex', alignItems: 'center', gap: 30, ...fadeUp(f, 6, 12) }}>
-        <div style={{ fontSize: 96, fontWeight: 900, color: C.red, lineHeight: 1 }}>✗</div>
-        <div style={{ position: 'relative' }}>
-          <FitTex tex={d.wrong} size={68} maxW={1500} />
-          <div style={{ position: 'absolute', left: -12, right: -12, top: '50%', height: 8, borderRadius: 4, background: C.red, transformOrigin: 'left center', transform: `scaleX(${strike})`, opacity: strike > 0 ? 1 : 0 }} />
+      {/* A trap with its own question (data.question): question card, then ✗ and ✓ rows in one column, so a tall
+          fraction or binomial pushes the ✓ row down instead of running under it. Without one: the fixed rows. */}
+      {d.question ? (
+        <div style={{ position: 'absolute', left: 80, top: 200, width: 1760, display: 'flex', flexDirection: 'column', gap: 22 }}>
+          <div style={{ background: C.card, borderRadius: 28, padding: '20px 44px', fontSize: 54, fontWeight: 800, lineHeight: 1.3, boxShadow: '0 8px 30px rgba(30,40,80,0.08)', ...fadeUp(f, at(scene, 0, 0.02), 12) }}>
+            <Rich text={d.question} size={54} />
+          </div>
+          <TrapRow ok={false} tex={d.wrong} strike={strike} style={fadeUp(f, 6, 12)} />
+          {/* the why pill rides in the ✓ row here: a third row would reach the captions */}
+          <TrapRow ok tex={d.right ?? ''} aside={<Why text={d.why} small />} style={fadeUp(f, tRight, 12)} />
         </div>
-      </div>
-      {d.right && (
-        <div style={{ position: 'absolute', left: 80, top: 470, width: 1760, boxSizing: 'border-box', background: '#f1fbf5', border: `5px solid ${C.green}`, borderRadius: 28, padding: '24px 44px', display: 'flex', alignItems: 'center', gap: 30, ...fadeUp(f, tRight, 12) }}>
-          <div style={{ fontSize: 96, fontWeight: 900, color: C.green, lineHeight: 1 }}>✓</div>
-          <FitTex tex={d.right} size={68} maxW={1500} />
-        </div>
+      ) : (
+        <>
+          <TrapRow ok={false} tex={d.wrong} strike={strike} style={{ position: 'absolute', left: 80, top: 250, width: 1760, ...fadeUp(f, 6, 12) }} />
+          {d.right && <TrapRow ok tex={d.right} style={{ position: 'absolute', left: 80, top: 470, width: 1760, ...fadeUp(f, tRight, 12) }} />}
+          <div style={{ position: 'absolute', left: 80, top: 730, width: 1760, display: 'flex', justifyContent: 'center', ...fadeUp(f, tRight + 4, 10) }}><Why text={d.why} /></div>
+        </>
       )}
-      <div style={{ position: 'absolute', left: 80, top: 730, width: 1760, display: 'flex', justifyContent: 'center', ...fadeUp(f, tRight + 4, 10) }}>
-        <div style={{ background: C.card, border: `5px solid ${C.red}`, color: C.red, borderRadius: 999, padding: '10px 48px', fontSize: 50, fontWeight: 900, whiteSpace: 'nowrap' }}>{d.why}</div>
-      </div>
     </Slide>
   );
 };
