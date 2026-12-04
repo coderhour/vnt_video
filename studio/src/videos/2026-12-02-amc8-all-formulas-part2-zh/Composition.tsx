@@ -6,6 +6,7 @@ import { Explainer, type SceneComponent, type Timeline } from '../../lib/Explain
 import { ZH_FONT } from '../../lib/fonts';
 import { C } from '../../lib/theme';
 import { ThumbFrame } from '../../lib/Thumb';
+import { CoverCard } from '../2026-12-02-amc8-all-formulas-zh/Composition';
 import { buildScenes } from '../2026-12-02-amc8-all-formulas/scenes';
 import { IsoCubes, mkProj } from '../2026-11-19-painted-cubes-zh/parts';
 import { Back, Hook2, Recap } from '../2026-12-02-amc8-all-formulas-part1-zh/extra';
@@ -30,3 +31,6 @@ export const Thumb: React.FC = () => (
     <PartTag text="下集" />
   </>
 );
+
+// WeChat Channels covers (3:4 and 4:3): the single video's cover with this part's count and cheat-sheet pages.
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => <CoverCard wide={wide} n={12} sub="计数+数论" pages={[3, 4]} tag="下集" />;

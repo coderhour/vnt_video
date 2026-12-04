@@ -32,15 +32,18 @@ export const Thumb: React.FC = () => (
 );
 
 /** WeChat Channels covers (3:4 and 4:3): `wide` = 4:3. */
-export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => (
+export const Cover: React.FC<{ wide: boolean }> = ({ wide }) => <CoverCard wide={wide} />;
+
+// Shared with the 上/下集 cuts: `n` formulas, `sub` line, the fan's sheet `pages`, optional `tag` (上集/下集).
+export const CoverCard: React.FC<{ wide: boolean; n?: number; sub?: string; pages?: number[]; tag?: string }> = ({ wide, n = 29, sub = '必背速查表', pages = [1, 2, 3, 4], tag }) => (
   <AbsoluteFill style={{ background: C.bg, fontFamily: ZH_FONT, color: C.ink, flexDirection: wide ? 'row' : 'column', alignItems: 'center', justifyContent: 'center' }}>
     <div style={{ flex: wide ? '0 0 640px' : '0 0 auto', padding: wide ? '0 0 0 70px' : '70px 0 0', display: 'flex', flexDirection: 'column', alignItems: wide ? 'flex-start' : 'center', gap: 6 }}>
-      <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '8px 40px', fontSize: 54, fontWeight: 900 }}>AMC 8</div>
-      <div style={{ fontSize: wide ? 190 : 230, fontWeight: 900, color: C.violet, lineHeight: 1.05, fontFamily: NUNITO }}>29<span style={{ fontSize: 92, fontFamily: ZH_FONT }}>个公式</span></div>
-      <div style={{ fontSize: 84, fontWeight: 900 }}>必背速查表</div>
+      <div style={{ background: C.violet, color: '#fff', borderRadius: 999, padding: '8px 40px', fontSize: 54, fontWeight: 900 }}>AMC 8{tag && <span style={{ marginLeft: 20, background: '#ff5a5f', borderRadius: 999, padding: '0 24px' }}>{tag}</span>}</div>
+      <div style={{ fontSize: wide ? 190 : 230, fontWeight: 900, color: C.violet, lineHeight: 1.05, fontFamily: NUNITO }}>{n}<span style={{ fontSize: 92, fontFamily: ZH_FONT }}>个公式</span></div>
+      <div style={{ fontSize: 84, fontWeight: 900 }}>{sub}</div>
     </div>
     <div style={{ position: 'relative', flex: 1, width: '100%', minHeight: 0 }}>
-      <Fan lang="zh" scale={wide ? 0.38 : 0.42} spread={wide ? 66 : 150} pages={[1, 2, 3, 4]} />
+      <Fan lang="zh" scale={wide ? 0.38 : 0.42} spread={(wide ? 66 : 150) * (pages.length > 2 ? 1 : 2.2)} pages={pages} />
     </div>
   </AbsoluteFill>
 );
