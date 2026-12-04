@@ -364,7 +364,7 @@ function render() {
   const bySeries = sort.value === 'challenge';
   // ponytail: a "-zh" slug is the Chinese series; store a series field in meta.json if more languages come
   // A Chinese video without a short yet still goes in its contest's Chinese folder (after the numbered ones).
-  const contest = v => v.contest || (v.question_id?.startsWith('science_') ? 'Science' : null) || v.short?.tags?.[0] || (v.question_id?.includes('_amc10_') ? 'AMC 10' : 'AMC 8');
+  const contest = v => v.contest || (v.question_id?.startsWith('science_') ? 'Science' : v.question_id?.startsWith('math_fun_') ? 'Fun Math' : null) || v.short?.tags?.[0] || (v.question_id?.includes('_amc10_') ? 'AMC 10' : 'AMC 8');
   const zh = v => v.slug.endsWith('-zh') ? ' Chinese' : '';
   const formula = v => `${v.contest} Core Formulas${zh(v)}`;
   const strategy = v => `${v.contest} Core Strategies${zh(v)}`;

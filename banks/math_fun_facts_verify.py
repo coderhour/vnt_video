@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Recomputes every number in math_fun_facts.json (prompts, choices, notes, explanations)."""
+import json
+from fractions import Fraction
+from math import factorial, pi
+from pathlib import Path
+
+B = {q["id"]: q for q in json.loads(Path(__file__).with_name("math_fun_facts.json").read_text())["questions"]}
+ans = lambda i: B[i]["choices"][B[i]["correct_index"]]
+
+# m-001 birthday: smallest n with P(shared) > 1/2 is 23; 253 pairs; 49.3% / 50.7%; 57 people ~99%
+def shared(n):
+    p = Fraction(1)
+    for k in range(n):
+        p *= Fraction(365 - k, 365)
+    return 1 - p
+assert next(n for n in range(1, 400) if shared(n) > Fraction(1, 2)) == 23 == int(ans("m-001"))
+assert 23 * 22 // 2 == 253 and round(float(1 - shared(23)) * 100, 1) == 49.3 and round(float(shared(23)) * 100, 1) == 50.7
+assert round(float(shared(57)) * 100) == 99 and shared(366) == 1 and shared(365) < 1
+
+# m-002 rope: 1/(2π) m ≈ 0.159 m ≈ 16 cm, independent of the radius; Earth equator ≈ 40,000 km (NASA radius 6378.137 km)
+assert round(1 / (2 * pi), 3) == 0.159 and round(100 / (2 * pi)) == 16
+assert round(2 * pi * 6378.137, -3) == 40_000
+for r in (0.12, 6_378_137.0):  # basketball, Earth (m)
+    assert abs((2 * pi * r + 1) / (2 * pi) - r - 1 / (2 * pi)) < 1e-6
+
+# m-003 1089: every 3-digit number whose outer digits differ by ≥ 2
+diffs = set()
+for n in range(100, 1000):
+    a, c = n // 100, n % 10
+    if abs(a - c) < 2:
+        continue
+    d = abs(n - int(str(n)[::-1]))
+    diffs.add(d)
+    assert d == 99 * abs(a - c) and d + int(str(d)[::-1]) == 1089
+assert diffs == {198, 297, 396, 495, 594, 693, 792, 891} and 721 - 127 == 594 and 594 + 495 == 1089
+assert int(ans("m-003")) == 1089
+
+# m-004 penny: day n = 2^(n-1) cents; day 30 = $5,368,709.12 > 5 × $1M; day 20 = $5,242.88; each day > all before
+assert 2 ** 29 == 536_870_912 and 2 ** 29 > 5 * 100_000_000 and 2 ** 19 == 524_288
+assert all(2 ** (n - 1) > sum(2 ** (k - 1) for k in range(1, n)) for n in range(2, 31))
+
+# m-005 tennis can: π d > 3 d; π ≈ 3.14
+assert pi > 3 and round(pi, 2) == 3.14
+
+# m-006 pizza: 18" ≈ 254 in², two 12" ≈ 226 in², about 12% more, more than 2 × one 12"
+big, two = pi * 9 ** 2, 2 * pi * 6 ** 2
+assert round(big) == 254 and round(two) == 226 and round((big / two - 1) * 100) == 12 and big > two and 18 ** 2 > 2 * 12 ** 2
+
+# m-007 deck: 52! ≈ 8.07e67, 68 digits; 52 × 52 = 2704; 1 trillion has 13 digits; 1e20 / 52! negligible
+assert len(str(factorial(52))) == 68 and str(factorial(52))[:3] == "806" and 52 * 52 == 2704 and len(str(10 ** 12)) == 13
+assert 10 ** 20 / factorial(52) < 1e-47
+
+# m-008 Kaprekar: every 4-digit string (not all equal) reaches 6174 in ≤ 7 steps; the worked example
+def step(n):
+    s = sorted(f"{n:04d}")
+    return int("".join(reversed(s))) - int("".join(s))
+worst = 0
+for n in range(10_000):
+    if len(set(f"{n:04d}")) == 1:
+        continue
+    k = 0
+    while n != 6174:
+        n, k = step(n), k + 1
+    worst = max(worst, k)
+assert worst == 7 and step(3524) == 3087 and step(3087) == 8352 and step(8352) == 6174 and step(6174) == 6174
+assert ans("m-008") == "6174"
+print("all checks pass")

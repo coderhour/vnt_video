@@ -48,6 +48,9 @@ This is the video generation project for Vantee. The Vantee code repo is located
   @VanteeScience channel (own login `.youtube-token-science.json`, `youtube.py auth science`; never falls back to the AMC channel).
 - `.claude/skills/science-short/` — "guess first" fun-science shorts (short-only entries, folder "Fun Science"), from
   `banks/science_fun_facts.json`; @VanteeScience channel, general audience (not made for kids: comments stay on; no "for kids" in public text/tags).
+- `.claude/skills/math-fun-short/` — "guess first" surprising-math shorts (short-only entries, folder "Fun Math"), from
+  `banks/math_fun_facts.json` (every number recomputed by `banks/math_fun_facts_verify.py`); a `math_fun_*` question_id →
+  contest "Fun Math": the main (AMC) channel, general audience, "Fun Math in 60 Seconds" playlist, `FUN_MATH_FOOTER`.
 - `site/index.html` — preview page (single file, no build).
 - `./start.sh [port]` — starts `tools/serve.py`, listening on all interfaces (default port 8000).
   Test: `cd tools && python3 test_serve.py`.

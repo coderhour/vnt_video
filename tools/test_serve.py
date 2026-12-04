@@ -87,6 +87,10 @@ sci = {"question_id": "science_fun_facts:f-001"}
 assert youtube.contest(sci) == "Science" and "AMC" not in youtube.footer("x", "short", sci) and "MAA" not in youtube.footer("x", "video", sci)
 assert "AMC 8" not in youtube.tags(sci) and youtube.tags({**sci, "tags": ["t"]}) == ["t"]
 assert youtube.channel(sci) == "science" and youtube.channel({"question_id": "amc_practice_amc8_x:c1"}) == "main"
+fm = {"question_id": "math_fun_facts:m-001"}
+assert youtube.contest(fm) == "Fun Math" and youtube.channel(fm) == "main" and youtube.series(fm) == "Fun Math"
+assert "MAA" in youtube.footer("x", "short", fm) and "questions like this one" not in youtube.footer("x", "short", fm)
+assert "AMC 8" not in youtube.tags(fm) and "math for kids" not in youtube.tags(fm)
 youtube.CHANNEL.set("science")  # a science call never borrows the main login
 if not youtube.CHANNELS["science"].exists():
     try:

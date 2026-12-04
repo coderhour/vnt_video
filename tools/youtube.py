@@ -135,7 +135,7 @@ def contest(meta):
     """meta.json "contest" (videos without a quiz question, e.g. the contest guides), else from question_id."""
     qid = meta.get("question_id", "")
     return meta.get("contest") or ("SAT" if qid.startswith("sat_") else "Science" if qid.startswith("science_")
-                                   else "AMC 10" if "amc10" in qid else "AMC 8")
+                                   else "Fun Math" if qid.startswith("math_fun_") else "AMC 10" if "amc10" in qid else "AMC 8")
 
 
 def series(meta):
@@ -165,6 +165,8 @@ def tags(meta):
     """meta.json "tags", else defaults from the contest in question_id (the site shows these too)."""
     if contest(meta) == "Science":
         return meta.get("tags") or ["science", "fun science", "fun facts", "Vantee"]
+    if contest(meta) == "Fun Math":  # general audience, main channel (math-fun-short skill)
+        return meta.get("tags") or ["math", "fun math", "math facts", "math puzzles", "Vantee"]
     return meta.get("tags") or [contest(meta), "math competition", "math olympiad", "problem solving", "Vantee", "math for kids"]
 
 
@@ -196,6 +198,10 @@ def playlist_id(name, short=False):
                            "comments, then see why.") if short else (
                            "Science Explained: Surprising Questions for Curious Kids", "Middle school science questions, "
                            "explained step by step by Vantee: guess first, see why, learn the common mix-ups.")
+        elif name == "Fun Math":  # guess-first surprising-math shorts (math-fun-short skill)
+            title, desc = ("Fun Math in 60 Seconds", "Surprising math in under a minute: guess in the comments, "
+                           "then see why it's true.") if short else (
+                           "Fun Math: Surprising Facts, Explained", "Surprising math facts, explained step by step by Vantee.")
         else:
             title, desc = (f"{name} Math Challenges", f"Numbered {name}-style challenges in under a minute: spot the trap, "
                            f"guess in the comments, then watch the full lesson.") if short else (
@@ -254,9 +260,17 @@ SCIENCE_FOOTER = """
 Made by Vantee: original science for curious minds, and a math tutor app that helps step by step: https://www.vantee.ai/?utm_source=youtube&utm_medium={medium}&utm_campaign={slug}"""
 
 
+# Fun Math shorts: general audience, so no "questions like this one" promise; still names the contests (MAA line).
+FUN_MATH_FOOTER = """
+
+Love math puzzles? Vantee is a math tutor app with AMC 8 and AMC 10 practice that helps step by step: https://www.vantee.ai/?utm_source=youtube&utm_medium={medium}&utm_campaign={slug}
+
+AMC 8 and AMC 10 are trademarks of the Mathematical Association of America (MAA). Vantee is not affiliated with or endorsed by the MAA."""
+
+
 def footer(slug, medium, meta=None):
     c = contest(meta) if meta else None
-    return {"SAT": SAT_FOOTER, "Science": SCIENCE_FOOTER}.get(c, FOOTER).format(slug=slug, medium=medium)
+    return {"SAT": SAT_FOOTER, "Science": SCIENCE_FOOTER, "Fun Math": FUN_MATH_FOOTER}.get(c, FOOTER).format(slug=slug, medium=medium)
 
 
 def put(file, title, description, tags, publish_at=None):
