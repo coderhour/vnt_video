@@ -78,9 +78,9 @@ def list_videos():
             # what Facebook gets (darkened, built on request by /fb-cover/): the video's poster and the Reel's cover
             fb_covers={k: f"/fb-cover/{d.name}/{k}.jpg" for k, ok in (("video", (d / "poster.jpg").exists()),
                        ("short", (d / "short-cover.jpg").exists() or (d / "short.mp4").exists())) if ok},  # ShortCover still: upload as the Shorts/TikTok cover
-            # YouTube-only promo cut (tools/promo.py): published instead of short.mp4 / meta texts until promo.json "ends"
-            promo_short=f"/videos/{d.name}/promo/short.mp4" if (d / "promo/short.mp4").exists() else None,
-            promo=json.loads((d / "promo/promo.json").read_text()) if (d / "promo/promo.json").exists() else None,
+            # promo cut (tools/promo.py): published instead of short.mp4 / meta texts until promo.json "ends"; hidden after
+            promo_short=f"/videos/{d.name}/promo/short.mp4" if youtube.promo(d) and (d / "promo/short.mp4").exists() else None,
+            promo=youtube.promo(d),
             # *-zh videos are rendered without the domain, so they are their own China cut
             video_cn=next((f"/videos/{d.name}/{f}" for f in ["video-cn.mp4", *(["video.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
             short_video_cn=next((f"/videos/{d.name}/{f}" for f in ["short-cn.mp4", *(["short.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
