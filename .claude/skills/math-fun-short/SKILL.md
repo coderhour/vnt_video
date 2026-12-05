@@ -47,6 +47,12 @@ file differs. Model short: `2026-11-26-sharks-older-than-trees`.
   check ("每一对" → "每一顿"): reword those lines. `ZH_FONT`, `captions="box"`, badge `趣味数学`.
 - Keep the bank's units (inches, US dollars) so every number stays verified. `render.sh <slug>-zh - short` renders the
   China cut (no ".ai", no domain). meta: folder `Fun Math Chinese`, a `cn` block with no link (see CLAUDE.md, China).
+- Xiaohongshu (an AMC 8 account, so pitch it to PARENTS): `ShortCover34` in the zh `Short.tsx` =
+  `<FunMathCover34><NameCover lang="zh" /></FunMathCover34>` (`lib/FunMathCover34.tsx`), rendered with
+  `VNT_ONLY=<slug>-zh npx remotion still src/index.ts <slug>-zh-cover-3x4 ../videos/<slug>-zh/cover-3x4.jpg --props='{"cn":true}' --image-format=jpeg < /dev/null`.
+  `cn.short.title` ≤ 20 characters ("考考孩子：…"); `cn.short.description`: the question + choices, "先让孩子猜", the
+  condition, a comment prompt, never the answer, one TRUE line tying it to an AMC 8 topic covered on the account
+  ("主页有…讲解"), tags #趣味数学 #数学思维 #亲子数学 #小学数学 #AMC8 + one topic tag. Post about 1 fun short per 2–3 AMC videos.
 
 ## Meta (short-only entry)
 `videos/<slug>/meta.json`: `title` / `description` (internal), `created`, `question_id` (`math_fun_facts:m-001`),
