@@ -79,7 +79,7 @@ q("m-006", "geometry", "pizza_area", 3,
   {0: "Two pizzas feel like more, and 12 + 12 = 24 > 18. But area grows with the square of the size.",
    2: "Area is π × radius²: 254 square inches against 226."},
   "Pizza sizes are diameters. One 18-inch pizza: π × 9² ≈ 254 square inches. Two 12-inch pizzas: 2 × π × 6² ≈ 226 square inches. "
-  "The one big pizza has about 12% more. Area grows with the square: an 18-inch pizza is more than 2 times a 12-inch one.",
+  "The one big pizza has 12.5% more (81π against 72π). Area grows with the square: an 18-inch pizza is more than 2 times a 12-inch one.",
   "Area grows with the square of the size, so one bigger pizza can beat two smaller ones.",
   [], ["round pizzas, sizes are diameters, same thickness"])
 

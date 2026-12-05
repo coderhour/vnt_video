@@ -38,6 +38,16 @@ file differs. Model short: `2026-11-26-sharks-older-than-trees`.
   over the loop frame's choices.
 - Hand-drawn flat SVG in the Vantee palette (Earth, rope, pizza, cards, can). No stock footage, no other channels' clips.
 
+## Chinese cut (every Fun Math short has one)
+- Slug `<slug>-zh`. Scenes live in ONE shared file in the English folder (`short/<name>.tsx`: a `T = {en, zh}` text table,
+  every in-scene timing from `at(scene, line, fraction)` because the zh lines run longer, exports `<Name>Short` /
+  `<Name>Cover` taking `lang`); both `Short.tsx` files are thin wrappers. Model: `2026-12-03-birthday-23-people/short/birthday.tsx`.
+- zh narration: `"lang": "zh"`, `"voice": "Zephyr"`, the Mainland-Mandarin `style` string of the model, digits in the text
+  (no `caption_digits`), natural wording rather than a word-for-word translation. Homophones slip through the voice
+  check ("每一对" → "每一顿"): reword those lines. `ZH_FONT`, `captions="box"`, badge `趣味数学`.
+- Keep the bank's units (inches, US dollars) so every number stays verified. `render.sh <slug>-zh - short` renders the
+  China cut (no ".ai", no domain). meta: folder `Fun Math Chinese`, a `cn` block with no link (see CLAUDE.md, China).
+
 ## Meta (short-only entry)
 `videos/<slug>/meta.json`: `title` / `description` (internal), `created`, `question_id` (`math_fun_facts:m-001`),
 `"folder": "Fun Math"`, `posts: []`, and

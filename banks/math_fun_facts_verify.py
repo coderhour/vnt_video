@@ -16,6 +16,8 @@ def shared(n):
     return 1 - p
 assert next(n for n in range(1, 400) if shared(n) > Fraction(1, 2)) == 23 == int(ans("m-001"))
 assert 23 * 22 // 2 == 253 and round(float(1 - shared(23)) * 100, 1) == 49.3 and round(float(shared(23)) * 100, 1) == 50.7
+assert all(n * (n - 1) // 2 == p for n, p in ((2, 1), (5, 10), (22, 231), (57, 1596)))  # short #1 readouts
+assert round(float(shared(5)) * 100, 1) == 2.7 and round(float(shared(22)) * 100, 1) == 47.6 and round(float(shared(57)) * 100, 1) == 99.0
 assert round(float(shared(57)) * 100) == 99 and shared(366) == 1 and shared(365) < 1
 
 # m-002 rope: 1/(2π) m ≈ 0.159 m ≈ 16 cm, independent of the radius; Earth equator ≈ 40,000 km (NASA radius 6378.137 km)
@@ -23,6 +25,9 @@ assert round(1 / (2 * pi), 3) == 0.159 and round(100 / (2 * pi)) == 16
 assert round(2 * pi * 6378.137, -3) == 40_000
 for r in (0.12, 6_378_137.0):  # basketball, Earth (m)
     assert abs((2 * pi * r + 1) / (2 * pi) - r - 1 / (2 * pi)) < 1e-6
+
+# short #2 bonus: lifting the rope 1 m all round takes 2π m ≈ 6.3 m more rope
+assert round(2 * pi * 1, 1) == 6.3
 
 # m-003 1089: every 3-digit number whose outer digits differ by ≥ 2
 diffs = set()
@@ -35,17 +40,28 @@ for n in range(100, 1000):
     assert d == 99 * abs(a - c) and d + int(str(d)[::-1]) == 1089
 assert diffs == {198, 297, 396, 495, 594, 693, 792, 891} and 721 - 127 == 594 and 594 + 495 == 1089
 assert int(ans("m-003")) == 1089
+# short #3 worked columns: 721 / 532 / 831
+for n, d in ((721, 594), (532, 297), (831, 693)):
+    a_, c_ = n // 100, n % 10
+    assert n - int(str(n)[::-1]) == d == 99 * (a_ - c_) and d // 100 + d % 10 == 9 and (d // 10) % 10 == 9 and d + int(str(d)[::-1]) == 1089
 
 # m-004 penny: day n = 2^(n-1) cents; day 30 = $5,368,709.12 > 5 × $1M; day 20 = $5,242.88; each day > all before
 assert 2 ** 29 == 536_870_912 and 2 ** 29 > 5 * 100_000_000 and 2 ** 19 == 524_288
 assert all(2 ** (n - 1) > sum(2 ** (k - 1) for k in range(1, n)) for n in range(2, 31))
+
+# short #4 extras: day 10 = 512¢; day 28 is the first over $1M; day 29 = $2,684,354.56; days 1–29 = 1¢ less than day 30
+assert 2 ** 9 == 512 and 2 ** 26 < 10 ** 8 < 2 ** 27 and 2 ** 28 == 268_435_456
+assert sum(2 ** k for k in range(29)) == 2 ** 29 - 1 == 536_870_911 and 2 ** 29 - sum(2 ** k for k in range(29)) == 1
 
 # m-005 tennis can: π d > 3 d; π ≈ 3.14
 assert pi > 3 and round(pi, 2) == 3.14
 
 # m-006 pizza: 18" ≈ 254 in², two 12" ≈ 226 in², about 12% more, more than 2 × one 12"
 big, two = pi * 9 ** 2, 2 * pi * 6 ** 2
-assert round(big) == 254 and round(two) == 226 and round((big / two - 1) * 100) == 12 and big > two and 18 ** 2 > 2 * 12 ** 2
+assert round(big) == 254 and round(two) == 226 and Fraction(9 ** 2, 2 * 6 ** 2) == Fraction(9, 8) and big > two and 18 ** 2 > 2 * 12 ** 2
+# short #5 extras: one 12" ≈ 113; ring of slices to √72 ≈ 8.485 (slice θ·36/2 = ring θ·(72−36)/2); bonus 17" ≈ 227 > 226
+assert round(pi * 36) == 113 and round(72 ** 0.5, 3) == 8.485 and round(pi * 8.5 ** 2) == 227 and pi * 8.5 ** 2 > two and 8.5 > 72 ** 0.5
+assert 12 + 12 == 24 > 18
 
 # m-007 deck: 52! ≈ 8.07e67, 68 digits; 52 × 52 = 2704; 1 trillion has 13 digits; 1e20 / 52! negligible
 assert len(str(factorial(52))) == 68 and str(factorial(52))[:3] == "806" and 52 * 52 == 2704 and len(str(10 ** 12)) == 13
