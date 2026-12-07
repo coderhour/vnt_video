@@ -106,6 +106,19 @@ q("m-008", "number_sense", "kaprekar_6174", 4,
   "Sort, subtract, repeat: every 4-digit number falls into 6174.",
   ["https://en.wikipedia.org/wiki/6174"], ["keep leading zeros: 999 counts as 0999"])
 
+q("m-009", "number_sense", "point_nine_repeating", 3,
+  "0.999… has 9s that never end. Is it a tiny bit less than 1, or exactly equal to 1?",
+  ["Less than 1", "Exactly 1"], 1,
+  {0: "It feels like it is always a tiny bit short, but the gap would be 0.000…1, and the 0s never end, so there is no "
+      "last place to put that 1. For n nines the gap is 1/10^n, which shrinks below any positive number: the gap is 0."},
+  "Call the number x = 0.999…. Then 10x = 9.999…: every 9 moves one place left, and because the 9s never end, every 9 "
+  "after the point still has a partner. Subtract: 10x − x = 9.999… − 0.999… = 9, so 9x = 9 and x = 1. "
+  "Check another way: 1/3 = 0.333…, and 3 × 1/3 = 1 while 3 × 0.333… = 0.999…. And no number fits between 0.999… and 1: "
+  "two different numbers always have their average between them. The same goes for any decimal that stops: 0.5 = 0.4999….",
+  "10x − x = 9: the endless 9s cancel, so 0.999… is exactly 1.",
+  [],
+  ["the 9s go on forever (0.999 with three 9s, or any fixed number of 9s, IS less than 1)"])
+
 out = {"title": "Fun math facts (guess first)", "format": 1, "seed_key": "math_fun_facts", "questions": Q}
 Path(__file__).with_name("math_fun_facts.json").write_text(json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
 print(len(Q), "questions")

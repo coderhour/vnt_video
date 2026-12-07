@@ -51,6 +51,21 @@ export const XHS_NOTES: Note[] = [
     quiz: { q: '掷两个骰子，至少出现一个 6 的概率是多少？', choices: ['A. 1/3', 'B. 11/36', 'C. 1/6', 'D. 25/36'] },
     ask: '孩子现在练到第几周了？',
   },
+  {
+    id: 'amc8-0999-debate',
+    chip: 'AMC 8 · 你站哪边',
+    title: [<>0.999… {hl('=')} 1 ？</>],
+    sub: '9 无限循环下去，到底等不等于 1',
+    items: [
+      { tag: '选A · 小于 1', name: '永远差一点点', q: '0.9、0.99、0.999…，后面再多 9，离 1 不是总差一点吗？', trap: '',
+        list: ['1 − 0.999… = 0.000…1，最后总有个 1', '无限接近 1，但永远到不了', '小数点后全是 9，凭什么变成整数？'] },
+      { tag: '选B · 等于 1', name: '一点都不差', q: '1/3 = 0.333…，那 3 × 0.333… 等于几？', trap: '',
+        list: ['设 x = 0.999…，10x = 9.999…，相减得 9x = 9', '两个不同的数之间总能塞进别的数，0.999… 和 1 之间能塞进谁？', '“0.000…1”：无限个 0 之后，那个 1 写在第几位？'] },
+      { tag: '考点 · AMC 8', slug: '2026-11-19-repeating-decimals-zh', name: '循环小数化分数', q: '0.272727… 化成分数是多少？', trap: '循环 2 位就除以 99：27/99 = 3/11，不是 27/100' },
+    ],
+    quiz: { q: '0.999…（9 无限循环）等于 1 吗？', choices: ['A. 小于 1', 'B. 等于 1'] },
+    ask: '你站哪边？把理由也写上',
+  },
 ];
 
 const Frame: React.FC<{ children: React.ReactNode; brand?: boolean }> = ({ children, brand = true }) => (
@@ -119,7 +134,7 @@ export const XhsCard: React.FC<{ note: number; card: number }> = ({ note, card }
       {it.slug && <div style={{ width: '100%', height: 385, overflow: 'hidden', borderRadius: 24, boxShadow: '0 6px 20px rgba(0,0,0,0.08)', flexShrink: 0 }}>
         <Img src={staticFile(`xhs/${it.slug}.png`)} style={{ width: '100%', marginTop: it.top ?? -62 }} />
       </div>}
-      <Box color={C.red} bg="rgba(239,67,67,0.08)">⚠️ {it.slug ? '最容易错：' : ''}{it.trap}</Box>
+      {it.trap && <Box color={C.red} bg="rgba(239,67,67,0.08)">⚠️ {it.slug ? '最容易错：' : ''}{it.trap}</Box>}
       {it.slug && <div style={{ fontSize: 40, fontWeight: 800, color: C.muted }}>主页合集有完整讲解：证明 + 3 道题</div>}
     </Frame>
   );

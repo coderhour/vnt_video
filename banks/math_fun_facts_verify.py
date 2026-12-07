@@ -81,4 +81,28 @@ for n in range(10_000):
     worst = max(worst, k)
 assert worst == 7 and step(3524) == 3087 and step(3087) == 8352 and step(8352) == 6174 and step(6174) == 6174
 assert ans("m-008") == "6174"
+# m-009 0.999… = 1 (exact Fractions). A repeating block right after the point = block / (10^k − 1).
+def repeating(block, pre=""):
+    """0.<pre><block><block>… as an exact Fraction."""
+    k, m = len(block), len(pre)
+    return (Fraction(int(pre or 0)) + Fraction(int(block), 10 ** k - 1)) / 10 ** m
+x = repeating("9")
+assert x == Fraction(9, 9) == 1 and ans("m-009") == "Exactly 1"
+assert 10 * x - x == 9 and (10 * x - x) / 9 == 1  # the tape: 10x − x = 9, so 9x = 9, x = 1
+assert repeating("3") == Fraction(1, 3) and 3 * repeating("3") == 1 == repeating("9")  # 1/3 = 0.333…, × 3
+assert repeating("27") == Fraction(27, 99) == Fraction(3, 11)  # the image note's follow-up
+# 1/3 by long division really is 0.333… (first 60 digits), and 3 × that digit string is the 9s string
+r, ds = 1, ""
+for _ in range(60):
+    r *= 10
+    ds += str(r // 3)
+    r %= 3
+assert ds == "3" * 60
+# n nines: 0.99…9 = 1 − 1/10^n (the "always a tiny bit short" gap is 1/10^n, smaller than any positive number for big n)
+for n in range(1, 80):
+    assert sum(Fraction(9, 10 ** k) for k in range(1, n + 1)) == 1 - Fraction(1, 10 ** n) < 1
+assert Fraction(9, 10) / (1 - Fraction(1, 10)) == 1  # 9/10 + 9/100 + … as a geometric series
+assert (x + 1) / 2 == x  # the average of 0.999… and 1 is not between them: they are the same number
+# bonus: 0.4999… = 0.5
+assert repeating("9", "4") == Fraction(4, 10) + Fraction(1, 10) == Fraction(1, 2)
 print("all checks pass")
