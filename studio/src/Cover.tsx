@@ -46,6 +46,8 @@ export const COVERS: CoverSpec[] = [
   { slug: '2026-11-12-arithmetic-series-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['藏起来的数列', <>小于 <span style={{ color: C.primary }}>500</span> 的3的倍数</>, '和是多少？'] },
   { slug: '2026-11-12-gcd-lcm-part1-zh', chip: 'AMC 8 核心公式 · 上集', lines: [<span style={{ color: C.primary }}>最大公因数</span>, <span style={{ color: C.primary }}>与最小公倍数</span>, '证明 + 2道题'] },
   { slug: '2026-11-12-gcd-lcm-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['和是 99，', <span style={{ whiteSpace: 'nowrap' }}>LCM = <span style={{ color: C.primary }}>10</span>×GCD</span>, '乘积是多少？'] },
+  { slug: '2026-11-12-divisibility-rules-part1-zh', chip: 'AMC 8 核心公式 · 上集', lines: [<span style={{ color: C.primary }}>整除的规律</span>, '证明 + 2道题'] },
+  { slug: '2026-11-12-divisibility-rules-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['全是1的数', <>能被 <span style={{ color: C.primary }}>99</span> 整除</>, '最少几个1？'] },
   { slug: '2026-11-11-area-volume-scaling-zh', chip: 'AMC 10 核心公式', lines: [<span style={{ color: C.primary }}>面积与体积的缩放</span>, '证明 + 3道题'] },
   { slug: '2026-11-11-equilateral-triangle-zh', chip: 'AMC 10 核心公式', lines: [<span style={{ color: C.primary }}>等边三角形</span>, '证明 + 3道题'] },
   { slug: '2026-11-11-factoring-identities-zh', chip: 'AMC 10 核心公式', lines: [<span style={{ color: C.primary }}>乘法公式与因式分解</span>, '证明 + 3道题'] },
