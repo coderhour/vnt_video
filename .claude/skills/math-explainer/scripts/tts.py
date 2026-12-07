@@ -115,6 +115,8 @@ TEENS_N = {w: i for i, w in enumerate("eleven twelve thirteen fourteen fifteen s
 
 def num_words(n):
     """Whole numbers as words; years like 2025 read as "two thousand twenty five"."""
+    if n >= 1000000:
+        return num_words(n // 1000000) + " million" + ("" if n % 1000000 == 0 else " " + num_words(n % 1000000))
     if n >= 1000:
         return num_words(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + num_words(n % 1000))
     if n < 20:

@@ -167,6 +167,8 @@ def tags(meta):
         return meta.get("tags") or ["science", "fun science", "fun facts", "Vantee"]
     if contest(meta) == "Fun Math":  # general audience, main channel (math-fun-short skill)
         return meta.get("tags") or ["math", "fun math", "math facts", "math puzzles", "Vantee"]
+    if contest(meta) == "AI Math":  # The Math Inside AI (math-ai skill), main channel
+        return meta.get("tags") or ["math behind AI", "how AI works", "AI for kids", "math for kids", "Vantee"]
     return meta.get("tags") or [contest(meta), "math competition", "math olympiad", "problem solving", "Vantee", "math for kids"]
 
 
@@ -198,6 +200,12 @@ def playlist_id(name, short=False):
                            "comments, then see why.") if short else (
                            "Science Explained: Surprising Questions for Curious Kids", "Middle school science questions, "
                            "explained step by step by Vantee: guess first, see why, learn the common mix-ups.")
+        elif name == "AI Math":  # The Math Inside AI (math-ai skill): full episodes in episode order + their shorts
+            title, desc = ("The Math Inside AI · Shorts", "How AI works, one surprising idea per short: guess in the comments, "
+                           "then see the math. Full episodes in The Math Inside AI playlist.") if short else (
+                           "The Math Inside AI: How AI Works, Explained With School Math", "AI isn't magic: it's math you "
+                           "already know. Each episode shrinks one AI idea (pictures as numbers, word maps, neurons, learning) "
+                           "until you can do it by hand, with Vantee. For grade 5 and up.")
         elif name == "Fun Math":  # guess-first surprising-math shorts (math-fun-short skill)
             title, desc = ("Fun Math in 60 Seconds", "Surprising math in under a minute: guess in the comments, "
                            "then see why it's true.") if short else (
@@ -268,9 +276,15 @@ Love math puzzles? Vantee is a math tutor app with AMC 8 and AMC 10 practice tha
 AMC 8 and AMC 10 are trademarks of the Mathematical Association of America (MAA). Vantee is not affiliated with or endorsed by the MAA."""
 
 
+# The Math Inside AI: no contest named, so no MAA line; the app is a math tutor (no AI course promise).
+AI_MATH_FOOTER = """
+
+The math behind AI is the math you practice in school. Vantee is a math tutor app that helps step by step: https://www.vantee.ai/?utm_source=youtube&utm_medium={medium}&utm_campaign={slug}"""
+
+
 def footer(slug, medium, meta=None):
     c = contest(meta) if meta else None
-    return {"SAT": SAT_FOOTER, "Science": SCIENCE_FOOTER, "Fun Math": FUN_MATH_FOOTER}.get(c, FOOTER).format(slug=slug, medium=medium)
+    return {"SAT": SAT_FOOTER, "Science": SCIENCE_FOOTER, "Fun Math": FUN_MATH_FOOTER, "AI Math": AI_MATH_FOOTER}.get(c, FOOTER).format(slug=slug, medium=medium)
 
 
 def put(file, title, description, tags, publish_at=None):

@@ -91,6 +91,10 @@ fm = {"question_id": "math_fun_facts:m-001"}
 assert youtube.contest(fm) == "Fun Math" and youtube.channel(fm) == "main" and youtube.series(fm) == "Fun Math"
 assert "MAA" in youtube.footer("x", "short", fm) and "questions like this one" not in youtube.footer("x", "short", fm)
 assert "AMC 8" not in youtube.tags(fm) and "math for kids" not in youtube.tags(fm)
+aim = {"contest": "AI Math"}  # The Math Inside AI (math-ai skill)
+assert youtube.contest(aim) == "AI Math" and youtube.channel(aim) == "main" and youtube.series(aim) == "AI Math"
+assert "MAA" not in youtube.footer("x", "video", aim) and "utm_campaign=x" in youtube.footer("x", "video", aim)
+assert "AMC 8" not in youtube.tags(aim) and "how AI works" in youtube.tags(aim)
 youtube.CHANNEL.set("science")  # a science call never borrows the main login
 if not youtube.CHANNELS["science"].exists():
     try:

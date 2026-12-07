@@ -4,6 +4,7 @@
 Usage: challenges.py [--tts] [slug ...]     (no slugs = every video in formulas.md that has a challenge)
        challenges.py --order                print the publish order of both series
 
+Also the AI Math chain (.claude/skills/math-ai: episodes.md order, challenges.json there; no short reveal).
 Order = formulas.md row order, per contest (AMC 8 and AMC 10 are separate chains). Data = challenges.json beside
 formulas.md: {slug: {question, choices[5], answer, say, steps[], explain[], short: {question, choices, say}}}.
 For each video it writes:
@@ -27,6 +28,9 @@ from youtube import plain  # noqa: E402
 import tts  # noqa: E402
 
 DATA = json.loads((HERE.parent / "challenges.json").read_text())
+# The Math Inside AI (math-ai skill): its own episode list + data, chain "AI Math" (episodes.md row order).
+AI = ROOT / ".claude/skills/math-ai"
+DATA.update(json.loads((AI / "challenges.json").read_text()))
 NEW = ("last-answer", "challenge")
 # Chinese twins (<slug>-zh): challenges_zh.json overrides the wording; answer/values come from English.
 for _s, _z in json.loads((HERE.parent / "challenges_zh.json").read_text()).items():
@@ -52,6 +56,9 @@ T = {
 }
 
 
+AI_LAST = set()  # an AI Math episode is "last" only when it is the final planned row, not just the newest made
+
+
 def chains():
     """{"AMC 8": [slug, …], "AMC 10": [...], "AMC 8 Strategies": [...]} in formulas.md / strategies.md row order
     (rows whose last column is a slug). Each series is its own chain."""
@@ -64,6 +71,9 @@ def chains():
             cur = None
         elif cur is not None and (m := re.search(r"\| (\d{4}-\d\d-\d\d-[a-z0-9-]+) \|$", line)):
             cur.append(m[1])
+    rows = [r for r in (AI / "episodes.md").read_text().splitlines() if re.match(r"\| \d+ \|", r)]
+    out["AI Math"] = [m[1] for r in rows if (m := re.search(r"\| (\d{4}-\d\d-\d\d-[a-z0-9-]+) \|$", r))]
+    AI_LAST.update({out["AI Math"][-1]} if out["AI Math"] and rows[-1].endswith(f"| {out['AI Math'][-1]} |") else set())
     out["AMC 8 zh"] = [s + "-zh" for s in out.get("AMC 8", [])]
     out["AMC 10 zh"] = [s + "-zh" for s in out.get("AMC 10", [])]
     return out
@@ -151,7 +161,7 @@ def main():
         for contest, slugs in ch.items():
             if contest.endswith("zh"):
                 continue  # same order as its English chain
-            print(f"\n{contest.replace(' Strategies', ' Core Strategies') if contest.endswith('Strategies') else contest + ' Core Formulas'}")
+            print(f"\n{'The Math Inside AI' if contest == 'AI Math' else contest.replace(' Strategies', ' Core Strategies') if contest.endswith('Strategies') else contest + ' Core Formulas'}")
             print("\n".join(f"{i:2}. {s}" for i, s in enumerate(slugs, 1)))
         return
     for contest, slugs in ch.items():
@@ -159,7 +169,8 @@ def main():
             if slug not in DATA or (args and slug not in args) or not (ROOT / "studio/src/videos" / slug / "narration.json").exists():
                 continue
             prev = slugs[i - 1] if i and slugs[i - 1] in DATA else None
-            apply(slug, contest, i + 1, prev, last=i == len(slugs) - 1)
+            last = slug in AI_LAST if contest == "AI Math" else i == len(slugs) - 1
+            apply(slug, contest, i + 1, prev, last=last)
             if "--tts" in sys.argv:
                 run_tts(slug)
             print(f"{slug}: #{i + 1} {contest}{' (answers ' + prev + ')' if prev else ''}")
