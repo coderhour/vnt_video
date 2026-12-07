@@ -92,7 +92,7 @@ def list_videos():
             **({"publish_title": youtube.short_title(v), "publish_description": youtube.short_description(v) + youtube.footer(d.name, "short", v)}
                if v.get("short") and youtube.short_only(d.name, v) else
                {"publish_description": v.get("description", "") + youtube.footer(d.name, "video", v)}),
-            tiktok_caption=tiktok.caption(v) if v.get("short") else None,
+            tiktok_caption=tiktok.caption(v) if v.get("short", {}).get("title") else None,  # short.challenge alone = no short yet
             youtube_quiz=youtube.quiz_post(v),
         )
         out.append(v)
