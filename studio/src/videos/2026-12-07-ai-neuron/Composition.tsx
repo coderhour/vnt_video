@@ -14,7 +14,7 @@ const PARK_THUMB = staticFile(`${SLUG}/park-thumb.jpg`);
 const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
 const TICK = staticFile(`${SLUG}/sfx/fs-668355.mp3`);
 const INF = 1e9;
-const RED = '#ff5a5a', GREEN = '#21c45d', AMBER = '#ffc247', BLUE = '#4d7dff', VIOLET = '#7b61ff';
+export const RED = '#ff5a5a'; export const GREEN = '#21c45d'; export const AMBER = '#ffc247'; const BLUE = '#4d7dff', VIOLET = '#7b61ff';
 // Data (verify.py): weights W, line to beat 6, the 16 three-fact days.
 const W = { sun: 3, book: 4, friend: 2, rain: -5 };
 
@@ -79,7 +79,7 @@ const DarkCard: React.FC<{ x: number; y: number; w: number; h: number; start?: n
   );
 };
 
-const CheckSvg: React.FC<{ size: number; color?: string }> = ({ size, color = AI.glow }) => (
+export const CheckSvg: React.FC<{ size: number; color?: string }> = ({ size, color = AI.glow }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" style={{ filter: `drop-shadow(0 0 8px ${color})` }}>
     <circle cx={50} cy={50} r={44} fill="none" stroke={color} strokeWidth={9} />
     <path d="M28 52 L44 68 L74 32" stroke={color} strokeWidth={11} fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -89,7 +89,7 @@ const CheckSvg: React.FC<{ size: number; color?: string }> = ({ size, color = AI
 
 // ---------- flat icons (Vantee palette) ----------
 type IconK = 'sun' | 'book' | 'friend' | 'rain';
-const Icon: React.FC<{ k: IconK; size: number; n?: number }> = ({ k, size, n = 1 }) => {
+export const Icon: React.FC<{ k: IconK; size: number; n?: number }> = ({ k, size, n = 1 }) => {
   if (k === 'sun') return (
     <svg width={size} height={size} viewBox="0 0 100 100">
       {range(8).map((i) => <rect key={i} x={46} y={4} width={8} height={18} rx={4} fill={AMBER} transform={`rotate(${i * 45} 50 50)`} />)}

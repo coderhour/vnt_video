@@ -119,12 +119,187 @@
    "A forgets that too-high guesses count. C is a guess. D adds the guesses, E the heights. It's B!"
   ],
   "steps": [
-   "$3 \\times 1 = 3,\\; 3 \\times 2 = 6,\\; 3 \\times 3 = 9$",
+   "guesses $3,\\ 6,\\ 9$",
    "$1 + 1 + 1 = 3$",
    "$1-1+1=1$ ✗ $\\quad 18,\\ 19$ ✗"
   ],
   "captions": {
    "The rule is: triple the day. A plant measured four centimeters on day one, five on day two, and ten on day three. What is the rule's total error? A, one. B, three. C, nine. D, eighteen. Or E, nineteen.": "A 1 · B 3 · C 9 · D 18 · E 19"
+  }
+ },
+ "2026-12-08-ai-downhill": {
+  "question": "An AI's error at a setting w is the gap between w and 5, squared. It starts at w = 0 with step size 3. Each time, it peeks one step each way and moves only if the error there is smaller; otherwise it stops. At which w does it stop?",
+  "choices": [
+   "1",
+   "3",
+   "5",
+   "6",
+   "9"
+  ],
+  "answer": "D",
+  "say": "An AI's error at a setting w is the gap between w and five, squared. It starts at w equals zero, with step size three. Each time, it peeks one step each way, and moves only if the error there is smaller. Otherwise, it stops. At which w does it stop? A, one. B, three. C, five. D, six. Or E, nine.",
+  "explain": [
+   "Steps of three: from zero to three, the error drops from twenty-five to four. Then six: one.",
+   "At six, three has error four and nine has sixteen. Both are bigger than one, so it stops at six.",
+   "A is the error, not w. B stops too soon. C, the bottom, gets skipped. E goes uphill. It's D!"
+  ],
+  "steps": [
+   "$0 \\to 3 \\to 6$: $25,\\ 4,\\ 1$",
+   "at 6: $4 > 1,\\ 16 > 1$",
+   "$1,\\ 3,\\ 5,\\ 9$ ✗"
+  ],
+  "captions": {
+   "An AI's error at a setting w is the gap between w and five, squared. It starts at w equals zero, with step size three. Each time, it peeks one step each way, and moves only if the error there is smaller. Otherwise, it stops. At which w does it stop? A, one. B, three. C, five. D, six. Or E, nine.": "A 1 · B 3 · C 5 · D 6 · E 9"
+  }
+ },
+ "2026-12-08-ai-next-word": {
+  "question": "A story has 50 words. The word “red” comes 10 times. After it come: ball 4 times, car 5 times, hat 1 time. What is the chance that the next word after “red” is ball?",
+  "choices": [
+   "4%",
+   "8%",
+   "40%",
+   "50%",
+   "60%"
+  ],
+  "answer": "C",
+  "say": "In a story of fifty words, the word red comes ten times. After it come: ball four times, car five times, and hat one time. What's the chance that the next word after red is ball? A, four percent. B, eight percent. C, forty percent. D, fifty percent. Or E, sixty percent.",
+  "explain": [
+   "Red comes ten times, and four plus five plus one is ten. So ten is the total.",
+   "The ball came next four times out of ten. Four tenths is forty out of a hundred: forty percent.",
+   "A forgot to divide. B divided by all fifty words. D is car's chance. E is NOT ball. It's C!"
+  ],
+  "steps": [
+   "$4 + 5 + 1 = 10$",
+   "$\\frac{4}{10} = \\frac{40}{100} = 40\\%$",
+   "$4\\%,\\ 8\\%,\\ 50\\%,\\ 60\\%$ ✗"
+  ],
+  "captions": {
+   "In a story of fifty words, the word red comes ten times. After it come: ball four times, car five times, and hat one time. What's the chance that the next word after red is ball? A, four percent. B, eight percent. C, forty percent. D, fifty percent. Or E, sixty percent.": "A 4% · B 8% · C 40% · D 50% · E 60%"
+  }
+ },
+ "2026-12-08-ai-creativity-dial": {
+  "question": "Next-word chances: sun $\\tfrac{1}{2}$, moon $\\tfrac{1}{4}$, star $\\tfrac{1}{4}$. Turn the dial down to $\\tfrac{1}{2}$: square each chance, then make them add up to 1 again. What is sun's new chance?",
+  "choices": [
+   "$\\tfrac{1}{6}$",
+   "$\\tfrac{1}{4}$",
+   "$\\tfrac{1}{2}$",
+   "$\\tfrac{2}{3}$",
+   "1"
+  ],
+  "answer": "D",
+  "say": "The next word is sun with chance one half, moon with one quarter, and star with one quarter. Turn the dial down to one half. Square each chance, then make them add up to one whole again. What is sun's new chance? A, one sixth. B, one quarter. C, one half. D, two thirds. Or E, one.",
+  "explain": [
+   "In quarters, sun is two parts, moon one, star one. Square each part: four, one and one.",
+   "That's six parts in all. Sun gets four sixths, which is two thirds.",
+   "A is moon's new chance. B forgot to re-share. C left the dial alone. E is dial zero. It's D!"
+  ],
+  "steps": [
+   "$2,\\ 1,\\ 1 \\to 4,\\ 1,\\ 1$",
+   "$4+1+1=6,\\ \\tfrac{4}{6}=\\tfrac{2}{3}$",
+   "$\\tfrac{1}{6},\\ \\tfrac{1}{4},\\ \\tfrac{1}{2},\\ 1$ ✗"
+  ],
+  "captions": {
+   "The next word is sun with chance one half, moon with one quarter, and star with one quarter. Turn the dial down to one half. Square each chance, then make them add up to one whole again. What is sun's new chance? A, one sixth. B, one quarter. C, one half. D, two thirds. Or E, one.": "A 1/6 · B 1/4 · C 1/2 · D 2/3 · E 1"
+  }
+ },
+ "2026-12-08-ai-edges": {
+  "question": "A filter has −1 down its left column, 0 down the middle and 1 down its right column. It sits on a patch of pixels where every row, from left to right, reads 10, 50, 90. What number does it give?",
+  "choices": [
+   "−240",
+   "80",
+   "240",
+   "300",
+   "450"
+  ],
+  "answer": "C",
+  "say": "A filter has minus one down its left column, zero down the middle, and one down its right column. It sits on a patch of pixels where every row, from left to right, reads ten, fifty, ninety. What number does it give? A, minus two hundred forty. B, eighty. C, two hundred forty. D, three hundred. Or E, four hundred fifty.",
+  "explain": [
+   "Each row: minus ten, plus zero, plus ninety. That's eighty.",
+   "Three rows: three times eighty is two hundred forty. Dark on the left, bright on the right!",
+   "A swaps the sides, B uses one row, D drops the minus, E adds without multiplying. It's C!"
+  ],
+  "steps": [
+   "$-10+0+90=80$",
+   "$3\\times80=240$",
+   "$-240,\\ 80,\\ 300,\\ 450$ ✗"
+  ],
+  "captions": {
+   "A filter has minus one down its left column, zero down the middle, and one down its right column. It sits on a patch of pixels where every row, from left to right, reads ten, fifty, ninety. What number does it give? A, minus two hundred forty. B, eighty. C, two hundred forty. D, three hundred. Or E, four hundred fifty.": "A −240 · B 80 · C 240 · D 300 · E 450"
+  }
+ },
+ "2026-12-08-ai-layers": {
+  "question": "Decider 1 says yes (1) if across + up is 4 or more, else no (0). Decider 2 says yes (1) if across + up is 6 or more, else no (0). Layer 2's score is 2 × Decider 1 − 3 × Decider 2. What is layer 2's score for the dot at 4 across, 3 up?",
+  "choices": [
+   "−7",
+   "−3",
+   "−1",
+   "2",
+   "5"
+  ],
+  "answer": "C",
+  "say": "Decider one says yes, which is one, if across plus up is four or more. Otherwise it says no, which is zero. Decider two says yes if across plus up is six or more. Otherwise, no. Layer two's score is two times decider one, minus three times decider two. What is layer two's score for the dot at four across, three up? A, minus seven. B, minus three. C, minus one. D, two. Or E, five.",
+  "explain": [
+   "Four plus three is seven. Seven is four or more: yes. Seven is six or more: yes again.",
+   "Both answers are one. Two times one, minus three times one, is minus one.",
+   "A used the sum seven, not yes or no. B and D forgot one yes. E dropped the minus. It's C!"
+  ],
+  "steps": [
+   "$4+3=7;\\ 7\\ge4,\\ 7\\ge6$",
+   "$2\\times1-3\\times1=-1$",
+   "$-7,\\ -3,\\ 2,\\ 5$ ✗"
+  ],
+  "captions": {
+   "Decider one says yes, which is one, if across plus up is four or more. Otherwise it says no, which is zero. Decider two says yes if across plus up is six or more. Otherwise, no. Layer two's score is two times decider one, minus three times decider two. What is layer two's score for the dot at four across, three up? A, minus seven. B, minus three. C, minus one. D, two. Or E, five.": "A −7 · B −3 · C −1 · D 2 · E 5"
+  }
+ },
+ "2026-12-08-ai-20-questions": {
+  "question": "What is the smallest number of yes-or-no questions that can always find a secret whole number from 1 to 500?",
+  "choices": [
+   "8",
+   "9",
+   "10",
+   "250",
+   "500"
+  ],
+  "answer": "B",
+  "say": "What is the smallest number of yes-or-no questions that can always find a secret whole number from one to five hundred? A, eight. B, nine. C, ten. D, two hundred fifty. Or E, five hundred.",
+  "explain": [
+   "Eight questions give two hundred fifty-six answer patterns. Too few for five hundred numbers.",
+   "Nine questions give five hundred twelve. That covers all five hundred!",
+   "A stops one doubling early, C asks one too many, D halves once, E asks one at a time. It's B!"
+  ],
+  "steps": [
+   "$2^8=256<500$",
+   "$2^9=512\\ge500$",
+   "$8,\\ 10,\\ 250,\\ 500$ ✗"
+  ],
+  "captions": {
+   "What is the smallest number of yes-or-no questions that can always find a secret whole number from one to five hundred? A, eight. B, nine. C, ten. D, two hundred fifty. Or E, five hundred.": "A 8 · B 9 · C 10 · D 250 · E 500"
+  }
+ },
+ "2026-12-08-ai-wrong": {
+  "question": "A rule that guesses plant heights was perfect on its 6 practice examples. On 4 new examples, its errors were 1, 7, 0 and 4 cm. What is its mean error on the new examples?",
+  "choices": [
+   "0",
+   "2",
+   "3",
+   "4",
+   "12"
+  ],
+  "answer": "C",
+  "say": "A rule that guesses plant heights was perfect on its six practice examples. On four new examples, its errors were one, seven, zero and four centimeters. What is its mean error on the new examples? A, zero. B, two. C, three. D, four. Or E, twelve.",
+  "explain": [
+   "Add the four new errors: one plus seven plus zero plus four is twelve.",
+   "Four new examples, so twelve divided by four is three centimeters.",
+   "A is the practice score. B divides by six. D skips the zero. E forgot to divide. It's C!"
+  ],
+  "steps": [
+   "$1+7+0+4=12$",
+   "$12\\div4=3$",
+   "$0,\\ 2,\\ 4,\\ 12$ ✗"
+  ],
+  "captions": {
+   "A rule that guesses plant heights was perfect on its six practice examples. On four new examples, its errors were one, seven, zero and four centimeters. What is its mean error on the new examples? A, zero. B, two. C, three. D, four. Or E, twelve.": "A 0 · B 2 · C 3 · D 4 · E 12"
   }
  }
 }

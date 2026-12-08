@@ -211,7 +211,7 @@ const Table: React.FC<{ x: number; y: number; cols: Col[]; rows: string[][]; sho
 const cellC = (x: number, y: number, cols: Col[], r: number, c: number, rowH = 76): [number, number] => [x + cols.slice(0, c).reduce((a, k) => a + k.w, 0) + cols[c].w / 2, y + 70 + r * rowH + rowH / 2];
 
 // ---------- icons ----------
-const Dial: React.FC<{ size: number; angle?: number; color?: string; bg?: string }> = ({ size, angle = -40, color = AI.glow, bg = 'rgba(11,16,48,0.85)' }) => (
+export const Dial: React.FC<{ size: number; angle?: number; color?: string; bg?: string }> = ({ size, angle = -40, color = AI.glow, bg = 'rgba(11,16,48,0.85)' }) => (
   <svg width={size} height={size} viewBox="0 0 100 100" style={{ filter: `drop-shadow(0 0 6px ${color}99)` }}>
     <circle cx={50} cy={50} r={44} fill={bg} stroke={color} strokeWidth={7} />
     {range(9).map((i) => { const a = ((-120 + i * 30) * Math.PI) / 180; return <line key={i} x1={50 + 36 * Math.sin(a)} y1={50 - 36 * Math.cos(a)} x2={50 + 42 * Math.sin(a)} y2={50 - 42 * Math.cos(a)} stroke={color} strokeWidth={4} opacity={0.6} />; })}
@@ -221,7 +221,7 @@ const Dial: React.FC<{ size: number; angle?: number; color?: string; bg?: string
 const Sprout: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size} viewBox="0 0 100 100"><path d="M50 92 V46" stroke="#7bd36b" strokeWidth={8} strokeLinecap="round" /><path d="M50 52 C30 52 16 40 14 22 C34 22 48 32 50 52 Z" fill="#5fc455" /><path d="M50 40 C50 22 62 10 84 8 C84 28 70 40 50 40 Z" fill="#7bd36b" /></svg>
 );
-const Crown: React.FC<{ size: number }> = ({ size }) => (
+export const Crown: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size * 0.75} viewBox="0 0 100 75" style={{ filter: `drop-shadow(0 0 10px ${AI.amber})` }}><path d="M8 66 L4 20 L28 40 L50 8 L72 40 L96 20 L92 66 Z" fill={AI.amber} stroke="#fff" strokeWidth={3} strokeLinejoin="round" /></svg>
 );
 const RulerIcon: React.FC<{ w: number; color?: string }> = ({ w, color = '#e8c48a' }) => (

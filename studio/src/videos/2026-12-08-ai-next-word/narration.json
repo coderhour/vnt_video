@@ -1,0 +1,250 @@
+{
+ "title": "How Does a Chatbot Pick Its Next Word? | Math Behind AI",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "How does a chatbot write?",
+   "lines": [
+    "You ask a chatbot for a story, and it writes back, one word at a time.",
+    "How does it pick each next word? <short pause> It's guessing, using chances!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "hello",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today, you'll build a tiny next-word guesser, and work out its chances by hand."
+   ]
+  },
+  {
+   "id": "recall",
+   "lines": [
+    "Last time, an AI learned by walking downhill on its error, one small step at a time.",
+    "In a chatbot, those learned numbers have one main job: guessing what comes next."
+   ]
+  },
+  {
+   "id": "game",
+   "chapter": "The next-word game",
+   "lines": [
+    "Let's play a game. Finish this: twinkle, twinkle, little…",
+    "Star! You didn't have to think hard. You've heard those words together many times.",
+    "A chatbot plays this game nonstop: guess a word, add it, then guess again.",
+    "To guess well, it needs to know which words tend to come next.",
+    "Let's build a tiny guesser that finds out by counting."
+   ]
+  },
+  {
+   "id": "story",
+   "chapter": "A tiny story",
+   "lines": [
+    "Here's all the reading our guesser will ever do: a story with three sentences.",
+    "The cat saw the dog. <short pause> The dog saw the cat. <short pause> The cat saw the bird.",
+    "Our question: when the story says “the”, which word comes right after it?",
+    "First, find every “the”. There are six.",
+    "Now read the word right after each one.",
+    "Cat, dog, dog, cat, cat, bird."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "count",
+   "chapter": "Counting chances",
+   "lines": [
+    "Let's count them. Cat comes three times, dog two times, and bird one time.",
+    "Three plus two plus one is six. And six is how many we found.",
+    "So cat came next three times out of six. That's three sixths.",
+    "Three sixths is the same as one half, because three is half of six.",
+    "As a percent, one half is fifty out of a hundred: fifty percent.",
+    "So after “the”, our guesser gives cat a fifty percent chance."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Your turn! After “the”, what's the chance that the next word is dog?",
+    "Pause and write it as a fraction, then comment your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "try1-answer",
+   "lines": [
+    "Dog came next two times out of six. That's two sixths.",
+    "Divide the top and the bottom by two: one third. That's about thirty-three percent.",
+    "And bird came next one time out of six: one sixth, about seventeen percent.",
+    "Add them all up: three sixths, two sixths and one sixth make six sixths. One whole!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "bars",
+   "chapter": "The guesser's view",
+   "lines": [
+    "Here's how our guesser sees it: one bar for each word that can come next.",
+    "Cat fifty percent, dog thirty-three, bird seventeen. Together, one hundred percent.",
+    "A word that never came after “the”, like “saw”, gets a zero chance."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "write",
+   "chapter": "Writing with chances",
+   "lines": [
+    "Now let's write! Start with “the”, and always pick the tallest bar.",
+    "After “the”, the tallest bar is cat. So: cat.",
+    "After cat, the most common next word in our story is saw. So: saw.",
+    "After saw, it's always “the”. And after “the”… <short pause> cat again!",
+    "The cat saw the cat saw the cat saw the cat…",
+    "It's stuck in a loop!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "memory",
+   "chapter": "A longer memory",
+   "lines": [
+    "Why? Our guesser only remembers one word back. Every “the” looks the same to it.",
+    "Let it remember three words instead: cat, saw, the.",
+    "In our story, those three words are followed by dog once, and bird once.",
+    "Never cat! A longer memory can make much better guesses."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "A new tiny story! I like pizza. I like cake. I want pizza. I like apples.",
+    "Which word comes after “I” most often? And what's its chance, as a percent?",
+    "Pause and work it out, then comment your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "try2-answer",
+   "lines": [
+    "“I” comes four times. Like comes next three times, and want one time.",
+    "So like wins, three times out of four: three quarters.",
+    "Three quarters is seventy-five out of a hundred: seventy-five percent!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "name",
+   "chapter": "It's called a language model",
+   "lines": [
+    "What you just built has a name: a language model.",
+    "A language model gives every possible next word a chance. Then one is picked, usually a likely one.",
+    "That word is added, and it all happens again, word after word."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "scale",
+   "chapter": "Real language models",
+   "lines": [
+    "Real chatbots run on giant language models.",
+    "They don't count word pairs like ours. They work out the chances with billions of learned numbers.",
+    "A language model from 2020, called GPT-3, has about one hundred seventy-five billion of them.",
+    "They were learned with a fancier version of last episode's downhill walk.",
+    "It trained on about three hundred billion pieces of text, guessing what comes next.",
+    "A piece is often a whole word, and sometimes just part of one.",
+    "And it doesn't look back just one word. It can look back up to two thousand forty-eight pieces.",
+    "Chatbots built on models like this then get extra training, to follow instructions and be helpful."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "limit",
+   "chapter": "Where it breaks",
+   "lines": [
+    "Here's a catch. A guesser doesn't have to take the tallest bar every time.",
+    "Picking other likely words too, ours could write: the dog saw the bird.",
+    "Every pair of words in it comes from our story. It sounds just right.",
+    "But in our story, the dog never saw the bird! Only the cat did.",
+    "Real language models also pick likely words, not checked facts.",
+    "They can sound sure, and still be wrong.",
+    "So when a fact matters, check it somewhere you trust."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "math-used",
+   "chapter": "The math you used",
+   "lines": [
+    "Look at all the math you just used.",
+    "Counting, and fractions, like three sixths, which is one half.",
+    "Percents, and chances that add up to one whole. That's probability!",
+    "It's the same math from your math class, and it's how chatbots choose words."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "Steps of three: from zero to three, the error drops from twenty-five to four. Then six: one.",
+    "At six, three has error four and nine has sixteen. Both are bigger than one, so it stops at six.",
+    "A is the error, not w. B stops too soon. C, the bottom, gets skipped. E goes uphill. It's D!"
+   ],
+   "data": {
+    "question": "An AI's error at a setting w is the gap between w and 5, squared. It starts at w = 0 with step size 3. Each time, it peeks one step each way and moves only if the error there is smaller; otherwise it stops. At which w does it stop?",
+    "choices": [
+     "1",
+     "3",
+     "5",
+     "6",
+     "9"
+    ],
+    "answer": "D",
+    "steps": [
+     "$0 \\to 3 \\to 6$: $25,\\ 4,\\ 1$",
+     "at 6: $4 > 1,\\ 16 > 1$",
+     "$1,\\ 3,\\ 5,\\ 9$ ✗"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "In a story of fifty words, the word red comes ten times. After it come: ball four times, car five times, and hat one time. What's the chance that the next word after red is ball? A, four percent. B, eight percent. C, forty percent. D, fifty percent. Or E, sixty percent.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "A story has 50 words. The word “red” comes 10 times. After it come: ball 4 times, car 5 times, hat 1 time. What is the chance that the next word after “red” is ball?",
+    "choices": [
+     "4%",
+     "8%",
+     "40%",
+     "50%",
+     "60%"
+    ],
+    "answer": "C",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "The big idea",
+   "lines": [
+    "So, how does a chatbot write? It works out the chances of each next word, again and again.",
+    "Next time: why the same question can get a different answer: the creativity dial. Stay curious!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "In a story of fifty words, the word red comes ten times. After it come: ball four times, car five times, and hat one time. What's the chance that the next word after red is ball? A, four percent. B, eight percent. C, forty percent. D, fifty percent. Or E, sixty percent.": "A 4% · B 8% · C 40% · D 50% · E 60%"
+ }
+}

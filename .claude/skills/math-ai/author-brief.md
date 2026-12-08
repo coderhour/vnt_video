@@ -16,7 +16,7 @@ cut), `.claude/skills/math-explainer/SKILL.md` §3 (script rules, spoken form, v
    (a/b/c: what each shows; one big familiar thing + the AI view; real-looking photos via `tools/gen_image.py` are
    allowed and preferred for the familiar thing: give the exact gen_image prompts), the pick and why, and "the episode
    must deliver (first 15 s)".
-3. `studio/src/videos/S/narration.json` (EN, ~65–75 lines, ~5–8 min; clarity over length: never drop a step a kid needs): the episode shape in SKILL.md. Scene ids are
+3. `studio/src/videos/S/narration.json` (EN, ~65–85 lines; clarity over length: a longer video is fine, never drop a step a kid needs): the episode shape in SKILL.md. Scene ids are
    yours, but the second-to-last scene before the end is `math-used` and the LAST scene id is `summary` (challenges.py
    inserts `last-answer` + `challenge` before `summary`; don't write those). The first scene after `hello` should
    recall the last episode in ONE line. `summary` ends with a one-line tease of the next episode (given below) and a

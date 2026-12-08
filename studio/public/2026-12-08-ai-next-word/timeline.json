@@ -1,0 +1,768 @@
+{
+ "fps": 30,
+ "durationInFrames": 15074,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "How does a chatbot write?",
+   "from": 0,
+   "frames": 358,
+   "lines": [
+    {
+     "text": "You ask a chatbot for a story, and it writes back, one word at a time.",
+     "caption": "You ask a chatbot for a story, and it writes back, one word at a time.",
+     "file": "2026-12-08-ai-next-word/audio/89cb1e9c28ad4ee3.wav",
+     "from": 0,
+     "frames": 147
+    },
+    {
+     "text": "How does it pick each next word? <short pause> It's guessing, using chances!",
+     "caption": "How does it pick each next word? It's guessing, using chances!",
+     "file": "2026-12-08-ai-next-word/audio/5f4e1de0119125ca.wav",
+     "from": 157,
+     "frames": 148
+    }
+   ]
+  },
+  {
+   "id": "hello",
+   "kind": "scene",
+   "chapter": null,
+   "from": 358,
+   "frames": 268,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today, you'll build a tiny next-word guesser, and work out its chances by hand.",
+     "caption": "Today, you'll build a tiny next-word guesser, and work out its chances by hand.",
+     "file": "2026-12-08-ai-next-word/audio/9bb8abe4f112c52e.wav",
+     "from": 74,
+     "frames": 171
+    }
+   ]
+  },
+  {
+   "id": "recall",
+   "kind": "scene",
+   "chapter": null,
+   "from": 626,
+   "frames": 426,
+   "lines": [
+    {
+     "text": "Last time, an AI learned by walking downhill on its error, one small step at a time.",
+     "caption": "Last time, an AI learned by walking downhill on its error, one small step at a time.",
+     "file": "2026-12-08-ai-next-word/audio/d62166cd7c93498c.wav",
+     "from": 0,
+     "frames": 210
+    },
+    {
+     "text": "In a chatbot, those learned numbers have one main job: guessing what comes next.",
+     "caption": "In a chatbot, those learned numbers have one main job: guessing what comes next.",
+     "file": "2026-12-08-ai-next-word/audio/0743b1153dd7ed7f.wav",
+     "from": 221,
+     "frames": 181
+    }
+   ]
+  },
+  {
+   "id": "game",
+   "kind": "scene",
+   "chapter": "The next-word game",
+   "from": 1052,
+   "frames": 831,
+   "lines": [
+    {
+     "text": "Let's play a game. Finish this: twinkle, twinkle, little\u2026",
+     "caption": "Let's play a game. Finish this: twinkle, twinkle, little\u2026",
+     "file": "2026-12-08-ai-next-word/audio/97e4c7b9adcc4509.wav",
+     "from": 0,
+     "frames": 165
+    },
+    {
+     "text": "Star! You didn't have to think hard. You've heard those words together many times.",
+     "caption": "Star! You didn't have to think hard. You've heard those words together many times.",
+     "file": "2026-12-08-ai-next-word/audio/8b1d1a9884007b19.wav",
+     "from": 174,
+     "frames": 160
+    },
+    {
+     "text": "A chatbot plays this game nonstop: guess a word, add it, then guess again.",
+     "caption": "A chatbot plays this game nonstop: guess a word, add it, then guess again.",
+     "file": "2026-12-08-ai-next-word/audio/7ab2be9624c859a5.wav",
+     "from": 344,
+     "frames": 195
+    },
+    {
+     "text": "To guess well, it needs to know which words tend to come next.",
+     "caption": "To guess well, it needs to know which words tend to come next.",
+     "file": "2026-12-08-ai-next-word/audio/b567cbfd1a7e45c6.wav",
+     "from": 549,
+     "frames": 131
+    },
+    {
+     "text": "Let's build a tiny guesser that finds out by counting.",
+     "caption": "Let's build a tiny guesser that finds out by counting.",
+     "file": "2026-12-08-ai-next-word/audio/39b498d6ff9d943e.wav",
+     "from": 690,
+     "frames": 118
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "kind": "scene",
+   "chapter": "A tiny story",
+   "from": 1883,
+   "frames": 1093,
+   "lines": [
+    {
+     "text": "Here's all the reading our guesser will ever do: a story with three sentences.",
+     "caption": "Here's all the reading our guesser will ever do: a story with three sentences.",
+     "file": "2026-12-08-ai-next-word/audio/10f0cf84b9972e5d.wav",
+     "from": 0,
+     "frames": 184
+    },
+    {
+     "text": "The cat saw the dog. <short pause> The dog saw the cat. <short pause> The cat saw the bird.",
+     "caption": "The cat saw the dog. The dog saw the cat. The cat saw the bird.",
+     "file": "2026-12-08-ai-next-word/audio/6dd4d621aa442bdf.wav",
+     "from": 194,
+     "frames": 211
+    },
+    {
+     "text": "Our question: when the story says \u201cthe\u201d, which word comes right after it?",
+     "caption": "Our question: when the story says \u201cthe\u201d, which word comes right after it?",
+     "file": "2026-12-08-ai-next-word/audio/dc17bec8d2d4e6dc.wav",
+     "from": 415,
+     "frames": 172
+    },
+    {
+     "text": "First, find every \u201cthe\u201d. There are six.",
+     "caption": "First, find every \u201cthe\u201d. There are six.",
+     "file": "2026-12-08-ai-next-word/audio/60294e23766ff96a.wav",
+     "from": 598,
+     "frames": 110
+    },
+    {
+     "text": "Now read the word right after each one.",
+     "caption": "Now read the word right after each one.",
+     "file": "2026-12-08-ai-next-word/audio/5ae46b890d2f67b3.wav",
+     "from": 718,
+     "frames": 93
+    },
+    {
+     "text": "Cat, dog, dog, cat, cat, bird.",
+     "caption": "Cat, dog, dog, cat, cat, bird.",
+     "file": "2026-12-08-ai-next-word/audio/4fdab986061da7f5.wav",
+     "from": 821,
+     "frames": 234
+    }
+   ]
+  },
+  {
+   "id": "count",
+   "kind": "scene",
+   "chapter": "Counting chances",
+   "from": 2976,
+   "frames": 1146,
+   "lines": [
+    {
+     "text": "Let's count them. Cat comes three times, dog two times, and bird one time.",
+     "caption": "Let's count them. Cat comes three times, dog two times, and bird one time.",
+     "file": "2026-12-08-ai-next-word/audio/49f4a0db9386706f.wav",
+     "from": 0,
+     "frames": 216
+    },
+    {
+     "text": "Three plus two plus one is six. And six is how many we found.",
+     "caption": "Three plus two plus one is six. And six is how many we found.",
+     "file": "2026-12-08-ai-next-word/audio/53e900a639c7c67b.wav",
+     "from": 226,
+     "frames": 216
+    },
+    {
+     "text": "So cat came next three times out of six. That's three sixths.",
+     "caption": "So cat came next three times out of six. That's three sixths.",
+     "file": "2026-12-08-ai-next-word/audio/ba7690f87f2d4252.wav",
+     "from": 452,
+     "frames": 154
+    },
+    {
+     "text": "Three sixths is the same as one half, because three is half of six.",
+     "caption": "Three sixths is the same as one half, because three is half of six.",
+     "file": "2026-12-08-ai-next-word/audio/6d59fda510915069.wav",
+     "from": 617,
+     "frames": 150
+    },
+    {
+     "text": "As a percent, one half is fifty out of a hundred: fifty percent.",
+     "caption": "As a percent, one half is fifty out of a hundred: fifty percent.",
+     "file": "2026-12-08-ai-next-word/audio/09469d70d7310989.wav",
+     "from": 777,
+     "frames": 162
+    },
+    {
+     "text": "So after \u201cthe\u201d, our guesser gives cat a fifty percent chance.",
+     "caption": "So after \u201cthe\u201d, our guesser gives cat a fifty percent chance.",
+     "file": "2026-12-08-ai-next-word/audio/957fc613d75a970d.wav",
+     "from": 949,
+     "frames": 158
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 4122,
+   "frames": 468,
+   "lines": [
+    {
+     "text": "Your turn! After \u201cthe\u201d, what's the chance that the next word is dog?",
+     "caption": "Your turn! After \u201cthe\u201d, what's the chance that the next word is dog?",
+     "file": "2026-12-08-ai-next-word/audio/730de5c86a79692e.wav",
+     "from": 0,
+     "frames": 181
+    },
+    {
+     "text": "Pause and write it as a fraction, then comment your answer!",
+     "caption": "Pause and write it as a fraction, then comment your answer!",
+     "file": "2026-12-08-ai-next-word/audio/f61d171cef11fd70.wav",
+     "from": 190,
+     "frames": 104
+    }
+   ]
+  },
+  {
+   "id": "try1-answer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4590,
+   "frames": 808,
+   "lines": [
+    {
+     "text": "Dog came next two times out of six. That's two sixths.",
+     "caption": "Dog came next two times out of six. That's two sixths.",
+     "file": "2026-12-08-ai-next-word/audio/9ce569c997705d59.wav",
+     "from": 0,
+     "frames": 137
+    },
+    {
+     "text": "Divide the top and the bottom by two: one third. That's about thirty-three percent.",
+     "caption": "Divide the top and the bottom by two: one third. That's about thirty-three percent.",
+     "file": "2026-12-08-ai-next-word/audio/42995ed466f3cb0f.wav",
+     "from": 147,
+     "frames": 175
+    },
+    {
+     "text": "And bird came next one time out of six: one sixth, about seventeen percent.",
+     "caption": "And bird came next one time out of six: one sixth, about seventeen percent.",
+     "file": "2026-12-08-ai-next-word/audio/012da42a27bc6595.wav",
+     "from": 332,
+     "frames": 195
+    },
+    {
+     "text": "Add them all up: three sixths, two sixths and one sixth make six sixths. One whole!",
+     "caption": "Add them all up: three sixths, two sixths and one sixth make six sixths. One whole!",
+     "file": "2026-12-08-ai-next-word/audio/e340a507ee4f54e1.wav",
+     "from": 537,
+     "frames": 233
+    }
+   ]
+  },
+  {
+   "id": "bars",
+   "kind": "scene",
+   "chapter": "The guesser's view",
+   "from": 5398,
+   "frames": 631,
+   "lines": [
+    {
+     "text": "Here's how our guesser sees it: one bar for each word that can come next.",
+     "caption": "Here's how our guesser sees it: one bar for each word that can come next.",
+     "file": "2026-12-08-ai-next-word/audio/71b7486113d5d2b3.wav",
+     "from": 0,
+     "frames": 163
+    },
+    {
+     "text": "Cat fifty percent, dog thirty-three, bird seventeen. Together, one hundred percent.",
+     "caption": "Cat fifty percent, dog thirty-three, bird seventeen. Together, one hundred percent.",
+     "file": "2026-12-08-ai-next-word/audio/8486cf2e98e5f8fb.wav",
+     "from": 174,
+     "frames": 255
+    },
+    {
+     "text": "A word that never came after \u201cthe\u201d, like \u201csaw\u201d, gets a zero chance.",
+     "caption": "A word that never came after \u201cthe\u201d, like \u201csaw\u201d, gets a zero chance.",
+     "file": "2026-12-08-ai-next-word/audio/09c8b826c03d42ef.wav",
+     "from": 439,
+     "frames": 153
+    }
+   ]
+  },
+  {
+   "id": "write",
+   "kind": "scene",
+   "chapter": "Writing with chances",
+   "from": 6029,
+   "frames": 925,
+   "lines": [
+    {
+     "text": "Now let's write! Start with \u201cthe\u201d, and always pick the tallest bar.",
+     "caption": "Now let's write! Start with \u201cthe\u201d, and always pick the tallest bar.",
+     "file": "2026-12-08-ai-next-word/audio/259fba28fec63203.wav",
+     "from": 0,
+     "frames": 168
+    },
+    {
+     "text": "After \u201cthe\u201d, the tallest bar is cat. So: cat.",
+     "caption": "After \u201cthe\u201d, the tallest bar is cat. So: cat.",
+     "file": "2026-12-08-ai-next-word/audio/3910788a27e8a5e7.wav",
+     "from": 178,
+     "frames": 153
+    },
+    {
+     "text": "After cat, the most common next word in our story is saw. So: saw.",
+     "caption": "After cat, the most common next word in our story is saw. So: saw.",
+     "file": "2026-12-08-ai-next-word/audio/5fc454f7b5a2224e.wav",
+     "from": 341,
+     "frames": 194
+    },
+    {
+     "text": "After saw, it's always \u201cthe\u201d. And after \u201cthe\u201d\u2026 <short pause> cat again!",
+     "caption": "After saw, it's always \u201cthe\u201d. And after \u201cthe\u201d\u2026 cat again!",
+     "file": "2026-12-08-ai-next-word/audio/43ced8b095f5de25.wav",
+     "from": 545,
+     "frames": 146
+    },
+    {
+     "text": "The cat saw the cat saw the cat saw the cat\u2026",
+     "caption": "The cat saw the cat saw the cat saw the cat\u2026",
+     "file": "2026-12-08-ai-next-word/audio/6d5c860f4da3b015.wav",
+     "from": 700,
+     "frames": 124
+    },
+    {
+     "text": "It's stuck in a loop!",
+     "caption": "It's stuck in a loop!",
+     "file": "2026-12-08-ai-next-word/audio/a55a02ed5e4be3c5.wav",
+     "from": 835,
+     "frames": 51
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "kind": "scene",
+   "chapter": "A longer memory",
+   "from": 6954,
+   "frames": 743,
+   "lines": [
+    {
+     "text": "Why? Our guesser only remembers one word back. Every \u201cthe\u201d looks the same to it.",
+     "caption": "Why? Our guesser only remembers one word back. Every \u201cthe\u201d looks the same to it.",
+     "file": "2026-12-08-ai-next-word/audio/5680ab959e69f4e0.wav",
+     "from": 0,
+     "frames": 195
+    },
+    {
+     "text": "Let it remember three words instead: cat, saw, the.",
+     "caption": "Let it remember three words instead: cat, saw, the.",
+     "file": "2026-12-08-ai-next-word/audio/6611a1cb48633eb7.wav",
+     "from": 204,
+     "frames": 152
+    },
+    {
+     "text": "In our story, those three words are followed by dog once, and bird once.",
+     "caption": "In our story, those three words are followed by dog once, and bird once.",
+     "file": "2026-12-08-ai-next-word/audio/1493bf1b5852ec8c.wav",
+     "from": 366,
+     "frames": 183
+    },
+    {
+     "text": "Never cat! A longer memory can make much better guesses.",
+     "caption": "Never cat! A longer memory can make much better guesses.",
+     "file": "2026-12-08-ai-next-word/audio/0d741342544d3dba.wav",
+     "from": 559,
+     "frames": 145
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 7697,
+   "frames": 697,
+   "lines": [
+    {
+     "text": "A new tiny story! I like pizza. I like cake. I want pizza. I like apples.",
+     "caption": "A new tiny story! I like pizza. I like cake. I want pizza. I like apples.",
+     "file": "2026-12-08-ai-next-word/audio/b832566cc2a37af7.wav",
+     "from": 0,
+     "frames": 259
+    },
+    {
+     "text": "Which word comes after \u201cI\u201d most often? And what's its chance, as a percent?",
+     "caption": "Which word comes after \u201cI\u201d most often? And what's its chance, as a percent?",
+     "file": "2026-12-08-ai-next-word/audio/95d1f545b97db3b0.wav",
+     "from": 269,
+     "frames": 154
+    },
+    {
+     "text": "Pause and work it out, then comment your answer!",
+     "caption": "Pause and work it out, then comment your answer!",
+     "file": "2026-12-08-ai-next-word/audio/2d237f2726ec31bc.wav",
+     "from": 433,
+     "frames": 91
+    }
+   ]
+  },
+  {
+   "id": "try2-answer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 8394,
+   "frames": 522,
+   "lines": [
+    {
+     "text": "\u201cI\u201d comes four times. Like comes next three times, and want one time.",
+     "caption": "\u201cI\u201d comes four times. Like comes next three times, and want one time.",
+     "file": "2026-12-08-ai-next-word/audio/192c16c791fb3e92.wav",
+     "from": 0,
+     "frames": 179
+    },
+    {
+     "text": "So like wins, three times out of four: three quarters.",
+     "caption": "So like wins, three times out of four: three quarters.",
+     "file": "2026-12-08-ai-next-word/audio/d8d3f59a9a414783.wav",
+     "from": 189,
+     "frames": 131
+    },
+    {
+     "text": "Three quarters is seventy-five out of a hundred: seventy-five percent!",
+     "caption": "Three quarters is seventy-five out of a hundred: seventy-five percent!",
+     "file": "2026-12-08-ai-next-word/audio/1e9358e4b9de3e2d.wav",
+     "from": 330,
+     "frames": 138
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "kind": "scene",
+   "chapter": "It's called a language model",
+   "from": 8916,
+   "frames": 521,
+   "lines": [
+    {
+     "text": "What you just built has a name: a language model.",
+     "caption": "What you just built has a name: a language model.",
+     "file": "2026-12-08-ai-next-word/audio/94ca254b97a6a445.wav",
+     "from": 0,
+     "frames": 108
+    },
+    {
+     "text": "A language model gives every possible next word a chance. Then one is picked, usually a likely one.",
+     "caption": "A language model gives every possible next word a chance. Then one is picked, usually a likely one.",
+     "file": "2026-12-08-ai-next-word/audio/fcb693e19730fc76.wav",
+     "from": 118,
+     "frames": 205
+    },
+    {
+     "text": "That word is added, and it all happens again, word after word.",
+     "caption": "That word is added, and it all happens again, word after word.",
+     "file": "2026-12-08-ai-next-word/audio/5a326429b0efd8f9.wav",
+     "from": 334,
+     "frames": 149
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "kind": "scene",
+   "chapter": "Real language models",
+   "from": 9437,
+   "frames": 1498,
+   "lines": [
+    {
+     "text": "Real chatbots run on giant language models.",
+     "caption": "Real chatbots run on giant language models.",
+     "file": "2026-12-08-ai-next-word/audio/173f1c4f683d5772.wav",
+     "from": 0,
+     "frames": 111
+    },
+    {
+     "text": "They don't count word pairs like ours. They work out the chances with billions of learned numbers.",
+     "caption": "They don't count word pairs like ours. They work out the chances with billions of learned numbers.",
+     "file": "2026-12-08-ai-next-word/audio/580b997ac6c8920c.wav",
+     "from": 121,
+     "frames": 204
+    },
+    {
+     "text": "A language model from 2020, called GPT-3, has about one hundred seventy-five billion of them.",
+     "caption": "A language model from 2020, called GPT-3, has about one hundred seventy-five billion of them.",
+     "file": "2026-12-08-ai-next-word/audio/c8e7af628a423655.wav",
+     "from": 335,
+     "frames": 219
+    },
+    {
+     "text": "They were learned with a fancier version of last episode's downhill walk.",
+     "caption": "They were learned with a fancier version of last episode's downhill walk.",
+     "file": "2026-12-08-ai-next-word/audio/d7a8915919a8f2bf.wav",
+     "from": 564,
+     "frames": 136
+    },
+    {
+     "text": "It trained on about three hundred billion pieces of text, guessing what comes next.",
+     "caption": "It trained on about three hundred billion pieces of text, guessing what comes next.",
+     "file": "2026-12-08-ai-next-word/audio/0ccf8cba7f95c870.wav",
+     "from": 710,
+     "frames": 171
+    },
+    {
+     "text": "A piece is often a whole word, and sometimes just part of one.",
+     "caption": "A piece is often a whole word, and sometimes just part of one.",
+     "file": "2026-12-08-ai-next-word/audio/eb1ce5d9348145b8.wav",
+     "from": 891,
+     "frames": 157
+    },
+    {
+     "text": "And it doesn't look back just one word. It can look back up to two thousand forty-eight pieces.",
+     "caption": "And it doesn't look back just one word. It can look back up to two thousand forty-eight pieces.",
+     "file": "2026-12-08-ai-next-word/audio/ff3cbea894b270db.wav",
+     "from": 1059,
+     "frames": 161
+    },
+    {
+     "text": "Chatbots built on models like this then get extra training, to follow instructions and be helpful.",
+     "caption": "Chatbots built on models like this then get extra training, to follow instructions and be helpful.",
+     "file": "2026-12-08-ai-next-word/audio/5c74e0bcb4d6d5ff.wav",
+     "from": 1230,
+     "frames": 214
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "kind": "scene",
+   "chapter": "Where it breaks",
+   "from": 10935,
+   "frames": 1027,
+   "lines": [
+    {
+     "text": "Here's a catch. A guesser doesn't have to take the tallest bar every time.",
+     "caption": "Here's a catch. A guesser doesn't have to take the tallest bar every time.",
+     "file": "2026-12-08-ai-next-word/audio/dbaf3937126712a1.wav",
+     "from": 0,
+     "frames": 144
+    },
+    {
+     "text": "Picking other likely words too, ours could write: the dog saw the bird.",
+     "caption": "Picking other likely words too, ours could write: the dog saw the bird.",
+     "file": "2026-12-08-ai-next-word/audio/44439a76885dc805.wav",
+     "from": 154,
+     "frames": 146
+    },
+    {
+     "text": "Every pair of words in it comes from our story. It sounds just right.",
+     "caption": "Every pair of words in it comes from our story. It sounds just right.",
+     "file": "2026-12-08-ai-next-word/audio/cf947f01d65499c3.wav",
+     "from": 310,
+     "frames": 155
+    },
+    {
+     "text": "But in our story, the dog never saw the bird! Only the cat did.",
+     "caption": "But in our story, the dog never saw the bird! Only the cat did.",
+     "file": "2026-12-08-ai-next-word/audio/2314be8a92cdbe03.wav",
+     "from": 475,
+     "frames": 137
+    },
+    {
+     "text": "Real language models also pick likely words, not checked facts.",
+     "caption": "Real language models also pick likely words, not checked facts.",
+     "file": "2026-12-08-ai-next-word/audio/85b31fada3729a58.wav",
+     "from": 622,
+     "frames": 141
+    },
+    {
+     "text": "They can sound sure, and still be wrong.",
+     "caption": "They can sound sure, and still be wrong.",
+     "file": "2026-12-08-ai-next-word/audio/13ad074d40c3a376.wav",
+     "from": 772,
+     "frames": 96
+    },
+    {
+     "text": "So when a fact matters, check it somewhere you trust.",
+     "caption": "So when a fact matters, check it somewhere you trust.",
+     "file": "2026-12-08-ai-next-word/audio/3d0e037dfd17cbf4.wav",
+     "from": 878,
+     "frames": 111
+    }
+   ]
+  },
+  {
+   "id": "math-used",
+   "kind": "scene",
+   "chapter": "The math you used",
+   "from": 11962,
+   "frames": 625,
+   "lines": [
+    {
+     "text": "Look at all the math you just used.",
+     "caption": "Look at all the math you just used.",
+     "file": "2026-12-08-ai-next-word/audio/1b832ac234f1ff2d.wav",
+     "from": 0,
+     "frames": 69
+    },
+    {
+     "text": "Counting, and fractions, like three sixths, which is one half.",
+     "caption": "Counting, and fractions, like three sixths, which is one half.",
+     "file": "2026-12-08-ai-next-word/audio/29792533358e79c6.wav",
+     "from": 79,
+     "frames": 166
+    },
+    {
+     "text": "Percents, and chances that add up to one whole. That's probability!",
+     "caption": "Percents, and chances that add up to one whole. That's probability!",
+     "file": "2026-12-08-ai-next-word/audio/590ca6736b1ce924.wav",
+     "from": 256,
+     "frames": 158
+    },
+    {
+     "text": "It's the same math from your math class, and it's how chatbots choose words.",
+     "caption": "It's the same math from your math class, and it's how chatbots choose words.",
+     "file": "2026-12-08-ai-next-word/audio/a181a4f8580ffc4c.wav",
+     "from": 424,
+     "frames": 163
+    }
+   ]
+  },
+  {
+   "id": "last-answer",
+   "kind": "scene",
+   "chapter": "Last video's challenge",
+   "from": 12587,
+   "frames": 948,
+   "lines": [
+    {
+     "text": "Before we wrap up: last video's challenge!",
+     "caption": "Before we wrap up: last video's challenge!",
+     "file": "2026-12-08-ai-next-word/audio/1d71ed8508384c0c.wav",
+     "from": 0,
+     "frames": 84
+    },
+    {
+     "text": "Steps of three: from zero to three, the error drops from twenty-five to four. Then six: one.",
+     "caption": "Steps of three: from zero to three, the error drops from twenty-five to four. Then six: one.",
+     "file": "2026-12-08-ai-next-word/audio/b71267cb39ad9f25.wav",
+     "from": 95,
+     "frames": 247
+    },
+    {
+     "text": "At six, three has error four and nine has sixteen. Both are bigger than one, so it stops at six.",
+     "caption": "At six, three has error four and nine has sixteen. Both are bigger than one, so it stops at six.",
+     "file": "2026-12-08-ai-next-word/audio/3b31936cad7d9a92.wav",
+     "from": 352,
+     "frames": 239
+    },
+    {
+     "text": "A is the error, not w. B stops too soon. C, the bottom, gets skipped. E goes uphill. It's D!",
+     "caption": "A is the error, not w. B stops too soon. C, the bottom, gets skipped. E goes uphill. It's D!",
+     "file": "2026-12-08-ai-next-word/audio/548c5cbc87a73e21.wav",
+     "from": 601,
+     "frames": 294
+    }
+   ],
+   "data": {
+    "question": "An AI's error at a setting w is the gap between w and 5, squared. It starts at w = 0 with step size 3. Each time, it peeks one step each way and moves only if the error there is smaller; otherwise it stops. At which w does it stop?",
+    "choices": [
+     "1",
+     "3",
+     "5",
+     "6",
+     "9"
+    ],
+    "answer": "D",
+    "steps": [
+     "$0 \\to 3 \\to 6$: $25,\\ 4,\\ 1$",
+     "at 6: $4 > 1,\\ 16 > 1$",
+     "$1,\\ 3,\\ 5,\\ 9$ \u2717"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "kind": "scene",
+   "chapter": "Your challenge",
+   "from": 13535,
+   "frames": 1031,
+   "lines": [
+    {
+     "text": "Now here's your challenge!",
+     "caption": "Now here's your challenge!",
+     "file": "2026-12-08-ai-next-word/audio/2754c597b4a8bce8.wav",
+     "from": 0,
+     "frames": 50
+    },
+    {
+     "text": "In a story of fifty words, the word red comes ten times. After it come: ball four times, car five times, and hat one time. What's the chance that the next word after red is ball? A, four percent. B, eight percent. C, forty percent. D, fifty percent. Or E, sixty percent.",
+     "caption": "A 4% \u00b7 B 8% \u00b7 C 40% \u00b7 D 50% \u00b7 E 60%",
+     "file": "2026-12-08-ai-next-word/audio/d77cf3792ce098f0.wav",
+     "from": 60,
+     "frames": 783
+    },
+    {
+     "text": "Comment your letter below. I'll reveal the answer in the next video!",
+     "caption": "Comment your letter below. I'll reveal the answer in the next video!",
+     "file": "2026-12-08-ai-next-word/audio/2d05d4ed6a841b24.wav",
+     "from": 853,
+     "frames": 124
+    }
+   ],
+   "data": {
+    "question": "A story has 50 words. The word \u201cred\u201d comes 10 times. After it come: ball 4 times, car 5 times, hat 1 time. What is the chance that the next word after \u201cred\u201d is ball?",
+    "choices": [
+     "4%",
+     "8%",
+     "40%",
+     "50%",
+     "60%"
+    ],
+    "answer": "C",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "scene",
+   "chapter": "The big idea",
+   "from": 14566,
+   "frames": 508,
+   "lines": [
+    {
+     "text": "So, how does a chatbot write? It works out the chances of each next word, again and again.",
+     "caption": "So, how does a chatbot write? It works out the chances of each next word, again and again.",
+     "file": "2026-12-08-ai-next-word/audio/d817e8dd858fb09a.wav",
+     "from": 0,
+     "frames": 212
+    },
+    {
+     "text": "Next time: why the same question can get a different answer: the creativity dial. Stay curious!",
+     "caption": "Next time: why the same question can get a different answer: the creativity dial. Stay curious!",
+     "file": "2026-12-08-ai-next-word/audio/e5e86372c253af37.wav",
+     "from": 221,
+     "frames": 203
+    }
+   ]
+  }
+ ]
+}

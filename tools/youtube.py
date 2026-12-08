@@ -386,7 +386,7 @@ def _sup(x):
 def plain(tex):
     """Quiz-bank LaTeX → plain text for YouTube (no math rendering). ponytail: covers the bank's macros;
     unknown ones lose their backslash, add them to SYM if one reads badly."""
-    t = re.sub(r"\\[()\[\]]", "", tex).replace(r"\{", "\x01").replace(r"\}", "\x02").replace(r"\%", "%")
+    t = re.sub(r"\\[()\[\]]", "", tex.replace("\u2060", "")).replace(r"\{", "\x01").replace(r"\}", "\x02").replace(r"\%", "%")
     t = re.sub(r"\\[,;:! ]", " ", t)
     t = re.sub(r"\^\{?\\circ\}?", "°", t)
     t = re.sub(r"\\(?:text|textbf|mathrm|operatorname|overline|mathbf)\s*\{([^{}]*)\}", r"\1", t)

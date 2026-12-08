@@ -54,8 +54,10 @@ number (site sort). An episode is "last" (answer in the pinned comment) only whe
   ("chatbots like ChatGPT"), never in the thumbnail or title.
 - No fear or hype ("AI will take your job", "AI is alive"). Curious and confident, kid-safe.
 
-## Episode shape → `narration.json` (aim ~5–8 min, ~65–75 lines, ~5.5 s/line)
-Clarity comes first: length is a guide, not a limit. Never cut a step, an example or a picture a 10-year-old needs to
+## Episode shape → `narration.json` (typically ~6–9 min, ~65–85 lines, ~5.5 s/line)
+Clarity comes first: length is a guide, not a limit (user, 2026-12-08: a longer video is fine). Trim
+only true repetition (a line that just repeats what was shown), and only if the idea stays clear; never a step, a
+worked example, a try-it answer walk or the one-line recall. Re-read a scene after cutting: a jump means put it back. Never cut a step, an example or a picture a 10-year-old needs to
 follow the idea just to hit a time; trim only repetition, tangents and filler. A clear 8 minutes beats a rushed 6.
 
 1. **Hook** (≤ 3 lines, ≤ 10 s): an AI moment kids know, on screen from frame 0, then the question. The hook must pay off
@@ -151,6 +153,13 @@ stands apart from the light AMC thumbnails:
   must not defend a wrong choice. zh `steps` with words go in `challenges_zh.json` (else English shows in the zh card).
 - Try-it pause lines: "Pause and …, then comment your answer!" (pause first). Every zh coordinate is said 横/竖,
   in the episode lines too, not just the challenge. A fill-in blank must not be decided by grammar (zh measure words).
+- The `last-answer` / `challenge` lines live in `challenges*.json`: `challenges.py` rewrites them on every run, so a
+  voice-check rewording goes into the JSON (then `challenges.py <slugs>` for every episode that shows it), never only
+  into one episode's narration.json. An episode reads only its own `public/<slug>/` (no zh asset from the EN folder).
+- Ep 9 review: a count said for a whole pipeline must match what's on screen (65,000 stops × 9 is not "over a
+  million"; × 2 filters is). A pause card's countdown digits (5…1) must not sit next to "What number?": they read as
+  answers; use a digit-free ring there. Pause-card `Countdown` at `y` ≤ 585 (625 still touches the caption box, eps 5/7). A drawing that stands in for a paper's figure says "illustration" next to the
+  citation. Trim only true repeats, keeping the idea clear (§ Episode shape).
 - Numbers in the AI view under ~30 px are texture on a phone: dim all cells except the ones the line talks about.
 - AI-generated photos (`gen_image.py`) are called "photo" on screen: tick YouTube's altered/synthetic content box if asked,
   and say "AI-generated image" in the description footer of the episode.
@@ -168,6 +177,9 @@ Follow `math-formula/zh-twin-brief.md` with these differences (model: `2026-12-0
   speech, digits in `captions`; a count of 2 is spoken 两个 / 两只 …, not 2个), `meta.json` (`cn` block for parents: no link, "小猫照片为AI生成", #AI启蒙 #人工智能
   #数学思维 #小学数学 #亲子数学) and `challenges_zh.json` (beside this file); `challenges.py <slug>-zh` inserts the zh
   challenge (chain "AI Math zh", answered in the next zh episode). A Sonnet builder translates the scenes and renders.
+  The challenge card ignores `\n`; to stop a word (判断器2) breaking across rows, join its characters with U+2060
+  (`youtube.plain` strips it from pinned comments) and check the card in a still. A caption that says 两 when spoken
+  两 needs no override (ep 10 lesson).
 - Series label `AI里的数学` (chip, header, SignOff tagline); Chinese thumbnail hooks; the 3:4 / 4:3 covers come from a
   `Cover({ wide })` export in the zh Composition (no edit to the shared `Cover.tsx`), rendered with `--props='{"cn":true}'`.
 - Post by hand on Xiaohongshu / WeChat Channels and tick their AI-generated content declaration (AI voice + AI kitten image).
@@ -181,6 +193,8 @@ Follow `math-formula/zh-twin-brief.md` with these differences (model: `2026-12-0
 - Hand-drawn flat SVG in the Vantee palette. Everyday objects (cat, phone, song card, park, plant) are simple and friendly.
 
 ## Short (every episode gets one)
+Scripted by an Opus author with `short-brief.md` (beside this file; EN + zh from one shared `{en, zh}` scenes file,
+as math-fun-short), built by a Sonnet builder after the long episode (the aha reuses its drawing helpers).
 Follow `math-short` (frame, header, voice, safe zone, render, loop) with the `science-short` / `math-fun-short`
 "guess first" shape: `hook` (the familiar thing + the question, e.g. "What does a computer see when you show it a
 cat?") → `guess` (2–3 options, "comment your guess") → `aha` (the transformation animation from the thumbnail, the

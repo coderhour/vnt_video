@@ -49,16 +49,16 @@ const ZH = false;
 // =====================================================================================================================
 // geometry + building blocks
 // =====================================================================================================================
-type Geo = { mx: number; my: number; cs: number };
+export type Geo = { mx: number; my: number; cs: number };
 const G: Geo = { mx: 190, my: 130, cs: 62 };
-const gx = (g: Geo, x: number) => g.mx + x * g.cs;
-const gy = (g: Geo, y: number) => g.my + (10 - y) * g.cs;
-type Pt = [number, number];
-const SONGS: Record<'A' | 'B' | 'C', Pt> = { A: [2, 3], B: [5, 7], C: [8, 3] };
-const COL = { A: AI.glow, B: '#6fa8ff', C: '#ff8a7a' };
-const RED = '#ff5a5a';
-const STAIR: Pt[] = [[2, 3], [5, 3], [5, 7]];
-const ROW: Pt[] = [[2, 3], [8, 3]];
+export const gx = (g: Geo, x: number) => g.mx + x * g.cs;
+export const gy = (g: Geo, y: number) => g.my + (10 - y) * g.cs;
+export type Pt = [number, number];
+export const SONGS: Record<'A' | 'B' | 'C', Pt> = { A: [2, 3], B: [5, 7], C: [8, 3] };
+export const COL = { A: AI.glow, B: '#6fa8ff', C: '#ff8a7a' };
+export const RED = '#ff5a5a';
+export const STAIR: Pt[] = [[2, 3], [5, 3], [5, 7]];
+export const ROW: Pt[] = [[2, 3], [8, 3]];
 
 const Win: React.FC<{ from?: number; to?: number; children: React.ReactNode }> = ({ from = 0, to = INF, children }) => {
   const f = useCurrentFrame();
@@ -121,10 +121,10 @@ const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> 
 );
 
 const HEART_D = 'M50 88 C10 56 2 36 2 24 C2 10 13 2 26 2 C37 2 46 8 50 18 C54 8 63 2 74 2 C87 2 98 10 98 24 C98 36 90 56 50 88 Z';
-const HeartSvg: React.FC<{ size: number; color?: string }> = ({ size, color = '#ff6b9d' }) => (
+export const HeartSvg: React.FC<{ size: number; color?: string }> = ({ size, color = '#ff6b9d' }) => (
   <svg width={size} height={size * 0.92} viewBox="0 0 100 92" style={{ filter: `drop-shadow(0 0 8px ${color}99)` }}><path d={HEART_D} fill={color} /></svg>
 );
-const NoteSvg: React.FC<{ size: number; color?: string }> = ({ size, color = '#fff' }) => (
+export const NoteSvg: React.FC<{ size: number; color?: string }> = ({ size, color = '#fff' }) => (
   <svg width={size} height={size} viewBox="0 0 100 100"><path d="M38 20 L82 10 V66" stroke={color} strokeWidth={9} fill="none" strokeLinejoin="round" /><circle cx={28} cy={74} r={16} fill={color} /><circle cx={72} cy={66} r={16} fill={color} /><path d="M38 20 V74" stroke={color} strokeWidth={9} /></svg>
 );
 const Trophy: React.FC<{ size: number }> = ({ size }) => (
@@ -169,7 +169,7 @@ const MapFrame: React.FC<{ g?: Geo; xs?: number; ys?: number; streets?: number; 
   );
 };
 
-const SongDot: React.FC<{ g?: Geo; id: 'A' | 'B' | 'C'; start?: number; r?: number; heart?: boolean; pos?: Pt; fall?: boolean; scale?: number; fs?: number }> = ({ g = G, id, start = 0, r = 30, heart = false, pos, fall = false, scale = 1, fs }) => {
+export const SongDot: React.FC<{ g?: Geo; id: 'A' | 'B' | 'C'; start?: number; r?: number; heart?: boolean; pos?: Pt; fall?: boolean; scale?: number; fs?: number }> = ({ g = G, id, start = 0, r = 30, heart = false, pos, fall = false, scale = 1, fs }) => {
   const f = useCurrentFrame();
   if (f < start) return null;
   const [x, y] = pos ?? SONGS[id];
@@ -186,9 +186,9 @@ const SongDot: React.FC<{ g?: Geo; id: 'A' | 'B' | 'C'; start?: number; r?: numb
   );
 };
 
-const lenOf = (P: Pt[]) => P.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - P[i][0], p[1] - P[i][1]), 0);
+export const lenOf = (P: Pt[]) => P.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - P[i][0], p[1] - P[i][1]), 0);
 /** The point at progress p (0..1) along a route in map coordinates, and the truncated list of points. */
-const along = (pts: Pt[], p: number): { at: Pt; part: Pt[] } => {
+export const along = (pts: Pt[], p: number): { at: Pt; part: Pt[] } => {
   const total = lenOf(pts);
   let rest = Math.max(0, Math.min(1, p)) * total;
   const part: Pt[] = [pts[0]];
@@ -203,7 +203,7 @@ const along = (pts: Pt[], p: number): { at: Pt; part: Pt[] } => {
   return { at: pts[pts.length - 1], part };
 };
 
-const Route: React.FC<{ g?: Geo; pts: Pt[]; p?: number; color: string; dash?: boolean; w?: number; op?: number; ruler?: boolean }> = ({ g = G, pts, p = 1, color, dash = false, w = 10, op = 1, ruler = false }) => {
+export const Route: React.FC<{ g?: Geo; pts: Pt[]; p?: number; color: string; dash?: boolean; w?: number; op?: number; ruler?: boolean }> = ({ g = G, pts, p = 1, color, dash = false, w = 10, op = 1, ruler = false }) => {
   const { part } = along(pts, p);
   if (part.length < 2 || p <= 0) return null;
   const str = part.map(([x, y]) => `${gx(g, x)},${gy(g, y)}`).join(' ');
@@ -226,7 +226,7 @@ const Route: React.FC<{ g?: Geo; pts: Pt[]; p?: number; color: string; dash?: bo
   );
 };
 
-const Walker: React.FC<{ g?: Geo; pts: Pt[]; p: number; color?: string }> = ({ g = G, pts, p, color = AI.amber }) => {
+export const Walker: React.FC<{ g?: Geo; pts: Pt[]; p: number; color?: string }> = ({ g = G, pts, p, color = AI.amber }) => {
   const [x, y] = along(pts, p).at;
   return <circle cx={gx(g, x)} cy={gy(g, y)} r={17} fill="#fff" stroke={color} strokeWidth={7} style={{ filter: `drop-shadow(0 0 10px ${color})` }} />;
 };
@@ -238,7 +238,7 @@ const TG: Geo = { mx: 680, my: 170, cs: 52 };
 const ThumbPhoto: React.FC<{ size: number; x: number; y: number }> = ({ size, x, y }) => (
   <Img src={PHOTO} style={{ position: 'absolute', left: x, top: y, width: size, height: size, objectFit: 'cover', borderRadius: 28, boxShadow: `0 20px 60px rgba(0,0,0,0.55), 0 0 40px ${AI.glow}33` }} />
 );
-const TTag: React.FC<{ x: number; y: number; color: string; size?: number; children: React.ReactNode }> = ({ x, y, color, size = 96, children }) => (
+export const TTag: React.FC<{ x: number; y: number; color: string; size?: number; children: React.ReactNode }> = ({ x, y, color, size = 96, children }) => (
   <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%,-50%)', background: 'rgba(8,10,44,0.94)', border: `5px solid ${color}`, borderRadius: 999, padding: '0 30px', fontSize: size, fontWeight: 900, lineHeight: 1.15, color: '#fff', boxShadow: `0 0 26px ${color}88`, whiteSpace: 'nowrap' }}>{children}</div>
 );
 const hookTop = (children: React.ReactNode, size = 112) => (
@@ -571,7 +571,7 @@ const Straight: SceneComponent = ({ scene }) => {
 // ---------- squares on the sides (light card) ----------
 const SU = 70, SOX = 410, SOY = 600;
 const ssx = (x: number) => SOX + SU * x, ssy = (y: number) => SOY - SU * y;
-const growSq = (poly: Pt[], i: number, k: number): Pt[] => {
+export const growSq = (poly: Pt[], i: number, k: number): Pt[] => {
   const o = poly.map((p) => [...p] as Pt);
   const a = poly[i], b = poly[(i + 1) % 4];
   const c = poly[(i + 2) % 4], d = poly[(i + 3) % 4];
@@ -579,7 +579,7 @@ const growSq = (poly: Pt[], i: number, k: number): Pt[] => {
   o[(i + 3) % 4] = [a[0] + (d[0] - a[0]) * k, a[1] + (d[1] - a[1]) * k];
   return o;
 };
-const Tile: React.FC<{ x: number; y: number; rot?: number; fill: string; o?: number; s?: number; u?: number }> = ({ x, y, rot = 0, fill, o = 1, s = 1, u = SU }) => (
+export const Tile: React.FC<{ x: number; y: number; rot?: number; fill: string; o?: number; s?: number; u?: number }> = ({ x, y, rot = 0, fill, o = 1, s = 1, u = SU }) => (
   <rect x={-u * 0.46} y={-u * 0.46} width={u * 0.92} height={u * 0.92} rx={6} fill={fill} opacity={o} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} />
 );
 

@@ -109,8 +109,9 @@ def apply(slug, contest, n, prev, last):
         scenes.append({"id": "last-answer", "chapter": t["prev_ch"], "hold": 1,
                        "lines": [t["prev"], *pc["explain"]], "data": {**card(pc), **ui}})
     ask = t["tail_last" if last else "tail"]
-    if contest.startswith("AI Math") and t["ui"] and not last:  # the voice said 想象 for 选项 in 3 of 3 takes
-        ask = "把你选的字母写在评论区，答案下期揭晓！"
+    if contest.startswith("AI Math") and t["ui"]:  # the voice said 想象 for 选项 in 3 of 3 takes
+        ask = ("把你选的字母写在评论区，答案过几天在置顶评论里公布！" if last
+               else "把你选的字母写在评论区，答案下期揭晓！")
     scenes.append({"id": "challenge", "chapter": t["ch"], "hold": 1,
                    "lines": [t["intro"], c["say"], ask],
                    "data": {**card(c), "steps": [], "promise": t["promise_last" if last else "promise"], **ui}})
