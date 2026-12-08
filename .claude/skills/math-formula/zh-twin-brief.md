@@ -19,6 +19,9 @@ steps 4–7 (voice, voice check, name check, build, stills/contact sheets, rende
    - Numbers: digits are fine below 100. Write numbers ≥ 100 as Chinese numerals in the spoken line (三百六十) and
      map the line to its digit form in `captions`. Never speak a decimal digit by digit unless the topic needs it
      (repeating decimals: "零点三六三六" is fine).
+   - 2 as a count before a measure word is spoken 两 (两个, 两只, 两条, 两倍, 两百): write 两 in the spoken line and map it
+     to "2个" etc. in `captions` (the voice reads "2个" as 二个). Keep 二 for ordinals, digits and arithmetic
+     (第2天, 12, 2乘3, 2加1, 横2、竖3).
    - Keep every maths fact and number identical to the English. Re-run `verify.py` (unchanged) at the end.
    - Captions ≤ 2 rows (about 40 hanzi). Split longer lines.
 3. **Scene code**: translate every on-screen word (labels, pills, titles, choice text, trap cards, summary card,

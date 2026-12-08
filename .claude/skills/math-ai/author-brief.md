@@ -16,7 +16,7 @@ cut), `.claude/skills/math-explainer/SKILL.md` §3 (script rules, spoken form, v
    (a/b/c: what each shows; one big familiar thing + the AI view; real-looking photos via `tools/gen_image.py` are
    allowed and preferred for the familiar thing: give the exact gen_image prompts), the pick and why, and "the episode
    must deliver (first 15 s)".
-3. `studio/src/videos/S/narration.json` (EN, ≤ 65 lines, ~5–6.5 min): the episode shape in SKILL.md. Scene ids are
+3. `studio/src/videos/S/narration.json` (EN, ~65–75 lines, ~5–8 min; clarity over length: never drop a step a kid needs): the episode shape in SKILL.md. Scene ids are
    yours, but the second-to-last scene before the end is `math-used` and the LAST scene id is `summary` (challenges.py
    inserts `last-answer` + `challenge` before `summary`; don't write those). The first scene after `hello` should
    recall the last episode in ONE line. `summary` ends with a one-line tease of the next episode (given below) and a
@@ -29,7 +29,7 @@ cut), `.claude/skills/math-explainer/SKILL.md` §3 (script rules, spoken form, v
    contest "AI Math", episode N, folder "The Math Inside AI", tags incl. the school-math topic, posts []).
    If you use an AI-generated photo, add the line "Images of <x> in this video are AI-generated." to the description.
 6. `studio/src/videos/S-zh/narration.json` (zh twin narration: same scene ids and line counts; `lang`/`voice`/`style`
-   copied from `2026-12-07-ai-pixels-zh`; numbers ≥ 100 as Chinese numerals in speech + digits in `captions`; natural
+   copied from `2026-12-07-ai-pixels-zh`; numbers ≥ 100 as Chinese numerals in speech + digits in `captions`; a count of 2 is spoken 两 (两个, 两只; caption "2个"), 二 only for ordinals / arithmetic; natural
    Mainland teacher voice for 10–14; captions ≤ 40 hanzi, split long lines (same count as EN per scene is required, so
    shorten instead)). `videos/S-zh/meta.json` like `2026-12-07-ai-pixels-zh` (folder "The Math Inside AI Chinese",
    `cn` block for parents, no link).

@@ -15,10 +15,8 @@ const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx
 const TICK = staticFile(`${SLUG}/sfx/fs-668355.mp3`);
 const INF = 1e9;
 const RED = '#ff5a5a', GREEN = '#21c45d', AMBER = '#ffc247', BLUE = '#4d7dff', VIOLET = '#7b61ff';
-const SMILEY = ['00111100', '01000010', '10100101', '10000001', '10100101', '10011001', '01000010', '00111100'];
 // Data (verify.py): weights W, line to beat 6, the 16 three-fact days.
 const W = { sun: 3, book: 4, friend: 2, rain: -5 };
-const DAYS3 = (() => { const a: number[] = []; for (const s of [0, 1]) for (const h of [0, 1]) for (const f of [0, 1, 2, 3]) a.push(s * 3 + h * 4 + f * 2); return a; })();
 
 const Win: React.FC<{ from?: number; to?: number; children: React.ReactNode }> = ({ from = 0, to = INF, children }) => {
   const f = useCurrentFrame();
@@ -211,8 +209,8 @@ type DRow = { k: IconK; label: string; n?: number; show: number; v?: DCell; w?: 
 type DSwitch = { idle?: number; ghost?: number; go?: number; stay?: number };
 const RH = 150;
 const wcolor = (t: React.ReactNode) => (String(t).startsWith('−') || String(t).startsWith('-') ? RED : GREEN);
-const Decider: React.FC<{ rows: DRow[]; x?: number; y?: number; s?: number; circle?: { t: React.ReactNode; at: number; bump?: number; fs?: number; label?: React.ReactNode; labelAt?: number }; sw?: DSwitch; chip?: { at: number; both?: boolean; text?: [string, string] }; plus?: number; header?: React.ReactNode; fontFamily?: string; idleText?: string; goText?: string; stayText?: string; children?: React.ReactNode }> = ({
-  rows, x = 110, y = 130, s = 1, circle, sw, chip, plus, children, idleText = 'GO / STAY', goText = 'GO', stayText = 'STAY',
+const Decider: React.FC<{ rows: DRow[]; x?: number; y?: number; s?: number; circle?: { t: React.ReactNode; at: number; bump?: number; fs?: number; label?: React.ReactNode; labelAt?: number }; sw?: DSwitch; chip?: { at: number; both?: boolean; text?: [string, string] }; plus?: number; header?: React.ReactNode; fontFamily?: string; labelSize?: number; idleText?: string; goText?: string; stayText?: string; children?: React.ReactNode }> = ({
+  rows, x = 110, y = 130, s = 1, circle, sw, chip, plus, children, labelSize = 44, idleText = 'GO / STAY', goText = 'GO', stayText = 'STAY',
 }) => {
   const f = useCurrentFrame();
   const n = rows.length;
@@ -239,7 +237,7 @@ const Decider: React.FC<{ rows: DRow[]; x?: number; y?: number; s?: number; circ
           <div key={i}>
             <div style={{ position: 'absolute', left: 0, top: ty, width: 940, height: 120, opacity: show * dim, transform: `translateX(${(1 - show) * 60}px)` }}>
               <div style={{ position: 'absolute', left: 0, top: 10, width: 130, height: 100, display: 'flex', alignItems: 'center' }}>{nIcon(r.k, 100, r.n)}</div>
-              <div style={{ position: 'absolute', left: 140, top: 0, height: 120, width: 250, display: 'flex', alignItems: 'center', fontSize: 44, fontWeight: 800, color: '#dfe6ff', whiteSpace: 'nowrap' }}>{r.label}</div>
+              <div style={{ position: 'absolute', left: labelSize > 44 ? 130 : 140, top: 0, height: 120, width: 260, display: 'flex', alignItems: 'center', letterSpacing: labelSize > 44 ? -1.5 : 0, fontSize: labelSize, fontWeight: 800, color: '#dfe6ff', whiteSpace: 'nowrap' }}>{r.label}</div>
               <div style={{ position: 'absolute', left: 395, top: 10, width: 120, height: 100, borderRadius: 22, background: '#fff', color: AI.bg0, fontSize: 78, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: cell(r.v), transform: `scale(${r.v ? pop(f, r.v.at) * bump(r.v) : 0})`, boxShadow: r.v && r.v.hi !== undefined ? `0 0 30px ${AMBER}` : 'none' }}>{r.v?.t}</div>
               {r.ops !== undefined && <div style={{ position: 'absolute', left: 520, top: 0, height: 120, width: 50, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 70, fontWeight: 900, color: '#9fb0ff', opacity: ease(f, r.ops, 8) }}>×</div>}
               <div style={{ position: 'absolute', left: 575, top: 10, width: 160, height: 100, borderRadius: 50, background: r.w && String(r.w.t) === '' ? 'rgba(255,255,255,0.18)' : r.w ? wcolor(r.w.t) : 'transparent', color: '#fff', fontSize: 68, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -365,26 +363,25 @@ const MiniSongs: React.FC<{ x: number; y: number }> = ({ x, y }) => (
 );
 const Recall: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const [L1] = [1].map((i) => at(scene, i));
   const cols = [{ x: 330, t: 'pictures', c: C.primary, G: MiniGrid }, { x: 960, t: 'words', c: VIOLET, G: MiniMap }, { x: 1590, t: 'songs', c: BLUE, G: MiniSongs }];
+  const fade = at(scene, 0, 0.5);
   const grow = ease(f, scene.frames - 34, 30);
   return (
     <>
-      <div style={{ opacity: 1 - ease(f, L1, 12) }}>
+      <div style={{ opacity: 1 - ease(f, fade, 12) }}>
         {cols.map((c, i) => {
-          const s = at(scene, 0, 0.15 + i * 0.25);
+          const s = 6 + i * 8;
           return (
             <div key={i} style={fadeUp(f, s)}>
-              <div style={{ position: 'absolute', left: c.x - 105, top: 160 }}><c.G x={0} y={0} /></div>
-              <Label x={c.x} y={400} start={s} size={68} color={C.ink}>{c.t}</Label>
-              <Arr x={c.x - 30} y={500} w={90} start={s + 8} rot={90} />
-              <Chip t="numbers" color={c.c} x={c.x - 170} y={640} w={340} start={s + 14} size={58} />
+              <div style={{ position: 'absolute', left: c.x - 105, top: 300 }}><c.G x={0} y={0} /></div>
+              <Label x={c.x} y={540} start={s} size={68} color={C.ink}>{c.t}</Label>
+              <Chip t="numbers" color={c.c} x={c.x - 170} y={680} w={340} start={s + 10} size={58} />
             </div>
           );
         })}
       </div>
-      <Label x={960} y={190} start={L1 + 4} end={scene.frames} size={84} color={C.ink}>What does an AI <span style={{ color: C.primary }}>DO</span> with numbers?</Label>
-      <div style={{ position: 'absolute', left: 960 - 70, top: 520 - 70, width: 140, height: 140, borderRadius: 70, background: `radial-gradient(circle, #1b2a80 0%, #0f1a5c 70%)`, border: `5px solid ${AI.glow}`, boxShadow: `0 0 70px 14px ${AI.glow}77`, opacity: ease(f, L1 + 30, 14) * (1 - grow * 0.0), transform: `scale(${(0.4 + 0.6 * ease(f, L1 + 30, 14)) * (1 + grow * 16)})` }} />
+      <Label x={960} y={140} start={4} end={scene.frames} size={84} color={C.ink}>What does an AI <span style={{ color: C.primary }}>DO</span> with numbers?</Label>
+      <div style={{ position: 'absolute', left: 960 - 70, top: 520 - 70, width: 140, height: 140, borderRadius: 70, background: `radial-gradient(circle, #1b2a80 0%, #0f1a5c 70%)`, border: `5px solid ${AI.glow}`, boxShadow: `0 0 70px 14px ${AI.glow}77`, opacity: ease(f, fade + 8, 14), transform: `scale(${(0.4 + 0.6 * ease(f, fade + 8, 14)) * (1 + grow * 16)})` }} />
     </>
   );
 };
@@ -490,47 +487,14 @@ const Day2: SceneComponent = ({ scene }) => {
   );
 };
 
-const NumberLine: SceneComponent = ({ scene }) => {
-  const f = useCurrentFrame();
-  const [L1] = [1].map((i) => at(scene, i));
-  const x0 = 200, ux = 117, base = 640;
-  const X = (v: number) => x0 + v * ux;
-  const t1 = at(scene, 1, 0.38), t2 = at(scene, 1, 0.76);
-  const pos = interpolate(f, [0, t1 - 4, t1 + 24, t2 - 6, t2 + 24, scene.frames - 40, scene.frames - 12], [6, 6, 2, 2, 12, 12, 6], clamp);
-  const stack: Record<number, number> = {};
-  return (
-    <Dark scene={scene} inn={false} out>
-      <Header start={3}>16 possible days</Header>
-      <svg style={{ position: 'absolute', left: 0, top: 0 }} width={1920} height={1080}>
-        <line x1={x0 - 40} x2={X(13) + 40} y1={base} y2={base} stroke="#9fb0ff" strokeWidth={5} />
-        {range(14).map((v) => <g key={v}><line x1={X(v)} x2={X(v)} y1={base} y2={base + 16} stroke="#9fb0ff" strokeWidth={4} /><text x={X(v)} y={base + 62} fontSize={44} fontWeight={800} fill="#c9d2ff" textAnchor="middle" fontFamily={NUNITO}>{v}</text></g>)}
-        {DAYS3.map((v, i) => {
-          const k = stack[v] = (stack[v] ?? -1) + 1;
-          const on = v >= pos - 0.01;
-          const o = ease(f, 8 + i * 2, 8);
-          return <circle key={i} cx={X(v)} cy={base - 38 - k * 62} r={25} fill={on ? GREEN : '#6a77c9'} opacity={o} style={{ filter: on ? `drop-shadow(0 0 10px ${GREEN})` : undefined }} />;
-        })}
-        <g opacity={ease(f, at(scene, 0, 0.35), 10)}>
-          <line x1={X(pos)} x2={X(pos)} y1={140} y2={base} stroke={AMBER} strokeWidth={8} style={{ filter: `drop-shadow(0 0 12px ${AMBER})` }} />
-        </g>
-      </svg>
-      <div style={{ position: 'absolute', left: X(pos) - 130, top: 150, width: 260, textAlign: 'center', opacity: ease(f, at(scene, 0, 0.35), 10) }}>
-        <div style={{ background: AMBER, color: AI.bg0, borderRadius: 999, fontSize: 80, fontWeight: 900, padding: '0 20px', lineHeight: 1.25 }}>{Math.round(pos)}</div>
-      </div>
-      <Label x={X(6)} y={920 - 70} start={at(scene, 0, 0.5)} end={L1 - 6} size={0} color="#fff">{''}</Label>
-      <Label x={960} y={215 + 0} start={at(scene, 0, 0.5)} size={0}>{''}</Label>
-    </Dark>
-  );
-};
-
 const QMark: React.FC = () => <span style={{ color: AMBER }}>?</span>;
 const TryCard: React.FC<{ scene: Scene; lines: React.ReactNode[]; rows: DRow[]; photo?: boolean; circleT?: React.ReactNode }> = ({ scene, lines, rows, photo, circleT }) => (
   <>
     {lines.map((l, i) => <Label key={i} x={60} y={105 + i * 95} start={4 + i * 6} size={66} color={C.ink} center={false}>{l}</Label>)}
-    <DarkCard x={40} y={330} w={1380} h={540} start={4}>
-      <Decider x={20} y={22} s={0.8} rows={rows} circle={{ t: circleT ?? '?', at: 8 }} sw={{ idle: 8 }} chip={{ at: 10 }} />
+    <DarkCard x={40} y={330} w={1380} h={505} start={4}>
+      <Decider x={20} y={22} s={0.8} labelSize={50} rows={rows} circle={{ t: circleT ?? '?', at: 8 }} sw={{ idle: 8 }} chip={{ at: 10 }} />
     </DarkCard>
-    {photo && <Img src={PARK_RAIN} style={{ position: 'absolute', left: 1480, top: 70, width: 400, height: 225, objectFit: 'cover', borderRadius: 24, boxShadow: '0 10px 30px rgba(30,40,80,0.3)' }} />}
+    {photo && <Img src={PARK_RAIN} style={{ position: 'absolute', left: 1500, top: 130, width: 380, height: 214, objectFit: 'cover', borderRadius: 24, boxShadow: '0 10px 30px rgba(30,40,80,0.3)' }} />}
     <Countdown scene={scene} seconds={5} x={1670} y={photo ? 610 : 580} tick={TICK} />
   </>
 );
@@ -615,19 +579,6 @@ const Try2Answer: SceneComponent = ({ scene }) => {
   );
 };
 
-const MiniDay: React.FC<{ x: number; y: number; start: number; title: string; icons: { k: IconK; n?: number }[]; go: boolean }> = ({ x, y, start, title, icons, go }) => {
-  const f = useCurrentFrame();
-  if (f < start) return null;
-  return (
-    <div style={{ position: 'absolute', left: x, top: y, width: 380, height: 470, borderRadius: 30, background: 'rgba(24,34,100,0.92)', border: `3px solid ${AI.glow}88`, textAlign: 'center', transform: `scale(${pop(f, start)})`, opacity: ease(f, start, 6) }}>
-      <div style={{ fontSize: 56, fontWeight: 900, marginTop: 20, color: '#dfe6ff' }}>{title}</div>
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6, height: 110, marginTop: 16 }}>{icons.map((ic, i) => <span key={i}>{nIcon(ic.k, 84, ic.n)}</span>)}</div>
-      <div style={{ margin: '24px auto 0', width: 240, height: 100, borderRadius: 50, background: go ? GREEN : AMBER, color: go ? '#fff' : AI.bg0, fontSize: 66, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{go ? 'GO' : 'STAY'}</div>
-      <div style={{ marginTop: 22, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, fontSize: 52, fontWeight: 900, color: AI.glow, opacity: ease(f, start + 20, 8) }}><CheckSvg size={56} />same</div>
-    </div>
-  );
-};
-
 const Dial: React.FC<{ size: number; angle: number; color?: string }> = ({ size, angle, color = AI.glow }) => (
   <svg width={size} height={size} viewBox="0 0 100 100"><circle cx={50} cy={50} r={42} fill="#1b2a80" stroke={color} strokeWidth={6} />
     {range(9).map((i) => <rect key={i} x={48} y={11} width={4} height={8} fill="#9fb0ff" transform={`rotate(${-120 + i * 30} 50 50)`} />)}
@@ -639,41 +590,34 @@ const HandSvg: React.FC<{ size: number }> = ({ size }) => (
 
 const Learn: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const [L1, L2, L3, L4, L5, L6, L7] = [1, 2, 3, 4, 5, 6, 7].map((i) => at(scene, i));
-  const turn = at(scene, 3, 0.55);
+  const [L1, L2, L3, , L5, L6, L7] = [1, 2, 3, 4, 5, 6, 7].map((i) => at(scene, i));
+  const turn = at(scene, 4, 0.3);
   const friendW = f >= turn ? '1' : '2';
-  const frP = f >= L4 + 10 ? '2' : f >= L1 ? '4' : '';
-  const sc = f >= L4 + 18 ? '5' : f >= L1 + 8 ? '7' : '';
-  const hwFlash = at(scene, 3, 0.05);
+  const frP = f >= L5 + 10 ? '2' : f >= L1 ? '4' : '';
+  const sc = f >= L5 + 18 ? '5' : f >= L1 + 8 ? '7' : '';
+  const hwFlash = at(scene, 3, 0.1);
   const stack = (i: number, o: number) => ({ left: 130 + i * 26 + o, top: 360 + i * 26 });
   const ex = [['GO', true], ['STAY', false], ['GO', true]] as const;
   return (
     <Dark scene={scene} inn={false}>
       <Img src={PARK} style={{ position: 'absolute', inset: 0, width: 1920, height: 1080, objectFit: 'cover', opacity: 0.18 }} />
-      <Win from={0} to={L5}>
-        <Decider plus={0} circle={{ t: sc, at: 0, bump: L1 + 8, label: f >= L4 + 18 ? '3 + 0 + 2' : f >= L1 + 8 ? '3 + 0 + 4' : undefined }} chip={{ at: 0, both: true }} sw={{ idle: 0, go: L1 + 30, stay: L4 + 26 }}
+      <Win from={0} to={L6}>
+        <Decider plus={0} circle={{ t: sc, at: 0, bump: L1 + 8, label: f >= L5 + 18 ? '3 + 0 + 2' : f >= L1 + 8 ? '3 + 0 + 4' : undefined }} chip={{ at: 0, both: true }} sw={{ idle: 0, go: L1 + 30, stay: L5 + 26 }}
           rows={[
             R('sun', 'Sunny', 0, { v: dc(1, at(scene, 0, 0.5)), w: dc('3', 0), ops: 0, p: dc('3', L1 + 2), wire: 0 }),
             R('book', 'Homework', 0, { v: dc(0, at(scene, 0, 0.55)), w: dc('4', 0), ops: 0, p: dc('0', L1 + 4), wire: 0, ring: [hwFlash, hwFlash + 40] }),
-            R('friend', 'Friends', 0, { n: 2, v: dc(2, at(scene, 0, 0.6)), w: { t: friendW, at: 0, hi: f >= turn ? turn : undefined }, ops: 0, p: dc(frP, f >= L4 + 10 ? L4 + 10 : L1 + 6), wire: 0 }),
+            R('friend', 'Friends', 0, { n: 2, v: dc(2, at(scene, 0, 0.6)), w: { t: friendW, at: 0, hi: f >= turn ? turn : undefined }, ops: 0, p: dc(frP, f >= L5 + 10 ? L5 + 10 : L1 + 6), wire: 0 }),
             R('rain', 'Rain', 0, { v: dc(0, at(scene, 0, 0.7)), w: dc('−5', 0), ops: 0, p: dc('0', L1 + 8), wire: 0, dimAt: L1 + 20 }),
           ]}>
           {f >= L2 && f < L3 && <div style={{ position: 'absolute', left: 1290, top: 540, transform: `rotate(-6deg) scale(${pop(f, L2)})`, border: `9px solid ${RED}`, color: RED, borderRadius: 22, padding: '4px 26px', fontSize: 56, fontWeight: 900, whiteSpace: 'nowrap', background: 'rgba(11,16,48,0.7)' }}>✗ right: STAY</div>}
-          <Label x={960} y={-62} start={hwFlash + 16} end={L4} size={56} color={AMBER} center>0 × any weight = 0</Label>
+          <Label x={960} y={-62} start={hwFlash + 16} end={L5} size={56} color={AMBER} center>0 × any weight = 0</Label>
           {f >= turn && <div style={{ position: 'absolute', left: 520, top: RH * 2 + 112, ...fadeUp(f, turn) }}><span style={{ fontSize: 50, fontWeight: 900, color: AMBER }}>↻ 2 → 1</span></div>}
-          {f >= L4 + 22 && <Label x={1000} y={-62} start={L4 + 22} size={64} color={GREEN} glow center>fixed ✓</Label>}
+          {f >= L5 + 22 && <Label x={1000} y={-62} start={L5 + 22} size={64} color={GREEN} glow center>fixed ✓</Label>}
         </Decider>
-      </Win>
-      <Win from={L5 - 2} to={L6}>
-        <Label x={960} y={60} start={L5 + 2} size={64} color={AI.glow} glow>every other day: same answer</Label>
-        <MiniDay x={80} y={190} start={L5 + 8} title="Day 1" icons={[{ k: 'sun' }, { k: 'book' }, { k: 'friend', n: 2 }]} go />
-        <MiniDay x={540} y={190} start={L5 + 20} title="Day 2" icons={[{ k: 'sun' }]} go={false} />
-        <MiniDay x={1000} y={190} start={L5 + 32} title="Try 1" icons={[{ k: 'book' }, { k: 'friend', n: 2 }]} go />
-        <MiniDay x={1460} y={190} start={L5 + 44} title="Try 2" icons={[{ k: 'rain' }, { k: 'book' }, { k: 'friend', n: 3 }]} go={false} />
       </Win>
       <Win from={L6 - 2} to={L7}>
         {[0, 1, 2].map((i) => (
-          <div key={i} style={{ position: 'absolute', ...stack(i, 0), width: 560, height: 300, borderRadius: 28, background: 'rgba(24,34,100,0.95)', border: `3px solid ${AI.glow}88`, opacity: ease(f, L6 + 6 + i * 10, 8), transform: `translateY(${(1 - ease(f, L6 + 6 + i * 10, 10)) * 40}px)`, zIndex: i }}>
+          <div key={i} style={{ position: 'absolute', ...stack(i, 0), width: 560, height: 300, borderRadius: 28, background: '#18226a', border: `3px solid ${AI.glow}88`, opacity: ease(f, L6 + 6 + i * 10, 8), transform: `translateY(${(1 - ease(f, L6 + 6 + i * 10, 10)) * 40}px)`, zIndex: i }}>
             <div style={{ fontSize: 52, fontWeight: 900, margin: '20px 28px', color: '#dfe6ff' }}>example day</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 20, margin: '0 28px' }}>{nIcon(i === 1 ? 'sun' : i === 0 ? 'rain' : 'book', 90)}<span style={{ fontSize: 60, color: '#9fb0ff' }}>→</span>
               <div style={{ background: ex[i][1] ? GREEN : AMBER, color: ex[i][1] ? '#fff' : AI.bg0, borderRadius: 999, padding: '6px 34px', fontSize: 64, fontWeight: 900 }}>{ex[i][0]}</div></div>
@@ -723,7 +667,7 @@ const NameScene: SceneComponent = ({ scene }) => {
           </div>
         )}
         <Win from={L1 + 2}>
-          <div style={{ position: 'absolute', left: 1240, top: 200, width: 560, textAlign: 'center', fontSize: 56, fontWeight: 800, color: C.violet, border: `4px dashed ${C.violet}`, borderRadius: 24, padding: '10px 20px', ...fadeUp(f, L1 + 4) }}>the name comes from biology</div>
+          <div style={{ position: 'absolute', left: 1290, top: 170, width: 540, textAlign: 'center', fontSize: 50, fontWeight: 800, color: C.violet, border: `4px dashed ${C.violet}`, borderRadius: 24, padding: '10px 20px', ...fadeUp(f, L1 + 4) }}>the name comes from biology</div>
         </Win>
         <Chip t="multiply" color={C.primary} x={420} y={745} start={at(scene, 1, 0.6)} size={60} />
         <Chip t="add" color={BLUE} x={820} y={745} start={at(scene, 1, 0.8)} size={60} />
@@ -750,47 +694,6 @@ const NameScene: SceneComponent = ({ scene }) => {
         })}
       </Win>
     </>
-  );
-};
-
-const SmileyGrid: React.FC<{ x: number; y: number; cell?: number; swatch: number; wires?: number }> = ({ x, y, cell = 82, swatch }) => {
-  const f = useCurrentFrame();
-  const gap = 6;
-  return (
-    <div style={{ position: 'absolute', left: x, top: y, display: 'grid', gridTemplateColumns: `repeat(8, ${cell}px)`, gap }}>
-      {range(64).map((i) => {
-        const r = Math.floor(i / 8), c = i % 8, on = SMILEY[r][c] === '1';
-        return (
-          <div key={i} style={{ position: 'relative', width: cell, height: cell, borderRadius: 12, background: on ? '#fff' : '#0a0f2c', boxShadow: on ? '0 0 22px rgba(125,249,198,0.9)' : 'inset 0 0 0 2px rgba(140,160,255,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 50, fontWeight: 900, color: on ? AI.bg0 : '#8fa0ff' }}>
-            {on ? '1' : '0'}
-            <div style={{ position: 'absolute', right: 4, bottom: 4, width: 26, height: 26, borderRadius: 7, background: on ? GREEN : RED, opacity: ease(f, swatch + (r + c) * 1.2, 8), boxShadow: `0 0 10px ${on ? GREEN : RED}` }} />
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-const PixelsScene: SceneComponent = ({ scene }) => {
-  const f = useCurrentFrame();
-  const [L1, L2] = [1, 2].map((i) => at(scene, i));
-  const cell = 82, GX = 140, GY = 130, gap = 6;
-  const CX = 1400, CY = 400;
-  return (
-    <Dark scene={scene} inn out={false}>
-      <div style={{ opacity: ease(f, 4, 10) }}><SmileyGrid x={GX} y={GY} swatch={L1} /></div>
-      <Label x={1400} y={110} start={L1 + 30} size={90} color={AI.glow} glow>64 facts</Label>
-      <svg style={{ position: 'absolute', left: 0, top: 0 }} width={1920} height={1080}>
-        {range(64).map((i) => {
-          const r = Math.floor(i / 8), c = i % 8;
-          const px = GX + c * (cell + gap) + cell / 2, py = GY + r * (cell + gap) + cell / 2;
-          const p = ease(f, L2 + (i % 8) * 2, 18);
-          return <path key={i} d={`M ${px} ${py} Q ${(px + CX) / 2 + 60} ${py} ${CX - 100} ${CY + (py - 440) * 0.12}`} stroke={SMILEY[r][c] === '1' ? GREEN : RED} strokeWidth={2.5} fill="none" opacity={0.55 * p} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />;
-        })}
-      </svg>
-      {f >= L2 && <div style={{ position: 'absolute', left: CX - 110, top: CY - 110, width: 220, height: 220, borderRadius: 110, background: `radial-gradient(circle, #1b2a80 0%, #0f1a5c 70%)`, border: `5px solid ${AI.glow}`, boxShadow: `0 0 70px 14px ${AI.glow}77`, transform: `scale(${pop(f, L2 + 10)})` }} />}
-      <Label x={CX} y={540} start={L2 + 20} size={64} color="#fff">64 ×, 1 sum</Label>
-      <div style={{ position: 'absolute', left: CX, top: 650, transform: `translateX(-50%) scale(${f >= L2 + 44 ? pop(f, L2 + 44) : 0})`, background: GREEN, color: '#fff', borderRadius: 999, padding: '6px 44px', fontSize: 72, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: `0 0 40px ${GREEN}` }}>smiley? YES</div>
-    </Dark>
   );
 };
 
@@ -850,27 +753,26 @@ const Scale: SceneComponent = ({ scene }) => {
 
 const MathUsed: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const [L1, L2, L3] = [1, 2, 3].map((i) => at(scene, i));
+  const L2 = at(scene, 2);
   const chips: { t: string; color: string; start: number; w: number; gx: number; gy: number }[] = [
-    { t: 'Multiplying 1 × 4', color: C.primary, start: L1 + 4, w: 700, gx: 180, gy: 230 },
-    { t: 'Adding 3 + 4 + 4', color: VIOLET, start: at(scene, 1, 0.55), w: 680, gx: 940, gy: 230 },
-    { t: 'Negative numbers −5', color: BLUE, start: L2 + 4, w: 800, gx: 150, gy: 400 },
-    { t: 'Comparing ≥ 6', color: '#e09a00', start: at(scene, 2, 0.55), w: 640, gx: 1010, gy: 400 },
+    { t: 'Multiplying 1 × 4', color: C.primary, start: at(scene, 0, 0.3), w: 700, gx: 180, gy: 230 },
+    { t: 'Adding 3 + 4 + 4', color: VIOLET, start: at(scene, 0, 0.7), w: 680, gx: 940, gy: 230 },
+    { t: 'Negative numbers −5', color: BLUE, start: at(scene, 1, 0.12), w: 800, gx: 150, gy: 400 },
+    { t: 'Comparing ≥ 6', color: '#e09a00', start: at(scene, 1, 0.6), w: 640, gx: 1010, gy: 400 },
   ];
-  const sc = 1 - 0.36 * ease(f, L3, 24);
-  const g = ease(f, L3, 24);
-  const rowW = chips.reduce((a, c) => a + c.w * 0.64, 0) + 3 * 20;
+  const g = ease(f, L2, 24);
+  const rowW = chips.reduce((a, c) => a + c.w * 0.55, 0) + 3 * 20;
   let acc = (1920 - rowW) / 2;
   return (
     <>
-      <div style={{ position: 'absolute', left: 120, top: 150, width: 1680, height: 640, borderRadius: 40, background: '#fff', boxShadow: '0 10px 40px rgba(30,40,80,0.10)', ...fadeUp(f, 4) }} />
+      <div style={{ position: 'absolute', left: 120, top: 150, width: 1680, height: 640, borderRadius: 40, background: '#fff', boxShadow: '0 10px 40px rgba(30,40,80,0.10)', ...fadeUp(f, 2) }} />
       {chips.map((c, i) => {
-        const w = c.w * 0.64, rx = acc; acc += w + 20;
+        const w = c.w * 0.55, rx = acc; acc += w + 20;
         const x = c.gx + (rx - c.gx) * g, y = c.gy + (330 - c.gy) * g;
         if (f < c.start) return null;
-        return <div key={i} style={{ position: 'absolute', left: x, top: y, width: c.w, height: 120, borderRadius: 60, background: c.color, color: '#fff', fontSize: 56, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap', transform: `scale(${pop(f, c.start) * (sc * 0 + 1 - 0.36 * g)})`, transformOrigin: '0 50%', boxShadow: '0 6px 18px rgba(30,40,80,0.15)' }}>{c.t}</div>;
+        return <div key={i} style={{ position: 'absolute', left: x, top: y, width: c.w, height: 120, borderRadius: 60, background: c.color, color: '#fff', fontSize: 56, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap', transform: `scale(${pop(f, c.start) * (1 - 0.45 * g)})`, transformOrigin: '0 50%', boxShadow: '0 6px 18px rgba(30,40,80,0.15)' }}>{c.t}</div>;
       })}
-      <div style={{ position: 'absolute', left: 230, top: 600, right: 230, display: 'flex', justifyContent: 'space-between', alignItems: 'center', ...fadeUp(f, L3 + 14) }}>
+      <div style={{ position: 'absolute', left: 230, top: 600, right: 230, display: 'flex', justifyContent: 'space-between', alignItems: 'center', ...fadeUp(f, L2 + 14) }}>
         <div style={{ fontSize: 64, fontWeight: 900, color: C.ink }}>Grade 5–6 math</div>
         <BrandMark size={72} />
       </div>
@@ -886,7 +788,7 @@ const Summary: SceneComponent = ({ scene }) => {
       <Img src={PARK_THUMB} style={{ position: 'absolute', left: 90, top: 110, width: 400, height: 500, objectFit: 'cover', borderRadius: 30, boxShadow: '0 20px 60px rgba(0,0,0,0.55)', ...fadeUp(f, 4) }} />
       <CardStack x={560} y={130} k={0.6} cw={560} f={f} stat={false} cardsAt={[6, 12, 18]} prodAt={[INF, INF, INF]} sumAt={30} goAt={44} />
       <div style={{ position: 'absolute', left: 1260, top: 150, width: 600, fontSize: 70, fontWeight: 900, lineHeight: 1.12, ...fadeUp(f, 12) }}>
-        Inside AI: tiny deciders that <Glow>multiply, add</Glow> and <Glow color={AMBER}>compare.</Glow>
+        Inside most AI: tiny deciders that <Glow>multiply, add</Glow> and <Glow color={AMBER}>compare.</Glow>
       </div>
       <Win from={L1 - 4}>
         <SignOff start={L1 + 4} text="Happy deciding!" tagline="The Math Inside AI" />
@@ -899,9 +801,9 @@ const Summary: SceneComponent = ({ scene }) => {
 };
 
 const SCENES: Record<string, SceneComponent> = {
-  intro: Intro, hello: Hello, recall: Recall, facts: Facts, weights: Weights, rule: Rule, day1: Day1, day2: Day2, line: NumberLine,
+  intro: Intro, hello: Hello, recall: Recall, facts: Facts, weights: Weights, rule: Rule, day1: Day1, day2: Day2,
   try1: Try1, 'try1-answer': Try1Answer, rain: Rain, try2: Try2, 'try2-answer': Try2Answer, learn: Learn, name: NameScene,
-  pixels: PixelsScene, scale: Scale, 'math-used': MathUsed, summary: Summary,
+  scale: Scale, 'math-used': MathUsed, summary: Summary,
 };
 
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>

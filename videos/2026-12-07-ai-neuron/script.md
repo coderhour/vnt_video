@@ -14,9 +14,7 @@ Today, you'll build that decider, and make its choices by hand, just like the AI
 
 ## Building a decider
 
-So far, we've turned pictures, words and songs into numbers.
-
-But what does an AI DO with numbers? Its smallest part is a tiny decider.
+But what does an AI DO with numbers? In most of today's AIs, a basic building block is a tiny decider.
 
 First, it needs facts about the day, as numbers.
 
@@ -32,7 +30,7 @@ And each friend counts for two points.
 
 To decide, multiply each fact by its weight, then add them all up. That's the score.
 
-Six is the line to beat. Six or more means go. Less than six means stay home.
+Six is the line to reach. Six or more means go. Less than six means stay home.
 
 Back to our day. Sunny: one times three is three.
 
@@ -48,15 +46,11 @@ Zero times any weight is zero. So the score is just three.
 
 Three is less than six. The decider says: stay home.
 
-The line to beat matters too.
-
-Lower the line to two, and we'd go almost every day. Raise the line to twelve, and almost never.
-
 ## Your turn
 
 Your turn! A cloudy day, homework done, and two friends coming. What's the score?
 
-Comment your score, then pause the video and work it out!
+Pause and work out the score, then comment it!
 
 *(Pause and try it: 5 s countdown)*
 
@@ -76,7 +70,7 @@ A negative weight pulls the score down. It's a reason NOT to go.
 
 A rainy day, so no sun. Homework done, and all three friends are coming. Go or stay?
 
-Comment go or stay, then pause and add it up!
+Pause and add it up, then comment go or stay!
 
 *(Pause and try it: 5 s countdown)*
 
@@ -96,11 +90,11 @@ Three plus zero plus four is seven. The decider says go!
 
 But the right answer for that day was stay: homework comes first!
 
-The homework weight can't help: it's multiplied by zero. So let's turn the friends down: one each, not two.
+The homework weight can't help: it's multiplied by zero.
+
+So let's turn the friends down: one each, not two.
 
 New score: three plus zero plus two is five. Stay home. Fixed!
-
-And every other day we tried still gets the same answer.
 
 That's what training an AI means: adjusting weights, little by little, from examples.
 
@@ -112,21 +106,15 @@ What you just built has a name: an artificial neuron.
 
 The name was borrowed from biology. But this neuron is just math: multiply, add, compare.
 
-Neurons in real AIs do exactly this multiply-and-add, then apply a simple rule, like the line we used: six or more.
+Real AI neurons do this too: multiply, add, then a simple rule.
 
 Ours is a switch: go or stay. Many real rules are smoother, and give a number instead.
-
-And the facts don't have to be about the weather. Remember our smiley from episode one?
-
-Its sixty-four pixels can be sixty-four facts, each with its own weight.
-
-Sixty-four multiplications, one sum, one score. Now a decider can make choices about a picture!
 
 ## From four to billions
 
 Our decider has just four weights.
 
-Big AIs are built from huge numbers of multiply-and-add deciders like this one.
+Big AIs are built mostly from huge numbers of multiply-and-add deciders like this one.
 
 A language AI from 2020, called GPT-3, has about one hundred seventy-five billion adjustable numbers.
 
@@ -148,11 +136,11 @@ It's the same math from your math class, and it's how an AI neuron decides.
 
 Before we wrap up: last video's challenge!
 
-Find each gap: three minus one is two, eight minus two is six, ten minus one is nine.
+Find each gap between the songs' numbers: two, six and nine.
 
 Squares: four, thirty-six and eighty-one. Total: one hundred twenty-one, which is eleven times eleven!
 
-A is the biggest gap, and D is its square. C is the walking distance. E forgets the last step. It's B!
+A is the biggest gap, and D squares it. C is the walking distance. E forgets the last step. It's B!
 
 ## Your challenge
 
@@ -164,6 +152,6 @@ Comment your letter below. I'll reveal the answer in the next video!
 
 ## The big idea
 
-So, what's inside an AI? Tiny deciders that multiply, add and compare.
+So, what's inside most of today's AIs? Tiny deciders that multiply, add and compare.
 
 Next time: how an AI learns from its mistakes. Until then, happy deciding!

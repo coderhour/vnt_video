@@ -54,7 +54,9 @@ number (site sort). An episode is "last" (answer in the pinned comment) only whe
   ("chatbots like ChatGPT"), never in the thumbnail or title.
 - No fear or hype ("AI will take your job", "AI is alive"). Curious and confident, kid-safe.
 
-## Episode shape → `narration.json` (5–7 min, ≤ 65 lines, budget ~5.5 s/line)
+## Episode shape → `narration.json` (aim ~5–8 min, ~65–75 lines, ~5.5 s/line)
+Clarity comes first: length is a guide, not a limit. Never cut a step, an example or a picture a 10-year-old needs to
+follow the idea just to hit a time; trim only repetition, tangents and filler. A clear 8 minutes beats a rushed 6.
 
 1. **Hook** (≤ 3 lines, ≤ 10 s): an AI moment kids know, on screen from frame 0, then the question. The hook must pay off
    the thumbnail within the first 15 s (the same object, the same picture: the viewer clicked for it).
@@ -163,7 +165,7 @@ stands apart from the light AMC thumbnails:
 ## Chinese cut (`<slug>-zh`, folder "The Math Inside AI Chinese")
 Follow `math-formula/zh-twin-brief.md` with these differences (model: `2026-12-07-ai-pixels-zh`):
 - The main session writes the zh `narration.json` (same scene ids and line counts; numbers ≥ 100 as Chinese numerals in
-  speech, digits in `captions`), `meta.json` (`cn` block for parents: no link, "小猫照片为AI生成", #AI启蒙 #人工智能
+  speech, digits in `captions`; a count of 2 is spoken 两个 / 两只 …, not 2个), `meta.json` (`cn` block for parents: no link, "小猫照片为AI生成", #AI启蒙 #人工智能
   #数学思维 #小学数学 #亲子数学) and `challenges_zh.json` (beside this file); `challenges.py <slug>-zh` inserts the zh
   challenge (chain "AI Math zh", answered in the next zh episode). A Sonnet builder translates the scenes and renders.
 - Series label `AI里的数学` (chip, header, SignOff tagline); Chinese thumbnail hooks; the 3:4 / 4:3 covers come from a
