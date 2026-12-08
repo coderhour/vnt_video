@@ -32,6 +32,9 @@ DATA = json.loads((HERE.parent / "challenges.json").read_text())
 AI = ROOT / ".claude/skills/math-ai"
 DATA.update(json.loads((AI / "challenges.json").read_text()))
 NEW = ("last-answer", "challenge")
+for _s, _z in json.loads((AI / "challenges_zh.json").read_text()).items():  # AI Math China cuts (no short)
+    DATA[_s + "-zh"] = {**DATA[_s], **_z}
+    assert len(DATA[_s + "-zh"]["explain"]) == len(DATA[_s]["steps"]), _s
 # Chinese twins (<slug>-zh): challenges_zh.json overrides the wording; answer/values come from English.
 for _s, _z in json.loads((HERE.parent / "challenges_zh.json").read_text()).items():
     _e = DATA[_s]
@@ -74,6 +77,7 @@ def chains():
     rows = [r for r in (AI / "episodes.md").read_text().splitlines() if re.match(r"\| \d+ \|", r)]
     out["AI Math"] = [m[1] for r in rows if (m := re.search(r"\| (\d{4}-\d\d-\d\d-[a-z0-9-]+) \|$", r))]
     AI_LAST.update({out["AI Math"][-1]} if out["AI Math"] and rows[-1].endswith(f"| {out['AI Math'][-1]} |") else set())
+    out["AI Math zh"] = [s + "-zh" for s in out["AI Math"] if (ROOT / "studio/src/videos" / (s + "-zh")).exists()]
     out["AMC 8 zh"] = [s + "-zh" for s in out.get("AMC 8", [])]
     out["AMC 10 zh"] = [s + "-zh" for s in out.get("AMC 10", [])]
     return out
@@ -169,7 +173,7 @@ def main():
             if slug not in DATA or (args and slug not in args) or not (ROOT / "studio/src/videos" / slug / "narration.json").exists():
                 continue
             prev = slugs[i - 1] if i and slugs[i - 1] in DATA else None
-            last = slug in AI_LAST if contest == "AI Math" else i == len(slugs) - 1
+            last = slug.removesuffix("-zh") in AI_LAST if contest.startswith("AI Math") else i == len(slugs) - 1
             apply(slug, contest, i + 1, prev, last=last)
             if "--tts" in sys.argv:
                 run_tts(slug)

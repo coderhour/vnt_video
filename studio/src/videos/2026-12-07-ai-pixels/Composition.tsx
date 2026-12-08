@@ -45,7 +45,7 @@ const ThumbB: React.FC = () => {
       <div style={{ position: 'relative', width: S, height: S, borderRadius: 30, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.55)' }}>
         <Img src={staticFile(`${SLUG}/cat-thumb.jpg`)} style={{ position: 'absolute', width: S, height: S, objectFit: 'cover' }} />
         <div style={{ position: 'absolute', left: S / 2, top: 0, width: S / 2, height: S, overflow: 'hidden', background: AI.bg0 }}>
-          <div style={{ position: 'absolute', left: -S / 2 }}><NumberGrid {...g} size={S} glow={false} tint={1} mosaic font={30} /></div>
+          <div style={{ position: 'absolute', left: -S / 2 }}><NumberGrid {...g} size={S} glow={false} tint={1} mosaic font={(19 * S) / 680} /></div>
         </div>
         <div style={{ position: 'absolute', left: S / 2 - 3, top: 0, width: 6, height: S, background: AI.glow, boxShadow: `0 0 24px 6px ${AI.glow}` }} />
       </div>
@@ -784,7 +784,7 @@ const Summary: SceneComponent = ({ scene }) => {
       <div style={{ position: 'absolute', left: 130, top: 150, width: S, height: S, borderRadius: 30, overflow: 'hidden', boxShadow: '0 20px 60px rgba(0,0,0,0.55)', ...fadeUp(f, 4) }}>
         <Img src={staticFile(`${SLUG}/cat-thumb.jpg`)} style={{ position: 'absolute', width: S, height: S, objectFit: 'cover' }} />
         <div style={{ position: 'absolute', left: S * p, top: 0, width: S * (1 - p), height: S, overflow: 'hidden', background: AI.bg0 }}>
-          <div style={{ position: 'absolute', left: -S * p }}><NumberGrid {...g} size={S} glow={false} tint={1} mosaic font={30} /></div>
+          <div style={{ position: 'absolute', left: -S * p }}><NumberGrid {...g} size={S} glow={false} tint={1} mosaic font={(19 * S) / 680} /></div>
         </div>
         <div style={{ position: 'absolute', left: S * p - 3, top: 0, width: 6, height: S, background: AI.glow, boxShadow: `0 0 24px 6px ${AI.glow}` }} />
       </div>
