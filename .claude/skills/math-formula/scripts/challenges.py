@@ -108,13 +108,19 @@ def apply(slug, contest, n, prev, last):
         assert len(pc["explain"]) == len(pc.get("steps", pc["explain"])), prev
         scenes.append({"id": "last-answer", "chapter": t["prev_ch"], "hold": 1,
                        "lines": [t["prev"], *pc["explain"]], "data": {**card(pc), **ui}})
+    ask = t["tail_last" if last else "tail"]
+    if contest.startswith("AI Math") and t["ui"] and not last:  # the voice said 想象 for 选项 in 3 of 3 takes
+        ask = "把你选的字母写在评论区，答案下期揭晓！"
     scenes.append({"id": "challenge", "chapter": t["ch"], "hold": 1,
-                   "lines": [t["intro"], c["say"], t["tail_last" if last else "tail"]],
+                   "lines": [t["intro"], c["say"], ask],
                    "data": {**card(c), "steps": [], "promise": t["promise_last" if last else "promise"], **ui}})
     nar["scenes"] = scenes + tail
     caps = {**(DATA[prev].get("captions", {}) if prev else {}), **c.get("captions", {})}  # spoken text -> caption (zh: digits on screen)
     if caps:
         nar.setdefault("captions", {}).update(caps)
+    if contest.startswith("AI Math") and nar.get("captions"):  # drop captions of lines that no longer exist
+        spoken = {l for sc in nar["scenes"] for l in sc["lines"]}
+        nar["captions"] = {k: v for k, v in nar["captions"].items() if k in spoken}
     p.write_text(json.dumps(nar, indent=1, ensure_ascii=False) + "\n")
 
     p = sdir / "short/narration.json"

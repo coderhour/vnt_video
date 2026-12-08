@@ -1,0 +1,240 @@
+{
+ "title": "How Does AI Turn Words Into Numbers? | The Math Behind AI",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "Math with words?",
+   "lines": [
+    "Puppy, minus dog, plus cat. <short pause> What could that equal?",
+    "It sounds silly. But AI really can do math with words."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "hello",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today, you'll put words on a map, and solve that puzzle by hand."
+   ]
+  },
+  {
+   "id": "recall",
+   "chapter": "Spelling won't work",
+   "lines": [
+    "Last time, we saw that a picture is just numbers to a computer.",
+    "Words are trickier. Say a chat app reads: I have a pet, blank.",
+    "Cat fits. Truck doesn't. How can a computer tell, using only numbers?"
+   ]
+  },
+  {
+   "id": "spelling",
+   "lines": [
+    "Could it use the spelling? Let's test that.",
+    "Cat and car differ by just one letter. But they mean totally different things!",
+    "Cat and kitten look really different. Yet they mean nearly the same thing.",
+    "So spelling won't help. The computer needs numbers for MEANING."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "map1",
+   "chapter": "A map of words",
+   "lines": [
+    "Here's the trick: put every word on a map, a coordinate plane.",
+    "Going across: is it a machine or an animal? Zero is machine, ten is animal.",
+    "Going up: how big is it? Zero is tiny, ten is huge.",
+    "A cat is an animal, and small. So cat goes at nine, two.",
+    "Nine across, then two up. Across always comes first.",
+    "A kitten is even smaller: nine, one. A dog is bigger: nine, four.",
+    "An elephant is huge: nine, nine.",
+    "Now the machines. Bike at one, three. Car at one, six. Truck at one, nine."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "map1-look",
+   "lines": [
+    "Now look. Cat and car, one letter apart, are on opposite sides of the map!",
+    "Cat and kitten sit right next door.",
+    "On a good word map, close in meaning means close on the map.",
+    "Words that fit I have a pet sit here: animals, and not too big.",
+    "Truck is far away, in the machine corner. So our map tells them apart!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Your turn! A new word lands at one, eight. Which word is its nearest neighbor?",
+    "Pause and find it, then comment your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "try1-answer",
+   "lines": [
+    "One across, then eight up.",
+    "Truck is one square away. Car is two. So truck is the nearest.",
+    "It's on the machine side. The new word is bus!",
+    "Careful: swap the numbers, and eight, one lands next to kitten!",
+    "A word's list of numbers like this has a name. We call it an embedding."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "map2",
+   "chapter": "Puppy minus dog plus cat",
+   "lines": [
+    "Now, back to our puzzle. It needs a new map, with two new directions.",
+    "Going across: cat-like or dog-like? Zero is all cat, ten is all dog.",
+    "Going up: how old? Babies are low, grown-ups are high.",
+    "Dog is at nine across, seven up. Puppy, a baby dog, is at nine across, three up.",
+    "And cat is at one, seven."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "move",
+   "lines": [
+    "Puppy minus dog means: what's the move from dog to puppy?",
+    "Subtract each coordinate. Nine minus nine is zero. Three minus seven is negative four.",
+    "So the move is zero across, four down. It turns a grown-up into a baby."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Plus cat means: make the same move, starting from cat. Where do you land?",
+    "Pause and work it out, then comment your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "try2-answer",
+   "lines": [
+    "Start at cat: one, seven. Move zero across, four down.",
+    "One plus zero is one. Seven minus four is three.",
+    "We land at one, three. <short pause> And who lives there?",
+    "A kitten! Our kitten from the first map!",
+    "Puppy minus dog plus cat equals kitten. You just did math with words!",
+    "On this map, grown-up to baby is the same move for both animals."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "scale",
+   "chapter": "Real word maps",
+   "lines": [
+    "Real AI systems build word maps like this too, just much bigger.",
+    "In 2013, a team of scientists made a program called word two vec that builds word maps.",
+    "Their paper describes a famous example: king, minus man, plus woman.",
+    "Leaving out king, man and woman, the closest word is <short pause> queen!",
+    "Their maps don't use just two directions. They use hundreds!",
+    "The AI learns those directions by itself, from huge amounts of text.",
+    "We picked two directions we can name. The AI's directions usually have no simple names."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "limit",
+   "lines": [
+    "One honest limit: maps like this one only have spots for words they've seen.",
+    "A made-up word, like flurbo, has no spot yet. So the map can't help."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "math-used",
+   "chapter": "The math you used",
+   "lines": [
+    "Look at all the math you just used.",
+    "The coordinate plane, with every point an ordered pair: across first, then up.",
+    "Moves, by subtracting and adding coordinates. Even a negative number!",
+    "It's the same math from your math class. And AI uses it on words!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "Ten times ten is one hundred pixels. But one hundred forgets the colors!",
+    "Each pixel has three numbers: red, green and blue. One hundred times three is three hundred.",
+    "Twenty and thirty add instead of multiply. One thousand multiplies ten three times. It's D!"
+   ],
+   "data": {
+    "question": "A color picture is 10 pixels wide and 10 pixels tall. How many numbers does the computer store for its colors?",
+    "choices": [
+     "20",
+     "30",
+     "100",
+     "300",
+     "1,000"
+    ],
+    "answer": "D",
+    "steps": [
+     "$10 \\times 10 = 100$ pixels",
+     "$100 \\times 3 = 300$",
+     "$20,\\ 30,\\ 1000$ ✗"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "On a word map, big is at three, nine, and small is at three, one. Tall is at six, eight. Make the move from big to small, starting at tall. Where do you land? A, zero, negative eight. B, six, zero. C, negative two, eight. D, six, sixteen. Or E, three, one.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "On a word map, big is at (3, 9) and small is at (3, 1). Tall is at (6, 8). Make the move from big to small, starting at tall. Where do you land?",
+    "choices": [
+     "(0, −8)",
+     "(6, 0)",
+     "(−2, 8)",
+     "(6, 16)",
+     "(3, 1)"
+    ],
+    "answer": "B",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "The big idea",
+   "lines": [
+    "So how does AI handle words? Each word gets a spot, and close meanings sit close.",
+    "Next time: how does AI measure how close two things are? See you there!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "A cat is an animal, and small. So cat goes at nine, two.": "A cat is an animal, and small. So cat goes at (9, 2).",
+  "A kitten is even smaller: nine, one. A dog is bigger: nine, four.": "A kitten is even smaller: (9, 1). A dog is bigger: (9, 4).",
+  "An elephant is huge: nine, nine.": "An elephant is huge: (9, 9).",
+  "Now the machines. Bike at one, three. Car at one, six. Truck at one, nine.": "Now the machines. Bike at (1, 3). Car at (1, 6). Truck at (1, 9).",
+  "Words are trickier. Say a chat app reads: I have a pet, blank.": "Words are trickier. Say a chat app reads: \"I have a pet ___\".",
+  "Your turn! A new word lands at one, eight. Which word is its nearest neighbor?": "Your turn! A new word lands at (1, 8). Which word is its nearest neighbor?",
+  "Dog is at nine across, seven up. Puppy, a baby dog, is at nine across, three up.": "Dog is at (9, 7). Puppy, a baby dog, is at (9, 3).",
+  "And cat is at one, seven.": "And cat is at (1, 7).",
+  "Start at cat: one, seven. Move zero across, four down.": "Start at cat: (1, 7). Move 0 across, 4 down.",
+  "Subtract each coordinate. Nine minus nine is zero. Three minus seven is negative four.": "Subtract each coordinate. 9 − 9 = 0. 3 − 7 = −4.",
+  "One plus zero is one. Seven minus four is three.": "1 + 0 = 1. 7 − 4 = 3.",
+  "We land at one, three. <short pause> And who lives there?": "We land at (1, 3). And who lives there?",
+  "Puppy minus dog plus cat equals kitten. You just did math with words!": "Puppy − dog + cat = kitten. You just did math with words!",
+  "Words that fit I have a pet sit here: animals, and not too big.": "Words that fit \"I have a pet\" sit here: animals, and not too big.",
+  "Careful: swap the numbers, and eight, one lands next to kitten!": "Careful: swap the numbers, and (8, 1) lands next to kitten!",
+  "On a word map, big is at three, nine, and small is at three, one. Tall is at six, eight. Make the move from big to small, starting at tall. Where do you land? A, zero, negative eight. B, six, zero. C, negative two, eight. D, six, sixteen. Or E, three, one.": "A (0, −8) · B (6, 0) · C (−2, 8) · D (6, 16) · E (3, 1)",
+  "In 2013, a team of scientists made a program called word two vec that builds word maps.": "In 2013, a team of scientists made a program called word2vec that builds word maps."
+ }
+}

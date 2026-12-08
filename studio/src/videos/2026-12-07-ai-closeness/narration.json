@@ -1,0 +1,216 @@
+{
+ "title": "How Apps Pick Your Next Song | The Math Behind AI",
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "Which song is closer?",
+   "lines": [
+    "You loved this song. Which song should the app play next?",
+    "Apps can put songs on a map. Song B is farther away, and C is six steps.",
+    "So C is closer, right? <short pause> Not so fast!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "hello",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today, you'll measure closeness two different ways, by hand, and watch the answer flip."
+   ]
+  },
+  {
+   "id": "song-map",
+   "chapter": "Songs on a map",
+   "lines": [
+    "Last time, we put words on a map, and close meant similar.",
+    "Songs can go on a map too. Today's big question: how do we measure close?",
+    "Going across: how energetic a song is, from zero, very calm, to ten, full of energy.",
+    "Going up: how happy it sounds, from zero, sad, to ten, very happy.",
+    "You liked Song A. It sits at two across, three up.",
+    "Song B is at five across, seven up. Song C is at eight across, three up.",
+    "This map is tiny and made up. In our version, the app plays the closest song."
+   ]
+  },
+  {
+   "id": "walking",
+   "chapter": "Walking distance",
+   "lines": [
+    "First way: walk along the grid lines, like walking city blocks.",
+    "From A to C, go across from two to eight. Eight minus two is six steps.",
+    "Up? Both songs are at three, so it's zero steps up.",
+    "Six plus zero: the walking distance to C is six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Your turn! What's the walking distance from A to B?",
+    "Pause and count the steps, then comment your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "try1-answer",
+   "lines": [
+    "Across: five minus two is three steps.",
+    "Up: seven minus three is four steps.",
+    "Three plus four is seven. Six beats seven, so by walking, Song C wins."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "straight",
+   "chapter": "Straight-line distance",
+   "lines": [
+    "But a bird doesn't walk along the blocks. It flies in a straight line.",
+    "Song C is on the same row as A, so the straight line to it is still six.",
+    "The line to B cuts the corner, so it's shorter than seven. But how much?",
+    "The across and up paths meet at a square corner. That makes a right triangle."
+   ]
+  },
+  {
+   "id": "squares",
+   "chapter": "Squares on the sides",
+   "lines": [
+    "Here's the trick: build a square on each side of the triangle.",
+    "The square on the three-step side holds three times three: nine small squares.",
+    "The square on the four-step side holds four times four: sixteen.",
+    "Now the big square on the slanted side. It holds nine plus sixteen: twenty-five!",
+    "Its side times itself is twenty-five. Five times five is twenty-five, so it's five!",
+    "This works for every right triangle. It's called the Pythagorean theorem."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "flip",
+   "chapter": "The answer flips",
+   "lines": [
+    "So, which song is closer? Walking, C is six and B is seven.",
+    "But in a straight line, B is five and C is six. Now B wins!",
+    "Same songs, same map. Only the way we measured changed.",
+    "Choosing how to measure close is part of an AI engineer's job."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": "Try the trick",
+   "lines": [
+    "Your turn! Two songs are six across and eight up apart.",
+    "What's the straight-line distance? Pause and build the squares, then comment your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "try2-answer",
+   "lines": [
+    "Six times six is thirty-six. Eight times eight is sixty-four.",
+    "Add them: thirty-six plus sixty-four is one hundred.",
+    "Ten times ten is one hundred, so the straight line is ten.",
+    "Not fourteen! Six plus eight is the walking distance."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "scale",
+   "chapter": "More directions",
+   "lines": [
+    "Real songs need more than two numbers. Let's add a third: how loud a song is.",
+    "Now the map becomes a box, and every song floats inside it.",
+    "Say two songs differ by two, three and six.",
+    "Square each one: four, nine and thirty-six. Add them up: forty-nine.",
+    "Seven times seven is forty-nine, so they're seven apart. Same trick, one more square!",
+    "Real apps describe each song with many more numbers than three.",
+    "Nobody can draw that map. But the computer still squares and adds, number by number.",
+    "That's one way to measure close. Engineers have other ways too, and test which works best."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "limit",
+   "chapter": "Where it breaks",
+   "lines": [
+    "Here's a problem. What if the app only ever plays the closest song?",
+    "You'd hear the same kind of song, again and again.",
+    "So a good song picker can also mix in something a bit farther away: something new."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "math-used",
+   "chapter": "The math you used",
+   "lines": [
+    "Look at all the math you just used.",
+    "Coordinates, to put songs on a map. Subtracting, to count steps across and up.",
+    "Adding, for walking distance. Squares and the Pythagorean theorem, for straight lines.",
+    "It's the same math from your math class, and it can pick your next song."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "From big to small: zero across, and one minus nine is negative eight. So, eight down.",
+    "Same move from tall: six plus zero is six, eight minus eight is zero. We land at six, zero.",
+    "A is just the move. C moves the wrong number. D goes up. E is just small. The answer is B!"
+   ],
+   "data": {
+    "question": "On a word map, big is at (3, 9) and small is at (3, 1). Tall is at (6, 8). Make the move from big to small, starting at tall. Where do you land?",
+    "choices": [
+     "(0, −8)",
+     "(6, 0)",
+     "(−2, 8)",
+     "(6, 16)",
+     "(3, 1)"
+    ],
+    "answer": "B",
+    "steps": [
+     "$(3,1)-(3,9) = (0,-8)$",
+     "$(6,8)+(0,-8) = (6,0)$",
+     "$A,\\ C,\\ D,\\ E$ ✗"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "Songs get three numbers: energy, happiness and loudness. Song P is at one, two, one, and Song Q is at three, eight, ten. How far apart are they in a straight line? A, nine. B, eleven. C, seventeen. D, eighty-one. Or E, one hundred twenty-one.",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "Songs get three numbers: energy, happiness and loudness. Song P is at (1, 2, 1) and Song Q is at (3, 8, 10). How far apart are they in a straight line?",
+    "choices": [
+     "9",
+     "11",
+     "17",
+     "81",
+     "121"
+    ],
+    "answer": "B",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "The big idea",
+   "lines": [
+    "So how does an app find a song like yours? It measures distance on a map.",
+    "Next time, meet the tiny decider inside an AI. Keep measuring!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "Songs get three numbers: energy, happiness and loudness. Song P is at one, two, one, and Song Q is at three, eight, ten. How far apart are they in a straight line? A, nine. B, eleven. C, seventeen. D, eighty-one. Or E, one hundred twenty-one.": "A 9 · B 11 · C 17 · D 81 · E 121"
+ }
+}

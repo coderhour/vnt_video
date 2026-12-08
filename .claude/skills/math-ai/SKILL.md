@@ -21,6 +21,16 @@ mechanics) except where this file differs. The series list with status is `episo
 - Not exported to the Vantee app (no `question_id` → `export_vnt.py` skips it).
 - **Click appeal is the top priority** of this series (§ Packaging first). A great episode nobody clicks teaches nobody.
 
+## Pipeline per episode (eps 2–5 were made this way, 2026-12-07)
+1. Main session: the episode design (AI idea, school math, toy data, try-its, challenge, honest limit, next tease,
+   thumbnail direction) + fetched sources for any real-world fact.
+2. One Opus author per episode with `author-brief.md` (beside this file): packaging, verify.py, EN + zh narration,
+   builder brief, meta, challenge (in `videos/<slug>/challenge.json` + `challenge_check.py`). Main session reads every
+   script, then merges the challenges into `challenges*.json` / `challenges_verify.py` and runs
+   `challenges.py <slugs incl. -zh>` (each episode answers the previous one, so merge all before building).
+3. One Sonnet builder per episode: images, voice, scenes, stills, thumbnails, render; then the zh twin.
+4. One Opus reviewer per episode (both languages); fixes back to the builder.
+
 ## Wiring (done with ep 1)
 `tools/youtube.py`: contest "AI Math" (from meta `contest`) → tags default, `AI_MATH_FOOTER` (no MAA line), playlists
 "The Math Inside AI: …" (full episodes, appended in publish order: publish in episode order) and "The Math Inside AI ·
@@ -128,6 +138,17 @@ stands apart from the light AMC thumbnails:
   colour); "every number on THIS grid" (zeros stay zero when halved). The description's first line must be a question
   the episode actually answers (not "how does AI know it's a cat", which the series answers later). A promise line
   ("you'll do X by hand") must match the try-its. Every "computers love X" needs its reason in kid words.
+- Eps 2–5 (challenge chain): a challenge must use numbers inside the episode's own scales (ep 3's (6, 14) was off a
+  0–10 map) and must not reuse a try-it's numbers (6-8-10 twice let kids answer from memory); no slip may land on the
+  right answer (ep 4: "add the inputs" also gave 7). `steps` rows ≤ ~22 characters each (the last-answer card cuts
+  longer ones) and they show every number the explanation says; explanation lines ≤ 100 characters (EN) / 40 hanzi (zh),
+  naming wrong choices by letter. The spoken challenge line's caption = the choices only ("A 20 · B 30 · …").
+  zh: say coordinates as "横3、竖9" (the voice reads "3，9" as 三逗号九); a term introduced in one zh episode keeps its
+  name in the next (小判断器).
+- A challenge states every direction it relies on ("from big to small", not "the same move"): a reversed reading
+  must not defend a wrong choice. zh `steps` with words go in `challenges_zh.json` (else English shows in the zh card).
+- Try-it pause lines: "Pause and …, then comment your answer!" (pause first). Every zh coordinate is said 横/竖,
+  in the episode lines too, not just the challenge. A fill-in blank must not be decided by grammar (zh measure words).
 - Numbers in the AI view under ~30 px are texture on a phone: dim all cells except the ones the line talks about.
 - AI-generated photos (`gen_image.py`) are called "photo" on screen: tick YouTube's altered/synthetic content box if asked,
   and say "AI-generated image" in the description footer of the episode.
