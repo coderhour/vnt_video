@@ -370,7 +370,8 @@ function render() {
   const strategy = v => `${v.contest} Core Strategies${zh(v)}`;
   const series = v => v.formula ? formula(v) : v.strategy ? strategy(v) : !v.short?.challenge && !zh(v) ? 'No short' : `${contest(v)}${zh(v)} challenges`;
   // A Chinese video shows its English twin's challenge # (a zh short reuses that number anyway).
-  const chal = v => v.short?.challenge ?? (v.slug.endsWith('-zh') ? videos.find(e => e.slug === v.slug.slice(0, -3))?.short?.challenge : undefined);
+  const bySlug = new Map(videos.map(v => [v.slug, v]));
+  const chal = v => v.short?.challenge ?? (v.slug.endsWith('-zh') ? bySlug.get(v.slug.slice(0, -3))?.short?.challenge : undefined);
   const num = v => +(v.title?.match(/#(\d+)/)?.[1] ?? 1e9);  // "#N" in a title: the order inside a named folder
   const banks = Map.groupBy(bySeries ? [...shown].sort((a, b) => (chal(a) ?? 1e9) - (chal(b) ?? 1e9)) : shown,
     v => v.folder || (bySeries ? series(v) : v.question_id?.split(':')[0] || (v.formula ? formula(v) : v.strategy ? strategy(v) : 'Other')));  // meta.json "folder" pins a video to a named folder
@@ -474,7 +475,9 @@ function render() {
     ...(v.short?.retention ? [retentionCard(v.short.retention, 'short')] : []),
     el('section', { className: 'card' }, el('h2', {}, 'Publish metadata'), copyTable(publishFields(v))),
     ...(v.video_cn || v.short_video_cn || v.cn || v.covers.length ? [cnSection(v)] : []),
-    el('details', { className: 'card' }, el('summary', {}, 'Script'), el('pre', {}, v.script || '(no script.md)')));
+    el('details', { className: 'card', ontoggle: e => { const pre = e.target.querySelector('pre'); if (e.target.open && !pre.textContent)
+      fetch(`/videos/${encodeURIComponent(v.slug)}/script.md`).then(r => r.ok ? r.text() : '(no script.md)').then(t => pre.textContent = t); } },
+      el('summary', {}, 'Script'), el('pre')));
 }
 
 addEventListener('hashchange', () => { render(); main.scrollTop = 0; });

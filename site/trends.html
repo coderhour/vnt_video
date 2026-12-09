@@ -39,6 +39,8 @@
   .yt img { width: 120px; border-radius: 6px; }
   .clip { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
   .clip p { margin: 4px 0 0; font-size: 13px; color: var(--muted); white-space: pre-wrap; max-height: 4.5em; overflow: hidden; }
+  .clip p.full { max-height: none; color: var(--ink); }
+  .more { border: 0; background: none; color: var(--accent); padding: 2px 0; font-size: 13px; }
   .tag { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 9px; background: var(--accent-soft); margin-right: 6px; }
   .x { border: 0; background: none; color: var(--muted); font-size: 18px; padding: 0 6px; }
   .brief { white-space: pre-wrap; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
@@ -71,6 +73,15 @@
     </form>
     <div class="muted">Each search uses 100 of the channel's 10,000 daily API units (an upload uses ~1,600). "Save" keeps the video plus its 40 top comments.</div>
     <div id="yt"></div>
+  </section>
+
+  <section>
+    <h2>2b. Ask agy (web search)</h2>
+    <form class="row" id="agyf">
+      <input type="search" id="aq" placeholder="keywords, e.g. AMC 8 prep, kid hates math" required>
+      <button class="primary" id="agyb">Search the web</button>
+    </form>
+    <div class="muted">agy (Antigravity, Google search) looks up the past month's discussions (~1 min) and saves its answer as a clip below.</div>
   </section>
 
   <section>
@@ -127,6 +138,14 @@ $('ytf').onsubmit = async e => {
   } catch (e) { $('yt').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 };
 
+$('agyf').onsubmit = async e => {
+  e.preventDefault();
+  $('agyb').disabled = true; $('agyb').textContent = 'Searching…';
+  try { const c = await api('agy', {q: $('aq').value}); toast('Saved: ' + c.title); load(); }
+  catch (e) { toast(e.message); }
+  finally { $('agyb').disabled = false; $('agyb').textContent = 'Search the web'; }
+};
+
 async function ytSave(b) {
   b.disabled = true;
   try { await api('yt-save', {id: b.dataset.id}); b.textContent = 'Saved ✓'; load(); } catch (e) { b.disabled = false; toast(e.message); }
@@ -134,6 +153,14 @@ async function ytSave(b) {
 
 const picked = () => [...document.querySelectorAll('#clips input:checked')].map(i => i.value);
 function pick(on) { if (on !== null) document.querySelectorAll('#clips input').forEach(i => i.checked = on); $('count').textContent = picked().length + ' selected'; }
+
+async function more(b, id) {
+  const p = b.previousElementSibling;
+  if (p.classList.toggle('full')) {
+    b.textContent = 'Show less';
+    if (!p.dataset.loaded) { p.textContent = (await (await fetch('/api/trends/clip/' + id)).json()).text; p.dataset.loaded = 1; }
+  } else b.textContent = 'Show full clip';
+}
 
 async function del(id) { if (confirm('Delete this clip?')) { await api('delete', {id}); load(); } }
 
@@ -146,7 +173,7 @@ async function load() {
   $('clips').innerHTML = d.clips.map(c => `<label class="clip"><input type="checkbox" value="${esc(c.id)}" ${keep.has(c.id) ? 'checked' : ''} onchange="pick(null)">
     <div><span class="tag">${esc(c.source)}</span><a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>
       <div class="muted">${esc(c.by)} · ${esc(c.at.slice(0, 16).replace('T', ' '))} · ${n(c.chars)} chars${c.stats ? ` · ${n(c.stats.views)} views · ${n(c.stats.comments)} comments` : ''}</div>
-      <p>${esc(c.text)}</p></div>
+      <p>${esc(c.text)}</p><button type="button" class="more" onclick="event.preventDefault(); more(this, '${esc(c.id)}')">Show full clip</button></div>
     <button type="button" class="x" title="Delete" onclick="event.preventDefault(); del('${esc(c.id)}')">×</button></label>`).join('') || '<p class="muted">No clips yet.</p>';
   pick(null);
   $('briefs').innerHTML = d.briefs.map(b => `<details class="brief" ${b === d.briefs[0] ? 'open' : ''}><summary><b>${esc(b.id)}</b> <span class="muted">${esc((b.text.match(/^<!-- (.*?) -->/) || [])[1] || '')}</span></summary><p><a href="/site/jobs.html#prompt=${encodeURIComponent(b.text.replace(/^<!--.*?-->\n/, ''))}">Make a job from this brief →</a> <span class="muted">(then cut it down to the angle you want)</span></p>${md(b.text)}</details>`).join('');

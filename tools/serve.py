@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local preview server for videos/. Usage: python3 tools/serve.py [port]"""
 import base64
+import gzip
 import json
 import posixpath
 import re
@@ -65,10 +66,8 @@ def list_videos():
             v = json.loads(meta.read_text())
         except json.JSONDecodeError as e:
             v = {"title": f"{d.name} (bad meta.json: {e})"}
-        script = d / "script.md"
         v.update(
-            slug=d.name,
-            script=script.read_text() if script.exists() else "",
+            slug=d.name,  # script.md is fetched by the page when opened (/videos/<slug>/script.md), not sent for all 1000+
             video=f"/videos/{d.name}/video.mp4" if (d / "video.mp4").exists() else None,
             # no video.mp4 yet: the site plays the Remotion source instead (player_bundle), marked not publishable
             player=f"/player/{d.name}.js" if (STUDIO / "src/videos" / d.name / "Composition.tsx").is_file() else None,
@@ -313,10 +312,14 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/trends":  # clips (text cut for the list) + the latest briefs
             return self.send_json({"clips": [{**c, "text": c["text"][:600], "chars": len(c["text"])} for c in reversed(trends.clips())],
                                    "briefs": trends.briefs()})
+        if m := re.fullmatch(r"/api/trends/clip/(\w+)", path):  # one clip's full text
+            c = next((c for c in trends.clips() if c["id"] == m[1]), None)
+            return self.send_json(c) if c else self.send_error(404)
         if path == "/api/videos":
-            body = json.dumps(list_videos()).encode()
+            body = gzip.compress(json.dumps(list_videos()).encode(), 5)  # ~4 MB of text; every browser accepts gzip
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Encoding", "gzip")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -492,6 +495,8 @@ class Handler(SimpleHTTPRequestHandler):
             elif act == "yt-search":
                 body = trends.yt_search(str(d["q"])[:200], d.get("order") if d.get("order") in ("viewCount", "relevance", "date") else "viewCount",
                                         min(max(int(d.get("days", 30)), 1), 365))
+            elif act == "agy":  # blocks ~1 min
+                body = trends.agy_search(self.user(), str(d["q"])[:200])
             elif act == "yt-save":
                 body = trends.yt_save(self.user(), str(d["id"]))
             elif act == "/api/jobs/start":
