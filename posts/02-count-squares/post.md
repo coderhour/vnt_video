@@ -8,21 +8,26 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 ## Day 1: post the question (no answer, no link)
 
 **Facebook Page** (photo post, `question-en.png`):
-> How many squares do you see? 🟩
-> Count carefully, then comment your number 👇
-> #math #puzzle #brainteaser
+> A 3rd-grade math question most adults get wrong 🤔
+>
+> How many squares are in this picture? Count every size. 🟩
+>
+> Comment your answer, then try it on your kids or grandkids 👇
+> #math #puzzle #parenting #homeschool
 
 **YouTube Posts** (image post, `question-en.png`):
-> How many squares are in this picture? Comment your count, I'll post the answer tomorrow 👇
+> 3rd-grade math, and most adults get it wrong: How many squares are in this picture? Count every size. 🟩 Comment your answer, then try it on your kids. Solution tomorrow 👇
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 一个井字格，有几个正方形？
 
 Text:
-> 看着简单，数对的人不多。
-> 先别看评论，把你数的个数写下来 👇
+> 三年级的数学题，很多大人都答错。
+> 图中一共有几个正方形？大的小的都要数。
+> 先别看评论，把答案写下来 👇
+> 再拿去考考家里的孩子，看谁先答对。
 > 明天公布答案。
-> #数学思维 #小学数学 #趣味数学 #一起来烧脑
+> #数学思维 #小学数学 #趣味数学 #一起来烧脑 #亲子数学
 
 Don't reply "wrong" to anyone on day 1: the argument in the comments is what spreads the post.
 
@@ -30,10 +35,12 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 14, not 9! There are 9 small squares, 4 medium 2×2 squares and 1 big 3×3 square: 9 + 4 + 1 = 14.
+> Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：14个，不是9个！9个小正方形，4个 2×2 的中正方形，1个 3×3 的大正方形：9 + 4 + 1 = 14。
+> 今晚考考家里的孩子，看看他们能不能答对！
 
 ## What to note after 48 hours
 
@@ -44,3 +51,4 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
+Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.

@@ -328,10 +328,9 @@ POSTS = [
                  a_top="<i>x</i> = <g>75°</g>, not 90°", a_sub="In 30 minutes the hour hand moves<br>halfway from 3 to 4: half of 30° = <r>15°</r>.", a_box="90° − 15° = 75°"),
          zh=dict(q_top="现在是 <b>3点30分</b>", q_sub="时针和分针的夹角 <i>x</i> 是多少度？", q_box="<i>x</i> = ?",
                  a_top="<i>x</i> = <g>75°</g>，不是 90°", a_sub="30分钟里，时针从3走向4，走了一半：<br>30° 的一半 = <r>15°</r>", a_box="90° − 15° = 75°"),
-         fb="Quick one: it's 3:30. What's the angle between the clock hands? 🕞\nNo calculator. Comment your answer 👇\n#math #puzzle #brainteaser",
-         yt="It's 3:30. What's the angle x between the clock hands? Comment your answer, I'll post the solution tomorrow 👇",
          xhs_title="3点30分，时针和分针夹角是多少度？",
-         xhs="不用纸笔，看图就能算。\n先别看评论，把你的答案写下来 👇\n明天公布答案和解法。\n#数学思维 #小学数学 #趣味数学 #一起来烧脑",
+         grade=4, grade_zh="四年级", ask_en="It's 3:30. What's the angle between the clock hands? 🕞", ask_zh="3点30分，时针和分针的夹角是多少度？",
+         tags_zh="#数学思维 #小学数学 #趣味数学 #一起来烧脑 #亲子数学",
          ans_en="Answer: 75°, not 90°! In 30 minutes the hour hand moves halfway from 3 to 4, which is half of 30° = 15°. So 90° − 15° = 75°.",
          ans_zh="答案：75°，不是 90°！30分钟里时针从3走到3和4的正中间，走了30°的一半 = 15°，所以 90° − 15° = 75°。"),
 
@@ -342,10 +341,9 @@ POSTS = [
                  a_top="<g>14</g> squares, not 9", a_sub="The big ones count too: four 2×2 squares<br>and the whole 3×3 square.", a_box="9 + 4 + 1 = 14"),
          zh=dict(q_top="图中有几个<b>正方形</b>？", q_sub="大的小的都要数。", q_box="? 个",
                  a_top="<g>14</g> 个，不是 9 个", a_sub="大正方形也要算：4个 2×2，<br>还有1个 3×3。", a_box="9 + 4 + 1 = 14"),
-         fb="How many squares do you see? 🟩\nCount carefully, then comment your number 👇\n#math #puzzle #brainteaser",
-         yt="How many squares are in this picture? Comment your count, I'll post the answer tomorrow 👇",
          xhs_title="一个井字格，有几个正方形？",
-         xhs="看着简单，数对的人不多。\n先别看评论，把你数的个数写下来 👇\n明天公布答案。\n#数学思维 #小学数学 #趣味数学 #一起来烧脑",
+         grade=3, grade_zh="三年级", ask_en="How many squares are in this picture? Count every size. 🟩", ask_zh="图中一共有几个正方形？大的小的都要数。",
+         tags_zh="#数学思维 #小学数学 #趣味数学 #一起来烧脑 #亲子数学",
          ans_en="Answer: 14, not 9! There are 9 small squares, 4 medium 2×2 squares and 1 big 3×3 square: 9 + 4 + 1 = 14.",
          ans_zh="答案：14个，不是9个！9个小正方形，4个 2×2 的中正方形，1个 3×3 的大正方形：9 + 4 + 1 = 14。"),
 
@@ -356,10 +354,9 @@ POSTS = [
                  a_top="Ball = <g>5¢</g>, not 10¢", a_sub="If the ball were 10¢, the bat would be $1.10<br>and together they'd cost <r>$1.20</r>.", a_box="5¢ + $1.05 = $1.10"),
          zh=dict(q_top="球拍和球一共 <b>1.10元</b>", q_sub="球拍比球贵 1元。<br>球多少钱？", q_box="球 = ?",
                  a_top="球 = <g>0.05元</g>，不是 0.10元", a_sub="如果球是0.10元，球拍就是1.10元，<br>加起来是 <r>1.20元</r>。", a_box="0.05 + 1.05 = 1.10"),
-         fb="A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? ⚾\nGo with your first answer 👇\n#math #puzzle #brainteaser",
-         yt="A bat and a ball cost $1.10. The bat costs $1.00 more than the ball. How much is the ball? Comment your answer, solution tomorrow 👇",
          xhs_title="球拍和球一共1.10元，球多少钱？",
-         xhs="球拍比球贵1元。\n凭第一感觉回答，写在评论区 👇\n明天公布答案。\n#数学思维 #小学数学 #趣味数学 #一起来烧脑",
+         grade=6, grade_zh="五年级", ask_en="A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much is the ball? ⚾", ask_zh="球拍和球一共1.10元，球拍比球贵1元。球多少钱？",
+         tags_zh="#数学思维 #小学数学 #趣味数学 #一起来烧脑 #亲子数学",
          ans_en="Answer: 5¢, not 10¢! If the ball is 10¢, the bat is $1.10 and the total is $1.20. With a 5¢ ball, the bat is $1.05: $1.05 − 5¢ = $1.00 more, and 5¢ + $1.05 = $1.10.",
          ans_zh="答案：0.05元，不是0.10元！如果球是0.10元，球拍就是1.10元，加起来1.20元。球0.05元、球拍1.05元：贵1元，加起来正好1.10元。"),
 
@@ -370,10 +367,9 @@ POSTS = [
                  a_top="<i>x</i> = <g>110°</g>, not 70°", a_sub="70° is the inside angle. <i>x</i> and 70° make<br>a straight line: 180° − 70° = 110°.", a_box="<i>x</i> = 50° + 60° = 110°"),
          zh=dict(q_top="求角 <i>x</i>", q_sub="三角形的两个角是 50° 和 60°，<br><i>x</i> 在三角形外面，靠着直线。", q_box="<i>x</i> = ?",
                  a_top="<i>x</i> = <g>110°</g>，不是 70°", a_sub="70° 是里面的角。<i>x</i> 和 70° 拼成一条直线：<br>180° − 70° = 110°", a_box="<i>x</i> = 50° + 60° = 110°"),
-         fb="Geometry test: find x 📐\nThe triangle's angles are 50° and 60°. Comment your answer 👇\n#geometry #math #puzzle",
-         yt="Find the angle x. The triangle's angles are 50° and 60°, and x is outside on the straight line. Comment your answer, solution tomorrow 👇",
          xhs_title="三角形外面的角 x 是多少度？",
-         xhs="三角形两个角是50°和60°。\n先别看评论，把答案写下来 👇\n明天公布答案和一个秒算的方法。\n#数学思维 #小学数学 #几何 #一起来烧脑",
+         grade=8, grade_zh="四年级", ask_en="A triangle has angles of 50° and 60°. Find the outside angle x. 📐", ask_zh="三角形的两个角是50°和60°，外面的角 x 是多少度？",
+         tags_zh="#数学思维 #小学数学 #几何 #一起来烧脑 #亲子数学",
          ans_en="Answer: 110°, not 70°! The third inside angle is 180° − 50° − 60° = 70°, and x sits next to it on a straight line: 180° − 70° = 110°. Shortcut: an outside angle = the two far inside angles added, 50° + 60°.",
          ans_zh="答案：110°，不是70°！第三个内角是 180° − 50° − 60° = 70°，x 和它拼成平角：180° − 70° = 110°。秒算：外角 = 不相邻的两个内角之和，50° + 60° = 110°。"),
 
@@ -384,10 +380,9 @@ POSTS = [
                  a_top="<g>21</g>, not 1", a_sub="Multiply before you add:<br>20 × 0 = <r>0</r> comes first.", a_box="= 21"),
          zh=dict(q_top="<b>5秒</b>算出来", q_sub="只有一个答案是对的。", q_box="= ?",
                  a_top="<g>21</g>，不是 1", a_sub="先乘除，后加减：<br>先算 20 × 0 = <r>0</r>。", a_box="= 21"),
-         fb="20 + 20 × 0 + 1 = ?\nNo calculator. Comment your answer 👇\n#math #puzzle #brainteaser",
-         yt="20 + 20 × 0 + 1 = ? Comment your answer, I'll post the solution tomorrow 👇",
          xhs_title="20 + 20 × 0 + 1 = ？",
-         xhs="5秒内说出答案。\n先别看评论，把你的答案写下来 👇\n明天公布答案。\n#数学思维 #小学数学 #运算顺序 #一起来烧脑",
+         grade=5, grade_zh="四年级", ask_en="20 + 20 × 0 + 1 = ? No calculator!", ask_zh="20 + 20 × 0 + 1 = ？不用计算器。",
+         tags_zh="#数学思维 #小学数学 #运算顺序 #一起来烧脑 #亲子数学",
          ans_en="Answer: 21, not 1! Multiply before you add, so 20 × 0 = 0 comes first. Then 20 + 0 + 1 = 21.",
          ans_zh="答案：21，不是1！先乘除后加减，先算 20 × 0 = 0，再算 20 + 0 + 1 = 21。"),
 
@@ -398,10 +393,9 @@ POSTS = [
                  a_top="<g>6</g> posts, not 5", a_sub="20 ÷ 4 = 5 counts the <b>gaps</b>.<br>There's always one more post than gaps.", a_box="5 gaps → 6 posts"),
          zh=dict(q_top="<b>20米</b>长的篱笆", q_sub="每隔4米立一根柱子，两头都要立。<br>一共几根柱子？", q_box="? 根",
                  a_top="<g>6</g> 根，不是 5 根", a_sub="20 ÷ 4 = 5 数的是<b>间隔</b>。<br>两头都立，柱子比间隔多一根。", a_box="5个间隔 → 6根"),
-         fb="A fence is 20 m long. There's a post every 4 m, including both ends. How many posts? 🪵\nComment your answer 👇\n#math #puzzle #brainteaser",
-         yt="A 20 m fence has a post every 4 m, including both ends. How many posts? Comment your answer, solution tomorrow 👇",
          xhs_title="20米篱笆，每4米一根柱子，几根？",
-         xhs="两头都要立柱子。\n先别看评论，把答案写下来 👇\n明天公布答案。\n#数学思维 #小学数学 #植树问题 #一起来烧脑",
+         grade=4, grade_zh="五年级", ask_en="A 20 m fence has a post every 4 m, including both ends. How many posts? 🪵", ask_zh="20米长的篱笆，每隔4米立一根柱子，两头都立。一共几根？",
+         tags_zh="#数学思维 #小学数学 #植树问题 #一起来烧脑 #亲子数学",
          ans_en="Answer: 6, not 5! 20 ÷ 4 = 5 counts the gaps between posts. With a post at both ends there's one more post than gaps: 6.",
          ans_zh="答案：6根，不是5根！20 ÷ 4 = 5 算的是间隔数。两头都立柱子，柱子数 = 间隔数 + 1 = 6。"),
 
@@ -412,10 +406,9 @@ POSTS = [
                  a_top="<g>1/8</g>, not 1/4", a_sub="The 4 pieces aren't equal. Cut the square into<br>8 pieces the size of the green one.", a_box="1/2 × 1/2 × 1/2 = 1/8"),
          zh=dict(q_top="阴影占正方形的<b>几分之几</b>？", q_sub="正方形被分成了4块。", q_box="= ?",
                  a_top="<g>1/8</g>，不是 1/4", a_sub="这4块大小不一样。把正方形分成<br>和绿色一样大的块，一共8块。", a_box="1/2 × 1/2 × 1/2 = 1/8"),
-         fb="What fraction of the square is shaded? 🟩\nComment your answer 👇\n#math #puzzle #brainteaser",
-         yt="What fraction of the square is shaded? Comment your answer, I'll post the solution tomorrow 👇",
          xhs_title="阴影部分占几分之几？",
-         xhs="正方形被分成了4块。\n先别看评论，把答案写下来 👇\n明天公布答案。\n#数学思维 #小学数学 #分数 #一起来烧脑",
+         grade=4, grade_zh="五年级", ask_en="What fraction of the square is shaded? 🟩", ask_zh="阴影部分占正方形的几分之几？",
+         tags_zh="#数学思维 #小学数学 #分数 #一起来烧脑 #亲子数学",
          ans_en="Answer: 1/8, not 1/4! The 4 pieces aren't the same size. The right half is cut in half (1/4), and that quarter is cut in half again: 1/2 × 1/2 × 1/2 = 1/8.",
          ans_zh="答案：1/8，不是1/4！这4块不一样大。右半边再分一半是1/4，这1/4再分一半是1/8：1/2 × 1/2 × 1/2 = 1/8。"),
 
@@ -426,10 +419,9 @@ POSTS = [
                  a_top="<g>$75</g>, not $100", a_sub="The −50% is taken from <b>$150</b>, not from $100:<br>half of 150 is 75.", a_box="100 → 150 → 75"),
          zh=dict(q_top="一件 <b>100元</b> 的外套", q_sub="先涨价 50%，<br>再按新价格降价 50%。", q_box="现在 = ?",
                  a_top="<g>75元</g>，不是 100元", a_sub="降价50%是从 <b>150元</b> 降，不是从100元：<br>150 的一半是 75。", a_box="100 → 150 → 75"),
-         fb="A $100 jacket goes up 50%. Then the new price goes down 50%. What does it cost now? 🧥\nComment your answer 👇\n#math #puzzle #brainteaser",
-         yt="A $100 jacket goes up 50%, then down 50%. What's the price now? Comment your answer, solution tomorrow 👇",
          xhs_title="先涨50%再降50%，价格回到原价了吗？",
-         xhs="一件100元的外套，先涨价50%，再降价50%。\n现在多少钱？答案写在评论区 👇\n明天公布答案。\n#数学思维 #小学数学 #百分数 #一起来烧脑",
+         grade=7, grade_zh="六年级", ask_en="A $100 jacket goes up 50%. Then the new price goes down 50%. What does it cost now? 🧥", ask_zh="一件100元的外套，先涨价50%，再按新价格降价50%。现在多少钱？",
+         tags_zh="#数学思维 #小学数学 #百分数 #一起来烧脑 #亲子数学",
          ans_en="Answer: $75, not $100! Up 50%: $100 + $50 = $150. Down 50% of the NEW price: $150 − $75 = $75.",
          ans_zh="答案：75元，不是100元！涨50%：100 + 50 = 150元。再降新价格的50%：150 − 75 = 75元。"),
 
@@ -440,10 +432,9 @@ POSTS = [
                  a_top="<g>28</g> minutes, not 24", a_sub="Count the <b>cuts</b>, not the pieces:<br>4 pieces = 3 cuts, so each cut takes 4 min.", a_box="7 cuts × 4 = 28"),
          zh=dict(q_top="把木头锯成 <b>4段</b>，用12分钟", q_sub="速度不变，锯成 <b>8段</b> 要几分钟？", q_box="? 分钟",
                  a_top="<g>28</g> 分钟，不是 24", a_sub="要数<b>锯了几刀</b>，不是几段：<br>4段只要锯3刀，每刀4分钟。", a_box="7刀 × 4 = 28"),
-         fb="It takes 12 minutes to cut a log into 4 pieces. At the same speed, how long to cut a log into 8 pieces? 🪚\nComment your answer 👇\n#math #puzzle #brainteaser",
-         yt="Cutting a log into 4 pieces takes 12 minutes. How long for 8 pieces at the same speed? Comment your answer, solution tomorrow 👇",
          xhs_title="锯成4段要12分钟，锯成8段要几分钟？",
-         xhs="速度不变。不是24分钟哦～\n先别看评论，把答案写下来 👇\n明天公布答案。\n#数学思维 #小学数学 #锯木头问题 #一起来烧脑",
+         grade=4, grade_zh="五年级", ask_en="Cutting a log into 4 pieces takes 12 minutes. At the same speed, how long for 8 pieces? 🪚", ask_zh="把木头锯成4段要12分钟。速度不变，锯成8段要几分钟？",
+         tags_zh="#数学思维 #小学数学 #锯木头问题 #一起来烧脑 #亲子数学",
          ans_en="Answer: 28 minutes, not 24! 4 pieces need only 3 cuts, so each cut takes 12 ÷ 3 = 4 minutes. 8 pieces need 7 cuts: 7 × 4 = 28 minutes.",
          ans_zh="答案：28分钟，不是24分钟！锯成4段只要锯3刀，每刀 12 ÷ 3 = 4 分钟。锯成8段要锯7刀：7 × 4 = 28 分钟。"),
 
@@ -454,10 +445,9 @@ POSTS = [
                  a_top="<g>4</g> times, not 2", a_sub="The side doubles in <b>both</b> directions:<br>2 × 2 = 4.", a_box="36 = 4 × 9"),
          zh=dict(q_top="正方形的边长<b>扩大到2倍</b>", q_sub="面积扩大到几倍？", q_box="面积 × ?",
                  a_top="<g>4</g> 倍，不是 2 倍", a_sub="长和宽<b>都</b>变成2倍：<br>2 × 2 = 4。", a_box="36 = 4 × 9"),
-         fb="A square's side goes from 3 cm to 6 cm. How many times bigger is its area? 🟦\nComment your answer 👇\n#math #puzzle #brainteaser",
-         yt="Double the side of a square (3 cm → 6 cm). How many times bigger is the area? Comment your answer, solution tomorrow 👇",
          xhs_title="边长变2倍，面积变几倍？",
-         xhs="正方形边长从3厘米变成6厘米。\n先别看评论，把答案写下来 👇\n明天公布答案。\n#数学思维 #小学数学 #面积 #一起来烧脑",
+         grade=5, grade_zh="六年级", ask_en="A square's side goes from 3 cm to 6 cm. How many times bigger is its area? 🟦", ask_zh="正方形的边长从3厘米变成6厘米，面积变成原来的几倍？",
+         tags_zh="#数学思维 #小学数学 #面积 #一起来烧脑 #亲子数学",
          ans_en="Answer: 4 times, not 2! The small square is 3 × 3 = 9 cm², the big one 6 × 6 = 36 cm² = 4 × 9. Both the length and the width double: 2 × 2 = 4.",
          ans_zh="答案：4倍，不是2倍！小正方形 3 × 3 = 9 平方厘米，大正方形 6 × 6 = 36 平方厘米 = 4 × 9。长和宽都变成2倍：2 × 2 = 4。"),
 ]
@@ -471,10 +461,11 @@ body{{margin:0;width:{w}px;height:{h}px;background:#f6f7fb;font-family:'Noto San
 .sub{{font-size:42px;color:#555;text-align:center;line-height:1.35;margin-top:16px}}
 g{{color:#0cc281;font-weight:900}} r{{color:#ef4343;font-weight:900}} i{{font-family:'DejaVu Serif',serif}}
 .box{{font-size:{boxfs}px;font-weight:900;background:#d9f7ea;border:7px solid #0cc281;border-radius:44px;padding:4px 56px;font-family:'DejaVu Serif','Noto Sans CJK SC',serif;white-space:nowrap}}
+.chipw{{text-align:center;margin-bottom:22px}} .chip{{display:inline-block;font-size:34px;font-weight:800;border-radius:999px;padding:8px 28px;background:#ede8ff;color:#7b61ff}} .chip.a{{background:#fdeaea;color:#ef4343}}
 .foot{{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:36px;color:#8a91a0;font-weight:700}}
 @font-face{{font-family:VNunito;src:url('{nunito}') format('woff2');font-weight:200 1000;font-display:block}}
 </style></head><body>
-<div><div class="top">{top}</div><div class="sub">{sub}</div></div>
+<div><div class="chipw"><span class="chip {chipc}">{chip}</span></div><div class="top">{top}</div><div class="sub">{sub}</div></div>
 {fig}
 <div class="box">{box}</div>
 <div class="foot"><span>{foot}</span>{logo}</div>
@@ -495,14 +486,36 @@ def card(post, lang, kind, out):
     top = t["q_top" if q else "a_top"]
     topfs = 76 if len(plain(top)) <= (24 if lang == "en" else 14) else 64
     trap = post["trap"] if lang == "en" else post.get("trap_zh") or zh_trap(post)
-    foot = (EN_FOOT_Q if lang == "en" else ZH_FOOT_Q) if q else (f"Did you say {trap}? Most people do." if lang == "en" else f"你答的是 {trap} 吗？大多数人都是。")
-    page = PAGE.format(w=w, h=h, top=top, sub=t["q_sub" if q else "a_sub"], box=box, boxfs=boxfs, topfs=topfs,
+    if q:
+        chip = f"{ordinal(post['grade'])}-grade math · most adults miss it" if lang == "en" else f"{post['grade_zh']}数学题 · 很多大人都答错"
+        foot = EN_FOOT_Q if lang == "en" else ZH_FOOT_Q
+    else:
+        chip = f"Did you say {trap}? Most adults do." if lang == "en" else f"你答的是 {trap} 吗？很多大人都是。"
+        foot = "Try it on your kids or grandkids tonight!" if lang == "en" else "今晚考考家里的孩子吧！"
+    page = PAGE.format(chip=chip, chipc="q" if q else "a", w=w, h=h, top=top, sub=t["q_sub" if q else "a_sub"], box=box, boxfs=boxfs, topfs=topfs,
                        fig=post["fig"](not q, lang == "zh"), foot=foot, logo=brand_mark(44, lang == "zh"), nunito=NUNITO)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(page)
     subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=3000", f"--window-size={w},{h}",
                     f"--screenshot={out}", f"file://{f.name}"], check=True, capture_output=True)
     pathlib.Path(f.name).unlink()
+
+
+def ordinal(n):
+    return f"{n}{'st' if n == 1 else 'nd' if n == 2 else 'rd' if n == 3 else 'th'}"
+
+
+def texts(post):
+    """The platform post texts, aimed at parents and grandparents (Facebook's puzzle audience is mostly 55+:
+    the grade + "try it on your kids" turns them into sharers to the families Vantee is for)."""
+    g = ordinal(post["grade"])
+    a = "An" if g[0] in "8" or g.startswith("11") else "A"
+    return dict(
+        fb=f"{a} {g}-grade math question most adults get wrong 🤔\n\n{post['ask_en']}\n\nComment your answer, then try it on your kids or grandkids 👇\n#math #puzzle #parenting #homeschool",
+        yt=f"{g}-grade math, and most adults get it wrong: {post['ask_en']} Comment your answer, then try it on your kids. Solution tomorrow 👇",
+        xhs=f"{post['grade_zh']}的数学题，很多大人都答错。\n{post['ask_zh']}\n先别看评论，把答案写下来 👇\n再拿去考考家里的孩子，看谁先答对。\n明天公布答案。\n{post['tags_zh']}",
+        ans_en=post["ans_en"] + "\nTry it on your kids or grandkids tonight. Did they get it?\nMore \"looks easy, isn't\" math every week: follow the page / subscribe.",
+        ans_zh=post["ans_zh"] + "\n今晚考考家里的孩子，看看他们能不能答对！")
 
 
 def zh_trap(post):
@@ -515,7 +528,7 @@ def quote(s):
 
 
 def post_md(post, num):
-    t = post["en"]
+    t, x = post["en"], texts(post)
     top, sub = plain(t['q_top'].replace('<br>', ' ')), plain(t['q_sub'].replace('<br>', ' '))
     title = post.get("title") or (top + ("" if top[-1] in ".?!:" else ":") + " " + sub)
     return f"""# #{num} · {title}
@@ -528,26 +541,26 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 ## Day 1: post the question (no answer, no link)
 
 **Facebook Page** (photo post, `question-en.png`):
-{quote(post['fb'])}
+{quote(x['fb'])}
 
 **YouTube Posts** (image post, `question-en.png`):
-{quote(post['yt'])}
+{quote(x['yt'])}
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 {quote(post['xhs_title'])}
 
 Text:
-{quote(post['xhs'])}
+{quote(x['xhs'])}
 
 Don't reply "wrong" to anyone on day 1: the argument in the comments is what spreads the post.
 
 ## Day 2: the answer
 
 **Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
-{quote(post['ans_en'] + chr(10) + 'More "looks easy, isn' + chr(39) + 't" math every week: follow the page / subscribe.')}
+{quote(x['ans_en'])}
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
-{quote(post['ans_zh'])}
+{quote(x['ans_zh'])}
 
 ## What to note after 48 hours
 
@@ -558,6 +571,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
+Also note Facebook's \"Who viewed your content\" share aged 25–54 (the parents): the first batch was about 23%.
 """
 
 

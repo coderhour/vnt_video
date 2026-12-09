@@ -8,21 +8,26 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 ## Day 1: post the question (no answer, no link)
 
 **Facebook Page** (photo post, `question-en.png`):
-> A fence is 20 m long. There's a post every 4 m, including both ends. How many posts? 🪵
-> Comment your answer 👇
-> #math #puzzle #brainteaser
+> A 4th-grade math question most adults get wrong 🤔
+>
+> A 20 m fence has a post every 4 m, including both ends. How many posts? 🪵
+>
+> Comment your answer, then try it on your kids or grandkids 👇
+> #math #puzzle #parenting #homeschool
 
 **YouTube Posts** (image post, `question-en.png`):
-> A 20 m fence has a post every 4 m, including both ends. How many posts? Comment your answer, solution tomorrow 👇
+> 4th-grade math, and most adults get it wrong: A 20 m fence has a post every 4 m, including both ends. How many posts? 🪵 Comment your answer, then try it on your kids. Solution tomorrow 👇
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 20米篱笆，每4米一根柱子，几根？
 
 Text:
-> 两头都要立柱子。
+> 五年级的数学题，很多大人都答错。
+> 20米长的篱笆，每隔4米立一根柱子，两头都立。一共几根？
 > 先别看评论，把答案写下来 👇
+> 再拿去考考家里的孩子，看谁先答对。
 > 明天公布答案。
-> #数学思维 #小学数学 #植树问题 #一起来烧脑
+> #数学思维 #小学数学 #植树问题 #一起来烧脑 #亲子数学
 
 Don't reply "wrong" to anyone on day 1: the argument in the comments is what spreads the post.
 
@@ -30,10 +35,12 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 6, not 5! 20 ÷ 4 = 5 counts the gaps between posts. With a post at both ends there's one more post than gaps: 6.
+> Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：6根，不是5根！20 ÷ 4 = 5 算的是间隔数。两头都立柱子，柱子数 = 间隔数 + 1 = 6。
+> 今晚考考家里的孩子，看看他们能不能答对！
 
 ## What to note after 48 hours
 
@@ -44,3 +51,4 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
+Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.
