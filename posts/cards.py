@@ -15,6 +15,21 @@ import html, math, pathlib, re, subprocess, sys, tempfile
 
 HERE = pathlib.Path(__file__).parent
 LOGO = (HERE.parent / "studio/public/brand/logo.svg").read_text()
+LEAF = LOGO.replace("<svg ", '<svg style="width:100%;height:100%" ', 1)
+NUNITO = (HERE / "fonts/nunito-latin.woff2").as_uri()  # the videos' font (Google Fonts, OFL), for the wordmark
+
+
+def brand_mark(s, cn):
+    """The videos' logo lockup (BrandMark in studio/src/lib/Brand.tsx) at font size s: leaf + gradient "Vantee"
+    + green ".ai" (EN only; China cuts never show the domain), with the smile under "nt"."""
+    ai = "" if cn else '<span style="color:#0cc281">.ai</span>'
+    return (f'<span style="display:inline-flex;align-items:center;gap:{s / 6}px">'
+            f'<span style="height:{s * 1.55}px;width:{s * 1.55}px;margin:{-s * 0.18}px {-s * 0.24}px {-s * 0.18}px 0;display:inline-flex">'
+            + LEAF + '</span>'
+            f'<span style="position:relative;font-family:VNunito;font-size:{s}px;font-weight:900;line-height:1;letter-spacing:{-s / 84}px">'
+            f'<span style="background:linear-gradient(90deg,#8a4dff 0%,#6a6cff 50%,#3c9cf6 100%);-webkit-background-clip:text;color:transparent">Vantee</span>{ai}'
+            f'<svg width="{s * 0.75}" height="{s * 0.24}" viewBox="0 0 150 46" style="position:absolute;left:{s * 1.226}px;top:{s * 1.024}px">'
+            f'<path d="M10 10 Q75 46 140 10" stroke="#6a6cff" stroke-width="14" fill="none" stroke-linecap="round"/></svg></span></span>')
 GREEN, INK, MUTED, RED, VIOLET, BLUE, AMBER = "#0cc281", "#333333", "#8a91a0", "#ef4343", "#7b61ff", "#3c83f6", "#f59f0a"
 GSOFT, RSOFT = "rgba(12,194,129,0.22)", "rgba(239,67,67,0.22)"
 
@@ -457,12 +472,12 @@ body{{margin:0;width:{w}px;height:{h}px;background:#f6f7fb;font-family:'Noto San
 g{{color:#0cc281;font-weight:900}} r{{color:#ef4343;font-weight:900}} i{{font-family:'DejaVu Serif',serif}}
 .box{{font-size:{boxfs}px;font-weight:900;background:#d9f7ea;border:7px solid #0cc281;border-radius:44px;padding:4px 56px;font-family:'DejaVu Serif','Noto Sans CJK SC',serif;white-space:nowrap}}
 .foot{{display:flex;width:100%;justify-content:space-between;align-items:center;font-size:36px;color:#8a91a0;font-weight:700}}
-.logo{{display:flex;align-items:center;gap:10px;font-size:40px;font-weight:900;color:#7b61ff}} .logo svg{{width:54px;height:54px}}
+@font-face{{font-family:VNunito;src:url('{nunito}') format('woff2');font-weight:200 1000;font-display:block}}
 </style></head><body>
 <div><div class="top">{top}</div><div class="sub">{sub}</div></div>
 {fig}
 <div class="box">{box}</div>
-<div class="foot"><span>{foot}</span><span class="logo">{logo}Vantee</span></div>
+<div class="foot"><span>{foot}</span>{logo}</div>
 </body></html>"""
 
 
@@ -482,10 +497,10 @@ def card(post, lang, kind, out):
     trap = post["trap"] if lang == "en" else post.get("trap_zh") or zh_trap(post)
     foot = (EN_FOOT_Q if lang == "en" else ZH_FOOT_Q) if q else (f"Did you say {trap}? Most people do." if lang == "en" else f"你答的是 {trap} 吗？大多数人都是。")
     page = PAGE.format(w=w, h=h, top=top, sub=t["q_sub" if q else "a_sub"], box=box, boxfs=boxfs, topfs=topfs,
-                       fig=post["fig"](not q, lang == "zh"), foot=foot, logo=LOGO)
+                       fig=post["fig"](not q, lang == "zh"), foot=foot, logo=brand_mark(44, lang == "zh"), nunito=NUNITO)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(page)
-    subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={w},{h}",
+    subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=3000", f"--window-size={w},{h}",
                     f"--screenshot={out}", f"file://{f.name}"], check=True, capture_output=True)
     pathlib.Path(f.name).unlink()
 
