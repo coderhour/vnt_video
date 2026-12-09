@@ -247,3 +247,13 @@ assert "60.0 s in 'solve'" in r["fix_first"] and [s["scene"] for s in r["scenes"
 r = youtube.analyze_retention([[i / 100, 1.0 - 0.006 * i] for i in range(1, 101)], tl | {"durationInFrames": 400})  # a 40 s short leaking early
 assert r["hook_s"] == 3 and r["vs_similar"] is None and r["cliffs"] == [], r
 print("ok retention")
+
+with tempfile.TemporaryDirectory() as d:  # /posts lists image-post folders in posting order, named by post.md's heading
+    for name, head in (("01-a", "# Old one"), ("02-b", "# New one")):
+        (Path(d) / name).mkdir()
+        (Path(d) / name / "post.md").write_text(head + "\n")
+    (Path(d) / "02-b" / "question-en.png").write_bytes(b"")
+    (Path(d) / "cards.py").write_text("")  # a file in posts/ is not a post
+    page = serve.posts_page(Path(d))
+    assert page.index("Old one") < page.index("New one") and 'src="/posts/02-b/question-en.png"' in page and "cards.py" not in page
+print("ok posts page")

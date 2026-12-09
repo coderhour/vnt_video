@@ -273,6 +273,22 @@ def xhs_page(want=None):
     return "".join(out)
 
 
+def posts_page(root=None):
+    """/posts: image posts (posts/<NN-slug>/, in posting order), each a folder with the cards, post.md and an
+    index.html (all written by posts/cards.py: cards + post texts with Copy buttons); named by post.md's "# " heading."""
+    from html import escape
+    out = ['<!doctype html><meta charset="utf-8"><title>Image posts</title><style>body{font-family:sans-serif;margin:24px;background:#f6f7fb}'
+           'li{margin:10px 0;display:flex;gap:12px;align-items:center}li img{height:120px;border-radius:8px}</style>'
+           '<p><a href="/">← Vantee Videos</a></p><h1>Image posts</h1><ul style="list-style:none;padding:0">']
+    for d in sorted(p for p in (root or ROOT / "posts").glob("*/") if p.is_dir()):  # 3.10 globs files for "*/" too
+        md = d / "post.md"
+        name = md.read_text().splitlines()[0].lstrip("# ") if md.exists() else d.name
+        thumb = next(iter(sorted(d.glob("question-*.png")) or sorted(d.glob("*.png"))), None)
+        img = f'<img src="/posts/{d.name}/{thumb.name}">' if thumb else ""
+        out.append(f'<li><a href="/posts/{d.name}/">{img}</a><a href="/posts/{d.name}/">{escape(name)}</a></li>')
+    return "".join(out) + "</ul>"
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -344,8 +360,9 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if path == "/xhs":
-            body = xhs_page(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("n", [None])[0]).encode()
+        if path in ("/xhs", "/posts"):
+            body = (posts_page() if path == "/posts" else
+                    xhs_page(urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("n", [None])[0])).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -354,7 +371,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if path == "/":
             self.path = "/site/index.html"
-        elif not path.startswith(("/site/", "/videos/", "/studio/public/", "/xhs/")):  # keep .env etc. unreachable
+        elif not path.startswith(("/site/", "/videos/", "/studio/public/", "/xhs/", "/posts/")):  # keep .env etc. unreachable
             return self.send_error(404)
         if "Range" in self.headers:
             return self.send_range()

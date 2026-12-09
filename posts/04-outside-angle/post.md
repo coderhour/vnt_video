@@ -1,0 +1,46 @@
+# #4 · Find the angle x. The triangle's angles are 50° and 60°. x is outside, on the straight line.
+
+Answer: **110°**. Trap: **70°** (finding the inside angle (70°) and stopping there).
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+`question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 04`.
+
+## Day 1: post the question (no answer, no link)
+
+**Facebook Page** (photo post, `question-en.png`):
+> Geometry test: find x 📐
+> The triangle's angles are 50° and 60°. Comment your answer 👇
+> #geometry #math #puzzle
+
+**YouTube Posts** (image post, `question-en.png`):
+> Find the angle x. The triangle's angles are 50° and 60°, and x is outside on the straight line. Comment your answer, solution tomorrow 👇
+
+**Xiaohongshu** (image note, `question-zh.png`), title:
+> 三角形外面的角 x 是多少度？
+
+Text:
+> 三角形两个角是50°和60°。
+> 先别看评论，把答案写下来 👇
+> 明天公布答案和一个秒算的方法。
+> #数学思维 #小学数学 #几何 #一起来烧脑
+
+Don't reply "wrong" to anyone on day 1: the argument in the comments is what spreads the post.
+
+## Day 2: the answer
+
+**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+> Answer: 110°, not 70°! The third inside angle is 180° − 50° − 60° = 70°, and x sits next to it on a straight line: 180° − 70° = 110°. Shortcut: an outside angle = the two far inside angles added, 50° + 60°.
+> More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
+> 答案：110°，不是70°！第三个内角是 180° − 50° − 60° = 70°，x 和它拼成平角：180° − 70° = 110°。秒算：外角 = 不相邻的两个内角之和，50° + 60° = 110°。
+
+## What to note after 48 hours
+
+| Platform | Views | Likes | Comments | Comments ÷ likes | Share of comments saying 70° |
+|---|---|---|---|---|---|
+| Facebook | | | | | |
+| YouTube Posts | | | | | |
+| Xiaohongshu | | | | | |
+
+Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

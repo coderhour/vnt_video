@@ -55,6 +55,11 @@ This is the video generation project for Vantee. The Vantee code repo is located
 - `.claude/skills/math-ai/` — "The Math Inside AI" (grade 5+): the school math behind one AI idea per episode, 16:9 +
   a short, `"contest": "AI Math"`, folder "The Math Inside AI", main channel; packaging (3 thumbnail variants, feed test)
   is designed before the script. Episode list: `episodes.md`.
+- `posts/<NN-slug>/` — image posts ("x = ?" question cards for the Facebook Page, YouTube Posts, Xiaohongshu; posted by hand,
+  question on day 1, answer card on day 2): one question that looks like a 5-second answer but has a well-known trap and ONE right
+  answer (figures to scale, never ambiguous on purpose). All posts are data in `posts/cards.py` (texts EN + zh, figure, `check`
+  recomputing the answer); `python3 posts/cards.py [NN]` renders the 4 cards, `post.md` and `index.html` (Copy buttons).
+  The site's "Image posts →" link = `/posts` (`posts_page` in `tools/serve.py`).
 - `site/index.html` — preview page (single file, no build).
 - `./start.sh [port]` — starts `tools/serve.py`, listening on all interfaces (default port 8000).
   Test: `cd tools && python3 test_serve.py`.
