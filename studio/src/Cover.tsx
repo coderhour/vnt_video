@@ -14,6 +14,7 @@ export const COVERS: CoverSpec[] = [
   { slug: '2026-10-30-polygon-center-zh', chip: 'AMC 10 风格 · 第4级', lines: ['正13边形', '选4个顶点', <>几种能<span style={{ color: C.primary }}>包住中心</span>？</>] },
   { slug: '2026-10-30-midpoint-chase-zh', chip: 'AMC 8 风格 · 第5级', lines: ['中点追逐', <>P<sub style={{ fontSize: '0.6em' }}>10</sub> 停在<span style={{ color: C.primary }}>哪里</span>？</>] },
   { slug: '2026-11-05-amc8-guide-zh', chip: 'AMC 8 备考指南', lines: ['AMC 8 全攻略', <>答错<span style={{ color: C.primary }}>不扣分</span>？</>, '题型 · 计分 · 策略'] },
+  { slug: '2026-12-09-amc8-practice-test-score-zh', chip: 'AMC 8 备考', lines: [<>模考只对了<span style={{ color: C.red }}>8</span>道？</>, <>先把错题<span style={{ color: C.primary }}>分四类</span></>] },
   { slug: '2026-11-05-amc10-guide-zh', chip: 'AMC 10 备考指南', lines: ['答对14题', <>为什么能<span style={{ color: C.primary }}>赢过16题</span>？</>] },
   { slug: '2026-11-01-domino-tromino-2x6-zh', chip: 'AMC 10 风格 · 第4级', lines: ['骨牌 + L 形块', '铺满 2×6 的板', <>一共<span style={{ color: C.primary }}>几种</span>铺法？</>] },
   { slug: '2026-11-01-lattice-triangle-10-zh', chip: 'AMC 10 风格 · 第4级', lines: ['直角三角形', <>内部正好 <span style={{ color: C.primary }}>10 个点</span></>, '有几种可能？'] },
