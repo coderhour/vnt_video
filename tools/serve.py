@@ -497,6 +497,8 @@ class Handler(SimpleHTTPRequestHandler):
                                         min(max(int(d.get("days", 30)), 1), 365))
             elif act == "agy":  # blocks ~1 min
                 body = trends.agy_search(self.user(), str(d["q"])[:200])
+            elif act == "replies":  # Gemini, ~30 s
+                body = trends.draft_replies(str(d["id"]))
             elif act == "yt-save":
                 body = trends.yt_save(self.user(), str(d["id"]))
             elif act == "/api/jobs/start":

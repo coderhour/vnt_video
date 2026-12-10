@@ -39,12 +39,24 @@
   .yt img { width: 120px; border-radius: 6px; }
   .clip { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
   .clip p { margin: 4px 0 0; font-size: 13px; color: var(--muted); white-space: pre-wrap; max-height: 4.5em; overflow: hidden; }
-  .clip p.full { max-height: none; color: var(--ink); }
+  dialog { width: min(860px, 94vw); max-height: 88vh; padding: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--ink); box-shadow: var(--shadow); }
+  dialog::backdrop { background: #0008; }
+  dialog header { position: sticky; top: 0; background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 18px; justify-content: space-between; align-items: center; }
+  dialog header a { font-weight: 800; }
+  #dlgrep:not(:empty) { padding: 12px 18px; background: var(--accent-soft); display: grid; gap: 12px; }
+  .reply { background: var(--panel); border-radius: 8px; padding: 10px 12px; }
+  .reply blockquote { margin: 4px 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--muted); font-size: 13px; }
+  .reply .top { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .reply .top a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reply p { margin: 6px 0; white-space: pre-wrap; }
+  .mdv { padding: 4px 18px 18px; overflow-wrap: anywhere; }
+  .mdv h1, .mdv h2, .mdv h3 { font-size: 16px; margin: 16px 0 6px; }
+  .mdv blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--line); color: var(--muted); }
+  .mdv code { background: var(--hover); padding: 1px 4px; border-radius: 4px; }
   .more { border: 0; background: none; color: var(--accent); padding: 2px 0; font-size: 13px; }
   .tag { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 9px; background: var(--accent-soft); margin-right: 6px; }
   .x { border: 0; background: none; color: var(--muted); font-size: 18px; padding: 0 6px; }
-  .brief { white-space: pre-wrap; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
-  .brief .h { font-weight: 800; font-size: 16px; }
+  .brief { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
   .err { color: var(--red); }
   #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-weight: 700; display: none; }
 </style>
@@ -98,7 +110,10 @@
     <div id="briefs"></div>
   </section>
 </main>
+<dialog id="dlg"><header class="row"><a id="dlgt" target="_blank" rel="noopener"></a><span class="row"><button type="button" id="dlgr">Draft Reddit replies</button><button type="button" id="dlgc">Copy</button><button type="button" onclick="$('dlg').close()">Close</button></span></header><div id="dlgrep"></div><div class="mdv" id="dlgb"></div></dialog>
 <div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -154,18 +169,47 @@ async function ytSave(b) {
 const picked = () => [...document.querySelectorAll('#clips input:checked')].map(i => i.value);
 function pick(on) { if (on !== null) document.querySelectorAll('#clips input').forEach(i => i.checked = on); $('count').textContent = picked().length + ' selected'; }
 
-async function more(b, id) {
-  const p = b.previousElementSibling;
-  if (p.classList.toggle('full')) {
-    b.textContent = 'Show less';
-    if (!p.dataset.loaded) { p.textContent = (await (await fetch('/api/trends/clip/' + id)).json()).text; p.dataset.loaded = 1; }
-  } else b.textContent = 'Show full clip';
+// navigator.clipboard needs https or localhost; over plain-http LAN fall back to execCommand (as on the Videos page).
+function copy(text) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text);
+  const set = e => { e.clipboardData.setData('text/plain', text); e.preventDefault(); };
+  document.addEventListener('copy', set); document.execCommand('copy'); document.removeEventListener('copy', set);
+  return Promise.resolve();
 }
+
+// Draft replies: open the thread, find the post quoted under "Replying to", paste the reply (edit it to your own story first).
+function showReplies(c) {
+  $('dlgrep').innerHTML = (c.replies || []).map((x, i) => `<div class="reply">
+    <div class="top"><a href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.url.replace(/^https:\/\/(www\.)?/, ''))}</a>
+      <button type="button" onclick="copy(this.closest('.reply').querySelector('p').textContent).then(() => this.textContent = 'Copied ✓')">Copy reply</button></div>
+    <div class="muted">Replying to:</div><blockquote>${esc(x.reply_to)}</blockquote><p>${esc(x.reply)}</p></div>`).join('');
+}
+
+async function more(id) {
+  const r = await fetch('/api/trends/clip/' + id);
+  if (!r.ok) return toast('Clip not found');
+  const c = await r.json();
+  $('dlgt').textContent = c.title; $('dlgt').href = safeUrl(c.url) === '#' ? '#' : c.url;
+  $('dlgb').innerHTML = md(c.text);
+  showReplies(c);
+  $('dlgr').hidden = !(c.source === 'reddit' || /reddit\.com/.test(c.text));
+  $('dlgr').textContent = c.replies ? 'Redraft replies' : 'Draft Reddit replies';
+  $('dlgr').onclick = async () => {
+    $('dlgr').disabled = true; $('dlgr').textContent = 'Drafting… (~30 s)';
+    try { c.replies = await api('replies', {id: c.id}); showReplies(c); }
+    catch (e) { $('dlgrep').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    finally { $('dlgr').disabled = false; $('dlgr').textContent = 'Redraft replies'; }
+  };
+  $('dlgc').textContent = 'Copy'; $('dlgc').onclick = () => copy(c.text).then(() => $('dlgc').textContent = 'Copied ✓');
+  $('dlg').showModal(); $('dlgb').scrollTop = 0;
+}
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };  // click outside closes
 
 async function del(id) { if (confirm('Delete this clip?')) { await api('delete', {id}); load(); } }
 
-// Brief = Markdown from Claude: escaped first, then only **bold** and # headings are styled.
-const md = t => esc(t.replace(/^<!--.*?-->\n/, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#+ (.*)$/gm, '<span class="h">$1</span>');
+// Clips and briefs are Markdown from the web / an LLM: rendered by marked, then sanitized (untrusted text).
+DOMPurify.addHook('afterSanitizeAttributes', n => { if (n.tagName === 'A') { n.target = '_blank'; n.rel = 'noopener noreferrer'; } });
+const md = t => DOMPurify.sanitize(marked.parse(t.replace(/^<!--.*?-->\n/, '')));
 
 async function load() {
   const keep = new Set(picked());
@@ -173,10 +217,10 @@ async function load() {
   $('clips').innerHTML = d.clips.map(c => `<label class="clip"><input type="checkbox" value="${esc(c.id)}" ${keep.has(c.id) ? 'checked' : ''} onchange="pick(null)">
     <div><span class="tag">${esc(c.source)}</span><a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${esc(c.title)}</a>
       <div class="muted">${esc(c.by)} · ${esc(c.at.slice(0, 16).replace('T', ' '))} · ${n(c.chars)} chars${c.stats ? ` · ${n(c.stats.views)} views · ${n(c.stats.comments)} comments` : ''}</div>
-      <p>${esc(c.text)}</p><button type="button" class="more" onclick="event.preventDefault(); more(this, '${esc(c.id)}')">Show full clip</button></div>
+      <p>${esc(c.text)}</p><button type="button" class="more" onclick="event.preventDefault(); more('${esc(c.id)}')">Show full clip</button></div>
     <button type="button" class="x" title="Delete" onclick="event.preventDefault(); del('${esc(c.id)}')">×</button></label>`).join('') || '<p class="muted">No clips yet.</p>';
   pick(null);
-  $('briefs').innerHTML = d.briefs.map(b => `<details class="brief" ${b === d.briefs[0] ? 'open' : ''}><summary><b>${esc(b.id)}</b> <span class="muted">${esc((b.text.match(/^<!-- (.*?) -->/) || [])[1] || '')}</span></summary><p><a href="/site/jobs.html#prompt=${encodeURIComponent(b.text.replace(/^<!--.*?-->\n/, ''))}">Make a job from this brief →</a> <span class="muted">(then cut it down to the angle you want)</span></p>${md(b.text)}</details>`).join('');
+  $('briefs').innerHTML = d.briefs.map(b => `<details class="brief" ${b === d.briefs[0] ? 'open' : ''}><summary><b>${esc(b.id)}</b> <span class="muted">${esc((b.text.match(/^<!-- (.*?) -->/) || [])[1] || '')}</span></summary><p><a href="/site/jobs.html#prompt=${encodeURIComponent(b.text.replace(/^<!--.*?-->\n/, ''))}">Make a job from this brief →</a> <span class="muted">(then cut it down to the angle you want)</span></p><div class="mdv">${md(b.text)}</div></details>`).join('');
 }
 
 $('sum').onclick = async () => {
