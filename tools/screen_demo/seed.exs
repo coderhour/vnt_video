@@ -69,7 +69,7 @@ if !(Policy |> Ash.Query.filter(group_id == ^family.id) |> Ash.read_one!(authori
   end
 end
 
-:ok = Welcome.dismiss(kid.id)
+if Code.ensure_loaded?(Welcome), do: :ok = Welcome.dismiss(kid.id)  # ponytail: module gone in vnt after 2026-12; kept for old checkouts
 
 kid_m = Accounts.GroupMembership |> Ash.Query.filter(group_id == ^family.id and user_id == ^kid.id) |> Ash.read_one!(authorize?: false)
 {:ok, _} = Accounts.update_group_membership(kid_m, %{gems_balance: 24}, authorize?: false)
