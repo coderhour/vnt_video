@@ -748,6 +748,127 @@ def v_pairing():
     return sum(pal), x + y
 
 
+# ---- AMC 8 Core Formulas #23-29 (2026-11-19 batch)
+def v_repeating_decimals():
+    """challenge: n/84 terminates for n = 1..80 -> 3; short (= Example 3): 0.(ab) + 0.(ba) = 0.(7) -> 8 pairs."""
+    def stops(fr):
+        d = fr.denominator
+        for q in (2, 5):
+            while d % q == 0:
+                d //= q
+        return d == 1
+    good = [n for n in range(1, 81) if stops(F(n, 84))]
+    assert good == [21, 42, 63]
+    # traps: 84 not reduced -> 0; cancel only the 7 -> 11; only the 3 -> 26; either -> 34
+    assert 84 % 3 == 0 and 84 % 7 == 0       # unreduced, every n/84 "looks" non-terminating -> 0
+    assert sum(n % 7 == 0 for n in range(1, 81)) == 11 and sum(n % 3 == 0 for n in range(1, 81)) == 26
+    assert sum(n % 3 == 0 or n % 7 == 0 for n in range(1, 81)) == 34
+    pairs = [(a, b) for a, b in product(range(10), repeat=2) if F(10 * a + b, 99) + F(10 * b + a, 99) == F(7, 9)]
+    return len(good), len(pairs)
+
+
+def v_parallel_lines_angles():
+    """challenge: co-interior (3x+10) + (5x-30) = 180 -> larger 95; short (= Example 3): isosceles chain
+    between parallel lines, angle BAC = 44 -> angle CED = 62 (bisect, Z-copy, bisect, Z-copy, bisect)."""
+    xs = [x for x in range(1, 100) if (3 * x + 10) + (5 * x - 30) == 180]
+    assert xs == [25]
+    big = max(3 * xs[0] + 10, 5 * xs[0] - 30)
+    eq = [x for x in range(1, 100) if 3 * x + 10 == 5 * x - 30]           # trap: set them equal
+    assert eq == [20] and 3 * eq[0] + 10 == 70 and min(3 * xs[0] + 10, 5 * xs[0] - 30) == 85
+    a = F(44)
+    for _ in range(3):              # each isosceles triangle: base angle = (180 - apex)/2, copied as the next apex by a Z
+        a = (180 - a) / 2
+    assert [F(68), F(56)] == [(180 - F(44)) / 2, (180 - (180 - F(44)) / 2) / 2]
+    return big, a
+
+
+def v_place_value_digits():
+    """challenge: reversal is exactly 297 more -> 60 three-digit numbers; short (= Example 3): first digit moved
+    to the end gives exactly 135 more -> 7."""
+    rev = [n for n in range(100, 1000) if int(str(n)[::-1]) - n == 297]
+    assert all(int(str(n)[2]) - int(str(n)[0]) == 3 for n in rev)
+    # traps: c - a itself = 3; forget the middle digit -> 6 (7 with a = 0); allow a leading zero -> 70
+    assert len({n // 100 for n in rev}) == 6 and len([a for a in range(10) if a + 3 <= 9]) == 7
+    assert len([(a, b) for a in range(10) for b in range(10) if a + 3 <= 9]) == 70
+    move = [n for n in range(100, 1000) if int(str(n)[1:] + str(n)[0]) - n == 135]
+    return len(rev), len(move)
+
+
+def v_pigeonhole_principle():
+    """challenge: fewest picks from 1..30 forcing two that sum to 30 -> 17; short (= Example 3): fewest picks
+    from 1..20 forcing one twice another -> 15. Largest safe set by components (each is a path), +1."""
+    def largest_safe(N, bad):
+        # components of the "bad pair" graph, brute force max independent set in each (all tiny)
+        adj = {x: {y for y in range(1, N + 1) if y != x and bad(x, y)} for x in range(1, N + 1)}
+        seen, total = set(), 0
+        for s in range(1, N + 1):
+            if s in seen:
+                continue
+            comp, stack = [], [s]
+            while stack:
+                x = stack.pop()
+                if x in seen:
+                    continue
+                seen.add(x); comp.append(x); stack += adj[x]
+            total += max(len(c) for r in range(len(comp) + 1) for c in combinations(comp, r)
+                         if all(y not in adj[x] for x in c for y in c))
+        return total
+    sum30 = largest_safe(30, lambda x, y: x + y == 30)
+    assert sum30 == 16 and len([(i, 30 - i) for i in range(1, 15)]) == 14   # 14 pairs + {15} + {30}
+    dbl = largest_safe(20, lambda x, y: x == 2 * y or y == 2 * x)
+    return sum30 + 1, dbl + 1
+
+
+def v_grid_rectangles():
+    """challenge: rectangles in a 5-wide, 3-tall grid containing the middle cell -> 36; short (= Example 3):
+    6 by 6, P(random rectangle is a square) = 13/63."""
+    def rects(w, h):
+        return [(x1, x2, y1, y2) for x1, x2 in combinations(range(w + 1), 2) for y1, y2 in combinations(range(h + 1), 2)]
+    r53 = rects(5, 3)
+    inside = [r for r in r53 if r[0] <= 2 < r[1] and r[2] <= 1 < r[3]]
+    one_tall = [r for r in inside if r[3] - r[2] == 1]
+    assert len(r53) == 90 and len(r53) - len(inside) == 54 and len(one_tall) == 9 and 9 + 4 == 13
+    r66 = rects(6, 6)
+    sq = [r for r in r66 if r[1] - r[0] == r[3] - r[2]]
+    return len(inside), F(len(sq), len(r66))
+
+
+def v_laws_of_exponents():
+    """challenge: 2^a = 5 -> 8^(a+1) = 1000; short (= Example 3): order x = 2^21, y = 3^14, z = 5^9.
+    The short's choices are orderings, so its "values" are codes 0..4 (A..E) and this returns the true one's code."""
+    a = math.log2(5)
+    val = 8 ** (a + 1)
+    assert abs(8 ** a - 125) < 1e-9 and abs(val - 1000) < 1e-6   # 8^a = (2^a)^3 = 125, then times 8
+    val = round(val, 6)
+    # traps: 8^a taken as 5 -> 40; forget the +1 -> 125; 8^a + 8 -> 133; (5 + 1)^3 -> 216
+    assert (5 * 8, 5 ** 3, 5 ** 3 + 8, (5 + 1) ** 3) == (40, 125, 133, 216)
+    x, y, z = 2 ** 21, 3 ** 14, 5 ** 9
+    v = {"x": x, "y": y, "z": z}
+    orders = ["xyz", "xzy", "yzx", "zxy", "zyx"]      # A..E, smallest to largest, as in the video's verify.py
+    true = [i for i, o in enumerate(orders) if v[o[0]] < v[o[1]] < v[o[2]]]
+    assert len(true) == 1
+    return val, true[0]
+
+
+def v_painted_cubes():
+    """challenge: 4 by 5 by 6 box painted, unit cubes with exactly one painted face -> 52; short (= Example 3):
+    5x5x5 cube, a random unit cube rolled like a die, P(a visible face painted) = 89/125."""
+    def faces(p, dims):
+        return sum((c == 0) + (c == n - 1) for c, n in zip(p, dims))
+    dims = (4, 5, 6)
+    cnt = [0] * 4
+    for p in product(*(range(n) for n in dims)):
+        cnt[faces(p, dims)] += 1
+    assert cnt[2] == 36 and 6 * 3 ** 2 == 54 and 2 * (3 * 4 + 3 * 5 + 4 * 5) == 94 and cnt[1] // 2 == 26
+    shows = total = 0
+    for p in product(range(5), repeat=3):
+        painted = [c == e for c in p for e in (0, 4)]      # the cube's 6 faces: -x, +x, -y, +y, -z, +z
+        for down in range(6):
+            total += 1
+            shows += any(f for i, f in enumerate(painted) if i != down)
+    return cnt[1], F(shows, total)
+
+
 CHECKS = {k: v for k, v in globals().items() if k.startswith("v_")}
 
 if __name__ == "__main__":

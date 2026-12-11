@@ -142,6 +142,24 @@ Pro tip: one bend between parallel lines. Mark both end angles on the bend side.
 
 The bend angle is their sum: a helper line splits it into two Z shapes. Thirty plus forty is seventy.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+A fraction in lowest terms stops only if its bottom has no primes but twos and fives. Eighty-four is two squared, times three, times seven.
+
+Reduce first! The three AND the seven must both cancel, so n must be a multiple of twenty-one.
+
+Twenty-one, forty-two and sixty-three: three numbers. Cancel just the three, and you'd get twenty-six, a trap! The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+Two parallel lines are cut by a transversal. Two angles on the same side of it, both between the lines, are three x plus ten degrees, and five x minus thirty degrees. What is the larger angle? A, twenty. B, twenty-five. C, seventy. D, eighty-five. Or E, ninety-five.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. A transversal across two parallel lines makes only two angle sizes.

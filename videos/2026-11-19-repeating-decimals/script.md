@@ -132,6 +132,24 @@ No: it's one over four, zero point two five. Reduce first, then check the bottom
 
 Trap four: two point nine repeating IS three. So the whole numbers between it and six are just four and five.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Primes first: three thousand six hundred is two to the fourth, times three squared, times five squared.
+
+A perfect square uses only even powers. Twos: zero, two or four, three choices. Threes: zero or two. Fives: zero or two.
+
+Three times two times two is twelve. Add the choices, and you'd get seven, a trap! The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+For how many whole numbers n from one to eighty is n over eighty-four a decimal that stops? A, zero. B, three. C, eleven. D, twenty-six. Or E, thirty-four.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up: a block that starts right after the point goes over as many nines as it has digits.

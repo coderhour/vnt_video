@@ -112,7 +112,7 @@ assert youtube.short_only("no-such-slug", {}) and not youtube.short_only("no-suc
 print("ok youtube")
 
 with tempfile.TemporaryDirectory() as tmp:  # republish: new short saved, old one private and kept under short.replaced
-    real = youtube.ROOT, youtube.put, youtube.set_private
+    real = youtube.ROOT, youtube.put, youtube.set_private, youtube.set_thumbnail
     youtube.ROOT = Path(tmp)
     d = Path(tmp) / "videos/s"; d.mkdir(parents=True); (d / "short.mp4").write_bytes(b"x")
     m = d / "meta.json"
@@ -134,7 +134,14 @@ with tempfile.TemporaryDirectory() as tmp:  # republish: new short saved, old on
     assert youtube.upload_short("s", replace=True) == "new2"  # the upload is kept even if hiding the old one fails
     sh = json.loads(m.read_text())["short"]
     assert sh["youtube_id"] == "new2" and sh["replaced"][-1]["youtube_id"] == "new1" and sh["replaced"][-1]["status"].startswith("still public")
-    youtube.ROOT, youtube.put, youtube.set_private = real
+    assert "thumbnail" not in sh  # no short-cover.jpg: YouTube picks a frame
+    (d / "short-cover.jpg").write_bytes(b"j")
+    covers, youtube.set_thumbnail = [], (lambda vid, jpg: covers.append((vid, jpg.name)) or "set")
+    youtube.put = lambda *a, **k: "new3"
+    youtube.upload_short("s", replace=True)
+    assert covers == [("new3", "short-cover.jpg")] and json.loads(m.read_text())["short"]["thumbnail"] == "set"
+    assert youtube.thumb("s", short=True) == "set" and covers[-1] == ("new3", "short-cover.jpg")
+    youtube.ROOT, youtube.put, youtube.set_private, youtube.set_thumbnail = real
 print("ok republish")
 
 # scheduled publish: validated time, private upload with publishAt in UTC, post marked scheduled
@@ -159,7 +166,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "publishAt" not in json.loads(sent[0])["status"]
     # thumbnail: result saved, never raised; a failure is reported, not lost
     youtube.call = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("403 not verified"))
-    assert youtube.set_thumbnail("v1", f) == "failed: 403 not verified" and youtube.set_thumbnail("v1", Path(tmp) / "no.jpg") == "missing poster.jpg"
+    assert youtube.set_thumbnail("v1", f) == "failed: 403 not verified" and youtube.set_thumbnail("v1", Path(tmp) / "no.jpg") == "missing no.jpg"
     youtube.call = lambda *a, **k: ({}, {})
     assert youtube.set_thumbnail("v1", f) == "set"
     # sync_meta: keeps tags/category, swaps title + description

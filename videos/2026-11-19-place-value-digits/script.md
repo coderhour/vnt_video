@@ -150,6 +150,24 @@ Thirty-six plus sixty-three is ninety-nine. That's eleven times nine!
 
 And any whole number minus its digit sum is a multiple of nine. Eighty-four minus twelve is seventy-two.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Same side, between the lines: that's a C shape. A C pair adds up to one hundred eighty. It's not equal!
+
+Three x plus ten, plus five x minus thirty, is eight x minus twenty. That's one hundred eighty, so x is twenty-five.
+
+The angles are eighty-five and ninety-five. Set them equal, and you'd get seventy, a trap! The answer is E!
+
+## Your challenge
+
+Now here's your challenge!
+
+Reverse the digits of a three-digit number, and the new number is exactly two hundred ninety-seven more. How many three-digit numbers do that? A, three. B, six. C, seven. D, sixty. Or E, seventy.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up: each digit is worth its place. a b is ten a plus b, and a b c is one hundred a, plus ten b, plus c.

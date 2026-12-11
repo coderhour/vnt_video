@@ -12,7 +12,8 @@ Upload from the shell: python3 tools/youtube.py upload <slug>   (the preview sit
                        python3 tools/youtube.py republish-short <slug>   (upload the current short.mp4 as a NEW short,
                        set the old one private; YouTube can't replace a video's file)
                        python3 tools/youtube.py meta <slug>   (push meta.json title + description to a published video)
-                       python3 tools/youtube.py thumb <slug>   (re-upload poster.jpg as a published video's thumbnail)
+                       python3 tools/youtube.py thumb <slug> [short]   (re-upload poster.jpg as a published video's thumbnail;
+                       short = short-cover.jpg as the published short's, which upload-short sets when the file exists)
                        python3 tools/youtube.py comments   (post the pending comments of scheduled videos that are now live;
                        serve.py does this every 15 min)
                        python3 tools/youtube.py retention <slug> [short]   (audience retention by scene -> meta.json
@@ -310,7 +311,7 @@ def set_thumbnail(vid, jpg):
     """Upload jpg as the video's custom thumbnail -> "set", "missing poster.jpg" or "failed: <why>" (saved in meta.json
     "thumbnail" so a silent failure shows on the site). Custom thumbnails need a phone-verified channel."""
     if not jpg.exists():
-        return "missing poster.jpg"
+        return f"missing {jpg.name}"
     try:
         call(f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", jpg.read_bytes(),
              {"Authorization": f"Bearer {access_token()}", "Content-Type": "image/jpeg"})
@@ -320,15 +321,17 @@ def set_thumbnail(vid, jpg):
 
 
 @on_channel
-def thumb(slug):
-    """Re-upload poster.jpg as the published full video's thumbnail (e.g. after a new designed thumbnail)."""
+def thumb(slug, short=False):
+    """Re-upload poster.jpg as the published full video's thumbnail (e.g. after a new designed thumbnail);
+    short=True: short-cover.jpg as the published short's (it shows on the channel page and in search)."""
     d = ROOT / "videos" / slug
     meta = json.loads((d / "meta.json").read_text())
-    if not meta.get("youtube_id"):
+    m = (meta.get("short") or {}) if short else meta
+    if not m.get("youtube_id"):
         raise RuntimeError("not on YouTube yet")
-    meta["thumbnail"] = set_thumbnail(meta["youtube_id"], d / "poster.jpg")
+    m["thumbnail"] = set_thumbnail(m["youtube_id"], d / ("short-cover.jpg" if short else "poster.jpg"))
     save(d, meta)
-    return meta["thumbnail"]
+    return m["thumbnail"]
 
 
 @on_channel
@@ -565,6 +568,9 @@ def upload_short(slug, replace=False, publish_at=None):
     meta = json.loads((d / "meta.json").read_text())
     s = meta["short"]
     s["youtube_id"] = vid
+    s.pop("thumbnail", None)
+    if (d / "short-cover.jpg").exists():  # the cover the short was designed with (else YouTube picks a frame)
+        s["thumbnail"] = set_thumbnail(vid, d / "short-cover.jpg")
     s.pop("comment", None)  # a republished short gets its own comment
     s.pop("playlist_id", None)  # the new short still needs adding to the shorts playlist
     s["posts"] = [p for p in s.get("posts", []) if p.get("platform") != "YouTube Shorts"] + [post("YouTube Shorts", shorts_url(vid), publish_at)]
@@ -673,8 +679,8 @@ if __name__ == "__main__":
         print(upload_short(sys.argv[2], replace=True))
     elif sys.argv[1:2] == ["meta"] and len(sys.argv) == 3:
         print(sync_meta(sys.argv[2]))
-    elif sys.argv[1:2] == ["thumb"] and len(sys.argv) == 3:
-        print(thumb(sys.argv[2]))
+    elif sys.argv[1:2] == ["thumb"] and len(sys.argv) in (3, 4):
+        print(thumb(sys.argv[2], sys.argv[3:4] == ["short"]))
     elif sys.argv[1:2] == ["retention"] and len(sys.argv) in (3, 4):
         print(json.dumps(retention(sys.argv[2], sys.argv[3:4] == ["short"]), indent=1, ensure_ascii=False))
     elif sys.argv[1:2] == ["comments"]:

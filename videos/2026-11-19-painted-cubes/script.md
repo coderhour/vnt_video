@@ -138,6 +138,24 @@ Trap two: a bare face. If the bottom isn't painted, the bottom corners have only
 
 Boxes work too: take two off every length. A three by four by five box hides six bare cubes, one by two by three.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Eight is two cubed. So eight to the a is two to the a, cubed: five cubed, one hundred twenty-five.
+
+Rule one backwards: eight to the a plus one is eight to the a, TIMES eight. Not plus eight!
+
+One hundred twenty-five times eight is one thousand. Use five for eight to the a, and you'd get forty, a trap! The answer is E!
+
+## Your challenge
+
+Now here's your challenge!
+
+A four by five by six box is painted on all six faces, then cut into one hundred twenty unit cubes. How many have exactly one painted face? A, twenty-six. B, thirty-six. C, fifty-two. D, fifty-four. Or E, ninety-four.
+
+Comment your letter below. I'll post the answer in the pinned comment in a few days!
+
 ## Summary
 
 To sum up: every edge loses its two corners, so n minus two is the key.

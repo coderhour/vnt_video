@@ -148,6 +148,24 @@ Pro tip: it works backwards too. Twenty-five kids, twelve months? Divide: two, w
 
 Round UP: some month has at least three. Twenty-four over twelve is exactly two: only two promised.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Call the digits a, b, c. The middle digit never moves, so it cancels. The new number minus the old is ninety-nine times c minus a.
+
+Two hundred ninety-seven over ninety-nine is three. So c is a plus three, and a can be one through six.
+
+Six choices for a, times ten for the middle digit: sixty. Forget the middle, and you'd get six, a trap! The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+Different whole numbers are picked from one to thirty. What's the fewest picks to be sure two of them add up to exactly thirty? A, fourteen. B, fifteen. C, sixteen. D, seventeen. Or E, thirty.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up: with k holes, m minus one in each is safe. One more pigeon forces m in some hole.

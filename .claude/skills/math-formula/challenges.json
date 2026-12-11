@@ -2246,5 +2246,257 @@
    "answer": "D",
    "say": "Now try this one! Multiply all the divisors of one hundred forty-four. You get two to the x, times three to the y. What is x plus y?"
   }
+ },
+ "2026-11-19-repeating-decimals": {
+  "source": "own",
+  "question": "For how many whole numbers $n$ from 1 to 80 is $\\frac{n}{84}$ a terminating decimal (one that stops)?",
+  "choices": [
+   "0",
+   "3",
+   "11",
+   "26",
+   "34"
+  ],
+  "answer": "B",
+  "say": "For how many whole numbers n from one to eighty is n over eighty-four a decimal that stops? A, zero. B, three. C, eleven. D, twenty-six. Or E, thirty-four.",
+  "explain": [
+   "A fraction in lowest terms stops only if its bottom has no primes but twos and fives. Eighty-four is two squared, times three, times seven.",
+   "Reduce first! The three AND the seven must both cancel, so n must be a multiple of twenty-one.",
+   "Twenty-one, forty-two and sixty-three: three numbers. Cancel just the three, and you'd get twenty-six, a trap! The answer is B!"
+  ],
+  "steps": [
+   "$84 = 2^2 \\cdot 3 \\cdot 7$",
+   "$n = 21k$",
+   "$21,\\ 42,\\ 63$"
+  ],
+  "short": {
+   "question": "Digits $a$ and $b$ (0 allowed) make $0.\\overline{ab} + 0.\\overline{ba} = 0.\\overline{7}$. How many ordered pairs $(a, b)$ are possible?",
+   "choices": [
+    "4",
+    "6",
+    "7",
+    "8",
+    "16"
+   ],
+   "answer": "D",
+   "say": "Now try this one! Repeat block a b, plus repeat block b a, is zero point seven repeating. How many ordered pairs of digits a, b work?"
+  }
+ },
+ "2026-11-19-parallel-lines-angles": {
+  "source": "own",
+  "question": "Two parallel lines are cut by a transversal. Two angles on the same side of the transversal, both between the parallel lines, measure $(3x + 10)^\\circ$ and $(5x - 30)^\\circ$. What is the larger angle, in degrees?",
+  "choices": [
+   "20",
+   "25",
+   "70",
+   "85",
+   "95"
+  ],
+  "answer": "E",
+  "say": "Two parallel lines are cut by a transversal. Two angles on the same side of it, both between the lines, are three x plus ten degrees, and five x minus thirty degrees. What is the larger angle? A, twenty. B, twenty-five. C, seventy. D, eighty-five. Or E, ninety-five.",
+  "explain": [
+   "Same side, between the lines: that's a C shape. A C pair adds up to one hundred eighty. It's not equal!",
+   "Three x plus ten, plus five x minus thirty, is eight x minus twenty. That's one hundred eighty, so x is twenty-five.",
+   "The angles are eighty-five and ninety-five. Set them equal, and you'd get seventy, a trap! The answer is E!"
+  ],
+  "steps": [
+   "$(3x+10) + (5x-30) = 180$",
+   "$8x - 20 = 180,\\ x = 25$",
+   "$85^\\circ,\\ 95^\\circ$"
+  ],
+  "short": {
+   "question": "Lines $m$ and $n$ are parallel. A path $A, B, C, D, E$ zigzags left to right between them: $A, C, E$ on $m$, and $B, D$ on $n$. $AB = AC$, $BC = BD$, $CD = CE$, and $\\angle BAC = 44^\\circ$. What is $\\angle CED$, in degrees?",
+   "choices": [
+    "44",
+    "56",
+    "62",
+    "68",
+    "118"
+   ],
+   "answer": "C",
+   "say": "Now try this one! A path bounces A, B, C, D, E between two parallel lines. A B equals A C, B C equals B D, C D equals C E, and the angle at A is forty-four degrees. What is the angle at E?"
+  }
+ },
+ "2026-11-19-place-value-digits": {
+  "source": "own",
+  "question": "When the digits of a three-digit number are reversed, the new number is exactly 297 more than the old one. How many three-digit numbers have this property?",
+  "choices": [
+   "3",
+   "6",
+   "7",
+   "60",
+   "70"
+  ],
+  "answer": "D",
+  "say": "Reverse the digits of a three-digit number, and the new number is exactly two hundred ninety-seven more. How many three-digit numbers do that? A, three. B, six. C, seven. D, sixty. Or E, seventy.",
+  "explain": [
+   "Call the digits a, b, c. The middle digit never moves, so it cancels. The new number minus the old is ninety-nine times c minus a.",
+   "Two hundred ninety-seven over ninety-nine is three. So c is a plus three, and a can be one through six.",
+   "Six choices for a, times ten for the middle digit: sixty. Forget the middle, and you'd get six, a trap! The answer is D!"
+  ],
+  "steps": [
+   "$\\overline{cba} - \\overline{abc} = 99(c - a)$",
+   "$c - a = 3,\\ a = 1, \\dots, 6$",
+   "$6 \\times 10 = 60$"
+  ],
+  "short": {
+   "question": "Moving the first digit of 472 to the end gives 724. For how many three-digit numbers does this move give a number exactly 135 larger?",
+   "choices": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "answer": "C",
+   "say": "Now try this one! Move the first digit of a three-digit number to the end. For how many numbers is the result exactly one hundred thirty-five larger?"
+  }
+ },
+ "2026-11-19-pigeonhole-principle": {
+  "source": "own",
+  "question": "Different whole numbers are picked from 1 to 30. What is the fewest picks that makes sure two of the picked numbers add up to exactly 30?",
+  "choices": [
+   "14",
+   "15",
+   "16",
+   "17",
+   "30"
+  ],
+  "answer": "D",
+  "say": "Different whole numbers are picked from one to thirty. What's the fewest picks to be sure two of them add up to exactly thirty? A, fourteen. B, fifteen. C, sixteen. D, seventeen. Or E, thirty.",
+  "explain": [
+   "Build boxes where two picks from one box add up to thirty: one and twenty-nine, two and twenty-eight, up to fourteen and sixteen. Fourteen pairs.",
+   "Fifteen has no partner, because the picks are different. Thirty has none at all. So that's sixteen boxes.",
+   "Sixteen boxes, so sixteen plus one: seventeen. Forget fifteen and thirty, and you'd get fifteen, a trap! The answer is D!"
+  ],
+  "steps": [
+   "$1+29,\\ 2+28,\\ \\dots,\\ 14+16$",
+   "$14 + 2 = 16$",
+   "$16 + 1 = 17$"
+  ],
+  "short": {
+   "question": "Different whole numbers are picked from 1 to 20. What is the fewest picks to be sure that one of them is exactly twice another?",
+   "choices": [
+    "11",
+    "13",
+    "14",
+    "15",
+    "16"
+   ],
+   "answer": "D",
+   "say": "Now try this one! Different whole numbers are picked from one to twenty. What's the fewest picks to be sure one is exactly twice another?"
+  }
+ },
+ "2026-11-19-grid-rectangles": {
+  "source": "own",
+  "question": "A 5 by 3 rectangle (5 squares across, 3 down) is cut into 15 unit squares. How many rectangles with sides on the grid lines contain the middle unit square?",
+  "choices": [
+   "9",
+   "13",
+   "36",
+   "54",
+   "90"
+  ],
+  "answer": "C",
+  "say": "A five by three rectangle is cut into fifteen unit squares. How many rectangles on the grid lines contain the middle square? A, nine. B, thirteen. C, thirty-six. D, fifty-four. Or E, ninety.",
+  "explain": [
+   "A rectangle is two lines each way. For the middle square to be inside, the left line must be left of it: three choices. The right line: three choices too.",
+   "Up and down: two lines above the square, two below. Two times two is four.",
+   "Nine times four is thirty-six. Add nine and four, and you'd get thirteen, a trap! The answer is C!"
+  ],
+  "steps": [
+   "$3 \\times 3 = 9$",
+   "$2 \\times 2 = 4$",
+   "$9 \\times 4 = 36$"
+  ],
+  "short": {
+   "question": "Here is a 6 by 6 grid of small squares. One rectangle on the grid lines is picked at random. What is the probability that it is a square?",
+   "choices": [
+    "$\\frac{4}{49}$",
+    "$\\frac{1}{6}$",
+    "$\\frac{13}{63}$",
+    "$\\frac{11}{45}$",
+    "$\\frac{91}{225}$"
+   ],
+   "answer": "C",
+   "say": "Now try this one! In a six by six grid, pick one rectangle at random. What's the chance it's a square?"
+  }
+ },
+ "2026-11-19-laws-of-exponents": {
+  "source": "own",
+  "question": "If $2^a = 5$, what is $8^{a+1}$?",
+  "choices": [
+   "40",
+   "125",
+   "133",
+   "216",
+   "1000"
+  ],
+  "answer": "E",
+  "say": "If two to the a is five, what is eight to the power a plus one? A, forty. B, one hundred twenty-five. C, one hundred thirty-three. D, two hundred sixteen. Or E, one thousand.",
+  "explain": [
+   "Eight is two cubed. So eight to the a is two to the a, cubed: five cubed, one hundred twenty-five.",
+   "Rule one backwards: eight to the a plus one is eight to the a, TIMES eight. Not plus eight!",
+   "One hundred twenty-five times eight is one thousand. Use five for eight to the a, and you'd get forty, a trap! The answer is E!"
+  ],
+  "steps": [
+   "$8^a = (2^a)^3 = 5^3 = 125$",
+   "$8^{a+1} = 8^a \\times 8$",
+   "$125 \\times 8 = 1000$"
+  ],
+  "short": {
+   "question": "Let $x = 2^{21}$, $y = 3^{14}$ and $z = 5^{9}$. Which of these is true?",
+   "choices": [
+    "$x < y < z$",
+    "$x < z < y$",
+    "$y < z < x$",
+    "$z < x < y$",
+    "$z < y < x$"
+   ],
+   "answer": "D",
+   "values": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "say": "Now try this one! x is two to the twenty-first, y is three to the fourteenth, and z is five to the ninth. Put them in order!"
+  }
+ },
+ "2026-11-19-painted-cubes": {
+  "source": "own",
+  "question": "A 4 by 5 by 6 box is painted on all six faces, then cut into 120 unit cubes. How many of the unit cubes have exactly one painted face?",
+  "choices": [
+   "26",
+   "36",
+   "52",
+   "54",
+   "94"
+  ],
+  "answer": "C",
+  "say": "A four by five by six box is painted on all six faces, then cut into one hundred twenty unit cubes. How many have exactly one painted face? A, twenty-six. B, thirty-six. C, fifty-two. D, fifty-four. Or E, ninety-four.",
+  "explain": [
+   "One painted face means the middle of a face. Take two off each length: four by five leaves two by three, six cubes.",
+   "Four by six leaves two by four, eight. Five by six leaves three by four, twelve. And every face has a twin across the box.",
+   "Six plus eight plus twelve is twenty-six, times two: fifty-two. Count each face once, and you'd get twenty-six, a trap! The answer is C!"
+  ],
+  "steps": [
+   "$2 \\times 3 = 6$",
+   "$2 \\times 4 = 8,\\ 3 \\times 4 = 12$",
+   "$2 \\times (6 + 8 + 12) = 52$"
+  ],
+  "short": {
+   "question": "A 5 by 5 by 5 cube is painted, then cut into unit cubes. One unit cube is picked at random and rolled like a die onto a table. What is the probability that at least one of its five visible faces is painted?",
+   "choices": [
+    "$\\frac{27}{125}$",
+    "$\\frac{36}{125}$",
+    "$\\frac{44}{125}$",
+    "$\\frac{89}{125}$",
+    "$\\frac{98}{125}$"
+   ],
+   "answer": "D",
+   "say": "Now try this one! A painted five by five by five cube is cut up. Pick one little cube and roll it like a die. What's the chance you see paint?"
+  }
  }
 }

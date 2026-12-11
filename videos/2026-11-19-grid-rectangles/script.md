@@ -140,6 +140,24 @@ On the three by three grid, three lines each way gives three pairs times three p
 
 Trap two: adding the pair counts. Six plus six is twelve. But each pair across goes with EVERY pair down, so multiply.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Build boxes where two picks from one box add up to thirty: one and twenty-nine, two and twenty-eight, up to fourteen and sixteen. Fourteen pairs.
+
+Fifteen has no partner, because the picks are different. Thirty has none at all. So that's sixteen boxes.
+
+Sixteen boxes, so sixteen plus one: seventeen. Forget fifteen and thirty, and you'd get fifteen, a trap! The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+A five by three rectangle is cut into fifteen unit squares. How many rectangles on the grid lines contain the middle square? A, nine. B, thirteen. C, thirty-six. D, fifty-four. Or E, ninety.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 Let's sum up. A rectangle is two vertical lines and two horizontal lines. Count the pairs, then multiply.

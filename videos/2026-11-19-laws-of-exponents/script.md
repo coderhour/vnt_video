@@ -138,6 +138,24 @@ Trap two: two cubed PLUS two to the fourth is eight plus sixteen, twenty-four, n
 
 Trap three: two to the negative three is one over eight, not negative eight. Five to the zero is one!
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+A rectangle is two lines each way. For the middle square to be inside, the left line must be left of it: three choices. The right line: three choices too.
+
+Up and down: two lines above the square, two below. Two times two is four.
+
+Nine times four is thirty-six. Add nine and four, and you'd get thirteen, a trap! The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+If two to the a is five, what is eight to the power a plus one? A, forty. B, one hundred twenty-five. C, one hundred thirty-three. D, two hundred sixteen. Or E, one thousand.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up: with the same base, multiplying adds the exponents, and dividing subtracts them.
