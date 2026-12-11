@@ -1,5 +1,5 @@
 import { AbsoluteFill, Img, staticFile } from 'remotion';
-import { BrandMark } from './lib/Brand';
+import { BrandMark, EnHint } from './lib/Brand';
 import { ZH_FONT } from './lib/fonts';
 import { C } from './lib/theme';
 
@@ -100,6 +100,7 @@ export const CoverFrame: React.FC<CoverSpec & { wide: boolean }> = ({ slug, chip
       <div style={{ flex: 1, minHeight: 0, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Img src={src} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
       </div>
+      <EnHint size={wide ? 40 : 46} />
       <BrandMark size={wide ? 64 : 76} />
     </AbsoluteFill>
   </AbsoluteFill>

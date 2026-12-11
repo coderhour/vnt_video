@@ -80,6 +80,9 @@ map it onto the video's `timeline.json` (scene, line on screen) and save `"reten
 loss per scene, "fix first"); the site shows it as a card. Use it to change the skills, not just one video.
 YouTube quiz Posts: no API, so the site has a "YouTube quiz post" copy row (question, 4 of the 5 choices with ✓ on the answer, ≤350-char explanation, video link; LaTeX → plain text via `youtube.plain`) to paste into Create → Post → Quiz.
 China (Xiaohongshu / WeChat Channels): no domain or link on screen or in the text (both platforms throttle off-platform links).
+zh explainers are for Chinese families abroad whose kids may prefer English: every zh cover (`CoverFrame`) and the first 0.5–5 s of every zh
+explainer (`EnHintPill` in `lib/Explainer.tsx`, shown when the first caption is Chinese) say "孩子想看英文版？评论「英文」" (`EN_HINT` in `lib/Brand.tsx`);
+reply to those comments by hand (never a link, never "私信").
 `.claude/skills/math-explainer/scripts/render.sh <slug> - video|short cn` renders `video-cn.mp4` / `short-cn.mp4` (a `*-zh` slug always renders this way into `video.mp4` / `short.mp4`) with
 `--props='{"cn":true}'` (`CN` in `lib/Brand.tsx`: logo without ".ai", CTA pill = logo only). Post text without links is under `meta.json` `"cn"`
 (`{"video": {title, description}, "short": {…}, "posts": []}`; the site's "Mark video/short on WeChat" buttons add `{"platform": "WeChat Channels", "kind", "published_at"}` to `cn.posts`). Post by hand and tick the platform's "AI-generated content" declaration (AI voice).

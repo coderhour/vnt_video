@@ -48,6 +48,17 @@ export const PromoStrip: React.FC<{ from: number; to: number }> = ({ from, to })
 
 export const GRAD = 'linear-gradient(90deg, #8a4dff 0%, #6a6cff 50%, #3c9cf6 100%)';
 
+/** Chinese videos are watched by Chinese families abroad whose kids may prefer English: the viewer comments the keyword
+ * and gets the English version (never a link or a "私信" ask: Xiaohongshu / WeChat Channels treat both as off-platform
+ * steering). Shown on the zh covers (Cover.tsx) and for the first seconds of every zh explainer (Explainer.tsx). */
+export const EN_HINT = { ask: '孩子想看英文版？', keyword: '英文', tail: '评论' };
+export const EnHint: React.FC<{ size: number; style?: React.CSSProperties }> = ({ size, style }) => (
+  <div style={{ display: 'inline-flex', alignItems: 'center', gap: size * 0.3, background: '#fff', border: `${Math.max(3, size / 12)}px solid ${C.violet}`, borderRadius: 999, padding: `${size * 0.22}px ${size * 0.7}px`, fontSize: size, fontWeight: 800, color: C.ink, whiteSpace: 'nowrap', ...style }}>
+    {EN_HINT.ask}
+    <span>{EN_HINT.tail}<span style={{ background: C.violet, color: '#fff', borderRadius: size * 0.3, padding: `0 ${size * 0.25}px`, margin: `0 ${size * 0.1}px` }}>「{EN_HINT.keyword}」</span></span>
+  </div>
+);
+
 /** The logo lockup on one row: leaf + gradient "Vantee" + green ".ai", with the smile under "nt". Scales with `size` (font px). */
 export const BrandMark: React.FC<{ size: number }> = ({ size: s }) => (
   <div style={{ display: 'inline-flex', alignItems: 'center', gap: s / 6 }}>

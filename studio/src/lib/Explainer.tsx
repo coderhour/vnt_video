@@ -1,6 +1,6 @@
 import { AbsoluteFill, Audio, Img, Sequence, getInputProps, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { clamp, ease } from './anim';
-import { CN, GRAD } from './Brand';
+import { CN, EnHint, GRAD } from './Brand';
 import { CHALLENGE_SCENES } from './Challenge';
 import { NUNITO } from './fonts';
 import { C } from './theme';
@@ -98,6 +98,21 @@ const ChapterPill: React.FC<{ timeline: Timeline; badge: string }> = ({ timeline
   );
 };
 
+/** zh videos only (first caption has hanzi): the "want the English version? comment 英文" pill, 0.5–5 s, top centre. */
+const EN_HINT_FROM = 15;
+const EN_HINT_TO = 150;
+const EnHintPill: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
+  const f = useCurrentFrame();
+  const first = timeline.scenes.flatMap((s) => s.lines)[0];
+  if (!first || !/[一-鿿]/.test(first.caption) || f >= EN_HINT_TO) return null;
+  const o = ease(f, EN_HINT_FROM, 10) * (1 - ease(f, EN_HINT_TO - 12, 12));
+  return (
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 38, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - ease(f, EN_HINT_FROM, 10)) * -20}px)` }}>
+      <EnHint size={34} style={{ boxShadow: '0 6px 24px rgba(30, 40, 80, 0.12)' }} />
+    </div>
+  );
+};
+
 const PREMOUNT = 30; // frames (1 s at 30 fps)
 
 /** Shared frame for every explainer: scenes + narration audio + chapter pill + captions + Vantee logo. */
@@ -127,6 +142,7 @@ export const Explainer: React.FC<{ timeline: Timeline; scenes: Record<string, Sc
     })}
     <ChapterPill timeline={timeline} badge={badge} />
     {!getInputProps().nocap && <Captions timeline={timeline} />}{/* nocap: clean stills (tools/xhs_cards.py) */}
+    {!getInputProps().nocap && <EnHintPill timeline={timeline} />}
     <Watermark />
   </AbsoluteFill>
 );
