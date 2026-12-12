@@ -219,7 +219,7 @@ async function markRelated(v) {
 const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt = d => d.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 // Daily slots for full videos, local time: 1st / 2nd / 3rd video of the day.
-const SLOTS = { weekday: [[13, 30], [16, 0], [19, 30]], weekend: [[10, 0], [15, 0], [20, 0]] };
+const SLOTS = { weekday: [[7, 0], [18, 0], [21, 0]], weekend: [[7, 0], [10, 0], [20, 0]] };  // PT; from Shorts views by publish hour (2026-12-12)
 const ORD = ['1st', '2nd', '3rd'];
 // The first future slot on the first day (from today) that has fewer than 3 full videos published or scheduled.
 // Returns { t: Date, n: 0|1|2 } (n = which video of that day).
