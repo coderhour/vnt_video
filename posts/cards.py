@@ -11,11 +11,14 @@ Writes posts/<NN-slug>/: question-en.png / answer-en.png (1080×1350, 4:5: Faceb
 question-zh.png / answer-zh.png (1080×1440, 3:4: Xiaohongshu), post.md and index.html (the site's page:
 cards + every post text with a Copy button; the list is /posts, `posts_page` in tools/serve.py).
 """
-import html, math, pathlib, re, subprocess, sys, tempfile
+import glob, html, math, os, pathlib, re, shutil, subprocess, sys, tempfile
+from PIL import Image
 
 HERE = pathlib.Path(__file__).parent
 LOGO = (HERE.parent / "studio/public/brand/logo.svg").read_text()
 LEAF = LOGO.replace("<svg ", '<svg style="width:100%;height:100%" ', 1)
+# google-chrome, else Playwright's Chromium (or CHROME=/path)
+CHROME = os.environ.get("CHROME") or shutil.which("google-chrome") or (sorted(glob.glob(os.path.expanduser("~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome"))) or ["google-chrome"])[-1]
 NUNITO = (HERE / "fonts/nunito-latin.woff2").as_uri()  # the videos' font (Google Fonts, OFL), for the wordmark
 
 
@@ -318,7 +321,150 @@ def fig_square2(ans, zh):
     return svg("".join(s))
 
 
+# ---------- Fun Math figures (posts 11-16, the Fun Math shorts' questions, banks/math_fun_facts.json) ----------
+def fig_birthday(ans, zh):
+    if not ans:  # a 365-day calendar, two days the same
+        c, x0, y0, s = 30, 75, 40, []
+        for d in range(365):
+            x, y = x0 + (d % 25) * c, y0 + (d // 25) * c
+            hit = d in (47, 211)
+            s.append(R(x + 3, y + 3, c - 6, c - 6, RED if hit else "#e3e6ee", "none", 0, 5))
+        s.append(T(450, 560, "365 天的生日，几个人里有两人同一天？" if zh else "365 possible birthdays", 44, MUTED))
+        s.append(T(450, 630, "超过 50% 的机会" if zh else "better than a 50% chance of a match?", 44, MUTED))
+        return svg("".join(s))
+    cx, cy, r = 450, 290, 255  # 23 people, all 253 pairs
+    pts = [polar(cx, cy, r, 90 + i * 360 / 23) for i in range(23)]
+    s = [L(*pts[i], *pts[j], VIOLET, 1.6) for i in range(23) for j in range(i + 1, 23)]
+    s += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="13" fill="{GREEN}"/>' for x, y in pts]
+    s.append(T(450, 630, "23 人 → 253 对" if zh else "23 people → 253 pairs", 52, VIOLET, weight=900))
+    return svg("".join(s))
+
+
+def fig_rope(ans, zh):
+    def ring(cx, cy, r, fill, label=None, gap=26):
+        g = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{BLUE}" stroke-width="6"/>',
+             f'<circle cx="{cx}" cy="{cy}" r="{r + gap}" fill="none" stroke="{AMBER}" stroke-width="8"/>',
+             L(cx, cy - r - 4, cx, cy - r - gap + 4, GREEN if ans else RED, 6)]
+        if label:
+            g.append(T(cx + 22, cy - r - gap / 2 + 14, label, 40, GREEN if ans else RED, anchor="start", weight=900))
+        return "".join(g)
+    if not ans:
+        s = [ring(450, 340, 220, "#dbeafe", ("空隙 = ?" if zh else "gap = ?"), 34)]
+        s.append(T(450, 350, "地球" if zh else "Earth", 56, BLUE, weight=900))
+        s.append(T(450, 410, "绳子 +1 米" if zh else "rope + 1 m", 44, AMBER, weight=900))
+        s.append(T(450, 650, "（空隙画大了）" if zh else "(gap drawn much bigger than real)", 32, MUTED))
+        return svg("".join(s))
+    s = [ring(260, 330, 190, "#dbeafe", "16 cm" if not zh else "16厘米"), ring(700, 330, 70, "#fde2c4", "16 cm" if not zh else "16厘米")]
+    s += [T(260, 345, "地球" if zh else "Earth", 48, BLUE, weight=900), T(700, 450, "篮球" if zh else "basketball", 40, AMBER, weight=900)]
+    s.append(T(450, 620, "任何圆，绳子 +1 米，空隙都一样" if zh else "any circle, + 1 m of rope: same gap", 42, MUTED))
+    return svg("".join(s))
+
+
+def rev3(n):
+    return int(f"{n:03d}"[::-1])
+
+
+def fig_1089(ans, zh):
+    MONO = "DejaVu Sans Mono"
+    if not ans:
+        rows = (["1. 选一个三位数：721", "2. 倒过来，大减小：721 − 127", "3. 把结果倒过来，相加", "换一个数试试！"] if zh else
+                ["1. Pick a number: 721", "2. Reverse it, subtract: 721 − 127", "3. Reverse the answer, add", "Now try your own number!"])
+        s = [T(80, 150 + i * 120, t, 50, MUTED if i == 3 else INK, anchor="start", weight=800) for i, t in enumerate(rows)]
+        return svg("".join(s))
+    s = []
+    for cx, n in ((225, 721), (675, 532)):
+        d = n - rev3(n)
+        s += [T(cx, 150, f"{n} − {rev3(n)} = {d}", 42, INK, font=MONO), T(cx, 260, f"{d} + {rev3(d)} =", 42, INK, font=MONO),
+              T(cx, 390, "1089", 110, GREEN, weight=900, font=MONO)]
+    s.append(L(450, 90, 450, 420, "#d8dce6", 4))
+    s.append(T(450, 540, "差总是 99 的倍数" if zh else "the difference is always a multiple of 99", 42, MUTED))
+    s.append(T(450, 610, "所以永远是 1089" if zh else "so it always ends at 1089", 42, MUTED))
+    return svg("".join(s))
+
+
+def fig_penny(ans, zh):
+    if not ans:
+        s = [R(60, 180, 330, 200, GSOFT, GREEN, 8, 24), T(225, 300, "100万元" if zh else "$1,000,000", 60, GREEN, weight=900),
+             T(225, 440, "现在就给" if zh else "right now", 44, MUTED), T(450, 300, "或" if zh else "or", 52, MUTED),
+             f'<circle cx="675" cy="280" r="100" fill="#e8a36a" stroke="#a65f2c" stroke-width="10"/>',
+             T(675, 302, "1分" if zh else "1¢", 64, "#6b3b16", weight=900),
+             T(675, 440, "每天翻一倍" if zh else "doubles every day", 44, MUTED), T(675, 500, "翻 30 天" if zh else "for 30 days", 44, MUTED)]
+        return svg("".join(s))
+    top, h, x0, w = 70, 450, 120, 66  # days 21-30, to scale
+    base = top + h
+    val = lambda d: 2 ** (d - 1) / 100  # dollars (zh: 元)
+    s = []
+    for i, d in enumerate(range(21, 31)):
+        bh = h * val(d) / val(30)
+        s.append(R(x0 + i * (w + 10), base - bh, w, bh, "#e8a36a" if d < 30 else GREEN, "none", 0, 6))
+        s.append(T(x0 + i * (w + 10) + w / 2, base + 46, d, 34, MUTED, weight=700))
+    my = base - h * 1e6 / val(30)
+    s.append(L(x0 - 20, my, x0 + 10 * (w + 10), my, RED, 5, "14 10"))
+    s.append(T(x0 - 30, my + 12, "100万" if zh else "$1M", 34, RED, anchor="end", weight=900))
+    s.append(T(x0 + 9 * (w + 10) - 14, top + 34, "536.9万元" if zh else "$5,368,709", 44, GREEN, anchor="end", weight=900))
+    s.append(T(x0 + 2 * (w + 10), 260, "第 20 天：才 5243 元" if zh else "day 20: only $5,243", 40, MUTED, anchor="start"))
+    s.append(T(x0 - 30, base + 46, "第" if zh else "day", 34, MUTED, anchor="end", weight=700))
+    return svg("".join(s))
+
+
+def fig_pizza(ans, zh):
+    k = 19  # px per inch, both pizzas to scale
+    unit = "寸" if zh else "″"
+    def pie(cx, cy, d, label):
+        r = d / 2 * k
+        g = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#f9d27a" stroke="#c98a4b" stroke-width="12"/>']
+        for a in range(0, 360, 72):
+            x, y = polar(cx, cy, r * 0.55, a + 20)
+            g.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 0.13:.1f}" fill="#d1503a"/>')
+        if ans:
+            g.append(f'<circle cx="{cx}" cy="{cy}" r="{r * 0.42:.1f}" fill="#fff" opacity="0.9"/>')
+            g.append(T(cx, cy + 16, label, 46 if d > 12 else 40, INK, weight=900))
+        return "".join(g)
+    s = [pie(250, 310, 18, "254"), pie(650, 180, 12, "113"), pie(650, 440, 12, "113")]
+    s += [T(250, 540, f"18{unit}", 52, INK, weight=900), T(790, 195, f"12{unit}", 46, INK, anchor="start", weight=900),
+          T(790, 455, f"12{unit}", 46, INK, anchor="start", weight=900)]
+    if ans:
+        s += [T(250, 620, "254 平方英寸" if zh else "254 sq in", 46, GREEN, weight=900), T(650, 620, "113 + 113 = 226", 46, RED, weight=900)]
+    else:
+        s.append(T(450, 630, "同样的价钱，同样的厚度" if zh else "same price, same thickness", 44, MUTED))
+    return svg("".join(s))
+
+
+def fig_nines(ans, zh):
+    if not ans:
+        s = [T(450, 250, "0.999…", 160, INK, weight=900, font="DejaVu Serif"),
+             T(450, 340, "9 永远写不完" if zh else "the 9s never end", 44, MUTED)]
+        for cx, t in ((240, "比 1 小一点点" if zh else "a bit less than 1"), (660, "正好等于 1" if zh else "exactly 1")):
+            s += [R(cx - 190, 420, 380, 110, "#fff", VIOLET, 6, 55), T(cx, 490, t, 42, VIOLET, weight=900)]
+        return svg("".join(s))
+    rows = [("x = 0.999…", INK), ("10x = 9.999…", INK), ("10x − x = 9.999… − 0.999…", INK), ("9x = 9", INK), ("x = 1", GREEN)]
+    s = [T(450, 100 + i * 118, t, 92 if i == 4 else 56, c, weight=900, font="DejaVu Serif") for i, (t, c) in enumerate(rows)]
+    return svg("".join(s))
+
+
+def fig_flash(ans, zh):
+    """Static card: the whole sum (the GIF flashes it one number at a time, `flash_fig`); answer: grouped."""
+    if not ans:
+        s = [T(450, 110 + i * 105, ("+ " if i else "") + f"{FLASH[2 * i]} + {FLASH[2 * i + 1]}", 80, INK, weight=900, font="DejaVu Serif")
+             for i in range(4)] + [T(450, 560, "心算，不许用笔" if zh else "in your head, no paper", 44, MUTED)]
+        return svg("".join(s))
+    th, tens = [n for n in FLASH if n >= 1000], [n for n in FLASH if n < 1000]
+    rows = [(f"1000 × {len(th)} = {sum(th)}", BLUE), (" + ".join(map(str, tens)) + f" = {sum(tens)}", VIOLET),
+            (f"{sum(th)} + {sum(tens)} = {sum(FLASH)}", GREEN)]
+    s = [T(450, 150 + i * 150, t, 64 if i < 2 else 84, c, weight=900, font="DejaVu Serif") for i, (t, c) in enumerate(rows)]
+    s.append(T(450, 600, "4090 + 10 = 4100，不是 5000" if zh else "4090 + 10 = 4100, not 5000", 44, RED))
+    return svg("".join(s))
+
+
+def flash_fig(text, k, size=230, color=INK):
+    """One GIF frame: `text` big in the middle, k of len(FLASH) progress dots filled."""
+    n = len(FLASH)
+    dots = "".join(f'<circle cx="{450 + (i - (n - 1) / 2) * 56:.1f}" cy="600" r="16" fill="{VIOLET if i < k else "#dcd6f5"}"/>' for i in range(n))
+    return svg((T(450, 330 + size * 0.36, text, size, color, weight=900, font="DejaVu Serif") if text else "") + dots)
+
+
 # ---------- the posts ----------
+FLASH = [1000, 40, 1000, 30, 1000, 20, 1000, 10]  # 17-flash-4100
 EN_FOOT_Q, ZH_FOOT_Q = "Answer in the comments 👇", "把答案写在评论区 👇"
 POSTS = [
     dict(slug="01-clock-angle", fig=fig_clock, answer="75°", trap="90°",
@@ -450,6 +596,97 @@ POSTS = [
          tags_zh="#数学思维 #小学数学 #面积 #一起来烧脑 #亲子数学",
          ans_en="Answer: 4 times, not 2! The small square is 3 × 3 = 9 cm², the big one 6 × 6 = 36 cm² = 4 × 9. Both the length and the width double: 2 × 2 = 4.",
          ans_zh="答案：4倍，不是2倍！小正方形 3 × 3 = 9 平方厘米，大正方形 6 × 6 = 36 平方厘米 = 4 × 9。长和宽都变成2倍：2 × 2 = 4。"),
+
+    # ---- Fun Math (the Fun Math shorts' questions; banks/math_fun_facts.json m-001..m-009) ----
+    dict(slug="11-birthday-23", fig=fig_birthday, answer="23 people", trap="183", trap_zh="183人", title="How many people for a 50% chance of a shared birthday?",
+         check=lambda: (1 - math.prod((365 - i) / 365 for i in range(23)) > 0.5 > 1 - math.prod((365 - i) / 365 for i in range(22))) and 23 * 22 // 2 == 253,
+         why="183 is half of 365, but it counts days, not pairs of people",
+         en=dict(q_top="Two people, <b>same birthday</b>.", q_sub="How many people do you need in a room<br>for a better than 50% chance?", q_box="? people",
+                 a_top="Just <g>23</g>, not 183", a_sub="Count <b>pairs</b>, not people: 23 people<br>make 253 pairs, 253 chances to match.", a_box="23 people → 50.7%"),
+         zh=dict(q_top="两个人<b>同一天生日</b>", q_sub="一个房间里要有几个人，<br>机会才超过 50%？", q_box="? 人",
+                 a_top="只要 <g>23</g> 人，不是 183", a_sub="要数<b>两两配对</b>，不是人数：<br>23 人有 253 对，253 次机会。", a_box="23人 → 50.7%"),
+         xhs_title="几个人里，两人同一天生日的机会超过一半？",
+         grade=7, grade_zh="六年级", ask_en="How many people do you need in a room for a better than 50% chance that two share a birthday? 🎂", ask_zh="一个房间里要有几个人，才有超过一半的机会，两个人同一天生日？",
+         tags_zh="#数学思维 #趣味数学 #生日悖论 #一起来烧脑 #亲子数学",
+         ans_en="Answer: just 23, not 183! What matters is the PAIRS: 23 people make 23 × 22 ÷ 2 = 253 pairs, and each pair is a chance to match. The chance all 23 birthdays are different is about 49.3%, so a shared birthday is about 50.7%. With 57 people it's 99%.",
+         ans_zh="答案：只要23人，不是183人！关键是两两配对：23人有 23 × 22 ÷ 2 = 253 对，每一对都是一次撞生日的机会。23人生日全不同的概率约 49.3%，所以有人同一天的概率约 50.7%。57人就到 99% 了。"),
+
+    dict(slug="12-rope-around-earth", fig=fig_rope, answer="about 16 cm", trap="thinner than a hair", trap_zh="比头发丝还细", title="Add 1 m to a rope around the Earth. How big is the gap?",
+         check=lambda: round(100 / (2 * math.pi)) == 16,
+         why="1 m spread over 40,000 km feels like nothing, but the gap doesn't depend on the Earth's size",
+         en=dict(q_top="A rope fits snugly<br>around the <b>Earth</b>.", q_sub="Add just <b>1 meter</b> and lift it evenly.<br>How big is the gap under it?", q_box="gap = ?",
+                 a_top="About <g>16 cm</g> (6 inches)!", a_sub="Circumference = 2π × radius, so 1 m more<br>adds 1 ÷ 2π m to the radius, on <b>any</b> circle.", a_box="1 m ÷ 2π ≈ 16 cm"),
+         zh=dict(q_top="一根绳子紧紧绕<b>地球</b>一圈", q_sub="绳子只加长 <b>1 米</b>，均匀撑起来，<br>下面的空隙有多大？", q_box="空隙 = ?",
+                 a_top="约 <g>16 厘米</g>！", a_sub="周长 = 2π × 半径，周长多 1 米，<br>半径就多 1 ÷ 2π 米，<b>任何</b>圆都一样。", a_box="1米 ÷ 2π ≈ 16厘米"),
+         xhs_title="绕地球一圈的绳子加长1米，空隙有多大？",
+         grade=7, grade_zh="六年级", ask_en="A rope fits snugly around the Earth's equator (40,000 km). Add just 1 meter and lift it evenly all the way around. How big is the gap under it? 🌍", ask_zh="一根绳子紧紧绕地球赤道一圈（约4万公里）。绳子只加长1米，均匀撑起来，下面的空隙有多大？",
+         tags_zh="#数学思维 #趣味数学 #圆的周长 #一起来烧脑 #亲子数学",
+         ans_en="Answer: about 16 cm (6 inches), big enough for a cat to crawl under! Circumference = 2π × radius, so 1 m more rope adds 1 ÷ 2π ≈ 0.16 m to the radius. The Earth's size cancels out: around a basketball, the gap is the same 16 cm.",
+         ans_zh="答案：约16厘米，猫都能钻过去！周长 = 2π × 半径，周长多1米，半径就多 1 ÷ 2π ≈ 0.16 米。地球多大根本不影响：绕篮球一圈加1米，空隙也是16厘米。"),
+
+    dict(slug="13-trick-1089", fig=fig_1089, answer="1089", trap="it depends", trap_zh="看选的数", title="The 1089 trick: reverse, subtract, reverse, add",
+         check=lambda: all((d := abs(n - rev3(n))) + rev3(d) == 1089 for n in range(100, 1000) if abs(n // 100 - n % 10) >= 2),
+         why="it looks like the answer must depend on the number you pick",
+         en=dict(q_top="The <b>3-digit</b> trick", q_sub="Pick one whose first and last digits differ by 2+.<br>Reverse, subtract. Reverse the answer, add.", q_box="= ?",
+                 a_top="Always <g>1089</g>!", a_sub="The difference is always a multiple of 99<br>(198, 297, … 891), and each one ends at 1089.", a_box="= 1089"),
+         zh=dict(q_top="<b>三位数</b>魔术", q_sub="首尾两位相差 2 以上。倒过来，大减小；<br>再把结果倒过来，相加。", q_box="= ?",
+                 a_top="永远是 <g>1089</g>！", a_sub="差总是 99 的倍数（198、297 … 891），<br>每一个倒过来相加都是 1089。", a_box="= 1089"),
+         xhs_title="随便选个三位数，最后都会变成同一个数？",
+         grade=3, grade_zh="三年级", ask_en="Pick a 3-digit number whose first and last digits differ by at least 2 (like 721). Reverse it and subtract the smaller from the bigger. Reverse the answer and ADD. What do you get? 🔢", ask_zh="选一个三位数，首尾两位相差2以上（比如721）。倒过来，大减小；再把结果倒过来，相加。得多少？",
+         tags_zh="#数学思维 #小学数学 #数学魔术 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 1089, every time! 721 − 127 = 594, 594 + 495 = 1089. The difference of a number and its reverse is always 99 × (first digit − last digit): 198, 297, … 891. Each has a 9 in the middle and outer digits adding to 9, so adding its reverse always gives 1089.",
+         ans_zh="答案：永远是1089！721 − 127 = 594，594 + 495 = 1089。一个数减去它的倒序数，差总是 99 ×（首位 − 末位）：198、297 … 891。它们中间都是9、两头加起来是9，所以倒过来一加都是1089。"),
+
+    dict(slug="14-doubling-penny", fig=fig_penny, answer="the penny", trap="$1,000,000", trap_zh="100万元", title="$1,000,000 now, or 1 penny that doubles every day for 30 days?",
+         check=lambda: 2 ** 29 == 536870912 and 2 ** 19 == 524288 and 2 ** 29 / 100 > 5 * 10 ** 6,
+         why="after 20 days the penny is only $5,243, but doubling speeds up",
+         en=dict(q_top="Which is worth <b>more</b>?", q_sub="$1,000,000 right now, or 1 penny<br>that doubles every day for 30 days?", q_box="which one?",
+                 a_top="The <g>penny</g>: $5.37 million", a_sub="Day 20 is only $5,243. Doubling looks slow,<br>then each new day beats all the others combined.", a_box="2²⁹¢ = $5,368,709"),
+         zh=dict(q_top="哪个<b>更值钱</b>？", q_sub="现在就给 100万元，还是 1分钱<br>每天翻一倍，翻 30 天？", q_box="选哪个？",
+                 a_top="选 <g>1分钱</g>：约 537万元", a_sub="第20天才 5243 元。翻倍开头很慢，<br>后面每一天都比前面所有天加起来还多。", a_box="2²⁹分 = 536.9万元"),
+         xhs_title="100万元，还是每天翻倍的1分钱？",
+         grade=4, grade_zh="四年级", ask_en="Which is worth more: $1,000,000 right now, or 1 penny that doubles every day for 30 days? 💰", ask_zh="现在就给你100万元，还是给你1分钱、每天翻一倍、翻30天？选哪个？",
+         tags_zh="#数学思维 #趣味数学 #指数增长 #一起来烧脑 #亲子数学",
+         ans_en="Answer: the penny, by a mile! Day 1: 1¢, day 2: 2¢, day 3: 4¢ … day 30: 2²⁹ cents = $5,368,709.12. On day 20 it's only $5,242.88, so almost all the money comes in the last 10 days.",
+         ans_zh="答案：选1分钱，差得远！第1天1分，第2天2分，第3天4分……第30天是 2²⁹ 分 = 5,368,709.12 元。第20天才 5,242.88 元，几乎所有的钱都在最后10天。"),
+
+    dict(slug="15-pizza-18-vs-two-12", fig=fig_pizza, answer="one 18-inch pizza", trap="two 12-inch", trap_zh="两个12寸", title="One 18-inch pizza or two 12-inch pizzas?",
+         check=lambda: 9 * 9 > 2 * 6 * 6 and round(math.pi * 81) == 254 and round(math.pi * 36) == 113 and round(2 * math.pi * 36) == 226,
+         why="12 + 12 = 24 > 18, but area grows with the square of the size",
+         en=dict(q_top="Which is <b>more pizza</b>?", q_sub="One 18-inch pizza,<br>or two 12-inch pizzas?", q_box="which one?",
+                 a_top="The <g>one 18-inch</g> pizza!", a_sub="Area = π × radius²: π × 9² ≈ 254 sq in,<br>π × 6² ≈ 113, and two of those = 226.", a_box="81π > 72π"),
+         zh=dict(q_top="哪边<b>披萨更多</b>？", q_sub="一个 18 寸披萨，<br>还是两个 12 寸披萨？", q_box="选哪个？",
+                 a_top="<g>一个 18 寸</g>更多！", a_sub="面积 = π × 半径²：π × 9² ≈ 254，<br>π × 6² ≈ 113，两个加起来 226。", a_box="81π > 72π"),
+         xhs_title="一个18寸披萨，还是两个12寸？",
+         grade=7, grade_zh="六年级", ask_en="Same price, same thickness: which gives you more pizza, one 18-inch pizza or two 12-inch pizzas? 🍕", ask_zh="同样的价钱、同样的厚度：一个18寸披萨，还是两个12寸披萨，哪边更多？",
+         tags_zh="#数学思维 #小学数学 #圆的面积 #一起来烧脑 #亲子数学",
+         ans_en="Answer: the one 18-inch pizza! Pizza sizes are diameters. 18-inch: π × 9² ≈ 254 square inches. Two 12-inch: 2 × π × 6² ≈ 226. The big one has 12.5% more, because area grows with the square of the size.",
+         ans_zh="答案：一个18寸更多！披萨的尺寸是直径。18寸：π × 9² ≈ 254 平方英寸。两个12寸：2 × π × 6² ≈ 226 平方英寸。大的多了12.5%，因为面积跟着尺寸的平方变大。"),
+
+    dict(slug="16-point-nine-repeating", fig=fig_nines, answer="exactly 1", trap="less than 1", trap_zh="小于1", title="0.999…: a tiny bit less than 1, or exactly 1?",
+         check=lambda: __import__("fractions").Fraction(9, 10) / (1 - __import__("fractions").Fraction(1, 10)) == 1,
+         why="it feels like it's always a tiny bit short, but there's no last 9 to be short after",
+         en=dict(q_top="The 9s <b>never end</b>.", q_sub="Is 0.999… a tiny bit less than 1,<br>or exactly equal to 1?", q_box="< 1 or = 1 ?",
+                 a_top="<g>Exactly 1</g>!", a_sub="Times 10 moves every 9 one place left,<br>and the endless 9s cancel when you subtract.", a_box="0.999… = 1"),
+         zh=dict(q_top="9 <b>永远写不完</b>", q_sub="0.999… 比 1 小一点点，<br>还是正好等于 1？", q_box="< 1 还是 = 1 ?",
+                 a_top="<g>正好等于 1</g>！", a_sub="乘 10，每个 9 往左挪一位，<br>相减时无穷多个 9 正好抵消。", a_box="0.999… = 1"),
+         xhs_title="0.999…到底等不等于1？",
+         grade=7, grade_zh="五年级", ask_en="0.999… has 9s that never end. Is it a tiny bit less than 1, or exactly equal to 1? 🤯", ask_zh="0.999… 的9永远写不完。它比1小一点点，还是正好等于1？",
+         tags_zh="#数学思维 #小学数学 #循环小数 #一起来烧脑 #亲子数学",
+         ans_en="Answer: exactly 1! Call it x = 0.999…. Then 10x = 9.999…, and 10x − x = 9, so 9x = 9 and x = 1. Another way: 1/3 = 0.333…, and 3 × 0.333… = 0.999… = 3 × 1/3 = 1. (0.999 with a fixed number of 9s IS less than 1; it's the never-ending 9s that make it equal.)",
+         ans_zh="答案：正好等于1！设 x = 0.999…，那么 10x = 9.999…，10x − x = 9，所以 9x = 9，x = 1。再看一种：1/3 = 0.333…，3 × 0.333… = 0.999…，而 3 × 1/3 = 1。（只写有限个9的 0.999 确实小于1，是“永远写不完”让它等于1。）"),
+    dict(slug="17-flash-4100", fig=fig_flash, flash=FLASH, answer="4100", trap="5000", trap_zh="5000", title="Flash math: add 1000 + 40 + 1000 + 30 + 1000 + 20 + 1000 + 10 in your head",
+         check=lambda: sum(FLASH) == 4100,
+         why="adding left to right, 4090 + 10 feels like it rolls over to the next thousand",
+         en=dict(q_top="Add them <b>in your head</b>.", q_sub="No paper, no calculator.<br>What's the total?", q_box="Total = ?",
+                 a_top="<g>4100</g>, not 5000", a_sub="Add the thousands, then the small numbers.<br>4090 + 10 only rolls over the <r>hundreds</r>.", a_box="4000 + 100 = 4100"),
+         zh=dict(q_top="<b>心算</b>，加起来是多少？", q_sub="不许用笔，不许用计算器。", q_box="总和 = ?",
+                 a_top="<g>4100</g>，不是 5000", a_sub="先加千，再加小的数。<br>4090 + 10 只进到<r>百位</r>。", a_box="4000 + 100 = 4100"),
+         xhs_title="心算挑战：8个数，加起来是多少？",
+         grade=3, grade_zh="二年级", ask_en="Watch the numbers flash and add them in your head. No paper, no pausing. What's the total? 🧠", ask_zh="盯住图里的数，心算加起来。不许用笔，不许暂停。总和是多少？",
+         tags_zh="#数学思维 #小学数学 #心算 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 4100, not 5000! Add the thousands first: 1000 × 4 = 4000. Then the small numbers: 40 + 30 + 20 + 10 = 100. 4000 + 100 = 4100. Adding left to right, most people reach 4090, and + 10 feels like the jump to 5000, but it only rolls over the hundreds.",
+         ans_zh="答案：4100，不是5000！先加千：1000 × 4 = 4000；再加小的数：40 + 30 + 20 + 10 = 100；4000 + 100 = 4100。从左往右加，到4090再加10，脑子容易跳到5000，其实只进到百位。"),
 ]
 
 
@@ -496,9 +733,25 @@ def card(post, lang, kind, out):
                        fig=post["fig"](not q, lang == "zh"), foot=foot, logo=brand_mark(44, lang == "zh"), nunito=NUNITO)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(page)
-    subprocess.run(["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=3000", f"--window-size={w},{h}",
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=3000", f"--window-size={w},{h}",
                     f"--screenshot={out}", f"file://{f.name}"], check=True, capture_output=True)
     pathlib.Path(f.name).unlink()
+
+
+def gif(post, lang, out):
+    """question-<lang>.gif: the question card with the numbers flashed one at a time (the Flash Mental mini app in
+    Vantee), a blank beat between them so repeated 1000s read as separate flashes, then "?" held; it loops."""
+    frames = [(flash_fig("心算开始" if lang == "zh" else "Ready?", 0, 120, VIOLET), 1800)]
+    for k, n in enumerate(post["flash"]):
+        frames += [(flash_fig(("+ " if k else "") + str(n), k + 1), 900), (flash_fig("", k + 1), 200)]
+    frames.append((flash_fig("?", len(post["flash"]), 300, VIOLET), 4000))
+    with tempfile.TemporaryDirectory() as d:
+        ims = []
+        for i, (f, ms) in enumerate(frames):
+            png = f"{d}/{i:02d}.png"
+            card({**post, "fig": lambda a, z, f=f: f}, lang, "question", png)
+            ims.append(Image.open(png).convert("RGB").resize((720, 900 if lang == "en" else 960), Image.LANCZOS))
+        ims[0].save(out, save_all=True, append_images=ims[1:], duration=[ms for _, ms in frames], loop=0, optimize=True)
 
 
 def ordinal(n):
@@ -530,13 +783,15 @@ def quote(s):
 def post_md(post, num):
     t, x = post["en"], texts(post)
     top, sub = plain(t['q_top'].replace('<br>', ' ')), plain(t['q_sub'].replace('<br>', ' '))
+    gif_note = ("\n**Day 1 on Facebook / YouTube: post `question-en.gif` instead of the PNG** (the numbers flash one at a time;"
+                " test whether it animates: Facebook turns GIFs into looping video). Xiaohongshu: the PNG.") if post.get("flash") else ""
     title = post.get("title") or (top + ("" if top[-1] in ".?!:" else ":") + " " + sub)
     return f"""# #{num} · {title}
 
 Answer: **{post['answer']}**. Trap: **{post['trap']}** ({post['why']}).
 
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
-`question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py {post['slug'][:2]}`.
+`question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu.{gif_note} Re-render: `python3 posts/cards.py {post['slug'][:2]}`.
 
 ## Day 1: post the question (no answer, no link)
 
@@ -608,8 +863,8 @@ def md_html(text):
 
 
 def index_html(post, md, prev, nxt):
-    names = ["question-en", "answer-en", "question-zh", "answer-zh"]
-    imgs = "".join(f'<a href="{n}.png" download="{post["slug"]}-{n}.png"><img src="{n}.png" title="{n}.png"></a>' for n in names)
+    names = ["question-en.png", "answer-en.png", "question-zh.png", "answer-zh.png"] + (["question-en.gif", "question-zh.gif"] if post.get("flash") else [])
+    imgs = "".join(f'<a href="{n}" download="{post["slug"]}-{n}"><img src="{n}" title="{n}"></a>' for n in names)
     nav = (f'<a href="/posts">← Image posts</a>' + (f' · <a href="/posts/{prev}/">‹ {prev}</a>' if prev else "")
            + (f' · <a href="/posts/{nxt}/">{nxt} ›</a>' if nxt else ""))
     return ('<!doctype html><meta charset="utf-8"><title>' + html.escape(post["slug"]) + '</title><style>body{font-family:sans-serif;margin:24px;background:#f6f7fb;max-width:980px}'
@@ -634,6 +889,8 @@ def main(want=None):
         for lang in ("en", "zh"):
             for kind in ("question", "answer"):
                 card(post, lang, kind, d / f"{kind}-{lang}.png")
+            if post.get("flash"):
+                gif(post, lang, d / f"question-{lang}.gif")
         md = post_md(post, i + 1)
         (d / "post.md").write_text(md)
         (d / "index.html").write_text(index_html(post, md, slugs[i - 1] if i else None, slugs[i + 1] if i + 1 < len(slugs) else None))
