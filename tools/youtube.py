@@ -301,7 +301,10 @@ def put(file, title, description, tags, publish_at=None):
     if publish_at:  # publishAt only works on a private video
         utc = datetime.fromisoformat(publish_at).astimezone(timezone.utc)
         body["status"] |= {"privacyStatus": "private", "publishAt": utc.strftime("%Y-%m-%dT%H:%M:%SZ")}
-    h, _ = call("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+    # Subscribers aren't notified / fed (Studio's "Publish to subscriptions feed and notify subscribers" off); YOUTUBE_NOTIFY=1 turns it back on
+    notify = "true" if os.environ.get("YOUTUBE_NOTIFY") == "1" else "false"
+    h, _ = call("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
+                f"&notifySubscribers={notify}",
                 json.dumps(body).encode(), {**auth_h, "Content-Type": "application/json; charset=UTF-8",
                                             "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(len(video))})
     return call(h["Location"], video, {**auth_h, "Content-Type": "video/mp4"}, "PUT")[1]["id"]

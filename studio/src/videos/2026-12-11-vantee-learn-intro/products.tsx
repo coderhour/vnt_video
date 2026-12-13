@@ -5,13 +5,32 @@
 // Real app screens: Learn = current Quiz Challenge + skill check report (tools/screen_demo/shots/learn-intro.mjs); Day = fresh Day-host captures (tools/screen_demo/shots/day-intro.*).
 // Clubs isn't built: mock cards, each marked "Example" (the page itself says "Examples of activities…").
 import React from 'react';
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { NUNITO } from '../../lib/fonts';
-import type { Scene } from '../../lib/Explainer';
+import type { Scene, Timeline } from '../../lib/Explainer';
 import { EASE, mix, ramp, softShadow } from '../2026-11-06-vantee-intro/polish';
 import { BALOO, T, Words, type Seg } from '../2026-11-18-brand-film-90s/film';
 
 export type VP = { s: Scene };
+
+/** One view per device: the iPad layout, or `phone` in a portrait (iPhone App Store) frame. */
+export const byDevice = (pad: React.FC<VP>, phone: React.FC<VP>): React.FC<VP> => (p) => {
+  const { width, height } = useVideoConfig();
+  const V = height > width ? phone : pad;
+  return <V {...p} />;
+};
+
+/** App Store preview cut (`APP` export, Root.tsx): no voice, scene lengths in seconds; one silent line per scene so atL() still times the views. */
+export const appTimeline = (scenes: [string, number][]): Timeline => {
+  let from = 0;
+  const out = scenes.map(([id, sec]) => {
+    const frames = Math.round(sec * 30);
+    const s: Scene = { id, kind: 'film', chapter: null, from, frames, lines: [{ text: '', caption: '', file: '', from: 0, frames }] };
+    from += frames;
+    return s;
+  });
+  return { fps: 30, durationInFrames: from, scenes: out };
+};
 export const two = (a: string, b: string): Seg[] => [a, '\n', { t: b, accent: true }];
 export const pic = (slug: string) => (f: string) => staticFile(`${slug}/img/${f}`);
 const card = (strength = 0.7): React.CSSProperties => ({ background: '#fff', borderRadius: 28, boxShadow: `${softShadow(30, { color: '#05472f', strength })}, 0 0 0 1px rgba(5,71,47,0.06)` });
@@ -97,7 +116,7 @@ export const MockTitle: React.FC<{ children: React.ReactNode }> = ({ children })
 );
 
 /** End card: product icon + name, the page headline, the page's CTA as a pill, and one small line. */
-export const ProductEnd: React.FC<{ icon: string; name: string; head: Seg[]; cta: string; line: string; ctaBg?: string }> = ({ icon, name, head, cta, line, ctaBg = T.g500 }) => {
+export const ProductEnd: React.FC<{ icon: string; name: string; head: Seg[]; cta?: string; line?: string; ctaBg?: string }> = ({ icon, name, head, cta, line, ctaBg = T.g500 }) => {
   const fr = useCurrentFrame();
   const a = ramp(fr, 0, 24, EASE.out), c = pop(fr, 40), l = ramp(fr, 52, 20, EASE.out);
   return (
@@ -107,8 +126,8 @@ export const ProductEnd: React.FC<{ icon: string; name: string; head: Seg[]; cta
         <span style={{ fontFamily: BALOO, fontWeight: 800, fontSize: 72, color: T.ink }}>{name}</span>
       </div>
       <Words segs={head} start={12} size={92} align="center" maxWidth={1500} />
-      <div style={{ marginTop: 50, fontFamily: NUNITO, fontWeight: 900, fontSize: 40, color: '#fff', background: ctaBg, padding: '22px 56px', borderRadius: 999, opacity: Math.min(1, c), transform: `scale(${mix(0.85, 1, Math.min(1, c))})`, boxShadow: softShadow(24, { color: '#05472f', strength: 0.6 }) }}>{cta}</div>
-      <div style={{ marginTop: 28, fontFamily: NUNITO, fontWeight: 800, fontSize: 30, color: T.sub, opacity: l }}>{line}</div>
+      {cta && <div style={{ marginTop: 50, fontFamily: NUNITO, fontWeight: 900, fontSize: 40, color: '#fff', background: ctaBg, padding: '22px 56px', borderRadius: 999, opacity: Math.min(1, c), transform: `scale(${mix(0.85, 1, Math.min(1, c))})`, boxShadow: softShadow(24, { color: '#05472f', strength: 0.6 }) }}>{cta}</div>}
+      {line && <div style={{ marginTop: 28, fontFamily: NUNITO, fontWeight: 800, fontSize: 30, color: T.sub, opacity: l }}>{line}</div>}
     </AbsoluteFill>
   );
 };

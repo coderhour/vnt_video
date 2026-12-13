@@ -13,3 +13,8 @@ Source of every line: vnt spec `vantee-learn-landing` (the page's own copy). No 
 
 Open: the captures are math (AMC 8) only; writing and science goals appear as the page's pictures, not as app screens.
 Captures refreshed 2026-12-11 after the Quiz Challenge UI changes (PlatformSeeder.seed_all on dev first; Root flags skill_check + anonymous_trial turned on in dev; demo family `learnintro`). Answers were scripted from vnt's banks: skill check 7 of 10 (3, 6, 8 wrong on purpose), practice 3 of 5.
+
+## App Store previews (2026-12-12): `appstore-ipad.mp4` 1600x1200, `appstore-iphone.mp4` 886x1920
+`APP` in Composition.tsx, `tools/app_preview.sh <slug>`. Music + on-screen text, no voice; app screens only (no goal pictures,
+no "Sample" weekly card, no price, no Web/Android). iPhone screens: `img/phone/`, `learn-intro*.mjs` with `PHONE=1`
+(demo family `learnphone`); different random questions than iPad, and its review has no "Practise the skill · Video" step.

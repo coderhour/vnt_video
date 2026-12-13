@@ -360,6 +360,34 @@ def fig_rope(ans, zh):
     return svg("".join(s))
 
 
+def fig_ring(ans, zh):
+    """Hoop radius 10, ring radius 2, to scale (30 px per unit). Answer: the ring at each quarter of the trip;
+    rolling inside, it spins at −(10 − 2)/2 = −4× the center's angle, so its arrow points up again at every quarter."""
+    cx, cy, u = 450, 330, 30
+    s = [f'<circle cx="{cx}" cy="{cy}" r="{10 * u}" fill="#fff" stroke="{INK}" stroke-width="12"/>']
+    def ring(a, label=None):
+        x, y = polar(cx, cy, 8 * u, a)
+        g = [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{2 * u}" fill="#ede8ff" stroke="{VIOLET}" stroke-width="8"/>', arrow(x, y + 34, x, y - 40, VIOLET, 7)]
+        if label:
+            lx, ly = polar(cx, cy, 4.6 * u, a)
+            g.append(T(lx, ly + 16, label, 46, GREEN, weight=900))
+        return "".join(g)
+    if not ans:
+        s.append(L(cx, cy, cx + 10 * u, cy, MUTED, 5, dash="14 12"))
+        s.append(T(cx + 5 * u, cy - 16, "10", 48, INK, weight=900))
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="7" fill="{INK}"/>')
+        s.append(ring(270))
+        s.append(L(cx, cy + 8 * u, cx + 2 * u, cy + 8 * u, MUTED, 5))
+        s.append(T(cx + 2 * u + 14, cy + 8 * u + 14, "2", 42, VIOLET, anchor="start", weight=900))
+        s.append(T(cx, cy - 130, "贴着里面滚一圈 ↺" if zh else "rolls all the way around ↺", 38, MUTED, weight=800))
+        return svg("".join(s))
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="{8 * u}" fill="none" stroke="{GREEN}" stroke-width="5" stroke-dasharray="14 12"/>')
+    for k, a in enumerate((0, 90, 180, 270)):
+        s.append(ring(270 + a + 90, str(k + 1)) if k < 3 else ring(270, "4"))
+    s += [T(cx, cy - 6, "圆心的路" if zh else "center's path", 32, GREEN, weight=800), T(cx, cy + 34, "半径 8" if zh else "radius 8", 32, GREEN, weight=800)]
+    return svg("".join(s))
+
+
 def rev3(n):
     return int(f"{n:03d}"[::-1])
 
@@ -687,6 +715,18 @@ POSTS = [
          tags_zh="#数学思维 #小学数学 #心算 #一起来烧脑 #亲子数学",
          ans_en="Answer: 4100, not 5000! Add the thousands first: 1000 × 4 = 4000. Then the small numbers: 40 + 30 + 20 + 10 = 100. 4000 + 100 = 4100. Adding left to right, most people reach 4090, and + 10 feels like the jump to 5000, but it only rolls over the hundreds.",
          ans_zh="答案：4100，不是5000！先加千：1000 × 4 = 4000；再加小的数：40 + 30 + 20 + 10 = 100；4000 + 100 = 4100。从左往右加，到4090再加10，脑子容易跳到5000，其实只进到百位。"),
+    dict(slug="18-rolling-ring", fig=fig_ring, answer="4 turns", trap="5", trap_zh="5圈", title="A ring rolls around the inside of a hoop. How many turns?",
+         check=lambda: (10 - 2) * 2 * math.pi / (2 * 2 * math.pi) == 4 and 10 / 2 == 5,
+         why="dividing the hoop's rim by the ring's rim, 10 ÷ 2 = 5, but the ring's center only goes around a circle of radius 8",
+         en=dict(q_top="A ring rolls <b>inside</b> a hoop.", q_sub="Ring radius 2, hoop radius 10, no slipping.<br>How many times does the ring turn?", q_box="? turns",
+                 a_top="<g>4</g> turns, not 5", a_sub="Follow the <b>center</b>: it goes around a circle of<br>radius 10 − 2 = 8, and each turn moves it 2π × 2.", a_box="8 ÷ 2 = 4"),
+         zh=dict(q_top="小圆在大圆<b>里面</b>滚一圈", q_sub="小圆半径 2，大圆半径 10，不打滑。<br>回到起点时，小圆自己转了几圈？", q_box="? 圈",
+                 a_top="<g>4</g> 圈，不是 5 圈", a_sub="看<b>圆心</b>：它走的圆半径是 10 − 2 = 8，<br>小圆每转一圈，圆心走 2π × 2。", a_box="8 ÷ 2 = 4"),
+         xhs_title="小圆在大圆里滚一圈，自己转了几圈？",
+         grade=8, grade_zh="初二", ask_en="A small ring (radius 2) rolls all the way around the inside of a big hoop (radius 10), without slipping, until it's back where it started. How many full turns does the ring make? 🔄", ask_zh="半径2的小圆，贴着半径10的大圆里面滚一圈（不打滑），回到起点。小圆自己转了几圈？",
+         tags_zh="#数学思维 #初中数学 #圆 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 4, not 5! 10 ÷ 2 = 5 would be right on a straight road as long as the hoop's rim. But the ring's center only goes around a circle of radius 10 − 2 = 8, and each full turn moves the center one ring rim (2π × 2). So 2π × 8 ÷ (2π × 2) = 4. (Roll it around the OUTSIDE and it's 6!)",
+         ans_zh="答案：4圈，不是5圈！10 ÷ 2 = 5 是在一条和大圆周长一样长的直路上滚的结果。小圆的圆心只走了一个半径 10 − 2 = 8 的圆，小圆每转一圈，圆心走 2π × 2。所以 2π × 8 ÷ (2π × 2) = 4。（在大圆外面滚，是6圈！）"),
 ]
 
 

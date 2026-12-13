@@ -18,3 +18,9 @@ Notes for the product:
   the VO says only that it is marked "Do first".
 - The kid header shows the gem count (24) and "Want to earn more gems?"; the VO doesn't mention gems (the page doesn't).
 - No device footage of an app actually closing (Screen Time shield); the "apps close" beat is the app's own text.
+
+## App Store previews (2026-12-12): `appstore-ipad.mp4` 1600x1200, `appstore-iphone.mp4` 886x1920
+`APP` in Composition.tsx, `tools/app_preview.sh <slug>`. Music + on-screen text, no voice; app screens only (no page
+pictures, no "14-day free trial"). iPhone screens: `img/phone/`, `day-intro.mjs` with `PHONE=1` (family `dayphone2`),
+captured on a Saturday: Saturday was added to that family's routines in the dev DB, so the agenda reads Saturday,
+12:15–1:10 PM, Homework first; 120 min (weekend) screen time.

@@ -10,16 +10,20 @@ const [tokens, out] = process.argv.slice(2);
 const t = JSON.parse(readFileSync(tokens, 'utf8'));
 mkdirSync(out, { recursive: true });
 const base = 'http://day.localhost:4008';
-const UA = 'Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 VanteeDay/iOS';
+// PHONE=1: iPhone size (430x932 @3x = 1290x2796) for the App Store preview videos; unset = iPad.
+const UA = process.env.PHONE
+  ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 VanteeDay/iOS'
+  : 'Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 VanteeDay/iOS';
+const DEV = process.env.PHONE ? { viewport: { width: 430, height: 932 }, deviceScaleFactor: 3, isMobile: true } : { viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2 };
 const b = await chromium.launch();
 const open = async (tok, path, ready) => {
-  const c = await b.newContext({ viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2, hasTouch: true, userAgent: UA });
+  const c = await b.newContext({ ...DEV, hasTouch: true, userAgent: UA });
   const p = await c.newPage();
   await p.goto(`${base}/auth/webview/exchange?token=${tok}&return_to=${encodeURIComponent(path)}`, { waitUntil: 'commit', timeout: 90000 });
   await p.waitForSelector(ready, { timeout: 90000 });
   return p;
 };
-const shot = async (p, name) => { await p.addStyleTag({ content: '#dev-pill{display:none!important}' }); await p.waitForTimeout(1200); await p.screenshot({ path: `${out}/${name}.png` }); console.log('shot', name); };
+const shot = async (p, name) => { await p.waitForLoadState().catch(() => {}); await p.waitForTimeout(1200); await p.addStyleTag({ content: '#dev-pill{display:none!important}' }).catch(() => {}); await p.screenshot({ path: `${out}/${name}.png` }); console.log('shot', name); };
 const btn = (p, re) => p.getByRole('button', { name: re }).last();
 const dlg = (p, text) => p.locator('[role=dialog] :visible').getByText(text, { exact: true }).last();
 

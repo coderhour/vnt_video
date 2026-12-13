@@ -40,6 +40,8 @@ This is the video generation project for Vantee. The Vantee code repo is located
 - `studio/` — shared Remotion project (created on first video): `src/videos/<slug>/`, generated `public/<slug>/`.
   `VNT_ONLY=<slug>` (env) bundles only that video (`remotion.config.ts`, `studio/vnt-only.mjs`): use it for every still; `render.sh` sets it.
   Many stills / contact sheets: `node studio/stills.mjs <slug> --out DIR --lines --sheets` (one bundle, public/ symlinked, always cleaned up).
+  App Store previews: a Composition.tsx `APP` export (`appTimeline` in `2026-12-11-vantee-learn-intro/products.tsx`: no voice, fixed
+  scene lengths) → `tools/app_preview.sh <slug> [ipad|iphone|wide]` → `videos/<slug>/appstore-<size>.mp4` (Apple: 15–30 s, 30 fps, iPad 1600×1200, iPhone 886×1920).
   Never `bundle()` / `npx remotion bundle` by hand (deep-copies the 3.9 GB public/ per call); give `npx remotion` `< /dev/null` (an unknown id prompts forever).
 - `.claude/skills/math-explainer/` — skill for AMC-style math explainer videos.
 - `.claude/skills/science-explainer/` — middle-school science explainers (a delta on math-explainer); its questions are in
@@ -69,7 +71,7 @@ Publishing: YouTube via the site buttons (`tools/youtube.py`): video, video + sh
 (its description links the video via `{full_video_url}`). "Republish short" uploads the current `short.mp4` as a NEW short (YouTube can't swap a file) and sets the old one
 private (kept under `short.replaced`); its confirm dialog lists the impact.
 Scheduling: each YouTube publish button opens a "Publish now / Schedule" dialog (local time, pre-filled for full videos with the recommended slot: the next free of 3 a day, weekdays 7:00 AM / 6:00 / 9:00 PM, weekends 7:00 / 10:00 AM / 8:00 PM, counted from `posts` `published_at` and labelled "1st/2nd/3rd video of today" (`SLOTS` in `site/index.html`); or `youtube.py upload <slug> <ISO time>`) uploads as private with
-`status.publishAt`; YouTube publishes it at that time. The post gets `published_at` = that time and `"scheduled_at"` = when it was scheduled. Republish can't be scheduled. Full videos also go into the channel's AMC 8 / AMC 10
+`status.publishAt`; YouTube publishes it at that time. The post gets `published_at` = that time and `"scheduled_at"` = when it was scheduled. Republish can't be scheduled. Uploads go out with `notifySubscribers=false` (no subscriber notification / subscriptions feed; `YOUTUBE_NOTIFY=1` turns it on). Full videos also go into the channel's AMC 8 / AMC 10
 playlist and shorts into the "AMC 10 Shorts"-style playlist in challenge-number order (ids in `videos/playlists.json`, `meta.json` / `short` gets `playlist_id`; backfill: `python3 tools/youtube.py playlists`).
 Core Formula series: each video ends with a challenge answered in the next video, so publish each contest's chain in order
 (`python3 .claude/skills/math-formula/scripts/challenges.py --order`; the site's "By challenge #" sort shows the same numbers).

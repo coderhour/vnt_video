@@ -6,7 +6,7 @@ import React from 'react';
 import { Img } from 'remotion';
 import { T, makeFilm } from '../2026-11-18-brand-film-90s/film';
 import { softShadow } from '../2026-11-06-vantee-intro/polish';
-import { Cards, Chip, Hero, Mock, MockTitle, ProductEnd, Row, pic, two, type VP } from '../2026-12-11-vantee-learn-intro/products';
+import { Cards, Chip, Hero, Mock, MockTitle, ProductEnd, Row, appTimeline, pic, two, type VP } from '../2026-12-11-vantee-learn-intro/products';
 
 export const SLUG = '2026-12-11-vantee-clubs-intro';
 const P = pic(SLUG);
@@ -57,7 +57,7 @@ const Coaches: React.FC<VP> = () => (
   <Img src={P('educators.webp')} style={{ width: 860, borderRadius: 30, boxShadow: softShadow(36, { color: '#05472f', strength: 0.9 }) }} />
 );
 
-export const Video = makeFilm({
+const DEFS = {
   hook: { full: () => <Hero img={P('hero.webp')} icon={P('tab_clubs.webp')} name="Vantee Clubs" pill="Coming soon" head={HEAD} /> },
   ideas: { head: two('Find something you love.', 'Explore it together.'), size: 60, sub: 'From building robots to preparing for math competitions.', view: Ideas },
   create: { kicker: '1 · CREATE A CLUB', head: two('Start with a', 'shared interest.'), sub: 'Invite friends, classmates, or students you know.', view: Create },
@@ -66,4 +66,13 @@ export const Video = makeFilm({
   safe: { center: true, head: two('Private, invite-only clubs.', 'No strangers.'), sub: 'AI guidance that encourages independent thinking and supports human coaches.' },
   coaches: { kicker: 'FOR TUTORS, EDUCATORS AND COACHES', size: 64, head: two('Keep learning going', 'between sessions.'), sub: 'A private space for your students to continue projects and share progress.', view: Coaches },
   end: { full: () => <ProductEnd icon={P('tab_clubs.webp')} name="Vantee Clubs" head={HEAD} cta="Join the waitlist" ctaBg={T.lilac} line="Coming soon · Get early access updates" /> },
-});
+};
+export const Video = makeFilm(DEFS);
+
+// 30 s cut (`APP`, wide only; tools/app_preview.sh): music + on-screen text, no educators scene. NOT for the Apple App
+// Store: Clubs isn't built, every card is a tagged "Example" mock (Apple rejects previews of features the app lacks).
+export const APP = {
+  sizes: ['wide'] as const,
+  timeline: appTimeline([['hook', 4], ['ideas', 4], ['create', 4], ['explore', 4.5], ['share', 4], ['safe', 3.5], ['end', 4.5]]),
+  Video: makeFilm(DEFS),
+};

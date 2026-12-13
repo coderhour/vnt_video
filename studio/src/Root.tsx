@@ -18,7 +18,11 @@ const fromTimeline = (slug: string) => async () => {
 declare const require: { context: (dir: string, deep: boolean, re: RegExp) => { keys(): string[]; (k: string): any } };
 // Optional `Thumb` export (a still built on lib/Thumb.tsx ThumbFrame) is registered as `<slug>-thumb` (1280×720): render.sh makes poster.jpg from it.
 // Optional `Portrait` export (same timeline, composed for 9:16) is registered as `<slug>-portrait` (1080×1920).
-type VideoModule = { SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Portrait?: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }>; Sheet?: React.FC<{ page: number }>; SHEET_H?: number | Record<string, number>; Print?: React.FC<{ page: number }>; PRINT_SIZE?: Record<string, [number, number]>; Ask?: React.FC<{ wide?: boolean }> };
+// Optional `APP` export = App Store preview cuts (no voice, fixed timeline from products.tsx appTimeline), registered as
+// `<slug>-appstore-<size>`: ipad 1920×1440 / iphone 1080×2340 / wide 1920×1080; tools/app_preview.sh renders them to Apple's sizes.
+const APP_SIZES = { ipad: [1920, 1440], iphone: [1080, 2340], wide: [1920, 1080] } as const;
+type AppCut = { timeline: Timeline; Video: React.FC<{ timeline: Timeline | null }>; sizes: readonly (keyof typeof APP_SIZES)[] };
+type VideoModule = { APP?: AppCut; SLUG: string; Video: React.FC<{ timeline: Timeline | null }>; Portrait?: React.FC<{ timeline: Timeline | null }>; Thumb?: React.FC; Cover?: React.FC<{ wide: boolean }>; Sheet?: React.FC<{ page: number }>; SHEET_H?: number | Record<string, number>; Print?: React.FC<{ page: number }>; PRINT_SIZE?: Record<string, [number, number]>; Ask?: React.FC<{ wide?: boolean }> };
 // Vertical shorts: videos/<slug>/short/Short.tsx exports SLUG + Short, registered as `<slug>-short` (1080×1920).
 // Optional `ShortCover` export = the short's cover still, `<slug>-short-cover` (1080×1920) -> videos/<slug>/short-cover.jpg.
 // Optional `ShortCover34` = a 3:4 cover (Xiaohongshu), `<slug>-cover-3x4` (1080×1440).
@@ -83,6 +87,10 @@ export const RemotionRoot: React.FC = () => (
         calculateMetadata={fromTimeline(SLUG)}
       />
     ))}
+    {VIDEOS.filter((v) => v.APP).flatMap(({ SLUG, APP }) => APP!.sizes.map((z) => (
+      <Composition key={`${SLUG}-appstore-${z}`} id={`${SLUG}-appstore-${z}`} component={APP!.Video} durationInFrames={APP!.timeline.durationInFrames} fps={30}
+        width={APP_SIZES[z][0]} height={APP_SIZES[z][1]} defaultProps={{ timeline: APP!.timeline }} />
+    )))}
     {VIDEOS.filter((v) => v.Portrait).map(({ SLUG, Portrait }) => (
       <Composition key={`${SLUG}-portrait`} id={`${SLUG}-portrait`} component={Portrait!} durationInFrames={1} fps={30} width={1080} height={1920}
         defaultProps={{ timeline: null }} calculateMetadata={fromTimeline(SLUG)} />

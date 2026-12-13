@@ -13,7 +13,7 @@ import { EASE, mix, ramp, softShadow } from '../../2026-11-06-vantee-intro/polis
 
 export const SLUG = '2026-11-23-screen-five-more-minutes';
 const src = (f: string) => staticFile(`${SLUG}/img/${f}.png`);
-const CW = 2360, CH = 1640; // capture size (1180x820 css px at 2x)
+const CW0 = 2360, CH0 = 1640; // capture size (1180x820 css px at 2x)
 const two = (a: string, b: string): Seg[] => [a, '\n', { t: b, accent: true }];
 
 /** Series header (every short, every frame): the Vantee.ai lockup (brand + URL) + "Screen Time, Planned", the same layout as
@@ -29,7 +29,8 @@ export const SeriesTag: React.FC = () => (
  * over 18 frames. `hl`: rings [x, y, w, h] in capture px from frame `at`; `tap: true` adds a finger-tap ripple at its
  * centre. `ph`: page height in capture px for a full-page capture taller than the screen (the camera pans it like a scroll). */
 export type Cam = { at: number; x: number; y: number; z: number };
-export const IPad: React.FC<{ img: string; w?: number; cam?: Cam[]; hl?: { rect: [number, number, number, number]; at: number; pill?: boolean; tap?: boolean }[]; start?: number; ph?: number }> = ({ img, w = 1000, cam = [], hl = [], start = 0, ph = CH }) => {
+/** cw/ch: another capture size (an iPhone capture: cw 1290, ch = ph = 2796, the App Store previews). */
+export const IPad: React.FC<{ img: string; w?: number; cam?: Cam[]; hl?: { rect: [number, number, number, number]; at: number; pill?: boolean; tap?: boolean }[]; start?: number; ph?: number; cw?: number; ch?: number }> = ({ img, w = 1000, cam = [], hl = [], start = 0, cw: CW = CW0, ch: CH = CH0, ph = CH }) => {
   const fr = useCurrentFrame();
   const bez = 26, iw = w - 2 * bez, k = iw / CW, ih = Math.round(CH * k);
   let c = { x: CW / 2, y: CH / 2, z: 1 };

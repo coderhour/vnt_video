@@ -85,6 +85,8 @@ def list_videos():
             short_video_cn=next((f"/videos/{d.name}/{f}" for f in ["short-cn.mp4", *(["short.mp4"] if d.name.endswith("-zh") else [])] if (d / f).exists()), None),
             # 饭桌一问 note (videos/<slug>/fanzhuo/; a 上/下集 cut links its single video's note) on the 小红书图文 page
             fanzhuo=next((f"/xhs?n={s}" for s in (d.name, re.sub(r"-part\d-zh$", "-zh", d.name)) if (VIDEOS / s / "fanzhuo/note.md").exists()), None),
+            # App Store preview cuts (tools/app_preview.sh): appstore-ipad / -iphone / -wide.mp4
+            appstore=[f"/videos/{d.name}/appstore-{z}.mp4" for z in ("ipad", "iphone", "wide") if (d / f"appstore-{z}.mp4").exists()],
             covers=[f"/videos/{d.name}/{f}" for f in ("cover-3x4.jpg", "cover-4x3.jpg") if (d / f).exists()],  # WeChat Channels
             publish_tags=youtube.tags(v),
             # a short-only entry goes up as just its short (youtube.upload_short): show that text, not the label

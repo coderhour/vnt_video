@@ -19,7 +19,11 @@ for (const f of readdirSync('../priv/quiz_banks').filter(f => f.startsWith('amc_
 const answer = k => (bank.find(([b]) => b === k) || bank.find(([b]) => k.length > 20 && (b.startsWith(k) || k.startsWith(b))) || [])[1];
 
 const b = await chromium.launch();
-const c = await b.newContext({ viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2 });
+// PHONE=1: iPhone size (430x932 @3x = 1290x2796) for the App Store preview videos; unset = iPad.
+const VP = process.env.PHONE ? { width: 430, height: 932 } : { width: 1180, height: 820 };
+const c = await b.newContext(process.env.PHONE
+  ? { viewport: VP, deviceScaleFactor: 3, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1' }
+  : { viewport: VP, deviceScaleFactor: 2 });
 const p = await c.newPage();
 const shot = async (name) => { await p.addStyleTag({ content: '#dev-pill{display:none!important}' }).catch(() => {}); await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/${name}.png` }); console.log('shot', name); };
 await p.goto('http://localhost:4008/skill-check/amc8', { waitUntil: 'commit', timeout: 90000 });
@@ -48,10 +52,10 @@ for (let n = 1; n <= 10; n++) {
 await p.waitForURL(/report/, { timeout: 60000 }); await p.waitForTimeout(4000);
 await p.addStyleTag({ content: '#dev-pill{display:none!important}' }).catch(() => {});
 await p.screenshot({ path: `${out}/report-full.png`, fullPage: true });
-// One iPad frame (1180x820 CSS px) from the top of the element holding `text`, 24 px above it.
+// One screen (VP: iPad 1180x820 or iPhone 430x932 CSS px) from the top of the element holding `text`, 24 px above it.
 const crop = async (name, loc) => {
   const bb = await loc.first().boundingBox(); const y = Math.max(0, bb.y + (await p.evaluate(() => scrollY)) - 24);
-  await p.screenshot({ path: `${out}/${name}.png`, fullPage: true, clip: { x: 0, y, width: 1180, height: 820 } }); console.log('crop', name, Math.round(y));
+  await p.screenshot({ path: `${out}/${name}.png`, fullPage: true, clip: { x: 0, y, ...VP } }); console.log('crop', name, Math.round(y));
 };
 await crop('snapshot', p.getByText('You got', { exact: false }));
 await crop('reach', p.getByText('Points within reach'));

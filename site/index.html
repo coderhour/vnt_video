@@ -299,6 +299,18 @@ function publishFields(v) {
   ];
 }
 
+// App Store preview cuts (tools/app_preview.sh): uploaded by hand in App Store Connect.
+function appstoreSection(v) {
+  const names = { ipad: 'iPad 1600×1200', iphone: 'iPhone 886×1920', wide: '16:9 1920×1080 (not an Apple size)' };
+  return el('details', { className: 'card', open: true }, el('summary', {}, 'App Store previews'),
+    el('p', { className: 'meta' }, 'Upload by hand in App Store Connect (app previews, 15–30 s).'),
+    el('div', { className: 'media' }, ...v.appstore.map(src => {
+      const z = src.match(/appstore-(\w+)\.mp4/)[1];
+      return el('figure', { className: z === 'iphone' ? 'vert' : 'wide' }, el('video', { src, controls: true, preload: 'metadata' }),
+        el('figcaption', {}, el('a', { href: src, download: `${v.slug}-appstore-${z}.mp4` }, `Download ${names[z]}`)));
+    })));
+}
+
 // China cut (Xiaohongshu / WeChat Channels): *-cn.mp4 (no domain on screen) + meta.json "cn" text (no links). Posted by hand.
 function cnSection(v) {
   const c = v.cn || {};
@@ -475,6 +487,7 @@ function render() {
     ...(v.retention ? [retentionCard(v.retention, 'video')] : []),
     ...(v.short?.retention ? [retentionCard(v.short.retention, 'short')] : []),
     el('section', { className: 'card' }, el('h2', {}, 'Publish metadata'), copyTable(publishFields(v))),
+    ...(v.appstore?.length ? [appstoreSection(v)] : []),
     ...(v.video_cn || v.short_video_cn || v.cn || v.covers.length ? [cnSection(v)] : []),
     el('details', { className: 'card', ontoggle: e => { const pre = e.target.querySelector('pre'); if (e.target.open && !pre.textContent)
       fetch(`/videos/${encodeURIComponent(v.slug)}/script.md`).then(r => r.ok ? r.text() : '(no script.md)').then(t => pre.textContent = t); } },

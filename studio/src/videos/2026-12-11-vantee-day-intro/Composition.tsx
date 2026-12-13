@@ -6,7 +6,7 @@ import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { Swap, Words, atL, makeFilm } from '../2026-11-18-brand-film-90s/film';
 import { IPad } from '../2026-11-23-screen-five-more-minutes/short/Short';
-import { Cards, Hero, ProductEnd, pic, two, type VP } from '../2026-12-11-vantee-learn-intro/products';
+import { Cards, Hero, ProductEnd, appTimeline, byDevice, pic, two, type VP } from '../2026-12-11-vantee-learn-intro/products';
 
 export const SLUG = '2026-12-11-vantee-day-intro';
 const P = pic(SLUG);
@@ -64,3 +64,38 @@ export const Video = makeFilm({
   close: { full: Close },
   end: { full: () => <ProductEnd icon={P('tab_day.webp')} name="Vantee Day" head={HEAD} cta="14-day free trial" line="Available on iPhone and iPad" /> },
 });
+
+// App Store previews (`APP`, Root.tsx; tools/app_preview.sh): ~26 s, music + on-screen text, app screens only (no page
+// pictures, no price). iPhone: the same screens captured at 430x932 @3x (img/phone/, day-intro.mjs with PHONE=1).
+const PW = 640;
+const ph = (f: string, cam: { at: number; x: number; y: number; z: number }[], hl?: { rect: [number, number, number, number]; at: number }[], start = 0) =>
+  <IPad w={PW} cw={1290} ch={2796} img={P(`phone/${f}`)} cam={cam} hl={hl} start={start} />;
+// Opening = the poster: fully drawn at frame 0 (at0 + start -30), so the preview's first frame is a finished picture.
+const Open = byDevice(() => <IPad w={W} img={P('k-agenda.png')} start={-30} cam={[{ at: 0, x: 1100, y: 700, z: 1.3 }]} />, () => ph('k-agenda.png', [], undefined, -30));
+const BoundariesPhone: React.FC<VP> = ({ s }) => (
+  <Swap items={[
+    { at: 0, node: ph('p-picked.png', []) },
+    { at: atL(s, 0, 0.4), node: ph('p-setup-3.png', []) },
+    { at: atL(s, 0, 0.72), node: ph('p-setup-6.png', []) },
+  ]} />
+);
+const PlanPhone: React.FC<VP> = ({ s }) => (
+  <Swap items={[
+    { at: 0, node: ph('k-pick.png', []) },
+    { at: atL(s, 0, 0.45), node: ph('k-agenda.png', []) },
+  ]} />
+);
+const EnjoyPhone: React.FC<VP> = () => ph('k-agenda.png', []);
+const NAME = { icon: P('tab_day.webp'), name: 'Vantee Day', head: HEAD };
+
+export const APP = {
+  sizes: ['ipad', 'iphone'] as const,
+  timeline: appTimeline([['open', 2.5], ['boundaries', 7], ['plan', 6.5], ['enjoy', 6], ['end', 4]]),
+  Video: makeFilm({
+    open: { kicker: 'VANTEE DAY', head: HEAD, at0: true, view: Open },
+    boundaries: { kicker: '1 · SET THE BOUNDARIES', head: two('You set', 'the boundaries.'), sub: 'Choose daily responsibilities, entertainment apps and screen time limits.', view: byDevice(Boundaries, BoundariesPhone) },
+    plan: { kicker: '2 · PLAN AND GET THINGS DONE', head: two('They plan', 'their day.'), sub: 'Your child organizes their time and completes the agreed daily tasks.', view: byDevice(Plan, PlanPhone) },
+    enjoy: { kicker: '3 · ENJOY SCREEN TIME', head: two('Then,', 'screen time.'), sub: 'Entertainment time opens after agreed tasks are done, within your rules.', view: byDevice(Enjoy, EnjoyPhone) },
+    end: { full: () => <ProductEnd {...NAME} head={two('Less nagging.', 'More independence.')} line="On iPhone and iPad" /> },
+  }),
+};

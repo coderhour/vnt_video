@@ -143,14 +143,16 @@ export const Mascot: React.FC<{ start: number; size: number; style?: React.CSSPr
 /** Caption (kicker + headline + sub) beside (landscape) or above (portrait) the visual. */
 const Layout: React.FC<{ kicker?: string; head: Seg[]; size?: number; sub?: string; children?: React.ReactNode; center?: boolean; at0?: boolean }> = ({ kicker, head, size, sub, children, center, at0 }) => {
   const d = at0 ? -60 : 0; // at0: already on screen at the scene's first frame (a film's opening frame / thumbnail)
-  const { v } = useV();
+  const { v, W, H } = useV();
+  const tall = !v && H / W > 0.7; // 4:3 (the iPad App Store preview): text on top, the view big below
+  const mid = v || center || tall;
   const short = React.useContext(ShortCtx);
   const badged = React.useContext(BadgeCtx);
   const cap = (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: v || center ? 'center' : 'flex-start' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: mid ? 'center' : 'flex-start' }}>
       {kicker && <Kicker text={kicker} start={4 + d} />}
-      <Words segs={head} start={8 + d} size={size ?? (v ? 104 : 92)} align={v || center ? 'center' : 'left'} maxWidth={v ? 960 : center ? 1500 : 720} />
-      {sub && <div style={{ marginTop: 24 }}><Words segs={[sub]} start={26 + d} size={v ? 38 : 34} weight={700} font={NUNITO} color={T.sub} gap={2} dur={20} lineHeight={1.36} align={v || center ? 'center' : 'left'} maxWidth={v ? 900 : 720} /></div>}
+      <Words segs={head} start={8 + d} size={size ?? (v ? 104 : 92)} align={mid ? 'center' : 'left'} maxWidth={v ? 960 : center || tall ? 1500 : 720} />
+      {sub && <div style={{ marginTop: 24 }}><Words segs={[sub]} start={26 + d} size={v ? 38 : 34} weight={700} font={NUNITO} color={T.sub} gap={2} dur={20} lineHeight={1.36} align={mid ? 'center' : 'left'} maxWidth={v ? 900 : tall ? 1500 : 720} /></div>}
     </div>
   );
   if (!children) return <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>{cap}</AbsoluteFill>;
@@ -160,6 +162,15 @@ const Layout: React.FC<{ kicker?: string; head: Seg[]; size?: number; sub?: stri
         <div style={{ position: 'absolute', left: 50, width: 870, top: badged ? 310 : 250, display: 'flex', justifyContent: 'center' }}>{cap}</div>
         <div style={{ position: 'absolute', left: 50, width: 870, top: 600, height: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div style={{ transform: 'scale(0.8)' }}>{children}</div>
+        </div>
+      </AbsoluteFill>
+    );
+  if (tall)
+    return (
+      <AbsoluteFill>
+        <div style={{ position: 'absolute', left: 100, right: 100, top: 60, display: 'flex', justifyContent: 'center' }}>{cap}</div>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 470, bottom: 40, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ transform: 'scale(1.35)' }}>{children}</div>
         </div>
       </AbsoluteFill>
     );
@@ -504,7 +515,7 @@ export const makeFilm = (defs: Record<string, Def>, short = false, cta = 'Get st
             </Sequence>
           );
         })}
-        {tl.scenes.flatMap((s) => s.lines.map((l) => (
+        {tl.scenes.flatMap((s) => s.lines.filter((l) => l.file).map((l) => (
           <Sequence key={l.file + s.from + l.from} from={s.from + l.from} durationInFrames={l.frames + 15} layout="none">
             <Audio src={staticFile(l.file)} />
           </Sequence>

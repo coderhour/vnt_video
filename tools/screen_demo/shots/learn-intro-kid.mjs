@@ -16,7 +16,11 @@ for (const f of readdirSync('../priv/quiz_banks').filter(f => f.startsWith('amc_
   for (const q of JSON.parse(readFileSync('../priv/quiz_banks/' + f, 'utf8')).questions) bank.push([key(q.prompt), q.correct_index]);
 const answer = k => (bank.find(([b]) => b === k) || bank.find(([b]) => k.length > 20 && (b.startsWith(k) || k.startsWith(b))) || [])[1];
 const b = await chromium.launch();
-const c = await b.newContext({ viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2 });
+// PHONE=1: iPhone size (430x932 @3x = 1290x2796) for the App Store preview videos; unset = iPad.
+const VP = process.env.PHONE ? { width: 430, height: 932 } : { width: 1180, height: 820 };
+const c = await b.newContext(process.env.PHONE
+  ? { viewport: VP, deviceScaleFactor: 3, hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1' }
+  : { viewport: VP, deviceScaleFactor: 2 });
 const p = await c.newPage();
 const shot = async (name) => { await p.addStyleTag({ content: '#dev-pill{display:none!important}' }).catch(() => {}); await p.waitForTimeout(1500); await p.screenshot({ path: `${out}/${name}.png` }); console.log('shot', name); };
 await p.goto(`http://localhost:4008/auth/webview/exchange?token=${t.kid_token}&return_to=${encodeURIComponent(`/tasks/${t.task_id}/execute`)}`, { waitUntil: 'commit', timeout: 90000 });
