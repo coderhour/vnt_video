@@ -26,6 +26,11 @@ Model short: `2026-11-26-sharks-older-than-trees` (read its `short/narration.jso
 - Hedge exactly as much as the evidence: "about", "more than", "at least". If scientists still disagree, say so or
   pick another fact. A myth-busting channel that gets a fact wrong loses parents for good.
 - Never state a famous "fact" from memory in narration (a bonus line included); every line maps to a source in `brief.md`.
+- Words with two meanings sink a fact: the blind check caught "one day on Venus" (one spin is 243 Earth days, longer than its
+  year, but sunrise to sunrise is about 117). Name the exact quantity ("one spin") in the prompt, chips, narration and screen.
+- Many science sites refuse automated fetches (Britannica, LoC, RSC, Smithsonian, nde-ed, NCBI captcha). What has loaded:
+  NASA science.nasa.gov / NSSDC, NOAA oceanservice, USGS, OpenStax, hyperphysics.gsu.edu (not phy-astr), Cleveland Clinic
+  health blog, Healthline, Popular Science, Science News Explores, Wikipedia, the Europe PMC REST API (paper abstracts), improbable.com.
 
 ## Shape (6 scenes, ~8 lines, 35–42 s)
 | scene | time | what |
@@ -35,9 +40,11 @@ Model short: `2026-11-26-sharks-older-than-trees` (read its `short/narration.jso
 | `aha` | 12–18 s | ONE visual that makes the answer obvious (a timeline you scroll, a doubling stack, a cutaway). Something changes every 2–3 s; zoom on the decisive moment. Honesty labels ("not to scale") where needed. |
 | `reveal` | ~5 s | The answer, spoken, chip pops ON the word (riser before, chime + confetti after), then the one-sentence why. |
 | `bonus` | ~4 s | ONE more surprising, sourced fact on the same picture ("The first dinosaurs never saw a single flower."). No hedging second line that shrinks the payoff. |
-| `end` | ~4 s | Loop: cut back to the hook's grid (same layout as frame 0) with a share prompt ("Did you guess right? Send this to a friend and see if they can!"), bubble fading out before the last frame so the replay starts seamlessly. `hold: 0.8`. |
+| `end` | ~4 s | Loop: cut back to the hook's grid (same layout as frame 0) with a share prompt ("Did you guess right? Send this to a friend and see if they can!"), bubble fading out before the last frame so the replay starts seamlessly. `hold: 0.8`. The chips are fully there from the end scene's first frame (no pop-in from 0 over dashed outlines, a bug the first nine shorts copied). |
 
 - Counters and readouts stop on the labelled numbers (230, 390), not on a camera offset.
+- Fill the stage: a diagram that runs edge to edge has to stay above y≈900, which leaves y 900…1330 empty. Keep it inside
+  x 60…920 and make it tall (the sound-race lanes are 230 px each) so labels can be 56 px+ on a phone.
 
 - No AMC chip, no challenge number, no `yourturn`, no "full lesson" line, no `CtaPill` (vantee.ai has no science yet;
   the BrandMark in the frame is enough). Badge: `badge="Fun Science"`.

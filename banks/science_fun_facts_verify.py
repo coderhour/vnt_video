@@ -26,4 +26,17 @@ assert round(au / c) == 499 and divmod(round(au / c), 60) == (8, 19)  # NASA rou
 assert round(moon / c, 1) == 1.3 and round(8 * c / 1e6, 1) == 2.4 and round(8 * 3600 * c / au) == 58
 # f-006: three hearts = two gill hearts + one body heart
 assert 2 + 1 == 3 and B["f-006"]["choices"][B["f-006"]["correct_index"]] == "3"
+# f-010: Venus spin 243 d (NSSDC 5832.6 h) > Venus year 225 d (224.701); solar day 2802 h ~ 117 d; month/week << 243
+assert round(5832.6 / 24) == 243 and round(224.701) == 225 and 243 > 225 and round(2802.0 / 24) == 117
+assert 30 < 243 and round(243 / 30.4) == 8  # "about 8 Earth months"
+# f-011: Mauna Kea base-to-peak > 10,210 m > Everest 8,848 m above sea level; feet conversions as NOAA/USGS print them
+assert 10_210 > 8_848 and round(8_848 / 0.3048, -1) == 29_030 and round(10_210 / 0.3048, -2) == 33_500 and round(4_207 / 0.3048) == 13_802
+assert 10_210 - 4_207 == 6_003  # m of Mauna Kea below sea level (at least)
+# f-012: air 343 (20 C), fresh water 1480, steel 5960 m/s (OpenStax Table 17.1)
+air, water, steel = 343, 1480, 5960
+assert air < water < steel and round(water / air) == 4 and round(steel / air) == 17
+assert round(331 * (1 + 20 / 273) ** 0.5) == 343
+# f-013: 275-300 at birth vs 206 adults
+assert 206 < 275 <= 300
+# f-014: no numbers (the cube count/size is Wikipedia-only and not used)
 print("all checks pass")
