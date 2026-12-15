@@ -1,0 +1,196 @@
+{
+  "title": "x + y = 6: Why the Even Split Loses | AMC 10-Style Level 5",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "What is the smallest possible value of x squared plus four, times y squared plus four?": "What is the smallest possible value of (x² + 4)(y² + 4)?",
+    "Choice A, one hundred. Choice B, one hundred forty-four. Choice C, one hundred sixty.": "Choice A, 100. Choice B, 144. Choice C, 160.",
+    "We get x squared y squared, plus four x squared, plus four y squared, plus sixteen.": "We get x²y² + 4x² + 4y² + 16.",
+    "Group the middle two: four times x squared plus y squared.": "Group the middle two: 4(x² + y²).",
+    "Then x squared times y squared is just p squared.": "Then x²y² is just p².",
+    "Square the sum: x plus y, squared, is six squared, thirty-six.": "Square the sum: (x + y)² = 6² = 36.",
+    "Expanded, that's x squared plus y squared, plus two p.": "Expanded, that's x² + y² + 2p.",
+    "So x squared plus y squared is thirty-six minus two p.": "So x² + y² = 36 − 2p.",
+    "Put it all in: p squared, plus four times thirty-six minus two p, plus sixteen.": "Put it all in: p² + 4(36 − 2p) + 16.",
+    "That simplifies to p squared minus eight p plus one hundred sixty.": "That simplifies to p² − 8p + 160.",
+    "Complete the square: p squared minus eight p is p minus four, squared, minus sixteen.": "Complete the square: p² − 8p = (p − 4)² − 16.",
+    "So the product is p minus four, squared, plus one hundred forty-four.": "So the product is (p − 4)² + 144.",
+    "Then x y is nine minus d squared. So p is never bigger than nine.": "Then xy = 9 − d². So p is never bigger than 9.",
+    "Four works: nine minus d squared is four when d squared is five.": "4 works: 9 − d² = 4 when d² = 5.",
+    "So x is three plus root five, and y is three minus root five.": "So x = 3 + √5, and y = 3 − √5.",
+    "Each factor is a sum of two squares: x squared plus two squared, and y squared plus two squared.": "Each factor is a sum of two squares: x² + 2², and y² + 2².",
+    "It equals x y minus four, squared, plus two x plus two y, squared.": "It equals (xy − 4)² + (2x + 2y)².",
+    "Let's check. The first square gives x squared y squared, minus eight x y, plus sixteen.": "Let's check. The first square gives x²y² − 8xy + 16.",
+    "The second gives four x squared, plus eight x y, plus four y squared.": "The second gives 4x² + 8xy + 4y².",
+    "So the product is x y minus four, squared, plus one hundred forty-four.": "So the product is (xy − 4)² + 144.",
+    "Choice D, one hundred sixty-nine, comes from x equals y equals three: thirteen times thirteen.": "Choice D, 169, comes from x = y = 3: 13 × 13.",
+    "Choice C, one hundred sixty, is the end case: x is zero, y is six. Four times forty.": "Choice C, 160, is the end case: x = 0, y = 6. 4 × 40.",
+    "Your turn. Now x plus y equals two. Find the smallest value of the same product.": "Your turn. Now x + y = 2. Find the smallest value of the same product.",
+    "Same plan. Now x squared plus y squared is four minus two p.": "Same plan. Now x² + y² = 4 − 2p.",
+    "The product becomes p squared minus eight p plus thirty-two, or p minus four, squared, plus sixteen.": "The product becomes p² − 8p + 32 = (p − 4)² + 16.",
+    "Check: with x equal to one plus d and y equal to one minus d, p is one minus d squared.": "Check: with x = 1 + d and y = 1 − d, p = 1 − d².",
+    "Then p minus four, squared, is nine. Nine plus sixteen is twenty-five.": "Then (p − 4)² = 9. 9 + 16 = 25.",
+    "Now two x plus two y is two times six, which is twelve. Twelve squared is one hundred forty-four.": "Now 2x + 2y = 2 × 6 = 12. And 12² = 144.",
+    "The tempting answer is one hundred sixty-nine. It's wrong.": "The tempting answer is 169. It's wrong.",
+    "Now a trick. Call the product x y by one letter: p.": "Now a trick. Call the product xy by one letter: p.",
+    "Write x as three plus d, and y as three minus d. They still add to six.": "Write x = 3 + d, and y = 3 − d. They still add to 6.",
+    "The eight x y terms cancel. What's left is our product, term for term.": "The 8xy terms cancel. What's left is our product, term for term.",
+    "When x plus y is fixed, rewrite the expression using x y.": "When x + y is fixed, rewrite the expression using xy.",
+    "Find the best x y, then check that it can really happen.": "Find the best xy, then check that it can really happen.",
+    "So p is at most one. It can never reach four!": "So p is at most 1. It can never reach 4!",
+    "The closest p gets to four is one, when x and y are both one.": "The closest p gets to 4 is 1, when x = y = 1.",
+    "Neat fact: their product is again a sum of two squares.": "Neat fact: their product is again a sum of two squares.",
+    "Choice A, one hundred, is below one hundred forty-four. Our two squares can never add up to less.": "Choice A, 100, is below 144. Our two squares can never add up to less."
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.2,
+      "lines": [
+        "The tempting answer is one hundred sixty-nine. It's wrong.",
+        "Splitting six evenly is the trap."
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "In this AMC 10-style problem, real numbers x and y add up to six.",
+        "What is the smallest possible value of x squared plus four, times y squared plus four?",
+        "Choice A, one hundred. Choice B, one hundred forty-four. Choice C, one hundred sixty.",
+        "Choice D, one hundred sixty-nine. Or choice E, one hundred ninety-six."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "So x and y can be any real numbers, even negatives or decimals.",
+        "The only rule: they add to six. We want the product as small as it can be."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-expand",
+      "chapter": "Solution 1: rewrite with xy",
+      "lines": [
+        "Both factors mix x and y. Let's multiply them out.",
+        "We get x squared y squared, plus four x squared, plus four y squared, plus sixteen.",
+        "Group the middle two: four times x squared plus y squared."
+      ]
+    },
+    {
+      "id": "sol1-p",
+      "lines": [
+        "Now a trick. Call the product x y by one letter: p.",
+        "Then x squared times y squared is just p squared.",
+        "Square the sum: x plus y, squared, is six squared, thirty-six.",
+        "Expanded, that's x squared plus y squared, plus two p.",
+        "So x squared plus y squared is thirty-six minus two p."
+      ]
+    },
+    {
+      "id": "sol1-square",
+      "hold": 0.8,
+      "lines": [
+        "Put it all in: p squared, plus four times thirty-six minus two p, plus sixteen.",
+        "That simplifies to p squared minus eight p plus one hundred sixty.",
+        "Complete the square: p squared minus eight p is p minus four, squared, minus sixteen.",
+        "So the product is p minus four, squared, plus one hundred forty-four.",
+        "A square is never negative. So the product is at least one hundred forty-four."
+      ]
+    },
+    {
+      "id": "sol1-check",
+      "hold": 1.2,
+      "lines": [
+        "But wait. Can p really equal four? Never skip this check.",
+        "Write x as three plus d, and y as three minus d. They still add to six.",
+        "Then x y is nine minus d squared. So p is never bigger than nine.",
+        "Four works: nine minus d squared is four when d squared is five.",
+        "So x is three plus root five, and y is three minus root five.",
+        "The smallest value is one hundred forty-four. That's choice B!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: two squares",
+      "hold": 0.8,
+      "lines": [
+        "Here's a slicker way. Write four as two squared.",
+        "Each factor is a sum of two squares: x squared plus two squared, and y squared plus two squared.",
+        "Neat fact: their product is again a sum of two squares.",
+        "It equals x y minus four, squared, plus two x plus two y, squared.",
+        "Let's check. The first square gives x squared y squared, minus eight x y, plus sixteen.",
+        "The second gives four x squared, plus eight x y, plus four y squared.",
+        "The eight x y terms cancel. What's left is our product, term for term.",
+        "Now two x plus two y is two times six, which is twelve. Twelve squared is one hundred forty-four.",
+        "So the product is x y minus four, squared, plus one hundred forty-four.",
+        "The first square hits zero when x y is four, and we showed that can happen.",
+        "When would you pick this one? When you see a sum of squares times a sum of squares."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.8,
+      "lines": [
+        "Why do the other choices tempt? Let's graph the product as x slides.",
+        "Choice D, one hundred sixty-nine, comes from x equals y equals three: thirteen times thirteen.",
+        "But there, x y is nine, as big as it gets, and far from four.",
+        "On the graph, x equals three is a bump in the middle, not the bottom.",
+        "Choice C, one hundred sixty, is the end case: x is zero, y is six. Four times forty.",
+        "There x y is zero. Closer to four, but still not four.",
+        "Choice E, one hundred ninety-six, does happen, with one number negative. But it's not the smallest.",
+        "Choice A, one hundred, is below one hundred forty-four. Our two squares can never add up to less."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "lines": [
+        "Your turn. Now x plus y equals two. Find the smallest value of the same product."
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause the video and try it. Watch out for the check step!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "hold": 1.2,
+      "lines": [
+        "Same plan. Now x squared plus y squared is four minus two p.",
+        "The product becomes p squared minus eight p plus thirty-two, or p minus four, squared, plus sixteen.",
+        "Check: with x equal to one plus d and y equal to one minus d, p is one minus d squared.",
+        "So p is at most one. It can never reach four!",
+        "The closest p gets to four is one, when x and y are both one.",
+        "Then p minus four, squared, is nine. Nine plus sixteen is twenty-five.",
+        "This time, the even split wins: five times five is twenty-five."
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "When x plus y is fixed, rewrite the expression using x y.",
+        "Find the best x y, then check that it can really happen.",
+        "You have got this!"
+      ]
+    }
+  ]
+}

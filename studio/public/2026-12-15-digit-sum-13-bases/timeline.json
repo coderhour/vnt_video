@@ -1,0 +1,550 @@
+{
+ "fps": 30,
+ "durationInFrames": 12449,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 225,
+   "lines": [
+    {
+     "text": "In base four, the digits of 2026 add to thirteen.",
+     "caption": "In base 4, the digits of 2026 add to 13.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/d8fc9d4aa6716a0c.wav",
+     "from": 0,
+     "frames": 131
+    },
+    {
+     "text": "Which other bases do that?",
+     "caption": "Which other bases do that?",
+     "file": "2026-12-15-digit-sum-13-bases/audio/beb5b0bd23464ff8.wav",
+     "from": 141,
+     "frames": 51
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 225,
+   "frames": 819,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 10-style puzzle: for how many bases b, at least two,",
+     "caption": "Today's AMC 10-style puzzle: for how many bases b, at least 2,",
+     "file": "2026-12-15-digit-sum-13-bases/audio/10e6e859ed695ac9.wav",
+     "from": 74,
+     "frames": 159
+    },
+    {
+     "text": "is the sum of the digits of two thousand twenty-six, written in base b, equal to thirteen?",
+     "caption": "is the sum of the digits of 2026, written in base b, equal to 13?",
+     "file": "2026-12-15-digit-sum-13-bases/audio/a412fea18b351b5e.wav",
+     "from": 242,
+     "frames": 189
+    },
+    {
+     "text": "Choice A: three. Choice B: four. Choice C: five. Choice D: six. Choice E: eight.",
+     "caption": "Choice A: 3. Choice B: 4. Choice C: 5. Choice D: 6. Choice E: 8.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/570e0f4a0f8a3095.wav",
+     "from": 442,
+     "frames": 330
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1044,
+   "frames": 670,
+   "lines": [
+    {
+     "text": "In base b, each place is worth b times the place to its right. Every digit is less than b.",
+     "caption": "In base b, each place is worth b times the place to its right. Every digit is less than b.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/c6ec4269064e5dcf.wav",
+     "from": 0,
+     "frames": 210
+    },
+    {
+     "text": "A digit can be big. In base twenty, fifteen is one single digit. We draw it in a box.",
+     "caption": "A digit can be big. In base 20, 15 is one single digit. We draw it in a box.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/4556089ff25a3f62.wav",
+     "from": 221,
+     "frames": 210
+    },
+    {
+     "text": "Our goal: count every base where the digits of two thousand twenty-six add up to thirteen.",
+     "caption": "Our goal: count every base where the digits of 2026 add up to 13.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/5bc2f14a83ceb605.wav",
+     "from": 441,
+     "frames": 190
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1714,
+   "frames": 278,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 105
+    }
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "kind": "scene",
+   "chapter": "Solution 1: sort by digit count",
+   "from": 1992,
+   "frames": 1264,
+   "lines": [
+    {
+     "text": "Welcome back! Let's sort the bases by how many digits two thousand twenty-six gets.",
+     "caption": "Welcome back! Let's sort the bases by how many digits 2026 gets.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/5abf44989da7d8dc.wav",
+     "from": 0,
+     "frames": 155
+    },
+    {
+     "text": "Above base two thousand twenty-six, it's one single digit, and that sum is far too big.",
+     "caption": "Above base 2026, it's one single digit, and that sum is far too big.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/844dd9a9c9ef73cd.wav",
+     "from": 165,
+     "frames": 193
+    },
+    {
+     "text": "Forty-five squared is two thousand twenty-five. So from base forty-six up, there are exactly two digits.",
+     "caption": "45\u00b2 = 2025. So from base 46 up, there are exactly 2 digits.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/1a2084f1013efc5e.wav",
+     "from": 369,
+     "frames": 233
+    },
+    {
+     "text": "Call them a and c. Then two thousand twenty-six is a times b, plus c.",
+     "caption": "Call them a and c. Then 2026 is a \u00d7 b + c.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/ff6ac9902b8b3bc4.wav",
+     "from": 612,
+     "frames": 193
+    },
+    {
+     "text": "Now subtract the digit sum, a plus c, which should be thirteen.",
+     "caption": "Now subtract the digit sum, a + c, which should be 13.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/f97e0e134733f0f1.wav",
+     "from": 815,
+     "frames": 143
+    },
+    {
+     "text": "The c cancels out. So two thousand thirteen is a times b, minus a. That's a times b minus one.",
+     "caption": "The c cancels out. So 2013 is a \u00d7 b \u2212 a. That's a \u00d7 (b \u2212 1).",
+     "file": "2026-12-15-digit-sum-13-bases/audio/6a7996b4c0714190.wav",
+     "from": 968,
+     "frames": 258
+    }
+   ]
+  },
+  {
+   "id": "sol1-divisors",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3256,
+   "frames": 1661,
+   "lines": [
+    {
+     "text": "Two thousand thirteen is three times eleven times sixty-one.",
+     "caption": "2013 = 3 \u00d7 11 \u00d7 61.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/a23317631d24ad9e.wav",
+     "from": 0,
+     "frames": 154
+    },
+    {
+     "text": "Its divisors: one, three, eleven, thirty-three, sixty-one, one hundred eighty-three, six hundred seventy-one, two thousand thirteen.",
+     "caption": "Its divisors: 1, 3, 11, 33, 61, 183, 671, 2013.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/c95dfe0a8134b2a5.wav",
+     "from": 164,
+     "frames": 420
+    },
+    {
+     "text": "The digit a is at most thirteen, since a plus c is thirteen. So a is one, three or eleven.",
+     "caption": "The digit a is at most 13, since a + c is 13. So a is 1, 3 or 11.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/db639a7bc1f74f36.wav",
+     "from": 594,
+     "frames": 248
+    },
+    {
+     "text": "If a is one, b minus one is two thousand thirteen. Base two thousand fourteen, digits one and twelve.",
+     "caption": "If a is 1, b \u2212 1 is 2013. Base 2014, digits 1 and 12.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/560d4767bfda3ffb.wav",
+     "from": 852,
+     "frames": 270
+    },
+    {
+     "text": "If a is three, it's base six hundred seventy-two, with digits three and ten.",
+     "caption": "If a is 3, it's base 672, with digits 3 and 10.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/1784b03cf7f637ba.wav",
+     "from": 1132,
+     "frames": 162
+    },
+    {
+     "text": "If a is eleven, it's base one hundred eighty-four, with digits eleven and two.",
+     "caption": "If a is 11, it's base 184, with digits 11 and 2.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/5852fbc254bdf3dd.wav",
+     "from": 1304,
+     "frames": 169
+    },
+    {
+     "text": "Every digit is less than its base. That's three bases so far!",
+     "caption": "Every digit is less than its base. That's 3 bases so far!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/052740e6c0ed20e2.wav",
+     "from": 1483,
+     "frames": 130
+    }
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4917,
+   "frames": 2719,
+   "lines": [
+    {
+     "text": "Now the small bases, forty-five and below. Here the number has three digits or more.",
+     "caption": "Now the small bases, 45 and below. Here the number has 3 digits or more.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/84654b5a71b069b9.wav",
+     "from": 0,
+     "frames": 168
+    },
+    {
+     "text": "Here's the trick. A bundle of b is a group of b minus one, plus one extra.",
+     "caption": "Here's the trick. A bundle of b is a group of b \u2212 1, plus 1 extra.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/41034fcb4b3f23b8.wav",
+     "from": 177,
+     "frames": 170
+    },
+    {
+     "text": "Bigger places work too. b squared minus one is b minus one, times b plus one.",
+     "caption": "Bigger places work too. b\u00b2 \u2212 1 is (b \u2212 1) \u00d7 (b + 1).",
+     "file": "2026-12-15-digit-sum-13-bases/audio/d98e1acb663fd50f.wav",
+     "from": 357,
+     "frames": 231
+    },
+    {
+     "text": "So every place is worth a multiple of b minus one, plus one.",
+     "caption": "So every place is worth a multiple of b \u2212 1, plus 1.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/971eff7524146f98.wav",
+     "from": 598,
+     "frames": 132
+    },
+    {
+     "text": "A digit three in a place means three copies, so three extra ones.",
+     "caption": "A digit 3 in a place means 3 copies, so 3 extra ones.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/7c98914c7e17540a.wav",
+     "from": 741,
+     "frames": 142
+    },
+    {
+     "text": "So two thousand twenty-six is a multiple of b minus one, plus the digit sum.",
+     "caption": "So 2026 is a multiple of b \u2212 1, plus the digit sum.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/5eca6d3ee1254faa.wav",
+     "from": 892,
+     "frames": 176
+    },
+    {
+     "text": "So again, b minus one must divide two thousand thirteen.",
+     "caption": "So again, b \u2212 1 must divide 2013.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/0c6b5de98c24c8ac.wav",
+     "from": 1078,
+     "frames": 133
+    },
+    {
+     "text": "Below forty-six, b minus one is one, three, eleven or thirty-three. That's bases two, four, twelve and thirty-four.",
+     "caption": "Below 46, b \u2212 1 is 1, 3, 11 or 33. That's bases 2, 4, 12 and 34.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/c40f1994e813b8ec.wav",
+     "from": 1221,
+     "frames": 341
+    },
+    {
+     "text": "Base two has eight ones and three zeros. The sum is eight. No.",
+     "caption": "Base 2 has 8 ones and 3 zeros. The sum is 8. No.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/43dd2dcd4cfb34c9.wav",
+     "from": 1572,
+     "frames": 195
+    },
+    {
+     "text": "Base four: one, three, three, two, two, two. That's thirteen. Yes!",
+     "caption": "Base 4: 1, 3, 3, 2, 2, 2. That's 13. Yes!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/310db7820676c9f8.wav",
+     "from": 1777,
+     "frames": 181
+    },
+    {
+     "text": "Base twelve: one, two, zero, ten. That's thirteen too. Yes!",
+     "caption": "Base 12: 1, 2, 0, 10. That's 13 too. Yes!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/75f75a4e60d4ebaa.wav",
+     "from": 1968,
+     "frames": 207
+    },
+    {
+     "text": "Base thirty-four has three digits: one, twenty-five, twenty. They add to forty-six. No.",
+     "caption": "Base 34 has 3 digits: 1, 25, 20. They add to 46. No.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/9abfd89751d200f7.wav",
+     "from": 2185,
+     "frames": 265
+    },
+    {
+     "text": "Two small ones plus three big ones. The answer is <short pause> five! That's choice C.",
+     "caption": "2 small ones plus 3 big ones. The answer is 5! That's choice C.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/e7272e1be8b303ad.wav",
+     "from": 2461,
+     "frames": 211
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: the remainder rule",
+   "from": 7636,
+   "frames": 1517,
+   "lines": [
+    {
+     "text": "Here's a faster way. In base ten, you may know the trick called casting out nines.",
+     "caption": "Here's a faster way. In base 10, you may know the trick called casting out nines.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/917c1bc77d3e97ee.wav",
+     "from": 0,
+     "frames": 172
+    },
+    {
+     "text": "Two thousand twenty-six has digit sum ten. Divide each by nine, and both leave one.",
+     "caption": "2026 has digit sum 10. Divide each by 9, and both leave 1.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/0e8799aa5b37bd16.wav",
+     "from": 182,
+     "frames": 192
+    },
+    {
+     "text": "It works because ten, a hundred and a thousand are each a multiple of nine, plus one.",
+     "caption": "It works because 10, 100 and 1000 are each a multiple of 9, plus 1.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/0b56e191430ee202.wav",
+     "from": 384,
+     "frames": 184
+    },
+    {
+     "text": "In base b, the same rule uses b minus one. So b minus one divides two thousand thirteen.",
+     "caption": "In base b, the same rule uses b \u2212 1. So b \u2212 1 divides 2013.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/1f2ef8d99054bd82.wav",
+     "from": 579,
+     "frames": 225
+    },
+    {
+     "text": "That gives all eight candidate bases in one list.",
+     "caption": "That gives all 8 candidate bases in one list.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/1125f4c71dd12b56.wav",
+     "from": 814,
+     "frames": 105
+    },
+    {
+     "text": "But the rule is needed, not enough. Base sixty-two gives thirty-two and forty-two. That's seventy-four!",
+     "caption": "But the rule is needed, not enough. Base 62 gives 32 and 42. That's 74!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/95897a11bb6b2440.wav",
+     "from": 928,
+     "frames": 234
+    },
+    {
+     "text": "Check all eight, and exactly five pass. Five again!",
+     "caption": "Check all 8, and exactly 5 pass. 5 again!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/cbe0909d7e1ffc04.wav",
+     "from": 1173,
+     "frames": 120
+    },
+    {
+     "text": "When would you pick this way? When the base is unknown, but the digit sum is given.",
+     "caption": "When would you pick this way? When the base is unknown, but the digit sum is given.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/4d19bcc90fc80a46.wav",
+     "from": 1303,
+     "frames": 166
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 9153,
+   "frames": 1075,
+   "lines": [
+    {
+     "text": "Choice B, four, is what you'd get if you missed base two thousand fourteen.",
+     "caption": "Choice B, 4, is what you'd get if you missed base 2014.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/84ca448678184399.wav",
+     "from": 0,
+     "frames": 138
+    },
+    {
+     "text": "There, twelve is one single digit. One plus twelve is thirteen, so it counts!",
+     "caption": "There, 12 is one single digit. 1 + 12 = 13, so it counts!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/11dd3254d253eb2b.wav",
+     "from": 148,
+     "frames": 167
+    },
+    {
+     "text": "Choice A, three, is what you'd get if you only checked the two-digit bases.",
+     "caption": "Choice A, 3, is what you'd get if you only checked the two-digit bases.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/6ab0671d611f5bd5.wav",
+     "from": 325,
+     "frames": 153
+    },
+    {
+     "text": "Choice E, eight, counts every base on the list without checking the digit sums.",
+     "caption": "Choice E, 8, counts every base on the list without checking the digit sums.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/4bdec67dba719709.wav",
+     "from": 488,
+     "frames": 150
+    },
+    {
+     "text": "Bases two, thirty-four and sixty-two pass the rule, but their sums are eight, forty-six and seventy-four.",
+     "caption": "Bases 2, 34 and 62 pass the rule, but their sums are 8, 46 and 74.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/cfe1e18420b6e3ee.wav",
+     "from": 648,
+     "frames": 248
+    },
+    {
+     "text": "Choice D, six, would let one of those three slip in.",
+     "caption": "Choice D, 6, would let one of those 3 slip in.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/2c2ceda5aff179a2.wav",
+     "from": 906,
+     "frames": 122
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: 100",
+   "from": 10228,
+   "frames": 431,
+   "lines": [
+    {
+     "text": "Your turn! For how many bases b is the digit sum of one hundred equal to nine?",
+     "caption": "Your turn! For how many bases b is the digit sum of 100 equal to 9?",
+     "file": "2026-12-15-digit-sum-13-bases/audio/8b83629d1c7ce678.wav",
+     "from": 0,
+     "frames": 194
+    },
+    {
+     "text": "Hint: one hundred minus nine is ninety-one, which is seven times thirteen.",
+     "caption": "Hint: 100 \u2212 9 is 91, which is 7 \u00d7 13.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/74031e1ec346d404.wav",
+     "from": 204,
+     "frames": 188
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 10659,
+   "frames": 229,
+   "lines": [
+    {
+     "text": "Pause the video and give it a go!",
+     "caption": "Pause the video and give it a go!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/aeb44623cef87e42.wav",
+     "from": 0,
+     "frames": 55
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "100: the answer",
+   "from": 10888,
+   "frames": 1015,
+   "lines": [
+    {
+     "text": "Ninety-one has divisors one, seven, thirteen and ninety-one. So test bases two, eight, fourteen and ninety-two.",
+     "caption": "91 has divisors 1, 7, 13 and 91. So test bases 2, 8, 14 and 92.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/3628516f69a2ff20.wav",
+     "from": 0,
+     "frames": 297
+    },
+    {
+     "text": "Base two: one, one, zero, zero, one, zero, zero. The sum is three, not nine.",
+     "caption": "Base 2: 1, 1, 0, 0, 1, 0, 0. The sum is 3, not 9.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/b7067c40c45f1e2c.wav",
+     "from": 307,
+     "frames": 225
+    },
+    {
+     "text": "Base eight: one, four, four. That's nine. Yes!",
+     "caption": "Base 8: 1, 4, 4. That's 9. Yes!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/dec46b865690abb5.wav",
+     "from": 543,
+     "frames": 134
+    },
+    {
+     "text": "Base fourteen: seven, two. Base ninety-two: one, eight. Both make nine. Yes!",
+     "caption": "Base 14: 7, 2. Base 92: 1, 8. Both make 9. Yes!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/c49a2231249359b3.wav",
+     "from": 686,
+     "frames": 190
+    },
+    {
+     "text": "So the answer is <short pause> three!",
+     "caption": "So the answer is 3!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/013ffa26e5f0428f.wav",
+     "from": 886,
+     "frames": 70
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 11903,
+   "frames": 546,
+   "lines": [
+    {
+     "text": "A number and its base-b digit sum leave the same remainder when divided by b minus one.",
+     "caption": "A number and its base-b digit sum leave the same remainder when divided by b \u2212 1.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/1ce20f846687edf1.wav",
+     "from": 0,
+     "frames": 196
+    },
+    {
+     "text": "That gives a short list of bases. Then check each one, because the rule alone isn't enough.",
+     "caption": "That gives a short list of bases. Then check each one, because the rule alone isn't enough.",
+     "file": "2026-12-15-digit-sum-13-bases/audio/d8d43079d2331c04.wav",
+     "from": 206,
+     "frames": 186
+    },
+    {
+     "text": "Keep exploring, and see you soon!",
+     "caption": "Keep exploring, and see you soon!",
+     "file": "2026-12-15-digit-sum-13-bases/audio/c3a7ca28465e3b68.wav",
+     "from": 402,
+     "frames": 61
+    }
+   ]
+  }
+ ]
+}

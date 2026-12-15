@@ -1,0 +1,78 @@
+{"title": "Think P(8) Is 1/8? Nope! | AMC 10 Polynomial Problem", "fps": 30, "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+    "Think it's one over eight? It's wrong.",
+    "A pattern can hold six times and still break."]},
+  {"id": "question", "hold": 0.6, "lines": [
+    "P of x is a polynomial of degree at most five.",
+    "P of k equals one over k, for k equals one through six.",
+    "What is P of eight?",
+    "Choice A: negative seven over eight. Choice B: negative three over four.",
+    "Choice C: one over eight. Choice D: three over four. Choice E: one.",
+    "Hi, I'm Vantee."]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "So P matches one over x at six points: one, two, three, four, five and six.",
+    "But P is a polynomial, and one over x is not. We need P at eight."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-idea", "chapter": "Solution 1: a difference table", "hold": 0.5, "lines": [
+    "Let's use a tool made for polynomials: a difference table.",
+    "Take the squares: one, four, nine, sixteen, twenty-five.",
+    "Subtract neighbors: three, five, seven, nine.",
+    "Subtract again: two, two, two. That row is constant!",
+    "Degree two gives a constant second row. Degree five gives a constant fifth row."]},
+  {"id": "sol1-table", "hold": 0.5, "lines": [
+    "Fractions are messy, so let's multiply every value by sixty.",
+    "That makes sixty times P of k equal to sixty, thirty, twenty, fifteen, twelve and ten.",
+    "First row: negative thirty, negative ten, negative five, negative three, negative two.",
+    "Second row: twenty, five, two, one.",
+    "Third row: negative fifteen, negative three, negative one.",
+    "Fourth row: twelve and two. Fifth row: just negative ten.",
+    "That negative ten is our constant, so we can extend the table."]},
+  {"id": "sol1-extend", "hold": 1.5, "lines": [
+    "Put another negative ten in the fifth row, then build back up.",
+    "Two minus ten is negative eight. Negative one minus eight is negative nine.",
+    "One minus nine is negative eight. Negative two minus eight is negative ten.",
+    "Ten minus ten is zero. So sixty times P of seven is zero!",
+    "A surprise already: P of seven is zero, not one over seven.",
+    "One more column. Negative eight minus ten is negative eighteen.",
+    "Then negative twenty-seven, negative thirty-five, and negative forty-five.",
+    "So sixty times P of eight is negative forty-five.",
+    "P of eight is negative forty-five over sixty, which is negative three over four.",
+    "The answer is B!"]},
+  {"id": "sol2-q", "chapter": "Solution 2: the x P(x) − 1 trick", "hold": 0.5, "lines": [
+    "Here's a faster way. At each k, k times P of k is one.",
+    "So x times P of x, minus one, is zero at all six points.",
+    "Call it Q of x. Times x adds one to the degree, so it's at most six.",
+    "It has six roots. Each root gives a factor, and there's only room for six.",
+    "So Q of x is a number c, times x minus one, up to x minus six."]},
+  {"id": "sol2-c", "hold": 0.5, "lines": [
+    "To find c, put in x equals zero. Q of zero is negative one.",
+    "Negative one times negative two, up to negative six, is positive seven hundred twenty.",
+    "So seven hundred twenty c is negative one. c is negative one over seven hundred twenty."]},
+  {"id": "sol2-eight", "hold": 0.8, "lines": [
+    "Now put in x equals eight. Seven times six, down to two, makes five thousand forty.",
+    "Five thousand forty over negative seven hundred twenty is negative seven.",
+    "So eight times P of eight, minus one, is negative seven. Eight times P of eight is negative six.",
+    "P of eight is negative three over four. Same answer!",
+    "Pick this trick when x times P of x is the same at every point you know."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+    "Choice C, one over eight, is what you'd get by trusting the pattern. Past six, P and one over x split apart.",
+    "Choice A, negative seven over eight, is negative seven divided by eight. It forgets to add the one back.",
+    "Choice E, one, is what you'd get with c as positive one over seven hundred twenty.",
+    "Choice D, three over four, is what you'd get if you drop the final minus sign."]},
+  {"id": "variant", "chapter": "Your turn", "hold": 0.3, "lines": [
+    "Your turn! Now P has degree at most four.",
+    "P of k equals one over k, for k equals one through five. Find P of six."]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Pause the video and try it. Watch the sign of c!"]},
+  {"id": "variant-sol", "hold": 0.8, "lines": [
+    "Q of x is x times P of x, minus one. This time it has five roots.",
+    "At zero, five negatives give negative one hundred twenty, so c is one over one hundred twenty.",
+    "At six, five times four, down to one, is one hundred twenty.",
+    "So Q of six equals one. Then six times P of six is two, and P of six is one over three."]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.5, "lines": [
+    "When P of k is one over k, look at x times P of x, minus one.",
+    "Your points become its roots, and x equals zero gives the constant.",
+    "Keep exploring, and I'll see you next time!"]}
+ ]}

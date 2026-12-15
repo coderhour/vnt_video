@@ -1,0 +1,187 @@
+{
+ "title": "Exactly Two Solutions: How Many k? | AMC 10 Absolute Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three friends live at mile one, five, and k.": "Three friends live at mile 1, 5, and k.",
+  "Where can they meet, if the walks total ten miles?": "Where can they meet, if the walks total 10 miles?",
+  "The absolute value of x minus one, plus the absolute value of x minus five, plus the absolute value of x minus k, equals ten.": "|x − 1| + |x − 5| + |x − k| = 10",
+  "The absolute value of x minus one is the distance from x to one on the number line.": "|x − 1| is the distance from x to 1 on the number line.",
+  "So the left side is the total walk from spot x to the houses at one, five, and k.": "So the left side is the total walk from spot x to the houses at 1, 5, and k.",
+  "Let's try one value first: k equals ten. The houses are at one, five, and ten.": "Let's try one value first: k = 10. The houses are at 1, 5, and 10.",
+  "Reach mile one. That house now gets farther, so the total drops only one per mile.": "Reach mile 1. That house now gets farther, so the total drops only 1 per mile.",
+  "Reach mile five. Two houses get farther, one gets closer. The total grows one per mile.": "Reach mile 5. Two houses get farther, one gets closer. The total grows 1 per mile.",
+  "The floor is at the middle house, five. The total there is four plus zero plus five, nine.": "The floor is at the middle house, 5. The total there is 4 + 0 + 5 = 9.",
+  "That's the gap between the outer houses, one and ten. The middle friend walks zero!": "That's the gap between the outer houses, 1 and 10. The middle friend walks 0!",
+  "Now draw a level line at ten. It cuts the valley twice: at x equals four and x equals six.": "Now draw a level line at 10. It cuts the valley twice: at x = 4 and x = 6.",
+  "Case one: k is from one to five. The outer houses stay one and five, a gap of four.": "Case 1: k is from 1 to 5. The outer houses stay 1 and 5, a gap of 4.",
+  "Four is under ten, so all five values work: one, two, three, four, five.": "4 is under 10, so all five values work: 1, 2, 3, 4, 5.",
+  "Case two: k is past five. The gap is k minus one, and it must be less than ten.": "Case 2: k is past 5. The gap is k − 1, and it must be less than 10.",
+  "So k is less than eleven: six, seven, eight, nine, ten. Five more.": "So k < 11: 6, 7, 8, 9, 10. Five more.",
+  "Case three: k is below one. The gap is five minus k, and it must be less than ten.": "Case 3: k is below 1. The gap is 5 − k, and it must be less than 10.",
+  "So k is greater than minus five: minus four up to zero. Five more.": "So k > −5: −4 up to 0. Five more.",
+  "Five plus five plus five is fifteen. Choice D!": "5 + 5 + 5 = 15. Choice D!",
+  "Going right, k must stay less than ten miles from mile one. So k is less than eleven.": "Going right, k must stay less than 10 miles from mile 1. So k < 11.",
+  "Going left, k must stay less than ten miles from mile five. So k is greater than minus five.": "Going left, k must stay less than 10 miles from mile 5. So k > −5.",
+  "So k sits strictly between minus five and eleven: minus four up to ten.": "So −5 < k < 11: −4 up to 10.",
+  "Count them: four negatives, zero, and ten positives. Fifteen again!": "Count them: 4 negatives, 0, and 10 positives. 15 again!",
+  "Check the edges. At k equals eleven, the floor is exactly ten, so there's only one spot.": "Check the edges. At k = 11, the floor is exactly 10, so there's only one spot.",
+  "At k equals minus five, the floor is ten again. One spot, not two.": "At k = −5, the floor is 10 again. One spot, not two.",
+  "Now the traps. Choice B, thirteen, is what you'd get if you skipped k equals one and k equals five.": "Now the traps. Choice B, 13, is what you'd get if you skipped k = 1 and k = 5.",
+  "Both of those put two friends in the same house. The gap is still four, so there are two spots.": "Both of those put two friends in the same house. The gap is still 4, so there are two spots.",
+  "Choice C, fourteen, comes from using k less than ten instead of less than eleven.": "Choice C, 14, comes from using k < 10 instead of k < 11.",
+  "That drops k equals ten, our example from Solution 1. Its floor is nine, so it has two spots.": "That drops k = 10, our example from Solution 1. Its floor is 9, so it has two spots.",
+  "Choice E, sixteen, also counts k equals minus five.": "Choice E, 16, also counts k = −5.",
+  "There the floor is exactly ten. The level line only touches the bottom: one spot, not two.": "There the floor is exactly 10. The level line only touches the bottom: one spot, not two.",
+  "Choice A, eleven, is what you'd get if you put the low point at three, halfway between one and five.": "Choice A, 11, is what you'd get if you put the low point at 3, halfway between 1 and 5.",
+  "Then you'd need four plus the distance from three to k under ten. That gives k from minus two to eight: eleven values.": "Then you'd need 4 + |3 − k| < 10. That gives k from −2 to 8: 11 values.",
+  "But the floor sits at the middle HOUSE, not the midpoint. For k equals ten, three gives eleven, not nine.": "But the floor sits at the middle HOUSE, not the midpoint. For k = 10, x = 3 gives 11, not 9.",
+  "Your turn. Now the houses are at minus three, four, and k, and the walks must total fifteen.": "Your turn. Now the houses are at −3, 4, and k, and the walks must total 15.",
+  "Going right, k stays less than fifteen away from minus three, so k is less than twelve.": "Going right, k stays less than 15 away from −3, so k < 12.",
+  "Going left, k stays less than fifteen away from four, so k is greater than minus eleven.": "Going left, k stays less than 15 away from 4, so k > −11.",
+  "So k runs from minus ten up to eleven.": "So k runs from −10 up to 11.",
+  "Ten negatives, zero, and eleven positives. That's twenty-two integers!": "10 negatives, 0, and 11 positives. That's 22 integers!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Three friends live at mile one, five, and k.",
+    "Where can they meet, if the walks total ten miles?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style problem: how many integers k give this equation exactly two real solutions?",
+    "The absolute value of x minus one, plus the absolute value of x minus five, plus the absolute value of x minus k, equals ten.",
+    "Choice A, eleven. Choice B, thirteen. Choice C, fourteen.",
+    "Choice D, fifteen. Or choice E, sixteen."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The absolute value of x minus one is the distance from x to one on the number line.",
+    "So the left side is the total walk from spot x to the houses at one, five, and k.",
+    "We want exactly two spots where that total is ten."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-valley",
+   "chapter": "Solution 1: find the valley floor",
+   "hold": 0.8,
+   "lines": [
+    "Let's try one value first: k equals ten. The houses are at one, five, and ten.",
+    "Start far to the left and walk right. All three houses get closer.",
+    "So the total drops three miles for every mile you walk.",
+    "Reach mile one. That house now gets farther, so the total drops only one per mile.",
+    "Reach mile five. Two houses get farther, one gets closer. The total grows one per mile.",
+    "Reach mile ten, and it grows three per mile. The graph is a valley!",
+    "The floor is at the middle house, five. The total there is four plus zero plus five, nine.",
+    "That's the gap between the outer houses, one and ten. The middle friend walks zero!",
+    "Now draw a level line at ten. It cuts the valley twice: at x equals four and x equals six.",
+    "The valley only goes down, then up, so a level line cuts it at most twice.",
+    "Floor below ten: two spots. Floor exactly ten: the line just touches, one spot.",
+    "Floor above ten: no spots at all."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 1.2,
+   "lines": [
+    "So we need the gap between the outer two houses to be under ten.",
+    "Case one: k is from one to five. The outer houses stay one and five, a gap of four.",
+    "Four is under ten, so all five values work: one, two, three, four, five.",
+    "Case two: k is past five. The gap is k minus one, and it must be less than ten.",
+    "So k is less than eleven: six, seven, eight, nine, ten. Five more.",
+    "Case three: k is below one. The gap is five minus k, and it must be less than ten.",
+    "So k is greater than minus five: minus four up to zero. Five more.",
+    "Five plus five plus five is fifteen. Choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: fit them in a window",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to count, once you know the floor is the outer gap.",
+    "The gap is under ten when all three houses fit in a stretch shorter than ten miles.",
+    "Going right, k must stay less than ten miles from mile one. So k is less than eleven.",
+    "Going left, k must stay less than ten miles from mile five. So k is greater than minus five.",
+    "So k sits strictly between minus five and eleven: minus four up to ten.",
+    "Count them: four negatives, zero, and ten positives. Fifteen again!",
+    "Check the edges. At k equals eleven, the floor is exactly ten, so there's only one spot.",
+    "At k equals minus five, the floor is ten again. One spot, not two.",
+    "When would you pick this way? When you know the floor rule and want the count fast."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice B, thirteen, is what you'd get if you skipped k equals one and k equals five.",
+    "Both of those put two friends in the same house. The gap is still four, so there are two spots.",
+    "Choice C, fourteen, comes from using k less than ten instead of less than eleven.",
+    "That drops k equals ten, our example from Solution 1. Its floor is nine, so it has two spots.",
+    "Choice E, sixteen, also counts k equals minus five.",
+    "There the floor is exactly ten. The level line only touches the bottom: one spot, not two.",
+    "Choice A, eleven, is what you'd get if you put the low point at three, halfway between one and five.",
+    "Then you'd need four plus the distance from three to k under ten. That gives k from minus two to eight: eleven values.",
+    "But the floor sits at the middle HOUSE, not the midpoint. For k equals ten, three gives eleven, not nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn. Now the houses are at minus three, four, and k, and the walks must total fifteen.",
+    "For how many integers k are there exactly two spots?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "The outer gap must be under fifteen.",
+    "Going right, k stays less than fifteen away from minus three, so k is less than twelve.",
+    "Going left, k stays less than fifteen away from four, so k is greater than minus eleven.",
+    "So k runs from minus ten up to eleven.",
+    "Ten negatives, zero, and eleven positives. That's twenty-two integers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "A sum of three distances is lowest at the middle point, where it equals the outer gap.",
+    "Exactly two solutions means that floor is under the target. And always check the edges!",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

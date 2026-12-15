@@ -1,0 +1,190 @@
+{
+ "title": "P(2) = 2024 Using Only 0, 1, 2? | AMC 10 Polynomials",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How many polynomials P of x, with every coefficient zero, one or two,": "How many polynomials P(x), with every coefficient 0, 1 or 2,",
+  "have P of two equal to two thousand twenty-four?": "have P(2) = 2024?",
+  "Plug in x equals two, and x to the k becomes two to the k.": "Plug in x = 2, and xᵏ becomes 2ᵏ.",
+  "Let's warm up with a tiny target: P of two equals four.": "Let's warm up with a tiny target: P(2) = 4.",
+  "x squared works. So do two x, and x plus two. That's three ways.": "x² works. So do 2x, and x + 2. That's 3 ways.",
+  "Pull an x out of the rest: P of x is the constant, plus x times Q of x.": "Pull an x out of the rest: P(x) = constant + x · Q(x).",
+  "At x equals two, every term but the constant is even. So the constant is even too: zero or two.": "At x = 2, every term but the constant is even. So the constant is even too: 0 or 2.",
+  "Constant zero: two times Q of two is two thousand twenty-four, so Q of two is one thousand twelve.": "Constant 0: 2 · Q(2) = 2024, so Q(2) = 1012.",
+  "Constant two: two times Q of two is two thousand twenty-two, so Q of two is one thousand eleven.": "Constant 2: 2 · Q(2) = 2022, so Q(2) = 1011.",
+  "Write ways of n for the number of polynomials with P of two equal to n.": "Write ways(n) for the number of polynomials with P(2) = n.",
+  "Even n: ways of n is ways of n over two, plus ways of one less than that.": "Even n: ways(n) = ways(n/2) + ways(n/2 − 1).",
+  "When n is odd, ways of n equals ways of n minus one, then halved.": "Odd n: ways(n) = ways((n − 1)/2).",
+  "Two thousand twenty-four in binary is one one one one one one zero one zero zero zero.": "2024 in binary is 11111101000.",
+  "Forty in binary is one zero one zero zero zero.": "40 in binary is 101000.",
+  "The tallies go one and one, one and two, one and three, four and three, four and seven, then eleven and seven.": "Tallies: (1, 1), (1, 2), (1, 3), (4, 3), (4, 7), (11, 7).",
+  "How many polynomials have P of two equal to forty?": "How many polynomials have P(2) = 40?",
+  "Choice A, thirty-three, counts polynomials with P of two equal to two thousand twenty-five.": "Choice A, 33, counts polynomials with P(2) = 2025.",
+  "Forty-five is what you'd get if you dropped the plain binary one, all ones and zeros.": "45 is what you'd get if you dropped the plain binary one, all 1s and 0s.",
+  "Start with tallies one and zero. Read the digits from the right: zero, zero, zero, one, zero, one.": "Start with tallies (1, 0). Read the digits from the right: 0, 0, 0, 1, 0, 1.",
+  "So each coefficient is how many coins of that size you use: zero, one or two.": "So each coefficient is how many coins of that size you use: 0, 1 or 2.",
+  "Two thousand twenty-four splits into one thousand twelve and one thousand eleven. Each gets tally one.": "2024 splits into 1012 and 1011. Each gets tally 1.",
+  "Notice each row is just two neighbors. Neighbors split into neighbors, so it stays that way.": "Notice each row is just two neighbors. Neighbors split into neighbors, so it stays that way.",
+  "Three and two get thirty-two and seven. One and zero get thirty-nine and seven.": "3 and 2 get 32 and 7. 1 and 0 get 39 and 7.",
+  "Last, one is odd, so the thirty-nine joins zero. Thirty-nine plus seven is forty-six!": "Last, 1 is odd, so the 39 joins 0. 39 + 7 = 46!",
+  "Start with tallies one and zero: one for two thousand twenty-four, none for two thousand twenty-three.": "Start with tallies (1, 0): 1 for 2024, none for 2023.",
+  "A zero digit adds left into right. A one digit adds right into left.": "A 0 digit adds left into right. A 1 digit adds right into left.",
+  "It's odd, so the constant is one, leaving one thousand twelve. That binary walk ends at thirty-three.": "It's odd, so the constant is 1, leaving 1012. That binary walk ends at 33.",
+  "Your turn! Same rules: every coefficient is zero, one or two.": "Your turn! Same rules: every coefficient is 0, 1 or 2.",
+  "An odd target is simpler. The constant must be one, so there's just one branch.": "An odd target is simpler. The constant must be 1, so there's just one branch."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Doubling coins, at most two of each: how many ways to make two thousand twenty-four cents?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "That's this AMC 10-style question in disguise.",
+    "How many polynomials P of x, with every coefficient zero, one or two,",
+    "have P of two equal to two thousand twenty-four?",
+    "Is it thirty-three, forty-five, forty-six, forty-seven, or one thousand thirteen?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Plug in x equals two, and x to the k becomes two to the k.",
+    "So each coefficient is how many coins of that size you use: zero, one or two.",
+    "We're counting every way to build two thousand twenty-four like that."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: peel and halve",
+   "lines": [
+    "Let's warm up with a tiny target: P of two equals four.",
+    "x squared works. So do two x, and x plus two. That's three ways."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-peel",
+   "lines": [
+    "Now the key move. Look at the constant term, the one with no x.",
+    "Pull an x out of the rest: P of x is the constant, plus x times Q of x.",
+    "At x equals two, every term but the constant is even. So the constant is even too: zero or two.",
+    "Constant zero: two times Q of two is two thousand twenty-four, so Q of two is one thousand twelve.",
+    "Constant two: two times Q of two is two thousand twenty-two, so Q of two is one thousand eleven.",
+    "Q has the same rules, so it's the same puzzle, about half the size!",
+    "An odd target is simpler. The constant must be one, so there's just one branch."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-rule",
+   "lines": [
+    "Write ways of n for the number of polynomials with P of two equal to n.",
+    "Even n: ways of n is ways of n over two, plus ways of one less than that.",
+    "When n is odd, ways of n equals ways of n minus one, then halved.",
+    "Reaching zero means we're done. Every coefficient left is zero, so that's exactly one way."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-ladder",
+   "lines": [
+    "Let's walk down from two thousand twenty-four, keeping a tally of ways to reach each number.",
+    "Two thousand twenty-four splits into one thousand twelve and one thousand eleven. Each gets tally one.",
+    "One thousand twelve splits into five hundred six and five hundred five.",
+    "One thousand eleven is odd, so it only goes to five hundred five. That tally becomes two.",
+    "Notice each row is just two neighbors. Neighbors split into neighbors, so it stays that way.",
+    "So here's the pattern. If the bigger number is even, add the left tally into the right one.",
+    "If the bigger number is odd, add the right tally into the left one.",
+    "Five hundred six is even: two hundred fifty-three gets one, two hundred fifty-two gets three.",
+    "Odd bigger goes only left, and the even smaller one splits into both.",
+    "Two hundred fifty-three is odd: one hundred twenty-six gets four, one hundred twenty-five gets three.",
+    "Then sixty-three and sixty-two get four and seven. Thirty-one and thirty get eleven and seven.",
+    "Fifteen and fourteen get eighteen and seven. Seven and six get twenty-five and seven.",
+    "Three and two get thirty-two and seven. One and zero get thirty-nine and seven.",
+    "Last, one is odd, so the thirty-nine joins zero. Thirty-nine plus seven is forty-six!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the binary walk",
+   "lines": [
+    "Here's a faster way. The tally rule only asks: is the bigger number even or odd?",
+    "Each bigger number is the last one halved, rounded down. Halving drops the last binary digit.",
+    "So the even-odd pattern is just two thousand twenty-four in binary, read from the right.",
+    "Two thousand twenty-four in binary is one one one one one one zero one zero zero zero.",
+    "Start with tallies one and zero: one for two thousand twenty-four, none for two thousand twenty-three.",
+    "A zero digit adds left into right. A one digit adds right into left.",
+    "Eleven digits, eleven additions, the same tallies as before. The left one ends at forty-six!",
+    "When would you pick this one? When the target is huge, like a million. No big numbers needed."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, thirty-three, counts polynomials with P of two equal to two thousand twenty-five.",
+    "It's odd, so the constant is one, leaving one thousand twelve. That binary walk ends at thirty-three.",
+    "Forty-five is what you'd get if you dropped the plain binary one, all ones and zeros.",
+    "Forty-seven is what you'd get if you also counted the constant polynomial two thousand twenty-four. Its coefficient is too big.",
+    "One thousand thirteen is the count if coefficients could also be three. Ours stop at two."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: P(2) = 40",
+   "lines": [
+    "Your turn! Same rules: every coefficient is zero, one or two.",
+    "How many polynomials have P of two equal to forty?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and use the binary walk. It's quick!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Forty in binary is one zero one zero zero zero.",
+    "Start with tallies one and zero. Read the digits from the right: zero, zero, zero, one, zero, one.",
+    "The tallies go one and one, one and two, one and three, four and three, four and seven, then eleven and seven.",
+    "So there are eleven polynomials. Did you get eleven?"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Here's the big idea: peel off the constant by even or odd, then halve what's left.",
+    "Each row is a pair of neighbors, and binary tells you how the tallies flow.",
+    "See you at the next one!"
+   ],
+   "hold": 2.0
+  }
+ ]
+}

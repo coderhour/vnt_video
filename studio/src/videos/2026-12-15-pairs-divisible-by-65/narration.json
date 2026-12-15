@@ -1,0 +1,193 @@
+{
+ "title": "a² + b² Divisible by 65: How Many Pairs?",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Sixteen thousand nine hundred pairs. More or fewer than one thousand pass? Guess!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's today's AMC 10-style question.",
+    "Pick whole numbers a and b, each from one to one hundred thirty.",
+    "For how many ordered pairs is a squared plus b squared divisible by sixty-five?",
+    "Choice A: two hundred twenty-five. B: four hundred fifty. C: nine hundred.",
+    "Choice D: one thousand two hundred ninety-six. E: one thousand eight hundred."
+   ]
+  },
+  {
+   "id": "name",
+   "lines": [
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Ordered means a is one, b is two is a different pair from a is two, b is one.",
+    "One hundred thirty times one hundred thirty makes sixteen thousand nine hundred pairs to sort."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: split 65",
+   "lines": [
+    "Check every pair by hand? No thanks. Sixty-five is five times thirteen, and they share no factor.",
+    "So a number is divisible by sixty-five exactly when it's divisible by five AND by thirteen.",
+    "Next, only remainders matter. Add five to a, and a squared grows by a multiple of five."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "lines": [
+    "Start with five. Square the remainders zero to four: zero, one, four, four, one.",
+    "Which sums make a multiple of five? Zero plus zero, one plus four, four plus one. Nothing else.",
+    "Count the cells: one, plus four, plus four. Nine good cells out of twenty-five."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-thirteen",
+   "lines": [
+    "Now thirteen. A lucky fact: five squared is twenty-five, one less than twenty-six.",
+    "So if a is five times b, a squared plus b squared is twenty-six b squared.",
+    "That's a multiple of thirteen, so every b has a partner.",
+    "Look at the squares by thirteen. Each nonzero result shows up exactly twice.",
+    "So each nonzero b gets exactly two partners by thirteen: five b and eight b.",
+    "And b with remainder zero pairs only with zero.",
+    "One, plus twelve times two: twenty-five good cells out of one hundred sixty-nine."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-glue",
+   "lines": [
+    "Now glue them together. Each number has a remainder by five and a remainder by thirteen.",
+    "From one to sixty-five, every combination of those two remainders appears exactly once.",
+    "Why? Numbers sharing both would differ by a multiple of sixty-five. They're too close for that!",
+    "So in a sixty-five by sixty-five block, a good pair is a good five-cell AND a good thirteen-cell.",
+    "That's nine times twenty-five: two hundred twenty-five good pairs per block."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "lines": [
+    "One hundred thirty is two blocks of sixty-five, across AND down. That's four blocks.",
+    "Four times two hundred twenty-five is <short pause> nine hundred. The answer is C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-magic",
+   "chapter": "Solution 2: magic partners",
+   "lines": [
+    "Here's a second way: fix b, and hunt for its partners a.",
+    "Notice that eight squared plus one is sixty-five.",
+    "So a equals eight b gives sixty-four b squared plus b squared. That's sixty-five b squared!",
+    "Eighteen works too. Eighteen squared plus one is three hundred twenty-five: five times sixty-five.",
+    "So do fifty-seven and forty-seven: sixty-five minus eight, and sixty-five minus eighteen.",
+    "Only the remainder by sixty-five matters. For b equals one: eight, eighteen, forty-seven, fifty-seven, and each one plus sixty-five.",
+    "By five, a is two b or three b, since two squared is one less than five.",
+    "By thirteen, five b or eight b. Two times two: four partners per block. No others."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "Sort the b values first. Up to one hundred thirty: twenty-six multiples of five, ten of thirteen, two of both.",
+    "That leaves ninety-six b values with no factor of five or thirteen. Each gets eight partners.",
+    "Ninety-six times eight is seven hundred sixty-eight.",
+    "Twenty-four b values are multiples of five only. Then a must be a multiple of five as well: four partners each, ninety-six.",
+    "Eight b values are multiples of thirteen only: four partners each, thirty-two.",
+    "Last, b is sixty-five or one hundred thirty. Then a is sixty-five or one hundred thirty as well: two partners each, four.",
+    "Seven hundred sixty-eight, plus ninety-six, plus thirty-two, plus four: nine hundred again!",
+    "When would you pick this way? When you'd rather count row by row, or want a solid double-check."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, two hundred twenty-five, is just one block. It forgets the other three.",
+    "Choice B, four hundred fifty, doubles only once. But we double across AND down.",
+    "Choice E, one thousand eight hundred, is what you'd get if you doubled to include swapped pairs.",
+    "But the grid already counts a, b and b, a as different cells. Doubling counts them twice.",
+    "Choice D, one thousand two hundred ninety-six, is thirty-six squared. No step here gives it."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now a and b each go from one to twenty.",
+    "How many ordered pairs make a squared plus b squared divisible by ten?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Ten is two times five. By two, a and b must be both even or both odd: two of four cells.",
+    "By five, we already know the count: nine cells.",
+    "Two times nine is eighteen per ten by ten block. Twenty is two blocks across and down.",
+    "Four times eighteen: seventy-two pairs!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "So, more or fewer than one thousand? Fewer: nine hundred, just under!",
+    "Big divisor? Split it into parts with no common factor. Count good remainders for each, then multiply.",
+    "Then count the full blocks in the range, across AND down.",
+    "Keep exploring, and I'll see you next time!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "Pick whole numbers a and b, each from one to one hundred thirty.": "Pick whole numbers a and b, each from 1 to 130.",
+  "Ordered means a is one, b is two is a different pair from a is two, b is one.": "Ordered means (1, 2) is a different pair from (2, 1).",
+  "Start with five. Square the remainders zero to four: zero, one, four, four, one.": "Start with 5. Square the remainders 0 to 4: 0, 1, 4, 4, 1.",
+  "Which sums make a multiple of five? Zero plus zero, one plus four, four plus one. Nothing else.": "Which sums make a multiple of 5? 0 + 0, 1 + 4, 4 + 1. Nothing else.",
+  "Count the cells: one, plus four, plus four. Nine good cells out of twenty-five.": "Count the cells: 1 + 4 + 4. 9 good cells out of 25.",
+  "Now thirteen. A lucky fact: five squared is twenty-five, one less than twenty-six.": "Now 13. A lucky fact: 5² is 25, 1 less than 26.",
+  "One, plus twelve times two: twenty-five good cells out of one hundred sixty-nine.": "1 + 12 × 2: 25 good cells out of 169.",
+  "From one to sixty-five, every combination of those two remainders appears exactly once.": "From 1 to 65, every combination of those 2 remainders appears exactly once.",
+  "Notice that eight squared plus one is sixty-five.": "Notice that 8² + 1 is 65.",
+  "Only the remainder by sixty-five matters. For b equals one: eight, eighteen, forty-seven, fifty-seven, and each one plus sixty-five.": "Only the remainder by 65 matters. For b = 1: 8, 18, 47, 57, and each one + 65.",
+  "By five, a is two b or three b, since two squared is one less than five.": "By 5, a is 2b or 3b, since 2² is 1 less than 5.",
+  "By thirteen, five b or eight b. Two times two: four partners per block. No others.": "By 13, 5b or 8b. 2 × 2: 4 partners per block. No others.",
+  "Your turn! Now a and b each go from one to twenty.": "Your turn! Now a and b each go from 1 to 20.",
+  "Eighteen works too. Eighteen squared plus one is three hundred twenty-five: five times sixty-five.": "18 works too. 18² + 1 is 325: 5 × 65.",
+  "Sixteen thousand nine hundred pairs. More or fewer than one thousand pass? Guess!": "16,900 pairs. More or fewer than 1,000 pass? Guess!",
+  "So each nonzero b gets exactly two partners by thirteen: five b and eight b.": "So each nonzero b gets exactly 2 partners by 13: 5b and 8b.",
+  "And b with remainder zero pairs only with zero.": "And b with remainder 0 pairs only with 0.",
+  "So if a is five times b, a squared plus b squared is twenty-six b squared.": "So if a is 5 times b, a² + b² is 26b².",
+  "So a equals eight b gives sixty-four b squared plus b squared. That's sixty-five b squared!": "So a = 8b gives 64b² + b². That's 65b²!"
+ }
+}

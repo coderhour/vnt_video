@@ -1,0 +1,164 @@
+{
+  "title": "7 Train Cars, One Dead-End Track | AMC 10 Counting",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "lines": [
+        "Seven train cars, one dead-end track.",
+        "Do more arrival orders work, or jam? Guess first!"
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "question",
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Seven railway cars, numbered one to seven, arrive one at a time.",
+        "Each car goes straight out, or first onto a dead-end siding.",
+        "On the siding, the last car in is the first car out.",
+        "The cars must leave in order: one, two, three, up to seven.",
+        "For how many arrival orders is this possible?"
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "asked",
+      "lines": [
+        "The siding works like a stack of plates: you can only reach the top one.",
+        "There are five thousand forty arrival orders. How many let the cars leave in order?"
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "sol1-three",
+      "chapter": "Solution 1: split by the first car",
+      "lines": [
+        "Let's start small, with three cars and six orders.",
+        "Take the order two, three, one. Car two waits on the siding.",
+        "Car three can't leave yet, so it goes on top of car two.",
+        "Car one leaves. Now car two is next, but it's under car three. Stuck!",
+        "The other five orders all work. So three cars give five orders."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "sol1-split",
+      "lines": [
+        "Now the big idea: look at the car that arrives first.",
+        "Say car four arrives first. It can't leave yet, so it waits on the siding.",
+        "Cars one, two and three must all come next, before five, six or seven.",
+        "Why? A bigger car would land on top of car four and block it.",
+        "So the three small cars come as a group, and they must work on their own.",
+        "Then car four leaves, and the three big cars work on their own.",
+        "Three small cars, five ways. Three big cars, five ways. Five times five is twenty-five."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "sol1-table",
+      "lines": [
+        "Let's build a table of counts, one car at a time.",
+        "Zero cars: one way, do nothing. One car: one way. Two cars: two ways.",
+        "For four cars, try each first car: one, two, three, then four.",
+        "That gives five, two, two and five. Together, fourteen.",
+        "Five cars: fourteen, five, four, five, fourteen. That's forty-two.",
+        "Six cars: forty-two, fourteen, ten, ten, fourteen, forty-two. That's one hundred thirty-two.",
+        "Seven cars: one hundred thirty-two, forty-two, twenty-eight, and twenty-five in the middle.",
+        "Then back down: twenty-eight, forty-two, one hundred thirty-two.",
+        "Add them up: four hundred twenty-nine. The answer is B!"
+      ],
+      "hold": 1.2
+    },
+    {
+      "id": "sol2-moves",
+      "chapter": "Solution 2: IN and OUT moves",
+      "lines": [
+        "Here's a second way: write down the moves.",
+        "Going straight out is the same as going in, then out right away.",
+        "So every car makes one IN move and one OUT move: fourteen moves in all.",
+        "One rule: you can't take a car out of an empty siding.",
+        "So at every moment, the OUTs so far never pass the INs so far.",
+        "The OUT moves must release cars one, two, three, in order.",
+        "Each OUT takes the latest car still waiting, so every IN gets its number.",
+        "Example: in, in, out, in, out, out gives the order three, one, two."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "sol2-grid",
+      "lines": [
+        "So we just count move lists. Turn each one into a path on a grid.",
+        "IN is a step right, OUT is a step up. The path never goes above the diagonal.",
+        "Each corner gets the sum of the corner to its left and the corner below.",
+        "Fill the grid, and the top corner says four hundred twenty-nine again!",
+        "Look at the diagonal: one, one, two, five, fourteen. That's our table!",
+        "When would you pick this one? When a story has matching in and out steps, like brackets."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "lines": [
+        "Choice A, one hundred thirty-two, is the count for six cars. One car short.",
+        "Choice D, one thousand four hundred thirty, is the count for eight cars.",
+        "Choice E, three thousand four hundred thirty-two, counts every grid path, even ones above the diagonal.",
+        "Choice C, five hundred seventy-two, is not in our table for any number of cars."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "lines": [
+        "Your turn! Six cars, the same siding, and car three arrives first.",
+        "How many arrival orders work?"
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and try it!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "variant-answer",
+      "lines": [
+        "Car three stays on the siding, so cars one and two come next. Two cars, two orders.",
+        "Then cars four, five and six work on their own. Three cars, five ways.",
+        "Two times five: ten orders. Did you get it?"
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "lines": [
+        "So, back to our guess: only four hundred twenty-nine of five thousand forty orders work. Most jam!",
+        "The big idea: the first car splits the rest into two smaller puzzles of the same kind.",
+        "Solve the small ones first, and build up.",
+        "Keep exploring, and I'll see you next time!"
+      ],
+      "hold": 1.5
+    }
+  ],
+  "captions": {
+    "Car one leaves. Now car two is next, but it's under car three. Stuck!": "Car 1 leaves. Now car 2 is next, but it's under car 3. Stuck!",
+    "Look at the diagonal: one, one, two, five, fourteen. That's our table!": "Look at the diagonal: 1, 1, 2, 5, 14. That's our table!",
+    "Car three stays on the siding, so cars one and two come next. Two cars, two orders.": "Car 3 stays on the siding, so cars 1 and 2 come next. 2 cars, 2 orders."
+  }
+}

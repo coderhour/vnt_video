@@ -1,0 +1,203 @@
+{
+ "title": "Parabola Triangles With Area 15: How Many? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 1.0,
+   "lines": [
+    "The tempting answer is ten. It's wrong, and the trap is one lopsided shape."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here are ten points on the curve y equals x squared.",
+    "P one is at one, one. P two is at two, four, and so on, up to P ten at ten, one hundred.",
+    "How many triangles with all three corners at these points have area exactly fifteen?",
+    "Choice A: four. B: nine. C: ten. D: eighteen. E: twenty-two.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "So we pick any three of the ten points and join them up.",
+    "No three points on this curve lie on one line, so every pick makes a real triangle.",
+    "We count the picks whose area is exactly fifteen."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cut",
+   "chapter": "Solution 1: a vertical cut",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's start small, with P one, P two and P four.",
+    "From the middle corner, P two, draw a line straight up to the long side.",
+    "It cuts the triangle into two pieces that share this upright segment as their base.",
+    "Their heights are the sideways distances, one and two, which add up to three.",
+    "So the area is one over two, times the segment, times three."
+   ]
+  },
+  {
+   "id": "sol1-segment",
+   "hold": 0.8,
+   "lines": [
+    "How long is the segment? The long side runs from P one up to P four, from height one to height sixteen.",
+    "Its slope is fifteen over three, which is five.",
+    "At x equals two, the long side is at height six, and the curve is at height four.",
+    "That makes the segment six minus four, which is two.",
+    "The area is one over two, times two, times three, which is three."
+   ]
+  },
+  {
+   "id": "sol1-general",
+   "hold": 0.8,
+   "lines": [
+    "The x-gaps were one and two, and the segment was two: one times two. No accident!",
+    "Call the x-values a, b and c. A line through two of these points has slope c squared minus a squared, over c minus a, which is a plus c.",
+    "Like one plus four is five. At x equals b, the long side is at height a plus c, times b, minus a c. Take away b squared, and the segment is b minus a, times c minus b: gap times gap.",
+    "Call the two gaps p and q. The segment is p times q, and the width is p plus q.",
+    "So the area is one over two, times p, times q, times p plus q.",
+    "Only the gaps matter, not where the triangle sits!"
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 0.6,
+   "lines": [
+    "We need one over two, times p q, times p plus q, to equal fifteen.",
+    "So p times q times p plus q must equal thirty.",
+    "p plus q is bigger than p, so p times p is less than thirty. So p is five or less.",
+    "p equals one: q times q plus one is thirty, so q is five.",
+    "p equals two gives q equals three, and p equals three gives q equals two.",
+    "p equals four fails, since four doesn't divide thirty. p equals five gives q equals one."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.6,
+   "lines": [
+    "Gaps two and three make a triangle five wide. Its left corner can be P one up to P five.",
+    "That's ten minus five, which is five spots. Gaps three and two also get five.",
+    "Gaps one and five, or five and one, make a triangle six wide: four spots each.",
+    "Five plus five plus four plus four is eighteen."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.5,
+   "lines": [
+    "The answer is eighteen, choice D."
+   ]
+  },
+  {
+   "id": "sol2-width",
+   "chapter": "Solution 2: sort by width",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster way to find the gap pairs: sort the triangles by width.",
+    "Fix the width. Then the area is one over two, times the width, times p times q.",
+    "p times q is smallest when the gaps are most lopsided, like one and the rest.",
+    "At width seven, even gaps one and six give one over two, times seven, times six: twenty-one.",
+    "That's already too big, and wider is bigger still."
+   ]
+  },
+  {
+   "id": "sol2-table",
+   "hold": 0.8,
+   "lines": [
+    "Up to width four, the best is gaps two and two: one over two, times four, times four: eight.",
+    "Too small. So only widths five and six can work.",
+    "Triangles five wide need p times q equal to six: the gaps are two and three, either way round.",
+    "Width six needs p times q equal to five: gaps one and five, either way round.",
+    "These are the same four gap pairs. Pick this way when a small table beats trying factors."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, four, counts the gap pairs, not the triangles. Each pair fits in many spots.",
+    "Choice B, nine, is what you'd get by treating two, three and three, two as one pattern.",
+    "Same for one, five and five, one. They're mirror images, but different triangles.",
+    "Choice C, ten, is the trap from the start: you find gaps two and three, but miss one and five.",
+    "Choice E, twenty-two, gives each width eleven minus the width spots, instead of ten minus."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Same ten points. How many triangles have area exactly six?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "p times q times p plus q must be twelve, so p is three or less. p equals two gives q times q plus two is six, and no whole number works. Only the gaps one and three work, either way round.",
+    "The width is four, so each fits ten minus four, which is six spots.",
+    "Six plus six is twelve triangles."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "On y equals x squared, a triangle's area is one over two times its three x-differences multiplied.",
+    "So find the gap pairs, keep both orders, and slide each one along.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "P one is at one, one. P two is at two, four, and so on, up to P ten at ten, one hundred.": "P1 is at (1, 1). P2 is at (2, 4), and so on, up to P10 at (10, 100).",
+  "So the area is one over two, times the segment, times three.": "So the area is ½ × the segment × 3.",
+  "The area is one over two, times two, times three, which is three.": "The area is ½ × 2 × 3, which is 3.",
+  "Call the x-values a, b and c. A line through two of these points has slope c squared minus a squared, over c minus a, which is a plus c.": "Call the x-values a, b and c. A line through two of these points has slope (c² − a²) ÷ (c − a), which is a + c.",
+  "So the area is one over two, times p, times q, times p plus q.": "So the area is ½ × p × q × (p + q).",
+  "We need one over two, times p q, times p plus q, to equal fifteen.": "We need ½ × p q × (p + q) to equal 15.",
+  "Gaps two and three make a triangle five wide. Its left corner can be P one up to P five.": "Gaps 2 and 3 make a triangle 5 wide. Its left corner can be P1 up to P5.",
+  "Gaps one and five, or five and one, make a triangle six wide: four spots each.": "Gaps 1 and 5, or 5 and 1, make a triangle 6 wide: 4 spots each.",
+  "Fix the width. Then the area is one over two, times the width, times p times q.": "Fix the width. Then the area is ½ × the width × p × q.",
+  "p times q is smallest when the gaps are most lopsided, like one and the rest.": "p times q is smallest when the gaps are most lopsided, like 1 and the rest.",
+  "At width seven, even gaps one and six give one over two, times seven, times six: twenty-one.": "At width 7, even gaps 1 and 6 give ½ × 7 × 6: 21.",
+  "Up to width four, the best is gaps two and two: one over two, times four, times four: eight.": "Up to width 4, the best is gaps 2 and 2: ½ × 4 × 4: 8.",
+  "Same for one, five and five, one. They're mirror images, but different triangles.": "Same for (1, 5) and (5, 1). They're mirror images, but different triangles.",
+  "Choice C, ten, is the trap from the start: you find gaps two and three, but miss one and five.": "Choice C, 10, is the trap from the start: you find gaps 2 and 3, but miss 1 and 5.",
+  "On y equals x squared, a triangle's area is one over two times its three x-differences multiplied.": "On y = x², a triangle's area is ½ × the three differences of its x-values, multiplied.",
+  "Welcome back! Let's start small, with P one, P two and P four.": "Welcome back! Let's start small, with P1, P2 and P4.",
+  "Their heights are the sideways distances, one and two, which add up to three.": "Their heights are the sideways distances, 1 and 2, which add up to 3.",
+  "How long is the segment? The long side runs from P one up to P four, from height one to height sixteen.": "How long is the segment? The long side runs from P1 up to P4, from height 1 to height 16.",
+  "The x-gaps were one and two, and the segment was two: one times two. No accident!": "The x-gaps were 1 and 2, and the segment was 2: 1 × 2. No accident!",
+  "Like one plus four is five. At x equals b, the long side is at height a plus c, times b, minus a c. Take away b squared, and the segment is b minus a, times c minus b: gap times gap.": "Like 1 + 4 = 5. At x = b, the long side is at height (a + c)b − ac. Take away b², and the segment is (b − a)(c − b): gap times gap.",
+  "p equals one: q times q plus one is thirty, so q is five.": "p = 1: q(q + 1) = 30, so q is 5.",
+  "p equals four fails, since four doesn't divide thirty. p equals five gives q equals one.": "p = 4 fails, since 4 doesn't divide 30. p = 5 gives q = 1.",
+  "Width six needs p times q equal to five: gaps one and five, either way round.": "Width 6 needs p times q equal to 5: gaps 1 and 5, either way round.",
+  "p times q times p plus q must be twelve, so p is three or less. p equals two gives q times q plus two is six, and no whole number works. Only the gaps one and three work, either way round.": "p × q × (p + q) must be 12, so p is 3 or less. p = 2 gives q(q + 2) = 6, and no whole number works. Only the gaps 1 and 3 work, either way round."
+ }
+}

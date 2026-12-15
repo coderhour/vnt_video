@@ -1,0 +1,168 @@
+{
+  "title": "When Does 81 Exactly Divide 5^n + 4^n? | AMC 10-Style Level 5",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "lines": [
+        "The tempting answer is twenty-eight. It's wrong.",
+        "Some values of n sneak in an extra three."
+      ]
+    },
+    {
+      "id": "question",
+      "lines": [
+        "For how many whole numbers n, from one to five hundred,",
+        "is eighty-one the largest power of three that divides five to the n plus four to the n?",
+        "Choice A: eighteen. B: nineteen. C: twenty-eight. D: thirty-seven. E: fifty-five.",
+        "Hi, I'm Vantee."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "asked",
+      "lines": [
+        "Eighty-one is three to the fourth. So eighty-one must divide it, but two hundred forty-three must not.",
+        "Five to the five hundredth is gigantic, so we won't compute it. We'll count threes!"
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "sol1-even",
+      "chapter": "Solution 1: count the threes",
+      "lines": [
+        "Welcome back! First, divide by three and look at the remainders.",
+        "Four leaves one, so all its powers leave one. Five squared, twenty-five, leaves one too.",
+        "For even n, five to the n is a power of twenty-five. Both parts leave one, so the sum leaves two.",
+        "No threes at all! So n must be odd."
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "sol1-nine",
+      "lines": [
+        "Now a trick for odd values of n. Five is nine minus four, so by nine, five acts like minus four.",
+        "So for odd n, five to the n acts like minus four to the n. The two parts cancel by nine.",
+        "So nine always divides the sum: at least two threes for every odd n."
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "sol1-table",
+      "lines": [
+        "Any more threes? Let's make a table of odd values of n.",
+        "n equals one gives nine: two threes. n equals three gives one hundred eighty-nine.",
+        "That's twenty-seven times seven: three threes. n equals five and seven? Back to two threes.",
+        "n equals nine: four threes! n equals fifteen: three threes.",
+        "The pattern: two threes, plus the threes inside n."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "sol1-why",
+      "lines": [
+        "Why? Call five to the m, x, and four to the m, y. Tripling m gives x cubed plus y cubed.",
+        "x cubed plus y cubed is x plus y, times x squared minus x y plus y squared.",
+        "And that second part equals x plus y, squared, minus three x y.",
+        "When x plus y holds a three, its square holds two. Three x y holds exactly one, since x and y have none.",
+        "So the second part contains exactly one three. Tripling n adds exactly ONE three!",
+        "Multiplying n by five, seven, or any odd k with no three? x plus y splits off, times k terms.",
+        "Each term leaves one by three, so the sum leaves what k leaves. Not zero, so no new three!"
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "sol1-count",
+      "lines": [
+        "Proven: the threes in five to the n plus four to the n are two, plus the threes in n.",
+        "We need exactly four. So n holds exactly two threes: a multiple of nine, but not of twenty-seven.",
+        "And n is odd. So n is nine times m, with m odd and not a multiple of three.",
+        "Nine times m is at most five hundred, so m is at most fifty-five. That's twenty-eight odd values.",
+        "Take out the odd multiples of three: three, nine, and so on up to fifty-one. That's nine of them.",
+        "Twenty-eight minus nine is nineteen. The answer is B, nineteen!"
+      ],
+      "hold": 1.5
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: nine minus four",
+      "lines": [
+        "Here's a faster way. Five is nine minus four, so write five to the n as nine minus four, to the n.",
+        "Expand it with Pascal's triangle. For odd n, the last term is minus four to the n, and it cancels!",
+        "First what's left: n times nine times four to the n minus one. That's nine n, times a power of four.",
+        "Next: n choose two, times eighty-one, times a power of four, with a minus sign.",
+        "Every later term has nine cubed, so six threes or more. More than five, so they never matter.",
+        "For eighty-one to divide the total, it must divide nine n. So n is a multiple of nine.",
+        "Then n choose two, n times n minus one over two, has a nine in it. Times eighty-one: six threes.",
+        "Only the term nine n is left to check. For no fifth three, twenty-seven must not divide n.",
+        "Same rule: odd multiples of nine, but not of twenty-seven. Nineteen again!",
+        "When would you pick this one? When the two bases add up to nine, so one is nine minus the other."
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "lines": [
+        "Choice C, twenty-eight, counts every odd multiple of nine. But n equals twenty-seven gives five threes!",
+        "Choice D, thirty-seven, removes the multiples of twenty-seven but lets even n in. Even n have no threes!",
+        "Choice E, fifty-five, counts every multiple of nine up to five hundred, with no checks at all.",
+        "Choice A, eighteen, is what you'd get if you missed n equals four hundred ninety-five, the last one."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "lines": [
+        "Your turn! Same idea, with new bases: seven to the n plus two to the n.",
+        "For how many n from one to one hundred is twenty-seven the largest power of three that divides it?"
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "variant-sol",
+      "lines": [
+        "Seven plus two is nine again! For even n, both parts leave one by three, so n is odd.",
+        "Same rule: two threes, plus the threes in n. Twenty-seven needs three, so n holds exactly one.",
+        "So n is three times m, with m odd and not a multiple of three. Three times m is at most one hundred, so m is at most thirty-three.",
+        "That's seventeen odd values. Take out three, nine, fifteen, twenty-one, twenty-seven, and thirty-three.",
+        "Seventeen minus six is eleven. The answer is eleven!"
+      ],
+      "hold": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "lines": [
+        "Big idea: if two bases add up to nine and neither is a multiple of three, write one as nine minus the other.",
+        "Then for odd n, the threes are two, plus the threes inside n. Even n give none.",
+        "Keep exploring, and I'll see you next time!"
+      ],
+      "hold": 1.5
+    }
+  ],
+  "captions": {
+    "Some values of n sneak in an extra three.": "Some values of n sneak in an extra 3.",
+    "So the second part contains exactly one three. Tripling n adds exactly ONE three!": "So the second part contains exactly one 3. Tripling n adds exactly ONE 3!",
+    "So n is three times m, with m odd and not a multiple of three. Three times m is at most one hundred, so m is at most thirty-three.": "So n is 3 times m, with m odd and not a multiple of 3. 3m is at most 100, so m is at most 33."
+  }
+}

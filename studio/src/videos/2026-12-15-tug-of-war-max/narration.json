@@ -1,0 +1,202 @@
+{
+ "title": "a² + b² = 1: Why a = −b Isn't the Max | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The tempting answer is three root two over two.": "The tempting answer is 3√2/2.",
+  "In this AMC 10-style problem, real numbers a and b satisfy a squared plus b squared equals one.": "In this AMC 10-style problem, real numbers a and b satisfy a² + b² = 1.",
+  "What is the largest possible value of the absolute value of a minus b, plus the absolute value of a cubed minus b cubed?": "What is the largest possible value of |a − b| + |a³ − b³|?",
+  "Choice A, two. Choice B, three root two over two. Choice C, five root fifteen over nine.": "Choice A, 2. Choice B, 3√2/2. Choice C, 5√15/9.",
+  "Choice D, root five. Or choice E, two root two.": "Choice D, √5. Or choice E, 2√2.",
+  "So the point a, b sits on a circle of radius one. We want the sum as big as it can be.": "So the point (a, b) sits on a circle of radius 1. We want the sum as big as it can be.",
+  "Start by factoring: a cubed minus b cubed is a minus b, times a squared plus a b plus b squared.": "Start by factoring: a³ − b³ = (a − b)(a² + ab + b²).",
+  "Since a squared plus b squared is one, that last factor is one plus a b.": "Since a² + b² = 1, that last factor is 1 + ab.",
+  "Is it positive? Well, a plus b, squared, is one plus two a b, and that's never negative.": "Is it positive? Well, (a + b)² = 1 + 2ab, and that's never negative.",
+  "So a b is at least minus one over two, and one plus a b is at least one over two.": "So ab ≥ −1/2, and 1 + ab ≥ 1/2.",
+  "Now call the gap d. So d is the absolute value of a minus b.": "Now call the gap d. So d = |a − b|.",
+  "The sum is d, plus d times one plus a b. That's d times two plus a b.": "The sum is d + d(1 + ab). That's d(2 + ab).",
+  "Next, write a b with d. Square the gap: a minus b, squared, is one minus two a b.": "Next, write ab with d. Square the gap: (a − b)² = 1 − 2ab.",
+  "So d squared is one minus two a b. Then a b is one minus d squared, over two.": "So d² = 1 − 2ab. Then ab = (1 − d²)/2.",
+  "So two plus a b is five minus d squared, over two.": "So 2 + ab = (5 − d²)/2.",
+  "Our sum becomes d times five minus d squared, all over two. One letter!": "Our sum becomes d(5 − d²)/2. One letter!",
+  "And since a b is at least minus one over two, d squared is at most two.": "And since ab ≥ −1/2, d² ≤ 2.",
+  "Here's the tug of war. A bigger d makes five minus d squared smaller.": "Here's the tug of war. A bigger d makes 5 − d² smaller.",
+  "To find the best balance, square the sum. It's d squared, times five minus d squared, squared, over four.": "To find the best balance, square the sum. It's d²(5 − d²)²/4.",
+  "That's a product of three parts: d squared, five minus d squared, and five minus d squared again.": "That's a product of three parts: d², 5 − d², and 5 − d² again.",
+  "But these three add to ten minus d squared. That still changes with d.": "But these three add to 10 − d². That still changes with d.",
+  "Fix it: double the first part. Two d squared, plus five minus d squared twice, is exactly ten.": "Fix it: double the first part. 2d² + (5 − d²) + (5 − d²) = 10.",
+  "Make all three equal, ten over three each. So two d squared equals five minus d squared.": "Make all three equal, 10/3 each. So 2d² = 5 − d².",
+  "That gives d squared equals five over three. It's at most two, so it's allowed.": "That gives d² = 5/3. It's at most 2, so it's allowed.",
+  "Plug in: d is root fifteen over three, and five minus d squared is ten over three.": "Plug in: d = √15/3, and 5 − d² = 10/3.",
+  "So the sum is root fifteen over three, times ten over three, over two.": "So the sum is (√15/3)(10/3)/2.",
+  "That's five root fifteen over nine. Choice C!": "That's 5√15/9. Choice C!",
+  "Here's a second way, with no AM-GM. Let x be d squared, from zero to two.": "Here's a second way, with no AM-GM. Let x = d², from 0 to 2.",
+  "Then the sum, squared, is x times five minus x, squared, over four.": "Then the sum, squared, is x(5 − x)²/4.",
+  "Graph it, and you see a hill. Its top looks near x equals five over three.": "Graph it, and you see a hill. Its top looks near x = 5/3.",
+  "Five hundred minus twenty-seven x times five minus x, squared, equals three x minus five, squared, times twenty minus three x.": "500 − 27x(5 − x)² = (3x − 5)²(20 − 3x).",
+  "A square is never negative. And twenty minus three x is positive, since x is at most two.": "A square is never negative. And 20 − 3x is positive, since x ≤ 2.",
+  "So twenty-seven x times five minus x, squared, is at most five hundred. It's equal at x equals five over three.": "So 27x(5 − x)² ≤ 500. It's equal at x = 5/3.",
+  "Divide by one hundred eight, then take the square root: five root fifteen over nine again!": "Divide by 108, then take the square root: 5√15/9 again!",
+  "Now the traps. Choice B, three root two over two, comes from a equals minus b.": "Now the traps. Choice B, 3√2/2, comes from a = −b.",
+  "That makes d as big as it gets. But a b drops to minus one over two, so two plus a b shrinks.": "That makes d as big as it gets. But ab drops to −1/2, so 2 + ab shrinks.",
+  "Choice A, two, comes from a equals one and b equals zero. It's real, but not the biggest.": "Choice A, 2, comes from a = 1 and b = 0. It's real, but not the biggest.",
+  "Choice E, two root two, is what you'd get if you treated a squared plus a b plus b squared as just one.": "Choice E, 2√2, is what you'd get if you treated a² + ab + b² as just 1.",
+  "That forgets the product a b, and two root two is never reached.": "That forgets the product ab, and 2√2 is never reached.",
+  "Choice D, root five, is bigger than our proven maximum. No point on the circle reaches it.": "Choice D, √5, is bigger than our proven maximum. No point on the circle reaches it.",
+  "Your turn. Now a squared plus b squared equals three. What is the largest value of the absolute value of a cubed minus b cubed?": "Your turn. Now a² + b² = 3. What is the largest value of |a³ − b³|?",
+  "Same plan. Now d squared is three minus two a b.": "Same plan. Now d² = 3 − 2ab.",
+  "So a squared plus a b plus b squared becomes nine minus d squared, over two.": "So a² + ab + b² becomes (9 − d²)/2.",
+  "The value is d times nine minus d squared, over two.": "The value is d(9 − d²)/2.",
+  "Balance two d squared with nine minus d squared, twice. They add to eighteen.": "Balance 2d² with 9 − d², twice. They add to 18.",
+  "Equal parts are six each, so d squared is three. That's allowed: d squared can reach six.": "Equal parts are 6 each, so d² = 3. That's allowed: d² can reach 6.",
+  "The value is root three, times six, over two. That's three root three!": "The value is √3 × 6 / 2. That's 3√3!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "The tempting answer is three root two over two.",
+    "Pulling a and b as far apart as possible is the trap."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style problem, real numbers a and b satisfy a squared plus b squared equals one.",
+    "What is the largest possible value of the absolute value of a minus b, plus the absolute value of a cubed minus b cubed?",
+    "Choice A, two. Choice B, three root two over two. Choice C, five root fifteen over nine.",
+    "Choice D, root five. Or choice E, two root two."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So the point a, b sits on a circle of radius one. We want the sum as big as it can be."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "shrink-factor",
+   "chapter": "Shrink to one letter",
+   "hold": 0.5,
+   "lines": [
+    "Two letters are hard to juggle. Let's shrink this down to one.",
+    "Start by factoring: a cubed minus b cubed is a minus b, times a squared plus a b plus b squared.",
+    "Since a squared plus b squared is one, that last factor is one plus a b.",
+    "Is it positive? Well, a plus b, squared, is one plus two a b, and that's never negative.",
+    "So a b is at least minus one over two, and one plus a b is at least one over two.",
+    "Now call the gap d. So d is the absolute value of a minus b.",
+    "The sum is d, plus d times one plus a b. That's d times two plus a b."
+   ]
+  },
+  {
+   "id": "shrink-d",
+   "hold": 0.8,
+   "lines": [
+    "Next, write a b with d. Square the gap: a minus b, squared, is one minus two a b.",
+    "So d squared is one minus two a b. Then a b is one minus d squared, over two.",
+    "So two plus a b is five minus d squared, over two.",
+    "Our sum becomes d times five minus d squared, all over two. One letter!",
+    "And since a b is at least minus one over two, d squared is at most two."
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: balance with AM-GM",
+   "hold": 1.2,
+   "lines": [
+    "Here's the tug of war. A bigger d makes five minus d squared smaller.",
+    "To find the best balance, square the sum. It's d squared, times five minus d squared, squared, over four.",
+    "That's a product of three parts: d squared, five minus d squared, and five minus d squared again.",
+    "Useful fact: positive numbers with a fixed sum have the biggest product when they're equal.",
+    "But these three add to ten minus d squared. That still changes with d.",
+    "Fix it: double the first part. Two d squared, plus five minus d squared twice, is exactly ten.",
+    "Doubling a part just doubles the product, so the best d stays the same.",
+    "Make all three equal, ten over three each. So two d squared equals five minus d squared.",
+    "That gives d squared equals five over three. It's at most two, so it's allowed.",
+    "Plug in: d is root fifteen over three, and five minus d squared is ten over three.",
+    "So the sum is root fifteen over three, times ten over three, over two.",
+    "That's five root fifteen over nine. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a perfect-square check",
+   "hold": 1.0,
+   "lines": [
+    "Here's a second way, with no AM-GM. Let x be d squared, from zero to two.",
+    "Then the sum, squared, is x times five minus x, squared, over four.",
+    "Graph it, and you see a hill. Its top looks near x equals five over three.",
+    "To prove nothing beats it, use an identity you can check by expanding.",
+    "Five hundred minus twenty-seven x times five minus x, squared, equals three x minus five, squared, times twenty minus three x.",
+    "A square is never negative. And twenty minus three x is positive, since x is at most two.",
+    "So twenty-seven x times five minus x, squared, is at most five hundred. It's equal at x equals five over three.",
+    "Divide by one hundred eight, then take the square root: five root fifteen over nine again!",
+    "When would you pick this one? When you can guess the top and want a proof."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice B, three root two over two, comes from a equals minus b.",
+    "That makes d as big as it gets. But a b drops to minus one over two, so two plus a b shrinks.",
+    "The two parts pull against each other. The top is in the middle, not at the end.",
+    "Choice A, two, comes from a equals one and b equals zero. It's real, but not the biggest.",
+    "Choice E, two root two, is what you'd get if you treated a squared plus a b plus b squared as just one.",
+    "That forgets the product a b, and two root two is never reached.",
+    "Choice D, root five, is bigger than our proven maximum. No point on the circle reaches it."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn. Now a squared plus b squared equals three. What is the largest value of the absolute value of a cubed minus b cubed?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Shrink it to one letter first!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Same plan. Now d squared is three minus two a b.",
+    "So a squared plus a b plus b squared becomes nine minus d squared, over two.",
+    "The value is d times nine minus d squared, over two.",
+    "Balance two d squared with nine minus d squared, twice. They add to eighteen.",
+    "Equal parts are six each, so d squared is three. That's allowed: d squared can reach six.",
+    "The value is root three, times six, over two. That's three root three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Shrink a two-letter problem to one letter, here the gap d.",
+    "Then make parts with a fixed sum equal, and check that the point is allowed.",
+    "You have got this!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "title": "When Does x⁴ + kx² + 36 Factor? | AMC 10 Algebra",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is ten. It's wrong, and here's the trap.",
+    "Some factorings hide where you'd never look."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style question.",
+    "Take x to the fourth, plus k x squared, plus thirty-six.",
+    "For how many integers k, from negative one hundred to one hundred, can it be factored?",
+    "Factored means: a product of two smaller polynomials with integer coefficients.",
+    "Choice A: ten. B: seventeen. C: eighteen. D: twenty-five. E: twenty-nine."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So we hunt for every k that splits it into two pieces. Neither piece can be just a number."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-shapes",
+   "chapter": "Solution 1: Match the coefficients",
+   "lines": [
+    "Welcome back! First, what shapes can the two pieces have?",
+    "Their degrees add up to four. So it's one plus three, or two plus two.",
+    "One plus three means a whole-number root r. Only even powers appear, so negative r is a root too.",
+    "Then x squared minus r squared is a factor. That's a two-plus-two split after all!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-match",
+   "lines": [
+    "So write the pieces as x squared plus p x plus c, times x squared plus q x plus d.",
+    "Multiply them out. The constant is c times d, so c times d is thirty-six.",
+    "The x cubed term is p plus q. Our polynomial has none, so q is negative p.",
+    "The x term is p d plus q c. That's p times d minus c, and it must be zero too.",
+    "So either p is zero, or c equals d. Two cases!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-pairs",
+   "lines": [
+    "Case one: p is zero. We get x squared plus a, times x squared plus b.",
+    "Here a times b is thirty-six, and k is a plus b. Let's make a list of factor pairs.",
+    "One and thirty-six give thirty-seven. Two and eighteen give twenty. Three and twelve give fifteen.",
+    "Four and nine give thirteen. Six and six give twelve.",
+    "Negative pairs flip each sum. That's ten values: the tempting ten. But we're not done!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-plus6",
+   "lines": [
+    "Case two: c equals d. Then c squared is thirty-six, so c is six or negative six.",
+    "Take c equal to six: x squared plus p x plus six, times x squared minus p x plus six.",
+    "The p x terms cancel, and the x squared term is twelve minus p squared. With p equal to one, k is eleven!",
+    "p can go from one up to ten. That takes k down to negative eighty-eight: ten values.",
+    "At p equal to eleven, k is negative one hundred nine. Too far!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-minus6",
+   "lines": [
+    "Now take c equal to negative six. Then k is negative twelve minus p squared.",
+    "This time p goes from one to nine, down to negative ninety-three. That's nine values. At p equal to ten, it's negative one hundred twelve, too far!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-repeats",
+   "lines": [
+    "Ten plus ten plus nine is twenty-nine. But wait: is any value of k counted twice?",
+    "Yes! Negative thirteen is in all three lists. So is negative thirty-seven.",
+    "Each one is counted three times, so we remove two extra copies of each.",
+    "Twenty-nine minus four is twenty-five. The answer is D, twenty-five!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol1-why",
+   "lines": [
+    "Why? With k equal to negative thirteen, it splits into x minus two, x plus two, x minus three, x plus three.",
+    "Four factors can be paired up three different ways. Each pairing lands in a different case!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Difference of squares",
+   "lines": [
+    "Here's a faster way. x squared plus six, squared, is x to the fourth, plus twelve x squared, plus thirty-six.",
+    "So close to ours! Our polynomial is x squared plus six, squared, minus twelve minus k, times x squared.",
+    "If twelve minus k is a perfect square, p squared, that's a difference of squares!",
+    "It splits into x squared plus six minus p x, times x squared plus six plus p x."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "Twelve minus k is at most one hundred twelve. The squares from one to one hundred give ten values.",
+    "From x squared minus six, negative twelve minus k must be a square. It's at most eighty-eight: nine values.",
+    "Add the ten factor pairs, cross out the repeats, and again we get twenty-five.",
+    "When would you pick this one? When the first and last terms are perfect squares!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, ten, counts only x squared plus a, times x squared plus b.",
+    "Adding only the plus-six family's eight new values gives eighteen. Only the minus-six family's seven new values gives seventeen.",
+    "Choice E, twenty-nine, counts every list but never removes the repeats.",
+    "Last trap: no real roots doesn't mean it can't factor. k equal to eleven has none, yet it factors!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Take x to the fourth, plus k x squared, plus four.",
+    "For how many integers k, from negative thirty to thirty, can it be factored?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Factor pairs of four give k equal to five, four, negative four, and negative five.",
+    "With c equal to two, k is four minus p squared: three, zero, negative five, negative twelve, negative twenty-one. A p equal to six goes past negative thirty.",
+    "With c equal to negative two: negative five, negative eight, negative thirteen, negative twenty, negative twenty-nine.",
+    "That's fourteen, but negative five shows up three times. Fourteen minus two is twelve!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To factor x to the fourth, plus k x squared, plus a constant, start with factor pairs: k is a plus b.",
+    "If the constant is c squared, also try x squared plus p x plus c, times x squared minus p x plus c.",
+    "Use both c and negative c. Then cross out repeats before you count.",
+    "Keep exploring, and happy factoring!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "Take x to the fourth, plus k x squared, plus thirty-six.": "Take x⁴ + kx² + 36.",
+  "Their degrees add up to four. So it's one plus three, or two plus two.": "Their degrees add up to 4. So it's 1 + 3, or 2 + 2.",
+  "One plus three means a whole-number root r. Only even powers appear, so negative r is a root too.": "1 + 3 means a whole-number root r. Only even powers appear, so −r is a root too.",
+  "Then x squared minus r squared is a factor. That's a two-plus-two split after all!": "Then x² − r² is a factor. That's a 2 + 2 split after all!",
+  "Case one: p is zero. We get x squared plus a, times x squared plus b.": "Case 1: p is 0. We get (x² + a)(x² + b).",
+  "One and thirty-six give thirty-seven. Two and eighteen give twenty. Three and twelve give fifteen.": "1 and 36 give 37. 2 and 18 give 20. 3 and 12 give 15.",
+  "The p x terms cancel, and the x squared term is twelve minus p squared. With p equal to one, k is eleven!": "The px terms cancel, and the x² term is 12 − p². With p = 1, k is 11!",
+  "p can go from one up to ten. That takes k down to negative eighty-eight: ten values.": "p can go from 1 up to 10. That takes k down to −88: 10 values.",
+  "At p equal to eleven, k is negative one hundred nine. Too far!": "At p = 11, k is −109. Too far!",
+  "Twelve minus k is at most one hundred twelve. The squares from one to one hundred give ten values.": "12 − k is at most 112. The squares from 1 to 100 give 10 values.",
+  "Four factors can be paired up three different ways. Each pairing lands in a different case!": "4 factors can be paired up 3 different ways. Each pairing lands in a different case!",
+  "Your turn! Take x to the fourth, plus k x squared, plus four.": "Your turn! Take x⁴ + kx² + 4.",
+  "To factor x to the fourth, plus k x squared, plus a constant, start with factor pairs: k is a plus b.": "To factor x⁴ + kx² + a constant, start with factor pairs: k is a + b.",
+  "If the constant is c squared, also try x squared plus p x plus c, times x squared minus p x plus c.": "If the constant is c², also try (x² + px + c)(x² − px + c).",
+  "So write the pieces as x squared plus p x plus c, times x squared plus q x plus d.": "So write the pieces as (x² + px + c)(x² + qx + d).",
+  "For how many integers k, from negative one hundred to one hundred, can it be factored?": "For how many integers k, from −100 to 100, can it be factored?",
+  "So close to ours! Our polynomial is x squared plus six, squared, minus twelve minus k, times x squared.": "So close to ours! Ours is (x² + 6)² − (12 − k)x².",
+  "It splits into x squared plus six minus p x, times x squared plus six plus p x.": "It splits into (x² + 6 − px)(x² + 6 + px).",
+  "With c equal to negative two: negative five, negative eight, negative thirteen, negative twenty, negative twenty-nine.": "With c = −2: −5, −8, −13, −20, −29.",
+  "Factor pairs of four give k equal to five, four, negative four, and negative five.": "Factor pairs of 4 give k = 5, 4, −4, and −5.",
+  "Multiply them out. The constant is c times d, so c times d is thirty-six.": "Multiply them out. The constant is cd, so cd = 36.",
+  "The x cubed term is p plus q. Our polynomial has none, so q is negative p.": "The x³ term is p + q. Ours has none, so q = −p.",
+  "The x term is p d plus q c. That's p times d minus c, and it must be zero too.": "The x term is pd + qc. That's p(d − c), and it must be 0 too.",
+  "So either p is zero, or c equals d. Two cases!": "So either p = 0, or c = d. Two cases!",
+  "Take c equal to six: x squared plus p x plus six, times x squared minus p x plus six.": "Take c = 6: (x² + px + 6)(x² − px + 6).",
+  "Case two: c equals d. Then c squared is thirty-six, so c is six or negative six.": "Case 2: c = d. Then c² = 36, so c is 6 or −6.",
+  "Now take c equal to negative six. Then k is negative twelve minus p squared.": "Now take c = −6. Then k = −12 − p².",
+  "Here's a faster way. x squared plus six, squared, is x to the fourth, plus twelve x squared, plus thirty-six.": "Here's a faster way. (x² + 6)² = x⁴ + 12x² + 36.",
+  "If twelve minus k is a perfect square, p squared, that's a difference of squares!": "If 12 − k is a perfect square, p², that's a difference of squares!",
+  "Choice A, ten, counts only x squared plus a, times x squared plus b.": "Choice A, 10, counts only (x² + a)(x² + b).",
+  "With c equal to two, k is four minus p squared: three, zero, negative five, negative twelve, negative twenty-one. A p equal to six goes past negative thirty.": "With c = 2, k = 4 − p²: 3, 0, −5, −12, −21. A p = 6 goes past −30.",
+  "That's fourteen, but negative five shows up three times. Fourteen minus two is twelve!": "That's 14, but −5 shows up 3 times. 14 − 2 = 12!",
+  "This time p goes from one to nine, down to negative ninety-three. That's nine values. At p equal to ten, it's negative one hundred twelve, too far!": "This time p goes from 1 to 9, down to −93. That's 9 values. At p = 10, it's −112, too far!"
+ }
+}

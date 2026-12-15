@@ -1,0 +1,195 @@
+{
+ "title": "At Least Three Solutions of ||x − 2| − 3| = (x + k)/2 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Slide this line up. More and more hits!",
+    "Then LESS! Higher line, fewer hits."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: take the absolute value of x minus two, then subtract three.",
+    "Take the absolute value again, and set it equal to x plus k, over two.",
+    "For how many integers k does this equation have at least three real solutions?",
+    "Choice A, two. Choice B, three. Choice C, four. Choice D, five. Choice E, six."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each side is a graph, and a solution is a spot where the two graphs meet.",
+    "We count the whole numbers k that give three or more meeting spots."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-graph",
+   "chapter": "Solution 1: slide the line",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Start with the absolute value of x minus two. It's a V with its tip at two, zero.",
+    "Subtract three, and the whole V drops by three. Now its tip is at two, negative three.",
+    "It crosses zero at x equals negative one and at x equals five.",
+    "The outer absolute value flips the part below zero back up. Now we have a W!",
+    "Its corners are at negative one, zero, then two, three, then five, zero."
+   ]
+  },
+  {
+   "id": "sol1-line",
+   "hold": 0.6,
+   "lines": [
+    "The right side, x plus k, over two, is a line with slope one over two. Changing k only slides it up or down.",
+    "Every piece of the W has slope one or negative one. Our line is flatter than all of them.",
+    "So it crosses each piece at most once. The count can only change when the line passes a corner."
+   ]
+  },
+  {
+   "id": "sol1-sweep",
+   "hold": 0.6,
+   "lines": [
+    "Start low. Down here, the line misses the W completely. Zero hits.",
+    "Slide up. At k equals negative five, it touches the corner at five, zero. One hit.",
+    "A bit higher, it cuts the right side of the W twice. Two hits.",
+    "Next corner, negative one, zero. Zero equals negative one plus k, over two, so k equals one.",
+    "Now there are three hits: that corner, plus two on the right.",
+    "Slide a little higher, and there are four hits, one on every piece of the W!",
+    "Next comes the peak, two, three. Three equals two plus k, over two, so k equals four.",
+    "At the peak, the two middle hits merge into one. Three hits again.",
+    "Above the peak, only the two outer arms are left. Two hits, forever."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "So k runs from one to four, and both ends count. One, two, three, four. That's…",
+    "Four integers. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: piece by piece",
+   "hold": 0.8,
+   "lines": [
+    "Here's a way with no sliding. Solve on each piece, and keep only answers that land on it.",
+    "Left arm, where x is at most negative one. There the W is negative x minus one.",
+    "Set that equal to x plus k, over two. Solving gives x equals negative k minus two, all over three.",
+    "That lands on the left arm only when k is at least one.",
+    "Rising piece, from negative one to two: x plus one. Here x equals k minus two. It lands when k is from one to four.",
+    "Falling piece, from two to five: five minus x. Here x equals ten minus k, over three.",
+    "It lands when k is from negative five to four.",
+    "The right arm, where x is at least five: x minus five. Here x equals k plus ten. It lands when k is at least negative five.",
+    "Line up the four ranges. All four overlap from k equals one to four. Elsewhere, two at most.",
+    "At k equals one, two pieces both give x equals negative one. That's one solution, so we have three.",
+    "Same at k equals four, at x equals two. Three is still enough, so again we get four values.",
+    "When would you pick this one? When the graph is hard to draw, or to double-check a picture."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, two, keeps only k equals two and three, where there are four solutions.",
+    "That drops the corner lines. At k equals one and four there are three solutions, and that counts!",
+    "Choice B, three, is what you'd get if you forgot the left arm of the W.",
+    "Without that arm, k equals four has just two hits, so only one, two and three would survive.",
+    "Choices D and E, five and six, need more values of k. But the neighbors don't work.",
+    "Try k equals zero: just two solutions. Same for k equals five. Further out, it never climbs back."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new W",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take the absolute value of x minus one, subtract four, then take the absolute value again.",
+    "Set it equal to x plus k, over two. For how many integers k are there at least three solutions?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The new W: the answer",
+   "hold": 0.8,
+   "lines": [
+    "This W has corners at negative three, zero, then one, four, then five, zero.",
+    "Left corner: zero equals negative three plus k, over two. So k equals three.",
+    "The peak: four equals one plus k, over two. So k equals seven.",
+    "The line is still flatter than every piece. So k runs from three to seven, and that's…",
+    "Five values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: draw the broken-line graph, then slide the line.",
+    "If the line is flatter than every piece, the count only changes at corners.",
+    "So find the k for each corner, and keep the ends!",
+    "Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Welcome back! Start with the absolute value of x minus two. It's a V with its tip at two, zero.": "Welcome back! Start with |x − 2|. It's a V with its tip at (2, 0).",
+  "Subtract three, and the whole V drops by three. Now its tip is at two, negative three.": "Subtract 3, and the whole V drops by 3. Now its tip is at (2, −3).",
+  "Today's AMC 10-style puzzle: take the absolute value of x minus two, then subtract three.": "Today's AMC 10-style puzzle: take |x − 2|, then subtract 3.",
+  "Take the absolute value again, and set it equal to x plus k, over two.": "Take the absolute value again, and set it equal to (x + k)/2.",
+  "Choice A, two. Choice B, three. Choice C, four. Choice D, five. Choice E, six.": "Choice A, 2. Choice B, 3. Choice C, 4. Choice D, 5. Choice E, 6.",
+  "It crosses zero at x equals negative one and at x equals five.": "It crosses zero at x = −1 and at x = 5.",
+  "Its corners are at negative one, zero, then two, three, then five, zero.": "Its corners are at (−1, 0), then (2, 3), then (5, 0).",
+  "Every piece of the W has slope one or negative one. Our line is flatter than all of them.": "Every piece of the W has slope 1 or −1. Our line is flatter than all of them.",
+  "Slide up. At k equals negative five, it touches the corner at five, zero. One hit.": "Slide up. At k = −5, it touches the corner at (5, 0). One hit.",
+  "Next corner, negative one, zero. Zero equals negative one plus k, over two, so k equals one.": "Next corner, (−1, 0). 0 = (−1 + k)/2, so k = 1.",
+  "Next comes the peak, two, three. Three equals two plus k, over two, so k equals four.": "Next comes the peak, (2, 3). 3 = (2 + k)/2, so k = 4.",
+  "So k runs from one to four, and both ends count. One, two, three, four. That's…": "So k runs from 1 to 4, and both ends count. 1, 2, 3, 4. That's…",
+  "Four integers. That's choice C!": "4 integers. That's choice C!",
+  "Left arm, where x is at most negative one. There the W is negative x minus one.": "Left arm, where x ≤ −1. There the W is −x − 1.",
+  "Set that equal to x plus k, over two. Solving gives x equals negative k minus two, all over three.": "Set that equal to (x + k)/2. Solving gives x = (−k − 2)/3.",
+  "Falling piece, from two to five: five minus x. Here x equals ten minus k, over three.": "Falling piece, from 2 to 5: 5 − x. Here x = (10 − k)/3.",
+  "It lands when k is from negative five to four.": "It lands when k is from −5 to 4.",
+  "The right arm, where x is at least five: x minus five. Here x equals k plus ten. It lands when k is at least negative five.": "Right arm, x ≥ 5: x − 5. Here x = k + 10. It lands when k ≥ −5.",
+  "At k equals one, two pieces both give x equals negative one. That's one solution, so we have three.": "At k = 1, two pieces both give x = −1. That's one solution, so we have three.",
+  "Same at k equals four, at x equals two. Three is still enough, so again we get four values.": "Same at k = 4, at x = 2. Three is still enough, so again we get four values.",
+  "Your turn! Take the absolute value of x minus one, subtract four, then take the absolute value again.": "Your turn! Take |x − 1|, subtract 4, then take the absolute value again.",
+  "Set it equal to x plus k, over two. For how many integers k are there at least three solutions?": "Set it equal to (x + k)/2. For how many integers k are there at least three solutions?",
+  "This W has corners at negative three, zero, then one, four, then five, zero.": "This W has corners at (−3, 0), then (1, 4), then (5, 0).",
+  "Left corner: zero equals negative three plus k, over two. So k equals three.": "Left corner: 0 = (−3 + k)/2. So k = 3.",
+  "The peak: four equals one plus k, over two. So k equals seven.": "The peak: 4 = (1 + k)/2. So k = 7.",
+  "The line is still flatter than every piece. So k runs from three to seven, and that's…": "The line is still flatter than every piece. So k runs from 3 to 7, and that's…",
+  "Five values!": "5 values!",
+  "The right side, x plus k, over two, is a line with slope one over two. Changing k only slides it up or down.": "The right side, (x + k)/2, is a line with slope 1/2. Changing k only slides it up or down.",
+  "Rising piece, from negative one to two: x plus one. Here x equals k minus two. It lands when k is from one to four.": "Rising piece, from −1 to 2: x + 1. Here x = k − 2. It lands when k is from 1 to 4.",
+  "That drops the corner lines. At k equals one and four there are three solutions, and that counts!": "That drops the corner lines. At k = 1 and 4 there are three solutions, and that counts!",
+  "Try k equals zero: just two solutions. Same for k equals five. Further out, it never climbs back.": "Try k = 0: just two solutions. Same for k = 5. Further out, it never climbs back.",
+  "Line up the four ranges. All four overlap from k equals one to four. Elsewhere, two at most.": "Line up the 4 ranges. All 4 overlap from k = 1 to 4. Elsewhere, 2 at most.",
+  "Choice A, two, keeps only k equals two and three, where there are four solutions.": "Choice A, 2, keeps only k = 2 and 3, where there are 4 solutions.",
+  "Without that arm, k equals four has just two hits, so only one, two and three would survive.": "Without that arm, k = 4 has just 2 hits, so only 1, 2 and 3 would survive."
+ }
+}

@@ -1,0 +1,78 @@
+{"title": "Pair 8 Cards: Differences Sum to 14? | AMC 10 Probability", "fps": 30, "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+    "Pair up cards one to eight. The differences never total odd!",
+    "So what's the chance of fourteen?"]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Eight cards, numbered one to eight, are split into four random pairs.",
+    "All one hundred five pairings are equally likely.",
+    "In each pair, take the bigger card minus the smaller one.",
+    "What's the chance that those four differences add to fourteen?",
+    "Choice A, two over thirty-five. Choice B, three over thirty-five. Choice C, six over thirty-five.",
+    "Choice D, eight over thirty-five. Or choice E, two over five."]},
+  {"id": "asked", "hold": 0.6, "lines": [
+    "Why one hundred five? Card one has seven partners, the next free card five, then three, then one.",
+    "For example: one with four, two with six, three with seven, five with eight.",
+    "The differences are three, four, four and three. That's fourteen, so this pairing counts!"]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "bigs", "chapter": "Solution 1: smalls and bigs", "hold": 0.6, "lines": [
+    "Welcome back! In every pair, call the smaller card the small, and the other one the big.",
+    "Each difference is big minus small. So the total is all the bigs minus all the smalls.",
+    "In our example, the bigs add to twenty-five and the smalls to eleven. Twenty-five minus eleven is fourteen!",
+    "Now, bigs plus smalls is every card. One plus two, all the way up to eight, makes thirty-six.",
+    "So the bigs are thirty-six minus the smalls, and the total is thirty-six minus TWO times the smalls.",
+    "That's why it's never odd: thirty-six minus an even number is even.",
+    "For fourteen, two times the smalls must be twenty-two. So the smalls add to eleven."]},
+  {"id": "smalls", "hold": 0.6, "lines": [
+    "Which four cards add to eleven? The four smallest, one, two, three, four, make ten.",
+    "We need one more. Raise any of the first three, and it hits its neighbor. So the four becomes a five.",
+    "The smalls are one, two, three, five. The bigs are four, six, seven, eight."]},
+  {"id": "count", "hold": 0.6, "lines": [
+    "Now match them up. Careful: each small must pair with a BIGGER card.",
+    "Five is the tricky one. It can't take the four, so it takes six, seven or eight: three choices.",
+    "One, two and three are smaller than every big card, so any match works for them.",
+    "One has three partners left, two has two, three has one. Three times two times one is six.",
+    "So three times six: eighteen good pairings."]},
+  {"id": "reveal", "hold": 1.2, "lines": [
+    "The chance is eighteen over one hundred five. Divide both by three: six over thirty-five.",
+    "The answer is C!"]},
+  {"id": "sol2", "chapter": "Solution 2: from the top score", "hold": 0.6, "lines": [
+    "Here's a second way. Start from the biggest total possible.",
+    "The smalls add to at least ten, so the total is at most thirty-six minus twenty: sixteen.",
+    "Sixteen needs smalls one to four: say one with five, two with six, three with seven, four with eight.",
+    "Each extra one in the smalls takes two off the total. Fourteen is just one step down.",
+    "So the smalls are one, two, three, five again."]},
+  {"id": "sol2-count", "hold": 1.0, "lines": [
+    "Now the lazy way. Match smalls to bigs in any order: four times three times two times one, twenty-four.",
+    "Some of those put five with four. Then four is the SMALLER card, and the total is sixteen.",
+    "Five with four, then one, two, three with six, seven, eight in any order: six of those.",
+    "Twenty-four minus six is eighteen. Same eighteen, same six over thirty-five!",
+    "Which way when? Count directly when the rule is simple. Subtract when the bad cases are easy to spot."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+    "Now the traps. Choice A, two over thirty-five, is six over one hundred five.",
+    "You would get that if you forgot five's three choices and only counted six matches.",
+    "Choice B, three over thirty-five, is nine over one hundred five.",
+    "You'd get that from three times three: three ways for one, two, three, instead of six.",
+    "Choice D, eight over thirty-five, is twenty-four over one hundred five: every match, five with four included.",
+    "But five with four makes four a small, and those six pairings total sixteen.",
+    "Choice E, two over five, is forty-two over one hundred five.",
+    "That's eighteen plus twenty-four. Smalls one, two, three, four with bigs five to eight, in any order, is twenty-four pairings that total sixteen. Count those too and you get E."]},
+  {"id": "variant", "chapter": "Your turn: a variant", "hold": 0.3, "lines": [
+    "Your turn! Cards one to six are split into three random pairs. There are fifteen pairings.",
+    "What's the chance that the three differences add to seven?"]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Pause the video and try it now!"]},
+  {"id": "variant-ans", "hold": 1.2, "lines": [
+    "Cards one to six add to twenty-one. So the total is twenty-one minus two times the smalls.",
+    "Seven means the smalls add to seven. One, two, three make six, so the three becomes a four.",
+    "Smalls one, two, four. Bigs three, five, six.",
+    "Four needs five or six: two choices. Then one and two take the last two bigs: two ways.",
+    "Two times two is four. The chance is four over fifteen!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 2.0, "lines": [
+    "Here's the big idea. A sum of differences is the bigs minus the smalls.",
+    "Bigs plus smalls is fixed, so the total tells you what the smalls add to.",
+    "Find the smalls, then match each one to a bigger card.",
+    "Happy solving!"]}
+ ]}
