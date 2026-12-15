@@ -66,3 +66,11 @@ with tempfile.TemporaryDirectory() as d:
     assert not ex.qualifies({"strategy": "amc8-strat-casework"}) and ex.qualifies({"formula": "amc8-mean"})
     assert "question_id" not in fj and fj["scenes"] == out["scenes"]
 print("ok")
+
+# poster (vnt change public-video-page): 1200×675 JPEG staged for upload; no poster -> False
+from PIL import Image
+with tempfile.TemporaryDirectory() as d:
+    assert ex.stage_poster("2026-10-30-rolling-ring", Path(d))
+    im = Image.open(Path(d) / "2026-10-30-rolling-ring/poster.jpg")
+    assert im.size == (1200, 675) and im.format == "JPEG"
+    assert not ex.stage_poster("no-such-video", Path(d))

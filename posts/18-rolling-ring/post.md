@@ -39,7 +39,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > More "looks easy, isn't" math every week: follow the page / subscribe.
 
 **Facebook only**: add this line at the end of the answer:
-> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=18-rolling-ring
+> Want to see why? Watch the full answer explained → https://vantee.ai/v/2026-10-30-rolling-ring?utm_source=facebook&utm_medium=social&utm_campaign=18-rolling-ring
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：4圈，不是5圈！10 ÷ 2 = 5 是在一条和大圆周长一样长的直路上滚的结果。小圆的圆心只走了一个半径 10 − 2 = 8 的圆，小圆每转一圈，圆心走 2π × 2。所以 2π × 8 ÷ (2π × 2) = 4。（在大圆外面滚，是6圈！）

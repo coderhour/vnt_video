@@ -715,7 +715,7 @@ POSTS = [
          tags_zh="#数学思维 #小学数学 #心算 #一起来烧脑 #亲子数学",
          ans_en="Answer: 4100, not 5000! Add the thousands first: 1000 × 4 = 4000. Then the small numbers: 40 + 30 + 20 + 10 = 100. 4000 + 100 = 4100. Adding left to right, most people reach 4090, and + 10 feels like the jump to 5000, but it only rolls over the hundreds.",
          ans_zh="答案：4100，不是5000！先加千：1000 × 4 = 4000；再加小的数：40 + 30 + 20 + 10 = 100；4000 + 100 = 4100。从左往右加，到4090再加10，脑子容易跳到5000，其实只进到百位。"),
-    dict(slug="18-rolling-ring", fig=fig_ring, answer="4 turns", trap="5", trap_zh="5圈", title="A ring rolls around the inside of a hoop. How many turns?",
+    dict(slug="18-rolling-ring", fig=fig_ring, video="2026-10-30-rolling-ring", answer="4 turns", trap="5", trap_zh="5圈", title="A ring rolls around the inside of a hoop. How many turns?",
          check=lambda: (10 - 2) * 2 * math.pi / (2 * 2 * math.pi) == 4 and 10 / 2 == 5,
          why="dividing the hoop's rim by the ring's rim, 10 ÷ 2 = 5, but the ring's center only goes around a circle of radius 8",
          en=dict(q_top="A ring rolls <b>inside</b> a hoop.", q_sub="Ring radius 2, hoop radius 10, no slipping.<br>How many times does the ring turn?", q_box="? turns",
@@ -816,6 +816,17 @@ def zh_trap(post):
 
 
 # ---------- post.md + index.html ----------
+def fb_link(post):
+    """Day-2 Facebook link: the post's explainer on Vantee's public watch page (vnt `/v/<slug>`) when it has one
+    (`video=` = a videos/ slug exported to vnt), else the gift page."""
+    utm = "utm_source=facebook&utm_medium=social&utm_campaign=" + post["slug"]
+    if v := post.get("video"):
+        assert (HERE.parent / "videos" / v / "meta.json").exists(), f"{post['slug']}: no video {v}"
+        return f"Want to see why? Watch the full answer explained → https://vantee.ai/v/{v}?{utm}"
+    return "Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?" + utm
+
+
+
 def quote(s):
     return "\n".join("> " + l if l else ">" for l in s.split("\n"))
 
@@ -855,7 +866,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 {quote(x['ans_en'])}
 
 **Facebook only**: add this line at the end of the answer:
-{quote("Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=" + post['slug'])}
+{quote(fb_link(post))}
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 {quote(x['ans_zh'])}

@@ -198,6 +198,20 @@ def newer(dst, src):
     return dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime
 
 
+def stage_poster(slug, dest):
+    """videos/<slug>/poster.jpg -> dest/<slug>/poster.jpg as a 1200×675 JPEG (~50 KB; the og:image of vnt's
+    public /v/<slug> page, uploaded with the audio). -> True when the video has a poster."""
+    src = VIDEOS / slug / "poster.jpg"
+    if not src.exists():
+        return False
+    out = dest / slug / "poster.jpg"
+    if not newer(out, src):
+        from PIL import Image
+        out.parent.mkdir(parents=True, exist_ok=True)
+        Image.open(src).convert("RGB").resize((1200, 675), Image.LANCZOS).save(out, "JPEG", quality=80, optimize=True)
+    return True
+
+
 def stage(slug, timeline, dest):
     """Copy/convert audio and other assets to dest at their staticFile-relative paths. -> count written."""
     public = STUDIO / "public"
@@ -256,6 +270,8 @@ def export(vnt, explicit=(), dry_run=False):
         brief = brief_f.read_text() if brief_f.exists() else None
         (priv / slug).mkdir(parents=True, exist_ok=True)
         doc = formula_json(slug, meta, timeline, q, links, brief) if links is not None else explainer_json(slug, meta, timeline, q, brief)
+        if links is None and stage_poster(slug, tmp):
+            doc["poster"] = True  # vnt change public-video-page: og:image of /v/<slug>
         (priv / slug / "explainer.json").write_text(dump(doc))
         staged = stage(slug, timeline, tmp)
         exported.append((slug, (out.stat().st_size, staged)))
