@@ -1,0 +1,175 @@
+{
+ "title": "6 Coin Flips: Tails Never Ahead? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Leah flips three tails in a row, yet tails never gets ahead. How?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Leah flips a fair coin six times.",
+    "What is the probability that at no moment has she flipped more tails than heads so far?",
+    "One over four, five over sixteen, eleven over thirty-two, three over eight, or one over two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Keep score after every flip: heads so far, against tails so far.",
+    "A tie is fine. Tails just may never pull ahead, not even for one flip."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: the lead ladder",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Six flips give two to the sixth, sixty-four orders, all equally likely.",
+    "Call heads minus tails the lead. Each heads lifts it one, each tails drops it one.",
+    "The lead may never drop below zero. So let's count the ways to reach each lead, flip by flip.",
+    "Each spot's ways come from the spot just below it, plus the spot just above it."
+   ]
+  },
+  {
+   "id": "sol1-ladder",
+   "hold": 0.6,
+   "lines": [
+    "Flip one must be heads: lead one, one way. Flip two: lead zero or lead two, one way each.",
+    "Flip three: from lead zero, tails would fall below the floor. Only heads works there.",
+    "Lead one gets one plus one, two ways. Lead three gets one.",
+    "Flip four: lead zero gets two. Lead two gets two plus one, three. Lead four gets one.",
+    "Flip five: lead one, two plus three, five. Lead three, three plus one, four. Lead five: one.",
+    "Flip six: lead zero gets five. Lead two gets five plus four, nine.",
+    "Lead four gets four plus one, five. And lead six gets one."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Add the last column: five plus nine plus five plus one, twenty good orders.",
+    "So the probability is twenty over sixty-four, which simplifies to…",
+    "Five over sixteen!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the bad orders",
+   "hold": 0.6,
+   "lines": [
+    "Now count bad orders. One goes bad the first moment tails pulls ahead, right after a tie.",
+    "Ties only come after an even number of flips, so that first moment is flip one, three, or five.",
+    "Flip one: tails right away. The other five flips are free: two to the fifth, thirty-two orders.",
+    "Flip three: heads, tails, then tails. Three free flips: two times two times two, eight orders.",
+    "Flip five: first a safe tie, heads, tails, heads, tails, or heads, heads, tails, tails.",
+    "Then tails, and one free flip. Two ties times two, four orders.",
+    "Add the bad orders: thirty-two plus eight plus four makes forty-four.",
+    "Sixty-four minus forty-four is twenty good orders. Same answer!",
+    "When would you pick this one? When bad orders break early, and the rest is free."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "One over two is what you'd get if you only checked flip one. Tails can still sneak ahead later!",
+    "Three over eight is what you'd get if you missed the bad orders from flip five.",
+    "Then bad is only forty, and twenty-four over sixty-four is three over eight.",
+    "Eleven over thirty-two is what you'd get if you forgot the sixth flip is still free.",
+    "Then flip five gives two bad, not four. Twenty-two over sixty-four: eleven over thirty-two.",
+    "One over four is what you'd get if you thought Leah must end with three heads and three tails.",
+    "Pick which three of the six flips are heads: twenty orders end tied.",
+    "On our ladder, lead zero at flip six shows only five stay safe: one over four.",
+    "But Leah doesn't have to finish tied!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: heads strictly ahead",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Leah flips six times again, but now heads must be strictly ahead after every flip.",
+    "Ties don't count this time. What's the probability?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and work it out!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Heads strictly ahead: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Flip one must be heads. After that, lead one is the new floor.",
+    "The other five flips just can't drop below it: same count as our ladder's flip five column.",
+    "Five plus four plus one is ten, out of sixty-four. That simplifies to…",
+    "Five over thirty-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.5,
+   "lines": [
+    "Track one running number, step by step. Keep only the paths that never drop below the floor.",
+    "Add up the last column, then divide by all the orders.",
+    "Next time you flip coins, picture the ladder and its floor. Happy flipping!"
+   ]
+  }
+ ],
+ "captions": {
+  "One over four, five over sixteen, eleven over thirty-two, three over eight, or one over two?": "1/4, 5/16, 11/32, 3/8, or 1/2?",
+  "Welcome back! Six flips give two to the sixth, sixty-four orders, all equally likely.": "Welcome back! 6 flips give 2 to the sixth, 64 orders, all equally likely.",
+  "The lead may never drop below zero. So let's count the ways to reach each lead, flip by flip.": "The lead may never drop below 0. So let's count the ways to reach each lead, flip by flip.",
+  "Flip one must be heads: lead one, one way. Flip two: lead zero or lead two, one way each.": "Flip 1 must be heads: lead 1, 1 way. Flip 2: lead 0 or lead 2, 1 way each.",
+  "Flip three: from lead zero, tails would fall below the floor. Only heads works there.": "Flip 3: from lead 0, tails would fall below the floor. Only heads works there.",
+  "Lead one gets one plus one, two ways. Lead three gets one.": "Lead 1 gets 1 plus 1, 2 ways. Lead 3 gets 1.",
+  "Flip four: lead zero gets two. Lead two gets two plus one, three. Lead four gets one.": "Flip 4: lead 0 gets 2. Lead 2 gets 2 plus 1, 3. Lead 4 gets 1.",
+  "Flip five: lead one, two plus three, five. Lead three, three plus one, four. Lead five: one.": "Flip 5: lead 1, 2 plus 3, 5. Lead 3, 3 plus 1, 4. Lead 5: 1.",
+  "Flip six: lead zero gets five. Lead two gets five plus four, nine.": "Flip 6: lead 0 gets 5. Lead 2 gets 5 plus 4, 9.",
+  "Lead four gets four plus one, five. And lead six gets one.": "Lead 4 gets 4 plus 1, 5. And lead 6 gets 1.",
+  "Flip one: tails right away. The other five flips are free: two to the fifth, thirty-two orders.": "Flip 1: tails right away. The other 5 flips are free: 2 to the fifth, 32 orders.",
+  "Then tails, and one free flip. Two ties times two, four orders.": "Then tails, and 1 free flip. 2 ties times 2, 4 orders.",
+  "One over two is what you'd get if you only checked flip one. Tails can still sneak ahead later!": "1/2 is what you'd get if you only checked flip 1. Tails can still sneak ahead later!",
+  "Three over eight is what you'd get if you missed the bad orders from flip five.": "3/8 is what you'd get if you missed the bad orders from flip 5.",
+  "Then bad is only forty, and twenty-four over sixty-four is three over eight.": "Then bad is only 40, and 24/64 is 3/8.",
+  "Eleven over thirty-two is what you'd get if you forgot the sixth flip is still free.": "11/32 is what you'd get if you forgot the sixth flip is still free.",
+  "Then flip five gives two bad, not four. Twenty-two over sixty-four: eleven over thirty-two.": "Then flip 5 gives 2 bad, not 4. 22/64: 11/32.",
+  "One over four is what you'd get if you thought Leah must end with three heads and three tails.": "1/4 is what you'd get if you thought Lia must end with 3 heads and 3 tails.",
+  "Flip one must be heads. After that, lead one is the new floor.": "Flip 1 must be heads. After that, lead 1 is the new floor.",
+  "Five plus four plus one is ten, out of sixty-four. That simplifies to…": "5 plus 4 plus 1 is 10, out of 64. That simplifies to…",
+  "Five over thirty-two!": "5/32!",
+  "Five over sixteen!": "5/16!",
+  "Call heads minus tails the lead. Each heads lifts it one, each tails drops it one.": "Call heads minus tails the lead. Each heads lifts it 1, each tails drops it 1.",
+  "Pick which three of the six flips are heads: twenty orders end tied.": "Pick which 3 of the 6 flips are heads: 20 orders end tied.",
+  "Leah flips three tails in a row, yet tails never gets ahead. How?": "Lia flips three tails in a row, yet tails never gets ahead. How?",
+  "Leah flips a fair coin six times.": "Lia flips a fair coin six times.",
+  "Your turn! Leah flips six times again, but now heads must be strictly ahead after every flip.": "Your turn! Lia flips six times again, but now heads must be strictly ahead after every flip.",
+  "On our ladder, lead zero at flip six shows only five stay safe: one over four.": "On our ladder, lead 0 at flip 6 shows only 5 stay safe: 1/4.",
+  "But Leah doesn't have to finish tied!": "But Lia doesn't have to finish tied!"
+ }
+}

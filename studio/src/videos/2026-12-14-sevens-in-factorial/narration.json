@@ -1,0 +1,173 @@
+{
+ "title": "n! Divisible by 7³ but Not 7⁴? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Lucy's factorial needs exactly three sevens hiding inside. Guess first: how many n work?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: n factorial means one times two times three, all the way up to n.",
+    "For how many positive whole numbers n is n factorial divisible by seven cubed, but not by seven to the fourth?",
+    "Is it six, seven, eight, twenty-one, or twenty-seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Seven cubed is seven times seven times seven. So n factorial needs at least three sevens inside.",
+    "Not by seven to the fourth means no fourth seven. Exactly three sevens, no more.",
+    "We want how many values of n do this, not which one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "chapter": "Solution 1: watch the sevens arrive",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's grow n factorial one number at a time, and watch for sevens.",
+    "One through six have no seven in them. Seven factorial picks up its first seven, from the seven itself.",
+    "Eight to thirteen add no seven. Then fourteen is two times seven: that's the second seven.",
+    "Twenty-one is three times seven. Now we have three sevens!",
+    "So twenty-one factorial is the first one divisible by seven cubed."
+   ]
+  },
+  {
+   "id": "sol1-hold",
+   "hold": 0.6,
+   "lines": [
+    "Can a seven ever leave? No. Each step only multiplies by one more number.",
+    "Twenty-two up to twenty-seven add no seven. Each of those factorials still has exactly three.",
+    "Then twenty-eight is four times seven. The fourth seven arrives, and that's one too many.",
+    "From twenty-eight on, every factorial has at least four sevens.",
+    "Notice: n never had to reach three hundred forty-three. Three different multiples of seven did the job."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "So n runs from twenty-one up to twenty-seven. Count both ends: twenty-seven minus twenty-one, plus one.",
+    "So the number of values of n is…",
+    "Seven!",
+    "Check: twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the rounding-down count",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to count sevens in any factorial: divide n by seven, and round down.",
+    "Why? That counts the multiples of seven up to n, and each one brings a seven.",
+    "Forty-nine is seven times seven, so it brings two. For big n, add n over forty-nine, rounded down, too.",
+    "At forty-nine there'd already be seven plus one, eight sevens. So here n stays below forty-nine.",
+    "We need n over seven, rounded down, to be exactly three. That happens for n from twenty-one to twenty-seven.",
+    "When would you pick this one? For big factorials. One hundred factorial has fourteen plus two, sixteen sevens."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice C, eight, is what you get by including twenty-eight. But twenty-eight factorial has a fourth seven.",
+    "Choice A, six, is what you get by stopping the list at twenty-six.",
+    "That's also what you'd get if you took twenty-seven minus twenty-one and forgot to add one.",
+    "Choice D, twenty-one, is what you'd get if you answered with the smallest n that works.",
+    "Choice E, twenty-seven, is the biggest n that works. The question asks how many, not which one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: fives in a factorial",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many positive whole numbers n is n factorial divisible by five to the fourth,",
+    "but not by five to the fifth?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Fives in a factorial: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Fives arrive at five, ten, fifteen and twenty. So twenty factorial is the first with four fives.",
+    "Twenty-one up to twenty-four add no five, so they still have exactly four.",
+    "Then twenty-five is five times five. It brings TWO fives at once, jumping straight to six.",
+    "So n runs from twenty to twenty-four. Twenty-four minus twenty, plus one, gives…",
+    "Five values!",
+    "Not seven this time: twenty-five closed the window early."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find where the count of your prime first reaches your level,",
+    "and where it next goes up.",
+    "Then count the values of n in that gap, and include both ends.",
+    "Pick your favorite factorial and count its sevens. Happy factoring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Lucy's factorial needs exactly three sevens hiding inside. Guess first: how many n work?": "Lucy's factorial needs exactly three 7s hiding inside. Guess first: how many n work?",
+  "Today's AMC 8-style puzzle: n factorial means one times two times three, all the way up to n.": "Today's AMC 8-style puzzle: n! means 1 × 2 × 3 × ⋯ × n.",
+  "For how many positive whole numbers n is n factorial divisible by seven cubed, but not by seven to the fourth?": "For how many positive whole numbers n is n! divisible by 7³, but not by 7⁴?",
+  "Seven cubed is seven times seven times seven. So n factorial needs at least three sevens inside.": "7³ = 7 × 7 × 7. So n! needs at least three 7s inside.",
+  "Not by seven to the fourth means no fourth seven. Exactly three sevens, no more.": "Not by 7⁴ means no fourth 7. Exactly three 7s, no more.",
+  "Welcome back! Let's grow n factorial one number at a time, and watch for sevens.": "Welcome back! Let's grow n! one number at a time, and watch for 7s.",
+  "One through six have no seven in them. Seven factorial picks up its first seven, from the seven itself.": "1 through 6 have no 7 in them. 7! picks up its first 7, from the 7 itself.",
+  "Eight to thirteen add no seven. Then fourteen is two times seven: that's the second seven.": "8 to 13 add no 7. Then 14 = 2 × 7: that's the second 7.",
+  "Twenty-one is three times seven. Now we have three sevens!": "21 = 3 × 7. Now we have three 7s!",
+  "So twenty-one factorial is the first one divisible by seven cubed.": "So 21! is the first one divisible by 7³.",
+  "Twenty-two up to twenty-seven add no seven. Each of those factorials still has exactly three.": "22 up to 27 add no 7. Each of those factorials still has exactly three.",
+  "Then twenty-eight is four times seven. The fourth seven arrives, and that's one too many.": "Then 28 = 4 × 7. The fourth 7 arrives, and that's one too many.",
+  "From twenty-eight on, every factorial has at least four sevens.": "From 28 on, every factorial has at least four 7s.",
+  "Notice: n never had to reach three hundred forty-three. Three different multiples of seven did the job.": "Notice: n never had to reach 343. Three different multiples of 7 did the job.",
+  "So n runs from twenty-one up to twenty-seven. Count both ends: twenty-seven minus twenty-one, plus one.": "So n runs from 21 up to 27. Count both ends: 27 − 21 + 1.",
+  "Here's a faster way to count sevens in any factorial: divide n by seven, and round down.": "Here's a faster way to count 7s in any factorial: divide n by 7, and round down.",
+  "Forty-nine is seven times seven, so it brings two. For big n, add n over forty-nine, rounded down, too.": "49 = 7 × 7, so it brings two. For big n, add n ÷ 49, rounded down, too.",
+  "At forty-nine there'd already be seven plus one, eight sevens. So here n stays below forty-nine.": "At 49 there'd already be 7 + 1 = 8 sevens. So here n stays below 49.",
+  "We need n over seven, rounded down, to be exactly three. That happens for n from twenty-one to twenty-seven.": "We need n ÷ 7, rounded down, to be exactly 3. That happens for n from 21 to 27.",
+  "When would you pick this one? For big factorials. One hundred factorial has fourteen plus two, sixteen sevens.": "When would you pick this one? For big factorials. 100! has 14 + 2 = 16 sevens.",
+  "Choice C, eight, is what you get by including twenty-eight. But twenty-eight factorial has a fourth seven.": "Choice C, 8, is what you get by including 28. But 28! has a fourth 7.",
+  "Your turn! For how many positive whole numbers n is n factorial divisible by five to the fourth,": "Your turn! For how many positive whole numbers n is n! divisible by 5⁴,",
+  "but not by five to the fifth?": "but not by 5⁵?",
+  "Fives arrive at five, ten, fifteen and twenty. So twenty factorial is the first with four fives.": "5s arrive at 5, 10, 15 and 20. So 20! is the first with four 5s.",
+  "Twenty-one up to twenty-four add no five, so they still have exactly four.": "21 up to 24 add no 5, so they still have exactly four.",
+  "Then twenty-five is five times five. It brings TWO fives at once, jumping straight to six.": "Then 25 = 5 × 5. It brings TWO 5s at once, jumping straight to six.",
+  "So n runs from twenty to twenty-four. Twenty-four minus twenty, plus one, gives…": "So n runs from 20 to 24. 24 − 20 + 1 gives…",
+  "Pick your favorite factorial and count its sevens. Happy factoring!": "Pick your favorite factorial and count its 7s. Happy factoring!",
+  "Check: twenty-one, twenty-two, twenty-three, twenty-four, twenty-five, twenty-six, twenty-seven.": "Check: 21, 22, 23, 24, 25, 26, 27.",
+  "Seven!": "Seven!"
+ }
+}

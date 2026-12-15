@@ -1,0 +1,155 @@
+{
+ "title": "√1 to √100, Rounded: How Many Even? | AMC 8 Square Roots",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Rowan rounds a hundred square roots. How many land on an even number?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Take every whole number n from one to one hundred, and find its square root.",
+    "Round it to the nearest whole number. For how many n is that an even number?",
+    "Choice A: forty. Choice B: forty-five. Choice C: fifty. Choice D: fifty-five. Choice E: sixty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "For example, the root of ten is a bit more than three. It rounds to three, which is odd.",
+    "But the root of twenty sits between four and five. Which way does it round?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-halfway",
+   "chapter": "Solution 1: square the halfway points",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The square root switches its rounding at a halfway point, like two and a half.",
+    "So square the halfway point. Two and a half squared is six and a quarter.",
+    "One and a half squared is two and a quarter. So three, four, five and six round to two.",
+    "That's four numbers in our first even group!",
+    "Three and a half squared is twelve and a quarter. So seven to twelve round to three. Six numbers, but three is odd.",
+    "Four and a half squared is twenty and a quarter. So thirteen to twenty round to four. Eight numbers!",
+    "See the pattern? Each group holds twice the number it rounds to: four for two, six for three, eight for four."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1.0,
+   "lines": [
+    "So the even groups hold four, eight, twelve and sixteen numbers, for two, four, six and eight.",
+    "Eight and a half squared is seventy-two and a quarter. So eight's group ends right at seventy-two.",
+    "Now ten. Nine and a half squared is ninety and a quarter, so ten's group starts at ninety-one.",
+    "It would hold twenty numbers, but our list stops at one hundred. Only ten of them count.",
+    "Add them up: four plus eight plus twelve plus sixteen plus ten.",
+    "So the number of n that round to an even number is <short pause>",
+    "Fifty! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2-neighbors",
+   "chapter": "Solution 2: multiply neighbors",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way to find where each group ends.",
+    "Two and a half squared is six and a quarter. And six is two times three!",
+    "Three and a half squared is twelve and a quarter. Twelve is three times four!",
+    "It always works. A halfway square is a number times the next one, plus a quarter.",
+    "That extra quarter means a whole number can never sit right on the halfway mark."
+   ]
+  },
+  {
+   "id": "sol2-gaps",
+   "hold": 0.8,
+   "lines": [
+    "So the groups end at two, six, twelve, twenty, thirty, forty-two, fifty-six, seventy-two and ninety.",
+    "For two: six minus two is four. For four: twenty minus twelve is eight.",
+    "For six: forty-two minus thirty is twelve. For eight: seventy-two minus fifty-six is sixteen.",
+    "And ten gets one hundred minus ninety, which is ten. Same total, fifty!",
+    "Pick this way when the list runs long. Multiplying neighbors is quicker than squaring halves.",
+    "Quick check: the odd groups hold two, six, ten, fourteen and eighteen. That's fifty too, so all one hundred are counted."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, forty, is what you get if you leave out the last group, the numbers that round to ten.",
+    "But ten is even, so ninety-one to one hundred all count!",
+    "Choice E, sixty, comes from counting all twenty numbers in the group for ten.",
+    "Half of them are past one hundred, so they are not in our list!",
+    "Choice B, forty-five, is what you'd get if you rounded every root DOWN instead.",
+    "But the root of eight is nearer three than two. Rounding down calls it two.",
+    "Choice D, fifty-five, is what you'd get if you rounded every root UP instead."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: round to odd",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! From one to fifty, for how many n does the rounded root come out ODD?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "The odd groups: one gets two numbers, three gets six, and five gets ten.",
+    "Seven's group starts after six times seven, forty-two. Forty-three to fifty is eight numbers.",
+    "So two plus six plus ten plus eight is <short pause>",
+    "Twenty-six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: square the halfway points to find where each rounding group ends.",
+    "Then count only the part of each group that fits inside your list.",
+    "Round a few roots in your head tonight. Happy rounding!"
+   ]
+  }
+ ],
+ "captions": {
+  "So square the halfway point. Two and a half squared is six and a quarter.": "So square the halfway point. Two and a half squared is six and a quarter.",
+  "One and a half squared is two and a quarter. So three, four, five and six round to two.": "One and a half squared is two and a quarter. So 3, 4, 5 and 6 round to 2.",
+  "Your turn! From one to fifty, for how many n does the rounded root come out ODD?": "Your turn! From 1 to 50, for how many n does the rounded root come out ODD?",
+  "The odd groups: one gets two numbers, three gets six, and five gets ten.": "The odd groups: one gets 2 numbers, three gets 6, and five gets 10.",
+  "Rowan rounds a hundred square roots. How many land on an even number?": "Rowan rounds 100 square roots. How many land on an even number?",
+  "Three and a half squared is twelve and a quarter. So seven to twelve round to three. Six numbers, but three is odd.": "3 and a half squared is 12 and a quarter. So 7 to 12 round to 3. 6 numbers, but 3 is odd.",
+  "Four and a half squared is twenty and a quarter. So thirteen to twenty round to four. Eight numbers!": "4 and a half squared is 20 and a quarter. So 13 to 20 round to 4. 8 numbers!",
+  "Eight and a half squared is seventy-two and a quarter. So eight's group ends right at seventy-two.": "8 and a half squared is 72 and a quarter. So 8's group ends right at 72.",
+  "Now ten. Nine and a half squared is ninety and a quarter, so ten's group starts at ninety-one.": "Now 10. 9 and a half squared is 90 and a quarter, so 10's group starts at 91.",
+  "Two and a half squared is six and a quarter. And six is two times three!": "2 and a half squared is 6 and a quarter. And 6 is 2 times 3!",
+  "Three and a half squared is twelve and a quarter. Twelve is three times four!": "3 and a half squared is 12 and a quarter. 12 is 3 times 4!"
+ }
+}

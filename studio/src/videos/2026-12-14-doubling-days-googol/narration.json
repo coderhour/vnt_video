@@ -1,0 +1,167 @@
+{
+ "title": "Doubling Days Past 10^100 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Merritt starts at one, and each day doubles it one more time than before."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Multiply two to the first, two squared, and so on, up to two to the n.",
+    "What's the smallest whole number n that makes the product bigger than ten to the one hundredth?",
+    "Is it twenty-four, twenty-five, twenty-six, twenty-seven, or thirty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "That product is Merritt's number after n days. Day one doubles once, day two doubles twice.",
+    "Our goal is the very first day his number tops a one with one hundred zeros."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "chapter": "Solution 1: add the exponents",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! When you multiply powers of two, the twos just pile up.",
+    "Two to the first is a single two. Two squared adds two more. Two cubed adds three more.",
+    "So the product is two to the power one plus two plus three, all the way up to n.",
+    "Write that sum forward, then backward. Each column adds to n plus one.",
+    "There are n columns, so the sum is n times n plus one, all divided by two."
+   ]
+  },
+  {
+   "id": "sol1-target",
+   "hold": 0.5,
+   "lines": [
+    "Now the target. Ten to the one hundredth is a one with one hundred zeros.",
+    "Here's a handy fact: two to the tenth is one thousand twenty-four. That's about one thousand.",
+    "So every ten doublings add about three zeros.",
+    "For one hundred zeros, we need about thirty-three groups, so about three hundred thirty-three.",
+    "Each group beats one thousand a little, so the true count is a bit less."
+   ]
+  },
+  {
+   "id": "sol1-climb",
+   "hold": 1.2,
+   "lines": [
+    "Now try the exponents. With n equal to twenty-four, that's twenty-four times twenty-five, over two. Three hundred.",
+    "Day twenty-five adds twenty-five more, so three hundred twenty-five. That looks just short.",
+    "One more step gives three hundred fifty-one. That clears it.",
+    "So the smallest n is…",
+    "Twenty-six!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a power above, a power below",
+   "hold": 0.8,
+   "lines": [
+    "Twenty-five came close, so let's prove both sides with no estimates.",
+    "First, twenty-six works. Two to the three hundred fifty-one beats two to the three hundred fifty.",
+    "Three hundred fifty is thirty-five tens, so that's thirty-five copies of one thousand twenty-four, and each copy beats one thousand.",
+    "So it beats ten to the one hundred fifth. That's way past our target!",
+    "Now, twenty-five fails. We need a power of two just BELOW a power of ten.",
+    "Two to the thirteenth is eight thousand one hundred ninety-two, less than ten thousand.",
+    "Three hundred twenty-five is thirteen times twenty-five.",
+    "So two to the three hundred twenty-five is twenty-five copies of eight thousand one hundred ninety-two.",
+    "Each copy is under ten thousand. Twenty-five copies of ten thousand make ten to the one hundredth, so twenty-five falls short!",
+    "When would you pick this one? When an estimate lands close, trap it above and below."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Twenty-five is the closest miss. Two to the three hundred twenty-five is near the target, but under it.",
+    "Twenty-four is what you'd get if you treated eight as about ten.",
+    "Then the target looks like two to the three hundredth, and twenty-four seems to reach it.",
+    "But eight is less than ten, so two to the three hundredth falls short of the target.",
+    "Twenty-seven and thirty-four both pass the target, but twenty-six passes first."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! What's the smallest n where the same product beats ten to the fiftieth?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Fifty zeros need about one hundred sixty-six doublings.",
+    "Seventeen gives one hundred fifty-three. One more gives one hundred seventy-one.",
+    "Two to the power one hundred seventy is seventeen copies of one thousand twenty-four. That beats ten to the fifty-first.",
+    "Twelve copies of eight thousand one hundred ninety-two make two to the one hundred fifty-six.",
+    "That's under ten to the forty-eighth, and two to the one hundred fifty-three is even smaller.",
+    "So seventeen falls short, and the smallest n is…",
+    "Eighteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: multiplying powers of two adds their exponents. Ten doublings make about three zeros.",
+    "Got a giant number? Count its doublings, and I'll see you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "What's the smallest whole number n that makes the product bigger than ten to the one hundredth?": "What's the smallest whole number n that makes the product bigger than 10¹⁰⁰?",
+  "That product is Merritt's number after n days. Day one doubles once, day two doubles twice.": "That product is Merritt's number after n days. Day 1 doubles once, day 2 doubles twice.",
+  "Welcome back! When you multiply powers of two, the twos just pile up.": "Welcome back! When you multiply powers of 2, the twos just pile up.",
+  "Two to the first is a single two. Two squared adds two more. Two cubed adds three more.": "2¹ is a single 2. 2² adds 2 more. 2³ adds 3 more.",
+  "So the product is two to the power one plus two plus three, all the way up to n.": "So the product is 2 to the power 1 + 2 + 3, all the way up to n.",
+  "Write that sum forward, then backward. Each column adds to n plus one.": "Write that sum forward, then backward. Each column adds to n + 1.",
+  "Now the target. Ten to the one hundredth is a one with one hundred zeros.": "Now the target. 10¹⁰⁰ is a 1 with 100 zeros.",
+  "Here's a handy fact: two to the tenth is one thousand twenty-four. That's about one thousand.": "Here's a handy fact: 2¹⁰ is 1024. That's about 1000.",
+  "First, twenty-six works. Two to the three hundred fifty-one beats two to the three hundred fifty.": "First, 26 works. 2³⁵¹ beats 2³⁵⁰.",
+  "So it beats ten to the one hundred fifth. That's way past our target!": "So it beats 10¹⁰⁵. That's way past our target!",
+  "Two to the thirteenth is eight thousand one hundred ninety-two, less than ten thousand.": "2¹³ is 8192, less than 10000.",
+  "But eight is less than ten, so two to the three hundredth falls short of the target.": "But 8 is less than 10, so 2³⁰⁰ falls short of the target.",
+  "Your turn! What's the smallest n where the same product beats ten to the fiftieth?": "Your turn! What's the smallest n where the same product beats 10⁵⁰?",
+  "So two to the three hundred twenty-five is twenty-five copies of eight thousand one hundred ninety-two.": "So 2³²⁵ is 25 copies of 8192.",
+  "Each copy is under ten thousand. Twenty-five copies of ten thousand make ten to the one hundredth, so twenty-five falls short!": "Each copy is under 10000. 25 copies of 10000 make 10¹⁰⁰, so 25 falls short!",
+  "Twelve copies of eight thousand one hundred ninety-two make two to the one hundred fifty-six.": "12 copies of 8192 make 2¹⁵⁶.",
+  "That's under ten to the forty-eighth, and two to the one hundred fifty-three is even smaller.": "That's under 10⁴⁸, and 2¹⁵³ is even smaller.",
+  "Here's the AMC 8-style question. Multiply two to the first, two squared, and so on, up to two to the n.": "Here's the AMC 8-style question. Multiply 2¹, 2², and so on, up to 2ⁿ.",
+  "Our goal is the very first day his number tops a one with one hundred zeros.": "Our goal is the very first day his number tops a 1 with 100 zeros.",
+  "Twenty-five is the closest miss. Two to the three hundred twenty-five is near the target, but under it.": "25 is the closest miss. 2³²⁵ is near the target, but under it.",
+  "There are n columns, so the sum is n times n plus one, all divided by two.": "There are n columns, so the sum is n times n + 1, all divided by 2.",
+  "Two to the power one hundred seventy is seventeen copies of one thousand twenty-four. That beats ten to the fifty-first.": "2 to the power 170 is 17 copies of 1024. That beats 10⁵¹.",
+  "Then the target looks like two to the three hundredth, and twenty-four seems to reach it.": "Then the target looks like 2³⁰⁰, and 24 seems to reach it."
+ }
+}

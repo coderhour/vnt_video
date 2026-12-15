@@ -1,0 +1,149 @@
+{
+ "title": "Exactly 5 Consecutive Sums: Smallest? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Delphine's house number splits into numbers in a row exactly five ways. How small?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "What is the smallest positive integer that can be written",
+    "as the sum of two or more consecutive positive integers in exactly five ways?",
+    "Is it forty-five, sixty-three, seventy-five, ninety, or two hundred forty-three?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A run means numbers in a row with no gaps, like four, five, six. That run makes fifteen.",
+    "Each run needs two or more numbers, all positive. We want exactly five different runs."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rows",
+   "chapter": "Solution 1: twice the total",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Write four, five, six, then write it backwards underneath.",
+    "Each column adds to ten, the first plus the last. Three columns make thirty, twice fifteen!",
+    "So the count times first plus last always makes twice the total.",
+    "First plus last is twice the first, plus the count minus one. So one is odd, one even.",
+    "And the count is the smaller one, since first plus last is at least the count plus one."
+   ]
+  },
+  {
+   "id": "sol1-splits",
+   "hold": 0.6,
+   "lines": [
+    "So to find every run of fifteen, split thirty into an odd number times an even number.",
+    "Two times fifteen: seven, eight. Three times ten: four, five, six. Five times six: one to five.",
+    "One times thirty is just fifteen alone, too short. So fifteen has three runs.",
+    "Each split uses one odd divisor of fifteen. So runs equal odd divisors, minus one.",
+    "Thirty has the same odd divisors as fifteen. Twos never add a run!"
+   ]
+  },
+  {
+   "id": "sol1-hunt",
+   "hold": 0.6,
+   "lines": [
+    "Five runs need six odd divisors. To count divisors, add one to each exponent, then multiply.",
+    "Six is just six, or three times two.",
+    "Six alone means a prime to the fifth: three to the fifth is two hundred forty-three.",
+    "Three times two means a prime squared, times another prime.",
+    "Three squared times seven is sixty-three. Three times five squared is seventy-five.",
+    "Even numbers need an odd part like these as well, so they're at least twice as big.",
+    "Square the smallest prime, three, times the next one, five: three squared times five makes <short pause>",
+    "Forty-five! Choice A.",
+    "Check it: here are its five runs, from twenty-two plus twenty-three down to one through nine."
+   ]
+  },
+  {
+   "id": "sol2-table",
+   "chapter": "Solution 2: a divisor table",
+   "hold": 0.6,
+   "lines": [
+    "Second way: a table. Could anything below forty-five have five runs?",
+    "Here are the odd numbers below forty-five, colored by how many divisors they have.",
+    "Primes have two. Nine and twenty-five have three. None has more than four!",
+    "An even number below forty-five has an odd part of twenty-one or less. No luck there either.",
+    "So nothing smaller has five runs. Pick this way when the numbers are small enough to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Here's a surprise: every choice really has exactly five runs!",
+    "Choice B, sixty-three, uses seven where five would do: three squared times seven.",
+    "Choice C, seventy-five, is what you'd get if you squared the five instead of the three.",
+    "Choice D, ninety, doubles forty-five. Same five runs, but it isn't the smallest.",
+    "Choice E, two hundred forty-three, is what you'd get using only threes: three to the fifth.",
+    "Forget the minus one, and you'd hunt for five divisors: eighty-one, which has only four runs!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: seven ways",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Same question, but now with exactly seven ways.",
+    "What is the smallest positive integer that works?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.6,
+   "lines": [
+    "Exactly seven runs need eight odd divisors. Eight is eight, four times two, or two times two times two.",
+    "A prime to the seventh is huge. Three cubed times five is one hundred thirty-five.",
+    "Three different primes, three times five times seven, is the smallest of all. That makes <short pause>",
+    "One hundred five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: a number's runs match its odd divisors, minus one.",
+    "Twos don't add runs, so hunt for the smallest odd number with the right divisor count.",
+    "Pick any number tonight and hunt down its runs. Until next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice C, seventy-five, is what you'd get if you squared the five instead of the three.": "Choice C, 75, is what you'd get if you squared the 5 instead of the 3.",
+  "Three times two means a prime squared, times another prime.": "3 times 2 means a prime squared, times another prime.",
+  "Two times fifteen: seven, eight. Three times ten: four, five, six. Five times six: one to five.": "Two times fifteen: seven, eight. Three times ten: four, five, six. 5 times 6: 1 to 5.",
+  "One times thirty is just fifteen alone, too short. So fifteen has three runs.": "1 times 30 is just 15 alone, too short. So 15 has 3 runs.",
+  "Five runs need six odd divisors. To count divisors, add one to each exponent, then multiply.": "5 runs need 6 odd divisors. To count divisors, add 1 to each exponent, then multiply.",
+  "Check it: here are its five runs, from twenty-two plus twenty-three down to one through nine.": "Check it: here are its 5 runs, from 22 plus 23 down to 1 through 9."
+ }
+}

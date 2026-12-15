@@ -1,0 +1,176 @@
+{
+ "title": "Two Numbers, Product a Multiple of 6 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Zane counts the pairs with a six and gets one over five. Agree?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question: two different whole numbers are picked at random from one to ten.",
+    "What is the probability that their product is a multiple of six?",
+    "Choice A: one over five. Choice B: one over three. Choice C: seventeen over forty-five.",
+    "Choice D: two over five. Choice E: one over two."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A multiple of six needs a factor of two AND a factor of three inside it.",
+    "Different numbers means you can't pick the same number twice.",
+    "And order doesn't matter: three and four is the same pair as four and three."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: pairs with a six, then without",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! How many pairs in all? Ten choices for the first number, nine for the second.",
+    "That's ninety, but each pair got counted twice, once in each order. Ninety over two is forty-five pairs."
+   ]
+  },
+  {
+   "id": "sol1-six",
+   "hold": 0.5,
+   "lines": [
+    "Now the good pairs. Case one: the pair has a six. Six times any number is a multiple of six.",
+    "Six can team up with each of the nine other numbers. That's nine good pairs."
+   ]
+  },
+  {
+   "id": "sol1-nosix",
+   "hold": 0.6,
+   "lines": [
+    "Case two: there is no six. From one to ten, only six has both a two and a three inside.",
+    "So one number must bring the three: that's three or nine.",
+    "The other number brings the two: two, four, eight or ten.",
+    "Two choices times four choices is eight more good pairs.",
+    "What about three and nine together? Three times nine is twenty-seven. It's odd, so it fails."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Nine plus eight is seventeen good pairs out of forty-five. So the probability is <short pause>",
+    "Seventeen over forty-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the bad pairs",
+   "hold": 0.8,
+   "lines": [
+    "Now let's flip it around. Count the pairs that FAIL, then subtract.",
+    "A pair fails if its product has no factor of three, or no factor of two.",
+    "No factor of three means no three, six or nine. That leaves seven numbers.",
+    "Seven times six over two: twenty-one pairs.",
+    "No factor of two means both numbers are odd: one, three, five, seven, nine. Five times four over two is ten pairs.",
+    "But some pairs sit in BOTH piles: one, five and seven are odd with no factor of three. That's three pairs.",
+    "Twenty-one plus ten, minus the three we counted twice: twenty-eight bad pairs.",
+    "Forty-five minus twenty-eight is seventeen good pairs. Same answer!",
+    "When would you pick this one? When good pairs are messy, but bad ones are easy to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Zane said one over five. That's nine out of forty-five: only the pairs with a six.",
+    "But three times eight is twenty-four, a multiple of six, with no six in sight!",
+    "One over three is fifteen. That's what you'd get if you matched a multiple of three with an even number: three times five.",
+    "But six can't pair with itself, and six with one, five or seven works too. Fifteen minus one plus three is seventeen.",
+    "The choice two over five means eighteen pairs.",
+    "That's what you'd get if six paired with all ten numbers, itself included, plus case two's eight.",
+    "But the numbers must be different, so six makes only nine pairs.",
+    "And one over two would need twenty-two and a half pairs out of forty-five. Half a pair can't happen!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a multiple of ten",
+   "hold": 0.5,
+   "lines": [
+    "Now it's your turn! Again, pick two different whole numbers from one to ten.",
+    "This time, what is the probability that their product is a multiple of ten?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Multiple of ten: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Case one: the pair has a ten. Ten can team up with the nine other numbers: nine pairs.",
+    "Case two: no ten. Now five must bring the five, and two, four, six or eight brings the two. That's four pairs.",
+    "Five with an odd number fails: five times three is fifteen, which is odd.",
+    "Nine plus four is thirteen good pairs out of forty-five. The probability is <short pause>",
+    "Thirteen over forty-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: a multiple of six needs a two AND a three. Sort the pairs by who brings each one.",
+    "And count every pair exactly once: no repeats, and no number paired with itself.",
+    "Pull two cards from one to ten tonight and test their product. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "Zane counts the pairs with a six and gets one over five. Agree?": "Zane counts the pairs with a 6 and gets 1/5. Agree?",
+  "Choice A: one over five. Choice B: one over three. Choice C: seventeen over forty-five.": "Choice A: 1/5. Choice B: 1/3. Choice C: 17/45.",
+  "Choice D: two over five. Choice E: one over two.": "Choice D: 2/5. Choice E: 1/2.",
+  "That's ninety, but each pair got counted twice, once in each order. Ninety over two is forty-five pairs.": "That's 90, but each pair got counted twice, once in each order. 90 ÷ 2 = 45 pairs.",
+  "Two choices times four choices is eight more good pairs.": "2 choices × 4 choices = 8 more good pairs.",
+  "Nine plus eight is seventeen good pairs out of forty-five. So the probability is <short pause>": "9 + 8 = 17 good pairs out of 45. So the probability is…",
+  "Seventeen over forty-five!": "17/45!",
+  "Seven times six over two: twenty-one pairs.": "(7 × 6) ÷ 2 = 21 pairs.",
+  "No factor of two means both numbers are odd: one, three, five, seven, nine. Five times four over two is ten pairs.": "No factor of 2 means both numbers are odd: 1, 3, 5, 7, 9. (5 × 4) ÷ 2 = 10 pairs.",
+  "Twenty-one plus ten, minus the three we counted twice: twenty-eight bad pairs.": "21 + 10, minus the 3 we counted twice: 28 bad pairs.",
+  "Forty-five minus twenty-eight is seventeen good pairs. Same answer!": "45 − 28 = 17 good pairs. Same answer!",
+  "Zane said one over five. That's nine out of forty-five: only the pairs with a six.": "Zane said 1/5. That's 9 out of 45: only the pairs with a 6.",
+  "But six can't pair with itself, and six with one, five or seven works too. Fifteen minus one plus three is seventeen.": "But 6 can't pair with itself, and 6 with 1, 5 or 7 works too. 15 − 1 + 3 = 17.",
+  "And one over two would need twenty-two and a half pairs out of forty-five. Half a pair can't happen!": "And 1/2 would need 22½ pairs out of 45. Half a pair can't happen!",
+  "Nine plus four is thirteen good pairs out of forty-five. The probability is <short pause>": "9 + 4 = 13 good pairs out of 45. The probability is…",
+  "Thirteen over forty-five!": "13/45!",
+  "One over three is fifteen. That's what you'd get if you matched a multiple of three with an even number: three times five.": "1/3 is 15. That's what you'd get if you matched a multiple of 3 with an even number: 3 × 5.",
+  "Today's AMC 8-style question: two different whole numbers are picked at random from one to ten.": "Today's AMC 8-style question: 2 different whole numbers are picked at random from 1 to 10.",
+  "Case two: there is no six. From one to ten, only six has both a two and a three inside.": "Case 2: there is no 6. From 1 to 10, only 6 has both a 2 and a 3 inside.",
+  "Now the good pairs. Case one: the pair has a six. Six times any number is a multiple of six.": "Now the good pairs. Case 1: the pair has a 6. 6 times any number is a multiple of 6.",
+  "Now it's your turn! Again, pick two different whole numbers from one to ten.": "Now it's your turn! Again, pick 2 different whole numbers from 1 to 10.",
+  "Case one: the pair has a ten. Ten can team up with the nine other numbers: nine pairs.": "Case 1: the pair has a 10. 10 can team up with the 9 other numbers: 9 pairs.",
+  "Pull two cards from one to ten tonight and test their product. Bye for now!": "Pull 2 cards from 1 to 10 tonight and test their product. Bye for now!",
+  "The choice two over five means eighteen pairs.": "The choice 2/5 means 18 pairs.",
+  "That's what you'd get if six paired with all ten numbers, itself included, plus case two's eight.": "That's what you'd get if 6 paired with all 10 numbers, itself included, plus case 2's 8."
+ }
+}

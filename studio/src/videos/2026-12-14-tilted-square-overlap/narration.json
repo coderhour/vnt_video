@@ -1,0 +1,156 @@
+{
+ "title": "Two Squares, One Tilted: Overlap Area | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Four squared plus one squared is seventeen, but part of that square hangs outside.": "4² + 1² = 17, but part of that square hangs outside.",
+  "Today's AMC 8-style puzzle: a six by six square on a grid, with corners zero, zero and six, six.": "Today's AMC 8-style puzzle: a 6×6 square on a grid, with corners (0, 0) and (6, 6).",
+  "A tilted square has corners three, three; seven, four; six, eight; and two, seven.": "A tilted square has corners (3, 3), (7, 4), (6, 8) and (2, 7).",
+  "From three, three to seven, four, a side goes four across and one up.": "From (3, 3) to (7, 4), a side goes 4 across and 1 up.",
+  "The right edge is only three across. That's three quarters of the way, so it climbs three quarters of a unit.": "The right edge is only 3 across. That's 3/4 of the way, so it climbs 3/4 of a unit.",
+  "It crosses the right edge at six, three and three quarters.": "It crosses the right edge at (6, 3¾).",
+  "The other side goes one left and four up. The top edge is three up: three quarters of the way again!": "The other side goes 1 left and 4 up. The top edge is 3 up: 3/4 of the way again!",
+  "So it moves three quarters left, and crosses the top edge at two and one quarter, six.": "So it moves 3/4 left, and crosses the top edge at (2¼, 6).",
+  "Now box in the shaded shape. It's three and three quarters wide and three tall.": "Now box in the shaded shape. It's 3¾ wide and 3 tall.",
+  "Three and three quarters times three is eleven and one quarter.": "3¾ × 3 = 11¼",
+  "Two corner triangles in the box aren't shaded. Each one has legs three and three quarters.": "Two corner triangles in the box aren't shaded. Each one has legs 3 and 3/4.",
+  "Each is half of three times three quarters, one and one eighth. Together they make two and one quarter.": "Each is ½ × 3 × 3/4 = 1⅛. Together they make 2¼.",
+  "Eleven and one quarter, minus two and one quarter, leaves…": "11¼ minus 2¼ leaves…",
+  "Here's a faster way. The corner three, three is the exact center of the big square.": "Here's a faster way. The corner (3, 3) is the exact center of the big square.",
+  "Choice B, ten: that's what you'd get if you cut off only one triangle.": "Choice B, 10: that's what you'd get if you cut off only one triangle.",
+  "Eleven and one quarter, minus one and one eighth, is ten and one eighth. Closest to ten, but one triangle short!": "11¼ minus 1⅛ is 10⅛. Closest to 10, but one triangle short!",
+  "Your turn! An eight by eight square has corners zero, zero and eight, eight.": "Your turn! An 8×8 square has corners (0, 0) and (8, 8).",
+  "A tilted square has corners four, four; nine, six; seven, eleven; and two, nine.": "A tilted square has corners (4, 4), (9, 6), (7, 11) and (2, 9).",
+  "Welcome back! The corner four, four is the center of the big square, and it's a right angle.": "Welcome back! The corner (4, 4) is the center of the big square, and it's a right angle.",
+  "The far corner, eight, eight, sits inside the tilted square, so the same quarter trick works.": "The far corner (8, 8) sits inside the tilted square, so the same quarter trick works."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Beto tilts one square over another on grid paper. What area do they share?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a six by six square on a grid, with corners zero, zero and six, six.",
+    "A tilted square has corners three, three; seven, four; six, eight; and two, seven.",
+    "What is the area of the shaded region inside both squares? Nine, ten, twelve, fifteen, or seventeen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we want the overlap: the part that's inside both squares.",
+    "The catch: the tilted sides cross the big square's edges between grid lines."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "chapter": "Solution 1: find the crossings",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, let's find where the tilted sides cross the big square.",
+    "From three, three to seven, four, a side goes four across and one up.",
+    "The right edge is only three across. That's three quarters of the way, so it climbs three quarters of a unit.",
+    "It crosses the right edge at six, three and three quarters.",
+    "The other side goes one left and four up. The top edge is three up: three quarters of the way again!",
+    "So it moves three quarters left, and crosses the top edge at two and one quarter, six."
+   ]
+  },
+  {
+   "id": "sol1-area",
+   "hold": 0.8,
+   "lines": [
+    "Now box in the shaded shape. It's three and three quarters wide and three tall.",
+    "Three and three quarters times three is eleven and one quarter.",
+    "Two corner triangles in the box aren't shaded. Each one has legs three and three quarters.",
+    "Each is half of three times three quarters, one and one eighth. Together they make two and one quarter.",
+    "Eleven and one quarter, minus two and one quarter, leaves…",
+    "Nine! That's choice A."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: swap a triangle",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. The corner three, three is the exact center of the big square.",
+    "Draw one line from the center to the right edge, and one straight up to the top edge.",
+    "They cut off one quarter of the big square: three by three, area nine.",
+    "Compared with the quarter, the shading loses a thin bottom triangle and gains a thin left one.",
+    "Give the left triangle a quarter turn around the center. It lands exactly on the bottom one!",
+    "That works because the tilted corner is a right angle too. Gain equals loss, so it's nine again.",
+    "When to pick this way? When a square corner sits on the center and covers the far corner."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice E, seventeen: that's what you'd get if you took the whole tilted square.",
+    "Four squared plus one squared is seventeen, but part of that square hangs outside.",
+    "Choice C, twelve: that's what you'd get if you counted every grid square the shading touches.",
+    "Some of those squares are only slivers, so counting them whole is too much.",
+    "Choice B, ten: that's what you'd get if you cut off only one triangle.",
+    "Eleven and one quarter, minus one and one eighth, is ten and one eighth. Closest to ten, but one triangle short!",
+    "Choice D, fifteen: that's what you'd get if you took the tilted width, five, times three tall.",
+    "But the tilted square pokes past the right edge, so five is too wide."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: an eight by eight square",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! An eight by eight square has corners zero, zero and eight, eight.",
+    "A tilted square has corners four, four; nine, six; seven, eleven; and two, nine.",
+    "What is the area of the region inside both squares?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! The corner four, four is the center of the big square, and it's a right angle.",
+    "The far corner, eight, eight, sits inside the tilted square, so the same quarter trick works.",
+    "One quarter of sixty-four is…",
+    "Sixteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "So remember: find where the tilted sides cross, then take a box and cut off the triangles.",
+    "And if a square corner sits on the center and covers the far corner, the overlap is a quarter.",
+    "If you got nine, fantastic work!",
+    "Grab grid paper, pin a big square's corner to the center, and turn it. Happy tilting!"
+   ]
+  }
+ ]
+}

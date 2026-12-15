@@ -1,0 +1,158 @@
+{
+ "title": "Divisors of 720 That Leave a Square | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Greta shares seven hundred twenty beads equally. Every share must be a perfect square!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Take a positive divisor d of seven hundred twenty.",
+    "How many choices of d make seven hundred twenty over d a perfect square?",
+    "Is it three, four, six, eight, or thirty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "In Greta's story, d is the number of shares, and seven hundred twenty over d is the size of each share.",
+    "A perfect square is a whole number times itself, like nine, twenty-five, or forty-nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "chapter": "Solution 1: count the shares",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's test one. Ten shares give seventy-two beads each. Seventy-two isn't a square, so ten fails.",
+    "Here's the trick: don't hunt for the number d. Hunt for the share size instead.",
+    "Each good share size is a perfect square that divides seven hundred twenty, and it gives exactly one value of d.",
+    "So we just count the perfect squares that divide seven hundred twenty."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list. One divides everything, so one works. Four works too: seven hundred twenty over four is one hundred eighty.",
+    "Nine works: seven hundred twenty over nine is eighty. Sixteen works: it gives forty-five.",
+    "Twenty-five fails: seven hundred twenty has just a single factor of five. Thirty-six works: it gives twenty.",
+    "Forty-nine, sixty-four, eighty-one, one hundred and one hundred twenty-one don't divide seven hundred twenty evenly. They all fail.",
+    "One hundred forty-four works: seven hundred twenty over one hundred forty-four is five!",
+    "Any bigger square would leave a quotient under five: one, two, three or four.",
+    "Then the square would be seven hundred twenty, three hundred sixty, two hundred forty or one hundred eighty. None of them is a square!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "Count the green squares on our list. The number of good choices for d is…",
+    "Six!",
+    "Greta can make five, twenty, forty-five, eighty, one hundred eighty, or seven hundred twenty shares."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: even powers",
+   "hold": 0.8,
+   "lines": [
+    "Now a faster way. Break seven hundred twenty into primes: two to the fourth, times three squared, times five.",
+    "A number is a perfect square exactly when every prime in it has an even power.",
+    "The share uses the same primes, with powers no bigger than these.",
+    "The power of two can be zero, two, or four. That's three choices.",
+    "The power of three can be zero or two. That's two choices.",
+    "The power of five must be zero, because one is odd. Just one choice.",
+    "Three times two times one is six. Same answer!",
+    "When would you pick this one? When the number is big, and a list of squares would take forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, three, is what you get if you count only the powers of two, and forget the threes.",
+    "Choice B, four, is what you'd get if you wrote seven hundred twenty as eight times nine times ten, then missed the two inside the ten.",
+    "That leaves two cubed, so the power of two is only zero or two. Two times two is four.",
+    "Choice D, eight, is what you'd get if you moved whole blocks.",
+    "Sixteen, nine and five each go whole to the divisor, or whole to the share. Two ways each, eight in all.",
+    "But shares like five or eighty aren't squares, and shares like four or thirty-six get missed.",
+    "Choice E, thirty, counts every divisor of seven hundred twenty, without checking that the share is a square.",
+    "Even d equals one gets counted, and that leaves a share of seven hundred twenty. Not a square!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eighteen hundred",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many divisors d of one thousand eight hundred make one thousand eight hundred over d a perfect square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eighteen hundred: the answer",
+   "hold": 0.8,
+   "lines": [
+    "One thousand eight hundred is two cubed, times three squared, times five squared.",
+    "The power of two can be zero or two. Same for three, and same for five.",
+    "Two choices for each of the three primes. Multiply them, and the count is…",
+    "Eight!",
+    "The squares are one, four, nine, twenty-five, thirty-six, one hundred, two hundred twenty-five and nine hundred."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: flip the question. Count the perfect squares that divide the number.",
+    "Give each prime an even power, up to its power in the number. Then multiply the choices.",
+    "Next time you share snacks, check if every share could be a square. Happy dividing!"
+   ]
+  }
+ ],
+ "captions": {
+  "Now a faster way. Break seven hundred twenty into primes: two to the fourth, times three squared, times five.": "Now a faster way. Break 720 into primes: 2⁴ × 3² × 5.",
+  "One thousand eight hundred is two cubed, times three squared, times five squared.": "1800 is 2³ × 3² × 5².",
+  "Your turn! How many divisors d of one thousand eight hundred make one thousand eight hundred over d a perfect square?": "Your turn! How many divisors d of 1800 make 1800 over d a perfect square?",
+  "Let's make a list. One divides everything, so one works. Four works too: seven hundred twenty over four is one hundred eighty.": "Let's make a list. 1 divides everything, so 1 works. 4 works too: 720 over 4 is 180.",
+  "Twenty-five fails: seven hundred twenty has just a single factor of five. Thirty-six works: it gives twenty.": "25 fails: 720 has just a single factor of 5. 36 works: it gives 20.",
+  "The power of three can be zero or two. That's two choices.": "The power of 3 can be 0 or 2. That's 2 choices.",
+  "The power of five must be zero, because one is odd. Just one choice.": "The power of 5 must be 0, because 1 is odd. Just 1 choice.",
+  "Three times two times one is six. Same answer!": "3 × 2 × 1 = 6. Same answer!",
+  "Choice B, four, is what you'd get if you wrote seven hundred twenty as eight times nine times ten, then missed the two inside the ten.": "Choice B, 4, is what you'd get if you wrote 720 as 8 × 9 × 10, then missed the 2 inside the 10.",
+  "That leaves two cubed, so the power of two is only zero or two. Two times two is four.": "That leaves 2³, so the power of 2 is only 0 or 2. 2 × 2 = 4.",
+  "Sixteen, nine and five each go whole to the divisor, or whole to the share. Two ways each, eight in all.": "16, 9 and 5 each go whole to the divisor, or whole to the share. 2 ways each, 8 in all.",
+  "Even d equals one gets counted, and that leaves a share of seven hundred twenty. Not a square!": "Even d = 1 gets counted, and that leaves a share of 720. Not a square!",
+  "The power of two can be zero or two. Same for three, and same for five.": "The power of 2 can be 0 or 2. Same for 3, and same for 5.",
+  "Two choices for each of the three primes. Multiply them, and the count is…": "2 choices for each of the 3 primes. Multiply them, and the count is…"
+ }
+}

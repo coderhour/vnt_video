@@ -1,0 +1,156 @@
+{
+ "title": "Exactly Three Turns on a 4 by 4 Grid | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style puzzle. A path goes from zero, zero to four, four.": "Here's an AMC 8-style puzzle. A path goes from (0, 0) to (4, 4).",
+  "One then three, two and two, or three then one. Every run gets at least one step.": "1 then 3, 2 and 2, or 3 then 1. Every run gets at least 1 step.",
+  "The big idea: each turn starts a new run. Split each direction's steps with cuts in the gaps.": "The big idea: each turn starts a new run. Split each direction's steps with cuts in the gaps."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Gemma's path turns three times. Would four turns give more paths, or fewer? Guess!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Here's an AMC 8-style puzzle. A path goes from zero, zero to four, four.",
+    "Each step moves one unit right or one unit up.",
+    "How many such paths change direction exactly three times? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Every path has eight steps: four to the right, and four up.",
+    "A turn is a spot where the path switches between right and up.",
+    "Gemma's path goes right, then up, then right, then up. That's three turns.",
+    "Our job: count every path with exactly three turns."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-runs",
+   "chapter": "Solution 1: runs and cuts",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's think in runs. A run is a straight stretch with no turn.",
+    "Three turns cut the path into four runs. They switch back and forth:",
+    "Right, up, right, up. Or up, right, up, right.",
+    "Let's start with a right step. Then there are two right runs and two up runs."
+   ]
+  },
+  {
+   "id": "sol1-cuts",
+   "hold": 0.6,
+   "lines": [
+    "Line up the four right steps. There are three gaps between them.",
+    "One cut in one gap splits them into two runs. Three gaps, so three ways.",
+    "One then three, two and two, or three then one. Every run gets at least one step.",
+    "The four up steps split the same way: three ways.",
+    "Any right split goes with any up split. Three times three is nine paths."
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "hold": 1.2,
+   "lines": [
+    "Now start with an up step. Flip each path across the diagonal.",
+    "Rights become ups, and ups become rights. That's nine more paths.",
+    "Nine that start right, nine that start up. So the number of paths is… <short pause>",
+    "Eighteen! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one dot, two paths",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Look at the middle corner, the second of the three turns.",
+    "Starting right, it's where the path stops going up and turns right.",
+    "That corner always lands on one of the nine dots inside the grid.",
+    "Every run needs at least one step, so that corner can never sit on the edge.",
+    "And each inside dot makes one path: right, then up to the dot, then right, then up.",
+    "Starting up works the same way. Two paths per dot, nine dots: eighteen again!",
+    "When would you pick this one? When counting dots is easier than splitting steps."
+   ]
+  },
+  {
+   "id": "payoff",
+   "chapter": "Gemma's question: four turns",
+   "hold": 1,
+   "lines": [
+    "Now Gemma's question. Start right, and four turns make five runs: three right, two up.",
+    "Two cuts in the three gaps of the right steps: three ways. The ups: three ways. That's nine.",
+    "If we start up, that gives nine more. Eighteen again, so it's a tie!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice B, nine, counts only the paths that start with a right step.",
+    "Choice A, six, is what you'd get with only three runs. That's just two turns.",
+    "Choice C, twelve: that's what you'd get if you added three plus three, then doubled.",
+    "Choice E, thirty-six: what you'd get if you doubled for the first step, then for the last.",
+    "But the first step decides the last.",
+    "A path with four straight stretches that starts right always ends going up."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a six by three grid",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now the path ends at six across and three up, with exactly three turns.",
+    "How many paths?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six by three: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Start right. Six right steps have five gaps: five ways.",
+    "Three up steps have two gaps: two ways.",
+    "Five times two is ten. Starting up, the steps split the same way: ten more.",
+    "So the number of paths is… <short pause>",
+    "Twenty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: each turn starts a new run. Split each direction's steps with cuts in the gaps.",
+    "Then multiply, and count both starting directions.",
+    "Sketch a path with five turns tonight, then count its runs. Until next time!"
+   ]
+  }
+ ]
+}

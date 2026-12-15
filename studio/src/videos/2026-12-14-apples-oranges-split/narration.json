@@ -1,0 +1,154 @@
+{
+ "title": "Share 6 Apples and 6 Oranges, 4 Pieces Each | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ann, Ben and Cy split a bowl of apples and oranges. Count every fair split!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. Ann, Ben and Cy share some fruit.",
+    "Six identical apples and six identical oranges, and each kid gets exactly four pieces.",
+    "In how many ways can the fruit be shared?",
+    "Seven, nineteen, twenty-eight, forty-nine, or seven hundred eighty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The apples all look alike, so only HOW MANY each kid gets matters. Same for the oranges.",
+    "Three kids with four pieces each makes twelve pieces. That's all the fruit, none left over."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-forced",
+   "chapter": "Solution 1: list by Ann's apples",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's hand out the apples first, and watch what happens.",
+    "Say Ann gets one apple. She needs four pieces, so she MUST get three oranges.",
+    "Once the apples are shared, each kid's oranges are fixed: four, minus their apples.",
+    "So we only count the ways to share the apples. But careful, there's a catch."
+   ]
+  },
+  {
+   "id": "sol1-limit",
+   "hold": 0.6,
+   "lines": [
+    "Could Ann take five apples? Then she'd need minus one orange. Impossible!",
+    "So each kid gets zero to four apples, and the three amounts add up to six."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.8,
+   "lines": [
+    "Let's make a list, sorted by how many apples Ann gets.",
+    "If Ann gets zero, Ben and Cy must split all six, at most four each.",
+    "Two and four, three and three, or four and two. That's three ways.",
+    "If Ann gets one, they split five: one and four, up to four and one. Four ways.",
+    "With two for Ann, they split four: zero and four, up to four and zero. Five ways.",
+    "Three for Ann leaves three to split: four ways. Four for Ann leaves two: three ways.",
+    "Add them up: three plus four plus five plus four plus three makes…",
+    "Nineteen ways! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count all, remove the bad ones",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. First, forget the limit of four apples.",
+    "Line up six apples and two dividers: eight spots. Pick two spots for the dividers.",
+    "Eight choose two is eight times seven over two: twenty-eight ways.",
+    "Now the bad shares. If Ann gets too many: six, zero, zero, or five, one, zero, or five, zero, one.",
+    "That's three bad ways for each kid. Two kids can't both get five, so three times three is nine.",
+    "Twenty-eight minus nine leaves…",
+    "Nineteen, again!",
+    "See the drop? The four-piece rule took ways AWAY, from twenty-eight down to nineteen!",
+    "When would you pick this way? When the list would get too long to write."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Twenty-eight forgets the limit, so it lets Ann take six apples and minus two oranges.",
+    "Seven hundred eighty-four is twenty-eight times twenty-eight: apples and oranges shared separately.",
+    "But the oranges aren't free. Once the apples are shared, the oranges have no choice left.",
+    "Seven is what you'd get if you forgot the limit AND who gets which, listing splits like four, one, one.",
+    "Forty-nine is what you'd get from seven apple splits times seven orange splits."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five apples, seven oranges",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Ann, Ben and Cy now share five apples and seven oranges.",
+    "Each kid still gets exactly four pieces. In how many ways can they share?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five apples: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! The apples decide again: each kid gets zero to four, adding up to five.",
+    "With no limit: five apples, two dividers, seven spots. Seven choose two is twenty-one.",
+    "The only bad share is one kid taking all five. That's three bad ways.",
+    "Twenty-one minus three leaves…",
+    "Eighteen ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when every kid's total is fixed, share the first kind. The second kind is forced.",
+    "Then check the limit: nobody can take more of one kind than their total.",
+    "Packing lunch boxes tomorrow? Count the apples first. Have fun packing!"
+   ]
+  }
+ ],
+ "captions": {
+  "Now the bad shares. If Ann gets too many: six, zero, zero, or five, one, zero, or five, zero, one.": "Now the bad shares. If Ann gets too many: 6, 0, 0 or 5, 1, 0 or 5, 0, 1.",
+  "If Ann gets one, they split five: one and four, up to four and one. Four ways.": "If Ann gets 1, they split 5: 1 and 4, up to 4 and 1. 4 ways.",
+  "With two for Ann, they split four: zero and four, up to four and zero. Five ways.": "With 2 for Ann, they split 4: 0 and 4, up to 4 and 0. 5 ways.",
+  "If Ann gets zero, Ben and Cy must split all six, at most four each.": "If Ann gets 0, Ben and Cy must split all 6, at most 4 each.",
+  "So each kid gets zero to four apples, and the three amounts add up to six.": "So each kid gets 0 to 4 apples, and the 3 amounts add up to 6.",
+  "Welcome back! The apples decide again: each kid gets zero to four, adding up to five.": "Welcome back! The apples decide again: each kid gets 0 to 4, adding up to 5.",
+  "Say Ann gets one apple. She needs four pieces, so she MUST get three oranges.": "Say Ann gets 1 apple. She needs 4 pieces, so she MUST get 3 oranges.",
+  "Could Ann take five apples? Then she'd need minus one orange. Impossible!": "Could Ann take 5 apples? Then she'd need −1 orange. Impossible!",
+  "Now the traps. Twenty-eight forgets the limit, so it lets Ann take six apples and minus two oranges.": "Now the traps. 28 forgets the limit, so it lets Ann take 6 apples and −2 oranges.",
+  "Seven is what you'd get if you forgot the limit AND who gets which, listing splits like four, one, one.": "7 is what you'd get if you forgot the limit AND who gets which, listing splits like 4, 1, 1."
+ }
+}

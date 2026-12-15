@@ -1,0 +1,151 @@
+{
+ "title": "AMC 8 Practice: Tiling a Square Frame of Eight Squares",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Can you beat Dina? She's counting every way to tile this square frame."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Our AMC 8-style question: a square frame is made of eight unit squares around an empty center.",
+    "We cover it with one by one tiles and one by two tiles, with no gaps or overlaps. Same-size tiles look alike.",
+    "In how many ways can this be done? Thirty-four, forty-two, forty-seven, fifty-five, or eighty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The crossed-out center isn't part of the frame. Each square touches two others: a loop!",
+    "Same-size tiles look alike, so a tiling is just a choice of where the dominoes go."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-strip",
+   "chapter": "Solution 1: warm up on a strip",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Loops are tricky, so let's warm up on a straight strip of squares.",
+    "A strip of one square has one tiling. A strip of two has two: two singles, or one domino.",
+    "For a longer strip, look at the last tile. It's a single square, or a domino.",
+    "A single leaves a strip one shorter. A domino leaves a strip two shorter.",
+    "So each count adds up the two counts just before it. Two plus one is three. Three plus two is five.",
+    "Then eight, thirteen, twenty-one, and thirty-four for a strip of eight."
+   ]
+  },
+  {
+   "id": "sol1-corner",
+   "hold": 1.2,
+   "lines": [
+    "Now back to the loop. Pick the top left corner square and ask: what covers it?",
+    "Case one: a single tile. Take it away, and the other seven squares make a straight strip.",
+    "A strip of seven has twenty-one tilings.",
+    "Case two: a domino joins the corner to the square on its right. Six squares are left, in a strip.",
+    "That's thirteen tilings.",
+    "Case three: a domino joins the corner to the square below it. Again a strip of six: thirteen more.",
+    "Every tiling is in exactly one case. Add them: twenty-one plus thirteen plus thirteen.",
+    "Forty-seven tilings! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: cut the loop",
+   "hold": 0.8,
+   "lines": [
+    "Another way: snip the loop at one seam, between the top left corner and its right neighbor.",
+    "Either no tile crosses that seam, or one domino sits right across it.",
+    "No tile crossing? Then the loop opens into a straight strip of eight: thirty-four tilings.",
+    "A domino across the seam? It uses one square on each side, leaving a strip of six: thirteen tilings.",
+    "Thirty-four plus thirteen is forty-seven again.",
+    "When would you pick this one? When you want only two cases, not three."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Thirty-four is the trap. It treats the frame as a straight strip of eight.",
+    "But the frame is a loop. The last square touches the first, so a domino can wrap around.",
+    "Fifty-five is what you'd get if a domino across the seam left a strip of seven: thirty-four plus twenty-one.",
+    "But that domino covers a square on each side of the seam, so only six squares are left.",
+    "Eighty-one is what you'd get if you tiled each side of three squares on its own, three ways each.",
+    "Three times three times three times three is eighty-one. But each corner square sits on two sides, so it gets counted twice.",
+    "Forty-two adds eight to thirty-four: one lone domino on each of the eight seams.",
+    "But seven of those are already in the thirty-four. Only the seam we cut is new, and it brings thirteen, not one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger frame",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the frame is twelve unit squares around a two by two hole.",
+    "Same tiles, same rules. In how many ways can you tile it?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Bigger frame: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Pick the top left corner again. A single tile there leaves a strip of eleven.",
+    "Keep the strip list going: fifty-five, eighty-nine, then one hundred forty-four for a strip of eleven.",
+    "A domino to the right, or one below, leaves a strip of ten: eighty-nine tilings each.",
+    "One hundred forty-four plus eighty-nine plus eighty-nine.",
+    "Three hundred twenty-two ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: a loop is a strip with its ends joined.",
+    "Pick one spot, split into cases, and each case opens into a straight strip you can count.",
+    "Next time you spot a picture frame, picture the tiles going around. See you around the loop!"
+   ]
+  }
+ ],
+ "captions": {
+  "We cover it with one by one tiles and one by two tiles, with no gaps or overlaps. Same-size tiles look alike.": "We cover it with 1×1 tiles and 1×2 tiles, with no gaps or overlaps. Same-size tiles look alike.",
+  "Three times three times three times three is eighty-one. But each corner square sits on two sides, so it gets counted twice.": "3 × 3 × 3 × 3 is 81. But each corner square sits on two sides, so it gets counted twice.",
+  "Your turn! Now the frame is twelve unit squares around a two by two hole.": "Your turn! Now the frame is 12 unit squares around a 2×2 hole.",
+  "A strip of one square has one tiling. A strip of two has two: two singles, or one domino.": "A strip of 1 square has 1 tiling. A strip of 2 has 2: 2 singles, or 1 domino.",
+  "Case one: a single tile. Take it away, and the other seven squares make a straight strip.": "Case 1: a single tile. Take it away, and the other 7 squares make a straight strip.",
+  "Case two: a domino joins the corner to the square on its right. Six squares are left, in a strip.": "Case 2: a domino joins the corner to the square on its right. 6 squares are left, in a strip.",
+  "Case three: a domino joins the corner to the square below it. Again a strip of six: thirteen more.": "Case 3: a domino joins the corner to the square below it. Again a strip of 6: 13 more.",
+  "A single leaves a strip one shorter. A domino leaves a strip two shorter.": "A single leaves a strip 1 shorter. A domino leaves a strip 2 shorter.",
+  "Every tiling is in exactly one case. Add them: twenty-one plus thirteen plus thirteen.": "Every tiling is in exactly 1 case. Add them: 21 + 13 + 13.",
+  "Thirty-four plus thirteen is forty-seven again.": "34 + 13 is 47 again.",
+  "One hundred forty-four plus eighty-nine plus eighty-nine.": "144 + 89 + 89.",
+  "So each count adds up the two counts just before it. Two plus one is three. Three plus two is five.": "So each count adds up the 2 counts just before it. 2 plus 1 is 3. 3 plus 2 is 5.",
+  "Forty-two adds eight to thirty-four: one lone domino on each of the eight seams.": "42 adds 8 to 34: one lone domino on each of the 8 seams.",
+  "But seven of those are already in the thirty-four. Only the seam we cut is new, and it brings thirteen, not one.": "But 7 of those are already in the 34. Only the seam we cut is new, and it brings 13, not 1."
+ }
+}

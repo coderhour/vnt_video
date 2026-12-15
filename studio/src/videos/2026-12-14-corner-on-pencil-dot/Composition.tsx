@@ -1,0 +1,1146 @@
+import { createContext, useContext } from 'react';
+import { Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { clamp, ease, fadeUp, pop } from '../../lib/anim';
+import { Explainer, at, type Scene, type SceneComponent, type Timeline } from '../../lib/Explainer';
+import { Countdown } from '../../lib/PauseCard';
+import { SignOff } from '../../lib/Brand';
+import { Tex } from '../../lib/Tex';
+import { Confetti, Mark } from '../../lib/ui';
+import { C } from '../../lib/theme';
+import { ThumbFrame } from '../../lib/Thumb';
+import WORDS from './words.json';
+
+export const SLUG = '2026-12-14-corner-on-pencil-dot';
+const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
+const TICK = staticFile(`${SLUG}/sfx/fs-668355.mp3`);
+
+const T = String.raw;
+const INF = 1e9;
+const GRN = C.primary;
+const OK = C.green;
+const VIO = C.violet;
+const VT = 'rgba(123, 97, 255, 0.16)';
+const AMB = C.amber;
+const RED = C.red;
+const MET = '#8d9ab3';
+const NEU = '#e8eaf1';
+
+type Words = Record<string, [string, number][]>;
+const WS = (s: Scene, i: number): [string, number][] =>
+  (WORDS as unknown as Words)[`${s.id}:${i}`].flatMap(([w, t]) => w.split('-').map((x) => [x, t] as [string, number]));
+
+/** Scene-relative frame of a spoken phrase in line i (word timing from the WAV's voiced segments, words.json). */
+const wf = (s: Scene, i: number, phrase: string, skip = 0, off = 0, nth = 0) => {
+  const ws = WS(s, i);
+  const toks = phrase.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+  let seen = 0;
+  for (let k = 0; k + toks.length <= ws.length; k++) {
+    if (toks.every((t, j) => ws[k + j][0] === t)) {
+      if (seen++ < nth) continue;
+      return s.lines[i].from + ws[k + skip][1] + off;
+    }
+  }
+  throw new Error(`phrase "${phrase}" not in line ${i} of ${s.id}`);
+};
+/** Frames of a run of spoken words in order (other words in between are skipped); `after` = a phrase to start behind. */
+const sq = (s: Scene, i: number, words: string, after?: string) => {
+  const ws = WS(s, i);
+  let cur = 0;
+  if (after) {
+    const toks = after.toLowerCase().split(/[^a-z0-9']+/).filter(Boolean);
+    for (let k = 0; k + toks.length <= ws.length; k++) {
+      if (toks.every((t, j) => ws[k + j][0] === t)) { cur = k + toks.length; break; }
+    }
+    if (!cur) throw new Error(`after "${after}" not in line ${i} of ${s.id}`);
+  }
+  return words.split(' ').map((w) => {
+    let k = cur;
+    while (k < ws.length && ws[k][0] !== w) k++;
+    if (k >= ws.length) throw new Error(`word "${w}" not found in line ${i} of ${s.id}`);
+    cur = k + 1;
+    return s.lines[i].from + ws[k][1];
+  });
+};
+/** Frame just after the last spoken word of line i (answer chimes go here). */
+const lineEnd = (s: Scene, i: number) => {
+  const ws = WS(s, i);
+  return Math.min(s.lines[i].from + s.lines[i].frames - 4, s.lines[i].from + ws[ws.length - 1][1] + 14);
+};
+
+const gc = (s: string | number) => T`\textcolor{#0cc281}{${s}}`;
+const vc = (s: string | number) => T`\textcolor{#7b61ff}{${s}}`;
+const rc = (s: string | number) => T`\textcolor{#ef4343}{${s}}`;
+const W = (t: string) => <span>{t}</span>;
+
+// ---------- building blocks ----------
+const Eq: React.FC<{ x: number; y: number; start: number; end?: number; tex: string; size?: number; color?: string; center?: boolean }> = ({
+  x, y, start, end = INF, tex, size = 56, color = C.ink, center = false,
+}) => {
+  const f = useCurrentFrame();
+  if (f < start || f >= end) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, whiteSpace: 'nowrap', transform: `translate(${center ? '-50%' : '0'}, ${(1 - ease(f, start, 12)) * 16}px)`, opacity: ease(f, start, 10) * (1 - ease(f, end - 7, 7)) }}>
+      <Tex tex={tex} size={size} color={color} />
+    </div>
+  );
+};
+
+type Part = [string | React.ReactNode, number];
+/** Several parts on one baseline, each fading in at its own frame (a total shows only when said). Strings are KaTeX. */
+const EqSplit: React.FC<{ x: number; y: number; parts: Part[]; size?: number; center?: boolean; color?: string; lastColor?: string; end?: number }> = ({
+  x, y, parts, size = 60, center = false, color = C.ink, lastColor, end = INF,
+}) => {
+  const f = useCurrentFrame();
+  if (f < parts[0][1] || f >= end) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, whiteSpace: 'nowrap', display: 'flex', gap: 12, alignItems: 'center', transform: `translateX(${center ? '-50%' : '0'})`, opacity: 1 - ease(f, end - 7, 7) }}>
+      {parts.map(([t, s], i) => (
+        <span key={i} style={{ display: 'inline-block', opacity: ease(f, s, 8), transform: `translateY(${(1 - ease(f, s, 10)) * 14}px)`, fontSize: Math.max(48, size * 0.78), fontWeight: 800, color: C.ink }}>
+          {typeof t === 'string' ? <Tex tex={t} size={size} color={i === parts.length - 1 && lastColor ? lastColor : color} /> : t}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+const Chip: React.FC<{ x: number; y: number; start: number; end?: number; color: string; size?: number; center?: boolean; soft?: boolean; children: React.ReactNode }> = ({
+  x, y, start, end = INF, color, size = 48, center = false, soft = false, children,
+}) => {
+  const f = useCurrentFrame();
+  if (f < start || f >= end) return null;
+  const p = pop(f, start);
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, transform: `translateX(${center ? '-50%' : '0'}) scale(${p})`, transformOrigin: center ? '50% 50%' : '0 50%', opacity: ease(f, start, 6) * (1 - ease(f, end - 7, 7)), whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 14,
+      background: soft ? '#fff' : color, color: soft ? color : '#fff', border: soft ? `4px solid ${color}` : 'none', borderRadius: 999, padding: '8px 28px', fontSize: size, fontWeight: 900, boxShadow: '0 4px 14px rgba(30,40,80,0.10)' }}>
+      {children}
+    </div>
+  );
+};
+
+const Label: React.FC<{ x: number; y: number; start: number; end?: number; size?: number; color?: string; weight?: number; center?: boolean; w?: number; children: React.ReactNode }> = ({
+  x, y, start, end = INF, size = 48, color = C.ink, weight = 800, center = true, w, children,
+}) => {
+  const f = useCurrentFrame();
+  if (f < start || f >= end) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, transform: `translateX(${center ? '-50%' : '0'})`, whiteSpace: w ? 'normal' : 'nowrap', lineHeight: 1.2, fontSize: size, fontWeight: weight, color, opacity: ease(f, start, 10) * (1 - ease(f, end - 7, 7)) }}>{children}</div>
+  );
+};
+
+const Strike: React.FC<{ x: number; y: number; w: number; start: number; end?: number }> = ({ x, y, w, start, end = INF }) => {
+  const f = useCurrentFrame();
+  if (f < start || f >= end) return null;
+  return <div style={{ position: 'absolute', left: x, top: y, width: w * ease(f, start, 12), height: 10, borderRadius: 5, background: RED, transform: 'rotate(-2deg)', transformOrigin: '0 50%' }} />;
+};
+
+const Card: React.FC<{ x: number; y: number; w: number; h: number; start: number; end?: number; color?: string }> = ({ x, y, w, h, start, end = INF, color = RED }) => {
+  const f = useCurrentFrame();
+  if (f < start || f >= end) return null;
+  return <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', background: '#fff', border: `6px solid ${color}`, borderRadius: 30, boxShadow: '0 6px 24px rgba(30,40,80,0.08)', opacity: ease(f, start, 8) * (1 - ease(f, end - 7, 7)) }} />;
+};
+
+/** A group that fades in at `from` and out at `to`. */
+const Win: React.FC<{ from?: number; to?: number; children: React.ReactNode }> = ({ from = 0, to = INF, children }) => {
+  const f = useCurrentFrame();
+  if (f < from - 1 || f >= to) return null;
+  const o = ease(f, from, 10) * (1 - ease(f, to - 8, 8));
+  return <div style={{ position: 'absolute', inset: 0, opacity: o }}>{children}</div>;
+};
+
+const Badge: React.FC<{ x: number; y: number; value: string; start: number }> = ({ x, y, value, start }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  const s = pop(f, start);
+  return (
+    <div style={{ position: 'absolute', left: x - 120, top: y - 120, width: 240, height: 240, borderRadius: '50%', background: OK, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: value.length > 2 ? 100 : 120, fontWeight: 900, transform: `scale(${s})`, boxShadow: '0 16px 40px rgba(33, 196, 93, 0.35)' }}>
+      {value}
+    </div>
+  );
+};
+const Chime: React.FC<{ start: number }> = ({ start }) => (
+  <Sequence from={start} durationInFrames={60} layout="none">
+    <Audio src={CHIME} volume={0.3} />
+  </Sequence>
+);
+
+/** The hidden letters: italic, brand violet. */
+const V: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: VIO, fontStyle: 'italic', fontWeight: 900 }}>{children}</span>;
+
+// ======================= geometry (units: side 12, 56 px per unit, y up) =======================
+type P2 = [number, number];
+type Pts = { M: P2; E: P2; F: P2; G: P2; Dp: P2; T: P2 };
+// Off-scale before the pause on purpose (an exact fold always measures 2 x side), exact after.
+const MAIN_PRE: Pts = { M: [3, 0], E: [12, 3.28], F: [0, 11.68], G: [0, 8.24], Dp: [-1.1, 11.28], T: [0.48, 8.64] };
+const MAIN_EX: Pts = { M: [3, 0], E: [12, 2.625], F: [0, 11.625], G: [0, 72 / 7], Dp: [-0.36, 11.52], T: [0.48, 8.64] };
+const VAR_PRE: Pts = { M: [6, 0], E: [12, 5.4], F: [0, 10.75], G: [0, 6.66], Dp: [-2.03, 8.92], T: [0, 0] };
+const VAR_EX: Pts = { M: [6, 0], E: [12, 4.5], F: [0, 10.5], G: [0, 8], Dp: [-1.2, 9.6], T: [0, 0] };
+const U = (p: P2): P2 => [260 + 56 * p[0], 780 - 56 * p[1]];
+const lerp2 = (a: P2, b: P2, t: number): P2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+type PF = (q: Pts) => P2;
+const fixU = (p: P2): PF => () => U(p);
+const fixPx = (x: number, y: number): PF => () => [x, y];
+const cA = fixU([0, 0]);
+const cB = fixU([12, 0]);
+const cC = fixU([12, 12]);
+const cD = fixU([0, 12]);
+const pM: PF = (q) => U(q.M);
+const pE: PF = (q) => U(q.E);
+const pF: PF = (q) => U(q.F);
+const pG: PF = (q) => U(q.G);
+const pDp: PF = (q) => U(q.Dp);
+const pT: PF = (q) => U(q.T);
+const mid = (a: PF, b: PF, t = 0.5): PF => (q) => lerp2(a(q), b(q), t);
+const EX = -100; // morph start: already exact
+const TEAL = '#0aa5a5';
+const CREAM = '#fff8e8';
+const FLAP = '#ece8ff';
+const RX = 1100;
+
+type Cfg = { v: 'main' | 'var'; m0: number; s: number };
+const Ctx = createContext<Cfg>({ v: 'main', m0: INF, s: 1 });
+
+const usePts = (): Pts => {
+  const f = useCurrentFrame();
+  const { v, m0 } = useContext(Ctx);
+  const m = ease(f, m0, 18);
+  const a = v === 'main' ? MAIN_PRE : VAR_PRE;
+  const b = v === 'main' ? MAIN_EX : VAR_EX;
+  const o = {} as Pts;
+  (Object.keys(a) as (keyof Pts)[]).forEach((k) => {
+    o[k] = lerp2(a[k], b[k], m);
+  });
+  return o;
+};
+
+/** Figure layer: everything inside is in the 1920x1080 frame's px, optionally zoomed. */
+const Fig: React.FC<{ v?: 'main' | 'var'; m0?: number; s?: number; tx?: number; ty?: number; children?: React.ReactNode }> = ({ v = 'main', m0 = INF, s = 1, tx = 0, ty = 0, children }) => (
+  <Ctx.Provider value={{ v, m0, s }}>
+    <div style={{ position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `translate(${tx}px, ${ty}px) scale(${s})`, transformOrigin: '0 0' }}>{children}</div>
+  </Ctx.Provider>
+);
+
+const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }}>
+    {children}
+  </svg>
+);
+
+const mixc = (a: [number, number, number], b: [number, number, number], t: number) => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(',')})`;
+
+/** The origami sheet (cream), the folded flap (purple), the dashed ghost of the folded-away corner, the crease, the folded edge. */
+const Paper: React.FC<{ fold?: number; dur?: number }> = ({ fold = -1000, dur = 30 }) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  const p = ease(f, fold, dur);
+  const { E, F } = q;
+  const dx = F[0] - E[0];
+  const dy = F[1] - E[1];
+  const L2 = dx * dx + dy * dy;
+  const move = (P: P2, target: P2): P2 => {
+    const t = ((P[0] - E[0]) * dx + (P[1] - E[1]) * dy) / L2;
+    const fx = E[0] + t * dx;
+    const fy = E[1] + t * dy;
+    const d0 = P[0] - fx;
+    const d1 = P[1] - fy;
+    const k = Math.cos(Math.PI * p);
+    return [fx + d0 * k + (target[0] - (fx - d0)) * p, fy + d1 * k + (target[1] - (fy - d1)) * p];
+  };
+  const Cp = move([12, 12], q.M);
+  const Dq = move([0, 12], q.Dp);
+  const pl = (pts: P2[]) => pts.map((a) => U(a).join(',')).join(' ');
+  const b = Math.min(1, Math.max(0, (p - 0.4) / 0.2));
+  const m = U(q.M);
+  const dd = U(q.Dp);
+  return (
+    <Svg>
+      <polygon points={pl([[0, 0], [12, 0], E, F])} fill={CREAM} stroke="#333" strokeWidth={5} strokeLinejoin="round" />
+      <polygon points={pl([E, [12, 12], [0, 12], F])} fill="none" stroke="#9aa3b8" strokeWidth={3} strokeDasharray="12 10" opacity={ease(f, fold + dur * 0.5, 14) * 0.8} />
+      <polygon points={pl([E, Cp, Dq, F])} fill={mixc([255, 248, 232], [236, 232, 255], b)} stroke={b > 0.5 ? VIO : '#333'} strokeWidth={5} strokeLinejoin="round" />
+      <line x1={U(E)[0]} y1={U(E)[1]} x2={U(F)[0]} y2={U(F)[1]} stroke={VIO} strokeWidth={4} strokeDasharray="16 10" opacity={0.35 + 0.65 * p} />
+      <line x1={m[0]} y1={m[1]} x2={dd[0]} y2={dd[1]} stroke="#5b3fe0" strokeWidth={5} strokeLinecap="round" opacity={ease(f, fold + dur - 6, 8)} />
+      <circle cx={m[0]} cy={m[1]} r={10} fill="#6b7280" stroke="#fff" strokeWidth={3} />
+    </Svg>
+  );
+};
+
+const Pencil: React.FC<{ start?: number; end?: number }> = ({ start = 0, end = INF }) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  if (f >= end) return null;
+  const [x, y] = U(q.M);
+  return (
+    <Svg>
+      <g transform={`translate(${x} ${y}) rotate(-50)`} opacity={ease(f, start, 10) * (1 - ease(f, end - 8, 8))}>
+        <polygon points="0,0 40,-16 190,-16 190,16 40,16" fill="#f5a524" stroke="#b9770e" strokeWidth={3} strokeLinejoin="round" />
+        <polygon points="0,0 40,-16 40,16" fill="#f3d2a2" stroke="#b9770e" strokeWidth={3} strokeLinejoin="round" />
+        <polygon points="0,0 12,-5 12,5" fill="#333" />
+        <rect x={190} y={-16} width={26} height={32} rx={6} fill="#f87171" stroke="#b9770e" strokeWidth={3} />
+      </g>
+    </Svg>
+  );
+};
+
+const Ring: React.FC<{ at: PF; start: number; color?: string }> = ({ at, start, color = AMB }) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  const t = (f - start) / 26;
+  if (t < 0 || t > 1) return null;
+  const [x, y] = at(q);
+  return (
+    <Svg>
+      <circle cx={x} cy={y} r={12 + 46 * t} fill="none" stroke={color} strokeWidth={6} opacity={1 - t} />
+    </Svg>
+  );
+};
+
+/** A segment that draws itself; optional equal-tick marks, arrow heads, a dash pattern. */
+const Sg: React.FC<{ a: PF; b: PF; start?: number; end?: number; color?: string; w?: number; dash?: string; ticks?: number; arrow?: 'end' | 'both'; dur?: number; op?: number }> = ({
+  a, b, start = -100, end = INF, color = VIO, w = 6, dash, ticks = 0, arrow, dur = 14, op = 1,
+}) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  if (f < start || f >= end) return null;
+  const A = a(q);
+  const B = b(q);
+  const p = ease(f, start, dur);
+  const X: P2 = [A[0] + (B[0] - A[0]) * p, A[1] + (B[1] - A[1]) * p];
+  const L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
+  const u: P2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L];
+  const n: P2 = [-u[1], u[0]];
+  const o = op * ease(f, start, 6) * (1 - ease(f, end - 7, 7));
+  const md: P2 = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+  const head = (P: P2, d: number) => `${P[0]},${P[1]} ${P[0] - u[0] * 26 * d + n[0] * 13},${P[1] - u[1] * 26 * d + n[1] * 13} ${P[0] - u[0] * 26 * d - n[0] * 13},${P[1] - u[1] * 26 * d - n[1] * 13}`;
+  return (
+    <Svg>
+      <g opacity={o}>
+        <line x1={A[0]} y1={A[1]} x2={X[0]} y2={X[1]} stroke={color} strokeWidth={w} strokeLinecap="round" strokeDasharray={dash} />
+        {p > 0.7 &&
+          ticks > 0 &&
+          Array.from({ length: ticks }, (_, k) => {
+            const off = (k - (ticks - 1) / 2) * 16;
+            const cx = md[0] + u[0] * off;
+            const cy = md[1] + u[1] * off;
+            return <line key={k} x1={cx + n[0] * 17} y1={cy + n[1] * 17} x2={cx - n[0] * 17} y2={cy - n[1] * 17} stroke={color} strokeWidth={6} strokeLinecap="round" />;
+          })}
+        {arrow && p > 0.9 && <polygon points={head(B, 1)} fill={color} />}
+        {arrow === 'both' && p > 0.9 && <polygon points={head(A, -1)} fill={color} />}
+      </g>
+    </Svg>
+  );
+};
+
+const Poly: React.FC<{ pts: PF[]; to?: PF[]; mstart?: number; mdur?: number; fill?: string; fo?: number; stroke?: string; sw?: number; dash?: string; closed?: boolean; start?: number; end?: number }> = ({
+  pts, to, mstart = 0, mdur = 30, fill = 'none', fo = 0.25, stroke = 'none', sw = 5, dash, closed = true, start = -100, end = INF,
+}) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  if (f < start || f >= end) return null;
+  const k = to ? ease(f, mstart, mdur) : 0;
+  const P = pts.map((pf, i) => (to ? lerp2(pf(q), to[i](q), k) : pf(q)));
+  const s = P.map((a) => a.join(',')).join(' ');
+  const o = ease(f, start, 10) * (1 - ease(f, end - 7, 7));
+  return (
+    <Svg>
+      {closed ? (
+        <polygon points={s} fill={fill} fillOpacity={fo} stroke={stroke} strokeWidth={sw} strokeDasharray={dash} strokeLinejoin="round" opacity={o} />
+      ) : (
+        <polyline points={s} fill="none" stroke={stroke} strokeWidth={sw} strokeDasharray={dash} strokeLinejoin="round" strokeLinecap="round" opacity={o} />
+      )}
+    </Svg>
+  );
+};
+
+const Dt: React.FC<{ at: PF; start?: number; end?: number; color?: string; r?: number; hollow?: boolean }> = ({ at, start = -100, end = INF, color = VIO, r = 10, hollow }) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  if (f < start || f >= end) return null;
+  const [x, y] = at(q);
+  return (
+    <Svg>
+      <circle cx={x} cy={y} r={r * Math.min(1, pop(f, start))} fill={hollow ? 'none' : color} stroke={hollow ? color : '#fff'} strokeWidth={hollow ? 4 : 3} strokeDasharray={hollow ? '6 6' : undefined} opacity={1 - ease(f, end - 7, 7)} />
+    </Svg>
+  );
+};
+
+const unit = (a: P2, b: P2): P2 => {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  return [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+};
+/** Square-corner mark at vertex v between the rays toward a and b. */
+const RA: React.FC<{ v: PF; a: PF; b: PF; size?: number; color?: string; start?: number; end?: number }> = ({ v, a, b, size = 34, color = VIO, start = -100, end = INF }) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  if (f < start || f >= end) return null;
+  const V0 = v(q);
+  const u1 = unit(V0, a(q));
+  const u2 = unit(V0, b(q));
+  const pts = [[V0[0] + u1[0] * size, V0[1] + u1[1] * size], [V0[0] + (u1[0] + u2[0]) * size, V0[1] + (u1[1] + u2[1]) * size], [V0[0] + u2[0] * size, V0[1] + u2[1] * size]];
+  return (
+    <Svg>
+      <polyline points={pts.map((a2) => a2.join(',')).join(' ')} fill="none" stroke={color} strokeWidth={6} strokeLinejoin="miter" opacity={ease(f, start, 8) * (1 - ease(f, end - 7, 7))} />
+    </Svg>
+  );
+};
+/** Angle arc at vertex v between the rays toward a and b. */
+const Arc: React.FC<{ v: PF; a: PF; b: PF; r?: number; color?: string; start?: number; end?: number; w?: number }> = ({ v, a, b, r = 90, color = GRN, start = -100, end = INF, w = 8 }) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  if (f < start || f >= end) return null;
+  const V0 = v(q);
+  const u1 = unit(V0, a(q));
+  const u2 = unit(V0, b(q));
+  const cross = u1[0] * u2[1] - u1[1] * u2[0];
+  const d = `M ${V0[0] + u1[0] * r} ${V0[1] + u1[1] * r} A ${r} ${r} 0 0 ${cross > 0 ? 1 : 0} ${V0[0] + u2[0] * r} ${V0[1] + u2[1] * r}`;
+  return (
+    <Svg>
+      <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" opacity={ease(f, start, 8) * (1 - ease(f, end - 7, 7))} />
+    </Svg>
+  );
+};
+
+/** A label on the figure: its point plus an offset, always drawn at >= 48 px on screen whatever the zoom. */
+const Lbl: React.FC<{ at: PF; dx?: number; dy?: number; start?: number; end?: number; size?: number; color?: string; weight?: number; tex?: string; children?: React.ReactNode }> = ({
+  at, dx = 0, dy = 0, start = -100, end = INF, size = 52, color = C.ink, weight = 900, tex, children,
+}) => {
+  const f = useCurrentFrame();
+  const q = usePts();
+  const { s } = useContext(Ctx);
+  if (f < start || f >= end) return null;
+  const [x, y] = at(q);
+  const sz = size / s;
+  return (
+    <div style={{ position: 'absolute', left: x + dx, top: y + dy, transform: 'translate(-50%, -50%)', fontSize: sz, fontWeight: weight, color, whiteSpace: 'nowrap', lineHeight: 1, opacity: ease(f, start, 10) * (1 - ease(f, end - 7, 7)) }}>
+      {tex ? <Tex tex={tex} size={sz} color={color} /> : children}
+    </div>
+  );
+};
+
+type LabOpts = { A?: number; B?: number; C?: number; D?: number; M?: number; E?: number; G?: number; ab?: number; ad?: number; am?: number; end?: number };
+const Labels: React.FC<LabOpts> = ({ A, B, C: Cc, D, M, E, G, ab, ad, am, end = INF }) => {
+  const { v } = useContext(Ctx);
+  const ll = (st: number | undefined, at: PF, dx: number, dy: number, t: string, color = C.ink) =>
+    st === undefined ? null : (
+      <Lbl at={at} dx={dx} dy={dy} start={st} end={end} color={color}>
+        {t}
+      </Lbl>
+    );
+  return (
+    <>
+      {ll(A, cA, -38, 38, 'A')}
+      {ll(B, cB, 38, 38, 'B')}
+      {ll(Cc, cC, 40, -30, 'C')}
+      {ll(D, cD, 56, 40, 'D')}
+      {ll(M, pM, 0, 38, 'M')}
+      {ll(E, pE, 46, 0, 'E')}
+      {ll(G, pG, -46, 0, 'G')}
+      {ll(ab, fixPx(596, 66), 0, 0, '12', '#333')}
+      {ll(am, fixPx(344, 818), 0, 0, '3')}
+    </>
+  );
+};
+
+// ---------- the question card and the five value chips (no letters: A-E are also points of the figure) ----------
+const mk = (on: number, children: React.ReactNode) => (on >= INF ? <span>{children}</span> : <Mark on={on}>{children}</Mark>);
+const QCard: React.FC<{ x: number; y: number; w: number; sz?: number; m?: Partial<Record<'side' | 'am' | 'clm' | 'meets' | 'folded' | 'perim', number>> }> = ({ x, y, w, sz = 48, m = {} }) => {
+  const f = useCurrentFrame();
+  const g = (k: 'side' | 'am' | 'clm' | 'meets' | 'folded' | 'perim') => m[k] ?? INF;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, boxSizing: 'border-box', background: C.card, borderRadius: 28, padding: '14px 32px', boxShadow: '0 6px 24px rgba(30,40,80,0.08)', fontSize: sz, fontWeight: 700, lineHeight: 1.28, ...fadeUp(f, 0, 8) }}>
+      <span style={{ display: 'inline-block', background: C.violet, color: '#fff', borderRadius: 999, padding: '0 22px', fontSize: 48, fontWeight: 800, marginRight: 14 }}>AMC 8-style</span>
+      Square ABCD has {mk(g('side'), 'side 12')}, and M is on side AB with {mk(g('am'), 'AM = 3')}. The square is folded so that {mk(g('clm'), 'corner C lands on M')}, as shown. The fold line {mk(g('meets'), 'meets side BC at E')}.{' '}
+      {mk(g('folded'), 'The folded edge that starts at M (the old side CD) crosses side AD at G.')} What is the {mk(g('perim'), 'perimeter of triangle AMG')}?
+    </div>
+  );
+};
+
+const CH = ['21', '24', '27', '30', '36'];
+const ChoiceRow: React.FC<{ x: number; y: number; size?: number; pulses?: number[]; greenAt?: number; start?: number; end?: number; w?: number; gap?: number; pad?: number }> = ({ x, y, size = 52, pulses = [], greenAt = INF, start = 0, end = INF, w, gap = 16, pad = 24 }) => {
+  const f = useCurrentFrame();
+  if (f >= end) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, display: 'flex', flexWrap: 'wrap', gap, ...fadeUp(f, start, 8), opacity: ease(f, start, 8) * (1 - ease(f, end - 7, 7)) }}>
+      {CH.map((c, i) => {
+        const p = pulses[i] === undefined ? 0 : Math.sin(Math.PI * Math.min(1, Math.max(0, (f - pulses[i]) / 26)));
+        const green = i === 1 && f >= greenAt;
+        const gp = green ? pop(f, greenAt) : 1;
+        return (
+          <div key={i} style={{ whiteSpace: 'nowrap', background: green ? OK : C.card, color: green ? '#fff' : C.ink, border: `4px solid ${green ? OK : p > 0.05 ? VIO : 'transparent'}`, borderRadius: 18, padding: `8px ${pad}px`, fontSize: size, fontWeight: 800, boxShadow: '0 4px 14px rgba(30,40,80,0.08)', transform: `scale(${(1 + 0.1 * p) * Math.min(1.25, gp)})` }}>
+            {c}
+            {green ? ' ✓' : ''}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// ======================= scenes =======================
+const w = wf;
+
+// ---------- intro ----------
+const Intro: SceneComponent = ({ scene }) => {
+  const fold = w(scene, 0, 'folds');
+  const dot = w(scene, 0, 'pencil dot', 1);
+  return (
+    <>
+      <Fig m0={INF}>
+        <Paper fold={fold + 4} dur={30} />
+        <Pencil start={0} />
+        <Ring at={pM} start={dot} />
+      </Fig>
+      <Chip x={1380} y={430} center start={0} color={VIO} size={88}>
+        Wanda
+      </Chip>
+    </>
+  );
+};
+
+// ---------- question ----------
+const Question: SceneComponent = ({ scene }) => {
+  const abcd = sq(scene, 0, 'a b c d');
+  const tw = w(scene, 0, 'side twelve', 1);
+  const mAt = w(scene, 0, 'point m', 1);
+  const am = w(scene, 0, 'a m equal');
+  const three = w(scene, 0, 'to three', 1);
+  const crease = w(scene, 1, 'fold line');
+  const eAt = w(scene, 1, 'at e', 1);
+  const edge = w(scene, 2, 'the folded edge');
+  const gAt = w(scene, 2, 'at g', 1);
+  const tri = w(scene, 3, 'triangle a m g');
+  const pulses = [w(scene, 3, 'twenty one'), w(scene, 3, 'twenty four'), w(scene, 3, 'twenty seven'), w(scene, 3, 'thirty'), w(scene, 3, 'thirty six')];
+  return (
+    <>
+      <Fig m0={INF}>
+        <Paper />
+        <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.25} start={tri} />
+        <Sg a={pE} b={pF} start={crease} end={crease + 44} color={VIO} w={16} op={0.4} />
+        <Sg a={pM} b={pDp} start={edge} end={edge + 60} color={VIO} w={16} op={0.4} />
+        <Labels A={abcd[0]} B={abcd[1]} C={abcd[2]} D={abcd[3]} ab={tw} ad={tw} am={three} M={mAt} E={eAt} G={gAt} />
+      </Fig>
+      <QCard x={1040} y={110} w={840} m={{ side: w(scene, 0, 'side twelve'), am, clm: w(scene, 1, 'corner c lands'), meets: w(scene, 1, 'meets'), folded: edge, perim: w(scene, 3, 'perimeter') }} />
+      <ChoiceRow x={1040} y={712} pulses={pulses} />
+    </>
+  );
+};
+
+// ---------- asked ----------
+const Asked: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  const c0 = w(scene, 0, 'c flips');
+  const p = ease(f, c0, 50);
+  const sides = w(scene, 0, 'three sides');
+  return (
+    <>
+      <Fig m0={INF}>
+        <Paper />
+        <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.25} />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        <Svg>
+          <path d="M 932 108 Q 520 280 428 770" fill="none" stroke={VIO} strokeWidth={8} strokeLinecap="round" strokeDasharray="1" strokeDashoffset={1 - p} pathLength={1} opacity={ease(f, c0, 6)} />
+          {p > 0.95 && <polygon points="428,780 402,742 454,746" fill={VIO} />}
+        </Svg>
+        <Sg a={cA} b={pM} start={sides} end={sides + 60} color={GRN} w={14} op={0.9} />
+        <Sg a={pM} b={pG} start={sides + 26} end={sides + 60} color={GRN} w={14} op={0.9} />
+        <Sg a={pG} b={cA} start={sides + 52} end={sides + 70} color={GRN} w={14} op={0.9} />
+      </Fig>
+      <Chip x={620} y={400} center start={c0 + 24} color={VIO} soft size={56}>
+        C → M
+      </Chip>
+      <Chip x={RX} y={380} start={w(scene, 0, 'add up')} color={GRN} soft size={64}>
+        AM + MG + GA = ?
+      </Chip>
+    </>
+  );
+};
+
+// ---------- try1 (pause) ----------
+const Pause1: SceneComponent = ({ scene }) => (
+  <>
+    <Fig m0={INF} s={0.6} tx={-6} ty={220}>
+      <Paper />
+      <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.25} />
+      <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+    </Fig>
+    <QCard x={640} y={110} w={760} />
+    <ChoiceRow x={1395} y={650} size={50} gap={8} pad={11} w={500} />
+    <Countdown scene={scene} seconds={5} x={1650} y={400} tick={TICK} />
+  </>
+);
+
+// ---------- solution 1 ----------
+const SolCrease: SceneComponent = ({ scene }) => {
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4);
+  const Q: PF = fixU([6, 7.125]);
+  const yAt = w(scene, 1, 'b e y', 2);
+  const twAt = w(scene, 4, 'twenty one');
+  const cancel = w(scene, 4, 'cancel');
+  return (
+    <>
+      <Fig m0={0}>
+        <Paper />
+        <Dt at={cC} hollow color="#9aa3b8" r={16} />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        {/* L1: any crease point is as far from C as from M */}
+        <Dt at={Q} start={w(scene, 0, 'crease point')} end={L2} color={AMB} r={13} />
+        <Sg a={Q} b={cC} start={w(scene, 0, 'far from c')} end={L2} color={AMB} w={6} dash="14 10" ticks={1} />
+        <Sg a={Q} b={pM} start={w(scene, 0, 'and m')} end={L2} color={AMB} w={6} dash="14 10" ticks={1} />
+        {/* L2: the same for E */}
+        <Sg a={pE} b={cC} start={w(scene, 1, 'e c')} color={AMB} w={7} dash="14 10" ticks={2} />
+        <Sg a={pE} b={pM} start={w(scene, 1, 'e m')} color={AMB} w={7} dash="14 10" ticks={2} />
+        <Sg a={cB} b={pE} start={yAt} color={VIO} w={12} op={0.7} />
+        <Lbl at={mid(cB, pE)} dx={-46} start={yAt} end={twAt} color={VIO}>
+          <span style={{ fontStyle: 'italic' }}>y</span>
+        </Lbl>
+        <Lbl at={mid(pE, cC)} dx={-140} start={w(scene, 1, 'twelve')} tex={T`12 - y`} size={56} />
+        <Lbl at={mid(pE, pM)} dy={-66} start={w(scene, 1, 'e m', 0, 0, 1)} tex={T`12 - y`} size={56} />
+        <Lbl at={mid(cB, pE)} dx={-66} start={twAt} tex={T`\dfrac{21}{8}`} size={56} color={VIO} />
+        {/* L3: triangle BEM */}
+        <Poly pts={[cB, pE, pM]} fill={AMB} fo={0.25} start={L3} />
+        <RA v={cB} a={pE} b={pM} start={w(scene, 2, 'square corner')} color={AMB} />
+        <Lbl at={mid(cB, pM)} dy={40} start={w(scene, 2, 'nine')} color={AMB}>
+          9
+        </Lbl>
+      </Fig>
+      <EqSplit x={RX} y={190} parts={[[T`EC`, w(scene, 1, 'e c')], [T`=`, w(scene, 1, 'equals')], [T`EM`, w(scene, 1, 'e m')]]} />
+      <EqSplit x={RX} y={285} parts={[[T`12 - 3`, w(scene, 2, 'twelve minus three')], [T`= 9`, w(scene, 2, 'nine')]]} />
+      <Eq x={RX} y={385} start={w(scene, 3, 'y squared')} tex={T`y^2 + 9^2 = (12 - y)^2`} />
+      <EqSplit x={RX} y={480} end={cancel + 6} parts={[[T`y^2 + 81`, w(scene, 3, 'eighty one')], [T`= 144`, w(scene, 3, 'one hundred forty four')], [T`- 24y`, w(scene, 3, 'twenty four')], [T`+ y^2`, w(scene, 3, 'plus y')]]} />
+      <Eq x={RX} y={480} start={cancel} tex={T`\cancel{y^2} + 81 = 144 - 24y + \cancel{y^2}`} />
+      <EqSplit x={RX} y={585} parts={[[T`24y`, w(scene, 4, 'twenty four')], [T`= 63`, w(scene, 4, 'sixty three')]]} />
+      <EqSplit x={RX} y={690} parts={[[T`y =`, w(scene, 4, 'and y is', 1)], [T`\dfrac{21}{8}`, twAt]]} />
+    </>
+  );
+};
+
+const SolBem: SceneComponent = ({ scene }) => {
+  const L2 = at(scene, 1);
+  return (
+    <>
+      <Fig m0={EX}>
+        <Paper />
+        <Poly pts={[cB, pE, pM]} fill={AMB} fo={0.25} />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        <Lbl at={mid(cB, pE)} dx={-66} tex={T`\dfrac{21}{8}`} size={56} color={VIO} />
+        <Lbl at={mid(cB, pM)} dy={40} color={AMB}>
+          9
+        </Lbl>
+        {/* L1: BE and EM together are side BC */}
+        <Sg a={cB} b={pE} start={w(scene, 0, 'b e plus e m')} end={L2} color={VIO} w={14} op={0.8} />
+        <Sg a={pE} b={cC} start={w(scene, 0, 'e m', 0, 0, 1)} end={L2} color={AMB} w={14} op={0.8} />
+        <Poly pts={[fixPx(1010, 780), fixPx(1040, 780), fixPx(1040, 108), fixPx(1010, 108)]} closed={false} stroke={VIO} sw={6} start={w(scene, 0, 'side b c')} end={L2} />
+        {/* L2 */}
+        <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.3} start={w(scene, 1, 'not the triangle')} />
+        <Sg a={fixPx(396, 528)} b={fixPx(352, 528)} start={w(scene, 1, 'not the triangle')} color={RED} w={8} arrow="end" dur={10} />
+      </Fig>
+      <Chip x={405} y={502} start={w(scene, 1, 'not the triangle')} color={RED} size={52}>
+        not AMG!
+      </Chip>
+      <Eq x={RX} y={190} end={L2} start={w(scene, 0, 'e m')} tex={T`EM = 12 - \dfrac{21}{8}`} />
+      <Eq x={RX} y={310} end={L2} start={w(scene, 0, 'seventy five')} tex={T`EM = \dfrac{75}{8}`} />
+      <EqSplit x={RX} y={460} end={L2} parts={[[T`BE + EM`, w(scene, 0, 'b e plus e m')], [T`= 12`, w(scene, 0, 'twelve')]]} />
+      <Eq x={RX} y={200} start={w(scene, 1, 'add b m')} tex={T`BE + EM + BM`} />
+      <EqSplit x={RX} y={290} parts={[[T`=`, w(scene, 1, 'add b m')], [T`12 + 9`, w(scene, 1, 'nine')]]} />
+      <Chip x={RX} y={410} start={w(scene, 1, 'twenty one')} color={AMB} size={56}>
+        perimeter of BEM = 21
+      </Chip>
+    </>
+  );
+};
+
+const SolAngles: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3);
+  const k = ease(f, L4, 24);
+  const z = 1.15 - 0.15 * k;
+  const tx = -162.2 * (1 - k);
+  const ty = -220 * (1 - k);
+  const soThat = w(scene, 2, 'so angle');
+  const AMG = w(scene, 1, 'a m g');
+  return (
+    <>
+      <Fig m0={EX} s={z} tx={tx} ty={ty}>
+        <Paper />
+        <Poly pts={[cB, pE, pM]} fill={AMB} fo={0.25} />
+        <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.25} start={AMG} />
+        <Labels A={-100} B={-100} M={-100} E={-100} am={-100} />
+        {/* L1 */}
+        <RA v={pM} a={pE} b={pG} size={44} start={w(scene, 0, "flap's")} color={VIO} />
+        <Lbl at={pM} dx={110} dy={-185} start={w(scene, 0, 'corner c')} end={L4} color={VIO} size={52}>
+          was corner C
+        </Lbl>
+        {/* L2 */}
+        <Sg a={cA} b={cB} start={w(scene, 1, 'straight')} end={L3} color="#3c83f6" w={12} op={0.55} />
+        <Arc v={pM} a={cA} b={pG} r={95} color={GRN} start={AMG} />
+        <Arc v={pM} a={cB} b={pE} r={150} color={AMB} start={w(scene, 1, 'b m e')} />
+        {/* L3 */}
+        <Arc v={pE} a={cB} b={pM} r={100} color={AMB} start={w(scene, 2, 'angle b e m')} end={soThat} />
+        <Arc v={pE} a={cB} b={pM} r={100} color={GRN} start={soThat} />
+        {/* L4 */}
+        <RA v={cB} a={pE} b={pM} start={w(scene, 3, 'square corner')} color={AMB} />
+        <RA v={cA} a={cB} b={pG} start={w(scene, 3, 'square corner')} color={GRN} />
+        <Poly pts={[cB, pE, pM]} to={[cA, pM, pG]} mstart={w(scene, 3, 'same shape')} mdur={40} fill={VIO} fo={0.12} stroke={VIO} sw={5} dash="12 8" start={w(scene, 3, 'same shape')} />
+        <Sg a={cA} b={pM} start={w(scene, 3, 'a m matches')} color={VIO} w={14} op={0.6} />
+        <Sg a={cB} b={pE} start={w(scene, 3, 'matches b e', 1)} color={VIO} w={14} op={0.6} />
+      </Fig>
+      <EqSplit x={1040} y={200} end={L4} parts={[[T`\angle AMG`, AMG], [T`+ \angle BME`, w(scene, 1, 'b m e')], [T`= 90^\circ`, w(scene, 1, 'ninety')]]} />
+      <EqSplit x={1040} y={330} end={L4} parts={[[T`\angle BEM`, w(scene, 2, 'angle b e m')], [T`+ \angle BME`, w(scene, 2, 'plus angle')], [T`= 90^\circ`, w(scene, 2, 'ninety')]]} />
+      <EqSplit x={1040} y={460} end={L4} parts={[[T`\angle AMG`, w(scene, 2, 'a m g')], [T`=`, w(scene, 2, 'equals')], [T`\angle BEM`, w(scene, 2, 'b e m', 0, 0, 1)]]} />
+    </>
+  );
+};
+
+const SolScale: SceneComponent = ({ scene }) => {
+  const L2s = at(scene, 1);
+  const L3 = at(scene, 2);
+  const end = lineEnd(scene, 2);
+  const g = w(scene, 2, 'twenty four');
+  return (
+    <>
+      <Fig m0={EX}>
+        <Paper />
+        <Poly pts={[cB, pE, pM]} fill={AMB} fo={0.25} />
+        <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.25} />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        <Sg a={cA} b={pM} color={VIO} w={12} op={0.55} />
+        <Sg a={cB} b={pE} color={VIO} w={12} op={0.55} />
+      </Fig>
+      <EqSplit x={RX} y={140} end={L2s} parts={[[T`\dfrac{AM}{BE} =`, w(scene, 0, 'scale')], [T`3 \div \dfrac{21}{8}`, w(scene, 0, 'three divided')]]} />
+      <EqSplit x={RX} y={310} end={L2s} parts={[[T`=`, w(scene, 0, 'which is')], [T`\dfrac{8}{7}`, w(scene, 0, 'eight over seven')]]} />
+      <EqSplit x={RX} y={150} parts={[[T`\text{perimeter AMG} =`, w(scene, 1, 'perimeter')]]} />
+      <EqSplit x={RX} y={240} parts={[[T`21 \times`, w(scene, 1, 'twenty one')], [T`\dfrac{8}{7}`, w(scene, 1, 'eight over seven')]]} />
+      <EqSplit x={RX} y={410} size={84} parts={[[T`= 24`, g]]} lastColor={OK} />
+      <ChoiceRow x={RX} y={590} start={L3 - 8} greenAt={g + 2} />
+      <Confetti x={RX + 200} y={630} start={g + 2} seed={24} />
+      <Chime start={end} />
+    </>
+  );
+};
+
+// ---------- solution 2: the hidden circle ----------
+const ARC = 'M 932 780 A 672 672 0 0 1 260 108';
+const CircleArc: React.FC<{ start: number; dur?: number }> = ({ start, dur = 70 }) => {
+  const f = useCurrentFrame();
+  const p = ease(f, start, dur);
+  if (f < start) return null;
+  return (
+    <Svg>
+      <path d={ARC} fill="none" stroke={VIO} strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} />
+    </Svg>
+  );
+};
+
+const Sol2: SceneComponent = ({ scene }) => {
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3);
+  return (
+    <>
+      <Fig m0={EX}>
+        <Paper />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        {/* L1 */}
+        <Sg a={cC} b={pM} start={w(scene, 0, 'swaps')} end={L2} color={VIO} w={6} dash="16 10" arrow="both" dur={20} />
+        <Sg a={cD} b={cC} start={w(scene, 0, 'old top edge')} color={AMB} w={8} dash="16 10" op={0.9} />
+        <Sg a={pM} b={pDp} start={w(scene, 0, 'folded edge')} color={AMB} w={9} op={0.9} />
+        {/* L2 */}
+        <Sg a={pM} b={fixPx(428, 108)} start={w(scene, 1, 'twelve below')} color={AMB} w={6} arrow="end" dur={22} />
+        <Lbl at={fixPx(470, 464)} start={w(scene, 1, 'twelve below')} color={AMB}>
+          12
+        </Lbl>
+        <Sg a={cC} b={pT} start={w(scene, 1, 'c sits')} color={VIO} w={6} dash="14 10" dur={22} />
+        <Lbl at={mid(cC, pT)} dy={-52} start={w(scene, 1, 'sits twelve', 1)} color={VIO}>
+          12
+        </Lbl>
+        {/* L3 */}
+        <CircleArc start={w(scene, 2, 'quarter circle')} />
+        <Dt at={cB} start={w(scene, 2, 'through b', 1)} r={13} />
+        <Dt at={cD} start={w(scene, 2, 'through d', 1)} r={13} />
+        <Poly pts={[fixPx(1045, 108), fixPx(1060, 108), fixPx(1060, 780), fixPx(1045, 780)]} closed={false} stroke={VIO} sw={6} start={w(scene, 2, 'radius twelve')} />
+        <Lbl at={mid(cC, cB)} dx={62} start={w(scene, 2, 'radius twelve')} color={VIO}>
+          12
+        </Lbl>
+        {/* L4 */}
+        <Dt at={pT} start={w(scene, 3, 'touches')} r={12} />
+        <RA v={pT} a={cC} b={pM} size={26} start={w(scene, 3, 'one point')} />
+        <Lbl at={pT} dx={50} dy={-26} start={w(scene, 3, 'point t', 1)} color={VIO}>
+          T
+        </Lbl>
+      </Fig>
+      <Chip x={RX} y={190} start={w(scene, 0, 'swaps')} color={VIO} soft size={52}>
+        C ↔ M
+      </Chip>
+      <Chip x={RX} y={290} start={w(scene, 0, 'old top edge')} color={AMB} soft size={52}>
+        top edge ↔ folded edge
+      </Chip>
+      <Chip x={RX} y={390} start={w(scene, 1, 'twelve below')} color={AMB} soft size={50}>
+        M: 12 below the top edge
+      </Chip>
+      <Chip x={RX} y={490} start={w(scene, 1, 'c sits')} color={VIO} soft size={50}>
+        C: 12 from the folded edge
+      </Chip>
+      <Chip x={RX} y={590} start={w(scene, 2, 'radius twelve')} color={VIO} size={50}>
+        circle: centre C, radius 12
+      </Chip>
+      <Chip x={RX} y={690} start={w(scene, 3, 'touches')} color={VIO} size={50}>
+        touches the folded edge at T
+      </Chip>
+    </>
+  );
+};
+
+const Sol2b: SceneComponent = ({ scene }) => {
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4);
+  const f = useCurrentFrame();
+  const endA = lineEnd(scene, 3);
+  const e1 = w(scene, 2, 'perimeter');
+  const rA = w(scene, 2, 'a m');
+  const rB = w(scene, 2, 'm b');
+  const rC = w(scene, 2, 'a g');
+  // inset: circle + a point outside it + two equal touching lines
+  const P0: P2 = [1720, 330];
+  const Cc: P2 = [1380, 330];
+  const t1: P2 = [1380 + 31.25, 330 - 95];
+  const t2: P2 = [1380 + 31.25, 330 + 95];
+  const inset = (st: number, node: React.ReactNode) => (f >= st && f < L2 ? node : null);
+  const io = ease(f, 0, 10) * (1 - ease(f, L2 - 8, 8));
+  return (
+    <>
+      <Fig m0={EX}>
+        <Paper />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        <Svg>
+          <path d={ARC} fill="none" stroke={VIO} strokeWidth={6} strokeLinecap="round" />
+        </Svg>
+        <Dt at={cB} r={13} />
+        <Dt at={cD} r={13} />
+        <Dt at={pT} r={12} />
+        <Sg a={cC} b={pT} color={VIO} w={5} dash="14 10" op={0.6} />
+        <RA v={pT} a={cC} b={pM} size={26} />
+        <Lbl at={pT} dx={50} dy={-26} color={VIO}>
+          T
+        </Lbl>
+        {/* L2 */}
+        <Sg a={pM} b={pT} start={w(scene, 1, 'm t')} end={L3 + 20} color={VIO} w={11} ticks={2} />
+        <Sg a={pM} b={cB} start={w(scene, 1, 'm b')} end={L3 + 20} color={VIO} w={11} ticks={2} />
+        <Sg a={pG} b={pT} start={w(scene, 1, 'g t')} end={L3 + 20} color={TEAL} w={11} ticks={1} />
+        <Sg a={pG} b={cD} start={w(scene, 1, 'g d')} end={L3 + 20} color={TEAL} w={11} ticks={1} />
+        {/* L3 */}
+        <Sg a={cA} b={cB} start={rB} color={VIO} w={14} op={0.5} />
+        <Sg a={cA} b={cD} start={w(scene, 2, 'g d')} color={TEAL} w={14} op={0.5} />
+        <Lbl at={fixPx(596, 818)} start={w(scene, 2, 'twelve plus twelve')} color={VIO}>
+          12
+        </Lbl>
+        <Lbl at={fixPx(205, 460)} start={w(scene, 2, 'plus twelve', 1)} color={TEAL}>
+          12
+        </Lbl>
+      </Fig>
+      {/* L1 inset */}
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: 'absolute', left: 0, top: 0, opacity: io }}>
+        {inset(w(scene, 0, 'a circle'), <circle cx={Cc[0]} cy={Cc[1]} r={100} fill="#fff" stroke={VIO} strokeWidth={6} />)}
+        {inset(w(scene, 0, 'point'), <circle cx={P0[0]} cy={P0[1]} r={13} fill={AMB} />)}
+        {inset(w(scene, 0, 'touching lines'), (
+          <g stroke={AMB} strokeWidth={7} strokeLinecap="round">
+            <line x1={P0[0]} y1={P0[1]} x2={t1[0]} y2={t1[1]} />
+            <line x1={P0[0]} y1={P0[1]} x2={t2[0]} y2={t2[1]} />
+          </g>
+        ))}
+        {inset(w(scene, 0, 'equally long'), (
+          <g stroke={AMB} strokeWidth={6} strokeLinecap="round">
+            <line x1={(P0[0] + t1[0]) / 2 - 10} y1={(P0[1] + t1[1]) / 2 - 16} x2={(P0[0] + t1[0]) / 2 + 10} y2={(P0[1] + t1[1]) / 2 + 16} />
+            <line x1={(P0[0] + t2[0]) / 2 + 10} y1={(P0[1] + t2[1]) / 2 - 16} x2={(P0[0] + t2[0]) / 2 - 10} y2={(P0[1] + t2[1]) / 2 + 16} />
+          </g>
+        ))}
+      </svg>
+      {/* L2 rows */}
+      <EqSplit x={RX} y={200} end={L3} parts={[[T`MT`, w(scene, 1, 'm t')], [T`=`, w(scene, 1, 'equals')], [T`MB`, w(scene, 1, 'm b')]]} />
+      <EqSplit x={RX} y={310} end={L3} parts={[[T`GT`, w(scene, 1, 'g t')], [T`=`, w(scene, 1, 'equals', 0, 0, 1)], [T`GD`, w(scene, 1, 'g d')]]} />
+      {/* L3: the perimeter, regrouped */}
+      <Eq x={1040} y={190} start={e1} end={w(scene, 2, 'a m') + 4} tex={T`AM + MG + GA`} />
+      <Eq x={1040} y={190} start={w(scene, 2, 'a m') + 4} end={rB} tex={T`AM + MT + TG + GA`} />
+      <Eq x={1040} y={190} start={rB} end={rC + 10} tex={T`AM + MB + GD + GA`} />
+      <Eq x={1040} y={190} start={rC + 10} tex={T`(AM + MB) + (GD + GA)`} />
+      <EqSplit x={1040} y={300} size={66} parts={[[T`12`, w(scene, 2, 'twelve plus twelve')], [T`+ 12`, w(scene, 2, 'plus twelve', 1)]]} />
+      <Eq x={1040} y={395} start={L4} size={88} color={OK} tex={T`= 24`} />
+      {/* L5 */}
+      <Card x={1040} y={520} w={830} h={310} start={L5} color={VIO} />
+      <Label x={1075} y={535} center={false} start={w(scene, 4, 'use it', 1)} size={56} weight={900} color={VIO}>
+        When to use it
+      </Label>
+      <Label x={1075} y={603} center={false} w={770} start={w(scene, 4, 'corner')} size={48} weight={800}>
+        a square’s corner folds onto a far side
+      </Label>
+      <EqSplit x={1075} y={735} size={64} parts={[[W('perimeter ='), w(scene, 4, 'perimeter')], [W('2 × side'), w(scene, 4, 'twice')]]} lastColor={OK} />
+      <Chime start={endA} />
+    </>
+  );
+};
+
+// ---------- traps ----------
+const TrapCard: React.FC<{ x: number; y: number; w: number; h: number; start: number; off?: number; l1: string; l2?: string }> = ({ x, y, w: ww, h, start, off = INF, l1, l2 }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: ww, height: h, boxSizing: 'border-box', background: '#fff', border: `6px solid ${RED}`, borderRadius: 30, padding: '10px 26px', boxShadow: '0 6px 24px rgba(30,40,80,0.08)', opacity: ease(f, start, 8) * (1 - 0.62 * ease(f, off, 10)) }}>
+      <div style={{ fontSize: 54, fontWeight: 900, color: RED, lineHeight: 1.15 }}>{l1}</div>
+      {l2 && <div style={{ fontSize: 48, fontWeight: 700, lineHeight: 1.15 }}>{l2}</div>}
+    </div>
+  );
+};
+
+const ChipRise: React.FC<{ x: number; label: string; start: number; rise: number; strike: number }> = ({ x, label, start, rise, strike }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  const y = 640 - 230 * ease(f, rise, 22);
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, whiteSpace: 'nowrap', background: C.card, border: `4px solid ${RED}`, borderRadius: 18, padding: '8px 22px', fontSize: 52, fontWeight: 800, opacity: ease(f, start, 8), boxShadow: '0 4px 14px rgba(30,40,80,0.08)' }}>
+      {label}
+      <div style={{ position: 'absolute', left: -8, top: '50%', width: `${(100 * ease(f, strike, 10))}%`, height: 8, background: RED, borderRadius: 4, transform: 'rotate(-6deg)', transformOrigin: '0 50%' }} />
+    </div>
+  );
+};
+
+const Traps: SceneComponent = ({ scene }) => {
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4);
+  return (
+    <>
+      <Fig m0={EX}>
+        <Paper />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        <Poly pts={[cB, pE, pM]} fill={AMB} fo={0.5} stroke={AMB} sw={6} start={w(scene, 0, 'triangle b e m')} end={L2} />
+        {/* L2: AG < 12, MG inside the folded edge of 12 */}
+        <Sg a={cA} b={pG} start={w(scene, 1, 'a g')} end={L4} color={GRN} w={14} />
+        <Poly pts={[fixPx(238, 780), fixPx(222, 780), (q) => [222, U(q.G)[1]], (q) => [238, U(q.G)[1]]]} closed={false} stroke={GRN} sw={6} start={w(scene, 1, 'a g')} end={L4} />
+        <Lbl at={mid(cA, pG)} dx={-135} start={w(scene, 1, 'less than twelve', 2)} end={L4} color={GRN}>
+          {'< 12'}
+        </Lbl>
+        <Sg a={pM} b={pG} start={w(scene, 1, 'm g')} end={L4} color={GRN} w={14} />
+        <Sg a={(q) => lerp2(pM(q), pDp(q), 0)} b={pDp} start={w(scene, 1, 'folded edge')} end={L4} color={AMB} w={6} dash="12 10" />
+        <Sg a={(q) => [pM(q)[0] + 42, pM(q)[1] - 12]} b={(q) => [pDp(q)[0] + 42, pDp(q)[1] - 12]} start={w(scene, 1, 'twelve long')} end={L4} color={AMB} w={6} arrow="both" />
+        <Lbl at={mid(pM, pDp)} dx={95} dy={-28} start={w(scene, 1, 'twelve long')} end={L4} color={AMB}>
+          12
+        </Lbl>
+        {/* L4: all of AD plus the whole folded edge */}
+        <Sg a={cA} b={cD} start={w(scene, 3, 'side a d')} color={RED} w={14} op={0.7} />
+        <Sg a={pM} b={pDp} start={w(scene, 3, 'folded edge')} color={RED} w={14} op={0.7} />
+      </Fig>
+      <TrapCard x={1060} y={150} w={820} h={150} start={0} off={L2} l1="21: perimeter of BEM" l2="right shape, wrong triangle" />
+      <EqSplit x={1060} y={335} parts={[[T`3`, w(scene, 2, 'three plus twelve')], [T`+ 12`, w(scene, 2, 'plus twelve', 1)], [T`+ 12`, w(scene, 2, 'plus twelve', 1, 0, 1)], [T`= 27`, w(scene, 2, 'twenty seven')]]} />
+      <EqSplit x={1060} y={440} parts={[[W('perimeter <'), w(scene, 2, 'less than')], [W('27'), w(scene, 2, 'twenty seven')]]} size={64} lastColor={RED} />
+      <CeilBar start={w(scene, 1, 'ceiling')} />
+      <TrapCard x={1060} y={570} w={580} h={150} start={L4} l1="27: all of AD plus" l2="the whole folded edge" />
+      <ChipRise x={1650} label="30" start={L5} rise={w(scene, 4, 'bigger')} strike={w(scene, 4, 'out')} />
+      <ChipRise x={1770} label="36" start={L5} rise={w(scene, 4, 'bigger')} strike={w(scene, 4, 'out')} />
+    </>
+  );
+};
+const CeilBar: React.FC<{ start: number }> = ({ start }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return <div style={{ position: 'absolute', left: 1060, top: 520, width: 820 * ease(f, start, 18), height: 10, borderRadius: 5, background: RED }} />;
+};
+
+// ---------- variant ----------
+const Variant: SceneComponent = ({ scene }) => {
+  return (
+    <>
+      <Fig v="var" m0={INF}>
+        <Paper />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} ab={w(scene, 0, 'side twelve', 1)} ad={w(scene, 0, 'side twelve', 1)} />
+        <Sg a={cA} b={pM} start={w(scene, 0, 'midpoint')} color={VIO} w={6} ticks={1} />
+        <Sg a={pM} b={cB} start={w(scene, 0, 'midpoint') + 10} color={VIO} w={6} ticks={1} />
+        <Sg a={pM} b={pG} start={w(scene, 1, 'm g')} color={GRN} w={14} op={0.85} />
+      </Fig>
+      <Label x={RX} y={150} center={false} start={0} size={88} weight={900} color={GRN}>
+        Your turn!
+      </Label>
+      <Chip x={RX} y={300} start={w(scene, 0, 'side twelve')} color={VIO} soft size={52}>
+        same square, side 12
+      </Chip>
+      <Chip x={RX} y={410} start={w(scene, 0, 'midpoint')} color={VIO} soft size={52}>
+        M = midpoint of AB
+      </Chip>
+      <Chip x={RX} y={520} start={w(scene, 1, 'fold c')} color={AMB} soft size={52}>
+        fold C onto M
+      </Chip>
+      <Chip x={RX} y={650} start={w(scene, 1, 'm g')} color={GRN} size={72}>
+        MG = ?
+      </Chip>
+    </>
+  );
+};
+
+const Pause2: SceneComponent = ({ scene }) => (
+  <>
+    <Fig v="var" m0={INF}>
+      <Paper />
+      <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} ab={-100} ad={-100} />
+      <Sg a={pM} b={pG} color={GRN} w={14} op={0.85} />
+    </Fig>
+    <Label x={RX} y={150} center={false} start={0} size={80} weight={900} color={GRN}>
+      MG = ?
+    </Label>
+    <Countdown scene={scene} seconds={5} x={1600} y={560} tick={TICK} />
+  </>
+);
+
+const VarAnswer: SceneComponent = ({ scene }) => {
+  const L3 = at(scene, 2);
+  const end = lineEnd(scene, 4);
+  const yAt = w(scene, 0, 'y squared');
+  const nine = w(scene, 1, 'nine over two');
+  return (
+    <>
+      <Fig v="var" m0={0}>
+        <Paper />
+        <Poly pts={[cB, pE, pM]} fill={AMB} fo={0.25} start={w(scene, 0, 'b m')} />
+        <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.25} start={L3} />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} />
+        <Lbl at={mid(cB, pM)} dy={40} start={w(scene, 0, 'is six', 1)} color={AMB}>
+          6
+        </Lbl>
+        <Lbl at={mid(cB, pE)} dx={-46} start={yAt} end={nine} color={VIO}>
+          <span style={{ fontStyle: 'italic' }}>y</span>
+        </Lbl>
+        <Lbl at={mid(cB, pE)} dx={-66} start={nine} tex={T`\dfrac{9}{2}`} size={56} color={VIO} />
+        <Lbl at={mid(cA, pM)} dy={40} start={w(scene, 2, 'six')} color={GRN}>
+          6
+        </Lbl>
+        <Sg a={cA} b={pM} start={w(scene, 2, 'six')} color={VIO} w={14} op={0.6} />
+        <Sg a={cB} b={pE} start={w(scene, 2, 'matching b e', 1)} color={VIO} w={14} op={0.6} />
+        <Lbl at={mid(pM, pG)} dx={78} dy={-14} start={w(scene, 4, 'ten')} color={OK} size={64}>
+          10
+        </Lbl>
+        <Lbl at={mid(cA, pG)} dx={-52} start={w(scene, 5, 'a g')} color={OK}>
+          8
+        </Lbl>
+      </Fig>
+      <Win from={0} to={L3}>
+        <EqSplit x={RX} y={190} parts={[[T`y^2 +`, w(scene, 0, 'y squared')], [T`36`, w(scene, 0, 'thirty six')], [T`= (12 - y)^2`, w(scene, 0, 'equals')]]} />
+        <EqSplit x={RX} y={300} parts={[[T`24y`, w(scene, 1, 'twenty four')], [T`= 108`, w(scene, 1, 'one hundred eight')]]} />
+        <EqSplit x={RX} y={410} parts={[[T`BE =`, w(scene, 1, 'b e')], [T`\dfrac{9}{2}`, nine]]} />
+        <EqSplit x={RX} y={570} parts={[[T`EM =`, w(scene, 1, 'e m')], [T`\dfrac{15}{2}`, w(scene, 1, 'fifteen over two')]]} />
+      </Win>
+      <Win from={L3} to={INF}>
+        <EqSplit x={RX} y={85} parts={[[T`6 \div \dfrac{9}{2} =`, w(scene, 2, 'six')], [T`\dfrac{4}{3}`, w(scene, 2, 'four over three')]]} />
+        <EqSplit x={RX} y={260} parts={[[T`MG =`, w(scene, 3, 'm g')], [T`\dfrac{15}{2}`, w(scene, 3, 'fifteen over two')], [T`\times \dfrac{4}{3}`, w(scene, 3, 'times four over three')]]} />
+        <EqSplit x={RX} y={400} size={88} parts={[[T`= 10`, w(scene, 4, 'ten')]]} lastColor={OK} />
+        <EqSplit x={RX} y={530} parts={[[T`AG = 6 \times \dfrac{4}{3}`, w(scene, 5, 'a g')], [T`= 8`, w(scene, 5, 'eight')]]} lastColor={OK} />
+        <EqSplit x={RX} y={690} parts={[[T`6`, w(scene, 6, 'six')], [T`+ 8`, w(scene, 6, 'eight')], [T`+ 10`, w(scene, 6, 'ten')], [T`= 24`, w(scene, 6, 'twenty four')]]} lastColor={OK} />
+        <Chip x={RX} y={805} start={w(scene, 6, 'twice')} color={OK} size={56}>
+          = 2 × 12
+        </Chip>
+      </Win>
+      <Chime start={end} />
+    </>
+  );
+};
+
+// ---------- recap ----------
+const Recap: SceneComponent = ({ scene }) => {
+  const L2 = at(scene, 1), L3 = at(scene, 2);
+  const Q: PF = fixU([6, 7.125]);
+  const base = 760;
+  const tri = (x: number, y: number) => `${x},${y}`;
+  const f = useCurrentFrame();
+  const t2 = w(scene, 1, 'matching triangles');
+  const o2 = ease(f, t2, 10) * (1 - ease(f, L3 - 8, 8));
+  return (
+    <>
+      <Fig m0={EX}>
+        <Paper />
+        <Labels A={-100} B={-100} C={-100} D={-100} M={-100} E={-100} G={-100} am={-100} />
+        <Sg a={pE} b={pF} start={2} end={L2} color={VIO} w={14} op={0.45} />
+        <Dt at={cC} hollow color="#9aa3b8" r={16} />
+        <Dt at={Q} start={w(scene, 0, 'crease point')} end={L2} color={AMB} r={13} />
+        <Sg a={Q} b={cC} start={w(scene, 0, 'equally far')} end={L2} color={AMB} w={6} dash="14 10" ticks={1} />
+        <Sg a={Q} b={pM} start={w(scene, 0, 'equally far') + 14} end={L2} color={AMB} w={6} dash="14 10" ticks={1} />
+        <Poly pts={[cB, pE, pM]} fill={AMB} fo={0.25} start={w(scene, 1, 'square corner')} />
+        <Poly pts={[cA, pM, pG]} fill={GRN} fo={0.25} start={w(scene, 1, 'square corner')} />
+        <RA v={cB} a={pE} b={pM} start={w(scene, 1, 'square corner')} color={AMB} />
+        <RA v={cA} a={cB} b={pG} start={w(scene, 1, 'square corner')} color={GRN} />
+        <CircleArcLate start={w(scene, 2, 'hidden circle')} />
+      </Fig>
+      <Label x={RX} y={170} center={false} start={2} end={L2} size={72} weight={900}>
+        A fold is a mirror
+      </Label>
+      <Chip x={RX} y={310} start={w(scene, 0, 'mirror images')} end={L2} color={VIO} soft size={52}>
+        C and M are mirror twins
+      </Chip>
+      <Chip x={RX} y={420} start={w(scene, 0, 'equally far')} end={L2} color={AMB} soft size={52}>
+        equally far from both
+      </Chip>
+      <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: 'absolute', left: 0, top: 0, opacity: o2 }}>
+        <polygon points={`${tri(1120, base)} ${tri(1240, base)} ${tri(1120, base - 411)}`} fill={GRN} fillOpacity={0.3} stroke={GRN} strokeWidth={5} strokeLinejoin="round" />
+        <polygon points={`${tri(1500, base)} ${tri(1860, base)} ${tri(1860, base - 105)}`} fill={AMB} fillOpacity={0.3} stroke={AMB} strokeWidth={5} strokeLinejoin="round" />
+        <polyline points={`${tri(1120, base - 34)} ${tri(1154, base - 34)} ${tri(1154, base)}`} fill="none" stroke={GRN} strokeWidth={6} />
+        <polyline points={`${tri(1826, base)} ${tri(1826, base - 34)} ${tri(1860, base - 34)}`} fill="none" stroke={AMB} strokeWidth={6} />
+      </svg>
+      <Chip x={RX} y={170} start={t2} end={L3} color={VIO} size={60}>
+        same shape
+      </Chip>
+      <Chip x={RX} y={330} start={w(scene, 2, 'hidden circle')} end={L3 + 400} color={VIO} size={60}>
+        the hidden circle
+      </Chip>
+      <SignOff start={at(scene, 2, 0.1)} text="Until the next fold!" />
+    </>
+  );
+};
+const CircleArcLate: React.FC<{ start: number }> = ({ start }) => <CircleArc start={start} dur={40} />;
+
+const SCENES: Record<string, SceneComponent> = {
+  intro: Intro,
+  question: Question,
+  asked: Asked,
+  try1: Pause1,
+  'sol1-crease': SolCrease,
+  'sol1-bem': SolBem,
+  'sol1-angles': SolAngles,
+  'sol1-scale': SolScale,
+  sol2: Sol2,
+  sol2b: Sol2b,
+  traps: Traps,
+  variant: Variant,
+  try2: Pause2,
+  'variant-answer': VarAnswer,
+  recap: Recap,
+};
+
+export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
+  timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8-style · Level 5" /> : null;
+
+// YouTube thumbnail (`<slug>-thumb`): the folded square drawn OFF-scale (like the pre-pause figure), triangle AMG with "?". No answer, no choices, no circle.
+const THUMB_S = 46;
+export const Thumb: React.FC = () => {
+  const o: P2 = [105, 626];
+  const X = (p: P2): P2 => [o[0] + THUMB_S * p[0], o[1] - THUMB_S * p[1]];
+  const pl = (pts: P2[]) => pts.map((a) => X(a).join(',')).join(' ');
+  const q = MAIN_PRE;
+  const m = X(q.M);
+  const dd = X(q.Dp);
+  return (
+    <ThumbFrame chip="AMC 8 Practice" lines={['Add These', 'Three', <span key="u" style={{ color: RED }}>Sides?</span>]}>
+      <svg width={700} height={680} viewBox="0 0 700 680">
+        <polygon points={pl([[0, 0], [12, 0], q.E, q.F])} fill={CREAM} stroke="#333" strokeWidth={6} strokeLinejoin="round" />
+        <polygon points={pl([q.E, [12, 12], [0, 12], q.F])} fill="none" stroke="#9aa3b8" strokeWidth={4} strokeDasharray="12 10" />
+        <polygon points={pl([q.E, q.M, q.Dp, q.F])} fill={FLAP} stroke={VIO} strokeWidth={6} strokeLinejoin="round" />
+        <polygon points={pl([[0, 0], q.M, q.G])} fill={GRN} fillOpacity={0.45} stroke={GRN} strokeWidth={6} strokeLinejoin="round" />
+        <line x1={m[0]} y1={m[1]} x2={dd[0]} y2={dd[1]} stroke="#5b3fe0" strokeWidth={7} strokeLinecap="round" />
+        <circle cx={m[0]} cy={m[1]} r={13} fill="#6b7280" stroke="#fff" strokeWidth={4} />
+        <text x={X([0.95, 2.2])[0]} y={X([0.95, 2.2])[1]} fontSize={84} fontWeight={900} fill={GRN} textAnchor="middle" fontFamily="Nunito, sans-serif">?</text>
+        <text x={X([6, 12])[0]} y={X([6, 12])[1] - 14} fontSize={64} fontWeight={900} fill={C.ink} textAnchor="middle" fontFamily="Nunito, sans-serif">12</text>
+        <text x={X([1.5, 0])[0]} y={X([1.5, 0])[1] + 46} fontSize={64} fontWeight={900} fill={C.ink} textAnchor="middle" fontFamily="Nunito, sans-serif">3</text>
+      </svg>
+    </ThumbFrame>
+  );
+};
+
+export type { Scene };
+void interpolate;
+void clamp;
+void Badge;
+void Strike;
+void Audio;
+void vc;
+void gc;
+void rc;
+void V;
+void Eq;

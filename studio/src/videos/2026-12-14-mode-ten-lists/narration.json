@@ -1,0 +1,164 @@
+{
+  "title": "Mean 9, Median 8, Mode 10: How Many Lists? | AMC 8-Style Level 5",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Briar keeps seven numbers locked behind three clues. Can you count every list that fits?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's the AMC 8-style puzzle. A list of seven positive whole numbers has mean nine and median eight.",
+        "Ten appears more often than any other number, and it's the only such number.",
+        "How many different lists are possible? The order of the numbers doesn't matter.",
+        "Twenty-one, twenty-eight, thirty-five, fifty-six, or eighty-four?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Mean nine means the seven numbers add up to seven times nine, sixty-three.",
+        "Line them up from small to big: the middle one is eight. And ten is the one and only mode."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-seats",
+      "chapter": "Solution 1: fill the seats",
+      "hold": 0.5,
+      "lines": [
+        "Welcome back! Picture the sorted list as a row of seven seats. The eight sits in seat four, right in the middle.",
+        "Ten is bigger than eight, so every ten must sit to the right, in seats five, six or seven."
+      ]
+    },
+    {
+      "id": "sol1-tens",
+      "hold": 0.6,
+      "lines": [
+        "Could there be three tens? Then sixty-three minus eight minus thirty leaves twenty-five for the left three seats.",
+        "But each seat on the left holds at most eight, and three eights make only twenty-four. Too small!",
+        "A single ten would only tie, since every number shows up at least once. So exactly two tens."
+      ]
+    },
+    {
+      "id": "sol1-once",
+      "hold": 0.5,
+      "lines": [
+        "Two tens means every other number may show up only once. No ties allowed!",
+        "So the eight appears once, and the left three seats get three different numbers from one to seven."
+      ]
+    },
+    {
+      "id": "sol1-last",
+      "hold": 0.6,
+      "lines": [
+        "What about the last seat? It takes whatever is left of the sixty-three.",
+        "The biggest the left three can add up to is seven plus six plus five, eighteen.",
+        "Then the last number is sixty-three minus eight minus twenty minus eighteen. That's seventeen, way above ten!",
+        "Smaller left numbers only push it higher. So the last seat never ties with anything.",
+        "For example: one, two, three, eight, ten, ten, and twenty-nine. So each pick of three numbers gives exactly one list!"
+      ]
+    },
+    {
+      "id": "sol1-count",
+      "hold": 0.8,
+      "lines": [
+        "How many ways can we pick three numbers from seven, when order doesn't matter?",
+        "Seven times six times five is two hundred ten, but each group got counted six times, once per order.",
+        "Two hundred ten divided by six gives the number of lists:",
+        "Thirty-five! Choice C."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: count by the biggest",
+      "hold": 0.6,
+      "lines": [
+        "Here's a second way to count the picks, with no formula. Sort them by their biggest number.",
+        "Biggest three: the other two must be one and two. Just one way.",
+        "Biggest four: two from one, two and three, three ways. Biggest five: two from one to four, six ways.",
+        "Biggest six: two from one to five, ten ways. Biggest seven: two from one to six, fifteen ways.",
+        "One plus three plus six plus ten plus fifteen is thirty-five again!",
+        "When would you pick this one? When you forget the formula, or want to double check it."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.6,
+      "lines": [
+        "Now the traps. Fifty-six picks three numbers from one to eight.",
+        "But an eight on the left makes two eights, tied with the two tens. Then ten isn't the only mode.",
+        "Eighty-four picks three numbers from nine. That's what you'd get if you let nine sit on the left too.",
+        "Twenty-eight picks two numbers from one to eight, instead of three from one to seven.",
+        "And twenty-one leaves out one of the three free numbers: only two picks from one to seven."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "hold": 0.3,
+      "lines": [
+        "Your turn! Seven positive whole numbers have mean eight and median six.",
+        "Seven is the only mode. How many different lists are possible?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause the video and count them. Then comment your answer!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "hold": 0.8,
+      "lines": [
+        "The total is seven times eight, fifty-six. The six sits in seat four.",
+        "Three sevens would leave twenty-nine for three seats of at most six. Impossible! So exactly two sevens.",
+        "The left three are different numbers from one to five. At most five plus four plus three, twelve.",
+        "So the last seat is at least fifty-six minus six minus fourteen minus twelve: twenty-four. Safe!",
+        "So we pick three numbers from five. Five times four times three is sixty, and sixty divided by six gives:",
+        "Ten lists!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "Here's the big idea: lock in the fixed numbers first, then count only the free choices.",
+        "When order doesn't matter, count groups, not orders.",
+        "Next time a list hides behind clues, fill the fixed seats first. Happy counting!"
+      ]
+    }
+  ],
+  "captions": {
+    "So the eight appears once, and the left three seats get three different numbers from one to seven.": "So the 8 appears once, and the left 3 seats get 3 different numbers from 1 to 7.",
+    "Biggest three: the other two must be one and two. Just one way.": "Biggest 3: the other 2 must be 1 and 2. Just one way.",
+    "Biggest four: two from one, two and three, three ways. Biggest five: two from one to four, six ways.": "Biggest 4: 2 from 1, 2, 3: 3 ways. Biggest 5: 2 from 1 to 4: 6 ways.",
+    "Biggest six: two from one to five, ten ways. Biggest seven: two from one to six, fifteen ways.": "Biggest 6: 2 from 1 to 5, 10 ways. Biggest 7: 2 from 1 to 6, 15 ways.",
+    "One plus three plus six plus ten plus fifteen is thirty-five again!": "1 plus 3 plus 6 plus 10 plus 15 is 35 again!",
+    "Now the traps. Fifty-six picks three numbers from one to eight.": "Now the traps. 56 picks 3 numbers from 1 to 8.",
+    "Twenty-eight picks two numbers from one to eight, instead of three from one to seven.": "28 picks 2 numbers from 1 to 8, instead of 3 from 1 to 7.",
+    "And twenty-one leaves out one of the three free numbers: only two picks from one to seven.": "And 21 leaves out one of the 3 free numbers: only 2 picks from 1 to 7.",
+    "The left three are different numbers from one to five. At most five plus four plus three, twelve.": "The left 3 are different numbers from 1 to 5. At most 5 plus 4 plus 3, 12."
+  }
+}

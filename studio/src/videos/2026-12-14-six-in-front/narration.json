@@ -1,0 +1,84 @@
+{
+ "title": "Put a 6 in Front: Still a Multiple? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0, "lines": [
+   "Tobin writes a six before twenty-five. Six hundred twenty-five is exactly twenty-five times twenty-five!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's the AMC 8-style question. Write the digit six in front of a two-digit number N.",
+   "That makes a three-digit number. For how many two-digit N is it a multiple of N?",
+   "Choice A is nine, B is ten, C is eleven, D is twelve, and E is thirteen."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "A multiple of N means N goes into it evenly, with nothing left over.",
+   "The twenty-five from the story works. We want every two-digit number that works, from ten up to ninety-nine."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-split", "chapter": "Solution 1: split off the hundreds", "hold": 0.6, "lines": [
+   "Welcome back! A six in front adds six hundred. Twenty-five becomes six hundred plus twenty-five.",
+   "Let's split the new number into two piles: six hundred, and the number N itself.",
+   "The second pile always works, because N fits into N exactly once.",
+   "So the whole thing splits evenly exactly when N goes into six hundred.",
+   "Check Tobin's number: twenty-five goes into six hundred exactly twenty-four times. One more makes twenty-five.",
+   "Now try eleven. Six hundred eleven divided by eleven leaves six. So does six hundred alone!"
+  ]},
+  {"id": "sol1-pairs", "hold": 0.8, "lines": [
+   "Our job: count the two-digit numbers that divide six hundred. Let's make a list of factor pairs.",
+   "They multiply to six hundred. One times six hundred. Two times three hundred. Three times two hundred.",
+   "Four times one hundred fifty. Five times one hundred twenty. Six times one hundred.",
+   "Eight times seventy-five. Ten times sixty. Twelve times fifty.",
+   "Fifteen times forty. Twenty times thirty. Twenty-four times twenty-five.",
+   "Numbers we skipped, like seven or eleven, leave a remainder. Past twenty-four, the pairs flip, so we stop.",
+   "Now circle the two-digit ones: seventy-five, ten, sixty, twelve, fifty, fifteen, forty, twenty, thirty, twenty-four and twenty-five.",
+   "Count the circles. The number of N that work is <short pause>",
+   "eleven!"
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: build from primes", "hold": 0.8, "lines": [
+   "Here's a second way, with no pairs to hunt. Break six hundred into primes.",
+   "Six hundred is two times two times two, times three, times five times five.",
+   "Every divisor picks some twos, maybe the three, and some fives.",
+   "Make a grid: one, two, four or eight across, and one, five or twenty-five down.",
+   "That grid holds twelve divisors. The two-digit ones: ten, twenty, forty, twenty-five and fifty. That's five.",
+   "Now multiply every box by three. Two-digit: fifteen, seventy-five, thirty, twelve, sixty and twenty-four.",
+   "That's six more. Five plus six makes eleven again!",
+   "When would you pick this one? When a number has lots of factors, and hunting pairs gets slow."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Ten is what you'd get if you kept only the pairs where both numbers have two digits.",
+   "That drops seventy-five, whose partner is just eight. But eight times seventy-five is still six hundred.",
+   "Nine is what you'd get if you missed both ends of the list, ten and seventy-five.",
+   "Both work: six hundred ten is sixty-one tens, and six hundred seventy-five is nine seventy-fives.",
+   "Twelve is what you'd get if you also counted one hundred. It divides six hundred, but it has three digits.",
+   "Thirteen is what you'd get if you also counted the number one hundred and the number eight. Eight has just one digit."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a four in front", "hold": 0.5, "lines": [
+   "Your turn! Write the digit four in front of a two-digit number N.",
+   "For how many two-digit N is the new number a multiple of N?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "A four in front: the answer", "hold": 0.8, "lines": [
+   "A four in front adds four hundred, so N must divide four hundred.",
+   "Pairs with a two-digit number: five times eighty, eight times fifty, ten times forty, sixteen times twenty-five, twenty times twenty.",
+   "Circle the two-digit numbers. Don't forget eighty, and twenty counts just once.",
+   "Eighty, fifty, ten, forty, sixteen, twenty-five and twenty. That's <short pause>",
+   "seven numbers!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+   "The big idea: N always divides itself, so N divides six hundred plus N exactly when it divides six hundred.",
+   "Then count the divisors in the right range, and check both ends of the list.",
+   "Pick any digit, stick it in front, and see which numbers still divide it!"
+  ]}
+ ],
+ "captions": {
+  "They multiply to six hundred. One times six hundred. Two times three hundred. Three times two hundred.": "They multiply to 600. 1 times 600. 2 times 300. 3 times 200.",
+  "Tobin writes a six before twenty-five. Six hundred twenty-five is exactly twenty-five times twenty-five!": "Tobin writes a 6 before 25. 625 is exactly 25 times 25!",
+  "Both work: six hundred ten is sixty-one tens, and six hundred seventy-five is nine seventy-fives.": "Both work: 610 is 61 tens, and 675 is 9 seventy-fives."
+ }
+}

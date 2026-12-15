@@ -1,0 +1,89 @@
+{
+ "title": "LCM Is 6 Times the GCF: How Many Numbers? | AMC 8 GCF & LCM",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Lior says only one number does this with thirty. Guess first: is he right?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's the AMC 8-style question. How many positive whole numbers n have this property?",
+   "Their least common multiple with thirty equals six times their greatest common factor with thirty.",
+   "Choice A is two, B is three, C is four, D is six, and E is eight."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "The GCF is the biggest number that goes into both n and thirty.",
+   "The LCM is the smallest number that both n and thirty go into.",
+   "Test ten: the GCF is ten, the LCM is thirty. That's three times ten, not six. Ten fails."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-rule", "chapter": "Solution 1: try each GCF", "hold": 0.5, "lines": [
+   "Welcome back! Call the GCF of n and thirty G. It goes into thirty, so it's a factor of thirty.",
+   "That's one, two, three, five, six, ten, fifteen or thirty. Eight options for G.",
+   "Here's a handy rule: GCF times LCM equals the two numbers multiplied together.",
+   "Check it with ten: GCF ten times LCM thirty is three hundred. And ten times thirty is three hundred too!"
+  ]},
+  {"id": "sol1-solve", "hold": 0.6, "lines": [
+   "Our LCM is six times G. So G times six G equals n times thirty.",
+   "Divide both sides by thirty. Six over thirty is one over five, so n is G times G, over five.",
+   "For n to be a whole number, G times G must be a multiple of five. Five is prime, so G must be a multiple of five.",
+   "That keeps five, ten, fifteen and thirty. Now let's check that each one really is the GCF."
+  ]},
+  {"id": "sol1-check", "hold": 0.6, "lines": [
+   "If G is five, n is twenty-five over five, which is five. GCF five, LCM thirty. Six times five. Yes!",
+   "If G is ten, n is one hundred over five, which is twenty. GCF ten, LCM sixty. Six times ten. Yes!",
+   "If G is fifteen, n is two hundred twenty-five over five, forty-five. GCF fifteen, LCM ninety. Six times fifteen. Yes!",
+   "If G is thirty, n is nine hundred over five, one hundred eighty. GCF thirty, LCM one hundred eighty. Six times thirty. Yes!"
+  ]},
+  {"id": "sol1-reveal", "hold": 1.0, "lines": [
+   "Every candidate passes. So how many numbers n are there?",
+   "Four! That's choice C, and Lior was wrong."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: prime by prime", "hold": 0.8, "lines": [
+   "Here's a second way: go prime by prime. Thirty is two times three times five.",
+   "For each prime, the GCF takes the smaller power, the LCM the bigger. Their ratio keeps the gap.",
+   "Our ratio is six, which is two times three, with no five at all.",
+   "Prime two: thirty has one two, so the gap must be one. So n has no twos, or exactly two twos.",
+   "Three works the same way: no threes, or exactly two threes.",
+   "Five needs a gap of zero, so exactly one five. Any other prime would add a gap, so none.",
+   "Two choices, times two, times one, gives the same four: five, twenty, forty-five and one hundred eighty.",
+   "When would you pick this one? When the ratio is small and its primes are easy to see."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice A, two, is what you'd get if you only searched up to thirty. Forty-five and one hundred eighty count too.",
+   "Choice B, three, is what you'd get if you thought the GCF can't be thirty itself.",
+   "It can: one hundred eighty is a multiple of thirty, so their GCF is thirty.",
+   "Choice D, six, is what you'd get if you let G be any multiple of five up to thirty, like twenty or twenty-five.",
+   "But G must go into thirty. Try twenty: n is eighty, and the GCF of eighty and thirty is only ten.",
+   "Choice E, eight, is what you'd get if you counted every factor of thirty as a possible G.",
+   "But n must be whole. Try two: two times two, over five, is four over five. Not allowed!"
+  ]},
+  {"id": "variant", "chapter": "Your turn: LCM with 42", "hold": 0.5, "lines": [
+   "Your turn! How many positive whole numbers n have this property?",
+   "Their LCM with forty-two equals forty-two times their GCF with forty-two."
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "LCM with 42: the answer", "hold": 0.8, "lines": [
+   "Go prime by prime. Forty-two is two times three times seven, and the ratio is forty-two as well.",
+   "So every prime needs a gap of one. For each prime, our number n has none of it, or exactly two.",
+   "Two choices for each of three primes: two times two times two. That makes…",
+   "Eight numbers!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+   "The big idea: GCF times LCM equals the two numbers multiplied. That gives a rule for G.",
+   "Then list the possible GCFs, and check that each one really is the GCF.",
+   "Pick any two numbers, multiply their GCF by their LCM, and watch the match. Bye for now!"
+  ]}
+ ],
+ "captions": {
+  "Prime two: thirty has one two, so the gap must be one. So n has no twos, or exactly two twos.": "Prime 2: 30 has one 2, so the gap must be one. So n has no twos, or exactly 2 twos.",
+  "Five needs a gap of zero, so exactly one five. Any other prime would add a gap, so none.": "5 needs a gap of zero, so exactly one 5. Any other prime would add a gap, so none.",
+  "Divide both sides by thirty. Six over thirty is one over five, so n is G times G, over five.": "Divide both sides by 30. 6/30 is 1/5, so n is G times G, over 5.",
+  "But n must be whole. Try two: two times two, over five, is four over five. Not allowed!": "But n must be whole. Try 2: 2 times 2, over 5, is 4/5. Not allowed!"
+ }
+}

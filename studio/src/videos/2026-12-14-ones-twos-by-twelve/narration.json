@@ -1,0 +1,187 @@
+{
+ "title": "Ones and Twos, Divisible by 12 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Yusuf may only use ones and twos. Can he hit a multiple of twelve?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: an eight-digit number uses only the digits one and two.",
+    "How many such numbers are divisible by twelve?",
+    "Twenty, twenty-one, twenty-two, twenty-four, or thirty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each of the eight places holds a one or a two, and twelve must go in evenly, with nothing left over."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: the ending, then the digit sum",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Twelve is four times three, and four and three share no factor.",
+    "So a number divides by twelve exactly when it divides by four AND by three.",
+    "Careful: two times six is twelve too.",
+    "But eighteen divides by two and by six, and not by twelve."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.6,
+   "lines": [
+    "Start with four. A number divides by four when its last two digits do.",
+    "With only ones and twos, the last two digits are eleven, twelve, twenty-one or twenty-two.",
+    "Eleven and twenty-one are odd. Twenty-two is four times five, plus two. Only twelve works!",
+    "So every number we want ends in one, two. Only the first six digits are free."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.6,
+   "lines": [
+    "Now three. A number divides by three when its digit sum does.",
+    "The ending one, two adds three, and adding three doesn't change the test.",
+    "So the first six digits must add to a multiple of three.",
+    "Six ones make six. Each one you swap for a two adds one more.",
+    "So the front adds to six plus the number of twos.",
+    "That's a multiple of three for zero, three or six twos."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Zero twos: the front is all ones. Six twos: the front is all twos. That's one number each.",
+    "Three twos: pick which three of the six places get a two.",
+    "Six choices, then five, then four. That's one hundred twenty picks in order.",
+    "Each group of three places shows up in three times two times one, six orders.",
+    "So divide by six: twenty.",
+    "One, plus twenty, plus one. The number of multiples of twelve is…",
+    "Twenty-two!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the remainder table",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: build the front one digit at a time.",
+    "Sort the fronts by their digit sum's remainder after dividing by three: zero, one or two.",
+    "Each digit adds one or two. So each new count is the other two old counts, added together.",
+    "One digit is a one or a two, so the counts start at zero, one, one.",
+    "After two digits: two, one, one. Then two, three, three.",
+    "Then six, five, five. Then ten, eleven, eleven. Then twenty-two, twenty-one, twenty-one.",
+    "So twenty-two six-digit front parts leave remainder zero. Same answer!",
+    "When would you pick this one?",
+    "When the number is long, like twenty digits. The table just keeps going."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, twenty, leaves out the all ones and the all twos front parts. But zero and six are multiples of three!",
+    "Choice B, twenty-one, is what you'd get if you said a third of the sixty-four front parts work.",
+    "Six free places, two choices each, make sixty-four. Sixty-four over three is about twenty-one.",
+    "But the table showed the split isn't even: twenty-two, twenty-one, twenty-one.",
+    "Choice E, thirty-two, is what you'd get if you said half of the sixty-four front parts work.",
+    "Choice D, twenty-four, is too many as well.",
+    "Both ways found the complete list, and it stops at twenty-two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: seven digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the number has seven digits, still only ones and twos.",
+    "How many are divisible by twelve?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Seven digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The ending must still be one, two, so five digits are free in front.",
+    "Five ones make five. The ending adds three, so that's eight, plus one for each two.",
+    "Eight plus one is nine, and eight plus four is twelve. Fifteen would need seven twos, too many.",
+    "One two: five places to put it. Four twos: the lone one has five places too.",
+    "Five plus five. The answer is…",
+    "Ten numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split twelve into four and three, two numbers that share no factor.",
+    "Let the last two digits handle four. Then let the digit sum handle three.",
+    "Make up a ones and twos number of your own, and give it the twelve test. Have a great one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: an eight-digit number uses only the digits one and two.": "Today's AMC 8-style puzzle: an 8-digit number uses only the digits 1 and 2.",
+  "Each of the eight places holds a one or a two, and twelve must go in evenly, with nothing left over.": "Each of the 8 places holds a 1 or a 2, and 12 must go in evenly, with nothing left over.",
+  "Six ones make six. Each one you swap for a two adds one more.": "6 ones make 6. Each 1 you swap for a 2 adds 1 more.",
+  "Zero twos: the front is all ones. Six twos: the front is all twos. That's one number each.": "0 twos: the front is all ones. 6 twos: the front is all twos. That's 1 number each.",
+  "One, plus twenty, plus one. The number of multiples of twelve is…": "1, plus 20, plus 1. The number of multiples of 12 is…",
+  "Here's another way: build the front one digit at a time.": "Here's another way: build the front 1 digit at a time.",
+  "Sort the fronts by their digit sum's remainder after dividing by three: zero, one or two.": "Sort the fronts by their digit sum's remainder after dividing by 3: 0, 1 or 2.",
+  "Each digit adds one or two. So each new count is the other two old counts, added together.": "Each digit adds 1 or 2. So each new count is the other 2 old counts, added together.",
+  "So twenty-two six-digit front parts leave remainder zero. Same answer!": "So 22 six-digit front parts leave remainder 0. Same answer!",
+  "Choice A, twenty, leaves out the all ones and the all twos front parts. But zero and six are multiples of three!": "Choice A, 20, leaves out the all ones and the all twos front parts. But 0 and 6 are multiples of 3!",
+  "Five ones make five. The ending adds three, so that's eight, plus one for each two.": "5 ones make 5. The ending adds 3, so that's 8, plus 1 for each 2.",
+  "Eight plus one is nine, and eight plus four is twelve. Fifteen would need seven twos, too many.": "8 plus 1 is 9, and 8 plus 4 is 12. 15 would need 7 twos, too many.",
+  "One two: five places to put it. Four twos: the lone one has five places too.": "1 two: 5 places to put it. 4 twos: the lone 1 has 5 places too.",
+  "Five plus five. The answer is…": "5 plus 5. The answer is…",
+  "Careful: two times six is twelve too.": "Careful: 2 times 6 is 12 too.",
+  "But eighteen divides by two and by six, and not by twelve.": "But 18 divides by 2 and by 6, and not by 12.",
+  "So the front adds to six plus the number of twos.": "So the front adds to 6 plus the number of twos.",
+  "That's a multiple of three for zero, three or six twos.": "That's a multiple of 3 for 0, 3 or 6 twos.",
+  "Each group of three places shows up in three times two times one, six orders.": "Each group of 3 places shows up in 3 times 2 times 1, 6 orders.",
+  "So divide by six: twenty.": "So divide by 6: 20.",
+  "When the number is long, like twenty digits. The table just keeps going.": "When the number is long, like 20 digits. The table just keeps going.",
+  "Both ways found the complete list, and it stops at twenty-two.": "Both ways found the complete list, and it stops at 22.",
+  "Your turn! Now the number has seven digits, still only ones and twos.": "Your turn! Now the number has 7 digits, still only ones and twos.",
+  "How many are divisible by twelve?": "How many are divisible by 12?",
+  "Yusuf may only use ones and twos. Can he hit a multiple of twelve?": "Yusuf may only use ones and twos. Can he hit a multiple of 12?",
+  "One digit is a one or a two, so the counts start at zero, one, one.": "1 digit is a 1 or a 2, so the counts start at 0, 1, 1.",
+  "After two digits: two, one, one. Then two, three, three.": "After 2 digits: 2, 1, 1. Then 2, 3, 3.",
+  "Choice D, twenty-four, is too many as well.": "Choice D, 24, is too many as well.",
+  "The big idea: split twelve into four and three, two numbers that share no factor.": "The big idea: split 12 into 4 and 3, two numbers that share no factor."
+ }
+}
