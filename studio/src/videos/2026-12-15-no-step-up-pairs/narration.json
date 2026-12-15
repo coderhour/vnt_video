@@ -1,0 +1,166 @@
+{
+ "title": "Never k Then k+1: Orderings of 1 to 6 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Could you count Marguerite's card lineups that never step up by one?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style question. Put one, two, three, four, five, six in any order.",
+    "How many orderings have no place where a number k is immediately followed by k plus one?",
+    "For example, one, three, four, two, six, five is not allowed, because three is followed by four.",
+    "Is it three hundred nine, three hundred sixty, four hundred eleven, six hundred, or seven hundred twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The forbidden links are one then two, two then three, and so on, up to five then six.",
+    "That's five links to avoid. Going down, like four then three, is fine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-glue",
+   "chapter": "Solution 1: glue and correct",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Start with all orderings: six factorial is seven hundred twenty. Then subtract the bad ones.",
+    "Force the link three then four: glue them into one tile.",
+    "That leaves five tiles to arrange: five factorial, one hundred twenty orderings.",
+    "Every link works the same way. Five links times one hundred twenty is six hundred."
+   ]
+  },
+  {
+   "id": "sol1-overlap",
+   "hold": 0.5,
+   "lines": [
+    "But a row with three, four, five has two links. We subtracted it twice.",
+    "So add back every pair of links. There are ten ways to choose two of the five.",
+    "Each glued link removes one tile, even when two links share a number. That leaves four tiles.",
+    "Four factorial is twenty-four. Ten times twenty-four: add back two hundred forty."
+   ]
+  },
+  {
+   "id": "sol1-more",
+   "hold": 0.5,
+   "lines": [
+    "The pattern keeps going. Three links: ten choices, three tiles, six orders each. Subtract sixty.",
+    "Glue four links: five choices, two tiles, two orders each. Add ten.",
+    "All five links glue everything into one tile, just one row. Subtract one."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Seven hundred twenty, minus six hundred, plus two hundred forty, minus sixty, plus ten, minus one.",
+    "So the number of good orderings is…",
+    "Three hundred nine! Choice A."
+   ]
+  },
+  {
+   "id": "sol2-erase",
+   "chapter": "Solution 2: erase the six",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way: build up from smaller lineups. Take any good ordering of one through six.",
+    "Erase the six. Its two neighbors meet, so at most one banned link can appear.",
+    "Case one: nothing breaks. The six could go in any of six spots, except right after five.",
+    "So each good ordering of one through five gives five good orderings of six.",
+    "Case two: exactly one banned link appears, and the six was splitting it.",
+    "Glue that pair into a tile: a good ordering of four tiles. And there are four pairs to choose."
+   ]
+  },
+  {
+   "id": "sol2-build",
+   "hold": 1.2,
+   "lines": [
+    "So good of six is five times good of five, plus four times good of four.",
+    "The same rule works at every size. Two numbers have one good ordering, and three numbers have three.",
+    "Four numbers: three spots times three, plus two pairs times one, gives eleven.",
+    "Five numbers: four spots times eleven, plus three pairs times three, gives fifty-three.",
+    "Six numbers: five times fifty-three, plus four times eleven. That's two hundred sixty-five plus forty-four.",
+    "Three hundred nine again!",
+    "Pick this way when the numbers grow: each new size takes one quick step."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice E, seven hundred twenty, counts every ordering, forbidden links and all.",
+    "Choice D, six hundred, is only five times one hundred twenty, with overlaps never fixed.",
+    "Choice B, three hundred sixty, stops after adding back pairs: seven hundred twenty, minus six hundred, plus two hundred forty.",
+    "Choice C, four hundred eleven, counts the opposite: rows that DO have a forbidden link."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: jumps of two",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now ban a number immediately followed by the number two higher.",
+    "So one then three, two then four, three then five, and four then six are banned. How many orderings avoid all four?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause, give it a try, and comment your answer!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Jumps of two: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Four links now. Gluing still works: one, three, five can form one tile, and each link removes one tile.",
+    "Seven hundred twenty, minus four times one hundred twenty, plus six times twenty-four, minus four times six, plus two.",
+    "Three hundred sixty-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "Big idea: to ban forced neighbors, glue each pair into a tile, then subtract and add back.",
+    "Deal a few cards tonight and hunt for a number followed by the next one up. Until we meet again!"
+   ]
+  }
+ ],
+ "captions": {
+  "So one then three, two then four, three then five, and four then six are banned. How many orderings avoid all four?": "So 1 then 3, 2 then 4, 3 then 5, and 4 then 6 are banned. How many orderings avoid all 4?",
+  "How many orderings have no place where a number k is immediately followed by k plus one?": "How many orderings have no place where a number k is immediately followed by k + 1?",
+  "Four numbers: three spots times three, plus two pairs times one, gives eleven.": "4 numbers: 3 spots times 3, plus 2 pairs times 1, gives 11.",
+  "Case two: exactly one banned link appears, and the six was splitting it.": "Case two: exactly one banned link appears, and the 6 was splitting it.",
+  "Here's a second way: build up from smaller lineups. Take any good ordering of one through six.": "Here's a second way: build up from smaller lineups. Take any good ordering of 1 through 6.",
+  "So each good ordering of one through five gives five good orderings of six.": "So each good ordering of 1 through 5 gives 5 good orderings of 6.",
+  "Seven hundred twenty, minus six hundred, plus two hundred forty, minus sixty, plus ten, minus one.": "720, minus 600, plus 240, minus 60, plus 10, minus 1.",
+  "All five links glue everything into one tile, just one row. Subtract one.": "All 5 links glue everything into one tile, just one row. Subtract 1.",
+  "The forbidden links are one then two, two then three, and so on, up to five then six.": "The forbidden links are 1 then 2, 2 then 3, and so on, up to 5 then 6.",
+  "Glue four links: five choices, two tiles, two orders each. Add ten.": "Glue 4 links: 5 choices, 2 tiles, 2 orders each. Add 10."
+ }
+}

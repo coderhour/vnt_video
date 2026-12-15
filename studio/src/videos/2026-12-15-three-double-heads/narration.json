@@ -1,0 +1,183 @@
+{
+ "title": "Exactly Three Double Heads | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four heads in a row hide three double heads. Domenico checked."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: a coin is flipped ten times, and the results are written in order.",
+    "How many strings have exactly three places where a head is followed right away by another head?",
+    "Is it forty-seven, eighty-four, one hundred twenty, one hundred eighty-seven, or four hundred four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Call each such place a double. Heads, heads, heads, tails has two doubles.",
+    "Doubles can overlap, so four heads in a row hold three. We need exactly three doubles in all."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: count the blocks",
+   "hold": 0.5,
+   "lines": [
+    "Let's call a run of heads, with tails or an end on each side, a block.",
+    "A block of five heads holds four doubles: always one fewer than its heads.",
+    "So doubles equal heads minus blocks. We need heads minus blocks to be three."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 0.5,
+   "lines": [
+    "That means four heads in one block, five in two, six in three, or seven in four.",
+    "Eight heads in five blocks need four tails to split them. Only two are left, so that's out."
+   ]
+  },
+  {
+   "id": "sol1-jobs",
+   "hold": 0.4,
+   "lines": [
+    "Each case has two jobs. First, split the heads into blocks.",
+    "Second, drop the blocks into the gaps around the tails, one block per gap."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.4,
+   "lines": [
+    "Four heads, one block: six tails leave seven gaps, so seven strings."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.5,
+   "lines": [
+    "Five heads, two blocks: there are four spots between the heads, so four ways to split.",
+    "Five tails make six gaps. Pick two: six times five over two, fifteen. That's sixty in all."
+   ]
+  },
+  {
+   "id": "sol1-six",
+   "hold": 0.5,
+   "lines": [
+    "Six heads, three blocks: pick two of the five spots. Five times four over two, ten splits.",
+    "Four tails make five gaps. Picking three means leaving two out: ten. Ten times ten, one hundred."
+   ]
+  },
+  {
+   "id": "sol1-seven",
+   "hold": 0.5,
+   "lines": [
+    "Seven heads, four blocks: pick three of six spots. Six times five times four over six, twenty.",
+    "Three tails make four gaps, so the four blocks fill all of them. Twenty strings."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.0,
+   "lines": [
+    "Add the four cases: seven, sixty, one hundred, and twenty.",
+    "One hundred eighty-seven. Choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: squash the doubles",
+   "hold": 0.6,
+   "lines": [
+    "Now a sneaky second way. In every double, call the second head an extra.",
+    "Pull out the three extras. Every block shrinks to one lone head, and ten flips become seven.",
+    "Now no two heads touch. To rebuild, place the lone heads, then share out the three extras."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "One lone head: seven spots, and it takes all three extras. Seven strings.",
+    "Two lone heads share three extras four ways: three and zero, two and one, one and two, zero and three.",
+    "With fifteen ways to place them, that's sixty. Three lone heads: ten places, ten shares, one hundred.",
+    "Notice: places match the gap picks from before, and shares match the splits.",
+    "Four lone heads fit seven flips just one way, with twenty ways to share. Same total!",
+    "Pick this when a pattern overlaps itself: squash the overlap, count, then grow it back."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, eighty-four, is picking three of the nine neighbor places to be doubles, then stopping.",
+    "That skips filling the other flips. Some picks fill many ways, some can't be filled at all.",
+    "Choice E, four hundred four, counts AT LEAST three doubles, so strings with four or more sneak in.",
+    "Exactly four doubles alone adds one hundred sixteen extra strings.",
+    "Choice C, one hundred twenty, is what you'd get if you picked three of all ten flips.",
+    "But only nine flips have a next flip, and the rest of the string still needs counting.",
+    "Choice A, forty-seven, is just too few: the five-heads case alone gave sixty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight flips",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Flip a coin eight times. How many strings have exactly three doubles?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and count them up!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight flips: the answer",
+   "hold": 0.6,
+   "lines": [
+    "Heads minus blocks is still three. Four heads, one block: four tails, five gaps. Five strings.",
+    "Five heads, two blocks: four splits. Three tails make four gaps, pick two: six. That's twenty-four.",
+    "Six heads, three blocks: ten splits, and two tails leave exactly three gaps. Ten strings.",
+    "Seven heads leave one tail, but four blocks need three. Add five, twenty-four and ten.",
+    "Thirty-nine strings!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "When a pattern overlaps, count blocks: doubles equal heads minus blocks.",
+    "Keep flipping, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "That means four heads in one block, five in two, six in three, or seven in four.": "That means 4 heads in 1 block, 5 in 2 blocks, 6 in 3, or 7 in 4.",
+  "Two lone heads share three extras four ways: three and zero, two and one, one and two, zero and three.": "Two lone heads share 3 extras 4 ways: 3+0, 2+1, 1+2, 0+3."
+ }
+}

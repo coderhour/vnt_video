@@ -1,0 +1,158 @@
+{
+ "title": "Last 3 Digits of 3^(4^5) | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Gita's number has four hundred eighty-nine digits. Name its last three!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "What are the last three digits of three, raised to the power four to the fifth?",
+    "Is it two hundred forty-one, two hundred eighty-one, four hundred eighty-one, five hundred twenty-one, or eight hundred forty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A tower works from the top down. First, four to the fifth is one thousand twenty-four.",
+    "So we need the last three digits of three to the power one thousand twenty-four. Far too big to write out!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-keep",
+   "chapter": "Solution 1: square ten times",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Here's a time saver: we only ever need the last three digits.",
+    "Whole thousands, times any whole number, stay whole thousands. They never touch the last three.",
+    "Next, one thousand twenty-four is ten twos multiplied together. It's two to the tenth!"
+   ]
+  },
+  {
+   "id": "sol1-square",
+   "hold": 0.6,
+   "lines": [
+    "Squaring a power doubles its exponent. So start with three, and square it ten times.",
+    "Three squared is nine. Nine squared is eighty-one. Eighty-one squared is six thousand five hundred sixty-one.",
+    "Keep five hundred sixty-one. Squared, that's three hundred fourteen thousand seven hundred twenty-one.",
+    "Keep seven hundred twenty-one. Its square ends in eight hundred forty-one. That's five squarings.",
+    "Halfway there! Next come two hundred eighty-one, then nine hundred sixty-one.",
+    "Then five hundred twenty-one, and four hundred forty-one. That's nine squarings.",
+    "One last squaring, number ten. Square four hundred forty-one, and keep the last three digits. <short pause>",
+    "Four hundred eighty-one! Choice C."
+   ]
+  },
+  {
+   "id": "sol1-check",
+   "hold": 0.6,
+   "lines": [
+    "Quick check with just the last two digits. From eighty-one on, they go sixty-one, twenty-one, forty-one, eighty-one.",
+    "That's a loop of four squarings. Eighty-one came after two squarings, and eight more is two full loops. It fits!"
+   ]
+  },
+  {
+   "id": "sol2-find",
+   "chapter": "Solution 2: find a power ending in 001",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way: find a power of three that ends in zero, zero, one.",
+    "Why? Multiply by a number ending in zero, zero, one, and the last three digits don't change.",
+    "Three to the fifth is two hundred forty-three. Square it: three to the tenth is fifty-nine thousand forty-nine.",
+    "Keep zero, then four, then nine. Square again: forty-nine squared is two thousand four hundred one.",
+    "So three to the twentieth ends in four hundred one. That's one, plus four hundred."
+   ]
+  },
+  {
+   "id": "sol2-laps",
+   "hold": 0.6,
+   "lines": [
+    "Times four hundred one is the number, plus four hundred times the number.",
+    "If it ends in zero one, that extra part ends in four hundred. So each four hundred one adds four hundred.",
+    "Three to the hundredth is five copies of three to the twentieth. Start at one and add four hundred, five times.",
+    "That's two thousand one. The last three digits are zero, then zero, then one!",
+    "So three to the thousandth, ten copies of three to the hundredth, ends in zero, then zero, then one too.",
+    "One thousand twenty-four is one thousand plus twenty-four. So only three to the twenty-fourth matters.",
+    "Three to the twenty-fourth is three to the twentieth, times three to the fourth, eighty-one.",
+    "Four hundred one times eighty-one is thirty-two thousand four hundred eighty-one. Same answer!",
+    "When would you pick this one? Once a power ends in zero, zero, one, you can skip whole laps at once."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice E, eight hundred forty-one, is what you'd get with only five squarings, for the five in the tower.",
+    "But four to the fifth is two to the tenth. That takes ten squarings!",
+    "Choice B, two hundred eighty-one, is what you'd get if you stopped at three to the sixty-fourth, after six squarings.",
+    "Choice D, five hundred twenty-one, is what you'd get if you used four to the fourth, two hundred fifty-six, as the power.",
+    "Choice A, two hundred forty-one, isn't on our ladder at all. It ends in forty-one, so the two-digit check rules it out."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: thirteen in the tower",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What are the last three digits of thirteen, raised to the power four to the fifth?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Thirteen in the tower: the answer",
+   "hold": 0.6,
+   "lines": [
+    "Thirteen squared is one hundred sixty-nine. Squared again, it's twenty-eight thousand five hundred sixty-one.",
+    "It ends in five hundred sixty-one. That's on our ladder! Three got there after three squarings.",
+    "So thirteen runs one squaring ahead of three. After ten squarings, it sits one rung past four hundred eighty-one.",
+    "Square four hundred eighty-one once more, and keep the last three digits. <short pause>",
+    "Three hundred sixty-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: endings of powers repeat. Keep three digits, square to jump, and skip whole laps.",
+    "Keep your towers tidy, and happy squaring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's another way: find a power of three that ends in zero, zero, one.": "Here's another way: find a power of 3 that ends in 001.",
+  "Why? Multiply by a number ending in zero, zero, one, and the last three digits don't change.": "Why? Multiply by a number ending in 001, and the last 3 digits don't change.",
+  "Keep zero, then four, then nine. Square again: forty-nine squared is two thousand four hundred one.": "Keep 049. Square again: 49² is 2401.",
+  "Times four hundred one is the number, plus four hundred times the number.": "Times 401 is the number, plus 400 times the number.",
+  "If it ends in zero one, that extra part ends in four hundred. So each four hundred one adds four hundred.": "If it ends in 01, that extra part ends in 400. So each 401 adds 400.",
+  "That's two thousand one. The last three digits are zero, then zero, then one!": "That's 2001. The last 3 digits are 001!",
+  "So three to the thousandth, ten copies of three to the hundredth, ends in zero, then zero, then one too.": "So 3 to the thousandth, 10 copies of 3 to the hundredth, ends in 001 too.",
+  "When would you pick this one? Once a power ends in zero, zero, one, you can skip whole laps at once.": "When would you pick this one? Once a power ends in 001, you can skip whole laps at once."
+ }
+}

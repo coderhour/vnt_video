@@ -1,0 +1,158 @@
+{
+ "title": "Gift Swap for Seven: Nobody Trades Back | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Honor's gift swap has two strict rules, yet over a thousand ways still work!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: seven people each bring one gift. Then the gifts are handed out again.",
+    "How many ways, if nobody gets their own gift and no two people have swapped gifts?",
+    "Choice A: one thousand fifty. Choice B: one thousand one hundred forty. Choice C: one thousand one hundred ninety.",
+    "Choice D: one thousand eight hundred fifty-four. Choice E: two thousand forty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's draw an arrow from each gift's owner to the person who gets it.",
+    "Everyone sends one arrow and gets one, so the arrows join up into loops.",
+    "Keeping your own gift is a loop of one. A swap is a loop of two. Both are banned!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-sizes",
+   "chapter": "Solution 1: sort by loop sizes",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Every loop needs at least three people, and the loop sizes add up to seven.",
+    "So we can have one loop of seven, or a loop of three plus a loop of four.",
+    "Any other split, like five plus two, or three plus three plus one, has a loop that's too small."
+   ]
+  },
+  {
+   "id": "sol1-seven",
+   "hold": 0.6,
+   "lines": [
+    "One loop of seven: start with person one. Their gift goes to any of the other six people.",
+    "The next gift goes to any of the five left, then four, then three, two, one.",
+    "Six times five times four times three times two times one is seven hundred twenty."
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "hold": 0.6,
+   "lines": [
+    "Now three plus four. Choose the trio: seven choose three is thirty-five ways.",
+    "In the trio, the first gift goes to either of the other two, and the rest is forced: two loops.",
+    "The other four loop the same way: three times two times one, six loops.",
+    "Thirty-five times two times six is four hundred twenty."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Add both cases: seven hundred twenty plus four hundred twenty is <short pause>",
+    "One thousand one hundred forty! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: grow the party",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way: grow the party one guest at a time.",
+    "Three people: two good ways, one for each direction. Four people: one big loop, six ways.",
+    "A new guest joins a good party. They can slip into any loop, right after anyone already there.",
+    "Or the newcomer starts a fresh loop of three with two others, picked in order. The rest stays good.",
+    "Five people: four times six, plus twelve times the count for two, which is zero. That's twenty-four.",
+    "Six people: five times twenty-four, plus twenty times two. That's one hundred sixty.",
+    "Seven people: six times one hundred sixty, plus thirty times six. Nine hundred sixty plus one hundred eighty is <short pause>",
+    "One thousand one hundred forty again!",
+    "When would you pick this one? When the party is too big to list every loop size."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "One thousand eight hundred fifty-four counts every way where nobody gets their own gift.",
+    "But it still lets two people trade gifts, so it misses the second rule.",
+    "One thousand fifty is what you'd get if you said four people have only three good ways, not six.",
+    "Then the second part is thirty times three, ninety, and nine hundred sixty plus ninety is one thousand fifty.",
+    "Two thousand forty is what you'd get if you multiplied by six twice: nine hundred sixty plus six times one hundred eighty.",
+    "And one thousand one hundred ninety? It's fifty too many, and no counting step lands there."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight people",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now eight people swap gifts, and every gift loop needs at least four people.",
+    "How many ways can the gifts be handed out?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight people: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Loops of four or more that add to eight: one loop of eight, or four plus four. Five plus three won't do.",
+    "One loop of eight: seven times six times five, all the way down to one. That's five thousand forty.",
+    "Four plus four: eight choose four is seventy, but that picks each split twice. So thirty-five splits.",
+    "Each group of four loops six ways: thirty-five times six times six is one thousand two hundred sixty.",
+    "Five thousand forty plus one thousand two hundred sixty is <short pause>",
+    "Six thousand three hundred!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: turn the handoffs into arrows. They always form loops, so count by loop sizes.",
+    "Next time you swap gifts, trace who gives to whom and find the loops. Happy swapping!"
+   ]
+  }
+ ],
+ "captions": {
+  "Honor's gift swap has two strict rules, yet over a thousand ways still work!": "Honor's gift swap has 2 strict rules, yet over a thousand ways still work!",
+  "Any other split, like five plus two, or three plus three plus one, has a loop that's too small.": "Any other split, like 5 plus 2, or 3 plus 3 plus 1, has a loop that's too small.",
+  "One loop of seven: start with person one. Their gift goes to any of the other six people.": "One loop of 7: start with person 1. Their gift goes to any of the other 6 people.",
+  "Six times five times four times three times two times one is seven hundred twenty.": "6 times 5 times 4 times 3 times 2 times 1 is 720.",
+  "Five people: four times six, plus twelve times the count for two, which is zero. That's twenty-four.": "5 people: 4 times 6, plus 12 times the count for 2, which is 0. That's 24.",
+  "One loop of eight: seven times six times five, all the way down to one. That's five thousand forty.": "One loop of 8: 7 times 6 times 5, all the way down to 1. That's 5040.",
+  "Keeping your own gift is a loop of one. A swap is a loop of two. Both are banned!": "Keeping your own gift is a loop of 1. A swap is a loop of 2. Both are banned!",
+  "Three people: two good ways, one for each direction. Four people: one big loop, six ways.": "3 people: 2 good ways, one for each direction. 4 people: one big loop, 6 ways."
+ }
+}

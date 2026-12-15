@@ -1,0 +1,160 @@
+{
+ "title": "3×3 Grid, Every Line a Multiple of 3 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "How fast can you count Matteo's grids with every line a multiple of three?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style puzzle. Each cell of a three by three grid gets one, two, three, or four.",
+    "Every row, every column, and both main diagonals must add up to a multiple of three.",
+    "How many grids work? Five hundred twelve, five hundred sixty-two, seven hundred four, seven hundred six, or seven hundred twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "That's eight lines to check: three rows, three columns, two diagonals. And numbers may repeat."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-remainders",
+   "chapter": "Solution 1: fill and force",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Only the remainder after dividing by three matters. So let's sort the numbers.",
+    "Three leaves remainder zero, and two leaves remainder two. One and four both leave remainder one.",
+    "That's the twist: remainder one comes in two numbers. So first, let's count grids of remainders."
+   ]
+  },
+  {
+   "id": "sol1-force",
+   "hold": 0.8,
+   "lines": [
+    "Pick remainders for three cells: top left, top middle, and middle left.",
+    "Three choices each: three times three times three is twenty-seven starts.",
+    "Say we pick zero, one, and two. The top row needs a two, and the left column needs a one.",
+    "Now the rising diagonal reads two, center, one. That forces a zero in the center.",
+    "The middle column, middle row and other diagonal then force two, one, and zero.",
+    "And the bottom row and right column add to three on their own! Solution 2 shows why.",
+    "Every start works out this way, so there are exactly twenty-seven remainder grids."
+   ]
+  },
+  {
+   "id": "sol1-weigh",
+   "hold": 1.2,
+   "lines": [
+    "Three of the twenty-seven use one remainder everywhere: all zeros, all ones, or all twos.",
+    "Each of the other twenty-four has three zeros, three ones, and three twos.",
+    "Back to real numbers: a remainder one cell can be one or four. Zeros and twos have one way each.",
+    "So all ones gives two to the ninth, five hundred twelve grids. All zeros and all twos give one each.",
+    "The other twenty-four give two cubed, eight each. Twenty-four times eight is one hundred ninety-two.",
+    "Five hundred twelve, plus one, plus one, plus one hundred ninety-two makes <short pause>",
+    "Seven hundred six!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: steps across and down",
+   "hold": 0.8,
+   "lines": [
+    "Why do all twenty-seven starts work? Let's build the remainder grids from steps.",
+    "Pick a start for the top left corner, a right step, and a down step. Three choices each, twenty-seven grids.",
+    "Each move right adds the right step, each move down the down step. Remainders wrap past two.",
+    "Along any line, the cells go start, start plus a step, start plus two steps.",
+    "That adds to three starts plus three steps: a multiple of three, every time!",
+    "And a step that isn't zero runs through zero, one and two, so the grid holds three of each.",
+    "When would you pick this one? When you want to be sure no grid is missing, and none is extra."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Five hundred twelve counts only the grids of ones and fours. It misses every grid with twos and threes.",
+    "Seven hundred four skips the two grids of all twos and all threes: five hundred twelve plus one hundred ninety-two.",
+    "Five hundred sixty-two is what you'd get if you thought the second diagonal cut the count by three.",
+    "That leaves nine remainder grids: five hundred twelve, plus two, plus six times eight. But that rule comes free.",
+    "Seven hundred twenty is what you'd get if all twenty-six other grids got eight versions each.",
+    "Five hundred twelve plus twenty-six times eight. But all twos and all threes have just one version each."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to five",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same eight lines, but now each cell gets one, two, three, four, or five. How many grids work now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to five: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The same twenty-seven remainder grids work. But now two and five both leave remainder two.",
+    "All ones and all twos give five hundred twelve grids each. All zeros gives just one.",
+    "Each mixed grid has three ones and three twos: eight times eight, sixty-four ways.",
+    "Twenty-four times sixty-four is one thousand five hundred thirty-six.",
+    "Five hundred twelve, twice, plus one, plus one thousand five hundred thirty-six makes <short pause>",
+    "Two thousand five hundred sixty-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: count the remainder patterns first. Here, three cells decide everything.",
+    "Then weigh each pattern by how many real numbers fit each cell.",
+    "Draw a tic tac toe board tonight and fill it with remainders. Happy grid hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 10-style puzzle. Each cell of a three by three grid gets one, two, three, or four.": "Here's an AMC 10-style puzzle. Each cell of a 3×3 grid gets 1, 2, 3, or 4.",
+  "So all ones gives two to the ninth, five hundred twelve grids. All zeros and all twos give one each.": "So all ones gives 2⁹ = 512 grids. All zeros and all twos give 1 each.",
+  "The other twenty-four give two cubed, eight each. Twenty-four times eight is one hundred ninety-two.": "The other 24 give 2³ = 8 each. 24 times 8 is 192.",
+  "Five hundred twelve, twice, plus one, plus one thousand five hundred thirty-six makes <short pause>": "512, twice, plus 1, plus 1,536 makes…",
+  "Five hundred twelve, plus one, plus one, plus one hundred ninety-two makes <short pause>": "512, plus 1, plus 1, plus 192 makes…",
+  "Three leaves remainder zero, and two leaves remainder two. One and four both leave remainder one.": "3 leaves remainder 0, and 2 leaves remainder 2. 1 and 4 both leave remainder 1.",
+  "That's the twist: remainder one comes in two numbers. So first, let's count grids of remainders.": "That's the twist: remainder 1 comes in 2 numbers. So first, let's count grids of remainders.",
+  "Say we pick zero, one, and two. The top row needs a two, and the left column needs a one.": "Say we pick 0, 1, and 2. The top row needs a 2, and the left column needs a 1.",
+  "Now the rising diagonal reads two, center, one. That forces a zero in the center.": "Now the rising diagonal reads 2, center, 1. That forces a 0 in the center.",
+  "The middle column, middle row and other diagonal then force two, one, and zero.": "The middle column, middle row and other diagonal then force 2, 1, and 0.",
+  "Back to real numbers: a remainder one cell can be one or four. Zeros and twos have one way each.": "Back to real numbers: a remainder 1 cell can be 1 or 4. Zeros and twos have one way each.",
+  "And a step that isn't zero runs through zero, one and two, so the grid holds three of each.": "And a step that isn't 0 runs through 0, 1 and 2, so the grid holds 3 of each.",
+  "Five hundred twelve plus twenty-six times eight. But all twos and all threes have just one version each.": "512 plus 26 times 8. But all twos and all threes have just 1 version each.",
+  "All ones and all twos give five hundred twelve grids each. All zeros gives just one.": "All ones and all twos give 512 grids each. All zeros gives just 1.",
+  "Twenty-four times sixty-four is one thousand five hundred thirty-six.": "24 times 64 is 1,536.",
+  "Two thousand five hundred sixty-one!": "2,561!"
+ }
+}

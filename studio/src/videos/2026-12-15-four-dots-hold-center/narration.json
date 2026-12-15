@@ -1,0 +1,154 @@
+{
+ "title": "Four Dots, No Neighbors, Center Inside | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Dagny's four dots skip neighbors and surround the center. Shout your count now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style puzzle. Twelve points are equally spaced on a circle.",
+    "Four of them are chosen, and no two chosen points are next to each other.",
+    "For how many choices is the center strictly inside the quadrilateral with these four corners?",
+    "Thirty-one, eighty-one, ninety-three, ninety-nine, or one hundred five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Careful: it's a circle, so the twelfth point and the first are neighbors too.",
+    "Strictly inside means the center can't sit on a side. It must be truly inside."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: count the gaps",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Walk around the circle and count the steps from each chosen point to the next.",
+    "Here, the gaps are three, two, four and three steps.",
+    "Together they always make one full lap: twelve steps. No neighbors means every gap is at least two."
+   ]
+  },
+  {
+   "id": "sol1-center",
+   "hold": 0.6,
+   "lines": [
+    "Now the center. Each side of the shape cuts off an arc, and that arc is one gap.",
+    "Half the circle is six steps. A shorter gap keeps the center on the inside of its side.",
+    "A gap of exactly six makes that side a diameter. The center lands right on it. Not allowed!",
+    "Could a gap be more than six? The other three gaps use at least six steps, so no.",
+    "So our rule: every gap is two, three, four or five, and the four gaps add to twelve."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list. Two fives? Five plus five plus two plus two is fourteen. Too many!",
+    "With one five, the rest add to seven: three, two, two. That's five, three, two, two.",
+    "With no five, try fours: four, four, two, two, and four, three, three, two. Or all threes."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 0.6,
+   "lines": [
+    "Order matters, because we walk around. Five, three, two, two can be ordered twelve ways.",
+    "Four, four, two, two: six ways. Four, three, three, two: twelve ways. All threes: just one.",
+    "Twelve plus six plus twelve plus one is thirty-one gap lists."
+   ]
+  },
+  {
+   "id": "sol1-start",
+   "hold": 1.2,
+   "lines": [
+    "A list also needs a starting point: twelve options. Twelve times thirty-one is three hundred seventy-two.",
+    "But any of the four chosen points could be the start, so each choice is counted four times.",
+    "Three hundred seventy-two divided by four. The number of choices is…",
+    "Ninety-three!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: take away the bad ones",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Forget the center for a moment, and allow gaps up to six.",
+    "That adds just one new pattern: six, two, two, two, in four orders.",
+    "So there are thirty-five lists. Thirty-five times twelve over four is one hundred five choices with no neighbors.",
+    "The bad ones have a diameter as a side, with the other two points squeezed on one side of it.",
+    "Six diameters, and two sides for the extra points: twelve bad choices.",
+    "One hundred five minus twelve leaves ninety-three. Same answer!",
+    "When would you pick this one? When the bad cases are rare and easy to spot."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Thirty-one is the number of gap lists. It forgets the starting point and the divide by four.",
+    "One hundred five counts every choice with no neighbors. It keeps the twelve with the center on a side.",
+    "Ninety-nine comes from removing just one choice per diameter. But each diameter has two.",
+    "Eighty-one is what you'd get if you took the twelve bad choices away twice: one hundred five minus twenty-four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three points",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same twelve points, but now choose three, with no two next to each other.",
+    "For how many choices is the center strictly inside the triangle?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three points: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Now there are three gaps, each two to five steps, adding to twelve.",
+    "Five, five, two in three orders. Five, four, three in six orders. Four, four, four in one.",
+    "Ten lists, times twelve starting points, divided by three starts per choice, gives…",
+    "Forty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: describe points on a circle by the gaps between them.",
+    "The center is strictly inside exactly when every gap is less than half the circle.",
+    "Mark twelve dots around a paper plate tonight and try a few gap lists. Happy circling!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "title": "Four Powers of Two, a Multiple of Seven | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Winifred's switches are worth one, two, four, eight, doubling each time. She flips four."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style question.",
+    "How many positive integers less than two to the twentieth are a sum of four different powers of two,",
+    "from two to the zero up to two to the nineteenth, and are also multiples of seven?",
+    "Is it two hundred ten, four hundred fifty-five, five hundred ninety-five, seven hundred thirty-five, or four thousand eight hundred forty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "In Winifred's words: flip four of the twenty switches, add their values, and hit a multiple of seven.",
+    "Any four stay below two to the twentieth, and different picks always give different totals."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-remainders",
+   "chapter": "Solution 1: sort by remainder",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The values get huge, so let's keep only the remainder after dividing by seven.",
+    "One leaves one. Two leaves two. Four leaves four. Eight is seven plus one, so it leaves one.",
+    "Doubling doubles the remainder too. Sixteen leaves two, and thirty-two leaves four.",
+    "So the remainders loop: one, two, four, one, two, four, again and again.",
+    "That sorts the twenty exponents into three groups. Zero, three, six, up to eighteen leave one: seven of them.",
+    "One, four, seven, up to nineteen leave two. That's seven again.",
+    "And two, five, eight, up to seventeen leave four. Only six! Seven plus seven plus six is twenty."
+   ]
+  },
+  {
+   "id": "sol1-patterns",
+   "hold": 0.6,
+   "lines": [
+    "Now pick four switches. Their remainders add up, and that total must be a multiple of seven.",
+    "Each remainder is one, two, or four, so four of them add to at least four and at most sixteen.",
+    "So the total has to be seven or fourteen. Let's list every way.",
+    "To make seven: one, one, one, and four. Or two, two, two, and one.",
+    "To make fourteen: four, four, four, and two. Nothing else works."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Pattern one: three switches from the leaves-one group, and one from the leaves-four group.",
+    "Three out of seven: seven times six times five, over three times two times one. That's thirty-five.",
+    "Then six choices for the last switch. Thirty-five times six is two hundred ten.",
+    "Pattern two: three from the leaves-two group, one from leaves-one. Thirty-five times seven is two hundred forty-five.",
+    "Pattern three: three of the six leaves-four switches is twenty ways, times seven. That's one hundred forty.",
+    "Add the three patterns: two hundred ten, plus two hundred forty-five, plus one hundred forty, makes…",
+    "Five hundred ninety-five, choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the doubling trick",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to find the patterns. Start from just one: one, one, one, four.",
+    "Now double every remainder. The total doubles too, so it stays a multiple of seven.",
+    "One, one, one, four becomes two, two, two, eight. And eight leaves one: that's pattern two!",
+    "Double again: four, four, four, two, pattern three. Once more, and we're back where we started.",
+    "When would you pick this? When listing cases feels risky, one pattern hands you the others."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, two hundred ten, counts only one, one, one, four. Two patterns are missing.",
+    "Choice B, four hundred fifty-five, stops at seven. It forgets four, four, four, two, which makes fourteen.",
+    "Choice E, four thousand eight hundred forty-five, counts every way to pick four switches. It never checks for seven.",
+    "Choice D, seven hundred thirty-five, is what you'd get if you gave every group seven exponents.",
+    "Then each pattern is thirty-five times seven, and three of them make seven hundred thirty-five. But one group has only six!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: twelve switches",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same idea with fewer switches: only two to the zero up to two to the eleventh.",
+    "How many sums of four different powers from this list are multiples of seven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Exponents zero to eleven make twelve switches, with four in each remainder group.",
+    "Each pattern picks three from one group, four ways, and one from another group, four ways.",
+    "That's sixteen per pattern, and there are three patterns. Sixteen times three is…",
+    "Forty-eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "Swap huge numbers for remainders, list the patterns that make a multiple of seven, then count each.",
+    "Next time you see powers of two, think one, two, four. Happy switching!"
+   ]
+  }
+ ],
+ "captions": {
+  "How many positive integers less than two to the twentieth are a sum of four different powers of two,": "How many positive integers less than 2²⁰ are a sum of 4 different powers of 2,",
+  "from two to the zero up to two to the nineteenth, and are also multiples of seven?": "from 2⁰ up to 2¹⁹, and are also multiples of 7?",
+  "Any four stay below two to the twentieth, and different picks always give different totals.": "Any 4 stay below 2²⁰, and different picks always give different totals.",
+  "Your turn! Same idea with fewer switches: only two to the zero up to two to the eleventh.": "Your turn! Same idea with fewer switches: only 2⁰ up to 2¹¹.",
+  "Three out of seven: seven times six times five, over three times two times one. That's thirty-five.": "3 out of 7: (7 × 6 × 5) ÷ (3 × 2 × 1). That's 35.",
+  "One leaves one. Two leaves two. Four leaves four. Eight is seven plus one, so it leaves one.": "1 leaves 1. 2 leaves 2. 4 leaves 4. 8 is 7 plus 1, so it leaves 1.",
+  "That sorts the twenty exponents into three groups. Zero, three, six, up to eighteen leave one: seven of them.": "That sorts the 20 exponents into 3 groups. 0, 3, 6, up to 18 leave 1: 7 of them.",
+  "To make seven: one, one, one, and four. Or two, two, two, and one.": "To make 7: 1, 1, 1, and 4. Or 2, 2, 2, and 1.",
+  "Pattern one: three switches from the leaves-one group, and one from the leaves-four group.": "Pattern 1: 3 switches from the leaves-1 group, and 1 from the leaves-4 group.",
+  "Pattern two: three from the leaves-two group, one from leaves-one. Thirty-five times seven is two hundred forty-five.": "Pattern 2: 3 from the leaves-2 group, 1 from leaves-1. 35 times 7 is 245.",
+  "Here's a faster way to find the patterns. Start from just one: one, one, one, four.": "Here's a faster way to find the patterns. Start from just one: 1, 1, 1, 4.",
+  "One, one, one, four becomes two, two, two, eight. And eight leaves one: that's pattern two!": "1, 1, 1, 4 becomes 2, 2, 2, 8. And 8 leaves 1: that's pattern 2!",
+  "Choice A, two hundred ten, counts only one, one, one, four. Two patterns are missing.": "Choice A, 210, counts only 1, 1, 1, 4. 2 patterns are missing.",
+  "Exponents zero to eleven make twelve switches, with four in each remainder group.": "Exponents 0 to 11 make 12 switches, with 4 in each remainder group.",
+  "Each pattern picks three from one group, four ways, and one from another group, four ways.": "Each pattern picks 3 from one group, 4 ways, and 1 from another group, 4 ways."
+ }
+}

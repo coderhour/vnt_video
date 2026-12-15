@@ -1,0 +1,154 @@
+{
+ "title": "HTH or HHH: How Many Coin Flips? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Joaquin's coin stops on two patterns. How many flips should he expect?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: Joaquin flips a fair coin again and again.",
+    "He stops once the last three flips are heads, tails, heads, or heads, heads, heads.",
+    "What is the expected number of flips? Five, six, thirty-four over five, seven, or eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Expected means the average number of flips, over many, many games.",
+    "Either pattern ends the game, and every flip counts, the last one too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-key",
+   "chapter": "Solution 1: four boxes",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Look closely at the two patterns. Both are heads, then anything, then heads.",
+    "So the game ends the moment a heads lands exactly two flips after another heads."
+   ]
+  },
+  {
+   "id": "sol1-boxes",
+   "hold": 0.5,
+   "lines": [
+    "So we only need the last two flips. Tails, tails is like the start: no heads to build on.",
+    "Call its average flips left F. Then x is tails, heads, y is heads, tails, z is heads, heads."
+   ]
+  },
+  {
+   "id": "sol1-eqs",
+   "hold": 0.6,
+   "lines": [
+    "From heads, tails: heads ends it, and tails gives tails, tails. So y is one plus half of F.",
+    "From heads, heads: heads ends it, and tails gives heads, tails. So z is one plus half of y.",
+    "From tails, heads: heads moves to heads, heads, and tails moves to heads, tails.",
+    "So x is one, plus half of z, plus half of y.",
+    "From tails, tails: heads moves to tails, heads, and tails stays at tails, tails.",
+    "So F is one, plus half of F, plus half of x."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 1.0,
+   "lines": [
+    "Now plug in, box by box. Then z equals three halves plus one fourth of F.",
+    "And x equals nine fourths plus three eighths of F.",
+    "Put that into the last equation: F equals seventeen eighths plus eleven sixteenths of F.",
+    "Take away eleven sixteenths of F: five sixteenths of F is seventeen eighths.",
+    "So F is seventeen eighths times sixteen fifths, and the expected number of flips is…",
+    "Thirty-four over five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one fresh start",
+   "hold": 0.6,
+   "lines": [
+    "Now a faster way, with just one unknown: F, the average from a fresh start.",
+    "First we wait for a heads. With a one in two chance each flip, that takes two flips on average.",
+    "From that heads, follow the tree. Heads, heads ends it, and so does heads, tails, heads.",
+    "Tails, heads ends it too. Heads, tails, tails, or tails, tails, means a fresh start.",
+    "Those chances are one in eight, and one in four: three eighths in total.",
+    "Each branch takes two flips, plus a third after heads, tails, a one in four chance: nine fourths.",
+    "So F is two, plus nine fourths, plus three eighths of F: five eighths of F is seventeen fourths.",
+    "Again, thirty-four over five. Pick this way when the game keeps falling back to the very start."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice B, six. That's what you'd get if each flip from the third on had a fresh one in four chance.",
+    "Two flips, then four tries for a one in four chance. But neighbouring checks share flips.",
+    "Choice E, eight. That's what you'd get if you checked just the flip two after each first heads,",
+    "and threw everything away on a miss. But the heads in between can still start a win.",
+    "Choice D, seven, is thirty-four over five rounded up. Close, but the exact answer is a fraction.",
+    "And choice A, five, is too few: after five flips, the game still runs fifteen times in thirty-two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now Joaquin stops at heads, heads, tails, or heads, tails, tails.",
+    "What's the expected number of flips now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Both patterns are heads, then anything, then tails. After a first heads, it never resets.",
+    "The first heads takes two flips on average. From heads, heads, a tails takes two more.",
+    "Then x is one, plus half of two, plus half of y. And y is one plus half of x.",
+    "That gives x equals ten thirds. The first heads lands in box x, so add two, and the answer is…",
+    "Sixteen over three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "When a game stops on a pattern, give each ending a box and write one equation per box.",
+    "Next time you flip coins, watch two flips back. Catch you then!"
+   ]
+  }
+ ],
+ "captions": {
+  "First we wait for a heads. With a one in two chance each flip, that takes two flips on average.": "First we wait for a heads. With a 1 in 2 chance each flip, that takes 2 flips on average.",
+  "Those chances are one in eight, and one in four: three eighths in total.": "Those chances are 1 in 8, and 1 in 4: 3 eighths in total.",
+  "Each branch takes two flips, plus a third after heads, tails, a one in four chance: nine fourths.": "Each branch takes 2 flips, plus a third after heads, tails, a 1 in 4 chance: 9 fourths.",
+  "Choice B, six. That's what you'd get if each flip from the third on had a fresh one in four chance.": "Choice B, 6. That's what you'd get if each flip from the third on had a fresh 1 in 4 chance.",
+  "Two flips, then four tries for a one in four chance. But neighbouring checks share flips.": "2 flips, then 4 tries for a 1 in 4 chance. But neighbouring checks share flips."
+ }
+}

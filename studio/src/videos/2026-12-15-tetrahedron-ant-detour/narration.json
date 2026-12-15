@@ -1,0 +1,172 @@
+{
+ "title": "Ant's Shortest Path Across a Tetrahedron | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Vaughn's ant walks over three faces to reach the face right next door!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style puzzle, regular tetrahedron A B C D has every edge twelve.",
+    "Point M is the midpoint of edge A B, and point G is the centroid of face A C D.",
+    "The ant walks on the surface from M to G, crossing edge B C, then edge C D.",
+    "Its shortest such path has length L. What is L squared?",
+    "Seventy-six, eighty-four, one hundred fifty-six, two hundred twenty-eight, or three hundred twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So the ant starts on face A B C, crosses face B C D, and ends on face A C D.",
+    "The centroid is where the three medians meet. We want the shortest route, then its square."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-unfold",
+   "chapter": "Solution 1: unfold the faces",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! All three faces meet at corner C. Unfold them flat around C, like a paper fan.",
+    "Each face has a sixty degree corner at C. Three of them make one hundred eighty degrees, a straight line!",
+    "The net is half a regular hexagon. Stretch a string from M to G: it pulls perfectly straight."
+   ]
+  },
+  {
+   "id": "sol1-coords",
+   "hold": 1.2,
+   "lines": [
+    "Put C at the origin. Corner A is at twelve, zero; its second copy at negative twelve, zero.",
+    "An equilateral triangle with side twelve has height six root three.",
+    "So point B is at six, six root three. Point D is at negative six, six root three.",
+    "Point M is halfway from A to B: nine, three root three.",
+    "Point G averages the corners C, D and the second A: negative six, two root three.",
+    "Across, nine to negative six is fifteen. Up, three root three minus two root three is root three.",
+    "By Pythagoras, L squared is fifteen squared plus root three squared: two hundred twenty-five plus three.",
+    "Two hundred twenty-eight!",
+    "Check: the segment crosses edge B C, then edge C D, inside the net. The ant can really walk it."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the Law of Cosines",
+   "hold": 0.8,
+   "lines": [
+    "Shortcut: measure everything from corner C.",
+    "The segment from C to M is the height of face A B C, six root three. It splits the corner of sixty degrees into thirty and thirty.",
+    "The centroid sits two thirds of the way down a median, so C G is four root three, also thirty degrees from C D.",
+    "So angle M C G is thirty plus sixty plus thirty: one hundred twenty degrees.",
+    "Law of Cosines: six root three squared is one hundred eight, and four root three squared is forty-eight.",
+    "Next, two times six root three times four root three is one hundred forty-four. Cosine one hundred twenty is negative one over two.",
+    "So we subtract negative seventy-two, which adds seventy-two. One hundred eight plus forty-eight plus seventy-two is two hundred twenty-eight again!",
+    "When would you pick this one? When both points are an easy distance and angle from one corner."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Eighty-four comes from using positive one over two for cosine one hundred twenty: one hundred eight plus forty-eight minus seventy-two.",
+    "But cosine is negative for angles between ninety and one hundred eighty degrees, so the seventy-two gets added.",
+    "One hundred fifty-six treats angle M C G as a right angle: just one hundred eight plus forty-eight.",
+    "But angle M C G is thirty plus sixty plus thirty, one hundred twenty degrees, not ninety.",
+    "Seventy-six uses six for the length from C to M and four for the length from C to G, dropping the root three: thirty-six plus sixteen plus twenty-four.",
+    "But six is half a side, not the height. The height of this triangle is six root three.",
+    "Three hundred twenty-four is what you'd get using the full height for C G: one hundred eight, three times. G is only two thirds down."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new finish line",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same tetrahedron, same start at M. Now the ant ends at the midpoint of edge A D.",
+    "It still crosses edge B C, then edge C D. How long is its shortest path?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New finish line: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Unfold the same half hexagon. Edge A D is the far left edge of the net.",
+    "Its midpoint is at negative nine, three root three. Point M is at nine, three root three. The same height!",
+    "So the segment runs straight across, from nine to negative nine. Its length is…",
+    "Eighteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Remember: for the shortest walk on a solid, flatten the faces it crosses.",
+    "In the flat net the walk is one straight segment: use coordinates or the Law of Cosines.",
+    "Tape four paper triangles into a tetrahedron tonight and trace the ant's path. Enjoy the walk!"
+   ]
+  }
+ ],
+ "captions": {
+  "In this AMC 10-style puzzle, regular tetrahedron A B C D has every edge twelve.": "In this AMC 10-style puzzle, regular tetrahedron ABCD has every edge 12.",
+  "Point M is the midpoint of edge A B, and point G is the centroid of face A C D.": "Point M is the midpoint of edge AB, and point G is the centroid of face ACD.",
+  "The ant walks on the surface from M to G, crossing edge B C, then edge C D.": "The ant walks on the surface from M to G, crossing edge BC, then edge CD.",
+  "Its shortest such path has length L. What is L squared?": "Its shortest such path has length L. What is L²?",
+  "Seventy-six, eighty-four, one hundred fifty-six, two hundred twenty-eight, or three hundred twenty-four?": "76, 84, 156, 228, or 324?",
+  "So the ant starts on face A B C, crosses face B C D, and ends on face A C D.": "So the ant starts on face ABC, crosses face BCD, and ends on face ACD.",
+  "Each face has a sixty degree corner at C. Three of them make one hundred eighty degrees, a straight line!": "Each face has a 60° corner at C. Three of them make 180°, a straight line!",
+  "An equilateral triangle with side twelve has height six root three.": "An equilateral triangle with side 12 has height 6√3.",
+  "So point B is at six, six root three. Point D is at negative six, six root three.": "So point B is at (6, 6√3). Point D is at (−6, 6√3).",
+  "Point M is halfway from A to B: nine, three root three.": "Point M is halfway from A to B: (9, 3√3).",
+  "Point G averages the corners C, D and the second A: negative six, two root three.": "Point G averages the corners C, D and the second A: (−6, 2√3).",
+  "Across, nine to negative six is fifteen. Up, three root three minus two root three is root three.": "Across, 9 to −6 is 15. Up, 3√3 minus 2√3 is √3.",
+  "By Pythagoras, L squared is fifteen squared plus root three squared: two hundred twenty-five plus three.": "By Pythagoras, L² is 15² plus (√3)²: 225 plus 3.",
+  "Two hundred twenty-eight!": "228!",
+  "The segment from C to M is the height of face A B C, six root three. It splits the corner of sixty degrees into thirty and thirty.": "Segment CM is the height of face ABC, 6√3. It splits the 60° corner into 30° and 30°.",
+  "The centroid sits two thirds of the way down a median, so C G is four root three, also thirty degrees from C D.": "The centroid sits 2/3 of the way down a median, so CG is 4√3, also 30° from CD.",
+  "So angle M C G is thirty plus sixty plus thirty: one hundred twenty degrees.": "So angle MCG is 30 plus 60 plus 30: 120°.",
+  "One hundred fifty-six treats angle M C G as a right angle: just one hundred eight plus forty-eight.": "156 treats angle MCG as a right angle: just 108 plus 48.",
+  "Seventy-six uses six for the length from C to M and four for the length from C to G, dropping the root three: thirty-six plus sixteen plus twenty-four.": "76 uses 6 for CM and 4 for CG, dropping the √3: 36 plus 16 plus 24.",
+  "But six is half a side, not the height. The height of this triangle is six root three.": "But 6 is half a side, not the height. The height of this triangle is 6√3.",
+  "Check: the segment crosses edge B C, then edge C D, inside the net. The ant can really walk it.": "Check: the segment crosses edge BC, then edge CD, inside the net. The ant can really walk it.",
+  "Law of Cosines: six root three squared is one hundred eight, and four root three squared is forty-eight.": "Law of Cosines: (6√3)² is 108, and (4√3)² is 48.",
+  "So we subtract negative seventy-two, which adds seventy-two. One hundred eight plus forty-eight plus seventy-two is two hundred twenty-eight again!": "So we subtract −72, which adds 72. 108 plus 48 plus 72 is 228 again!",
+  "Three hundred twenty-four is what you'd get using the full height for C G: one hundred eight, three times. G is only two thirds down.": "324 is what you'd get using the full height for CG: 108, three times. G is only 2/3 down.",
+  "Next, two times six root three times four root three is one hundred forty-four. Cosine one hundred twenty is negative one over two.": "Next, 2 · 6√3 · 4√3 is 144. cos 120° is −1/2.",
+  "Eighty-four comes from using positive one over two for cosine one hundred twenty: one hundred eight plus forty-eight minus seventy-two.": "84 comes from using +1/2 for cos 120°: 108 plus 48 minus 72.",
+  "But cosine is negative for angles between ninety and one hundred eighty degrees, so the seventy-two gets added.": "But cosine is negative for angles between 90° and 180°, so the 72 gets added.",
+  "But angle M C G is thirty plus sixty plus thirty, one hundred twenty degrees, not ninety.": "But angle MCG is 30 plus 60 plus 30, 120°, not 90°.",
+  "Your turn! Same tetrahedron, same start at M. Now the ant ends at the midpoint of edge A D.": "Your turn! Same tetrahedron, same start at M. Now the ant ends at the midpoint of edge AD.",
+  "It still crosses edge B C, then edge C D. How long is its shortest path?": "It still crosses edge BC, then edge CD. How long is its shortest path?",
+  "Unfold the same half hexagon. Edge A D is the far left edge of the net.": "Unfold the same half hexagon. Edge AD is the far left edge of the net.",
+  "Its midpoint is at negative nine, three root three. Point M is at nine, three root three. The same height!": "Its midpoint is at (−9, 3√3). Point M is at (9, 3√3). The same height!",
+  "Eighteen!": "18!",
+  "So the segment runs straight across, from nine to negative nine. Its length is…": "So the segment runs straight across, from 9 to −9. Its length is…",
+  "Put C at the origin. Corner A is at twelve, zero; its second copy at negative twelve, zero.": "Put C at the origin. Corner A is at (12, 0); its second copy at (−12, 0)."
+ }
+}

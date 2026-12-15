@@ -1,0 +1,175 @@
+{
+ "title": "Ana's Wrong Hat: Expected Matches? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ana grabbed someone else's hat. Can you predict how many students got their own?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style puzzle, ten students leave their hats in a pile.",
+    "Each student takes one hat at random, with all ways equally likely.",
+    "We're told that Ana did NOT get her own hat.",
+    "What's the expected number of students who got their own hat?",
+    "Is it four over five, eight over nine, nine over ten, one, or ten over nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Expected number means the average count, if we replayed this hat shuffle many, many times.",
+    "Our key tool: the expected count is the sum of each student's chance of getting their own hat."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-ulric",
+   "chapter": "Solution 1: one student at a time",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! We know Ana missed, so her chance is now zero. She adds nothing.",
+    "The other nine students are all alike, so let's follow just one of them. Call him Magnus.",
+    "First, the chance that Magnus gets his own hat: one hat out of ten, so one over ten.",
+    "Say Magnus has his own hat. Then Ana gets hers with chance one over nine.",
+    "So both match: one over ten, times one over nine, is one over ninety.",
+    "Magnus yes, Ana no: one over ten, minus one over ninety, is eight over ninety."
+   ]
+  },
+  {
+   "id": "sol1-zoom",
+   "hold": 0.6,
+   "lines": [
+    "But we already know Ana missed. That happens with chance nine over ten.",
+    "So we zoom in on just those shuffles: divide eight over ninety by nine over ten.",
+    "Eight over ninety times ten over nine is eighty over eight hundred ten. That's eight over eighty-one."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1.2,
+   "lines": [
+    "Each of the nine others has that same chance. Add them up: nine times eight over eighty-one.",
+    "That's seventy-two over eighty-one. Divide top and bottom by nine. The expected number is <short pause>",
+    "Eight over nine!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: two worlds",
+   "hold": 0.6,
+   "lines": [
+    "Slicker way: ignore the news. Ten students, each with chance one over ten, add up to one match.",
+    "Now split the shuffles into two worlds. In world one, Ana gets her own hat, with chance one over ten.",
+    "Then the other nine shuffle nine hats. That's one more match on average, so two in all.",
+    "In world two, Ana misses, with chance nine over ten. Its average is what we want. Call it x.",
+    "Mix the worlds: one over ten times two, plus nine over ten times x, must equal one.",
+    "One over ten times two is one over five. Take it away from one: nine over ten times x is four over five.",
+    "Divide by nine over ten: four over five times ten over nine is forty over forty-five. Eight over nine again!",
+    "When would you pick this one? When the plain average is easy and one world is a smaller copy."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice C, nine over ten, gives each of the nine others the plain chance, one over ten.",
+    "But the news changes things: Ana holds someone else's hat, maybe Magnus's. His chance drops.",
+    "Choice D, one, treats each other student's hat as one of nine, as if Ana's hat left the pile.",
+    "But Ana's hat is still in the pile. Magnus's real chance is eight over eighty-one, not one over nine.",
+    "Choice A, four over five, is what you'd get if you added up the eight over ninety chances.",
+    "Nine times eight over ninety is four over five. But that skipped the zoom in: divide by nine over ten.",
+    "Choice E, ten over nine, is what you'd get if you divided the plain average, one, by nine over ten.",
+    "But this news takes matches away. Ana drops to zero, and each other student drops a little."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight students",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now eight students shuffle their eight hats at random.",
+    "Ana did not get her own hat. What's the expected number of students with their own hat?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight students: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Two worlds again. With no news, the average is eight times one over eight, which is one.",
+    "If Ana matches, chance one over eight, the other seven add one more match: two in all.",
+    "One over eight times two, plus seven over eight times x, equals one.",
+    "One over eight times two is one over four. Take it from one: seven over eight times x is three over four.",
+    "Divide by seven over eight. The expected number is <short pause>",
+    "Six over seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: an expected count is the sum of each person's chance, even after news arrives.",
+    "Next time coats get mixed up, you'll know what to expect. Happy hat hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Is it four over five, eight over nine, nine over ten, one, or ten over nine?": "Is it 4/5, 8/9, 9/10, 1, or 10/9?",
+  "First, the chance that Magnus gets his own hat: one hat out of ten, so one over ten.": "First, the chance that Magnus gets his own hat: 1 hat out of 10, so 1/10.",
+  "But we already know Ana missed. That happens with chance nine over ten.": "But we already know Ana missed. That happens with chance 9/10.",
+  "So we zoom in on just those shuffles: divide eight over ninety by nine over ten.": "So we zoom in on just those shuffles: divide 8/90 by 9/10.",
+  "Eight over ninety times ten over nine is eighty over eight hundred ten. That's eight over eighty-one.": "8/90 times 10/9 is 80/810. That's 8/81.",
+  "Each of the nine others has that same chance. Add them up: nine times eight over eighty-one.": "Each of the 9 others has that same chance. Add them up: 9 times 8/81.",
+  "That's seventy-two over eighty-one. Divide top and bottom by nine. The expected number is <short pause>": "That's 72/81. Divide top and bottom by 9. The expected number is",
+  "Eight over nine!": "8/9!",
+  "Slicker way: ignore the news. Ten students, each with chance one over ten, add up to one match.": "Slicker way: ignore the news. 10 students, each with chance 1/10, add up to 1 match.",
+  "Now split the shuffles into two worlds. In world one, Ana gets her own hat, with chance one over ten.": "Now split the shuffles into 2 worlds. In world 1, Ana gets her own hat, with chance 1/10.",
+  "Then the other nine shuffle nine hats. That's one more match on average, so two in all.": "Then the other 9 shuffle 9 hats. That's 1 more match on average, so 2 in all.",
+  "In world two, Ana misses, with chance nine over ten. Its average is what we want. Call it x.": "In world 2, Ana misses, with chance 9/10. Its average is what we want. Call it x.",
+  "Mix the worlds: one over ten times two, plus nine over ten times x, must equal one.": "Mix the worlds: 1/10 times 2, plus 9/10 times x, must equal 1.",
+  "One over ten times two is one over five. Take it away from one: nine over ten times x is four over five.": "1/10 times 2 is 1/5. Take it away from 1: 9/10 times x is 4/5.",
+  "Divide by nine over ten: four over five times ten over nine is forty over forty-five. Eight over nine again!": "Divide by 9/10: 4/5 times 10/9 is 40/45. 8/9 again!",
+  "Choice C, nine over ten, gives each of the nine others the plain chance, one over ten.": "Choice C, 9/10, gives each of the 9 others the plain chance, 1/10.",
+  "Choice D, one, treats each other student's hat as one of nine, as if Ana's hat left the pile.": "Choice D, 1, treats each other student's hat as 1 of 9, as if Ana's hat left the pile.",
+  "But Ana's hat is still in the pile. Magnus's real chance is eight over eighty-one, not one over nine.": "But Ana's hat is still in the pile. Magnus's real chance is 8/81, not 1/9.",
+  "Choice A, four over five, is what you'd get if you added up the eight over ninety chances.": "Choice A, 4/5, is what you'd get if you added up the 8/90 chances.",
+  "Nine times eight over ninety is four over five. But that skipped the zoom in: divide by nine over ten.": "9 times 8/90 is 4/5. But that skipped the zoom in: divide by 9/10.",
+  "Choice E, ten over nine, is what you'd get if you divided the plain average, one, by nine over ten.": "Choice E, 10/9, is what you'd get if you divided the plain average, 1, by 9/10.",
+  "Two worlds again. With no news, the average is eight times one over eight, which is one.": "2 worlds again. With no news, the average is 8 times 1/8, which is 1.",
+  "If Ana matches, chance one over eight, the other seven add one more match: two in all.": "If Ana matches, chance 1/8, the other 7 add 1 more match: 2 in all.",
+  "One over eight times two, plus seven over eight times x, equals one.": "1/8 times 2, plus 7/8 times x, equals 1.",
+  "Divide by seven over eight. The expected number is <short pause>": "Divide by 7/8. The expected number is",
+  "Six over seven!": "6/7!",
+  "One over eight times two is one over four. Take it from one: seven over eight times x is three over four.": "1/8 times 2 is 1/4. Take it from 1: 7/8 times x is 3/4.",
+  "Say Magnus has his own hat. Then Ana gets hers with chance one over nine.": "Say Magnus has his own hat. Then Ana gets hers with chance 1/9.",
+  "So both match: one over ten, times one over nine, is one over ninety.": "So both match: 1/10, times 1/9, is 1/90.",
+  "Magnus yes, Ana no: one over ten, minus one over ninety, is eight over ninety.": "Magnus yes, Ana no: 1/10, minus 1/90, is 8/90."
+ }
+}

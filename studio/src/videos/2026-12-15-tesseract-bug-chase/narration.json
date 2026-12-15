@@ -1,0 +1,166 @@
+{
+ "title": "Two Bugs on a 4D Cube: When Do They Meet? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Leon set two bugs loose on a four-dimensional cube. When do they finally meet?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A four-dimensional cube has sixteen corners: the strings of four digits, each zero or one.",
+    "Two corners share an edge when their strings differ in exactly one digit.",
+    "One bug starts at zero zero zero zero. The other starts at one one zero zero.",
+    "Each minute, each bug walks along one of its four edges, picked at random, independently.",
+    "What is the expected number of minutes until both bugs are on the same corner?",
+    "Choice A: fourteen over three. Choice B: twenty-eight over three. Choice C: fifty-six over three.",
+    "Choice D: sixty-four over three. Choice E: seventy over three."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.3,
+   "lines": [
+    "Expected number means the average wait, over many, many runs of this chase."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-marks",
+   "chapter": "Solution 1: follow the difference",
+   "lines": [
+    "Two moving bugs are hard to follow. So let's follow one thing: where their strings differ.",
+    "Zero zero zero zero and one one zero zero differ in the first two places. That's two marks.",
+    "The bugs meet exactly when the marks drop to zero.",
+    "Each minute, bug one picks a place to flip, and so does bug two. That's sixteen pairs of picks.",
+    "Same place? The marks don't change. Different places? Two marks flip, so the count stays even."
+   ]
+  },
+  {
+   "id": "sol1-moves",
+   "hold": 0.5,
+   "lines": [
+    "From two marks, they meet only if they take the two marked places, one each, in either order.",
+    "That's two pairs out of sixteen: a chance of one over eight.",
+    "Both take the two unmarked places, one each? Also one over eight, and the marks jump to four.",
+    "Every other pair keeps two marks: a chance of three over four.",
+    "From four marks, different picks bring it to two, with chance three over four. Or it stays, one over four."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 0.5,
+   "lines": [
+    "Now one equation for each count. Each one starts with one, for the minute that just passed.",
+    "Then add each chance times the average wait from where you land.",
+    "The second equation tidies up: the time from four is the time from two, plus four over three.",
+    "Put that into the first one, and one over eight of E two equals seven over six.",
+    "So the expected number of minutes is…",
+    "Twenty-eight over three!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the waits",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way. At two marks, something changes with a chance of one over four.",
+    "A chance of one over four each minute means four minutes on average.",
+    "Then it's a coin flip: meet, or jump to four. So we expect two tries, and one detour.",
+    "Two tries cost eight minutes. Each detour back from four has chance three over four, adding four over three.",
+    "Eight plus four over three is twenty-eight over three, again!",
+    "Use this way when the chase keeps coming back to the same state."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice C, fifty-six over three, is what you get if only one bug moves.",
+    "With both bugs moving, the marks change like one bug taking two steps each minute.",
+    "So one bug alone takes exactly twice as long: two times twenty-eight over three.",
+    "Choice A, fourteen over three, is what you'd get if they met with chance one over four.",
+    "That's two over four times two over four. But it counts both bugs taking the SAME marked place.",
+    "Choices D and E are even longer than the one-bug time, so they're just too long."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: an ordinary cube",
+   "lines": [
+    "Your turn! Same chase on an ordinary cube, with bugs at zero zero zero and one one zero.",
+    "Each minute, each bug picks one of its three edges at random. What's the expected wait?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Now there are nine pairs of choices. They meet only by taking the two marked places, one each.",
+    "There's only one unmarked place, so the marks can never climb to four.",
+    "A chance of two over nine each minute means an average wait of…",
+    "Nine over two minutes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "When two things wander at random, follow the difference, and write one equation per state.",
+    "Go chase a puzzle of your own, and happy bug hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Two corners share an edge when their strings differ in exactly one digit.": "Two corners share an edge when their strings differ in exactly one digit.",
+  "One bug starts at zero zero zero zero. The other starts at one one zero zero.": "One bug starts at 0000. The other starts at 1100.",
+  "Choice A: fourteen over three. Choice B: twenty-eight over three. Choice C: fifty-six over three.": "Choice A: 14/3. Choice B: 28/3. Choice C: 56/3.",
+  "Choice D: sixty-four over three. Choice E: seventy over three.": "Choice D: 64/3. Choice E: 70/3.",
+  "Two moving bugs are hard to follow. So let's follow one thing: where their strings differ.": "Two moving bugs are hard to follow. So let's follow one thing: where their strings differ.",
+  "Zero zero zero zero and one one zero zero differ in the first two places. That's two marks.": "0000 and 1100 differ in the first 2 places. That's 2 marks.",
+  "That's two pairs out of sixteen: a chance of one over eight.": "That's 2 pairs out of 16: a chance of 1/8.",
+  "Both take the two unmarked places, one each? Also one over eight, and the marks jump to four.": "Both take the 2 unmarked places, one each? Also 1/8, and the marks jump to 4.",
+  "Every other pair keeps two marks: a chance of three over four.": "Every other pair keeps 2 marks: a chance of 3/4.",
+  "Twenty-eight over three!": "28/3!",
+  "Here's a faster way. At two marks, something changes with a chance of one over four.": "Here's a faster way. At 2 marks, something changes with a chance of 1/4.",
+  "A chance of one over four each minute means four minutes on average.": "A chance of 1/4 each minute means 4 minutes on average.",
+  "Eight plus four over three is twenty-eight over three, again!": "8 plus 4/3 is 28/3, again!",
+  "Choice C, fifty-six over three, is what you get if only one bug moves.": "Choice C, 56/3, is what you get if only one bug moves.",
+  "So one bug alone takes exactly twice as long: two times twenty-eight over three.": "So one bug alone takes exactly twice as long: 2 times 28/3.",
+  "Choice A, fourteen over three, is what you'd get if they met with chance one over four.": "Choice A, 14/3, is what you'd get if they met with chance 1/4.",
+  "That's two over four times two over four. But it counts both bugs taking the SAME marked place.": "That's 2/4 times 2/4. But it counts both bugs taking the SAME marked place.",
+  "Your turn! Same chase on an ordinary cube, with bugs at zero zero zero and one one zero.": "Your turn! Same chase on an ordinary cube, with bugs at 000 and 110.",
+  "A chance of two over nine each minute means an average wait of…": "A chance of 2/9 each minute means an average wait of…",
+  "Nine over two minutes!": "9/2 minutes!",
+  "When two things wander at random, follow the difference, and write one equation per state.": "When two things wander at random, follow the difference, and write one equation per state.",
+  "From four marks, different picks bring it to two, with chance three over four. Or it stays, one over four.": "From 4 marks, different picks bring it to 2, with chance 3/4. Or it stays, 1/4.",
+  "The second equation tidies up: the time from four is the time from two, plus four over three.": "The second equation tidies up: the time from 4 is the time from 2, plus 4/3.",
+  "Put that into the first one, and one over eight of E two equals seven over six.": "Put that into the first one, and 1/8 of E₂ equals 7/6.",
+  "Two tries cost eight minutes. Each detour back from four has chance three over four, adding four over three.": "Two tries cost 8 minutes. Each detour back from 4 has chance 3/4, adding 4/3."
+ }
+}

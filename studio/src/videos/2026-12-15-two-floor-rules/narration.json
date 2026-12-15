@@ -1,0 +1,182 @@
+{
+ "title": "Two Floor Rules, How Many Pairs? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Evangeline found one pair that fits both. Your guess: how many pairs in all?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style question, about real numbers x and y.",
+    "First, x times the floor of y is thirty-six. Second, y times the floor of x is twenty-eight.",
+    "How many ordered pairs work? Choice A, two. Choice B, four. Choice C, five.",
+    "Choice D, six. Or choice E, eight."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The floor rounds down to the nearest whole number. The floor of seven halves is three.",
+    "Careful with negatives! The floor of minus seven halves is minus four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-names",
+   "chapter": "Solution 1: name the floors and test",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's name the floors. Call the floor of x, m. Call the floor of y, n.",
+    "Neither can be zero, or a product would be zero. So x is thirty-six over n, and y is twenty-eight over m.",
+    "If x is positive, then m, y and n are all positive. If x is negative, all four are negative."
+   ]
+  },
+  {
+   "id": "sol1-pos",
+   "hold": 0.5,
+   "lines": [
+    "Positive first. With m as one, y and n are twenty-eight, so x is nine sevenths. Floor one: it checks!",
+    "With m as two, y and n are fourteen, so x is eighteen over seven. Floor two: it checks!",
+    "With m as three, y is twenty-eight thirds, so n is nine and x is four. Floor four, not three!",
+    "Now take m as four. Then y and n are seven, so x is thirty-six sevenths. Floor five: it fails too."
+   ]
+  },
+  {
+   "id": "sol1-neg",
+   "hold": 0.6,
+   "lines": [
+    "Now negatives, stepping through n. With n as minus one, x is minus thirty-six, and so is m.",
+    "So y is twenty-eight divided by minus thirty-six: minus seven ninths. Its floor is minus one. It checks!",
+    "With n as minus two, x and m are minus eighteen, and y is minus fourteen ninths. Floor minus two. Checks!",
+    "Minus three: x is minus twelve, y is minus seven thirds. Floor minus three. Checks!",
+    "Minus four: x is minus nine, y is minus twenty-eight ninths. Its floor is minus four. Checks!",
+    "Minus five: x is minus thirty-six fifths, so m is minus eight, and y is minus seven halves.",
+    "That floor is minus four, not minus five. It fails! But could some n further down work again?"
+   ]
+  },
+  {
+   "id": "sol2-pos",
+   "chapter": "Solution 2: the squeeze",
+   "hold": 0.6,
+   "lines": [
+    "Let's squeeze! On the positive side, a floor is never more than its number.",
+    "So m times n is at most x times n, thirty-six, and at most y times m, twenty-eight.",
+    "And x is less than m plus one. So thirty-six is less than m n plus n, at most twenty-eight plus n.",
+    "So n is more than eight. With m n at most twenty-eight, m can only be one, two or three. We tested all three!"
+   ]
+  },
+  {
+   "id": "sol2-neg",
+   "hold": 0.8,
+   "lines": [
+    "Negatives: rounding down never makes a negative smaller in size. Let p and q be the sizes of m and n.",
+    "So thirty-six, the size of x times q, is at most p times q.",
+    "And q is less than the size of y plus one. Times p: p q is less than twenty-eight plus p.",
+    "So p is more than eight. Then p q minus p is less than twenty-eight, so q is at most four.",
+    "Our tables tested every n that's left. So the number of ordered pairs is…",
+    "Six!",
+    "When would you pick this one? When a table of tries could go on forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Two is what you get if you count only the positive pairs. Negatives count too!",
+    "Four is what you get if you count only the negative pairs and drop the positive ones.",
+    "Four is also what you'd get if you round negatives towards zero. That breaks the floor.",
+    "Five is what you would get by stopping the negative table one row early, at minus three.",
+    "Eight is what you'd get if you count each positive pair twice, once in each order.",
+    "But swap nine sevenths and twenty-eight: twenty-eight times the floor of nine sevenths is twenty-eight, not thirty-six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eighteen and twelve",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! x times the floor of y is eighteen, and y times the floor of x is twelve. How many pairs?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eighteen and twelve: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Positive: n is more than eighteen minus twelve, six, so m is one. Then y is twelve and x is three halves.",
+    "Negative: p is more than six, so q is at most two. With n as minus one, x is minus eighteen. With minus two, minus nine. Both check!",
+    "One positive pair, two negative pairs. So this time the count is…",
+    "Three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: name the floors, write x and y with them, then squeeze.",
+    "And test positives and negatives!",
+    "Round down carefully below zero, and keep squeezing those floors. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "First, x times the floor of y is thirty-six. Second, y times the floor of x is twenty-eight.": "First, x times the floor of y is 36. Second, y times the floor of x is 28.",
+  "The floor rounds down to the nearest whole number. The floor of seven halves is three.": "The floor rounds down to the nearest whole number. The floor of 7/2 is 3.",
+  "Careful with negatives! The floor of minus seven halves is minus four.": "Careful with negatives! The floor of −7/2 is −4.",
+  "Neither can be zero, or a product would be zero. So x is thirty-six over n, and y is twenty-eight over m.": "Neither can be 0, or a product would be 0. So x = 36/n and y = 28/m.",
+  "Positive first. With m as one, y and n are twenty-eight, so x is nine sevenths. Floor one: it checks!": "Positive first. With m = 1, y and n are 28, so x = 9/7. Floor 1: it checks!",
+  "With m as two, y and n are fourteen, so x is eighteen over seven. Floor two: it checks!": "With m = 2, y and n are 14, so x = 18/7. Floor 2: it checks!",
+  "With m as three, y is twenty-eight thirds, so n is nine and x is four. Floor four, not three!": "With m = 3, y = 28/3, so n = 9 and x = 4. Floor 4, not 3!",
+  "Now take m as four. Then y and n are seven, so x is thirty-six sevenths. Floor five: it fails too.": "Now take m = 4. Then y and n are 7, so x = 36/7. Floor 5: it fails too.",
+  "Now negatives, stepping through n. With n as minus one, x is minus thirty-six, and so is m.": "Now negatives, stepping through n. With n = −1, x = −36, and so is m.",
+  "So y is twenty-eight divided by minus thirty-six: minus seven ninths. Its floor is minus one. It checks!": "So y = 28/(−36) = −7/9. Its floor is −1. It checks!",
+  "With n as minus two, x and m are minus eighteen, and y is minus fourteen ninths. Floor minus two. Checks!": "With n = −2, x and m are −18, and y = −14/9. Floor −2. Checks!",
+  "Minus three: x is minus twelve, y is minus seven thirds. Floor minus three. Checks!": "n = −3: x = −12, y = −7/3. Floor −3. Checks!",
+  "Minus four: x is minus nine, y is minus twenty-eight ninths. Its floor is minus four. Checks!": "n = −4: x = −9, y = −28/9. Its floor is −4. Checks!",
+  "Minus five: x is minus thirty-six fifths, so m is minus eight, and y is minus seven halves.": "n = −5: x = −36/5, so m = −8, and y = −7/2.",
+  "That floor is minus four, not minus five. It fails! But could some n further down work again?": "That floor is −4, not −5. It fails! But could some n further down work again?",
+  "So m times n is at most x times n, thirty-six, and at most y times m, twenty-eight.": "So mn is at most xn = 36, and at most ym = 28.",
+  "And x is less than m plus one. So thirty-six is less than m n plus n, at most twenty-eight plus n.": "And x < m + 1. So 36 < mn + n, which is at most 28 + n.",
+  "So n is more than eight. With m n at most twenty-eight, m can only be one, two or three. We tested all three!": "So n > 8. With mn at most 28, m can only be 1, 2 or 3. We tested all three!",
+  "So thirty-six, the size of x times q, is at most p times q.": "So 36, the size of x times q, is at most pq.",
+  "And q is less than the size of y plus one. Times p: p q is less than twenty-eight plus p.": "And q < (size of y) + 1. Times p: pq < 28 + p.",
+  "So p is more than eight. Then p q minus p is less than twenty-eight, so q is at most four.": "So p > 8. Then pq − p < 28, so q is at most 4.",
+  "Four is also what you'd get if you round negatives towards zero. That breaks the floor.": "4 is also what you'd get if you round negatives towards 0. That breaks the floor.",
+  "But swap nine sevenths and twenty-eight: twenty-eight times the floor of nine sevenths is twenty-eight, not thirty-six.": "But swap 9/7 and 28: 28 times the floor of 9/7 is 28, not 36.",
+  "Your turn! x times the floor of y is eighteen, and y times the floor of x is twelve. How many pairs?": "Your turn! x times the floor of y is 18, and y times the floor of x is 12. How many pairs?",
+  "Positive: n is more than eighteen minus twelve, six, so m is one. Then y is twelve and x is three halves.": "Positive: n > 18 − 12 = 6, so m = 1. Then y = 12 and x = 3/2.",
+  "Negative: p is more than six, so q is at most two. With n as minus one, x is minus eighteen. With minus two, minus nine. Both check!": "Negative: p > 6, so q is at most 2. n = −1 gives x = −18; n = −2 gives x = −9. Both check!",
+  "Five is what you would get by stopping the negative table one row early, at minus three.": "5 is what you would get by stopping the negative table one row early, at −3.",
+  "If x is positive, then m, y and n are all positive. If x is negative, all four are negative.": "If x is positive, then m, y and n are all positive. If x is negative, all four are negative.",
+  "One positive pair, two negative pairs. So this time the count is…": "1 positive pair, 2 negative pairs. So this time the count is…",
+  "Six!": "Six!",
+  "Three!": "Three!"
+ }
+}

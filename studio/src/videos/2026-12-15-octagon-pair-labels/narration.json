@@ -1,0 +1,156 @@
+{
+ "title": "Octagon Corners 1–4, No Neighbors Sum to 5 | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 10-style puzzle: give each corner of an octagon a number from one to four.": "Today's AMC 10-style puzzle: give each corner of an octagon a number from 1 to 4.",
+  "So neighbors can't match, and they can't be one and four, or two and three.": "So neighbors can't match, and they can't be 1 and 4, or 2 and 3.",
+  "And somewhere on the octagon, we must see a one, a two, a three and a four.": "And somewhere on the octagon, we must see a 1, a 2, a 3 and a 4.",
+  "One can't sit next to one, and it can't sit next to four. So one's only neighbors are two and three.": "1 can't sit next to 1, and it can't sit next to 4. So 1's only neighbors are 2 and 3.",
+  "And two and three can only sit next to one or four.": "And 2 and 3 can only sit next to 1 or 4.",
+  "So the numbers split into two teams: one and four, and two and three.": "So the numbers split into 2 teams: 1 and 4, and 2 and 3.",
+  "Now fill the four corners of the one and four team. Each gets a one or a four: two to the fourth, sixteen ways.": "Now fill the 4 corners of the 1 and 4 team. Each gets a 1 or a 4: 2 to the fourth, 16 ways.",
+  "Take the patterns with no number one.": "Take the patterns with no number 1.",
+  "Then the team of one and four is all fours: two times one times sixteen, thirty-two.": "Then the team of 1 and 4 is all fours: 2 times 1 times 16, 32.",
+  "But a pattern missing two numbers, like one and two, got taken away twice.": "But a pattern missing 2 numbers, like 1 and 2, got taken away twice.",
+  "Without the all-four rule, we get two times sixteen times sixteen. That's five hundred twelve.": "Without the all-four rule, we get 2 times 16 times 16. That's 512.",
+  "Missing one and four can't happen: that team would be empty. So the pair has one from each team.": "Missing 1 and 4 can't happen: that team would be empty. So the pair has one from each team."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Kofi numbers this octagon five hundred twelve ways. Which rule did he forget?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: give each corner of an octagon a number from one to four.",
+    "Two corners joined by an edge must get different numbers, and they can't add up to five.",
+    "The eight corners are labeled, so each pattern counts on its own, even after a turn.",
+    "In how many patterns do all four numbers show up at least once?",
+    "Is it one hundred ninety-six, three hundred ninety-two, four hundred forty-eight, four hundred fifty, or five hundred twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So neighbors can't match, and they can't be one and four, or two and three.",
+    "And somewhere on the octagon, we must see a one, a two, a three and a four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-map",
+   "chapter": "Solution 1: two teams take turns",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's draw a friend map: which numbers may sit side by side?",
+    "One can't sit next to one, and it can't sit next to four. So one's only neighbors are two and three.",
+    "Four is the same: its neighbors can only be two or three.",
+    "And two and three can only sit next to one or four.",
+    "So the numbers split into two teams: one and four, and two and three."
+   ]
+  },
+  {
+   "id": "sol1-alt",
+   "hold": 0.5,
+   "lines": [
+    "Every edge joins the two teams. So as you walk around the octagon, the teams take turns.",
+    "The four odd corners hold one team, and the four even corners hold the other.",
+    "Every pair across the two teams is allowed. So each team fills its corners without the other."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "First choice: which team takes the odd corners? That's two ways.",
+    "Now fill the four corners of the one and four team. Each gets a one or a four: two to the fourth, sixteen ways.",
+    "But both numbers must show up. Two of those sixteen fail: all ones, and all fours. That leaves fourteen.",
+    "The two and three team works the same way: sixteen minus two, fourteen ways.",
+    "So the number of patterns is two times fourteen times fourteen, which makes…",
+    "Three hundred ninety-two. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: subtract the misses",
+   "hold": 0.6,
+   "lines": [
+    "Here's a second way: count every pattern, then remove the ones that miss a number.",
+    "Without the all-four rule, we get two times sixteen times sixteen. That's five hundred twelve.",
+    "Take the patterns with no number one.",
+    "Then the team of one and four is all fours: two times one times sixteen, thirty-two.",
+    "Any of the four numbers can be the missing one: four times thirty-two, one hundred twenty-eight.",
+    "But a pattern missing two numbers, like one and two, got taken away twice.",
+    "Missing one and four can't happen: that team would be empty. So the pair has one from each team.",
+    "That's two times two, four pairs, and each leaves two patterns, like fours and threes. Add back eight.",
+    "Missing three numbers is impossible, since a number can't sit next to itself.",
+    "Five hundred twelve minus one hundred twenty-eight plus eight is three hundred ninety-two. Same answer!",
+    "When would you pick this one? When every number must appear, count the misses instead."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice E, five hundred twelve, is Kofi's count. It forgets that all four numbers must appear.",
+    "Choice A, one hundred ninety-six, is fourteen times fourteen. It forgets the teams can swap odd and even corners.",
+    "Choice D, four hundred fifty, takes away only one bad filling per team: two times fifteen times fifteen.",
+    "Choice C, four hundred forty-eight, is what you'd get if only one team had to use both its numbers.",
+    "That's two times fourteen times sixteen. But the other team needs both its numbers too."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a hexagon",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Same rules on a hexagon with six labeled corners. How many patterns use all four numbers?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and work it out. Then check your answer with mine!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A hexagon: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The same two teams take turns, and there are two ways to pick which team gets the odd corners.",
+    "Each team now fills three corners: two to the third is eight, minus the two one-number fillings, six.",
+    "So the number of patterns is two times six times six, which makes…",
+    "Seventy-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Neighbors from opposite teams, with any such pair allowed? Then count each team on its own.",
+    "Next time you spot a stop sign, picture two teams taking turns around it. Have fun numbering!"
+   ]
+  }
+ ]
+}

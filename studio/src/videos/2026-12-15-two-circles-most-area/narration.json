@@ -1,0 +1,89 @@
+{
+ "title": "Two Corner Circles in a 3 by 2 Box | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Test an easy sum, ten. Five and five give fifty. Seven and three give fifty-eight. Nine and one give eighty-two.": "Test an easy sum, 10. 5 and 5 give 50. 7 and 3 give 58. 9 and 1 give 82.",
+  "So the big radius is one, and the small one is k minus one: four minus two root three.": "So the big radius is 1, and the small one is k minus 1: 4 minus 2 root 3.",
+  "Add one squared for the big circle, and multiply by pi. The largest total area is <short pause>": "Add 1² for the big circle, and multiply by pi. The largest total area is",
+  "This time the short side is the width, eight. So one radius is four, and the other is one.": "This time the short side is the width, 8. So one radius is 4, and the other is 1.",
+  "Sixteen plus one: seventeen pi!": "16 plus 1: 17 pi!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Hugo shrinks one circle, grows the other, and the two circles still touch!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's an AMC 10-style puzzle. Rectangle A B C D has A B equal to three and B C equal to two.",
+   "One circle inside touches sides A B and A D. Another touches sides C B and C D.",
+   "The two circles touch each other. What is the largest possible total area of the two circles?",
+   "The first choice is twenty-nine minus sixteen root three, times pi over two.",
+   "Next, thirty-seven minus twenty root three, times pi over two. Then twenty-nine minus sixteen root three, times pi.",
+   "Then fifty-three minus twenty-eight root three, times pi over two. Last, thirty-seven minus twenty root three, times pi."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "Each circle hugs its corner. The sizes can change, as long as the two circles still touch."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-sum", "chapter": "Solution 1: centers and Pythagoras", "hold": 0.6, "lines": [
+   "Welcome back! Call the radii x and y.",
+   "Each center sits one radius in from both sides it touches.",
+   "So across, the centers are three minus x minus y apart. Up, they're two minus x minus y apart.",
+   "Both gaps use only the sum x plus y. Let's call it k. Touching means the centers are k apart.",
+   "Pythagoras: three minus k, squared, plus two minus k, squared, equals k squared.",
+   "Expand and tidy up: k squared minus ten k, plus thirteen, equals zero.",
+   "Complete the square: k minus five, squared, equals twelve. So k is five, plus or minus two root three.",
+   "Each radius is at most one in a box two tall. So k is at most two, and k is five minus two root three.",
+   "That's Hugo's trick: the radii always add to k. Grow one circle, and the other shrinks."
+  ]},
+  {"id": "sol1-split", "chapter": "Which split wins?", "hold": 0.8, "lines": [
+   "The total area is pi times x squared plus y squared. Which split of k makes that biggest?",
+   "Test an easy sum, ten. Five and five give fifty. Seven and three give fifty-eight. Nine and one give eighty-two.",
+   "The more uneven the split, the bigger the sum of squares.",
+   "So make one circle as big as it can be.",
+   "What stops it? A radius of one fills the height. The width alone would allow one and a half.",
+   "So the big radius is one, and the small one is k minus one: four minus two root three.",
+   "That's a bit more than one over two, so it's a real circle, and it fits.",
+   "Square it: sixteen, minus sixteen root three, plus twelve. That's twenty-eight minus sixteen root three.",
+   "Add one squared for the big circle, and multiply by pi. The largest total area is <short pause>",
+   "Twenty-nine minus sixteen root three, times pi!"
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: the product trick", "hold": 0.8, "lines": [
+   "Another way: x squared plus y squared is k squared, minus two x y. So make x y SMALL.",
+   "Think of a rectangle with a fixed perimeter: a thin one has much less area than a square.",
+   "So again, push x to one. Then two x y is two times four minus two root three: eight minus four root three.",
+   "And k squared is thirty-seven minus twenty root three. Take away eight minus four root three, and get <short pause>",
+   "Twenty-nine minus sixteen root three again!",
+   "Pick this way when the sum is known and the product is easy to find."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.6, "lines": [
+   "Two equal circles give thirty-seven minus twenty root three, times pi over two. That's the SMALLEST total!",
+   "Fifty-three minus twenty-eight root three, times pi over two, uses radius one and a half. It pokes out the top!",
+   "Thirty-seven minus twenty root three, times pi, gives all of k to one circle.",
+   "It can't fit, and the other vanishes.",
+   "Both of those are bigger than the rectangle's own area, six!",
+   "Last, twenty-nine minus sixteen root three, times pi over two, is half our answer.",
+   "That's what you'd get if you averaged the two areas instead of adding them."
+  ]},
+  {"id": "variant", "chapter": "Your turn: an 8 by 9 box", "hold": 0.3, "lines": [
+   "Your turn! Same two circles, but now A B is eight and B C is nine. What's the largest total area?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause the video, find the locked sum, and give it a go!"
+  ]},
+  {"id": "variant-answer", "hold": 0.8, "lines": [
+   "The gaps are eight minus k and nine minus k, so k squared minus thirty-four k, plus one hundred forty-five, is zero.",
+   "That factors as k minus five, times k minus twenty-nine. So k is five, since twenty-nine is far too big.",
+   "This time the short side is the width, eight. So one radius is four, and the other is one.",
+   "Square both, add, and multiply by pi. The largest total is <short pause>",
+   "Sixteen plus one: seventeen pi!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.5, "lines": [
+   "When a sum is locked, the squares grow as the parts spread apart, until a wall stops one part.",
+   "Next time a sum is stuck, push one part to its limit. Happy problem solving!"
+  ]}
+ ]
+}
