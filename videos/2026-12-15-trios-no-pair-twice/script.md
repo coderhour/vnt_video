@@ -2,7 +2,7 @@
 
 ## The question
 
-Beatrix picks trios from one to eight, no pair twice. Can you find the most?
+Beatrix groups one to eight in threes, no pair twice. How many?
 
 Hi, I'm Vantee.
 
@@ -40,7 +40,7 @@ Every trio fills three spots, and twenty-four over three is eight. That's our ce
 
 But can we really reach it? Let's place the numbers around a circle.
 
-Take the trio one, two, four: a step of one, then a step of two.
+Take the trio one, two, four. Its pairs are one, two, and three steps apart.
 
 Turn it one notch: two, three, five. Again: three, four, six. Keep turning, all the way around.
 
@@ -64,7 +64,7 @@ Could nine work? Nine trios fill nine times three, twenty-seven spots.
 
 At most three trios per number fills only twenty-four. So some number is in four trios.
 
-And four trios need eight partners. Impossible! So nine fails.
+And four trios need eight partners, but there are only seven. So nine fails.
 
 When would you pick this one? When pairs give a quick ceiling that one number can lower.
 
@@ -78,7 +78,9 @@ But nine trios would put some number in four of them, and that can't happen.
 
 Choice A, seven, comes from a famous set of seven trios on one to seven, using every pair once.
 
-So eight can't join any trio, and you're stuck at seven. Stuck isn't the same as the most!
+Any trio with eight needs two of one to seven, and that pair is used.
+
+You're stuck at seven. Stuck isn't the same as the most!
 
 Choice D, ten, is what you'd get if you let each number join four trios.
 
@@ -104,7 +106,7 @@ So the most is…
 
 Four!
 
-Pairs alone would allow five. The single-number view gave the sharper limit again.
+Six numbers make fifteen pairs. Fifteen over three is five, but four is the real limit.
 
 ## Recap
 

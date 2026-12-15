@@ -1,0 +1,459 @@
+{
+ "fps": 30,
+ "durationInFrames": 9762,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 163,
+   "lines": [
+    {
+     "text": "Lysander's biggest allowed set from one to a hundred: call its size!",
+     "caption": "Lysander's biggest allowed set from 1 to 100: call its size!",
+     "file": "2026-12-15-ban-double-plus-one/audio/dfef351dee8da042.wav",
+     "from": 0,
+     "frames": 130
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 163,
+   "frames": 1038,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "In this AMC 10-style question, Lysander picks a set S of numbers from one to one hundred.",
+     "caption": "In this AMC 10-style question, Lysander picks a set S of numbers from 1 to 100.",
+     "file": "2026-12-15-ban-double-plus-one/audio/a1bb897ac0cd8dd1.wav",
+     "from": 74,
+     "frames": 207
+    },
+    {
+     "text": "The rule: whenever k is in S, neither two k nor two k plus one is in S.",
+     "caption": "The rule: whenever k is in S, neither 2k nor 2k + 1 is in S.",
+     "file": "2026-12-15-ban-double-plus-one/audio/6e9fa2cbfa1ce73b.wav",
+     "from": 290,
+     "frames": 235
+    },
+    {
+     "text": "What is the largest number of elements S can have?",
+     "caption": "What is the largest number of elements S can have?",
+     "file": "2026-12-15-ban-double-plus-one/audio/50a5c71490ba77fc.wav",
+     "from": 535,
+     "frames": 101
+    },
+    {
+     "text": "Choice A: fifty. Choice B: fifty-eight. Choice C: sixty-four.",
+     "caption": "Choice A: 50. Choice B: 58. Choice C: 64.",
+     "file": "2026-12-15-ban-double-plus-one/audio/c39449a64cf6b4c4.wav",
+     "from": 646,
+     "frames": 184
+    },
+    {
+     "text": "Choice D: sixty-five. Choice E: sixty-six.",
+     "caption": "Choice D: 65. Choice E: 66.",
+     "file": "2026-12-15-ban-double-plus-one/audio/b27a4559bcce6b24.wav",
+     "from": 840,
+     "frames": 150
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1201,
+   "frames": 382,
+   "lines": [
+    {
+     "text": "For example, if seven is in S, then fourteen and fifteen must stay out.",
+     "caption": "For example, if 7 is in S, then 14 and 15 must stay out.",
+     "file": "2026-12-15-ban-double-plus-one/audio/22743b820ce09a41.wav",
+     "from": 0,
+     "frames": 180
+    },
+    {
+     "text": "And if fourteen is in, seven can't join. We want S as big as possible.",
+     "caption": "And if 14 is in, 7 can't join. We want S as big as possible.",
+     "file": "2026-12-15-ban-double-plus-one/audio/3f3af48a660884cc.wav",
+     "from": 191,
+     "frames": 153
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1583,
+   "frames": 278,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-15-ban-double-plus-one/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 104
+    }
+   ]
+  },
+  {
+   "id": "sol1-tree",
+   "kind": "scene",
+   "chapter": "Solution 1: a family tree",
+   "from": 1861,
+   "frames": 884,
+   "lines": [
+    {
+     "text": "Welcome back! Let's draw a family tree. Each number k gets two children: two k and two k plus one.",
+     "caption": "Welcome back! Let's draw a family tree. Each number k gets 2 children: 2k and 2k + 1.",
+     "file": "2026-12-15-ban-double-plus-one/audio/5925c8294b0c616d.wav",
+     "from": 0,
+     "frames": 278
+    },
+    {
+     "text": "One sits on top. Its children are two and three. Two's children are four and five, and so on.",
+     "caption": "1 sits on top. Its children are 2 and 3. 2's children are 4 and 5, and so on.",
+     "file": "2026-12-15-ban-double-plus-one/audio/85c048976bc6ff0e.wav",
+     "from": 288,
+     "frames": 208
+    },
+    {
+     "text": "So the rule really says: never take a number together with its own parent.",
+     "caption": "So the rule really says: never take a number together with its own parent.",
+     "file": "2026-12-15-ban-double-plus-one/audio/ddfa8e1860989eaa.wav",
+     "from": 506,
+     "frames": 144
+    },
+    {
+     "text": "Now look at fifty-one to one hundred. Their children would be over one hundred, so they have none.",
+     "caption": "Now look at 51 to 100. Their children would be over 100, so they have none.",
+     "file": "2026-12-15-ban-double-plus-one/audio/287148b2b9df68c9.wav",
+     "from": 661,
+     "frames": 182
+    }
+   ]
+  },
+  {
+   "id": "sol1-swap",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2745,
+   "frames": 441,
+   "lines": [
+    {
+     "text": "A childless number clashes only with its parent.",
+     "caption": "A childless number clashes only with its parent.",
+     "file": "2026-12-15-ban-double-plus-one/audio/fedfbd0d19e851a1.wav",
+     "from": 0,
+     "frames": 94
+    },
+    {
+     "text": "If the parent is in the set S, swap it for the child.",
+     "caption": "If the parent is in the set S, swap it for the child.",
+     "file": "2026-12-15-ban-double-plus-one/audio/a54337fb536072a5.wav",
+     "from": 104,
+     "frames": 108
+    },
+    {
+     "text": "The set keeps its size and stays legal. So taking every childless number never hurts!",
+     "caption": "The set keeps its size and stays legal. So taking every childless number never hurts!",
+     "file": "2026-12-15-ban-double-plus-one/audio/583bc540320e5f9e.wav",
+     "from": 223,
+     "frames": 177
+    }
+   ]
+  },
+  {
+   "id": "sol1-rounds",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3186,
+   "frames": 1468,
+   "lines": [
+    {
+     "text": "Round one: take fifty-one to one hundred. That's fifty numbers.",
+     "caption": "Round 1: take 51 to 100. That's 50 numbers.",
+     "file": "2026-12-15-ban-double-plus-one/audio/4522f18ef4c80f2d.wav",
+     "from": 0,
+     "frames": 146
+    },
+    {
+     "text": "Their parents are twenty-five to fifty. Cross those out.",
+     "caption": "Their parents are 25 to 50. Cross those out.",
+     "file": "2026-12-15-ban-double-plus-one/audio/0d3a6f68feb5a25f.wav",
+     "from": 156,
+     "frames": 128
+    },
+    {
+     "text": "Left over: one to twenty-four. Same trick! Thirteen to twenty-four now have no children left.",
+     "caption": "Left over: 1 to 24. Same trick! 13 to 24 now have no children left.",
+     "file": "2026-12-15-ban-double-plus-one/audio/1d95a49688867900.wav",
+     "from": 295,
+     "frames": 222
+    },
+    {
+     "text": "Round two: take thirteen to twenty-four, twelve numbers. Cross out their parents, six to twelve.",
+     "caption": "Round 2: take 13 to 24, 12 numbers. Cross out their parents, 6 to 12.",
+     "file": "2026-12-15-ban-double-plus-one/audio/661f1df1c63a19fd.wav",
+     "from": 527,
+     "frames": 210
+    },
+    {
+     "text": "Left over: one to five. Three's children, six and seven, are crossed out, so three is childless too.",
+     "caption": "Left over: 1 to 5. 3's children, 6 and 7, are crossed out, so 3 is childless too.",
+     "file": "2026-12-15-ban-double-plus-one/audio/04e649ee2d0891ff.wav",
+     "from": 746,
+     "frames": 218
+    },
+    {
+     "text": "Round three: take three, four and five. Cross out one and two. Nothing is left!",
+     "caption": "Round 3: take 3, 4 and 5. Cross out 1 and 2. Nothing is left!",
+     "file": "2026-12-15-ban-double-plus-one/audio/527b3be293cba78e.wav",
+     "from": 975,
+     "frames": 211
+    },
+    {
+     "text": "Fifty plus twelve plus three. So the biggest set has\u2026",
+     "caption": "50 plus 12 plus 3. So the biggest set has\u2026",
+     "file": "2026-12-15-ban-double-plus-one/audio/4cef06049b2a9bc8.wav",
+     "from": 1196,
+     "frames": 147
+    },
+    {
+     "text": "Sixty-five elements! Choice D.",
+     "caption": "65 elements! Choice D.",
+     "file": "2026-12-15-ban-double-plus-one/audio/131db4f039859d3f.wav",
+     "from": 1354,
+     "frames": 72
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: pair them up",
+   "from": 4654,
+   "frames": 1545,
+   "lines": [
+    {
+     "text": "Could a cleverer set beat sixty-five? Let's prove it can't.",
+     "caption": "Could a cleverer set beat 65? Let's prove it can't.",
+     "file": "2026-12-15-ban-double-plus-one/audio/6e9b466e178a2d38.wav",
+     "from": 0,
+     "frames": 114
+    },
+    {
+     "text": "Each crossed-out number was crossed out because we took one of its children. Pair them up.",
+     "caption": "Each crossed-out number was crossed out because we took one of its children. Pair them up.",
+     "file": "2026-12-15-ban-double-plus-one/audio/63dbf3394aa7996f.wav",
+     "from": 123,
+     "frames": 148
+    },
+    {
+     "text": "Twenty-five with fifty-one, fifty with one hundred, and so on. Every pair is a parent and its child, and no number is in two pairs.",
+     "caption": "25 with 51, 50 with 100, and so on. Every pair is a parent and its child, and no number is in 2 pairs.",
+     "file": "2026-12-15-ban-double-plus-one/audio/5e32949850e422bc.wav",
+     "from": 282,
+     "frames": 308
+    },
+    {
+     "text": "Twenty-six crossed out in round one, seven in round two, two in round three. That's thirty-five pairs.",
+     "caption": "26 crossed out in round 1, 7 in round 2, 2 in round 3. That's 35 pairs.",
+     "file": "2026-12-15-ban-double-plus-one/audio/787f94aa736d099c.wav",
+     "from": 600,
+     "frames": 234
+    },
+    {
+     "text": "Any legal S holds at most one number from each pair. Thirty-five pairs use seventy numbers.",
+     "caption": "Any legal S holds at most one number from each pair. 35 pairs use 70 numbers.",
+     "file": "2026-12-15-ban-double-plus-one/audio/c0613f9d9b716934.wav",
+     "from": 844,
+     "frames": 222
+    },
+    {
+     "text": "The other thirty can all be in S, at most. Thirty-five plus thirty is sixty-five. Our set hits it exactly!",
+     "caption": "The other 30 can all be in S, at most. 35 plus 30 is 65. Our set hits it exactly!",
+     "file": "2026-12-15-ban-double-plus-one/audio/d0e3003137222097.wav",
+     "from": 1076,
+     "frames": 266
+    },
+    {
+     "text": "When would you pick this one? When you must prove that nobody can do better.",
+     "caption": "When would you pick this one? When you must prove that nobody can do better.",
+     "file": "2026-12-15-ban-double-plus-one/audio/65292985d20baa8b.wav",
+     "from": 1352,
+     "frames": 146
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 6199,
+   "frames": 1877,
+   "lines": [
+    {
+     "text": "Now the traps. Choice A, fifty, comes from taking only fifty-one to one hundred.",
+     "caption": "Now the traps. Choice A, 50, comes from taking only 51 to 100.",
+     "file": "2026-12-15-ban-double-plus-one/audio/512f83f47a9f1b92.wav",
+     "from": 0,
+     "frames": 193
+    },
+    {
+     "text": "But one to twenty-four still had room for fifteen more.",
+     "caption": "But 1 to 24 still had room for 15 more.",
+     "file": "2026-12-15-ban-double-plus-one/audio/ea3220dbccb7f984.wav",
+     "from": 204,
+     "frames": 131
+    },
+    {
+     "text": "Choice B, fifty-eight, comes from taking every other row of the tree, starting from the top.",
+     "caption": "Choice B, 58, comes from taking every other row of the tree, starting from the top.",
+     "file": "2026-12-15-ban-double-plus-one/audio/bb648fb71e44b403.wav",
+     "from": 345,
+     "frames": 161
+    },
+    {
+     "text": "One, four to seven, sixteen to thirty-one, sixty-four to one hundred: one plus four plus sixteen plus thirty-seven.",
+     "caption": "1, 4 to 7, 16 to 31, 64 to 100: 1 plus 4 plus 16 plus 37.",
+     "file": "2026-12-15-ban-double-plus-one/audio/36cdd65365b0b9c0.wav",
+     "from": 516,
+     "frames": 373
+    },
+    {
+     "text": "It's legal, but that bottom row holds only thirty-seven. Fifty numbers have no children!",
+     "caption": "It's legal, but that bottom row holds only 37. 50 numbers have no children!",
+     "file": "2026-12-15-ban-double-plus-one/audio/6082e9f632a7382c.wav",
+     "from": 899,
+     "frames": 183
+    },
+    {
+     "text": "Choice C, sixty-four. That's what you'd get if you took only four and five in round three: fifty plus twelve plus two.",
+     "caption": "Choice C, 64. That's what you'd get if you took only 4 and 5 in round 3: 50 plus 12 plus 2.",
+     "file": "2026-12-15-ban-double-plus-one/audio/a5ca5217873c5aa3.wav",
+     "from": 1091,
+     "frames": 257
+    },
+    {
+     "text": "Choice E, sixty-six, comes from taking all of thirteen to twenty-five in round two.",
+     "caption": "Choice E, 66, comes from taking all of 13 to 25 in round 2.",
+     "file": "2026-12-15-ban-double-plus-one/audio/d6638e55d3fddeee.wav",
+     "from": 1359,
+     "frames": 179
+    },
+    {
+     "text": "But fifty-one is already in, and two times twenty-five plus one is fifty-one. So twenty-five must stay out!",
+     "caption": "But 51 is already in, and 2\u00a0\u00d7\u00a025\u00a0+\u00a01\u00a0=\u00a051. So 25 must stay out!",
+     "file": "2026-12-15-ban-double-plus-one/audio/ca04ab2b1df18f81.wav",
+     "from": 1547,
+     "frames": 282
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a variant",
+   "from": 8076,
+   "frames": 267,
+   "lines": [
+    {
+     "text": "Your turn! Same rule, but now the numbers run from one to sixty. What's the largest size S can have?",
+     "caption": "Your turn! Same rule, but now the numbers run from 1 to 60. What's the largest size S can have?",
+     "file": "2026-12-15-ban-double-plus-one/audio/b22fca54d95d8c66.wav",
+     "from": 0,
+     "frames": 228
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 8343,
+   "frames": 255,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and try it!",
+     "caption": "Comment your answer, then pause and try it!",
+     "file": "2026-12-15-ban-double-plus-one/audio/ae838743359228c2.wav",
+     "from": 0,
+     "frames": 81
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "The variant: the answer",
+   "from": 8598,
+   "frames": 757,
+   "lines": [
+    {
+     "text": "Round one: take thirty-one to sixty, thirty numbers. Cross out their parents, fifteen to thirty.",
+     "caption": "Round 1: take 31 to 60, 30 numbers. Cross out their parents, 15 to 30.",
+     "file": "2026-12-15-ban-double-plus-one/audio/7512f2ef6622d5a9.wav",
+     "from": 0,
+     "frames": 205
+    },
+    {
+     "text": "Round two: one to fourteen is left. Take eight to fourteen, seven numbers. Cross out four to seven.",
+     "caption": "Round 2: 1 to 14 is left. Take 8 to 14, 7 numbers. Cross out 4 to 7.",
+     "file": "2026-12-15-ban-double-plus-one/audio/bc492661d45a1100.wav",
+     "from": 215,
+     "frames": 225
+    },
+    {
+     "text": "Round three: take two and three, and cross out one. Thirty plus seven plus two gives\u2026",
+     "caption": "Round 3: take 2 and 3, and cross out 1. 30 plus 7 plus 2 gives\u2026",
+     "file": "2026-12-15-ban-double-plus-one/audio/8637dabb49431067.wav",
+     "from": 450,
+     "frames": 221
+    },
+    {
+     "text": "Thirty-nine!",
+     "caption": "39!",
+     "file": "2026-12-15-ban-double-plus-one/audio/9e621a19de210521.wav",
+     "from": 680,
+     "frames": 30
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 9355,
+   "frames": 407,
+   "lines": [
+    {
+     "text": "The big idea: take every number with no children, cross out their parents, and repeat.",
+     "caption": "The big idea: take every number with no children, cross out their parents, and repeat.",
+     "file": "2026-12-15-ban-double-plus-one/audio/fa98370ec3fb3597.wav",
+     "from": 0,
+     "frames": 198
+    },
+    {
+     "text": "Sketch a number tree tonight and pick it from the bottom. Happy climbing!",
+     "caption": "Sketch a number tree tonight and pick it from the bottom. Happy climbing!",
+     "file": "2026-12-15-ban-double-plus-one/audio/3a35974e755c8595.wav",
+     "from": 209,
+     "frames": 129
+    }
+   ]
+  }
+ ]
+}

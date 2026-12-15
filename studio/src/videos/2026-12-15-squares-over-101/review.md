@@ -49,3 +49,16 @@ at phone size, no answer, "Faster Than Uma?" shares no word with the title.
 10. **NICE: KaTeX spacing.** The split parts leave double gaps: "8 × 101  + 92" (sol1-split), "100  × 101  × 201" (sol1-squares),
     "101×  3350" and "88  × 17" (variant-answer), "3350 − 100  − 50" (traps A). Put the operator in the same part as the number
     before it (e.g. `[T\`8 \\times 101\`, eight], [T\`+ 92\`, nn]` with no `{}`), or set `gap: 12` for those EqSplits.
+
+## Fixed
+1. done: L6 reworded, new L7 (12 -> 120 -> 19, second tile row, 12<->19 arc), later line refs shifted; verify.py asserts added and passing.
+2. done: "≈ 68 per remainder" stays; "pairs force 50½" second label at x 1000 from 'fifty'.
+3. done: new intro line (5.2 s); appended corrected hooks.txt row.
+4. done: sign-off "Match up the remainders. Until the next round!" (hooks.txt checked: "puzzle" already used, "round" free).
+5. done: asked L1 / L2 reworded.
+6. done: "→ 50 pairs" / "→ lose 50" start at 'lose'.
+7. done: B / A / C values spoken in traps (lines re-voiced, words.json rebuilt).
+8. done: DY = 740.
+9. done: "101 − 70" label under 31 (below the tile, clear of "past 50").
+10. done: operators moved with `\,` and EqSplit `gap` prop (12) for the flagged rows.
+Duration 5:31; chapters 1:07 / 3:29 / 4:02 / 4:39 / 5:18 copied into meta.json. tts check and name_check pass. All 12 sheets read.

@@ -424,7 +424,7 @@ const Teams: SceneComponent = ({ scene }) => {
         {seat(960 + SZ / 2 + 30, 'C', cOn)}
         <Label x={960} y={600} size={60} color={VIO} start={cap[0] - 4}>{labels[st]}</Label>
       </Win>
-      <Win from={L4} to={L5}>
+      <Win from={L4} to={L5 + 60}>
         <Label x={960} y={170} size={60} weight={900} color={VIO} start={sq(scene, 3, 'four')[0]}>4 pieces</Label>
         {pcs.map(([l, , s], i) => (
           <PCard key={l} x={cardX[i]} y={300} letters={l} size={110} start={s} />
@@ -433,7 +433,7 @@ const Teams: SceneComponent = ({ scene }) => {
           <Chip key={i} x={cardX[i] + pcw(pcs[i][0], 110) / 2} y={470} center start={lens[i]} color={GRN} soft size={56}>{n}</Chip>
         ))}
       </Win>
-      <Win from={L5}>
+      <Win from={L5 + 60}>
         <WordT word={WORD10} cx={960} y={300} size={110} groups={TEAMS} spread={1} outlines={0} crowns={0} />
         <Label x={960} y={500} size={60} weight={900} color={VIO} start={wf(scene, 4, 'exactly')}>one way only</Label>
       </Win>
@@ -578,8 +578,10 @@ const Run: SceneComponent = ({ scene }) => {
     <>
       <FTable starts={starts} hotRow={f >= L2 && f < ans ? 9 : undefined} />
       <Win to={L1}>
-        <EqSplit x={960} y={200} parts={[[T`6`, r0[0]], [T`+\;6`, r0[1]], [T`+\;1`, r0[2]], [T`=\;13`, r0[3]]]} size={64} />
-        <EqSplit x={960} y={330} parts={[[T`13`, r1[0] - 20], [T`+\;12`, r1[1]], [T`+\;3`, r1[2]], [T`=\;28`, r1[3]]]} size={64} />
+        <Eq x={960} y={110} center start={r0[0] - 4} tex={T`f(3)+2f(2)+f(1)`} size={56} color={GREY} />
+        <EqSplit x={960} y={190} parts={[[T`6`, r0[0]], [T`+\;6`, r0[1]], [T`+\;1`, r0[2]], [T`=\;13`, r0[3]]]} size={64} />
+        <Eq x={960} y={300} center start={r1[0] - 24} tex={T`f(4)+2f(3)+f(2)`} size={56} color={GREY} />
+        <EqSplit x={960} y={380} parts={[[T`13`, r1[0] - 20], [T`+\;12`, r1[1]], [T`+\;3`, r1[2]], [T`=\;28`, r1[3]]]} size={64} />
       </Win>
       <Win from={L2 - 4}>
         <Eq x={930} y={170} start={ten} tex={T`f(10)=`} size={64} />
@@ -613,7 +615,7 @@ const Seats: React.FC<{ nB: number; x0: number; y: number; bStart: number; seatS
         const o = ease(f, seatStart + (k % 3 === 0 ? 0 : 6), 8);
         const hot = hotSlots.includes(k) && f >= hotAt;
         if (filled) return <Tile key={k} x={x} y={y} size={SS} ch={kind} style={{ borderRadius: '50%', transform: `scale(${pop(f, fills[k])})` }} />;
-        return <div key={k} style={{ position: 'absolute', left: x, top: y, width: SS, height: SS, boxSizing: 'border-box', borderRadius: '50%', border: `${hot ? 7 : 5}px dashed ${hot ? RED : LC[kind]}`, color: LC[kind], fontSize: 48, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: o, background: hot ? 'rgba(239,67,67,0.12)' : 'transparent' }}>{kind}</div>;
+        return <div key={k} style={{ position: 'absolute', left: x, top: y, width: SS, height: SS, boxSizing: 'border-box', borderRadius: '50%', border: `${hot ? 7 : 5}px dashed ${hot ? AMB : LC[kind]}`, color: LC[kind], fontSize: 48, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: o, background: hot ? 'rgba(245,165,36,0.15)' : 'transparent' }}>{kind}</div>;
       })}
     </div>
   );
@@ -684,6 +686,8 @@ const Sol2: SceneComponent = ({ scene }) => {
         {[6, 7, 8, 9, 10].map((n) => (
           <div key={n} style={{ position: 'absolute', left: 0, top: ty(n), fontSize: 60, fontWeight: 900, whiteSpace: 'nowrap' }}>
             <span style={{ position: 'absolute', left: tx[0], opacity: ease(f, nStart[n], 8) }}>{n}</span>
+            <span style={{ position: 'absolute', left: tx[1], fontSize: 48, color: GREY, opacity: ease(f, cStart[n], 8) }}>{2 * n}</span>
+            <span style={{ position: 'absolute', left: tx[2], fontSize: 48, color: GREY, opacity: ease(f, cStart[n], 8) }}>{10 - n}</span>
             <span style={{ position: 'absolute', left: tx[3], opacity: ease(f, cStart[n], 8) }}>{cnt[n]}</span>
           </div>
         ))}

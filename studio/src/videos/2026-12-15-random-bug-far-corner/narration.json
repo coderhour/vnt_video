@@ -1,0 +1,185 @@
+{
+ "title": "Random Bug, Far Corner: How Long? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ezekiel's bug picks edges blindly. How many minutes to the opposite corner?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style puzzle, a bug sits on one corner of a cube.",
+    "Each minute, it crawls along one of the three edges at its corner, picked at random.",
+    "What's the expected number of minutes until it first reaches the opposite corner, three edges away?",
+    "Seven, nine, ten, twelve, or fourteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Expected means average: the bug's time, averaged over many, many trips.",
+    "The trip ends the first time the bug lands on the far corner. Let's call that corner G."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-layers",
+   "chapter": "Solution 1: sort by distance",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! For each of the eight corners, count the edges to G.",
+    "Three corners are one edge away, three are two edges away, and the start is three edges away.",
+    "Corners at the same distance look exactly alike to the bug. So only the distance matters."
+   ]
+  },
+  {
+   "id": "sol1-moves",
+   "hold": 0.6,
+   "lines": [
+    "From distance two, two edges lead closer to G, and one leads back to the start.",
+    "From distance one, one edge reaches G, and two lead back to distance two."
+   ]
+  },
+  {
+   "id": "sol1-eq",
+   "hold": 0.8,
+   "lines": [
+    "Call the average waiting times E one, E two and E three, one for each distance.",
+    "From the start: one minute, then the wait from distance two. So E three equals one plus E two.",
+    "From distance two: E two equals one, plus two over three of E one, plus one over three of E three.",
+    "From distance one: E one equals one plus two over three of E two."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 1.2,
+   "lines": [
+    "Swap one plus E two in for E three. The middle equation shrinks to E two equals E one plus two.",
+    "Put that into the last one: E one equals one, plus two over three of, E one plus two.",
+    "Multiply by three: three E one equals three, plus two E one, plus four.",
+    "Take two E one from both sides, and E one is seven. Then E two is seven plus two, nine.",
+    "The bug starts three edges away, so we want E three, which is nine plus one.",
+    "Ten minutes!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one layer at a time",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: cross one layer at a time. The first crossing always takes one minute.",
+    "From distance two to distance one, call the average crossing time T. Each try costs a minute.",
+    "One time in three, it slips back to the start: one minute to return, then T again.",
+    "So T equals one, plus one over three of, one plus T. That gives T equals two.",
+    "From distance one to G, call it S. Two times in three, it slips back: T to return, then S again.",
+    "So S equals one, plus two over three of, two plus S. Multiply by three, and S is seven.",
+    "One plus two plus seven: ten again!",
+    "When would you pick this one? When the walk moves layer by layer, with one unknown each time."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Seven is the average wait from one edge away. That's only the last crossing.",
+    "Nine is the average waiting time from two edges away. It skips the first minute.",
+    "Twelve is what you would get if you thought every slip back sent the bug all the way to the start.",
+    "But a slip from one edge away only lands two edges away, not at the start.",
+    "And fourteen is just too many: both of our methods agree on ten."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bug on an octahedron",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A bug sits on one corner of an octahedron: two square pyramids glued base to base.",
+    "Each minute, it takes one of its four edges at random. What's its average wait for the far corner?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Octahedron: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Let's check. From the start, all four edges lead one step closer. That's one minute.",
+    "From there, one edge reaches the far corner, two go sideways, and one goes back.",
+    "Call that waiting time W. W equals one, plus one over two of W, plus one over four of, one plus W.",
+    "Multiply by four: four W equals five plus three W, so W is five. Add the first minute.",
+    "Six minutes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: group the corners by distance, since corners at the same distance act alike.",
+    "Then write one equation per group: one minute, plus the average wait from where the bug lands.",
+    "Steer your own bug around a cube with a die, two faces per edge. Happy crawling!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each minute, it crawls along one of the three edges at its corner, picked at random.": "Each minute, it crawls along one of the 3 edges at its corner, picked at random.",
+  "What's the expected number of minutes until it first reaches the opposite corner, three edges away?": "What's the expected number of minutes until it first reaches the opposite corner, 3 edges away?",
+  "Seven, nine, ten, twelve, or fourteen?": "7, 9, 10, 12, or 14?",
+  "Welcome back! For each of the eight corners, count the edges to G.": "Welcome back! For each of the 8 corners, count the edges to G.",
+  "Three corners are one edge away, three are two edges away, and the start is three edges away.": "3 corners are 1 edge away, 3 are 2 edges away, and the start is 3 edges away.",
+  "From distance two, two edges lead closer to G, and one leads back to the start.": "From distance 2, two edges lead closer to G, and one leads back to the start.",
+  "From distance one, one edge reaches G, and two lead back to distance two.": "From distance 1, one edge reaches G, and two lead back to distance 2.",
+  "Call the average waiting times E one, E two and E three, one for each distance.": "Call the average waiting times E1, E2 and E3, one for each distance.",
+  "From the start: one minute, then the wait from distance two. So E three equals one plus E two.": "From the start: 1 minute, then the wait from distance 2. So E3 = 1 + E2.",
+  "From distance two: E two equals one, plus two over three of E one, plus one over three of E three.": "From distance 2: E2 = 1 + 2/3 of E1 + 1/3 of E3.",
+  "From distance one: E one equals one plus two over three of E two.": "From distance 1: E1 = 1 + 2/3 of E2.",
+  "Swap one plus E two in for E three. The middle equation shrinks to E two equals E one plus two.": "Swap 1 + E2 in for E3. The middle equation shrinks to E2 = E1 + 2.",
+  "Put that into the last one: E one equals one, plus two over three of, E one plus two.": "Put that into the last one: E1 = 1 + 2/3 of (E1 + 2).",
+  "Multiply by three: three E one equals three, plus two E one, plus four.": "Multiply by 3: 3E1 = 3 + 2E1 + 4.",
+  "Take two E one from both sides, and E one is seven. Then E two is seven plus two, nine.": "Take 2E1 from both sides, and E1 is 7. Then E2 is 7 + 2, 9.",
+  "The bug starts three edges away, so we want E three, which is nine plus one.": "The bug starts 3 edges away, so we want E3, which is 9 + 1.",
+  "Ten minutes!": "10 minutes!",
+  "Here's another way: cross one layer at a time. The first crossing always takes one minute.": "Here's another way: cross one layer at a time. The first crossing always takes 1 minute.",
+  "From distance two to distance one, call the average crossing time T. Each try costs a minute.": "From distance 2 to distance 1, call the average crossing time T. Each try costs a minute.",
+  "One time in three, it slips back to the start: one minute to return, then T again.": "1 time in 3, it slips back to the start: 1 minute to return, then T again.",
+  "So T equals one, plus one over three of, one plus T. That gives T equals two.": "So T = 1 + 1/3 of (1 + T). That gives T = 2.",
+  "From distance one to G, call it S. Two times in three, it slips back: T to return, then S again.": "From distance 1 to G, call it S. 2 times in 3, it slips back: T to return, then S again.",
+  "So S equals one, plus two over three of, two plus S. Multiply by three, and S is seven.": "So S = 1 + 2/3 of (2 + S). Multiply by 3, and S is 7.",
+  "One plus two plus seven: ten again!": "1 + 2 + 7: 10 again!",
+  "Now the traps. Seven is the average wait from one edge away. That's only the last crossing.": "Now the traps. 7 is the average wait from 1 edge away. That's only the last crossing.",
+  "Nine is the average waiting time from two edges away. It skips the first minute.": "9 is the average waiting time from 2 edges away. It skips the first minute.",
+  "Twelve is what you would get if you thought every slip back sent the bug all the way to the start.": "12 is what you would get if you thought every slip back sent the bug all the way to the start.",
+  "But a slip from one edge away only lands two edges away, not at the start.": "But a slip from 1 edge away only lands 2 edges away, not at the start.",
+  "And fourteen is just too many: both of our methods agree on ten.": "And 14 is just too many: both of our methods agree on 10.",
+  "Let's check. From the start, all four edges lead one step closer. That's one minute.": "Let's check. From the start, all 4 edges lead one step closer. That's 1 minute.",
+  "Call that waiting time W. W equals one, plus one over two of W, plus one over four of, one plus W.": "Call that waiting time W. W = 1 + 1/2 of W + 1/4 of (1 + W).",
+  "Multiply by four: four W equals five plus three W, so W is five. Add the first minute.": "Multiply by 4: 4W = 5 + 3W, so W is 5. Add the first minute.",
+  "Six minutes!": "6 minutes!",
+  "Then write one equation per group: one minute, plus the average wait from where the bug lands.": "Then write one equation per group: 1 minute, plus the average wait from where the bug lands.",
+  "Each minute, it takes one of its four edges at random. What's its average wait for the far corner?": "Each minute, it takes one of its 4 edges at random. What's its average wait for the far corner?"
+ }
+}

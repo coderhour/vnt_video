@@ -413,7 +413,7 @@ const Sol1: SceneComponent = ({ scene }) => {
       <OrdChip x={1250} y={380} text="2 3 1" start={c2} end={L3} />
       <OrdChip x={1250} y={510} text="3 1 2" start={c3} end={L3} />
       <HomeArrow start={m3 + 4} end={L3} />
-      <Label x={1560} y={355} start={home} end={L3} size={56} color={VIO}>home</Label>
+      <Label x={1700} y={355} start={home} end={L3} size={56} color={VIO}>home</Label>
 
       {/* L3: the six orders of 1, 2, 3 */}
       {ORD3.map((o, k) => (
@@ -485,7 +485,7 @@ const SolPairs: SceneComponent = ({ scene }) => {
   const strt = wf(scene, 3, 'starts at zero'), even = wf(scene, 3, 'stays even', 1);
   const swapF = wf(scene, 4, 'swap'), onlyF = wf(scene, 4, 'only that'), eoF = wf(scene, 4, 'even and odd');
   const exH = wf(scene, 5, 'exactly half'), atMost = wf(scene, 5, 'at most'), fin = wf(scene, 5, 'two thousand');
-  const counter = f < two ? '0' : f < L4 ? '2' : '0';
+  const counter = f < two ? '0' : '2';
   const cStart = st - 2;
   const cShow = f >= cStart && f < L5 - 6;
   const tint = f >= even;
@@ -598,7 +598,7 @@ const SolBuild: SceneComponent = ({ scene }) => {
         <Label key={k} x={xs(k)} y={FY} start={s as number} size={84} weight={900}>{v}</Label>
       ))}
       {[0, 1, 2, 3].map((k) => <Label key={k} x={(xs(k) + xs(k + 1)) / 2} y={FY + 6} start={[f6, f5, f4, f3][k] - 4} size={72} weight={800} color={MUTE}>×</Label>)}
-      <Chip x={(xs(5) + xs(6)) / 2} y={FY + 6} center start={forced} end={L7} color={VIO} size={52}>forced</Chip>
+      <Chip x={(xs(5) + xs(6)) / 2} y={FY + 6} center start={forced} end={L7} color={VIO} size={56}>no room for a move</Chip>
       {/* L6: two arrows */}
       <Label x={110} y={745} start={least} end={L8} size={56} center={false} color={VIO} weight={900}>at least 7 × 6 × 5 × 4 × 3</Label>
       <Label x={1110} y={745} start={most} end={L8} size={56} center={false} color={AMB} weight={900}>at most 2520</Label>
@@ -677,7 +677,7 @@ const Traps: SceneComponent = ({ scene }) => {
       <CardRow cx={960} cy={480} scale={0.7} start={L4} end={L6} moves={[{ at: sends + 6, i: 0, dur: 26 }]} wins={[{ i: 0, from: sends - 14, to: sends + 40 }]} />
       <Padlock x={slotX(7, 960, 0.7, 0)} y={480 - 105 * 0.7 - 50} size={80} from={nl} to={L6} color={RED} breakAt={sends + 4} />
       <Eq x={960} y={640} start={sh + 14} end={L5} tex="6! = 720" size={96} color={RED} center />
-      <EqSplit x={960} y={650} size={84} center end={L6} parts={[['1\\;2\\;3', wf(scene, 4, 'first three')], ['\\to', sends], ['2', t2], ['3', t3], ['1', t1]]} />
+      <EqSplit x={960} y={650} size={84} center end={L6 + 45} parts={[['1\\;2\\;3', wf(scene, 4, 'first three')], ['\\to', sends], ['2', t2], ['3', t3], ['1', t1]]} />
       {/* L6: 360 */}
       <Eq x={960} y={320} start={hlv} end={INF} tex="720 \div 2 = 360" size={96} color={RED} center />
       <Chip x={960} y={470} center start={small} color={RED} size={64}>too small</Chip>
@@ -715,7 +715,7 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <CardRow init={[1, 2, 3, 4, 5]} blue cx={960} cy={300} scale={0.9} end={L2} wins={[{ i: 0, from: jumps - 10, to: jumps + 50 }]} moves={[{ at: jumps, i: 0, dur: 28, kind: 'last' }]}
         arcs={[{ a: 3, b: 1, from: tp, to: L2 - 8 }, { a: 3, b: 2, from: tp + 6, to: L2 - 8 }]} />
       <Label x={960} y={520} start={flip} end={L2 - 8} size={110} weight={900} color={RED}>+2</Label>
-      <Label x={960} y={660} start={even} end={L2 - 8} size={72} weight={900} color={OK}>Still even</Label>
+      <Label x={960} y={660} start={wf(scene, 0, 'the count')} end={L2 + 30} size={72} weight={900} color={OK}>Still even</Label>
       <Eq x={960} y={170} start={fa} end={L3} tex="5! = 120" size={110} center />
       <Label x={960} y={400} start={oe} end={L3} size={80} weight={900} color={VIO}>only the even half</Label>
       <EqSplit x={960} y={170} size={84} center end={L4 - 4} parts={[['1\\;2\\;3', L3 + 6], ['\\to\\;3\\;1\\;2', mk1], ['\\to\\;2\\;3\\;1', mk2]]} />

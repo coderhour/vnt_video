@@ -2,7 +2,7 @@
 
 ## The question
 
-Winifred's switches are worth one, two, four, eight, doubling each time. She flips four.
+Winifred's switches double: one two four eight. Flip four.
 
 Hi, I'm Vantee.
 
@@ -28,7 +28,7 @@ Welcome back! The values get huge, so let's keep only the remainder after dividi
 
 One leaves one. Two leaves two. Four leaves four. Eight is seven plus one, so it leaves one.
 
-Doubling doubles the remainder too. Sixteen leaves two, and thirty-two leaves four.
+Double the remainder, and if it passes seven, subtract seven. Sixteen leaves two, thirty-two leaves four.
 
 So the remainders loop: one, two, four, one, two, four, again and again.
 
@@ -76,7 +76,7 @@ When would you pick this? When listing cases feels risky, one pattern hands you 
 
 ## Common traps
 
-Choice A, two hundred ten, counts only one, one, one, four. Two patterns are missing.
+Choice A, two hundred ten, covers only one, one, one, four. Two patterns are missing.
 
 Choice B, four hundred fifty-five, stops at seven. It forgets four, four, four, two, which makes fourteen.
 

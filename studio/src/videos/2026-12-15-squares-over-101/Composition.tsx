@@ -53,13 +53,13 @@ type Part = [string | React.ReactNode, number];
 const Tx: React.FC<{ t: string | React.ReactNode; size: number; color?: string }> = ({ t, size, color }) => (typeof t === 'string' ? <Tex tex={t} size={size} color={color} /> : <>{t}</>);
 
 /** Several parts on one baseline, each fading in at its own frame. Strings are KaTeX. */
-const EqSplit: React.FC<{ x: number; y: number; parts: Part[]; size?: number; center?: boolean; color?: string; lastColor?: string; end?: number }> = ({
-  x, y, parts, size = 60, center = false, color = C.ink, lastColor, end = INF,
+const EqSplit: React.FC<{ x: number; y: number; parts: Part[]; size?: number; center?: boolean; color?: string; lastColor?: string; end?: number; gap?: number }> = ({
+  x, y, parts, size = 60, center = false, color = C.ink, lastColor, end = INF, gap = 22,
 }) => {
   const f = useCurrentFrame();
   if (f < parts[0][1] || f >= end) return null;
   return (
-    <div style={{ position: 'absolute', left: x, top: y, whiteSpace: 'nowrap', display: 'flex', gap: 22, alignItems: 'center', transform: `translateX(${center ? '-50%' : '0'})`, opacity: 1 - ease(f, end - 7, 7) }}>
+    <div style={{ position: 'absolute', left: x, top: y, whiteSpace: 'nowrap', display: 'flex', gap, alignItems: 'center', transform: `translateX(${center ? '-50%' : '0'})`, opacity: 1 - ease(f, end - 7, 7) }}>
       {parts.map(([t, s], i) => (
         <span key={i} style={{ display: 'inline-block', opacity: ease(f, s, 8), transform: `translateY(${(1 - ease(f, s, 10)) * 14}px)`, fontSize: size * 0.8, fontWeight: 800, color: i === parts.length - 1 && lastColor ? lastColor : C.ink }}>
           <Tx t={t} size={size} color={i === parts.length - 1 && lastColor ? lastColor : color} />
@@ -253,13 +253,13 @@ const Asked: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const x0 = 200, x1 = 1000, y = 760;
   const px = (v: number) => x0 + (v - 24) * (x1 - x0);
-  const t24 = wf(scene, 0, 'twenty-four'), t25 = wf(scene, 0, 'twenty-five');
+  const t24 = wf(scene, 1, 'twenty-four'), t25 = wf(scene, 1, 'twenty-five');
   const dot = t25 + 8;
   return (
     <>
       <QCard y={110} w={1800} sz={48} />
-      <ChoiceRow x={60} y={395} size={50} pulses={[wf(scene, 1, 'close'), wf(scene, 1, 'close'), wf(scene, 1, 'close'), wf(scene, 1, 'close'), wf(scene, 1, 'close')]} />
-      <EqSplit x={100} y={520} size={64} parts={[[T`\dfrac{50^2}{101}`, wf(scene, 0, 'fifty')], [T`= \dfrac{2500}{101}`, wf(scene, 0, 'is')]]} />
+      <ChoiceRow x={60} y={395} size={50} pulses={[0, 1, 2, 3, 4].map((i) => wf(scene, 2, 'close') + i * 3)} />
+      <EqSplit x={100} y={520} size={64} parts={[[T`\dfrac{50^2}{101}`, wf(scene, 1, 'fifty')], [T`= \dfrac{2500}{101}`, wf(scene, 1, 'is')]]} />
       <Win from={t24 - 20}>
         <div style={{ position: 'absolute', left: x0, top: y - 4, width: (x1 - x0) * ease(f, t24 - 20, 22), height: 8, borderRadius: 4, background: MET }} />
         {[24, 25].map((v, i) => (
@@ -270,7 +270,7 @@ const Asked: SceneComponent = ({ scene }) => {
         ))}
         {f >= dot && <div style={{ position: 'absolute', left: px(24.75) - 20, top: y - 20, width: 40, height: 40, borderRadius: 20, background: VIO, transform: `scale(${pop(f, dot)})`, boxShadow: '0 4px 12px rgba(123,97,255,0.4)' }} />}
       </Win>
-      <EqSplit x={1100} y={540} size={64} lastColor={OK} parts={[[T`\left\lfloor\dfrac{2500}{101}\right\rfloor =`, at(scene, 1)], [T`24`, wf(scene, 1, 'twenty-four')]]} />
+      <EqSplit x={1100} y={540} size={64} lastColor={OK} parts={[[T`\left\lfloor\dfrac{2500}{101}\right\rfloor =`, at(scene, 2)], [T`24`, wf(scene, 2, 'twenty-four')]]} />
     </>
   );
 };
@@ -318,7 +318,7 @@ const Split: SceneComponent = ({ scene }) => {
       <Chip x={960} y={150} center start={wf(scene, 0, 'rounding')} end={L4} color={VIO} soft size={56}>Rounding down = throwing away a remainder</Chip>
       <Win from={L2} to={L4}>
         <EqSplit x={160} y={265} size={64} parts={[[T`30^2 =`, wf(scene, 1, 'thirty')], [T`900`, wf(scene, 1, 'nine hundred')]]} />
-        <EqSplit x={160} y={350} size={64} parts={[[T`900 =`, wf(scene, 1, "that's")], [T`8 \times 101`, eight], [T`{}+ 92`, nn]]} />
+        <EqSplit x={160} y={350} size={64} parts={[[T`900 =`, wf(scene, 1, "that's")], [T`8 \times 101`, eight], [T`+\, 92`, nn]]} gap={12} />
         {f >= eight && (
           <div style={{ position: 'absolute', left: bx, top: by, width: whole * ease(f, eight, 16), height: bh, borderRadius: '20px 0 0 20px', background: VIO, overflow: 'hidden', color: '#fff', fontSize: 56, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', whiteSpace: 'nowrap' }}>
             <span>8 </span><span style={{ opacity: ease(f, oneOhOne, 8) }}>&nbsp;× 101</span>
@@ -346,10 +346,10 @@ const Squares: SceneComponent = ({ scene }) => {
       <Plan y={140} sqVal={sqv} t={{ sum: 0, sq: 0, minus: 0, rem: 0, den: 0 }} />
       <EqSplit x={100} y={440} size={60} parts={[[T`1^2 + 2^2 + \cdots + 100^2 =`, wf(scene, 0, 'formula')]]} />
       <Frac x={830} y={400} size={60} center={false}
-        num={[[T`100`, wf(scene, 0, 'one hundred')], [T`{}\times 101`, wf(scene, 0, 'one hundred one')], [T`{}\times 201`, wf(scene, 0, 'two hundred one')]]}
+        num={[[T`100`, wf(scene, 0, 'one hundred')], [T`\times\, 101`, wf(scene, 0, 'one hundred one')], [T`\times\, 201`, wf(scene, 0, 'two hundred one')]]}
         den={[T`6`, wf(scene, 0, 'six')]} />
       <EqSplit x={100} y={620} size={72} parts={[[T`= 338350`, sqv]]} lastColor={VIO} />
-      <EqSplit x={100} y={740} size={72} parts={[[T`338350 =`, wf(scene, 1, 'exactly')], [T`101 \mathbin{\times}`, wf(scene, 1, 'one hundred one')], [T`3350`, wf(scene, 1, 'three thousand three hundred fifty') + 12]]} />
+      <EqSplit x={100} y={740} size={72} parts={[[T`338350 =`, wf(scene, 1, 'exactly')], [T`101 \mathbin{\times}`, wf(scene, 1, 'one hundred one')], [T`3350`, wf(scene, 1, 'three thousand three hundred fifty') + 12]]} gap={12} />
     </>
   );
 };
@@ -407,12 +407,12 @@ const PAIRS: [number, number][] = (() => {
   for (let k = 1; k <= 50; k++) { if (seen.has(k)) continue; const p = partner(k); seen.add(k); seen.add(p); out.push([Math.min(k, p), Math.max(k, p)]); }
   return out;
 })();
-const DX0 = 960, DX1 = 1850, DY = 790;
+const DX0 = 960, DX1 = 1850, DY = 740;
 const dx = (k: number) => DX0 + ((k - 1) / 49) * (DX1 - DX0);
 
 const Partners: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const L6 = at(scene, 5), L7 = at(scene, 6);
+  const L6 = at(scene, 5), L7 = at(scene, 6), L8 = at(scene, 7);
   const cell = (txt: string, x: number, y: number, s: number, color = C.ink) => (
     <div key={`${x}${y}`} style={{ position: 'absolute', left: x, top: y, width: 220, textAlign: 'center', fontSize: 58, fontWeight: 900, color, opacity: ease(f, s, 8), transform: `translateY(${(1 - ease(f, s, 10)) * 10}px)` }}>{txt}</div>
   );
@@ -422,8 +422,9 @@ const Partners: SceneComponent = ({ scene }) => {
     { n: '2', sq: '4', lv: '4', t: [wf(scene, 2, 'two'), wf(scene, 2, 'four'), wf(scene, 2, 'four') + 4], c: VIO, y: 490 },
     { n: '20', sq: '400', lv: '97', t: [wf(scene, 2, 'twenty'), wf(scene, 2, 'four hundred'), wf(scene, 2, 'ninety-seven')], c: VIO, y: 570 },
   ];
-  const arcStart = wf(scene, 6, 'split');
+  const arcStart = wf(scene, 7, 'split');
   const t7 = wf(scene, 5, 'seven'), t70 = wf(scene, 5, 'seventy'), t31 = wf(scene, 5, 'thirty-one');
+  const t12 = wf(scene, 6, 'twelve'), t120 = wf(scene, 6, 'twenty'), t19 = wf(scene, 6, 'nineteen');
   const tile = (txt: string, x: number, y: number, s: number, c: string, grey = false) => (
     <div style={{ position: 'absolute', left: x, top: y, width: 150, height: 110, boxSizing: 'border-box', borderRadius: 20, background: grey ? '#eceef3' : '#fff', border: `6px solid ${grey ? '#e3e6ee' : c}`, color: grey ? GREY : C.ink, fontSize: 64, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: ease(f, s, 8), transform: `scale(${Math.min(1, pop(f, s))})` }}>{txt}</div>
   );
@@ -451,21 +452,31 @@ const Partners: SceneComponent = ({ scene }) => {
         <Chip x={960} y={750} start={wf(scene, 4, 'fill')} color={GRN} soft size={50}>the two remainders add to 101</Chip>
       </Win>
       {/* L6: ten times it passes fifty, use the mirror */}
-      <Label x={100} y={250} start={wf(scene, 5, 'fifty')} end={L7} size={56} center={false}>10 × it passes 50:</Label>
-      <Label x={100} y={330} start={wf(scene, 5, 'mirror')} end={L7} size={56} center={false} color={VIO}>use the mirror</Label>
-      <Win from={t7 - 4} to={L7}>
+      <Label x={100} y={250} start={wf(scene, 5, 'fifty')} end={L8} size={56} center={false}>10 × it passes 50:</Label>
+      <Label x={100} y={330} start={wf(scene, 5, 'mirror')} end={L8} size={56} center={false} color={VIO}>use the mirror</Label>
+      <Win from={t7 - 4} to={L8}>
         {tile('7', 100, 450, t7, GRN)}
         <Label x={300} y={470} start={t70} size={64} color={C.muted}>→</Label>
         {tile('70', 360, 450, t70, GRN, true)}
         <Label x={435} y={570} start={t70 + 8} size={48} color={C.muted}>past 50</Label>
         <Label x={590} y={470} start={t31} size={64} color={C.muted}>→</Label>
+        <Label x={725} y={570} start={t31} size={48} color={C.muted}>101 − 70</Label>
         {tile('31', 650, 450, t31, VIO)}
+      </Win>
+      <Win from={t12 - 4} to={L8}>
+        {tile('12', 100, 650, t12, VIO)}
+        <Label x={300} y={670} start={t120} size={64} color={C.muted}>→</Label>
+        {tile('120', 360, 650, t120, VIO, true)}
+        <Label x={435} y={770} start={t120 + 8} size={48} color={C.muted}>− 101</Label>
+        <Label x={590} y={670} start={t19} size={64} color={C.muted}>→</Label>
+        {tile('19', 650, 650, t19, GRN)}
       </Win>
       {/* dots row with partner arcs */}
       <Win from={wf(scene, 5, 'fifty')} to={INF}>
         <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
           {Array.from({ length: 50 }, (_, i) => <circle key={i} cx={dx(i + 1)} cy={DY} r={7} fill={MET} />)}
           <path d={`M ${dx(7)} ${DY} Q ${(dx(7) + dx(31)) / 2} ${DY - (dx(31) - dx(7)) * 0.9} ${dx(31)} ${DY}`} fill="none" stroke={VIO} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ease(f, t31 + 4, 24)} opacity={f >= t31 + 4 && f < arcStart ? 1 : 0} />
+          <path d={`M ${dx(12)} ${DY} Q ${(dx(12) + dx(19)) / 2} ${DY - (dx(19) - dx(12)) * 0.9} ${dx(19)} ${DY}`} fill="none" stroke={AMB} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ease(f, t19 + 4, 24)} opacity={f >= t19 + 4 && f < arcStart ? 1 : 0} />
           {PAIRS.map(([a, b], i) => {
             const s = arcStart + i * 2.5;
             const col = `hsl(${(i * 137) % 360} 65% 45%)`;
@@ -476,9 +487,9 @@ const Partners: SceneComponent = ({ scene }) => {
         <Label x={DX1} y={DY + 24} start={wf(scene, 5, 'fifty')} size={48} color={C.muted}>50</Label>
       </Win>
       {/* L7, L8: totals */}
-      <EqSplit x={100} y={330} size={72} lastColor={OK} parts={[[T`25 \times 101 =`, wf(scene, 6, 'twenty-five')], [T`2525`, wf(scene, 6, 'five hundred') + 14]]} />
-      <EqSplit x={100} y={460} size={72} lastColor={OK} parts={[[T`2525 \times 2 =`, wf(scene, 7, 'doubled')], [T`5050`, wf(scene, 7, 'fifty') + 10]]} />
-      <Chip x={100} y={600} start={wf(scene, 7, 'remainders')} color={AMB} soft size={52}>all 100 remainders</Chip>
+      <EqSplit x={100} y={330} size={72} lastColor={OK} parts={[[T`25 \times 101 =`, wf(scene, 7, 'twenty-five')], [T`2525`, wf(scene, 7, 'five hundred') + 14]]} />
+      <EqSplit x={100} y={460} size={72} lastColor={OK} parts={[[T`2525 \times 2 =`, wf(scene, 8, 'doubled')], [T`5050`, wf(scene, 8, 'fifty') + 10]]} />
+      <Chip x={100} y={600} start={wf(scene, 8, 'remainders')} color={AMB} soft size={52}>all 100 remainders</Chip>
     </>
   );
 };
@@ -524,7 +535,7 @@ const Sol2: SceneComponent = ({ scene }) => {
       </Win>
       <Win from={L3} to={INF}>
         <EqSplit x={960} y={345} center size={60} parts={[[T`\dfrac{r}{101} {}+{}`, wf(scene, 2, 'leftover')], [T`\dfrac{101 - r}{101}`, wf(scene, 2, 'parts')], [T`= 1`, wf(scene, 2, 'one')]]} />
-        <EqSplit x={960} y={515} center size={64} parts={[[W('100 parts'), wf(scene, 2, 'hundred')], [W('→ 50 pairs'), wf(scene, 2, 'hundred') + 22], [W('→ lose 50'), wf(scene, 2, 'fifty')]]} />
+        <EqSplit x={960} y={515} center size={64} parts={[[W('100 parts'), wf(scene, 2, 'hundred')], [W('→ 50 pairs'), wf(scene, 2, 'lose')], [W('→ lose 50'), wf(scene, 2, 'lose') + 4]]} />
       </Win>
       <EqSplit x={960} y={725} center size={72} lastColor={OK} parts={[[T`3350`, wf(scene, 3, 'minus') - 6], [T`{}-{}`, wf(scene, 3, 'minus') - 6], [T`50 =`, wf(scene, 3, 'fifty')], [T`3300`, wf(scene, 3, 'same')]]} />
       <EqSplit x={960} y={605} center size={56} parts={[[W('Leftovers pair up →'), wf(scene, 4, 'leftovers')], [W('average leftover ='), wf(scene, 4, 'average')], [T`1 / 2`, wf(scene, 4, 'one')]]} />
@@ -540,8 +551,8 @@ const Traps: SceneComponent = ({ scene }) => {
     { i: 0, letter: 'E', val: '3350', startF: wf(scene, 0, 'choice'), valF: wf(scene, 0, 'fifty'), eq: [[T`338350 / 101 = 3350`, wf(scene, 0, 'forgets')]], note: [[W('no rounding down'), wf(scene, 0, 'round')]] },
     { i: 1, letter: 'B', val: '3250', startF: wf(scene, 1, 'choice'), valF: wf(scene, 1, 'choice') + 6, eq: [[T`(338350 - 2 \times 5050) / 101 = 3250`, wf(scene, 1, 'took')]], note: [[W('remainders taken twice'), wf(scene, 1, 'twice') - 6]] },
     { i: 2, letter: 'B', val: '3250', startF: at(scene, 2), valF: at(scene, 2) + 6, eq: [[T`3350 - 100 = 3250`, wf(scene, 2, 'knocked')]], note: [[W('a whole 1 off each term'), wf(scene, 2, 'every')]] },
-    { i: 3, letter: 'A', val: '3200', startF: wf(scene, 3, 'choice'), valF: wf(scene, 3, 'choice') + 6, eq: [[T`3350 - 100`, wf(scene, 3, 'knocked')], [T`{}-{} 50 = 3200`, wf(scene, 3, 'fifty')]], note: [[W('1 off each term, then 50'), wf(scene, 3, 'then')]] },
-    { i: 4, letter: 'C', val: '3283', startF: wf(scene, 4, 'choice'), valF: wf(scene, 4, 'choice') + 6, eq: [[T`338350 - 101 \times 3283 = 6767`, wf(scene, 4, 'remainders')]], note: [[W('≈ 68 per remainder'), wf(scene, 4, 'sixty-eight')]] },
+    { i: 3, letter: 'A', val: '3200', startF: wf(scene, 3, 'choice'), valF: wf(scene, 3, 'choice') + 6, eq: [[T`3350 - 100`, wf(scene, 4, 'knocked')], [T`-\, 50 = 3200`, wf(scene, 4, 'fifty')]], note: [[W('1 off each term, then 50'), wf(scene, 4, 'then')]] },
+    { i: 4, letter: 'C', val: '3283', startF: wf(scene, 5, 'choice'), valF: wf(scene, 5, 'choice') + 6, eq: [[T`338350 - 101 \times 3283 = 6767`, wf(scene, 5, 'remainders')]], note: [[W('≈ 68 per remainder'), wf(scene, 5, 'sixty-eight')]] },
   ];
   const y = (i: number) => Y0 + i * (CH + GAP);
   return (
@@ -553,12 +564,12 @@ const Traps: SceneComponent = ({ scene }) => {
             {c.letter} <span style={{ opacity: ease(f, c.valF, 8) }}>{c.val}</span>
           </div>
           {f >= c.startF + 14 && <div style={{ position: 'absolute', left: 86, top: y(c.i) + 66, width: 250 * ease(f, c.startF + 14, 12), height: 9, borderRadius: 5, background: RED, transform: 'rotate(-2deg)', transformOrigin: '0 50%' }} />}
-          <EqSplit x={400} y={y(c.i) + 4} size={52} parts={c.eq} />
-          <Label x={400} y={y(c.i) + 72} start={c.note[0][1]} end={c.i === 2 ? wf(scene, 2, 'but') : c.i === 4 ? wf(scene, 4, 'partner') : INF} size={48} color={RED} center={false}>{c.note[0][0]}</Label>
+          <EqSplit x={400} y={y(c.i) + 4} size={52} parts={c.eq} gap={12} />
+          <Label x={400} y={y(c.i) + 72} start={c.note[0][1]} end={c.i === 2 ? wf(scene, 2, 'but') : INF} size={48} color={RED} center={false}>{c.note[0][0]}</Label>
         </div>
       ))}
       <Label x={400} y={y(2) + 72} start={wf(scene, 2, 'but')} size={48} color={C.ink} center={false}>each term loses less than 1</Label>
-      <Label x={400} y={y(4) + 72} start={wf(scene, 4, 'partner')} size={48} color={C.ink} center={false}>pairs force 50½</Label>
+      <Label x={1000} y={y(4) + 72} start={wf(scene, 6, 'fifty')} size={48} color={C.ink} center={false}>pairs force 50½</Label>
     </>
   );
 };
@@ -589,7 +600,7 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <EqSplit x={100} y={310} size={64} parts={[[T`4^2 =`, wf(scene, 0, 'four')], [T`16`, wf(scene, 0, 'sixteen')], [T`= 17 - 1`, wf(scene, 0, 'one')]]} />
       <EqSplit x={100} y={410} size={64} parts={[[W('16 remainders'), wf(scene, 0, 'sixteen', 0, 1)], [W('→ 8 pairs of 17'), wf(scene, 0, 'eight')]]} />
       <EqSplit x={100} y={520} size={64} parts={[[T`1^2 + \cdots + 16^2 =`, wf(scene, 1, 'squares')], [T`1496`, wf(scene, 1, 'one thousand four hundred ninety-six') + 14]]} />
-      <EqSplit x={100} y={620} size={64} parts={[[T`1496 =`, wf(scene, 1, 'which')], [T`88`, wf(scene, 1, 'eighty-eight')], [T`{}\times 17`, wf(scene, 1, 'times')]]} />
+      <EqSplit x={100} y={620} size={64} parts={[[T`1496 =`, wf(scene, 1, 'which')], [T`88`, wf(scene, 1, 'eighty-eight')], [T`\times\, 17`, wf(scene, 1, 'times')]]} gap={12} />
       <EqSplit x={100} y={730} size={80} lastColor={OK} parts={[[T`88 - 8`, wf(scene, 2, 'take')], [T`= 80`, at(scene, 3)]]} />
       <Confetti x={1560} y={600} start={end} seed={5} />
       <Badge x={1560} y={600} value="80" start={end} />
@@ -603,7 +614,7 @@ const Recap: SceneComponent = ({ scene }) => (
   <>
     <Label x={960} y={260} start={wf(scene, 0, 'rounding')} size={72} weight={900} color={VIO}>Rounding down drops a remainder.</Label>
     <Label x={960} y={400} start={wf(scene, 0, 'pair')} size={72} weight={900} color={GRN}>Pair remainders that fill up the divisor.</Label>
-    <SignOff start={at(scene, 1, 0.1)} text="Hunt for remainder partners. See you soon!" />
+    <SignOff start={at(scene, 1, 0.1)} text="Match up the remainders. Until the next round!" />
   </>
 );
 

@@ -266,7 +266,7 @@ const Fig: React.FC<{ n?: number; pos: (k: number) => Pt; start?: number; r?: nu
 // ---------- intro ----------
 const Intro: SceneComponent = ({ scene }) => (
   <>
-    <Bracket ids={[1, 2, 4]} level={0} color={GRN} start={wf(scene, 0, 'trios')} />
+    <Bracket ids={[1, 2, 4]} level={0} color={GRN} start={wf(scene, 0, 'threes')} />
     <Bracket ids={[1, 3, 5]} level={1} color={VIO} start={wf(scene, 0, 'twice', -30)} />
     <Fig pos={rowPos} />
     <Label x={60} y={175} center={false} size={52} color={VIO} start={4}>Beatrix</Label>
@@ -342,8 +342,8 @@ const Bound: SceneComponent = ({ scene }) => {
       <Tok x={PP(8)[0]} y={PP(8)[1]} n={8} start={t(3, 'left')} state="amber" />
       <Label x={PX + 70} y={PP(8)[1] - 28} center={false} size={48} color={AMB} start={t(3, 'left')} end={L(4)}>left over</Label>
       <Chip x={1280} y={260} start={t(1, 'seven')} color={GRN} soft size={52}>7 partners</Chip>
-      <EqSplit x={1280} y={370} size={56} end={L(5)} parts={[[T`3 \text{ trios}`, t(3, 'three')], [T`\to 6 \text{ partners}`, t(3, 'six')]]} />
-      <EqSplit x={1280} y={470} size={56} end={L(5)} parts={[[rc(T`4 \text{ trios}`), t(4, 'fourth')], [rc(T`\to 8 \text{ partners}`), t(4, 'eight')]]} />
+      <EqSplit x={1280} y={370} size={64} end={L(5)} parts={[[W('3 trios'), t(3, 'three')], [W('→ 6 partners'), t(3, 'six')]]} />
+      <EqSplit x={1280} y={470} size={64} end={L(5)} parts={[[<span style={{ color: RED }}>4 trios</span>, t(4, 'fourth')], [<span style={{ color: RED }}>→ 8 partners</span>, t(4, 'eight')]]} />
       <Label x={1280} y={575} center={false} size={56} color={RED} start={t(4, 'seven', -4)} end={L(5)}>only 7 ✗</Label>
       <Label x={1280} y={400} center={false} w={580} size={64} weight={900} start={t(5, 'at')} color={GRN}>each number:</Label>
       <EqSplit x={1280} y={490} size={72} parts={[[T`\le`, t(5, 'at')], [T`3 \text{ trios}`, t(5, 'three')]]} lastColor={GRN} />
@@ -391,26 +391,29 @@ const Build: SceneComponent = ({ scene }) => {
   const L = (i: number) => at(scene, i);
   const move = ease(f, t(0, "let's"), 40);
   const pos = (k: number): Pt => lerp(rowPos(k), cp(k), move);
-  const base = t(2, 'keep') + 4;
+  const base = t(2, 'keep') - 10;
   const T0 = t(1, 'four') + 6;
-  const times = [T0, t(2, 'five'), t(2, 'six'), base, base + 9, base + 18, base + 27, base + 36];
+  const times = [T0, t(2, 'five'), t(2, 'six'), base, base + 12, base + 24, base + 36, base + 48];
   const n = times.filter((x) => f >= x).length;
   const trio = [1, 2, 4];
   const edgeCls = (d: number) => Array.from({ length: 8 }, (_, i) => [i + 1, ((i + d) % 8) + 1] as [number, number]);
-  const passes: [number, string, number, string][] = [[t(3, 'neighbors'), GRN, 1, 'neighbors'], [t(3, 'two'), VIO, 2, '2 apart'], [t(3, 'three'), AMB, 3, '3 apart']];
-  const triDim = 1 - 0.78 * ease(f, L(3), 10);
+  // hold all 8 triangles together for >= 1 s before the edge-type pass (shifted later when the voice is early)
+  const D = Math.max(0, times[7] + 36 - t(3, 'neighbors'));
+  const passes: [number, string, number, string][] = [[t(3, 'neighbors') + D, GRN, 1, 'neighbors'], [t(3, 'two') + D, VIO, 2, '2 apart'], [t(3, 'three') + D, AMB, 3, '3 apart']];
+  const triDim = 1 - 0.78 * ease(f, L(3) + D, 10);
   const diam = t(4, 'straight');
   const green = t(6, 'eight');
   return (
     <>
       {times.map((s, i) => {
         const v = shift(trio, i).map((k) => cp(k));
-        const newest = f >= s && (i === 7 || f < times[i + 1]) && f < L(3);
+        const newest = f >= s && (i === 7 || f < times[i + 1]) && f < L(3) + D;
         return <Tri key={i} pts={v} color={HUES[i]} start={s} dim={triDim} sw={newest ? 11 : 5} />;
       })}
       {/* L2 step arcs */}
       <Label x={1190} y={150} center={false} size={52} color={GRN} start={t(1, 'one', 0, 1)} end={L(2)}>step 1</Label>
       <Label x={1205} y={340} center={false} size={52} color={GRN} start={t(1, 'two', 0, 1)} end={L(2)}>step 2</Label>
+      <Label x={860} y={380} center={false} size={52} color={AMB} start={t(1, 'three')} end={L(2)}>step 3</Label>
       {/* L4: edge classes */}
       {passes.map(([s, c, d]) => edgeCls(d).map(([a, b], i) => (
         <Seg key={`${d}-${i}`} a={cp(a)} b={cp(b)} color={c} start={s + i} end={INF} w={9} dur={6} op={f >= L(5) ? 0.35 : 1} />
@@ -419,7 +422,7 @@ const Build: SceneComponent = ({ scene }) => {
       {[1, 2, 3, 4].map((k) => <Seg key={k} a={cp(k)} b={cp(k + 4)} color={MET} start={diam + (k - 1) * 4} w={8} dash dur={8} />)}
       {Array.from({ length: 8 }, (_, i) => { const p = pos(i + 1); return <Tok key={i} x={p[0]} y={p[1]} n={i + 1} />; })}
       {/* counter + legend */}
-      <Label x={1480} y={270} center={false} size={110} weight={900} start={times[0]} end={L(3)}>×{n}</Label>
+      <Label x={1480} y={270} center={false} size={110} weight={900} start={times[0]} end={L(3) + D}>×{n}</Label>
       {passes.map(([s, c, , name], i) => (
         <Chip key={name} x={1370} y={250 + i * 90} start={s} end={L(6)} color={c} soft size={48}>{name}</Chip>
       ))}
@@ -442,7 +445,7 @@ const Sol2: SceneComponent = ({ scene }) => {
       <Label x={100} y={335} center={false} size={52} start={t(1, 'trio')}>each trio: <span style={{ color: VIO }}>3 pairs</span></Label>
       <EqSplit x={100} y={415} parts={[[T`\dfrac{28}{3} =`, t(2, 'twenty-eight')], [T`9\dfrac{1}{3}`, t(2, 'nine')]]} />
       <Chip x={100} y={575} start={t(2, 'most', 0)} color={MET} soft size={52}>≤ 9 trios</Chip>
-      <Strike x={90} y={620} w={330} start={t(5, 'impossible')} />
+      <Strike x={90} y={620} w={330} start={t(5, 'nine')} />
       <EqSplit x={1000} y={160} parts={[[T`9 \times 3 =`, t(3, 'nine', 0, 1)], [T`27`, t(3, 'twenty-seven')]]} />
       <EqSplit x={1000} y={250} parts={[[T`8 \times 3 =`, t(4, 'at')], [T`24`, t(4, 'twenty-four')]]} />
       <EqSplit x={1000} y={340} parts={[[T`27 > 24`, t(4, 'twenty-four', 8)]]} />
@@ -472,8 +475,8 @@ const Traps: SceneComponent = ({ scene }) => {
       <Card x={100} y={165} w={1700} h={670} start={0} />
       {hdr('E 28', t(0, 'choice'), L(1))}
       {hdr('C 9', t(1, 'choice'), L(3))}
-      {hdr('A 7', t(3, 'choice'), L(5))}
-      {hdr('D 10', t(5, 'choice'), INF)}
+      {hdr('A 7', t(3, 'choice'), L(6))}
+      {hdr('D 10', t(6, 'choice'), INF)}
       {/* E */}
       <EqSplit x={150} y={330} end={L(1)} parts={[[T`\dfrac{8 \times 7}{2} =`, t(0, 'counts')], [T`28`, t(0, 'twenty-eight')]]} />
       <Label x={150} y={500} center={false} size={56} color={RED} start={t(0, 'pairs')} end={L(1)}>pairs, not trios</Label>
@@ -481,25 +484,25 @@ const Traps: SceneComponent = ({ scene }) => {
       <EqSplit x={150} y={330} end={L(3)} parts={[[T`\dfrac{28}{3} \to`, t(1, 'twenty-eight')], [T`9`, t(1, 'rounded')]]} />
       <Label x={150} y={495} center={false} size={52} color={MET} start={t(1, 'rounded')} end={L(3)}>rounded down</Label>
       <Chip x={150} y={560} start={t(2, 'four')} end={L(3)} color={RED} soft size={52}>some number in 4 trios ✗</Chip>
-      <Strike x={140} y={226} w={190} start={t(2, 'happen')} end={L(3)} />
+      <Strike x={330} y={395} w={70} start={t(2, 'nine')} end={L(3)} />
       {/* A */}
       {FANO7.map((tr, i) => (
-        <Tri key={i} pts={tr.map((k) => circ7(k))} color={HUES[i]} start={t(3, 'famous') + i * 22} end={L(5)} fillOp={0.12} sw={5} />
+        <Tri key={i} pts={tr.map((k) => circ7(k))} color={HUES[i]} start={t(3, 'famous') + i * 22} end={L(6)} fillOp={0.12} sw={5} />
       ))}
-      {[1, 2, 3, 4, 5, 6, 7].map((k) => <Tok key={k} x={circ7(k)[0]} y={circ7(k)[1]} n={k} start={tok7} end={L(5)} />)}
-      <Label x={150} y={560} center={false} size={48} color={MET} start={t(3, 'using')} end={L(5)} w={420}>every pair used once</Label>
-      <Tok x={p8[0]} y={p8[1]} n={8} start={t(4, 'eight')} end={L(5)} />
+      {[1, 2, 3, 4, 5, 6, 7].map((k) => <Tok key={k} x={circ7(k)[0]} y={circ7(k)[1]} n={k} start={tok7} end={L(6)} />)}
+      <Label x={150} y={560} center={false} size={48} color={MET} start={t(3, 'using')} end={L(6)} w={420}>every pair used once</Label>
+      <Tok x={p8[0]} y={p8[1]} n={8} start={t(4, 'eight')} end={L(6)} />
       {pairs.flatMap(([a, b], i) => [a, b].map((k) => (
         <Seg key={`${i}-${k}`} a={p8} b={circ7(k)} color={RED} start={flash[i]} end={flash[i] + 14} w={6} dur={5} />
       )))}
-      <Label x={1500} y={580} size={56} color={RED} start={t(4, 'stuck')} end={L(5)}>stuck at 7 ✗</Label>
-      <Label x={150} y={690} center={false} size={56} weight={900} start={t(4, 'stuck', 0, 1)} end={L(5)}>stuck ≠ most</Label>
+      <Label x={1500} y={580} size={56} color={RED} start={t(5, 'stuck')} end={L(6)}>stuck at 7 ✗</Label>
+      <Label x={150} y={690} center={false} size={56} weight={900} start={t(5, 'stuck', 0, 1)} end={L(6)}>stuck ≠ most</Label>
       {/* D */}
-      <Chip x={150} y={330} start={t(5, 'four')} color={VIO} soft size={52}>each number in 4 trios</Chip>
-      <EqSplit x={150} y={450} parts={[[T`\dfrac{8 \times 4}{3} \to`, t(6, 'eight')], [T`10`, t(6, 'ten')]]} />
-      <Label x={150} y={620} center={false} size={52} color={MET} start={t(6, 'rounded')}>rounded down</Label>
-      <Label x={150} y={710} center={false} size={56} color={RED} start={t(6, 'no')}>no number fits in 4 ✗</Label>
-      <Strike x={140} y={226} w={220} start={t(6, 'but')} />
+      <Chip x={150} y={330} start={t(6, 'four')} color={VIO} soft size={52}>each number in 4 trios</Chip>
+      <EqSplit x={150} y={450} parts={[[T`\dfrac{8 \times 4}{3} \to`, t(7, 'eight')], [T`10`, t(7, 'ten')]]} />
+      <Label x={150} y={620} center={false} size={52} color={MET} start={t(7, 'rounded')}>rounded down</Label>
+      <Label x={150} y={710} center={false} size={56} color={RED} start={t(7, 'no')}>no number fits in 4 ✗</Label>
+      <Strike x={420} y={515} w={110} start={t(7, 'but')} />
       {f < 0 && null}
     </>
   );
@@ -544,8 +547,8 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <Chip x={100} y={500} start={t(2, 'they')} end={at(scene, 4)} color={GRN} soft size={52}>they all work</Chip>
       <Confetti x={400} y={705} start={end} seed={9} />
       <Badge x={400} y={705} value="4" start={t(4, 'four')} />
-      <EqSplit x={660} y={600} size={60} parts={[[T`\dfrac{15}{3} =`, t(5, 'pairs')], [rc('5'), t(5, 'five')]]} lastColor={RED} />
-      <Label x={660} y={740} center={false} size={48} color={MET} start={t(5, 'pairs')}>pairs alone</Label>
+      <EqSplit x={660} y={600} size={60} parts={[[T`\dfrac{15}{3} =`, t(5, 'fifteen', 0, 1)], [rc('5'), t(5, 'five')]]} lastColor={RED} />
+      <Label x={660} y={775} center={false} size={48} color={MET} start={t(5, 'pairs')}>pairs alone</Label>
       <Chime start={end} />
     </>
   );

@@ -34,3 +34,13 @@ before the pauses. Chapters all ≥ 10 s; total 5:46; title is 57 chars; thumb h
    band left of the countdown (y 790–950).
 8. **NICE: question scene, shrunken grid.** Its axis labels ("1", "10") render at about 26 px. Either hide the axis labels while
    the grid is shrunk, or keep them ≥ 48 px. The full-size grid's 40 px axis numbers follow the brief, so leave those alone.
+
+## Fixed
+1. done (arcs for jumps > 1 step in Grid; (3,3) marker drawn above arrows)
+2. done (undo chain bowed arcs)
+3. done: thumb hook "Reachable or Not?", chip rows up 30 px; hooks.txt row appended
+4. done: intro "Ignatius's point only adds and doubles. How many grid dots can it reach? Guess!" (6.3 s), tts/words re-run
+5. done: `9 \times 2 + 1` spacing; (2,2) violet ring on "one"
+6. done: two-row pair list (1,1)...(3,2) at 48 px under "GCF 3: 7"
+7. done: traps grid 0.62 -> 0.8, try1/try2 grids 0.34/0.4 -> 0.5/0.7
+8. done: question scene hides axis labels while shrunk

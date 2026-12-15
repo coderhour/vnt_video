@@ -1,0 +1,183 @@
+{
+ "title": "Multiples of 999 With Digit Sum 27 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Clementine found one. How many multiples of nine hundred ninety-nine have digit sum twenty-seven?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style question. How many positive multiples of nine hundred ninety-nine,",
+    "less than ten to the ninth, have digit sum twenty-seven?",
+    "Choice A: ninety-one thousand, one hundred twenty-five. Choice B: one hundred sixty-six thousand, three hundred seventy-five.",
+    "Choice C: five hundred thousand, five hundred. Choice D: one million, one thousand. Choice E: one million, one thousand, one."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Ten to the ninth is a one with nine zeros, so every number fits in nine digit spots. Short ones get zeros in front."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "chapter": "Solution 1: three blocks",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's cut the nine digits into three blocks of three: left, middle and right.",
+    "One thousand is nine hundred ninety-nine plus one. So it leaves remainder one when you divide by nine hundred ninety-nine.",
+    "One million is one thousand times one thousand, so it leaves remainder one too.",
+    "The number is left times a million, plus middle times a thousand, plus right.",
+    "Each of those leaves remainder one.",
+    "So it's a multiple of nine hundred ninety-nine exactly when its blocks add up to a multiple too."
+   ]
+  },
+  {
+   "id": "sol1-sums",
+   "hold": 0.5,
+   "lines": [
+    "The number is positive, and three blocks add to at most three times nine hundred ninety-nine.",
+    "So the block sum is nine hundred ninety-nine, one thousand nine hundred ninety-eight, or two thousand nine hundred ninety-seven."
+   ]
+  },
+  {
+   "id": "sol1-carries",
+   "hold": 0.5,
+   "lines": [
+    "Now the digit sum. Add the blocks column by column, and the digits just pile up. Until a carry!",
+    "Look: eight plus six is fourteen. The digits had sum fourteen, but fourteen has digit sum five.",
+    "A carry swaps ten in one column for a one next door. That's nine gone, every time.",
+    "So the number's digit sum is the block sum's digit sum, plus nine for every carry.",
+    "And all three block sums have digit sum exactly twenty-seven!",
+    "So the digit sum is never below twenty-seven. Exactly twenty-seven means no carries at all."
+   ]
+  },
+  {
+   "id": "sol1-columns",
+   "hold": 0.5,
+   "lines": [
+    "With no carries, the sum can't grow a fourth digit. So the blocks add to exactly nine hundred ninety-nine.",
+    "That means each column's three digits add to exactly nine. Like these: two, three, four. Three, one, five. Four, five, zero."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.5,
+   "lines": [
+    "Any blocks like that work. So, how many ways can three digits add to nine? List them by top digit.",
+    "Top digit zero: the other two make nine in ten ways, from zero and nine up to nine and zero.",
+    "Top digit one: nine ways. Each step up loses one way, down to top digit nine with just one way.",
+    "Ten plus nine plus eight, all the way down to one, makes fifty-five."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 0.8,
+   "lines": [
+    "Each column picks its digits on its own, so we multiply: fifty-five times fifty-five times fifty-five gives…",
+    "One hundred sixty-six thousand, three hundred seventy-five! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: dots and bars",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster way to get that fifty-five. Draw nine dots for the column's total of nine.",
+    "Drop in two bars. Dots before the first bar make the top digit, then the middle, then the bottom.",
+    "That's eleven spots: nine dots and two bars. Just choose which two spots get the bars.",
+    "Eleven times ten, over two because the bars look alike, is fifty-five again!",
+    "Pick this way to share a small total among a few places. With nine in all, no digit can go over."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice E counts every multiple of nine hundred ninety-nine below ten to the ninth.",
+    "That's what you'd get if you thought they all had digit sum twenty-seven. But all nines gives eighty-one!",
+    "Choice D is one less. That's what you'd get if you threw out only that all nines number.",
+    "Choice C counts every way three blocks can add to nine hundred ninety-nine, without checking for carries.",
+    "But nine, nine and nine hundred eighty-one add to nine hundred ninety-nine with a carry. Digit sum thirty-six!",
+    "Choice A is forty-five cubed. That's what you'd get if your dots and bars used ten spots instead of eleven."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! How many positive multiples of ninety-nine, less than one million, have digit sum eighteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your count, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.6,
+   "lines": [
+    "Let's check. One hundred leaves remainder one when you divide by ninety-nine. So cut six digits into three blocks of two.",
+    "The block sum can be ninety-nine, one hundred ninety-eight or two hundred ninety-seven, each with digit sum eighteen. So no carries again.",
+    "Each of the two columns adds to nine, in fifty-five ways. Fifty-five times fifty-five gives…",
+    "Three thousand twenty-five! Great work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "Here's the big idea. For multiples of nine hundred ninety-nine, add the three digit blocks.",
+    "When you add the blocks, each carry drops the digit sum by nine.",
+    "No carries means each column adds to exactly nine.",
+    "Split a long number into blocks of three tonight, and add them up. Enjoy the blocks!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice A: ninety-one thousand, one hundred twenty-five. Choice B: one hundred sixty-six thousand, three hundred seventy-five.": "Choice A: 91,125. Choice B: 166,375.",
+  "Choice C: five hundred thousand, five hundred. Choice D: one million, one thousand. Choice E: one million, one thousand, one.": "Choice C: 500,500. Choice D: 1,001,000. Choice E: 1,001,001.",
+  "Here's today's AMC 10-style question. How many positive multiples of nine hundred ninety-nine,": "Here's today's AMC 10-style question. How many positive multiples of 999,",
+  "less than ten to the ninth, have digit sum twenty-seven?": "less than 10⁹, have digit sum 27?",
+  "One thousand is nine hundred ninety-nine plus one. So it leaves remainder one when you divide by nine hundred ninety-nine.": "1000 is 999 plus 1. So it leaves remainder 1 when you divide by 999.",
+  "One million is one thousand times one thousand, so it leaves remainder one too.": "1,000,000 is 1000 times 1000, so it leaves remainder 1 too.",
+  "So the block sum is nine hundred ninety-nine, one thousand nine hundred ninety-eight, or two thousand nine hundred ninety-seven.": "So the block sum is 999, 1998, or 2997.",
+  "Now the traps. Choice E counts every multiple of nine hundred ninety-nine below ten to the ninth.": "Now the traps. Choice E counts every multiple of 999 below 10⁹.",
+  "Your turn! How many positive multiples of ninety-nine, less than one million, have digit sum eighteen?": "Your turn! How many positive multiples of 99, less than 1,000,000, have digit sum 18?",
+  "Let's check. One hundred leaves remainder one when you divide by ninety-nine. So cut six digits into three blocks of two.": "Let's check. 100 leaves remainder 1 when you divide by 99. So cut 6 digits into 3 blocks of 2.",
+  "Three thousand twenty-five! Great work!": "3025! Great work!",
+  "Ten to the ninth is a one with nine zeros, so every number fits in nine digit spots. Short ones get zeros in front.": "10⁹ is a 1 with 9 zeros, so every number fits in 9 digit spots. Short ones get zeros in front.",
+  "One hundred sixty-six thousand, three hundred seventy-five! That's choice B.": "166,375! That's choice B.",
+  "The block sum can be ninety-nine, one hundred ninety-eight or two hundred ninety-seven, each with digit sum eighteen. So no carries again.": "The block sum can be 99, 198 or 297, each with digit sum 18. So no carries again.",
+  "Top digit zero: the other two make nine in ten ways, from zero and nine up to nine and zero.": "Top digit 0: the other 2 make 9 in 10 ways, from 0 and 9 up to 9 and 0.",
+  "Top digit one: nine ways. Each step up loses one way, down to top digit nine with just one way.": "Top digit 1: 9 ways. Each step up loses 1 way, down to top digit 9 with just 1 way.",
+  "Ten plus nine plus eight, all the way down to one, makes fifty-five.": "10 plus 9 plus 8, all the way down to 1, makes 55.",
+  "Choice D is one less. That's what you'd get if you threw out only that all nines number.": "Choice D is 1 less. That's what you'd get if you threw out only that all nines number.",
+  "That's what you'd get if you thought they all had digit sum twenty-seven. But all nines gives eighty-one!": "That's what you'd get if you thought they all had digit sum 27. But 999,999,999 gives 81!"
+ }
+}

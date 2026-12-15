@@ -170,15 +170,15 @@ const Board: React.FC<{ n: number; cx: number; y: number; scale?: number; tiles:
 };
 const nums = (lo: number, hi: number, extra: Record<number, Partial<Tile>> = {}): Tile[] =>
   Array.from({ length: hi - lo + 1 }, (_, i) => ({ slot: i, c: String(lo + i), ...(extra[i] ?? {}) }));
-const fr = (tex: string, size = 70) => <Tex tex={tex} size={size} />;
+const fr = (tex: string, size = 56) => <Tex tex={tex} size={size} />;
 
 /** A score tag under the tile in slot i. */
 const Tag: React.FC<{ i: number; n: number; cx: number; sc: number; y: number; tex: string; start: number; end?: number; color?: string }> = ({ i, n, cx, sc, y, tex, start, end = INF, color = GRN }) => {
   const f = useCurrentFrame();
   if (f < start || f >= end) return null;
   return (
-    <div style={{ position: 'absolute', left: slotC(i, n, cx, sc), top: y + TH * sc + 6, transform: `translateX(-50%) scale(${pop(f, start)})`, opacity: ease(f, start, 6) * (1 - ease(f, end - 6, 6)), background: '#fff', border: `4px solid ${color}`, borderRadius: 18, padding: '2px 6px', display: 'flex', whiteSpace: 'nowrap', boxShadow: '0 3px 10px rgba(30,40,80,0.10)' }}>
-      <Tex tex={tex} size={56} />
+    <div style={{ position: 'absolute', left: slotC(i, n, cx, sc), top: y + TH * sc + 6, transform: `translateX(-50%) scale(${pop(f, start)})`, opacity: ease(f, start, 6) * (1 - ease(f, end - 6, 6)), background: '#fff', border: `4px solid ${color}`, borderRadius: 18, padding: '2px 3px', display: 'flex', whiteSpace: 'nowrap', boxShadow: '0 3px 10px rgba(30,40,80,0.10)' }}>
+      <Tex tex={tex} size={52} />
     </div>
   );
 };
@@ -275,13 +275,13 @@ const Pause: SceneComponent = ({ scene }) => (
 // ---------- solution 1: a score that multiplies ----------
 const S1: SceneComponent = ({ scene }) => {
   const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4);
-  const w = (i: number, p: string, sk = 0, off = 0) => wf(scene, i, p, sk, off);
+  const w = (i: number, p: string, sk = 0, off = 0, nth = 0) => wf(scene, i, p, sk, off, nth);
   const BX = 640, BY = 120, SC = 0.8, N = 9;
   const merge = w(2, "that's", 0, -4);
   const tiles: Tile[] = [
     { slot: 0, c: '2', to: merge + 10, glow: [[w(2, 'two'), merge]] },
     { slot: 1, c: '3', to: merge + 10, glow: [[w(2, 'two and three', 2), merge]], slide: [0, merge, 10] },
-    { slot: 0, c: fr(T`\dfrac57`), from: merge + 8, kind: 'new' },
+    { slot: 0, c: fr(T`\dfrac57`, 64), from: merge + 8, kind: 'new' },
     ...nums(4, 10).map((t, i) => ({ ...t, slot: i + 2 })),
   ];
   const tagY = BY;
@@ -306,7 +306,7 @@ const S1: SceneComponent = ({ scene }) => {
       {/* L5 */}
       <Fly tex={T`-\dfrac{1}{3}`} from={[slotC(0, N, BX, SC), tagY + 200]} to={[300, 480]} land={w(4, 'minus')} />
       <Fly tex={T`-\dfrac{2}{4}`} from={[slotC(1, N, BX, SC), tagY + 200]} to={[800, 480]} land={w(4, 'minus', 0, 0, 1)} />
-      <EqSplit x={160} y={480} parts={[[T`-\dfrac{1}{3}`, w(4, 'minus')], [T`\times\ -\dfrac{2}{4}`, w(4, 'minus', 0, 0, 1)], [T`=\dfrac{2}{12}`, w(4, 'is')]]} />
+      <EqSplit x={160} y={480} parts={[[T`-\dfrac{1}{3}`, w(4, 'minus')], [T`\times\left(-\dfrac{2}{4}\right)`, w(4, 'minus', 0, 0, 1)], [T`=\dfrac{2}{12}`, w(4, 'is')]]} />
       <TickMark x={1560} y={520} start={w(4, 'too')} />
       <Chip x={960} y={690} center start={w(4, 'scores')} color={GRN} size={60}>scores multiply!</Chip>
     </>
@@ -327,10 +327,10 @@ const S1Why: SceneComponent = ({ scene }) => {
   const lhs = T`1-\dfrac{${a_}+${b_}}{${den}}`;
   return (
     <>
-      <RuleCard cx={1560} y={112} size={56} end={L4} />
       <Win from={w(0, 'one')} to={L2}>
         <EqSplit x={960} y={240} center size={68} parts={[[lhs, w(0, 'one')], [T`=\dfrac{1+${ab}-${a_}-${b_}}{${den}}`, w(0, 'is')]]} />
       </Win>
+      <Label x={960} y={480} start={w(0, 'new')} end={L2} size={48} weight={800} color={C.muted}>new number = (a+b)/(1+ab)</Label>
       <Win from={L2} to={L4 - 8}>
         <EqSplit x={960} y={240} center size={68} parts={[[lhs, 0], [T`=\dfrac{${oneA}}{${den}}`, w(1, 'one')]]} />
         <EqSplit x={960} y={440} center size={60} parts={[[T`${oneA}=1-${a_}-${b_}+${ab}`, w(1, 'multiply')]]} />
@@ -365,7 +365,7 @@ const S1Prod: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3);
   const w = (i: number, p: string, sk = 0, off = 0, nth = 0) => wf(scene, i, p, sk, off, nth);
-  const BX = 960, BY = 120, SC = 0.9, N = 9;
+  const BX = 960, BY = 120, SC = 1.0, N = 9;
   const mg = w(0, 'whichever');
   const early: Tile[] = [
     ...nums(2, 5),
@@ -382,7 +382,6 @@ const S1Prod: SceneComponent = ({ scene }) => {
   const strike = rc(T`\cancel{3\cdot4\cdot5\cdot6\cdot7\cdot8\cdot9}`);
   return (
     <>
-      <RuleCard cx={1560} y={112} size={56} end={L2} />
       <Board n={N} cx={BX} y={BY} scale={SC} tiles={early} end={L2} />
       <Win from={w(0, 'product')} to={L2}>
         <div style={{ position: 'absolute', left: 960, top: 380, transform: 'translateX(-50%)', whiteSpace: 'nowrap', background: VIO, color: '#fff', borderRadius: 999, padding: '12px 44px', fontSize: 56, fontWeight: 900, boxShadow: `0 0 ${12 + 10 * Math.sin(f / 5)}px ${VIO}` }}>
@@ -393,8 +392,8 @@ const S1Prod: SceneComponent = ({ scene }) => {
       {tags.map(([i, s]) => (
         <Tag key={i} i={i} n={N} cx={BX} sc={SC} y={BY} tex={NINE[i]} start={Math.max(s, L2 + 2)} />
       ))}
-      <EqSplit x={960} y={440} center size={64} end={L3} parts={[[T`-\dfrac13`, w(1, 'one')], [T`\cdot-\dfrac24`, w(1, 'two')], [T`\cdots`, w(1, 'all')], [T`\cdot-\dfrac{9}{11}`, w(1, 'nine')]]} />
-      <Chip x={960} y={405} center start={w(2, 'nine')} end={L4} color={RED} size={52}>9 minus signs → −</Chip>
+      <EqSplit x={960} y={470} center size={64} end={L3} parts={[[T`-\dfrac13`, w(1, 'one')], [T`\cdot\left(-\dfrac24\right)`, w(1, 'two')], [T`\cdots`, w(1, 'all')], [T`\cdot\left(-\dfrac{9}{11}\right)`, w(1, 'nine')]]} />
+      <Chip x={960} y={660} center start={w(2, 'nine')} end={L4} color={RED} size={52}>9 minus signs → −</Chip>
       <Win from={w(2, 'and')} to={L4}>
         <div style={{ position: 'absolute', left: 960, top: 490, transform: 'translateX(-50%)', display: 'flex', whiteSpace: 'nowrap' }}>
           <Tex tex={stage(k)} size={56} />
@@ -422,7 +421,7 @@ const S1Solve: SceneComponent = ({ scene }) => {
       <Win from={0} to={hide}>
         <Board n={1} cx={330} y={150} tiles={[{ slot: 0, c: 'x', kind: 'var', from: xt }]} />
         <Win from={w(0, 'minus')} to={INF}>
-          <div style={{ position: 'absolute', left: 330, top: 292, transform: 'translateX(-50%)', background: '#fff', border: `4px solid ${GRN}`, borderRadius: 18, padding: '2px 10px', display: 'flex', whiteSpace: 'nowrap' }}>
+          <div style={{ position: 'absolute', left: 330, top: 334, transform: 'translateX(-50%)', background: '#fff', border: `4px solid ${GRN}`, borderRadius: 18, padding: '2px 10px', display: 'flex', whiteSpace: 'nowrap' }}>
             <Tex tex={T`-\dfrac{1}{55}`} size={64} />
           </div>
         </Win>
@@ -433,7 +432,7 @@ const S1Solve: SceneComponent = ({ scene }) => {
         <Chip x={1200} y={730} start={w(2, 'divide')} color={VIO} soft size={52}>÷ 54, then ÷ 2</Chip>
       </Win>
       <Win from={L4 - 2} to={INF}>
-        <Board n={1} cx={960} y={170} scale={1.5} tiles={[{ slot: 0, c: fr(T`\dfrac{28}{27}`, 72), kind: 'ok', from: L4 }]} />
+        <Board n={1} cx={960} y={170} scale={1.5} tiles={[{ slot: 0, c: fr(T`\dfrac{28}{27}`, 56), kind: 'ok', from: L4 }]} />
         <ChoiceRow x={390} y={560} size={60} greenAt={w(3, 'twenty-seven')} start={L4 - 2} />
       </Win>
       <Chime start={end} />
@@ -445,7 +444,7 @@ const S1Solve: SceneComponent = ({ scene }) => {
 const S2: SceneComponent = ({ scene }) => {
   const L4 = at(scene, 3), L5 = at(scene, 4), L6 = at(scene, 5);
   const w = (i: number, p: string, sk = 0, off = 0, nth = 0) => wf(scene, i, p, sk, off, nth);
-  const ys = [180, 320, 460, 600];
+  const ys = [205, 352, 499, 646];
   const sumsAt = [w(2, 'five', 0, 0, 1), w(2, 'nine'), w(2, 'fourteen', 0, 0, 1)];
   const colored = [T`2,3\to\dfrac{${gc(5)}}{${vc(7)}}`, T`2,3,4\to\dfrac{${vc(11)}}{${gc(9)}}`, T`2,3,4,5\to\dfrac{${gc(14)}}{${vc(16)}}`];
   const plain = [T`2,3\to\dfrac{5}{7}`, T`2,3,4\to\dfrac{11}{9}`, T`2,3,4,5\to\dfrac{14}{16}`];
@@ -460,31 +459,31 @@ const S2: SceneComponent = ({ scene }) => {
       {[0, 1, 2].map((r) => (
         <div key={r}>
           <Win from={rowStart[r]} to={L4}>
-            <EqSplit x={100} y={ys[r]} size={64} parts={[[plain[r].slice(0, plain[r].indexOf('\\to') + 3), rowStart[r]], [plain[r].slice(plain[r].indexOf('\\to') + 3), resAt[r]]]} />
+            <EqSplit x={100} y={ys[r]} size={56} parts={[[plain[r].slice(0, plain[r].indexOf('\\to') + 3), rowStart[r]], [plain[r].slice(plain[r].indexOf('\\to') + 3), resAt[r]]]} />
           </Win>
           <Win from={L4} to={INF}>
-            <EqSplit x={100} y={ys[r]} size={64} parts={[[colored[r], 0]]} />
+            <EqSplit x={100} y={ys[r]} size={56} parts={[[colored[r], 0]]} />
           </Win>
-          <Label x={1130} y={ys[r] + 30} start={sumsAt[r]} size={64} weight={900} color={GRN}>{[5, 9, 14][r]}</Label>
+          <Label x={1130} y={ys[r] + 30} start={sumsAt[r]} size={56} weight={900} color={GRN}>{[5, 9, 14][r]}</Label>
           <Chip x={1330} y={ys[r] + 34} start={bigAt[r]} color={VIO} soft size={48}>bigger: {big[r]}</Chip>
         </div>
       ))}
-      <EqSplit x={100} y={ys[3]} size={64} parts={[[T`2,3,\ldots,10\to`, w(4, 'two')], [T`\dfrac{56}{54}`, L6], [T`=\dfrac{28}{27}`, w(5, 'same')]]} />
-      <Label x={1130} y={ys[3] + 30} start={w(4, 'fifty-four')} size={64} weight={900} color={GRN}>54</Label>
+      <EqSplit x={100} y={ys[3]} size={56} parts={[[T`2,3,\ldots,10\to`, w(4, 'two')], [T`\dfrac{56}{54}`, L6], [T`=\dfrac{28}{27}`, w(5, 'same')]]} />
+      <Label x={1130} y={ys[3] + 30} start={w(4, 'fifty-four')} size={56} weight={900} color={GRN}>54</Label>
       <Chip x={1330} y={ys[3] + 34} start={w(4, 'nine')} end={w(4, 'top')} color={C.muted} soft size={48}>9 numbers: odd</Chip>
       <Chip x={1330} y={ys[3] + 34} start={w(4, 'top')} color={VIO} soft size={48}>bigger: top</Chip>
       <TickMark x={1830} y={ys[3] + 30} start={w(5, 'same')} size={56} />
-      <Label x={960} y={772} start={w(5, 'pattern')} size={52} weight={800} color={C.ink}>pattern = a check, not a proof</Label>
+      <Label x={1500} y={776} start={w(5, 'pattern')} size={48} weight={800} color={C.ink}>pattern = a check, not a proof</Label>
     </>
   );
 };
 
 // ---------- common traps ----------
-const RH = 140;
+const RH = 148;
 const Traps: SceneComponent = ({ scene }) => {
   const w = (i: number, p: string, sk = 0, off = 0, nth = 0) => wf(scene, i, p, sk, off, nth);
-  const ys = [120, 260, 400, 540];
-  const dY = 680;
+  const ys = [122, 270, 418, 566];
+  const dY = 714;
   const letters = ['A', 'B', 'C', 'E'];
   const vals = [T`\dfrac{27}{28}`, T`\dfrac{54}{55}`, T`\dfrac{55}{54}`, T`\dfrac{10}{9}`];
   const cardAt = [w(0, 'twenty-seven'), w(1, 'fifty-four'), w(2, 'fifty-five'), w(3, 'ten')];
@@ -502,9 +501,9 @@ const Traps: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const rowBox = (top: number): React.CSSProperties => ({ position: 'absolute', top, height: RH, display: 'flex', alignItems: 'center', whiteSpace: 'nowrap' });
   const card = (l: string, tex: string, at0: number, col: string, solid: boolean) => (
-    <div style={{ ...rowBox(0), left: 60, top: undefined, position: 'relative', opacity: ease(f, at0, 8), transform: `scale(${Math.min(1.05, pop(f, at0))})`, gap: 14, background: solid ? col : '#fff', color: solid ? '#fff' : C.ink, border: `5px solid ${col}`, borderRadius: 22, padding: '0 24px', height: RH - 8 }}>
+    <div style={{ ...rowBox(0), left: 60, top: undefined, position: 'relative', opacity: ease(f, at0, 8), transform: `scale(${Math.min(1.05, pop(f, at0))})`, gap: 14, background: solid ? col : '#fff', color: solid ? '#fff' : C.ink, border: `5px solid ${col}`, borderRadius: 22, padding: '2px 20px' }}>
       <span style={{ fontSize: 48, fontWeight: 900, color: solid ? '#fff' : col }}>{l}</span>
-      <Tex tex={tex} size={56} />
+      <Tex tex={tex} size={52} />
     </div>
   );
   return (
@@ -515,7 +514,7 @@ const Traps: SceneComponent = ({ scene }) => {
           <div style={{ ...rowBox(ys[r]), left: 420, fontSize: 48, fontWeight: 800, opacity: ease(f, tagAt[r], 10), transform: `translateY(${(1 - ease(f, tagAt[r], 10)) * 12}px)` }}>{tags[r]}</div>
           <div style={{ ...rowBox(ys[r]), left: 1180, gap: 16, opacity: ease(f, scoreAt[r], 8), transform: `translateY(${(1 - ease(f, scoreAt[r], 10)) * 12}px)` }}>
             <span style={{ fontSize: 48, fontWeight: 800, color: C.muted }}>score</span>
-            <Tex tex={scoreTex[r]} size={64} />
+            <Tex tex={scoreTex[r]} size={56} />
             <span style={{ fontSize: 56, fontWeight: 900, color: RED }}>✗</span>
           </div>
         </div>
@@ -523,7 +522,7 @@ const Traps: SceneComponent = ({ scene }) => {
       <div style={{ ...rowBox(dY), left: 60 }}>{f >= dAt && card('D', T`\dfrac{28}{27}`, dAt, OK, true)}</div>
       <div style={{ ...rowBox(dY), left: 1180, gap: 16, opacity: ease(f, dS, 8) }}>
         <span style={{ fontSize: 48, fontWeight: 800, color: C.muted }}>score</span>
-        <Tex tex={T`-\dfrac{1}{55}`} size={64} color={OK} />
+        <Tex tex={T`-\dfrac{1}{55}`} size={56} color={OK} />
         <span style={{ fontSize: 56, fontWeight: 900, color: OK }}>✓</span>
       </div>
     </>
@@ -566,21 +565,22 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       {tagAt.map((s, i) => (
         <Tag key={i} i={i} n={6} cx={960} sc={0.8} y={120} tex={T`-\dfrac{${i + 2}}{${i + 4}}`} start={s} end={L3} />
       ))}
-      <EqSplit x={960} y={420} center size={72} end={L2} parts={[[T`-\dfrac24`, w(0, 'two')], [T`\cdots`, d0], [T`\cdot-\dfrac79`, w(0, 'seven')]]} />
-      <Chip x={960} y={385} center start={w(1, 'six')} end={L3} color={RED} size={52}>6 minus signs → +</Chip>
+      <EqSplit x={960} y={420} center size={72} end={L2} parts={[[T`-\dfrac24`, w(0, 'two')], [T`\cdots`, d0], [T`\cdot\left(-\dfrac79\right)`, w(0, 'seven')]]} />
+      <Chip x={1580} y={470} center start={w(1, 'six')} end={L3} color={RED} size={52}>6 minus signs → +</Chip>
       <Win from={w(1, 'plus')} to={L3}>
         <div style={{ position: 'absolute', left: 960, top: 460, transform: 'translateX(-50%)', display: 'flex', whiteSpace: 'nowrap' }}>
           <Tex tex={T`\dfrac{2\cdot3\cdot${strike}}{${strike}\cdot8\cdot9}`} size={56} />
         </div>
       </Win>
       <EqSplit x={960} y={620} center size={60} end={L3} parts={[[T`\dfrac{2\cdot3}{8\cdot9}`, w(1, 'two')], [T`=\dfrac{1}{12}`, w(1, 'one')]]} />
-      <Win from={L3} to={L4}>
+      <Win from={L3} to={L5 - 2}>
         <EqSplit x={960} y={200} center size={72} parts={[[T`\dfrac{1-x}{1+x}=\dfrac{1}{12}`, w(2, 'cross')]]} />
         <EqSplit x={960} y={400} center size={64} parts={[[T`12(1-x)=1+x`, w(2, 'multiply')]]} />
         <EqSplit x={960} y={520} center size={72} parts={[[T`12-12x`, w(2, 'twelve')], [T`=1+x`, w(2, 'one')]]} />
       </Win>
-      <Chip x={960} y={400} center start={L4} end={L5 - 2} color={VIO} size={60}>solve for x</Chip>
-      <Board n={1} cx={960} y={200} scale={1.5} tiles={[{ slot: 0, c: fr(T`\dfrac{11}{13}`, 72), kind: 'ok', from: L5 }]} start={L5 - 2} />
+      <Chip x={960} y={660} center start={L4} end={L5 - 2} color={VIO} size={60}>solve for x</Chip>
+      <Board n={1} cx={960} y={200} scale={1.5} tiles={[{ slot: 0, c: fr(T`\dfrac{11}{13}`, 56), kind: 'ok', from: L5 }]} start={L5 - 2} />
+      <EqSplit x={960} y={640} center size={64} start={w(4, 'thirteen') + 10} parts={[[T`13x=11`, w(4, 'thirteen') + 10]]} />
       <Label x={960} y={500} start={w(4, 'thirteen')} size={52} weight={800} color={C.muted}>below 1 this time</Label>
       <Chime start={end} />
     </>

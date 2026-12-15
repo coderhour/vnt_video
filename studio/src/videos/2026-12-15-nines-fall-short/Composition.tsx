@@ -267,7 +267,7 @@ const Intro: SceneComponent = ({ scene }) => {
       {f >= el && (
         <div style={{ position: 'absolute', left: 1230 + shake, top: 345, opacity: ease(f, el, 10), transform: `scale(${0.9 + 0.1 * ease(f, el, 12)})`, background: C.card, border: `5px solid ${C.line}`, borderRadius: 999, padding: '4px 36px', fontSize: 100, fontWeight: 900, boxShadow: '0 6px 24px rgba(30,40,80,0.08)', whiteSpace: 'nowrap' }}>÷ 11</div>
       )}
-      <Mistake x={1620} y={350} start={dv} />
+      <Mistake x={1540} y={330} start={dv} />
     </>
   );
 };
@@ -454,7 +454,7 @@ const Front: SceneComponent = ({ scene }) => {
       <Brace x1={tileX(2, 5, cx, 1)} x2={tileX(4, 5, cx, 1) + TW} y={230} label="224 nines" start={4} end={L3} />
       <Brace x1={tileX(0, 5, cx, 1)} x2={tileX(1, 5, cx, 1) + TW} y={230} label="first two digits" start={L3 + 4} color={AMB} />
       <EqSplit x={1400} y={300} center parts={[[T`9 -`, wd(scene, 0, 'nine')], [T`5 =`, five0], [T`4`, four]]} />
-      <Label x={1400} y={200} start={wd(scene, 1, 'five')} size={52} color={VIO}>odd side: 5</Label>
+      <Label x={1400} y={400} start={wd(scene, 1, 'five')} size={52} color={GRN}>odd side: 5</Label>
       <ChoiceRow x={120} y={680} size={60} greenIdx={1} greenAt={wd(scene, 3, 'forty-four') + 2} start={4} />
       <Confetti x={1560} y={560} start={wd(scene, 3, 'forty-four') + 2} seed={3} />
       <Badge x={1560} y={560} value="44" start={wd(scene, 3, 'forty-four') + 2} />
@@ -476,7 +476,7 @@ const Sol2: SceneComponent = ({ scene }) => {
   const dTxt = 'd';
   const w5 = [wd(scene, 4, 'five'), wd(scene, 4, 'five', 2), wd(scene, 4, 'five', 3)];
   const zer = wd(scene, 4, 'zeros');
-  const d5: Item[] = [{ t: '5', k: 'D', chip: '226', from: w5[1] }, { t: '5', k: 'D', chip: '225', from: w5[2] }, { t: '0', k: 'D', from: zer }, { t: '0', k: 'D', from: zer }, { k: 'ell', from: zer }, { t: '0', k: 'D', from: zer }];
+  const d5: Item[] = [{ t: '5', k: 'D', from: w5[1] }, { t: '5', k: 'D', from: w5[2] }, { t: '0', k: 'D', from: zer }, { t: '0', k: 'D', from: zer }, { k: 'ell', from: zer }, { t: '0', k: 'D', from: zer }];
   const four = wd(scene, 5, 'forty-four');
   const n6: Item[] = [{ t: '9', chip: '226' }, { t: '9', chip: '225' }, { t: '9' }, { t: '9' }, { k: 'ell' }, { t: '9' }];
   const dyn6 = (i: number, fr: number): Partial<Item> | undefined => {
@@ -552,30 +552,30 @@ const Traps: SceneComponent = ({ scene }) => {
       <Card x={970} y={150} w={910} h={280} start={L(1)} dim={act(f, 1, 1)}>
         <div style={{ position: 'absolute', left: 20, top: 14, background: RED, color: '#fff', borderRadius: 999, padding: '4px 26px', fontSize: 56, fontWeight: 900 }}>E  98</div>
       </Card>
-      <Strip items={[{ t: '9' }, { t: '8', k: 'hot', chip: '2' }, { t: '9' }, { k: 'ell' }, { t: '9' }]} cx={1590} y={175} scale={0.6} start={L(1) + 6} />
+      <Strip items={[{ t: '9' }, { t: '8', k: 'hot', chip: '224' }, { t: '9' }, { k: 'ell' }, { t: '9' }]} cx={1590} y={175} scale={0.6} start={L(1) + 6} />
       <Label x={1000} y={290} center={false} start={wd(scene, 1, 'eight')} size={48} color={VIO}>8 in an even place</Label>
       <Label x={1000} y={360} center={false} start={wd(scene, 1, 'difference')} size={48} color={RED}>difference 10 ✗</Label>
       {/* A 17 */}
-      <Card x={30} y={450} w={1190} h={390} start={L(2)} dim={act(f, 2, 3)}>
+      <Card x={30} y={450} w={1190} h={360} start={L(2)} dim={act(f, 2, 3)}>
         <div style={{ position: 'absolute', left: 20, top: 14, background: RED, color: '#fff', borderRadius: 999, padding: '4px 26px', fontSize: 56, fontWeight: 900 }}>A  17</div>
       </Card>
       <Strip items={[{ t: '1' }, { t: '7' }, { t: '9' }, { k: 'ell' }, { t: '9' }]} cx={480} y={590} scale={0.6} start={L(2) + 6} />
       <Brace x1={tileX(0, 5, 480, 0.6)} x2={tileX(1, 5, 480, 0.6) + TW * 0.6} y={545} label="10" start={wd(scene, 2, 'ten')} color={RED} />
-      <Label x={60} y={770} center={false} start={wd(scene, 2, 'two')} size={48} color={C.muted}>226 digits</Label>
+      <Label x={60} y={740} center={false} start={wd(scene, 2, 'two')} size={48} color={C.muted}>226 digits</Label>
       <Label x={tileX(0, 5, 480, 0.6) + 33} y={690} start={wd(scene, 3, 'eight')} size={48} color={RED}>8</Label>
       <Label x={tileX(1, 5, 480, 0.6) + 33} y={690} start={wd(scene, 3, 'two', 0)} size={48} color={RED}>2</Label>
       <EqSplit x={760} y={470} size={56} parts={[[T`9 - 1 = 8`, wd(scene, 3, 'one')]]} />
       <EqSplit x={760} y={555} size={56} parts={[[T`9 - 7 = 2`, wd(scene, 3, 'seven')]]} />
       <Label x={760} y={650} center={false} start={wd(scene, 3, "that's")} size={48}>8 and 2 ≠ 5 and 5</Label>
-      <Label x={760} y={725} center={false} start={wd(scene, 3, 'eleven')} size={48} color={RED}>11 ✗</Label>
+      <Label x={760} y={715} center={false} start={wd(scene, 3, 'eleven')} size={48} color={RED}>11 ✗</Label>
       {/* C 49 */}
-      <Card x={1240} y={450} w={640} h={390} start={L(4)} dim={act(f, 4, 5)}>
+      <Card x={1240} y={450} w={640} h={375} start={L(4)} dim={act(f, 4, 5)}>
         <div style={{ position: 'absolute', left: 20, top: 14, background: RED, color: '#fff', borderRadius: 999, padding: '4px 26px', fontSize: 56, fontWeight: 900 }}>C  49</div>
       </Card>
       <Strip items={[{ t: '4' }, { t: '9' }, { k: 'ell' }, { t: '9' }, { t: '4', chip: '1' }]} cx={1560} y={555} scale={0.6} start={L(4) + 6} dyn={(i, fr) => (i === 1 && fr >= wd(scene, 5, 'bigger') ? { k: 'hot' } : undefined)} />
-      <Label x={1275} y={705} center={false} start={wd(scene, 4, 'five')} size={48} color={GRN}>5 on the last digit</Label>
-      <Label x={1275} y={770} center={false} start={wd(scene, 5, 'pass')} size={48} color={OK}>11 ✓</Label>
-      <Label x={1430} y={770} center={false} start={wd(scene, 5, 'bigger')} size={48}>49…94 &gt; 44…9</Label>
+      <Label x={1275} y={698} center={false} start={wd(scene, 4, 'five')} size={48} color={GRN}>5 on the last digit</Label>
+      <Label x={1275} y={762} center={false} start={wd(scene, 5, 'pass')} size={48} color={OK}>11 ✓</Label>
+      <Label x={1430} y={762} center={false} start={wd(scene, 5, 'bigger')} size={48}>49…94 &gt; 44…9</Label>
     </>
   );
 };

@@ -61,7 +61,9 @@ assert max(len(set(f)) for f in good) == 2
 assert (1 + 3) * 4 == 16 and Fr(16, 256) == Fr(1, 16)
 # B: case three forgets to choose its ring-one number -> 1 + 6 + 1 = 8, x4 = 32
 assert (1 + 6 + 1) * 4 == 32 and Fr(32, 256) == Fr(1, 8)
-# D: route two without the minus one -> 12 pairs x 4 = 48 (the 4 constants are already inside, each 3 times; no +4)
+# D as spoken: skip route two's minus one (3 -> 4 patterns) AND forget the +4 one-output functions -> 12 x 4 = 48
+# (skipping only the minus one and keeping the +4 would give 12*4 + 4 = 52, not 48)
+assert 12 * 4 + 4 == 52 != 48
 assert 12 * 4 == 48 and Fr(48, 256) == Fr(3, 16)
 assert 48 - 36 == 12 == 4 * 3
 # E: 64 -> see the three-step story below

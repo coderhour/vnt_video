@@ -1,0 +1,154 @@
+{
+ "title": "AB × CD = BA × DC: How Many Pairs? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Juniper typed twelve times sixty-three backwards, as twenty-one times thirty-six. Same answer!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: two two-digit numbers with no zero digits. Digits may repeat.",
+    "For how many ordered pairs does flipping both numbers keep their product the same?",
+    "Is it eighty-one, one hundred sixty-one, two hundred nine, two hundred seventeen, or two hundred forty-three?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Flipping a number swaps its two digits, so twelve becomes twenty-one.",
+    "Ordered means twelve with sixty-three, and sixty-three with twelve, count as two pairs."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-expand",
+   "chapter": "Solution 1: expand and cancel",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Call the digits A, B and C, D. The first number is ten A plus B.",
+    "Flipped, it's ten B plus A. The second number is ten C plus D, and its flip is ten D plus C.",
+    "Multiply with an area model. The original product splits into four boxes.",
+    "One hundred A C, ten A D, ten B C, and B D.",
+    "The flipped product: one hundred B D, ten B C, ten A D, and A C.",
+    "The middle boxes match on both sides. Cross them out!",
+    "Left over: one hundred A C plus B D equals one hundred B D plus A C.",
+    "Take away A C and B D: ninety-nine A C equals ninety-nine B D. So A times C equals B times D!"
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 0.6,
+   "lines": [
+    "Use the nine by nine times table. A and C pick a cell, and B and D a cell with the same product.",
+    "Take six. It fills four cells: one times six, two times three, three times two, six times one.",
+    "Four cells for A and C, four for B and D. Four times four, sixteen pairs.",
+    "Sort the products. Only one cell: one, twenty-five, forty-nine, sixty-four, eighty-one.",
+    "Three cells: the squares four, nine, sixteen, thirty-six. Sixteen is two times eight, four times four, eight times two.",
+    "Four cells: six, eight, twelve, eighteen, twenty-four. The other twenty-two products fill two cells.",
+    "Check: five plus forty-four plus twelve plus twenty is eighty-one cells. Nothing missed!",
+    "Square and add: five ones, twenty-two fours, four nines, and five sixteens.",
+    "Five plus eighty-eight plus thirty-six plus eighty makes <short pause>",
+    "Two hundred nine!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: obvious pairs and surprises",
+   "hold": 0.8,
+   "lines": [
+    "Copies, like thirty-three and seventy-seven, don't change when flipped. Nine times nine, eighty-one pairs.",
+    "Swaps, like forty-seven and seventy-four, just trade places when flipped. Another eighty-one.",
+    "Nine pairs, like twenty-two and twenty-two, are both. Eighty-one plus eighty-one minus nine is one hundred fifty-three.",
+    "The rest are surprises, like twelve and sixty-three, the pair Juniper found.",
+    "Two different boxes in the table, not mirror images.",
+    "A four-cell product gives eight surprises: each cell has two partners that aren't its mirror.",
+    "A three-cell product like sixteen gives four: two times eight and eight times two, each with four times four, both ways.",
+    "Five times eight plus four times four is fifty-six. One hundred fifty-three plus fifty-six makes two hundred nine again!",
+    "When would you pick this one? When you want a second count to check the first."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Eighty-one is what you'd get if you added the cell counts, forgetting that B and D also choose.",
+    "Two hundred forty-three is what you'd get if each of the eighty-one cells had three matches: eighty-one times three.",
+    "But six fills four cells, and twenty-five just one.",
+    "One hundred sixty-one is what you would get if you skipped twelve, eighteen and twenty-four, which have no one-times pair.",
+    "Two hundred seventeen is what you'd get if you counted one four-cell product's eight surprises twice.",
+    "But our cells add to exactly eighty-one, so nothing is counted twice."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: dice digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same puzzle, but every digit is one through six, like on a die.",
+    "For how many ordered pairs does flipping both numbers keep the product the same?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Dice digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Same algebra: A times C equals B times D, now on the six by six times table.",
+    "One cell: one, nine, sixteen, twenty-five, thirty-six. Nine and sixteen are down to three times three and four times four.",
+    "Three cells: only four. Four cells: six and twelve. The other ten products fill two cells.",
+    "Square and add: five plus nine plus thirty-two plus forty makes <short pause>",
+    "Eighty-six pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: cancel what matches. Then a product in three cells gives three times three pairs.",
+    "Flip some numbers on a calculator tonight, and hunt for surprise pairs. Have fun flipping!"
+   ]
+  }
+ ],
+ "captions": {
+  "Welcome back! Call the digits A, B and C, D. The first number is ten A plus B.": "Welcome back! Call the digits A, B and C, D. The first number is 10A plus B.",
+  "Flipped, it's ten B plus A. The second number is ten C plus D, and its flip is ten D plus C.": "Flipped, it's 10B plus A. The second number is 10C plus D, and its flip is 10D plus C.",
+  "One hundred A C, ten A D, ten B C, and B D.": "100AC, 10AD, 10BC, and BD.",
+  "The flipped product: one hundred B D, ten B C, ten A D, and A C.": "The flipped product: 100BD, 10BC, 10AD, and AC.",
+  "Left over: one hundred A C plus B D equals one hundred B D plus A C.": "Left over: 100AC plus BD equals 100BD plus AC.",
+  "Take away A C and B D: ninety-nine A C equals ninety-nine B D. So A times C equals B times D!": "Take away AC and BD: 99AC equals 99BD. So A times C equals B times D!",
+  "Use the nine by nine times table. A and C pick a cell, and B and D a cell with the same product.": "Use the 9 by 9 times table. A and C pick a cell, and B and D a cell with the same product.",
+  "Same algebra: A times C equals B times D, now on the six by six times table.": "Same algebra: A times C equals B times D, now on the 6 by 6 times table.",
+  "Today's AMC 10-style puzzle: two two-digit numbers with no zero digits. Digits may repeat.": "Today's AMC 10-style puzzle: two two-digit numbers with no zero digits. Digits may repeat.",
+  "Take six. It fills four cells: one times six, two times three, three times two, six times one.": "Take 6. It fills 4 cells: 1 times 6, 2 times 3, 3 times 2, 6 times 1.",
+  "Your turn! Same puzzle, but every digit is one through six, like on a die.": "Your turn! Same puzzle, but every digit is 1 through 6, like on a die.",
+  "Sort the products. Only one cell: one, twenty-five, forty-nine, sixty-four, eighty-one.": "Sort the products. Only 1 cell: 1, 25, 49, 64, 81.",
+  "One cell: one, nine, sixteen, twenty-five, thirty-six. Nine and sixteen are down to three times three and four times four.": "1 cell: 1, 9, 16, 25, 36. 9 and 16 are down to 3 times 3 and 4 times 4."
+ }
+}

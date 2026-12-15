@@ -2,7 +2,7 @@
 
 ## The question
 
-How fast can you count Matteo's grids with every line a multiple of three?
+Matteo's board: all eight lines must add to multiples of three.
 
 Hi, I'm Vantee.
 
@@ -32,7 +32,7 @@ Three choices each: three times three times three is twenty-seven starts.
 
 Say we pick zero, one, and two. The top row needs a two, and the left column needs a one.
 
-Now the rising diagonal reads two, center, one. That forces a zero in the center.
+Now the rising diagonal reads one, center, two. That forces a zero in the center.
 
 The middle column, middle row and other diagonal then force two, one, and zero.
 

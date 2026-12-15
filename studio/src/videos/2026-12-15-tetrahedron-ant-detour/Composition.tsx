@@ -546,11 +546,11 @@ const Unfold: SceneComponent = ({ scene }) => {
   const c0 = wn(scene, 0, 'corner');
   const hexPts: P2[] = [NET.A, nt(6, -6 * R3), nt(-6, -6 * R3), NET.A2];
   const hs = wn(scene, 2, 'half');
-  const he = wn(scene, 2, 'on');
+  const he = wn(scene, 2, 'hexagon') + 20;
   const sixty = [wn(scene, 1, 'sixty'), wn(scene, 1, 'degree'), wn(scene, 1, 'corner')];
   const lbl = (a: number): P2 => [NET.C[0] + 150 * Math.cos((a * Math.PI) / 180), NET.C[1] - 150 * Math.sin((a * Math.PI) / 180)];
   const lineAt = wn(scene, 1, 'straight');
-  const segAt = wn(scene, 2, 'shortest');
+  const segAt = wn(scene, 2, 'stretch');
   const fadeL = 1 - ease(f, MS, 8);
   return (
     <>
@@ -615,7 +615,7 @@ const Coords: SceneComponent = ({ scene }) => {
         <Seg a={NM} b={NG} start={0} dur={1} color={GRN} sw={9} />
         <Dot p={NM} r={13} color={INK} />
         <Dot p={NG} r={13} color={INK} />
-        <Seg a={[400, 462]} b={NG} start={S(4, 'negative')} dur={10} color={C.muted} sw={3} />
+        <Seg a={[400, 420]} b={NG} start={S(4, 'negative')} dur={10} color={C.muted} sw={3} />
         {/* L6: legs */}
         <Seg a={NG} b={legCorner} start={S(5, 'across')} dur={26} color={AMB} sw={7} end={l7} />
         <Seg a={legCorner} b={NM} start={S(5, 'up')} dur={16} color={AMB} sw={7} end={l7} />
@@ -631,7 +631,7 @@ const Coords: SceneComponent = ({ scene }) => {
       <PL x={NLOC.D.x} y={NLOC.D.y} letter="D" start={0} parts={[[T`(-6,`, S(2, 'negative')], [T`6\sqrt3)`, S(2, 'six', 3)]]} />
       <PL x={NLOC.M.x} y={NLOC.M.y - 28} anchor="l" letter="M" parts={[[T`(9,`, S(3, 'nine')], [T`3\sqrt3)`, S(3, 'three')]]} />
       <PL x={NLOC.G.x} y={NLOC.G.y} anchor="r" letter="G" />
-      <TexAt x={395} y={470} anchor="r" start={S(4, 'negative')} tex={T`(-6,\ 2\sqrt3)`} size={50} />
+      <TexAt x={395} y={420} anchor="r" start={S(4, 'negative')} tex={T`(-6,\ 2\sqrt3)`} size={50} />
       <TexAt x={NLOC.A.x + 50} y={610} start={S(0, 'zero')} end={l6} tex={T`(12,\ 0)`} size={50} />
       <TexAt x={NLOC.A2.x} y={610} anchor="r" start={S(0, 'negative')} tex={T`(-12,\ 0)`} size={50} />
       <Label x={NET.A[0] - 70} y={NC[1] + 78} start={S(0, 'twelve')} size={52} color={GRN}>12</Label>
@@ -689,11 +689,10 @@ const Sol2: SceneComponent = ({ scene }) => {
         <Arc c={NET.C} r={80} a0={60} a1={120} start={S(3, 'sixty')} color={VIO} end={INF} />
       </Svg>
       <NetLetters dim dimAt={S(0, 'corner')} show={['A', 'B', 'C', 'D', 'A2', 'M', 'G']} />
-      <TexAt x={905} y={492} start={S(1, 'six')} tex={T`6\sqrt3`} size={52} color={VIO} />
-      <TexAt x={pol(285, 9)[0]} y={pol(285, 9)[1]} start={S(1, 'thirty')} tex={T`30^\circ`} size={52} color={VIO} />
+      <TexAt x={890} y={500} start={S(1, 'six')} tex={T`6\sqrt3`} size={52} color={VIO} />
+      <TexAt x={pol(275, 11)[0]} y={pol(275, 11)[1]} start={S(1, 'thirty')} tex={T`30^\circ`} size={52} color={VIO} />
       <TexAt x={pol(270, 47)[0]} y={pol(270, 47)[1]} start={S(1, 'thirty', 1)} tex={T`30^\circ`} size={52} color={VIO} />
       <TexAt x={610} y={494} start={S(2, 'four')} tex={T`4\sqrt3`} size={52} color={VIO} />
-      <TexAt x={620} y={430} start={S(2, 'thirds')} tex={T`2/3`} size={56} color={OK} />
       <Rows x={PX} y={150} size={56} parts={[[T`\dfrac23 \cdot 6\sqrt3 = 4\sqrt3`, S(2, 'four')]]} end={S(3, 'thirty')} />
       <TexAt x={pol(255, 135)[0]} y={pol(255, 135)[1]} start={S(2, 'thirty')} end={l4} tex={T`30^\circ`} size={52} color={VIO} />
       <TexAt x={NC[0]} y={NC[1] - 195} start={S(3, 'sixty')} tex={T`60^\circ`} size={52} color={VIO} />
@@ -728,7 +727,7 @@ const TrapCard: React.FC<{ x: number; y: number; from: number; to: number; value
   return (
     <div style={{ position: 'absolute', left: x, top: y, width: TW, height: TH, boxSizing: 'border-box', background: '#fff', border: `6px solid ${RED}`, borderRadius: 30, boxShadow: '0 6px 24px rgba(30,40,80,0.08)', opacity: op * ease(f, from, 10), transform: `translateY(${(1 - ease(f, from, 12)) * 20}px)` }}>
       <div style={{ position: 'absolute', left: 28, top: 16, background: RED, color: '#fff', borderRadius: 999, padding: '2px 30px', fontSize: 56, fontWeight: 900 }}>{value}</div>
-      {strikeAt !== undefined && <Strike x={24} y={50} w={150} start={strikeAt} />}
+      {strikeAt !== undefined && <Strike x={24} y={50} w={120} start={strikeAt} />}
       {children}
     </div>
   );
@@ -893,7 +892,7 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <Label x={1080} y={NM[1] + 70} anchor="l" start={S(1, 'same')} size={52} color={C.muted}>same height</Label>
       <Label x={NM[0]} y={baseY + 60} start={tick9} size={52} color={INK}>9</Label>
       <Label x={NN[0]} y={baseY + 60} start={tickN} size={52} color={INK}>−9</Label>
-      <TexAt x={NET.C[0]} y={NN[1] - 58} start={S(3, 'eighteen')} tex={T`L = 18`} size={72} color={OK} pill />
+      <TexAt x={NET.C[0]} y={NN[1] - 84} start={S(3, 'eighteen')} tex={T`L = 18`} size={72} color={OK} pill />
       <Chime start={lineEnd(scene, 3)} />
       {f < l3 && null}
     </>
@@ -964,7 +963,7 @@ export const Thumb: React.FC = () => {
           <circle cx={P.G[0]} cy={P.G[1]} r={16} fill={INK} stroke="#fff" strokeWidth={4} />
           <Ant p={P.M} s={1.35} />
           <text x={P.M[0]} y={P.M[1] + 58} fontSize={64} fontWeight={900} fontStyle="italic" fill={INK} textAnchor="middle" dominantBaseline="central" stroke={BG} strokeWidth={10} paintOrder="stroke">M</text>
-          <text x={P.G[0] + 34} y={P.G[1] + 36} fontSize={64} fontWeight={900} fontStyle="italic" fill={INK} textAnchor="middle" dominantBaseline="central" stroke={BG} strokeWidth={10} paintOrder="stroke">G</text>
+          <text x={P.G[0] + 6} y={P.G[1] + 40} fontSize={64} fontWeight={900} fontStyle="italic" fill={INK} textAnchor="middle" dominantBaseline="central" stroke={BG} strokeWidth={10} paintOrder="stroke">G</text>
         </svg>
       </div>
     </ThumbFrame>

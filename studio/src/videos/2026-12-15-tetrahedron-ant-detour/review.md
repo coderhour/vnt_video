@@ -47,3 +47,18 @@ Verdict: **FIXES 5 MUST + 8 NICE**. Math is correct.
 12. **NICE, variant-answer L1**: same PL issue as item 2. The bare "N" shows at x ≈ 150, about 300 px left of its orange dot, until the coordinates arrive on L2.
     Put the letter next to the dot (anchor r at NN.x − 20). The coordinates go in a separate right-anchored TexAt left of the letter, or show the whole PL only from L2.
 13. **NICE, thumb**: the "G" label touches the inner C–D edge. Shift it about 20 px down-left so it sits clearly on the purple face.
+
+## Fixed
+1. done (Pythagoras rows end at l9, 228 row at y=640)
+2. done (G letter at dot, coordinates TexAt at (395,420) with leader; moved up from 470 to clear the "A (copy)" letter)
+3. done (6√3 label moved off CM, 30° nudged)
+4. done (L = 18 pill, raised; "same height" right of M)
+5. done (re-TTS: half hexagon / string line; he/segAt cues re-keyed to words)
+6. done (recap lines and cards reworded)
+7. done ("Shortcut: measure everything from corner C.")
+8. done (L1 reworded; (12, 0) and (-12, 0) shown on the words)
+9. partly: 4√3 working row added at PX; floating 2/3 label removed (it sat on the G-M segment and nothing clear was free; the row and narration carry 2/3)
+10. done (Strike w=120)
+11. done (15 moved to (640, ...))
+12. done (N letter at the dot, coordinates as separate TexAt)
+13. done (thumb G label moved down-left)

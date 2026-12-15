@@ -36,3 +36,12 @@ Hook name Greta is unique in hooks.txt.
 
 Visual sweep otherwise clean: no text < 48 px, nothing below y ≈ 860, captions ≤ 2 lines, pause cards show the board + question,
 traps cards and the 24 vs 20 comparison read well, colors/board style clearly different from the twin (green/purple vs tan board).
+
+## Fixed
+1. done: mini 24-loop starts at "twenty-four", per=1, stays to end of scene (checked on stills); L7 text narrowed so it no longer overlaps the mini.
+2. done: recap L3 "Draw a five by five grid tonight and hunt for your own loop. Happy looping!"; hooks.txt corrected row appended (>>).
+3. done: asked L1 "A knight jumps like the letter L: two squares straight, then one sideways." (cue 'one sideways'; "1" tick nudged right).
+4. done: sol1-paint L4 reworded; cues re-keyed (one square / changes).
+5. done: knight already hidden at the end of the intro tour; "25" reads cleanly.
+6. done: `10 + 10 = 20` row shows only from L4 ("Twenty!").
+Voice check all match, name_check ok, words.json rebuilt, verify.py passes, meta.json valid, duration 280.5 s (chapters unchanged).

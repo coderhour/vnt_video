@@ -352,7 +352,7 @@ const Pause: SceneComponent = ({ scene }) => (
     <QCard y={110} w={1240} />
     <ChoiceRow x={60} y={335} />
     <Svg>
-      <Sticker s={0.62} tx={40} ty={340} />
+      <Sticker s={0.62} tx={40} ty={300} />
     </Svg>
     <Countdown scene={scene} seconds={5} x={1600} y={600} tick={TICK} />
   </>
@@ -506,7 +506,7 @@ const SolO: SceneComponent = ({ scene }) => {
         <Seg a={PA} b={[x7, PA[1]]} start={l(1, 'four', 0, -14)} dur={14} color={VIO} w={4} dash="6 6" />
         <Seg a={[x7, PA[1]]} b={oPos} start={l(1, 'four', 0, -14)} dur={1} color={VIO} w={4} dash="6 6" />
         <Txt x={x7 + 34} y={(PB[1] + PO[1]) / 2} start={l(1, 'forty-nine', 1)} color={VIO} italic>y</Txt>
-        <Txt x={(PA[0] + x7) / 2} y={PA[1] - 40} start={l(1, 'four')} color={VIO}>2</Txt>
+        <Txt x={x7 + 34} y={PA[1] - 10} start={l(1, 'four')} color={VIO}>2</Txt>
         <Dot p={PO} start={l(2, 'and')} color={VIO} r={8} />
         <Txt x={CLUSTER_LET.O[0]} y={CLUSTER_LET.O[1]} start={l(2, 'o')} color={VIO} italic>O</Txt>
         {settled && <circle cx={0} cy={0} r={0} />}
@@ -552,6 +552,10 @@ const SolH: SceneComponent = ({ scene }) => {
           <path d={`M ${PD[0] + 22} ${PD[1]} L ${PD[0] + 22} ${PD[1] - 22} L ${PD[0]} ${PD[1] - 22}`} fill="none" stroke={C.ink} strokeWidth={3} />
         </Fade>
         <Seg a={PB} b={PH} start={l(1, 'angles')} dur={14} color={ORG} w={4} />
+        <Seg a={PH} b={[508, 491]} start={l(1, 'angles')} dur={14} color={ORG} w={4} dash="10 8" />
+        <Fade start={l(1, 'angles')}>
+          <path d="M 490.4 504.2 L 477.2 486.6 L 494.8 473.4" fill="none" stroke={C.ink} strokeWidth={3} />
+        </Fade>
         <Fade start={l(1, 'h')}>
           <path d={arc(PB, 70, 0, -th)} fill="none" stroke={C.ink} strokeWidth={5} />
           <path d={arc(PB, 82, 0, -th)} fill="none" stroke={C.ink} strokeWidth={5} />
@@ -607,7 +611,7 @@ const Inset: React.FC<{ start: number }> = ({ start }) => {
         <rect x={PANEL.x} y={PANEL.y} width={PANEL.w} height={PANEL.h} rx={28} fill="#fff" stroke="#cbd2e0" strokeWidth={3} />
         {[5, 6, 7].map((x) => <line key={x} x1={IX(x)} y1={PANEL.y + 50} x2={IX(x)} y2={PANEL.y + PANEL.h - 12} stroke="#dfe3ee" strokeWidth={3} />)}
         <line x1={PANEL.x + 52} y1={IY(4)} x2={PANEL.x + PANEL.w - 16} y2={IY(4)} stroke="#dfe3ee" strokeWidth={3} />
-        {[5, 6, 7].map((x) => <text key={x} x={IX(x) + 38} y={PANEL.y + 32} fontSize={48} fontWeight={700} fill={MUT} textAnchor="middle" dominantBaseline="central">{x}</text>)}
+        {[5, 6].map((x) => <text key={x} x={IX(x) + 38} y={PANEL.y + 32} fontSize={48} fontWeight={700} fill={MUT} textAnchor="middle" dominantBaseline="central">{x}</text>)}
         <text x={PANEL.x + 28} y={IY(4)} fontSize={48} fontWeight={700} fill={MUT} textAnchor="middle" dominantBaseline="central">4</text>
         <text x={PANEL.x + PANEL.w - 24} y={PANEL.y + PANEL.h - 36} fontSize={48} fontWeight={700} fill={MUT} textAnchor="end" dominantBaseline="central">stretched ×3 up-down</text>
       </g>
@@ -617,7 +621,7 @@ const Inset: React.FC<{ start: number }> = ({ start }) => {
 const InsetPins: React.FC<{ hOp?: number }> = ({ hOp = 1 }) => (
   <>
     <Eq x={1015} y={492} start={0} op={hOp} tex={T`${gc(ORG, 'H')}\,(5,\ \dfrac{15}{4})`} size={48} />
-    <Eq x={1300} y={172} center start={0} tex={T`${gc(GRN, 'I')}\,(6,\ 4)`} size={48} />
+    <Eq x={1230} y={172} center start={0} tex={T`${gc(GRN, 'I')}\,(6,\ 4)`} size={48} />
     <Eq x={1618} y={108} start={0} tex={T`${gc(VIO, 'O')}\,(7,\ \dfrac{33}{8})`} size={48} />
   </>
 );
@@ -714,7 +718,7 @@ const SolTwo: SceneComponent = ({ scene }) => {
         {/* bracket IG with 1/3 */}
         <Seg a={[IPI[0], IPI[1] + 36]} b={[IPG[0], IPI[1] + 36]} start={l(2, 'flat')} dur={14} color={C.ink} w={5} end={L6} />
         {/* bracket from the level line up to O: 1/8 */}
-        <Seg a={[IPO[0] + 26, IPI[1]]} b={[IPO[0] + 26, IPO[1]]} start={l(3, 'sits')} dur={14} color={C.ink} w={5} end={L6} />
+        <Seg a={[IPO[0], IPI[1]]} b={[IPO[0], IPO[1]]} start={l(3, 'sits')} dur={14} color={C.ink} w={5} end={L6} />
         <Poly pts={[IPI, IPG, IPO]} fill="#9aa3b5" fillOp={0.5} start={l(3, 'triangle')} end={L6} />
         {/* the Euler line O-H through G, in thirds */}
         <Seg a={IPO} b={IPH} start={eul} dur={22} color={GRY} w={5} />
@@ -728,7 +732,6 @@ const SolTwo: SceneComponent = ({ scene }) => {
         <Fade start={l(6, 'point')} end={l(6, 'point', 0, 40)}>
           <circle cx={IPI[0]} cy={IPI[1]} r={28} fill="none" stroke={GRN} strokeWidth={5} />
         </Fade>
-        <Seg a={[IPH[0] - 6, IPH[1] + 50]} b={[IPO[0] - 6, IPO[1] + 50]} start={l(6, 'three')} dur={20} color={C.ink} w={5} />
       </Svg>
       <InsetPins hOp={dim} />
       <Eq x={IPG[0] - 60} y={IPI[1] + 58} center start={l(2, 'third')} end={L6} tex={T`\dfrac{1}{3}`} size={60} />
@@ -853,8 +856,8 @@ const QA = VP(8, 15), QB = VP(0, 0), QC = VP(28, 0), QD = VP(8, 0);
 const QI = VP(10, 6), QO = VP(14, 13 / 6), QH = VP(8, 32 / 3);
 const VarAnswer: SceneComponent = ({ scene }) => {
   const l = (i: number, p: string, s = 0, o = 0, n = 0) => wf(scene, i, p, s, o, n);
-  const end = lineEnd(scene, 5);
-  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4), L6 = at(scene, 5);
+  const end = lineEnd(scene, 6);
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4), L6 = at(scene, 5), L7 = at(scene, 6);
   return (
     <>
       <Svg>
@@ -870,46 +873,47 @@ const VarAnswer: SceneComponent = ({ scene }) => {
         <Txt x={QA[0]} y={QA[1] - 42} start={l(0, 'put', 0, 0, 1)}>A (8, 15)</Txt>
         <Dot p={QA} start={l(0, 'put', 0, 0, 1)} color={C.ink} r={7} />
         {/* centers */}
-        <Dot p={QI} start={l(1, 'point')} color={GRN} r={9} />
-        <Txt x={QI[0] + 34} y={QI[1] - 6} start={l(1, 'point')} color={GRN}>I</Txt>
-        <Dot p={QO} start={l(2, 'circumcenter')} color={VIO} r={9} />
-        <Txt x={QO[0] + 36} y={QO[1] + 14} start={l(2, 'circumcenter')} color={VIO} italic>O</Txt>
-        <Dot p={QH} start={l(2, 'h')} color={ORG} r={9} />
-        <Txt x={QH[0] - 36} y={QH[1] + 4} start={l(2, 'h')} color={ORG} italic>H</Txt>
-        <Seg a={QI} b={[QO[0], QI[1]]} start={l(3, 'o')} dur={14} color={VIO} w={4} dash="8 6" end={L5} />
-        <Seg a={[QO[0], QI[1]]} b={QO} start={l(3, 'twenty-three')} dur={14} color={VIO} w={4} dash="8 6" end={L5} />
-        <Seg a={QI} b={QO} start={l(3, 'o')} dur={14} color={VIO} w={5} end={L5} />
-        <Seg a={QI} b={[QH[0], QI[1]]} start={l(3, 'h')} dur={14} color={ORG} w={4} dash="8 6" end={L5} />
-        <Seg a={[QH[0], QI[1]]} b={QH} start={l(3, 'fourteen')} dur={14} color={ORG} w={4} dash="8 6" end={L5} />
-        <Seg a={QI} b={QH} start={l(3, 'h')} dur={14} color={ORG} w={5} end={L5} />
-        <Poly pts={[QH, QI, QO]} fill={BLU} fillOp={0.25} stroke={BLU} w={4} start={L5} />
+        <Dot p={QI} start={l(2, 'point')} color={GRN} r={9} />
+        <Txt x={QI[0] + 34} y={QI[1] - 6} start={l(2, 'point')} color={GRN}>I</Txt>
+        <Dot p={QO} start={l(3, 'circumcenter')} color={VIO} r={9} />
+        <Txt x={QO[0] + 36} y={QO[1] + 14} start={l(3, 'circumcenter')} color={VIO} italic>O</Txt>
+        <Dot p={QH} start={l(3, 'h')} color={ORG} r={9} />
+        <Txt x={QH[0] - 36} y={QH[1] + 4} start={l(3, 'h')} color={ORG} italic>H</Txt>
+        <Seg a={QI} b={[QO[0], QI[1]]} start={l(4, 'o')} dur={14} color={VIO} w={4} dash="8 6" end={L6} />
+        <Seg a={[QO[0], QI[1]]} b={QO} start={l(4, 'twenty-three')} dur={14} color={VIO} w={4} dash="8 6" end={L6} />
+        <Seg a={QI} b={QO} start={l(4, 'o')} dur={14} color={VIO} w={5} end={L6} />
+        <Seg a={QI} b={[QH[0], QI[1]]} start={l(4, 'h')} dur={14} color={ORG} w={4} dash="8 6" end={L6} />
+        <Seg a={[QH[0], QI[1]]} b={QH} start={l(4, 'fourteen')} dur={14} color={ORG} w={4} dash="8 6" end={L6} />
+        <Seg a={QI} b={QH} start={l(4, 'h')} dur={14} color={ORG} w={5} end={L6} />
+        <Poly pts={[QH, QI, QO]} fill={BLU} fillOp={0.25} stroke={BLU} w={4} start={L6} />
       </Svg>
       <Win from={0} to={L2}>
         <EqSplit x={1000} y={150} parts={[[T`8,\ 15,\ 17`, l(0, 'eight')]]} color={VIO} />
         <EqSplit x={1000} y={260} parts={[[T`20,\ 15,\ 25`, l(0, 'twenty')]]} color={BLU} />
       </Win>
       <Win from={L2} to={L3}>
-        <EqSplit x={1000} y={150} parts={[[T`\text{area} =`, l(1, 'area')], [T`210`, l(1, 'two')]]} />
-        <EqSplit x={1000} y={260} parts={[[T`s =`, l(1, 'half')], [T`35`, l(1, 'thirty-five')]]} />
-        <EqSplit x={1000} y={370} parts={[[T`r =`, l(1, 'radius')], [T`6`, l(1, 'six')]]} color={GRN} />
+        <EqSplit x={1000} y={260} parts={[[T`\text{area} =`, l(1, 'area')], [T`210`, l(1, 'two')]]} />
+        <EqSplit x={1000} y={370} parts={[[T`s =`, l(1, 'half')], [T`35`, l(1, 'thirty-five')]]} />
+        <EqSplit x={1000} y={480} parts={[[T`r =`, l(1, 'radius')], [T`6`, l(1, 'six')]]} color={GRN} />
       </Win>
-      <Eq x={1000} y={150} start={l(1, 'point', 0, 0, 0)} end={INF} tex={T`${gc(GRN, 'I')}\,(10,\ 6)`} size={60} />
-      <Eq x={1000} y={260} start={l(2, 'fourteen')} tex={T`${gc(VIO, 'O')}\,(14,\ \dfrac{13}{6})`} size={60} />
-      <Eq x={1000} y={400} start={l(2, 'eight')} tex={T`${gc(ORG, 'H')}\,(8,\ \dfrac{32}{3})`} size={60} />
-      <Win from={L4} to={L5}>
-        <EqSplit x={1000} y={560} parts={[[T`I \to O:`, l(3, 'o')], [T`4 \text{ right},`, l(3, 'four')], [T`\dfrac{23}{6} \text{ down}`, l(3, 'twenty-three')]]} color={VIO} size={52} />
-        <EqSplit x={1000} y={700} parts={[[T`I \to H:`, l(3, 'h')], [T`2 \text{ left},`, l(3, 'two')], [T`\dfrac{14}{3} \text{ up}`, l(3, 'fourteen')]]} color={ORG} size={52} />
+      <Eq x={1000} y={150} start={l(2, 'point', 0, 0, 0)} end={INF} tex={T`${gc(GRN, 'I')}\,(10,\ 6)`} size={60} />
+      <Win from={L3} to={L4}>
+        <EqSplit x={1000} y={260} parts={[[T`\dfrac{17 + 28 - 25}{2} =`, l(2, 'touches')], [T`10`, l(2, 'ten')]]} size={52} />
       </Win>
-      <Win from={L5} to={INF}>
-        <EqSplit x={1000} y={560} parts={[[T`4 \times \dfrac{14}{3} =`, l(4, 'four')], [T`\dfrac{56}{3}`, l(4, 'three')]]} size={52} />
-        <EqSplit x={1000} y={680} parts={[[T`2 \times \dfrac{23}{6} =`, l(4, 'two')], [T`\dfrac{23}{3}`, l(4, 'six')]]} size={52} />
-        <EqSplit x={1000} y={790} parts={[[T`\dfrac{56}{3} - \dfrac{23}{3} =`, l(4, 'minus')], [T`11`, l(4, 'eleven')]]} size={52} />
+      <Eq x={1000} y={260} start={l(3, 'fourteen')} tex={T`${gc(VIO, 'O')}\,(14,\ \dfrac{13}{6})`} size={60} />
+      <Eq x={1000} y={430} start={l(3, 'eight')} tex={T`${gc(ORG, 'H')}\,(8,\ \dfrac{32}{3})`} size={60} />
+      <Win from={L5} to={L6}>
+        <EqSplit x={1040} y={590} parts={[[T`I \to O:`, l(4, 'o')], [T`4 \text{ right},`, l(4, 'four')], [T`\dfrac{23}{6} \text{ down}`, l(4, 'twenty-three')]]} color={VIO} size={52} />
+        <EqSplit x={1040} y={720} parts={[[T`I \to H:`, l(4, 'h')], [T`2 \text{ left},`, l(4, 'two')], [T`\dfrac{14}{3} \text{ up}`, l(4, 'fourteen')]]} color={ORG} size={52} />
       </Win>
       <Win from={L6} to={INF}>
-        <Eq x={1700} y={560} center start={0} tex={T`\dfrac{1}{2} \times 11 =`} size={52} color={MUT} />
+        <EqSplit x={1480} y={120} parts={[[T`4 \times \dfrac{14}{3} =`, l(5, 'four')], [T`\dfrac{56}{3}`, l(5, 'three')]]} size={52} />
+        <EqSplit x={1480} y={270} parts={[[T`2 \times \dfrac{23}{6} =`, l(5, 'two')], [T`\dfrac{23}{3}`, l(5, 'six')]]} size={52} />
+        <EqSplit x={1480} y={420} parts={[[T`\dfrac{56}{3} - \dfrac{23}{3} =`, l(5, 'minus')], [T`11`, l(5, 'eleven')]]} size={52} />
       </Win>
+      <Eq x={1480} y={570} start={l(5, 'half')} tex={T`\dfrac{1}{2} \times 11 =`} size={52} />
       <VarBadge start={end} />
-      <Confetti x={1700} y={700} start={end} seed={18} />
+      <Confetti x={1250} y={730} start={end} seed={18} />
       <Chime start={end} />
     </>
   );
@@ -919,7 +923,7 @@ const VarBadge: React.FC<{ start: number }> = ({ start }) => {
   if (f < start) return null;
   const s = Math.min(1.12, pop(f, start));
   return (
-    <div style={{ position: 'absolute', left: 1700, top: 700, transform: `translate(-50%, -50%) scale(${s})`, background: OK, color: '#fff', borderRadius: 28, padding: '10px 40px', boxShadow: '0 16px 40px rgba(33,196,93,0.35)' }}>
+    <div style={{ position: 'absolute', left: 1250, top: 730, transform: `translate(-50%, -50%) scale(${s})`, background: OK, color: '#fff', borderRadius: 28, padding: '10px 40px', boxShadow: '0 16px 40px rgba(33,196,93,0.35)' }}>
       <Tex tex={T`\dfrac{11}{2}`} size={96} color="#fff" />
     </div>
   );
@@ -955,14 +959,14 @@ const Recap: SceneComponent = ({ scene }) => {
       <Label x={960} y={150} start={l(0, 'corners')} end={L2} size={68} weight={900}>Corners on whole numbers?</Label>
       <Label x={960} y={250} start={l(0, 'use')} end={L2} size={60} color={GRN} weight={900}>Use coordinates</Label>
       <Svg>
-        <MiniIcon cx={520} cy={560} kind="O" start={l(0, 'find')} />
-        <MiniIcon cx={960} cy={560} kind="I" start={l(0, 'each')} />
-        <MiniIcon cx={1400} cy={560} kind="H" start={l(0, 'center')} />
+        <MiniIcon cx={400} cy={520} kind="O" start={l(0, 'find')} />
+        <MiniIcon cx={960} cy={520} kind="I" start={l(0, 'each')} />
+        <MiniIcon cx={1520} cy={520} kind="H" start={l(0, 'center')} />
       </Svg>
-      <Chip x={520} y={720} center start={l(0, 'find')} end={L2} color={VIO} size={48}>circle through corners</Chip>
-      <Chip x={960} y={800} center start={l(0, 'each')} end={L2} color={GRN} size={48}>circle touching sides</Chip>
-      <Chip x={1400} y={720} center start={l(0, 'center')} end={L2} color={ORG} size={48}>altitudes meet</Chip>
-      <Label x={960} y={340} start={l(0, 'find')} end={L2} size={56} weight={800}>each center from its own definition</Label>
+      <Chip x={400} y={690} center start={l(0, 'find')} end={L2} color={VIO} size={48}>circle through corners</Chip>
+      <Chip x={960} y={690} center start={l(0, 'each')} end={L2} color={GRN} size={48}>circle touching sides</Chip>
+      <Chip x={1520} y={690} center start={l(0, 'center')} end={L2} color={ORG} size={48}>altitudes meet</Chip>
+      <Label x={960} y={320} start={l(0, 'find')} end={L2} size={56} weight={800}>each center from its own definition</Label>
       <SignOff start={at(scene, 1, 0.1)} text="Cut out a paper triangle tonight and mark all three of its centers. Enjoy the hunt!" />
     </>
   );
@@ -1000,7 +1004,8 @@ export const Thumb: React.FC = () => (
       <text x={498} y={826} fontSize={64} fontWeight={900} fill={C.ink} textAnchor="middle" dominantBaseline="central">14</text>
       <circle cx={464} cy={622} r={44} fill="none" stroke="#64748b" strokeWidth={5} strokeDasharray="14 9" />
       <line x1={500} y1={600} x2={560} y2={560} stroke="#64748b" strokeWidth={4} strokeDasharray="10 8" />
-      <g transform="translate(-720 -470) scale(0.9)">
+      <line x1={560} y1={560} x2={560} y2={468} stroke="#64748b" strokeWidth={4} strokeDasharray="10 8" />
+      <g transform="translate(-100 18) scale(0.6)">
         <rect x={1100} y={370} width={600} height={380} rx={32} fill="#fff" stroke="#cbd2e0" strokeWidth={4} />
         <polygon points={`${BH.join(',')} ${BI.join(',')} ${BO.join(',')}`} fill={BLU} fillOpacity={0.28} stroke={BLU} strokeWidth={5} />
         <text x={1400} y={605} fontSize={110} fontWeight={900} fill={BLU} textAnchor="middle" dominantBaseline="central">?</text>

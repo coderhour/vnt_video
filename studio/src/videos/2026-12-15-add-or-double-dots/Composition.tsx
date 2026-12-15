@@ -282,7 +282,7 @@ const MOVES_TRI: [string, string] = [T`(3x,\,y)`, T`(x,\,3y)`];
 // ---------- intro ----------
 const Intro: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const jot = wf(scene, 0, 'guess');
+  const jot = wf(scene, 0, 'number');
   return (
     <>
       <Grid gx={GX} gy={GY} sc={1} axes="all" pulse={[[0, INF]]} />
@@ -305,7 +305,7 @@ const Question: SceneComponent = ({ scene }) => {
   const pulses = [wf(scene, 5, 'sixty-three'), wf(scene, 5, 'eighty-two'), wf(scene, 5, 'eighty-six'), wf(scene, 6, 'ninety-one'), wf(scene, 6, 'hundred')];
   return (
     <>
-      <Grid gx={180 - 30 * k} gy={194 + 106 * k} sc={1 - 0.38 * k} axes={k < 1 ? 'none' : 'ends'} axesAt={28} flash={[wf(scene, 4, 'from'), L(5)]} pulse={[[wf(scene, 1, 'starts'), L(2)]]} />
+      <Grid gx={180 - 30 * k} gy={194 + 106 * k} sc={1 - 0.38 * k} axes="none" flash={[wf(scene, 4, 'from'), L(5)]} pulse={[[wf(scene, 1, 'starts'), L(2)]]} />
       <QCard x={580} y={110} w={1280} w1={[wf(scene, 1, 'starts'), L(2)]} w2={[L(2), L(3)]} w3={[L(3), L(4)]} w4={[wf(scene, 4, 'from'), L(5)]} />
       <ChoiceRow x={580} y={490} size={52} pulses={pulses} />
       <MoveRow x={580} y={600} start={wf(scene, 2, 'adds')} label="add" color={GRN} t1={MOVES_ADD[0]} t2={MOVES_ADD[1]} hot={[L(2), L(3)]} />
@@ -350,7 +350,7 @@ const Pause: SceneComponent = ({ scene }) => (
   <>
     <QCard x={60} y={110} w={1300} />
     <ChoiceRow x={60} y={480} size={52} />
-    <Grid gx={110} gy={620} sc={0.34} axes="none" />
+    <Grid gx={110} gy={580} sc={0.5} axes="none" />
     <Countdown scene={scene} seconds={5} x={1640} y={590} tick={TICK} />
   </>
 );
@@ -501,6 +501,7 @@ const Count: SceneComponent = ({ scene }) => {
   dots = dots.concat(mirror);
   dots = dots.concat(stag(G2, wf(scene, 4, 'halve'), 3, 'g2'));
   const a44 = wf(scene, 6, 'four', 2), a48 = wf(scene, 6, 'eight'), a84 = wf(scene, 6, 'four', 3), a88 = wf(scene, 6, 'eight', 3);
+  dots.push({ a: 2, b: 2, s: wf(scene, 5, 'one'), k: 'ringv', e: L7 });
   dots.push({ a: 4, b: 4, s: a44, k: 'g4' }, { a: 4, b: 8, s: a48, k: 'g4' }, { a: 8, b: 4, s: a84, k: 'g4' }, { a: 8, b: 8, s: a88, k: 'g8' });
   const colX = (i: number) => 890 + (i % 5) * 190;
   const cards = [2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -524,7 +525,7 @@ const Count: SceneComponent = ({ scene }) => {
       <Label x={900} y={190} start={wf(scene, 4, 'halve')} end={L6} size={56}>halve both numbers</Label>
       <Chip x={900} y={290} start={wf(scene, 4, 'gcf', 1)} end={L6} color={GRN} soft size={52}>GCF 1 pair, up to 5</Chip>
       <EqSplit x={900} y={410} end={L7} parts={[[T`1+2+2+4`, wf(scene, 5, 'groups')], [T`=\ 9`, wf(scene, 5, 'nine', 0)]]} size={60} />
-      <EqSplit x={900} y={510} end={L7} parts={[[T`9\times2`, wf(scene, 5, 'nine', 1)], [T`+1`, wf(scene, 5, 'plus')], [T`=\ 19`, wf(scene, 5, 'nineteen')]]} size={60} lastColor={VIO} />
+      <EqSplit x={900} y={510} end={L7} parts={[[T`9\times 2`, wf(scene, 5, 'nine', 1)], [T`+\ 1`, wf(scene, 5, 'plus')], [T`=\ 19`, wf(scene, 5, 'nineteen')]]} size={60} lastColor={VIO} />
       <Chip x={1230} y={730} start={wf(scene, 5, 'nineteen')} end={L8} color={VIO} size={56}>GCF 2: 19</Chip>
       {/* L7 */}
       <Chip x={900} y={190} start={wf(scene, 6, 'gcf')} end={L8} color={AMB} size={52}>GCF 4</Chip>
@@ -593,7 +594,7 @@ const Traps: SceneComponent = ({ scene }) => {
   // the D dots live through L3 and L4 (ends at L(4) = start of E)
   return (
     <>
-      <Grid gx={110} gy={290} sc={0.62} axes="none" dots={dots} />
+      <Grid gx={50} gy={250} sc={0.8} axes="none" dots={dots} />
       <TrapCard start={0} end={L(1)} title="A · 63" strikeAt={wf(scene, 0, 'doubling')}>
         <Label x={620} y={320} start={wf(scene, 0, 'counts')} size={56}>counts only GCF 1 pairs</Label>
         <EqSplit x={620} y={430} parts={[[T`\textcolor{#7b61ff}{(2,2)}`, wf(scene, 0, 'two', 0)], [<span key="r" style={{ color: VIO, fontWeight: 900 }}>is reachable!</span>, wf(scene, 0, 'two', 0, 0, 8)]]} size={64} />
@@ -633,7 +634,7 @@ const Variant: SceneComponent = ({ scene }) => {
 const Pause2: SceneComponent = ({ scene }) => (
   <>
     <QCard x={60} y={110} w={1300} k={3} />
-    <Grid gx={110} gy={520} sc={0.4} axes="none" />
+    <Grid gx={110} gy={520} sc={0.7} axes="none" />
     <Countdown scene={scene} seconds={5} x={1640} y={590} tick={TICK} />
   </>
 );
@@ -653,7 +654,9 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <Chip x={900} y={290} start={wf(scene, 0, 'power')} color={VIO} soft size={52}>power of three</Chip>
       <Chip x={900} y={400} start={wf(scene, 1, 'sixty-three')} color={GRN} size={56}>GCF 1: 63</Chip>
       <Chip x={900} y={500} start={wf(scene, 1, 'seven')} color={VIO} size={56}>GCF 3: 7</Chip>
-      <EqSplit x={900} y={630} parts={[[T`63`, wf(scene, 2, 'sixty-three')], [T`+\ 7`, wf(scene, 2, 'seven')], [T`+\ 1`, wf(scene, 2, 'one')], [T`=\ 71`, wf(scene, 3, 'seventy-one')]]} size={72} lastColor={OK} />
+      <Label x={900} y={602} start={wf(scene, 1, 'seven')} size={48} color={VIO} weight={800}>(1,1) (1,2) (2,1) (1,3)</Label>
+      <Label x={900} y={662} start={wf(scene, 1, 'seven')} size={48} color={VIO} weight={800}>(3,1) (2,3) (3,2)</Label>
+      <EqSplit x={900} y={750} parts={[[T`63`, wf(scene, 2, 'sixty-three')], [T`+\ 7`, wf(scene, 2, 'seven')], [T`+\ 1`, wf(scene, 2, 'one')], [T`=\ 71`, wf(scene, 3, 'seventy-one')]]} size={72} lastColor={OK} />
       <Chime start={lineEnd(scene, 3)} />
     </>
   );
@@ -709,8 +712,8 @@ export const Thumb: React.FC = () => {
     </span>
   );
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Where', 'Can It', <span key="l" style={{ color: RED }}>Land?</span>]}>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
+    <ThumbFrame chip="AMC 10 Practice" lines={['Reachable', 'or', <span key="l" style={{ color: RED }}>Not?</span>]}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22, marginTop: -30 }}>
         <svg width={10 * st + 50} height={10 * st + 50}>
           {ALL.map(([a, b]) => (
             <circle key={`${a}-${b}`} cx={36 + (a - 1) * st} cy={36 + (10 - b) * st} r={10} fill={GREY} />

@@ -36,7 +36,7 @@ Every trip's second arrow lands on the hub, so the hub points to itself!
 
 Ring one points at the hub, and ring two points at ring one. Nothing may point at ring two.
 
-And every picture like this works: two steps always reach the hub, and the hub stays put.
+Check any picture like this: two hops reach the hub, then it loops in place.
 
 Let's make a list. Say the hub is one, and place the other three numbers.
 
@@ -82,11 +82,11 @@ That's what you'd get if you skipped case two: one plus three is four, times fou
 
 Choice B, one over eight, is thirty-two out of two hundred fifty-six.
 
-That's what you'd get if case three never chose ring one: one plus six plus one, times four.
+That's what you'd get if case three forgot to pick the ring one number: one plus six plus one, times four.
 
 Choice D, three over sixteen, is forty-eight out of two hundred fifty-six.
 
-That's what you'd get if you skipped route two's minus one: twelve pairs times four.
+That's what you get if you skipped the minus one from the second method and forgot the four: twelve times four.
 
 Choice E, one over four, is sixty-four out of two hundred fifty-six.
 

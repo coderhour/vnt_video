@@ -1,0 +1,186 @@
+{
+ "title": "Swap Balls 4 Times: All Red Again? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Cosima's four random swaps: could you find the chance her three reds all return?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style puzzle, Box A starts with three red balls, and Box B with three blue balls.",
+    "Each step, pick one ball at random from each box, and swap the two balls.",
+    "After four steps, what's the chance that Box A holds all three reds again?",
+    "Twenty-five, twenty-nine, thirty-two, forty-one, or fifty, all over seven hundred twenty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Notice: a swap trades one ball for one ball, so each box always holds three balls.",
+    "We need all three reds back in Box A after exactly four swaps."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-state",
+   "chapter": "Solution 1: follow the red count",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's track just one number: how many reds are in Box A. It starts at three.",
+    "Say Box A has two reds. Then it has one blue, and Box B has one red and two blues.",
+    "To drop to one red, Box A gives a red, two out of three, and Box B a blue, two out of three: four ninths.",
+    "To climb to three reds, Box A gives its blue, and Box B gives its red. One third times one third, one ninth.",
+    "Every other swap keeps two reds: red for red, or blue for blue. One minus four ninths minus one ninth is four ninths."
+   ]
+  },
+  {
+   "id": "sol1-ends",
+   "hold": 0.5,
+   "lines": [
+    "Step one always leaves two reds: Box A has only reds to give, and Box B only blues.",
+    "Step four must climb from two to three: the one ninth move. So steps two and three go from two reds back to two."
+   ]
+  },
+  {
+   "id": "sol1-routes",
+   "hold": 1.0,
+   "lines": [
+    "Path one: up to three, then back down, for sure. One ninth times one is one ninth, or nine over eighty-one.",
+    "Path two: stay at two, twice. Four ninths times four ninths is sixteen over eighty-one.",
+    "Path three: down to one red, then back up. Box A gives a blue and Box B a red, two out of three each.",
+    "That's four ninths. Four ninths times four ninths is sixteen over eighty-one again.",
+    "Add the paths: nine plus sixteen plus sixteen is forty-one, over eighty-one.",
+    "Times the last step's one ninth, the chance is <short pause>",
+    "forty-one over seven hundred twenty-nine!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the swap pairs",
+   "hold": 0.8,
+   "lines": [
+    "Now with whole numbers. Each step has three times three, nine equally likely swaps.",
+    "Four steps give nine to the fourth, six thousand five hundred sixty one swap lists.",
+    "Step one: all nine swaps work. Step four: only one works. Steps two and three: count the good pairs out of eighty-one.",
+    "Up, then down: one swap up, then all nine swaps come back down. That's nine pairs.",
+    "Stay twice: four staying swaps each time, sixteen pairs. Down, then up: four times four, sixteen more.",
+    "Nine times forty-one times one is three hundred sixty-nine good lists out of six thousand five hundred sixty one.",
+    "Divide both by nine, and it's forty-one over seven hundred twenty-nine again.",
+    "When would you pick this one? When every swap is equally likely, and counting beats fractions."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Twenty-five over seven hundred twenty-nine leaves out one of the two sixteen paths. Nine plus sixteen is twenty-five.",
+    "If only red for red counts as staying, you land on twenty-nine over seven hundred twenty-nine.",
+    "Staying would be two ninths, and two ninths squared is four over eighty-one.",
+    "Nine plus four plus sixteen is twenty-nine. But blue for blue keeps two reds too!",
+    "Thirty-two forgets the trip up to three and back: sixteen plus sixteen. But Box A can be all red after step two!",
+    "Fifty is what you'd get if you said staying is one minus four ninths, five ninths, forgetting the climb to three.",
+    "Then five ninths squared is twenty-five over eighty-one, and nine plus twenty-five plus sixteen is fifty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: two reds, two blues",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now Box A holds two red balls, and Box B holds two blue balls.",
+    "Same random swaps, four steps. What's the chance Box A is all red again?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two reds, two blues: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Step one always leaves one red. The last step must climb from one red to two: one half times one half, one fourth.",
+    "From one red, dropping to zero is also one fourth, so staying is one half.",
+    "Up and back is one fourth. Stay twice is one half times one half, one fourth. Down and back, one fourth.",
+    "So the middle is three fourths. Times the last step's one fourth, the chance is <short pause>",
+    "three over sixteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: track the one number that matters, the reds in Box A, step by step.",
+    "Lock in the forced first and last steps, then add every path in between.",
+    "Try it tonight with two cups and six coins. Until next time, keep tracking!"
+   ]
+  }
+ ],
+ "captions": {
+  "Cosima's four random swaps: could you find the chance her three reds all return?": "Cosima's 4 random swaps: could you find the chance her 3 reds all return?",
+  "In this AMC 10-style puzzle, Box A starts with three red balls, and Box B with three blue balls.": "In this AMC 10-style puzzle, Box A starts with 3 red balls, and Box B with 3 blue balls.",
+  "After four steps, what's the chance that Box A holds all three reds again?": "After 4 steps, what's the chance that Box A holds all 3 reds again?",
+  "Twenty-five, twenty-nine, thirty-two, forty-one, or fifty, all over seven hundred twenty-nine?": "25, 29, 32, 41, or 50, all over 729?",
+  "Notice: a swap trades one ball for one ball, so each box always holds three balls.": "Notice: a swap trades 1 ball for 1 ball, so each box always holds 3 balls.",
+  "We need all three reds back in Box A after exactly four swaps.": "We need all 3 reds back in Box A after exactly 4 swaps.",
+  "Welcome back! Let's track just one number: how many reds are in Box A. It starts at three.": "Welcome back! Let's track just one number: how many reds are in Box A. It starts at 3.",
+  "Say Box A has two reds. Then it has one blue, and Box B has one red and two blues.": "Say Box A has 2 reds. Then it has 1 blue, and Box B has 1 red and 2 blues.",
+  "To climb to three reds, Box A gives its blue, and Box B gives its red. One third times one third, one ninth.": "To climb to 3 reds, Box A gives its blue, and Box B gives its red. 1/3 times 1/3, 1/9.",
+  "Path one: up to three, then back down, for sure. One ninth times one is one ninth, or nine over eighty-one.": "Path 1: up to 3, then back down, for sure. 1/9 times 1 is 1/9, or 9/81.",
+  "Path two: stay at two, twice. Four ninths times four ninths is sixteen over eighty-one.": "Path 2: stay at 2, twice. 4/9 times 4/9 is 16/81.",
+  "Add the paths: nine plus sixteen plus sixteen is forty-one, over eighty-one.": "Add the paths: 9 plus 16 plus 16 is 41, over 81.",
+  "Times the last step's one ninth, the chance is <short pause>": "Times the last step's 1/9, the chance is",
+  "forty-one over seven hundred twenty-nine!": "41/729!",
+  "Up, then down: one swap up, then all nine swaps come back down. That's nine pairs.": "Up, then down: 1 swap up, then all 9 swaps come back down. That's 9 pairs.",
+  "Stay twice: four staying swaps each time, sixteen pairs. Down, then up: four times four, sixteen more.": "Stay twice: 4 staying swaps each time, 16 pairs. Down, then up: 4 times 4, 16 more.",
+  "Nine times forty-one times one is three hundred sixty-nine good lists out of six thousand five hundred sixty one.": "9 times 41 times 1 is 369 good lists out of 6561.",
+  "Divide both by nine, and it's forty-one over seven hundred twenty-nine again.": "Divide both by 9, and it's 41/729 again.",
+  "Twenty-five over seven hundred twenty-nine leaves out one of the two sixteen paths. Nine plus sixteen is twenty-five.": "25/729 leaves out one of the two 16 paths. 9 plus 16 is 25.",
+  "Nine plus four plus sixteen is twenty-nine. But blue for blue keeps two reds too!": "9 plus 4 plus 16 is 29. But blue for blue keeps 2 reds too!",
+  "Fifty is what you'd get if you said staying is one minus four ninths, five ninths, forgetting the climb to three.": "50 is what you'd get if you said staying is 1 minus 4/9, 5/9, forgetting the climb to 3.",
+  "Then five ninths squared is twenty-five over eighty-one, and nine plus twenty-five plus sixteen is fifty.": "Then 5/9 squared is 25/81, and 9 plus 25 plus 16 is 50.",
+  "Your turn! Now Box A holds two red balls, and Box B holds two blue balls.": "Your turn! Now Box A holds 2 red balls, and Box B holds 2 blue balls.",
+  "Same random swaps, four steps. What's the chance Box A is all red again?": "Same random swaps, 4 steps. What's the chance Box A is all red again?",
+  "Step one always leaves one red. The last step must climb from one red to two: one half times one half, one fourth.": "Step 1 always leaves 1 red. The last step must climb from 1 red to 2: 1/2 times 1/2, 1/4.",
+  "From one red, dropping to zero is also one fourth, so staying is one half.": "From 1 red, dropping to 0 is also 1/4, so staying is 1/2.",
+  "Up and back is one fourth. Stay twice is one half times one half, one fourth. Down and back, one fourth.": "Up and back is 1/4. Stay twice is 1/2 times 1/2, 1/4. Down and back, 1/4.",
+  "So the middle is three fourths. Times the last step's one fourth, the chance is <short pause>": "So the middle is 3/4. Times the last step's 1/4, the chance is",
+  "three over sixteen!": "3/16!",
+  "Every other swap keeps two reds: red for red, or blue for blue. One minus four ninths minus one ninth is four ninths.": "Every other swap keeps 2 reds: red for red, or blue for blue. 1 minus 4/9 minus 1/9 is 4/9.",
+  "To drop to one red, Box A gives a red, two out of three, and Box B a blue, two out of three: four ninths.": "To drop to 1 red, Box A gives a red, 2 out of 3, and Box B a blue, 2 out of 3: 4/9.",
+  "Step one always leaves two reds: Box A has only reds to give, and Box B only blues.": "Step 1 always leaves 2 reds: Box A has only reds to give, and Box B only blues.",
+  "Step four must climb from two to three: the one ninth move. So steps two and three go from two reds back to two.": "Step 4 must climb from 2 to 3: the 1/9 move. So steps 2 and 3 go from 2 reds back to 2.",
+  "Path three: down to one red, then back up. Box A gives a blue and Box B a red, two out of three each.": "Path 3: down to 1 red, then back up. Box A gives a blue and Box B a red, 2 out of 3 each.",
+  "That's four ninths. Four ninths times four ninths is sixteen over eighty-one again.": "That's 4/9. 4/9 times 4/9 is 16/81 again.",
+  "Now with whole numbers. Each step has three times three, nine equally likely swaps.": "Now with whole numbers. Each step has 3 times 3, 9 equally likely swaps.",
+  "Four steps give nine to the fourth, six thousand five hundred sixty one swap lists.": "4 steps give 9 to the 4th, 6561 swap lists.",
+  "Step one: all nine swaps work. Step four: only one works. Steps two and three: count the good pairs out of eighty-one.": "Step 1: all 9 swaps work. Step 4: only 1 works. Steps 2 and 3: count the good pairs out of 81.",
+  "Thirty-two forgets the trip up to three and back: sixteen plus sixteen. But Box A can be all red after step two!": "32 forgets the trip up to 3 and back: 16 plus 16. But Box A can be all red after step 2!",
+  "If only red for red counts as staying, you land on twenty-nine over seven hundred twenty-nine.": "If only red for red counts as staying, you land on 29/729.",
+  "Staying would be two ninths, and two ninths squared is four over eighty-one.": "Staying would be 2/9, and 2/9 squared is 4/81."
+ }
+}

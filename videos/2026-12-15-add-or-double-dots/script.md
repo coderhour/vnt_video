@@ -2,7 +2,7 @@
 
 ## The question
 
-Ignatius's point only adds and doubles. How many grid dots can it reach? Guess!
+Ignatius's point only adds and doubles. How many grid dots can it reach? Pick a number!
 
 Hi, I'm Vantee.
 

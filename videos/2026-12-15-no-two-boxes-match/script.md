@@ -62,7 +62,7 @@ So every set hides a staircase of zero, one, two and three balls. That's six bal
 
 Nine balls are left, in columns that never get shorter. Now repeats are allowed!
 
-So we just split nine into at most four parts, and order doesn't matter.
+Some columns can be empty, so split nine into at most four parts. Order doesn't matter.
 
 One part: just nine. Two parts: eight and one, seven and two, six and three, five and four.
 

@@ -80,7 +80,11 @@ Choice C, two hundred sixteen, is what you'd get from three teams of seventy-two
 
 Drop seven by two, or six and seven by one each: same team. Count it twice, and you'd get three teams.
 
-Choice D, two hundred forty, matches each team all one hundred twenty ways, even with a bigger number on the bottom.
+Choice D, two hundred forty, matches each team every way.
+
+Five times four times three times two times one: one hundred twenty.
+
+But that lets a bigger number sit on the bottom.
 
 Choice E, two hundred eighty-eight, is what you'd get counting every pairing twice.
 
@@ -110,4 +114,4 @@ Twenty-four!
 
 The big idea: gaps add to top team minus bottom team. Then match, tightest number first.
 
-Deal out ten cards at home, and hunt for your own top teams. See you soon!
+Write one to ten on scraps of paper, and build your own top team. Catch you later!

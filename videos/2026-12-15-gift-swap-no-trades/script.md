@@ -2,7 +2,7 @@
 
 ## The question
 
-Honor's gift swap has two strict rules, yet over a thousand ways still work!
+Honor's gift swap has two banned moves, and over a thousand ways still work!
 
 Hi, I'm Vantee.
 
@@ -14,7 +14,7 @@ Choice A: one thousand fifty. Choice B: one thousand one hundred forty. Choice C
 
 Choice D: one thousand eight hundred fifty-four. Choice E: two thousand forty.
 
-Let's draw an arrow from each gift's owner to the person who gets it.
+Picture each handoff as an arrow: from the owner to the receiver.
 
 Everyone sends one arrow and gets one, so the arrows join up into loops.
 
@@ -76,7 +76,7 @@ One thousand eight hundred fifty-four counts every way where nobody gets their o
 
 But it still lets two people trade gifts, so it misses the second rule.
 
-One thousand fifty is what you'd get if you said four people have only three good ways, not six.
+One thousand fifty is what you'd get if, in the last step, four people had only three good ways.
 
 Then the second part is thirty times three, ninety, and nine hundred sixty plus ninety is one thousand fifty.
 
@@ -112,4 +112,4 @@ Six thousand three hundred!
 
 The big idea: turn the handoffs into arrows. They always form loops, so count by loop sizes.
 
-Next time you swap gifts, trace who gives to whom and find the loops. Happy swapping!
+At your next gift swap, trace who gives to whom and find the loops. Have fun swapping!

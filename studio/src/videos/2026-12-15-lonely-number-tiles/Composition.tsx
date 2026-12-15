@@ -250,10 +250,10 @@ const ChoiceRow: React.FC<{ x: number; y: number; sz: number; pulses?: number[];
         const p = pulses[i] === undefined ? 0 : Math.sin(Math.PI * Math.min(1, Math.max(0, (f - pulses[i]) / 26)));
         const green = i === 3 && f >= greenAt;
         const bad = hi && hi[0] === i && f >= hi[1];
-        const gp = green ? pop(f, greenAt) : 1;
+        const gp = green ? Math.max(1, pop(f, greenAt)) : 1;
         return (
           <div key={i} style={{ position: 'relative', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 10, background: green ? OK : bad ? '#fde3e3' : C.card, color: green ? '#fff' : C.ink,
-            border: `5px solid ${green ? OK : bad ? RED : p > 0.05 ? VIO : 'transparent'}`, borderRadius: 18, padding: '6px 22px', fontSize: 48, fontWeight: 800, boxShadow: '0 4px 14px rgba(30,40,80,0.08)', transform: `scale(${(1 + 0.1 * p) * Math.min(1.12, gp)})` }}>
+            border: `5px solid ${green ? OK : bad ? RED : p > 0.05 ? VIO : 'transparent'}`, borderRadius: 18, padding: '6px 22px', fontSize: 48, fontWeight: 800, boxShadow: '0 4px 14px rgba(30,40,80,0.08)', transform: `scale(${(1 + 0.1 * p) * Math.min(1.12, gp) * (green ? 1.1 : 1)})` }}>
             <span style={{ color: green ? '#fff' : bad ? RED : VIO, fontWeight: 900 }}>{LET[i]}</span>
             <Tex tex={fr(n, d)} size={sz} color={green ? '#fff' : bad ? RED : C.ink} />
             {green ? <span>✓</span> : null}
@@ -344,7 +344,7 @@ const Plan: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const L2 = at(scene, 1);
   const allRows = wf(scene, 0, 'all rows');
-  const chanceS = wf(scene, 1, 'add up');
+  const chanceS = wf(scene, 1, 'find each');
   return (
     <>
       {/* L1 */}
@@ -361,16 +361,16 @@ const Plan: SceneComponent = ({ scene }) => {
       {/* L2 */}
       <Label x={960} y={250} start={chanceS} size={56}>each number's chance of being lonely</Label>
       {ONE10.map((d, i) => {
-        const x0 = 960 - (10 * 100 + 9 * 40) / 2 + i * 140;
+        const x0 = 960 - (10 * 90 + 9 * 50) / 2 + i * 140;
         const s = chanceS + 8 + i * 5;
         return (
           <div key={i}>
-            <TileRow digits={[d]} cx={x0 + 50} y={360} ts={100} start={s} ring={{ 0: s }} />
-            {i < 9 && <Label x={x0 + 120} y={372} start={s + 3} size={80} color={C.ink}>+</Label>}
+            <TileRow digits={[d]} cx={x0 + 45} y={365} ts={90} start={s} ring={{ 0: s }} />
+            {i < 9 && <Label x={x0 + 115} y={370} start={s + 3} size={64} color={C.ink}>+</Label>}
           </div>
         );
       })}
-      <Chip x={960} y={560} center start={wf(scene, 1, 'works even')} color={VIO} soft size={52}>works even when they affect each other</Chip>
+      <Chip x={960} y={560} center start={wf(scene, 1, 'still works')} color={VIO} soft size={52}>still works when they're linked</Chip>
     </>
   );
 };
@@ -449,7 +449,7 @@ const Middle: SceneComponent = ({ scene }) => {
           <line x1={230} y1={470} x2={600} y2={330} stroke={MET} strokeWidth={6} strokeLinecap="round" />
           <line x1={230} y1={530} x2={600} y2={690} stroke={MET} strokeWidth={6} strokeLinecap="round" />
         </svg>
-        <Label x={290} y={215} center={false} start={wf(scene, 6, 'one over five')} size={48} color={GRN}>at an end</Label>
+        <Label x={100} y={205} center={false} start={wf(scene, 6, 'one over five')} size={48} color={GRN}>at an end</Label>
         <Eq x={290} y={265} start={wf(scene, 6, 'one over five')} tex={fr(1, 5)} color={GRN} />
         <Label x={290} y={775} center={false} start={wf(scene, 6, 'four over five')} size={48} color={VIO}>inside</Label>
         <Eq x={290} y={610} start={wf(scene, 6, 'four over five')} tex={fr(4, 5)} color={VIO} />
@@ -525,7 +525,7 @@ const Sol2: SceneComponent = ({ scene }) => {
       <Win from={L3} to={L5}>
         <TileRow digits={[5]} cx={200} y={150} ts={90} start={L3} ring={{ 0: 0 }} />
         <EqSplit x={400} y={170} parts={[[W('5 inside:'), wf(scene, 2, 'inside')], [fr(4, 5), wf(scene, 2, 'four over five')]]} lastColor={VIO} />
-        <EqSplit x={400} y={340} parts={[[W('exactly 4, 5, 6 pair:'), wf(scene, 2, 'exactly four')], [fr(1, 36), wf(scene, 2, 'one pair')]]} lastColor={VIO} />
+        <EqSplit x={400} y={340} parts={[[W('neighbors exactly 4 and 6:'), wf(scene, 2, 'exactly four')], [fr(1, 36), wf(scene, 2, 'one pair')]]} lastColor={VIO} />
         <EqSplit x={400} y={540} end={L5} parts={[[T`${fr(4, 5)} \times ${fr(1, 36)} =`, wf(scene, 3, 'four over five times')], [fr(1, 45), wf(scene, 3, 'is one')]]} lastColor={AMB} />
         <Chip x={1200} y={555} start={wf(scene, 3, 'is one')} color={AMB} soft size={48}>both at once</Chip>
       </Win>
@@ -555,19 +555,20 @@ const Traps: SceneComponent = ({ scene }) => {
   const [L1, L2, L3, L4] = [1, 2, 3, 4].map((i) => at(scene, i));
   const TS = 96;
   const cut = wf(scene, 1, 'but one and ten');
+  const LB = wf(scene, 1, 'fifty-six');
   return (
     <>
       <Card x={60} y={150} w={1800} h={520} start={0} />
-      <ChoiceRow x={150} y={695} sz={52} hi={[0, 0]} end={L1} />
-      <ChoiceRow x={150} y={695} sz={52} hi={[1, L1]} start={L1} end={L2} />
+      <ChoiceRow x={150} y={695} sz={52} hi={[0, 0]} end={LB} />
+      <ChoiceRow x={150} y={695} sz={52} hi={[1, LB]} start={LB} end={L2} />
       <ChoiceRow x={150} y={695} sz={52} hi={[2, L2]} start={L2} end={L3} />
       <ChoiceRow x={150} y={695} sz={52} hi={[4, L3]} start={L3} />
       {/* A */}
-      <Eq x={130} y={185} start={wf(scene, 0, 'one hundred fifty-four')} end={L1} tex={fr(154, 45)} color={RED} size={72} />
-      <Label x={420} y={205} center={false} start={wf(scene, 0, 'counts')} end={L1} size={52} color={RED}>counts the NOT lonely</Label>
-      <EqSplit x={130} y={400} end={L1} parts={[[T`${fr(154, 45)} +`, wf(scene, 0, 'plus')], [fr(296, 45), wf(scene, 0, 'our answer')], [T`= 10`, wf(scene, 0, 'ten')]]} lastColor={RED} />
+      <Eq x={130} y={185} start={wf(scene, 0, 'one hundred fifty-four')} end={LB} tex={fr(154, 45)} color={RED} size={72} />
+      <Label x={420} y={205} center={false} start={wf(scene, 0, 'counts')} end={LB} size={52} color={RED}>counts the NOT lonely</Label>
+      <EqSplit x={130} y={400} end={LB} parts={[[T`${fr(154, 45)} +`, wf(scene, 0, 'plus')], [fr(296, 45), wf(scene, 0, 'our answer')], [T`= 10`, wf(scene, 0, 'ten')]]} lastColor={RED} />
       {/* B */}
-      <Win from={L1} to={L2}>
+      <Win from={LB} to={L2}>
         <Eq x={130} y={185} start={wf(scene, 1, 'fifty-six')} tex={fr(56, 9)} color={RED} size={72} />
         {ONE10.map((d, i) => {
           const x0 = tileX(i, 10, TS, 40, 960);
@@ -618,10 +619,12 @@ const Traps: SceneComponent = ({ scene }) => {
         <Label x={440} y={180} start={wf(scene, 4, 'only true')} size={52} color={C.muted}>at an end</Label>
         <TileRow digits={[1, '?']} cx={440} y={270} ts={110} start={wf(scene, 4, 'only true')} ring={{ 0: 0 }} />
         <Eq x={440} y={430} center start={wf(scene, 4, 'at an end')} tex={fr(1, 9)} color={MET} />
-        <Label x={440} y={575} start={wf(scene, 4, 'at an end')} size={48} color={MET}>true here</Label>
+        <Label x={440} y={610} start={wf(scene, 4, 'at an end')} size={48} color={MET}>true here</Label>
         <Label x={1330} y={180} start={wf(scene, 4, 'inside')} size={52} color={VIO}>inside</Label>
         <TileRow digits={['?', 1, '?']} cx={1330} y={270} ts={110} start={wf(scene, 4, 'inside')} ring={{ 1: 0 }} />
-        <Eq x={1330} y={430} center start={wf(scene, 4, 'one over five')} tex={fr(1, 5)} color={OK} size={72} />
+        <Eq x={1180} y={430} center start={wf(scene, 4, 'two over nine')} tex={fr(2, 9)} color={VIO} />
+        <Eq x={1560} y={430} center start={wf(scene, 4, 'one over five')} tex={fr(1, 5)} color={OK} size={72} />
+        <Label x={1560} y={610} start={wf(scene, 4, 'one over five')} size={48} color={OK}>overall</Label>
       </Win>
     </>
   );
@@ -680,8 +683,10 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       </Win>
       {/* L4 */}
       <Win from={L4} to={L5}>
-        <EqSplit x={300} y={220} parts={[[fr(4, 3) + ' =', w(3, 'four over three')], [fr(20, 15), w(3, 'twenty over fifteen')]]} lastColor={GRN} />
-        <EqSplit x={300} y={420} parts={[[fr(2, 5) + T` \times 4 =`, w(3, 'four times two')], [fr(24, 15), w(3, 'twenty-four over fifteen')]]} lastColor={VIO} />
+        <EqSplit x={300} y={160} parts={[[fr(2, 3) + ' + ' + fr(2, 3) + ' =', w(3, 'four over three') - 25], [fr(4, 3), w(3, 'four over three')]]} lastColor={GRN} />
+        <TileRow digits={[1, 6]} cx={1450} y={170} ts={90} start={w(3, 'four over three') - 25} ring={{ 0: 0, 1: 0 }} />
+        <EqSplit x={300} y={330} parts={[[fr(4, 3) + ' =', w(3, 'four over three')], [fr(20, 15), w(3, 'twenty over fifteen')]]} lastColor={GRN} />
+        <EqSplit x={300} y={500} parts={[[fr(2, 5) + T` \times 4 =`, w(3, 'four times two')], [fr(24, 15), w(3, 'twenty-four over fifteen')]]} lastColor={VIO} />
       </Win>
       {/* L5 */}
       <Eq x={960} y={250} center start={L5 + 2} tex={fr(44, 15)} size={170} color={OK} />

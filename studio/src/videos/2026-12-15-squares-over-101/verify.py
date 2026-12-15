@@ -30,6 +30,11 @@ assert all(100 * k * k == 101 * k * k - k * k for k in range(1, 51))
 assert all((k * k % P + (10 * k) ** 2 % P) == 101 for k in range(1, 51))
 # 7 -> 70 -> mirror 31
 assert 7 * 10 == 70 and 101 - 70 == 31 and (49 % P) + (31 * 31 % P) == 101 and 31 * 31 % P == 70 * 70 % P
+# sol1-partners L6/L7: 7 -> 70 -> 31; 12 -> 120 -> 19 (take away 101); every k in 1..50 reaches a partner in 1..50
+assert 7 * 10 == 70 and 101 - 70 == 31 and 12 * 10 == 120 and 120 - 101 == 19
+assert 12 * 12 == 144 and 144 % 101 == 43 and 19 * 19 == 361 and 361 % 101 == 58 and 43 + 58 == 101
+assert 30 * 10 == 300 and 300 - 202 == 98 and 101 - 98 == 3 and 16 * 10 == 160 and 160 - 101 == 59 and 101 - 59 == 42
+assert all(((10 * k) % 101 if (10 * k) % 101 <= 50 else 101 - (10 * k) % 101) in range(1, 51) for k in range(1, 51))
 # fold partner map is a fixed-point-free involution on 1..50 -> 25 pairs
 def partner(k):
     m = 10 * k % P

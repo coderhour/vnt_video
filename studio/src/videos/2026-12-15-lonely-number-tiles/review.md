@@ -30,3 +30,15 @@ and the hook wording are unique in hooks.txt.
 8. **NICE** sol1-ends L4 mini-card: the red 9 at the far right has no label; add "danger" (48 px, red) under it, matching L1.
 9. **NICE** variant-answer L4: 4/3 = 20/15 appears without its "where from" (2/3 + 2/3). Add a row above it
    `\dfrac23 + \dfrac23 = \dfrac43` (tiles 1 and 6) at "four over three" (2/3 was said on L1, so nothing new appears).
+
+## Fixed
+1. done: narration "Inside, it's two over nine, so one over five overall"; verify.py asserts 2/9 inside and 1/5 overall (ALL OK); visual 2/9 violet + green 1/5 with "overall" label at x 1560.
+2. done: A card/choice highlight held to 'fifty-six'; B starts there.
+3. done: sol1-plan L1-L2 reworded (clean-card-pairs overlap removed); chip/cues re-keyed to 'find each' / 'still works'.
+4. done: label "neighbors exactly 4 and 6:".
+5. done: "at an end" tree label moved to x 100, y 205.
+6. done: green D chip scaled x1.1, no shrink.
+7. done: plan tiles 90 px with 50 px gap, "+" in clear space.
+8. done: "danger" label under the red 9 (already present, keyed to 'danger').
+9. done: row 2/3 + 2/3 = 4/3 with tiles 1 and 6 above 4/3 = 20/15.
+Also: voice check all lines match, words.json rebuilt, meta description chapters updated (3:13, 4:10, 4:49, 5:46), all stills sheets read.

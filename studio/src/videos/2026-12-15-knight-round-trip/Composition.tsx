@@ -319,7 +319,7 @@ const Question: SceneComponent = ({ scene }) => {
 const Asked: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const t1 = wf(scene, 0, 'two squares');
-  const t2 = wf(scene, 0, 'one square');
+  const t2 = wf(scene, 0, 'one sideways');
   const L2 = at(scene, 1);
   const lp = wf(scene, 1, 'closed loop');
   const legs: P[] = [[2, 2], [2, 4], [3, 4]];
@@ -330,7 +330,7 @@ const Asked: SceneComponent = ({ scene }) => {
         <Hops b={SMB} pts={legs} start={t1} per={t2 - t1 + 4} color={AMB} w={9} />
       </svg>
       <Label x={(px(SMB, 2) + px(SMB, 4)) / 2} y={py(SMB, 2) - 78} center start={t1 + 6} size={56} color={AMB} weight={900}>2</Label>
-      <Label x={px(SMB, 4) + 40} y={(py(SMB, 2) + py(SMB, 3)) / 2 - 30} start={t2} size={56} color={AMB} weight={900}>1</Label>
+      <Label x={px(SMB, 4) + 56} y={(py(SMB, 2) + py(SMB, 3)) / 2 - 30} start={t2} size={56} color={AMB} weight={900}>1</Label>
       <QCard x={680} y={170} w={1200} />
       <ChoiceRow x={680} y={548} />
       {f >= L2 && (
@@ -377,9 +377,9 @@ const PaintScene: SceneComponent = ({ scene }) => {
   const stepSegs: P[] = [[2, 2], [2, 3], [2, 4], [3, 4]];
   const s2 = wf(scene, 3, 'is three');
   const s3 = wf(scene, 3, 'such');
-  const s1 = wf(scene, 3, 'switches');
+  const s1 = wf(scene, 3, 'changes');
   const chips = [GFILL, PFILL, GFILL, PFILL];
-  const chipAt = [wf(scene, 3, 'step'), s1, s2, s3];
+  const chipAt = [wf(scene, 3, 'one square'), s1, s2, s3];
   return (
     <>
       <svg {...SVGP}>
@@ -560,7 +560,7 @@ const Sol2Scene: SceneComponent = ({ scene }) => {
       </Win>
       <Win from={L7} to={INF}>
         <Chip x={800} y={220} start={wf(scene, 6, 'when')} color={GRN} size={56}>When to use it</Chip>
-        <Label x={800} y={350} start={wf(scene, 6, 'ceiling')} size={56} w={1060}>fast ceiling: a knight loop never has an odd number of squares</Label>
+        <Label x={800} y={350} start={wf(scene, 6, 'ceiling')} size={56} w={660}>fast ceiling: a knight loop never has an odd number of squares</Label>
       </Win>
     </>
   );

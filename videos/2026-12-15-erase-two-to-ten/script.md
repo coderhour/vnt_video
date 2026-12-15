@@ -24,7 +24,7 @@ Comment your answer, then pause the video and give it a go!
 
 ## Solution 1: a score that multiplies
 
-Welcome back! Let's give each number a score: one minus the number, over one plus the number.
+Welcome back! Give every number a score: one minus the number, over one plus the number.
 
 The number two scores minus one over three. The number three scores minus two over four.
 

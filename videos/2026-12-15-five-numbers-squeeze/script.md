@@ -2,7 +2,7 @@
 
 ## The question
 
-Cedric's five numbers cancel out to zero, yet their squares still make thirty!
+Add Cedric's five numbers: zero. Add their squares: thirty!
 
 Hi, I'm Vantee.
 
@@ -34,7 +34,7 @@ Keep pushing until one of them hits an end. So at most one number stays inside.
 
 Slide that last one to the end that helps most, then shift all five together, back to a zero sum.
 
-Shifting all five keeps D the same, and the squares don't drop. So every number sits at an end!
+Shifting keeps D the same, and the squares end no lower. So every number sits at an end!
 
 Five numbers at two ends: one and four, or two and three. Three and two is just the mirror image.
 
@@ -74,11 +74,11 @@ When would you pick this one? On a timed test: one quick floor, plus one example
 
 ## Common traps
 
-Choice B, twenty-four, splits the five numbers evenly: two and a half at each end.
+Choice B, twenty-four, is what you'd get splitting five numbers evenly: two and a half at each end.
 
 This requires ends at plus and minus root six. But five numbers can't split in half.
 
-Choice D, thirty, puts two numbers at each end and one at zero.
+Choice D, thirty, is what you'd get with two numbers at each end and one at zero.
 
 Then four times the square of an end is thirty, and D squared is also thirty. The middle number wastes its square.
 

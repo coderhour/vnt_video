@@ -333,9 +333,9 @@ const Circle: React.FC<{ x: number; y: number; start: number; end?: number; bg: 
 // ---------- intro ----------
 const Intro: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const s0 = wf(scene, 0, 'count');
-  const pill = wf(scene, 0, 'multiple');
-  const nums = wf(scene, 0, 'grids');
+  const s0 = wf(scene, 0, 'eight');
+  const pill = wf(scene, 0, 'multiples');
+  const nums = wf(scene, 0, 'must');
   return (
     <>
       <Grid cx={960} cy={450} cell={180} />
@@ -375,7 +375,8 @@ const Asked: SceneComponent = ({ scene }) => {
   const GX = 1640, GY = 690, GC_ = 90;
   const t = (p: string, o = 0) => wf(scene, 0, p, 0, o);
   const rp = t('numbers');
-  const cells: GC[] = [4, 4, 1].map((v, i) => ({ s: [{ t: String(v), fg: C.ink, at: t('repeat') + i * 5 }] }));
+  const rep0 = t('numbers');
+  const cells: GC[] = [4, 4, 1].map((v, i) => ({ s: [{ t: String(v), fg: C.ink, at: rep0 + i * 5 }] }));
   return (
     <>
       <QCard x={60} y={130} w={1800} sz={48} />
@@ -593,7 +594,6 @@ const Sol2: SceneComponent = ({ scene }) => {
   const cells: GC[] = Array.from({ length: 9 }, () => ({}));
   fill.forEach(([k, a]) => { cells[k] = { s: [rem(EX[k], a)] }; });
   const lw: [number, number, number][] = [[0, 0, 46], [3, 46, 93], [6, 93, 147], [7, 147, 200]];
-  const named = ['top row: right step', 'left column: down step', 'diagonal: right + down', 'rising: right − down'];
   const allBars = Array.from({ length: 8 }, (_, i) => t(4, 'multiple') + i * 8);
   const rows = [0, 1, 2].map((i) => 58 + i * 24);
   return (
@@ -617,7 +617,6 @@ const Sol2: SceneComponent = ({ scene }) => {
       {lw.map(([ln, a, b], i) => (
         <Bar key={ln} cx={GX} cy={GY} cell={GCE} line={ln} start={L(3) + a} end={L(3) + b} color={AMB} />
       ))}
-      {named.map((s, i) => <Label key={i} x={NX} y={540} center={false} size={52} color={AMB} start={L(3) + lw[i][1]} end={L(3) + lw[i][2]}>{s}</Label>)}
       <Chip x={NX} y={260} start={t(3, 'start')} end={L(4)} color={GRN} soft size={52}>start</Chip>
       <Chip x={NX} y={350} start={t(3, 'start', 0, 0, 1)} end={L(4)} color={GRN} soft size={52}>start + step</Chip>
       <Chip x={NX} y={440} start={t(3, 'start', 0, 0, 2)} end={L(4)} color={GRN} soft size={52}>start + 2 steps</Chip>
@@ -681,15 +680,15 @@ const Traps: SceneComponent = ({ scene }) => {
         <Win from={L(2)} to={L(3)}>
           <Mini x={70} y={600} g={EX} size={150} line={7} lineColor={RED} lineAt={t(2, 'second diagonal')} start={t(2, 'second diagonal')} />
           <Label x={270} y={610} center={false} size={60} color={RED} start={t(2, 'cut')}>÷ 3 ?</Label>
-          <EqSplit x={270} y={700} color={RED} parts={[[T`27 \div 3`, t(2, 'count')], [T`= 9 \text{ grids?}`, t(2, 'three')]]} />
+          <EqSplit x={270} y={700} color={RED} parts={[[T`27 \div 3`, t(2, 'count')]]} />
         </Win>
         <Win from={L(3)} to={INF}>
-          <Label x={70} y={560} center={false} size={52} color={RED} start={t(3, 'nine')}>9 remainder grids?</Label>
-          <EqSplit x={70} y={622} color={RED} parts={[[T`512`, t(3, 'five hundred')], [T`+ 2`, t(3, 'two')], [T`+ 6 \times 8`, t(3, 'six')], [T`= 562`, t(3, 'eight', 0, 8)]]} />
-          <Strike x={60} y={660} w={560} start={t(3, 'comes')} />
-          <Mini x={70} y={715} g={EX} size={110} line={7} lineColor={OK} lineAt={t(3, 'comes')} start={t(3, 'rule')} />
-          <Chip x={220} y={700} start={t(3, 'free')} color={OK} soft size={52}>comes free</Chip>
-          <Chip x={220} y={766} start={t(3, 'free', 0, 20)} color={OK} size={52}>27 grids, not 9</Chip>
+          <Label x={70} y={590} center={false} size={52} color={RED} start={t(3, 'nine')}>9 remainder grids?</Label>
+          <EqSplit x={70} y={650} color={RED} parts={[[T`512`, t(3, 'five hundred')], [T`+ 2`, t(3, 'two')], [T`+ 6 \times 8`, t(3, 'six')], [T`= 562`, t(3, 'eight', 0, 8)]]} />
+          <Strike x={60} y={690} w={660} start={t(3, 'comes')} />
+          <Mini x={70} y={740} g={EX} size={96} line={7} lineColor={OK} lineAt={t(3, 'comes')} start={t(3, 'rule')} />
+          <Chip x={220} y={735} start={t(3, 'free')} end={t(3, 'free', 0, 20)} color={OK} soft size={52}>comes free</Chip>
+          <Chip x={220} y={735} start={t(3, 'free', 0, 20)} color={OK} size={52}>27 grids, not 9</Chip>
         </Win>
       </TCard>
       {/* E, 720 */}
@@ -745,7 +744,7 @@ const VarAnswer: SceneComponent = ({ scene }) => {
   const ZX = 1620, ZY = 570, ZC = 160;
   const v5 = t(0, 'two and five');
   const one4 = t(2, 'ones'), two5 = t(2, 'twos');
-  const zc: GC[] = EX.map((r) => ({ s: [rem(r, L(2)), ...(r === 1 ? [{ t: '1 or 4', bg: GRN, fg: '#fff', at: one4, fs: 48 }] : r === 2 ? [{ t: '2 or 5', bg: VIO, fg: '#fff', at: two5, fs: 48 }] : [])] }));
+  const zc: GC[] = EX.map((r) => ({ s: [rem(r, L(2)), ...(r === 1 ? [{ t: '1 or 4', bg: GRN, fg: '#fff', at: one4, fs: 48 }] : r === 2 ? [{ t: '2 or 5', bg: VIO, fg: '#fff', at: two5, fs: 48 }] : [{ t: '3', bg: RCOL[0], fg: '#fff', at: one4, fs: 70 }])] }));
   const end5 = lineEnd(scene, 5);
   const rowY = (k: number) => WY + k * WP + 18;
   const fr = (k: number, c: string, a: number, b: number) => <Frame x={WX - 10} y={WY + k * WP - 10} w={WS_ + 20} h={WS_ + 20} color={c} start={a} end={b} />;
@@ -768,8 +767,8 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <Win from={L(2)} to={L(3)}>
         <Grid cx={ZX} cy={ZY} cell={ZC} cells={zc} />
         <EqSplit x={100} y={600} parts={[[T`8 \times 8`, t(2, 'eight times')], [T`= 64`, t(2, 'sixty-four')]]} />
-        <Chip x={100} y={700} start={t(2, 'three', 0, 0, 0)} color={GRN} size={52}>3 × 1 or 4</Chip>
-        <Chip x={560} y={700} start={t(2, 'three', 0, 0, 1)} color={VIO} size={52}>3 × 2 or 5</Chip>
+        <Chip x={100} y={700} start={t(2, 'three', 0, 0, 0)} color={GRN} size={52}>3 ones</Chip>
+        <Chip x={560} y={700} start={t(2, 'three', 0, 0, 1)} color={VIO} size={52}>3 twos</Chip>
       </Win>
       {/* L4 */}
       <Win from={L(3)} to={L(4)}>

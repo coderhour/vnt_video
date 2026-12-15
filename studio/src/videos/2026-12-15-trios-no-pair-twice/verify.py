@@ -94,3 +94,19 @@ assert all(not valid(fano_c + [t]) for t in combinations(range(1, 9), 3) if t no
 # pre-pause example trios {1,2,4} and {1,3,5} share only 1
 assert valid([(1, 2, 4), (1, 3, 5)])
 print("figure checks pass")
+
+# --- numbers added by the review fixes ---
+# build: "its pairs are one, two, and three steps apart": {1,2,4} has gaps 1,2 and 1->4 = 3; turning it 8 times uses each distance 8 times
+d = lambda a, b: min((a - b) % 8, (b - a) % 8)
+assert sorted(d(a, b) for a, b in combinations((1, 2, 4), 2)) == [1, 2, 3]
+from collections import Counter
+cnt = Counter(d(a, b) for t in circ for a, b in combinations(t, 2))
+assert cnt == {1: 8, 2: 8, 3: 8}                  # every distance-1/2/3 pair exactly once (8 of each), 24 pairs in all
+assert 8 * 4 // 2 == 16 and len(unused) == 4      # only the 4 straight-across pairs (distance 4) are left
+# sol2: "four trios need eight partners, but there are only seven"
+assert 4 * 2 == 8 > 8 - 1 == 7
+# variant: "six numbers make fifteen pairs; fifteen over three is five, but four is the real limit"
+assert comb(6, 2) == 15 and 15 // 3 == 5 and m6 == 4 < 5
+# traps: "any trio with eight needs two of one to seven, and that pair is used" (Fano uses every pair of 1..7)
+assert all(p in {q for t in fano for q in combinations(t, 2)} for p in combinations(range(1, 8), 2))
+print("review-fix checks pass")

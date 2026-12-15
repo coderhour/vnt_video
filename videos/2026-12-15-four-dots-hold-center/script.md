@@ -14,7 +14,7 @@ For how many choices is the center strictly inside the quadrilateral with these 
 
 Thirty-one, eighty-one, ninety-three, ninety-nine, or one hundred five?
 
-Careful: it's a circle, so the twelfth point and the first are neighbors too.
+The circle wraps around: point twelve sits right next to point one.
 
 Strictly inside means the center can't sit on a side. It must be truly inside.
 
@@ -32,7 +32,7 @@ Together they always make one full lap: twelve steps. No neighbors means every g
 
 Now the center. Each side of the shape cuts off an arc, and that arc is one gap.
 
-Half the circle is six steps. A shorter gap keeps the center on the inside of its side.
+Half the circle is six steps. With a shorter gap, that side passes the center by.
 
 A gap of exactly six makes that side a diameter. The center lands right on it. Not allowed!
 
@@ -48,7 +48,7 @@ With no five, try fours: four, four, two, two, and four, three, three, two. Or a
 
 Order matters, because we walk around. Five, three, two, two can be ordered twelve ways.
 
-Four, four, two, two: six ways. Four, three, three, two: twelve ways. All threes: just one.
+Four, four, two, two: six ways. Four, three, three, two: twelve, like before. All threes: just one.
 
 Twelve plus six plus twelve plus one is thirty-one gap lists.
 

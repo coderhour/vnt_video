@@ -439,10 +439,7 @@ const Team1: SceneComponent = ({ scene }) => {
         <Ln key={k} a={[SX(ox, 0), TOPY + 44]} b={[SX(ox, k), BOTY - 44]} color={GRN} start={line(k)} settle={45} end={L4} />
       ))}
       {[3, 4].map((k) => (
-        <div key={k}>
-          <Ln a={[SX(ox, 0), TOPY + 44]} b={[SX(ox, k), BOTY - 44]} color={RED} dash start={wd(scene, 2, 'only')} end={L4} w={5} />
-          <Label x={(SX(ox, 0) + SX(ox, k)) / 2} y={(TOPY + BOTY) / 2 - 30} size={56} color={RED} weight={900} start={wd(scene, 2, 'only') + 8} end={L4}>✗</Label>
-        </div>
+        <Label key={k} x={SX(ox, k)} y={BOTY + 50} size={72} color={RED} weight={900} start={wd(scene, 2, 'only') + 8 * (k - 3)} end={L4}>✗</Label>
       ))}
       <Chip x={mid} y={530} center start={wd(scene, 2, 'choices')} end={L5} color={GRN} soft size={56}>3 choices</Chip>
       {/* L4: seven to ten take the other four */}
@@ -567,8 +564,8 @@ const Sol2: SceneComponent = ({ scene }) => {
 // ---------- traps ----------
 const Traps: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4);
-  const redAt = { 1: wd(scene, 0, 'ninety-two'), 2: wd(scene, 1, 'sixteen'), 3: wd(scene, 3, 'forty'), 4: wd(scene, 4, 'eighty-eight') };
+  const L2 = at(scene, 1), L3 = at(scene, 2), L4 = at(scene, 3), L4b = at(scene, 4), L4c = at(scene, 5), L5 = at(scene, 6);
+  const redAt = { 1: wd(scene, 0, 'ninety-two'), 2: wd(scene, 1, 'sixteen'), 3: wd(scene, 3, 'forty'), 4: wd(scene, 6, 'eighty-eight') };
   const m = (s: string, c = MET) => <Tex tex={s} size={56} color={c} />;
   const rx = (i: number) => 210 + 130 * i;
   return (
@@ -576,12 +573,11 @@ const Traps: SceneComponent = ({ scene }) => {
       <ChoiceRow x={60} y={125} redAt={redAt} />
       <Card x={100} y={230} w={1700} h={600} start={0} />
       {/* B */}
-      <EqSplit x={150} y={290} end={L2} size={96} parts={[[m(T`2 \times`), wd(scene, 0, 'four')], [<Tex key="4" tex="4" size={96} color={RED} />, wd(scene, 0, 'four')], [m(T`\times 24 =`), wd(scene, 0, 'four')], [<Tex key="192" tex="192" size={72} color={RED} />, wd(scene, 0, 'four', 0, 8)]]} />
-      <Label x={150} y={460} center={false} size={56} color={RED} start={wd(scene, 0, 'four', 0, 4)} end={L2}>tight number: 4 partners</Label>
-      <Strike x={140} y={487} w={700} start={wd(scene, 0, 'not')} end={L2} />
+      <EqSplit x={150} y={290} end={L2} size={96} parts={[[m(T`2 \times`), wd(scene, 0, 'one')], [<Tex key="4" tex="4" size={96} color={RED} />, wd(scene, 0, 'four')], [m(T`\times 24 =`), wd(scene, 0, 'four')], [<Tex key="192" tex="192" size={72} color={RED} />, wd(scene, 0, 'four', 0, 8)]]} />
+      <Label x={150} y={460} center={false} size={56} color={C.ink} start={wd(scene, 0, 'four', 0, 4)} end={L2}>tight number: <span style={{ color: RED }}>4 partners</span></Label>
       <Chip x={150} y={560} start={wd(scene, 0, 'three')} end={L2} color={OK} soft size={56}>should be 3</Chip>
       {/* C */}
-      <EqSplit x={150} y={290} end={L3} size={96} parts={[[T`3 \times`, wd(scene, 1, 'three')], [T`72`, wd(scene, 1, 'seventy-two')], [T`= 216`, wd(scene, 1, 'seventy-two', 0, 8)]]} />
+      <EqSplit x={150} y={290} end={L3} size={96} parts={[[T`3 \times`, wd(scene, 1, 'two')], [T`72`, wd(scene, 1, 'seventy-two')], [T`= 216`, wd(scene, 1, 'seventy-two', 0, 8)]]} />
       <Label x={150} y={460} center={false} size={64} color={RED} start={wd(scene, 1, 'teams')} end={L3}>3 teams?</Label>
       <Strike x={140} y={497} w={320} start={wd(scene, 1, 'seventy-two', 0, 8)} end={L3} />
       {/* same team counted twice */}
@@ -598,16 +594,19 @@ const Traps: SceneComponent = ({ scene }) => {
       )}
       <Label x={1300} y={470} center={false} size={56} color={RED} start={wd(scene, 2, 'three')} end={L4}>3 teams?</Label>
       {/* D */}
-      <EqSplit x={150} y={290} end={L5} size={96} parts={[[T`2 \times`, wd(scene, 3, 'matches')], [T`120`, wd(scene, 3, 'one')], [T`= 240`, wd(scene, 3, 'one', 0, 8)]]} />
-      <Tok x={260} y={470} v={4} c="top" start={wd(scene, 3, 'even')} end={L5} />
-      <Tok x={260} y={620} v={6} c="bot" start={wd(scene, 3, 'even')} end={L5} />
-      <Label x={330} y={505} center={false} size={96} color={RED} weight={900} start={wd(scene, 3, 'bigger')} end={L5}>✗</Label>
-      <Label x={470} y={525} center={false} size={56} color={C.ink} start={wd(scene, 3, 'bigger')} end={L5}>
+      <EqSplit x={150} y={290} end={L4b} size={96} parts={[[T`240 =`, wd(scene, 3, 'two')], [T`2 \times`, wd(scene, 3, 'each')], [T`\text{every way}`, wd(scene, 3, 'every')]]} />
+      <EqSplit x={150} y={290} end={L4c} size={96} parts={[[T`5 \times`, wd(scene, 4, 'five')], [T`4 \times`, wd(scene, 4, 'four')], [T`3 \times`, wd(scene, 4, 'three')], [T`2 \times`, wd(scene, 4, 'two')], [T`1 =`, wd(scene, 4, 'one')], [T`120`, wd(scene, 4, 'hundred')]]} />
+      <EqSplit x={150} y={430} end={L4c} size={96} parts={[[T`2 \times 120 = 240`, wd(scene, 4, 'hundred', 0, 10)]]} />
+      <EqSplit x={150} y={290} end={L5} size={96} parts={[[T`2 \times 120 = 240`, L4c]]} />
+      <Tok x={260} y={470} v={4} c="top" start={wd(scene, 5, 'sit')} end={L5} />
+      <Tok x={260} y={620} v={6} c="bot" start={wd(scene, 5, 'sit')} end={L5} />
+      <Label x={330} y={505} center={false} size={96} color={RED} weight={900} start={wd(scene, 5, 'bottom')} end={L5}>✗</Label>
+      <Label x={470} y={525} center={false} size={56} color={C.ink} start={wd(scene, 5, 'bottom')} end={L5}>
         <span>6 − 4, not </span><span style={{ color: RED, textDecoration: 'line-through' }}>4 − 6</span>
       </Label>
       {/* E */}
-      <EqSplit x={150} y={290} size={96} parts={[[T`2 \times`, wd(scene, 4, 'counting')], [T`144`, wd(scene, 4, 'pairing')], [T`= 288`, wd(scene, 4, 'twice')]]} />
-      <Label x={150} y={460} center={false} size={56} color={RED} start={wd(scene, 4, 'twice')}>each pairing twice</Label>
+      <EqSplit x={150} y={290} size={96} parts={[[T`2 \times`, wd(scene, 6, 'counting')], [T`144`, wd(scene, 6, 'pairing')], [T`= 288`, wd(scene, 6, 'twice')]]} />
+      <Label x={150} y={460} center={false} size={56} color={RED} start={wd(scene, 6, 'twice')}>each pairing twice</Label>
     </>
   );
 };
@@ -689,7 +688,7 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <EqSplit x={1000} y={550} lastColor={OK} parts={[[T`2 \times 6 =`, wd(scene, 3, 'then')], [T`12`, wd(scene, 3, 'twelve')]]} />
       {/* L5-L6 */}
       <EqSplit x={100} y={670} size={104} lastColor={OK} parts={[[T`12`, wd(scene, 4, 'twelve')], [T`+`, wd(scene, 4, 'plus')], [T`12`, wd(scene, 4, 'twelve', 1)], [T`= 24`, L6]]} />
-      <Confetti x={700} y={720} start={end} seed={9} />
+      <Confetti x={1550} y={700} start={end} seed={9} />
       <Chime start={end} />
     </>
   );
@@ -700,7 +699,7 @@ const Recap: SceneComponent = ({ scene }) => (
   <>
     <EqSplit x={960} y={300} center size={72} parts={[[T`\text{gaps total} =`, wd(scene, 0, 'gaps')], [TOP + T`-` + BOT, wd(scene, 0, 'top')]]} />
     <Chip x={960} y={500} center start={wd(scene, 0, 'match')} color={GRN} soft size={60}>Count matches: tightest number first</Chip>
-    <SignOff start={at(scene, 1, 0.1)} text="Deal out ten cards at home, and hunt for your own top teams. See you soon!" />
+    <SignOff start={at(scene, 1, 0.1)} text="Write 1 to 10 on scraps, and build your own top team!" />
   </>
 );
 
@@ -727,7 +726,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`): the token row with five "?" arcs and a "= 21" badge. No answer, no choices.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={['Hit 21', <span key="u" style={{ color: RED }}>Exactly?</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={['Hit It', <span key="u" style={{ color: RED }}>Exactly?</span>]}>
     <div style={{ position: 'relative', width: 660, height: 560 }}>
       <svg width={660} height={560} style={{ position: 'absolute', left: 0, top: 0 }}>
         {[0, 2, 4, 6, 8].map((k) => {
@@ -736,10 +735,10 @@ export const Thumb: React.FC = () => (
         })}
       </svg>
       {[0, 2, 4, 6, 8].map((k) => (
-        <div key={k} style={{ position: 'absolute', left: 36 + 66 * k + 33 - 30, top: 190 - 30, width: 60, height: 60, borderRadius: 30, background: '#fff', border: `6px solid ${VIO}`, color: VIO, fontSize: 44, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>?</div>
+        <div key={k} style={{ position: 'absolute', left: 36 + 66 * k + 33 - 26, top: 190 - 26, width: 52, height: 52, borderRadius: 26, background: '#fff', border: `6px solid ${VIO}`, color: VIO, fontSize: 36, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>?</div>
       ))}
       {Array.from({ length: 10 }, (_, k) => (
-        <div key={k} style={{ position: 'absolute', left: 36 + 66 * k - 30, top: 330, width: 60, height: 60, borderRadius: 30, boxSizing: 'border-box', background: '#fff', border: '5px solid #cfd4e2', color: C.ink, fontSize: 36, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{k + 1}</div>
+        <div key={k} style={{ position: 'absolute', left: 36 + 66 * k - 32, top: 330, width: 64, height: 64, borderRadius: 32, boxSizing: 'border-box', background: '#fff', border: '5px solid #cfd4e2', color: C.ink, fontSize: 40, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{k + 1}</div>
       ))}
       <div style={{ position: 'absolute', left: 330, top: 440, transform: 'translateX(-50%) rotate(-4deg)', background: AMB, color: '#fff', borderRadius: 999, padding: '4px 48px', fontSize: 100, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(30,40,80,0.2)' }}>= 21</div>
     </div>

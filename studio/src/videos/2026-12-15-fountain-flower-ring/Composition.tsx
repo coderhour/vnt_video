@@ -172,14 +172,14 @@ const Flower: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (
 );
 /** Point on boundary b (between bed b and bed b+1, 0-based) of an n-ring. */
 const bpt = (cx: number, cy: number, s: number, n: number, b: number, r = 215): [number, number] => pol(cx, cy, r * s, -90 + b * (360 / n) + 180 / n);
-const Neq: React.FC<{ x: number; y: number; start: number; color?: string; size?: number }> = ({ x, y, start, color = C.ink, size = 48 }) => {
+const Neq: React.FC<{ x: number; y: number; start: number; color?: string; size?: number; sym?: string }> = ({ x, y, start, color = C.ink, size = 48, sym = '≠' }) => {
   const f = useCurrentFrame();
   if (f < start) return null;
   const p = Math.min(1.1, pop(f, start));
   return (
     <g transform={`translate(${x} ${y}) scale(${p})`}>
       <circle r={size * 0.62} fill="#fff" stroke={color} strokeWidth={5} />
-      <text fontSize={size} fontWeight={900} fill={color} textAnchor="middle" dominantBaseline="central">≠</text>
+      <text fontSize={size} fontWeight={900} fill={color} textAnchor="middle" dominantBaseline="central">{sym}</text>
     </g>
   );
 };
@@ -495,7 +495,7 @@ const FourScene: SceneComponent = ({ scene }) => (
     <Ring {...RING} keys={[[0, 'RTSBRTST']]} />
     <Legend x={1110} y={110} />
     <LedgerCard />
-    <EqSplit x={1000} y={470} size={64} parts={[[T`k = 4:`, wf(scene, 0, 'four')], [T`3^8`, wf(scene, 0, 'eighth', 0, -6)], [T`+\,3`, wf(scene, 0, 'plus')]]} />
+    <EqSplit x={1000} y={470} size={64} parts={[[T`k = 4 \;\Rightarrow\;`, wf(scene, 0, 'four')], [T`3^8`, wf(scene, 0, 'eighth', 0, -6)], [T`+\,3`, wf(scene, 0, 'plus')]]} />
     <EqSplit x={1000} y={570} size={64} parts={[[T`= 6561`, wf(scene, 1, 'sixty-one')], [T`+\,3`, wf(scene, 1, 'plus')], [T`= 6564`, wf(scene, 1, 'sixty-four')]]} />
     <Ent i={0} start={wf(scene, 1, 'rings')} tex={T`+\,6564`} note="rings, neighbors differ" />
   </>
@@ -512,7 +512,7 @@ const Miss: SceneComponent = ({ scene }) => {
       <Chip x={600} y={745} center start={s1} end={L3} color={VIO} soft size={48}>skips bluebells</Chip>
       <LedgerCard />
       <Ent i={0} start={0} tex={T`+\,6564`} note="rings, neighbors differ" />
-      <EqSplit x={1000} y={470} size={64} parts={[[T`k = 3:`, wf(scene, 1, 'three')], [T`2^8`, wf(scene, 1, 'eighth', 0, -6)], [T`+\,2`, wf(scene, 1, 'plus')], [T`= 258`, wf(scene, 1, 'fifty-eight')]]} />
+      <EqSplit x={1000} y={470} size={64} parts={[[T`k = 3 \;\Rightarrow\;`, wf(scene, 1, 'three')], [T`2^8`, wf(scene, 1, 'eighth', 0, -6)], [T`+\,2`, wf(scene, 1, 'plus')], [T`= 258`, wf(scene, 1, 'fifty-eight')]]} />
       <EqSplit x={1000} y={570} size={64} parts={[[T`4 \times 258`, wf(scene, 2, 'four', 0, 0, 1)], [T`= 1032`, wf(scene, 2, 'thirty-two')]]} />
       <Chip x={1640} y={563} start={L3 + sk[3]} color={VIO} size={52}>× 4</Chip>
       <Ent i={1} start={wf(scene, 2, 'thirty-two')} tex={T`-\,1032`} color={RED} note="taken away" />
@@ -560,7 +560,7 @@ const AddBack: SceneComponent = ({ scene }) => {
       <Ent i={2} start={wf(scene, 2, 'six', 0, 0, 1)} parts={[[T`+\,6 \times 2`, wf(scene, 2, 'six', 0, 0, 1)], [T`= 12`, wf(scene, 2, 'twelve')]]} color={OK} />
       {/* L4: one kind */}
       <Ring cx={1230} cy={705} s={0.45} keys={[[0, 'RRRRRRRR']]} start={wf(scene, 3, 'one', 0, 0, 0)} end={INF}>
-        {Array.from({ length: 8 }, (_, b) => <Neq key={b} x={bpt(1230, 705, 0.45, 8, b)[0]} y={bpt(1230, 705, 0.45, 8, b)[1]} start={wf(scene, 3, 'every') + b * 5} color={RED} size={48} />)}
+        {Array.from({ length: 8 }, (_, b) => <Neq key={b} sym="=" x={bpt(1230, 705, 0.45, 8, b)[0]} y={bpt(1230, 705, 0.45, 8, b)[1]} start={wf(scene, 3, 'every') + b * 5} color={RED} size={48} />)}
         <line x1={1135} y1={610} x2={1325} y2={800} stroke={RED} strokeWidth={14} strokeLinecap="round" opacity={ease(f, wf(scene, 3, 'there'), 10)} />
         <line x1={1325} y1={610} x2={1135} y2={800} stroke={RED} strokeWidth={14} strokeLinecap="round" opacity={ease(f, wf(scene, 3, 'there'), 10)} />
       </Ring>
@@ -657,14 +657,14 @@ const Traps: SceneComponent = ({ scene }) => {
       {/* L1 D */}
       <Win from={0} to={Ls[1]}>
         <Ring cx={rx} cy={ry} s={rs} keys={[[0, 'RTSRTSRT']]} />
-        <Chip x={rx} y={ry + 235} center start={wf(scene, 0, 'forgets')} color={RED} size={48}>only 3 kinds!</Chip>
+        <Chip x={rx} y={ry + 195} center start={wf(scene, 0, 'forgets')} color={RED} size={48}>only 3 kinds!</Chip>
         <Label x={880} y={430} center={false} w={880} size={52} color={C.ink} weight={800} start={wf(scene, 0, 'forgets')}>Counts every ring with neighbors different, even ones that skip a kind.</Label>
         <Label x={880} y={650} center={false} size={52} color={RED} weight={900} start={wf(scene, 0, 'four')}>all 4 kinds not required</Label>
       </Win>
       {/* L2 A */}
       <Win from={Ls[1]} to={Ls[2]}>
         <Ring cx={rx} cy={ry} s={rs} keys={[[0, 'RTRTRTRT']]} />
-        <Chip x={rx} y={ry + 235} center start={wf(scene, 1, 'two', 0, 0, 0)} color={RED} size={48}>2 kinds</Chip>
+        <Chip x={rx} y={ry + 195} center start={wf(scene, 1, 'two', 0, 0, 0)} color={RED} size={48}>2 kinds</Chip>
         <Label x={880} y={430} center={false} w={880} size={52} color={C.ink} weight={800} start={wf(scene, 1, 'stops')}>Stopped after taking away.</Label>
         <Label x={880} y={540} center={false} w={880} size={52} color={RED} weight={900} start={wf(scene, 1, 'never')}>The rings with 2 kinds never come back.</Label>
       </Win>
@@ -678,6 +678,7 @@ const Traps: SceneComponent = ({ scene }) => {
       {/* L4 E */}
       <Win from={Ls[3]} to={Ls[4]}>
         <EqSplit x={330} y={380} size={104} parts={[[T`4 \times 3^7`, wf(scene, 3, 'four')], [T`= 8748`, wf(scene, 3, 'four')]]} />
+        <Label x={330} y={540} center={false} w={1300} size={48} color={C.muted} weight={700} start={wf(scene, 3, 'four')}>bed 1: 4 kinds · each next bed: 3</Label>
       </Win>
       {/* L5 */}
       <Win from={Ls[4]}>
@@ -733,10 +734,10 @@ const VarAnswer: SceneComponent = ({ scene }) => {
       <Ent i={1} start={w(1, 'sixty-four')} tex={T`-\,264`} color={RED} note="taken away" />
       <Ent i={2} start={w(2, 'six')} parts={[[T`+\,6 \times 2`, w(2, 'six')], [T`= 12`, w(2, 'twelve')]]} color={OK} />
       <Win from={0} to={at(scene, 1)}>
-        <EqSplit x={1000} y={500} size={64} parts={[[T`k = 4:`, w(0, 'four')], [T`3^6`, w(0, 'sixth', 0, -6)], [T`+\,3`, w(0, 'plus')], [T`= 732`, w(0, 'seven')]]} />
+        <EqSplit x={1000} y={500} size={64} parts={[[T`k = 4 \;\Rightarrow\;`, w(0, 'four')], [T`3^6`, w(0, 'sixth', 0, -6)], [T`+\,3`, w(0, 'plus')], [T`= 732`, w(0, 'seven')]]} />
       </Win>
       <Win from={at(scene, 1)} to={L3}>
-        <EqSplit x={1000} y={590} size={64} parts={[[T`k = 3:`, w(1, 'three')], [T`2^6`, w(1, 'sixth', 0, -6)], [T`+\,2`, w(1, 'plus')], [T`= 66`, w(1, 'sixty-six')]]} />
+        <EqSplit x={1000} y={590} size={64} parts={[[T`k = 3 \;\Rightarrow\;`, w(1, 'three')], [T`2^6`, w(1, 'sixth', 0, -6)], [T`+\,2`, w(1, 'plus')], [T`= 66`, w(1, 'sixty-six')]]} />
         <EqSplit x={1000} y={690} size={64} parts={[[T`4 \times 66`, w(1, 'four')], [T`= 264`, w(1, 'sixty-four')]]} />
       </Win>
       <EqSplit x={1000} y={640} size={64} end={INF} parts={[[T`732`, w(2, 'seven')], [T`-\,264`, w(2, 'minus')], [T`+\,12`, w(2, 'plus')], [T`=`, w(2, 'is')], [<AnsBox key="b" value="480" at={at(scene, 3)} w={230} />, w(2, 'is')]]} lastColor={OK} />

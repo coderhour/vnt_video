@@ -98,7 +98,9 @@ Comment your answer, then pause and try it!
 
 Put C at twenty-eight, zero. Eight, fifteen, seventeen and twenty, fifteen, twenty-five put A at eight, fifteen.
 
-The area is two hundred ten and half the perimeter is thirty-five, so the radius is six. Point I is at ten, six.
+The area is two hundred ten and half the perimeter is thirty-five, so the radius is six.
+
+The circle touches B C ten from B, so point I is at ten, six.
 
 The circumcenter is at fourteen, thirteen over six. H is at eight, thirty-two over three.
 

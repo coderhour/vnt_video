@@ -26,9 +26,9 @@ Comment your answer, then pause the video and give it a go!
 
 ## Solution 1: One number at a time
 
-Welcome back! Expected means the average over all rows, and there are over three million.
+Welcome back! Expected is the average lonely count over all rows, over three million of them.
 
-So add up each number's chance of being lonely. That works even when they affect each other.
+Instead, find each number's chance of being lonely, then add the ten chances. This adding still works when they're linked.
 
 Start with number one. Its only danger is number two.
 
@@ -86,7 +86,7 @@ Choice C, ninety-four over fifteen, forgets that five can land at an end. It use
 
 Choice E, three hundred four over forty-five, says one sits next to two with chance one over nine.
 
-That's only true at an end. Inside, one has two neighbor spots, and the chance is one over five.
+That's only true at an end. Inside, it's two over nine, so one over five overall.
 
 ## Your turn: a variant
 
