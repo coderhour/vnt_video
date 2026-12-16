@@ -37,13 +37,13 @@ const card = (strength = 0.7): React.CSSProperties => ({ background: '#fff', bor
 const pop = (fr: number, at: number) => ramp(fr, at, 22, EASE.overshoot);
 
 /** The page's hero picture, full bleed with a slow push-in; the product card (icon, name, pill, headline) slides up over it. */
-export const Hero: React.FC<{ img: string; icon: string; name: string; pill: string; head: Seg[]; at?: number }> = ({ img, icon, name, pill, head, at = 20 }) => {
+export const Hero: React.FC<{ img: string; icon: string; name: string; pill: string; head: Seg[]; at?: number; bottom?: number }> = ({ img, icon, name, pill, head, at = 20, bottom = 80 }) => {
   const fr = useCurrentFrame();
   const p = ramp(fr, at, 26, EASE.out);
   return (
     <AbsoluteFill>
       <Img src={img} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1 + fr * 0.0006})`, transformOrigin: '60% 40%' }} />
-      <div style={{ position: 'absolute', left: 80, bottom: 80, padding: '34px 48px 40px', borderRadius: 36, background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(6px)', boxShadow: softShadow(30, { color: '#05472f', strength: 0.6 }), opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
+      <div style={{ position: 'absolute', left: 80, bottom, padding: '34px 48px 40px', borderRadius: 36, background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(6px)', boxShadow: softShadow(30, { color: '#05472f', strength: 0.6 }), opacity: p, transform: `translateY(${(1 - p) * 40}px)` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 22 }}>
           <Img src={icon} style={{ width: 64, height: 64, borderRadius: 16 }} />
           <span style={{ fontFamily: BALOO, fontWeight: 800, fontSize: 46, color: T.ink }}>{name}</span>
