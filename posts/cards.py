@@ -816,19 +816,33 @@ def zh_trap(post):
 
 
 # ---------- post.md + index.html ----------
-def fb_link(post):
-    """Day-2 Facebook link: the post's explainer on Vantee's public watch page (vnt `/v/<slug>`) when it has one
-    (`video=` = a videos/ slug exported to vnt), else the gift page."""
-    utm = "utm_source=facebook&utm_medium=social&utm_campaign=" + post["slug"]
+def utm(post):
+    return "utm_source=facebook&utm_medium=social&utm_campaign=" + post["slug"]
+
+
+def video_url(post):
+    """The post's explainer on Vantee's public watch page (vnt `/v/<slug>`), or None (`video=` = a videos/ slug
+    exported to vnt)."""
     if v := post.get("video"):
         assert (HERE.parent / "videos" / v / "meta.json").exists(), f"{post['slug']}: no video {v}"
-        return f"Want to see why? Watch the full answer explained → https://vantee.ai/v/{v}?{utm}"
-    return "Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?" + utm
+        return f"https://vantee.ai/v/{v}?{utm(post)}"
+
+
+def fb_link(post):
+    """Day-2 Facebook line: the answer video on vantee.ai when the post has one, else the gift page."""
+    if url := video_url(post):
+        return f"Want to see why? Watch the full answer explained → {url}"
+    return "Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?" + utm(post)
 
 
 
 def quote(s):
     return "\n".join("> " + l if l else ">" for l in s.split("\n"))
+
+
+def video_block(post):
+    url = video_url(post)
+    return f"\n**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):\n{quote(url)}\n" if url else ""
 
 
 def post_md(post, num):
@@ -840,7 +854,7 @@ def post_md(post, num):
     return f"""# #{num} · {title}
 
 Answer: **{post['answer']}**. Trap: **{post['trap']}** ({post['why']}).
-
+{video_block(post)}
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu.{gif_note} Re-render: `python3 posts/cards.py {post['slug'][:2]}`.
 
@@ -906,6 +920,7 @@ def md_html(text):
         e = html.escape(line)
         e = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e)
         e = re.sub(r"`(.+?)`", r"<code>\1</code>", e)
+        e = re.sub(r"(https://[^\s<]+)", r'<a href="\1" target="_blank">\1</a>', e)
         if line.startswith("# "): out.append(f"<h1>{e[2:]}</h1>")
         elif line.startswith("## "): out.append(f"<h2>{e[3:]}</h2>")
         elif line.strip(): out.append(f"<p>{e}</p>")
