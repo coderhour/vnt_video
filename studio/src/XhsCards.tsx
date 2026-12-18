@@ -7,7 +7,7 @@ import { C } from './lib/theme';
 // rendered by tools/xhs_cards.py), a discussion card. Registered as `xhs-<note>-<nn>`; render all with tools/xhs_cards.py.
 // No domain, no link (Brand CN rules); the logo stays.
 // Optional: top = image crop offset (default -62); tag replaces the card's "n/k" chip and its cover number; todo = a "本周" line; no slug = a checklist card (list).
-type Item = { slug?: string; name: string; q: string; trap: string; tag?: string; todo?: string; list?: string[]; top?: number };
+type Item = { slug?: string; name: string; q: string; trap: string; tag?: string; todo?: string; list?: string[]; top?: number; img?: string };  // img: a public/xhs/ app screenshot (no URL in it)
 type Note = { id: string; chip: string; title: React.ReactNode[]; sub: string; items: Item[]; quiz: { q: string; choices: string[] }; ask: string };
 
 const hl = (t: string) => <span style={{ color: C.primary }}>{t}</span>;
@@ -88,6 +88,21 @@ export const XHS_NOTES: Note[] = [
     quiz: { q: '0.999…（9 无限循环）等于 1 吗？', choices: ['A. 小于 1', 'B. 等于 1'] },
     ask: '你站哪边？把理由也写上',
   },
+  {
+    id: 'amc8-built-my-own',
+    chip: 'AMC 8 家长日记',
+    title: [<>刷 AMC 8 找资料</>, <>找到{hl('崩溃')}😭</>],
+    sub: '干脆自己写了个刷题网站',
+    items: [
+      { tag: '崩溃现场', name: '资料一大堆，刷哪套？', q: '网上的 PDF 存了几十个，孩子到底该从哪开始？', trap: '',
+        list: ['卷子只有答案，没有讲解', '讲解要么太跳步，要么孩子看不懂', '孩子错了，我也说不清错在哪', '同一类题，换个数字又错'] },
+      { tag: '踩坑 1', name: '先诊断，再刷题', img: 'app-check.png', q: '一上来就整套整套地刷？', trap: '8 分和 18 分的孩子，该练的完全不一样' },
+      { tag: '踩坑 2', name: '错题先看「为什么错」', img: 'app-explain.png', q: '对完答案就翻篇？', trap: '只看答案不看思路，换个数字还会错' },
+      { tag: '踩坑 3', name: '一次只练一个专题', img: 'app-path.png', q: '每天什么题都做一点？', trap: '什么都练一点 = 什么都没练透' },
+    ],
+    quiz: { q: '孩子准备 AMC 8，你最头疼的是？', choices: ['A. 找不到题', 'B. 讲不清', 'C. 反复错', 'D. 没计划'] },
+    ask: '想让孩子试试的，评论「练习」',
+  },
 ];
 
 const Frame: React.FC<{ children: React.ReactNode; brand?: boolean }> = ({ children, brand = true }) => (
@@ -155,6 +170,9 @@ export const XhsCard: React.FC<{ note: number; card: number }> = ({ note, card }
       {/* 960 px wide = half scale: crop the 1080 frame's chip row and the logo (y 124…894) */}
       {it.slug && <div style={{ width: '100%', height: 385, overflow: 'hidden', borderRadius: 24, boxShadow: '0 6px 20px rgba(0,0,0,0.08)', flexShrink: 0 }}>
         <Img src={staticFile(`xhs/${it.slug}.png`)} style={{ width: '100%', marginTop: it.top ?? -62 }} />
+      </div>}
+      {it.img && <div style={{ width: '100%', overflow: 'hidden', borderRadius: 24, boxShadow: '0 6px 20px rgba(0,0,0,0.10)', border: '2px solid rgba(0,0,0,0.06)', flexShrink: 0 }}>
+        <Img src={staticFile(`xhs/${it.img}`)} style={{ width: '100%', display: 'block' }} />
       </div>}
       {it.trap && <Box color={C.red} bg="rgba(239,67,67,0.08)">⚠️ {it.slug ? '最容易错：' : ''}{it.trap}</Box>}
       {it.slug && <div style={{ fontSize: 40, fontWeight: 800, color: C.muted }}>主页合集有完整讲解：证明 + 3 道题</div>}
