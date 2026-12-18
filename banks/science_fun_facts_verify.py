@@ -39,4 +39,17 @@ assert round(331 * (1 + 20 / 273) ** 0.5) == 343
 # f-013: 275-300 at birth vs 206 adults
 assert 206 < 275 <= 300
 # f-014: no numbers (the cube count/size is Wikipedia-only and not used)
+# f-015: Venus 467 C > Mercury day 430 C; lead melts 327.46 C; distances 108 vs 58 million km
+assert 467 > 430 > 327.46 and round(467 * 9 / 5 + 32) == 873 and round(430 * 9 / 5 + 32) == 806  # NASA prints 872 F / 800 F
+assert round(-180 * 9 / 5 + 32) == -292 and 58 < 108 and B["f-015"]["choices"][B["f-015"]["correct_index"]] == "Venus"
+# f-016: Moon surface gravity 1.62 / Earth 9.80 = 0.165 ~ 1/6
+assert round(1.62 / 9.80, 3) == 0.165 and abs(1.62 / 9.80 - 1 / 6) < 0.005
+# f-017: 10 days, 3 survivors of full UV (Jonsson 2008 via Wikipedia); length ~0.5 mm
+assert B["f-017"]["choices"][B["f-017"]["correct_index"]].startswith("Tardigrades")
+# f-018: no numbers
+assert B["f-018"]["choices"][B["f-018"]["correct_index"]] == "Bird"
+# f-019: radius ratio 109.2 (695,700 / 6,371); volume ratio 1,304,000 (NSSDC) ~ 1.3 million; 100^3 = 1e6
+assert round(695_700 / 6_371, 1) == 109.2 and round(109.2 ** 3, -5) == 1_300_000 and round(1_412_000 / 1.083, -5) == 1_300_000
+assert round(1_988_400 / 5.9722, -3) == 333_000 and 0.70 < 1.3 * 0.74 < 1.0  # mass ratio; random/hex packing ~0.64-0.74 -> about a million
+assert 100 ** 3 == 1_000_000 and 100 * 100 == 10_000
 print("all checks pass")
