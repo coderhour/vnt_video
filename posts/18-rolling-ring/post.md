@@ -3,7 +3,7 @@
 Answer: **4 turns**. Trap: **5** (dividing the hoop's rim by the ring's rim, 10 ÷ 2 = 5, but the ring's center only goes around a circle of radius 8).
 
 **Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
-> https://vantee.ai/v/2026-10-30-rolling-ring?utm_source=facebook&utm_medium=social&utm_campaign=18-rolling-ring
+> https://vantee.ai/fb/18-rolling-ring
 
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 18`.
@@ -42,7 +42,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > More "looks easy, isn't" math every week: follow the page / subscribe.
 
 **Facebook only**: add this line at the end of the answer:
-> Want to see why? Watch the full answer explained → https://vantee.ai/v/2026-10-30-rolling-ring?utm_source=facebook&utm_medium=social&utm_campaign=18-rolling-ring
+> Want to see why? Watch the full answer explained → https://vantee.ai/fb/18-rolling-ring
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：4圈，不是5圈！10 ÷ 2 = 5 是在一条和大圆周长一样长的直路上滚的结果。小圆的圆心只走了一个半径 10 − 2 = 8 的圆，小圆每转一圈，圆心走 2π × 2。所以 2π × 8 ÷ (2π × 2) = 4。（在大圆外面滚，是6圈！）

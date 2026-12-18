@@ -3,7 +3,7 @@
 Answer: **30**. Trap: **20** (counting only the straight squares and missing the tilted ones).
 
 **Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
-> https://vantee.ai/v/2026-10-29-dot-grid-squares?utm_source=facebook&utm_medium=social&utm_campaign=20-dot-grid-squares
+> https://vantee.ai/fb/20-dot-grid-squares
 
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 20`.
@@ -42,7 +42,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > More "looks easy, isn't" math every week: follow the page / subscribe.
 
 **Facebook only**: add this line at the end of the answer:
-> Want to see why? Watch the full answer explained → https://vantee.ai/v/2026-10-29-dot-grid-squares?utm_source=facebook&utm_medium=social&utm_campaign=20-dot-grid-squares
+> Want to see why? Watch the full answer explained → https://vantee.ai/fb/20-dot-grid-squares
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：30个，不是20个！正着的：12个小的，6个边长2的，2个边长3的，共20个。斜着的也是正方形：小菱形那样的6个，更大的斜正方形4个。20 + 6 + 4 = 30。

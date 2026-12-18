@@ -3,7 +3,7 @@
 Answer: **38**. Trap: **24** (counting only the 24 small triangles).
 
 **Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
-> https://vantee.ai/v/2026-10-31-hexagon-triangles?utm_source=facebook&utm_medium=social&utm_campaign=21-hexagon-triangles
+> https://vantee.ai/fb/21-hexagon-triangles
 
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 21`.
@@ -42,7 +42,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > More "looks easy, isn't" math every week: follow the page / subscribe.
 
 **Facebook only**: add this line at the end of the answer:
-> Want to see why? Watch the full answer explained → https://vantee.ai/v/2026-10-31-hexagon-triangles?utm_source=facebook&utm_medium=social&utm_campaign=21-hexagon-triangles
+> Want to see why? Watch the full answer explained → https://vantee.ai/fb/21-hexagon-triangles
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：38个，不是24个！除了24个小三角形，边长2的还有12个（6个尖朝上，6个尖朝下），还有2个边长3的大三角形横跨整个六边形，一个朝上一个朝下。24 + 12 + 2 = 38。

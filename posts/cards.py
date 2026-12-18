@@ -910,11 +910,14 @@ def utm(post):
 
 
 def video_url(post):
-    """The post's explainer on Vantee's public watch page (vnt `/v/<slug>`), or None (`video=` = a videos/ slug
-    exported to vnt)."""
+    """The post's explainer as vnt's short Facebook link `/fb/<NN>-<video name>` (redirects to `/v/<slug>` with the
+    utm parameters; vnt change `video-short-link`), or None (`video=` = a videos/ slug exported to vnt). The name is the
+    slug without its date; vnt resolves it to the NEWEST video of that name, so an older one keeps its full slug."""
     if v := post.get("video"):
         assert (HERE.parent / "videos" / v / "meta.json").exists(), f"{post['slug']}: no video {v}"
-        return f"https://vantee.ai/v/{v}?{utm(post)}"
+        name = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", v)
+        newer = [p.name for p in (HERE.parent / "videos").glob(f"????-??-??-{name}") if p.name > v]
+        return f"https://vantee.ai/fb/{post['slug'].split('-')[0]}-{v if newer else name}"
 
 
 def fb_link(post):
