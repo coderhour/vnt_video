@@ -51,6 +51,8 @@ export const COVERS: CoverSpec[] = [
   { slug: '2026-11-12-divisibility-rules-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['全是1的数', <>能被 <span style={{ color: C.primary }}>99</span> 整除</>, '最少几个1？'] },
   { slug: '2026-11-12-difference-of-squares-part1-zh', chip: 'AMC 8 核心公式 · 上集', lines: [<span style={{ color: C.primary }}>平方差公式</span>, '证明 + 2道题'] },
   { slug: '2026-11-12-difference-of-squares-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['一串因数', <>(5+1)(5<sup>2</sup>+1)…</>, '怎么秒算？'] },
+  { slug: '2026-11-12-divisor-count-part1-zh', chip: 'AMC 8 核心公式 · 上集', lines: [<span style={{ color: C.primary }}>因数个数公式</span>, '证明 + 2道题'] },
+  { slug: '2026-11-12-divisor-count-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['12个因数，', <>2n 有 <span style={{ color: C.primary }}>15</span> 个</>, 'n 是多少？'] },
   { slug: '2026-11-12-units-digits-part1-zh', chip: 'AMC 8 核心公式 · 上集', lines: [<span style={{ color: C.primary }}>个位数字的循环</span>, '证明 + 2道题'] },
   { slug: '2026-11-12-units-digits-part2-zh', chip: 'AMC 8 核心公式 · 下集', lines: ['7的塔', <>个位是<span style={{ color: C.primary }}>几</span>？</>] },
   { slug: '2026-11-11-area-volume-scaling-zh', chip: 'AMC 10 核心公式', lines: [<span style={{ color: C.primary }}>面积与体积的缩放</span>, '证明 + 3道题'] },
