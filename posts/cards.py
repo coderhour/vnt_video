@@ -388,6 +388,55 @@ def fig_ring(ans, zh):
     return svg("".join(s))
 
 
+def fig_stairs(ans, zh):
+    """Staircase of 15 unit squares, rows 5-4-3-2-1 from the bottom, left-aligned. Answer: the corner trick, each
+    square shows how many rectangles have it as their top-right square (column × row, counted from bottom-left)."""
+    c, x0, yb = 104, 190, 600  # cell, left edge, bottom edge
+    s = []
+    for r in range(1, 6):
+        for k in range(1, 7 - r):
+            x, y = x0 + (k - 1) * c, yb - r * c
+            s.append(R(x, y, c, c, GSOFT if ans else "#fff", INK, 7))
+            if ans:
+                s.append(T(x + c / 2, y + c / 2 + 17, k * r, 48, INK, weight=900))
+    if ans:
+        s += [T(x0 + (k - 0.5) * c, yb + 46, k, 34, MUTED) for k in range(1, 6)]
+        s += [T(x0 - 30, yb - (r - 0.5) * c + 12, r, 34, MUTED) for r in range(1, 6)]
+        s.append(T(640, yb - 4.4 * c, "列 × 行" if zh else "column × row", 40, GREEN, weight=900))
+    return svg("".join(s))
+
+
+def fig_dots(ans, zh):
+    """20 dots, 4 rows of 5. Answer: one tilted square of each kind (side vectors (1,1): 6 of them, (2,1): 4)."""
+    u, x0, y0 = 150, 150, 555
+    xy = lambda i, j: (x0 + i * u, y0 - j * u)
+    s = []
+    if ans:
+        for q, fill, col in (([(1, 0), (2, 1), (1, 2), (0, 1)], "rgba(123,97,255,0.18)", VIOLET), ([(1, 1), (3, 0), (4, 2), (2, 3)], "rgba(60,131,246,0.14)", BLUE)):
+            s.append(P([xy(*v) for v in q], fill, col, 8))
+    s += [f'<circle cx="{xy(i, j)[0]}" cy="{xy(i, j)[1]}" r="17" fill="{INK}"/>' for i in range(5) for j in range(4)]
+    return svg("".join(s))
+
+
+def fig_hexagon(ans, zh):
+    """Regular hexagon, side 2, cut into 24 unit triangles (axial lattice, |a|, |b|, |a + b| <= 2). Answer: the two big
+    side-3 triangles (one up, one down) that most people miss."""
+    cx, cy, u = 450, 330, 140
+    xy = lambda a, b: (cx + u * (a + b / 2), cy - u * b * math.sqrt(3) / 2)
+    ok = lambda a, b: max(abs(a), abs(b), abs(a + b)) <= 2
+    pts = [(a, b) for a in range(-2, 3) for b in range(-2, 3) if ok(a, b)]
+    s = [P([xy(*v) for v in ((2, 0), (0, 2), (-2, 2), (-2, 0), (0, -2), (2, -2))], "#fff", INK, 10)]
+    s += [L(*xy(a, b), *xy(a + da, b + db), INK, 5) for a, b in pts for da, db in ((1, 0), (0, 1), (-1, 1)) if ok(a + da, b + db)]
+    if ans:
+        box = [(a, b) for a in range(-3, 3) for b in range(-3, 3)]
+        up = [t for t in ([(a, b), (a + 3, b), (a, b + 3)] for a, b in box) if all(ok(*v) for v in t)]
+        dn = [t for t in ([(a + 3, b), (a, b + 3), (a + 3, b + 3)] for a, b in box) if all(ok(*v) for v in t)]
+        assert len(up) == len(dn) == 1
+        s.append(P([xy(*v) for v in up[0]], "rgba(239,67,67,0.12)", RED, 10))
+        s.append(P([xy(*v) for v in dn[0]], "rgba(60,131,246,0.12)", BLUE, 10))
+    return svg("".join(s))
+
+
 def rev3(n):
     return int(f"{n:03d}"[::-1])
 
@@ -727,6 +776,46 @@ POSTS = [
          tags_zh="#数学思维 #初中数学 #圆 #一起来烧脑 #亲子数学",
          ans_en="Answer: 4, not 5! 10 ÷ 2 = 5 would be right on a straight road as long as the hoop's rim. But the ring's center only goes around a circle of radius 10 − 2 = 8, and each full turn moves the center one ring rim (2π × 2). So 2π × 8 ÷ (2π × 2) = 4. (Roll it around the OUTSIDE and it's 6!)",
          ans_zh="答案：4圈，不是5圈！10 ÷ 2 = 5 是在一条和大圆周长一样长的直路上滚的结果。小圆的圆心只走了一个半径 10 − 2 = 8 的圆，小圆每转一圈，圆心走 2π × 2。所以 2π × 8 ÷ (2π × 2) = 4。（在大圆外面滚，是6圈！）"),
+    dict(slug="19-staircase-rectangles", fig=fig_stairs, video="2026-10-30-staircase-rectangles", answer="70", trap="15", trap_zh="15个",
+         title="How many rectangles are in this staircase of 15 squares?",
+         check=lambda: sum(1 for r1 in range(1, 6) for r2 in range(r1, 6) for c1 in range(1, 6) for c2 in range(c1, 6) if r2 + c2 <= 6) == 70
+                       == sum(k * r for r in range(1, 6) for k in range(1, 7 - r)),
+         why="counting only the 15 small squares, when long strips and big blocks count too",
+         en=dict(q_top="How many <b>rectangles</b>?", q_sub="Any size, as long as it stays inside the stairs.<br>Squares count too!", q_box="? rectangles",
+                 a_top="<g>70</g> rectangles, not 15", a_sub="Each square is the <b>top-right corner</b> of<br>column × row rectangles. Add them all up.", a_box="15 + 20 + 18 + 12 + 5 = 70"),
+         zh=dict(q_top="图中有几个<b>长方形</b>？", q_sub="大小不限，不能超出台阶。<br>正方形也算！", q_box="? 个",
+                 a_top="<g>70</g> 个，不是 15 个", a_sub="每个小方格是 列 × 行 个长方形的<b>右上角</b>，<br>全部加起来。", a_box="15 + 20 + 18 + 12 + 5 = 70"),
+         xhs_title="15个小方格搭成台阶，有几个长方形？",
+         grade=5, grade_zh="五年级", ask_en="How many rectangles are in this staircase? Any size counts, squares too, but it must stay inside the stairs. 🪜", ask_zh="15个小方格搭成的台阶里，一共有几个长方形？大小不限，正方形也算，但不能超出台阶。",
+         tags_zh="#数学思维 #小学数学 #数图形 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 70, not 15! Long strips and big blocks count too. The quick way: a rectangle fits exactly when its top-right square is in the stairs. A square in column 3, row 2 (from the bottom left) is the top-right corner of 3 × 2 = 6 rectangles. Do that for all 15 squares: 15 + 20 + 18 + 12 + 5 = 70.",
+         ans_zh="答案：70个，不是15个！长条和大块也要算。快速数法：长方形的右上角方格在台阶里，它就一定在台阶里。从左下角数，第3列第2行的方格是 3 × 2 = 6 个长方形的右上角。15个方格都这样算：15 + 20 + 18 + 12 + 5 = 70。"),
+    dict(slug="20-dot-grid-squares", fig=fig_dots, video="2026-10-29-dot-grid-squares", answer="30", trap="20", trap_zh="20个",
+         title="20 dots: how many squares, tilted ones too?",
+         check=lambda: sum((5 - k) * (4 - k) for k in (1, 2, 3)) == 20 and sum((5 - p - q) * (4 - p - q) for p in (1, 2) for q in (1, 2) if p + q <= 3) == 10,
+         why="counting only the straight squares and missing the tilted ones",
+         en=dict(q_top="How many <b>squares</b>?", q_sub="All 4 corners on dots. Every size,<br>tilted ones too!", q_box="? squares",
+                 a_top="<g>30</g> squares, not 20", a_sub="20 straight ones, plus <b>10 tilted</b>:<br>6 like the purple one, 4 like the blue one.", a_box="20 + 6 + 4 = 30"),
+         zh=dict(q_top="能连出几个<b>正方形</b>？", q_sub="四个顶点都在点上，大小不限，<br>斜着的也算！", q_box="? 个",
+                 a_top="<g>30</g> 个，不是 20 个", a_sub="正着的20个，再加<b>斜着的10个</b>：<br>紫色这种6个，蓝色这种4个。", a_box="20 + 6 + 4 = 30"),
+         xhs_title="20个点，能连出几个正方形？",
+         grade=6, grade_zh="五年级", ask_en="20 dots in 4 rows of 5. How many squares have all 4 corners on dots? Every size, tilted ones too! 🔲", ask_zh="4行5列共20个点，四个顶点都在点上的正方形有几个？大小不限，斜着的也算！",
+         tags_zh="#数学思维 #小学数学 #数图形 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 30, not 20! Straight squares: 12 small, 6 of size 2 and 2 of size 3 make 20. But squares can stand on a corner: 6 small tilted ones (like a diamond in a 2 × 2 box) and 4 bigger tilted ones (in a 3 × 3 box). 20 + 6 + 4 = 30.",
+         ans_zh="答案：30个，不是20个！正着的：12个小的，6个边长2的，2个边长3的，共20个。斜着的也是正方形：小菱形那样的6个，更大的斜正方形4个。20 + 6 + 4 = 30。"),
+    dict(slug="21-hexagon-triangles", fig=fig_hexagon, video="2026-10-31-hexagon-triangles", answer="38", trap="24", trap_zh="24个",
+         title="A hexagon cut into 24 little triangles: how many triangles in all?",
+         check=lambda: 24 + 12 + 2 == 38,
+         why="counting only the 24 small triangles",
+         en=dict(q_top="How many <b>triangles</b>?", q_sub="24 little triangles make this hexagon.<br>Count every size!", q_box="? triangles",
+                 a_top="<g>38</g> triangles, not 24", a_sub="12 more with side 2, and two <b>big ones</b><br>stretched across the hexagon.", a_box="24 + 12 + 2 = 38"),
+         zh=dict(q_top="图中有几个<b>三角形</b>？", q_sub="六边形被分成24个小三角形，<br>大的小的都要数！", q_box="? 个",
+                 a_top="<g>38</g> 个，不是 24 个", a_sub="边长2的还有12个，<br>还有横跨六边形的<b>两个大三角形</b>。", a_box="24 + 12 + 2 = 38"),
+         xhs_title="六边形里藏着几个三角形？",
+         grade=5, grade_zh="五年级", ask_en="This hexagon is cut into 24 little triangles. How many triangles of any size can you find? 🔺", ask_zh="这个六边形被分成24个小三角形。大大小小一共有几个三角形？",
+         tags_zh="#数学思维 #小学数学 #数图形 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 38, not 24! Besides the 24 little ones there are 12 triangles with side 2 (6 point up, 6 point down), and 2 big triangles with side 3 that stretch across the hexagon, one pointing up and one down. 24 + 12 + 2 = 38.",
+         ans_zh="答案：38个，不是24个！除了24个小三角形，边长2的还有12个（6个尖朝上，6个尖朝下），还有2个边长3的大三角形横跨整个六边形，一个朝上一个朝下。24 + 12 + 2 = 38。"),
 ]
 
 

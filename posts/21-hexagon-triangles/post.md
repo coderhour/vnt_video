@@ -1,0 +1,60 @@
+# #21 · A hexagon cut into 24 little triangles: how many triangles in all?
+
+Answer: **38**. Trap: **24** (counting only the 24 small triangles).
+
+**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+> https://vantee.ai/v/2026-10-31-hexagon-triangles?utm_source=facebook&utm_medium=social&utm_campaign=21-hexagon-triangles
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+`question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 21`.
+
+## Day 1: post the question (no answer, no link)
+
+**Facebook Page** (photo post, `question-en.png`):
+> A 5th-grade math question most adults get wrong 🤔
+>
+> This hexagon is cut into 24 little triangles. How many triangles of any size can you find? 🔺
+>
+> Comment your answer, then try it on your kids or grandkids 👇
+> #math #puzzle #parenting #homeschool
+
+**YouTube Posts** (image post, `question-en.png`):
+> 5th-grade math, and most adults get it wrong: This hexagon is cut into 24 little triangles. How many triangles of any size can you find? 🔺 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**Xiaohongshu** (image note, `question-zh.png`), title:
+> 六边形里藏着几个三角形？
+
+Text:
+> 五年级的数学题，很多大人都答错。
+> 这个六边形被分成24个小三角形。大大小小一共有几个三角形？
+> 先别看评论，把答案写下来 👇
+> 再拿去考考家里的孩子，看谁先答对。
+> 明天公布答案。
+> #数学思维 #小学数学 #数图形 #一起来烧脑 #亲子数学
+
+Don't reply "wrong" to anyone on day 1: the argument in the comments is what spreads the post.
+
+## Day 2: the answer
+
+**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+> Answer: 38, not 24! Besides the 24 little ones there are 12 triangles with side 2 (6 point up, 6 point down), and 2 big triangles with side 3 that stretch across the hexagon, one pointing up and one down. 24 + 12 + 2 = 38.
+> Try it on your kids or grandkids tonight. Did they get it?
+> More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Want to see why? Watch the full answer explained → https://vantee.ai/v/2026-10-31-hexagon-triangles?utm_source=facebook&utm_medium=social&utm_campaign=21-hexagon-triangles
+
+**Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
+> 答案：38个，不是24个！除了24个小三角形，边长2的还有12个（6个尖朝上，6个尖朝下），还有2个边长3的大三角形横跨整个六边形，一个朝上一个朝下。24 + 12 + 2 = 38。
+> 今晚考考家里的孩子，看看他们能不能答对！
+
+## What to note after 48 hours
+
+| Platform | Views | Likes | Comments | Comments ÷ likes | Share of comments saying 24 |
+|---|---|---|---|---|---|
+| Facebook | | | | | |
+| YouTube Posts | | | | | |
+| Xiaohongshu | | | | | |
+
+Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
+Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.
