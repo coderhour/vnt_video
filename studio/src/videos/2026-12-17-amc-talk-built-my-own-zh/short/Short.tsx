@@ -5,14 +5,14 @@
 // with three real English screens (no name, no URL) → comment question about the language at home.
 // Mom and son AI stills (hook.jpg the reference). Shared pieces live in #1's Short.tsx and the screen-short pilot (IPad).
 import React from 'react';
-import { AbsoluteFill, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
 import type { Scene } from '../../../lib/Explainer';
 import { ZH_FONT } from '../../../lib/fonts';
 import { SFX, Sfx } from '../../../lib/Short';
-import { BALOO, T } from '../../2026-11-18-brand-film-90s/film';
+import { BALOO, Screen, Swap, T, outBefore } from '../../2026-11-18-brand-film-90s/film';
 import { Bubbles, lineAt, makeBattles } from '../../2026-11-29-battles-ipad-fight/short/Short';
 import { IPad } from '../../2026-11-23-screen-five-more-minutes/short/Short';
-import { EASE, mix, ramp } from '../../2026-11-06-vantee-intro/polish';
+import { EASE, mix, ramp, softShadow } from '../../2026-11-06-vantee-intro/polish';
 import { ACC, AMC_TALK, Cards, EndQ, GOOD, Notes, TalkCover, acc, hl, pop } from '../../2026-12-12-amc-talk-us-math-easy-zh/short/Short';
 
 export const SLUG = '2026-12-17-amc-talk-built-my-own-zh';
@@ -69,18 +69,56 @@ const Example: React.FC<{ s: Scene }> = ({ s }) => {
   );
 };
 
-/** One real English screen per line: the short check → a step-by-step explanation → the topic-by-topic path. */
+const TEX = (f: string) => `${SLUG}/img/${f}.jpg`; // 1854-wide captures from 2026-11-19-amc8-why-vantee (vnt dev demo)
+const TW = 1854;
+
+/** A hard question's explainer video (real clip from the app). Its corner logo reads "Vantee.ai": masked, no domain on Xiaohongshu. */
+const Player: React.FC<{ w: number }> = ({ w }) => {
+  const p = ramp(useCurrentFrame(), 0, 20, EASE.out);
+  return (
+    <div style={{ width: w, background: '#fff', borderRadius: 30, overflow: 'hidden', opacity: p, transform: `translateY(${(1 - p) * 50}px)`, boxShadow: softShadow(36, { color: '#000', strength: 0.6 }) }}>
+      <div style={{ fontFamily: BALOO, fontWeight: 800, fontSize: 34, color: T.ink, padding: '18px 30px', borderBottom: '1px solid #eceef3' }}>▶ Video explanation</div>
+      <div style={{ padding: 20 }}>
+        <div style={{ position: 'relative', borderRadius: 18, overflow: 'hidden' }}>
+          <OffthreadVideo src={staticFile(`${SLUG}/img/explainer.mp4`)} muted style={{ width: '100%', display: 'block' }} />
+          {/* logo box in the 960x540 clip: x 25–135, y 432–540 */}
+          <div style={{ position: 'absolute', left: '2.6%', top: '80%', width: '11.5%', height: '20%', background: 'rgb(245,246,250)' }} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** One real English screen per line: the short check → a hard question's video → a core-formula video → the topic path → the review notebook (错题本). */
 const AppBeat: React.FC<{ s: Scene }> = ({ s }) => {
   const fr = useCurrentFrame();
-  const a = lineAt(s, 1), b = lineAt(s, 2), c = lineAt(s, 3);
+  const [a, b, c, d, e] = [1, 2, 3, 4, 5].map((i) => lineAt(s, i));
   if (fr < a - 6) return null;
   return (
     <div style={{ position: 'absolute', left: 40, width: 1000, top: 640, display: 'flex', justifyContent: 'center' }}>
       {fr < b
         ? <IPad img={img('check', 'png')} start={a - 6} hl={[{ rect: [415, 915, 1560, 220], at: a + 20, pill: true }]} />
         : fr < c
-          ? <IPad img={img('explain', 'png')} start={b} cam={[{ at: b + 6, x: 560, y: 900, z: 2.1 }]} hl={[{ rect: [20, 760, 900, 130], at: b + 24 }, { rect: [30, 910, 2300, 120], at: b + 40 }]} />
-          : <IPad img={img('path', 'png')} start={c} cam={[{ at: c, x: 640, y: 820, z: 1.3 }]} hl={[{ rect: [190, 320, 1000, 335], at: c + 20 }]} />}
+          ? <Player w={980} />
+          : fr < d
+            ? <Screen src={TEX('formula')} texW={TW} crop={[0, 0, 1854, 920]} width={980} />
+            : fr < e
+              ? <IPad img={img('path', 'png')} start={d} cam={[{ at: d, x: 640, y: 820, z: 1.3 }]} hl={[{ rect: [190, 320, 1000, 335], at: d + 20 }]} />
+              : <IPad img={img('notebook', 'png')} start={e} cam={[{ at: e + 45, x: 1180, y: 1300, z: 1.35 }]} hl={[{ rect: [440, 200, 900, 170], at: e + 20 }, { rect: [630, 1580, 112, 52], at: e + 75, pill: true }]} />}
+    </div>
+  );
+};
+
+/** Teach back: the kid explains the question to the AI tutor; "You explained it!" lights up. */
+const Teach: React.FC<{ s: Scene }> = ({ s }) => {
+  const b = lineAt(s, 1);
+  return (
+    <div style={{ position: 'absolute', left: 50, width: 980, top: 650 }}>
+      <Sfx at={b + 30} src={SFX.riser} volume={0.25} />
+      <Swap items={[
+        { at: 0, node: <Screen src={TEX('teach')} texW={TW} crop={[0, 0, 1854, 1000]} width={980} start={4} out={outBefore(b)} /> },
+        { at: b, node: <Screen src={TEX('teach')} texW={TW} crop={[0, 800, 1854, 946]} width={980} hl={[{ rect: [30, 1400, 1794, 150], at: 30 }]} /> },
+      ]} />
     </div>
   );
 };
@@ -91,6 +129,7 @@ export const Short = makeBattles({
   example: { img: img('hook'), blur: true, full: Example },
   lesson: { img: img('lesson'), dim: 0.15, kb: [[1.0, 50, 60], [1.1, 50, 62]], head: '后来我想明白了\n*三件事*', overlay: ({ s }) => <Cards size={52} top={720} ats={[lineAt(s, 1), lineAt(s, 2), lineAt(s, 3)]} items={[['①', '先诊断，再刷题'], ['②', '错题先弄懂「为什么错」'], ['③', '一次只练一个专题']]} /> },
   build: { img: img('build'), dim: 0.15, kb: [[1.0, 50, 45], [1.1, 50, 40]], head: '所以我干脆\n*自己写了一个*', overlay: AppBeat },
+  teach: { img: img('end'), dim: 0.15, kb: [[1.0, 50, 50], [1.1, 55, 50]], head: '现在换他来\n*讲给 AI 听*', overlay: Teach },
   end: { img: img('end'), blur: true, dim: 0.25, full: () => <EndQ size={96}>你家讲题，用{acc('中文')}<br />还是{acc('英文')}？</EndQ> },
 }, 'zh', AMC_TALK);
 
