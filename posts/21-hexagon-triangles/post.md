@@ -36,13 +36,15 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
+> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/21-hexagon-triangles
+>
+> Most people say 24. It's not 24! Did you get it? 🤔
+
+**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 38, not 24! Besides the 24 little ones there are 12 triangles with side 2 (6 point up, 6 point down), and 2 big triangles with side 3 that stretch across the hexagon, one pointing up and one down. 24 + 12 + 2 = 38.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
-
-**Facebook only**: add this line at the end of the answer:
-> Want to see why? Watch the full answer explained → https://vantee.ai/fb/21-hexagon-triangles
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：38个，不是24个！除了24个小三角形，边长2的还有12个（6个尖朝上，6个尖朝下），还有2个边长3的大三角形横跨整个六边形，一个朝上一个朝下。24 + 12 + 2 = 38。

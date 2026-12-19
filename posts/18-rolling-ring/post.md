@@ -36,13 +36,15 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
+> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/18-rolling-ring
+>
+> Most people say 5. It's not 5! Did you get it? 🤔
+
+**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 4, not 5! 10 ÷ 2 = 5 would be right on a straight road as long as the hoop's rim. But the ring's center only goes around a circle of radius 10 − 2 = 8, and each full turn moves the center one ring rim (2π × 2). So 2π × 8 ÷ (2π × 2) = 4. (Roll it around the OUTSIDE and it's 6!)
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
-
-**Facebook only**: add this line at the end of the answer:
-> Want to see why? Watch the full answer explained → https://vantee.ai/fb/18-rolling-ring
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：4圈，不是5圈！10 ÷ 2 = 5 是在一条和大圆周长一样长的直路上滚的结果。小圆的圆心只走了一个半径 10 − 2 = 8 的圆，小圆每转一圈，圆心走 2π × 2。所以 2π × 8 ÷ (2π × 2) = 4。（在大圆外面滚，是6圈！）

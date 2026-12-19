@@ -36,13 +36,15 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
+> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/19-staircase-rectangles
+>
+> Most people say 15. It's not 15! Did you get it? 🤔
+
+**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 70, not 15! Long strips and big blocks count too. The quick way: a rectangle fits exactly when its top-right square is in the stairs. A square in column 3, row 2 (from the bottom left) is the top-right corner of 3 × 2 = 6 rectangles. Do that for all 15 squares: 15 + 20 + 18 + 12 + 5 = 70.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
-
-**Facebook only**: add this line at the end of the answer:
-> Want to see why? Watch the full answer explained → https://vantee.ai/fb/19-staircase-rectangles
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：70个，不是15个！长条和大块也要算。快速数法：长方形的右上角方格在台阶里，它就一定在台阶里。从左下角数，第3列第2行的方格是 3 × 2 = 6 个长方形的右上角。15个方格都这样算：15 + 20 + 18 + 12 + 5 = 70。

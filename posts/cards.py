@@ -921,10 +921,16 @@ def video_url(post):
 
 
 def fb_link(post):
-    """Day-2 Facebook line: the answer video on vantee.ai when the post has one, else the gift page."""
-    if url := video_url(post):
-        return f"Want to see why? Watch the full answer explained → {url}"
+    """Day-2 Facebook line (non-video posts): the gift page, at the end of the answer."""
     return "Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?" + utm(post)
+
+
+def fb_video_comment(post, url):
+    """Day-2 Facebook comment when the post has an answer video: the link FIRST and no answer, so the answer is a
+    reason to click (with the answer in the comment, readers get it and leave). "A shortcut": every explainer's
+    Solution 2 is one (box trick, corner trick, ...); reword if a linked video has no shortcut solution."""
+    return (f"🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 {url}\n\n"
+            f"Most people say {post['trap']}. It's not {post['trap']}! Did you get it? 🤔")
 
 
 
@@ -935,6 +941,20 @@ def quote(s):
 def video_block(post):
     url = video_url(post)
     return f"\n**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):\n{quote(url)}\n" if url else ""
+
+
+def day2_en(post, x):
+    if url := video_url(post):
+        return f"""**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
+{quote(fb_video_comment(post, url))}
+
+**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+{quote(x['ans_en'])}"""
+    return f"""**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+{quote(x['ans_en'])}
+
+**Facebook only**: add this line at the end of the answer:
+{quote(fb_link(post))}"""
 
 
 def post_md(post, num):
@@ -968,11 +988,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
-{quote(x['ans_en'])}
-
-**Facebook only**: add this line at the end of the answer:
-{quote(fb_link(post))}
+{day2_en(post, x)}
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 {quote(x['ans_zh'])}

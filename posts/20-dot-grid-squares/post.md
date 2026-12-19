@@ -36,13 +36,15 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
+> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/20-dot-grid-squares
+>
+> Most people say 20. It's not 20! Did you get it? 🤔
+
+**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 30, not 20! Straight squares: 12 small, 6 of size 2 and 2 of size 3 make 20. But squares can stand on a corner: 6 small tilted ones (like a diamond in a 2 × 2 box) and 4 bigger tilted ones (in a 3 × 3 box). 20 + 6 + 4 = 30.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
-
-**Facebook only**: add this line at the end of the answer:
-> Want to see why? Watch the full answer explained → https://vantee.ai/fb/20-dot-grid-squares
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：30个，不是20个！正着的：12个小的，6个边长2的，2个边长3的，共20个。斜着的也是正方形：小菱形那样的6个，更大的斜正方形4个。20 + 6 + 4 = 30。
