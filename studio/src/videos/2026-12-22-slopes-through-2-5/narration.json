@@ -1,0 +1,221 @@
+{
+ "title": "Lines Through (2, 5): Triangle Area ≤ 20? | AMC 10 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two roads cross. A straight fence must pass one tree.": "Two roads cross. A straight fence must pass one tree.",
+  "Consider every line through the point two, five whose slope is a nonzero integer.": "Consider every line through the point (2, 5) whose slope is a nonzero integer.",
+  "For how many of these lines is the triangle it makes with the two axes at most twenty in area?": "For how many of these lines is the triangle it makes with the two axes at most 20 in area?",
+  "So every line must pass through the point two, five.": "So every line must pass through the point (2, 5).",
+  "The slope can be one, two, three, or minus one, minus two, and so on.": "The slope can be 1, 2, 3, … or −1, −2, … and so on.",
+  "We count the slopes whose triangle has area twenty or less.": "We count the slopes whose triangle has area 20 or less.",
+  "Its equation is y minus five equals m times, x minus two.": "Its equation is y − 5 = m(x − 2).",
+  "Put x equals zero. The y-intercept is five minus two times m.": "Put x = 0. The y-intercept is 5 − 2m.",
+  "Put y equals zero. The x-intercept is two minus five over m.": "Put y = 0. The x-intercept is 2 − 5/m.",
+  "The axes meet at a right angle, so the area is one over two times the two legs.": "The axes meet at a right angle, so the area is 1/2 × the two legs.",
+  "For an uphill line, the area is two times m minus five, squared, over two times m.": "For an uphill line, the area is (2m − 5)²/(2m).",
+  "Let's make a table. Slope one gives nine over two, four and a half.": "Let's make a table. Slope 1 gives 9/2 = 4½.",
+  "Slope two gives one quarter. That line passes very close to the corner.": "Slope 2 gives 1/4. That line passes very close to the corner.",
+  "Then the areas climb. Slope ten gives forty-five over four.": "Then the areas climb. Slope 10 gives 45/4.",
+  "Slope fourteen gives five hundred twenty-nine over twenty-eight. That's just under nineteen.": "Slope 14 gives 529/28. That's just under 19.",
+  "Slope fifteen gives one hundred twenty-five over six. That's over twenty!": "Slope 15 gives 125/6. That's over 20!",
+  "Could steeper lines dip back under twenty? Split the area: two times m minus ten, plus twenty-five over two times m.": "Could steeper lines dip back under 20? Split the area: 2m − 10 + 25/(2m).",
+  "From slope fifteen on, two times m minus ten alone is already twenty or more.": "From slope 15 on, 2m − 10 alone is already 20 or more.",
+  "The extra piece is positive, so the area stays over twenty. No way back.": "The extra piece is positive, so the area stays over 20. No way back.",
+  "So the uphill slopes that work are one through fourteen.": "So the uphill slopes that work are 1 through 14.",
+  "Now the downhill lines. Write the slope as minus k, with k positive.": "Now the downhill lines. Write the slope as −k, with k positive.",
+  "The same steps give two k plus ten, plus twenty-five over two k.": "The same steps give 2k + 10 + 25/(2k).",
+  "Compare the uphill line with slope k: two k minus ten, plus twenty-five over two k.": "Compare the uphill line with slope k: 2k − 10 + 25/(2k).",
+  "The downhill triangle is bigger by exactly TWENTY!": "The downhill triangle is bigger by exactly 20!",
+  "Every uphill triangle has some area, so every downhill area is over twenty.": "Every uphill triangle has some area, so every downhill area is over 20.",
+  "Check: slope two gave one quarter, and slope minus two gives twenty and a quarter.": "Check: slope 2 gave 1/4, and slope −2 gives 20¼.",
+  "So fourteen uphill slopes work, and no downhill ones.": "So 14 uphill slopes work, and no downhill ones.",
+  "The answer is fourteen, choice B.": "The answer is 14, choice B.",
+  "For an uphill line, the area at most twenty means two times m minus five, squared, is at most forty times m.": "For an uphill line, area at most 20 means (2m − 5)² ≤ 40m.",
+  "Expand and move it all left: four times m squared, minus sixty times m, plus twenty-five, at most zero.": "Expand and move it all left: 4m² − 60m + 25 ≤ 0.",
+  "This parabola is symmetric about m equals seven and a half.": "This parabola is symmetric about m = 7½.",
+  "At m equals one it's minus thirty-one. At its mirror spot, fourteen, also minus thirty-one.": "At m = 1 it's −31. At its mirror spot, 14, also −31.",
+  "At zero and at fifteen it's plus twenty-five. So m from one to fourteen works.": "At 0 and at 15 it's +25. So m from 1 to 14 works.",
+  "For slope minus k, the same steps give two k minus five, squared, at most zero.": "For slope −k, the same steps give (2k − 5)² ≤ 0.",
+  "A square is never below zero. It's zero only at k equals five over two, not a whole number.": "A square is never below 0. It's 0 only at k = 5/2, not a whole number.",
+  "Again, fourteen. Pick this way when a table would get long.": "Again, 14. Pick this way when a table would get long.",
+  "Choice A, thirteen, is what a fence-post slip gives: fourteen minus one, instead of counting one to fourteen.": "Choice A, 13, is what a fence-post slip gives: 14 − 1, instead of counting 1 to 14.",
+  "Choice C, fifteen, includes slope fifteen. But its area is one hundred twenty-five over six, more than twenty.": "Choice C, 15, includes slope 15. But its area is 125/6, more than 20.",
+  "Choice D, sixteen, is what you'd get by rounding slopes minus two and minus three down to twenty.": "Choice D, 16, is what you'd get by rounding slopes −2 and −3 down to 20.",
+  "Their areas are twenty and a quarter, and twenty and a sixth. Close, but over!": "Their areas are 20¼ and 20⅙. Close, but over!",
+  "Choice E, twenty-eight, also counts minus one to minus fourteen. Downhill is always twenty bigger.": "Choice E, 28, also counts −1 to −14. Downhill is always 20 bigger.",
+  "Your turn! Take every line through one, three with a nonzero integer slope.": "Your turn! Take every line through (1, 3) with a nonzero integer slope.",
+  "For how many is the triangle with the axes at most EIGHT in area?": "For how many is the triangle with the axes at most 8 in area?",
+  "Uphill, the rule becomes m squared, minus twenty-two times m, plus nine, at most zero.": "Uphill, the rule becomes m² − 22m + 9 ≤ 0.",
+  "It's minus twelve at one and at twenty-one, but plus nine at zero and twenty-two.": "It's −12 at 1 and at 21, but +9 at 0 and 22.",
+  "So twenty-one uphill slopes work.": "So 21 uphill slopes work.",
+  "Downhill, it's k minus one, times k minus nine, at most zero. Now downhill counts!": "Downhill, it's (k − 1)(k − 9) ≤ 0. Now downhill counts!",
+  "So k from one to nine. Both ends give exactly eight.": "So k from 1 to 9. Both ends give exactly 8.",
+  "Twenty-one plus nine makes thirty!": "21 + 9 = 30!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two roads cross. A straight fence must pass one tree.",
+    "Fence and roads close off a triangle of land."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the math version, an AMC 10-style question.",
+    "Consider every line through the point two, five whose slope is a nonzero integer.",
+    "For how many of these lines is the triangle it makes with the two axes at most twenty in area?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So every line must pass through the point two, five.",
+    "The slope can be one, two, three, or minus one, minus two, and so on.",
+    "We count the slopes whose triangle has area twenty or less."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-intercepts",
+   "chapter": "Solution 1: Make a table",
+   "lines": [
+    "Let's find where a line with slope m hits each axis.",
+    "Its equation is y minus five equals m times, x minus two.",
+    "Put x equals zero. The y-intercept is five minus two times m.",
+    "Put y equals zero. The x-intercept is two minus five over m."
+   ]
+  },
+  {
+   "id": "sol1-area",
+   "lines": [
+    "The axes meet at a right angle, so the area is one over two times the two legs.",
+    "Multiply the two intercepts and halve. Drop any minus sign, since it's an area.",
+    "For an uphill line, the area is two times m minus five, squared, over two times m."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "lines": [
+    "Let's make a table. Slope one gives nine over two, four and a half.",
+    "Slope two gives one quarter. That line passes very close to the corner.",
+    "Then the areas climb. Slope ten gives forty-five over four.",
+    "Slope fourteen gives five hundred twenty-nine over twenty-eight. That's just under nineteen.",
+    "Slope fifteen gives one hundred twenty-five over six. That's over twenty!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-beyond",
+   "lines": [
+    "Could steeper lines dip back under twenty? Split the area: two times m minus ten, plus twenty-five over two times m.",
+    "From slope fifteen on, two times m minus ten alone is already twenty or more.",
+    "The extra piece is positive, so the area stays over twenty. No way back.",
+    "So the uphill slopes that work are one through fourteen."
+   ]
+  },
+  {
+   "id": "sol1-downhill",
+   "lines": [
+    "Now the downhill lines. Write the slope as minus k, with k positive.",
+    "The same steps give two k plus ten, plus twenty-five over two k.",
+    "Compare the uphill line with slope k: two k minus ten, plus twenty-five over two k.",
+    "The downhill triangle is bigger by exactly TWENTY!",
+    "Every uphill triangle has some area, so every downhill area is over twenty.",
+    "Check: slope two gave one quarter, and slope minus two gives twenty and a quarter."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "So fourteen uphill slopes work, and no downhill ones.",
+    "The answer is fourteen, choice B."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-setup",
+   "chapter": "Solution 2: One inequality",
+   "lines": [
+    "Here's a second way: one inequality instead of a table.",
+    "For an uphill line, the area at most twenty means two times m minus five, squared, is at most forty times m.",
+    "Expand and move it all left: four times m squared, minus sixty times m, plus twenty-five, at most zero."
+   ]
+  },
+  {
+   "id": "sol2-mirror",
+   "lines": [
+    "This parabola is symmetric about m equals seven and a half.",
+    "At m equals one it's minus thirty-one. At its mirror spot, fourteen, also minus thirty-one.",
+    "At zero and at fifteen it's plus twenty-five. So m from one to fourteen works.",
+    "For slope minus k, the same steps give two k minus five, squared, at most zero.",
+    "A square is never below zero. It's zero only at k equals five over two, not a whole number.",
+    "Again, fourteen. Pick this way when a table would get long."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, thirteen, is what a fence-post slip gives: fourteen minus one, instead of counting one to fourteen.",
+    "Choice C, fifteen, includes slope fifteen. But its area is one hundred twenty-five over six, more than twenty.",
+    "Choice D, sixteen, is what you'd get by rounding slopes minus two and minus three down to twenty.",
+    "Their areas are twenty and a quarter, and twenty and a sixth. Close, but over!",
+    "Choice E, twenty-eight, also counts minus one to minus fourteen. Downhill is always twenty bigger."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Take every line through one, three with a nonzero integer slope.",
+    "For how many is the triangle with the axes at most EIGHT in area?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "var-solve",
+   "lines": [
+    "Uphill, the rule becomes m squared, minus twenty-two times m, plus nine, at most zero.",
+    "It's minus twelve at one and at twenty-one, but plus nine at zero and twenty-two.",
+    "So twenty-one uphill slopes work.",
+    "Downhill, it's k minus one, times k minus nine, at most zero. Now downhill counts!",
+    "So k from one to nine. Both ends give exactly eight.",
+    "Twenty-one plus nine makes thirty!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Recap: write the area using the slope, then turn the limit into a quadratic inequality.",
+    "And check BOTH directions: downhill lines may sneak in, or just miss.",
+    "Happy solving!"
+   ],
+   "hold": 2
+  }
+ ]
+}

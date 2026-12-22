@@ -1,0 +1,184 @@
+{
+ "title": "1, 4, 15, 50… What's Next? | AMC 10 Sequence Problem",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "So c sub n equals a sub n plus b sub n.": "So cₙ = aₙ + bₙ.",
+  "The first four terms are one, four, fifteen and fifty. What is c five?": "The first four terms are 1, 4, 15 and 50. What is c₅?",
+  "Four minus one is three. Fifteen minus four is eleven. Fifty minus fifteen is thirty-five.": "4 − 1 = 3. 15 − 4 = 11. 50 − 15 = 35.",
+  "Now do it again. Eleven minus three is eight. Thirty-five minus eleven is twenty-four.": "Now do it again. 11 − 3 = 8. 35 − 11 = 24.",
+  "Its differences are two, six, eighteen. Still times three each step!": "Its differences are 2, 6, 18. Still ×3 each step!",
+  "Differences again: four, twelve. Still times three.": "Differences again: 4, 12. Still ×3.",
+  "Twenty-four over eight is three. The ratio is three!": "24 ÷ 8 = 3. The ratio is 3!",
+  "Call the first geometric term b. Then come three b, nine b and twenty-seven b.": "Call the first geometric term b. Then come 3b, 9b and 27b.",
+  "Differences: two b, six b, eighteen b. Again: four b, twelve b.": "Differences: 2b, 6b, 18b. Again: 4b, 12b.",
+  "Four b must be eight, so b is two.": "4b must be 8, so b = 2.",
+  "Take it away from one, four, fifteen, fifty.": "Take it away from 1, 4, 15, 50.",
+  "That leaves minus one, minus two, minus three, minus four.": "That leaves −1, −2, −3, −4.",
+  "Next terms: a five is minus five, and b five is one hundred sixty-two.": "Next terms: a₅ = −5, and b₅ = 162.",
+  "So c five is one hundred sixty-two minus five. That's one hundred fifty-seven.": "So c₅ = 162 − 5. That's 157.",
+  "The bottom row grows times three: eight, twenty-four, then seventy-two.": "The bottom row grows ×3: 8, 24, then 72.",
+  "Build back up by adding. Thirty-five plus seventy-two is one hundred seven.": "Build back up by adding. 35 + 72 = 107.",
+  "Fifty plus one hundred seven is one hundred fifty-seven. Same answer!": "50 + 107 = 157. Same answer!",
+  "You'd get it by forgetting a five, which is minus five.": "You'd get it by forgetting a₅, which is −5.",
+  "But the whole sequence isn't geometric. One times three isn't four.": "But the whole sequence isn't geometric. 1 × 3 isn't 4.",
+  "Choice C, one hundred fifty-five, is what you'd get by adding three times thirty-five to fifty.": "Choice C, 155, is what you'd get by adding 3 × 35 to 50.",
+  "But three, eleven, thirty-five don't triple. Three times three is nine, not eleven.": "But 3, 11, 35 don't triple. 3 × 3 = 9, not 11.",
+  "Next in the bottom row is twelve. Then thirteen plus twelve is twenty-five.": "Next in the bottom row is 12. Then 13 + 12 = 25.",
+  "Twenty-nine plus twenty-five is fifty-four.": "29 + 25 = 54."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is one hundred sixty-two. It's wrong.",
+    "It's only half the story. Let's find the other half."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "A sequence is made by adding two sequences, term by term.",
+    "One is arithmetic. The other is geometric, with a ratio that isn't one.",
+    "So c sub n equals a sub n plus b sub n.",
+    "The first four terms are one, four, fifteen and fifty. What is c five?",
+    "Choice A: one hundred thirty-one. Choice B: one hundred fifty. Choice C: one hundred fifty-five.",
+    "Choice D: one hundred fifty-seven. Choice E: one hundred sixty-two.",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Arithmetic means we add the same number each time.",
+    "Geometric means we multiply by the same number each time.",
+    "We don't know either one. We only see their sums."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-table",
+   "chapter": "Solution 1: unmix the two parts",
+   "lines": [
+    "Let's make a difference table: each term minus the one before.",
+    "Four minus one is three. Fifteen minus four is eleven. Fifty minus fifteen is thirty-five.",
+    "Now do it again. Eleven minus three is eight. Thirty-five minus eleven is twenty-four.",
+    "Why do this twice? Watch what it does to each part."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-why",
+   "lines": [
+    "Take an arithmetic sequence, like five, eight, eleven, fourteen.",
+    "Its differences are three, three, three. Differences again: zero, zero.",
+    "So two rounds of differences wipe out the arithmetic part completely!",
+    "Now a geometric one, like one, three, nine, twenty-seven.",
+    "Its differences are two, six, eighteen. Still times three each step!",
+    "Differences again: four, twelve. Still times three.",
+    "A geometric part keeps its ratio, round after round."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-ratio",
+   "lines": [
+    "So our second row, eight and twenty-four, has only the geometric part.",
+    "Twenty-four over eight is three. The ratio is three!",
+    "Call the first geometric term b. Then come three b, nine b and twenty-seven b.",
+    "Differences: two b, six b, eighteen b. Again: four b, twelve b.",
+    "Four b must be eight, so b is two."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-finish",
+   "lines": [
+    "The geometric part is two, six, eighteen, fifty-four.",
+    "Take it away from one, four, fifteen, fifty.",
+    "That leaves minus one, minus two, minus three, minus four.",
+    "That's arithmetic, going down by one each time. The check works!",
+    "Next terms: a five is minus five, and b five is one hundred sixty-two.",
+    "So c five is one hundred sixty-two minus five. That's one hundred fifty-seven.",
+    "The answer is D!"
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: extend the table",
+   "lines": [
+    "Here's a faster way. We only need the next term, not the two parts.",
+    "The bottom row grows times three: eight, twenty-four, then seventy-two.",
+    "Build back up by adding. Thirty-five plus seventy-two is one hundred seven.",
+    "Fifty plus one hundred seven is one hundred fifty-seven. Same answer!",
+    "Pick this way when you only need the next term.",
+    "Pick the first way when you want the two parts, or a check."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, one hundred sixty-two, is the geometric part alone.",
+    "You'd get it by forgetting a five, which is minus five.",
+    "Choice B, one hundred fifty, is what you'd get by tripling fifty.",
+    "But the whole sequence isn't geometric. One times three isn't four.",
+    "Choice C, one hundred fifty-five, is what you'd get by adding three times thirty-five to fifty.",
+    "But three, eleven, thirty-five don't triple. Three times three is nine, not eleven.",
+    "Choice A, one hundred thirty-one, would need a jump of eighty-one. Our table says one hundred seven."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "lines": [
+    "Your turn! Again, it's arithmetic plus geometric, and the ratio isn't one.",
+    "The terms start five, nine, sixteen, twenty-nine. Find the fifth term."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and try it. Start with a difference table!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Differences: four, seven, thirteen. Again: three, six. The ratio is two.",
+    "Next in the bottom row is twelve. Then thirteen plus twelve is twenty-five.",
+    "Twenty-nine plus twenty-five is fifty-four.",
+    "Check by unmixing. The geometric part is three, six, twelve, twenty-four, forty-eight.",
+    "The arithmetic part is two, three, four, five, six. Add them up. It matches!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Two rounds of differences wipe out the arithmetic part.",
+    "What's left shows the geometric ratio, and the rest falls into place.",
+    "You have got this! Keep exploring."
+   ],
+   "hold": 2.0
+  }
+ ]
+}

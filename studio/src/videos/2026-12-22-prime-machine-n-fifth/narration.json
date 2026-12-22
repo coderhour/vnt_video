@@ -1,0 +1,207 @@
+{
+ "title": "How Many Primes Does n^5 + n^4 + 1 Make?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "For how many integers n from one to one hundred is n to the fifth, plus n to the fourth, plus one, a prime?": "For how many integers n from 1 to 100 is n⁵ + n⁴ + 1 a prime?",
+  "Let's test some small numbers. n equals one gives one, plus one, plus one. That's three, a prime!": "Let's test small numbers. n = 1 gives 1 + 1 + 1 = 3, a prime!",
+  "n equals two gives thirty-two, plus sixteen, plus one. That's forty-nine.": "n = 2 gives 32 + 16 + 1. That's 49.",
+  "But forty-nine is seven times seven. Not prime.": "But 49 = 7 × 7. Not prime.",
+  "n equals three gives two hundred forty-three, plus eighty-one, plus one. That's three hundred twenty-five.": "n = 3 gives 243 + 81 + 1. That's 325.",
+  "Three hundred twenty-five is thirteen times twenty-five. Not prime either.": "325 = 13 × 25. Not prime either.",
+  "Now feed in ten. Ten to the fifth, plus ten to the fourth, plus one, is one hundred ten thousand, one.": "Now feed in 10: 10⁵ + 10⁴ + 1 = 110,001",
+  "It splits as one hundred eleven, times nine hundred ninety-one.": "It splits as 111 × 991.",
+  "Look at the first factors: seven, thirteen, and one hundred eleven.": "Look at the first factors: 7, 13, and 111.",
+  "Seven is four plus two plus one. Thirteen is nine plus three plus one.": "7 = 4 + 2 + 1.  13 = 9 + 3 + 1.",
+  "And one hundred eleven is one hundred plus ten plus one. That's n squared plus n plus one!": "111 = 100 + 10 + 1. That's n² + n + 1!",
+  "The other factors are seven, twenty-five, and nine hundred ninety-one.": "The other factors are 7, 25, and 991.",
+  "They fit n cubed minus n plus one. Eight minus two plus one is seven. Twenty-seven minus three plus one is twenty-five.": "They fit n³ − n + 1:  8 − 2 + 1 = 7,  27 − 3 + 1 = 25.",
+  "n squared times the second factor gives n to the fifth, minus n cubed, plus n squared.": "n² × (n³ − n + 1) = n⁵ − n³ + n²",
+  "n times it gives n to the fourth, minus n squared, plus n.": "n × (n³ − n + 1) = n⁴ − n² + n",
+  "And one times it gives n cubed, minus n, plus one.": "1 × (n³ − n + 1) = n³ − n + 1",
+  "Add the rows. The n cubed, n squared, and n terms all cancel!": "Add the rows. The n³, n², and n terms all cancel!",
+  "We're left with exactly n to the fifth, plus n to the fourth, plus one.": "We're left with exactly n⁵ + n⁴ + 1.",
+  "For n of one or more, n squared plus n plus one is at least three. It's never one.": "For n ≥ 1, n² + n + 1 is at least 3. It's never 1.",
+  "n cubed minus n plus one equals one only when n cubed equals n. Here, that means n equals one.": "n³ − n + 1 = 1 only when n³ = n. Here, that means n = 1.",
+  "Only n equals one works, and it gives three times one, which is three.": "Only n = 1 works, and it gives 3 × 1 = 3.",
+  "Add n cubed, then subtract n cubed. The value doesn't change.": "Add n³, then subtract n³. The value doesn't change.",
+  "The first three terms all share n cubed. They make n cubed, times n squared plus n plus one.": "The first three terms all share n³: n³ × (n² + n + 1).",
+  "What's left is minus n cubed, plus one. That's minus, n cubed minus one.": "What's left is −n³ + 1. That's −(n³ − 1).",
+  "And n cubed minus one is n minus one, times n squared plus n plus one.": "And n³ − 1 = (n − 1)(n² + n + 1).",
+  "Both parts now share n squared plus n plus one. Let's pull it out.": "Both parts now share n² + n + 1. Let's pull it out.",
+  "Inside, n cubed take away the group n minus one gives n cubed minus n plus one. Same factors as before!": "Inside: n³ − (n − 1) = n³ − n + 1. Same factors as before!",
+  "Choice D, three, is what you'd get from all three solutions of n cubed equals n.": "Choice D, 3, is what you'd get from all three solutions of n³ = n.",
+  "Those are minus one, zero, and one. Two are out of range, and both give an output of one.": "Those are −1, 0, and 1. Two are out of range, and both give an output of 1.",
+  "Your turn! For how many n from one to one hundred is n to the fifth, plus n, plus one, prime?": "Your turn! For how many n from 1 to 100 is n⁵ + n + 1 prime?",
+  "This time, add and subtract n squared.": "This time, add and subtract n².",
+  "n to the fifth minus n squared is n squared, times n cubed minus one.": "n⁵ − n² = n² × (n³ − 1)",
+  "n cubed minus one holds n squared plus n plus one, and the leftover terms ARE n squared plus n plus one.": "n³ − 1 holds n² + n + 1, and the leftover terms ARE n² + n + 1.",
+  "Pull it out: n squared plus n plus one, times n cubed minus n squared plus one.": "Pull it out: (n² + n + 1)(n³ − n² + 1)",
+  "The second factor is one only at n equals one, where the output is three.": "The second factor is 1 only at n = 1, where the output is 3.",
+  "She feeds it one through one hundred. How many primes come out?": "She feeds it 1 through 100. How many primes come out?",
+  "Your choices are zero, one, two, three, or four.": "Your choices are 0, 1, 2, 3, or 4.",
+  "So we plug in every whole number from one to one hundred.": "So we plug in every whole number from 1 to 100.",
+  "Remember, a prime has exactly two factors: one and itself.": "Remember, a prime has exactly two factors: 1 and itself.",
+  "A pattern isn't a proof. So let's multiply the two guesses out.": "A pattern isn't a proof. So let's multiply the two guesses out.",
+  "From n equals two on, both factors are bigger than one. So no primes there.": "From n = 2 on, both factors are bigger than 1. So no primes there.",
+  "A product of two positive whole numbers is prime only if one of them is one.": "A product of two positive whole numbers is prime only if one of them is 1.",
+  "So every output is a product of two whole numbers.": "So every output is a product of two whole numbers."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Maya's machine makes big numbers.",
+    "She feeds it one through one hundred. How many primes come out?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "For how many integers n from one to one hundred is n to the fifth, plus n to the fourth, plus one, a prime?",
+    "Your choices are zero, one, two, three, or four.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So we plug in every whole number from one to one hundred.",
+    "Then we count how many of the outputs are prime.",
+    "Remember, a prime has exactly two factors: one and itself."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-table",
+   "chapter": "Solution 1: test and spot the factors",
+   "lines": [
+    "Let's test some small numbers. n equals one gives one, plus one, plus one. That's three, a prime!",
+    "n equals two gives thirty-two, plus sixteen, plus one. That's forty-nine.",
+    "But forty-nine is seven times seven. Not prime.",
+    "n equals three gives two hundred forty-three, plus eighty-one, plus one. That's three hundred twenty-five.",
+    "Three hundred twenty-five is thirteen times twenty-five. Not prime either."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-ten",
+   "lines": [
+    "Now feed in ten. Ten to the fifth, plus ten to the fourth, plus one, is one hundred ten thousand, one.",
+    "It splits as one hundred eleven, times nine hundred ninety-one."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-spot",
+   "lines": [
+    "Look at the first factors: seven, thirteen, and one hundred eleven.",
+    "Seven is four plus two plus one. Thirteen is nine plus three plus one.",
+    "And one hundred eleven is one hundred plus ten plus one. That's n squared plus n plus one!",
+    "The other factors are seven, twenty-five, and nine hundred ninety-one.",
+    "They fit n cubed minus n plus one. Eight minus two plus one is seven. Twenty-seven minus three plus one is twenty-five."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-check",
+   "lines": [
+    "A pattern isn't a proof. So let's multiply the two guesses out.",
+    "n squared times the second factor gives n to the fifth, minus n cubed, plus n squared.",
+    "n times it gives n to the fourth, minus n squared, plus n.",
+    "And one times it gives n cubed, minus n, plus one.",
+    "Add the rows. The n cubed, n squared, and n terms all cancel!",
+    "We're left with exactly n to the fifth, plus n to the fourth, plus one."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "So every output is a product of two whole numbers.",
+    "A product of two positive whole numbers is prime only if one of them is one.",
+    "For n of one or more, n squared plus n plus one is at least three. It's never one.",
+    "n cubed minus n plus one equals one only when n cubed equals n. Here, that means n equals one.",
+    "From n equals two on, both factors are bigger than one. So no primes there.",
+    "Only n equals one works, and it gives three times one, which is three.",
+    "So the answer is B: exactly one."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add and subtract",
+   "lines": [
+    "Now a way to find the factors with no guessing.",
+    "Add n cubed, then subtract n cubed. The value doesn't change.",
+    "The first three terms all share n cubed. They make n cubed, times n squared plus n plus one.",
+    "What's left is minus n cubed, plus one. That's minus, n cubed minus one.",
+    "And n cubed minus one is n minus one, times n squared plus n plus one.",
+    "Both parts now share n squared plus n plus one. Let's pull it out.",
+    "Inside, n cubed take away the group n minus one gives n cubed minus n plus one. Same factors as before!",
+    "When would you pick this one? When powers are missing.",
+    "Add and subtract the one that lets the top terms share a factor."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, zero, comes from thinking a product of two factors is never prime.",
+    "But at n equals one, one factor IS one. Three times one is three, a prime.",
+    "Choice C, two, is what you'd get if you also counted n equals zero.",
+    "But zero is outside the range, and its output is one, which isn't prime.",
+    "Choice D, three, is what you'd get from all three solutions of n cubed equals n.",
+    "Those are minus one, zero, and one. Two are out of range, and both give an output of one.",
+    "Choice E, four, is just too many. Every n from two up splits into two factors bigger than one."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! For how many n from one to one hundred is n to the fifth, plus n, plus one, prime?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a try!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "var-answer",
+   "lines": [
+    "This time, add and subtract n squared.",
+    "n to the fifth minus n squared is n squared, times n cubed minus one.",
+    "n cubed minus one holds n squared plus n plus one, and the leftover terms ARE n squared plus n plus one.",
+    "Pull it out: n squared plus n plus one, times n cubed minus n squared plus one.",
+    "The second factor is one only at n equals one, where the output is three.",
+    "So the answer is one again. Same trick, new expression!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To show a formula is rarely prime, add and subtract a term until it splits into two factors.",
+    "Then a prime can only hide where one factor equals one.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 2
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+  "title": "10 Coin Flips: Expected Heads-Tails Gap | AMC 10 Probability",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Choice A, three hundred fifteen over two hundred fifty-six. Choice B, sixty-three over thirty-two.": "Choice A: 315/256. Choice B: 63/32.",
+    "Choice C, three hundred fifteen over one hundred twenty-eight. Choice D, five over two. Choice E, three hundred fifteen over sixty-four.": "Choice C: 315/128. Choice D: 5/2. Choice E: 315/64.",
+    "So the gap is two k minus ten, made positive. Zero heads gives ten. Five heads gives zero.": "So the gap is |2k − 10|. 0 heads gives 10. 5 heads gives 0.",
+    "How many ways give exactly k heads? That's ten choose k, from Pascal's triangle.": "How many ways give exactly k heads? That's C(10, k), from Pascal's triangle.",
+    "Row ten reads one, ten, forty-five, one hundred twenty, two hundred ten, two hundred fifty-two, then back down.": "Row 10 reads 1, 10, 45, 120, 210, 252, then back down.",
+    "All together, that's two to the tenth: one thousand twenty-four equally likely results.": "All together, that's 2¹⁰ = 1024 equally likely results.",
+    "Six heads: a gap of two, times two hundred ten ways, is four hundred twenty.": "6 heads: a gap of 2, × 210 ways = 420.",
+    "Seven heads: a gap of four, times one hundred twenty, is four hundred eighty.": "7 heads: a gap of 4, × 120 = 480.",
+    "Eight heads: a gap of six, times forty-five, is two hundred seventy.": "8 heads: a gap of 6, × 45 = 270.",
+    "Nine heads: eight times ten is eighty. Ten heads: ten times one is ten.": "9 heads: 8 × 10 = 80. 10 heads: 10 × 1 = 10.",
+    "The average gap is two thousand five hundred twenty over one thousand twenty-four.": "The average gap is 2520/1024.",
+    "Divide the top and bottom by eight: three hundred fifteen over one hundred twenty-eight.": "Divide the top and bottom by 8: 315/128.",
+    "Six over sixteen, twenty over sixty-four, and seventy over two hundred fifty-six.": "6/16, 20/64, and 70/256.",
+    "Put them over two hundred fifty-six: two hundred fifty-six, one hundred twenty-eight, ninety-six, eighty and seventy.": "Over 256: 256 + 128 + 96 + 80 + 70.",
+    "They add up to six hundred thirty over two hundred fifty-six.": "They add up to 630/256.",
+    "Divide both by two: three hundred fifteen over one hundred twenty-eight. Same answer!": "Divide both by 2: 315/128. Same answer!",
+    "Choice A, three hundred fifteen over two hundred fifty-six, is exactly half the answer.": "Choice A, 315/256, is exactly half the answer.",
+    "Choice E, three hundred fifteen over sixty-four, is twice the answer. That's doubling one time too many.": "Choice E, 315/64, is twice the answer: doubling one time too many.",
+    "Choice B, sixty-three over thirty-two, means a total of two thousand sixteen. That's not ours.": "Choice B, 63/32 = 2016/1024. That's not ours.",
+    "Choice D, five over two, means two thousand five hundred sixty. Close, but forty too many.": "Choice D, 5/2 = 2560/1024. Close, but 40 too many.",
+    "one, two over four, six over sixteen, and twenty over sixty-four.": "1, 2/4, 6/16, and 20/64.",
+    "In sixty-fourths: sixty-four, thirty-two, twenty-four and twenty. That's one hundred forty over sixty-four.": "In 64ths: 64 + 32 + 24 + 20 = 140, so 140/64.",
+    "Simplify: thirty-five over sixteen. The table method agrees, if you want to check!": "Simplify: 35/16. The table method agrees, if you want to check!",
+    "Flip ten coins. A five-five tie is the likeliest result.": "Flip 10 coins. A 5–5 tie is the likeliest result.",
+    "Yet that's less than one in four!": "Yet that's less than 1 in 4!"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "lines": [
+        "Flip ten coins. A five-five tie is the likeliest result.",
+        "Yet that's less than one in four!"
+      ],
+      "hold": 0
+    },
+    {
+      "id": "question",
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Today's AMC 10-style puzzle: ten fair coins are flipped.",
+        "D is the number of heads minus the number of tails, made positive.",
+        "What is the expected value of D?",
+        "Choice A, three hundred fifteen over two hundred fifty-six. Choice B, sixty-three over thirty-two.",
+        "Choice C, three hundred fifteen over one hundred twenty-eight. Choice D, five over two. Choice E, three hundred fifteen over sixty-four."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "asked",
+      "lines": [
+        "So D is the gap between heads and tails. Six heads and four tails give a gap of two.",
+        "The expected value is the average gap, over many, many rounds of ten flips."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "sol1-table",
+      "chapter": "Solution 1: Make a Table",
+      "lines": [
+        "Let's make a table, with one row for each number of heads.",
+        "With k heads, there are ten minus k tails.",
+        "So the gap is two k minus ten, made positive. Zero heads gives ten. Five heads gives zero.",
+        "How many ways give exactly k heads? That's ten choose k, from Pascal's triangle.",
+        "Row ten reads one, ten, forty-five, one hundred twenty, two hundred ten, two hundred fifty-two, then back down.",
+        "All together, that's two to the tenth: one thousand twenty-four equally likely results."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "sol1-sum",
+      "lines": [
+        "Notice the table is symmetric. Four heads and six heads both give a gap of two.",
+        "Five heads add nothing, since their gap is zero.",
+        "So let's add up the side with six to ten heads, then double it.",
+        "Six heads: a gap of two, times two hundred ten ways, is four hundred twenty.",
+        "Seven heads: a gap of four, times one hundred twenty, is four hundred eighty.",
+        "Eight heads: a gap of six, times forty-five, is two hundred seventy.",
+        "Nine heads: eight times ten is eighty. Ten heads: ten times one is ten.",
+        "That side adds up to one thousand two hundred sixty.",
+        "Double it for the other side: two thousand five hundred twenty."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "sol1-answer",
+      "lines": [
+        "The average gap is two thousand five hundred twenty over one thousand twenty-four.",
+        "Divide the top and bottom by eight: three hundred fifteen over one hundred twenty-eight.",
+        "That's choice C, just under two and a half!"
+      ],
+      "hold": 1.2
+    },
+    {
+      "id": "sol2-steps",
+      "chapter": "Solution 2: Watch the Ties",
+      "lines": [
+        "Now a sneaky second way. Flip the coins one at a time, and watch the gap.",
+        "Say heads lead by three. The next flip makes the gap four, or two.",
+        "Up one or down one, each half the time. On average, no change!",
+        "But when the score is tied, the next flip ALWAYS makes the gap one.",
+        "So the average gap grows only at ties, by one for each tie.",
+        "So add up the chance of a tie just before each of the ten flips."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "sol2-ties",
+      "lines": [
+        "A tie needs an even number of flips so far: zero, two, four, six or eight.",
+        "Before the first flip, it's tied for sure. That's a chance of one.",
+        "After two flips: heads-tails or tails-heads. Two out of four.",
+        "After four, six and eight flips, count the ties with the middle numbers of Pascal's triangle.",
+        "Six over sixteen, twenty over sixty-four, and seventy over two hundred fifty-six.",
+        "Put them over two hundred fifty-six: two hundred fifty-six, one hundred twenty-eight, ninety-six, eighty and seventy.",
+        "They add up to six hundred thirty over two hundred fifty-six.",
+        "Divide both by two: three hundred fifteen over one hundred twenty-eight. Same answer!",
+        "When would you pick this way? When the flips come one at a time, or the table gets huge."
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "lines": [
+        "Let's check every wrong choice against our total of two thousand five hundred twenty.",
+        "Choice A, three hundred fifteen over two hundred fifty-six, is exactly half the answer.",
+        "You'd get it by measuring how far the heads are from five, or by forgetting to double.",
+        "Choice E, three hundred fifteen over sixty-four, is twice the answer. That's doubling one time too many.",
+        "Choice B, sixty-three over thirty-two, means a total of two thousand sixteen. That's not ours.",
+        "Choice D, five over two, means two thousand five hundred sixty. Close, but forty too many."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "lines": [
+        "Your turn! Flip EIGHT fair coins. What's the expected gap between heads and tails?"
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "variant-sol",
+      "lines": [
+        "Use the ties! Before flips one, three, five and seven, the tie chances are",
+        "one, two over four, six over sixteen, and twenty over sixty-four.",
+        "In sixty-fourths: sixty-four, thirty-two, twenty-four and twenty. That's one hundred forty over sixty-four.",
+        "Simplify: thirty-five over sixteen. The table method agrees, if you want to check!"
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "lines": [
+        "Recap: list the gaps with Pascal's triangle, use the symmetry, and divide by the total.",
+        "Or count the ties: the expected gap equals the expected number of ties before the last flip.",
+        "See you at the next one!"
+      ],
+      "hold": 1.5
+    }
+  ]
+}

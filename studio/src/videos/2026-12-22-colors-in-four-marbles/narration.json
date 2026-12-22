@@ -1,0 +1,177 @@
+{
+ "title": "Draw 4 Marbles: How Many Colors? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A, sixty-five over twenty-seven. Choice B, five over two.": "Choice A, 65/27. Choice B, 5/2.",
+  "Choice C, eighty-five over thirty-three. Choice D, eight over three. Choice E, eleven over four.": "Choice C, 85/33. Choice D, 8/3. Choice E, 11/4.",
+  "Twelve choose four is four hundred ninety-five hands. Let's sort them by number of colors.": "12 choose 4 is 495 hands. Let's sort them by number of colors.",
+  "Those two colors have eight marbles. Eight choose four is seventy hands.": "Those 2 colors have 8 marbles. 8 choose 4 is 70 hands.",
+  "Three colors: all the rest. Four hundred ninety-five, minus three, minus two hundred four, is two hundred eighty-eight.": "Three colors: all the rest. 495 − 3 − 204 = 288.",
+  "Three times six times four times four is two hundred eighty-eight. It matches!": "3 × 6 × 4 × 4 = 288. It matches!",
+  "One times three, plus two times two hundred four, plus three times two hundred eighty-eight.": "1 × 3, plus 2 × 204, plus 3 × 288.",
+  "That's three, plus four hundred eight, plus eight hundred sixty-four. One thousand two hundred seventy-five in all.": "That's 3 + 408 + 864. 1275 in all.",
+  "One thousand two hundred seventy-five over four hundred ninety-five is eighty-five over thirty-three. The answer is C!": "1275/495 is 85/33. The answer is C!",
+  "Eight choose four is seventy. So no red has chance seventy over four hundred ninety-five.": "8 choose 4 is 70. So no red has chance 70/495.",
+  "That's fourteen over ninety-nine.": "That's 14/99.",
+  "Or draw one at a time: eight over twelve, times seven over eleven, times six over ten, times five over nine.": "Or draw one at a time: 8/12 × 7/11 × 6/10 × 5/9.",
+  "So red shows up with chance one minus fourteen over ninety-nine. That's eighty-five over ninety-nine.": "So red shows up with chance 1 − 14/99. That's 85/99.",
+  "Three times eighty-five over ninety-nine is eighty-five over thirty-three. Same answer!": "3 × 85/99 is 85/33. Same answer!",
+  "Choice A, sixty-five over twenty-seven, is what you'd get if each marble were put back.": "Choice A, 65/27, is what you'd get if each marble were put back.",
+  "Then each draw misses red with chance two over three. No red would be two over three, to the fourth power.": "Then each draw misses red with chance 2/3. No red would be (2/3)⁴.",
+  "Choice B, five over two, is halfway between two and three colors.": "Choice B, 5/2, is halfway between 2 and 3 colors.",
+  "Choice D, eight over three, would need each color to go missing just one time in nine.": "Choice D, 8/3, would need each color to go missing just 1 time in 9.",
+  "Choice E, eleven over four, would need one time in twelve.": "Choice E, 11/4, would need 1 time in 12.",
+  "The true chance is fourteen over ninety-nine, bigger than both. So D and E are too big.": "The true chance is 14/99, bigger than both. So D and E are too big.",
+  "Six choose three is twenty, out of nine choose three, eighty-four. That's five over twenty-one.": "6 choose 3 is 20, out of 9 choose 3, 84. That's 5/21.",
+  "So red shows up with chance sixteen over twenty-one.": "So red shows up with chance 16/21.",
+  "Three colors, so three times sixteen over twenty-one. The answer is sixteen over seven!": "3 colors, so 3 × 16/21. The answer is 16/7!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Four marbles, three colors: over forty percent of the time, a color goes missing!",
+    "So how many colors should you expect to see?"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "A bag has four red, four white and four blue marbles.",
+    "Four marbles are drawn at random without replacement.",
+    "What is the expected number of different colors among them?",
+    "Hi, I'm Vantee.",
+    "Choice A, sixty-five over twenty-seven. Choice B, five over two.",
+    "Choice C, eighty-five over thirty-three. Choice D, eight over three. Choice E, eleven over four."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Without replacement means a marble that comes out stays out.",
+    "Expected number means the average count of colors, over all the ways to draw."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: Sort the Hands",
+   "lines": [
+    "Think of the twelve marbles as all different, so every hand of four is equally likely.",
+    "Twelve choose four is four hundred ninety-five hands. Let's sort them by number of colors."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-cases",
+   "lines": [
+    "One color: all four reds, all four whites, or all four blues. That's three hands.",
+    "Two colors: first pick which two colors. There are three pairs.",
+    "Those two colors have eight marbles. Eight choose four is seventy hands.",
+    "But two of those use only one color. Seventy minus two is sixty-eight.",
+    "Three pairs times sixty-eight is two hundred four hands.",
+    "Three colors: all the rest. Four hundred ninety-five, minus three, minus two hundred four, is two hundred eighty-eight.",
+    "Let's double-check. Three colors in four marbles means one color shows up twice.",
+    "Three ways to pick that color, six ways to pick its pair, then four and four for the others.",
+    "Three times six times four times four is two hundred eighty-eight. It matches!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-avg",
+   "lines": [
+    "Now the average. Count the colors in every hand and add them up.",
+    "One times three, plus two times two hundred four, plus three times two hundred eighty-eight.",
+    "That's three, plus four hundred eight, plus eight hundred sixty-four. One thousand two hundred seventy-five in all.",
+    "Divide by four hundred ninety-five. Both numbers are fifteen times something.",
+    "One thousand two hundred seventy-five over four hundred ninety-five is eighty-five over thirty-three. The answer is C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: One Color at a Time",
+   "lines": [
+    "Here's a faster way. Ask three yes-or-no questions: is there a red? A white? A blue?",
+    "Each yes scores one point, and the points add up to the number of colors.",
+    "So the expected number of colors is the sum of three chances.",
+    "Let's find the chance of NO red. Then all four marbles come from the eight non-reds.",
+    "Eight choose four is seventy. So no red has chance seventy over four hundred ninety-five.",
+    "That's fourteen over ninety-nine.",
+    "Or draw one at a time: eight over twelve, times seven over eleven, times six over ten, times five over nine.",
+    "So red shows up with chance one minus fourteen over ninety-nine. That's eighty-five over ninety-nine.",
+    "White and blue are no different. Each has the same chance.",
+    "Three times eighty-five over ninety-nine is eighty-five over thirty-three. Same answer!",
+    "But wait, the colors are linked. If red is missing, the other colors are more likely to show.",
+    "That's okay! Adding chances works even when the events are linked.",
+    "Pick this way whenever a question asks for an expected count. Look at one color at a time!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, sixty-five over twenty-seven, is what you'd get if each marble were put back.",
+    "Then each draw misses red with chance two over three. No red would be two over three, to the fourth power.",
+    "But here a drawn marble stays out, so the hand spreads out. A color goes missing less often.",
+    "Choice B, five over two, is halfway between two and three colors.",
+    "That would fit if two and three colors were equally likely.",
+    "But three colors wins, two hundred eighty-eight hands to two hundred four.",
+    "Choice D, eight over three, would need each color to go missing just one time in nine.",
+    "Choice E, eleven over four, would need one time in twelve.",
+    "The true chance is fourteen over ninety-nine, bigger than both. So D and E are too big."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! A bag has three red, three white and three blue marbles.",
+    "Draw three without replacement. What is the expected number of different colors?"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "No red means all three marbles come from the six non-reds.",
+    "Six choose three is twenty, out of nine choose three, eighty-four. That's five over twenty-one.",
+    "So red shows up with chance sixteen over twenty-one.",
+    "Three colors, so three times sixteen over twenty-one. The answer is sixteen over seven!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To find an expected count, split it into yes-or-no questions and add up their chances.",
+    "When yes is hard to count, count the no instead, and subtract from one.",
+    "See you at the next one!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

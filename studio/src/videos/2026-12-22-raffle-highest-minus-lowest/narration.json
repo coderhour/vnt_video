@@ -1,0 +1,179 @@
+{
+ "title": "Four Numbers From 30: How Far Apart? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A raffle draws four of the tickets numbered one to thirty.": "A raffle draws 4 of the tickets numbered 1 to 30.",
+  "Four different numbers are chosen at random from one to thirty.": "4 different numbers are chosen at random from 1 to 30.",
+  "Choice A: sixty-two over five. Choice B: eighty-seven over five.": "Choice A: 62/5. Choice B: 87/5.",
+  "Choice C: eighty-eight over five. Choice D: ninety-three over five.": "Choice C: 88/5. Choice D: 93/5.",
+  "Choice E: one hundred twenty-four over five.": "Choice E: 124/5.",
+  "There are twenty-seven thousand, four hundred five picks. Let's not list them all!": "There are 27,405 picks. Let's not list them all!",
+  "Let's line up one to thirty and mark our four chosen numbers.": "Let's line up 1 to 30 and mark our 4 chosen numbers.",
+  "Twenty-six numbers shared fairly by five gaps: twenty-six over five each, on average.": "26 numbers shared fairly by 5 gaps: 26/5 each, on average.",
+  "Three middle gaps: three times twenty-six over five is seventy-eight over five.": "3 middle gaps: 3 times 26/5 is 78/5.",
+  "Add the three steps. Three is fifteen over five.": "Add the 3 steps. 3 is 15/5.",
+  "Seventy-eight over five plus fifteen over five is ninety-three over five.": "78/5 plus 15/5 is 93/5.",
+  "The answer is D, ninety-three over five. That's just over eighteen and a half.": "The answer is D, 93/5. That's just over 18 and a half.",
+  "So each blue card is inside with chance three over five.": "So each blue card is inside with chance 3/5.",
+  "Twenty-six blue cards times three over five: seventy-eight over five inside, on average.": "26 blue cards times 3/5: 78/5 inside, on average.",
+  "Add the three steps onto red cards, and it's ninety-three over five again!": "Add the 3 steps onto red cards, and it's 93/5 again!",
+  "Each chosen number sits, on average, one gap plus one past the number before it.": "Each chosen number sits, on average, 1 gap plus 1 past the number before it.",
+  "That's twenty-six over five plus one: thirty-one over five per jump, starting from zero.": "That's 26/5 plus 1: 31/5 per jump, starting from zero.",
+  "Four jumps reach the largest: one hundred twenty-four over five. That's choice E.": "4 jumps reach the largest: 124/5. That's choice E.",
+  "But choice E forgets to subtract the smallest, which is one jump.": "But choice E forgets to subtract the smallest, which is 1 jump.",
+  "Smallest to largest is three jumps: ninety-three over five. Choice A, sixty-two over five, is just two.": "Smallest to largest is 3 jumps: 93/5. Choice A, 62/5, is just 2.",
+  "Choice B, eighty-seven over five, is what you'd get if you cut one to thirty like a stick.": "Choice B, 87/5, is what you'd get if you cut 1 to 30 like a stick.",
+  "That stick is twenty-nine long. Five equal pieces, three of them: eighty-seven over five.": "That stick is 29 long. 5 equal pieces, 3 of them: 87/5.",
+  "Choice C, eighty-eight over five, counts the numbers strictly between the smallest and the largest.": "Choice C, 88/5, counts the numbers strictly between the smallest and the largest.",
+  "Your turn! Three different numbers are chosen at random from one to twenty.": "Your turn! 3 different numbers are chosen at random from 1 to 20.",
+  "Each gap averages seventeen over four.": "Each gap averages 17/4.",
+  "Two times seventeen over four is seventeen over two. Add two: twenty-one over two!": "2 times 17/4 is 17/2. Add 2: 21/2!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "A raffle draws four of the tickets numbered one to thirty.",
+    "How far apart are the highest and lowest, on average?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's today's AMC 10-style puzzle, with plain numbers.",
+    "Four different numbers are chosen at random from one to thirty.",
+    "What is the expected value of the largest chosen number minus the smallest?",
+    "Hi, I'm Vantee.",
+    "Choice A: sixty-two over five. Choice B: eighty-seven over five.",
+    "Choice C: eighty-eight over five. Choice D: ninety-three over five.",
+    "Choice E: one hundred twenty-four over five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Say the pick is four, nine, seventeen and twenty-six. Largest minus smallest is twenty-two.",
+    "Expected value means the average of that difference over every possible pick.",
+    "There are twenty-seven thousand, four hundred five picks. Let's not list them all!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: Five Gaps",
+   "lines": [
+    "Let's line up one to thirty and mark our four chosen numbers.",
+    "The other twenty-six numbers fall into five gaps.",
+    "Our example has three before four, then four, seven and eight, then four after twenty-six.",
+    "Now walk from the smallest number to the largest. You cross the three middle gaps.",
+    "You also step onto three chosen numbers: nine, seventeen and twenty-six.",
+    "Four plus seven plus eight, plus three, is twenty-two. It matches!",
+    "So largest minus smallest is always the three middle gaps, plus three."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-equal",
+   "lines": [
+    "Now look at just the gap sizes: five numbers that add up to twenty-six.",
+    "Each pick gives one such list, and each list gives back exactly one pick.",
+    "Shuffle a list, and it still adds up to twenty-six. So it's another pick!",
+    "Swap the first two gaps in every list, and the picks pair up perfectly.",
+    "So the first two gaps have the same average. The same goes for any two gaps.",
+    "Twenty-six numbers shared fairly by five gaps: twenty-six over five each, on average."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-add",
+   "lines": [
+    "Three middle gaps: three times twenty-six over five is seventy-eight over five.",
+    "Add the three steps. Three is fifteen over five.",
+    "Seventy-eight over five plus fifteen over five is ninety-three over five.",
+    "The answer is D, ninety-three over five. That's just over eighteen and a half."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: One Card's View",
+   "lines": [
+    "Here's another way. Picture thirty cards, four red and twenty-six blue, shuffled into a row.",
+    "The places of the red cards are the four chosen numbers.",
+    "Now follow ONE blue card. Look only at it and the four red cards.",
+    "The shuffle is fair, so the blue card is equally likely to be in any of five places.",
+    "In the middle three places, it sits between the outer red cards.",
+    "So each blue card is inside with chance three over five.",
+    "Twenty-six blue cards times three over five: seventy-eight over five inside, on average.",
+    "Add the three steps onto red cards, and it's ninety-three over five again!",
+    "Pick this way when one item's chance is easy to see. Then multiply by the count."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Each chosen number sits, on average, one gap plus one past the number before it.",
+    "That's twenty-six over five plus one: thirty-one over five per jump, starting from zero.",
+    "Four jumps reach the largest: one hundred twenty-four over five. That's choice E.",
+    "But choice E forgets to subtract the smallest, which is one jump.",
+    "Smallest to largest is three jumps: ninety-three over five. Choice A, sixty-two over five, is just two.",
+    "Choice B, eighty-seven over five, is what you'd get if you cut one to thirty like a stick.",
+    "That stick is twenty-nine long. Five equal pieces, three of them: eighty-seven over five.",
+    "But the three steps that land on chosen numbers always fall in the middle, never at the ends.",
+    "Choice C, eighty-eight over five, counts the numbers strictly between the smallest and the largest.",
+    "From four to twenty-six, twenty-one numbers sit in between. But the difference is twenty-two."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Three different numbers are chosen at random from one to twenty.",
+    "What is the expected value of the largest minus the smallest?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Seventeen numbers are left over, and they fall into four gaps.",
+    "Each gap averages seventeen over four.",
+    "Smallest to largest crosses the two middle gaps, plus two steps.",
+    "Two times seventeen over four is seventeen over two. Add two: twenty-one over two!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When numbers are picked at random, the leftover numbers form gaps with equal average sizes.",
+    "Add up the gaps you cross, plus the steps, and you're done.",
+    "See you at the next one!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

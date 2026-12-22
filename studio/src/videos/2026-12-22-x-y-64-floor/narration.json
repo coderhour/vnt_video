@@ -1,0 +1,191 @@
+{
+ "title": "x+y+64/(xy²): How Low Can It Go?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "What is the smallest possible value of x, plus y, plus sixty-four over x y squared?": "What is the smallest possible value of x + y + 64/(xy²)?",
+  "First, a tool. Take two positive numbers whose product is sixteen.": "First, a tool. Take two positive numbers whose product is 16.",
+  "One and sixteen add to seventeen. Two and eight add to ten. Four and four add to eight.": "1 + 16 = 17. 2 + 8 = 10. 4 + 4 = 8.",
+  "Call them t and k over t, so their product is always k.": "Call them t and k/t, so their product is always k.",
+  "Multiply out root t, minus root of k over t, all squared.": "Multiply out (√t − √(k/t))².",
+  "You get t, minus two root k, plus k over t.": "You get t − 2√k + k/t.",
+  "A square is never negative. So t plus k over t is at least two root k.": "A square is never negative. So t + k/t ≥ 2√k.",
+  "And it equals two root k exactly when t equals k over t.": "And it equals 2√k exactly when t = k/t.",
+  "Multiply them: the x cancels. The product is sixty-four over y squared.": "Multiply them: the x cancels. The product is 64/y².",
+  "x plus the last term is at least two times root of sixty-four over y squared.": "x + 64/(xy²) ≥ 2√(64/y²).",
+  "That's two times eight over y, which is sixteen over y.": "That's 2 × 8/y = 16/y.",
+  "It's reached when the two terms are equal: x equals eight over y.": "It's reached when the two terms are equal: x = 8/y.",
+  "So for each y, the whole sum is at least y plus sixteen over y.": "So for each y, the whole sum is at least y + 16/y.",
+  "Now unfreeze y. y times sixteen over y is sixteen. Fixed again!": "Now unfreeze y. y × 16/y = 16. Fixed again!",
+  "So y plus sixteen over y is at least two root sixteen, which is eight.": "So y + 16/y ≥ 2√16 = 8.",
+  "The two terms are equal when y is four. Then x is eight over four, which is two.": "The two terms are equal when y = 4. Then x = 8/4 = 2.",
+  "Check: two, plus four, plus sixty-four over thirty-two. That's two plus four plus two.": "Check: 2 + 4 + 64/32 = 2 + 4 + 2.",
+  "Try x, y and the last term first. Their product is sixty-four over y. Not fixed!": "Try x, y and the last term first. Their product is 64/y. Not fixed!",
+  "So split y into y over two, plus y over two. The sum stays the same.": "So split y into y/2 + y/2. The sum stays the same.",
+  "Sixty-four over four is sixteen. A constant!": "64/4 = 16. A constant!",
+  "So the sum is at least four times the fourth root of sixteen. That's four times two, eight.": "So the sum is at least 4 × ⁴√16 = 4 × 2 = 8.",
+  "Equality needs all four parts equal to two. So x is two, and y over two is two.": "Equality needs all four parts equal to 2. So x = 2, and y/2 = 2.",
+  "Then y is four, and the last term is sixty-four over thirty-two. Also two!": "Then y = 4, and the last term is 64/32. Also 2!",
+  "But that product is sixty-four over y. It changes, so it gives no floor.": "But that product is 64/y. It changes, so it gives no floor.",
+  "Choice D, nine, is our opening try: four, plus four, plus one.": "Choice D, 9, is our opening try: 4 + 4 + 1.",
+  "Your turn! Find the smallest value of a, plus b, plus four over a squared b.": "Your turn! Find the smallest value of a + b + 4/(a²b).",
+  "Now a is squared, so split a into a over two, plus a over two.": "Now a is squared, so split a into a/2 + a/2.",
+  "Multiply a over two, a over two, b, and four over a squared b. You get one.": "Multiply a/2, a/2, b and 4/(a²b). You get 1.",
+  "So the sum is at least four times the fourth root of one. That's four.": "So the sum is at least 4 × ⁴√1 = 4.",
+  "Check: two, plus one, plus four over four. That's four!": "Check: 2 + 1 + 4/4 = 4!",
+  "The trouble is that y is squared in the bottom. We need two y's on top.": "The trouble is that y is squared in the bottom. We need two y's on top.",
+  "a and b are positive. This time, which letter is squared?": "a and b are positive. This time, which letter is squared?",
+  "All four parts equal one: a is two, and b is one.": "All four parts equal 1: a = 2, and b = 1.",
+  "x equals four, y equals four: the sum is nine.": "x = 4, y = 4: the sum is 9."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "x equals four, y equals four: the sum is nine.",
+    "Can you go lower? Guess first."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "x and y are positive real numbers.",
+    "What is the smallest possible value of x, plus y, plus sixty-four over x y squared?",
+    "Choice A, six. Choice B, seven. Choice C, eight. Choice D, nine. Choice E, twelve.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "We get to pick x and y. Any positive numbers, not just whole ones.",
+    "Our job: make this sum as small as it can possibly go."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-tool",
+   "chapter": "Solution 1: Freeze y, then balance",
+   "hold": 0.5,
+   "lines": [
+    "First, a tool. Take two positive numbers whose product is sixteen.",
+    "One and sixteen add to seventeen. Two and eight add to ten. Four and four add to eight.",
+    "The sum is smallest when the two numbers are equal. Here's why.",
+    "Call them t and k over t, so their product is always k.",
+    "Multiply out root t, minus root of k over t, all squared.",
+    "You get t, minus two root k, plus k over t.",
+    "A square is never negative. So t plus k over t is at least two root k.",
+    "And it equals two root k exactly when t equals k over t."
+   ]
+  },
+  {
+   "id": "sol1-freeze",
+   "hold": 0.5,
+   "lines": [
+    "Now freeze y for a moment, and look at x and the last term.",
+    "Multiply them: the x cancels. The product is sixty-four over y squared.",
+    "With y frozen, that product is fixed. So our tool works!",
+    "x plus the last term is at least two times root of sixty-four over y squared.",
+    "That's two times eight over y, which is sixteen over y.",
+    "It's reached when the two terms are equal: x equals eight over y.",
+    "So for each y, the whole sum is at least y plus sixteen over y."
+   ]
+  },
+  {
+   "id": "sol1-balance",
+   "hold": 1,
+   "lines": [
+    "Now unfreeze y. y times sixteen over y is sixteen. Fixed again!",
+    "So y plus sixteen over y is at least two root sixteen, which is eight.",
+    "The two terms are equal when y is four. Then x is eight over four, which is two.",
+    "Check: two, plus four, plus sixty-four over thirty-two. That's two plus four plus two.",
+    "Nothing goes below eight, and eight is reached. The answer is C, eight!"
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "chapter": "Solution 2: Split y in half",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way: AM-GM with four numbers.",
+    "For positive numbers, the average is at least the fourth root of their product.",
+    "Try x, y and the last term first. Their product is sixty-four over y. Not fixed!",
+    "The trouble is that y is squared in the bottom. We need two y's on top.",
+    "So split y into y over two, plus y over two. The sum stays the same.",
+    "Multiply all four parts. The x cancels, the y squared cancels, and four is left in the bottom.",
+    "Sixty-four over four is sixteen. A constant!"
+   ]
+  },
+  {
+   "id": "sol2-finish",
+   "hold": 1,
+   "lines": [
+    "So the sum is at least four times the fourth root of sixteen. That's four times two, eight.",
+    "Equality needs all four parts equal to two. So x is two, and y over two is two.",
+    "Then y is four, and the last term is sixty-four over thirty-two. Also two!",
+    "When would you pick this one? When you can split terms so the product is a constant."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice E, twelve, is what you'd get from three-term AM-GM if the product were sixty-four.",
+    "But that product is sixty-four over y. It changes, so it gives no floor.",
+    "Twelve is a real value, at x and y equal to two. But eight beats it.",
+    "Choice D, nine, is our opening try: four, plus four, plus one.",
+    "Keeping x and y equal is the trap. At the best point, y is twice x.",
+    "Choice A, six, is what you'd get if all three terms could be two at once.",
+    "They can't. With x and y equal to two, the last term is eight.",
+    "Choice A, six, and choice B, seven, are below eight. Both proofs rule them out."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Find the smallest value of a, plus b, plus four over a squared b.",
+    "a and b are positive. This time, which letter is squared?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment what you get!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1,
+   "lines": [
+    "Now a is squared, so split a into a over two, plus a over two.",
+    "Multiply a over two, a over two, b, and four over a squared b. You get one.",
+    "So the sum is at least four times the fourth root of one. That's four.",
+    "All four parts equal one: a is two, and b is one.",
+    "Check: two, plus one, plus four over four. That's four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "To find a smallest sum, make the product of its parts a constant.",
+    "Split a term into equal pieces if you need to. Then check every piece can be equal.",
+    "Keep exploring, and I'll see you next time!"
+   ]
+  }
+ ]
+}

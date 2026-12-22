@@ -1,0 +1,175 @@
+{
+ "title": "Workers Start One at a Time: Not 12 Hours! | AMC 10 Algebra",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Call the first worker's time T. Then the last worker's time is T over three.": "Call the first worker's time T. Then the last worker's time is T/3.",
+  "Say there are n workers. All together for four hours, that's four n worker-hours.": "Say there are n workers. All together for 4 hours, that's 4n worker-hours.",
+  "The workers are identical, so the job is ALWAYS four n worker-hours, whoever works when.": "The workers are identical, so the job is ALWAYS 4n worker-hours, whoever works when.",
+  "The longest bar is T. The shortest is T over three.": "The longest bar is T. The shortest is T/3.",
+  "Every row is now T plus T over three long. That's four T over three.": "Every row is now T + T/3 long. That's 4T/3.",
+  "So the staircase is half the rectangle: n times two T over three.": "So the staircase is half the rectangle: n × 2T/3.",
+  "That must be the whole job: four n worker-hours.": "That must be the whole job: 4n worker-hours.",
+  "Two T over three equals four, so T equals six.": "2T/3 = 4, so T = 6.",
+  "The first works T hours, the second works T over three.": "The first works T hours, the second works T/3.",
+  "So T plus T over three equals eight. That's four T over three equals eight.": "So T + T/3 = 8. That's 4T/3 = 8.",
+  "Choice D, ten: the average is twenty over three. Too big as well.": "Choice D, 10: the average is 20/3. Too big as well.",
+  "The first worker works T, the last works T over five. Their average is three T over five.": "The first worker works T, the last works T/5. Their average is 3T/5.",
+  "Three T over five equals six, so T equals ten hours.": "3T/5 = 6, so T = 10 hours.",
+  "But here the last worker gets eight over three hours, so the average is sixteen over three. Too big.": "But here the last worker gets 8/3 hours, so the average is 16/3. Too big.",
+  "Notice: two T over three is the average bar. On average, each worker works four hours.": "Notice: 2T/3 is the average bar. On average, each worker works 4 hours.",
+  "Today's AMC 10-style puzzle: identical workers, all starting together, would finish a job in four hours.": "Today's AMC 10-style puzzle: identical workers, all starting together, would finish a job in 4 hours.",
+  "Choice B, eight, is what you'd get if the last worker worked zero hours. Then the average is half of eight.": "Choice B, 8, is what you'd get if the last worker worked 0 hours. Then the average is half of 8."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is twelve hours, and it's wrong.",
+    "Four times three is the trap."
+   ],
+   "hold": 0.2
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: identical workers, all starting together, would finish a job in four hours.",
+    "Instead, they start one at a time, with equal gaps between starts.",
+    "Each one keeps working until the job is done. The last worker starts before that.",
+    "The first worker works exactly three times as long as the last worker.",
+    "For how many hours does the first worker work?",
+    "Choice A, six. Choice B, eight. Choice C, nine. Choice D, ten. Choice E, twelve."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "We don't know how many workers there are, or how long the gaps are.",
+    "But everyone stops at the same moment: when the job is done.",
+    "Call the first worker's time T. Then the last worker's time is T over three."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-hours",
+   "chapter": "Solution 1: Count Worker-Hours",
+   "lines": [
+    "Let's measure the job in worker-hours: one worker, working for one hour.",
+    "Say there are n workers. All together for four hours, that's four n worker-hours.",
+    "The workers are identical, so the job is ALWAYS four n worker-hours, whoever works when.",
+    "Now draw each worker's time as a bar. All the bars end together, when the job is done.",
+    "Each worker starts one gap later, so each bar is one gap shorter. A staircase!",
+    "The longest bar is T. The shortest is T over three."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-flip",
+   "lines": [
+    "Here's a neat trick. Copy the staircase, turn it upside down, and fit it into the empty steps.",
+    "Going down, one bar loses a gap while its partner gains a gap.",
+    "Every row is now T plus T over three long. That's four T over three.",
+    "So the staircase is half the rectangle: n times two T over three."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-solve",
+   "lines": [
+    "That must be the whole job: four n worker-hours.",
+    "Divide both sides by n. The number of workers cancels!",
+    "Two T over three equals four, so T equals six.",
+    "The first worker works six hours. That's choice A!",
+    "Notice: two T over three is the average bar. On average, each worker works four hours."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2-two",
+   "chapter": "Solution 2: Try Two Workers",
+   "lines": [
+    "The question never gives the team size, so the answer can't depend on it.",
+    "Let's pick the easiest team: just two workers.",
+    "All together for four hours, two workers do eight worker-hours.",
+    "The first works T hours, the second works T over three.",
+    "So T plus T over three equals eight. That's four T over three equals eight.",
+    "T equals six. Same answer, in a few lines!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-check",
+   "lines": [
+    "Let's check a bigger team: five workers, starting one hour apart.",
+    "They work six, five, four, three and two hours.",
+    "That adds up to twenty, just like five workers for four hours. And six is three times two!",
+    "When would you pick this way? When a number seems to be missing, pick an easy one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Quick test for any choice: the first and last times must average four hours.",
+    "Choice E, twelve, is four hours times three: the trap from the start.",
+    "With twelve, the last worker gets four hours, and the average is eight. That's twice the job!",
+    "Choice B, eight, is what you'd get if the last worker worked zero hours. Then the average is half of eight.",
+    "But here the last worker gets eight over three hours, so the average is sixteen over three. Too big.",
+    "Choice C, nine: the last worker gets three hours, and the average is six. Too big.",
+    "Choice D, ten: the average is twenty over three. Too big as well."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! All together, a team would finish a job in six hours.",
+    "They start one at a time, with equal gaps. The first works five times as long as the last.",
+    "How many hours does the first worker work?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Use the average! It must be six hours, the time for the whole team.",
+    "The first worker works T, the last works T over five. Their average is three T over five.",
+    "Three T over five equals six, so T equals ten hours.",
+    "Two-worker check: ten plus two is twelve, which is two workers times six hours."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Recap: when starts are evenly spaced, the work times form a staircase.",
+    "The average time is halfway between the longest and the shortest.",
+    "That average equals the whole-team time, so the team size cancels.",
+    "Keep exploring!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}
