@@ -1,0 +1,186 @@
+{
+  "title": "3432 Paths: Cross y = x At Least Twice? | AMC 10 Counting",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Here's the AMC 10-style version. A path goes from zero, zero to seven, seven.": "Here's the AMC 10-style version. A path goes from (0, 0) to (7, 7).",
+    "This path dips below, crosses at two, two, and crosses back at four, four. Two switches.": "This path dips below, crosses at (2, 2), and crosses back at (4, 4). Two switches.",
+    "All paths first. Pick which seven of the fourteen steps go right: fourteen choose seven.": "All paths first. Pick which 7 of the 14 steps go right: C(14, 7).",
+    "And the corner seven, seven gets four hundred twenty-nine.": "And the corner (7, 7) gets 429.",
+    "Now exactly one switch. The path crosses the line once, at some point where x and y are both a.": "Now exactly one switch. The path crosses the line once, at some point (a, a).",
+    "The crossing point is one, one up to six, six. Each piece needs a point off the line.": "The crossing point is (1, 1) up to (6, 6). Each piece needs a point off the line.",
+    "Say it crosses at two, two. The first piece is two by two: the table says two ways.": "Say it crosses at (2, 2). The first piece is 2 by 2: the table says 2 ways.",
+    "Mirror the part before that first touch across y equals x plus one. Zero, zero lands on minus one, one.": "Mirror the part before that first touch across y = x + 1. (0, 0) lands on (−1, 1).",
+    "Now each bad path is a path from minus one, one to seven, seven: eight rights and six ups.": "Now each bad path is a path from (−1, 1) to (7, 7): 8 rights and 6 ups.",
+    "So there are fourteen choose six, three thousand three bad paths.": "So there are C(14, 6) = 3003 bad paths.",
+    "Your turn! Same rules, but go from zero, zero to five, five. How many paths have at least two switches?": "Your turn! Same rules, but go from (0, 0) to (5, 5). How many paths have at least 2 switches?",
+    "All paths: ten choose five, two hundred fifty-two. Zero switches: two times forty-two, eighty-four.": "All paths: C(10, 5) = 252. Zero switches: 2 × 42 = 84.",
+    "One switch: one times fourteen, plus two times five, plus five times two, plus fourteen times one.": "One switch: 1 × 14 + 2 × 5 + 5 × 2 + 14 × 1.",
+    "Row one: one, two, three, all the way to seven.": "Row 1: 1, 2, 3, all the way to 7.",
+    "Along the line they read one, one, two, five, fourteen, forty-two, one hundred thirty-two.": "Along the line they read 1, 1, 2, 5, 14, 42, 132.",
+    "List the path's points that are not on the line y equals x, in order.": "List the path's points that are not on the line y = x, in order.",
+    "Count the bad paths instead: the ones that go above the line. Each one touches y equals x plus one.": "Count the bad paths instead: the ones that go above the line. Each one touches y = x + 1.",
+    "When at least two is messy, count the opposite: zero and one.": "When \"at least 2\" is messy, count the opposite: 0 and 1.",
+    "It takes fourteen steps of length one, and each step goes right or up.": "It takes 14 steps of length 1, and each step goes right or up."
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Train tracks cut a seven by seven street grid corner to corner.",
+        "How many routes cross the tracks at least twice?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.5,
+      "lines": [
+        "Here's the AMC 10-style version. A path goes from zero, zero to seven, seven.",
+        "It takes fourteen steps of length one, and each step goes right or up.",
+        "List the path's points that are not on the line y equals x, in order.",
+        "A switch is where a point below the line is followed by a point above it, or the reverse.",
+        "How many paths have at least two switches?",
+        "Is it one thousand four hundred thirty, two thousand two, two thousand two hundred eighty-eight, two thousand five hundred seventy-four, or three thousand three?",
+        "Hi, I'm Vantee."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "A switch means the path crosses the line, like the taxi crossing the tracks.",
+        "This path dips below, crosses at two, two, and crosses back at four, four. Two switches.",
+        "This one touches the line and bounces back to the same side. That's not a switch.",
+        "Our goal: count the paths with two or more switches."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-plan",
+      "chapter": "Solution 1: count the opposite",
+      "hold": 0.4,
+      "lines": [
+        "Welcome back! Two or more switches means many cases: two, three, up to six.",
+        "Let's count the opposite instead: paths with zero switches, or exactly one.",
+        "All paths first. Pick which seven of the fourteen steps go right: fourteen choose seven.",
+        "That's three thousand four hundred thirty-two paths in all."
+      ]
+    },
+    {
+      "id": "sol1-table",
+      "hold": 0.6,
+      "lines": [
+        "Zero switches means the path never crosses. It stays on one side, and may touch the line.",
+        "Let's count the paths that stay on or below the line, with a counting table.",
+        "Each point gets the number of paths that reach it: the number on its left plus the number below it.",
+        "Points above the line get zero. The bottom row is all ones.",
+        "Row one: one, two, three, all the way to seven.",
+        "Row two: two, five, nine, fourteen, twenty, twenty-seven.",
+        "Rows three to six fill in the same way. Watch the numbers on the line.",
+        "Along the line they read one, one, two, five, fourteen, forty-two, one hundred thirty-two.",
+        "And the corner seven, seven gets four hundred twenty-nine.",
+        "These numbers on the line are called the Catalan numbers."
+      ]
+    },
+    {
+      "id": "sol1-zero",
+      "hold": 0.6,
+      "lines": [
+        "So four hundred twenty-nine paths stay below. Flip them over the line: four hundred twenty-nine stay above.",
+        "Zero switches: two times four hundred twenty-nine is eight hundred fifty-eight paths."
+      ]
+    },
+    {
+      "id": "sol1-one",
+      "hold": 0.6,
+      "lines": [
+        "Now exactly one switch. The path crosses the line once, at some point where x and y are both a.",
+        "Cut it there. The first piece stays on one side, the second on the other. Neither one crosses.",
+        "The crossing point is one, one up to six, six. Each piece needs a point off the line.",
+        "Say it crosses at two, two. The first piece is two by two: the table says two ways.",
+        "The second piece is five by five: forty-two ways. Any first piece fits any second, so multiply: eighty-four.",
+        "All six crossing points: one hundred thirty-two, eighty-four, seventy, seventy, eighty-four, one hundred thirty-two.",
+        "They add up to five hundred seventy-two. That's for paths that start below the line.",
+        "Paths that start above give five hundred seventy-two more. So one switch: one thousand one hundred forty-four."
+      ]
+    },
+    {
+      "id": "sol1-answer",
+      "hold": 1.2,
+      "lines": [
+        "Now subtract: three thousand four hundred thirty-two, minus eight hundred fifty-eight, minus one thousand one hundred forty-four.",
+        "That leaves <short pause> one thousand four hundred thirty! Choice A."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: the mirror trick",
+      "hold": 0.6,
+      "lines": [
+        "Here's a faster way to get four hundred twenty-nine, with no table.",
+        "Count the bad paths instead: the ones that go above the line. Each one touches y equals x plus one.",
+        "Mirror the part before that first touch across y equals x plus one. Zero, zero lands on minus one, one.",
+        "Now each bad path is a path from minus one, one to seven, seven: eight rights and six ups.",
+        "Each of those paths flips back to exactly one bad path, so the match is perfect.",
+        "So there are fourteen choose six, three thousand three bad paths.",
+        "So the good ones: three thousand four hundred thirty-two minus three thousand three is four hundred twenty-nine.",
+        "When would you pick this one? For one big Catalan number, fast. The table gives the whole list."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.5,
+      "lines": [
+        "Choice E, three thousand three, takes away only the four hundred twenty-nine paths that stay below. It forgets the ones above.",
+        "Choice D, two thousand five hundred seventy-four, takes away only the zero-switch paths. That counts at least ONE switch.",
+        "Choice C, two thousand two hundred eighty-eight, takes away the one-switch paths but forgets the zero-switch ones.",
+        "Choice B, two thousand two, takes away the one-switch paths for one direction only: five hundred seventy-two, not one thousand one hundred forty-four."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a 5 by 5 grid",
+      "lines": [
+        "Your turn! Same rules, but go from zero, zero to five, five. How many paths have at least two switches?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "5 by 5: the answer",
+      "hold": 1.2,
+      "lines": [
+        "All paths: ten choose five, two hundred fifty-two. Zero switches: two times forty-two, eighty-four.",
+        "One switch: one times fourteen, plus two times five, plus five times two, plus fourteen times one.",
+        "That's forty-eight, and doubled it's ninety-six. Two hundred fifty-two minus eighty-four minus ninety-six is <short pause> seventy-two!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 2,
+      "lines": [
+        "When at least two is messy, count the opposite: zero and one.",
+        "Cut each path where it crosses the line, and multiply the pieces.",
+        "See you at the next one!"
+      ]
+    }
+  ]
+}

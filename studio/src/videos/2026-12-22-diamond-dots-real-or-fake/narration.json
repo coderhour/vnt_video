@@ -1,0 +1,223 @@
+{
+ "title": "Think It's 85? Count the Real Dots | AMC 10 Absolute Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How many ordered pairs of integers x, y make this true?": "How many ordered pairs of integers (x, y) make this true?",
+  "The absolute value of x minus two y, plus the absolute value of two x minus y, is at most six.": "|x − 2y| + |2x − y| ≤ 6",
+  "Call x minus two y the letter u, and two x minus y the letter v.": "Call x − 2y the letter u, and 2x − y the letter v.",
+  "Now the test is short: the absolute value of u plus the absolute value of v is at most six.": "Now the test is short: |u| + |v| ≤ 6.",
+  "On a u, v grid, that's a diamond with its corners six steps from the middle.": "On a (u, v) grid, that's a diamond with its corners 6 steps from the middle.",
+  "Undo the swap: x is two v minus u, over three. And y is v minus two u, over three.": "Undo the swap: x = (2v − u)/3 and y = (v − 2u)/3.",
+  "Take u equals one and v equals zero. Then x is minus one third. That dot is a fake!": "Take u = 1 and v = 0. Then x = −1/3. That dot is a fake!",
+  "Add them: u plus v equals three x minus three y.": "Add them: u + v = 3x − 3y.",
+  "That's three times x minus y, so a real dot always has u plus v a multiple of three.": "That's 3(x − y), so a real dot always has u + v a multiple of 3.",
+  "Each real dot matches exactly one pair x, y. So we just count the real dots.": "Each real dot matches exactly one pair (x, y). So we just count the real dots.",
+  "They sit on the lines u plus v equals minus six, minus three, zero, three, and six.": "They sit on the lines u + v = −6, −3, 0, 3 and 6.",
+  "The line u plus v equals zero holds seven dots. The lines three and minus three hold six each.": "The line u + v = 0 holds 7 dots. The lines 3 and −3 hold 6 each.",
+  "Take two numbers, A and B. If they have the same sign, their sizes add up to the absolute value of A plus B.": "Two numbers A and B with the same sign: |A| + |B| = |A + B|.",
+  "Either way, the sum is the bigger of the absolute value of A plus B and the absolute value of A minus B.": "Either way, |A| + |B| is the bigger of |A + B| and |A − B|.",
+  "Here A is x minus two y and B is two x minus y. So A plus B is three x minus three y.": "Here A = x − 2y and B = 2x − y. So A + B = 3x − 3y.",
+  "And A minus B is minus x minus y.": "And A − B = −x − y.",
+  "Three times the absolute value of x minus y, at most six, means x minus y is between minus two and two.": "3|x − y| ≤ 6 means x − y is between −2 and 2.",
+  "And x plus y must be between minus six and six.": "And x + y must be between −6 and 6.",
+  "On the middle diagonal, x equals y, so x runs from minus three to three: seven dots.": "On the middle diagonal, x = y, so x runs from −3 to 3: 7 dots.",
+  "Next to it, x is one more than y: from minus two, minus three up to three, two. Six dots.": "Next to it, x is 1 more than y: from (−2, −3) up to (3, 2). 6 dots.",
+  "And the hook? Three, three has x minus y equal to zero. Two, minus two has four: off the strip.": "And the hook? (3, 3) has x − y = 0. (2, −2) has x − y = 4: off the strip.",
+  "Now the traps. Choice E, eighty-five, counts every diamond dot, fakes like u equals one, v equals zero included.": "Now the traps. Choice E, 85, counts every diamond dot, fakes like u = 1, v = 0 included.",
+  "Choice D, thirty-seven, is what you'd get if every diagonal ran out to x plus y equals seven.": "Choice D, 37, is what you'd get if every diagonal ran out to x + y = 7.",
+  "That gives seven, eight, seven, eight, seven. But the pair with x four and y three scores two plus five, which is seven. Too big.": "That gives 7, 8, 7, 8, 7. But (4, 3) scores 2 + 5 = 7. Too big.",
+  "But the pair with x four and y two scores zero plus six. A score of six is allowed: at MOST six includes six.": "But (4, 2) scores 0 + 6. A score of 6 is allowed: at MOST 6 includes 6.",
+  "Choice A, twenty-five, is what you'd get from the plain diamond: absolute x plus absolute y at most three.": "Choice A, 25, is what you'd get from the plain diamond |x| + |y| ≤ 3.",
+  "But three, three passes our test, and it sits outside that diamond.": "But (3, 3) passes our test, and it sits outside that diamond.",
+  "Your turn! The absolute value of x minus three y, plus the absolute value of three x minus y, is at most eight.": "Your turn! |x − 3y| + |3x − y| ≤ 8",
+  "How many integer pairs x, y work?": "How many integer pairs (x, y) work?",
+  "A plus B is four x minus four y. A minus B is minus two x minus two y.": "A + B = 4x − 4y. A − B = −2x − 2y.",
+  "So x minus y is between minus two and two, and x plus y is between minus four and four.": "So x − y is between −2 and 2, and x + y is between −4 and 4.",
+  "The lines six and minus six run along the diamond's edges: seven dots each.": "The lines 6 and −6 run along the diamond's edges: 7 dots each.",
+  "Seven plus six plus seven plus six plus seven is thirty-three.": "7 + 6 + 7 + 6 + 7 is 33.",
+  "Let's give the two insides new names.": "Let's give the two insides new names.",
+  "So the diagonals hold seven, six, seven, six, seven: thirty-three again!": "So the diagonals hold 7, 6, 7, 6, 7: 33 again!",
+  "The diagonals hold five, four, five, four, five. That's twenty-three!": "The diagonals hold 5, 4, 5, 4, 5. That's 23!",
+  "Three, three passes this test, but two, minus two fails, though it's closer to the middle. Strange!": "(3, 3) passes this test, but (2, −2) fails, though it's closer to the middle. Strange!",
+  "And if u plus v is a multiple of three, both tops are too. So x and y come out as integers.": "And if u + v is a multiple of 3, both tops are too. So x and y come out as integers.",
+  "Each pair is a dot on the grid. Like the pair one, zero: it scores one plus two, which is three.": "Each pair is a dot on the grid. Like (1, 0): it scores 1 + 2 = 3.",
+  "Choice B, twenty-nine, is what you'd get if you drop the four corner dots, like the pair with x four and y two.": "Choice B, 29, is what you'd get if you drop the four corner dots, like (4, 2).",
+  "The diagonals now hold five, six, seven, six, five: twenty-nine.": "The diagonals now hold 5, 6, 7, 6, 5: 29.",
+  "Like five and one: five plus one is six, and A plus B is six too. A minus B is only four.": "Like 5 and 1: 5 + 1 = 6, and A + B = 6 too. A − B is only 4.",
+  "If the signs differ, it's the absolute value of A minus B. Five and minus one: A minus B is six. And A plus B is only four.": "If the signs differ, it's |A − B|. 5 and −1: A − B = 6. And A + B is only 4."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three, three passes this test, but two, minus two fails, though it's closer to the middle. Strange!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "How many ordered pairs of integers x, y make this true?",
+    "The absolute value of x minus two y, plus the absolute value of two x minus y, is at most six.",
+    "Is it twenty-five, twenty-nine, thirty-three, thirty-seven, or eighty-five?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So x and y are integers: positive, negative, or zero.",
+    "Each pair is a dot on the grid. Like the pair one, zero: it scores one plus two, which is three.",
+    "We count the dots that score six or less.",
+    "At most six means a score of exactly six counts too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rename",
+   "chapter": "Solution 1: New letters",
+   "hold": 0.5,
+   "lines": [
+    "Let's give the two insides new names.",
+    "Call x minus two y the letter u, and two x minus y the letter v.",
+    "Now the test is short: the absolute value of u plus the absolute value of v is at most six."
+   ]
+  },
+  {
+   "id": "sol1-diamond",
+   "hold": 0.8,
+   "lines": [
+    "On a u, v grid, that's a diamond with its corners six steps from the middle.",
+    "Count it row by row: one, three, five, up to thirteen in the middle, then back down.",
+    "All together that's eighty-five dots."
+   ]
+  },
+  {
+   "id": "sol1-fake",
+   "hold": 0.8,
+   "lines": [
+    "But careful. Does every dot on the u and v grid come from integers x and y?",
+    "Undo the swap: x is two v minus u, over three. And y is v minus two u, over three.",
+    "Take u equals one and v equals zero. Then x is minus one third. That dot is a fake!"
+   ]
+  },
+  {
+   "id": "sol1-real",
+   "hold": 0.5,
+   "lines": [
+    "Add them: u plus v equals three x minus three y.",
+    "That's three times x minus y, so a real dot always has u plus v a multiple of three.",
+    "And if u plus v is a multiple of three, both tops are too. So x and y come out as integers.",
+    "Each real dot matches exactly one pair x, y. So we just count the real dots."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.5,
+   "lines": [
+    "They sit on the lines u plus v equals minus six, minus three, zero, three, and six.",
+    "The line u plus v equals zero holds seven dots. The lines three and minus three hold six each.",
+    "The lines six and minus six run along the diamond's edges: seven dots each.",
+    "Seven plus six plus seven plus six plus seven is thirty-three.",
+    "So the answer is thirty-three, choice C!"
+   ]
+  },
+  {
+   "id": "sol2-rule",
+   "chapter": "Solution 2: The bigger-one rule",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way, using one handy fact about absolute values.",
+    "Take two numbers, A and B. If they have the same sign, their sizes add up to the absolute value of A plus B.",
+    "Like five and one: five plus one is six, and A plus B is six too. A minus B is only four.",
+    "If the signs differ, it's the absolute value of A minus B. Five and minus one: A minus B is six. And A plus B is only four.",
+    "Either way, the sum is the bigger of the absolute value of A plus B and the absolute value of A minus B."
+   ]
+  },
+  {
+   "id": "sol2-strips",
+   "hold": 0.5,
+   "lines": [
+    "Here A is x minus two y and B is two x minus y. So A plus B is three x minus three y.",
+    "And A minus B is minus x minus y.",
+    "The bigger one is at most six exactly when both are at most six.",
+    "Three times the absolute value of x minus y, at most six, means x minus y is between minus two and two.",
+    "And x plus y must be between minus six and six.",
+    "On the grid, that's a slanted rectangle: five diagonals, cut off at both ends."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 1,
+   "lines": [
+    "On the middle diagonal, x equals y, so x runs from minus three to three: seven dots.",
+    "Next to it, x is one more than y: from minus two, minus three up to three, two. Six dots.",
+    "So the diagonals hold seven, six, seven, six, seven: thirty-three again!",
+    "And the hook? Three, three has x minus y equal to zero. Two, minus two has four: off the strip.",
+    "When would you pick this one? When two absolute values add up, it turns them into two simple strips."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice E, eighty-five, counts every diamond dot, fakes like u equals one, v equals zero included.",
+    "Choice D, thirty-seven, is what you'd get if every diagonal ran out to x plus y equals seven.",
+    "That gives seven, eight, seven, eight, seven. But the pair with x four and y three scores two plus five, which is seven. Too big.",
+    "Choice B, twenty-nine, is what you'd get if you drop the four corner dots, like the pair with x four and y two.",
+    "The diagonals now hold five, six, seven, six, five: twenty-nine.",
+    "But the pair with x four and y two scores zero plus six. A score of six is allowed: at MOST six includes six.",
+    "Choice A, twenty-five, is what you'd get from the plain diamond: absolute x plus absolute y at most three.",
+    "But three, three passes our test, and it sits outside that diamond."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The absolute value of x minus three y, plus the absolute value of three x minus y, is at most eight.",
+    "How many integer pairs x, y work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it with either method!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "A plus B is four x minus four y. A minus B is minus two x minus two y.",
+    "So x minus y is between minus two and two, and x plus y is between minus four and four.",
+    "The diagonals hold five, four, five, four, five. That's twenty-three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "New letters can turn a slanted shape into a simple one.",
+    "Just check which new dots come from real integer points.",
+    "See you at the next one!"
+   ]
+  }
+ ]
+}

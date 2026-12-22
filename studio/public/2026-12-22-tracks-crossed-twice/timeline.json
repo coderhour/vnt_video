@@ -1,0 +1,561 @@
+{
+ "fps": 30,
+ "durationInFrames": 12570,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 266,
+   "lines": [
+    {
+     "text": "Train tracks cut a seven by seven street grid corner to corner.",
+     "caption": "Train tracks cut a 7 by 7 street grid corner to corner.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/85906157b89c71b5.wav",
+     "from": 0,
+     "frames": 134
+    },
+    {
+     "text": "How many routes cross the tracks at least twice?",
+     "caption": "How many routes cross the tracks at least twice?",
+     "file": "2026-12-22-tracks-crossed-twice/audio/6f32839441daf89c.wav",
+     "from": 144,
+     "frames": 89
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 266,
+   "frames": 1233,
+   "lines": [
+    {
+     "text": "Here's the AMC 10-style version. A path goes from zero, zero to seven, seven.",
+     "caption": "Here's the AMC 10-style version. A path goes from (0, 0) to (7, 7).",
+     "file": "2026-12-22-tracks-crossed-twice/audio/e6ea6ee5b4d830ab.wav",
+     "from": 0,
+     "frames": 171
+    },
+    {
+     "text": "It takes fourteen steps of length one, and each step goes right or up.",
+     "caption": "It takes 14 steps of length 1, and each step goes right or up.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/4bcacf17151c723d.wav",
+     "from": 181,
+     "frames": 167
+    },
+    {
+     "text": "List the path's points that are not on the line y equals x, in order.",
+     "caption": "List the path's points that are not on the line y = x, in order.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/f7b34e928baf288e.wav",
+     "from": 358,
+     "frames": 154
+    },
+    {
+     "text": "A switch is where a point below the line is followed by a point above it, or the reverse.",
+     "caption": "A switch is where a point below the line is followed by a point above it, or the reverse.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/aac92b753c598b86.wav",
+     "from": 522,
+     "frames": 176
+    },
+    {
+     "text": "How many paths have at least two switches?",
+     "caption": "How many paths have at least 2 switches?",
+     "file": "2026-12-22-tracks-crossed-twice/audio/1e389af03e6a122a.wav",
+     "from": 708,
+     "frames": 85
+    },
+    {
+     "text": "Is it one thousand four hundred thirty, two thousand two, two thousand two hundred eighty-eight, two thousand five hundred seventy-four, or three thousand three?",
+     "caption": "Is it 1430, 2002, 2288, 2574, or 3003?",
+     "file": "2026-12-22-tracks-crossed-twice/audio/57226f04c868273e.wav",
+     "from": 803,
+     "frames": 318
+    },
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 1131,
+     "frames": 64
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1499,
+   "frames": 695,
+   "lines": [
+    {
+     "text": "A switch means the path crosses the line, like the taxi crossing the tracks.",
+     "caption": "A switch means the path crosses the line, like the taxi crossing the tracks.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/39052c955dc70758.wav",
+     "from": 0,
+     "frames": 157
+    },
+    {
+     "text": "This path dips below, crosses at two, two, and crosses back at four, four. Two switches.",
+     "caption": "This path dips below, crosses at (2, 2), and crosses back at (4, 4). Two switches.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/b9206018facd92a4.wav",
+     "from": 167,
+     "frames": 196
+    },
+    {
+     "text": "This one touches the line and bounces back to the same side. That's not a switch.",
+     "caption": "This one touches the line and bounces back to the same side. That's not a switch.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/fb320de9264a3155.wav",
+     "from": 373,
+     "frames": 153
+    },
+    {
+     "text": "Our goal: count the paths with two or more switches.",
+     "caption": "Our goal: count the paths with 2 or more switches.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/ca5f32ab3f24eb75.wav",
+     "from": 536,
+     "frames": 121
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 2194,
+   "frames": 278,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-22-tracks-crossed-twice/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 104
+    }
+   ]
+  },
+  {
+   "id": "sol1-plan",
+   "kind": "scene",
+   "chapter": "Solution 1: count the opposite",
+   "from": 2472,
+   "frames": 771,
+   "lines": [
+    {
+     "text": "Welcome back! Two or more switches means many cases: two, three, up to six.",
+     "caption": "Welcome back! 2 or more switches means many cases: 2, 3, up to 6.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/caeaab9d08aa0080.wav",
+     "from": 0,
+     "frames": 216
+    },
+    {
+     "text": "Let's count the opposite instead: paths with zero switches, or exactly one.",
+     "caption": "Let's count the opposite instead: paths with zero switches, or exactly one.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/7b302d1548df32f1.wav",
+     "from": 226,
+     "frames": 159
+    },
+    {
+     "text": "All paths first. Pick which seven of the fourteen steps go right: fourteen choose seven.",
+     "caption": "All paths first. Pick which 7 of the 14 steps go right: C(14, 7).",
+     "file": "2026-12-22-tracks-crossed-twice/audio/ba783eb5c0f4b245.wav",
+     "from": 396,
+     "frames": 205
+    },
+    {
+     "text": "That's three thousand four hundred thirty-two paths in all.",
+     "caption": "That's 3432 paths in all.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/319d664a2f99f66d.wav",
+     "from": 611,
+     "frames": 124
+    }
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3243,
+   "frames": 1819,
+   "lines": [
+    {
+     "text": "Zero switches means the path never crosses. It stays on one side, and may touch the line.",
+     "caption": "Zero switches means the path never crosses. It stays on one side, and may touch the line.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/b25bbc4f7d0fe222.wav",
+     "from": 0,
+     "frames": 184
+    },
+    {
+     "text": "Let's count the paths that stay on or below the line, with a counting table.",
+     "caption": "Let's count the paths that stay on or below the line, with a counting table.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/6766572813fb0ece.wav",
+     "from": 194,
+     "frames": 139
+    },
+    {
+     "text": "Each point gets the number of paths that reach it: the number on its left plus the number below it.",
+     "caption": "Each point gets the number of paths that reach it: the number on its left plus the number below it.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/0b139bdaf5561635.wav",
+     "from": 343,
+     "frames": 183
+    },
+    {
+     "text": "Points above the line get zero. The bottom row is all ones.",
+     "caption": "Points above the line get zero. The bottom row is all ones.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/c808c93de57518ce.wav",
+     "from": 536,
+     "frames": 132
+    },
+    {
+     "text": "Row one: one, two, three, all the way to seven.",
+     "caption": "Row 1: 1, 2, 3, all the way to 7.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/c88b0142448ff341.wav",
+     "from": 678,
+     "frames": 162
+    },
+    {
+     "text": "Row two: two, five, nine, fourteen, twenty, twenty-seven.",
+     "caption": "Row 2: 2, 5, 9, 14, 20, 27.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/dc9b458cf23eca8e.wav",
+     "from": 850,
+     "frames": 245
+    },
+    {
+     "text": "Rows three to six fill in the same way. Watch the numbers on the line.",
+     "caption": "Rows 3 to 6 fill in the same way. Watch the numbers on the line.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/a4bfa5c71d5fbb1b.wav",
+     "from": 1106,
+     "frames": 126
+    },
+    {
+     "text": "Along the line they read one, one, two, five, fourteen, forty-two, one hundred thirty-two.",
+     "caption": "Along the line they read 1, 1, 2, 5, 14, 42, 132.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/cc8f76e70ee6613f.wav",
+     "from": 1242,
+     "frames": 283
+    },
+    {
+     "text": "And the corner seven, seven gets four hundred twenty-nine.",
+     "caption": "And the corner (7, 7) gets 429.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/331d0cbd07d68b7a.wav",
+     "from": 1535,
+     "frames": 124
+    },
+    {
+     "text": "These numbers on the line are called the Catalan numbers.",
+     "caption": "These numbers on the line are called the Catalan numbers.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/7417fbb8cf662050.wav",
+     "from": 1669,
+     "frames": 109
+    }
+   ]
+  },
+  {
+   "id": "sol1-zero",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5062,
+   "frames": 414,
+   "lines": [
+    {
+     "text": "So four hundred twenty-nine paths stay below. Flip them over the line: four hundred twenty-nine stay above.",
+     "caption": "So 429 paths stay below. Flip them over the line: 429 stay above.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/93eaf518b8ebddbb.wav",
+     "from": 0,
+     "frames": 194
+    },
+    {
+     "text": "Zero switches: two times four hundred twenty-nine is eight hundred fifty-eight paths.",
+     "caption": "Zero switches: 2 times 429 is 858 paths.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/3f1788424282478c.wav",
+     "from": 204,
+     "frames": 168
+    }
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5476,
+   "frames": 1937,
+   "lines": [
+    {
+     "text": "Now exactly one switch. The path crosses the line once, at some point where x and y are both a.",
+     "caption": "Now exactly one switch. The path crosses the line once, at some point (a, a).",
+     "file": "2026-12-22-tracks-crossed-twice/audio/d90fcb74af128fda.wav",
+     "from": 0,
+     "frames": 233
+    },
+    {
+     "text": "Cut it there. The first piece stays on one side, the second on the other. Neither one crosses.",
+     "caption": "Cut it there. The first piece stays on one side, the second on the other. Neither one crosses.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/0692ed7f6a75b28d.wav",
+     "from": 243,
+     "frames": 183
+    },
+    {
+     "text": "The crossing point is one, one up to six, six. Each piece needs a point off the line.",
+     "caption": "The crossing point is (1, 1) up to (6, 6). Each piece needs a point off the line.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/b071cba3b80a8419.wav",
+     "from": 435,
+     "frames": 217
+    },
+    {
+     "text": "Say it crosses at two, two. The first piece is two by two: the table says two ways.",
+     "caption": "Say it crosses at (2, 2). The first piece is 2 by 2: the table says 2 ways.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/ea1c95a1a7163136.wav",
+     "from": 663,
+     "frames": 222
+    },
+    {
+     "text": "The second piece is five by five: forty-two ways. Any first piece fits any second, so multiply: eighty-four.",
+     "caption": "The second piece is 5 by 5: 42 ways. Any first piece fits any second, so multiply: 84.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/998460646df2b70e.wav",
+     "from": 895,
+     "frames": 248
+    },
+    {
+     "text": "All six crossing points: one hundred thirty-two, eighty-four, seventy, seventy, eighty-four, one hundred thirty-two.",
+     "caption": "All 6 crossing points: 132, 84, 70, 70, 84, 132.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/d8d69d77efecad08.wav",
+     "from": 1153,
+     "frames": 359
+    },
+    {
+     "text": "They add up to five hundred seventy-two. That's for paths that start below the line.",
+     "caption": "They add up to 572. That's for paths that start below the line.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/6de982d4f9dea79d.wav",
+     "from": 1522,
+     "frames": 149
+    },
+    {
+     "text": "Paths that start above give five hundred seventy-two more. So one switch: one thousand one hundred forty-four.",
+     "caption": "Paths that start above give 572 more. So one switch: 1144.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/3a60d91256aee80e.wav",
+     "from": 1681,
+     "frames": 214
+    }
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 7413,
+   "frames": 519,
+   "lines": [
+    {
+     "text": "Now subtract: three thousand four hundred thirty-two, minus eight hundred fifty-eight, minus one thousand one hundred forty-four.",
+     "caption": "Now subtract: 3432, minus 858, minus 1144.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/23610b85ae6301c8.wav",
+     "from": 0,
+     "frames": 326
+    },
+    {
+     "text": "That leaves <short pause> one thousand four hundred thirty! Choice A.",
+     "caption": "That leaves 1430! Choice A.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/6d2939071f5a1dd7.wav",
+     "from": 336,
+     "frames": 123
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: the mirror trick",
+   "from": 7932,
+   "frames": 1729,
+   "lines": [
+    {
+     "text": "Here's a faster way to get four hundred twenty-nine, with no table.",
+     "caption": "Here's a faster way to get 429, with no table.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/0be6827ec7e5cb11.wav",
+     "from": 0,
+     "frames": 120
+    },
+    {
+     "text": "Count the bad paths instead: the ones that go above the line. Each one touches y equals x plus one.",
+     "caption": "Count the bad paths instead: the ones that go above the line. Each one touches y = x + 1.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/ba2019c8b51a0729.wav",
+     "from": 130,
+     "frames": 244
+    },
+    {
+     "text": "Mirror the part before that first touch across y equals x plus one. Zero, zero lands on minus one, one.",
+     "caption": "Mirror the part before that first touch across y = x + 1. (0, 0) lands on (\u22121, 1).",
+     "file": "2026-12-22-tracks-crossed-twice/audio/4198d03b29bc4947.wav",
+     "from": 384,
+     "frames": 250
+    },
+    {
+     "text": "Now each bad path is a path from minus one, one to seven, seven: eight rights and six ups.",
+     "caption": "Now each bad path is a path from (\u22121, 1) to (7, 7): 8 rights and 6 ups.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/89399b232dbfd733.wav",
+     "from": 643,
+     "frames": 233
+    },
+    {
+     "text": "Each of those paths flips back to exactly one bad path, so the match is perfect.",
+     "caption": "Each of those paths flips back to exactly one bad path, so the match is perfect.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/d307f07139b6b279.wav",
+     "from": 887,
+     "frames": 173
+    },
+    {
+     "text": "So there are fourteen choose six, three thousand three bad paths.",
+     "caption": "So there are C(14, 6) = 3003 bad paths.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/c965f8dcd7660aff.wav",
+     "from": 1070,
+     "frames": 169
+    },
+    {
+     "text": "So the good ones: three thousand four hundred thirty-two minus three thousand three is four hundred twenty-nine.",
+     "caption": "So the good ones: 3432 minus 3003 is 429.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/d67eb563aeb0cb1f.wav",
+     "from": 1249,
+     "frames": 239
+    },
+    {
+     "text": "When would you pick this one? For one big Catalan number, fast. The table gives the whole list.",
+     "caption": "When would you pick this one? For one big Catalan number, fast. The table gives the whole list.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/58ac67479ab02cc5.wav",
+     "from": 1498,
+     "frames": 189
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 9661,
+   "frames": 1039,
+   "lines": [
+    {
+     "text": "Choice E, three thousand three, takes away only the four hundred twenty-nine paths that stay below. It forgets the ones above.",
+     "caption": "Choice E, 3003, takes away only the 429 paths that stay below. It forgets the ones above.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/a4470be9a14cff5b.wav",
+     "from": 0,
+     "frames": 231
+    },
+    {
+     "text": "Choice D, two thousand five hundred seventy-four, takes away only the zero-switch paths. That counts at least ONE switch.",
+     "caption": "Choice D, 2574, takes away only the zero-switch paths. That counts at least ONE switch.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/87ea99a8a55dea54.wav",
+     "from": 241,
+     "frames": 241
+    },
+    {
+     "text": "Choice C, two thousand two hundred eighty-eight, takes away the one-switch paths but forgets the zero-switch ones.",
+     "caption": "Choice C, 2288, takes away the one-switch paths but forgets the zero-switch ones.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/686b2efd9f8ef469.wav",
+     "from": 492,
+     "frames": 218
+    },
+    {
+     "text": "Choice B, two thousand two, takes away the one-switch paths for one direction only: five hundred seventy-two, not one thousand one hundred forty-four.",
+     "caption": "Choice B, 2002, takes away the one-switch paths for one direction only: 572, not 1144.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/bc81e571bbe4e59a.wav",
+     "from": 720,
+     "frames": 281
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a 5 by 5 grid",
+   "from": 10700,
+   "frames": 275,
+   "lines": [
+    {
+     "text": "Your turn! Same rules, but go from zero, zero to five, five. How many paths have at least two switches?",
+     "caption": "Your turn! Same rules, but go from (0,\u00a00) to (5,\u00a05). How many paths have at least 2 switches?",
+     "file": "2026-12-22-tracks-crossed-twice/audio/b8fbc7fc5e75ba69.wav",
+     "from": 0,
+     "frames": 251
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 10975,
+   "frames": 226,
+   "lines": [
+    {
+     "text": "Pause the video and give it a go!",
+     "caption": "Pause the video and give it a go!",
+     "file": "2026-12-22-tracks-crossed-twice/audio/aeb44623cef87e42.wav",
+     "from": 0,
+     "frames": 53
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "5 by 5: the answer",
+   "from": 11201,
+   "frames": 980,
+   "lines": [
+    {
+     "text": "All paths: ten choose five, two hundred fifty-two. Zero switches: two times forty-two, eighty-four.",
+     "caption": "All paths: C(10, 5) = 252. Zero switches: 2 \u00d7 42 = 84.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/75373d9bfac92867.wav",
+     "from": 0,
+     "frames": 235
+    },
+    {
+     "text": "One switch: one times fourteen, plus two times five, plus five times two, plus fourteen times one.",
+     "caption": "One switch: 1 \u00d7 14 + 2 \u00d7 5 + 5 \u00d7 2 + 14 \u00d7 1.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/b36c0f1631c49d3a.wav",
+     "from": 245,
+     "frames": 318
+    },
+    {
+     "text": "That's forty-eight, and doubled it's ninety-six. Two hundred fifty-two minus eighty-four minus ninety-six is <short pause> seventy-two!",
+     "caption": "That's 48, and doubled it's 96. 252 minus 84 minus 96 is 72!",
+     "file": "2026-12-22-tracks-crossed-twice/audio/12a1e4e7c459fedc.wav",
+     "from": 573,
+     "frames": 348
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 12181,
+   "frames": 389,
+   "lines": [
+    {
+     "text": "When at least two is messy, count the opposite: zero and one.",
+     "caption": "When \"at least 2\" is messy, count the opposite: 0 and 1.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/8bf9115cedfae142.wav",
+     "from": 0,
+     "frames": 136
+    },
+    {
+     "text": "Cut each path where it crosses the line, and multiply the pieces.",
+     "caption": "Cut each path where it crosses the line, and multiply the pieces.",
+     "file": "2026-12-22-tracks-crossed-twice/audio/eb9a1042bb4f0c66.wav",
+     "from": 146,
+     "frames": 120
+    },
+    {
+     "text": "See you at the next one!",
+     "caption": "See you at the next one!",
+     "file": "2026-12-22-tracks-crossed-twice/audio/c5c09a5af52a45e2.wav",
+     "from": 276,
+     "frames": 30
+    }
+   ]
+  }
+ ]
+}

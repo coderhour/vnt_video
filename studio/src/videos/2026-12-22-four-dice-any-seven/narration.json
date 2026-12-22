@@ -1,0 +1,185 @@
+{
+ "title": "Roll 4 Dice: Will Two Add to 7? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A, seventy-seven over two hundred sixteen. Choice B, one over two.": "Choice A: 77/216. Choice B: 1/2.",
+  "Choice C, one hundred thirty-nine over two hundred sixteen. Choice D, two over three. Choice E, three over four.": "Choice C: 139/216. Choice D: 2/3. Choice E: 3/4.",
+  "The dice are different, so there are six to the fourth, one thousand two hundred ninety-six, equally likely rolls.": "The dice are different, so there are 6⁴ = 1296 equally likely rolls.",
+  "Case two: exactly two numbers, from different pairs. Pick the two pairs: three ways.": "Case 2: exactly 2 numbers, from different pairs. Pick the 2 pairs: 3 ways.",
+  "Then one number from each pair: two times two. Three times four is twelve choices.": "Then one number from each pair: 2 × 2. 3 × 4 = 12 choices.",
+  "Each die shows one of the two: two to the fourth, sixteen rolls. Two of them use just one number, so fourteen.": "Each die shows one of the two: 2⁴ = 16 rolls. 2 use just one number: 16 − 2 = 14.",
+  "Twelve times fourteen is one hundred sixty-eight rolls.": "12 × 14 = 168 rolls.",
+  "Case three: one number from each pair. Two times two times two, eight choices, like one, two, three.": "Case 3: one number from each pair. 2 × 2 × 2 = 8 choices, like 1, 2, 3.",
+  "Three times six times two is thirty-six. Eight times thirty-six is two hundred eighty-eight.": "3 × 6 × 2 = 36. 8 × 36 = 288.",
+  "Safe rolls: six plus one hundred sixty-eight plus two hundred eighty-eight, four hundred sixty-two.": "Safe rolls: 6 + 168 + 288 = 462.",
+  "Winning rolls: one thousand two hundred ninety-six minus four hundred sixty-two, eight hundred thirty-four.": "Winning rolls: 1296 − 462 = 834.",
+  "Eight hundred thirty-four over one thousand two hundred ninety-six. Divide the top and bottom by six.": "834/1296. Divide the top and bottom by 6.",
+  "The answer is one hundred thirty-nine over two hundred sixteen, choice C!": "The answer is 139/216, choice C!",
+  "There are eight safe teams, like one, two, three, or six, two, four.": "There are 8 safe teams, like {1, 2, 3} or {6, 2, 4}.",
+  "Each team allows three to the fourth, eighty-one rolls. Eight times eighty-one is six hundred forty-eight.": "Each team allows 3⁴ = 81 rolls. 8 × 81 = 648.",
+  "A two-number roll, like three, three, one, one, fits two teams: the third number is two, or five.": "A two-number roll, like 3, 3, 1, 1, fits 2 teams: the third number is 2, or 5.",
+  "So remove the extra copies: one hundred sixty-eight for two-number rolls, and three times six for one-number rolls.": "Remove the extra copies: 168 for two-number rolls, 3 × 6 = 18 for one-number rolls.",
+  "Six hundred forty-eight minus one hundred sixty-eight minus eighteen is four hundred sixty-two. Same safe count!": "648 − 168 − 18 = 462. Same safe count!",
+  "Choice A, seventy-seven over two hundred sixteen, is the chance of a SAFE roll.": "Choice A, 77/216, is the chance of a SAFE roll.",
+  "That's four hundred sixty-two over one thousand two hundred ninety-six. Remember to subtract from one.": "That's 462/1296. Remember to subtract from 1.",
+  "Choice B, one over two, is what you'd get from six hundred forty-eight safe rolls, without fixing the overcount.": "Choice B, 1/2 = 648/1296: 648 safe rolls, overcount not fixed.",
+  "Four dice make six pairs, and each pair adds to seven with chance one over six.": "4 dice make 6 pairs, and each pair adds to 7 with chance 1/6.",
+  "Treat the six pairs as unrelated: one minus five over six, to the sixth power. That's close to choice D, two over three.": "Treat the 6 pairs as unrelated: 1 − (5/6)⁶ ≈ 0.665. That's close to choice D, 2/3.",
+  "Choice E, three over four, is too big. It leaves only three hundred twenty-four safe rolls, and we found four hundred sixty-two.": "Choice E, 3/4, is too big: it leaves only 324 safe rolls, and we found 462.",
+  "Now there are six cubed, two hundred sixteen rolls. Count the safe ones.": "Now there are 6³ = 216 rolls. Count the safe ones.",
+  "One number: six rolls. Two numbers: twelve choices, times two cubed minus two, six. That's seventy-two.": "One number: 6 rolls. Two numbers: 12 × (2³ − 2) = 12 × 6 = 72.",
+  "Three numbers: eight choices, times six orders. That's forty-eight.": "Three numbers: 8 choices × 6 orders = 48.",
+  "Safe rolls: six plus seventy-two plus forty-eight, one hundred twenty-six. Winning rolls: ninety.": "Safe rolls: 6 + 72 + 48 = 126. Winning rolls: 216 − 126 = 90.",
+  "The answer is ninety over two hundred sixteen, which is five over twelve!": "The answer is 90/216 = 5/12!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Game night: you roll four dice. You win if any two of them add to seven.",
+    "Are your chances good, or bad?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Four fair six-sided dice are rolled.",
+    "What is the probability that some two of the dice show numbers that add up to seven?",
+    "Hi, I'm Vantee.",
+    "Choice A, seventy-seven over two hundred sixteen. Choice B, one over two.",
+    "Choice C, one hundred thirty-nine over two hundred sixteen. Choice D, two over three. Choice E, three over four."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Any two of the four dice make a pair. One pair adding to seven is enough to win.",
+    "The dice are different, so there are six to the fourth, one thousand two hundred ninety-six, equally likely rolls."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-flip",
+   "chapter": "Solution 1: Count the Safe Rolls",
+   "lines": [
+    "A win can happen in many ways: one pair, two pairs, even more. Let's flip it.",
+    "Count the safe rolls, where no two dice add to seven. Then subtract.",
+    "Sevens come from three partner pairs: one and six, two and five, three and four.",
+    "A roll is safe exactly when it never shows both numbers of a pair.",
+    "So a safe roll uses at most one number from each pair."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-cases",
+   "lines": [
+    "Let's sort safe rolls by how many different numbers they show.",
+    "Showing four different numbers is impossible. With only three pairs, two of them would be partners.",
+    "Case one: one number on all four dice, like four threes. Six numbers give six rolls.",
+    "Case two: exactly two numbers, from different pairs. Pick the two pairs: three ways.",
+    "Then one number from each pair: two times two. Three times four is twelve choices.",
+    "Each die shows one of the two: two to the fourth, sixteen rolls. Two of them use just one number, so fourteen.",
+    "Twelve times fourteen is one hundred sixty-eight rolls.",
+    "Case three: one number from each pair. Two times two times two, eight choices, like one, two, three.",
+    "Four dice, three numbers: one number shows up twice. Pick it: three ways.",
+    "Pick its two dice: six ways. The other two numbers fill the last two dice: two ways.",
+    "Three times six times two is thirty-six. Eight times thirty-six is two hundred eighty-eight."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Safe rolls: six plus one hundred sixty-eight plus two hundred eighty-eight, four hundred sixty-two.",
+    "Winning rolls: one thousand two hundred ninety-six minus four hundred sixty-two, eight hundred thirty-four.",
+    "Eight hundred thirty-four over one thousand two hundred ninety-six. Divide the top and bottom by six.",
+    "The answer is one hundred thirty-nine over two hundred sixteen, choice C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Fix the Overcount",
+   "lines": [
+    "Here's another view. A safe team takes one number from each pair. Every safe roll fits inside one.",
+    "There are eight safe teams, like one, two, three, or six, two, four.",
+    "Each team allows three to the fourth, eighty-one rolls. Eight times eighty-one is six hundred forty-eight.",
+    "But some rolls fit more than one team. Four threes fits every team with a three: four teams.",
+    "A two-number roll, like three, three, one, one, fits two teams: the third number is two, or five.",
+    "Only rolls with three different numbers are counted once."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-fix",
+   "lines": [
+    "So remove the extra copies: one hundred sixty-eight for two-number rolls, and three times six for one-number rolls.",
+    "Six hundred forty-eight minus one hundred sixty-eight minus eighteen is four hundred sixty-two. Same safe count!",
+    "When would you pick this one? When the safe rolls fall into a few big groups that overlap."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, seventy-seven over two hundred sixteen, is the chance of a SAFE roll.",
+    "That's four hundred sixty-two over one thousand two hundred ninety-six. Remember to subtract from one.",
+    "Choice B, one over two, is what you'd get from six hundred forty-eight safe rolls, without fixing the overcount.",
+    "Four dice make six pairs, and each pair adds to seven with chance one over six.",
+    "Treat the six pairs as unrelated: one minus five over six, to the sixth power. That's close to choice D, two over three.",
+    "But the pairs share dice, so they affect each other. That shortcut doesn't work here.",
+    "Choice E, three over four, is too big. It leaves only three hundred twenty-four safe rolls, and we found four hundred sixty-two."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now roll THREE fair dice.",
+    "What is the probability that some two of them add up to seven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Now there are six cubed, two hundred sixteen rolls. Count the safe ones.",
+    "One number: six rolls. Two numbers: twelve choices, times two cubed minus two, six. That's seventy-two.",
+    "Three numbers: eight choices, times six orders. That's forty-eight.",
+    "Safe rolls: six plus seventy-two plus forty-eight, one hundred twenty-six. Winning rolls: ninety.",
+    "The answer is ninety over two hundred sixteen, which is five over twelve!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When winning can happen in many ways, count the ways to lose instead.",
+    "Then sort those by which numbers appear, so no roll is counted twice.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

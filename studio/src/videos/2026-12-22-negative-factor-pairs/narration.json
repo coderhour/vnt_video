@@ -1,0 +1,228 @@
+{
+ "title": "How Many Pairs Make 2025? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Try m equals two thousand twenty-three, n equals two thousand twenty-four.": "Try m = 2023, n = 2024.",
+  "This comes out to exactly two thousand twenty-five!": "This comes out to exactly 2025!",
+  "m squared, minus three m n, plus two n squared, equals two thousand twenty-five.": "m² − 3mn + 2n² = 2025",
+  "Ordered means the pair one, two is different from the pair two, one.": "Ordered means (1, 2) is different from (2, 1).",
+  "Let's factor. If n were one, the left side is m squared, minus three times m, plus two.": "Let's factor. If n were 1, we'd have m² − 3m + 2.",
+  "That factors as m minus one, times m minus two.": "That factors as (m − 1)(m − 2).",
+  "Put n back in: the left side is m minus n, times m minus two n.": "Put n back in: the left side is (m − n)(m − 2n).",
+  "So two whole numbers multiply to two thousand twenty-five: m minus n, and m minus two n.": "So two whole numbers multiply to 2025: m − n and m − 2n.",
+  "Call the bigger factor A and the smaller one B. Then n is A minus B, and m is A plus n.": "Call the bigger factor A, the smaller B. Then n = A − B, and m = A + n.",
+  "Two thousand twenty-five is forty-five squared: three to the fourth, times five squared.": "2025 = 45² = 3⁴ × 5²",
+  "That gives five choices for the power of three, and three for five: fifteen divisors.": "5 choices for the power of 3, 3 for 5: 5 × 3 = 15 divisors.",
+  "They pair up around forty-five: one with two thousand twenty-five, three with six hundred seventy-five, and so on.": "They pair up around 45: 1 × 2025, 3 × 675, and so on.",
+  "That's seven pairs, plus forty-five times forty-five. That one has no gap, so n would be zero.": "That's 7 pairs, plus 45 × 45. That one has no gap, so n would be 0.",
+  "Both factors positive first. Take A equals seventy-five and B equals twenty-seven: n is forty-eight.": "Both positive first. A = 75 and B = 27: n = 75 − 27 = 48.",
+  "Then m equals seventy-five plus forty-eight, one hundred twenty-three. Both positive!": "Then m = 75 + 48 = 123. Both positive!",
+  "Every positive pair works the same way, because m is A plus n. Seven so far.": "Every positive pair works the same way, because m = A + n. 7 so far.",
+  "Say A is negative one and B is negative two thousand twenty-five. A is still the bigger one.": "Say A = −1 and B = −2025. A is still the bigger one.",
+  "Then n is two thousand twenty-four, and m is two thousand twenty-three. Our pair from the start!": "Then n = −1 − (−2025) = 2024, and m = −1 + 2024 = 2023. Our pair from the start!",
+  "In general, write the factors as negative a and negative b, where a is less than b.": "In general, write the factors as −a and −b, where a < b.",
+  "Then n is b minus a, and m is b minus two a. So b must be more than double a.": "Then n = b − a and m = b − 2a. So b must be more than 2a.",
+  "Seven positive pairs plus seven negative pairs: the answer is fourteen, choice B!": "7 positive pairs + 7 negative pairs: the answer is 14, choice B!",
+  "m squared, minus three n times m, plus two n squared minus two thousand twenty-five, equals zero.": "m² − 3n·m + (2n² − 2025) = 0",
+  "k minus n and k plus n are both odd or both even. Their product is even, so both are even.": "k − n and k + n are both odd or both even. 8100 is even, so both are even.",
+  "Halve each one. The halves multiply to two thousand twenty-five, our old friend.": "Halve each one. The halves multiply to 2025, our old friend.",
+  "Each of the seven pairs gives one n, the bigger half minus the smaller: from forty-eight up to two thousand twenty-four.": "Each of the 7 pairs gives one n = bigger half − smaller half: from 48 up to 2024.",
+  "Each n gives two values of m: three n plus k, or three n minus k, over two.": "Each n gives two values of m: m = (3n + k)/2 or (3n − k)/2.",
+  "The minus one needs three n to beat k. Square both: nine n squared beats n squared plus eight thousand one hundred.": "The minus one needs 3n > k. Square both: 9n² > n² + 8100.",
+  "So eight n squared must beat eight thousand one hundred. Our smallest n, forty-eight, easily does.": "So 8n² > 8100. Our smallest n, 48, easily does.",
+  "Seven values of n, two values of m each: fourteen again!": "7 values of n × 2 values of m = 14 again!",
+  "Choice C, fifteen, is what you'd get by also counting forty-five times forty-five.": "Choice C, 15, is what you'd get by also counting 45 × 45.",
+  "That gives n equals zero and m equals forty-five. Zero isn't positive, so it's out.": "That gives n = 0 and m = 45. Zero isn't positive, so it's out.",
+  "But the equation isn't symmetric. Swap so m is forty-eight and n is one hundred twenty-three, and you get fourteen thousand eight hundred fifty.": "But it isn't symmetric. Swap so m = 48 and n = 123, and you get 14850.",
+  "Choice E, thirty, is what you'd get by using every divisor as the first factor, fifteen ordered pairs, once for each sign.": "Choice E, 30, is what you'd get by using every divisor as the first factor: 15 ordered pairs, once for each sign.",
+  "But fourteen of those give a negative n, and two give n equals zero.": "But 14 of those give a negative n, and 2 give n = 0.",
+  "Your turn! Same left side, but now it equals sixty.": "Your turn! Same left side, but now m² − 3mn + 2n² = 60.",
+  "Sixty has six factor pairs: one and sixty, two and thirty, three and twenty, four and fifteen, five and twelve, six and ten.": "60 = 1 × 60 = 2 × 30 = 3 × 20 = 4 × 15 = 5 × 12 = 6 × 10: 6 pairs.",
+  "All six positive pairs work, with the bigger factor as m minus n.": "All 6 positive pairs work, with the bigger factor as m − n.",
+  "Negative pairs need b more than double a. Six and ten fails, because double six is twelve.": "Negative pairs need b > 2a. 6 and 10 fails, because 2 × 6 = 12.",
+  "The other five pass. Six plus five: the answer is eleven!": "The other 5 pass. 6 + 5: the answer is 11!",
+  "m minus n is exactly n more than m minus two n. And n is positive, so it's the BIGGER factor.": "m − n is exactly n more than m − 2n. And n > 0, so it's the BIGGER factor.",
+  "The tightest pair, twenty-seven and seventy-five, passes: seventy-five beats fifty-four. The rest are more spread out.": "The tightest pair, 27 and 75, passes: 75 > 2 × 27 = 54. The rest are more spread out.",
+  "Under the square root: nine n squared, minus four times the last term. That's n squared plus eight thousand one hundred.": "Under the square root: 9n² − 4(2n² − 2025) = n² + 8100.",
+  "It must be a perfect square, k squared. So k minus n, times k plus n, is eight thousand one hundred.": "It must be a perfect square, k². So k² − n² = (k − n)(k + n) = 8100."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Try m equals two thousand twenty-three, n equals two thousand twenty-four.",
+    "This comes out to exactly two thousand twenty-five!"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "How many ordered pairs of positive integers m and n satisfy this equation?",
+    "m squared, minus three m n, plus two n squared, equals two thousand twenty-five.",
+    "Hi, I'm Vantee.",
+    "Choice A, seven. Choice B, fourteen. Choice C, fifteen.",
+    "Choice D, twenty-eight. Choice E, thirty."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "m and n must both be positive whole numbers.",
+    "Ordered means the pair one, two is different from the pair two, one."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-factor",
+   "chapter": "Solution 1: Factor It",
+   "lines": [
+    "Let's factor. If n were one, the left side is m squared, minus three times m, plus two.",
+    "That factors as m minus one, times m minus two.",
+    "Put n back in: the left side is m minus n, times m minus two n.",
+    "So two whole numbers multiply to two thousand twenty-five: m minus n, and m minus two n."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-gap",
+   "lines": [
+    "m minus n is exactly n more than m minus two n. And n is positive, so it's the BIGGER factor.",
+    "Call the bigger factor A and the smaller one B. Then n is A minus B, and m is A plus n."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-divisors",
+   "lines": [
+    "Two thousand twenty-five is forty-five squared: three to the fourth, times five squared.",
+    "That gives five choices for the power of three, and three for five: fifteen divisors.",
+    "They pair up around forty-five: one with two thousand twenty-five, three with six hundred seventy-five, and so on.",
+    "That's seven pairs, plus forty-five times forty-five. That one has no gap, so n would be zero."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-pos",
+   "lines": [
+    "Both factors positive first. Take A equals seventy-five and B equals twenty-seven: n is forty-eight.",
+    "Then m equals seventy-five plus forty-eight, one hundred twenty-three. Both positive!",
+    "Every positive pair works the same way, because m is A plus n. Seven so far."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-neg",
+   "lines": [
+    "But wait. Two NEGATIVE numbers also multiply to a positive number!",
+    "Say A is negative one and B is negative two thousand twenty-five. A is still the bigger one.",
+    "Then n is two thousand twenty-four, and m is two thousand twenty-three. Our pair from the start!",
+    "In general, write the factors as negative a and negative b, where a is less than b.",
+    "Then n is b minus a, and m is b minus two a. So b must be more than double a.",
+    "The tightest pair, twenty-seven and seventy-five, passes: seventy-five beats fifty-four. The rest are more spread out."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Seven positive pairs plus seven negative pairs: the answer is fourteen, choice B!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-quad",
+   "chapter": "Solution 2: Quadratic Formula",
+   "lines": [
+    "No factoring spotted? Treat the equation as a quadratic in m.",
+    "m squared, minus three n times m, plus two n squared minus two thousand twenty-five, equals zero.",
+    "Under the square root: nine n squared, minus four times the last term. That's n squared plus eight thousand one hundred.",
+    "It must be a perfect square, k squared. So k minus n, times k plus n, is eight thousand one hundred."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-pairs",
+   "lines": [
+    "k minus n and k plus n are both odd or both even. Their product is even, so both are even.",
+    "Halve each one. The halves multiply to two thousand twenty-five, our old friend.",
+    "Each of the seven pairs gives one n, the bigger half minus the smaller: from forty-eight up to two thousand twenty-four."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-roots",
+   "lines": [
+    "Each n gives two values of m: three n plus k, or three n minus k, over two.",
+    "The minus one needs three n to beat k. Square both: nine n squared beats n squared plus eight thousand one hundred.",
+    "So eight n squared must beat eight thousand one hundred. Our smallest n, forty-eight, easily does.",
+    "Seven values of n, two values of m each: fourteen again!",
+    "When would you pick this one? When the factoring hides, the quadratic formula still finds it."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common Traps",
+   "lines": [
+    "Choice A, seven, is what you'd get by counting only the positive factor pairs.",
+    "But only m and n must be positive. The factors are allowed to be negative.",
+    "Choice C, fifteen, is what you'd get by also counting forty-five times forty-five.",
+    "That gives n equals zero and m equals forty-five. Zero isn't positive, so it's out.",
+    "Choice D, twenty-eight, is what you'd get by also swapping m and n in every pair.",
+    "But the equation isn't symmetric. Swap so m is forty-eight and n is one hundred twenty-three, and you get fourteen thousand eight hundred fifty.",
+    "Choice E, thirty, is what you'd get by using every divisor as the first factor, fifteen ordered pairs, once for each sign.",
+    "But fourteen of those give a negative n, and two give n equals zero."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your Turn: A Variant",
+   "lines": [
+    "Your turn! Same left side, but now it equals sixty.",
+    "How many ordered pairs of positive integers m and n work?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "var-sol",
+   "lines": [
+    "Sixty has six factor pairs: one and sixty, two and thirty, three and twenty, four and fifteen, five and twelve, six and ten.",
+    "All six positive pairs work, with the bigger factor as m minus n.",
+    "Negative pairs need b more than double a. Six and ten fails, because double six is twelve.",
+    "The other five pass. Six plus five: the answer is eleven!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Factor the left side, and let the factors be negative too.",
+    "Then turn the factors back into m and n, and check that both are positive.",
+    "Happy solving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

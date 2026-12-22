@@ -1,0 +1,197 @@
+{
+ "title": "A Quadratic Inside a Cubic: Sum of Squares? | AMC 10 Algebra",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's today's AMC 10-style puzzle. P of x is x cubed, minus two x squared, minus twenty-six x, plus forty-five.": "Here's today's AMC 10-style puzzle. P(x) = x³ − 2x² − 26x + 45.",
+  "Now find every real x where P of, x squared minus four x plus one, equals zero.": "Now find every real x where P(x² − 4x + 1) = 0.",
+  "So the input to P isn't x. It's a whole quadratic: x squared minus four x plus one.": "So the input to P isn't x. It's a whole quadratic: x² − 4x + 1.",
+  "y equals x squared minus four x plus one. So now we need P of y equals zero.": "y = x² − 4x + 1. So now we need P(y) = 0.",
+  "That's a plain cubic: y cubed, minus two y squared, minus twenty-six y, plus forty-five, equals zero.": "That's a plain cubic: y³ − 2y² − 26y + 45 = 0.",
+  "Use y equals negative five. Negative one hundred twenty-five, minus fifty, plus one hundred thirty, plus forty-five.": "Use y = −5: −125 − 50 + 130 + 45.",
+  "Now divide by y plus five. What's left is y squared, minus seven y, plus nine.": "Now divide by y + 5. What's left is y² − 7y + 9.",
+  "By the quadratic formula, they are seven plus root thirteen, over two, and seven minus root thirteen, over two.": "By the quadratic formula, they are (7 + √13)/2 and (7 − √13)/2.",
+  "Complete the square: x squared minus four x plus one is x minus two, squared, minus three.": "Complete the square: x² − 4x + 1 = (x − 2)² − 3.",
+  "So y equals negative five is below the floor. No real x reaches it. Cross it out!": "So y = −5 is below the floor. No real x reaches it. Cross it out!",
+  "For one good y, the x's solve x squared minus four x, plus one minus y, equals zero.": "For one good y, the x's solve x² − 4x + (1 − y) = 0.",
+  "That's sixteen, minus two times one minus y. Which is fourteen plus two y.": "That's 16 − 2(1 − y), which is 14 + 2y.",
+  "Each good root adds fourteen plus two y. So the total is twenty-eight, plus two times the sum of the two roots.": "Each good root adds 14 + 2y. So the total is 28 + 2 × (sum of the two roots).",
+  "The inside, x minus two, squared, minus three, is balanced around x equals two.": "The inside, (x − 2)² − 3, is balanced around x = 2.",
+  "So the real x's come in mirror pairs: two plus d, and two minus d.": "So the real x's come in mirror pairs: 2 + d and 2 − d.",
+  "Square both and add. Two plus d, squared, plus two minus d, squared, is eight plus two d squared.": "Square both and add: (2 + d)² + (2 − d)² = 8 + 2d².",
+  "And x minus two, squared, equals y plus three. So d squared is just y plus three.": "And (x − 2)² = y + 3. So d² is just y + 3.",
+  "The two d squared values add to seven plus three plus three, which is thirteen.": "The two d² values add to 7 + 3 + 3 = 13.",
+  "So the total is eight plus eight, plus two times thirteen. Forty-two again!": "So the total is 8 + 8 + 2 × 13. 42 again!",
+  "Choice E, forty-six, keeps y equals negative five. That branch would add fourteen minus ten, which is four.": "Choice E, 46, keeps y = −5. That branch would add 14 − 10, which is 4.",
+  "But x squared minus four x plus six has no real roots. Those x's aren't real, so they don't count.": "But x² − 4x + 6 = 0 has no real roots. Those x's aren't real, so they don't count.",
+  "Choice B, twenty-two, is what a sign slip gives: eighteen minus two y on each branch.": "Choice B, 22, is what a sign slip gives: 18 − 2y on each branch.",
+  "Both branches together: thirty-six, minus two times seven, is twenty-two.": "Both branches together: 36 − 2 × 7 = 22.",
+  "Choice C, thirty-five, forgets to double: twenty-eight plus seven.": "Choice C, 35, forgets to double: 28 + 7.",
+  "Choice A, fourteen, keeps only the two y parts, two times seven, and leaves out the fourteen on each branch.": "Choice A, 14, keeps only the 2y parts, 2 × 7, and leaves out the 14 on each branch.",
+  "Your turn! Q of x is x cubed, plus x squared, minus twenty-eight x, plus twelve.": "Your turn! Q(x) = x³ + x² − 28x + 12.",
+  "Find the sum of the squares of all real x where Q of, x squared minus six x plus five, equals zero.": "Find the sum of the squares of all real x where Q(x² − 6x + 5) = 0.",
+  "Use y equals negative six: negative two hundred sixteen, plus thirty-six, plus one hundred sixty-eight, plus twelve. Zero!": "Use y = −6: −216 + 36 + 168 + 12. Zero!",
+  "So Q of y is y plus six, times y squared minus five y plus two.": "So Q(y) = (y + 6)(y² − 5y + 2).",
+  "The inside is x minus three, squared, minus four. So y is at least negative four, and negative six is out.": "The inside is (x − 3)² − 4. So y ≥ −4, and −6 is out.",
+  "Mirror pairs, three plus d and three minus d, give eighteen plus two d squared. Here d squared is y plus four.": "Mirror pairs 3 + d and 3 − d give 18 + 2d². Here d² = y + 4.",
+  "The d squared values add to five plus four plus four, thirteen. Total: thirty-six plus twenty-six, sixty-two!": "The d² values add to 5 + 4 + 4 = 13. Total: 36 + 26 = 62!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Put a quadratic inside a cubic. Six real solutions, or fewer?",
+    "Guess now. We'll check your guess on the way."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style puzzle. P of x is x cubed, minus two x squared, minus twenty-six x, plus forty-five.",
+    "Now find every real x where P of, x squared minus four x plus one, equals zero.",
+    "Square each of those x values and add them up. What's the total?",
+    "Choice A: fourteen. Choice B: twenty-two. Choice C: thirty-five. Choice D: forty-two. Choice E: forty-six."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So the input to P isn't x. It's a whole quadratic: x squared minus four x plus one.",
+    "We keep only the real x's, then add up their squares."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-sub",
+   "chapter": "Solution 1: give it a nickname",
+   "lines": [
+    "Welcome back! Let's give the inside a nickname. Call it y.",
+    "y equals x squared minus four x plus one. So now we need P of y equals zero.",
+    "That's a plain cubic: y cubed, minus two y squared, minus twenty-six y, plus forty-five, equals zero."
+   ]
+  },
+  {
+   "id": "sol1-factor",
+   "lines": [
+    "Let's hunt for a whole-number root. It must divide forty-five.",
+    "Use y equals negative five. Negative one hundred twenty-five, minus fifty, plus one hundred thirty, plus forty-five.",
+    "That's zero! So y plus five is a factor.",
+    "Now divide by y plus five. What's left is y squared, minus seven y, plus nine.",
+    "By the quadratic formula, they are seven plus root thirteen, over two, and seven minus root thirteen, over two.",
+    "One is a bit over five. The other is a bit under two."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-floor",
+   "lines": [
+    "Now the big question. Can the inside really equal all three of these?",
+    "Complete the square: x squared minus four x plus one is x minus two, squared, minus three.",
+    "A square is never negative. So y is always at least negative three.",
+    "So y equals negative five is below the floor. No real x reaches it. Cross it out!",
+    "The other two roots are above negative three. Each one is hit by two real x's.",
+    "That's four real solutions, not six. How was your guess?"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-vieta",
+   "lines": [
+    "For one good y, the x's solve x squared minus four x, plus one minus y, equals zero.",
+    "Their sum is four, and their product is one minus y.",
+    "The sum of their squares is the sum, squared, minus two times the product.",
+    "That's sixteen, minus two times one minus y. Which is fourteen plus two y."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "lines": [
+    "Each good root adds fourteen plus two y. So the total is twenty-eight, plus two times the sum of the two roots.",
+    "Add the two roots: the root thirteens cancel, and they add to seven.",
+    "Twenty-eight plus two times seven is forty-two. Choice D!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-mirror",
+   "chapter": "Solution 2: mirror pairs",
+   "lines": [
+    "Here's a way with no product formula at all.",
+    "The inside, x minus two, squared, minus three, is balanced around x equals two.",
+    "So the real x's come in mirror pairs: two plus d, and two minus d.",
+    "Square both and add. Two plus d, squared, plus two minus d, squared, is eight plus two d squared.",
+    "The four d terms cancel out. That's the magic of a mirror pair."
+   ]
+  },
+  {
+   "id": "sol2-sum",
+   "lines": [
+    "And x minus two, squared, equals y plus three. So d squared is just y plus three.",
+    "The two d squared values add to seven plus three plus three, which is thirteen.",
+    "So the total is eight plus eight, plus two times thirteen. Forty-two again!",
+    "Pick this way when the roots come in mirror pairs. The middle terms cancel for free."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, forty-six, keeps y equals negative five. That branch would add fourteen minus ten, which is four.",
+    "But x squared minus four x plus six has no real roots. Those x's aren't real, so they don't count.",
+    "Choice B, twenty-two, is what a sign slip gives: eighteen minus two y on each branch.",
+    "Both branches together: thirty-six, minus two times seven, is twenty-two.",
+    "Choice C, thirty-five, forgets to double: twenty-eight plus seven.",
+    "Choice A, fourteen, keeps only the two y parts, two times seven, and leaves out the fourteen on each branch."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Q of x is x cubed, plus x squared, minus twenty-eight x, plus twelve.",
+    "Find the sum of the squares of all real x where Q of, x squared minus six x plus five, equals zero."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Use y equals negative six: negative two hundred sixteen, plus thirty-six, plus one hundred sixty-eight, plus twelve. Zero!",
+    "So Q of y is y plus six, times y squared minus five y plus two.",
+    "The inside is x minus three, squared, minus four. So y is at least negative four, and negative six is out.",
+    "The other two roots add to five, and both are above negative four.",
+    "Mirror pairs, three plus d and three minus d, give eighteen plus two d squared. Here d squared is y plus four.",
+    "The d squared values add to five plus four plus four, thirteen. Total: thirty-six plus twenty-six, sixty-two!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When a quadratic sits inside a polynomial, give it a nickname and solve for the nickname first.",
+    "Then check each value against the quadratic's lowest point. Below the floor means no real x.",
+    "Now go try the variant again without me!"
+   ],
+   "hold": 2
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "title": "6 Cards, Exactly One Clean Cut | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the AMC 10-style question. Six cards, numbered one to six, are laid in a row.": "Here's the AMC 10-style question. 6 cards, numbered 1 to 6, are laid in a row.",
+  "The gap after the one is a clean cut. One and two are smaller than everything after them.": "The gap after the 1 is a clean cut. 1 and 2 are smaller than everything after them.",
+  "In general, a cut after k cards means those k cards are exactly one to k.": "In general, a cut after k cards means those k cards are exactly 1 to k.",
+  "One card has no gaps at all, so it's cut-free. One order.": "1 card has no gaps at all, so it's cut-free. 1 order.",
+  "One-two-three, one-three-two and two-one-three each have a cut. The other three are cut-free.": "1-2-3, 1-3-2 and 2-1-3 each have a cut. The other 3 are cut-free.",
+  "Sort by the FIRST clean cut. First cut after card one: one, then any order of three. Six orders.": "Sort by the FIRST clean cut. First cut after card 1: 1, then any order of 3. 6 orders.",
+  "That's one times twenty-four, plus one times six, plus three times two, plus thirteen times one.": "That's 1 times 24, plus 1 times 6, plus 3 times 2, plus 13 times 1.",
+  "Now six cards, one cut. Cut after card one: one, then five cut-free cards. Seventy-one.": "Now 6 cards, 1 cut. Cut after card 1: 1, then 5 cut-free cards. 71.",
+  "Four cards. A cut after one card allows six orders. After two, two times two. After three, six.": "4 cards. A cut after 1 card allows 6 orders. After 2, 2 times 2. After 3, 6.",
+  "Sixteen minus six plus one is eleven. Twenty-four minus eleven is thirteen again!": "16 minus 6 plus 1 is 11. 24 minus 11 is 13 again!",
+  "Five cards: seventy-two minus thirty plus eight minus one is forty-nine. One hundred twenty minus that is seventy-one!": "5 cards: 72 minus 30 plus 8 minus 1 is 49. 120 minus that is 71!",
+  "Your turn! Now use five cards, numbered one to five.": "Your turn! Now use 5 cards, numbered 1 to 5.",
+  "That's one times thirteen, plus one times three, plus three times one, plus thirteen times one.": "That's 1 times 13, plus 1 times 3, plus 3 times 1, plus 13 times 1.",
+  "First cut after two cards: two, one, with no cut inside, then the last two either way. Two orders.": "First cut after 2 cards: 2, 1, with no cut inside, then the last 2 either way. 2 orders.",
+  "Cut after two: two, one, then four cards with no cut. Thirteen.": "Cut after 2: 2, 1, then 4 cards with no cut. 13.",
+  "Cut after four: thirteen, then the cards six and five. Cut after five: seventy-one, then card six. A mirror!": "Cut after 4: 13, then the cards 6 and 5. Cut after 5: 71, then card 6. A mirror!",
+  "With two cards, one, two has a cut. Two, one doesn't. So that's one order with no cut.": "With 2 cards, 1, 2 has a cut. 2, 1 doesn't. So that's 1 order with no cut.",
+  "First cut after three cards: three orders with no cut among them, then card four last. Three orders.": "First cut after 3 cards: 3 orders with no cut among them, then card 4 last. 3 orders."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Shuffle six cards: no clean cut, or at least one? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 10-style question. Six cards, numbered one to six, are laid in a row.",
+    "Look at a gap between two neighboring cards.",
+    "It's a clean cut if every card on its left is smaller than every card on its right.",
+    "For how many of the seven hundred twenty orders is there exactly one clean cut?",
+    "Choice A: ninety-three. Choice B: one hundred sixty-eight. Choice C: one hundred seventy-seven.",
+    "Choice D: two hundred fifty-nine. Choice E: four hundred sixty-one."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Take this row: two, one, five, three, six, four.",
+    "The gap after the one is a clean cut. One and two are smaller than everything after them.",
+    "The gap after the five isn't. Five is bigger than the three on its right.",
+    "The other gaps fail too, so this row has exactly one clean cut. It counts!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-key",
+   "chapter": "Solution 1: Split at the cut",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Here's the key. Say there's a clean cut after the first three cards.",
+    "Those three must be smaller than the other three. So they're one, two and three!",
+    "In general, a cut after k cards means those k cards are exactly one to k.",
+    "Exactly one cut means neither side has a clean cut of its own.",
+    "So first, let's count orders with NO clean cut. Call them cut-free."
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "hold": 0.5,
+   "lines": [
+    "One card has no gaps at all, so it's cut-free. One order.",
+    "With two cards, one, two has a cut. Two, one doesn't. So that's one order with no cut.",
+    "Three cards: here are all six orders.",
+    "One-two-three, one-three-two and two-one-three each have a cut. The other three are cut-free."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.5,
+   "lines": [
+    "Four cards make twenty-four orders. Let's count the ones WITH a cut, then subtract.",
+    "Sort by the FIRST clean cut. First cut after card one: one, then any order of three. Six orders.",
+    "First cut after two cards: two, one, with no cut inside, then the last two either way. Two orders.",
+    "First cut after three cards: three orders with no cut among them, then card four last. Three orders.",
+    "Six plus two plus three is eleven. Twenty-four minus eleven leaves thirteen cut-free orders."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.6,
+   "lines": [
+    "Five cards, same idea. The first cut comes after one, two, three or four cards.",
+    "That's one times twenty-four, plus one times six, plus three times two, plus thirteen times one.",
+    "That's forty-nine orders with a cut. One hundred twenty minus forty-nine is seventy-one."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Now six cards, one cut. Cut after card one: one, then five cut-free cards. Seventy-one.",
+    "Cut after two: two, one, then four cards with no cut. Thirteen.",
+    "Cut after three: three cut-free ways on each side. Three times three is nine.",
+    "Cut after four: thirteen, then the cards six and five. Cut after five: seventy-one, then card six. A mirror!",
+    "Seventy-one plus thirteen plus nine plus thirteen plus seventy-one is…",
+    "One hundred seventy-seven, choice C!"
+   ]
+  },
+  {
+   "id": "sol2-cross",
+   "chapter": "Solution 2: Cross out the cuts",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way to get the cut-free counts. Cross out every order that has a cut.",
+    "Four cards. A cut after one card allows six orders. After two, two times two. After three, six.",
+    "Six plus four plus six is sixteen. But an order with two cuts got counted twice.",
+    "Each pair of cut spots allows two orders. Three pairs, so take away six.",
+    "One, two, three, four was added three times, then removed three times. Add it back once.",
+    "Sixteen minus six plus one is eleven. Twenty-four minus eleven is thirteen again!"
+   ]
+  },
+  {
+   "id": "sol2-five",
+   "hold": 0.8,
+   "lines": [
+    "Five cards: seventy-two minus thirty plus eight minus one is forty-nine. One hundred twenty minus that is seventy-one!",
+    "When would you pick this one? It's slower, but it's a great way to check a table."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, ninety-three, adds only seventy-one, thirteen and nine. It skips the cuts after four and five.",
+    "Choice B, one hundred sixty-eight, is twice the sum of seventy-one and thirteen. It skips the middle cut.",
+    "Choice D, two hundred fifty-nine, counts the orders with AT LEAST one cut.",
+    "By first cut: one hundred twenty, twenty-four, eighteen, twenty-six and seventy-one. That's two hundred fifty-nine.",
+    "Choice E, four hundred sixty-one, is seven hundred twenty minus that: the orders with NO cut.",
+    "So, your guess? No cut wins, four hundred sixty-one to two hundred fifty-nine!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now use five cards, numbered one to five.",
+    "How many of the one hundred twenty orders have exactly one clean cut?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "The one cut comes after one, two, three or four cards. Use the cut-free table.",
+    "That's one times thirteen, plus one times three, plus three times one, plus thirteen times one.",
+    "Thirteen plus three plus three plus thirteen is…",
+    "Thirty-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Big idea: a clean cut splits the row into blocks. Multiply each block's cut-free orders.",
+    "Next time you deal a row of cards, look for a clean cut. Keep exploring!"
+   ]
+  }
+ ]
+}

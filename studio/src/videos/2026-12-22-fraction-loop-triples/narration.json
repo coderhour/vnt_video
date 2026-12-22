@@ -1,0 +1,195 @@
+{
+ "title": "3 Equations in a Loop: How Many Triples? | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "This fraction is never bigger than y, when y is zero or more.": "This fraction is never bigger than y, when y ≥ 0.",
+  "In this AMC 10-style problem, how many ordered triples x, y, z of real numbers work?": "In this AMC 10-style problem, how many ordered triples (x, y, z) of real numbers work?",
+  "x equals two y squared over one plus y squared.": "x = 2y²/(1 + y²).",
+  "y equals two z squared over one plus z squared.": "y = 2z²/(1 + z²).",
+  "Last, z equals two x squared over one plus x squared.": "Last, z = 2x²/(1 + x²).",
+  "Choice A, one. Choice B, two. Choice C, three. Choice D, four. Or choice E, eight.": "Choice A, 1. Choice B, 2. Choice C, 3. Choice D, 4. Or choice E, 8.",
+  "All three equations use the same machine: put in t, get two t squared over one plus t squared.": "All three equations use the same machine: put in t, get 2t²/(1 + t²).",
+  "So each right side is zero or more. That makes x, y and z all zero or more.": "So each right side is ≥ 0. That makes x, y and z all ≥ 0.",
+  "Next, rewrite the machine as two, minus two over one plus t squared.": "Next, rewrite the machine as 2 − 2/(1 + t²).",
+  "Check it: over one denominator, the plus two and minus two cancel, and the fraction comes back.": "Check it: over one denominator, the +2 and −2 cancel, and the fraction comes back.",
+  "As t grows from zero, one plus t squared grows. Two over it shrinks, so we subtract less.": "As t grows from 0, 1 + t² grows. 2 over it shrinks, so we subtract less.",
+  "For inputs zero or more, a bigger input gives a bigger output.": "For inputs ≥ 0, a bigger input gives a bigger output.",
+  "x equals two x squared over one plus x squared.": "x = 2x²/(1 + x²).",
+  "Multiply both sides by one plus x squared: x plus x cubed equals two x squared.": "Multiply both sides by 1 + x²: x + x³ = 2x².",
+  "Move everything left: x cubed minus two x squared plus x equals zero.": "Move everything left: x³ − 2x² + x = 0.",
+  "Factor out x: x times the square of x minus one equals zero.": "Factor out x: x(x − 1)² = 0.",
+  "So x is zero or one. That gives the triples zero, zero, zero and one, one, one.": "So x = 0 or 1. That gives the triples (0, 0, 0) and (1, 1, 1).",
+  "Check one, one, one: two over two is one. It works!": "Check (1, 1, 1): 2/2 = 1. It works!",
+  "So there are exactly two triples. The answer is B, two!": "So there are exactly 2 triples. The answer is B, 2!",
+  "Take y minus x, and write it over one plus y squared.": "Take y − x, and write it over 1 + y².",
+  "The top is y cubed minus two y squared plus y. That's y times the square of y minus one.": "The top is y³ − 2y² + y. That's y(y − 1)².",
+  "Equal means the gap is zero, so y is zero or one. Two triples again!": "Equal means the gap is 0, so y = 0 or 1. 2 triples again!",
+  "Choice A, one, is what you'd get if you found one, one, one and stopped.": "Choice A, 1, is what you'd get if you found (1, 1, 1) and stopped.",
+  "But zero, zero, zero works too: zero over one is zero.": "But (0, 0, 0) works too: 0/1 = 0.",
+  "Choice C, three, is what you'd get counting the repeated root one twice. It's one number, so one triple.": "Choice C, 3, is what you'd get counting the repeated root 1 twice. It's one number, so one triple.",
+  "Choice D, four, would need triples whose numbers aren't all equal. We proved there are none.": "Choice D, 4, would need triples whose numbers aren't all equal. We proved there are none.",
+  "Choice E, eight, is what you'd get if each number could be one or minus one.": "Choice E, 8, is what you'd get if each number could be 1 or −1.",
+  "But no right side can be negative. Minus one squared is one, so the machine gives one, not minus one.": "But no right side can be negative. (−1)² = 1, so the machine gives 1, not −1.",
+  "Your turn! Now x equals three y squared over two plus y squared.": "Your turn! Now x = 3y²/(2 + y²).",
+  "This machine is three, minus six over two plus t squared. It still only goes up.": "This machine is 3 − 6/(2 + t²). It still only goes up.",
+  "But the shrinking trick fails here: put in three over two, and twenty-seven over seventeen comes out, which is bigger.": "But the shrinking trick fails here: put in 3/2, and 27/17 comes out, which is bigger.",
+  "Clear the bottom: two x plus x cubed equals three x squared.": "Clear the bottom: 2x + x³ = 3x².",
+  "That factors as x times x minus one times x minus two, equals zero.": "That factors as x(x − 1)(x − 2) = 0.",
+  "So x is zero, one or two. Three triples!": "So x = 0, 1 or 2. 3 triples!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "This fraction is never bigger than y, when y is zero or more.",
+    "That fact cracks this whole loop of equations."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style problem, how many ordered triples x, y, z of real numbers work?",
+    "x equals two y squared over one plus y squared.",
+    "y equals two z squared over one plus z squared.",
+    "Last, z equals two x squared over one plus x squared.",
+    "Choice A, one. Choice B, two. Choice C, three. Choice D, four. Or choice E, eight."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "All three equations use the same machine: put in t, get two t squared over one plus t squared.",
+    "y feeds x, z feeds y, and x feeds z. It's a loop!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-signs",
+   "chapter": "Solution 1: chase the order",
+   "hold": 0.5,
+   "lines": [
+    "First, can any of the numbers be negative?",
+    "Each right side is two times a square, over a positive number.",
+    "So each right side is zero or more. That makes x, y and z all zero or more."
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "hold": 0.5,
+   "lines": [
+    "Next, rewrite the machine as two, minus two over one plus t squared.",
+    "Check it: over one denominator, the plus two and minus two cancel, and the fraction comes back.",
+    "As t grows from zero, one plus t squared grows. Two over it shrinks, so we subtract less.",
+    "For inputs zero or more, a bigger input gives a bigger output."
+   ]
+  },
+  {
+   "id": "sol1-chase",
+   "hold": 0.8,
+   "lines": [
+    "Here's the chase. Suppose x is at least y.",
+    "Feed both into the machine. From x we get z, and from y we get x.",
+    "The bigger input wins, so z is at least x.",
+    "Now feed in z and x. From z we get y, and from x we get z. So y is at least z.",
+    "Line them up: x is at least y, y is at least z, and z is at least x.",
+    "If any step were strictly bigger, x would beat itself. So all three are equal!",
+    "If instead x is at most y, every sign flips, and we land in the same place."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 1.5,
+   "lines": [
+    "x equals two x squared over one plus x squared.",
+    "Multiply both sides by one plus x squared: x plus x cubed equals two x squared.",
+    "Move everything left: x cubed minus two x squared plus x equals zero.",
+    "Factor out x: x times the square of x minus one equals zero.",
+    "So x is zero or one. That gives the triples zero, zero, zero and one, one, one.",
+    "Check one, one, one: two over two is one. It works!",
+    "So there are exactly two triples. The answer is B, two!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the shrinking machine",
+   "hold": 1,
+   "lines": [
+    "Now the fast way, using the surprising fact from the start.",
+    "Take y minus x, and write it over one plus y squared.",
+    "The top is y cubed minus two y squared plus y. That's y times the square of y minus one.",
+    "y is zero or more, and a square is zero or more. So the gap is never negative.",
+    "So x is at most y. For inputs zero or more, this machine never makes a number bigger.",
+    "Around the loop, the same way: y is at most z, and z is at most x.",
+    "x is at most y, at most z, at most x. Squeezed! All three are equal.",
+    "Equal means the gap is zero, so y is zero or one. Two triples again!",
+    "When would you pick this one? When the machine never makes its input bigger."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one, is what you'd get if you found one, one, one and stopped.",
+    "But zero, zero, zero works too: zero over one is zero.",
+    "Choice C, three, is what you'd get counting the repeated root one twice. It's one number, so one triple.",
+    "Choice D, four, would need triples whose numbers aren't all equal. We proved there are none.",
+    "Choice E, eight, is what you'd get if each number could be one or minus one.",
+    "But no right side can be negative. Minus one squared is one, so the machine gives one, not minus one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now x equals three y squared over two plus y squared.",
+    "Same loop: y comes from z the same way, and z comes from x. How many triples now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.5,
+   "lines": [
+    "This machine is three, minus six over two plus t squared. It still only goes up.",
+    "But the shrinking trick fails here: put in three over two, and twenty-seven over seventeen comes out, which is bigger.",
+    "The chase still works, so x, y and z are equal.",
+    "Clear the bottom: two x plus x cubed equals three x squared.",
+    "That factors as x times x minus one times x minus two, equals zero.",
+    "So x is zero, one or two. Three triples!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 3,
+   "lines": [
+    "First, check signs. Here no number could be negative.",
+    "Then, in a loop built from one machine that only goes up, chase the order around the loop.",
+    "It comes back to where it started, so every number must be equal.",
+    "Keep that pencil moving!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "title": "10 Candies, 4 Kids: Who Gets None? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A, three over thirteen. Choice B, one hundred one over one hundred forty-three.": "Choice A, 3/13. Choice B, 101/143.",
+  "Choice C, ten over thirteen. Choice D, twelve over thirteen. Choice E, twelve over eleven.": "Choice C, 10/13. Choice D, 12/13. Choice E, 12/11.",
+  "Like this: three, then zero, then five, then two.": "Like this: 3, then 0, then 5, then 2.",
+  "One times one hundred forty-four, plus two times fifty-four, plus three times four.": "1 times 144, plus 2 times 54, plus 3 times 4.",
+  "Two hundred sixty-four over two hundred eighty-six is twelve over thirteen. The answer is D!": "264/286 is 12/13. The answer is D!",
+  "So Ben's chance is sixty-six over two hundred eighty-six. That's three over thirteen.": "So Ben's chance is 66/286. That's 3/13.",
+  "The other three kids are no different. Each one has the same chance, three over thirteen.": "The other 3 kids are no different. Each one has the same chance, 3/13.",
+  "The expected count is the sum of the chances: four times three over thirteen.": "The expected count is the sum of the chances: 4 times 3/13.",
+  "That's twelve over thirteen again!": "That's 12/13 again!",
+  "Choice A, three over thirteen, is only Ben's chance. You still multiply by the four kids.": "Choice A, 3/13, is only Ben's chance. You still multiply by the 4 kids.",
+  "Choice B, one hundred one over one hundred forty-three, equals two hundred two over two hundred eighty-six.": "Choice B, 101/143, equals 202/286.",
+  "Choice C, ten over thirteen, is Ben's chance of getting SOME candy. That's the wrong side.": "Choice C, 10/13, is Ben's chance of getting SOME candy. That's the wrong side.",
+  "Choice E, twelve over eleven, would need each kid's chance to be three over eleven.": "Choice E, 12/11, would need each kid's chance to be 3/11.",
+  "But each kid's chance is three over thirteen, so E is too big.": "But each kid's chance is 3/13, so E is too big.",
+  "Ben gets none when the other two split all eight. That's nine ways, zero to eight.": "Ben gets none when the other 2 split all 8. That's 9 ways, 0 to 8.",
+  "His chance is nine over forty-five, which is one over five.": "His chance is 9/45, which is 1/5.",
+  "Three kids, so three times one over five. The answer is three over five!": "3 kids, so 3 times 1/5. The answer is 3/5!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Ten candies, four kids: most ways leave at least one kid with nothing!"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Ten identical candies are shared among four children, and some may get none.",
+    "One of the possible ways is chosen at random, with every way equally likely.",
+    "What is the expected number of children who get no candies?",
+    "Hi, I'm Vantee.",
+    "Choice A, three over thirteen. Choice B, one hundred one over one hundred forty-three.",
+    "Choice C, ten over thirteen. Choice D, twelve over thirteen. Choice E, twelve over eleven."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Identical candies means only the amounts matter: who gets how many.",
+    "Expected number means the average count of empty-handed kids, over all the ways."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-bars",
+   "chapter": "Solution 1: Count Every Way",
+   "lines": [
+    "First, how many ways are there? Let's use stars and bars.",
+    "Line up the ten candies as stars. Three bars split them into four piles, one per kid.",
+    "Like this: three, then zero, then five, then two.",
+    "Ten stars plus three bars make thirteen spots. Pick which three spots get the bars.",
+    "Thirteen choose three is two hundred eighty-six ways."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-table",
+   "lines": [
+    "Now sort the ways by how many kids get nothing. Let's make a table.",
+    "No one empty: give each kid one candy first. Then share the six left among four kids.",
+    "Six stars and three bars: nine choose three is eighty-four ways.",
+    "Exactly one empty: pick that kid, four choices. The other three get at least one each.",
+    "Give them one each, then share the seven left. Nine choose two is thirty-six.",
+    "Four times thirty-six is one hundred forty-four ways.",
+    "Exactly two empty: there are six ways to pick that pair of kids.",
+    "The other two get one each, then split the last eight in nine ways. Six times nine is fifty-four.",
+    "Three empty: one kid gets all ten candies. That's four ways.",
+    "Check: eighty-four, one hundred forty-four, fifty-four and four add to two hundred eighty-six."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-avg",
+   "lines": [
+    "Now the average. Count every empty kid in every way.",
+    "One times one hundred forty-four, plus two times fifty-four, plus three times four.",
+    "That's one hundred forty-four, plus one hundred eight, plus twelve. Two hundred sixty-four in all.",
+    "Divide by the two hundred eighty-six ways. Both numbers are twenty-two times something.",
+    "Two hundred sixty-four over two hundred eighty-six is twelve over thirteen. The answer is D!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Add Up the Chances",
+   "lines": [
+    "Here's a faster way. Look at just one kid, Ben.",
+    "Ben gets nothing when all ten candies go to the other three kids.",
+    "Ten stars and two bars: twelve choose two is sixty-six ways.",
+    "So Ben's chance is sixty-six over two hundred eighty-six. That's three over thirteen.",
+    "The other three kids are no different. Each one has the same chance, three over thirteen.",
+    "The expected count is the sum of the chances: four times three over thirteen.",
+    "That's twelve over thirteen again!",
+    "Why does adding work? Four times sixty-six is two hundred sixty-four, our table total.",
+    "Both totals count each way once for each empty-handed kid in it.",
+    "Pick this way whenever a question asks for an expected count. No table needed!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, three over thirteen, is only Ben's chance. You still multiply by the four kids.",
+    "Choice B, one hundred one over one hundred forty-three, equals two hundred two over two hundred eighty-six.",
+    "That's the chance at least one kid gets nothing: our surprise from the start.",
+    "But it's a chance, not a count. A way with two empty kids must count twice.",
+    "Choice C, ten over thirteen, is Ben's chance of getting SOME candy. That's the wrong side.",
+    "Choice E, twelve over eleven, would need each kid's chance to be three over eleven.",
+    "But each kid's chance is three over thirteen, so E is too big."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Eight identical candies, three kids, every way equally likely.",
+    "What is the expected number of kids who get no candies?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "All the ways: eight stars and two bars. Ten choose two is forty-five ways.",
+    "Ben gets none when the other two split all eight. That's nine ways, zero to eight.",
+    "His chance is nine over forty-five, which is one over five.",
+    "Three kids, so three times one over five. The answer is three over five!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "An expected count is the chances added up, one chance for each item.",
+    "When every item has the same chance, multiply that chance by the number of items.",
+    "Happy solving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

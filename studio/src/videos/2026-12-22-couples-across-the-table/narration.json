@@ -1,0 +1,178 @@
+{
+  "title": "5 Couples, 10 Chairs: Next to or Across? | AMC 10 Counting",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Choice A: one hundred fifty-six. Choice B: one hundred ninety-two. Choice C: two hundred eighty-eight.": "Choice A: 156. Choice B: 192. Choice C: 288.",
+    "Choice D: three hundred twelve. Choice E: four thousand nine hundred ninety-two.": "Choice D: 312. Choice E: 4992.",
+    "All five across: one split. Total: two plus five plus five plus one, thirteen splits.": "All 5 across: 1 split. Total: 2 + 5 + 5 + 1 = 13 splits.",
+    "Then hand the five pairs to the five couples: five factorial, one hundred twenty ways.": "Then hand the 5 pairs to the 5 couples: 5! = 120 ways.",
+    "Thirteen times two times one hundred twenty is three thousand one hundred twenty.": "13 × 2 × 120 = 3120.",
+    "Each seating shows up ten times, once for each turn of the table. So divide by ten.": "Each seating shows up 10 times, once for each turn of the table. So ÷ 10.",
+    "The answer is three hundred twelve, choice D!": "The answer is 312, choice D!",
+    "Chair ten is the mirror image: four more. Five plus four plus four is thirteen.": "Chair 10 is the mirror image: 4 more. 5 + 4 + 4 = 13.",
+    "Then the other four couples fill the other four pairs: four factorial, twenty-four ways.": "Then the other 4 couples fill the other 4 pairs: 4! = 24 ways.",
+    "Thirteen times twenty-four is three hundred twelve. Same answer!": "13 × 24 = 312. Same answer!",
+    "Choice A, one hundred fifty-six, forgets that the men could take the even chairs instead.": "Choice A, 156, forgets that the men could take the even chairs instead.",
+    "Choice B, one hundred ninety-two, misses the five splits with three across pairs. Eight splits, not thirteen.": "Choice B, 192, misses the 5 splits with 3 across pairs: 8 splits, not 13.",
+    "Choice C, two hundred eighty-eight, misses the one split with all five across. Twelve splits.": "Choice C, 288, misses the 1 split with all 5 across: 12 splits.",
+    "Choice E, four thousand nine hundred ninety-two, has every couple swap chairs: times two to the fifth.": "Choice E, 4992, has every couple swap chairs: × 2⁵.",
+    "Forget to divide by ten, and you get three thousand one hundred twenty. That's not even a choice.": "Forget to ÷ 10, and you get 3120. That's not even a choice.",
+    "Six splits, times two for the men, times three factorial for the couples, is seventy-two.": "6 splits × 2 for the men × 3! for the couples = 72.",
+    "Divide by six turns of the table. The answer is twelve!": "÷ 6 turns of the table. The answer is 12!",
+    "Or fix Mr. Adams in place. His wife has three spots, two splits each, so six. Then times two factorial gives twelve.": "Or fix Mr. Adams in place. His wife has 3 spots, 2 splits each = 6. Then × 2! = 12.",
+    "Pick this way when you can pin someone. It handles the turns, and whether men take odd chairs or even ones.": "Pick this way when you can pin someone. It handles the turns and odd-or-even.",
+    "But one couple swapping alone seats two men side by side. Only a full swap works, and that's the times two we already have.": "One couple swapping alone seats 2 men side by side. Only a full swap works: our × 2.",
+    "Zero across: everyone pairs with a neighbor. Chair one joins chair two or chair ten. Two splits.": "Zero across: everyone pairs with a neighbor. Chair 1 joins chair 2 or chair 10. 2 splits.",
+    "One across pair, like chairs one and six. It leaves two rows of four chairs.": "One across pair, like chairs 1 and 6. It leaves 2 rows of 4 chairs.",
+    "Splits: zero across gives two, one across gives three, and all three across gives one.": "Splits: 0 across gives 2, 1 across gives 3, and all 3 across gives 1."
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "lines": [
+        "Two couples across the table, or three: which gives more seatings?",
+        "Guess now, before we count."
+      ],
+      "hold": 0.3
+    },
+    {
+      "id": "question",
+      "lines": [
+        "Here's an AMC 10-style counting question.",
+        "Five married couples sit at a round table with ten equally spaced chairs.",
+        "Men and women alternate. Everyone sits next to their partner, or directly across.",
+        "Turning the whole table doesn't make a new seating. How many seatings are possible?",
+        "Choice A: one hundred fifty-six. Choice B: one hundred ninety-two. Choice C: two hundred eighty-eight.",
+        "Choice D: three hundred twelve. Choice E: four thousand nine hundred ninety-two.",
+        "Hi, I'm Vantee."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "asked",
+      "lines": [
+        "So every couple holds two chairs: side by side, or straight across.",
+        "And all ten turns of one seating count as just one."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "sol1-split",
+      "chapter": "Solution 1: Split the Chairs First",
+      "lines": [
+        "Let's forget names for now. First, split the ten chairs into five partner pairs.",
+        "Each pair is two neighbors, or two chairs straight across.",
+        "Let's sort the splits by how many across pairs they use.",
+        "Zero across: everyone pairs with a neighbor. Chair one joins chair two or chair ten. Two splits.",
+        "One across pair, like chairs one and six. It leaves two rows of four chairs.",
+        "Each row pairs up just one way. Five across pairs to pick, so five splits."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "sol1-parity",
+      "lines": [
+        "Next: exactly two across pairs. Here's the big idea.",
+        "Across pairs cut the circle into arcs. Chairs on an arc can only pair with neighbors.",
+        "So every arc needs an EVEN number of chairs.",
+        "Two across pairs leave three free chairs on each half, in two arcs.",
+        "Three can't be split into two even numbers. So two across pairs is IMPOSSIBLE!",
+        "Three across pairs leave a neighbor pair and the pair facing it. Five spots, so five splits.",
+        "So three across beats two: with two across, no seating works at all. Did you guess that?",
+        "Four across pairs leave two chairs that face each other. So that's really all five.",
+        "All five across: one split. Total: two plus five plus five plus one, thirteen splits."
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "sol1-people",
+      "lines": [
+        "Now the people. In every pair, one chair is odd and one is even.",
+        "So the men take all the odd chairs, or all the even ones: two ways. Alternating comes free!",
+        "Then hand the five pairs to the five couples: five factorial, one hundred twenty ways.",
+        "Thirteen times two times one hundred twenty is three thousand one hundred twenty.",
+        "Each seating shows up ten times, once for each turn of the table. So divide by ten.",
+        "The answer is three hundred twelve, choice D!"
+      ],
+      "hold": 1.5
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: Pin One Person",
+      "lines": [
+        "Here's a faster way: pin one person down. Seat Mr. Adams in chair one.",
+        "Now turning the table can't fool us, and the men get the odd chairs.",
+        "Where can Mrs. Adams sit? Chair two, chair ten, or chair six.",
+        "Chair six, straight across. The rest form a ladder: chairs two to five, facing seven to ten.",
+        "Draw them all: a ladder with four rungs pairs up in five ways.",
+        "Chair two, right next door. Then the other eight chairs pair up in four ways.",
+        "Chair ten is the mirror image: four more. Five plus four plus four is thirteen.",
+        "Then the other four couples fill the other four pairs: four factorial, twenty-four ways.",
+        "Thirteen times twenty-four is three hundred twelve. Same answer!",
+        "Pick this way when you can pin someone. It handles the turns, and whether men take odd chairs or even ones."
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "lines": [
+        "Choice A, one hundred fifty-six, forgets that the men could take the even chairs instead.",
+        "Choice B, one hundred ninety-two, misses the five splits with three across pairs. Eight splits, not thirteen.",
+        "Choice C, two hundred eighty-eight, misses the one split with all five across. Twelve splits.",
+        "Choice E, four thousand nine hundred ninety-two, has every couple swap chairs: times two to the fifth.",
+        "But one couple swapping alone seats two men side by side. Only a full swap works, and that's the times two we already have.",
+        "Forget to divide by ten, and you get three thousand one hundred twenty. That's not even a choice."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "lines": [
+        "Your turn! Three couples, six chairs. Same rules: alternate, and next to or across.",
+        "Turning the table still doesn't count. How many seatings?"
+      ],
+      "hold": 0.5
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and try it!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "variant-answer",
+      "lines": [
+        "Splits: zero across gives two, one across gives three, and all three across gives one.",
+        "Two across pairs leave arcs of one chair. Odd, so zero again.",
+        "Six splits, times two for the men, times three factorial for the couples, is seventy-two.",
+        "Divide by six turns of the table. The answer is twelve!",
+        "Or fix Mr. Adams in place. His wife has three spots, two splits each, so six. Then times two factorial gives twelve."
+      ],
+      "hold": 1.2
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "lines": [
+        "Split the seats into pairs first, then seat the people.",
+        "Any across pair cuts the circle, and every arc it leaves needs an even number of chairs.",
+        "Now go try the variant again without me!"
+      ],
+      "hold": 1.5
+    }
+  ]
+}

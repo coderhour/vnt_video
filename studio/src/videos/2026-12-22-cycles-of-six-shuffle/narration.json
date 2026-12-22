@@ -1,0 +1,208 @@
+{
+ "title": "Shuffle 1 to 6: How Many Cycles? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A random shuffle of a million numbers makes under fifteen loops, on average.": "A random shuffle of a million numbers makes under 15 loops, on average.",
+  "Here's today's AMC 10-style puzzle. The numbers one to six are shuffled at random.": "Here's today's AMC 10-style puzzle. The numbers 1 to 6 are shuffled at random.",
+  "All seven hundred twenty shuffles are equally likely.": "All 720 shuffles are equally likely.",
+  "For example, one goes to three, and three goes back to one. Two goes to itself.": "For example, 1 goes to 3, and 3 goes back to 1. 2 goes to itself.",
+  "So one and three form a cycle, and two alone forms another.": "So 1 and 3 form a cycle, and 2 alone forms another.",
+  "Choice A: two. Choice B: forty-nine over twenty. Choice C: five over two.": "Choice A: 2. Choice B: 49/20. Choice C: 5/2.",
+  "Choice D: three. Choice E: seven over two.": "Choice D: 3. Choice E: 7/2.",
+  "Expected means the average number of cycles over all seven hundred twenty shuffles.": "Expected means the average number of cycles over all 720 shuffles.",
+  "The fewest is one big loop. The most is six, when every number points to itself.": "The fewest is 1 big loop. The most is 6, when every number points to itself.",
+  "Start at one. Its arrow can point to any of the six numbers.": "Start at 1. Its arrow can point to any of the 6 numbers.",
+  "Just one choice closes a loop right away: pointing back to one.": "Just 1 choice closes a loop right away: pointing back to 1.",
+  "So this first step closes a loop with a chance of one over six.": "So this first step closes a loop with a chance of 1/6.",
+  "Each number gets pointed at only once, so a used target is gone. Five targets are left.": "Each number gets pointed at only once, so a used target is gone. 5 targets are left.",
+  "Exactly one of them closes the loop: back to the start, one.": "Exactly 1 of them closes the loop: back to the start, 1.",
+  "And the free targets shrink by one each step: six, five, four, three, two, one.": "And the free targets shrink by 1 each step: 6, 5, 4, 3, 2, 1.",
+  "So the six steps close a loop with chances one over six, one over five, and so on, down to one over one.": "So the 6 steps close a loop with chances 1/6, 1/5, and so on, down to 1/1.",
+  "Each closed loop is one cycle, so the cycles are exactly the closings.": "Each closed loop is 1 cycle, so the cycles are exactly the closings.",
+  "Each step adds one closing or none, so the average count is the sum of the chances.": "Each step adds 1 closing or none, so the average count is the sum of the chances.",
+  "One, plus one over two, plus one over three, and so on, up to one over six.": "1, plus 1/2, plus 1/3, and so on, up to 1/6.",
+  "In sixtieths: sixty, thirty, twenty, fifteen, twelve and ten.": "In 60ths: 60, 30, 20, 15, 12 and 10.",
+  "That's one hundred forty-seven over sixty, which is forty-nine over twenty.": "That's 147/60, which is 49/20.",
+  "The answer is B: forty-nine over twenty.": "The answer is B: 49/20.",
+  "Let's double-check with just three numbers. Here are all six shuffles.": "Let's double-check with just 3 numbers. Here are all 6 shuffles.",
+  "Their cycles: three, two, two, two, one and one. That's eleven in all.": "Their cycles: 3, 2, 2, 2, 1 and 1. That's 11 in all.",
+  "Eleven over six is one, plus one over two, plus one over three. It matches!": "11/6 is 1, plus 1/2, plus 1/3. It matches!",
+  "Here's a second way: give each number a weight, one over the length of its cycle.": "Here's a second way: give each number a weight, 1 over the length of its cycle.",
+  "In a cycle of three numbers, each weighs one over three, so the whole cycle weighs one.": "In a cycle of 3 numbers, each weighs 1/3, so the whole cycle weighs 1.",
+  "Every cycle weighs exactly one. So the total weight equals the number of cycles.": "Every cycle weighs exactly 1. So the total weight equals the number of cycles.",
+  "Now follow number one alone. How long is its cycle?": "Now follow number 1 alone. How long is its cycle?",
+  "Length one: its first arrow points back to one. Chance: one over six.": "Length 1: its first arrow points back to 1. Chance: 1/6.",
+  "Length two: miss first, five over six, then close, one over five. That's one over six again!": "Length 2: miss first, 5/6, then close, 1/5. That's 1/6 again!",
+  "Every length from one to six works this way: the chain of fractions cancels to one over six.": "Every length from 1 to 6 works this way: the chain of fractions cancels to 1/6.",
+  "The average weight of number one is one over six, times one plus one over two, up to one over six.": "The average weight of number 1 is 1/6, times 1 plus 1/2, up to 1/6.",
+  "All six numbers are alike, so the total is six times that. The sixes cancel: forty-nine over twenty again!": "All 6 numbers are alike, so the total is 6 times that. The 6s cancel: 49/20 again!",
+  "Choice E, seven over two, is the average LENGTH of the cycle that holds number one.": "Choice E, 7/2, is the average LENGTH of the cycle that holds number 1.",
+  "One plus two, up to six, over six, is seven over two. It answers a different question.": "1 + 2 + … + 6, over 6, is 7/2. It answers a different question.",
+  "Choice A, two, is the most likely count: two hundred seventy-four shuffles have two cycles.": "Choice A, 2, is the most likely count: 274 shuffles have 2 cycles.",
+  "Choice D, three, is what you'd get if every cycle were a pair. But cycles come in every size.": "Choice D, 3, is what you'd get if every cycle were a pair. But cycles come in every size.",
+  "Choice C, five over two, is fifty over twenty. That's one over twenty too big.": "Choice C, 5/2, is 50/20. That's 1/20 too big.",
+  "Your turn! Shuffle just one to four at random. What's the expected number of cycles?": "Your turn! Shuffle just 1 to 4 at random. What's the expected number of cycles?",
+  "Follow the arrows: the chances are one over four, one over three, one over two and one.": "Follow the arrows: the chances are 1/4, 1/3, 1/2 and 1.",
+  "In twelfths: three, four, six and twelve. Twenty-five over twelve cycles, on average.": "In 12ths: 3, 4, 6 and 12. 25/12 cycles, on average.",
+  "That's also the million-number fact: one plus one over two, up to one over a million, is just over fourteen.": "That's also the million-number fact: 1 + 1/2 + … + 1/1,000,000 is just over 14.",
+  "Count groups by adding each step's chance to close one, or weigh members by one over their group size.": "Count groups by adding each step's chance to close one, or weigh members by 1 over their group size."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "A random shuffle of a million numbers makes under fifteen loops, on average.",
+    "Six numbers: how many loops?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style puzzle. The numbers one to six are shuffled at random.",
+    "All seven hundred twenty shuffles are equally likely.",
+    "Each number gets an arrow to the number it's sent to.",
+    "Follow the arrows, and the numbers split into loops, called cycles.",
+    "For example, one goes to three, and three goes back to one. Two goes to itself.",
+    "So one and three form a cycle, and two alone forms another.",
+    "What is the expected number of cycles?",
+    "Choice A: two. Choice B: forty-nine over twenty. Choice C: five over two.",
+    "Choice D: three. Choice E: seven over two."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Expected means the average number of cycles over all seven hundred twenty shuffles.",
+    "The fewest is one big loop. The most is six, when every number points to itself."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-start",
+   "chapter": "Solution 1: Follow the arrows",
+   "lines": [
+    "Let's build the shuffle one arrow at a time, and watch for loops closing.",
+    "Start at one. Its arrow can point to any of the six numbers.",
+    "Just one choice closes a loop right away: pointing back to one.",
+    "So this first step closes a loop with a chance of one over six."
+   ]
+  },
+  {
+   "id": "sol1-walk",
+   "lines": [
+    "If it doesn't close, we land on a new number and draw its arrow.",
+    "Each number gets pointed at only once, so a used target is gone. Five targets are left.",
+    "Exactly one of them closes the loop: back to the start, one.",
+    "When a loop closes, we start again at the smallest number with no arrow yet.",
+    "Its arrow may point to itself, and that closes a loop too.",
+    "So at every step, exactly ONE free target closes a loop."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "lines": [
+    "And the free targets shrink by one each step: six, five, four, three, two, one.",
+    "So the six steps close a loop with chances one over six, one over five, and so on, down to one over one.",
+    "Each closed loop is one cycle, so the cycles are exactly the closings.",
+    "Each step adds one closing or none, so the average count is the sum of the chances.",
+    "One, plus one over two, plus one over three, and so on, up to one over six.",
+    "In sixtieths: sixty, thirty, twenty, fifteen, twelve and ten.",
+    "That's one hundred forty-seven over sixty, which is forty-nine over twenty.",
+    "The answer is B: forty-nine over twenty."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-check",
+   "lines": [
+    "Let's double-check with just three numbers. Here are all six shuffles.",
+    "Their cycles: three, two, two, two, one and one. That's eleven in all.",
+    "Eleven over six is one, plus one over two, plus one over three. It matches!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2-weights",
+   "chapter": "Solution 2: Weigh each number",
+   "lines": [
+    "Here's a second way: give each number a weight, one over the length of its cycle.",
+    "In a cycle of three numbers, each weighs one over three, so the whole cycle weighs one.",
+    "Every cycle weighs exactly one. So the total weight equals the number of cycles."
+   ]
+  },
+  {
+   "id": "sol2-length",
+   "lines": [
+    "Now follow number one alone. How long is its cycle?",
+    "Length one: its first arrow points back to one. Chance: one over six.",
+    "Length two: miss first, five over six, then close, one over five. That's one over six again!",
+    "Every length from one to six works this way: the chain of fractions cancels to one over six."
+   ]
+  },
+  {
+   "id": "sol2-total",
+   "lines": [
+    "The average weight of number one is one over six, times one plus one over two, up to one over six.",
+    "All six numbers are alike, so the total is six times that. The sixes cancel: forty-nine over twenty again!",
+    "When would you pick this one? When you count groups, and one member is easy to follow."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, seven over two, is the average LENGTH of the cycle that holds number one.",
+    "One plus two, up to six, over six, is seven over two. It answers a different question.",
+    "Choice A, two, is the most likely count: two hundred seventy-four shuffles have two cycles.",
+    "But the most likely count is not the average.",
+    "Choice D, three, is what you'd get if every cycle were a pair. But cycles come in every size.",
+    "Choice C, five over two, is fifty over twenty. That's one over twenty too big."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Shuffle just one to four at random. What's the expected number of cycles?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and try it now!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Follow the arrows: the chances are one over four, one over three, one over two and one.",
+    "In twelfths: three, four, six and twelve. Twenty-five over twelve cycles, on average."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "That's also the million-number fact: one plus one over two, up to one over a million, is just over fourteen.",
+    "Count groups by adding each step's chance to close one, or weigh members by one over their group size.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 2
+  }
+ ]
+}
