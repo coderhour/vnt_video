@@ -1,0 +1,199 @@
+{
+ "title": "How Many Marbles Stay in the Bag? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The tempting answer is twenty-nine over six. It's wrong.": "The tempting answer is 29/6. It's wrong.",
+  "Choice A: fifteen over seven. Choice B: two hundred ninety-three over eighty-four. Choice C: twenty-nine over six.": "Choice A: 15/7. Choice B: 293/84. Choice C: 29/6.",
+  "Choice D: four hundred sixty-three over eighty-four. Choice E: two hundred ninety-three over forty-two.": "Choice D: 463/84. Choice E: 293/42.",
+  "So the blue comes after both reds with a chance of one over three.": "So the blue comes after both reds with a chance of 1/3.",
+  "Same with the three whites: four marbles, so the blue is last with a chance of one over four.": "Same with the 3 whites: 4 marbles, so the blue is last with a chance of 1/4.",
+  "The blue is last of all six with a chance of one over six. We counted that case twice, so take it away once.": "The blue is last of all 6 with a chance of 1/6. We counted that case twice, so take it away once.",
+  "One over three, plus one over four, minus one over six, is five over twelve.": "1/3, plus 1/4, minus 1/6, is 5/12.",
+  "After both reds: one over three. After all four blues: one over five. After all six: one over seven.": "After both reds: 1/3. After all 4 blues: 1/5. After all 6: 1/7.",
+  "One over three, plus one over five, minus one over seven, is forty-one over one hundred five.": "1/3, plus 1/5, minus 1/7, is 41/105.",
+  "Last, one red marble. After all three whites: one over four. After all four blues: one over five.": "Last, one red marble. After all 3 whites: 1/4. After all 4 blues: 1/5.",
+  "After all seven marbles: one over eight. So one over four, plus one over five, minus one over eight, is thirteen over forty.": "After all 7 marbles: 1/8. So 1/4, plus 1/5, minus 1/8, is 13/40.",
+  "Add them up: four blues at five over twelve, three whites at forty-one over one hundred five, two reds at thirteen over forty.": "Add them up: 4 blues at 5/12, 3 whites at 41/105, 2 reds at 13/40.",
+  "That's five over three, plus forty-one over thirty-five, plus thirteen over twenty.": "That's 5/3, plus 41/35, plus 13/20.",
+  "Over four hundred twenty, that's one thousand four hundred sixty-five over four hundred twenty.": "Over 420, that's 1465/420.",
+  "Divide the top and bottom by five: two hundred ninety-three over eighty-four. Choice B!": "Divide the top and bottom by 5: 293/84. Choice B!",
+  "On average, how many marbles are behind red? Seven others, each with a chance of one over three. That's seven over three.": "On average, how many marbles are behind red? 7 others, each with a chance of 1/3. That's 7/3.",
+  "Behind white: six others, at one over four each, so three over two. Behind blue: five others, at one over five, so one.": "Behind white: 6 others, at 1/4 each, so 3/2. Behind blue: 5 others, at 1/5, so 1.",
+  "Seven over three, plus three over two, plus one, is twenty-nine over six. That's choice C, the trap!": "7/3, plus 3/2, plus 1, is 29/6. That's choice C, the trap!",
+  "Behind red and white: the four blues, at one over six each. That's two over three.": "Behind red and white: the 4 blues, at 1/6 each. That's 2/3.",
+  "Behind red and blue: three whites at one over seven. Behind white and blue: two reds at one over eight.": "Behind red and blue: 3 whites at 1/7. Behind white and blue: 2 reds at 1/8.",
+  "Twenty-nine over six, minus two over three, minus three over seven, minus one over four.": "29/6, minus 2/3, minus 3/7, minus 1/4.",
+  "In eighty-fourths: four hundred six, minus fifty-six, minus thirty-six, minus twenty-one.": "In 84ths: 406, minus 56, minus 36, minus 21.",
+  "That's two hundred ninety-three over eighty-four again!": "That's 293/84 again!",
+  "Choice C, twenty-nine over six, adds the behind counts but never takes the double counts away.": "Choice C, 29/6, adds the behind counts but never takes the double counts away.",
+  "Choice D, four hundred sixty-three over eighty-four, is nine minus our answer. That's the marbles drawn, not left.": "Choice D, 463/84, is 9 minus our answer. That's the marbles drawn, not left.",
+  "Choice E, two hundred ninety-three over forty-two, is double our answer: almost seven. Seven marbles stay in the bag only when both reds come first!": "Choice E, 293/42, is double our answer: almost 7. 7 marbles stay in the bag only when both reds come first!",
+  "That happens just one time in thirty-six, so an average that high is far too big.": "That happens just 1 time in 36, so an average that high is far too big.",
+  "Choice A, fifteen over seven, is too small. We always stop by the time the reds run out.": "Choice A, 15/7, is too small. We always stop by the time the reds run out.",
+  "Right then, seven over three marbles are left on average. Fifteen over seven is less than seven over three.": "Right then, 7/3 marbles are left on average. 15/7 is less than 7/3.",
+  "Color by color. Behind red: six others, at one over three each, so two. Behind white: also two.": "Color by color. Behind red: 6 others, at 1/3 each, so 2. Behind white: also 2.",
+  "Behind blue: four others, at one over five each, so four over five. Total: twenty-four over five.": "Behind blue: 4 others, at 1/5 each, so 4/5. Total: 24/5.",
+  "Double counts: four blues behind red and white, at one over five each. That's four over five.": "Double counts: 4 blues behind red and white, at 1/5 each. That's 4/5.",
+  "Two whites behind red and blue, and two reds behind white and blue, at one over seven each: four over seven.": "2 whites behind red and blue, and 2 reds behind white and blue, at 1/7 each: 4/7.",
+  "Twenty-four over five, minus four over five, is four. Four, minus four over seven, is twenty-four over seven!": "24/5, minus 4/5, is 4. 4, minus 4/7, is 24/7!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is twenty-nine over six. It's wrong.",
+    "That answer counts some marbles twice. Let's find out why."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style puzzle. A bag has two red, three white and four blue marbles.",
+    "Marbles are drawn one at a time, at random, without putting any back.",
+    "We stop as soon as every marble of some color has been drawn.",
+    "What is the expected number of marbles still in the bag at that moment?",
+    "Choice A: fifteen over seven. Choice B: two hundred ninety-three over eighty-four. Choice C: twenty-nine over six.",
+    "Choice D: four hundred sixty-three over eighty-four. Choice E: two hundred ninety-three over forty-two."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Picture all nine marbles in a row, in the order they come out.",
+    "The first color to be used up stops the game. We count the marbles still inside."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-plan",
+   "chapter": "Solution 1: marble by marble",
+   "lines": [
+    "Welcome back! Let's count one marble at a time.",
+    "Think of nine light bulbs, one per marble. A bulb is on if its marble is left at the stop.",
+    "The average number of bulbs on is each bulb's chance of being on, added up."
+   ]
+  },
+  {
+   "id": "sol1-blue",
+   "lines": [
+    "Start with one blue marble. In which cases is it still in the bag at the stop?",
+    "Then red or white was used up first. All the reds, or all the whites, came out before it.",
+    "Look at just this blue and the two reds. Each of the three is equally likely to come last.",
+    "So the blue comes after both reds with a chance of one over three.",
+    "Same with the three whites: four marbles, so the blue is last with a chance of one over four.",
+    "The blue is last of all six with a chance of one over six. We counted that case twice, so take it away once.",
+    "One over three, plus one over four, minus one over six, is five over twelve."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-white",
+   "lines": [
+    "Now one white marble. It's left if all the reds or all the blues came out before it.",
+    "After both reds: one over three. After all four blues: one over five. After all six: one over seven.",
+    "One over three, plus one over five, minus one over seven, is forty-one over one hundred five."
+   ]
+  },
+  {
+   "id": "sol1-red",
+   "lines": [
+    "Last, one red marble. After all three whites: one over four. After all four blues: one over five.",
+    "After all seven marbles: one over eight. So one over four, plus one over five, minus one over eight, is thirteen over forty."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "lines": [
+    "Add them up: four blues at five over twelve, three whites at forty-one over one hundred five, two reds at thirteen over forty.",
+    "That's five over three, plus forty-one over thirty-five, plus thirteen over twenty.",
+    "Over four hundred twenty, that's one thousand four hundred sixty-five over four hundred twenty.",
+    "Divide the top and bottom by five: two hundred ninety-three over eighty-four. Choice B!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-behind",
+   "chapter": "Solution 2: color by color",
+   "lines": [
+    "Here is another way, color by color. A marble is behind red if both reds come out before it.",
+    "A marble is left at the stop exactly when it's behind some whole color.",
+    "On average, how many marbles are behind red? Seven others, each with a chance of one over three. That's seven over three.",
+    "Behind white: six others, at one over four each, so three over two. Behind blue: five others, at one over five, so one.",
+    "Seven over three, plus three over two, plus one, is twenty-nine over six. That's choice C, the trap!"
+   ]
+  },
+  {
+   "id": "sol2-fix",
+   "lines": [
+    "A marble behind red AND behind white got counted twice. In this row, three are behind red and one is behind white. That's four, but only three are left. Take those extras away.",
+    "Behind red and white: the four blues, at one over six each. That's two over three.",
+    "Behind red and blue: three whites at one over seven. Behind white and blue: two reds at one over eight.",
+    "Twenty-nine over six, minus two over three, minus three over seven, minus one over four.",
+    "In eighty-fourths: four hundred six, minus fifty-six, minus thirty-six, minus twenty-one.",
+    "That's two hundred ninety-three over eighty-four again!",
+    "Pick this way when whole groups must come first: count each group, then fix the double counts."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice C, twenty-nine over six, adds the behind counts but never takes the double counts away.",
+    "Choice D, four hundred sixty-three over eighty-four, is nine minus our answer. That's the marbles drawn, not left.",
+    "Choice E, two hundred ninety-three over forty-two, is double our answer: almost seven. Seven marbles stay in the bag only when both reds come first!",
+    "That happens just one time in thirty-six, so an average that high is far too big.",
+    "Choice A, fifteen over seven, is too small. We always stop by the time the reds run out.",
+    "Right then, seven over three marbles are left on average. Fifteen over seven is less than seven over three."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the bag has two red, two white and four blue marbles.",
+    "Same rule. What's the expected number of marbles left at the stop?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Color by color. Behind red: six others, at one over three each, so two. Behind white: also two.",
+    "Behind blue: four others, at one over five each, so four over five. Total: twenty-four over five.",
+    "Double counts: four blues behind red and white, at one over five each. That's four over five.",
+    "Two whites behind red and blue, and two reds behind white and blue, at one over seven each: four over seven.",
+    "Twenty-four over five, minus four over five, is four. Four, minus four over seven, is twenty-four over seven!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To find an average count, add up each item's chance.",
+    "For each marble, ask which whole group must come out before it. Then fix the double counts.",
+    "Now go try the variant again without me!"
+   ],
+   "hold": 2
+  }
+ ]
+}

@@ -173,7 +173,7 @@ def words(text):
     t = re.sub(r"(?<=\d)\.(\d+)", lambda m: " point " + " ".join(m.group(1)), t)  # 1.5 -> 1 point 5, 0.25 -> point 2 5
     t = re.sub(r"(\d+)(?:st|nd|rd|th)\b", lambda m: " " + ordinal(int(m.group(1))) + " ", t)
     t = re.sub(r"(\d+)'?s\b", lambda m: " " + plural(num_words(int(m.group(1)))) + " ", t)  # 3s -> threes, 80s -> eighties
-    t = re.sub(r"\b0(?=\d)", " zero ", t)  # "01" is said "zero one"
+    t = re.sub(r"\b0+(?=\d)", lambda m: " zero " * len(m.group()), t)  # "01" is said "zero one"
     t = re.sub(r"\d+", lambda m: " " + num_words(int(m.group())) + " ", t)
     t = re.sub(r"\b(eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen) hundred\b",  # "fourteen hundred" = "one thousand four hundred"
                lambda m: "one thousand " + num_words(TEENS_N[m.group(1)] - 10) + " hundred", t)

@@ -1,0 +1,193 @@
+{
+ "title": "Broken Stick Triangle, No Tiny Pieces | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Snap a stick at two random spots. Which is more likely?",
+    "Triangle, or no piece under one over ten? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the question. A stick of length one is broken at two random points, chosen independently.",
+    "What's the chance the pieces can make a triangle, AND each piece is at least one over ten long?",
+    "Here are the five choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Three sides make a triangle when each one is shorter than the other two together.",
+    "The other two pieces add up to one minus this piece. So every piece must be less than one over two.",
+    "So every piece needs two things: at least one over ten, and less than one over two."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: shrink, then cut corners",
+   "lines": [
+    "Welcome back! Let's turn the breaks into a picture. Call the two break points x and y.",
+    "Each pair x, y is one dot in a one by one square. Random breaks give a random dot.",
+    "The bottom half mirrors the top. So let's keep just the top, where x is left of y.",
+    "Now the three pieces are x, then y minus x, then one minus y. Every chance is a share of this triangle's area."
+   ]
+  },
+  {
+   "id": "sol1-shrink",
+   "lines": [
+    "Rule one: every piece at least one over ten.",
+    "The left piece needs x at least one over ten. That puts up a wall here.",
+    "The right piece needs one minus y at least one over ten. So y is at most nine over ten.",
+    "The middle piece needs y minus x at least one over ten. That's a slanted wall.",
+    "Each wall runs parallel to a side of the big triangle. So what's left is a smaller copy!",
+    "Its side runs from one over ten to eight over ten. That's seven over ten long.",
+    "Shrink the sides to seven over ten, and the area shrinks by seven over ten, squared.",
+    "That's forty-nine over one hundred of the big triangle."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-cut",
+   "lines": [
+    "Rule two: every piece less than one over two. When is the left piece too long?",
+    "When x is at least one over two. That cuts off this corner.",
+    "Its side runs from five over ten to eight over ten. That's three over ten.",
+    "So its area is three over ten, squared: nine over one hundred.",
+    "The middle piece and the right piece each cut off a corner just like it.",
+    "Can two pieces be too long at once? No! Two halves would already use the whole stick.",
+    "So the three corners never overlap. Forty-nine, minus three times nine, is twenty-two.",
+    "That's twenty-two over one hundred, which is <short pause> eleven over fifty! Choice B."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: start from 1/4",
+   "lines": [
+    "Here's another way. Start with the triangle rule alone.",
+    "Every piece less than one over two: x below one over two, and y above one over two.",
+    "And y minus x below one over two. What's left is the middle triangle, joining the midpoints.",
+    "Its sides are half as long, so its area is one over two, squared. That's one over four.",
+    "That's the famous answer for a plain broken stick. Now trim away pieces shorter than one over ten.",
+    "At this corner the left piece is tiny. Taking x below one over ten cuts off a tiny triangle.",
+    "Its side is one over ten, so its area is one over one hundred. The other two corners match it.",
+    "Two tiny pieces at once would leave the third piece over one over two. So no overlaps.",
+    "One over four, minus three over one hundred, is twenty-two over one hundred. Eleven over fifty again!",
+    "And our opening guess? The minimum-length rule alone, forty-nine over one hundred, beats the triangle's one over four.",
+    "When would you pick this way? When you already know the one over four answer."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice C, one over four, uses only the triangle rule. It forgets the one-tenth rule.",
+    "Choice E, forty-nine over one hundred, uses only the one-tenth rule. It forgets the triangle.",
+    "Choice D, thirty-seven over one hundred, is what you'd get by measuring one over two from the new wall.",
+    "That puts the wall at six over ten. Each corner is two over ten wide, four over one hundred each.",
+    "Three of those leave thirty-seven. But x itself must reach one over two, not six over ten.",
+    "Choice A, three over twenty, is what you'd get by taking one over ten straight off one over four.",
+    "But the rule cuts area, not a length. The tiny corners take only three over one hundred."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 1/5",
+   "lines": [
+    "Your turn! Same stick, but now every piece must be at least one over five long.",
+    "What's the chance the pieces make a triangle AND pass this new rule?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "1/5: the answer",
+   "lines": [
+    "Three pieces of one over five use up three over five. The small copy has side two over five.",
+    "So its area is two over five, squared. That's sixteen over one hundred.",
+    "A corner that is too long runs from five over ten to six over ten. That's one over ten wide, so one over one hundred.",
+    "Sixteen minus three is thirteen. Thirteen over one hundred!",
+    "Second way: one over four, minus three times one over five squared. Twenty-five minus twelve: thirteen again!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: two random breaks make a random dot in a triangle.",
+    "A minimum length shrinks it to a smaller copy. Each too-long piece cuts off a corner copy.",
+    "A copy's area shrinks by its side fraction, squared.",
+    "Now go try the variant again without me!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "Triangle, or no piece under one over ten? Guess now!": "Triangle, or no piece under 1/10? Guess now!",
+  "What's the chance the pieces can make a triangle, AND each piece is at least one over ten long?": "What's the chance the pieces can make a triangle, AND each piece is at least 1/10 long?",
+  "The other two pieces add up to one minus this piece. So every piece must be less than one over two.": "The other 2 pieces add up to 1 − this piece. So every piece must be less than 1/2.",
+  "So every piece needs two things: at least one over ten, and less than one over two.": "So every piece needs 2 things: at least 1/10, and less than 1/2.",
+  "Each pair x, y is one dot in a one by one square. Random breaks give a random dot.": "Each pair (x, y) is one dot in a 1 by 1 square. Random breaks give a random dot.",
+  "Now the three pieces are x, then y minus x, then one minus y. Every chance is a share of this triangle's area.": "Now the 3 pieces are x, then y − x, then 1 − y. Every chance is a share of this triangle's area.",
+  "Rule one: every piece at least one over ten.": "Rule 1: every piece at least 1/10.",
+  "The left piece needs x at least one over ten. That puts up a wall here.": "The left piece needs x at least 1/10. That puts up a wall here.",
+  "The right piece needs one minus y at least one over ten. So y is at most nine over ten.": "The right piece needs 1 − y at least 1/10. So y is at most 9/10.",
+  "The middle piece needs y minus x at least one over ten. That's a slanted wall.": "The middle piece needs y − x at least 1/10. That's a slanted wall.",
+  "Its side runs from one over ten to eight over ten. That's seven over ten long.": "Its side runs from 1/10 to 8/10. That's 7/10 long.",
+  "Shrink the sides to seven over ten, and the area shrinks by seven over ten, squared.": "Shrink the sides to 7/10, and the area shrinks by (7/10)².",
+  "That's forty-nine over one hundred of the big triangle.": "That's 49/100 of the big triangle.",
+  "Rule two: every piece less than one over two. When is the left piece too long?": "Rule 2: every piece less than 1/2. When is the left piece too long?",
+  "When x is at least one over two. That cuts off this corner.": "When x is at least 1/2. That cuts off this corner.",
+  "Its side runs from five over ten to eight over ten. That's three over ten.": "Its side runs from 5/10 to 8/10. That's 3/10.",
+  "So its area is three over ten, squared: nine over one hundred.": "So its area is (3/10)²: 9/100.",
+  "That's twenty-two over one hundred, which is <short pause> eleven over fifty! Choice B.": "That's 22/100, which is 11/50! Choice B.",
+  "Every piece less than one over two: x below one over two, and y above one over two.": "Every piece less than 1/2: x below 1/2, and y above 1/2.",
+  "And y minus x below one over two. What's left is the middle triangle, joining the midpoints.": "And y − x below 1/2. What's left is the middle triangle, joining the midpoints.",
+  "Its sides are half as long, so its area is one over two, squared. That's one over four.": "Its sides are half as long, so its area is (1/2)². That's 1/4.",
+  "That's the famous answer for a plain broken stick. Now trim away pieces shorter than one over ten.": "That's the famous answer for a plain broken stick. Now trim away pieces shorter than 1/10.",
+  "At this corner the left piece is tiny. Taking x below one over ten cuts off a tiny triangle.": "At this corner the left piece is tiny. Taking x below 1/10 cuts off a tiny triangle.",
+  "Its side is one over ten, so its area is one over one hundred. The other two corners match it.": "Its side is 1/10, so its area is 1/100. The other 2 corners match it.",
+  "Two tiny pieces at once would leave the third piece over one over two. So no overlaps.": "2 tiny pieces at once would leave the third piece over 1/2. So no overlaps.",
+  "One over four, minus three over one hundred, is twenty-two over one hundred. Eleven over fifty again!": "1/4 − 3/100 = 22/100. 11/50 again!",
+  "When would you pick this way? When you already know the one over four answer.": "When would you pick this way? When you already know the 1/4 answer.",
+  "Choice C, one over four, uses only the triangle rule. It forgets the one-tenth rule.": "Choice C, 1/4, uses only the triangle rule. It forgets the 1/10 rule.",
+  "Choice E, forty-nine over one hundred, uses only the one-tenth rule. It forgets the triangle.": "Choice E, 49/100, uses only the 1/10 rule. It forgets the triangle.",
+  "Choice D, thirty-seven over one hundred, is what you'd get by measuring one over two from the new wall.": "Choice D, 37/100, is what you'd get by measuring 1/2 from the new wall.",
+  "That puts the wall at six over ten. Each corner is two over ten wide, four over one hundred each.": "That puts the wall at 6/10. Each corner is 2/10 wide, 4/100 each.",
+  "Three of those leave thirty-seven. But x itself must reach one over two, not six over ten.": "3 of those leave 37. But x itself must reach 1/2, not 6/10.",
+  "Choice A, three over twenty, is what you'd get by taking one over ten straight off one over four.": "Choice A, 3/20, is what you'd get by taking 1/10 straight off 1/4.",
+  "But the rule cuts area, not a length. The tiny corners take only three over one hundred.": "But the rule cuts area, not a length. The tiny corners take only 3/100.",
+  "Your turn! Same stick, but now every piece must be at least one over five long.": "Your turn! Same stick, but now every piece must be at least 1/5 long.",
+  "Three pieces of one over five use up three over five. The small copy has side two over five.": "3 pieces of 1/5 use up 3/5. The small copy has side 2/5.",
+  "So its area is two over five, squared. That's sixteen over one hundred.": "So its area is (2/5)². That's 16/100.",
+  "Sixteen minus three is thirteen. Thirteen over one hundred!": "16 − 3 = 13. 13/100!",
+  "Here's the question. A stick of length one is broken at two random points, chosen independently.": "Here's the question. A stick of length 1 is broken at 2 random points, chosen independently.",
+  "And our opening guess? The minimum-length rule alone, forty-nine over one hundred, beats the triangle's one over four.": "And our opening guess? The minimum-length rule alone, 49/100, beats the triangle's 1/4.",
+  "So the three corners never overlap. Forty-nine, minus three times nine, is twenty-two.": "So the 3 corners never overlap. 49 − 3 × 9 = 22.",
+  "A corner that is too long runs from five over ten to six over ten. That's one over ten wide, so one over one hundred.": "A too-long corner runs from 5/10 to 6/10. That's 1/10 wide, so 1/100.",
+  "Second way: one over four, minus three times one over five squared. Twenty-five minus twelve: thirteen again!": "Second way: 1/4 − 3 × (1/5)² = 25/100 − 12/100 = 13/100 again!"
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "title": "a + b + c = 6: Why Equal Numbers Lose | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The tempting answer is twenty-four: make all three numbers equal.": "The tempting answer is 24: make all three numbers equal.",
+  "In this AMC 10-style problem, a, b and c are non negative real numbers that add up to six.": "In this AMC 10-style problem, a, b and c are nonnegative real numbers that add up to 6.",
+  "What is the largest possible value of a squared b, plus b squared c, plus c squared a?": "What is the largest possible value of a²b + b²c + c²a?",
+  "Choice A, twenty-four. Choice B, twenty-seven. Choice C, thirty-two.": "Choice A, 24. Choice B, 27. Choice C, 32.",
+  "Choice D, thirty-six. Or choice E, forty-eight.": "Choice D, 36. Or choice E, 48.",
+  "All equal: two, two, two. Each term is four times two, which is eight. Total, twenty-four.": "All equal: 2, 2, 2. Each term is 4 × 2 = 8. Total, 24.",
+  "Now push one number to zero. Take c equals zero, and only a squared b is left.": "Now push one number to zero. Take c = 0, and only a²b is left.",
+  "Try three, three, zero. That's nine times three, which is twenty-seven. Better!": "Try 3, 3, 0. That's 9 × 3 = 27. Better!",
+  "Let's make a table. With c at zero, a plus b is six.": "Let's make a table. With c at 0, a + b = 6.",
+  "a equals one gives five. Two gives sixteen. Three gives twenty-seven.": "a = 1 gives 5. 2 gives 16. 3 gives 27.",
+  "Four gives sixteen times two, thirty-two. Five gives twenty-five times one, twenty-five.": "4 gives 16 × 2 = 32. 5 gives 25 × 1 = 25.",
+  "So four, two, zero gives thirty-two. Order matters: two, four, zero gives only sixteen.": "So (4, 2, 0) gives 32. Order matters: (2, 4, 0) gives only 16.",
+  "But a table is only a guess. Could a c above zero beat thirty-two? Let's prove it can't.": "But a table is only a guess. Could a c above 0 beat 32? Let's prove it can't.",
+  "Here's the squeeze. Compare our total with b times a plus c, squared.": "Here's the squeeze. Compare our total with b(a + c)².",
+  "Expand it: a squared b, plus two a b c, plus b c squared.": "Expand it: a²b + 2abc + bc².",
+  "Subtract our total. The difference is two a b c, plus b c squared, minus b squared c, minus c squared a.": "Subtract our total. The difference is 2abc + bc² − b²c − c²a.",
+  "That's the same as a b c, plus c times a minus b, times b minus c.": "That's the same as abc + c(a − b)(b − c).",
+  "So our total is at most b times a plus c, squared.": "So our total is at most b(a + c)².",
+  "Now let x be a plus c, and y be b. Then x plus y is six, and we want x squared y.": "Now let x = a + c, and y = b. Then x + y = 6, and we want x²y.",
+  "Since y is six minus x, x squared y is x squared times six minus x. Check this by expanding: thirty-two minus x squared times six minus x equals x minus four, squared, times x plus two.": "Since y = 6 − x, x²y = x²(6 − x). Check this by expanding: 32 − x²(6 − x) = (x − 4)²(x + 2).",
+  "A square is never negative, and x plus two is positive. So x squared y is at most thirty-two.": "A square is never negative, and x + 2 is positive. So x²y ≤ 32.",
+  "Split x squared y into four, times x over two, times x over two, times y.": "Split x²y into 4 × (x/2) × (x/2) × y.",
+  "The three parts x over two, x over two and y add to six. Equal parts are two each.": "The three parts x/2, x/2 and y add to 6. Equal parts are 2 each.",
+  "So their product is at most two times two times two, which is eight. Times four, that's thirty-two!": "So their product is at most 2 × 2 × 2 = 8. Times 4, that's 32!",
+  "Now the traps. Choice A, twenty-four, comes from making all three equal.": "Now the traps. Choice A, 24, comes from making all three equal.",
+  "Choice B, twenty-seven, comes from three, three, zero. It's real, but four, two, zero beats it.": "Choice B, 27, comes from (3, 3, 0). It's real, but (4, 2, 0) beats it.",
+  "Choice D, thirty-six, and choice E, forty-eight, are bigger than thirty-two.": "Choice D, 36, and choice E, 48, are bigger than 32.",
+  "Your turn. Now a plus b plus c equals nine, all non negative. What is the largest value of the same loop?": "Your turn. Now a + b + c = 9, all nonnegative. What is the largest value of the same loop?",
+  "Same squeeze. Put the middle number in seat b. The loop is at most b times a plus c, squared.": "Same squeeze. Put the middle number in seat b. The loop is at most b(a + c)².",
+  "Let x be a plus c, and y be b. Now x plus y is nine.": "Let x = a + c, and y = b. Now x + y = 9.",
+  "The parts x over two, x over two and y add to nine. Equal parts are three each.": "The parts x/2, x/2 and y add to 9. Equal parts are 3 each.",
+  "Check it with six, three, zero: thirty-six times three is one hundred eight!": "Check it with (6, 3, 0): 36 × 3 = 108!",
+  "Then put the middle number in seat b, squeeze down to b times a plus c, squared, and balance the parts.": "Then put the middle number in seat b, squeeze down to b(a + c)², and balance the parts.",
+  "With b in the middle, a minus b and b minus c share a sign. Their product is never negative.": "With b in the middle, a − b and b − c share a sign. Their product is never negative.",
+  "And c and a b c are never negative either. So the difference is zero or more.": "And c and abc are never negative either. So the difference is 0 or more.",
+  "It reaches thirty-two only at x equals four, y equals two. And four, two, zero hits it exactly.": "It reaches 32 only at x = 4, y = 2. And (4, 2, 0) hits it exactly.",
+  "The winner of our table was right. The maximum is thirty-two. Choice C!": "The winner of our table was right. The maximum is 32. Choice C!",
+  "Non negative means each number is zero or more. Zero is allowed!": "Nonnegative means each number is 0 or more. 0 is allowed!",
+  "Shift up to two times, and any number can land in seat b.": "Shift up to 2 times, and any number can land in seat b.",
+  "It splits the six evenly between a and b. But a is squared, so a deserves the bigger share.": "It splits the 6 evenly between a and b. But a is squared, so a deserves the bigger share.",
+  "We proved nothing beats thirty-two, so no choice of a, b and c reaches them.": "We proved nothing beats 32, so no choice of a, b and c reaches them.",
+  "So x is six and y is three. The parts multiply to twenty-seven, and four times that is one hundred eight.": "So x = 6 and y = 3. The parts multiply to 27, and 4 × 27 = 108.",
+  "Non negative numbers with a fixed sum have the biggest product when they're all equal.": "Nonnegative numbers with a fixed sum have the biggest product when they're all equal."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "The tempting answer is twenty-four: make all three numbers equal.",
+    "It's wrong. Here, being fair is the trap."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 10-style problem, a, b and c are non negative real numbers that add up to six.",
+    "What is the largest possible value of a squared b, plus b squared c, plus c squared a?",
+    "Choice A, twenty-four. Choice B, twenty-seven. Choice C, thirty-two.",
+    "Choice D, thirty-six. Or choice E, forty-eight."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Non negative means each number is zero or more. Zero is allowed!",
+    "Notice the pattern: a leads to b, b leads to c, and c leads back to a. It's a loop.",
+    "We want the biggest total this loop can make."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "explore",
+   "chapter": "Explore first",
+   "hold": 0.8,
+   "lines": [
+    "Let's start by testing a few cases. It's a great first move.",
+    "All equal: two, two, two. Each term is four times two, which is eight. Total, twenty-four.",
+    "Now push one number to zero. Take c equals zero, and only a squared b is left.",
+    "Try three, three, zero. That's nine times three, which is twenty-seven. Better!",
+    "Let's make a table. With c at zero, a plus b is six.",
+    "a equals one gives five. Two gives sixteen. Three gives twenty-seven.",
+    "Four gives sixteen times two, thirty-two. Five gives twenty-five times one, twenty-five.",
+    "So four, two, zero gives thirty-two. Order matters: two, four, zero gives only sixteen.",
+    "But a table is only a guess. Could a c above zero beat thirty-two? Let's prove it can't."
+   ]
+  },
+  {
+   "id": "rotate",
+   "chapter": "Solution 1: squeeze and check",
+   "hold": 0.5,
+   "lines": [
+    "First, a fair move. Shift all three numbers one seat around the loop.",
+    "The total stays exactly the same. Every term just moves to a new spot.",
+    "Shift up to two times, and any number can land in seat b.",
+    "So let's put the middle-sized number in seat b. Now b sits between a and c."
+   ]
+  },
+  {
+   "id": "squeeze",
+   "hold": 0.8,
+   "lines": [
+    "Here's the squeeze. Compare our total with b times a plus c, squared.",
+    "Expand it: a squared b, plus two a b c, plus b c squared.",
+    "Subtract our total. The difference is two a b c, plus b c squared, minus b squared c, minus c squared a.",
+    "That's the same as a b c, plus c times a minus b, times b minus c.",
+    "With b in the middle, a minus b and b minus c share a sign. Their product is never negative.",
+    "And c and a b c are never negative either. So the difference is zero or more.",
+    "So our total is at most b times a plus c, squared."
+   ]
+  },
+  {
+   "id": "sol1",
+   "hold": 1.2,
+   "lines": [
+    "Now let x be a plus c, and y be b. Then x plus y is six, and we want x squared y.",
+    "Since y is six minus x, x squared y is x squared times six minus x. Check this by expanding: thirty-two minus x squared times six minus x equals x minus four, squared, times x plus two.",
+    "A square is never negative, and x plus two is positive. So x squared y is at most thirty-two.",
+    "It reaches thirty-two only at x equals four, y equals two. And four, two, zero hits it exactly.",
+    "The winner of our table was right. The maximum is thirty-two. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the AM-GM finish",
+   "hold": 1.0,
+   "lines": [
+    "Here's a faster finish after the squeeze, if you know AM-GM.",
+    "Non negative numbers with a fixed sum have the biggest product when they're all equal.",
+    "Split x squared y into four, times x over two, times x over two, times y.",
+    "The three parts x over two, x over two and y add to six. Equal parts are two each.",
+    "So their product is at most two times two times two, which is eight. Times four, that's thirty-two!",
+    "When would you pick this one? When you see a square times a single number, with a fixed sum."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice A, twenty-four, comes from making all three equal.",
+    "Equal often wins when swapping two letters changes nothing. Here, a swap changes the total.",
+    "Choice B, twenty-seven, comes from three, three, zero. It's real, but four, two, zero beats it.",
+    "It splits the six evenly between a and b. But a is squared, so a deserves the bigger share.",
+    "Choice D, thirty-six, and choice E, forty-eight, are bigger than thirty-two.",
+    "We proved nothing beats thirty-two, so no choice of a, b and c reaches them."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn. Now a plus b plus c equals nine, all non negative. What is the largest value of the same loop?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Start with the squeeze!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Same squeeze. Put the middle number in seat b. The loop is at most b times a plus c, squared.",
+    "Let x be a plus c, and y be b. Now x plus y is nine.",
+    "The parts x over two, x over two and y add to nine. Equal parts are three each.",
+    "So x is six and y is three. The parts multiply to twenty-seven, and four times that is one hundred eight.",
+    "Check it with six, three, zero: thirty-six times three is one hundred eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "For a loop sum with a fixed total, test the edges, not just equal numbers.",
+    "Then put the middle number in seat b, squeeze down to b times a plus c, squared, and balance the parts.",
+    "Keep exploring!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{"title": "A cube's center vs 12 edge midpoints", "fps": 30,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+    "Twelve rivals surround the center of this cube.",
+    "The center's winning zone is a gem with twelve faces."]},
+  {"id": "question", "lines": [
+    "Here's an AMC 10-style question. A point is chosen at random inside a cube.",
+    "What's the probability it's closer to the center than to all twelve edge midpoints?",
+    "The choices are one over eight, one over six, one over four, one over three, and one over two."]},
+  {"id": "name", "lines": ["Hi, I'm Vantee."]},
+  {"id": "asked", "lines": [
+    "The center races twelve rivals, one in the middle of each edge.",
+    "We want the share of the cube where the center beats all twelve."], "hold": 0.5},
+  {"id": "try1", "kind": "pause", "lines": ["Comment your answer, then pause the video and give it a go!"], "hold": 5},
+  {"id": "sol1-wall", "chapter": "Solution 1: halfway walls", "lines": [
+    "Let's make the cube two units on each side, so its volume is eight.",
+    "Start with one rival, named M, the midpoint of a standing edge.",
+    "Points closer to O than to M lie on O's side of a halfway wall.",
+    "O and M sit at the same height, so that wall stands straight up."]},
+  {"id": "sol1-top", "lines": [
+    "Let's look down from above. The four standing edges show up as corners.",
+    "So their midpoints look like the four corners of a two by two square.",
+    "The halfway line to a corner runs through the middles of the two nearby sides.",
+    "Each of those side middles is one unit from O, and one unit from the corner.",
+    "Four halfway lines make a diamond. The center wins inside it.",
+    "In 3D, that diamond is a tube running up and down through the cube."], "hold": 0.5},
+  {"id": "sol1-tubes", "lines": [
+    "The other eight midpoints give two more tubes: front-to-back and side-to-side.",
+    "Where all three diamond tubes overlap, the center wins."], "hold": 0.5},
+  {"id": "sol1-cube", "lines": [
+    "What's in that overlap? Start with a little cube, half as wide, in the middle.",
+    "Its corners land right on the diamond edges in every view, so it fits.",
+    "It's one by one by one, so its volume is one."]},
+  {"id": "sol1-pyramid", "lines": [
+    "Now step out past the little cube's right face.",
+    "Two tubes squeeze each slice, so the square gets smaller as we go.",
+    "It shrinks to a single point, the center of the big cube's face.",
+    "A square shrinking evenly to a point: that's a pyramid!",
+    "Beyond two faces at once? That would cross a wall, so nothing's there."], "hold": 0.5},
+  {"id": "sol1-volume", "lines": [
+    "Each pyramid has a one by one base and height one over two.",
+    "Its volume is one third times base times height: one over six.",
+    "Six faces, six pyramids. Six times one over six is one.",
+    "So the gem has volume one plus one, which is two.",
+    "The probability is two over eight, which is one over four. Choice C!"], "hold": 1.5},
+  {"id": "sol2", "chapter": "Solution 2: fold the pyramids in", "lines": [
+    "Here's a way with no pyramid formula at all.",
+    "Cut the little cube from its center to its six faces. You get six pyramids.",
+    "Each has a one by one base and height one over two, just like the outside ones!",
+    "So the six outside pyramids fold in to make one more little cube.",
+    "The gem is two little cubes. The big cube holds eight. One over four again!",
+    "When would you pick this one? When pyramid tips meet at a cube's center."], "hold": 1},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+    "Choice A, one over eight, counts only the little cube and forgets the pyramids.",
+    "Choice B, one over six, is what you'd get from the double pyramid joining the six tips.",
+    "The two halves each have base area two and height one: four over three in all.",
+    "Four over three out of eight is one over six. But it misses the little cube's corners.",
+    "Choice D, one over three, is what you'd get using only eight of the midpoints.",
+    "Two of the tubes overlap in two pyramids, each with a two by two base and height one.",
+    "That's eight over three, a third of the cube. The third tube still cuts it down.",
+    "Choice E, one over two, is what you'd get if the eight corners were the rivals instead."], "hold": 1},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! Same cube, but only four rivals: the midpoints of the top face's edges.",
+    "What's the probability the point is closer to the center than to all four?"]},
+  {"id": "try2", "kind": "pause", "lines": ["Pause the video and work it out!"], "hold": 5},
+  {"id": "variant-sol", "lines": [
+    "Look from the front. Two rivals sit at the top corners of the square.",
+    "Their halfway lines make a roof that peaks at the middle of the top.",
+    "The side view gives the same roof. So the whole bottom half wins: volume four.",
+    "On top sits a pyramid with a two by two base and height one: four over three.",
+    "Four plus four over three is sixteen over three, out of eight. That's two over three!"], "hold": 1.5},
+  {"id": "recap", "chapter": "Recap", "lines": [
+    "Closer to one point than another means staying on your side of the halfway wall.",
+    "Find the walls, cut the shape into cubes and pyramids, and compare volumes.",
+    "See you at the next one!"], "hold": 2}
+ ]}

@@ -1,0 +1,174 @@
+{
+ "title": "7-Digit Code, All 4 Keys: How Many? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Rule one: every digit from one to four shows up at least once.": "Rule one: every digit from 1 to 4 shows up at least once.",
+  "Rule one is the hard one. So let's set it aside and use rule two only.": "Rule one is the hard one. So let's set it aside and use rule two only.",
+  "Just one digit? Seven of the same in a row breaks rule two. Zero strings.": "Just one digit? 7 of the same in a row breaks rule two. Zero strings.",
+  "Exactly two digits, like one and two? They must take turns: one, two, one, two, and so on.": "Exactly 2 digits, like 1 and 2? They must take turns: 1, 2, 1, 2, and so on.",
+  "The same goes for leaving out one, two or three.": "The same goes for leaving out 1, 2 or 3.",
+  "So one two one three four one four works. One two three two one three two fails: it has no four.": "So 1213414 works. 1232132 fails: it has no 4.",
+  "Rule two: no digit sits right next to a copy of itself. One, one is not allowed.": "Rule two: no digit sits right next to a copy of itself. 11 is not allowed.",
+  "Four times three to the sixth: two thousand nine hundred sixteen strings.": "4 × 3⁶ = 2916 strings.",
+  "Say four is left out. Rule two with three keys gives three times two to the sixth.": "Say 4 is left out. Rule two with three keys gives 3 × 2⁶.",
+  "Remove both buckets: two thousand nine hundred sixteen, minus seven hundred forty-four, minus twelve.": "Remove both buckets: 2916 − 744 − 12.",
+  "Subtract four times one hundred ninety-two: seven hundred sixty-eight.": "Subtract 4 × 192 = 768.",
+  "But look at one two one two one two one. It has no three AND no four.": "But look at 1212121. It has no 3 AND no 4.",
+  "Two thousand nine hundred sixteen, minus seven hundred sixty-eight, plus twelve: two thousand one hundred sixty again!": "2916 − 768 + 12 = 2160 again!",
+  "So a code like one two three four two three one starts and ends the same, and still counts.": "So a code like 1234231 starts and ends the same, and still counts.",
+  "Rule two alone: four times three to the fourth, three hundred twenty-four.": "Rule two alone: 4 × 3⁴ = 324.",
+  "No four: three times two to the fourth, forty-eight. Four ways to pick the missing digit: one hundred ninety-two.": "No 4: 3 × 2⁴ = 48. Four ways to pick the missing digit: 192.",
+  "Three hundred twenty-four, minus one hundred ninety-two, plus twelve: one hundred forty-four!": "324 − 192 + 12 = 144!",
+  "Add each one back once: six pairs times two is twelve strings.": "Add each one back once: 6 pairs × 2 = 12 strings.",
+  "Four keys make six pairs, and either digit can go first. Six times two: twelve strings.": "Four keys make 6 pairs, and either digit can go first. 6 × 2 = 12 strings.",
+  "Choice D, two thousand one hundred eighty-four, is what you'd get if you mixed the two methods.": "Choice D, 2184, is what you'd get if you mixed the two methods."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Maya's lock needs a seven-digit code from just four keys."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many strings of seven digits, each digit one, two, three or four,",
+    "use all four digits and never have two equal digits next to each other?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Rule one: every digit from one to four shows up at least once.",
+    "Rule two: no digit sits right next to a copy of itself. One, one is not allowed.",
+    "So one two one three four one four works. One two three two one three two fails: it has no four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: Count, then remove",
+   "hold": 0.8,
+   "lines": [
+    "Rule one is the hard one. So let's set it aside and use rule two only.",
+    "The first digit can be any of the four keys: four choices.",
+    "Each next digit can be anything except the one right before it: three choices.",
+    "Four times three to the sixth: two thousand nine hundred sixteen strings."
+   ]
+  },
+  {
+   "id": "sol1-sort",
+   "lines": [
+    "Now remove the strings that break rule one. Let's sort them by how many digits they use.",
+    "Just one digit? Seven of the same in a row breaks rule two. Zero strings."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.5,
+   "lines": [
+    "Exactly two digits, like one and two? They must take turns: one, two, one, two, and so on.",
+    "Four keys make six pairs, and either digit can go first. Six times two: twelve strings."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.5,
+   "lines": [
+    "Exactly three digits? First pick the digit that's left out: four ways.",
+    "Say four is left out. Rule two with three keys gives three times two to the sixth.",
+    "That's one hundred ninety-two strings. But six of them just take turns, two for each pair.",
+    "So one hundred eighty-six use exactly three digits. Times four: seven hundred forty-four."
+   ]
+  },
+  {
+   "id": "sol1-end",
+   "hold": 1.2,
+   "lines": [
+    "Remove both buckets: two thousand nine hundred sixteen, minus seven hundred forty-four, minus twelve.",
+    "That leaves two thousand one hundred sixty. The answer is C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Inclusion-exclusion",
+   "hold": 1.2,
+   "lines": [
+    "Here's a faster recipe. Count the strings with no four: one hundred ninety-two, like before.",
+    "The same goes for leaving out one, two or three.",
+    "Subtract four times one hundred ninety-two: seven hundred sixty-eight.",
+    "But look at one two one two one two one. It has no three AND no four.",
+    "So it was subtracted twice. Every string that takes turns was.",
+    "Add each one back once: six pairs times two is twelve strings.",
+    "Missing three digits at once means one digit only. That's impossible.",
+    "Two thousand nine hundred sixteen, minus seven hundred sixty-eight, plus twelve: two thousand one hundred sixty again!",
+    "Pick this recipe for longer codes or more keys. Pick the buckets to see exactly what gets removed."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, two thousand nine hundred sixteen, forgets rule one. It's our count before removing anything.",
+    "Choice B, two thousand one hundred forty-eight, subtracts seven hundred sixty-eight and stops.",
+    "It never adds back the twelve strings that take turns, which were subtracted twice.",
+    "Choice D, two thousand one hundred eighty-four, is what you'd get if you mixed the two methods.",
+    "It removes the exact three-digit bucket, seven hundred forty-four, then still adds twelve back.",
+    "In the bucket method, the twelve were never removed twice. They must be subtracted.",
+    "Choice A, one thousand six hundred eighty, is what you'd get if the first and last digits also had to differ.",
+    "That's the count for seven digits bent into a circle. Our code is a straight line.",
+    "So a code like one two three four two three one starts and ends the same, and still counts."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "lines": [
+    "Your turn. Now the code has just five digits, from the keys one, two, three and four.",
+    "It must use all four keys, with no equal neighbors. How many codes?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it with inclusion-exclusion!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Rule two alone: four times three to the fourth, three hundred twenty-four.",
+    "No four: three times two to the fourth, forty-eight. Four ways to pick the missing digit: one hundred ninety-two.",
+    "Add back the twelve take-turns strings, two for each of the six pairs.",
+    "Three hundred twenty-four, minus one hundred ninety-two, plus twelve: one hundred forty-four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "When a question says use every digit, count without that rule first.",
+    "Then remove the strings that miss a digit, and add back the ones you removed twice.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

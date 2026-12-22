@@ -1,0 +1,205 @@
+{
+ "title": "φ(n) = 12: How Many n Work?",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Hop five hours, and you land on every hour.",
+    "Hop four hours, and you see just three."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's today's AMC 10-style question.",
+    "Phi of n counts the numbers from one to n that share no factor with n, other than one.",
+    "For how many positive whole numbers n is phi of n equal to twelve?",
+    "Choice A: four. B: five. C: six. D: seven. E: eight."
+   ]
+  },
+  {
+   "id": "name",
+   "lines": [
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Take phi of twelve. From one to twelve, only one, five, seven and eleven share no factor with twelve.",
+    "So phi of twelve is four. Those are the clock's four good hops!",
+    "We need EVERY n whose phi is exactly twelve, not just one."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-prime",
+   "chapter": "Solution 1: prime bricks",
+   "lines": [
+    "Let's start with a prime, like thirteen. Nothing below it shares a factor with it.",
+    "So phi of thirteen is twelve. That's our first answer!",
+    "For any prime p, phi of p is p minus one."
+   ]
+  },
+  {
+   "id": "sol1-power",
+   "lines": [
+    "Next, a prime power, like nine. Its bad numbers are the multiples of three: three, six, nine.",
+    "Nine minus three leaves six. So phi of nine is six.",
+    "Same for eight: cross out the four even numbers, and four are left."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-glue",
+   "lines": [
+    "Now glue two parts with no common factor. Three times seven makes twenty-one.",
+    "Place one to twenty-one in a grid: rows by remainder after dividing by three, columns by seven.",
+    "Every cell gets exactly one number. Why? Same row, they differ by a multiple of three. Same column, a multiple of seven.",
+    "Three and seven share no factor, so that's a multiple of twenty-one. But one to twenty-one are never that far apart.",
+    "A number is safe when neither remainder is zero: two safe rows times six safe columns.",
+    "So phi of twenty-one is twelve. Phi multiplies across parts with no common factor!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-bricks",
+   "lines": [
+    "So n is built from prime-power bricks, one per prime, and their phi values multiply to phi of n.",
+    "Like twenty: four times five, so phi is two times four, eight.",
+    "Each brick's phi must divide twelve. Here are all the bricks that qualify.",
+    "Eleven has phi ten, and sixteen has phi eight. Neither divides twelve, so they're out.",
+    "A brick's phi is at least half the brick, so nothing past twenty-four can fit."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-combos",
+   "lines": [
+    "Now pick bricks whose phi values multiply to twelve.",
+    "Twelve by itself: the brick thirteen.",
+    "Brick two has phi one, so it joins for free: thirteen times two is twenty-six.",
+    "Six times two: seven or nine, with three or four.",
+    "Seven times three is twenty-one. Seven times four is twenty-eight. Nine times four is thirty-six.",
+    "Nine with three? Both are threes, so that's one prime twice. Not allowed.",
+    "Add the free brick two where no two is used yet: twenty-one times two is forty-two.",
+    "Any split with phi equal to three? No brick has phi equal to three, so that's everything: <short pause> six numbers. The answer is C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the twos",
+   "lines": [
+    "Here's another way: sort n by how many factors of two it has.",
+    "Start with odd n. For the odd bricks, phi is two, four, six, six or twelve.",
+    "Twelve is thirteen alone, or six times two: seven times three. So thirteen and twenty-one.",
+    "Exactly one two? Doubling an odd number keeps phi the same. So twenty-six and forty-two.",
+    "Exactly one four? Phi of four is two, so the odd part needs phi six: seven or nine.",
+    "That gives twenty-eight and thirty-six.",
+    "A factor of eight? The odd part would need phi three. But odd bricks all have even phis!",
+    "Sixteen has phi equal to eight, which doesn't divide twelve. So two plus two plus two: six again!",
+    "When would you pick this way? When doubling the odd answers saves half the work."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, four, is what you'd get using each prime only once. You'd miss twenty-eight and thirty-six.",
+    "Choice B, five, comes from treating four like a prime, with phi of four equal to three.",
+    "Then twenty sneaks in, while twenty-eight and thirty-six drop out. Really, phi of four is two.",
+    "Choice D, seven, needs a seventh number. A near miss like twenty-four has phi equal to eight, not twelve.",
+    "Choice E, eight, needs two more. Doubling an EVEN answer doubles phi: fifty-two has phi twenty-four."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Same idea, new target.",
+    "For how many positive whole numbers n is phi of n equal to eight?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Bricks with phi dividing eight: two, three, four, five, eight and sixteen.",
+    "Sixteen alone. Five with three or four: fifteen and twenty. Eight with three: twenty-four.",
+    "And fifteen times two is thirty. That's five numbers!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "So, which clocks have exactly twelve good hops? Six of them!",
+    "Split n into prime-power bricks. List the bricks, then every way their phi values multiply to the target.",
+    "See you at the next one!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "Phi of n counts the numbers from one to n that share no factor with n, other than one.": "φ(n) counts the numbers from 1 to n that share no factor with n, other than 1.",
+  "For how many positive whole numbers n is phi of n equal to twelve?": "For how many positive whole numbers n is φ(n) = 12?",
+  "Take phi of twelve. From one to twelve, only one, five, seven and eleven share no factor with twelve.": "Take φ(12). From 1 to 12, only 1, 5, 7 and 11 share no factor with 12.",
+  "So phi of twelve is four. Those are the clock's four good hops!": "So φ(12) = 4. Those are the clock's 4 good hops!",
+  "We need EVERY n whose phi is exactly twelve, not just one.": "We need EVERY n whose φ is exactly 12, not just one.",
+  "So phi of thirteen is twelve. That's our first answer!": "So φ(13) = 12. That's our first answer!",
+  "For any prime p, phi of p is p minus one.": "For any prime p, φ(p) = p − 1.",
+  "Nine minus three leaves six. So phi of nine is six.": "9 − 3 leaves 6. So φ(9) = 6.",
+  "So phi of twenty-one is twelve. Phi multiplies across parts with no common factor!": "So φ(21) = 12. φ multiplies across parts with no common factor!",
+  "So n is built from prime-power bricks, one per prime, and their phi values multiply to phi of n.": "So n is built from prime-power bricks, one per prime, and their φ's multiply to φ(n).",
+  "Each brick's phi must divide twelve. Here are all the bricks that qualify.": "Each brick's φ must divide 12. Here are all the bricks that qualify.",
+  "Eleven has phi ten, and sixteen has phi eight. Neither divides twelve, so they're out.": "φ(11) = 10 and φ(16) = 8. Neither divides 12, so they're out.",
+  "A brick's phi is at least half the brick, so nothing past twenty-four can fit.": "A brick's φ is at least half the brick, so nothing past 24 can fit.",
+  "Now pick bricks whose phi values multiply to twelve.": "Now pick bricks whose φ's multiply to 12.",
+  "Brick two has phi one, so it joins for free: thirteen times two is twenty-six.": "Brick 2 has φ = 1, so it joins for free: 13 × 2 = 26.",
+  "Six times two: seven or nine, with three or four.": "6 × 2: 7 or 9, with 3 or 4.",
+  "Seven times three is twenty-one. Seven times four is twenty-eight. Nine times four is thirty-six.": "7 × 3 = 21. 7 × 4 = 28. 9 × 4 = 36.",
+  "Add the free brick two where no two is used yet: twenty-one times two is forty-two.": "Add the free brick 2 where no 2 is used yet: 21 × 2 = 42.",
+  "Twelve is thirteen alone, or six times two: seven times three. So thirteen and twenty-one.": "12 is 13 alone, or 6 × 2: 7 × 3. So 13 and 21.",
+  "Exactly one two? Doubling an odd number keeps phi the same. So twenty-six and forty-two.": "Exactly one 2? Doubling an odd number keeps φ the same. So 26 and 42.",
+  "Exactly one four? Phi of four is two, so the odd part needs phi six: seven or nine.": "Exactly one 4? φ(4) = 2, so the odd part needs φ = 6: 7 or 9.",
+  "A factor of eight? The odd part would need phi three. But odd bricks all have even phis!": "A factor of 8? The odd part would need φ = 3. But odd bricks all have even φ's!",
+  "Sixteen has phi equal to eight, which doesn't divide twelve. So two plus two plus two: six again!": "φ(16) = 8, which doesn't divide 12. So 2 + 2 + 2: 6 again!",
+  "Choice B, five, comes from treating four like a prime, with phi of four equal to three.": "Choice B, 5, comes from treating 4 like a prime, with φ(4) = 3.",
+  "Then twenty sneaks in, while twenty-eight and thirty-six drop out. Really, phi of four is two.": "Then 20 sneaks in, while 28 and 36 drop out. Really, φ(4) = 2.",
+  "Choice D, seven, needs a seventh number. A near miss like twenty-four has phi equal to eight, not twelve.": "Choice D, 7, needs a 7th number. A near miss like 24 has φ = 8, not 12.",
+  "Choice E, eight, needs two more. Doubling an EVEN answer doubles phi: fifty-two has phi twenty-four.": "Choice E, 8, needs 2 more. Doubling an EVEN answer doubles φ: φ(52) = 24.",
+  "For how many positive whole numbers n is phi of n equal to eight?": "For how many positive whole numbers n is φ(n) = 8?",
+  "Bricks with phi dividing eight: two, three, four, five, eight and sixteen.": "Bricks with φ dividing 8: 2, 3, 4, 5, 8 and 16.",
+  "Sixteen alone. Five with three or four: fifteen and twenty. Eight with three: twenty-four.": "16 alone. 5 with 3 or 4: 15 and 20. 8 with 3: 24.",
+  "And fifteen times two is thirty. That's five numbers!": "And 15 × 2 = 30. That's 5 numbers!",
+  "Split n into prime-power bricks. List the bricks, then every way their phi values multiply to the target.": "Split n into prime-power bricks. List the bricks, then every way their φ's multiply to the target.",
+  "Start with odd n. For the odd bricks, phi is two, four, six, six or twelve.": "Start with odd n. For the odd bricks, φ is 2, 4, 6, 6 or 12.",
+  "Place one to twenty-one in a grid: rows by remainder after dividing by three, columns by seven.": "Place 1 to 21 in a grid: rows by remainder after dividing by 3, columns by 7.",
+  "Every cell gets exactly one number. Why? Same row, they differ by a multiple of three. Same column, a multiple of seven.": "Every cell gets exactly one number. Why? Same row, they differ by a multiple of 3. Same column, a multiple of 7.",
+  "Three and seven share no factor, so that's a multiple of twenty-one. But one to twenty-one are never that far apart.": "3 and 7 share no factor, so that's a multiple of 21. But 1 to 21 are never that far apart.",
+  "Like twenty: four times five, so phi is two times four, eight.": "Like 20: 4 × 5, so φ is 2 × 4 = 8.",
+  "Any split with phi equal to three? No brick has phi equal to three, so that's everything: <short pause> six numbers. The answer is C!": "Any split with φ = 3? No brick has φ = 3, so that's everything: 6 numbers. The answer is C!"
+ }
+}

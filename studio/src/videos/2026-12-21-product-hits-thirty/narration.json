@@ -1,0 +1,197 @@
+{
+ "title": "3-element subsets with product divisible by 30",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Thirty raffle tickets. You grab three.",
+    "You win if the product is a multiple of thirty. How many winning grabs?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Today's AMC 10-style question: how many three-element subsets of one to thirty have a product divisible by thirty?",
+    "Choice A: four hundred six. B: four hundred forty-one. C: one thousand two hundred eighty-five.",
+    "D: one thousand three hundred forty-one. E: two thousand seven hundred seventy-five."
+   ]
+  },
+  {
+   "id": "name",
+   "lines": [
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "A subset means order doesn't matter, and no number is picked twice.",
+    "Thirty is two times three times five. So the product needs a two, a three AND a five.",
+    "One number can bring more than one. Six brings a two and a three."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: count the losers",
+   "lines": [
+    "First, all the grabs. Thirty choices, then twenty-nine, then twenty-eight.",
+    "But each group of three shows up in six orders, so divide by six.",
+    "We call this thirty choose three. It's four thousand sixty in all."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-flip",
+   "lines": [
+    "Counting winners head-on gets messy. Who brings the two? The three? The five?",
+    "So let's flip it. A grab LOSES when its product is missing a two, a three, or a five.",
+    "We'll count the losers, then subtract them from four thousand sixty."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-piles",
+   "lines": [
+    "No two means all three numbers are odd. There are fifteen odd numbers.",
+    "Fifteen choose three: fifteen times fourteen times thirteen over six. That's four hundred fifty-five.",
+    "No three: drop the ten multiples of three. Twenty choose three is one thousand one hundred forty.",
+    "No five: drop the six multiples of five. Twenty-four choose three is two thousand twenty-four."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-double",
+   "lines": [
+    "Add the three piles: three thousand six hundred nineteen. But some groups sit in two piles!",
+    "Take one, five and seven. No two AND no three. We counted that grab twice."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-pairs",
+   "lines": [
+    "So let's count the overlaps. No two and no three: look at one to six.",
+    "Only the numbers one and five dodge both. Five blocks of six give ten numbers: one hundred twenty grabs.",
+    "No two and no five: each block of ten has one, three, seven and nine. Twelve numbers: two hundred twenty grabs.",
+    "No three and no five: each block of fifteen has eight. Sixteen numbers: five hundred sixty grabs.",
+    "Subtract all three overlaps: three thousand six hundred nineteen minus nine hundred."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-middle",
+   "lines": [
+    "One more spot: the middle, where all three circles meet.",
+    "Numbers with no two, no three and no five: one, seven, eleven, thirteen, seventeen, nineteen, twenty-three, twenty-nine.",
+    "Eight numbers, so fifty-six grabs. We added them three times, then subtracted them three times.",
+    "So they aren't counted at all! Add the fifty-six back: two thousand seven hundred seventy-five losers."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "Four thousand sixty minus two thousand seven hundred seventy-five is <short pause> one thousand two hundred eighty-five.",
+    "The answer is C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: fill the Venn diagram",
+   "lines": [
+    "Here's a second way that shows every piece. Fill the Venn diagram from the middle out.",
+    "The center is fifty-six: the grabs missing all three.",
+    "No two and no three had one hundred twenty. Take out the center: sixty-four left in that lens.",
+    "Same for the others: two hundred twenty minus fifty-six is one hundred sixty-four.",
+    "And five hundred sixty minus fifty-six is five hundred four."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-outer",
+   "lines": [
+    "Now the outer parts. No two had four hundred fifty-five. Take out its three inner pieces: one hundred seventy-one.",
+    "No three: one thousand one hundred forty, minus its inner pieces, leaves five hundred sixteen.",
+    "No five: two thousand twenty-four, minus its inner pieces, leaves one thousand three hundred.",
+    "Add all seven pieces: they total two thousand seven hundred seventy-five, the same losers as before!",
+    "When would you pick this way? When you want to see every piece, or double-check your plus and minus signs."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, four hundred six, counts only grabs that contain thirty itself: twenty-nine choose two.",
+    "But five, six and seven make two hundred ten, a multiple of thirty with no thirty in sight!",
+    "Choice B, four hundred forty-one, subtracts the three piles but never fixes the double counts.",
+    "Choice D, one thousand three hundred forty-one, fixes the double counting but forgets to add the middle back.",
+    "Choice E, two thousand seven hundred seventy-five, is the number of losers. Remember to subtract!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now grab three numbers from one to ten.",
+    "How many grabs have a product divisible by thirty?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "All grabs: ten choose three is one hundred twenty.",
+    "No two: five odd numbers, ten grabs. No three: seven numbers, thirty-five. No five: eight numbers, fifty-six.",
+    "Overlaps: no two and no three leaves one, five and seven. That's one grab.",
+    "No two and no five leaves four numbers: four grabs. No three and no five leaves five numbers: ten grabs.",
+    "The middle has only one and seven. You can't pick three from two, so that's zero!",
+    "Losers: one hundred one, minus fifteen, plus zero: eighty-six. So one hundred twenty minus eighty-six is thirty-four!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: when a product needs several primes, count the grabs that miss one.",
+    "Add the piles, subtract the overlaps, add back the middle. Then subtract from the total.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "Thirty raffle tickets. You grab three.": "30 raffle tickets, numbered 1 to 30. You grab 3.",
+  "Today's AMC 10-style question: how many three-element subsets of one to thirty have a product divisible by thirty?": "Today's AMC 10-style question: how many 3-element subsets of {1, …, 30} have a product divisible by 30?",
+  "So let's count the overlaps. No two and no three: look at one to six.": "So let's count the overlaps. No 2 and no 3: look at 1 to 6.",
+  "Only the numbers one and five dodge both. Five blocks of six give ten numbers: one hundred twenty grabs.": "Only 1 and 5 dodge both. 5 blocks of 6 give 10 numbers: 120 grabs.",
+  "Your turn! Now grab three numbers from one to ten.": "Your turn! Now grab 3 numbers from 1 to 10.",
+  "Overlaps: no two and no three leaves one, five and seven. That's one grab.": "Overlaps: no 2 and no 3 leaves 1, 5 and 7. That's 1 grab.",
+  "The middle has only one and seven. You can't pick three from two, so that's zero!": "The middle has only 1 and 7. You can't pick 3 from 2, so that's 0!",
+  "Losers: one hundred one, minus fifteen, plus zero: eighty-six. So one hundred twenty minus eighty-six is thirty-four!": "Losers: 101 − 15 + 0 = 86. So 120 − 86 = 34!",
+  "Four thousand sixty minus two thousand seven hundred seventy-five is <short pause> one thousand two hundred eighty-five.": "4060 − 2775 = 1285.",
+  "When would you pick this way? When you want to see every piece, or double-check your plus and minus signs.": "When would you pick this way? To see every piece, or double-check your signs."
+ }
+}
