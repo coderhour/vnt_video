@@ -228,6 +228,119 @@ q("f-019", "earth", "earths_inside_the_sun", 3,
   ["https://science.nasa.gov/sun/facts/", "https://spaceplace.nasa.gov/all-about-the-sun", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"],
   ["volume (the Earths melted together to fill it, no gaps)"])
 
+q("f-020", "earth", "saturn_would_float", 3,
+  "If you had a bathtub big enough, which planet would float in the water?",
+  ["Earth", "Mars", "Jupiter", "Saturn"], 3,
+  {0: "Earth is rock and metal: on average about 5.5 times as dense as water, so it would sink.",
+   1: "Mars is rocky too, almost 4 times as dense as water. It would sink.",
+   2: "Jupiter is a gas giant like Saturn, but its average density is about 1.3 times water's, so it would sink."},
+  "Something floats if, on average, it is less dense than water (1,000 kg per cubic meter). Saturn's average density is only about 687 kg per cubic meter, so NASA says it is the only planet less dense than water and 'could float in a bathtub if such a colossal thing existed.' Earth (about 5,514), Mars (about 3,934) and even Jupiter (about 1,326) are, on average, denser than water. Saturn is huge, about 95 times Earth's mass, but it is mostly hydrogen and helium spread over a giant volume, so it is light for its size.",
+  "Floating isn't about how heavy something is, but how heavy it is for its size.",
+  ["https://science.nasa.gov/saturn/facts/", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+   "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"],
+  ["thought experiment: no bathtub that big exists; 'float' = average density below water's"])
+
+q("f-021", "earth", "cloud_weight", 3,
+  "Picture a puffy white cloud about 1 km wide, 1 km long and 1 km tall. About how much does the water in it weigh?",
+  ["About 1 kg (2 pounds)", "About 100 kg (220 pounds)", "About 5,000 kg (11,000 pounds)", "About 500,000 kg (1.1 million pounds)"], 3,
+  {0: "Clouds look weightless, but they are made of countless water droplets, and a cubic kilometer is a LOT of space.",
+   1: "Still far too light: every cubic meter of the cloud holds about half a gram of water, and there are a billion cubic meters.",
+   2: "Still a hundred times too light: a billion cubic meters times half a gram is 500 million grams."},
+  "USGS works it out with one estimate of a cumulus cloud's density: about 0.5 gram of water droplets per cubic meter. A cloud 1 km on each side is 1 billion cubic meters, so 1,000,000,000 × 0.5 = 500,000,000 grams: about 500,000 kg, or 1.1 million pounds (about 500 metric tons). So why doesn't it fall? Cloud droplets are tiny, a few micrometers (thousandths of a millimeter) across, and they stay aloft as long as the rising air inside the cloud moves up at least as fast as they fall (Wikipedia, Cloud physics).",
+  "A cloud can hold over a million pounds of water, in droplets so tiny that rising air holds them up.",
+  ["https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-a-cloud-weigh", "https://en.wikipedia.org/wiki/Cloud_physics"],
+  ["one estimate of cumulus density (0.5 g of droplets per cubic meter, from USGS); real clouds vary", "weight of the water droplets only"])
+
+q("f-022", "physical", "neutron_star_sugar_cube", 3,
+  "A neutron star is what's left after some giant stars explode. On Earth, about how much would one sugar cube of neutron star weigh?",
+  ["About 1 kilogram", "About 1 ton", "About 1 million tons", "About 1 billion tons"], 3,
+  {0: "Far too light: a neutron star is far, far denser than anything on Earth.",
+   1: "A ton is already heavy for a sugar cube, but a neutron star packs a whole star's worth of matter into a city-sized ball.",
+   2: "Big, but still a thousand times too small."},
+  "When a giant star runs out of fuel, its core can collapse into a neutron star: NASA describes about half a million times Earth's mass crushed into a ball about 20 km (12 miles) across, about the size of a city. Matter that packed is unbelievably dense: NASA says one sugar cube of neutron star material would weigh about 1 trillion kilograms, or 1 billion tons, on Earth.",
+  "Squeeze a star into a city and a sugar cube of it weighs a billion tons.",
+  ["https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html"],
+  ["'weigh on Earth' = the weight that mass would have at Earth's surface (thought experiment)"])
+
+q("f-023", "earth", "everest_sea_fossils", 3,
+  "What have geologists found in the rock at the very top of Mount Everest?",
+  ["Volcanic lava rock", "Bits of fossil sea creatures", "Dinosaur bones", "Iron from a meteorite"], 1,
+  {0: "Everest isn't a volcano. Its top is limestone, a rock that forms in the sea.",
+   2: "The summit rock is far older than the dinosaurs: it formed more than 440 million years ago, and the first dinosaurs lived about 230 million years ago.",
+   3: "No meteorite: the summit is layered limestone that formed from sea life."},
+  "The top of Everest is the Qomolangma Formation: Ordovician limestone (more than 440 million years old). Under the microscope, some samples from near the summit are made of tiny broken remains of sea animals: trilobites, crinoids (sea lilies) and ostracods. These rocks formed in the sea, then were pushed up, faulted and squeezed when India collided with Asia. The 'highest rocks on the planet' are fossil-bearing marine limestone, one of the IUGS's 100 geological heritage sites (2022).",
+  "The roof of the world was once the bottom of the sea.",
+  ["https://en.wikipedia.org/wiki/Mount_Everest", "https://en.wikipedia.org/wiki/Ordovician"],
+  ["the fossils are tiny fragments seen under a microscope, not whole skeletons", "Ordovician = about 487 to 443 million years ago"])
+
+q("f-024", "physical", "diamond_graphite_carbon", 3,
+  "A diamond and the graphite in a pencil (its 'lead') are made of the same element. Which one?",
+  ["Lead", "Carbon", "Silicon", "Iron"], 1,
+  {0: "The trap! Pencil 'lead' has never contained the element lead; the name stuck from long ago.",
+   2: "Silicon is in sand and glass, which can look like diamond, but diamond is carbon.",
+   3: "Neither one is made of iron."},
+  "Diamond is made of carbon atoms. Graphite, the gray core of a pencil (mixed with clay), is carbon too. The difference is how the carbon atoms are arranged: in diamond each atom is locked to its neighbors in a 3D crystal, which makes it the hardest natural material (10 on the Mohs scale); graphite's atoms sit in flat sheets that slide apart, so it is one of the softest (1 to 2) and leaves a mark on paper. Most diamonds formed 150 to 250 km deep in Earth's mantle. And the pencil's black core is still called 'lead' even though it never contained the element lead.",
+  "Same atoms, different arrangement: the hardest and one of the softest minerals are both carbon.",
+  ["https://en.wikipedia.org/wiki/Diamond", "https://en.wikipedia.org/wiki/Graphite", "https://en.wikipedia.org/wiki/Pencil"],
+  ["pencil cores are graphite mixed with clay; the element shared is carbon"])
+
+q("f-025", "life", "bamboo_growth_per_day", 3,
+  "The fastest-growing kinds of bamboo can grow how much in a single day?",
+  ["About 1 cm", "About 10 cm", "About 90 cm", "About 10 m"], 2,
+  {0: "Most garden plants grow that slowly, but the fastest bamboo is about 90 times quicker.",
+   1: "Many common bamboos grow a few centimeters a day, but the record holders do far more.",
+   3: "Too far: 10 m a day would be a 3-story building by bedtime."},
+  "Guinness World Records says the fastest-growing plants are certain bamboos, found to grow up to 91 cm (35 in) per day, about 4 cm every hour. Wikipedia also cites a Japanese giant timber bamboo observed growing up to 120 cm in 24 hours. More typical bamboos grow a few centimeters a day in their growing season. And bamboo is a grass: bamboos make up a subfamily of the grass family, Poaceae.",
+  "Bamboo, a giant grass, can grow almost a meter in a day.",
+  ["https://www.guinnessworldrecords.com/world-records/fastest-growing-plant", "https://en.wikipedia.org/wiki/Bamboo"],
+  ["the record rate of certain species, not a typical day for every bamboo"])
+
+q("f-026", "life", "butterflies_taste_with_feet", 3,
+  "A mother butterfly needs the right kind of plant to lay her eggs on. How does she taste a leaf to check?",
+  ["With her antennae", "With her feet", "With her wings", "With her eyes"], 1,
+  {0: "Close, but antennae are mostly for smelling the air (and sensing wind), not tasting a leaf.",
+   2: "Wings are for flying and for showing colors, not for tasting.",
+   3: "Butterflies see colors well, but eyes can't tell what's in a leaf."},
+  "Butterflies have taste receptors on their feet (and mouthparts). A female drums on a leaf with her front legs, and taste sensors on those legs detect the plant's chemicals: she lays eggs only when she tastes the right host plant (Ozaki and colleagues, 2011, in swallowtail butterflies). Many caterpillars can eat only a few kinds of plants, so tasting with her feet keeps them fed. Her antennae, meanwhile, mostly smell scents in the air.",
+  "Butterflies taste with their feet: one step on a leaf tells a mother if it's food for her babies.",
+  ["https://en.wikipedia.org/wiki/Butterfly", "https://doi.org/10.1038/ncomms1548",
+   "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=butterfly%20tarsal%20taste%20oviposition%20drumming&format=json&resultType=core"],
+  ["taste sensors are on the feet AND the mouthparts; the leaf check before egg-laying is done with the front feet"])
+
+q("f-027", "earth", "inner_core_sun_hot", 3,
+  "Earth's inner core is about as hot as which of these?",
+  ["Boiling water", "Lava from a volcano", "The surface of the Sun", "A lightning bolt"], 2,
+  {0: "Far hotter than that: thousands of degrees, not 100 °C.",
+   1: "Lava is about 1,200 °C, but the inner core is several times hotter.",
+   3: "Lightning (about 28,000 °C) is hotter still, about 5 times the Sun's surface."},
+  "Scientists estimate the inner core at about 5,700 K, roughly 5,400 °C, 'comparable to that of the Sun's surface' (NASA: the Sun's surface is about 5,500 °C, 10,000 °F). Lava from Kilauea is about 1,170 °C and lightning about 28,000 °C. Yet the inner core, a ball of iron–nickel about 1,221 km in radius, is solid: the enormous pressure there raises iron's melting temperature so much that it stays solid.",
+  "Deep under your feet is a ball of iron as hot as the Sun's surface, kept solid by crushing pressure.",
+  ["https://en.wikipedia.org/wiki/Earth%27s_inner_core", "https://science.nasa.gov/sun/facts/",
+   "https://www.weather.gov/safety/lightning-science-overview", "https://www.usgs.gov/faqs/how-hot-hawaiian-volcano"],
+  ["the core temperature is an estimate (about 5,100 to 5,400 °C; some work suggests up to about 6,000 °C); 'about as hot' = same ballpark, not equal"])
+
+q("f-028", "earth", "drive_to_the_sun", 3,
+  "If you could drive a car to the Sun at a steady 60 miles per hour (about 100 km/h), never stopping, about how long would the trip take?",
+  ["About 2 weeks", "About 2 years", "About 20 years", "About 180 years"], 3,
+  {0: "Two weeks of driving is about 20,000 miles. The Sun is about 93 million miles away.",
+   1: "Two years nonstop covers about a million miles, only about 1% of the way.",
+   2: "Twenty years gets you about 10 million miles: barely a ninth of the way."},
+  "The Sun is about 93 million miles (150 million km) from Earth (NASA). At 60 miles per hour: 93,000,000 ÷ 60 = 1,550,000 hours, and a year has about 8,766 hours, so about 177 years, nonstop. (At 100 km/h it's about 171 years.) Driving to the Moon, about 238,855 miles away, would take about 166 days at 60 mph: less than 6 months.",
+  "Space is huge: a nonstop highway trip to the Sun would last longer than two lifetimes.",
+  ["https://science.nasa.gov/sun/facts/", "https://science.nasa.gov/moon/facts/"],
+  ["average Earth–Sun distance; thought experiment (no road, no stops)"])
+
+q("f-029", "life", "ocean_makes_half_the_oxygen", 3,
+  "About half of the oxygen made on Earth comes from one place. Where?",
+  ["Rainforests", "The ocean", "Farm fields", "Grasslands"], 1,
+  {0: "Rainforests make lots of oxygen, but scientists estimate about half of all oxygen production happens in the ocean.",
+   2: "Crops make oxygen while they grow, but nowhere near half of Earth's.",
+   3: "Grasslands make some oxygen too, but not half of it."},
+  "NOAA: scientists estimate that roughly half of the oxygen production on Earth comes from the ocean, most of it from ocean plankton: tiny drifting algae and bacteria that use sunlight to make food and give off oxygen. One of them, Prochlorococcus, is the smallest photosynthetic organism on Earth (NOAA); a single milliliter of surface seawater can hold 100,000 cells or more.",
+  "About half of Earth's oxygen is made by tiny life in the sea.",
+  ["https://oceanservice.noaa.gov/facts/ocean-oxygen.html", "https://en.wikipedia.org/wiki/Prochlorococcus"],
+  ["'made' = oxygen production; the ocean's life also uses much of what it makes"])
+
 out = {"title":"Fun science facts (guess first)", "format": 1, "seed_key": "science_fun_facts", "questions": Q}
 Path(__file__).with_name("science_fun_facts.json").write_text(json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
 print(len(Q), "questions")

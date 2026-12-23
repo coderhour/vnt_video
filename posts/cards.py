@@ -543,6 +543,323 @@ def flash_fig(text, k, size=230, color=INK):
 # ---------- the posts ----------
 FLASH = [1000, 40, 1000, 30, 1000, 20, 1000, 10]  # 17-flash-4100
 EN_FOOT_Q, ZH_FOOT_Q = "Answer in the comments 👇", "把答案写在评论区 👇"
+# ---------- AMC 8 Core Formula challenge figures (posts 22-31, .claude/skills/math-formula/challenges.json) ----------
+def right_mark(x, y, dx, dy, k=26):
+    """Right-angle mark at corner (x, y), legs toward unit directions dx and dy."""
+    return (f'<path d="M{x + dx[0] * k},{y + dx[1] * k} L{x + (dx[0] + dy[0]) * k},{y + (dx[1] + dy[1]) * k} '
+            f'L{x + dy[0] * k},{y + dy[1] * k}" fill="none" stroke="{INK}" stroke-width="4"/>')
+
+
+def house(cx, yb, col):
+    return R(cx - 60, yb - 90, 120, 90, "#fff", col, 7) + P([(cx - 78, yb - 86), (cx, yb - 150), (cx + 78, yb - 86)], "#fff", col, 7)
+
+
+def fig_trip(ans, zh):
+    """Home → aunt at 40, back at 60, 5 hours in all. Answer: 120 = 3 h out + 2 h back."""
+    sp = (lambda v: f"{v} 千米/时") if zh else (lambda v: f"{v} mph")
+    d = "千米" if zh else "miles"
+    s = [house(130, 400, BLUE), house(770, 400, VIOLET), T(130, 450, "家" if zh else "home", 38, BLUE),
+         T(770, 450, "姨妈家" if zh else "aunt", 38, VIOLET), L(210, 400, 690, 400, MUTED, 5, "14 10")]
+    s += [arrow(220, 250, 680, 250, GREEN, 8), arrow(680, 330, 220, 330, RED, 8),
+          T(450, 225, sp(40), 46, GREEN, weight=900), T(450, 380, sp(60), 46, RED, weight=900)]
+    if ans:
+        s += [T(450, 120, f"120 {d}", 64, INK, weight=900),
+              T(450, 535, "去 120 ÷ 40 = 3 小时，回 120 ÷ 60 = 2 小时" if zh else "there: 120 ÷ 40 = 3 h · back: 120 ÷ 60 = 2 h", 38, INK),
+              T(450, 605, "3 + 2 = 5 小时 ✓" if zh else "3 h + 2 h = 5 h ✓", 46, GREEN, weight=900)]
+    else:
+        s += [T(450, 120, f"? {d}", 64, INK, weight=900), T(450, 560, "往返一共 5 小时" if zh else "round trip: 5 hours", 50, INK, weight=900)]
+    return svg("".join(s))
+
+
+def fig_trapezoid(ans, zh):
+    """Right trapezoid to scale (unit 36 px): top 9, bottom 15, slanted side 10, two right angles on the left.
+    Answer: the height cuts off a 6-8-10 triangle, so the height is 8."""
+    u, x0, yb = 36, 180, 540
+    yt = yb - 8 * u
+    tl, tr, br, bl = (x0, yt), (x0 + 9 * u, yt), (x0 + 15 * u, yb), (x0, yb)
+    s = [P([tl, tr, br, bl], GSOFT if ans else "#fff", INK, 8), right_mark(*tl, (1, 0), (0, 1)), right_mark(*bl, (1, 0), (0, -1))]
+    s += [T(x0 + 4.5 * u, yt - 22, "9", 50), T(x0 + 7.5 * u, yb + 58, "15", 50), T(x0 + 12 * u + 34, yt + 4 * u - 10, "10", 50, anchor="start")]
+    if ans:
+        s += [L(tr[0], yt, tr[0], yb, GREEN, 6, "14 10"), right_mark(tr[0], yb, (-1, 0), (0, -1), 22),
+              T(tr[0] - 16, yt + 4 * u + 18, "8", 50, GREEN, anchor="end", weight=900),
+              T(tr[0] + 3 * u, yb - 18, "6", 42, GREEN, weight=900),
+              T(450, 640, "6-8-10 直角三角形，高 = 8" if zh else "a 6-8-10 right triangle: height 8", 40, MUTED)]
+    return svg("".join(s))
+
+
+def fig_walk(ans, zh):
+    """9 east, 5 north, 3 east, 11 north (unit 28 px). Answer: 12 east and 16 north in all, so 20 straight."""
+    u, x0, y0 = 28, 230, 600
+    pts = [(0, 0), (9, 0), (9, 5), (12, 5), (12, 16)]
+    xy = [(x0 + a * u, y0 - b * u) for a, b in pts]
+    m = "米" if zh else " m"
+    s = []
+    if ans:
+        s += [L(*xy[0], x0 + 12 * u, y0, MUTED, 4, "10 10"), L(x0 + 12 * u, y0, *xy[4], MUTED, 4, "10 10"),
+              L(*xy[0], *xy[4], GREEN, 9), T(x0 + 6 * u - 30, y0 - 8 * u - 20, f"20{m}", 56, GREEN, anchor="end", weight=900),
+              T(x0, 110, "一共：东 12 · 北 16" if zh else "in all: 12 east · 16 north", 36, MUTED, anchor="start")]
+    for (a, b), lab, (dx, dy) in zip(zip(xy, xy[1:]), ("9", "5", "3", "11"), ((0, 50), (24, 14), (0, -22), (24, 14))):
+        s.append(arrow(*a, *b, BLUE, 8))
+        s.append(T((a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, lab + m, 40, BLUE, anchor="start" if dx else "middle", weight=900))
+    s += [f'<circle cx="{xy[0][0]}" cy="{xy[0][1]}" r="14" fill="{INK}"/>', T(xy[0][0] - 24, xy[0][1] + 12, "起点" if zh else "start", 36, INK, anchor="end"),
+          f'<circle cx="{xy[4][0]}" cy="{xy[4][1]}" r="14" fill="{RED}"/>']
+    if not ans:
+        s += [L(*xy[0], *xy[4], RED, 5, "14 12"), T(x0 + 6 * u - 30, y0 - 8 * u - 20, "?", 70, RED, anchor="end", weight=900)]
+    s.append(T(760, 90, "北 ↑" if zh else "N ↑", 40, MUTED))
+    return svg("".join(s))
+
+
+def fig_hyp(ans, zh):
+    """Right triangle, legs 6 and 8, hypotenuse 10 (unit 56 px), height from the right angle to the hypotenuse.
+    Answer: the area two ways, 6 × 8 = 10 × h."""
+    u, cx, cy = 56, 200, 560
+    C, B, A = (cx, cy), (cx + 8 * u, cy), (cx, cy - 6 * u)
+    t = ((C[0] - A[0]) * (B[0] - A[0]) + (C[1] - A[1]) * (B[1] - A[1])) / (10 * u) ** 2
+    H = (A[0] + t * (B[0] - A[0]), A[1] + t * (B[1] - A[1]))
+    s = [P([A, B, C], GSOFT if ans else "#fff", INK, 8), right_mark(*C, (1, 0), (0, -1)),
+         T(cx - 22, cy - 3 * u + 16, "6", 50, anchor="end"), T(cx + 4 * u, cy + 58, "8", 50),
+         T((A[0] + B[0]) / 2 + 26, (A[1] + B[1]) / 2 - 22, "10", 50, anchor="start"),
+         L(*C, *H, GREEN if ans else RED, 7, "14 10"),
+         T((C[0] + H[0]) / 2 + 22, (C[1] + H[1]) / 2 + 36, "4.8" if ans else "?", 54, GREEN if ans else RED, anchor="start", weight=900)]
+    if ans:
+        s += [T(860, 120, "面积 = 6 × 8 ÷ 2" if zh else "area = 6 × 8 ÷ 2", 40, MUTED, anchor="end"), T(860, 175, "= 10 × 高 ÷ 2" if zh else "= 10 × height ÷ 2", 40, MUTED, anchor="end")]
+    return svg("".join(s))
+
+
+def fig_garden(ans, zh):
+    """Square garden, side 12 (unit 28 px), each side grows by 3. Answer: the new L-shaped strip is two 3 × 12
+    strips plus a 3 × 3 corner: 36 + 36 + 9 = 81."""
+    u, x0, y0 = 28, 200, 90
+    a, b = 12 * u, 3 * u
+    m = "米" if zh else " m"
+    s = [R(x0, y0, a + b, a + b, "rgba(60,131,246,0.12)", BLUE, 6, dash="16 10"), R(x0, y0, a, a, GSOFT, GREEN, 8)]
+    s += [T(x0 + a + b + 20, y0 + a + b / 2 + 14, f"+3{m}", 40, BLUE, anchor="start"),
+          T(x0 + a + b / 2, y0 + a + b + 52, f"+3{m}", 40, BLUE)]
+    if ans:
+        s += [L(x0 + a, y0, x0 + a, y0 + a + b, BLUE, 4), L(x0, y0 + a, x0 + a, y0 + a, BLUE, 4),
+              T(x0 + a + b / 2, y0 + a / 2 + 16, "36", 44, BLUE, weight=900), T(x0 + a / 2, y0 + a + b / 2 + 16, "36", 44, BLUE, weight=900),
+              T(x0 + a + b / 2, y0 + a + b / 2 + 14, "9", 40, BLUE, weight=900),
+              T(x0 + a / 2, y0 + a / 2 + 24, f"12{m}", 70, GREEN, weight=900),
+              T(x0 - 20, y0 + a / 2 + 14, "12", 44, GREEN, anchor="end", weight=900)]
+    else:
+        s += [T(x0 + a / 2, y0 + a / 2 - 10, "原来的花园" if zh else "old garden", 44, GREEN),
+              T(x0 + a / 2, y0 + a / 2 + 70, "边长 = ?" if zh else "side = ?", 52, GREEN, weight=900),
+              T(780, y0 + 150, "+81", 54, BLUE, weight=900), T(780, y0 + 205, "平方米" if zh else "m²", 40, BLUE)]
+    return svg("".join(s))
+
+
+def fig_diagonals(ans, zh):
+    """Regular 12-gon. Question: one sample diagonal. Answer: the 9 diagonals from one corner."""
+    cx, cy, r = 450, 330, 270
+    v = [polar(cx, cy, r, 90 + 30 * k) for k in range(12)]
+    s = [P(v, "#fff", INK, 8)]
+    if ans:
+        s += [L(*v[0], *v[k], GREEN, 5) for k in range(2, 11)]
+        s.append(f'<circle cx="{v[0][0]}" cy="{v[0][1]}" r="16" fill="{GREEN}"/>')
+        s.append(T(cx, cy + 40, "9", 110, GREEN, weight=900))
+    else:
+        s += [L(*v[1], *v[6], RED, 7)]
+    s += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{INK}"/>' for x, y in v[1 if ans else 0:]]
+    return svg("".join(s))
+
+
+def cylinder(cx, yb, rpx, hpx, water, label_r, col):
+    """Upright cylinder (radius rpx, height hpx px) with water up to `water` px."""
+    ry = rpx * 0.22
+    yt = yb - hpx
+    s = ""
+    if water:
+        yw = yb - water
+        s += (f'<path d="M{cx - rpx},{yw} V{yb} A{rpx},{ry} 0 0 0 {cx + rpx},{yb} V{yw} Z" fill="rgba(60,131,246,0.35)"/>'
+              f'<ellipse cx="{cx}" cy="{yw}" rx="{rpx}" ry="{ry}" fill="rgba(60,131,246,0.5)" stroke="{BLUE}" stroke-width="4"/>')
+    s += (L(cx - rpx, yt, cx - rpx, yb, col, 7) + L(cx + rpx, yt, cx + rpx, yb, col, 7)
+          + f'<path d="M{cx - rpx},{yb} A{rpx},{ry} 0 0 0 {cx + rpx},{yb}" fill="none" stroke="{col}" stroke-width="7"/>'
+          + f'<ellipse cx="{cx}" cy="{yt}" rx="{rpx}" ry="{ry}" fill="none" stroke="{col}" stroke-width="7"/>'
+          + L(cx, yt, cx + rpx, yt, col, 4) + T(cx + rpx / 2, yt - ry - 14, label_r, 40, col))
+    return s
+
+
+def fig_pour(ans, zh):
+    """Radius 4, height 9 full of water → radius 6 (unit 32 px). Answer: depth 4 (16 × 9 = 36 × 4)."""
+    u, yb = 32, 600
+    s = [cylinder(210, yb, 4 * u, 9 * u, 9 * u, "r = 4", INK), cylinder(640, yb, 6 * u, 9 * u, 4 * u if ans else 0, "r = 6", INK),
+         T(210 - 4 * u - 20, yb - 4.5 * u + 16, "9", 50, BLUE, anchor="end", weight=900), arrow(360, 300, 420, 300, MUTED)]
+    if ans:
+        s += [T(640, yb - 2 * u + 22, "4", 64, GREEN, weight=900), T(450, 80, "4 × 4 × 9 = 6 × 6 × 4", 46, MUTED)]
+    else:
+        s += [T(640, yb - 2 * u + 22, "?", 70, RED, weight=900), T(640, yb - 4 * u - 30, "水多深？" if zh else "how deep?", 38, RED)]
+    return svg("".join(s))
+
+
+def fig_hundred(ans, zh):
+    """1-100 in a 10 × 10 grid. Answer: multiples of 6 (violet), of 10 (blue), of both (red: 30, 60, 90)."""
+    c, x0, y0 = 54, 180, 40
+    s = []
+    for n in range(1, 101):
+        i, j = (n - 1) % 10, (n - 1) // 10
+        fill, col = "#fff", INK
+        if ans and n % 30 == 0:
+            fill, col = RSOFT, RED
+        elif ans and n % 6 == 0:
+            fill, col = "rgba(123,97,255,0.22)", VIOLET
+        elif ans and n % 10 == 0:
+            fill, col = "rgba(60,131,246,0.22)", BLUE
+        s.append(R(x0 + i * c, y0 + j * c, c, c, fill, "#c8ccd6", 2))
+        s.append(T(x0 + i * c + c / 2, y0 + j * c + c / 2 + 9, n, 24, col, weight=800 if fill != "#fff" else 600))
+    if ans:
+        s.append(T(450, 635, "6的倍数 16 个 · 10的倍数 10 个 · 两者都是 3 个" if zh else "16 sixes · 10 tens · 3 are both", 36, MUTED))
+    return svg("".join(s))
+
+
+def fig_mean(ans, zh):
+    """6 numbers, mean 15; take 2 away, the 4 left have mean 12. Answer: 90 − 48 = 42, two numbers → 21."""
+    s = []
+    for k in range(6):
+        x = 120 + k * 132
+        gone = k >= 4
+        s.append(f'<circle cx="{x}" cy="160" r="54" fill="{RSOFT if gone else "#e9ecf3"}" stroke="{RED if gone else INK}" stroke-width="6"/>')
+        s.append(T(x, 178, "21" if gone and ans else "?", 50, RED if gone else INK, weight=900))
+    s += [T(450, 290, "6 个数的平均数 = 15" if zh else "6 numbers: average 15", 46, INK),
+          T(450, 360, "拿走 2 个，剩下 4 个的平均数 = 12" if zh else "take 2 away: the 4 left average 12", 46, INK),
+          L(592, 230, 838, 230, RED, 5)]
+    if ans:
+        s += [T(450, 460, "6 × 15 = 90 · 4 × 12 = 48", 46, MUTED),
+              T(450, 540, "拿走的两个数加起来 90 − 48 = 42" if zh else "the 2 taken away add to 90 − 48 = 42", 44, GREEN, weight=900),
+              T(450, 610, "42 ÷ 2 = 21", 46, GREEN, weight=900)]
+    else:
+        s.append(T(450, 500, "拿走的 2 个数，平均数 = ?" if zh else "average of the 2 taken away = ?", 46, RED, weight=900))
+    return svg("".join(s))
+
+
+def fig_similar(ans, zh):
+    """Triangle ABC (AB = AC = 10, unit 46 px), D on AB and E on AC at 4 from A, DE ∥ BC, triangle ADE = 8.
+    Answer: every length × 2.5, so the area × 6.25: 50; the trapezoid is 50 − 8 = 42."""
+    u = 46
+    A, B, C = (230, 90), (230, 90 + 10 * u), (230 + 10 * u, 90)
+    D, E = (230, 90 + 4 * u), (230 + 4 * u, 90)
+    s = [P([D, B, C, E], GSOFT if ans else "#fff", INK, 8), P([A, D, E], "rgba(60,131,246,0.18)", BLUE, 8)]
+    s += [T(A[0] - 24, A[1] + 12, "A", 42, MUTED, anchor="end"), T(B[0] - 24, B[1] + 12, "B", 42, MUTED, anchor="end"),
+          T(C[0] + 22, C[1] + 12, "C", 42, MUTED, anchor="start"), T(D[0] - 24, D[1] + 14, "D", 42, MUTED, anchor="end"),
+          T(E[0], E[1] - 22, "E", 42, MUTED)]
+    s += [T(A[0] - 24, A[1] + 2 * u + 16, "4", 46, BLUE, anchor="end", weight=900),
+          T(A[0] - 24, A[1] + 7 * u + 16, "6", 46, INK, anchor="end", weight=900),
+          T(A[0] + 1.35 * u, A[1] + 1.35 * u + 16, "8", 50, BLUE, weight=900)]
+    s.append(T(A[0] + 3.8 * u, A[1] + 4.4 * u + 20, "42" if ans else "?", 70, GREEN if ans else RED, weight=900))
+    if ans:
+        s.append(T(620, 520, "长度 × 2.5" if zh else "lengths × 2.5", 40, MUTED))
+        s.append(T(620, 575, "面积 × 6.25 = 50" if zh else "area × 6.25 = 50", 40, MUTED))
+    else:
+        s.append(T(640, 540, "DE ∥ BC", 44, MUTED))
+    return svg("".join(s))
+
+
+# ---------- explainer figures (posts 32-36: questions with an answer video on vantee.ai/v) ----------
+def fig_goldfish(ans, zh):
+    """200 fish in a 20 × 10 grid: 180 goldfish (orange), 20 others (gray). Answer: 100 goldfish crossed out, so
+    the 100 left are 80 goldfish + 20 others = 80%."""
+    c, x0, y0 = 40, 70, 90
+    s = []
+    for k in range(200):
+        i, j = k % 20, k // 20
+        x, y = x0 + i * c + c / 2, y0 + j * c + c / 2
+        gold = k < 180
+        gone = ans and k < 100
+        s.append(f'<ellipse cx="{x}" cy="{y}" rx="15" ry="10" fill="{"#f59f0a" if gold else "#9aa1ae"}" opacity="{0.25 if gone else 1}"/>'
+                 f'<path d="M{x + 13},{y} l9,-8 v16 z" fill="{"#f59f0a" if gold else "#9aa1ae"}" opacity="{0.25 if gone else 1}"/>')
+        if gone:
+            s.append(L(x - 14, y - 12, x + 14, y + 12, RED, 3))
+    s.append(T(450, 60, "180 金鱼 + 20 别的鱼 = 200" if zh else "180 goldfish + 20 others = 200", 40, INK))
+    if ans:
+        s.append(T(450, 560, "拿走 100 条：剩 80 金鱼 + 20 别的鱼" if zh else "take 100: 80 goldfish + 20 others left", 40, INK))
+        s.append(T(450, 625, "20 条别的鱼要占 20%，总数只能剩 100" if zh else "the 20 others must be 20%, so only 100 fish left", 38, GREEN, weight=900))
+    else:
+        s.append(T(450, 580, "金鱼占 90% → 拿走几条金鱼，变成 80%？" if zh else "90% → take out how many for 80%?", 40, RED, weight=900))
+    return svg("".join(s))
+
+
+def fig_ladder(ans, zh):
+    """Box 12 tall, 12 deep against a wall; ladder foot 9 from the box, over the box's top edge to the wall (unit 16 px).
+    Answer: rise 12 per 9 across, so at the wall (21 across) it is 28 high: 21-28-35."""
+    u, x0, yb = 16, 200, 600
+    X = lambda a: x0 + a * u
+    Y = lambda b: yb - b * u
+    ft = "米" if zh else " ft"
+    s = [L(X(-4), yb, X(21), yb, INK, 6), L(X(21), yb, X(21), Y(34), INK, 10),
+         R(X(9), Y(12), 12 * u, 12 * u, "#eceef3", INK, 6),
+         T(X(15), Y(6) + 14, "箱子" if zh else "box", 40, MUTED),
+         T(X(4.5), yb + 50, f"9{ft}", 40, INK), T(X(15), yb + 50, f"12{ft}", 40, INK),
+         T(X(9) + 14, Y(10.5) + 14, f"12{ft}", 36, INK, anchor="start"),
+         T(X(21) + 20, Y(30), "墙" if zh else "wall", 40, MUTED, anchor="start")]
+    if ans:
+        s += [L(X(0), yb, X(9), Y(12), BLUE, 12), L(X(9), Y(12), X(21), Y(28), GREEN, 12),
+              T(X(3.5) - 24, Y(7), "15", 48, BLUE, anchor="end", weight=900), T(X(14) - 24, Y(21), "+20", 48, GREEN, anchor="end", weight=900),
+              T(X(21) + 20, Y(14), f"28{ft}", 44, GREEN, anchor="start", weight=900),
+              T(X(-4), Y(32), "21-28-35", 46, GREEN, anchor="start", weight=900)]
+    else:
+        s += [L(X(0), yb, X(21), Y(28), "#a0522d", 12), T(X(7) - 30, Y(16), "梯子 = ?" if zh else "ladder = ?", 48, RED, anchor="end", weight=900)]
+    s.append(f'<circle cx="{X(0)}" cy="{yb}" r="10" fill="{INK}"/>')
+    return svg("".join(s))
+
+
+def fig_buses(ans, zh):
+    """Road A → B, 40 minutes, a bus each way every 8 minutes. Answer: when Jo leaves A, 4 buses from B are already on
+    the road (left 8, 16, 24, 32 min ago); 5 more leave B while she drives (at 0, 8, 16, 24, 32 min): 9."""
+    xa, xb, y = 110, 790, 330
+    k = (xb - xa) / 40  # px per minute of driving
+    s = [L(xa, y, xb, y, "#c8ccd6", 26), L(xa, y, xb, y, "#fff", 3, "20 16"),
+         f'<circle cx="{xa}" cy="{y}" r="30" fill="{BLUE}"/>', T(xa, y + 16, "A", 44, "#fff", weight=900),
+         f'<circle cx="{xb}" cy="{y}" r="30" fill="{VIOLET}"/>', T(xb, y + 16, "B", 44, "#fff", weight=900),
+         R(xa + 30, y - 110, 80, 50, GREEN, GREEN, 4, 12), T(xa + 70, y - 74, "Jo", 34, "#fff", weight=900), arrow(xa + 120, y - 85, xa + 220, y - 85, GREEN, 7),
+         T(450, 80, "每 8 分钟各发一班 · 单程 40 分钟" if zh else "a bus each way every 8 min · trip: 40 min", 40, INK)]
+    if ans:
+        for m in (8, 16, 24, 32):  # already on the road when Jo leaves: m minutes from A
+            x = xa + m * k
+            s += [R(x - 34, y + 50, 68, 44, BLUE, BLUE, 4, 10), T(x, y + 83, "←", 34, "#fff", weight=900)]
+        s += [T(450, y + 170, "出发时路上已有 4 辆 + 途中 B 再发 5 辆" if zh else "4 already on the road + 5 leave B on her way", 40, INK),
+              T(450, y + 240, "4 + 5 = 9", 60, GREEN, weight=900)]
+    else:
+        s.append(T(450, y + 190, "她会遇到几辆 B → A 的车？" if zh else "how many B → A buses does she meet?", 44, RED, weight=900))
+    return svg("".join(s))
+
+
+def fig_circle_rect(ans, zh):
+    """Rectangle ABCD, AB = 30, AD = 25 (unit 14 px); circle through A and B touching DC: center 8 above AB, r = 17."""
+    u, x0, yb = 14, 240, 470
+    X = lambda a: x0 + a * u
+    Y = lambda b: yb - b * u
+    s = [R(X(0), Y(25), 30 * u, 25 * u, "#fff", INK, 7),
+         f'<circle cx="{X(15)}" cy="{Y(8)}" r="{17 * u}" fill="{GSOFT if ans else "none"}" stroke="{BLUE}" stroke-width="7"/>',
+         T(X(0) - 20, yb + 14, "A", 42, MUTED, anchor="end"), T(X(30) + 20, yb + 14, "B", 42, MUTED, anchor="start"),
+         T(X(30) + 20, Y(25) + 14, "C", 42, MUTED, anchor="start"), T(X(0) - 20, Y(25) + 14, "D", 42, MUTED, anchor="end"),
+         T(X(7.5), yb + 52, "30", 44, INK), T(X(0) - 20, Y(12.5) + 14, "25", 44, INK, anchor="end")]
+    s.append(f'<circle cx="{X(15)}" cy="{Y(8)}" r="9" fill="{INK}"/>')
+    if ans:
+        s += [L(X(15), Y(8), X(15), Y(25), GREEN, 6), L(X(15), Y(8), X(0), yb, GREEN, 6), L(X(15), Y(8), X(15), yb, MUTED, 4, "10 8"),
+              T(X(15) + 14, Y(17) + 14, "r", 44, GREEN, anchor="start", italic=True, font="DejaVu Serif"),
+              T(X(7.5) - 10, Y(4) - 16, "r", 44, GREEN, anchor="end", italic=True, font="DejaVu Serif"),
+              T(X(15) + 14, Y(4) + 14, "25 − r", 34, MUTED, anchor="start"), T(X(7.5), yb - 14, "15", 36, MUTED),
+              T(450, 645, "r² = 15² + (25 − r)²  →  r = 17", 40, GREEN, weight=900)]
+    else:
+        s.append(T(X(15) + 14, Y(16), "r = ?", 52, RED, anchor="start", weight=900))
+    return svg("".join(s))
+
+
+def fig_hill(ans, zh):
+    """A 3 km hill: up at 12 km/h, down at 10 m/s (= 36 km/h). Answer: 15 min up + 5 min down: 6 km in 20 min = 18 km/h."""
+    s = [P([(90, 560), (450, 170), (810, 560)], "rgba(12,194,129,0.15)", GREEN, 8),
+         T(450, 140, "3 千米 上坡，同一条路 下坡" if zh else "3 km up, same 3 km down", 40, INK),
+         arrow(200, 470, 360, 300, BLUE, 8), arrow(540, 300, 700, 470, RED, 8),
+         T(250, 340, "12 千米/时" if zh else "12 km/h", 44, BLUE, anchor="end", weight=900),
+         T(650, 340, "10 米/秒" if zh else "10 m/s", 44, RED, anchor="start", weight=900)]
+    if ans:
+        s += [T(650, 395, "= 36 千米/时" if zh else "= 36 km/h", 40, RED, anchor="start"),
+              T(240, 530, "15 分钟" if zh else "15 min", 40, BLUE), T(660, 530, "5 分钟" if zh else "5 min", 40, RED),
+              T(450, 630, "6 千米 ÷ 20 分钟 = 18 千米/时" if zh else "6 km in 20 min = 18 km/h", 46, GREEN, weight=900)]
+    else:
+        s.append(T(450, 630, "全程平均速度 = ? 千米/时" if zh else "average for the round trip = ? km/h", 44, RED, weight=900))
+    return svg("".join(s))
+
+
 POSTS = [
     dict(slug="01-clock-angle", fig=fig_clock, answer="75°", trap="90°",
          check=lambda: abs(180 - 3.5 * 30) == 75,
@@ -816,6 +1133,204 @@ POSTS = [
          tags_zh="#数学思维 #小学数学 #数图形 #一起来烧脑 #亲子数学",
          ans_en="Answer: 38, not 24! Besides the 24 little ones there are 12 triangles with side 2 (6 point up, 6 point down), and 2 big triangles with side 3 that stretch across the hexagon, one pointing up and one down. 24 + 12 + 2 = 38.",
          ans_zh="答案：38个，不是24个！除了24个小三角形，边长2的还有12个（6个尖朝上，6个尖朝下），还有2个边长3的大三角形横跨整个六边形，一个朝上一个朝下。24 + 12 + 2 = 38。"),
+
+    # ---- AMC 8 Core Formula challenges (.claude/skills/math-formula/challenges.json; the formula videos aren't on vantee.ai/v, so no video link) ----
+    dict(slug="22-round-trip", fig=fig_trip, answer="120 miles", trap="125", trap_zh="125千米",
+         title="40 mph there, 60 mph back, 5 hours round trip: how far?",
+         check=lambda: 120 / 40 + 120 / 60 == 5 and (40 + 60) / 2 * 5 / 2 == 125,
+         why="averaging 40 and 60 to 50 mph, when the slow trip takes longer",
+         en=dict(q_top="<b>40 mph</b> there, <b>60 mph</b> back.", q_sub="Same road. The round trip takes 5 hours.<br>How far away is the aunt?", q_box="? miles",
+                 a_top="<g>120</g> miles, not 125", a_sub="You spend <b>longer</b> at 40 mph,<br>so the average isn't 50.", a_box="3 h + 2 h = 5 h"),
+         zh=dict(q_top="去时 <b>40</b>，回来 <b>60</b>", q_sub="去时每小时40千米，回来每小时60千米，<br>沿原路往返共5小时。姨妈家多远？", q_box="? 千米",
+                 a_top="<g>120</g> 千米，不是 125", a_sub="慢的那一趟<b>用时更长</b>，<br>平均速度不是50。", a_box="3小时 + 2小时 = 5小时"),
+         xhs_title="去40回60，往返5小时，有多远？",
+         grade=7, grade_zh="六年级", ask_en="Sam drives to his aunt's at 40 mph and comes back the same way at 60 mph. The round trip takes 5 hours. How many miles away does his aunt live? 🚗", ask_zh="小山开车去姨妈家，每小时40千米；沿原路回来，每小时60千米。往返一共5小时。姨妈家离出发地多少千米？",
+         tags_zh="#数学思维 #小学数学 #行程问题 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 120 miles, not 125! The average speed is NOT 50 mph, because Sam spends longer at the slow speed. Check: 120 ÷ 40 = 3 hours there, 120 ÷ 60 = 2 hours back, 3 + 2 = 5 hours. ✓",
+         ans_zh="答案：120千米，不是125！平均速度不是50，因为慢的那一趟用时更长。验算：去 120 ÷ 40 = 3小时，回 120 ÷ 60 = 2小时，3 + 2 = 5小时。✓"),
+    dict(slug="23-right-trapezoid", fig=fig_trapezoid, answer="96", trap="120", trap_zh="120",
+         title="A trapezoid with sides 9 and 15 and a slanted side of 10: what's its area?",
+         check=lambda: (9 + 15) / 2 * math.sqrt(10 ** 2 - (15 - 9) ** 2) == 96 and (9 + 15) / 2 * 10 == 120,
+         why="using the slanted side 10 as the height",
+         en=dict(q_top="Find the <b>area</b>.", q_sub="Two right angles. The parallel sides are 9 and 15,<br>the slanted side is 10.", q_box="area = ?",
+                 a_top="<g>96</g>, not 120", a_sub="10 is slanted, not the height.<br>The height makes a <b>6-8-10</b> triangle: 8.", a_box="(9 + 15) ÷ 2 × 8 = 96"),
+         zh=dict(q_top="求梯形的<b>面积</b>", q_sub="有两个直角，上下底是 9 和 15，<br>斜着的腰是 10。", q_box="面积 = ?",
+                 a_top="<g>96</g>，不是 120", a_sub="10 是斜边，不是高。<br>高围出一个 <b>6-8-10</b> 三角形：高是 8。", a_box="(9 + 15) ÷ 2 × 8 = 96"),
+         xhs_title="这个梯形的面积，很多人算成120",
+         grade=7, grade_zh="八年级", ask_en="This trapezoid has two right angles. Its parallel sides are 9 and 15, and the slanted side is 10. What is its area? 📐", ask_zh="这个梯形有两个直角，上下底是9和15，斜着的腰是10。面积是多少？",
+         tags_zh="#数学思维 #初中数学 #几何 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 96, not 120! The slanted side 10 is not the height. Drop the height from the top corner: it leaves 15 − 9 = 6 at the bottom, and a right triangle with sides 6 and 10 has height 8 (6-8-10). Area = (9 + 15) ÷ 2 × 8 = 96.",
+         ans_zh="答案：96，不是120！斜着的10不是高。从上底的角往下作高，下面多出 15 − 9 = 6，斜边10、底6的直角三角形，高是8（6-8-10）。面积 = (9 + 15) ÷ 2 × 8 = 96。"),
+    dict(slug="24-the-walk", fig=fig_walk, answer="20 m", trap="28", trap_zh="28米",
+         title="9 m east, 5 m north, 3 m east, 11 m north: how far from the start?",
+         check=lambda: math.hypot(9 + 3, 5 + 11) == 20 and 9 + 3 + 5 + 11 - 28 == 0,
+         why="adding 12 east and 16 north, when the straight line is the long side of a right triangle",
+         en=dict(q_top="How far is she from the <b>start</b>?", q_sub="9 m east, 5 m north, 3 m east, 11 m north.<br>In a straight line.", q_box="? m",
+                 a_top="<g>20</g> m, not 28", a_sub="12 east and 16 north in all.<br>The straight line is the <b>long side</b>.", a_box="12² + 16² = 20²"),
+         zh=dict(q_top="她离<b>起点</b>有多远？", q_sub="向东9米，向北5米，向东3米，向北11米。<br>算直线距离。", q_box="? 米",
+                 a_top="<g>20</g> 米，不是 28", a_sub="一共向东12米、向北16米，<br>直线距离是<b>斜边</b>。", a_box="12² + 16² = 20²"),
+         xhs_title="东9北5东3北11，离起点多远？",
+         grade=8, grade_zh="八年级", ask_en="Mia walks 9 m east, 5 m north, 3 m east, then 11 m north. How far is she from where she started, in a straight line? 🚶‍♀️", ask_zh="小米向东走9米，向北5米，再向东3米，然后向北11米。她离出发点的直线距离是多少米？",
+         tags_zh="#数学思维 #初中数学 #勾股定理 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 20 m, not 28! Add each direction: 9 + 3 = 12 m east, 5 + 11 = 16 m north. The straight line home is the long side of a right triangle: 12² + 16² = 144 + 256 = 400 = 20².",
+         ans_zh="答案：20米，不是28米！把方向分开加：向东 9 + 3 = 12米，向北 5 + 11 = 16米。直线距离是直角三角形的斜边：12² + 16² = 144 + 256 = 400 = 20²。"),
+    dict(slug="25-height-to-the-long-side", fig=fig_hyp, answer="4.8", trap="5", trap_zh="5",
+         title="Right triangle 6, 8, 10: how long is the height to the long side?",
+         check=lambda: 6 * 8 / 10 == 4.8,
+         why="guessing the line from the right angle to the MIDDLE of the long side (that one is 5, but it isn't the height)",
+         en=dict(q_top="How long is the <b>height</b>?", q_sub="A right triangle with sides 6, 8 and 10.<br>The height goes from the right angle to the long side.", q_box="height = ?",
+                 a_top="<g>4.8</g>, not 5", a_sub="Find the <b>area</b> two ways:<br>6 × 8 = 10 × height.", a_box="48 ÷ 10 = 4.8"),
+         zh=dict(q_top="斜边上的<b>高</b>是多少？", q_sub="直角三角形三边是 6、8、10。<br>高从直角顶点垂直画到斜边。", q_box="高 = ?",
+                 a_top="<g>4.8</g>，不是 5", a_sub="用<b>面积</b>算两遍：<br>6 × 8 = 10 × 高。", a_box="48 ÷ 10 = 4.8"),
+         xhs_title="6、8、10的直角三角形，斜边上的高是多少？",
+         grade=6, grade_zh="五年级", ask_en="A right triangle has sides 6, 8 and 10. How long is the height from the right angle down to the long side? 📐", ask_zh="一个直角三角形三边是6、8、10。从直角顶点到斜边的高是多少？",
+         tags_zh="#数学思维 #小学数学 #三角形面积 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 4.8, not 5! Work out the area two ways. With the two short sides: 6 × 8 ÷ 2 = 24. With the long side as the base: 10 × height ÷ 2 = 24. So the height is 48 ÷ 10 = 4.8. (5 is the line to the MIDDLE of the long side, which isn't the height.)",
+         ans_zh="答案：4.8，不是5！面积用两种方法算：两条直角边，6 × 8 ÷ 2 = 24；斜边当底，10 × 高 ÷ 2 = 24。所以高 = 48 ÷ 10 = 4.8。（5是到斜边中点的线段，不是高。）"),
+    dict(slug="26-bigger-garden", fig=fig_garden, answer="12 m", trap="27", trap_zh="27米",
+         title="Each side of a square garden grows 3 m and the area grows 81 m²: how long was each side?",
+         check=lambda: (12 + 3) ** 2 - 12 ** 2 == 81 == 2 * 3 * 12 + 3 * 3 and 81 / 3 == 27,
+         why="dividing 81 by 3, as if the new part were one strip",
+         en=dict(q_top="A square garden <b>grows</b>.", q_sub="Each side gets 3 m longer.<br>The area grows by 81 m². How long was each side?", q_box="side = ?",
+                 a_top="<g>12</g> m, not 27", a_sub="The new part is <b>two strips</b> and a corner:<br>3 × 12 + 3 × 12 + 3 × 3 = 81.", a_box="36 + 36 + 9 = 81"),
+         zh=dict(q_top="正方形花园<b>扩大</b>了", q_sub="每条边加长3米，面积增加81平方米。<br>原来每条边多长？", q_box="边长 = ?",
+                 a_top="<g>12</g> 米，不是 27", a_sub="多出来的是<b>两条长条</b>加一个角：<br>3 × 12 + 3 × 12 + 3 × 3 = 81。", a_box="36 + 36 + 9 = 81"),
+         xhs_title="边长加3米，面积多81，原来边长多少？",
+         grade=7, grade_zh="六年级", ask_en="Each side of a square garden grows by 3 m, and its area grows by 81 m². How long was each side at first? 🌱", ask_zh="一个正方形花园每条边加长3米，面积就增加81平方米。原来每条边长多少米？",
+         tags_zh="#数学思维 #小学数学 #面积 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 12 m, not 27! The new part is an L shape: two strips, each 3 × side, plus a 3 × 3 corner. So 6 × side + 9 = 81, 6 × side = 72, side = 12. Check: 15 × 15 − 12 × 12 = 225 − 144 = 81. ✓",
+         ans_zh="答案：12米，不是27米！多出来的是一个L形：两条长条，每条 3 × 边长，再加一个 3 × 3 的角。所以 6 × 边长 + 9 = 81，边长 = 12。验算：15 × 15 − 12 × 12 = 225 − 144 = 81。✓"),
+    dict(slug="27-twelve-sided-diagonals", fig=fig_diagonals, answer="54", trap="108", trap_zh="108条",
+         title="How many diagonals does a 12-sided shape have?",
+         check=lambda: sum(1 for i in range(12) for j in range(i + 1, 12) if (j - i) % 12 not in (1, 11)) == 54 == 12 * 9 // 2,
+         why="12 corners × 9 diagonals each, which counts every diagonal twice (once from each end)",
+         en=dict(q_top="How many <b>diagonals</b>?", q_sub="A 12-sided shape. A diagonal joins two corners<br>that are not next to each other, like the red one.", q_box="? diagonals",
+                 a_top="<g>54</g>, not 108", a_sub="9 from each corner, but each diagonal<br>has <b>two ends</b>, so halve it.", a_box="12 × 9 ÷ 2 = 54"),
+         zh=dict(q_top="有几条<b>对角线</b>？", q_sub="十二边形。对角线连接两个不相邻的顶点，<br>比如红色这条。", q_box="? 条",
+                 a_top="<g>54</g> 条，不是 108", a_sub="每个顶点出发 9 条，但每条对角线<br>有<b>两个端点</b>，要除以 2。", a_box="12 × 9 ÷ 2 = 54"),
+         xhs_title="十二边形有几条对角线？",
+         grade=6, grade_zh="五年级", ask_en="A 12-sided shape: how many diagonals does it have? A diagonal joins two corners that are not next to each other. 🔷", ask_zh="一个十二边形有几条对角线？对角线连接两个不相邻的顶点。",
+         tags_zh="#数学思维 #小学数学 #数图形 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 54, not 108! From each corner you can draw a diagonal to 9 others (not itself, not its 2 neighbors). 12 × 9 = 108 counts every diagonal twice, once from each end. 108 ÷ 2 = 54.",
+         ans_zh="答案：54条，不是108！每个顶点能连到9个顶点（去掉自己和两个相邻的）。12 × 9 = 108 把每条对角线从两头各数了一次，108 ÷ 2 = 54。"),
+    dict(slug="28-pour-the-water", fig=fig_pour, answer="4", trap="6", trap_zh="6",
+         title="Pour a full cylinder (radius 4, height 9) into one with radius 6: how deep is the water?",
+         check=lambda: 4 * 4 * 9 / (6 * 6) == 4 and 9 * 4 / 6 == 6,
+         why="scaling by the radius (6 is 1.5 × 4), when the floor's area grows 1.5 × 1.5 times",
+         en=dict(q_top="Pour it all into the <b>wider</b> one.", q_sub="Radius 4, 9 deep, full of water →<br>an empty cylinder with radius 6.", q_box="? deep",
+                 a_top="<g>4</g> deep, not 6", a_sub="The floor is 1.5 × 1.5 = <b>2.25 times</b> bigger,<br>so the water is 2.25 times shallower.", a_box="9 ÷ 2.25 = 4"),
+         zh=dict(q_top="倒进<b>更粗</b>的圆柱里", q_sub="半径4、高9的圆柱装满了水，<br>全部倒进半径6的空圆柱。", q_box="水深 = ?",
+                 a_top="水深 <g>4</g>，不是 6", a_sub="底面积是 1.5 × 1.5 = <b>2.25 倍</b>，<br>水深就是原来的 2.25 分之一。", a_box="9 ÷ 2.25 = 4"),
+         xhs_title="把水倒进更粗的圆柱，水有多深？",
+         grade=7, grade_zh="六年级", ask_en="A cylinder with radius 4 and height 9 is full of water. All of it is poured into an empty cylinder with radius 6. How deep is the water? 🥛", ask_zh="一个半径4、高9的圆柱装满了水，全部倒进一个半径6的空圆柱里。水有多深？",
+         tags_zh="#数学思维 #小学数学 #圆柱体积 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 4, not 6! The water's volume stays the same. The floor's area goes with radius × radius: 4 × 4 = 16 before, 6 × 6 = 36 after (π cancels). So 16 × 9 = 36 × depth, depth = 144 ÷ 36 = 4.",
+         ans_zh="答案：4，不是6！水的体积不变。底面积跟着 半径 × 半径 变：原来 4 × 4 = 16，现在 6 × 6 = 36（π约掉）。所以 16 × 9 = 36 × 水深，水深 = 144 ÷ 36 = 4。"),
+    dict(slug="29-neither-6-nor-10", fig=fig_hundred, answer="77", trap="74", trap_zh="74个",
+         title="From 1 to 100, how many numbers are multiples of neither 6 nor 10?",
+         check=lambda: sum(1 for n in range(1, 101) if n % 6 and n % 10) == 77 and 100 - 16 - 10 == 74,
+         why="crossing out 30, 60 and 90 twice (they're multiples of both 6 and 10)",
+         en=dict(q_top="From <b>1 to 100</b>,", q_sub="how many numbers are multiples<br>of <b>neither</b> 6 nor 10?", q_box="? numbers",
+                 a_top="<g>77</g>, not 74", a_sub="30, 60 and 90 are multiples of <b>both</b>.<br>Cross them out only once.", a_box="100 − (16 + 10 − 3) = 77"),
+         zh=dict(q_top="从 <b>1 到 100</b>，", q_sub="既不是6的倍数、<br>也不是10的倍数的数有几个？", q_box="? 个",
+                 a_top="<g>77</g> 个，不是 74", a_sub="30、60、90 <b>两边都算了</b>，<br>只能去掉一次。", a_box="100 − (16 + 10 − 3) = 77"),
+         xhs_title="1到100，不是6也不是10的倍数有几个？",
+         grade=5, grade_zh="五年级", ask_en="From 1 to 100, how many whole numbers are multiples of neither 6 nor 10? 🔢", ask_zh="从1到100的整数中，既不是6的倍数、也不是10的倍数的有几个？",
+         tags_zh="#数学思维 #小学数学 #容斥原理 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 77, not 74! There are 16 multiples of 6 and 10 multiples of 10. But 30, 60 and 90 are on both lists, so only 16 + 10 − 3 = 23 numbers get crossed out. 100 − 23 = 77.",
+         ans_zh="答案：77个，不是74个！6的倍数有16个，10的倍数有10个。但30、60、90两边都算了一次，所以要去掉的只有 16 + 10 − 3 = 23 个。100 − 23 = 77。"),
+    dict(slug="30-two-taken-away", fig=fig_mean, answer="21", trap="18", trap_zh="18",
+         title="6 numbers average 15. Take 2 away and the rest average 12. What do the 2 average?",
+         check=lambda: (6 * 15 - 4 * 12) / 2 == 21,
+         why="guessing the 2 must be 3 above the average, when the drop is shared by 4 numbers",
+         en=dict(q_top="Take <b>two</b> away.", q_sub="6 numbers average 15. Take 2 away,<br>and the 4 left average 12.", q_box="the 2 average = ?",
+                 a_top="<g>21</g>, not 18", a_sub="Work with <b>totals</b>, not averages:<br>90 − 48 = 42 for the 2 numbers.", a_box="42 ÷ 2 = 21"),
+         zh=dict(q_top="<b>拿走</b>两个数", q_sub="6个数的平均数是15，拿走2个后，<br>剩下4个的平均数是12。", q_box="这2个的平均数 = ?",
+                 a_top="<g>21</g>，不是 18", a_sub="算<b>总和</b>，别算平均数：<br>90 − 48 = 42 是这两个数的和。", a_box="42 ÷ 2 = 21"),
+         xhs_title="拿走两个数，平均数从15变成12，拿走的是多少？",
+         grade=6, grade_zh="四年级", ask_en="6 numbers have an average of 15. Two of them are taken away, and the 4 left have an average of 12. What is the average of the 2 taken away? ➗", ask_zh="6个数的平均数是15。去掉其中2个，剩下4个的平均数是12。去掉的两个数，平均数是多少？",
+         tags_zh="#数学思维 #小学数学 #平均数 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 21, not 18! Use totals. The 6 numbers add to 6 × 15 = 90. The 4 left add to 4 × 12 = 48. So the 2 taken away add to 90 − 48 = 42, and their average is 42 ÷ 2 = 21.",
+         ans_zh="答案：21，不是18！用总和算：6个数的和是 6 × 15 = 90，剩下4个的和是 4 × 12 = 48。拿走的两个数加起来 90 − 48 = 42，平均数 42 ÷ 2 = 21。"),
+    dict(slug="31-cut-the-triangle", fig=fig_similar, answer="42", trap="12", trap_zh="12",
+         title="The small triangle has area 8. What is the area of the rest?",
+         check=lambda: 8 * (10 / 4) ** 2 - 8 == 42 and 8 * 6 / 4 == 12,
+         why="scaling the area like a length (6 is 1.5 × 4, so 1.5 × 8)",
+         en=dict(q_top="The blue triangle's area is <b>8</b>.", q_sub="AD = 4, DB = 6, and DE is parallel to BC.<br>What is the area of the green part?", q_box="area = ?",
+                 a_top="<g>42</g>, not 12", a_sub="The big triangle is 2.5 times as wide <b>and</b> tall:<br>8 × 2.5 × 2.5 = 50.", a_box="50 − 8 = 42"),
+         zh=dict(q_top="蓝色三角形的面积是 <b>8</b>", q_sub="AD = 4，DB = 6，DE 平行于 BC。<br>下面那块的面积是多少？", q_box="面积 = ?",
+                 a_top="<g>42</g>，不是 12", a_sub="大三角形的长和宽<b>都</b>是 2.5 倍：<br>8 × 2.5 × 2.5 = 50。", a_box="50 − 8 = 42"),
+         xhs_title="小三角形面积是8，剩下的梯形面积是多少？",
+         grade=8, grade_zh="九年级", ask_en="In triangle ABC, AD = 4, DB = 6, and DE is parallel to BC. The small triangle ADE has area 8. What is the area of the rest (DBCE)? 🔺", ask_zh="三角形ABC中，AD = 4，DB = 6，DE平行于BC。小三角形ADE的面积是8。梯形DBCE的面积是多少？",
+         tags_zh="#数学思维 #初中数学 #相似三角形 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 42, not 12! AB = 4 + 6 = 10, so the big triangle is the small one scaled by 10 ÷ 4 = 2.5. Area grows in both directions: 8 × 2.5 × 2.5 = 50. The rest is 50 − 8 = 42.",
+         ans_zh="答案：42，不是12！AB = 4 + 6 = 10，大三角形是小三角形放大 10 ÷ 4 = 2.5 倍。面积要乘两次：8 × 2.5 × 2.5 = 50。剩下的部分 50 − 8 = 42。"),
+    # ---- AMC 8 explainers with an answer video on vantee.ai/v (posts 32-36; question = the video's quiz-bank question) ----
+    dict(slug="32-goldfish-pond", fig=fig_goldfish, video="2026-10-31-goldfish-pond", answer="100", trap="20", trap_zh="20条",
+         title="200 fish, 90% goldfish: take out how many goldfish to make it 80%?",
+         check=lambda: (180 - 100) / (200 - 100) == 0.8 and 200 * 0.1 == 20,
+         why="taking 10% of 200, when the 20 other fish have to become 20% of what's left",
+         en=dict(q_top="A pond has <b>200 fish</b>.", q_sub="90% are goldfish. How many goldfish must you<br>take out so 80% of the fish left are goldfish?", q_box="? goldfish",
+                 a_top="<g>100</g> goldfish, not 20", a_sub="The <b>20 other fish</b> never move.<br>To be 20%, only 100 fish can be left.", a_box="80 out of 100 = 80%"),
+         zh=dict(q_top="池塘里有 <b>200 条鱼</b>", q_sub="90% 是金鱼。要拿走几条金鱼，<br>剩下的鱼里金鱼才占 80%？", q_box="? 条",
+                 a_top="<g>100</g> 条，不是 20 条", a_sub="<b>20 条别的鱼</b>一直都在，<br>要占 20%，总数只能剩 100 条。", a_box="100 条里 80 条 = 80%"),
+         xhs_title="200条鱼，金鱼90%变80%，要拿走几条？",
+         grade=6, grade_zh="六年级", ask_en="A pond has 200 fish, and 90% of them are goldfish. How many goldfish must be taken out so that 80% of the fish left are goldfish? 🐟", ask_zh="池塘里有200条鱼，90%是金鱼。要拿走几条金鱼，剩下的鱼里金鱼才占80%？",
+         tags_zh="#数学思维 #小学数学 #百分数 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 100, not 20! There are 20 fish that aren't goldfish, and they all stay. For goldfish to be 80%, those 20 must be 20% of what's left, so only 100 fish can remain. 200 − 100 = 100 goldfish come out (80 goldfish + 20 others = 100 ✓).",
+         ans_zh="答案：100条，不是20条！不是金鱼的20条一直都在。金鱼要占80%，这20条就要占20%，所以只能剩100条鱼。200 − 100 = 100 条金鱼要拿走（剩 80 条金鱼 + 20 条别的鱼 ✓）。"),
+    dict(slug="33-ladder-over-the-box", fig=fig_ladder, video="2026-10-30-ladder-over-box", answer="35 ft", trap="15", trap_zh="15米",
+         title="A ladder leans over a 12 × 12 box to the wall, its foot 9 from the box: how long is it?",
+         check=lambda: math.hypot(9, 12) == 15 and 12 / 9 * 21 == 28 and math.hypot(21, 28) == 35,
+         why="stopping at the box: 9-12-15 is only the piece up to the box's edge",
+         en=dict(q_top="How long is the <b>ladder</b>?", q_sub="Its foot is 9 ft from a 12 × 12 ft box.<br>It touches the box's edge and reaches the wall.", q_box="ladder = ?",
+                 a_top="<g>35</g> ft, not 15", a_sub="15 only reaches the box. It keeps rising <b>12 per 9</b>:<br>21 ft across, 28 ft up at the wall.", a_box="21² + 28² = 35²"),
+         zh=dict(q_top="<b>梯子</b>有多长？", q_sub="箱子高12米、深12米，靠着墙。梯子脚离箱子9米，<br>搭过箱子的边，一直靠到墙上。", q_box="梯子 = ?",
+                 a_top="<g>35</g> 米，不是 15", a_sub="15 只到箱子边。它每横走 9 就升高 12：<br>横 21 米，到墙时高 28 米。", a_box="21² + 28² = 35²"),
+         xhs_title="梯子搭过箱子靠到墙上，有多长？",
+         grade=8, grade_zh="八年级", ask_en="A box 12 ft tall and 12 ft deep sits against a wall. A ladder's foot is 9 ft from the box; it touches the box's top outer edge and reaches the wall. How long is the ladder? 🪜", ask_zh="一个高12米、深12米的箱子靠着墙。梯子脚离箱子9米，梯子搭过箱子外侧的上边，靠到墙上。梯子有多长？",
+         tags_zh="#数学思维 #初中数学 #勾股定理 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 35 ft, not 15! 9-12-15 is only the piece up to the box. The ladder keeps the same slope, rising 12 ft for every 9 ft across. The wall is 9 + 12 = 21 ft from the foot, so it meets the wall 28 ft up. Length: 21² + 28² = 35².",
+         ans_zh="答案：35米，不是15！9-12-15 只是到箱子边的那一段。梯子坡度不变，每横走9米升高12米。墙离梯子脚 9 + 12 = 21 米，所以靠到墙上的高度是28米。长度：21² + 28² = 35²。"),
+    dict(slug="34-buses-every-8", fig=fig_buses, video="2026-11-18-buses-every-8", answer="9 buses", trap="5", trap_zh="5辆",
+         title="Buses every 8 minutes, a 40-minute trip: how many oncoming buses do you meet?",
+         check=lambda: sum(1 for t in range(-80, 81, 8) if -40 < t < 40) == 9 and 40 // 8 == 5,
+         why="40 ÷ 8 = 5 counts only the buses that leave B during the trip, not the 4 already on the road",
+         en=dict(q_top="Buses every <b>8 minutes</b>.", q_sub="Both towns, same times. Trip: 40 min.<br>Jo rides A → B. How many oncoming buses?", q_box="? buses",
+                 a_top="<g>9</g> buses, not 5", a_sub="<b>4 are already on the road</b> when she leaves,<br>and 5 more leave B while she drives.", a_box="4 + 5 = 9"),
+         zh=dict(q_top="每 <b>8 分钟</b>发一班车", q_sub="两个城同时发车，单程 40 分钟。<br>小乔从 A 坐到 B，路上会遇到几辆 B → A 的车？", q_box="? 辆",
+                 a_top="<g>9</g> 辆，不是 5 辆", a_sub="她出发时<b>路上已经有 4 辆</b>，<br>途中 B 又发出 5 辆。", a_box="4 + 5 = 9"),
+         xhs_title="每8分钟一班车，路上能遇到几辆？",
+         grade=5, grade_zh="五年级", ask_en="Buses leave town A and town B every 8 minutes, at the same times. Each trip takes 40 minutes. Jo rides from A to B. How many buses going the other way does she pass on the road? 🚌", ask_zh="A城和B城每8分钟同时各发一班车，单程40分钟。小乔从A坐到B，路上会遇到几辆从B开往A的车？（在车站遇到的不算）",
+         tags_zh="#数学思维 #小学数学 #行程问题 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 9, not 5! 40 ÷ 8 = 5 only counts buses that leave B during her trip. When Jo leaves, 4 buses from B are already on the road (they left 8, 16, 24 and 32 minutes ago). 4 + 5 = 9.",
+         ans_zh="答案：9辆，不是5辆！40 ÷ 8 = 5 只算了她路上B城新发的车。小乔出发时，B城8、16、24、32分钟前发的4辆车已经在路上了。4 + 5 = 9。"),
+    dict(slug="35-circle-in-a-rectangle", fig=fig_circle_rect, video="2026-11-15-circle-through-rectangle", answer="17", trap="15", trap_zh="15",
+         title="A circle through two corners of a 30 × 25 rectangle touches the top: what's its radius?",
+         check=lambda: 15 ** 2 + (25 - 17) ** 2 == 17 ** 2,
+         why="taking half of 30, the center's sideways distance, as the radius",
+         en=dict(q_top="Find the <b>radius</b>.", q_sub="The rectangle is 30 by 25. The circle goes through<br>A and B and just touches the top side.", q_box="<i>r</i> = ?",
+                 a_top="<g>17</g>, not 15", a_sub="The center is <b>r below the top</b>, so 25 − r above AB.<br>Then the right triangle 15, 25 − r, r.", a_box="15² + 8² = 17²"),
+         zh=dict(q_top="求圆的<b>半径</b>", q_sub="长方形长30、宽25。圆经过 A 和 B，<br>并且刚好碰到上边。", q_box="<i>r</i> = ?",
+                 a_top="<g>17</g>，不是 15", a_sub="圆心离上边 <b>r</b>，离 AB 就是 25 − r。<br>直角三角形三边：15、25 − r、r。", a_box="15² + 8² = 17²"),
+         xhs_title="圆穿过长方形两个角，半径多少？",
+         grade=8, grade_zh="八年级", ask_en="Rectangle ABCD is 30 wide and 25 tall. A circle goes through corners A and B and just touches the top side. What is its radius? ⭕", ask_zh="长方形ABCD长30、宽25。一个圆经过A、B两个角，并且刚好碰到上边。半径是多少？",
+         tags_zh="#数学思维 #初中数学 #勾股定理 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 17, not 15! The center sits r below the top side, so it is 25 − r above AB, and 15 to the side of A. From the center to A is also r: 15² + (25 − r)² = r², so 225 + 625 = 50r and r = 17. Check: 15² + 8² = 17².",
+         ans_zh="答案：17，不是15！圆心在上边下面 r 处，离 AB 是 25 − r，离 A 横向 15。圆心到 A 也是 r：15² + (25 − r)² = r²，225 + 625 = 50r，r = 17。验算：15² + 8² = 17²。"),
+    dict(slug="36-up-and-down-the-hill", fig=fig_hill, video="2026-10-31-hill-average-speed", answer="18 km/h", trap="24", trap_zh="24",
+         title="Up a 3 km hill at 12 km/h, down at 10 m/s: what's the average speed?",
+         check=lambda: 6 / (3 / 12 + 3 / 36) == 18 and 10 * 3600 / 1000 == 36 and (12 + 36) / 2 == 24,
+         why="averaging 12 and 36, when the slow climb takes 3 times as long",
+         en=dict(q_top="Up and down a <b>3 km</b> hill.", q_sub="Up at 12 km/h, back down at 10 m/s.<br>Average speed for the round trip?", q_box="? km/h",
+                 a_top="<g>18</g> km/h, not 24", a_sub="10 m/s = 36 km/h. Up takes <b>15 min</b>, down 5 min:<br>6 km in 20 minutes.", a_box="6 km ÷ ⅓ h = 18"),
+         zh=dict(q_top="上坡 <b>12 千米/时</b>，下坡 <b>10 米/秒</b>", q_sub="小乔骑车上一个 3 千米的坡，再原路下来。<br>全程平均速度是多少千米/时？", q_box="? 千米/时",
+                 a_top="<g>18</g>，不是 24", a_sub="10 米/秒 = 36 千米/时。<br>上坡 <b>15 分钟</b>，下坡 5 分钟。", a_box="6 ÷ ⅓ = 18"),
+         xhs_title="上坡12千米/时，下坡10米/秒，平均多快？",
+         grade=6, grade_zh="六年级", ask_en="Jo bikes up a 3 km hill at 12 km/h, then back down the same hill at 10 meters per second. What is her average speed for the whole round trip, in km/h? 🚴", ask_zh="小乔骑车上一个3千米的坡，速度12千米/时；再原路下坡，速度10米/秒。全程平均速度是多少千米/时？",
+         tags_zh="#数学思维 #小学数学 #行程问题 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 18 km/h, not 24! First, 10 m/s = 36 km/h. Averaging 12 and 36 gives 24, but she spends much longer going up: 3 km at 12 km/h is 15 minutes, down at 36 km/h is 5 minutes. 6 km in 20 minutes (⅓ hour) = 18 km/h.",
+         ans_zh="答案：18千米/时，不是24！先换单位：10米/秒 = 36千米/时。12和36平均是24，但上坡用的时间长得多：3千米、12千米/时是15分钟；下坡36千米/时只要5分钟。20分钟（⅓小时）骑6千米 = 18千米/时。"),
 ]
 
 

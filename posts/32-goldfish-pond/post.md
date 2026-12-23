@@ -1,0 +1,62 @@
+# #32 · 200 fish, 90% goldfish: take out how many goldfish to make it 80%?
+
+Answer: **100**. Trap: **20** (taking 10% of 200, when the 20 other fish have to become 20% of what's left).
+
+**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+> https://vantee.ai/fb/32-goldfish-pond
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+`question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 32`.
+
+## Day 1: post the question (no answer, no link)
+
+**Facebook Page** (photo post, `question-en.png`):
+> A 6th-grade math question most adults get wrong 🤔
+>
+> A pond has 200 fish, and 90% of them are goldfish. How many goldfish must be taken out so that 80% of the fish left are goldfish? 🐟
+>
+> Comment your answer, then try it on your kids or grandkids 👇
+> #math #puzzle #parenting #homeschool
+
+**YouTube Posts** (image post, `question-en.png`):
+> 6th-grade math, and most adults get it wrong: A pond has 200 fish, and 90% of them are goldfish. How many goldfish must be taken out so that 80% of the fish left are goldfish? 🐟 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**Xiaohongshu** (image note, `question-zh.png`), title:
+> 200条鱼，金鱼90%变80%，要拿走几条？
+
+Text:
+> 六年级的数学题，很多大人都答错。
+> 池塘里有200条鱼，90%是金鱼。要拿走几条金鱼，剩下的鱼里金鱼才占80%？
+> 先别看评论，把答案写下来 👇
+> 再拿去考考家里的孩子，看谁先答对。
+> 明天公布答案。
+> #数学思维 #小学数学 #百分数 #一起来烧脑 #亲子数学
+
+Don't reply "wrong" to anyone on day 1: the argument in the comments is what spreads the post.
+
+## Day 2: the answer
+
+**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
+> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/32-goldfish-pond
+>
+> Most people say 20. It's not 20! Did you get it? 🤔
+
+**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+> Answer: 100, not 20! There are 20 fish that aren't goldfish, and they all stay. For goldfish to be 80%, those 20 must be 20% of what's left, so only 100 fish can remain. 200 − 100 = 100 goldfish come out (80 goldfish + 20 others = 100 ✓).
+> Try it on your kids or grandkids tonight. Did they get it?
+> More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
+> 答案：100条，不是20条！不是金鱼的20条一直都在。金鱼要占80%，这20条就要占20%，所以只能剩100条鱼。200 − 100 = 100 条金鱼要拿走（剩 80 条金鱼 + 20 条别的鱼 ✓）。
+> 今晚考考家里的孩子，看看他们能不能答对！
+
+## What to note after 48 hours
+
+| Platform | Views | Likes | Comments | Comments ÷ likes | Share of comments saying 20 |
+|---|---|---|---|---|---|
+| Facebook | | | | | |
+| YouTube Posts | | | | | |
+| Xiaohongshu | | | | | |
+
+Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
+Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.
