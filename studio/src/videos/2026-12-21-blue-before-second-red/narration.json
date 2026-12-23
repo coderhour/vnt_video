@@ -1,0 +1,145 @@
+{
+ "title": "Blue Before the Second Red | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Gloria stopped drawing at her second red marble. Was a blue already out?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a bag has five red marbles and three blue marbles.",
+    "Marbles are drawn one at a time, without putting any back.",
+    "What is the probability that a blue marble is drawn before the second red marble?",
+    "Choice A: five over fourteen. Choice B: three over eight. Choice C: thirty-nine over sixty-four.",
+    "Choice D: nine over fourteen. Or choice E: three over four."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two things race out of the bag: any blue marble, and the second red one.",
+    "No putting back, so each draw leaves one marble fewer in the bag."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-race",
+   "chapter": "Solution 1: play out the first draws",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's play it out. First draw: if it's blue, blue wins the race right away.",
+    "If it's red, that's only the first red. The race is still on.",
+    "Second draw. Blue now? Then blue came out before the second red. We win.",
+    "Red again? That's the second red, and no blue came out yet. We lose.",
+    "So the race is always settled within the first two draws. Nothing after that matters!"
+   ]
+  },
+  {
+   "id": "sol1-tree",
+   "hold": 1.2,
+   "lines": [
+    "Let's make a tree. Blue first: three blues out of eight marbles, so three over eight.",
+    "Red first has a chance of five over eight. Then seven marbles are left: four red, three blue.",
+    "Red, then blue: five over eight times three over seven. That's fifteen over fifty-six.",
+    "To add, write three over eight in fifty-sixths: twenty-one over fifty-six.",
+    "Add the two winning paths: twenty-one plus fifteen is thirty-six, over fifty-six.",
+    "Divide the top and the bottom by four, and the probability is…",
+    "Nine over fourteen, choice D!"
+   ]
+  },
+  {
+   "id": "sol2-slots",
+   "chapter": "Solution 2: count the slots",
+   "hold": 0.6,
+   "lines": [
+    "Here's a second way. Picture all eight draws as a row of eight slots.",
+    "Every way to place the three blues in those slots is equally likely.",
+    "Pick slots for the blues: eight, then seven, then six choices. That's three hundred thirty-six.",
+    "The blues look alike, so each set of slots got counted six times. Three hundred thirty-six over six is fifty-six."
+   ]
+  },
+  {
+   "id": "sol2-flip",
+   "hold": 1.0,
+   "lines": [
+    "Now flip it and count the losing rows. We lose only when slots one and two are both red.",
+    "Then all three blues sit in the last six slots: six times five times four, over six. That's twenty.",
+    "Losing has a chance of twenty over fifty-six, which is five over fourteen.",
+    "One minus five over fourteen is nine over fourteen. Same answer!",
+    "When would you pick this one? When losing is easy to spot: count it, then subtract from one."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, five over fourteen, is the chance of two reds first: the losing case, not the winning one.",
+    "Choice B, three over eight, only checks if the first marble is blue. It misses red, then blue.",
+    "Choice C is what you'd get if you put each marble back. Five over eight, twice, is twenty-five over sixty-four.",
+    "One minus that is thirty-nine over sixty-four. But here, no marble goes back in the bag.",
+    "Choice E, three over four, is what you'd get if you added two chances of three over eight.",
+    "Three over eight for a blue first, plus three over eight for a blue second. That counts blue, then blue, twice."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: before the third red",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A new bag has four red and three blue marbles, drawn without putting any back.",
+    "What is the probability that a blue marble is drawn before the THIRD red marble?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Before the third red: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Same idea. A blue in the first three draws wins. We lose only if the first three marbles are all red.",
+    "That chance is four over seven, then three over six, then two over five.",
+    "Multiply: twenty-four over two hundred ten, which is four over thirty-five.",
+    "Take that away from one, and the probability is…",
+    "Thirty-one over thirty-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when losing is one short story, find its chance and take it away from one.",
+    "Grab a bag of mixed candies and race the colors yourself. Keep your marbles!"
+   ]
+  }
+ ],
+ "captions": {
+  "Two things race out of the bag: any blue marble, and the second red one.": "Two things race out of the bag: any blue marble, and the second red one.",
+  "Now flip it and count the losing rows. We lose only when slots one and two are both red.": "Now flip it and count the losing rows. We lose only when slots 1 and 2 are both red."
+ }
+}

@@ -1,0 +1,186 @@
+{
+  "title": "Clock Hands Under Two Degrees | AMC 8-Style Level 5",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Calvin reads his kitchen clock at the start of every minute, from noon on."
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "In this AMC 8-style puzzle, the clock is read once a minute, from twelve o'clock to eleven fifty-nine.",
+        "At how many of these times is the smaller angle between the hands less than two degrees?",
+        "Is it three, four, six, seven, or eleven?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Twelve hours of sixty minutes each: that's seven hundred twenty readings.",
+        "Less than two degrees means the hands are almost on top of each other. Exactly two does not count."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-speeds",
+      "chapter": "Solution 1: find the meetings",
+      "hold": 1.0,
+      "lines": [
+        "Welcome back! The minute hand turns six degrees a minute. The hour hand turns just half a degree.",
+        "So every minute, the minute hand gains five and a half degrees on the hour hand.",
+        "A tiny angle needs the hands nearly together, so let's find when they meet."
+      ]
+    },
+    {
+      "id": "sol1-meet",
+      "hold": 0.4,
+      "lines": [
+        "From one meeting to the next, the minute hand gains a full lap: three hundred sixty degrees.",
+        "That takes sixty-five and five elevenths minutes, a little over an hour.",
+        "So they meet once each hour, except the eleven o'clock hour: eleven times in all."
+      ]
+    },
+    {
+      "id": "sol1-window",
+      "hold": 0.4,
+      "lines": [
+        "Near a meeting, the gap grows five and a half degrees a minute. Two degrees takes four elevenths.",
+        "So a reading counts only if it's closer than four elevenths of a minute to a meeting."
+      ]
+    },
+    {
+      "id": "sol1-test",
+      "hold": 0.5,
+      "lines": [
+        "Let's test five o'clock. The minute hand must catch up one hundred fifty degrees.",
+        "At five and a half a minute, that takes twenty-seven and three elevenths minutes.",
+        "Five twenty-seven is only three elevenths away. It counts!",
+        "At three o'clock, it's ninety degrees to catch up: sixteen and four elevenths minutes.",
+        "Three sixteen is exactly four elevenths away: exactly two degrees, NOT less than two."
+      ]
+    },
+    {
+      "id": "sol1-all",
+      "hold": 1.2,
+      "lines": [
+        "Let's call the fraction part the leftover.",
+        "Meetings are sixty-five and five elevenths minutes apart, so it grows by five, rolling over past eleven.",
+        "The leftovers are zero, five, ten, four, nine, three, eight, two, seven, one and six.",
+        "Zero to three sit close to the minute before. Eight to ten sit close to the minute after.",
+        "So we keep zero, one, two, three, eight, nine and ten. The number of times is <short pause>",
+        "Seven!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: double the angle",
+      "hold": 0.5,
+      "lines": [
+        "Here's a whole-number way. Call the hour h, with twelve o'clock as zero, and the minutes m.",
+        "Near a meeting, the angle is thirty times h minus five and a half times m. Doubled: sixty times h minus eleven times m.",
+        "We need that doubled gap under four. And eleven times m is always a multiple of eleven.",
+        "So we need sixty times h within three of a multiple of eleven.",
+        "Two o'clock: one hundred twenty is just one away from one hundred twenty-one, eleven times eleven.",
+        "For hours zero to ten, the gaps are zero, five, one, four, two, three, three, two, four, one and five.",
+        "Hour eleven would need minute sixty, and that's twelve o'clock again.",
+        "Seven gaps are under four: the same seven times. Pick this way to skip the fractions!"
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.5,
+      "lines": [
+        "Eleven tempts you: one reading per meeting. But four meetings land too far from a whole minute.",
+        "Four is what you'd get if you counted the meetings that miss, instead of the ones that hit.",
+        "Six is what you'd get if you skipped twelve o'clock itself. There the angle is zero, so it counts.",
+        "Three is what you'd get if you kept only angles under one degree: twelve, two eleven, nine forty-nine."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: under four degrees",
+      "hold": 0.4,
+      "lines": [
+        "Your turn! Same clock, same seven hundred twenty readings.",
+        "At how many of them is the smaller angle less than four degrees?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Under four degrees: the answer",
+      "hold": 0.6,
+      "lines": [
+        "Four degrees takes eight elevenths of a minute. That's more than half a minute!",
+        "The nearest minute is at most five elevenths away, so every meeting gives one reading: eleven.",
+        "The far minute counts too when it's under eight elevenths away.",
+        "That happens for leftovers four, five, six and seven: four more readings.",
+        "Eleven plus four makes <short pause>",
+        "Fifteen!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: a tiny angle only happens near a meeting, so check just the nearest minutes.",
+        "Next time the hands meet on your clock, give them a wave. See you soon!"
+      ]
+    }
+  ],
+  "captions": {
+    "In this AMC 8-style puzzle, the clock is read once a minute, from twelve o'clock to eleven fifty-nine.": "In this AMC 8-style puzzle, the clock is read once a minute, from 12 o'clock to 11:59.",
+    "Welcome back! The minute hand turns six degrees a minute. The hour hand turns just half a degree.": "Welcome back! The minute hand turns 6 degrees a minute. The hour hand turns just ½ a degree.",
+    "So every minute, the minute hand gains five and a half degrees on the hour hand.": "So every minute, the minute hand gains 5½ degrees on the hour hand.",
+    "That takes sixty-five and five elevenths minutes, a little over an hour.": "That takes 65 5/11 minutes, a little over an hour.",
+    "So they meet once each hour, except the eleven o'clock hour: eleven times in all.": "So they meet once each hour, except the 11 o'clock hour: 11 times in all.",
+    "Near a meeting, the gap grows five and a half degrees a minute. Two degrees takes four elevenths.": "Near a meeting, the gap grows 5½ degrees a minute. 2 degrees takes 4/11.",
+    "So a reading counts only if it's closer than four elevenths of a minute to a meeting.": "So a reading counts only if it's closer than 4/11 of a minute to a meeting.",
+    "Let's test five o'clock. The minute hand must catch up one hundred fifty degrees.": "Let's test 5 o'clock. The minute hand must catch up 150 degrees.",
+    "At five and a half a minute, that takes twenty-seven and three elevenths minutes.": "At 5½ a minute, that takes 27 3/11 minutes.",
+    "Five twenty-seven is only three elevenths away. It counts!": "5:27 is only 3/11 away. It counts!",
+    "At three o'clock, it's ninety degrees to catch up: sixteen and four elevenths minutes.": "At 3 o'clock, it's 90 degrees to catch up: 16 4/11 minutes.",
+    "Three sixteen is exactly four elevenths away: exactly two degrees, NOT less than two.": "3:16 is exactly 4/11 away: exactly 2 degrees, NOT less than 2.",
+    "Zero to three sit close to the minute before. Eight to ten sit close to the minute after.": "0 to 3 sit close to the minute before. 8 to 10 sit close to the minute after.",
+    "So we keep zero, one, two, three, eight, nine and ten. The number of times is <short pause>": "So we keep 0, 1, 2, 3, 8, 9 and 10. The number of times is",
+    "Here's a whole-number way. Call the hour h, with twelve o'clock as zero, and the minutes m.": "Here's a whole-number way. Call the hour h, with 12 o'clock as 0, and the minutes m.",
+    "So we need sixty times h within three of a multiple of eleven.": "So we need 60h within 3 of a multiple of 11.",
+    "Two o'clock: one hundred twenty is just one away from one hundred twenty-one, eleven times eleven.": "2 o'clock: 120 is just 1 away from 121, 11 × 11.",
+    "For hours zero to ten, the gaps are zero, five, one, four, two, three, three, two, four, one and five.": "For hours 0 to 10, the gaps are 0, 5, 1, 4, 2, 3, 3, 2, 4, 1 and 5.",
+    "Hour eleven would need minute sixty, and that's twelve o'clock again.": "Hour 11 would need minute 60, and that's 12 o'clock again.",
+    "Six is what you'd get if you skipped twelve o'clock itself. There the angle is zero, so it counts.": "6 is what you'd get if you skipped 12 o'clock itself. There the angle is zero, so it counts.",
+    "Three is what you'd get if you kept only angles under one degree: twelve, two eleven, nine forty-nine.": "3 is what you'd get if you kept only angles under one degree: 12:00, 2:11, 9:49.",
+    "Four degrees takes eight elevenths of a minute. That's more than half a minute!": "4 degrees takes 8/11 of a minute. That's more than half a minute!",
+    "The nearest minute is at most five elevenths away, so every meeting gives one reading: eleven.": "The nearest minute is at most 5/11 away, so every meeting gives one reading: 11.",
+    "The far minute counts too when it's under eight elevenths away.": "The far minute counts too when it's under 8/11 away.",
+    "Near a meeting, the angle is thirty times h minus five and a half times m. Doubled: sixty times h minus eleven times m.": "Near a meeting, the angle is 30h − 5½m. Doubled: 60h − 11m.",
+    "We need that doubled gap under four. And eleven times m is always a multiple of eleven.": "We need that doubled gap under 4. And 11m is always a multiple of 11.",
+    "Meetings are sixty-five and five elevenths minutes apart, so it grows by five, rolling over past eleven.": "Meetings are 65 5/11 minutes apart, so it grows by 5, rolling over past 11.",
+    "Let's call the fraction part the leftover.": "Let's call the fraction part the leftover."
+  }
+}

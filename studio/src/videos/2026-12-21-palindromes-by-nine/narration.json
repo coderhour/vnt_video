@@ -1,0 +1,161 @@
+{
+ "title": "Five-Digit Palindromes Divisible by 9 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Then check whether that digit has one choice, or two.": "Then check whether that digit has one choice, or two.",
+  "A palindrome can't start with zero, or it would shrink to four digits.": "A palindrome can't start with zero, or it would shrink to four digits.",
+  "Pearl's odometer reads two, five, four, five, two. Nine divides it exactly.": "Pearl's odometer reads 25452. Nine divides it exactly.",
+  "The four outer digits give two x plus two y. Let's call that the outer sum.": "The 4 outer digits give 2x + 2y. Let's call that the outer sum.",
+  "Try one and two outside. The outer sum is six, so the middle is three: one, two, three, two, one.": "Try 1 and 2 outside. The outer sum is 6, so the middle is 3: 12321.",
+  "The top-up is always somewhere from zero to eight. So usually, exactly one middle digit works.": "The top-up is always somewhere from 0 to 8. So usually, exactly one middle digit works.",
+  "So the middle digit can be zero, for eighteen. Or it can be nine, for twenty-seven.": "So the middle digit can be 0, for 18. Or it can be 9, for 27.",
+  "Two middle digits! Four, five, zero, five, four and four, five, nine, five, four both work.": "Two middle digits! 45054 and 45954 both work.",
+  "Eighteen means the pair adds to nine: one eight, two seven, up to nine zero. Nine pairs.": "18 means the pair adds to 9: 1 + 8, 2 + 7, up to 9 + 0. 9 pairs.",
+  "Thirty-six means they add to eighteen. Only nine nine does that. One more pair.": "36 means they add to 18. Only 9 + 9 does that. One more pair.",
+  "Choice A, ninety, is the tempting one. It gives every pair just one middle digit.": "Choice A, 90, is the tempting one. It gives every pair just 1 middle digit.",
+  "That misses pairs like four and five, where zero and nine both fit in the middle.": "That misses pairs like 4 and 5, where 0 and 9 both fit in the middle.",
+  "Choice B, ninety-nine, is what you'd get if you found the nine pairs adding to nine, but not nine nine.": "Choice B, 99, is what you'd get if you found the 9 pairs adding to 9, but not 9 + 9.",
+  "Choice D, one hundred ten, is what you'd get if each bonus pair got two extra numbers. Ninety plus twenty.": "Choice D, 110, is what you'd get if each bonus pair got 2 extra numbers. 90 + 20.",
+  "Bonus check: ten plus two y is even, from ten to twenty-eight. Only eighteen works, so y is four.": "Bonus check: 10 + 2y is even, from 10 to 28. Only 18 works, so y is 4.",
+  "Then the middle can be zero or nine: five, four, zero, four, five and five, four, nine, four, five.": "Then the middle can be 0 or 9: 54045 and 54945.",
+  "The outer sum is ten plus two y. The middle digit tops it up.": "The outer sum is 10 + 2y. The middle digit tops it up."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Pearl's odometer reads two, five, four, five, two. Nine divides it exactly."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style question.",
+    "How many five-digit numbers read the same forwards and backwards, and are divisible by nine?",
+    "Choice A is ninety, B is ninety-nine, C is one hundred, D is one hundred ten, and E is nine hundred."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Numbers like that are palindromes. Each one looks like x, y, z, y, x.",
+    "A palindrome can't start with zero, or it would shrink to four digits.",
+    "The test for nine: add the digits. Pearl's add to eighteen, a multiple of nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-topup",
+   "chapter": "Solution 1: top up the middle",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Add the digits of x, y, z, y, x. That's two x, plus two y, plus z.",
+    "The four outer digits give two x plus two y. Let's call that the outer sum.",
+    "Then the middle digit tops the outer sum up to a multiple of nine.",
+    "Try one and two outside. The outer sum is six, so the middle is three: one, two, three, two, one.",
+    "Try three and seven. The outer sum is twenty. Top up to twenty-seven with a seven.",
+    "The top-up is always somewhere from zero to eight. So usually, exactly one middle digit works."
+   ]
+  },
+  {
+   "id": "sol1-bonus",
+   "hold": 0.6,
+   "lines": [
+    "Now try four and five. The outer sum is eighteen, already a multiple of nine!",
+    "So the middle digit can be zero, for eighteen. Or it can be nine, for twenty-seven.",
+    "Two middle digits! Four, five, zero, five, four and four, five, nine, five, four both work."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "Solution 1: count the bonus pairs",
+   "hold": 0.6,
+   "lines": [
+    "Let's count. The first digit has nine choices, and the second has ten. That's ninety pairs.",
+    "Each pair gets one middle digit, plus a bonus one when its outer sum is a multiple of nine.",
+    "The outer sum is even, from two up to thirty-six. The multiples of nine there: eighteen and thirty-six.",
+    "Eighteen means the pair adds to nine: one eight, two seven, up to nine zero. Nine pairs.",
+    "Thirty-six means they add to eighteen. Only nine nine does that. One more pair.",
+    "So ten pairs earn a bonus. Ninety numbers, plus ten bonus numbers, makes…",
+    "One hundred! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: choose the inside first",
+   "hold": 0.8,
+   "lines": [
+    "Here's a sneakier way. Choose the inside digits first: y, then the middle digit z.",
+    "That's ten choices for y, times ten for z. One hundred inside pairs.",
+    "Now the outer digit x is doubled, giving two, four, six, eight, ten, twelve, fourteen, sixteen, or eighteen.",
+    "Divide each by nine. Leftovers: two, four, six, eight, one, three, five, seven, zero. Each exactly once!",
+    "So whatever leftover the inside leaves, exactly one outer digit makes it up. No exceptions.",
+    "Pick this way when one digit hits every leftover exactly once. Then just multiply."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, ninety, is the tempting one. It gives every pair just one middle digit.",
+    "That misses pairs like four and five, where zero and nine both fit in the middle.",
+    "Choice B, ninety-nine, is what you'd get if you found the nine pairs adding to nine, but not nine nine.",
+    "Choice D, one hundred ten, is what you'd get if each bonus pair got two extra numbers. Ninety plus twenty.",
+    "Choice E, nine hundred, is what you'd get if you counted every five-digit palindrome, with no nine test.",
+    "Here's the habit: when a digit tops up a total, check whether a second digit fits too."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: palindromes starting with 5",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many five-digit palindromes start with five and are divisible by nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "The outer sum is ten plus two y. The middle digit tops it up.",
+    "That's one middle digit for each of the ten choices of y.",
+    "Bonus check: ten plus two y is even, from ten to twenty-eight. Only eighteen works, so y is four.",
+    "Then the middle can be zero or nine: five, four, zero, four, five and five, four, nine, four, five.",
+    "Ten numbers, plus one bonus. The count is…",
+    "Eleven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: fix the other digits, then let one digit top up the total to a multiple of nine.",
+    "Then check whether that digit has one choice, or two.",
+    "Spot a palindrome on a receipt this week? Add up its digits. Talk soon!"
+   ],
+   "chapter": "Recap"
+  }
+ ]
+}

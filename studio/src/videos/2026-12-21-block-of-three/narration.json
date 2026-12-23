@@ -1,0 +1,184 @@
+{
+ "title": "Smallest n With a 3-Digit Repeat | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Adele divides one by ninety-seven: ninety-six digits go by before it repeats!": "Adele divides 1 by 97: 96 digits go by before it repeats!",
+  "so that one over n has a repeating block of exactly three digits?": "so that 1/n has a repeating block of exactly 3 digits?",
+  "Exactly three means the shortest block. One over nine is zero point one one one, repeating.": "Exactly 3 means the shortest block. 1/9 = 0.111…, repeating.",
+  "One one one repeats too, but the shortest block is just one digit. So nine doesn't count.": "111 repeats too, but the shortest block is just 1 digit. So 9 doesn't count.",
+  "Welcome back! Let's divide one by each choice, smallest first, and watch only the remainders.": "Welcome back! Let's divide 1 by each choice, smallest first, and watch only the remainders.",
+  "Each step, write a zero after the remainder and divide. Back to one? The digits start over.": "Each step, write a 0 after the remainder and divide. Back to 1? The digits start over.",
+  "Start with three. Ten divided by three is three, remainder one. One step, so a one-digit block.": "Start with 3. 10 divided by 3 is 3, remainder 1. One step, so a 1-digit block.",
+  "Sixty leaves four. Forty leaves five. Fifty leaves one. Six steps, so a six-digit block.": "60 leaves 4. 40 leaves 5. 50 leaves 1. 6 steps, so a 6-digit block.",
+  "For eleven, ten leaves ten, then one hundred leaves one. Two steps, so two digits, zero nine.": "11: 10 leaves 10, then 100 leaves 1. 2 steps, so 2 digits: 09.",
+  "Last, twenty-seven. Ten leaves ten, because twenty-seven doesn't fit, so the first digit is zero.": "Last, 27. 10 leaves 10, because 27 doesn't fit, so the first digit is 0.",
+  "One hundred ninety divided by twenty-seven is seven, remainder one. Back to one after three steps!": "190 divided by 27 is 7, remainder 1. Back to 1 after 3 steps!",
+  "The digits were zero, three, seven. So one over twenty-seven is zero point zero three seven, repeating.": "The digits were 0, 3, 7. So 1/27 = 0.037037…, repeating.",
+  "Multiply one over the number n by one thousand. One block jumps in front of the point, and the tail stays the same.": "Multiply 1/n by 1000. One block jumps in front of the point, and the tail stays the same.",
+  "Subtract one over n, and the tails cancel. Nine hundred ninety-nine over n equals K.": "Subtract 1/n, and the tails cancel: 999/n = K.",
+  "Three and nine also divide nine, so their blocks shrink to one digit. And one over one is just one.": "3 and 9 also divide 9, so their blocks shrink to 1 digit. And 1/1 is just 1.",
+  "Next comes twenty-seven. Thirty-seven works too, as zero point zero two seven, repeating, but it's bigger.": "Next comes 27. 37 works too, as 0.027027…, but it's bigger.",
+  "Twos and fives in n only delay the start. One over six is zero point one, then sixes forever.": "2s and 5s in n only delay the start: 1/6 = 0.1666…",
+  "It does, but one over three is zero point three, repeating. One digit, not three.": "It does, but 1/3 = 0.333… One digit, not 3.",
+  "Choice B, seven, repeats one four two eight five seven. That block has six digits.": "Choice B, 7, repeats 142857. That block has 6 digits.",
+  "Choice C, eleven, repeats just zero nine. That's two digits.": "Choice C, 11, repeats just 09. That's 2 digits.",
+  "Choice D, thirteen, repeats zero seven six nine two three. Six digits again.": "Choice D, 13, repeats 076923. 6 digits again.",
+  "Seven and thirteen divide six nines, nine hundred ninety-nine thousand, nine hundred ninety-nine. Not three nines!": "7 and 13 divide six nines, 999,999. Not three nines!",
+  "Your turn! Now find the smallest n where one over n has a repeating block of exactly four digits.": "Your turn! Now find the smallest n where 1/n has a repeating block of exactly 4 digits.",
+  "But blocks of one or two digits fit into four, too. Those values of n divide ninety-nine.": "But blocks of 1 or 2 digits fit into 4, too. Those n divide 99.",
+  "Check: one over one hundred one is zero point zero zero nine nine, repeating. Great job if you got it!": "Check: 1/101 = 0.00990099… Great job if you got it!",
+  "The big idea: for a three-digit block, n without its twos and fives divides nine hundred ninety-nine, but not nine.": "The big idea: for a 3-digit block, n without its 2s and 5s divides 999, but not 9.",
+  "Thirteen: ten, nine, twelve, three, four, then one. Another loop of six steps!": "13: 10, 9, 12, 3, 4, then 1. Another loop of 6 steps!",
+  "Grab a pencil tonight, divide one by forty-one, and count its block. Have fun with it!": "Grab a pencil tonight, divide 1 by 41, and count its block. Have fun with it!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Adele divides one by ninety-seven: ninety-six digits go by before it repeats!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. What is the smallest positive whole number n,",
+    "so that one over n has a repeating block of exactly three digits?",
+    "Choice A: three. Choice B: seven. Choice C: eleven. Choice D: thirteen. Choice E: twenty-seven."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Exactly three means the shortest block. One over nine is zero point one one one, repeating.",
+    "One one one repeats too, but the shortest block is just one digit. So nine doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: long division, choice by choice",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's divide one by each choice, smallest first, and watch only the remainders.",
+    "Each step, write a zero after the remainder and divide. Back to one? The digits start over.",
+    "Start with three. Ten divided by three is three, remainder one. One step, so a one-digit block."
+   ]
+  },
+  {
+   "id": "sol1-more",
+   "hold": 0.4,
+   "lines": [
+    "Now seven. Ten gives remainder three, thirty gives two, twenty gives six.",
+    "Sixty leaves four. Forty leaves five. Fifty leaves one. Six steps, so a six-digit block.",
+    "For eleven, ten leaves ten, then one hundred leaves one. Two steps, so two digits, zero nine.",
+    "Thirteen: ten, nine, twelve, three, four, then one. Another loop of six steps!"
+   ]
+  },
+  {
+   "id": "sol1-27",
+   "hold": 0.8,
+   "lines": [
+    "Last, twenty-seven. Ten leaves ten, because twenty-seven doesn't fit, so the first digit is zero.",
+    "One hundred divided by twenty-seven is three, remainder nineteen.",
+    "One hundred ninety divided by twenty-seven is seven, remainder one. Back to one after three steps!",
+    "The digits were zero, three, seven. So one over twenty-seven is zero point zero three seven, repeating.",
+    "Three, seven, eleven and thirteen all fail. So the smallest choice that works is…",
+    "Twenty-seven! Choice E."
+   ]
+  },
+  {
+   "id": "sol2-nines",
+   "chapter": "Solution 2: why nothing smaller works",
+   "hold": 0.4,
+   "lines": [
+    "Could a smaller number outside the choices work? Say the block K starts right after the point.",
+    "Multiply one over the number n by one thousand. One block jumps in front of the point, and the tail stays the same.",
+    "Subtract one over n, and the tails cancel. Nine hundred ninety-nine over n equals K.",
+    "So n times K is nine hundred ninety-nine. That means n must divide nine hundred ninety-nine!"
+   ]
+  },
+  {
+   "id": "sol2-divisors",
+   "hold": 0.4,
+   "lines": [
+    "Factor it. Nine hundred ninety-nine is twenty-seven times thirty-seven.",
+    "Its divisors are one, three, nine, twenty-seven, thirty-seven, one hundred eleven, three hundred thirty-three and nine hundred ninety-nine.",
+    "Three and nine also divide nine, so their blocks shrink to one digit. And one over one is just one.",
+    "Next comes twenty-seven. Thirty-seven works too, as zero point zero two seven, repeating, but it's bigger."
+   ]
+  },
+  {
+   "id": "sol2-twos",
+   "hold": 0.5,
+   "lines": [
+    "Twos and fives in n only delay the start. One over six is zero point one, then sixes forever.",
+    "They never change the block's length, they just make n bigger. So nothing below twenty-seven works.",
+    "Pick this way to be sure no number outside the choices sneaks in."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, three, is the trap of checking only that three divides nine hundred ninety-nine.",
+    "It does, but one over three is zero point three, repeating. One digit, not three.",
+    "Choice B, seven, repeats one four two eight five seven. That block has six digits.",
+    "Choice C, eleven, repeats just zero nine. That's two digits.",
+    "Choice D, thirteen, repeats zero seven six nine two three. Six digits again.",
+    "Seven and thirteen divide six nines, nine hundred ninety-nine thousand, nine hundred ninety-nine. Not three nines!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a four-digit block",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now find the smallest n where one over n has a repeating block of exactly four digits."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four-digit block: the answer",
+   "hold": 0.6,
+   "lines": [
+    "A block of four digits sits over four nines, nine thousand nine hundred ninety-nine. Without twos and fives, n divides it.",
+    "Factor it. Nine thousand nine hundred ninety-nine is ninety-nine times one hundred one.",
+    "But blocks of one or two digits fit into four, too. Those values of n divide ninety-nine.",
+    "So cross out the divisors of ninety-nine. The smallest divisor left is…",
+    "One hundred one!",
+    "Check: one over one hundred one is zero point zero zero nine nine, repeating. Great job if you got it!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: for a three-digit block, n without its twos and fives divides nine hundred ninety-nine, but not nine.",
+    "Grab a pencil tonight, divide one by forty-one, and count its block. Have fun with it!"
+   ]
+  }
+ ]
+}
