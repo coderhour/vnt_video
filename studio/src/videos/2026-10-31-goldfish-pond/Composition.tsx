@@ -492,7 +492,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 export const Thumb: React.FC = () => {
   const cell = 60, x = 40, y = 120;
   return (
-    <ThumbFrame chip="AMC 8 Practice" lines={['Think it\'s', <span style={{ color: C.red }}>10?</span>]}>
+    <ThumbFrame chip="AMC 8 Practice" lines={['Down to', <span style={{ color: C.red }}>80%?</span>]}>
       <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
         <rect x={x - 20} y={y - 20} width={10 * cell + 40} height={5 * cell + 40} rx={36} fill="rgba(76, 201, 240, 0.14)" stroke="rgba(76, 201, 240, 0.5)" strokeWidth={6} />
         {range(5).flatMap((r) =>

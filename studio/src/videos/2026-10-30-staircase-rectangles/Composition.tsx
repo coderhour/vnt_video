@@ -635,7 +635,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`2026-10-30-staircase-rectangles-thumb`, render.sh → poster.jpg): the 15-square staircase, no count.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={["Think it's", <span style={{ color: C.red }}>15?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={["Count them", <span style={{ color: C.red }}>all</span>]}>
     <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
       <Stair m={{ ox: 55, base: 600, u: 112, n: 5 }} />
     </svg>

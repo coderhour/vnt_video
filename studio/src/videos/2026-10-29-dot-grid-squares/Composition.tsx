@@ -534,10 +534,10 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 // YouTube thumbnail (`<slug>-thumb`, render.sh → poster.jpg): the 5×4 dot grid with a flat and a tilted square, no count.
 const TGRID = makeGrid(40, 95, 150);
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={["Think it's", <span style={{ color: C.red }}>20?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={["Spot them", <span style={{ color: C.red }}>all</span>]}>
     <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
       <Poly pts={sq(0, 1, 2).map(TGRID)} color={C.primary} fill={C.primary} progress={1} />
-      <Poly pts={boxSquare(2, 0, 2, 1).map(TGRID)} color={C.violet} fill={C.violet} progress={1} />
+      {/* no tilted square: it is the puzzle's key insight */}
       <Dots cols={COLS} rows={ROWS} at={TGRID} r={14} />
     </svg>
   </ThumbFrame>

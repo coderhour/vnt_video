@@ -463,7 +463,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`, render.sh → poster.jpg): the trap + the hill with the two speeds (km/h up, m/s down), no answer.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={["Think it's", <span style={{ color: C.red }}>24?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={["The whole", <span style={{ color: C.red }}>trip?</span>]}>
     <div style={{ position: 'relative', width: 680, height: 640 }}>
       <StageSize.Provider value={[680, 640]}>
         <Hill p={0.5} sc={0.7} tx={-30} ty={-95} />

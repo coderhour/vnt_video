@@ -560,7 +560,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 // YouTube thumbnail (`<slug>-thumb`, render.sh → poster.jpg): the question's ladder, box and wall with the given lengths, no answer.
 const TQ: Cfg = { ...Q, u: 17, ox: 130, oy: 570 };
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={["Think it's", <span style={{ color: C.red }}>15 ft?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={["Find its", <span style={{ color: C.red }}>length</span>]}>
     <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
       <Fig c={TQ} />
       <Label p={px(TQ, TQ.a + 0.5, 6)} text="12" color={C.primary} anchor="start" />

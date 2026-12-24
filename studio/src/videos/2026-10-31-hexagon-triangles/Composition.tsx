@@ -715,7 +715,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`2026-10-31-hexagon-triangles-thumb`, render.sh → poster.jpg): the trap + the hexagon cut into 24 small triangles, no answer.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={["Think it's", <span style={{ color: C.red }}>36?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={["Look", <span style={{ color: C.red }}>closer</span>]}>
     <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
       <Base T={mk(340, 320, 150)} />
     </svg>

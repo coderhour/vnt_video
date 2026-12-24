@@ -4,7 +4,8 @@ import { NUNITO } from './fonts';
 import { C } from './theme';
 
 // YouTube thumbnail frame, 1280×720 (registered as `<slug>-thumb` when a video's Composition.tsx exports `Thumb`).
-// Left: contest chip + a 2–5 word hook (the trap or the question in a few words). Right: the video's own figure, big.
+// Left: contest chip + a 2–5 word hook (the question in a few words, never "Think it's <trap>?": it rules the trap out
+// under a puzzle post). Right: the video's own figure, big, without the key insight (e.g. no tilted square on a dot grid).
 // Read at phone size (~160 px wide): no captions, no paragraph text, no choice row, never the answer.
 export const ThumbFrame: React.FC<{ chip: string; lines: React.ReactNode[]; children: React.ReactNode }> = ({ chip, lines, children }) => (
   <AbsoluteFill style={{ background: C.bg, fontFamily: NUNITO, color: C.ink, flexDirection: 'row' }}>

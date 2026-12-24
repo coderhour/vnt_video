@@ -701,7 +701,7 @@ export const Thumb: React.FC = () => {
   const p = mk(120, 455, 15);
   const o = p(CX, CY), a = p(0, 0);
   return (
-    <ThumbFrame chip="AMC 8 Practice" lines={[<span key="a" style={{ color: C.red }}>Think</span>, <span key="b" style={{ color: C.red }}>it&rsquo;s 15?</span>]}>
+    <ThumbFrame chip="AMC 8 Practice" lines={["Just", <span key="b" style={{ color: C.red }}>touching</span>]}>
       <svg viewBox="0 0 640 640" style={{ width: '100%', height: '100%' }}>
         <Fig p={p} w={W} h={H} cx={CX} cy={CY} r={R} u={15} wLabel="30" hLabel="25" />
         <Seg a={o} b={a} color={VIOLET} w={10} />

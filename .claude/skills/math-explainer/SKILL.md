@@ -308,8 +308,10 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   `ffmpeg -i video.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.8:level=false -ar 48000 -c:a aac -b:a 192k out.mp4`
 - **Thumbnail = `poster.jpg`** (uploaded as the YouTube thumbnail; it decides whether anyone clicks). Export a `Thumb`
   from `Composition.tsx` built on `lib/Thumb.tsx` `ThumbFrame` (example: `2026-11-01-incircle-radius-4`):
-  chip "AMC 8 Practice" / "AMC 10 Practice", a 2–5 word hook at 96 px (the trap in red: "Think it's 81?", or the
-  question in a few words: "How many squares?"), and the video's own figure, big, drawn with its helpers. Never the answer,
+  chip "AMC 8 Practice" / "AMC 10 Practice", a 2–5 word hook at 96 px (the question or the puzzle's object in a
+  few words, last word in red: "Spot them all", "Down to 80%?"; never "Think it's <trap>?": it rules the trap out, and the
+  thumb is the link preview under a Facebook puzzle post), and the video's own figure, big, drawn with its helpers, without
+  the key insight (no tilted square on a dot grid, no helper line that solves it). Never the answer,
   no captions, no paragraph text, no choice row. **Title and thumbnail are one unit: the thumb hook must not repeat the
   title's words** (same promise, different words: title "Equal Areas, One Cut: How Long Is It?" → thumb "Split It Fair?",
   not "How Long?"). At most 3–4 words on it; a 4th–5th word is a grey smear at feed size. `render.sh` renders it (`<slug>-thumb`, 1280×720) into `poster.jpg`;

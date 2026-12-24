@@ -737,7 +737,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 // YouTube thumbnail (`<slug>-thumb`, render.sh → poster.jpg): the hoop and the small ring at its start, radii marked, no answer.
 const TM = plane(340, 320, 28);
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={["Think it's", <span style={{ color: C.red }}>5 turns?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={["Count the", <span style={{ color: C.red }}>spins</span>]}>
     <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
       <Hoop m={TM} unit={28} R={R} />
       <Ring m={TM} unit={28} r={r} p={pose(R, r, 'inside', 0)} />
