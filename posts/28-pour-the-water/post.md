@@ -5,7 +5,7 @@ Answer: **4**. Trap: **6** (scaling by the radius (6 is 1.5 × 4), when the floo
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 28`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 7th-grade math question most adults get wrong 🤔

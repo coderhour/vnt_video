@@ -5,7 +5,7 @@ Answer: **21**. Trap: **1** (working left to right: 20 + 20 = 40, × 0 = 0, + 1 
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 05`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 5th-grade math question most adults get wrong 🤔
@@ -37,6 +37,9 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > Answer: 21, not 1! Multiply before you add, so 20 × 0 = 0 comes first. Then 20 + 0 + 1 = 21.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=05-times-zero
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：21，不是1！先乘除后加减，先算 20 × 0 = 0，再算 20 + 0 + 1 = 21。

@@ -330,8 +330,15 @@ In `studio/src/videos/<slug>/Composition.tsx`:
   **Title** (≤ 60 chars, hook first): `<hook> | <Contest> <topic in search words>`. Desktop search cuts at ~60,
   so past that the search words at the end disappear exactly where they matter; the hook should read on its own in ~40
   (mobile feed). Write 5 title + thumb-hook pairs, pick the best, and say in one line why it beat the runner-up. At most
-  one ALL-CAPS word. A number or a name from the problem beats an adjective ("Seven Stairs", not "Tricky Stairs"). The hook = the short's title idea
-  (the trap or the puzzle: "Think It's 81?", "Circles Through 9 Dots: It's Not 76!"); the end = what a parent types
+  one ALL-CAPS word. A number or a name from the problem beats an adjective ("Seven Stairs", not "Tricky Stairs"). The hook never rules out the trap
+  ("Not 76!", "It's NOT 2:1", "Isn't Flat" half-spoil the guess the viewer was about to make; published titles keep theirs).
+  Pick one of these hook patterns, a different one from the previous video in `challenges.py --order` / publish order
+  (shorts and formula videos use the same list):
+  1. challenge: "Can You Count the Circles Through 9 Dots?"  2. two choices, the trap and the answer, in either order:
+  "5 or 6? How Many Turns Does the Ring Make?"  3. doubt: "How Many Turns? Count Again Before You Answer"
+  4. looks easy: "It Looks Easy: How Many Squares in a 3×3 Grid?"  5. time: "Can You Solve This Ladder Puzzle in 30 Seconds?"
+  6. shortcut: "The 10-Second Trick for This Triangle"  7. named trap: "The Fence Post Trap: How Many Posts?"
+  8. bare puzzle: "9 Dots. How Many Circles?". Lead with the problem's object; the end = what a parent types
   ("AMC 10 Geometry", "AMC 8 Counting"). Phone and suggested-video views show only ~40 chars, so the hook goes first
   (on 2026-11-18 all published titles moved from "<Contest> Practice: …" to this). Never the answer, no "Level N".
   **Description**: line 1 = the question as a hook (no method, no answer, no invented statistic); line 2 =

@@ -5,7 +5,7 @@ Answer: **the penny**. Trap: **$1,000,000** (after 20 days the penny is only $5,
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 14`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 4th-grade math question most adults get wrong 🤔

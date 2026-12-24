@@ -5,7 +5,7 @@ Answer: **42**. Trap: **12** (scaling the area like a length (6 is 1.5 × 4, so 
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 31`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > An 8th-grade math question most adults get wrong 🤔

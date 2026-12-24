@@ -89,8 +89,9 @@ short breaks every other builder's stills and renders. Keep it safe:
              "description": "<1–2 lines>\n\nFull lesson with two solutions and every trap: {full_video_url}\n\n#math #amc10 #mathpuzzle",
              "challenge": N, "tags": ["AMC 8", "Math Challenge", "MathTok", "Math Puzzle"], "posts": []}
    ```
-   The **title** (≤ 60 chars before ` #Shorts`) puts the trap hook first, then the topic in search words
-   ("Think it's 81? Triangle around a radius-4 circle #Shorts"), never the answer.
+   The **title** (≤ 60 chars before ` #Shorts`) puts the hook first, then the topic in search words
+   ("Can You Find the Triangle Around This Circle? #Shorts"), never the answer and never "Not <trap>!": pick from the
+   8 hook patterns in math-explainer's **Title** rule, not the same one as the long video's title or the previous short.
    `challenge` = the short's number in its own series: AMC 8 and AMC 10 are separate series; a zh short reuses the number of its English twin (`<slug>-zh` ↔ `<slug>`),
    numbered in planned posting order, so a new short gets its level's highest number + 1. `tags` are the TikTok hashtags.
    Keep the `{full_video_url}` token: publishing fills it with the full video's YouTube link. The API can't set a

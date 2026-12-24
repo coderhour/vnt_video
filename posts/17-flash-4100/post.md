@@ -6,7 +6,7 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu.
 **Day 1 on Facebook / YouTube: post `question-en.gif` instead of the PNG** (the numbers flash one at a time; test whether it animates: Facebook turns GIFs into looping video). Xiaohongshu: the PNG. Re-render: `python3 posts/cards.py 17`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 3rd-grade math question most adults get wrong 🤔

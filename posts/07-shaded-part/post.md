@@ -5,7 +5,7 @@ Answer: **1/8**. Trap: **1/4** (seeing 4 pieces and saying 1/4, but the pieces a
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 07`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 4th-grade math question most adults get wrong 🤔
@@ -37,6 +37,9 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > Answer: 1/8, not 1/4! The 4 pieces aren't the same size. The right half is cut in half (1/4), and that quarter is cut in half again: 1/2 × 1/2 × 1/2 = 1/8.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=07-shaded-part
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：1/8，不是1/4！这4块不一样大。右半边再分一半是1/4，这1/4再分一半是1/8：1/2 × 1/2 × 1/2 = 1/8。

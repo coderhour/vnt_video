@@ -8,15 +8,18 @@ Answer: **30**. Trap: **20** (counting only the straight squares and missing the
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 20`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 6th-grade math question most adults get wrong 🤔
 >
 > 20 dots in 4 rows of 5. How many squares have all 4 corners on dots? Every size, tilted ones too! 🔲
 >
-> Comment your answer, then try it on your kids or grandkids 👇
+> Comment your answer, then try it on your kids or grandkids. Answer video in the first comment 👇
 > #math #puzzle #parenting #homeschool
+
+**Facebook first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/20-dot-grid-squares
 
 **YouTube Posts** (image post, `question-en.png`):
 > 6th-grade math, and most adults get it wrong: 20 dots in 4 rows of 5. How many squares have all 4 corners on dots? Every size, tilted ones too! 🔲 Comment your answer, then try it on your kids. Solution tomorrow 👇
@@ -36,10 +39,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
-> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/20-dot-grid-squares
->
-> Most people say 20. It's not 20! Did you get it? 🤔
+**Facebook**: nothing (the first comment already links the answer video).
 
 **YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 30, not 20! Straight squares: 12 small, 6 of size 2 and 2 of size 3 make 20. But squares can stand on a corner: 6 small tilted ones (like a diamond in a 2 × 2 box) and 4 bigger tilted ones (in a 3 × 3 box). 20 + 6 + 4 = 30.

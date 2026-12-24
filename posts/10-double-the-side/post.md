@@ -5,7 +5,7 @@ Answer: **4 times**. Trap: **2 times** (doubling the area because the side doubl
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 10`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 5th-grade math question most adults get wrong 🤔
@@ -37,6 +37,9 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > Answer: 4 times, not 2! The small square is 3 × 3 = 9 cm², the big one 6 × 6 = 36 cm² = 4 × 9. Both the length and the width double: 2 × 2 = 4.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=10-double-the-side
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：4倍，不是2倍！小正方形 3 × 3 = 9 平方厘米，大正方形 6 × 6 = 36 平方厘米 = 4 × 9。长和宽都变成2倍：2 × 2 = 4。

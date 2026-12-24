@@ -5,7 +5,7 @@ Answer: **28 minutes**. Trap: **24 minutes** (doubling 12 because the pieces dou
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 09`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 4th-grade math question most adults get wrong 🤔
@@ -37,6 +37,9 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > Answer: 28 minutes, not 24! 4 pieces need only 3 cuts, so each cut takes 12 ÷ 3 = 4 minutes. 8 pieces need 7 cuts: 7 × 4 = 28 minutes.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=09-cutting-a-log
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：28分钟，不是24分钟！锯成4段只要锯3刀，每刀 12 ÷ 3 = 4 分钟。锯成8段要锯7刀：7 × 4 = 28 分钟。

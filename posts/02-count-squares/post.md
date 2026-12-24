@@ -5,7 +5,7 @@ Answer: **14**. Trap: **9** (counting only the small squares).
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 02`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 3rd-grade math question most adults get wrong 🤔
@@ -37,6 +37,9 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > Answer: 14, not 9! There are 9 small squares, 4 medium 2×2 squares and 1 big 3×3 square: 9 + 4 + 1 = 14.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=02-count-squares
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：14个，不是9个！9个小正方形，4个 2×2 的中正方形，1个 3×3 的大正方形：9 + 4 + 1 = 14。

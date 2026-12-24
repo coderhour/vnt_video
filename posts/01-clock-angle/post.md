@@ -5,7 +5,7 @@ Answer: **75°**. Trap: **90°** (forgetting that the hour hand has moved past t
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 01`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 4th-grade math question most adults get wrong 🤔
@@ -37,6 +37,9 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > Answer: 75°, not 90°! In 30 minutes the hour hand moves halfway from 3 to 4, which is half of 30° = 15°. So 90° − 15° = 75°.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=01-clock-angle
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：75°，不是 90°！30分钟里时针从3走到3和4的正中间，走了30°的一半 = 15°，所以 90° − 15° = 75°。

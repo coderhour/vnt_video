@@ -90,6 +90,7 @@ explain every wrong choice of a multiple-choice example, direction words match t
 - **Title** (≤ 70 chars, hook first): `<the short's trap/question> | <Contest> <Formula name> Formula`,
   e.g. `Up 20%, Then Down 20%: Back to Start? | AMC 8 Percent Formula`. Not "Core Formula: … — Proof + 3 Problems":
   102 identical-looking titles read as a catalogue, and "Core Formula" is our label, not a search term.
+  The hook follows math-explainer's **Title** rule: one of its 8 patterns, rotated in challenge order, never "Not <trap>!".
 - **Description** line 1: the hook question; line 2: `Free <Contest> skill check: https://vantee.ai/math-coach`; a blank line;
   then `<Contest> core formula: <formula name>, with a visual proof and AMC-style practice problems (basic to hard).`
   Then 2–3 kid-friendly lines, the chapter list from `tts.py`, then the same footer as the guide videos:

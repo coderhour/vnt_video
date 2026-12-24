@@ -8,15 +8,18 @@ Answer: **35 ft**. Trap: **15** (stopping at the box: 9-12-15 is only the piece 
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 33`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > An 8th-grade math question most adults get wrong 🤔
 >
 > A box 12 ft tall and 12 ft deep sits against a wall. A ladder's foot is 9 ft from the box; it touches the box's top outer edge and reaches the wall. How long is the ladder? 🪜
 >
-> Comment your answer, then try it on your kids or grandkids 👇
+> Comment your answer, then try it on your kids or grandkids. Answer video in the first comment 👇
 > #math #puzzle #parenting #homeschool
+
+**Facebook first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/33-ladder-over-box
 
 **YouTube Posts** (image post, `question-en.png`):
 > 8th-grade math, and most adults get it wrong: A box 12 ft tall and 12 ft deep sits against a wall. A ladder's foot is 9 ft from the box; it touches the box's top outer edge and reaches the wall. How long is the ladder? 🪜 Comment your answer, then try it on your kids. Solution tomorrow 👇
@@ -36,10 +39,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
-> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/33-ladder-over-box
->
-> Most people say 15. It's not 15! Did you get it? 🤔
+**Facebook**: nothing (the first comment already links the answer video).
 
 **YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 35 ft, not 15! 9-12-15 is only the piece up to the box. The ladder keeps the same slope, rising 12 ft for every 9 ft across. The wall is 9 + 12 = 21 ft from the foot, so it meets the wall 28 ft up. Length: 21² + 28² = 35².

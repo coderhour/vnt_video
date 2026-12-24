@@ -5,7 +5,7 @@ Answer: **5¢**. Trap: **10¢** (taking $1.10 − $1.00, which makes the bat onl
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 03`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 6th-grade math question most adults get wrong 🤔
@@ -37,6 +37,9 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 > Answer: 5¢, not 10¢! If the ball is 10¢, the bat is $1.10 and the total is $1.20. With a 5¢ ball, the bat is $1.05: $1.05 − 5¢ = $1.00 more, and 5¢ + $1.05 = $1.10.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Facebook only**: add this line at the end of the answer:
+> Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?utm_source=facebook&utm_medium=social&utm_campaign=03-bat-and-ball
 
 **Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
 > 答案：0.05元，不是0.10元！如果球是0.10元，球拍就是1.10元，加起来1.20元。球0.05元、球拍1.05元：贵1元，加起来正好1.10元。

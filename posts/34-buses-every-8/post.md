@@ -8,15 +8,18 @@ Answer: **9 buses**. Trap: **5** (40 ÷ 8 = 5 counts only the buses that leave B
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 34`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 5th-grade math question most adults get wrong 🤔
 >
 > Buses leave town A and town B every 8 minutes, at the same times. Each trip takes 40 minutes. Jo rides from A to B. How many buses going the other way does she pass on the road? 🚌
 >
-> Comment your answer, then try it on your kids or grandkids 👇
+> Comment your answer, then try it on your kids or grandkids. Answer video in the first comment 👇
 > #math #puzzle #parenting #homeschool
+
+**Facebook first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/34-buses-every-8
 
 **YouTube Posts** (image post, `question-en.png`):
 > 5th-grade math, and most adults get it wrong: Buses leave town A and town B every 8 minutes, at the same times. Each trip takes 40 minutes. Jo rides from A to B. How many buses going the other way does she pass on the road? 🚌 Comment your answer, then try it on your kids. Solution tomorrow 👇
@@ -36,10 +39,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
-> 🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/34-buses-every-8
->
-> Most people say 5. It's not 5! Did you get it? 🤔
+**Facebook**: nothing (the first comment already links the answer video).
 
 **YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 > Answer: 9, not 5! 40 ÷ 8 = 5 only counts buses that leave B during her trip. When Jo leaves, 4 buses from B are already on the road (they left 8, 16, 24 and 32 minutes ago). 4 + 5 = 9.
