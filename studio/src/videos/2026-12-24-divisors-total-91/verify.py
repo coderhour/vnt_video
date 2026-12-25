@@ -34,7 +34,7 @@ assert len(sol) == 1; ANSWER = sol[0]
 assert ANSWER == 36 == int(CH[CI]) and CH == ["18", "24", "36", "48", "54"]
 assert [1 + 2 + 4, 3 + 6 + 12, sig(12)] == [7, 21, 28] and 7 * 4 == 28
 assert all(sig(2**a * 3**b) == twos[a] * threes[b] for a in range(7) for b in range(5))
-says("sol1-match", "Twos totals: " + ", ".join(w(t) for t in twos if t < 91) + ".", "Threes totals: " + ", ".join(w(t) for t in threes if t < 91) + ".")
+says("sol1-match", "Those sums are " + ", ".join(w(t) for t in twos[:5]) + ", and " + w(twos[5]) + ".", "The totals: " + ", ".join(w(t) for t in threes if t < 91) + ".")
 assert 91 not in twos + threes
 fp = lambda n: [(a, n // a) for a in range(1, n + 1) if n % a == 0 and a <= n // a]
 assert fp(91) == [(1, 91), (7, 13)] and 7 in twos and 13 in threes and 13 not in twos and 7 not in threes

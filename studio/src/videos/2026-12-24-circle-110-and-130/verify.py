@@ -62,7 +62,7 @@ for k in range(1, 240):
     assert isclose(ang(P(110), P(t), P(-130)), f["aoc"] / 2, abs_tol=1e-6)
 # traps
 assert isclose(ch[0], f["p2"]) and isclose(ch[1], f["p1"]) and isclose(ch[2], 110 / 2) and isclose(ch[2], f["C"]) and isclose(ch[4], f["aoc"])
-said(f"choice c, {w(110/2)}, is what you'd get if you cut angle a o b in half"); said("it's angle a c b")
+said(f"choice c, {w(110/2)}, is what you get if you cut angle a o b in half"); said("it's angle a c b")
 said(f"choice e, {w(f['aoc'])}, is angle a o c")
 # variant
 v = fig(100, 120)

@@ -83,6 +83,6 @@ s70 = free(70, (2, 5))
 sev70 = [n for n in s70 if n % 7 == 0]
 assert len(s70) * 3 == b and len(sev70) * 3 == b - c and len(sev70) == 4 and b - c == 12
 say("variant-answer", f"so {a} stay", f"A fifth of {a} is {a-b}, so {b} stay", f"2 times 5 times 7 is {2*5*7}", f"{M} is {M//70} blocks of 70", f"Each has {len(s70)} left", lst(sev70),
-    f"3 times {len(sev70)} is twelve", f"{b} minus {b-c} leaves", f"{c} numbers")
+    f"3 times {len(sev70)} is 12", f"{b} minus {b-c} leaves", f"{c} numbers")
 assert not any(re.search(rf"\b{c}\b", x) for s in ("variant", "try2") for x in SC[s]) and not any(re.search(rf"\b{c}\b", x) for x in SC["variant-answer"][:5])
 print("ok", ans, c)

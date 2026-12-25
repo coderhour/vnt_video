@@ -26,7 +26,7 @@ assert len(H) == CH[Q['correct_index']] == 15 and len(Z) == 9 and len(F) == 6
 has('sol1-answer', 'nine plus six', say(len(H)) + ' numbers')
 assert [(n // 100, n // 10 % 10) for n in Z] == [(h, 10 - h) for h in range(1, 10)]
 assert F == [55, 145, 235, 325, 415, 505]
-has('sol1-five', *map(short, F))
+has('sol1-five', *map(say, F))
 assert 325 in H and ds(330) == 6 and 330 % 5 == 0
 # solution 2: rows by hundreds digit
 R = {h: [n for n in H if n // 100 == h] for h in range(10)}
