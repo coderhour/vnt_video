@@ -59,7 +59,7 @@ say('sol1-row', 5, 'Row {} has {} more, so it ends at {}', 64, 64, end(64)); ass
 say('sol1-row', 6, 'jump is {}. {} plus {} is', 64, 2026, 64); say('sol1-row', 7, '{}.', 2026 + 64)
 say('sol2', 2, 'Row {} ends at {}. {} is {} more, so it\'s in place {} of row {}', 63, end(63), 2026, 2026 - end(63), pos[2026][1], 64)
 say('sol2', 3, 'place {} of row {}', *pos[KEY][::-1]); say('sol2', 4, 'Row {} ends at {}. {} more is {}', 64, end(64), 10, end(64) + 10)
-say('traps', 1, 'B, {}, adds {}', 2026 + 63, 63); say('traps', 2, 'D, {}, adds {}', 2026 + 65, 65)
+say('traps', 1, 'B, {}, adds {}', 2026 + 63, 63); say('traps', 2, 'D, {}, comes from adding {}', 2026 + 65, 65)
 say('traps', 3, '{} is in row 3, and {} plus 3 is {}', 5, 5, below(5)); say('traps', 4, 'E, {}, is what you\'d get if you added {} twice', 2026 + 128, 64)
 say('traps', 5, 'Row {} ends at {}', 65, end(65)); assert 2154 > end(65)
 assert pos[2088] == (65, 8) and below(2024) == 2088; say('traps', 6, 'A, {}, is', 2088); say('traps', 6, 'below {}', 2024)

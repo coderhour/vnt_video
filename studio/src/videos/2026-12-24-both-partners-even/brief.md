@@ -32,4 +32,4 @@ Partner cards: two cards joined by a "×", left labelled d, right "partner". Eve
 A 6 counts pairs · B 8 forgets zero 3s · D 18 lets d take all three 2s · E 24 checks nothing.
 
 ## Thumb
-Chip "AMC 8 Practice", hook **"Both Even?"**. Figure: 360 splitting into two blank cards with "?" on each. No pairs, no count.
+Chip "AMC 8 Practice", hook **"Fair Share?"** (was "Both Even?", which repeats the title). Figure: 360 splitting into two blank cards with "?" on each. No pairs, no count.

@@ -26,7 +26,7 @@ a, lo, H = solve(6, 5, 4, 25); ch = [3, 9, 10, 11, 15]
 assert a == ch[2] == 10; said('Three, nine, ten', *map(w, ch)); said('Ten coins!')
 assert lo[9] == (21, (6, 3, 0)) and lo[10][0] == 26
 assert max(h[0] for h in H if h[1] < 25) == 9
-said('Now nickels', *[w(6 + 5 * i) for i in (1, 2, 3)]); said('A fourth nickel', w(26)); said('Six pennies and three nickels', w(9), w(lo[9][0])); said('Now add one more', w(lo[10][0]))
+said('Now add nickels', *[w(6 + 5 * i) for i in (1, 2, 3)]); said('A fourth nickel', w(26)); said('Six pennies and three nickels', w(9), w(lo[9][0])); said('Now add one more', w(lo[10][0]))
 tot = 6 + 25 + 40; assert tot == 71; said('All fifteen coins', w(tot))
 hi = lambda k: max(h[1] for h in H if h[0] == k)
 assert (hi(5), hi(6)) == (45, 50) == (4 * 10 + 5, 4 * 10 + 2 * 5) and tot - hi(5) == 26 and tot - hi(6) == 21

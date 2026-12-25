@@ -32,5 +32,5 @@ Shared visual: column addition, 3 tiles over 3 tiles over a sum row. End digits 
 "ends add to 8", middle 4, 101, 20: not before the pause. The winners (147 …) not before sol1-count. 7 only as a chip before sol1-count L5, never as a running counter. 645 not before variant; 174 … 471 not before variant-answer L4.
 
 ## Thumb
-Hook "Which Numbers Fit?". Chip "AMC 8 Practice". The stack with "?" tiles over the sum 8 8 8. No middle 4, no pair, no answer.
+Hook "What Fits Here?". Chip "AMC 8 Practice". The stack with "?" tiles over the sum 8 8 8. No middle 4, no pair, no answer.
 Title: "Flip It, Add It, Get 888: How Many? | AMC 8 Number Theory".

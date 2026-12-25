@@ -33,7 +33,7 @@ pairs = [(a, 10 - a) for a in range(1, 10) if a < 10 - a]; assert {L[:2] for L i
 say(", ".join(f"{w(a)} and {w(b)}" for a, b in pairs))
 for a, b in pairs:
     m = max((L for L in A if L[:2] == (a, b)), key=lambda L: L[-1])
-    assert m[2:4] == (b + 1, b + 2); say(f"After {w(b)} come {w(b + 1)} and {w(b + 2)}"); say(w(m[-1]))
+    assert m[2:4] == (b + 1, b + 2); say(f"After {w(b)} come {w(b + 1)} and {w(b + 2)}" if b != 6 else "After six, seven and eight come next"); say(w(m[-1]))
     print(a, b, m)
 # traps
 assert 60 - (5 + 5 + 6 + 7) == 37; say("five and five, then six and seven", TRAPS)

@@ -37,7 +37,7 @@ says('sol1-primes', ', '.join(f'{w(n)} has {w(k)}' for n, k in list(cnt[2].items
      ', '.join(f'{w(n)} has {w(k)}' for n, k in list(cnt[3].items())[:-1]) + f', and nine has {w(cnt[3][9])}. that\'s {w(tot[3])} threes', 'five and ten have one five each')
 assert cnt[5] == {5: 1, 10: 1} and cnt[7] == {7: 1}
 h = {p: k // 2 for p, k in tot.items()}; assert prod(p ** k for p, k in h.items()) == ans
-says('sol1-half', f'{w(tot[2])} twos let m have {w(h[2])}. {w(tot[3])} threes let m have {w(h[3])}. two fives let m have {w(h[5])}')
+says('sol1-half', f'{w(tot[2])} twos let the number m have {w(h[2])}. {w(tot[3])} threes let the number m have {w(h[3])}. two fives let the number m have {w(h[5])}')
 says('sol1-build', f'four twos multiply to {w(2 ** h[2])}, and two threes multiply to {w(3 ** h[3])}', f'sixteen times nine is {w(16 * 9)}', w(ans) + ', choice d')
 assert 144 * 5 == ans
 # Solution 2: every factor 1..10 used exactly once
@@ -51,7 +51,7 @@ def m(**c): t = {2: tot[2], 3: tot[3]}; t.update({int(k[1:]): x for k, x in c.it
 evens = sum(n % 2 == 0 for n in range(1, 11)); thr = sum(n % 3 == 0 for n in range(1, 11))
 assert m(p2=evens) == CH[0] and evens == 5 and m(p3=thr) == CH[1] and thr == 3 and m(p2=tot[2] - 1) == CH[2] and tot[2] - 1 == 7
 assert val(CH[4], 2) == 5 and P % CH[4] ** 2
-says('traps', *(f"choice {'abcde'[i]}, {w(CH[i])}" for i in (0, 1, 2, 4)), f'{w(evens)} twos would let m have only {w(evens // 2)}', f'{w(thr)} threes would let m have only {w(thr // 2)}', 'seven twos would let m have only three')
+says('traps', *(f"choice {'abcde'[i]}, {w(CH[i])}" for i in (0, 1, 2, 4)), f'{w(evens)} twos would let the number m have only {w(evens // 2)}', f'{w(thr)} threes would let the number m have only {w(thr // 2)}', 'seven twos would let the number m have only three')
 
 # Variant: stop at nine
 Q = factorial(9); v = big(Q); assert v == 72 == 2 ** 3 * 3 ** 2 and [val(Q, p) for p in (2, 3, 5, 7)] == [7, 4, 1, 1]

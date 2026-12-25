@@ -44,7 +44,7 @@ assert next(x for x in range(9) if (x+3) % 2 == 0 and x % 3 == 0) == next(y for 
 said('threes', 8, 'times', 27, ', or', n)
 t = {c: (icb(c), isq(24*c)) for c in CH}
 assert t == {6: (False, True), 36: (False, False), 54: (False, True), 216: (True, True), 1296: (False, False)}
-said('traps', 24, 'times', 6, 'is', 24*6); assert isq(36) and 54 == 2 * 3**3 and 1296 == 6*n; said('traps', 1296, ', is what you\'d get if you gave six times n')
+said('traps', 24, 'times', 6, 'is', 24*6); assert isq(36) and 54 == 2 * 3**3 and 1296 == 6*n; said('traps', 1296, ', is what you\'d get from six times the answer')
 for c, l in zip(CH, 'ABCDE'):  # every wrong choice is explained under its own letter
     if c != n: assert say('Choice ' + l + ',', c).lower() in SC['traps'].lower(), (l, c)
 v = next(n for n in range(1, 10**4) if icb(n) and isq(20*n)); assert v == 125 and 20*v == 2500 == 50*50

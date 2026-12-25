@@ -47,13 +47,13 @@ def run(a, b, start_a, start_b):
 
 c, m, h, ans, log = run(40, 60, 8, 9)
 assert (c, m, h) == (11, 120, 13) and ans == choices[correct_index] == 200
-said("question", "at eight in the morning and drives at forty", "at nine and follows on the same road at sixty")
+said("question", "at eight, car a leaves home. it drives forty", "at nine and follows on the same road at sixty")
 said("sol1-chase", f"at nine, car a has driven one hour, so it's {w(log[9][0])} miles", f"at ten, a is at {w(log[10][0])} miles, and b is at {w(log[10][1])}",
      f"at eleven, a is at {w(log[11][0])}. b has driven {w(c-9)} hours at sixty"); assert log[9][1] == 0 and log[11][0] == log[11][1]
 said("sol1-home", f"it's {w(m)} miles from home", f"{w(m)} over sixty is {w(m/60)} hours", f"home at {w(h-12)} in the afternoon", f"is {w(h-8)} hours", f"{w(ans)} miles from home!")
 gap, gain = 40 * (9 - 8), 60 - 40; out = F(gap, gain); assert out == c - 9
 said("sol2", f"a is {w(gap)} miles ahead", f"sixty minus forty: {w(gain)} miles", f"{w(gap)} over {w(gain)} is {w(out)} hours", f"that's {w(2*out)} hours for b",
-     f"four times forty: {w(2*out*40)} miles", f"that's {w(2*out*40+gap)}")
+     f"four times forty. that's {w(2*out*40)} miles", f"that's {w(2*out*40+gap)}")
 # traps
 assert [m, (h-9)*40, F(9, 2)*40, 2*m] == [choices[0], choices[1], choices[2], choices[4]]
 said("traps", f"{w(m)} is where b catches a", f"{w(h-c)} more hours after that, so it gets {w((h-c)*40)} miles farther", f"{w((h-9)*40)}? that's", f"only b's {w(h-9)} hours", f"drives for {w(h-8)}",

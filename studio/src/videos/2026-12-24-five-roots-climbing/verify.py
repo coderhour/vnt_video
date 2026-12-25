@@ -100,7 +100,7 @@ assert [r[1] for r in V.values()] == [2, 3, 4, 5, 6] and [r[2] for r in V.values
 VAR = [('root', 2, 3), ('root', 3, 6), ('root', 4, 10)]; vans = big(VAR); assert vans == VAR[1]
 assert [up(r, 12) for r in VAR] == [(6, 729), (4, 1296), (3, 1000)]
 check({
-    'intro': {0: [5, 5]},
+    'intro': {0: [5]},
     'question': {1: [5], 2: [a, b, c], 3: [d, e], 4: [5]},
     'asked': {0: [d, d[1], d[2]]},
     'sol1-ab': {0: [2], 1: [2], 2: [a[1], b[1], 6], 3: [6, 3, 2, (2, 3), 8], 4: [6, 2, 3, 3, (3, 2), 9], 5: [9, 8]},

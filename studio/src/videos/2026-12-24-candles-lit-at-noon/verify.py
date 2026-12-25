@@ -43,11 +43,11 @@ said("the first has {} parts left, and the second has {}", first[1], second[1]);
 said("it's {} and {}. Six is twice three", first[3], second[3]); assert second[3] == 2 * first[3] and [h for h in range(4) if second[h] == 2 * first[h]] == [3]
 assert all(12 - 2 * F(x, 7) == 2 * (12 - 3 * F(x, 7)) if x == 21 else 2 * (12 - 3 * F(x, 7)) == 24 - 6 * F(x, 7) for x in range(29)); said("becomes {} minus six t", 24); said("Four t is twelve, so t is three")
 # traps
-assert first[2] * 2 == 12 and CH[1] == 120; said("{} parts to {}", second[2], first[2])
+assert first[2] * 2 == 12 and CH[1] == 120; said("{} parts against {}", second[2], first[2])
 assert CH[4] == 240 and first[4] == 0 and second[4] == 4; said("The second has {} parts", second[4])
 assert F(12, 3 + 2) * 60 == CH[2] == 2 * 60 + 24; said("{} parts an hour", 5); said("two hours and twenty-four minutes")
 assert CH[0] == 60 and second[1] == 10 and 2 * first[1] == 18
 # variant: 5 h and 10 h, three times, lit at 6 p.m.
 v = times(5, 10, 3); assert v == 240 and 6 + v / 60 == 10
-said("it's {} parts and {}. Not three times yet", 10 - 2 * 3, 10 - 3); said("it's {} parts and {}. Six is three times two", 10 - 2 * 4, 10 - 4); said("Ten p.m.")
+said("it's {} parts, and {}. Not three times yet", 10 - 2 * 3, 10 - 3); said("it's {} parts, and {}. Six is three times two", 10 - 2 * 4, 10 - 4); said("Ten o'clock")
 print("ok", t, v)

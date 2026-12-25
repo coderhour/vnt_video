@@ -24,7 +24,7 @@ P = [(n // 100, n % 10) for n in W]; assert all(n // 10 % 10 == 4 for n in W)
 f = lambda p: f"{p[0]} and {p[1]}"
 said("sol1-count", ", ".join(map(f, P[:4])) + "."); said("sol1-count", f"{f(P[4])}, {f(P[5])}, and {f(P[6])}.")
 said("sol2", f"A total of 8 gives {101*8}. 18 would give {101*18}"); said("sol2", f"{888-808} is left over, and that's 20 times {80//20}")
-said("sol2", f"{100+1} times the end digits' total, plus {10+10} times the middle digit"); assert all(20*b % 10 == 0 for b in range(10)) and [t for t in range(2, 19) if 101*t % 10 == 8] == ends
+said("sol2", f"{100+1} times the total of the end digits, plus {10+10} times the middle digit"); assert all(20*b % 10 == 0 for b in range(10)) and [t for t in range(2, 19) if 101*t % 10 == 8] == ends
 # traps
 C = [n for n in S3 if n + rev(n) == 888]; assert len(C) == CH[2] == 8 and set(C) - set(W) == {840}; said("traps", "840 plus 48 does make 888")
 D = [n for n in range(1000) if n + int(f"{n:03d}"[::-1]) == 888]; assert len(D) == CH[3] == 9 and min(D) == 48; said("traps", "like 048")

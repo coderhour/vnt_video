@@ -41,7 +41,7 @@ def meet(a, b, sb, sc):
 H = F(1, 2)
 t, d, ans = meet(50, 60, H, 1)
 assert (t, d) == (3, 150) and ans == choices[correct_index] == 75
-said("question", "at noon at fifty", "at twelve thirty, on the same road, at sixty", "leaves at one o'clock")
+said("question", "at noon, driving fifty", "at twelve thirty, on the same road, at sixty", "leaves at one o'clock")
 lead, gain = 50 * H, 60 - 50
 said("sol1-catch", f"half of fifty is {w(lead)}, so it's {w(lead)} miles ahead", f"gains {w(gain)} miles every hour", f"{w(lead)} over {w(gain)} is {w(t-H)} hours", f"brings us to {w(t)} o'clock",
      f"{w(t)} hours at fifty: {w(d)} miles", f"two hours is {w(120)} miles, and half an hour is {w(30)}"); assert 2*60 + 30 == d and (t-H)*60 == d and lead/gain == t-H

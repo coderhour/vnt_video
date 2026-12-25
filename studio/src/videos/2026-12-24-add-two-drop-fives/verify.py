@@ -23,7 +23,7 @@ def seq(a, b, n):
     return L
 A = seq(1, 2, 400); ans = sum(A[:100]); assert ans == CH[CI] == 200
 words = lambda xs: ', '.join(W(x) for x in xs)
-said('question', *CH); said('sol1-list', words(A[:4]), words(A[10:20]))
+said('question', *CH); said('sol1-list', words(A[:3]) + ', then ' + W(A[3]), words(A[10:20]))
 assert A[:10] == [1, 2, 3, 0, 3, 3, 1, 4, 0, 4] and A[20:22] == A[:2]
 assert all(A[i] == A[i + 20] for i in range(380)) and not any(A[p:p + 2] == A[:2] for p in range(1, 20))
 assert (sum(A[:10]), sum(A[10:20]), sum(A[:20])) == (21, 19, 40) and 100 == 5 * 20

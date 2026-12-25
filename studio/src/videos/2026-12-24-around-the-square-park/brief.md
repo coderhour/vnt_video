@@ -36,4 +36,4 @@ Choices A-E: 34, 36, 52, 64, 70.
 B 36 = 6 × 6, only the routes through the park's middle. C 52 = 70 - 18, only straight crossings removed. D 64 = 70 - 6, ways in only. E 70 = no park.
 
 ## Thumb
-Chip "AMC 8 Practice", hook **"Which Way Round?"** (last word red). The grid with the green park, a walker at A, B flagged. No numbers, no choice row, no slanted line.
+Chip "AMC 8 Practice", hook **"Walk Around It?"** (last word red). The grid with the green park, a walker at A, B flagged. No numbers, no choice row, no slanted line.

@@ -36,4 +36,8 @@ V = [n for n in range(10, 100) if sq(20 * n)]; assert V == [20, 45, 80] and sum(
 assert [n for n in range(1, 126) if sq(20 * n)] == [5, 20, 45, 80, 125]
 said("variant-answer", lst(V), 125, 145)
 unsaid(["intro", "asked", "sol1-primes"], 162, 27, 75); unsaid(["variant"], 145)
+# recap rule for any m: n = (product of the unpaired primes) x a perfect square
+for m in range(1, 200):
+    u = prod(p for p in range(2, m + 1) if len(divs(p)) == 2 and sum(m % p ** e == 0 for e in range(1, 9)) % 2)
+    assert [n for n in range(1, 400) if sq(m * n)] == [u * k * k for k in range(1, 20) if u * k * k < 400], m
 print("answer", A, "variant", sum(V), "ok")

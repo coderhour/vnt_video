@@ -33,7 +33,7 @@ def count(L, v, gap):
 choices = [5, 6, 12, 13, 17]
 ages = count(50, 4, 3); assert len(ages) == choices[0] == 5
 ride = F(50, 4); assert ride == F(25, 2)
-say('sol1-ride', '50 over 4: 12.5')
+say('sol1-ride', '50 divided by 4', '12.5 seconds')
 lst = ', '.join(map(str, ages[:-1])) + f' and {ages[-1]}'; say('sol1-count', lst); assert ages[-1] < ride < ages[-1] + 3 == 15
 say('sol1-count', f'says {ages[1]}. Then {ages[2]}, then {ages[3]}, then {ages[4]}'); say('sol1-count', '5 boxes!')
 pos = [4 * a for a in ages]; assert pos[0] == 0

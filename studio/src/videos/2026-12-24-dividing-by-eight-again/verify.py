@@ -27,7 +27,7 @@ has('question', ', '.join(map(say, CH[:-1])) + ', and ' + say(CH[-1])); has('sol
 has('sol1', ', '.join(map(say, mult(8, 25)[:-1])) + ', and ' + say(mult(8, 25)[-1]))
 lay = [len(mult(2 ** j, 25)) for j in range(1, 5)]; twos = best(2, 25)
 assert sum(lay) == twos and 2 ** 5 > 25 and mult(16, 25) == [16] and mult(2, 25)[-1] == 24
-has('sol1-layers', ' plus '.join(map(say, lay)) + f' is {say(twos)} twos', ', '.join(map(say, mult(4, 25))) + f'. {say(lay[1])} more', ', '.join(map(say, mult(8, 25))) + f'. {say(lay[2])} more')
+has('sol1-layers', ' plus '.join(map(say, lay)) + f' makes {say(twos)} twos in all', ', '.join(map(say, mult(4, 25))) + f'. {say(lay[1])} more', ', '.join(map(say, mult(8, 25))) + f'. {say(lay[2])} more')
 # solution 2: peel one two off every even number, keep the halves
 row, peel, tops = list(range(1, 26)), [], [25]
 while any(x % 2 == 0 for x in row):
