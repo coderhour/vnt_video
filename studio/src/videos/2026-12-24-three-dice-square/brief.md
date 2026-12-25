@@ -35,7 +35,7 @@ our pictures are **violet square faces** and the **6 × 6 table**.
 - **sol1-reveal** L1: 8 + 24 + 6 = 38 (the 0 row stays in the tally). L2: 38/216, ÷ 2. L3: 19/108, ✓ on chip D, chime at line end.
 - **sol2** L1: empty table and a "last die ?". L2: the diagonal and (1,4), (4,1) light up. L3: those 8 cells show "2".
   L4: example cell 4 and 3 → last die 3. L5: rows/columns 1 and 4 against 2, 3, 5, 6: 16 cells show "1".
-  L6: cells made of two different numbers from 2, 3, 6. L7: example 3 and 6 → last die 2; 6 cells show "1".
+  L6: cells made of two different numbers from 2, 3, 6. L7: example 3 and 6 → last die 2 (dice shown); 6 cells show "1".
   L8: 5 with 2, 3 or 6: 6 cells show "0" in grey. L9: 8 × 2 = 16; 16 + 16 + 6 = 38. L10: "when to use" note.
 - **traps** L1 card A, L2 card B, L3–L4 card C, L5 card E (below).
 - **variant** L1: each 5 face flips to 9; faces 1, 2, 3, 4, 6, 9 all white. L2: the question. **try2**: pause card, 5 s.
@@ -50,4 +50,4 @@ our pictures are **violet square faces** and the **6 × 6 table**.
 - E 2/9: what you'd get if you stopped at two dice. 8 of 36.
 
 ## Thumb
-Hook "Square or Miss?", three dice 5, 2, 4 with × between them and "= ?" in a square outline. No violet faces, no choices, no answer.
+Hook "Hit or Miss?", three dice 5, 2, 4 with × between them and "= ?" in a square outline. No violet faces, no choices, no answer.

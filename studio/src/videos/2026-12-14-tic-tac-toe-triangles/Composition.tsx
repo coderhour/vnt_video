@@ -714,17 +714,17 @@ const Upright: SceneComponent = ({ scene }) => {
           <BoardDots />
         </g>
         <GW from={L2} to={L3}>
-          <Shape g={RT} start={abs(1, 'right')} color={OK} fill={OK} dur={20} width={9} />
-          <Bar a={G([0, 0])} b={G([2, 0])} start={abs(1, 'both')} width={14} />
-          <Bar a={G([2, 0])} b={G([2, 1])} start={abs(1, 'kinds')} width={14} color={VIO} />
+          <Shape g={RT} start={abs(1, 'sixteen')} color={OK} fill={OK} dur={20} width={9} />
+          <Bar a={G([0, 0])} b={G([2, 0])} start={abs(1, 'level')} width={14} />
+          <Bar a={G([2, 0])} b={G([2, 1])} start={abs(1, 'upright')} width={14} color={VIO} />
         </GW>
       </Stage>
       <Label x={1000} y={150} center={false} start={abs(0, 'level shelf')} end={L2} size={56} color={GRN} weight={900}>level</Label>
       <EqSplit x={1000} y={220} end={L2} lastColor={OK} parts={[[T`12 + 12 =`, 0], [T`24`, abs(0, 'twenty-four')]]} size={72} />
       <Label x={1000} y={340} center={false} start={abs(0, 'upright shelves')} end={L2} size={56} color={VIO} weight={900}>upright</Label>
       <EqSplit x={1000} y={410} end={L2} lastColor={OK} parts={[[T`24`, abs(0, 'twenty-four', 0, 0, 1)]]} size={72} />
-      <Chip x={1000} y={180} start={abs(1, 'sixteen')} end={L3} color={GRN} size={56}>16 right triangles</Chip>
-      <Label x={1000} y={300} center={false} start={abs(1, 'both')} end={L3} size={56} weight={900}>both</Label>
+      <Chip x={1000} y={180} start={abs(1, 'sixteen')} end={L3} color={GRN} size={56}>16 with legs 1 and 2</Chip>
+      <Label x={1000} y={300} center={false} start={abs(1, 'both')} end={L3} size={56} weight={900}>both kinds</Label>
       <Label x={1000} y={380} center={false} start={abs(1, 'counted')} end={L3} size={56} weight={900} color={RED}>counted twice</Label>
       <EqSplit x={1000} y={280} end={L5} lastColor={OK} size={72} parts={[
         [T`24`, abs(2, 'twenty-four')],

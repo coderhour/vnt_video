@@ -24,7 +24,7 @@ Colours from sol1-groups:1 on: remainder 0 green, remainder 1 violet, remainder 
   :4 D 2/5: all ten remainder patterns as coloured chips: 000, 001, 002, 011, 012, 022, 111, 112, 122, 222; ticks on 000, 012, 111, 222; 4/10 = 2/5.
   :5 under 000 "1 set", under 012 "27 sets" (tall bar against tiny bar).
   :6 E 1/2: "works" and "doesn't" as two equal halves; :7 the bar redrawn as 30 against 54.
-- variant: parent Variant; :0 ten cards 1 to 10, neutral; :1 question. try2:0 pause.
+- variant: parent Variant; :0 ten cards 1 to 10, neutral; :1 question. try2:0 pause, with the ten cards.
 - variant-answer: parent VA, unchanged; :0 120; :1 10 joins the violet group; :2 3 × 4 × 3 = 36; :3 1, 1, 4 sets;
   :4 36 + 1 + 1 + 4 = 42, 42/120, ÷ 6; :5 "chance = ?"; :6 REVEAL 7/20, chime.
 - recap: parent, unchanged; sign-off text "Happy counting!".

@@ -9,12 +9,12 @@ Prompt (verbatim): "Triangle \(ABC\) has area \(21\). \(D\) is on \(AB\) with \(
 Choices A–E: 6, 7, 8, 12, 14. Bank figure: triangle ABC with CD, AE, P and APC shaded.
 
 ## Figure (px on the 1920 × 1080 stage, y down; printed and checked by verify.py)
-A (426, 220), B (260, 802), C (1008, 802) always.
-- **Off-scale**, for intro, question, asked, try1, Thumb: D (353, 476.1), E (559.2, 802), P (501.5, 550). Here AD is 44% of AB and BE is 40% of
+A (426, 194), B (260, 776), C (1008, 776) always.
+- **Off-scale**, for intro, question, asked, try1, Thumb: D (353, 450.1), E (559.2, 776), P (501.5, 524). Here AD is 44% of AB and BE is 40% of
   BC, so the drawn slice measures about 7.1 of 21 (nearest the trap 7, not the answer). Small tag "Not to scale". Don't copy the bank SVG
   here: it is drawn true.
-- **True**, from rule L1 (points glide there on "Welcome back"; the tag goes): D (370.7, 414), E (509.3, 802), P (461.7, 469.4), F (426.2, 802).
-- **Variant true**, from variant-answer L1: D (370.7, 414), E (447, 802), P (434.4, 452.8), F (384.7, 802).
+- **True**, from rule L1 (points glide there on "Welcome back"; the tag goes): D (370.7, 388), E (509.3, 776), P (461.7, 443.4), F (426.2, 776).
+- **Variant true**, from variant-answer L1: D (370.7, 388), E (447, 776), P (434.4, 426.8), F (384.7, 776).
   variant and try2 use the off-scale points again, with the tag.
 Slice APC is light green. Ratio marks: AD one tick, DB two; BE one tick, EC two.
 

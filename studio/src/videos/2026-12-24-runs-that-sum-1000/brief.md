@@ -1,4 +1,4 @@
-# Builder brief: 2026-12-24-runs-that-sum-1000
+# Video brief: 2026-12-24-runs-that-sum-1000
 
 Question `amc_practice_amc8_number_theory_template:c1-923`, answer **D, 46** (index 3; counts 5, 16, 25). Variant (84) answer **18** (3, 7, 8).
 Parent `2026-11-17-consecutive-sum-150` (it asks for the LONGEST run; here ADD UP all possible counts above two).
@@ -32,7 +32,7 @@ A **ledger** "counts that work" stays top-right from `middle` to `count1`: add 5
   - L6 table odd × even: 1 × 2000, 5 × 400, 25 × 80, 125 × 16. L7 "last ≥ count" → "count < first + last"; the smaller number in each row gets a ring.
   - L8 rings read 1, 5, 25, 16; 1 struck; 5 + 25 + 16 = 46. L9 the three runs 198 … 202, 28 … 52, 55 … 70, each ✓. L10 when-card.
 - **traps** (one red card per line; three run cards 5, 16, 25 at the top, the missing one greyed):
-  - L1 A 21 = 5 + 16, 25 missing. L2 B 30 = 5 + 25, 16 missing. L3 C 41 = 16 + 25, 5 missing. L4 E 47 = 46 + 1: card "1000 = 1000, one term", struck.
+  - L1 A 21 = 5 + 16, 25 missing. L2 B 30 = 5 + 25, 16 missing. L3 C 41 = 16 + 25, 5 missing. L4 E 47 = 46 + 1: card "1000 = 1000, one term", chip E struck, "we need more than 2 terms".
 - **variant**: card with 84. **try2**: Countdown 5.
 - **variant-answer**: L1 84 × 2 = 168. L2 rows 1 × 168, 3 × 56, 7 × 24, 21 × 8. L3 rings 1, 3, 7, 8; 1 struck.
   L4 27 + 28 + 29, 9 + … + 15, 7 + … + 14, each = 84 ✓. L5 3 + 7 + 8 = 18 badge.

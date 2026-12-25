@@ -29,7 +29,7 @@ Colours: strong teams green #0cc281, others light grey, win arrows violet #7b61f
 - build:0 discs named, A, B, C green in a triangle, D, E, F, G grey; :1 12 arrows from A, B, C to D-G, tally "4" each; :2 arrows
   A to B, B to C, C to A; :3 4 + 1 = 5, tally "5" with a tick on each; :4 reveal "3 teams", badge B. Games among D-G stay plain chords.
 - losses (new; parent `top` layout):0 one team's 6 games, 5 win chips and 1 loss chip; :1 four discs with one empty loss slot each,
-  4 x 1 = 4; :2 the 6 inside chords each drop one red loss chip, only 4 slots, 2 chips spill out; :3 a larger group outline with
+  4 x 1 = 4 losses at most; :2 the 6 inside chords each drop one red loss chip, only 4 slots, 2 chips spill out; :3 a larger group outline with
   four discs circled inside; :4 A, B, C circle: 3 chords, 3 chips, one per slot; :5 tip card "Nearly all wins needed? Count losses."
 - traps:0 A: seven discs in a ladder, all arrows down; :1 tallies 6, 5, 4, 3, 2, 1, 0, then the top three turn into the circle; :2 C:
   20 < 21 with a red "not enough"; :3 the 3 chords among the other three teams light up, 21 - 3 = 18; :4 D: 5 x 5 = 25 > 21;

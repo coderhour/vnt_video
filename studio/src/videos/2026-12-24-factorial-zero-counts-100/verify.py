@@ -31,3 +31,7 @@ assert len(cv) == 31 == 150 // 5 + 1 and Z[150] == 37 == 30 + 6 + 1 and v5(125) 
 skipped = sorted(set(range(38)) - cv); assert skipped == [5, 11, 17, 23, 29, 30, 36] and (Z[124], Z[125]) == (28, 31)
 assert len([m for m in range(25, 151, 25) if m != 125]) == 5 and 2 + 5 == 7 and 38 - 7 == 31
 print('OK: answer 21 (B), variant 31')
+assert all(Z[n] == 2 for n in range(10, 15))   # flat stretch shown on screen
+plus_one = sorted(Z[m] for m in range(5, 101, 5) if Z[m] - Z[m-1] == 1)   # the "+1" tags
+assert plus_one == [1, 2, 3, 4, 7, 8, 9, 10, 13, 14, 15, 16, 19, 20, 21, 22]
+print("ok")

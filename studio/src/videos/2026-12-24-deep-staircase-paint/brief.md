@@ -54,3 +54,7 @@ Two-face cubes: map squares with **1** (not the 2s, as in the parent's middle sl
 ## Thumb
 Chip "AMC 8 Practice", hook **"Count the Paint?"** (last word red). Figure: this mirrored, two-deep staircase in violet with one cube lifted out and a "?" on it.
 Take the lifted cube from the TOP of the second column. Show no face count, no green cubes, no slices, no choice numbers.
+
+## Built (Composition.tsx)
+- The 3-D figure is drawn directly with depth up and to the right (no CSS mirror); callbacks use verify.py's x (0 = tall column).
+- Trap cards A, B, D use small side-view maps; E shows a red ghost third slice.

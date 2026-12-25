@@ -14,12 +14,12 @@ any order, asserted in verify.py), a `?` on each side.
 ## Scenes (scene:line, lines from 0)
 - intro:0 frame 0: smooth green box, badge "30 bare" with a few loose grey cubes, one cube with a single green face and "how many?".
 - question:0 name line; :1 question card, "at least 3" marked; :2 paint sweeps over the box, then it loosens; :3 badges "0 faces: 30",
-  "2 faces: 40"; :4 badge "1 face: ?"; :5 choice row A–E.
+  "2 faces: 40"; :4 badge "1 face: ?"; choice row A–E is up from question:1, each chip pulses at :5.
 - asked:0 parent asked line 2: three cube icons, 1, 2, 3 painted faces; the "1" icon ringed. try1:0 pause card + Countdown 5.
 - find:0 two clue cards, 30 and 40; :1 peel as parent find line 1, violet block inside (smooth, no grid, sides a, b, c);
   :2 a × b × c = 30; :3 the box's 12 edges light amber, the 8 corners stay dark; :4 one edge: corners struck off, the rest matches side a of the
   block below it; :5 the box's 4 edges parallel to a pulse, then b, then c: 4 × (a + b + c) = 40; :6 40 ÷ 4 = 10, a + b + c = 10.
-- list:0 table "a, b, c | × = 30 | sum"; :1 1, 1, 30 → 32 and 1, 2, 15 → 18; :2 1, 3, 10 → 14 and 1, 5, 6 → 12, red; :3 2, 3, 5 → 10, green;
+- list:0 smooth violet block with sides a, b, c, then at "list" the table "a, b, c | × = 30 | sum"; :1 1, 1, 30 → 32 and 1, 2, 15 → 18; :2 1, 3, 10 → 14 and 1, 5, 6 → 12, red; :3 2, 3, 5 → 10, green;
   :4 block becomes a real 2 × 3 × 5 cube grid, box around it 4 × 5 × 7.
 - sol1:0 net: two each of 4 × 5, 4 × 7, 5 × 7; :1 border cells grey, middle cells green on one face; :2 middles 2 × 3, 2 × 5, 3 × 5;
   :3 6, 10, 15 with "× 2" badges; :4 6 + 10 + 15 = 31; :5 2 × 31 = 62, reveal 62, C, chime.
@@ -44,5 +44,5 @@ any order, asserted in verify.py), a `?` on each side.
 - 2, 3, 7 before variant-answer:1; 41 before :3; 82 (and 2 × 41) before :4.
 
 ## Thumb
-Chip "AMC 8 Practice", hook "One painted face?" ("face?" red). Figure: the smooth green box with one corner lifted off and loose cubes. No side
+Chip "AMC 8 Practice", hook "Only one face?" ("face?" red). Figure: the smooth green box with one corner lifted off and loose cubes. No side
 lengths, no hidden block, no choices, no 62.

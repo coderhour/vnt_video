@@ -1,4 +1,4 @@
-# Number Plus Its Reverse Is a Perfect Square | AMC 8-Style Level 5
+# Number + Its Reverse = a Square? | AMC 8 Number Theory
 
 ## The question
 
@@ -40,7 +40,7 @@ The outer total goes from two to eighteen. So it must be four, five, nine, or si
 
 Test each one. The middle digit can add anywhere from zero to one hundred eighty.
 
-First, a total of four starts at four hundred four. The only square with remainder four is four hundred eighty-four.
+First, a total of four starts at four hundred four. The only square in reach with remainder four is four hundred eighty-four.
 
 Next, a total of five starts at five hundred five. This time, six hundred twenty-five fits.
 

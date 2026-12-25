@@ -30,7 +30,7 @@ def ratio(g, a, b, c):
     i = 0 if g[a][0] != g[c][0] else 1
     return (g[b][i] - g[a][i]) / (g[c][i] - g[b][i])
 
-STAGE = ((426, 220), (260, 802), (1008, 802))
+STAGE = ((426, 194), (260, 776), (1008, 776))
 shapes = [STAGE, ((0, 0), (10, 0), (3, 7)), ((1, 5), (-4, -2), (9, 1))]
 choices, correct_index = [6, 7, 8, 12, 14], 0
 for s in shapes:

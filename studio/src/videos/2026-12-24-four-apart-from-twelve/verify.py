@@ -48,6 +48,9 @@ assert 9 * 8 * 7 * 6 == 3024 and 4 * 3 * 2 * 1 == 24 and 3024 / 24 == 126
 # traps: take 4, 2, 1, 0 off the biggest number instead of 3
 assert [len(plain(12 - k, 4)) for k in (4, 2, 1, 0)] == [70, 210, 330, 495] == CHOICES[:1] + CHOICES[2:]
 
+for top, val in [(8, 70), (10, 210), (11, 330), (12, 495)]:   # the fractions on the trap cards
+    assert top * (top - 1) * (top - 2) * (top - 3) / 24 == val
+
 # variant: 6 of 1..13
 assert 13 - 5 == 8 and 8 * 7 == 56 and 56 / 2 == 28 == len(plain(8, 6)) == len(spread(13, 6))
 # recap rule: k picks from 1..n -> plain picks from 1..n-(k-1)

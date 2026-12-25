@@ -73,7 +73,7 @@ Right panel "What we know", two rows.
 - L2: row `total = 28 + x`, then `mean = \dfrac{28 + x}{5}`. Numbers: 28, 5.
 - L3: ONE sorted strip `1 · 5 · ? · 11 · 11` with the middle slot glowing, and three pills under the middle slot:
   **5**, ***x***, **11** (pop in as said). Numbers: 5, 11.
-- L4: plan card: "mean = middle → solve → check x lands there". No numbers.
+- L4: plan card: "mean = middle → solve → sort, check the middle". No numbers.
 
 ### sol1-five, 3 lines
 Pill **5** active. Number line extends left to −5.
@@ -143,7 +143,7 @@ Three pills under a middle slot: **7**, ***x***, **12** (all appear on L1).
 
 ### recap (chapter "Recap"), 3 lines
 - L1: card "One unknown in a list → the middle can only be a few numbers. Try each one." No numbers.
-- L2: card "Solve for x → check x lands in the middle → keep every value that fits." No numbers.
+- L2: card "Solve for x → sort, then check the middle → keep every value that fits." No numbers.
 - L3: `<SignOff start={at(scene, 2, 0.1)} text="Happy balancing!" />`
   (spoken: "Line up your family's ages, and see if the mean and median match. Happy balancing!").
 

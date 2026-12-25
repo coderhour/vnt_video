@@ -12,7 +12,7 @@ Line numbers are 0-indexed. 50 lines. `narration.json` + `verify.py` are the con
 - Before the pause no angle value, no center O, no circle. The figure is the bank's exact regular decagon (it can't be off-scale and stay regular);
   it has no labelled length, so there is no ruler. Draw no other angle arc beside the "?".
 
-## Figure = the PARENT'S VARIANT 10-gon (`F10 = mkFig(10, 480, 470, 310, 108)` in its Composition: center O (480,470), r 310; its brief's 450 / 330 is old), new diagonals.
+## Figure = the PARENT'S VARIANT 10-gon (`F10 = mkFig(10, 480, 470, 310, 108)` in its Composition: r 310; center O moved 10 px down to (480,480) to clear the chapter pill, so add 10 to every y below), new diagonals.
 The parent's `pP()` and `PLabel` are hard-wired to AE and BH: pass the diagonals in
 A (384.2,764.8) B (575.8,764.8) C (730.8,652.2) D (790.0,470.0) E (730.8,287.8) F (575.8,175.2) G (384.2,175.2) H (229.2,287.8) I (170.0,470.0) J (229.2,652.2).
 Labels: the parent's `Letters` (factor 1.14). Diagonals **AD** and **BG**; **P (539.2, 652.2)**, label to its right, clear of both lines. BG passes exactly through O; P is between O and B. O label left of center.

@@ -117,7 +117,7 @@ L4: short shelves (length 1): two per row in top and bottom rows; height 2 → t
 ### sol2-upright, 5 lines
 L1: row `12 + 12 = 24` "level"; the board rotates 90° (one smooth turn of the whole board, dots stay on dots at the end),
 row "upright: 24". Numbers: 24.
-L2: a family-1 triangle shows both bars (level + upright) → tag "both", the green family chip "16" reappears, "counted twice".
+L2: a family-1 triangle shows both bars (level + upright) → tag "both kinds", the green chip "16 with legs 1 and 2" (24 are right-angled: the 8 with their apex over the middle have no upright leg), "counted twice".
 Numbers: 16.
 L3: row `24 + 24 − 16`. Numbers: 24, 16.
 L4 "Thirty-two again!": `= 32`, ✓ green. Chime at line end. Numbers: 32.

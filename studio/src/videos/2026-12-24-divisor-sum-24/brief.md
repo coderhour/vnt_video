@@ -16,9 +16,9 @@ No bank figure and nothing measurable on screen, so there is nothing to draw off
 - Variant: 31 as a solution variant-answer:1, 21 at :2, the count 2 only at :5.
 
 ## Scenes (scene:line, lines from 0)
-- intro:0 a machine: box "n = ?" with four blank divisor chips and "+" signs between them, "= 24" in green.
+- intro:0 a machine: box "n = ?" with three blank divisor chips and a "…" chip, "+" signs between them, "= 24" in green.
 - question: full prompt card and choice row; :0 name; :1 marks on "how many", "sum of all the positive divisors", "24"; :2 chips pulse.
-- asked: :0 6 with chips 1, 2, 3, 6; :1 1 + 2 + 3 + 6 = 12 (grey), then goal chip "sum = 24, count the n". try1:0 pause card, countdown 5.
+- asked: question card and choice row on top; :0 6 with chips 1, 2, 3, 6; :1 1 + 2 + 3 + 6 = 12 (grey), then goal chip "sum = 24", chip "count the numbers". try1:0 pause card, countdown 5.
 - sol1-bound (new): number strip 1 to 26, tiles about 60 px; :0 one tile n shows its own chip n among its divisors;
   :1 25 and up struck red, then 24 with 24 + 1 + 2 + ... > 24 struck; :2 1 greyed "sum 1", bracket over 2 to 23.
 - sol1-primes: :0 prime tiles 2, 3, 5, 7, 11, 13, 17, 19, 23 turn blue, row "1 + prime"; :1 23 + 1 = 24, tile 23 rings green, the other
@@ -30,15 +30,16 @@ No bank figure and nothing measurable on screen, so there is nothing to draw off
   :2 row "bracket x bracket = divisor sum", tag "one bracket per prime"; :3 card "used once: 1 + prime", card "used more: add its powers";
   :4 2 x 2: 1 + 2 + 4 = 7, 3 x 3: 1 + 3 + 9 = 13; :5 2 x 2 x 2: 1 + 2 + 4 + 8 = 15, then 7, 13, 15 each struck "doesn't divide 24";
   :6 left: "prime + 1", 24 = ? x ?; :7 24 gives 23 tick, 3 x 8, "- 1" under each bracket, gives 2 x 7 = 14 tick; :8 4 x 6 gives 3 x 5 = 15 tick,
-  2 x 12 red with "1 isn't prime"; :9 3 x 4 x 6 = 72 red; :10 23, 14, 15, "3 numbers", tick.
-- traps (red cards, the pair list 1 x 24, 2 x 12, 3 x 8, 4 x 6 small on the right from :2): :0 A, only 23 lit; :1 B, 14 and 15 lit, 23 blinks
+  2 x 12 red with "1 isn't prime"; :9 3 x 4 x 6 = 72 red; :10 "3 numbers" tick under the n column,
+  then "best when the target is too big to check".
+- traps (red letter chips; D shows the pair list 1 x 24, 2 x 12, 3 x 8, 4 x 6): :0 A, only 23 lit; :1 B, 14 and 15 lit, 23 blinks
   "missing"; :2 D, all four pairs ticked; :3 2 x 12 struck; :4 E, 8 x 3 and 6 x 4 added under the three good ones; :5 3 x 8 and 8 x 3 both
   point to 14.
 - variant:0 card "How many n have divisors that add up to 32?" No choices. try2:0 pause card.
 - variant-answer: :0 7, 13, 15, 31 struck "don't divide 32"; :1 32 = 31 + 1, 31 tick; :2 4 x 8 gives 3 x 7 = 21, 1 + 3 + 7 + 21 = 32 tick;
   :3 2 x 16 red, 1 and 15 marked "not prime"; :4 3 x 4 x 6 = 72 red, "how many?"; :5 REVEAL 2, chime.
 - recap: :0 card "one bracket per prime, multiply"; :1 card "backwards: split the target, check bracket - 1 is prime";
-  :2 lone prime chip "23", SignOff "See you next time!".
+  :2 "the lone prime: 23", SignOff "See you next time!".
 
 ## Traps
 - A 1: stops at 23, the prime.

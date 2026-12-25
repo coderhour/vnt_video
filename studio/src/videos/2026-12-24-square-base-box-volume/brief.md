@@ -25,7 +25,7 @@ All boxes that fit: (b, h) = (5, 10) V 250; (6, 6) V 216; (8, 4) V 256; (12, 3) 
   - L1 bh > 4h ⇒ b ≥ 5. L2 bh > 2b ⇒ h ≥ 3 (two chips, stay on).
   - L3 b=5: 5h = 10 + 4h → h = 10 ✓. L4 b=6: 6h = 12 + 4h, 2h = 12 → h = 6 ✓. L5 b=7: 3h = 14 ✗ not whole. L6 b=8: 4h = 16 → h = 4 ✓.
   - L7 three compact rows b=9: 5h = 18 ✗, b=10: 6h = 20 ✗, b=11: 7h = 22 ✗. L8 b=12: 8h = 24 → h = 3 ✓.
-  - L9 stop bar under b = 12; row "b > 12, h = 3: 3b > 2b + 12 ✗" (a taller h is even further off).
+  - L9 stop bar under b = 12; row "b > 12, h = 3: 3b > 2b + 12 too big!" (a taller h is even further off).
 - **sol1-volumes** (new): four box cards drawn to one scale, volumes as said. L1 5×5×10 = 250, 6×6×6 = 216. L2 8×8×4 = 256, then 12×12×3 = ? L3 432, Answer badge "D  432", chime, confetti. L4 2 × 144 + 4 × 36 = 288 + 144 = 432 ✓.
 - **sol2** (parent `sol2`, Figure R):
   - L1 outline, b, h, area bh. L2 left strip 4, tag 4h. L3 bottom strip 2, tag 2b. L4 corner 4 × 2 = 8 "counted twice". L5 leftover, labels b − 4, h − 2.
@@ -49,3 +49,6 @@ All boxes that fit: (b, h) = (5, 10) V 250; (6, 6) V 216; (8, 4) V 256; (12, 3) 
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Inside = Outside?". Figure X with "?" edges, a few unit cubes, paper grid on one face. No numbers.
+
+## As built (Composition.tsx)
+Cues are keyed to spoken words (words.json). sol1-try rows 9–11 show the equation, a cross and "not whole"; the stop row reads "b > 12, h = 3: 3b > 2b + 12 too big!". variant-answer L1 reads "... divide by b, and b times h equals b plus four h" (re-voiced).

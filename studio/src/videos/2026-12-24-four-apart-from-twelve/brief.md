@@ -38,10 +38,12 @@ no "!" or binomial signs. Line numbers start at 0 in each scene.
   "= ?"; :4 reveal 28.
 - recap:0 arrows −0, −1, −2, ...; :1 the smaller line, "no gap rule"; :2 SignOff "Go squeeze some gaps!".
 
+Built in Composition.tsx (parts.tsx, nl.tsx): trap cards A/C/D show the wrong drop from 12, D card 3 gaps, E card neighbors allowed.
+
 ## Traps
 - A 70: takes 4 off the top, plain picks from 1 to 8.
 - C 210: takes only 2 off the top, picks from 1 to 10 (bank note).
 - D 330: takes only 1 off the top, picks from 1 to 11.
 - E 495: no gap rule at all, any 4 of 12 (bank note).
 
-**Thumb:** chip "AMC 8 Practice", hook "No Touching Allowed!" (last word red), tiles 1 to 12 with 1, 3, 6, 10 green. No 9, no 126.
+**Thumb:** chip "AMC 8 Practice", hook "No Touching Allowed!" (last word red), tiles 1 to 12 with 1, 3, 8, 10 green (none touch in the grid). No 9, no 126.

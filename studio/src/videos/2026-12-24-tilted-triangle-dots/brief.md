@@ -32,8 +32,8 @@ Before the pause: axes, ticks and corner labels only, NO grid dots or grid lines
 - sol2-area:0 dashed 12 x 9 box, `12 x 9 = 108`; :1 shade (0,0)-(12,0)-(12,5), `30`; :2 shade (12,5)-(12,9)-(3,9), `18`, then (0,0)-(3,9)-(0,9),
   `\dfrac{27}{2}`; :3 rows `108 - 30 - 18 = 60`, `60 - \dfrac{27}{2} = \dfrac{93}{2}`, badge "area".
 - sol2-edge:0 three hops (0,0), (1,3), (2,6), (3,9); :1 one hop along (0,0)-(12,5), one along (12,5)-(3,9); :2 five amber dots, `3 + 1 + 1 = 5`.
-- sol2-pick:0-2 = parent card (`Area = I + \dfrac{B}{2} - 1`, `I = Area - \dfrac{B}{2} + 1`); :3 rows `\dfrac{93}{2} - \dfrac{5}{2} = \dfrac{88}{2}`,
-  `\dfrac{88}{2} = 44`, `44 + 1 = 45`; :4 pill "big shape: Pick's rule".
+- sol2-pick:0-2 = parent card (`Area = I + \dfrac{B}{2} - 1`, `I = Area - \dfrac{B}{2} + 1`); :3 rows `\dfrac{93}{2} - \dfrac{5}{2} = \dfrac{88}{2} = 44`,
+  `44 + 1 = 45`; :4 pill "big shape: Pick's rule".
 - traps:0 card B `\dfrac{93}{2} - \dfrac{5}{2} = 44`, ghost "+ 1" missing; :1 card A `44 - 1 = 43`; :2 card D, only the 3 corners amber; :3 row
   `\dfrac{93}{2} - \dfrac{3}{2} + 1 = 46`, then (1, 3) and (2, 6) pop amber; :4 card E, those two dots tinted green then red, `45 + 2 = 47`.
 - variant:0 new triangle on bare axes 0 to 8, 0 to 6 (unit 95 px, origin (180, 760)), corners labelled, no dots; :1 "How many inside?". try2:0 pause card.

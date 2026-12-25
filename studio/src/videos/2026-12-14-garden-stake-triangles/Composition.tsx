@@ -434,14 +434,14 @@ const Sol1Slant: SceneComponent = ({ scene }) => {
   const L2 = at(scene, 1);
   const L3 = at(scene, 2);
   const L4 = at(scene, 3);
-  // L1: a slanted line that misses the dots, one tick per row
+  // L1: a slanted line through one dot in each row
   const sw0 = wd(scene, 0, 'crosses');
   const sw = Math.min(1, Math.max(0, (f - sw0) / 46));
-  const A: Pt = [0.3, -0.6], B: Pt = [2.7, 2.6];
+  const A: Pt = [0.4, -0.6], B: Pt = [3.6, 2.6];
   const along = (rr: number): Pt => [A[0] + (B[0] - A[0]) * ((rr - A[1]) / (B[1] - A[1])), rr];
   const tickAt = [0, 1, 2].map((r) => sw0 + ((r - A[1]) / (B[1] - A[1])) * 46);
   const one = wd(scene, 0, 'one', 0);
-  const nearest: Pt[] = [[1, 0], [2, 1], [2, 2]];
+  const nearest: Pt[] = [[1, 0], [2, 1], [3, 2]];
   // L2: two equal steps on the diagonal
   const s1 = wd(scene, 1, 'sit');
   const s2 = wd(scene, 1, 'halfway');

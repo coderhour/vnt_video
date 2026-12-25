@@ -35,8 +35,8 @@ Choices: A 16, B 44, C 56, D 72, E 100. Line numbers are 1-based inside a scene.
   L5 two lists "left: 36", "right: 36", the shared 16 in both, one copy hops out. L6 `36 + 36 = 72`, then `72 − 16 =`. L7 `56`, ✓ chip C.
 - **sol2** (10 lines; parent's `Table` with new rows): columns | columns covered | side pairs | top/bottom | total |.
   L1 header. L2 five vertical lines, `5 × 4 ÷ 2 = 10` ("same pair, 2 orders"). L3 brackets on column 1 alone, then column 4 alone: "2 pairs → 0".
-  L4 brackets (1,2) and (0,2): "2nd, not 3rd: 2 pairs". L5 "6 ways", `2 × 6 = 12`. L6 brackets (2,3), (2,4): `12`.
-  L7 brackets (0,3), (0,4), (1,3), (1,4): "4 pairs". L8 `10 − 2 = 8`, `4 × 8 = 32`. L9 `12 + 12 + 32 = 56`. L10 "when to use it" pill.
+  L4 brackets (1,2) and (0,2): "2nd, not 3rd: 2 pairs". L5 the 2 top and 3 bottom lines glow, "6 ways", `2 × 6 = 12`. L6 brackets (2,3), (2,4): `12`.
+  L7 brackets (0,3), (0,4), (1,3), (1,4): "4 pairs". L8 top row and bottom row in red ("miss"), `10 − 2 = 8`, `4 × 8 = 32`. L9 `12 + 12 + 32 = 56`. L10 "when to use it" pill.
 - **traps** (5 lines), one card per choice:
   - L1 A 16: `16`, "both only"; a rectangle (1,2,2,3) on just the left square, green "counts too!", strike.
   - L2 D 72: `36 + 36 = 72`, "16 counted twice".

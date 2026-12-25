@@ -163,10 +163,7 @@ const Intro: SceneComponent = ({ scene }) => {
         <Coins s={HOOK} x={x0} y={340} r={52} gap={130} start={at(scene, 0, 0.1)} stagger={Math.round(scene.lines[0].frames * 0.08)} />
       </Stage>
       <Text x={960} y={470} w={1300} size={72} weight={900} align="center" color={C.red} style={fadeUp(f, at(scene, 1, 0.6))}>
-        It happens almost 3 times out of 4!
-      </Text>
-      <Text x={960} y={575} w={1300} size={44} weight={800} align="center" color={C.muted} style={fadeUp(f, at(scene, 1, 0.75))}>
-        188 of the 256 outcomes ≈ 73%
+        Rare… or not?
       </Text>
       <div style={{ position: 'absolute', left: 1360, top: 650, ...fadeUp(f, at(scene, 2)) }}>
         <div style={{ fontFamily: PACIFICO, fontSize: 64, color: C.violet }}>Vantee</div>

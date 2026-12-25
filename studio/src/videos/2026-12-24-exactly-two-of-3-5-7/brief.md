@@ -15,7 +15,7 @@ Parent -> here: circles 2/3/5 -> 3/5/7; lenses 6/10/15 -> 15/21/35; centre 30 ->
 - No live counter running through 105...141.
 
 ## Scenes
-- intro 0: NEW (parent's two-list hook is gone). Full card + choices from frame 0; chips 3, 5, 7, two light up on "exactly two", "?" at the end.
+- intro 0: NEW (parent's two-list hook is gone). Full card + choices from frame 0; chips 3, 5, 7, two light up on "exactly two", "?" at the end; the small Venn stays unshaded.
 - question 0-3: card. 1: mark "positive whole numbers less than 1000". 2: mark "exactly two". 3: pulse all five chips in order (parent used two lines).
 - asked 0: chip 15 drops into the 3&5 lens, tags 3 yes, 5 yes, 7 no, "counts". 1: chip 210 drops in the centre, tags 3 yes, 5 yes, 7 yes, "3, not 2: no". Parent's third example is dropped.
   Don't show 105 in the Venn before sol1-fifteen 5: it is also choice A, so a red "no" on it would read as crossing out A.
@@ -29,10 +29,10 @@ Parent -> here: circles 2/3/5 -> 3/5/7; lenses 6/10/15 -> 15/21/35; centre 30 ->
   The parent's 166-against-233 comparison beat is gone.
 - sol2: NEW drawing, the parent's 1-30 tile grid does not fit 105. Draw ONE long bar 1-105 with only the counted numbers as tiles.
   0: 105 = 3 x 5 x 7. 1: arrow "+105" from tile 15 to a ghost 120, same tags.
-  2: tiles 15 30 45 60 75 90 (blue/violet), "6". 3: tiles 21 42 63 84 (blue/amber), "4", then 35 70 (violet/amber), "2". 105 grey with a cross.
-  4: 6 + 4 + 2 = 12 per block. 5: 9 x 105 = 945, 9 x 12 = 108. 6: bar 946-999 lined up over 1-54 (54 numbers).
+  2: tiles 15 30 45 60 75 90 (blue/violet), "6". 3: tiles 21 42 63 84 (blue/amber), "4", then 35 70 (violet/amber), "2". 105 grey, then a cross and "all three".
+  4: 6 + 4 + 2 = 12 per block. 5: 9 x 105 = 945, 9 x 12 = 108. 6: bar 946-999 lined up over 1-54 (999 - 945 = 54 numbers).
   7: tiles 15 21 30 35 42 45 over 960 966 975 980 987 990, "+6". 8: 108 + 6 = 114, check. 9: "when?" card.
-- traps 0-6: same ladder, steps of 9. The parent's separate "at least two" and habit lines are merged or dropped.
+- traps 0-6: same ladder, steps of 9; box "105, 210, ..., 945" = the nine. The parent's separate "at least two" and habit lines are merged or dropped.
 - variant 0-1, try2 0, variant-answer 0-2: SAME as the parent, except variant-answer 1 now says "the first number that fits all of them" (circles 3/4/5, lenses 12/15/20, centre 60, counts 50/40/30/10).
   variant-answer 3: 40 + 30 + 20, no total. 4: REVEAL 90 on its own.
 - recap 0: same summary card. 1: same SignOff "Happy counting!" (now line 1; the parent's middle line is dropped).

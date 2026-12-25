@@ -20,7 +20,7 @@ Choices (fixed order): A 35, B 45, C 46, D 56, E 63. Line numbers are 0-indexed.
 - **end-eight** (key visual): L0 `8` on top, tiles 1–7. L1 three slots `7 × 6 × 5 = 210`. L2 one set, e.g. 2 5 7, shown in its 6 orders, `3 × 2 × 1 = 6`; the six merge into the one that climbs. L3 `210 ÷ 6 = 35`, badge "ends in 8: 35".
   L4 `1 + 10 + 35`. L5 `= 46`, chip C green, chime at line end.
 - **sol2** (new table; columns: pairs below | third digit | even endings above | numbers): L0 empty table, third tile amber.
-  L1 `1 | 3 | 4 6 8 | 3`. L2 pairs 12, 13, 23: `3 | 4 | 6 8 | 6`. L3 `3 + 2 + 1 = 6`: `6 | 5 | 6 8 | 12`. L4 `10 | 6 | 8 | 10` (the same ten pairs as small-ends). L5 `10 + 5 = 15`: `15 | 7 | 8 | 15` (new pairs: 6 with 1…5).
+  L1 `1 | 3 | 4 6 8 | 3`. L2 pairs `12, 13, 23 → 3 | 4 | 6 8 | 6`. L3 `3 + 2 + 1 = 6`: `6 | 5 | 6 8 | 12`. L4 `10 | 6 | 8 | 10` (the same ten pairs as small-ends). L5 `10 + 5 = 15`: `15 | 7 | 8 | 15` (new pairs: 6 with 1…5).
   L6 a row `8` greys out (only 9 above it, odd), then the last column adds: `3 + 6 + 12 + 10 + 15 = 46`. L7 tip card "small pairs, not big groups".
 - **traps** (red cards): L0 **A 35** only the violet badge lit; blue and green greyed, "forgot 4 and 6". L1 **B 45** ghost `1234`, `10 + 35 = 45`. L2–L3 **D 56** last tile `9`, `8 × 7 × 6 ÷ 6 = 56`, "9 is odd".
   L4–L6 **E 63** `9 × 8 × 7 × 6 ÷ 24 = 126`, `126 ÷ 2 = 63`; L6 bars: 56 end in 9 vs all even, the even bar shorter ("not half").

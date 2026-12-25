@@ -12,7 +12,7 @@ Before the pause: barn + slack curved rope only, goat standing 6.6 barn-metres f
 - intro:0 barn, goat, slack rope labelled 10, "How much grass?"
 - question:0 rope and P marked; :1 barn 8 by 6; :2 goal; :3 name line. Full question card + choices up by frame 240.
 - asked:0 "?" over the grass; :1 barn pulses. try1:0 pause card, figure + choices.
-- big:0 goat walks; :1 rope pulls straight, sweeps 3/4 circle, radius 10; :2 right angle at P, red rays hit walls; :3 lost quarter
+- big:0 goat walks; :1 rope pulls straight, sweeps 3/4 circle, radius 10; :2 right angle at P, short red stubs crossed out at the corner; :3 lost quarter
   flashes; :4 π × 10 × 10 = 100π; :5 3/4 × 100π = 75π.
 - top:0 goat walks up a wall; :1 left wall 6, 10 − 6 = 4; :2 rope swings over the top corner; :3 radius 4 piece; :4 1/4 × π × 4 × 4 = 16π/4 = 4π.
 - right:0 bottom wall 8, 10 − 8 = 2; :1 rope swings up the right wall; :2 1/4 × π × 2 × 2 = 4π/4 = π.

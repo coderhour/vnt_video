@@ -415,7 +415,7 @@ const Setup: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
   const w = (i: number, p: string, nth = 0) => wf(scene, i, p, 0, 0, nth);
   const L4 = at(scene, 3);
-  const plan = [['mean = middle', w(3, 'mean')], ['↓ solve for x', w(3, 'each')], ['↓ check x lands there', w(3, 'check')]] as const;
+  const plan = [['mean = middle', w(3, 'mean')], ['↓ solve for x', w(3, 'solve')], ['↓ sort, check the middle', w(3, 'sort')]] as const;
   return (
     <>
       <EqSplit x={100} y={180} parts={[[T`1`, w(0, 'one')], [T`+ 5`, w(0, 'five')], [T`+ 11`, w(0, 'eleven')], [T`+ 11`, w(0, 'eleven', 1)], [T`= 28`, w(0, 'twenty-eight')]]} lastColor={OK} />
@@ -717,7 +717,7 @@ const Recap: SceneComponent = ({ scene }) => {
       <Label x={960} y={330} start={wf(scene, 0, 'middle')} end={L2} size={60} weight={800} color={C.muted}>→ the middle can only be a few numbers</Label>
       <Chip x={960} y={480} center start={wf(scene, 0, 'try')} end={L2} color={GRN} size={64}>Try each one</Chip>
       <Chip x={960} y={200} center start={wf(scene, 1, 'solve')} end={L3 + 400} color={GRN} soft size={60}>Solve for <Vx /></Chip>
-      <Chip x={960} y={340} center start={wf(scene, 1, 'check')} end={L3 + 400} color={VIO} soft size={60}>check <Vx /> lands in the middle</Chip>
+      <Chip x={960} y={340} center start={wf(scene, 1, 'sort')} end={L3 + 400} color={VIO} soft size={60}>sort, then check the middle</Chip>
       <Chip x={960} y={480} center start={wf(scene, 1, 'keep')} end={L3 + 400} color={OK} size={60}>keep every value that fits</Chip>
       <SignOff start={at(scene, 2, 0.1)} text="Happy balancing!" />
     </>

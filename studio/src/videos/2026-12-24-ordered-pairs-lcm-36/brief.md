@@ -29,7 +29,7 @@ Choices: A 9, B 16, C 25, D 36, E 81.
 - **try1**: parent makePause(5, "36", true).
 - **divisors** (3): "a and b are factors of 36"; `36 = 4 × 9 = 2·2 × 3·3`; the 3 × 3 table fills in.
 - **partners** (5): L1 small note `lcm(2, 2) = 2` ✗ on "One from each won't do", then column 2 green, pill "multiple of 4 (two 2s)". L2 row 2 violet, pill "multiple of 9 (two 3s)"; 36 has both colours.
-  L3 select 6 → arrow to 36, badge 1. L4 select 4; 9, 18, 36 ringed; badge 3. L5 select 36, all nine ringed, badge 9.
+  L3 select 6, 36 ringed, `b = 36`, badge 1. L4 select 4, `b = 9, 18, 36`; 9, 18, 36 ringed; badge 3. L5 select 36, all nine ringed, badge 9.
 - **fill** (3): L1 badges 1 on 1, 2, 3, 6. L2 badges 3 on 4, 12. L3 column 2 flashes, badges 3 on 9, 18.
 - **total1** (4): L1 `1+1+3 = 5`, then `5`. L2 `3+3+9 = 15`. L3 `5 + 5 + 15`. L4 `= 25`, C badge, chime at line end, confetti.
 - **maxrule** (3): parent Maxrule: `4 = 2² · 3⁰`, `18 = 2¹ · 3²`, `lcm = 2² · 3² = 36`; foot text "2 twos from 4 · 2 threes from 18".

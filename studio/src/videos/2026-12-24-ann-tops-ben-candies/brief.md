@@ -8,7 +8,7 @@ Prompt (verbatim on the card): "Ann, Ben and Cy share \(8\) identical candies. A
 that Ann gets more than Ben?" Choices A–E: 10, 20, 25, 40, 45.
 
 ## Rules
-- Three kid cards **Ann, Ben, Cy** (no Dee). Always full names, never initials (they clash with the choice letters). Crown on Ann only.
+- Three kid cards **Ann, Ben, Cy** (no Dee). Always full names, never initials (they clash with the choice letters). Crown on Ann (moves to Ben when he is ahead, off on a tie).
 - Before the pause: a pile of 8 candies and three EMPTY cards. Never an example split.
 - Ann's colour = primary green, Ben's = amber, Cy's = violet; the tie badge "=" is amber.
 

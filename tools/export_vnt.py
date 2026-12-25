@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deliver explainer videos to the Vantee app (contract: vnt openspec/changes/quiz-video-explainer/design.md, D1).
-Usage: python3 tools/export_vnt.py <vnt repo> [--slug SLUG ...] [--dry-run]
+Usage: python3 tools/export_vnt.py <vnt repo> [--slug SLUG ...] [--only] [--dry-run]
+--slug adds a video to the full export; with --only just those videos are exported and nothing is deleted.
 Writes only <vnt>/priv/static/video_explainers/, <vnt>/priv/video_explainers/ and <vnt>/tmp/video_explainers/.
 Core Formula videos (meta "formula") go out as `"kind": "formula"` files linked to the questions in
 videos/formula_links.json (tools/formula_tags.py). Every video plays its app cut (app_timeline: no challenge chain)."""
@@ -236,13 +237,13 @@ def stage(slug, timeline, dest):
     return n
 
 
-def export(vnt, explicit=(), dry_run=False):
+def export(vnt, explicit=(), dry_run=False, only=False):
     vnt = Path(vnt)
     bank_dir = vnt / "priv/quiz_banks"
     static, priv, tmp = (vnt / "priv/static/video_explainers", vnt / "priv/video_explainers", vnt / "tmp/video_explainers")
     exported, skipped = [], []
     for slug, wanted in candidates(list(explicit)):
-        if not wanted:
+        if not wanted or (only and slug not in explicit):
             continue
         meta, timeline, q, why = check(slug, bank_dir)
         if why:
@@ -277,7 +278,7 @@ def export(vnt, explicit=(), dry_run=False):
         exported.append((slug, (out.stat().st_size, staged)))
     keep = {s for s, _ in exported}
     deleted = []
-    for base in (static, priv):
+    for base in () if only else (static, priv):  # a partial export must not prune the rest
         for d in sorted(base.glob("*")) if base.exists() else []:
             if d.is_dir() and d.name not in keep:
                 deleted.append(str(d.relative_to(vnt)))
@@ -291,8 +292,11 @@ def main():
     ap.add_argument("vnt")
     ap.add_argument("--slug", action="append", default=[])
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", action="store_true", help="export just the --slug videos, delete nothing")
     a = ap.parse_args()
-    exported, skipped, deleted = export(a.vnt, a.slug, a.dry_run)
+    if a.only and not a.slug:
+        ap.error("--only needs --slug")
+    exported, skipped, deleted = export(a.vnt, a.slug, a.dry_run, a.only)
     print(("DRY RUN\n" if a.dry_run else "") + "exported:")
     for s, info in exported:
         print(f"  {s}" + (f"  bundle {info[0] / 1024:.0f} KB, {info[1]} staged files written" if info else ""))

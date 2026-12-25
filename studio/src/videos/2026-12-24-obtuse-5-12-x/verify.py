@@ -67,7 +67,7 @@ assert len(case2) == 3 == CHOICES[0]                                          # 
 assert len([x for x in ans if x not in (8, 16)]) == 4 == CHOICES[1]           # B: both end values left out
 assert len(ans + [13]) == 7 == CHOICES[3] and kind(5, 12, 13) == "right"      # D: 13 let in
 assert len([x for x in tri if x != 13]) == 8 == CHOICES[4]                    # E: only 13 thrown out
-assert kind(5, 12, 11) == kind(5, 12, 12) == "acute"
+assert kind(5, 12, 11) == kind(5, 12, 12) == "acute" and 144 < 25 + 121 and 11 ** 2 == 121 and 144 < 25 + 144
 
 # figure before the pause: x drawn as 12.2 on a 5-12 scale; the count 6 is not the choice nearest any drawn length
 assert abs(math.degrees(math.acos((169 - 12.2 ** 2) / 120)) - 80.3) < 0.1     # brief: hinge held at 80.3 degrees

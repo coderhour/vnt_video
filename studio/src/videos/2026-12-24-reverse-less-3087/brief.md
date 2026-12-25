@@ -45,3 +45,6 @@ Choices: A 48, B 54, C 60, D 63, E 70.
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Minus Its Mirror?"** (last word red). Parent's thumb board with "−" and result 3087, blank "?" tiles, swap arrow. No digits in the tiles, no gaps, no 54.
+
+Built: `Composition.tsx` adapted from the parent. Differences: the board is wider (column headings), the intro pill says "Which?", trap cards are D, A, C, E in spoken order.
+Reviewed: solution-1 tiles are named "1st / 2nd / 3rd / last" (the parent's dots looked like the values 1 to 4); before the pause they are blank; the pause board sits under the choices.

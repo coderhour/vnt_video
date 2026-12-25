@@ -19,7 +19,7 @@ Colours: y arcs green #0cc281, x and 2y violet #7b61ff, equal-side ticks amber, 
   **Variant, true (variant-answer):** base angle 56°: A (140, 780), B (945, 780), C (732.5, 465), D (352.5, 465), O (542.5, 566).
 
 ## Not on screen before
-- 35: sol1-iso:4. 110, or choice D lit: sol1-sum:3 (sol1-sum:2 shows "x = 180° − 70° = ?").
+- 35: sol1-iso:4. 110, or choice D lit: sol1-sum:3 (sol1-sum:2 shows "180° − 70° = x").
 - Corner C or D as 110: sol2:2. Variant 56: variant-answer:4; don't write y = 28 (not said).
 
 ## Scenes
@@ -30,13 +30,13 @@ Colours: y arcs green #0cc281, x and 2y violet #7b61ff, equal-side ticks amber, 
 - sol1-name:0-3 = parent (morph, y at CAB, Z path D-C-A-B, y at DCA). Diagonal BD dimmed here and in sol1-iso.
 - sol1-iso:0-3 = parent (ADC shaded, y at DAC, merge to 2y at A, mirror line); :4 new: 2y at A and 70° at B linked across the mirror,
   2y = 70°, y = 35°.
-- sol1-sum:0 BD back to full, y arc CAB flips over the mirror to ABD, both read 35°; :1 AOB shaded, 35° + 35° + x = 180°; :2 x = 180° − 70° = ?;
+- sol1-sum:0 BD back to full, y arc CAB flips over the mirror to ABD, both read 35°; :1 AOB shaded, 35° + 35° + x = 180°; :2 180° − 70° = x;
   :3 reveal 110°, badge D (strong beat).
 - sol2 (new, true figure, arcs cleared except 70° at B):0 DOC outlined, "?" at O inside it; :1 AB, DC and CB glow, corner B + corner C = 180°;
   :2 110° at C, mirror, 110° at D; :3 ADC shaded, 180° − 110° = 70°, 70° ÷ 2 = 35°, 35° at DCA; :4 BCD shaded, 35° at BDC; :5 DOC shaded, its two 35° arcs,
   110° at O; :6 the arc at O turns half a turn onto AOB, x = 110°, tick; :7 tip card.
-- traps (true figure, small):0 A: y arc at A in red, "35° = y"; :1 B: arc at B in red, "70° is here", arrow to O; :2 C: 70 + 35 = 105; :3 35° + 35° + 105° = 175°,
-  "not 180°"; :4 E: 2 × 70 = 140; :5 35° + 35° + 140° = 210°, "not 180°".
+- traps (true figure, small):0 A: y arc at A in red, "35° = y"; :1 B: arc at B in red, "70° is here", arrow to O; :2 C: 70 + 35 = 105; :3 green 35° arcs at A and B; 35° + 35° + 105° = 175°,
+  "not 180°"; :4 E: 2 × 70 = 140; :5 the same arcs; 35° + 35° + 140° = 210°, "not 180°".
 - variant:0 off-scale variant figure, ticks, both diagonals; :1 "124°" at O inside AOB, "?" at B, "not drawn to scale". No choices. try2:0 pause, 5 s.
 - variant-answer:0 true variant figure, y at CAB, DCA, DAC, 2y at A; :1 y at ABD, 2y at B; :2 y + y + 124° = 180°; :3 2y = 180° − 124° = ?, arrow from 2y to
   corner B; :4 reveal 56° at B.

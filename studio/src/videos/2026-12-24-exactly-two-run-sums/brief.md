@@ -20,7 +20,7 @@ Lines are 1-based. "run" = two or more consecutive positive integers.
 - **try1**: as parent.
 - **sol1-list** (parent sol1-list, 15 column only): L2 rows `7 + 8`, `4 + 5 + 6`, `1 + 2 + 3 + 4 + 5` with their words; L3 badge "3 runs", ✗ on 15.
 - **sol1-stair**: parent scene unchanged (green 4, 5, 6 rows; violet flipped copy; 3 × 10 rectangle; `2 × 15 = 3 × 10`).
-- **sol1-parity** (parent sol1-parity without its first line; keep the rectangle on screen): L1 `row length = 2 × first + (rows − 1)`, example `10 = 2 × 4 + 2`;
+- **sol1-parity** (parent sol1-parity without its first line; keep the rectangle on screen): L1 `row length = 2 × first + (rows − 1)`, example `10 = 4 + (4 + 2) = 2 × 4 + 2`;
   L2 `rows + row length = even − 1`, example `3 + 10 = 13`; L3 chips "odd" / "even"; L4 `row length = rows + (2 × first − 1)`, "short side = rows".
 - **sol1-pairs**: L1 table `1 × 30`, `2 × 15`, `3 × 10`, `5 × 6`, odd side green #0cc281, even side violet #7b61ff; L2 arrows to `7 + 8` (2 × 15), `4 + 5 + 6` (3 × 10),
   `1 + … + 5` (5 × 6), and the row `1 × 30` greyed "15 alone"; L3 odd sides fly out as "odd divisors of 15: 1, 3, 5, 15"; L4 rule card "runs = odd divisors − 1", `4 − 1 = 3` for 15.

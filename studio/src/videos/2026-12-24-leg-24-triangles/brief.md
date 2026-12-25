@@ -29,7 +29,7 @@ The 7 triangles (pair u × v = 144 → b = v − u, c = u + v):
 - **leg-list**: table u | v, rows land with their words. L2 1 · 144, 2 · 72, 3 · 48, 4 · 36; L3 6 · 24, 8 · 18, 9 · 16; L4 12 · 12 struck red, "b = 0".
 - **leg-check**: L1 `c = u + v`, `b = v − u`; L2 row 1 · 144 → `144 − 1 = 143`, `144 + 1 = 145`, the intro triangle small; L3 row 8 · 18 → 10 and 26, triangle
   10-24-26 to scale (10 px per unit: leg 24 vertical, leg 10 across).
-- **answer** (parent answer, new sum): L1 brackets run down the rows of the table; L2 "7 triangles" green, chime at line end; L3 chip D ✓.
+- **answer** (parent answer, new sum): L1 a ✓ lands on each row of the table; L2 "7 triangles" green, chime at line end; L3 chip D ✓.
 - **sol2** (parent sol2 with two primes): L2 `144 = 16 × 9`, then `2 × 2 × 2 × 2 × 3 × 3`; L3 two pick columns, twos 0 1 2 3 4 "5 ways", threes 0 1 2 "3 ways";
   L4 `5 × 3 = 15`; L5 fifteen dots (1, 2, 3, 4, 6, 8, 9, 12, 16, 18, 24, 36, 48, 72, 144) pair up, 12 alone, `14 ÷ 2 = 7`; L6 tip.
 - **traps** (red cards, chip lit): L1 E 8: row 12 · 12, "b = 0". L2 B 4: b = 32, 45, 70, 143 all longer than 24. L3 A 3: b = 7, 10, 18 all shorter than 24

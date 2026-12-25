@@ -7,23 +7,19 @@ along the top side. After unfolding, how many pieces are there?"
 Choices A–E: 2, 3, 4, 5, 8.
 Reuse the parent's folded-square / unfold components, but: **no grid cells, no areas, one straight cut, count pieces**. Lines are 1-based.
 px, y down. Pieces are told apart by colour: triangles violet #7b61ff at ~35 %, large piece green #0cc281 at ~20 %, folds dashed violet, cut 10 px near-black.
-
 ## Not on screen before
 - 3 as a count, ✓ on B: sol1-rest L4. "4 layers": sol1-layers L2. Any second copy or open sheet: sol1-unfold L1.
 - Before the pause only the folded square, its labels "2", "4", "fold", "fold". Don't tint the two parts differently before sol1-layers L3.
 - Variant: no fold-touch hint, no copies, no 5 anywhere before variant-answer L4 (the labels are 6 and 3).
 - No live piece counter anywhere.
-
 ## Figure A: folded 6 × 6 square
 x 160→820, y 160→820 (110 px per unit; (gx, gy) → (160 + 110gx, 820 − 110gy)). Folds: left side x = 160, bottom side y = 820.
 Cut (160, 600) → (600, 160). Label "2" with a bracket on the left side from y 820 to 600; "4" above the top side from x 160 to 600.
 Snipped triangle: (160,600), (160,160), (600,160). The rest: (160,600), (600,160), (820,160), (820,820), (160,820).
 Proportions are the bank figure's; the answer is a count of pieces, and no length on the figure equals 3 (asserted in verify.py).
-
 ## Figure B: open 12 × 12 sheet
 60 px per unit, x 600→1320, y 110→830, center (960, 470). Folds: x = 960 and y = 470.
 Top triangle (720,110), (1200,110), (960,350). Bottom triangle (720,830), (1200,830), (960,590). The rest is ONE piece, waist from y 350 to 590 at x = 960.
-
 ## Scenes
 - **intro** (parent intro without Hedda): Figure A big, left; scissors run along the cut. "How many?" pill. No bubble with a number.
 - **question** (parent question): L2 mini sheet: the BOTTOM half folds UP, then the LEFT half folds over to the RIGHT, so the
@@ -57,3 +53,7 @@ A 2: the folded square's two parts, never unfolded · C 4: one per layer · D 5:
 ## Thumb
 Chip "AMC 8 Practice", hook **"What Falls Out?"** (last word red). Figure A with the straight cut and small scissors, labels 2 and 4, folds dashed. No tinted parts,
 no open sheet, no count. (The parent's thumb shows a stepped cut and "Think It's 9?": replace both.)
+
+## As built
+The unfold in sol1-unfold is drawn directly on the 60 px open sheet (top-right quarter, opening left, then down), not at 110 px.
+Labels "4" and "6" sit just inside the folded square, under their brackets.

@@ -19,7 +19,7 @@ Choices (fixed order): A 5, B 6, C 7, D 8, E 12. Line numbers are 0-indexed. 48 
 - **list20** (parent `list18` table): L0 row 9, "others add to 11", `1 + 2 + 3 + 4 = 10`, "+1". L1 bumping 1, 2 or 3 makes a repeat (grey), 4 → 5: `1 2 3 5 | 9`, 1.
   L2 row 8, add to 12: `1 2 3 6 | 8`, `1 2 4 5 | 8`, 2. L3 row 7, add to 13: `1 2 4 6 | 7`, `1 3 4 5 | 7`, 2. L4 row 6, add to 14: `2 3 4 5 | 6`, 1.
   L5 row 5 struck: `1 + 2 + 3 + 4 + 5 = 15`, "too small". L6 `1 + 2 + 2 + 1`. L7 `= 6`, chip B green, chime at line end.
-- **bottom** (parent `bottom`): L0 staircase `1 2 3 4 5`, "sum 15". L1 `20 − 15 = 5`, five amber blocks waiting. L2 parent's rule tag "each column ≥ the one to its left".
+- **bottom** (parent `bottom`): L0 staircase `1 2 3 4 5`, "sum 15". L1 `20 − 15 = 5`, five amber blocks waiting. L2 rule "extras never go down, left to right"; why: 3 + 1 = 4 and 4 + 0 = 4, "a repeat!".
   L3 a sample stack grows to the right. L4 seven split chips: `5`, `4+1`, `3+2`, `3+1+1`, `2+2+1`, `2+1+1+1`, `1+1+1+1+1`.
 - **bottom-check** (key visual): L0 "7 splits"; five blocks on the last tile: `5 + 5 = 10`, tile cracks, chip `5` struck. L1–L3 each chip stacks its blocks on `1 2 3 4 5` and becomes its number:
   4+1 → 12359, 3+2 → 12368, 3+1+1 → 12458, 2+2+1 → 12467, 2+1+1+1 → 13457, five ones → 23456. L4 `7 − 1 = 6`, the six match the table rows ✓. L5 parent's tip.

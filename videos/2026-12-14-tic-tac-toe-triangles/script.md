@@ -66,7 +66,7 @@ A shelf of one needs height two: top and bottom rows, two each, three dots acros
 
 That's twenty-four with a level shelf. Turn the grid: upright shelves give twenty-four too.
 
-But the sixteen right triangles have both kinds, so we counted them twice.
+But sixteen of them have one level leg and one upright leg. That's both kinds, so we counted them twice.
 
 Twenty-four plus twenty-four, minus sixteen, is…
 

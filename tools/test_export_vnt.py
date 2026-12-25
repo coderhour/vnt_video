@@ -74,3 +74,14 @@ with tempfile.TemporaryDirectory() as d:
     im = Image.open(Path(d) / "2026-10-30-rolling-ring/poster.jpg")
     assert im.size == (1200, 675) and im.format == "JPEG"
     assert not ex.stage_poster("no-such-video", Path(d))
+
+# --only: just the named videos, and nothing of the rest is deleted; a full export would delete it
+with tempfile.TemporaryDirectory() as d:
+    old = Path(d) / "priv/video_explainers/some-older-video"
+    old.mkdir(parents=True)
+    (Path(d) / "priv/quiz_banks").symlink_to("/home/brad/code/vnt/priv/quiz_banks")
+    slug = "2026-10-30-rolling-ring"
+    e, s, gone = ex.export(d, [slug], dry_run=True, only=True)
+    assert [x for x, _ in e] == [slug] and gone == []
+    e, s, gone = ex.export(d, [slug], dry_run=True)
+    assert len(e) > 1 and gone == ["priv/video_explainers/some-older-video"]

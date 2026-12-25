@@ -28,7 +28,7 @@ Never let the strip end in 1234 in this video. The mark "ones digit" goes on the
 - **sol2** (parent sol2): L0–L2 parent (place-value signs + − + − from the right). L3 the half tile: 2 gets +, 1 gets −: `2 − 1 = 1`. L4 the next tile: 4 +, 3 −, 2 +, 1 −:
   `4 − 3 + 2 − 1 = 2`; two more tiles copy it. L5 `506 × 2 = 1,012`, `1,012 + 1 = 1,013`. L6 `1,013 − 92 × 11 = 1`, with `92 × 11 = 1,012`, ✓. L7 parent.
 - **traps** (parent TrapCards): L0 A 0: strip with the half tile greyed out, `1,012 = 92 × 11`, "leaves 0". L1 C 2: one tile, `leaves 2`. L2 D 5: `1 + 2 + 3 + 4 = 10`, `506 × 10 + 1 + 2 = 5,063`,
-  `5,063 ÷ 9` leaves 5. L3 "digit sum: for 9, not for 11"; strike. L4 E 10: signs from the LEFT end, + − + −; total `−1,013`. L5 `−1,013 + 92 × 11 = −1`, then `−1 + 11 = 10`; strike; arrow "start here" at the ones digit.
+  `5,063 ÷ 9` leaves 5. L3 "digit sum: for 9, not for 11"; strike the D chip. L4 E 10: signs from the LEFT end, + − + −; total `−1,013`. L5 `−1,013 + 92 × 11 = −1`, then `−1 + 11 = 10`; strike the E chip; arrow "start here" at the ones digit.
 - **variant**: card "A 50-digit number is made by writing 1357 over and over. What is the remainder when it is divided by 11?"; strip of `1357` tiles ending in a half tile `13`. **try2**: parent.
 - **variant-answer**: L0 `50 = 12 × 4 + 2`, half tile `13`. L1 `3 − 1 = 2`. L2 `7 − 5 + 3 − 1 = 4`. L3 `12 × 4 = 48`, `48 + 2 = 50`. L4 `44 = 4 × 11`, `50 − 44`. L5 `= 6` badge.
 - **recap**: L0 parent. L1 three chips "one block", "how many blocks", "extra digits" (the last amber). L2 `<SignOff start={at(scene, 2, 0.1)} text="See you at the next one!" />`.

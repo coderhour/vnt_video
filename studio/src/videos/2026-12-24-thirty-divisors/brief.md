@@ -22,16 +22,16 @@ Every "16" in the parent's labels, cards and tags becomes "30". No bank figure a
 - sol1-shapes (parent Shapes, five new cards): :0 boxes multiply to 30; :1 cards 30, 15 x 2, 10 x 3; :2 cards 6 x 5, 5 x 3 x 2, "5 shapes".
 - sol1-build (cards on top, one value slot each):
   :0 note "shape number = power + 1", card 30, p^29; :1 2^29, "over 500 million", red tag "giant";
-  :2 card 15 x 2, 2^14 x 3, "over 49,000"; :3 side row 3^14 x 2 "over 9 million" struck red, violet tag "big powers on small primes";
+  :2 card 15 x 2, 2^14 x 3, "over 49,000"; :3 side row 3^14 x 2 "over 9 million" in red, 3^14 x 2 struck, violet tag "big powers on small primes";
   :4 card 10 x 3, 2^9 x 3^2 = 4608; :5 card 6 x 5, 2^5 x 3^4 = 2592;
   :6 card 5 x 3 x 2, 2^4 x 3^2 x 5 = 16 x 9 x 5, value slot stays "?".
 - sol1-compare (parent Compare, five values): :0 "every 30-divisor number fits a shape", 2^29, 2^14 x 3, 4608, 2592 and "?" in card order;
   :1 the row sorts smallest first, "?" in front; :2 REVEAL 720, green ring, badge B, chime at the end of the line.
 - sol2 (new; choice row on top, prime tiles below): :0 A pulses, 480 = 48 x 10; :1 48 = four 2 tiles and a 3, 10 = a 2 and a 5, tiles slide
   together: 2^5 x 3 x 5; :2 (5+1)(1+1)(1+1) = 6 x 2 x 2 = 24, A crossed red; :3 B pulses, 720 = 72 x 10, 72 = three 2 tiles and two 3s;
-  :4 tiles join: 2^4 x 3^2 x 5, 5 x 3 x 2 = 30, green tick; :5 arrow over the row, "first choice that works = the answer (multiple choice)".
-- traps (parent cards): :0 A 480, 6 x 2 x 2 = 24, not 30; :1 C 1200 = 2^4 x 3 x 5^2, "30 divisors" tick, then the square
-  slides from the 5 to the 3: 1200 to 720; :2 D 2592 = 2^5 x 3^4, tag 6 x 5, "too big"; :3 E 5760 = 2^7 x 3^2 x 5, 8 x 3 x 2 = 48, not 30;
+  :4 tiles join: 2^4 x 3^2 x 5, 5 x 3 x 2 = 30, green tick; :5 arrow over the row, "first choice that works = the answer".
+- traps (parent cards): :0 A 480, 6 x 2 x 2 = 24, not 30; :1 C 1200 = 2^4 x 3 x 5^2, "30 divisors" tick, "too big", 720 = 2^4 x 3^2 x 5 below;
+  :2 D 2592 = 2^5 x 3^4, tag 6 x 5, "too big: 2592 > 720"; :3 E 5760 = 2^7 x 3^2 x 5, 8 x 3 x 2 = 48, not 30;
   :4 habit card.
 - variant:0 = parent card with 18, unchanged. No choices. try2:0 pause card.
 - variant-answer = parent VAnswer rows: :0 cards 18, 9 x 2, 6 x 3, 3 x 3 x 2; :1 (new line) 2^17 "over 100,000"; :2 2^8 x 3 = 256 x 3 = 768;

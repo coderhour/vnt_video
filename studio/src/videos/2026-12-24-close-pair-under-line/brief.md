@@ -21,7 +21,7 @@ Choices: A 3/16, B 7/32, C 1/4, D 7/16, E 1/2 (`\dfrac`).
 
 ## Scenes
 - **intro**: number line 0–4 with dots x and y, two rule cards "rule 1", "rule 2" flip in (text only: "less than 1 apart", "sum less than 4").
-- **question**: prompt card at L0 (mark 0 to 4); L1 marks both rules; the choice row pops in at the END of L1 (not read); L2 name line, nothing new.
+- **question**: prompt card at L0 (mark 0 to 4); L1 marks both rules; the choice row is on screen from the start of the scene (not read); L2 name line, nothing new.
 - **asked**: L0 parent asked L1 (dot at 1 1/2). L1 goal chips "less than 1 apart" AND "sum less than 4".
 - **try1**: parent.
 - **sol1-square**: parent; L2 braces 4 and 4, `4 × 4 = 16`.
@@ -31,14 +31,14 @@ Choices: A 3/16, B 7/32, C 1/4, D 7/16, E 1/2 (`\dfrac`).
   L2 the upper half folds over the line onto the lower half: the band matches exactly. Hinge the flap (scaleX about the line, −45° frame); the flap ends on the lower half.
   L3 lower half band labelled `7 ÷ 2 = 3 1/2`, row `3 1/2 out of 16`, then "×2, ×2" arrows, no result. L4 `7/32`, B badge, confetti.
 - **sol2** (new): L0 fresh square, lower triangle shaded, `16 ÷ 2 = 8`. L1 two corners turn red. L2 brace 3 on the left edge from 1 to 4.
-  L3 point (3/2, 5/2) with dashed guides 1 1/2 and 2 1/2; height arrow 1 1/2 from the left edge. L4 `(3 × 1 1/2)/2 = 2 1/4`; the lower corner gets 2 1/4 too.
+  L3 point (3/2, 5/2) with dashed guides 1 1/2 and 2 1/2; height arrow 1 1/2 from the left edge. L4 `3 × 1 1/2 ÷ 2 = 2 1/4`; the lower corner gets 2 1/4 too.
   L5 `2 1/4 + 2 1/4 = 4 1/2`, `8 − 4 1/2 = 3 1/2` ✓. L6 chips "fold: quickest", "this way: works even if the line isn't halfway".
 - **traps** (red cards): L0 E: whole lower triangle, `8/16 = 1/2`. L1 D: whole band, 7/16. L2 C: `1 out of 4 = 1/4`. L3 "forgets the sum rule"; mini number line, x at 2,
   window from 1 to 3. L4 A 3/16. L5 unit grid on the lower half: cells at (0,0), (1,1) "1", cells (0,1), (1,0) "1/2"; `1 + 1 + 1/2 + 1/2 = 3`.
   L6 the pieces in cells (1,2) and (2,1) glow, "1/4" each, `1/4 + 1/4 = 1/2`.
 - **variant**: parent's variant card, 0 to 5, "differ by less than 2, and add to less than 5". **try2**: parent.
-- **variant-answer**: `P5 = { L: 5, U: 114, OX: 300, OY: 790 }`, k = 2. Corners (0,2) (0,5) (3,5) and (2,0) (5,0) (5,3). L0 `5 × 5 = 25`. L1 `5 − 2 = 3`. L2 `(3 × 3)/2 = 4 1/2`, `4 1/2 + 4 1/2 = 9`.
-  L3 `25 − 9 = 16`, sum line from (0,5) to (5,0), `16 ÷ 2`, no 8. L4 `8/25` badge.
+- **variant-answer**: `P5 = { L: 5, U: 112, OX: 300, OY: 780 }`, k = 2. Corners (0,2) (0,5) (3,5) and (2,0) (5,0) (5,3). L0 `5 × 5 = 25`. L1 `5 − 2 = 3`. L2 `(3 × 3)/2 = 4 1/2`, `4 1/2 + 4 1/2 = 9`.
+  L3 `25 − 9 = 16`, sum line from (0,5) to (5,0), lower half darker, `16 ÷ 2`, no 8. L4 `= 8`, `8/25` badge.
 - **recap**: L0 parent. L1 "good area (both rules true) ÷ whole area". L2 `<SignOff start={at(scene, 2, 0.1)} text="See you at the next puzzle!" />`.
 
 ## Traps in one line each

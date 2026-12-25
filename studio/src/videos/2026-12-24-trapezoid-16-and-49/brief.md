@@ -15,7 +15,7 @@ Line numbers start at 0 in each scene.
 - **OFF-SCALE, intro to try1 and the Thumb:** A (160, 780), B (860, 780), C (730, 230), D (230, 230), E (492.5, 459.2). DC : AB = 5 : 7, so scaling
   up from 16 suggests 92 (nearest 93) and from 49 suggests 144 (nearest 130). Note "not drawn to scale" from question:2. The bank SVG is
   to scale (4 : 7): don't use its proportions before the pause.
-- **TRUE, from sol1:0 (morph C and D):** C (660, 230), D (260, 230), E (478.2, 430). DC : AB = 4 : 7.
+- **TRUE, from sol1:0 (morph C and D):** C (660, 340), D (260, 340), E (478.2, 500). DC : AB = 4 : 7.
 - **Variant, off-scale (variant, try2):** A (160, 780), B (860, 780), C (740, 330), D (240, 330). **Variant, true (variant-sol):**
   C (660, 330), D (240, 330), E (472.5, 498.8), DC : AB = 3 : 5.
 

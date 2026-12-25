@@ -43,3 +43,7 @@ Choices, in order: A 4, B 5, C 6, D 7, E 8.
 ## Thumb
 Chip "AMC 8 Practice", hook **"Find Every Match?"** (red "Match?"). Figure: the condition card `LCM(?, ?) − GCF(?, ?) = 35`, big, "?" tiles.
 No "Lior", no "6", no pair (each one is part of the answer), no G.
+
+## Built
+Composition.tsx follows the scene plan above (sol1-cases table also used, frozen, in sol1-reveal and, with the variant rows, in variant-answer).
+Duration 6:09, 50 lines. Parent `2026-12-14-lcm-six-times-gcf` differs: one unknown n with 30 and LCM = 6 x GCF.

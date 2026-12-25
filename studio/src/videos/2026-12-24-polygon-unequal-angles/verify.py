@@ -120,6 +120,12 @@ ans_pts, ans_int = realize(ans_turns, (1100, 170, 1800, 800))
 assert convex(ans_pts) and len(set(ans_pts)) == 26
 print("Figure B vertices:", ans_pts)
 print("  interior:", ans_int, "| max pixel-rounding error (deg):", round(max(abs(m - i) for m, i in zip(measured(ans_pts), ans_int)), 2))
+# Figure C: variant scenes, a 7-sided example (far from the variant's answer), all angles under 160
+c_turns = [43, 58, 39, 61, 47, 64, 48]
+assert sum(c_turns) == 360 and len(set(c_turns)) == 7 and min(c_turns) >= 21
+c_pts, c_int = realize(c_turns, (560, 170, 1360, 790))
+assert convex(c_pts) and all(abs(m - i) < 1 for m, i in zip(measured(c_pts), c_int))
+print("Figure C vertices:", c_pts, "interior:", c_int)
 print("all checks pass: answer 26 (index 2), variant 13")
 
 # brief table (sol1-27 L5-L6): n = 27, 28, 29

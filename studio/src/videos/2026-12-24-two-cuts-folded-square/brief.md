@@ -1,5 +1,5 @@
-# Builder brief: 2026-12-24-two-cuts-folded-square
-Question `amc_practice_amc8_geometry_template:c1-965`. Answer **B = 13** (index 1). Variant answer **10**. Parent `2026-11-18-folded-square-paper` (style, colors, flap-unfold device; the FOLDS ARE DIFFERENT).
+# 2026-12-24-two-cuts-folded-square
+Question `amc_practice_amc8_geometry_template:c1-965`. Answer **B = 13** (index 1). Variant answer **10**. Parent `2026-11-18-folded-square-paper` (style and flap-unfold device only; different folds, cuts, question and script).
 Prompt (verbatim): "A \(12\) by \(12\) square of paper is folded in half, in half again, and then along a diagonal, to make the triangle \(OEK\) shown. \(O\) is the center of the square, and \(OE = EK = 6\). Two straight cuts are made through all the layers: one from \(P\) to \(Q\), and one from \(S\) straight up to \(R\), where \(OP = PS = SE = 2\) and \(EQ = 4\). After unfolding, how many pieces are there?"
 Choices (fixed order): A 9, B 13, C 16, D 17, E 25. Line numbers are 0-indexed. 49 lines.
 

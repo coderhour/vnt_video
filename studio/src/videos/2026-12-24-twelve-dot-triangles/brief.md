@@ -22,9 +22,9 @@ Choices, in order: A 196, B 200, C 204, D 208, E 220.
 ## Key visuals by line (parent's)
 - asked L1 a green triangle; L2 one flat example on the top row (the only flat group before the pause).
 - sol1-all L2 `12 × 11 × 10`; L3 over 6, `= 220`. sol1-rows L1 ×4; L2 `3 × 4 = 12`, then 4 columns.
-- sol1-slant L3 the 4 slanted lines, one at a time; L4 a step of 2 across lands off the grid. sol1-total L1 `12 + 4 + 4 = 20`,
+- sol1-slant L1 one slanted line, its dot in each row ringed; L3 the 4 slanted lines, one at a time; L4 a step of 2 across lands off the grid. sol1-total L1 `12 + 4 + 4 = 20`,
   L2 `220 − 20`, L3 `= 200`, chip B ✓, chime.
-- sol2 L4 shows where each count comes from: "3 rows", `4 × 3 ÷ 2 = 6`, "8 dots in the other 2 rows"; L5 `3 × 6 × 8 = 144`; L6 `4 × 4 × 4 = 64`; L7 `64 − 8 = 56`, `144 + 56 = 200`.
+- sol2 L4 shows where each count comes from: "3 rows", `(4 × 3)/2 = 6`, "8 dots in the other 2 rows"; L5 `3 × 6 × 8 = 144`; L6 `4 × 4 × 4 = 64`; L7 `64 − 8 = 56`, `144 + 56 = 200`.
 - variant-answer L1 455; L2 10; L3 30; L4 5; L5 6; L6 2 (the 2-across lines now fit); L7 43; L8 `455 − 43`; L9 `= 412`, chime.
 
 ## Traps (each wrong choice)
@@ -32,7 +32,7 @@ Choices, in order: A 196, B 200, C 204, D 208, E 220.
 - A 196: the slanted lines removed twice (8, not 4): two slants for every top dot, though each has room for only one.
 
 ## Not on screen before
-- 220 (as a count of groups): sol1-all L3 (it is choice E, so its chip is fine). Slanted flat lines: sol1-slant L3. 20: sol1-total L1.
+- 220 (as a count of groups): sol1-all L3 (it is choice E, so its chip is fine). Slanted flat lines: sol1-slant L1. 20: sol1-total L1.
   200 as the answer / ✓: sol1-total L3. 455, 43, 412 and any flat line on the 3 × 5 grid: variant-answer.
 - The grid is drawn with equal spacing both ways, as the prompt says; no other length is labelled, so nothing on it measures the answer.
 

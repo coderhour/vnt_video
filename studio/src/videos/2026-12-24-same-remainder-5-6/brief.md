@@ -33,10 +33,9 @@ Line numbers start at 0 in each scene.
   common multiple of 5 and 6: 30", rest = multiple of 30; :3 "multiple of 30 + 0, 1, 2, 3 or 4"; :4 new: a grid of tiles 1 to 30
   (3 rows of 10), tiles 1, 2, 3, 4, 30 green; :5 label "5 matches", the grid becomes one block in a row of equal blocks; :6 67 blocks (draw
   a few and "..."), end mark 2010, 67 × 5 = 335; :7 last stretch of tiles 2011 to 2025, 2011 to 2014 green; :8 335 + 4 = 339, tick.
-- traps:0 A: the row of blocks alone, the last stretch faded out, "335"; :1 B: last stretch with 3 lit, 335 + 3 = 338; :2 14 − 11 = 3
-  crossed, tiles 2011 to 2014 numbered 1 to 4; :3 D: last stretch with 5 lit, 335 + 5 = 340; :4 tile 2015: "÷ 5 → 0", "÷ 6 → 5", cross;
+- traps:0 A: the row of blocks alone, the last stretch faded out, "335"; :1 B: last stretch with 3 lit, 335 + 3 = 338; :2 14 − 11 = 3 with "so 3 numbers" struck, tiles 2011 to 2014 numbered 1 to 4; :3 D: last stretch with 5 lit, 335 + 5 = 340; :4 tile 2015: "÷ 5 → 0", "÷ 6 → 5", cross;
   :5 E: 2025 ÷ 5 = 405, then tile 5: "÷ 5 → 0", "÷ 6 → 5", cross.
-- variant:0 card "1 to 200"; :1 card completes "same remainder ÷ 3 and ÷ 4", two schematic trays 3 and 4, "?" dishes. try2:0 pause, 5 s.
+- variant:0 card "1 to 200", tiles 1, 2, 3, ..., 200; :1 card completes "same remainder ÷ 3 and ÷ 4", two schematic trays 3 and 4, "?" dishes. try2:0 pause, 5 s.
 - variant-answer:0 chips 0 1 2 under the 3 tray, "smallest common multiple of 3 and 4: 12"; :1 tiles 1 to 12, green 1, 2, 12; :2 16 blocks,
   end mark 192, 16 × 3 = 48; :3 tiles 193 to 200, green 193, 194, 48 + 2 = ?; :4 reveal 50.
 - recap:0 +30 hop strip; :1 checklist "one block / full blocks / last stretch"; :2 SignOff "Happy packing!".

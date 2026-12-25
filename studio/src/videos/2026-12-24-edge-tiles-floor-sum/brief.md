@@ -21,7 +21,7 @@ and 20, 15, 35 are not choices.
 - intro:0 generic floor, big; edge ring pulses green, inside pulses violet, pill "Edge = Middle?".
 - question:0 full prompt card and A-E choices; :1 mark "1-foot square tiles"; :2 mark "along the edge equals ... not along the edge", ring and inside
   flash; :3 mark "sum of all possible numbers of tiles"; :4 chips pulse 48, 60, 96, 108, 120.
-- asked:0, :1 and try1:0 = parent.
+- asked:0 and try1:0 = parent; asked:1 shows box + box + … (never exactly two boxes: that would give away the count).
 - sol1-inside:0 and :1 = parent (ring lifts off an unlabelled 5 x 9 grid, "- 2" each way; inside = half the floor); :2 NEW: a 1-row strip and a
   2-row strip with wavy ends, every tile green, tag "inside = 0", table rows "1 wide" and "2 wide" crossed.
 - sol1-widths:0-8 = parent, same numbers: 3 wide too small; 4 wide = half - 4; 5 wide loses 6; 2 1/2 rows vs 3 short rows, half a row = 6;

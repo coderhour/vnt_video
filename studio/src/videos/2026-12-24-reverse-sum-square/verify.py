@@ -54,6 +54,7 @@ tot = [t for t in range(2, 19) if t % 10 in {0, 1, 4, 5, 6, 9}]
 assert tot == [4, 5, 6, 9, 10, 11, 14, 15, 16]
 m = {t: [k * k for k in inrange(t) if k * k % 10 == t % 10] for t in tot}
 assert m == {4: [484], 5: [625], 6: [676], 9: [1089], 10: [], 11: [], 14: [1444], 15: [], 16: []}
+assert [[k * k for k in inrange(t)] for t in (10, 11, 15, 16)] == [[1024, 1089, 1156], [1156, 1225], [1521, 1600, 1681], [1681, 1764]]  # shown on screen
 assert 676 - 606 == 70 and 70 % 20 and 1444 - 1414 == 30 and 30 % 20
 # traps
 assert 3 + 4 == 7 and 198 in by[1089] and rev(198) == 891 and 198 + 891 == 1089   # 1089 case missed

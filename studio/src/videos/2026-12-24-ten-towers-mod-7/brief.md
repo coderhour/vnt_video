@@ -22,8 +22,8 @@ Changes: base 10 instead of 2, cycle 6 instead of 3, three plain powers added in
 - thousands (solution 2):0 1001 = 7 × 143; :1 number line: 1000 one step left of 1001, tag "acts like −1"; :2 ten 10s grouped in threes, 10 = 3 × 3 + 1: 1000 × 1000 × 1000 × 10;
   :3 (−1)(−1)(−1) × 10 = −10; :4 100 = 3 × 33 + 1, 1000^33 × 10, "33 odd", −10; :5 1000 = 3 × 333 + 1, 1000^333 × 10, "333 odd", −10;
   :6 −30 + 35 = 5, success green; :7 chip "huge power of 10, divided by 7".
-- traps:0 card C, the last two powers greyed; :1 card A: 10 + 100 + 1000 = 1110 = 6 × 185, 10^1110 → 1; :2 "10^a × 10^b = 10^(a+b)"
-  against "10^a + 10^b" with a red cross; :3 card B 1 + 1 + 1; :4 card E 4 + 1 + 1; :5 10, 100, 1000 ÷ 6 all leave 4; :6 habit card.
+- traps:0 card C, the last two powers greyed; :1 card A: 10 + 100 + 1000 = 1110 = 6 × 185, 10^1110 leaves 1, like 10^6; :2 "10^a × 10^b = 10^(a+b)"
+  against "10^a + 10^b" (the exponents stay apart), red cross on the card; :3 card B "like 10^6, each leaves 1", 1 + 1 + 1; :4 card E 4 + 1 + 1; :5 10, 100, 1000 ÷ 6 all leave 4; :6 habit card.
 - variant:0 new sum; :1 "÷ 7 leaves ?". try2:0 pause card + Countdown 5.
 - variant-answer:0 20 = 18 + 2; :1 200 = 198 + 2, 2000 = 1998 + 2; :2 table column 2 lights up (chip 2); :3 2 + 2 + 2; :4 reveal 6, chime.
 - recap:0 table with the cycle tag; :1 "shrink, add, take out sevens"; :2 SignOff "See you at the next one!"

@@ -27,20 +27,20 @@ exactly two different combinations of stamps?"  Choices, in order: A 6, B 7, C 8
   L5 "3 sevens" 21, 26 … 46 (6), then "4 sevens" 28, 33 … 48 (5), two more legend colours; L6 sweep glow, tag "1 dot at most".
   Do not outline the 12 empty cells here (their count is trap D).
 - **sol1-second**: second dots, cells turn green when they get one (here TWO dots = what we count; the parent greys them).
-  L1 "5 sevens" 35, 40, 45, 50; L2 "6 sevens" 42, 47; L3 "7 sevens" 49, then a struck chip "8 sevens = 56 > 50";
+  L1 "5 sevens" 35, 40, 45, 50; L2 "6 sevens" 42, 47; L3 "7 sevens" 49, then a chip "8 sevens = 56 > 50, too much" (not struck);
   L4 single-dot cells dim, the two-dot cells stay lit; L5 row `4 + 2 + 1` (tags "5 sevens", "6 sevens", "7 sevens"); L6 `= 7`, chip B ✓.
-- **sol2** (parent's swap card): L1 strips seven 5¢ and five 7¢, each `= 35` (small stamps: 7 in a row must fit); L2 ⇄ flip.
+- **sol2** (parent's swap card): L1 the finished dotted chart (35 ringed), then strips seven 5¢ and five 7¢, each `= 35` (small stamps: 7 in a row must fit); L2 ⇄ flip.
   L3 rows 1 to 4 sevens = 7, 14, 21, 28, each tagged "not a multiple of 5"; L4 rule card "2nd combination ⇔ amount − 35 can be made";
   L5 chip "3rd needs 35 + 35 = 70 > 50"; L6 compact chart: 1–34 dim, 35–50 lit, strip under it "amount − 35: 0 … 15";
   L7 in the strip 0, 5, 7, 10, 12, 14, 15 turn green one by one, "0 = no stamps ✓"; L8 "+35" arrows to 35, 40, 42, 45, 47, 49, 50,
   tag "7 again"; L9 pill "chart too long? use the swap".
-- **traps** (one red card per wrong choice, mini chart on the right):
+- **traps** (one red card per wrong choice, mini chart on the right, with its dots from D on):
   - L1–2 A 6: strip 0 … 15 with 0 left out → 6; then the 35 = seven 5s / five 7s strips, green.
   - L3–4 C 8: list 35, 40, 45, 50 (fives) + 35, 42, 49 (sevens) + 47, both 35s circled → 8; merge the two 35s into one.
   - L5–6 D 12: the 12 empty cells 1, 2, 3, 4, 6, 8, 9, 11, 13, 16, 18, 23 pulse red → 12; tag "0 combinations".
   - L7–8 E 15: cells 36–50 boxed → 15; then `36 − 35 = 1`, tag "1 cent can't be made".
 - **variant / try2**: parent's, stamps 4¢ and 9¢, card "amounts 1 to 60", "exactly two combinations: how many?".
-- **variant-answer**: L1 strips nine 4¢ and four 9¢, `= 36`; L2 struck `36 + 36 = 72`, strip 0 … 24; L3 0, 4, 8, 12, 16, 20, 24 → 7;
+- **variant-answer**: L1 strips nine 4¢ and four 9¢, `= 36`; L2 chip `36 + 36 = 72 > 60, too much` (not struck), strip 0 … 24; L3 0, 4, 8, 12, 16, 20, 24 → 7;
   L4 9, 13, 17, 21 → 4; L5 18, 22 → 2 (three rows, one colour each); L6 `7 + 4 + 2`; L7 `= 13`, badge "13 amounts".
 - **recap**: L1 swap card seven 5s ⇄ five 7s; L2 card "one swap away → count what can be made"; L3 `<SignOff text="Happy mailing!" />`.
 

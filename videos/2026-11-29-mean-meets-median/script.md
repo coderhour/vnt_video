@@ -30,7 +30,7 @@ Add x, and the total is twenty-eight plus x. Five numbers, so the mean is that t
 
 Now the median. Sort the list, and the middle spot can only hold five, x, or eleven.
 
-Here's the plan: make the mean equal each middle, then check that x really lands there.
+Here's the plan: make the mean equal each middle, solve for x, then sort and check the middle.
 
 Middle number five: the mean is five, so the total must be five times five, twenty-five.
 
@@ -114,6 +114,6 @@ Thirty-nine!
 
 The big idea: with one unknown in a list, the middle can only be a few numbers. Try each one.
 
-Solve for x, check that x really lands in the middle, and keep every value that fits.
+Solve for x, sort the list, check the middle, and keep every value that fits.
 
 Line up your family's ages, and see if the mean and median match. Happy balancing!

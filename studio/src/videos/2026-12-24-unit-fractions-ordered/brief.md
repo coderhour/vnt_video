@@ -1,4 +1,4 @@
-# Brief: 2026-12-24-unit-fractions-ordered (script only; Composition not built yet)
+# Brief: 2026-12-24-unit-fractions-ordered 
 Question `amc_practice_amc8_mock_test_template:c2-796` (Level 5). Answer **9** (choice C, index 2). Variant (1/8) answer **7**.
 Prompt (verbatim): "How many ordered pairs of positive whole numbers \((x, y)\) satisfy \(\frac{1}{x} + \frac{1}{y} = \frac{1}{6}\)?"
 Choices: A 5, B 8, C 9, D 10, E 18. No figure in the bank. Parent `2026-11-16-unit-fractions-sixth` (TWIN): same equation with a ≤ b, answer 5.
@@ -32,7 +32,7 @@ Variant: never the seven divisors or "7 pairs" before variant-answer L2 / L3.
   - B 8 (L2): 4 × 2, (12, 12) forgotten (dashed empty slot).
   - D 10 (L3): 5 × 2, (12, 12) counted twice.
   - E 18 (L4): 9 × 2, but the 9 already contain every swap.
-- **variant** L1–L2: Figure H as a tank, chip "8 hours", "How many ordered pairs? 1/x + 1/y = 1/8". No choices. **try2** same, countdown 5.
+- **variant** L1–L2: Figure H as a tank, chip "8 hours", "How many ordered pairs? 1/x + 1/y = 1/8". No choices. **try2** question card only (no pool), countdown 5.
 - **variant-answer**: L1 Figure R with 8-strips, "(x − 8)(y − 8) = 64". L2 chips 1 2 4 8 16 32 64. L3 "7 pairs", chime.
   L4 chip 4 and its partner 16 light, "+ 8" → (12, 24); "2/24 + 1/24 = 3/24 = 1/8 ✓".
 - **recap** L1 the parent's first card. L2 "each divisor of the area → one ordered pair". L3 SignOff "Happy factoring!".

@@ -1,4 +1,4 @@
-# Goat, Barn, Ten Meters of Rope | AMC 8-Style Level 5
+# Goat Tied to a Barn: Where Can It Graze? | AMC 8 Geometry
 
 ## The question
 

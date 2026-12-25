@@ -1,4 +1,4 @@
-# Brief: 2026-12-24-remainder-6-beats-4 (script only; Composition not built yet)
+# Brief: 2026-12-24-remainder-6-beats-4
 Question `amc_practice_amc8_number_theory_template:c1-592` (Level 5). Answer **49** (choice C, index 2). Variant answer **29**.
 Prompt (verbatim): "For how many whole numbers \(n\) from \(1\) to \(100\) is the remainder when \(n\) is divided by \(6\) larger than the remainder when \(n\) is divided by \(4\)?"
 Choices: A 24, B 48, C 49, D 50, E 60. No figure in the bank. Parent `2026-11-16-remainder-7-vs-6` (TWIN: 7 vs 6, block 42).
@@ -39,7 +39,7 @@ Variant: 29 or "27 + 2" before variant-answer L4–L5.
   - A 24 (L4–5): blocks of 24 with 6 wins each, 4 × 6; the strip drawn twice shows 12 wins in 24 numbers.
   - E 60 (L6): 10 blocks of 10 × 6 wins; the pattern is 12 long.
   - L7 duel chips return: "÷ 6 leaves more: 49", "÷ 4 leaves more: 8 × 2 = 16".
-- **variant** L1: card "From 1 to 50: ÷ 5 leaves more than ÷ 3?" + empty 15-column strip. **try2** same, countdown 5.
+- **variant** L1: card "From 1 to 50: ÷ 5 leaves more than ÷ 3?" + duel chips "n ÷ 5" ? "n ÷ 3" (no strip: 15 cells would give the block away). **try2** same, countdown 5.
 - **variant-answer**: 15-column strip (cell 92 wide). ÷5: 1 2 3 4 0 1 2 3 4 0 1 2 3 4 0 | ÷3: 1 2 0 1 2 0 1 2 0 1 2 0 1 2 0.
   L1 "15 = 3 × 5 = 5 × 3". L2 wins 3 4 6 7 8 9 12 13 14 pulse; ties 1 2 15 grey, losses 5 10 11 red. L3 "3 × 9 = 27", chips 46–50 on cols 1–5.
   L4 cols 3, 4 pulse, "27 + 2 =". L5 29, chime.

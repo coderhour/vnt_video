@@ -11,8 +11,8 @@ BPF 2 -> BPD 6, BPC 6 -> ABP 12, CPE 9 -> APE 8. Drop the "Juniper's triangle" c
 ## Figure (OFF-scale; the bank SVG is to scale, don't use it)
 Figure px, y down: A (300, 0), B (0, 520), C (820, 520), D (369, 520) = 0.45 of BC from B, E (586, 286) = 0.55 of AC from A,
 P (350.4, 380.1) = AD meets BE. Labels: A above, B and C below outside, D below BC, E right of AC, P up-left of the crossing.
-Area labels at centroids: 12 in ABP (217, 300), 6 in BPD (240, 473), 8 in APE (412, 222). Shaded PDCE light grey, "?" near (530, 430).
-After the split: x near (513, 473), y near (586, 395). Keep the "not to scale" note.
+Area labels: 12 in ABP (246, 240; small figures 170, 377), 6 in BPD (285, 464), 8 in APE (440, 224). Shaded PDCE light grey, "?" near (530, 430).
+After the split: x at (480, 475), y at (586, 383). Keep the "not to scale" note.
 verify.py: measured with 12, 6, 8 or 26 as ruler the shaded part reads 12.0 / 16.3 / 11.9 / 12.7, never nearest 19 (variant 13.4 to 15, not 11).
 
 ## Not on screen before
@@ -34,7 +34,7 @@ verify.py: measured with 12, 6, 8 or 26 as ruler the shaded part reads 12.0 / 16
   :3 `9 + 10 =` empty box; :4 box fills 19, chip 19 ticks green, chime at line end.
 - sol2:0 fresh figure, whole shaded piece "S"; :1 outline ADC (PDC + APC), rows `ADC = x + y + 8`, `ADC = S + 8`; :2 CP cuts ADC 1 : 2, row
   `x = \dfrac{S + 8}{3}`; :3 outline BEC (PEC + BPC), `BEC = S + 6`, `y = \dfrac{2(S + 6)}{5}`; :4 `\dfrac{S + 8}{3} + \dfrac{2(S + 6)}{5} = S`, tag "x 15";
-  :5 rows `5S + 40 + 6S + 36 = 15S`, `4S = 76`; :6 `S = 19`, pill "One equation instead of two".
+  :5 rows `5S + 40 + 6S + 36 = 15S`, `11S + 76 = 15S`, `4S = 76`; :6 `S = 19`, pill "One equation instead of two".
 - traps:0 card 14: `6 + 8 = 14`, BPD and APE outlined; :1 card 16: `12 = 2 x 6`, `2 x 8 = 16`; :2 same card: APC outlined against PDC,
   `APC = 2x`, strike `2 x 8`; :3 card 18: outline ABD, `12 + 6 = 18`; :4 card 20: outline ABE, `12 + 8 = 20`; :5 ABD and ABE outlined, PDCE untouched;
   :6 green rows `9 = \dfrac{1}{2}(10 + 8)`, `10 = \dfrac{2}{3}(9 + 6)`.

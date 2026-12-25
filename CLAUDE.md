@@ -57,6 +57,8 @@ This is the video generation project for Vantee. The Vantee code repo is located
 - `.claude/skills/math-ai/` — "The Math Inside AI" (grade 5+): the school math behind one AI idea per episode, 16:9 +
   a short, `"contest": "AI Math"`, folder "The Math Inside AI", main channel; packaging (3 thumbnail variants, feed test)
   is designed before the script. Episode list: `episodes.md`.
+- `tools/app_batch/`: build scripted, unbuilt videos in batches for the Vantee app (no mp4): `README.md` = the steps, `batch.py todo|voice|check`,
+  `BUILD.md` / `REVIEW.md` = the briefs for one agent per video. "Generate AMC 8 level 4 videos" means this: every level 4 and 5 question already has a script.
 - `posts/<NN-slug>/` — image posts ("x = ?" question cards for the Facebook Page, YouTube Posts, Xiaohongshu; posted by hand,
   question on day 1, answer card on day 2): one question that looks like a 5-second answer but has a well-known trap and ONE right
   answer (figures to scale, never ambiguous on purpose). Facebook's puzzle audience is mostly 55+, so cards and texts aim at parents
@@ -92,7 +94,8 @@ WeChat Channels covers (3:4 + 4:3): add the video to `COVERS` in `studio/src/Cov
 `npx remotion still src/index.ts <slug>-cover-3x4 ../videos/<slug>/cover-3x4.jpg --props='{"cn":true}' --image-format=jpeg` (same for `4x3`) from `studio/`.
 Thanksgiving 2026 promo (THANKS50, ended Nov 30: uploads and the site ignore an expired promo.json; YouTube and Facebook, never zh/TikTok): `render.sh <slug> - short promo` renders `videos/<slug>/promo/short.mp4` (coupon banner + end coupon, `PROMO` in `lib/Brand.tsx`), `python3 tools/promo.py <slug>...` writes `promo/promo.json` (descriptions + pinned comments); `meta.json` and `short.mp4` stay untouched.
 TikTok: post `short.mp4` by hand (copy the "TikTok caption" row, tick "Your brand"), then "Mark short on TikTok" saves the link to `short.posts`. The API path (`tools/tiktok.py`, setup in its docstring) only posts to private accounts until TikTok audits the app. Other platforms are manual. No stats automation.
-Vantee app delivery (quiz review player, vnt change `quiz-video-explainer`): `python3 tools/export_vnt.py /home/brad/code/vnt [--slug S] [--dry-run]`
+Vantee app delivery (quiz review player, vnt change `quiz-video-explainer`): `python3 tools/export_vnt.py /home/brad/code/vnt [--slug S [--only]] [--dry-run]`
+(`--only` = just those videos, nothing deleted; without it every finished video is exported and vnt folders of other videos are removed)
 writes each English video's (all except `status: fix`) offline Remotion Player bundle (`studio/export/`) to `vnt/priv/static/video_explainers/<slug>/`,
 its `explainer.json` to `vnt/priv/video_explainers/<slug>/`, and mp3 audio to `vnt/tmp/video_explainers/` (then `mix vnt.video_explainers.upload`
 in vnt with the public-bucket key). Test: `cd tools && python3 test_export_vnt.py`. vnt never depends on this repo at runtime.

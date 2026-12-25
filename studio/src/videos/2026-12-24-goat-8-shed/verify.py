@@ -52,6 +52,7 @@ v = pieces(8, 6, 12); assert v == (108, 6, 4, 9, 4) and 12 * 12 == 144 and 6 < 8
 a, b = area(8, 6, 12); print("variant brute", round(a, 2), "pi"); assert abs(a - 121) < .6 and b == 0
 # Idle goat before the pause: slack rope, goat clearly nearer than 8 and outside the shed (no true radius, no reach region drawn)
 IDLE = (-3.8, -3.2); assert hypot(*IDLE) < 5.2
+assert hypot(-5.7, -4.8) < 7.6  # same pose in the variant (rope 12)
 # Overlap by brute force: no point outside the shed is in two of the three pieces (both sheds)
 for W, H, L in ((6, 4, 8), (8, 6, 12)):
     up, right = L - H, L - W

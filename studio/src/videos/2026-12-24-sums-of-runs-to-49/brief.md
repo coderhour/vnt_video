@@ -27,10 +27,10 @@ The parent's board has 50 cells; ours has **49** (rows of 10, last row 41–49, 
   L6: 10, 14, … "7 new". L7: 15…45, only 20 and 40 new. L8: nothing new.
 - **board2** (parent `board2`) L1: 1 + … + 7 = 28. L2: 2 + … + 9 = 44. L3: 45 already lit; 55 past the edge. L4: the six dark cells pulse.
   L5: 49 − 6. L6: 43, ✓ on chip C, chime at line end.
-- **blocks** (parent `blocks`, without its last line) L1–L4: stacks 4, 5, 6 level out to 5, 5, 5; 3 × 5 = 15. L5–L6: stacks 2, 3, 4, 5; pairs
-  2 + 5 and 3 + 4, both 7. L7: odd + even = odd.
+- **blocks** (parent `blocks`, without its last line) L1: the six numbers 1, 2, 4, 8, 16, 32, "Why can't a run make these?". L2–L4: stacks 4, 5, 6 level out to 5, 5, 5; 3 × 5 = 15. L5–L6: stacks 2, 3, 4, 5; pairs
+  2 + 5 and 3 + 4, both 7. L7: odd + even = odd; 2 pairs of 7: 2 × 7 = 14.
 - **rule** (parent `rule`, shorter) L1: two cards, "odd length" and "odd pair sum". L2: 2, 4, 8, 16, 32 as products of 2s, and 1 as "no 2s"; "only odd factor: 1".
-  L3: "odd factor > 1 → build a run". L4: 18 = 3 × 6 → 5 + 6 + 7. L5: 44 = 4 × 11, a run starting at −1, crossed out. L6–L7: pairs 2 + 9, 3 + 8,
+  L3: "odd factor > 1 → build a run"; 6 = 2 × 3, 10 = 2 × 5, 12 = 4 × 3, 28 = 4 × 7. L4: 18 = 3 × 6 → 5 + 6 + 7. L5: 44 = 4 × 11, a run starting at −1, crossed out. L6–L7: pairs 2 + 9, 3 + 8,
   4 + 7, 5 + 6. L8: 49 − 6 = 43. L9: "when to use" note.
 - **traps**: one card per line, small board with the cells concerned marked.
 - **variant** L1: "1 to 200". **try2**: pause card, 5 s.

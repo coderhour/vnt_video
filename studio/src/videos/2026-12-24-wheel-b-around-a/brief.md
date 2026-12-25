@@ -17,13 +17,13 @@ Choices A–E: 240, 360, 540, 600, 900 (degrees). Lines are 0-based within each 
 ## Scenes
 - intro 0: NEW. Big wheel resting on the small one (off-scale); "?" on "turns".
 - question 0–3: NEW 0–2: label A `4 cm`, "held still"; label B `6 cm`, curved direction arrow; choice row on "choices". 3 same.
-- asked 0: NEW, matching tick marks on the two rims at the contact. 1: same, goal chip "total turn = ?°". try1: same pause card.
+- asked 0: question card + choice row beside the figure; NEW, matching tick marks on the two rims at the contact. 1: same, goal chip "total turn = ?°". try1: same pause card.
 - warmup 0–4: parent's one-coin warm-up figure (two equal coins). 0 and 3 NEW words; 3 shows "2 turns", equal rims unrolled as equal bars.
   4: chips "rolling along the edge" and "carried around".
 - roll 0–2: NEW. Unroll A's rim to a bar `2π × 4 = 8π`, B's rim to a bar `2π × 6 = 12π`; 8π fills 8/12 = 2/3 of B's bar; `2/3 × 360° = 240°`.
 - carry 0–1: NEW. A glue dot at the contact; A and B rotate together once as a rigid piece (φ = s here), arrow makes one full turn; `360°`.
   2: `240° + 360°`. 3: `= 600°`, chip D green, chime; then one true roll around (φ = 5/3 s).
-- center 0, 8: same. 1: flat road, one turn per circumference. 2–3: warm-up coins, center circle radius 2, `4π ÷ 2π = 2`.
+- center 0: true-scale wheels, center path. 8: a wheel rolling around a box. 1: flat road, one turn per circumference. 2–3: warm-up coins, center circle radius 2, `4π ÷ 2π = 2`.
   4: `4 + 6 = 10`. 5: center circle `20π`. 6: `20π ÷ 12π = 5/3`. 7: `5/3 × 360° = 600°`, check.
 - traps 0–6: below; 6 is a habit card with the two chips "how much rolling?" and "how much carrying?".
 - variant 0–1: NEW. Still wheel radius 5, rolling wheel radius 2. No arrow turning. try2: same.

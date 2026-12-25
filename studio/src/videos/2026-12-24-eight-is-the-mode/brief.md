@@ -33,7 +33,7 @@ Eights violet `#7b61ff`, ten green `#0cc281`, small seats grey, seat 6 (the one 
 - **sol2**: L1 the choices as a ladder, 32 on top; L2 seats 2, 3, 4 = 8, 8, 10, `8 + 8 + 10 = 26`, `60 − 26 = 34`, then seats 1, 5, 6
   bracket "34"; L3 `34 − 32 = 2`, "seat 5 ≥ 10" red; L4 `34 − 23 = 11`, seats 1 and 10, tie 10, 10 vs 8, 8 red; L5 `34 − 22 = 12`, seats 1 and
   11 green; L6 whole row, ticks on the three chips, sum 60; L7 pill "largest + choices → test from the top". (16 and 21 are not tested.)
-- **traps** (red card + seat row each): L1–2 D 23: 1, 8, 8, 10, 10, 23, tie 8s and 10s. L3–4 E 32: 1, 1, 8, 8, 10, 32, sum 60 ✓, tie 1s and 8s, then seats 3, 4 = 8, 8 "median 8, not 9".
+- **traps** (red card + seat row each): L1–2 D 23: 1, 8, 8, 10, 10, 23, tie 8s and 10s. L3–4 E 32: 1, 1, 8, 8, 10, 32, tie 1s and 8s, then seats 3, 4 = 8, 8 "median 8, not 9".
   L5 B 21: 2, 8, 8, 10, 11, 21, a 1 replaces the 2. L6–7 A 16: 8, 8, 8, 10, 10, 16, every clue ✓, tag "not the largest".
 - **variant / try2**: card "Six positive whole numbers · mean 15 · median 13 · 12 most often · largest possible number?", empty six seats.
 - **variant-answer**: L1 `6 × 15 = 90`, `2 × 13 = 26` over seats 3, 4; L2 ghosts 13, 13 vs 12, 12 "tie", then 12, 12, 14 in seats 2, 3, 4;

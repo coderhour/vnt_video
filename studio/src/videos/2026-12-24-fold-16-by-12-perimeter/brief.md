@@ -30,7 +30,7 @@ question is the OUTLINE, so scene `outline` and most of `sol2` are new. Lines ar
   :0 E to B 3½, B to C 12; :1 C to D' 12 (show it as side AD, turned over; label the far end D); :2 D' to F 3½, crease F to E 15;
   :3 running sum 3½ + 12 + 12 + 3½ = 31, then + 15; :4 reveal 46, C.
 - sol2 "what the fold changes" (:3 and :5 as in the parent's sol2, the rest new)
-  :0 flat paper outlined, 2 × (16 + 12) = 56; :1 fold: AE and CF turn red (they end up inside), the crease turns green (new edge);
+  :0 flat paper outlined, 2 × (16 + 12) = 56; :1 fold: AE (now lying along EC) and CF turn red (they end up inside), the crease turns green (new edge);
   :2 flat again, diagonal AC, 256 + 144 = 400, AC = 20; :3 mirror pair, right angle at M; :4 AM = 10; :5 triangles AME and ABC;
   :6 AM / AB = 10/16 = 5/8; :7 ME = 5/8 × 12 = 7½, AE = 5/8 × 20 = 12½; :8 MF = ME, crease 15, AE + CF = 25; :9 56 − 25 + 15 = 46.
 - traps, one red card each: :0 E; :1 A (crease flashes); :2 D (diagonal drawn, 31 + 20 = 51); :3 B (half diagonal, 31 + 10 = 41).

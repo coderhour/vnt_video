@@ -11,3 +11,4 @@ No leaks found; every other number, trap letter, gap count and caption checked.
 1. traps 1 is now "Thirteen counts the good lists for FIVE flips. But sixty-four counts all the lists for SIX." + caption (same line in both six-flip videos).
 2. Asserts added, verify.py passes.
 3. Brief updated.
+4. Variant changed (it repeated six-flips-heads-apart's): now five flips, never FOUR heads in a row, 29/32; verify.py, brief and description updated.

@@ -52,15 +52,17 @@ assert F(c[7], 2 ** 7) == F(34, 128) == F(17, 64) == CHOICES[1] and 13 + 21 == 3
 assert len(missed) == 20 and F(20, 64) == F(5, 16) == CHOICES[2]   # C: all tails missed (bank note)
 assert F(c[7], 64) == F(34, 64) == F(17, 32) == CHOICES[4]       # E: seven-flip count over the six-flip total
 
-# --- Variant: 5 flips, never THREE heads in a row
-v = {n: len(good(n, 3)) for n in range(1, 6)}
-assert [v[n] for n in range(1, 6)] == [2, 4, 7, 13, 24] and 8 - 1 == 7
-for n in range(4, 6):
-    assert all(s.endswith(("T", "TH", "THH")) for s in good(n, 3))
-    assert v[n] == v[n - 1] + v[n - 2] + v[n - 3]
-for n in range(4, 6):                                     # why: each ending sits after ANY shorter good list
-    for k, end in enumerate(("T", "TH", "THH"), 1):
-        assert sorted(s[:-k] for s in good(n, 3) if s.endswith(end)) == sorted(good(n - k, 3))
-assert 2 ** 5 == 32 and F(v[5], 32) == F(24, 32) == F(3, 4)
-assert F(3, 4) not in CHOICES
-print("answer 21/64, choice", "ABCDE"[CORRECT_INDEX], "| variant 3/4 | all checks pass")
+# --- Variant: 5 flips, never FOUR heads in a row
+v = {n: len(good(n, 4)) for n in range(1, 6)}
+assert [v[n] for n in range(1, 6)] == [2, 4, 8, 15, 29]
+assert all(len(good(n, 4)) == 2 ** n for n in (1, 2, 3))        # four heads can't fit yet
+assert set(lists(4)) - set(good(4, 4)) == {"HHHH"} and 16 - 1 == 15
+ends = ("T", "TH", "THH", "THHH")                               # last tail, then 0-3 heads
+assert all(s.endswith(ends) for s in good(5, 4))
+for k, end in enumerate(ends, 1):                               # each ending sits after ANY shorter good list
+    assert sorted(s[:-k] for s in good(5, 4) if s.endswith(end)) == sorted(good(5 - k, 4))
+assert v[5] == v[1] + v[2] + v[3] + v[4] == 2 + 4 + 8 + 15 == 29
+assert set(lists(5)) - set(good(5, 4)) == {"HHHHH", "HHHHT", "THHHH"}
+assert 2 ** 5 == 32 and F(v[5], 32) == F(29, 32)
+assert F(29, 32) not in CHOICES
+print("answer 21/64, choice", "ABCDE"[CORRECT_INDEX], "| variant 29/32 | all checks pass")

@@ -350,11 +350,12 @@ const FoldSheet: React.FC<{ ox: number; oy: number; S: number; N: number; show: 
   const fy = `translate(0,${ym}) scale(1,${ky}) translate(0,${-ym})`;
   return (
     <Svg>
-      <g opacity={ease(f, show, 8) * (1 - ease(f, end - 8, 8))} transform={`translate(${ox},${oy}) scale(${sc}) translate(${-ox},${-oy})`}>
-        {quad(ox, oy - h, false)}
-        <g transform={fx}>{quad(xm, oy - h, kx < 0)}</g>
-        <g transform={fy}>{quad(ox, oy - S, ky < 0)}</g>
-        <g transform={`${fy} ${fx}`}>{quad(xm, oy - S, kx * ky < 0)}</g>
+      <g opacity={ease(f, show, 8) * (1 - ease(f, end - 8, 8))} transform={`translate(${ox + S},${oy - S}) scale(${sc}) translate(${-ox - S},${S - oy})`}>
+        {/* the top-right quarter stays put, so the creases end up on the left and bottom */}
+        {quad(xm, oy - S, false)}
+        <g transform={fx}>{quad(ox, oy - S, kx < 0)}</g>
+        <g transform={fy}>{quad(xm, oy - h, ky < 0)}</g>
+        <g transform={`${fy} ${fx}`}>{quad(ox, oy - h, kx * ky < 0)}</g>
       </g>
     </Svg>
   );

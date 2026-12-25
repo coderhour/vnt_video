@@ -37,12 +37,12 @@ variant-sol:0 the lines slide to true scale and the tag goes.
   :3 row 3 + 5 = 8, label 8; :4 list 1, 1, 2, 3, 5, 8 with small arcs joining each pair to the next number.
 - sol1c:0 top brace 5 + 8 = 13; :1 bottom brace 1 + 1 + 3 + 8 = 13, tick; :2 f's height = the full height, 8; :3 tracer, side totals
   13, 8, 13, 8 appear on their words; :4 reveal 13 + 8 + 13 + 8 = 42, badge C.
-- sol2 (new scene):0 empty stage, "perimeter" counter; :1 one square, counter 4; :2 square b slides onto a's right side, the shared
+- sol2 (new scene):0 one square appears; :1 perimeter = 4; :2 square b slides onto a's right side, the shared
   side turns red and fades; :3 b's other three sides glow green: -1 side, +3 sides = +2 sides; :4 the squares 2, 3, 5, 8 land one by one
   (each covers one whole side), row 1 + 2 + 3 + 5 + 8 = 19, NO running perimeter on screen; :5 row 2 x 19 = 38, 38 + 4 = 42;
   :6 tip card "Grows square by square? Add 2 sides each time."
 - traps: solved figure left, one red card per choice; :0 A only top and bottom drawn; :1 B top, bottom and one side drawn; :2 D ghost 13 by 13
-  outline; :3 ghost snaps back to height 8; :4 E a dashed 13-square lands on top; :5 ghost 21 tall by 13 wide, 2 x (21 + 13) = 68, crossed out.
+  outline; :3 ghost snaps back to height 8; :4 E a dashed 13-square lands on top; :5 ghost 21 tall by 13 wide, 2 x (21 + 13) = 68, then chip E turns red.
 - variant:0 off-scale figure, both little squares labelled 3; :1 tracer, "perimeter = ?". No choices. try2:0 pause card.
 - variant-sol:0 true scale (20 px/unit = the same size), labels 6, 9; :1 labels 15, 24; :2 braces 39 and 24; :3 39 + 24 = 63, "x 2";
   :4 reveal 126; :5 check 3 x 42 = 126.

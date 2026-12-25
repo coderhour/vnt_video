@@ -54,9 +54,9 @@ assert E[1] * 11 == 7 * (F(32, 4) + F(98, 7)) and T0['AED'] < T0['ABE']   # E is
 # variant
 assert F(25, 9) == F(5 * 5, 3 * 3) and 9 * F(5, 3) == 15 and 9 + 15 + 15 + 25 == 64 == (3 + 5) ** 2
 
-# brief coordinates (px, y down): true figure and the off-scale one shown before the pause
-E, T = pieces((160, 780), (860, 780), (660, 230), (260, 230))
-assert E[1] == 430 and round(float(E[0]), 1) == 478.2 and T['DCE'] / 16 == T['ABE'] / 49 == T['all'] / 121 == 2500
+# brief coordinates (the true figure's diagonals must not look perpendicular) (px, y down): true figure and the off-scale one shown before the pause
+E, T = pieces((160, 780), (860, 780), (660, 340), (260, 340))
+assert E[1] == 500 and round(float(E[0]), 1) == 478.2 and T['DCE'] / 16 == T['ABE'] / 49 == T['all'] / 121 == 2000
 E, O = pieces((160, 780), (860, 780), (730, 230), (230, 230))
 assert round(float(E[0]), 1) == 492.5 and round(float(E[1]), 1) == 459.2
 near = lambda v: min(CHOICES, key=lambda c: abs(c - v))

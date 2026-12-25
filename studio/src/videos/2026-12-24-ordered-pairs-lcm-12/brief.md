@@ -27,11 +27,11 @@ Choices: A 6, B 9, C 12, D 15, E 18.
   L3 chips (3, 4) and (4, 3), pill "2 different pairs".
 - **try1**: parent makePause(5, "12", true).
 - **divisors** (3): "a and b are factors of 12"; `12 = 4 × 3 = 2·2 × 3`; the 3 × 2 table fills in.
-- **partners** (5): L1 small note `lcm(2, 2) = 2` ✗ on "One from each won't do", then column 2 green, pill "multiple of 4 (two 2s)". L2 row 1 violet, pill "multiple of 3 (one 3)"; 12 has both colours.
-  L3 select 2 → arrow to 12, badge 1. L4 select 4; 3, 6, 12 ringed; badge 3. L5 select 12, all six ringed, badge 6.
-- **fill** (2): L1 select 1 → arrow to 12, badge 1. L2 column 2 flashes, badges 2 on 3 and 6.
+- **partners** (5): L1 small note `lcm(2, 2) = 2`, red "not 12" on "One from each won't do", then column 2 green, pill "multiple of 4 (two 2s)". L2 row 1 violet, pill "multiple of 3 (one 3)"; 12 has both colours.
+  L3 select 2, "b: 12", 12 ringed, badge 1. (The partners of a are written out beside `a = …` for L3–L5.) L4 select 4; 3, 6, 12 ringed; badge 3. L5 select 12, all six ringed, badge 6.
+- **fill** (2): L1 select 1, its partner 12 lights up, badge 1. L2 column 2 flashes, badges 2 on 3 and 6.
 - **total1** (4): L1 `1+1+3 = 5`. L2 `2+2+6 = 10`. L3 `5 + 10`. L4 `= 15`, D badge, chime at line end, confetti.
-- **maxrule** (3): parent Maxrule: `4 = 2² · 3⁰`, `6 = 2¹ · 3¹`, `lcm = 2² · 3¹ = 12`; foot text "2 twos from 4 · 1 three from 6".
+- **maxrule** (3): parent Maxrule: `4 = 2² · 3⁰`, `6 = 2¹ · 3¹`, `lcm = 2² · 3¹ = 12`; foot text "two 2s from the 4, one 3 from the 6".
 - **grid2** (4): parent Grid2 with n = 3. L2 `3 × 3 = 9`. L3 `bigger = 2`. L4 column, row, corner in turn, `3 + 3 − 1 = 5`.
 - **grid3** (2): parent Grid3 with n = 2. L1 `2 × 2 = 4`. L2 square (0, 0) red "miss", three squares lit, `4 − 1 = 3`.
 - **multiply** (3): small 3 × 3 and 2 × 2 grids, "5 ways", "3 ways"; L2 `5 × 3 = 15`; L3 parent's text.
@@ -44,7 +44,7 @@ Choices: A 6, B 9, C 12, D 15, E 18.
 - **variant** (1): prompt card n = 30, "Your turn!". **try2**: makePause(5, "30", false).
 - **variant-answer** (5): `30 = 2 × 3 × 5`; three 2 × 2 grids side by side headed twos / threes / fives, each with (0, 0) as the miss. L2 first grid,
   `4 − 1 = 3`. L3 the other two, 3 and 3. L4 `3 × 3 × 3`. L5 `= 27` big, chime at line end.
-- **recap** (3): parent Recap with a 3 × 3 and a 2 × 2 grid, `5 × 3 = 15`, text "Each prime: the lcm keeps the bigger power";
+- **recap** (3): parent Recap with a 3 × 3 and a 2 × 2 grid, `5 × 3 = 15`, text "Each prime: the LCM keeps the bigger power";
   L3 `<SignOff start={at(scene, 2, 0.1)} text="Keep exploring!" />`.
 
 ## Thumb

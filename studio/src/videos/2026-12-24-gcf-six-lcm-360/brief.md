@@ -27,7 +27,7 @@ Choices: A 2, B 4, C 6, D 8, E 12.
 - **sol2-packs** (new): L0 `6 = 2 × 3`. L1 `360 = 2·2·2 × 3·3 × 5` as prime tiles. L2 two boxes a and b, each holding `[6]`; left over: tiles 2, 2, 3, 5.
   L3 the two 2s join into one pack `4`. L4 packs `4`, `3`, `5` in a row above the boxes; small red ghost: the same pack in both boxes, "GCF grows" ✗.
 - **sol2-fit** (new): L0 pack 5 drops in a: `6 × 5 = 30`; pack 4 hovers: `30 × 4 = 120`, over the 100 bar. L1 pack 4 drops in b: `6 × 4 = 24`.
-  L2 pack 3 in b: `(30, 72)` ✓; then pack 3 in a: `(90, 24)` ✓ (jump, don't tween). L3 mirrored pair of boxes: `(72, 30)`, `(24, 90)`; `2 + 2 = 4`.
+  L2 pack 3 in b: `(30, 72)` ✓; then pack 3 in a: `(90, 24)` ✓ (jump, don't tween). L3 the boxes trade names (now b holds the 5): `(72, 30)`, `(24, 90)`; `2 + 2 = 4`.
   L4 tip card "Tight limit? Biggest pack first."
 - **traps** (red cards): L0 A 2: (24, 90), (30, 72), flips ghosted, "order matters". L1 C 6: those two + (18, 120), `3 × 2 = 6`. L2 circle 120, "over 100"; strike.
   L3 D 8: the 4 cards incl. (6, 360), (18, 120), `4 × 2 = 8`; strike. L4 E 12: all six split chips, `6 × 2 = 12`, "no checks"; strike.

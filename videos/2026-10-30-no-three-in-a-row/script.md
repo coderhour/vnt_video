@@ -4,7 +4,7 @@
 
 Flip a coin eight times. Will the same side come up three times in a row?
 
-Most people guess that's rare. But it happens almost three times out of four!
+Most people guess that's rare. Are they right?
 
 Hi there, I'm Vantee! Let's count how often it does NOT happen.
 
