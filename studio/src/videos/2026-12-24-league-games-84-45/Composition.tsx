@@ -38,7 +38,7 @@ export const Thumb: React.FC = () => {
     </g>
   );
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ fontSize: 88, whiteSpace: 'nowrap' }}>Think It’s</span>, <span key="b" style={{ color: '#ef4343' }}>16?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Pass</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Both?</span>]}>
       <svg width={640} height={560} viewBox="0 0 640 560">
         {tile(6, 'n−1')}{tile(220, 'n')}{tile(434, 'n+1')}
         <path d="M6 190 V168 H420 V190" fill="none" stroke={C.ink} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />

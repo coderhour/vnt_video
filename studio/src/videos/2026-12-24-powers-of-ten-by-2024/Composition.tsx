@@ -44,7 +44,7 @@ export const Thumb: React.FC = () => {
   const [ex, ey] = pos(195);
   const [ax, ay] = pos(232);
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={["Think It's", <span key="n"><span style={{ color: RD }}>22</span>?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>It Starts</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Repeating</span>]}>
       <div style={{ position: 'relative', width: 620, height: 640 }}>
         <svg width={620} height={640} style={{ position: 'absolute', left: 0, top: 0 }}>
           <circle cx={cx} cy={cy} r={R} fill="none" stroke={TE} strokeWidth={14} strokeDasharray="1000 0" opacity={0.35} />

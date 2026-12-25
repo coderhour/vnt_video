@@ -498,7 +498,7 @@ export const Thumb: React.FC = () => {
   const xs = [90, 270, 450, 630, 810];
   const ids = ['cheese', 'olives', 'corn', 'peppers', 'mushrooms'];
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ fontSize: 88, whiteSpace: 'nowrap' }}>Think It’s</span>, <span key="b" style={{ color: RED }}>90?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Pick</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>2 Each</span>]}>
       <div style={{ position: 'relative', width: 900, height: 720, transform: 'scale(0.72)', transformOrigin: 'center' }}>
         {ids.map((id, i) => <Tok key={id} id={id} x={xs[i]} y={100} size={140} label="none" />)}
         {[0, 1, 2].map((fi) => <Friend key={fi} fi={fi} x={25 + fi * 290} y={340} />)}

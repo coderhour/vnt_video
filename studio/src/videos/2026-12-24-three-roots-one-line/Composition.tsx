@@ -942,7 +942,7 @@ export const Thumb: React.FC = () => {
   const g: Geo = { K: 46, OX: 30, OY: 312, W: { x: 0, y: 0, w: 340, h: 340 }, tx: 6, ty: 6 };
   const J: Pt[] = [[0, 0], [0, 1], [0, 3], [6, 6]];
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['x = y = 0?', <span key="n" style={{ color: C.red }}>Nope!</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>How Low</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Can It Go?</span>]}>
       <div style={{ position: 'relative', width: '100%', height: '100%' }}>
         {ROOTS.map((r, i) => (
           <div key={i} style={{ position: 'absolute', left: 0, top: 10 + i * 100, display: 'flex', alignItems: 'center', gap: 14 }}>

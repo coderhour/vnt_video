@@ -408,7 +408,7 @@ export const Thumb: React.FC = () => {
   const W = 104, G = 12, X0 = 24, Y0 = [120, 300];
   const pairs: [number, number][] = [[0, 1], [0, 3], [1, 3]];
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a">Think It's</span>, <span key="b" style={{ color: C.red }}>210?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>H to T:</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>How Often?</span>]}>
       <div style={{ position: 'relative', width: 600, height: 600 }}>
         {rows.map((r, ri) => [...r].map((ch, i) => <Tile key={`${ri}${i}`} cx={X0 + W / 2 + i * (W + G)} cy={Y0[ri] + W / 2} ch={ch} w={W} />))}
         {pairs.map(([ri, i], k) => <div key={k} style={{ position: 'absolute', left: X0 + i * (W + G) - 10, top: Y0[ri] - 10, width: 2 * W + G + 20, height: W + 20, boxSizing: 'border-box', borderRadius: 30, border: `10px solid ${GRN}` }} />)}

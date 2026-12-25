@@ -823,7 +823,7 @@ export const Thumb: React.FC = () => {
   const xs = -1.8;
   const xe = 3.4;
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Think it’s', <span style={{ color: RED }}>8?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>How</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Big?</span>]}>
       <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
         <path d={TriPath(MAIN.cr.map((c) => m(c[0], c[1])))} fill={VIO} opacity={0.5} />
         {MAIN.ln.map(([s, b], i) => (

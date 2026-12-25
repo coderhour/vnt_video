@@ -841,7 +841,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`): four pip dice 2, 5, 3, 5 with "max" / "min" tags. No answer.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={["Think It's", <span key="b" style={{ color: C.red }}>16/81?</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>What’s the</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Chance?</span>]}>
     <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
       <Die v={2} x={170} y={200} size={250} ring={GN} />
       <Die v={5} x={510} y={200} size={250} ring={VI} />

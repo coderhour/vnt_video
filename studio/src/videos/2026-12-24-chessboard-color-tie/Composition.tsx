@@ -32,7 +32,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 export const Thumb: React.FC = () => {
   const g: G = { cs: 70, ox: 20, oy: 20 };
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a">Just Half?</span>, <span key="b" style={{ color: C.red }}>Nope!</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Black =</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>White?</span>]}>
       <svg width={600} height={600} viewBox="0 0 600 600" style={{ position: 'relative' }}>
         <Cells g={g} rows={8} cols={8} />
         {[[T, TIE], [N, NO]].map(([b, col], i) => (

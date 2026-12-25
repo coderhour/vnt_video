@@ -30,7 +30,7 @@ export const Video: React.FC<{ timeline: import('../../lib/Explainer').Timeline 
 
 /** Thumb: a 3x3 0/1 grid with column 1 (all 0s) outlined in red. No answer, no choices. */
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ color: RED }}>262?</span>, <span key="b" style={{ fontSize: 88, whiteSpace: 'nowrap' }}>Not Quite!</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Fill the</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Grid</span>]}>
     <svg width={600} height={600} viewBox="-10 -10 600 600">
       <Grid x={0} y={0} cell={190} rows={['011', '010', '001']} red={[0]} redT={-99} gap={14} />
     </svg>

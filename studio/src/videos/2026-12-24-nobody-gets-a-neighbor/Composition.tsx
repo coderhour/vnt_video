@@ -783,7 +783,7 @@ export const Thumb: React.FC = () => {
   const q = (i: number): [number, number] => [330 + (P8[i - 1][0] - CX) * k, 330 + (P8[i - 1][1] - CY) * k];
   const L = (a: number, b: number, c: string, w: number) => <line key={`${a}${b}`} x1={q(a)[0]} y1={q(a)[1]} x2={q(b)[0]} y2={q(b)[1]} stroke={c} strokeWidth={w} strokeLinecap="round" />;
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="u" style={{ color: RED }}>(5/7)<sup style={{ fontSize: '0.6em', lineHeight: 0 }}>4</sup>?</span>, 'Nope!']}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Who Sits</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Where?</span>]}>
       <div style={{ position: 'relative', width: 660, height: 660 }}>
         <svg width={660} height={660} style={{ position: 'absolute', left: 0, top: 0 }}>
           <circle cx={330} cy={330} r={200 * k} fill="#f3e3c7" stroke="#c9a86a" strokeWidth={8} />

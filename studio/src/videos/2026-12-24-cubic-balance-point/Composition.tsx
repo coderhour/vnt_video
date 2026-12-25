@@ -683,7 +683,7 @@ export const Thumb: React.FC = () => {
   const box: Box = [40, 40, 600, 640];
   const win: Win = [-0.6, 2.6, -1.5, 7.5];
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a">a + b = 6?</span>, <span key="b" style={{ color: BAD }}>Nope!</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>a + b</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>= ?</span>]}>
       <div style={{ position: 'relative', width: 660, height: 700 }}>
         <svg viewBox="0 0 660 700" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
           <Pl id="th" box={box} win={win}>

@@ -29,7 +29,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 /** Thumb: rivers + 4 bridges, start and finish. Hook "Not 924!". No routes, axis numbers or other numbers. */
 const TB: Record<string, BSpec> = {};
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={['Not', <span key="l" style={{ color: CR }}>924!</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Which</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Way?</span>]}>
     <Fig cfg={MAIN} g={{ u: 92, ox: 640, oy: 655 }} axis={false} bridges={TB} />
   </ThumbFrame>
 );

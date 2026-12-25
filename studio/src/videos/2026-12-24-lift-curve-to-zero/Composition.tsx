@@ -560,7 +560,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`): the W curve resting on the floor, four numbered dots, the right arm leaving. No answer, no choices, no lift.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={['Not', <span key="n" style={{ color: RED, textDecoration: 'line-through', textDecorationThickness: 12 }}>24</span>, ]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>What’s</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Next?</span>]}>
     <div style={{ position: 'relative', width: 640, height: 600 }}>
       <Plane id="th" x={10} y={95} w={600} h={475} lift={1} start={-20} stroke={16} dotNum dotR={28} dotStart={[-20, -20, -20, -20]} arrow="5 ?" arrowStart={-20} />
     </div>

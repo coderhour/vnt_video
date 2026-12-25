@@ -783,7 +783,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`): hook "Think it's 225?" + the dot grid with the no-shared-dot pair. No 175, no choices.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={["Think it's", <span style={{ color: C.red }}>225?</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap', fontSize: 84 }}>Paths Can’t</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap', fontSize: 84 }}>Cross</span>]}>
     <svg viewBox="150 170 700 700" style={{ width: '100%', height: '100%' }}>
       <Grid axis={false} />
       <Route pts={GOOD_A} color={ANN} w={28} />

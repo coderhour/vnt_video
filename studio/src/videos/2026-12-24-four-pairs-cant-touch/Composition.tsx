@@ -727,7 +727,7 @@ export const Thumb: React.FC = () => {
   );
   const r2 = [80, 230, 380, 530, 680];
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Think it’s', <span style={{ color: C.red }}>1440?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Line Them</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Up</span>]}>
       <svg width={660} height={560} viewBox="0 0 660 560">
         <rect x={80} y={120} width={140} height={140} rx={30} fill={NEU} stroke={RED} strokeWidth={10} />
         <rect x={440} y={120} width={140} height={140} rx={30} fill={NEU} stroke={RED} strokeWidth={10} />

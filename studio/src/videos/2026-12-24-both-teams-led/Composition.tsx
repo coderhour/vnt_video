@@ -804,7 +804,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 // ---------- thumbnail: no numbers except the hook ----------
 const LT: Lt = { X0: 80, Y0: 590, u: 125 };
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a">Not</span>, <span key="b" style={{ color: RED }}>56!</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Who’s</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Ahead?</span>]}>
     <svg viewBox="0 0 660 660" style={{ width: '100%', height: '100%' }}>
       <Grid L={LT} nums={false} lbl={0} dot={7} />
       <Poly L={LT} pts={walk(GOOD)} w={22} />

@@ -872,8 +872,8 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 export const Thumb: React.FC = () => {
   const g: Geo = { ...G, ox: 100, oy: 520, k: 20 };
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Think It’s', <span key="n" style={{ color: C.red }}>300?</span>]}>
-      <svg viewBox="0 0 740 640" style={{ width: '100%', height: '100%' }}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Find the</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Area</span>]}>
+      <svg viewBox="0 0 800 640" style={{ width: '100%', height: '100%' }}>
         <Fig g={g} pq={1} tri={[1, 1, 1, 1]} letters={0} lpq={0} ls={64} />
       </svg>
     </ThumbFrame>

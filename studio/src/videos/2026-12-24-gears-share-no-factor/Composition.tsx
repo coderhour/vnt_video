@@ -702,7 +702,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`): the two meshed gears (7 and 12 teeth) with their labels. No answer, no 91, no choices.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ color: RED }}>780?</span>, 'Not quite!']}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Do They</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Mesh?</span>]}>
     <GearPair
       t={0}
       vb="340 120 1070 700"

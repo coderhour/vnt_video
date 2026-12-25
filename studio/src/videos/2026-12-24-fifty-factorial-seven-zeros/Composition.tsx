@@ -760,7 +760,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`): 50! over a number bar ending in exactly seven glowing zeros, tag "base ?". No answer, no choices.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={['Base 7?', <span key="s" style={{ color: RED }}>Nope!</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Which</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Base?</span>]}>
     <div style={{ position: 'relative', width: 660, height: 560 }}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 30, textAlign: 'center' }}><Tex tex={T`50!`} size={200} /></div>
       <Bar x={0} y={290} w={130} h={100}>…</Bar>

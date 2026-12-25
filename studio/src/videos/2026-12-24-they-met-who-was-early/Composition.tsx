@@ -738,7 +738,7 @@ export const Video: React.FC<{ timeline: import('../../lib/Explainer').Timeline 
 export const Thumb: React.FC = () => {
   const g: G = { ox: 90, oy: 24, s: 500, n: 3 };
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Think It’s', <span key="u" style={{ color: RED }}>5/9?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Who Was</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>First?</span>]}>
       <svg width={700} height={640} viewBox="0 0 700 640" style={{ display: 'block' }}>
         <rect x={g.ox} y={g.oy} width={g.s} height={g.s} fill="#fff" />
         <polygon points={pts(g, ZONE3)} fill={ZG} />

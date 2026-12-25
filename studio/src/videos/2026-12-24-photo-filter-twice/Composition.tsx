@@ -802,7 +802,7 @@ export const Video: React.FC<{ timeline: import('../../lib/Explainer').Timeline 
 export const Thumb: React.FC = () => {
   const m = mk(57, 600, 92, 80);
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a">Think it’s</span>, <span key="b" style={{ color: RED }}>16?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Count the</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Solutions</span>]}>
       <div style={{ position: 'relative', width: 660, height: 660 }}>
         <svg viewBox="0 0 660 660" style={{ width: '100%', height: '100%' }}>
           <clipPath id="th-clip"><rect x={0} y={80} width={660} height={540} /></clipPath>

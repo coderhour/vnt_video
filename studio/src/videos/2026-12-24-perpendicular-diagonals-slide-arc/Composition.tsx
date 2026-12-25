@@ -798,7 +798,7 @@ export const Thumb: React.FC = () => {
   const m = (p: Pt): Pt => [340 + (p[0] - O[0]) * s, 322 + (p[1] - O[1]) * s];
   const mid = m(lerp(A, B, 0.5));
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Think', <span key="x">It’s <span style={{ color: C.red }}>26</span>?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap', fontSize: 84 }}>Find the</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap', fontSize: 84 }}>Missing Side</span>]}>
       <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
         <circle cx={340} cy={322} r={R * s} fill="none" stroke={C.muted} strokeWidth={7} />
         <Poly pts={[A, B, Cc, D].map(m)} stroke={C.ink} w={8} fill="rgba(51,51,51,0.07)" />

@@ -32,7 +32,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 /** Thumb: the three coloured equations stacked, a green "xyz = ?" box. No choices, no answer. */
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={['Think it’s', <span key="n" style={{ color: C.red }}>9?</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap', fontSize: 84 }}>3 Equations,</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap', fontSize: 84 }}>1 Trick</span>]}>
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 30 }}>
       {EQ.map((e, i) => <Tex key={i} tex={e} size={46} color={EQC[i]} />)}
       <div style={{ border: `8px solid ${GR}`, background: C.primarySoft, borderRadius: 28, padding: "0 36px" }}>

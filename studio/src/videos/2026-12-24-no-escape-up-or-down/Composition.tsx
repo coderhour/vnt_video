@@ -773,7 +773,7 @@ export const Thumb: React.FC = () => {
   const y = (v: number) => 540 - 38 * v;
   const pt = (v: number): string => `${x(O.indexOf(v))},${y(v)}`;
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Think', "it's", <span key="u" style={{ color: RED }}>12?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>When Is It</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Forced?</span>]}>
       <svg width={640} height={600} viewBox="0 0 640 600">
         {O.map((v, i) => <rect key={i} x={x(i) - 24} y={y(v)} width={48} height={38 * v} rx={6} fill="#d3d6de" />)}
         <polyline points={[5, 8, 10].map(pt).join(' ')} fill="none" stroke={UP} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />

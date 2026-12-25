@@ -578,7 +578,7 @@ export const Thumb: React.FC = () => {
   );
   const ar = (k: number) => <span key={`a${k}`} style={{ fontSize: 40, fontWeight: 900, color: '#9aa0ad' }}>→</span>;
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Think', <span key="b">It's <span style={{ color: RED }}>0</span>?</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Three</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Machines</span>]}>
       <div style={{ width: 640, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 56, whiteSpace: 'nowrap' }}>
         <Tex tex="f(x)=x^2+4x+2" size={56} />
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>

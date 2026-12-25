@@ -806,7 +806,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 // YouTube thumbnail (`<slug>-thumb`): hook "Think it's 556?" + the lower-left 12 x 12 part of the grid (coprime dots green) with the dashed diagonal. No 555, no choices.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 10 Practice" lines={['Think it’s', <span style={{ color: C.red }}>556?</span>]}>
+  <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Spot the</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Pattern</span>]}>
     <svg width={640} height={640} viewBox="0 0 640 640">
       <line x1={40} y1={600} x2={40 + 52 * 11} y2={600 - 52 * 11} stroke={VIO} strokeWidth={9} strokeDasharray="22 14" strokeLinecap="round" />
       {rng(1, 12).flatMap((y) => rng(1, 12).map((x) => (

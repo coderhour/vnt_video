@@ -527,7 +527,7 @@ export const Thumb: React.FC = () => {
     </div>
   );
   return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Not Just', <span key="o" style={{ color: RED }}>One!</span>]}>
+    <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Find</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Every x</span>]}>
       <div style={{ position: 'relative', width: 650, height: 640 }}>
         <div style={{ position: 'absolute', left: 330, top: 345, width: 320, height: 190, borderRadius: 30, border: `9px dashed ${VIO}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: 'rotate(6deg)' }}>
           <Tex tex={T`x=?`} size={86} color={VIO} />
