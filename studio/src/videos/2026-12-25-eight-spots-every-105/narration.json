@@ -1,0 +1,210 @@
+{
+ "title": "n² − 1 Divisible by 105: How Many n? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Let's start by factoring. n squared minus one is n minus one, times n plus one.": "Let's start by factoring. n² − 1 = (n − 1)(n + 1).",
+  "Now split one hundred five into primes: three times five times seven. The product needs all three.": "Now split 105 into primes: 3 × 5 × 7. The product needs all three.",
+  "Thirty-four has the three-part code: one, then four, then six. Every part passes!": "34 has the three-part code: 1, then 4, then 6. Every part passes!",
+  "How many codes are there? Three times five times seven, so one hundred five codes.": "How many codes are there? 3 × 5 × 7, so 105 codes.",
+  "So every code is used exactly once. Two times two times two is eight winning codes, so eight winners.": "So every code is used exactly once. 2 × 2 × 2 = 8 winning codes, so 8 winners.",
+  "Nineteen times eight is one hundred fifty-two winners so far. But we're not done!": "19 × 8 = 152 winners so far. But we're not done!",
+  "Seven lets the fewest numbers through, so let's list its neighbors first: one, six, eight, thirteen, and so on.": "7 lets the fewest numbers through, so let's list its neighbors first: 1, 6, 8, 13, and so on.",
+  "Which of those are also next to a multiple of five? Only one, six, and twenty-nine.": "Which of those are also next to a multiple of 5? Only 1, 6, and 29.",
+  "But six is a multiple of three, so its neighbors aren't. One and twenty-nine pass every test.": "But 6 is a multiple of 3, so its neighbors aren't. 1 and 29 pass every test.",
+  "One hundred fifty-two plus two is <short pause> one hundred fifty-four, choice D!": "152 + 2 = 154, choice D!",
+  "One neighbor could take all three primes. Then it's zero or one hundred five, so n is one or one hundred four.": "One neighbor could take all three primes. Then it's 0 or 105, so n is 1 or 104.",
+  "For three and seven, use multiples of twenty-one, two away from a multiple of five. We get forty-one and sixty-four.": "For 3 and 7, use multiples of 21, two away from a multiple of 5. We get 41 and 64.",
+  "For three and five, use multiples of fifteen, two away from a multiple of seven. Twenty-nine and seventy-six. That's all eight!": "For 3 and 5, use multiples of 15, two away from a multiple of 7. 29 and 76. That's all eight!",
+  "Five and seven together? Thirty-five pairs with thirty-three, and seventy pairs with seventy-two.": "5 and 7 together? 35 pairs with 33, and 70 pairs with 72.",
+  "One hundred sixty minus six is one hundred fifty-four. It matches!": "160 − 6 = 154. It matches!",
+  "So when we divide n by three, the remainder is one or two.": "So when we divide n by 3, the remainder is 1 or 2.",
+  "Take the prime three. It must divide the number just before n, or the number just after n.": "Take the prime 3. It must divide the number just before n, or the number just after n.",
+  "In the same way, dividing by five leaves one or four, and dividing by seven leaves one or six.": "In the same way, dividing by 5 leaves 1 or 4, and dividing by 7 leaves 1 or 6.",
+  "Now give every n a three-part code: its remainders by three, by five, and by seven.": "Now give every n a three-part code: its remainders by 3, by 5, and by 7.",
+  "Then three, five, and seven would all divide their gap. So the gap is at least one hundred five. Too far!": "Then 3, 5, and 7 would all divide their gap. So the gap is at least 105. Too far!",
+  "Thirty-three brings the three. Thirty-five brings the five and the seven. That's why thirty-four wins!": "33 brings the 3. 35 brings the 5 and the 7. That's why 34 wins!",
+  "Is n equals one a winner? It gives zero. That's one hundred five times zero, so yes!": "Is n = 1 a winner? It gives 0. That's 105 × 0, so yes!",
+  "Seventy-seven is seven times eleven. Two choices for each prime make four winners in every block of seventy-seven.": "77 is 7 × 11. Two choices for each prime make 4 winners in every block of 77.",
+  "Six full blocks make four hundred sixty-two numbers. That's six times four, so twenty-four winners.": "Six full blocks make 462 numbers. That's 6 × 4, so 24 winners.",
+  "Thirty-eight numbers are left, so check one to thirty-eight. One is a winner again.": "38 numbers are left, so check 1 to 38. 1 is a winner again.",
+  "The others next to a multiple of eleven are ten, twelve, twenty-one, twenty-three, thirty-two, and thirty-four.": "The others next to a multiple of 11 are 10, 12, 21, 23, 32, and 34.",
+  "Only thirty-four is also next to a multiple of seven. So two more: twenty-four plus two is twenty-six!": "Only 34 is also next to a multiple of 7. So two more: 24 + 2 = 26!",
+  "For how many integers n, from one to two thousand twenty-four,": "For how many integers n, from 1 to 2024,",
+  "is n squared minus one divisible by one hundred five?": "is n² − 1 divisible by 105?",
+  "Those are the two neighbors of n. For thirty-four, they're thirty-three and thirty-five.": "Those are the two neighbors of n. For 34, they're 33 and 35.",
+  "A prime can't be split between two numbers. So each prime must divide one neighbor or the other.": "A prime can't be split between two numbers. So each prime must divide one neighbor or the other.",
+  "Now look at the numbers from one to one hundred five. Could two of them share a code?": "Now look at the numbers from 1 to 105. Could two of them share a code?",
+  "Twenty-nine numbers are left over. Their codes match the numbers one to twenty-nine.": "29 numbers are left over. Their codes match the numbers 1 to 29.",
+  "Here's another way: find the eight winners by sharing the primes between the two neighbors.": "Here's another way: find the 8 winners by sharing the primes between the two neighbors.",
+  "Otherwise, one neighbor takes two primes, and the other takes one. The neighbors are always two apart.": "Otherwise, one neighbor takes two primes, and the other takes one. The neighbors are always two apart.",
+  "Now go too far, then step back. Twenty blocks would give one hundred sixty winners.": "Now go too far, then step back. Twenty blocks would give 160 winners.",
+  "Your turn! For how many integers n, from one to five hundred,": "Your turn! For how many integers n, from 1 to 500,",
+  "is n squared minus one divisible by seventy-seven?": "is n² − 1 divisible by 77?",
+  "Split one hundred five into primes. Two choices for each of the three primes make eight winners in every block.": "Split 105 into primes. Two choices for each of the three primes make 8 winners in every block."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Thirty-four isn't near a multiple of one hundred five.",
+    "But square it, take away one, and one hundred five divides it!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "For how many integers n, from one to two thousand twenty-four,",
+    "is n squared minus one divisible by one hundred five?",
+    "Choice A: thirty-nine. Choice B: one hundred fifty-two. Choice C: one hundred fifty-three. Choice D: one hundred fifty-four. Choice E: one hundred sixty.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we square n, take away one, and hope for a multiple of one hundred five. Let's call those n winners.",
+    "Is n equals one a winner? It gives zero. That's one hundred five times zero, so yes!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-neighbors",
+   "chapter": "Solution 1: One prime at a time",
+   "hold": 0.8,
+   "lines": [
+    "Let's start by factoring. n squared minus one is n minus one, times n plus one.",
+    "Those are the two neighbors of n. For thirty-four, they're thirty-three and thirty-five.",
+    "Now split one hundred five into primes: three times five times seven. The product needs all three.",
+    "A prime can't be split between two numbers. So each prime must divide one neighbor or the other.",
+    "Thirty-three brings the three. Thirty-five brings the five and the seven. That's why thirty-four wins!"
+   ]
+  },
+  {
+   "id": "sol1-remainders",
+   "hold": 0.8,
+   "lines": [
+    "Take the prime three. It must divide the number just before n, or the number just after n.",
+    "So when we divide n by three, the remainder is one or two.",
+    "In the same way, dividing by five leaves one or four, and dividing by seven leaves one or six."
+   ]
+  },
+  {
+   "id": "sol1-codes",
+   "hold": 0.8,
+   "lines": [
+    "Now give every n a three-part code: its remainders by three, by five, and by seven.",
+    "Thirty-four has the three-part code: one, then four, then six. Every part passes!",
+    "How many codes are there? Three times five times seven, so one hundred five codes.",
+    "Now look at the numbers from one to one hundred five. Could two of them share a code?",
+    "Then three, five, and seven would all divide their gap. So the gap is at least one hundred five. Too far!",
+    "So every code is used exactly once. Two times two times two is eight winning codes, so eight winners."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 0.8,
+   "lines": [
+    "Adding one hundred five doesn't change the code. So every block of one hundred five has eight winners.",
+    "Nineteen full blocks reach one thousand nine hundred ninety-five.",
+    "Nineteen times eight is one hundred fifty-two winners so far. But we're not done!",
+    "Twenty-nine numbers are left over. Their codes match the numbers one to twenty-nine."
+   ]
+  },
+  {
+   "id": "sol1-left",
+   "hold": 1.2,
+   "lines": [
+    "Seven lets the fewest numbers through, so let's list its neighbors first: one, six, eight, thirteen, and so on.",
+    "Which of those are also next to a multiple of five? Only one, six, and twenty-nine.",
+    "But six is a multiple of three, so its neighbors aren't. One and twenty-nine pass every test.",
+    "In our leftover piece, those are one thousand nine hundred ninety-six and two thousand twenty-four. The very last number wins!",
+    "One hundred fifty-two plus two is <short pause> one hundred fifty-four, choice D!"
+   ]
+  },
+  {
+   "id": "sol2-share",
+   "chapter": "Solution 2: Meet the eight winners",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: find the eight winners by sharing the primes between the two neighbors.",
+    "One neighbor could take all three primes. Then it's zero or one hundred five, so n is one or one hundred four.",
+    "Otherwise, one neighbor takes two primes, and the other takes one. The neighbors are always two apart.",
+    "Five and seven together? Thirty-five pairs with thirty-three, and seventy pairs with seventy-two.",
+    "So n is the number in the middle: thirty-four, or seventy-one.",
+    "For three and seven, use multiples of twenty-one, two away from a multiple of five. We get forty-one and sixty-four.",
+    "For three and five, use multiples of fifteen, two away from a multiple of seven. Twenty-nine and seventy-six. That's all eight!"
+   ]
+  },
+  {
+   "id": "sol2-over",
+   "hold": 1,
+   "lines": [
+    "Now go too far, then step back. Twenty blocks would give one hundred sixty winners.",
+    "But we stop at number twenty-nine of the last block. The six winners after it don't count.",
+    "One hundred sixty minus six is one hundred fifty-four. It matches!",
+    "Choose this way when a block gets cut short, because you know exactly where each winner sits."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, thirty-nine, counts only the numbers right next to a multiple of one hundred five. It misses thirty-four!",
+    "Choice B, one hundred fifty-two, counts the nineteen full blocks and forgets the leftovers.",
+    "Choice C, one hundred fifty-three, is what you'd get if you missed two thousand twenty-four, the very last number.",
+    "Choice E, one hundred sixty, counts twenty full blocks. But the last block is cut short."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many integers n, from one to five hundred,",
+    "is n squared minus one divisible by seventy-seven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and don't forget the leftovers!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1,
+   "lines": [
+    "Seventy-seven is seven times eleven. Two choices for each prime make four winners in every block of seventy-seven.",
+    "Six full blocks make four hundred sixty-two numbers. That's six times four, so twenty-four winners.",
+    "Thirty-eight numbers are left, so check one to thirty-eight. One is a winner again.",
+    "The others next to a multiple of eleven are ten, twelve, twenty-one, twenty-three, thirty-two, and thirty-four.",
+    "Only thirty-four is also next to a multiple of seven. So two more: twenty-four plus two is twenty-six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Split one hundred five into primes. Two choices for each of the three primes make eight winners in every block.",
+    "Then count the full blocks, and ALWAYS check the leftovers.",
+    "Keep that pencil moving!"
+   ]
+  }
+ ]
+}

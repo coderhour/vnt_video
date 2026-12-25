@@ -1,0 +1,212 @@
+{
+ "title": "A 58-Digit Number Breaks in Two | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "This number has fifty-eight digits.": "This number has 58 digits.",
+  "Here's the recipe: n to the fourth, plus four to the n.": "Here's the recipe: n⁴ + 4ⁿ.",
+  "For how many positive integers n, up to one hundred, is the result a prime number?": "For how many positive integers n ≤ 100 is the result a prime number?",
+  "Your choices are zero, one, two, three, or fifty.": "Your choices are 0, 1, 2, 3, or 50.",
+  "A prime has exactly two factors: one and itself. We count the results that are prime.": "A prime has exactly two factors: 1 and itself. We count the results that are prime.",
+  "Welcome back! Let's start small. When n is one, we get one plus four. That's five.": "Welcome back! Let's start small. When n = 1, we get 1 + 4 = 5.",
+  "Five is prime, so n equals one counts!": "5 is prime, so n = 1 counts!",
+  "So no even value of n works. That's fifty numbers gone.": "So no even value of n works. That's 50 numbers gone.",
+  "When n is three, we get one hundred forty-five. That ends in five, so five divides it.": "When n = 3, we get 145. That ends in 5, so 5 divides it.",
+  "When n is five, we get one thousand six hundred forty-nine. Is that prime? It's hard to tell.": "When n = 5, we get 1649. Is that prime? It's hard to tell.",
+  "First, look at two to the fifth. That's five twos multiplied together.": "First, look at 2⁵. That's five 2s multiplied together.",
+  "Set one two aside. The other four split into two equal groups, four times four.": "Set one 2 aside. The other four split into two equal groups: 4 × 4.",
+  "So two to the fifth is two times four squared.": "So 2⁵ = 2 × 4².",
+  "Any odd n works the same way. Two to the n is two times k squared, where k is one group.": "Any odd n works the same way. 2ⁿ = 2 × k², where k is one group.",
+  "Here k is one when n is one, two when n is three, and four when n is five.": "Here k = 1 when n = 1, k = 2 when n = 3, and k = 4 when n = 5.",
+  "Now, four is two squared. So four to the n is two to the n, all squared.": "Now, 4 = 2². So 4ⁿ = (2ⁿ)².",
+  "That means both parts are squares: n squared, all squared, and two k squared, all squared.": "That means both parts are squares: (n²)² and (2k²)².",
+  "Let's square their sum: n squared plus two k squared. We get both parts, plus a middle part.": "Let's square their sum: (n² + 2k²)². We get both parts, plus a middle part.",
+  "The middle part is four n squared k squared. And that's two n k, all squared!": "The middle part is 4n²k². And that's (2nk)²!",
+  "Test it with n equals five and k equals four. We get fifty-seven squared minus forty squared.": "Test it with n = 5 and k = 4. We get 57² − 40².",
+  "Fifty-seven minus forty is seventeen, and fifty-seven plus forty is ninety-seven.": "57 − 40 = 17  and  57 + 40 = 97.",
+  "So one thousand six hundred forty-nine is seventeen times ninety-seven. It isn't prime!": "So 1649 = 17 × 97. It isn't prime!",
+  "But careful: one times a prime is still a prime. Could the smaller factor be one?": "But careful: 1 × a prime is still a prime. Could the smaller factor be 1?",
+  "The smaller factor is n squared, plus two k squared, minus two n k.": "The smaller factor is n² + 2k² − 2nk.",
+  "Use just one k squared to build n minus k, all squared. The other k squared is left over.": "Use just one k² to build (n − k)². The other k² is left over.",
+  "From n equals three on, k is at least two. So this factor is at least four, and no result is prime.": "From n = 3 on, k is at least 2. So this factor is at least 4, and no result is prime.",
+  "When n is one, k is one too. The smaller factor is zero plus one, so we get one times five.": "When n = 1, k = 1 too. The smaller factor is 0 + 1, so we get 1 × 5.",
+  "Only n equals one works. The answer is B, one!": "Only n = 1 works. The answer is B, 1!",
+  "Powers of four end in four, six, four, six. An odd exponent always gives four.": "Powers of 4 end in 4, 6, 4, 6. An odd exponent always gives 4.",
+  "If n ends in one, three, seven, or nine, then n to the fourth ends in one.": "If n ends in 1, 3, 7, or 9, then n⁴ ends in 1.",
+  "One plus four is five. So the result ends in five, and five divides it.": "1 + 4 = 5. So the result ends in 5, and 5 divides it.",
+  "Only n equals one gives five itself. The other thirty-nine are gone!": "Only n = 1 gives 5 itself. The other 39 are gone!",
+  "Ten suspects are left: five, fifteen, and so on, up to ninety-five.": "Ten suspects are left: 5, 15, and so on, up to 95.",
+  "Last digits can't finish those. But the squares split every one, even our fifty-eight-digit giant.": "Last digits can't finish those. But the squares split every one, even our 58-digit giant.",
+  "Choice A, zero, is what you'd get if you skipped n equals one. But five is prime!": "Choice A, 0, is what you'd get if you skipped n = 1. But 5 is prime!",
+  "Choice C says two. That's what you'd get if you also trusted n equals five. It's seventeen times ninety-seven.": "Choice C says 2. That's what you'd get if you also trusted n = 5. It's 17 × 97.",
+  "Choice D, three, is what you'd get if you trusted n equals fifteen as well. That one splits too.": "Choice D, 3, is what you'd get if you trusted n = 15 as well. That one splits too.",
+  "Choice E, fifty, is what you'd get if every odd n worked. But n equals three already fails.": "Choice E, 50, is what you'd get if every odd n worked. But n = 3 already fails.",
+  "Your turn! Now the exponent on the four is n plus two.": "Your turn! Now the exponent on the 4 is n + 2.",
+  "For how many positive integers n, up to one hundred, is this new result prime?": "For how many positive integers n ≤ 100 is this new result prime?",
+  "The smaller factor is still n minus k, all squared, plus k squared.": "The smaller factor is still (n − k)² + k².",
+  "But now k starts at two, so that factor is always at least four.": "But now k starts at 2, so that factor is always at least 4.",
+  "Then a prime can only hide where the smaller factor is one.": "Then a prime can only hide where the smaller factor is 1.",
+  "This time, n equals one fails too: sixty-five is five times thirteen. So the answer is zero!": "This time n = 1 fails too: 65 = 5 × 13. So the answer is 0!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "This number has fifty-eight digits.",
+    "Yet you can prove it isn't prime by hand, without dividing once."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the recipe: n to the fourth, plus four to the n.",
+    "For how many positive integers n, up to one hundred, is the result a prime number?",
+    "Your choices are zero, one, two, three, or fifty.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Notice that n does two jobs. It's a base on the left, and an exponent on the right.",
+    "A prime has exactly two factors: one and itself. We count the results that are prime."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "small",
+   "chapter": "First look: small numbers",
+   "lines": [
+    "Welcome back! Let's start small. When n is one, we get one plus four. That's five.",
+    "Five is prime, so n equals one counts!",
+    "If n is even, we add an even number to an even number. The result is even, and bigger than two.",
+    "So no even value of n works. That's fifty numbers gone.",
+    "When n is three, we get one hundred forty-five. That ends in five, so five divides it.",
+    "When n is five, we get one thousand six hundred forty-nine. Is that prime? It's hard to tell."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-odd",
+   "chapter": "Solution 1: a square minus a square",
+   "lines": [
+    "Here's the plan: turn our sum into one square minus another square.",
+    "First, look at two to the fifth. That's five twos multiplied together.",
+    "Set one two aside. The other four split into two equal groups, four times four.",
+    "So two to the fifth is two times four squared.",
+    "Any odd n works the same way. Two to the n is two times k squared, where k is one group.",
+    "Here k is one when n is one, two when n is three, and four when n is five."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-square",
+   "lines": [
+    "Now, four is two squared. So four to the n is two to the n, all squared.",
+    "That means both parts are squares: n squared, all squared, and two k squared, all squared.",
+    "Let's square their sum: n squared plus two k squared. We get both parts, plus a middle part.",
+    "The middle part is four n squared k squared. And that's two n k, all squared!",
+    "Take it away, and our number is one square minus another square."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-split",
+   "lines": [
+    "A square minus a square always splits: the difference, times the sum.",
+    "Test it with n equals five and k equals four. We get fifty-seven squared minus forty squared.",
+    "Fifty-seven minus forty is seventeen, and fifty-seven plus forty is ninety-seven.",
+    "So one thousand six hundred forty-nine is seventeen times ninety-seven. It isn't prime!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-check",
+   "lines": [
+    "But careful: one times a prime is still a prime. Could the smaller factor be one?",
+    "The smaller factor is n squared, plus two k squared, minus two n k.",
+    "Use just one k squared to build n minus k, all squared. The other k squared is left over.",
+    "From n equals three on, k is at least two. So this factor is at least four, and no result is prime.",
+    "When n is one, k is one too. The smaller factor is zero plus one, so we get one times five.",
+    "Only n equals one works. The answer is B, one!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-digits",
+   "chapter": "Solution 2: cross them out",
+   "lines": [
+    "Here's a faster start: look only at the last digits. Even n is already crossed out.",
+    "Powers of four end in four, six, four, six. An odd exponent always gives four.",
+    "If n ends in one, three, seven, or nine, then n to the fourth ends in one.",
+    "One plus four is five. So the result ends in five, and five divides it.",
+    "Only n equals one gives five itself. The other thirty-nine are gone!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-ten",
+   "lines": [
+    "Ten suspects are left: five, fifteen, and so on, up to ninety-five.",
+    "Last digits can't finish those. But the squares split every one, even our fifty-eight-digit giant.",
+    "When would you pick this one? Use digits to shrink a long list fast, then use squares to finish."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, zero, is what you'd get if you skipped n equals one. But five is prime!",
+    "Choice C says two. That's what you'd get if you also trusted n equals five. It's seventeen times ninety-seven.",
+    "Choice D, three, is what you'd get if you trusted n equals fifteen as well. That one splits too.",
+    "Choice E, fifty, is what you'd get if every odd n worked. But n equals three already fails."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the exponent on the four is n plus two.",
+    "For how many positive integers n, up to one hundred, is this new result prime?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and test it with our two squares!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "var-answer",
+   "lines": [
+    "Even n is out again. If n is odd, then n plus two is odd, so the same squares work.",
+    "The smaller factor is still n minus k, all squared, plus k squared.",
+    "But now k starts at two, so that factor is always at least four.",
+    "This time, n equals one fails too: sixty-five is five times thirteen. So the answer is zero!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Two powers added together? Try to rewrite them as one square minus another square.",
+    "Then a prime can only hide where the smaller factor is one.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 2
+  }
+ ]
+}

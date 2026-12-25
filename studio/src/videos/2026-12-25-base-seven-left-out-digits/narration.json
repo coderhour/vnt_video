@@ -1,0 +1,117 @@
+{
+ "title": "Base 7 Has a Shortcut for 6s | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Base seven uses only the digits zero through six. Each place is worth seven times the one to its right.": "Base 7 uses only the digits 0 through 6. Each place is worth 7 times the one to its right.",
+  "One is left over. Forty-nine is forty-eight plus one, so it leaves one too.": "1 is left over. 49 is 48 + 1, so it leaves 1 too.",
+  "And three hundred forty-three is one more than a multiple of six.": "And 343 is 1 more than a multiple of 6.",
+  "One plus two plus four plus five is twelve. Shuffling never changes that sum!": "1 + 2 + 4 + 5 is 12. Shuffling never changes that sum!",
+  "The smallest sum is zero plus one plus two plus three, which is six.": "The smallest sum is 0 + 1 + 2 + 3, which is 6.",
+  "The largest is three plus four plus five plus six, which is eighteen.": "The largest is 3 + 4 + 5 + 6, which is 18.",
+  "If six is the largest, the last two add up to six: one and five, or two and four.": "If 6 is the largest, the last two add up to 6: 1 and 5, or 2 and 4.",
+  "Now without zero. With one and two, we need nine more: three and six, or four and five.": "Now without 0. With 1 and 2, we need 9 more: 3 and 6, or 4 and 5.",
+  "Skip the one or the two, and the smallest sum is already thirteen. So we're done: seven sets!": "Skip the 1 or the 2, and the smallest sum is already 13. So we're done: 7 sets!",
+  "Three is only zero, one, two. Fifteen is only four, five, six.": "3 is only 0, 1, 2. 15 is only 4, 5, 6.",
+  "For nine, go by the smallest digit. Zero goes with three and six, or four and five.": "For 9, go by the smallest digit. 0 goes with 3 and 6, or 4 and 5.",
+  "One goes with two and six, or three and five. And two goes with three and four.": "1 goes with 2 and 6, or 3 and 5. And 2 goes with 3 and 4.",
+  "Your turn! Now we're in base six, with the digits zero through five.": "Your turn! Now we're in base 6, with the digits 0 through 5.",
+  "That's zero and five, one and four, or two and three.": "That's 0 and 5, 1 and 4, or 2 and 3."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+   "Shuffle the digits one, two, four, five in base seven.",
+   "EVERY order gives a multiple of six!"
+  ]},
+  {"id": "question", "lines": [
+   "Here's the full question. Think about four-digit numbers in base seven.",
+   "How many have four different digits and are divisible by six?",
+   "Hi, I'm Vantee."
+  ]},
+  {"id": "asked", "lines": [
+   "Base seven uses only the digits zero through six. Each place is worth seven times the one to its right.",
+   "So one, two, four, five in base seven is worth four hundred seventy-four.",
+   "That's six times seventy-nine, and its digits are all different. So it counts!"
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "rule", "chapter": "The digit sum trick", "lines": [
+   "First, let's find out why shuffling works. Take a bundle of seven, and remove a group of six.",
+   "One is left over. Forty-nine is forty-eight plus one, so it leaves one too.",
+   "And three hundred forty-three is one more than a multiple of six.",
+   "So a four in the sevens place leaves four. Each digit leaves itself, wherever you put it!"
+  ]},
+  {"id": "rule2", "hold": 1, "lines": [
+   "Add up those leftovers, and you get the digit sum.",
+   "So in base seven, a number is a multiple of six exactly when its digit sum is.",
+   "One plus two plus four plus five is twelve. Shuffling never changes that sum!"
+  ]},
+  {"id": "sol1-sums", "chapter": "Solution 1: list the digit sets", "lines": [
+   "Now let's make a list. We need four different digits whose sum is a multiple of six.",
+   "The smallest sum is zero plus one plus two plus three, which is six.",
+   "The largest is three plus four plus five plus six, which is eighteen.",
+   "Those are the only sets at each end. In between, the sum must be twelve."
+  ]},
+  {"id": "sol1-twelve", "lines": [
+   "Start with sets that use zero. The other three digits add up to twelve.",
+   "If six is the largest, the last two add up to six: one and five, or two and four.",
+   "If five is the largest, we need three, four, five. Anything smaller can't reach twelve.",
+   "Now without zero. With one and two, we need nine more: three and six, or four and five.",
+   "Skip the one or the two, and the smallest sum is already thirteen. So we're done: seven sets!"
+  ]},
+  {"id": "sol1-orders", "lines": [
+   "Next, order each set. Without zero, we have four choices, then three, two, one. That's twenty-four.",
+   "With a zero, be careful. A four-digit number can't start with zero!",
+   "So there are three choices for the first digit, then three, two, one. That's eighteen."
+  ]},
+  {"id": "sol1-total", "hold": 1.5, "lines": [
+   "Three sets have no zero. Three times twenty-four is seventy-two.",
+   "Four sets have a zero. Four times eighteen is seventy-two as well.",
+   "Together, that's one hundred forty-four. Choice C!"
+  ]},
+  {"id": "sol2-flip", "chapter": "Solution 2: look at what's left out", "lines": [
+   "Here's a lighter way. There are seven digits, and we use four. So let's track the three we leave OUT!",
+   "All seven digits add up to twenty-one.",
+   "The used ones add up to six, twelve or eighteen. That leaves fifteen, nine or three."
+  ]},
+  {"id": "sol2-list", "lines": [
+   "Three is only zero, one, two. Fifteen is only four, five, six.",
+   "For nine, go by the smallest digit. Zero goes with three and six, or four and five.",
+   "One goes with two and six, or three and five. And two goes with three and four."
+  ]},
+  {"id": "sol2-count", "hold": 1.5, "lines": [
+   "Seven sets again! Now, if zero is left out, there's no zero to worry about.",
+   "That happens three times, with twenty-four orders each. The other four sets get eighteen each.",
+   "Seventy-two plus seventy-two is one hundred forty-four. It matches!",
+   "Use this way when you leave out fewer things than you use."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+   "Choice D, one hundred sixty-eight, gives every set twenty-four orders. That lets numbers start with zero.",
+   "Choice A, seventy-two, forgets the sets that contain zero. Zero is fine, just not in front.",
+   "Choice B, one hundred twenty-six, is what you'd get with eighteen orders for all seven sets.",
+   "Choice E, two hundred eighty-eight, is what you'd get if you counted every number twice.",
+   "Only seven hundred twenty numbers have four different digits. About a sixth should work, so E is too big!"
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+   "Your turn! Now we're in base six, with the digits zero through five.",
+   "How many four-digit numbers have four different digits and are divisible by FIVE?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause here, and use the left-out digits!"
+  ]},
+  {"id": "variant-sol", "hold": 1.5, "lines": [
+   "Six is one more than five, so the digit sum trick works again.",
+   "All six digits add up to fifteen. So the two left-out digits must add up to a multiple of five.",
+   "Two different digits here add up to nine at most. So their sum is exactly five.",
+   "That's zero and five, one and four, or two and three.",
+   "Leaving out zero gives twenty-four numbers. The other two pairs give eighteen each.",
+   "Twenty-four plus eighteen plus eighteen is sixty!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+   "In base seven, a number and its digit sum leave the same remainder when you divide by six.",
+   "And when you leave out fewer things than you use, list what's left out instead.",
+   "Keep that pencil moving!"
+  ]}
+ ]
+}

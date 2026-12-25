@@ -1,0 +1,111 @@
+{
+ "title": "3 Jumps Back to Start: How Many Functions? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+   "Forty-six thousand functions, one rule.": "46,000 functions, 1 rule.",
+   "Here's the AMC 10-style question. Take functions f from the set one to six, to itself.": "Here's the AMC 10-style question. Take functions f from the set 1 to 6, to itself.",
+   "How many of them satisfy f of f of f of x equals x, for every x?": "How many of them satisfy f(f(f(x))) = x, for every x?",
+   "A function gives each number one output, and numbers may share. That's six choices, six times.": "A function gives each number 1 output, and numbers may share. That's 6 choices, 6 times.",
+   "Welcome back! Let's draw f as arrows. Each number sends one arrow to its output.": "Welcome back! Let's draw f as arrows. Each number sends 1 arrow to its output.",
+   "Doing f three times means three jumps along the arrows. The third jump must land back home.": "Doing f 3 times means 3 jumps along the arrows. The 3rd jump must land back home.",
+   "Let's start at number one. If it points to itself, every jump stays home. That works!": "Let's start at number 1. If it points to itself, every jump stays home. That works!",
+   "What if it leaves? Say one jumps to two. Where can two go next?": "What if it leaves? Say 1 jumps to 2. Where can 2 go next?",
+   "If number two goes back to one, the third jump lands on two. Not home!": "If number 2 goes back to 1, the 3rd jump lands on 2. Not home!",
+   "So two must go to a NEW number, say three. And three must point back home, to one.": "So 2 must go to a NEW number, say 3. And 3 must point back home, to 1.",
+   "And each number has just one arrow out, so two different loops can't share a number.": "And each number has just 1 arrow out, so 2 different loops can't share a number.",
+   "Now let's count by loops. Six numbers have room for zero, one, or two loops.": "Now let's count by loops. 6 numbers have room for 0, 1, or 2 loops.",
+   "No loops: everyone stays put. That's just one function.": "No loops: everyone stays put. That's just 1 function.",
+   "One loop: we choose three numbers. Six choices, then five, then four. That's one hundred twenty.": "1 loop: we choose 3 numbers. 6 choices, then 5, then 4. That's 120.",
+   "Two loops: split the six numbers into two teams of three. Which two join number one?": "2 loops: split the 6 numbers into 2 teams of 3. Which 2 join number 1?",
+   "Each team loops two ways. Ten times two times two is forty. That ties with one loop!": "Each team loops 2 ways. 10 times 2 times 2 is 40. That ties with 1 loop!",
+   "One plus forty plus forty is eighty-one. The answer is D!": "1 plus 40 plus 40 is 81. The answer is D!",
+   "Here's a slicker way. Start with tiny sets, and only ask what number one does.": "Here's a slicker way. Start with tiny sets, and only ask what number 1 does.",
+   "With one or two numbers, there's no room for a loop. Everyone stays put: one function.": "With 1 or 2 numbers, there's no room for a loop. Everyone stays put: 1 function.",
+   "With three numbers, all stay put, or they make one loop, two ways. Three functions.": "With 3 numbers, all stay put, or they make 1 loop, 2 ways. 3 functions.",
+   "With four numbers, say number one stays put. The other three have three ways.": "With 4 numbers, say number 1 stays put. The other 3 have 3 ways.",
+   "With five numbers, if number one stays, the other four have nine ways.": "With 5 numbers, if number 1 stays, the other 4 have 9 ways.",
+   "If it loops, there are four times three loops, and one way for the last two. Nine plus twelve is twenty-one.": "If it loops, there are 4 times 3 loops, and 1 way for the last 2. 9 plus 12 is 21.",
+   "With six numbers, if number one stays, the other five have twenty-one ways.": "With 6 numbers, if number 1 stays, the other 5 have 21 ways.",
+   "Choice A is forty-one. It stops after one loop, but two loops can fit side by side.": "Choice A is 41. It stops after 1 loop, but 2 loops can fit side by side.",
+   "Number one loops: sixty. It stays, and number two loops: twelve. If both stay: nine more!": "Number 1 loops: 60. It stays, and number 2 loops: 12. If both stay: 9 more!",
+   "Your turn! Same rule, but now f goes from the set one to seven, to itself. How many functions?": "Your turn! Same rule, but now f goes from the set 1 to 7, to itself. How many functions?",
+   "No loops: one way. One loop: seven times six times five, over six, is thirty-five groups.": "No loops: 1 way. 1 loop: 7 times 6 times 5, over 6, is 35 groups.",
+   "One plus seventy plus two hundred eighty is three hundred fifty-one!": "1 plus 70 plus 280 is 351!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0, "lines": [
+   "Forty-six thousand functions, one rule.",
+   "Do over one hundred survive, or fewer?"]},
+  {"id": "question", "hold": 0.5, "lines": [
+   "Here's the AMC 10-style question. Take functions f from the set one to six, to itself.",
+   "How many of them satisfy f of f of f of x equals x, for every x?",
+   "Choice A: forty-one. Choice B: seventy-two. Choice C: eighty.",
+   "Choice D: eighty-one. Choice E: one hundred twenty-one.",
+   "Hi, I'm Vantee."]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "A function gives each number one output, and numbers may share. That's six choices, six times.",
+   "Our rule says: do f three times, and every number is back where it started."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-walk", "chapter": "Solution 1: Count the loops", "hold": 0.8, "lines": [
+   "Welcome back! Let's draw f as arrows. Each number sends one arrow to its output.",
+   "Doing f three times means three jumps along the arrows. The third jump must land back home.",
+   "Let's start at number one. If it points to itself, every jump stays home. That works!",
+   "What if it leaves? Say one jumps to two. Where can two go next?",
+   "If number two goes back to one, the third jump lands on two. Not home!",
+   "If two points to itself, we're stuck on two. Not home!",
+   "So two must go to a NEW number, say three. And three must point back home, to one."]},
+  {"id": "sol1-rule", "hold": 1, "lines": [
+   "That's a loop of three! So every number stays put, or sits in a loop of three.",
+   "Can five jump into this loop from outside? No. It would keep circling, and never get back to five.",
+   "And each number has just one arrow out, so two different loops can't share a number."]},
+  {"id": "sol1-one", "hold": 0.8, "lines": [
+   "Now let's count by loops. Six numbers have room for zero, one, or two loops.",
+   "No loops: everyone stays put. That's just one function.",
+   "One loop: we choose three numbers. Six choices, then five, then four. That's one hundred twenty.",
+   "But the same three numbers can be picked in six orders. So divide by six: twenty groups.",
+   "Each group can loop two ways: around, or backward. Twenty times two is forty."]},
+  {"id": "sol1-two", "hold": 1.5, "lines": [
+   "Two loops: split the six numbers into two teams of three. Which two join number one?",
+   "Five choices, then four, makes twenty. But order doesn't matter, so that's ten splits.",
+   "Each team loops two ways. Ten times two times two is forty. That ties with one loop!",
+   "One plus forty plus forty is eighty-one. The answer is D!",
+   "So fewer than one hundred survive. Did you guess it?"]},
+  {"id": "sol2-idea", "chapter": "Solution 2: Follow number one", "hold": 0.8, "lines": [
+   "Here's a slicker way. Start with tiny sets, and only ask what number one does.",
+   "With one or two numbers, there's no room for a loop. Everyone stays put: one function.",
+   "With three numbers, all stay put, or they make one loop, two ways. Three functions."]},
+  {"id": "sol2-table", "hold": 1.2, "lines": [
+   "With four numbers, say number one stays put. The other three have three ways.",
+   "Or it loops: three choices for its arrow, then two for the next. The last number stays put.",
+   "Three plus six is nine.",
+   "With five numbers, if number one stays, the other four have nine ways.",
+   "If it loops, there are four times three loops, and one way for the last two. Nine plus twelve is twenty-one.",
+   "With six numbers, if number one stays, the other five have twenty-one ways.",
+   "If it loops, there are five times four loops, times three ways for the last three. That's sixty.",
+   "Twenty-one plus sixty is eighty-one again!",
+   "When would you pick this one? When the set gets bigger, because old rows do the work."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1, "lines": [
+   "Choice A is forty-one. It stops after one loop, but two loops can fit side by side.",
+   "Choice C, eighty, forgets the quiet function, where everyone stays put.",
+   "Choice E, one hundred twenty-one, counts twenty splits instead of ten.",
+   "But picking one, two, three leaves four, five, six. Picking four, five, six gives the same split!",
+   "Choice B, seventy-two, is what you'd get in our second way if you lost a case.",
+   "Number one loops: sixty. It stays, and number two loops: twelve. If both stay: nine more!"]},
+  {"id": "variant", "chapter": "Your turn: a variant", "hold": 0.3, "lines": [
+   "Your turn! Same rule, but now f goes from the set one to seven, to itself. How many functions?"]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause and work it out, then comment what you got!"]},
+  {"id": "variant-ans", "hold": 1.5, "lines": [
+   "No loops: one way. One loop: seven times six times five, over six, is thirty-five groups.",
+   "Two ways around each makes seventy.",
+   "Two loops: pick who stays put, seven ways. The other six make forty, like before.",
+   "Seven times forty is two hundred eighty.",
+   "One plus seventy plus two hundred eighty is three hundred fifty-one!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+   "Remember: if three jumps bring everyone home, each number stays put or sits in a loop of three.",
+   "So count by the number of loops, and never count the same split twice.",
+   "You have got this!"]}
+ ]
+}

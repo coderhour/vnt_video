@@ -1,0 +1,104 @@
+{
+ "title": "Every Line Adds to 3: How Many Grids?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "It could be a two, a one, and a zero. Three spots for the two, then two for the one: six rows.": "It could be a 2, a 1, and a 0. Three spots for the 2, then two for the 1: six rows.",
+  "It could be a three and two zeros. The three has three spots, so that's three rows.": "It could be a 3 and two 0s. The 3 has three spots, so that's three rows.",
+  "Or it could be all ones. Three plus six plus one makes ten possible rows.": "Or it could be all 1s. 3 plus 6 plus 1 makes 10 possible rows.",
+  "But this pair puts four in the first column. The bottom square would have to be negative one!": "But this pair puts 4 in the first column. The bottom square would have to be −1!",
+  "Case one: the first row is three, zero, zero. Column one is full, so row two starts with zero.": "Case 1: the first row is 3, 0, 0. Column 1 is full, so row 2 starts with 0.",
+  "The rest is zero and three, one and two, two and one, or three and zero. Four second rows.": "The rest is 0 and 3, 1 and 2, 2 and 1, or 3 and 0. Four second rows.",
+  "Case two: the first row is two, one, zero.": "Case 2: the first row is 2, 1, 0.",
+  "That leaves room for one more, two more, and three more.": "That leaves room for 1 more, 2 more, and 3 more.",
+  "If row two starts with zero, its middle can be zero, one, or two. That's three rows.": "If row 2 starts with 0, its middle can be 0, 1, or 2. That's three rows.",
+  "If it starts with one, its middle can again be zero, one, or two. That makes six second rows.": "If it starts with 1, its middle can again be 0, 1, or 2. That makes six second rows.",
+  "So a second row can't contain a three. Ten rows minus three gives seven.": "So a second row can't contain a 3. Ten rows minus three gives seven.",
+  "Three times four is twelve. Six times six is thirty-six. One times seven is seven.": "3 times 4 is 12. 6 times 6 is 36. 1 times 7 is 7.",
+  "A line of zeros can't add to three. And this block forces two threes into one column. That's six!": "A line of 0s can't add to 3. And this block forces two 3s into one column. That's 6!",
+  "That grid was counted twice. Fifty-six minus one is fifty-five. It matches!": "That grid was counted twice. 56 minus 1 is 55. It matches!",
+  "Now the first row is all ones, or a two, a one, and a zero.": "Now the first row is all 1s, or a 2, a 1, and a 0.",
+  "After all ones, the same seven second rows work, and the last row never needs a three.": "After all 1s, the same seven second rows work, and the last row never needs a 3.",
+  "After two, one, zero, we had six second rows. Zero, zero, three is out now.": "After 2, 1, 0, we had six second rows. 0, 0, 3 is out now.",
+  "One, two, zero is out too, because it forces a three in the last row. That leaves four.": "1, 2, 0 is out too, because it forces a 3 in the last row. That leaves four."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+    "The tempting answer is one hundred. It's wrong, and one sneaky row shows why."]},
+  {"id": "question", "lines": [
+    "Hi, I'm Vantee.",
+    "Fill a three by three grid with whole numbers, each zero or more.",
+    "Every row and every column must add up to three. How many grids are possible?"]},
+  {"id": "asked", "lines": [
+    "So there are six sums to get right: three rows and three columns.",
+    "Numbers may repeat, and zeros are fine. Here's one grid that works."]},
+  {"id": "try1", "kind": "pause", "lines": [
+    "Comment your answer, then pause the video and give it a go!"], "hold": 5},
+  {"id": "sol1-rows", "chapter": "Solution 1: the forced row", "lines": [
+    "Let's fill the grid one row at a time. What can a row look like?",
+    "It could be a three and two zeros. The three has three spots, so that's three rows.",
+    "It could be a two, a one, and a zero. Three spots for the two, then two for the one: six rows.",
+    "Or it could be all ones. Three plus six plus one makes ten possible rows."]},
+  {"id": "sol1-forced", "lines": [
+    "Now pick the first two rows. How much freedom does the last row have?",
+    "None! Each column must reach three, so every bottom number is forced.",
+    "The last row even adds up on its own. Three columns make nine, and two rows use six of it.",
+    "But this pair puts four in the first column. The bottom square would have to be negative one!",
+    "So here's our rule: in the first two rows, no column may go past three."], "hold": 0.5},
+  {"id": "sol1-case-three", "lines": [
+    "Case one: the first row is three, zero, zero. Column one is full, so row two starts with zero.",
+    "The rest is zero and three, one and two, two and one, or three and zero. Four second rows."], "hold": 0.5},
+  {"id": "sol1-case-two", "lines": [
+    "Case two: the first row is two, one, zero.",
+    "That leaves room for one more, two more, and three more.",
+    "If row two starts with zero, its middle can be zero, one, or two. That's three rows.",
+    "If it starts with one, its middle can again be zero, one, or two. That makes six second rows."], "hold": 0.5},
+  {"id": "sol1-case-ones", "lines": [
+    "Case three: the first row is all ones. Each column has room for two more.",
+    "So a second row can't contain a three. Ten rows minus three gives seven."], "hold": 0.5},
+  {"id": "sol1-total", "lines": [
+    "Shuffle the first row, and the columns just move with it. So the count stays the same.",
+    "Three times four is twelve. Six times six is thirty-six. One times seven is seven.",
+    "Add them up, and we get <short pause> fifty-five grids. That's choice C!"], "hold": 1.5},
+  {"id": "sol2-layers", "chapter": "Solution 2: stack layers", "lines": [
+    "Here's a second way. A layer has a single one in every row and every column, and zeros elsewhere.",
+    "The top one has three spots, the middle one has two left, and the bottom has one. Six layers!",
+    "Stack any three layers and add them up. Every row and every column adds to three."]},
+  {"id": "sol2-peel", "lines": [
+    "Does every grid come from a stack? Yes, if we can always peel off a layer.",
+    "We're stuck only if zeros block all six layers: with a full line of zeros, or a block like this.",
+    "A line of zeros can't add to three. And this block forces two threes into one column. That's six!",
+    "After a peel, every line adds to two, and the same check works. So three peels empty the grid."]},
+  {"id": "sol2-count", "lines": [
+    "Now count the stacks. Order doesn't matter, and a layer may repeat.",
+    "All three the same: six stacks. Two the same and one different: six times five is thirty.",
+    "All three different: six times five times four, divided by six orders. That's twenty.",
+    "Six plus thirty plus twenty is fifty-six. Wait, that's not fifty-five! What happened?"], "hold": 0.5},
+  {"id": "sol2-twin", "lines": [
+    "Going down, the ones step right in three layers, wrapping around. In the other three layers, they step left.",
+    "The three green layers fill every square once. So do the three purple layers. Same grid!",
+    "Any other twins? Take out one green layer. Its squares lie in three different purple layers.",
+    "So all three purples must come in, and then all three greens must go out. That's the only swap.",
+    "That grid was counted twice. Fifty-six minus one is fifty-five. It matches!",
+    "The forced row works for any row and column totals. Stacks are quicker, but watch for twins."], "hold": 1},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+    "Choice D, one hundred, is ten times ten. But forty-five of those pairs push a column past three.",
+    "Choice E, one thousand, picks all three rows freely and ignores the columns.",
+    "Choice A, six, counts only the grids with a three in every row.",
+    "Choice B, twenty-one, is what you'd get if every row and column added up to two."], "hold": 0.5},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! It's the same puzzle, but now no square may hold a three."]},
+  {"id": "try2", "kind": "pause", "lines": [
+    "How many grids are possible now? Pause the video and give it a go!"], "hold": 5},
+  {"id": "variant-sol", "lines": [
+    "Now the first row is all ones, or a two, a one, and a zero.",
+    "After all ones, the same seven second rows work, and the last row never needs a three.",
+    "After two, one, zero, we had six second rows. Zero, zero, three is out now.",
+    "One, two, zero is out too, because it forces a three in the last row. That leaves four.",
+    "Six times four is twenty-four. Add seven, and the answer is thirty-one!"], "hold": 1.5},
+  {"id": "recap", "chapter": "Recap", "lines": [
+    "When every row and column total is fixed, choose every row except the last.",
+    "The last row is forced, so count only the choices that keep it legal.",
+    "Now go try the last puzzle again without me!"], "hold": 1.5}
+ ]
+}

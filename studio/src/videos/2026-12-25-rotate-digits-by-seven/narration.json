@@ -1,0 +1,207 @@
+{
+ "title": "abc, bca, cab: All Divisible by 7? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Let's test seven hundred fourteen. It's seven times one hundred two.": "Let's test 714. It's 7 × 102.",
+  "Spin once: one hundred forty-seven. That's seven times twenty-one. Good!": "Spin once: 147. That's 7 × 21. Good!",
+  "Spin again: four hundred seventy-one. Divide by seven, and two is left over. So this number fails.": "Spin again: 471. Divide by 7, and 2 is left over. So this number fails.",
+  "A spin is allowed to start with zero. Zero seven zero just means seventy.": "A spin is allowed to start with 0. 070 just means 70.",
+  "Welcome back! What does one spin do to a number? Let's watch one hundred sixty-eight.": "Welcome back! What does one spin do to a number? Let's watch 168.",
+  "Multiply it by ten, and every digit moves one place left: one thousand six hundred eighty.": "Multiply it by 10, and every digit moves one place left: 1,680.",
+  "But the one belongs at the back. So we take away one thousand, and add one.": "But the 1 belongs at the back. So we take away 1,000, and add 1.",
+  "That's six hundred eighty-one, our spin! In all, we took away nine hundred ninety-nine.": "That's 681, our spin! In all, we took away 999.",
+  "What if the front digit is a? Then we take away one thousand times a, and add a back.": "What if the front digit is a? Then we take away 1,000 × a, and add a back.",
+  "So a spin is ten times the number, minus nine hundred ninety-nine times a.": "So a spin is 10 × the number, minus 999 × a.",
+  "Ten times the number is one too. So the part we took away must also be a multiple of seven.": "Ten times the number is one too. So the part we took away must also be a multiple of 7.",
+  "But nine hundred ninety-nine isn't one. Divide it by seven, and five is left over.": "But 999 isn't one. Divide it by 7, and 5 is left over.",
+  "Which digits does seven divide? Only zero and seven!": "Which digits does 7 divide? Only 0 and 7!",
+  "The number has three digits, so the first one can't be zero. That makes a equal to seven.": "The number has 3 digits, so the first one can't be 0. That makes a equal to 7.",
+  "Here they are: seven hundred, seven hundred seven, seven hundred seventy, and seven hundred seventy-seven.": "Here they are: 700, 707, 770, and 777.",
+  "Do they all work? Yes! Every place holds zero or seven, so every spin is a multiple of seven.": "Do they all work? Yes! Every place holds 0 or 7, so every spin is a multiple of 7.",
+  "So our number leaves the same remainder as two a, plus three b, plus c.": "So our number leaves the same remainder as 2a + 3b + c.",
+  "Add them up. Each letter shows up six times, so we get six times the quantity a plus b plus c.": "Add them up. Each letter shows up 6 times, so we get 6 × (a + b + c).",
+  "Seven is prime and doesn't divide six. So it divides a plus b plus c.": "7 is prime and doesn't divide 6. So it divides a + b + c.",
+  "Take a plus b plus c away from each sum. Now they're much smaller!": "Take a + b + c away from each sum. Now they're much smaller!",
+  "We're left with a plus two b, b plus two c, and c plus two a.": "We're left with a + 2b, b + 2c, and c + 2a.",
+  "Take the first one, minus two times the second. The letter b cancels, leaving a minus four c.": "Take the first one, minus 2 × the second. The letter b cancels, leaving a − 4c.",
+  "Now add four times the third. The letter c cancels, and we get nine a.": "Now add 4 × the third. The letter c cancels, and we get 9a.",
+  "Seven divides nine a, but it doesn't divide nine. So seven divides a!": "7 divides 9a, but it doesn't divide 9. So 7 divides a!",
+  "The letters b and c work the same way. It's zero or seven again, so four numbers!": "The letters b and c work the same way. It's 0 or 7 again, so 4 numbers!",
+  "Choice A, one, is what you'd get if no spin could start with zero. Only seven hundred seventy-seven is left.": "Choice A, 1, is what you'd get if no spin could start with 0. Only 777 is left.",
+  "Choice C, three, is what you'd get if you skipped seven hundred seventy-seven, because its spins all look the same.": "Choice C, 3, is what you'd get if you skipped 777, because its spins all look the same.",
+  "Choice E, eight, lets the first digit be zero. But a number that starts with zero isn't a three-digit number.": "Choice E, 8, lets the first digit be 0. But a number that starts with 0 isn't a three-digit number.",
+  "Last, watch out for three! It DOES divide nine hundred ninety-nine, so our rule breaks.": "Last, watch out for 3! It DOES divide 999, so our rule breaks.",
+  "Every spin of one hundred twenty-six is a multiple of three. But the digits one and two are not!": "Every spin of 126 is a multiple of 3. But the digits 1 and 2 are not!",
+  "Your turn! Let's trade seven for four. A spin can still start with zero.": "Your turn! Let's trade 7 for 4. A spin can still start with 0.",
+  "One spin still takes away nine hundred ninety-nine times the front digit.": "One spin still takes away 999 × the front digit.",
+  "Nine hundred ninety-nine is odd, so it shares no factor with four besides one. So four must divide every digit.": "999 is odd, so it shares no factor with 4 besides 1. So 4 must divide every digit.",
+  "The first digit can't be zero. That's two choices, then three, then three. Eighteen numbers!": "The first digit can't be 0. That's 2 choices, then 3, then 3. 18 numbers!",
+  "A spin is ten times the number, minus nine hundred ninety-nine times the front digit.": "A spin is 10 × the number, minus 999 × the front digit.",
+  "Say something divides every spin. If it shares no factor besides one with nine hundred ninety-nine, it divides every digit.": "Say something divides every spin. If it shares no factor besides 1 with 999, it divides every digit."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "There are one hundred twenty-eight three-digit multiples of seven.",
+    "Spin the digits. Do most survive, or just a few?"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's today's AMC 10-style puzzle. Take a three-digit number with digits a, b, c.",
+    "Spin it: the first digit hops to the back. That's b, c, a. Spin again, and it's c, a, b.",
+    "How many three-digit numbers have all three versions divisible by seven?",
+    "Is it one, two, three, four, or eight?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's test seven hundred fourteen. It's seven times one hundred two.",
+    "Spin once: one hundred forty-seven. That's seven times twenty-one. Good!",
+    "Spin again: four hundred seventy-one. Divide by seven, and two is left over. So this number fails.",
+    "A spin is allowed to start with zero. Zero seven zero just means seventy."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-spin",
+   "chapter": "Solution 1: Compare the spins",
+   "lines": [
+    "Welcome back! What does one spin do to a number? Let's watch one hundred sixty-eight.",
+    "Multiply it by ten, and every digit moves one place left: one thousand six hundred eighty.",
+    "But the one belongs at the back. So we take away one thousand, and add one.",
+    "That's six hundred eighty-one, our spin! In all, we took away nine hundred ninety-nine."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-rule",
+   "lines": [
+    "What if the front digit is a? Then we take away one thousand times a, and add a back.",
+    "So a spin is ten times the number, minus nine hundred ninety-nine times a."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-divide",
+   "lines": [
+    "Now suppose the number and its spin are both multiples of seven.",
+    "Ten times the number is one too. So the part we took away must also be a multiple of seven.",
+    "But nine hundred ninety-nine isn't one. Divide it by seven, and five is left over.",
+    "Seven is prime. If it divides a product, it divides one of the two parts. So seven divides a!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-all",
+   "lines": [
+    "Now spin the second version. Its front digit is b, so seven divides b too.",
+    "The third version starts with c, and its spin brings us back home. So seven divides c.",
+    "Which digits does seven divide? Only zero and seven!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "The number has three digits, so the first one can't be zero. That makes a equal to seven.",
+    "Then b has two choices, and c has two choices. Two times two is four.",
+    "Here they are: seven hundred, seven hundred seven, seven hundred seventy, and seven hundred seventy-seven.",
+    "Do they all work? Yes! Every place holds zero or seven, so every spin is a multiple of seven.",
+    "Four numbers. The answer is D!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-weights",
+   "chapter": "Solution 2: Use remainders",
+   "lines": [
+    "Here's another way. Divide by seven: one hundred leaves two, and ten leaves three.",
+    "So our number leaves the same remainder as two a, plus three b, plus c.",
+    "Each spin gives a sum like that too. Seven must divide all three sums.",
+    "Add them up. Each letter shows up six times, so we get six times the quantity a plus b plus c.",
+    "Seven is prime and doesn't divide six. So it divides a plus b plus c."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-trim",
+   "lines": [
+    "Take a plus b plus c away from each sum. Now they're much smaller!",
+    "We're left with a plus two b, b plus two c, and c plus two a.",
+    "Take the first one, minus two times the second. The letter b cancels, leaving a minus four c.",
+    "Now add four times the third. The letter c cancels, and we get nine a.",
+    "Seven divides nine a, but it doesn't divide nine. So seven divides a!",
+    "The letters b and c work the same way. It's zero or seven again, so four numbers!",
+    "The spin rule is faster. Pick remainders when you can't see how two numbers are linked."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, one, is what you'd get if no spin could start with zero. Only seven hundred seventy-seven is left.",
+    "Choice B, two, is what you'd get if you gave b its two choices, but forgot about c.",
+    "Choice C, three, is what you'd get if you skipped seven hundred seventy-seven, because its spins all look the same.",
+    "Choice E, eight, lets the first digit be zero. But a number that starts with zero isn't a three-digit number.",
+    "Last, watch out for three! It DOES divide nine hundred ninety-nine, so our rule breaks.",
+    "Every spin of one hundred twenty-six is a multiple of three. But the digits one and two are not!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Let's trade seven for four. A spin can still start with zero.",
+    "How many three-digit numbers have all three of their spins divisible by four?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and work it out!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "One spin still takes away nine hundred ninety-nine times the front digit.",
+    "Nine hundred ninety-nine is odd, so it shares no factor with four besides one. So four must divide every digit.",
+    "The digits can be zero, four, or eight. And any mix works, because every place is a multiple of four.",
+    "The first digit can't be zero. That's two choices, then three, then three. Eighteen numbers!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "A spin is ten times the number, minus nine hundred ninety-nine times the front digit.",
+    "Say something divides every spin. If it shares no factor besides one with nine hundred ninety-nine, it divides every digit.",
+    "You have got this!"
+   ],
+   "hold": 1.8
+  }
+ ]
+}

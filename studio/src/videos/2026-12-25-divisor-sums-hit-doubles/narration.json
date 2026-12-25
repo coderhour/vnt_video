@@ -1,0 +1,204 @@
+{
+ "title": "Divisors That Sum to a Power of 2? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Sigma of n means the sum of all the positive divisors of n.": "σ(n) means the sum of all the positive divisors of n.",
+  "For example, sigma of six is one plus two plus three plus six. That's twelve.": "For example, σ(6) = 1 + 2 + 3 + 6. That's 12.",
+  "For how many whole numbers n from two to one hundred is sigma of n a power of two?": "For how many whole numbers n from 2 to 100 is σ(n) a power of 2?",
+  "Start at one and keep doubling: one, two, four, eight, sixteen. Those are the powers of two.": "Start at 1 and keep doubling: 1, 2, 4, 8, 16. Those are the powers of 2.",
+  "Put them in a grid. The top row is one plus three. The bottom row is seven times that.": "Put them in a grid. The top row is 1 + 3. The bottom row is 7 times that.",
+  "So the sum is one plus three, times one plus seven. Four times eight is thirty-two!": "So the sum is (1 + 3) × (1 + 7). 4 × 8 = 32!",
+  "Every number works this way: one bracket for each prime, all multiplied.": "Every number works this way: one bracket for each prime, all multiplied.",
+  "Now the key idea. A power of two is built from twos and nothing else.": "Now the key idea. A power of 2 is built from 2s and nothing else.",
+  "So every bracket must be a power of two as well. One bad bracket spoils the whole number.": "So every bracket must be a power of 2 as well. One bad bracket spoils the whole number.",
+  "Let's test the prime two. With a single two, the bracket is one plus two, which is three.": "Let's test the prime 2. With a single 2, the bracket is 1 + 2, which is 3.",
+  "More twos only add even numbers, so that bracket is always odd.": "More 2s only add even numbers, so that bracket is always odd.",
+  "But every power of two above one is even. So no even n works!": "But every power of 2 above 1 is even. So no even n works!",
+  "What about a repeated odd prime? Nine gives one plus three plus nine. That's thirteen.": "What about a repeated odd prime? 9 gives 1 + 3 + 9. That's 13.",
+  "So each prime is used only once, and its bracket is one plus the prime.": "So each prime is used only once, and its bracket is 1 + the prime.",
+  "We need primes that are one less than a power of two. Let's list the candidates.": "We need primes that are 1 less than a power of 2. Let's list the candidates.",
+  "Each of those works alone. Now multiply different ones together.": "Each of those works alone. Now multiply different ones together.",
+  "We still know that n is odd, with no repeated prime. Three times five times seven is already too big.": "We still know that n is odd, with no repeated prime. 3 × 5 × 7 is already too big.",
+  "The smallest prime we can use is three. So each bracket is at most four thirds of its prime.": "The smallest prime we can use is 3. So each bracket is at most 4/3 of its prime.",
+  "Two brackets give at most sixteen ninths of n. That's less than double, so the sum is under two hundred.": "Two brackets give at most 16/9 of n. That's less than double, so the sum is under 200.",
+  "Take one away from a bracket to get its prime. Four gives three, and eight gives seven.": "Take 1 away from a bracket to get its prime. 4 gives 3, and 8 gives 7.",
+  "Choice D, six, is what you'd get if you counted n equals one. Its sum is one, but n starts at two.": "Choice D, 6, is what you'd get if you counted n = 1. Its sum is 1, but n starts at 2.",
+  "Choice E, eight, is what you'd get if you also counted one, fifteen and sixty-three.": "Choice E, 8, is what you'd get if you also counted 1, 15 and 63.",
+  "Your turn! For how many whole numbers n from one hundred to four hundred is sigma of n a power of two?": "Your turn! For how many whole numbers n from 100 to 400 is σ(n) a power of 2?",
+  "Seven times thirty-one is two hundred seventeen. Three times one hundred twenty-seven is three hundred eighty-one.": "7 × 31 = 217. 3 × 127 = 381.",
+  "If a product is a power of two, every whole-number piece is one too. So test one prime at a time.": "If a product is a power of 2, every whole-number piece is one too. So test one prime at a time.",
+  "Great work today! See you at the next one!": "Great work today! See you at the next one!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Four, eight or sixteen players fit a knockout perfectly.",
+    "Which divisor sums are a perfect fit?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Sigma of n means the sum of all the positive divisors of n.",
+    "For example, sigma of six is one plus two plus three plus six. That's twelve.",
+    "For how many whole numbers n from two to one hundred is sigma of n a power of two?",
+    "Choice A, three. Choice B, four. Choice C, five.",
+    "Choice D, six. Choice E, eight.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Start at one and keep doubling: one, two, four, eight, sixteen. Those are the powers of two.",
+    "Six gives twelve, and twelve is not on that list. So six is out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-grid",
+   "chapter": "Solution 1: One prime at a time",
+   "hold": 0.8,
+   "lines": [
+    "Adding up divisors for every number is slow. Let's find a shortcut with twenty-one.",
+    "Twenty-one is three times seven. Its divisors are one, three, seven and twenty-one.",
+    "Put them in a grid. The top row is one plus three. The bottom row is seven times that.",
+    "So the sum is one plus three, times one plus seven. Four times eight is thirty-two!",
+    "Every number works this way: one bracket for each prime, all multiplied."
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "hold": 0.8,
+   "lines": [
+    "Now the key idea. A power of two is built from twos and nothing else.",
+    "So every bracket must be a power of two as well. One bad bracket spoils the whole number."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.6,
+   "lines": [
+    "Let's test the prime two. With a single two, the bracket is one plus two, which is three.",
+    "More twos only add even numbers, so that bracket is always odd.",
+    "But every power of two above one is even. So no even n works!"
+   ]
+  },
+  {
+   "id": "sol1-repeat",
+   "hold": 0.6,
+   "lines": [
+    "What about a repeated odd prime? Nine gives one plus three plus nine. That's thirteen.",
+    "Twenty-five, forty-nine and eighty-one give odd sums too. An odd count of odd numbers adds up to odd.",
+    "Twenty-seven gives forty, and that's not a power of two. So no prime can repeat."
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "hold": 0.6,
+   "lines": [
+    "So each prime is used only once, and its bracket is one plus the prime.",
+    "We need primes that are one less than a power of two. Let's list the candidates.",
+    "Three, seven, fifteen, thirty-one, sixty-three. The next candidate is over one hundred.",
+    "Fifteen and sixty-three aren't prime. That leaves three, seven and thirty-one."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Each of those works alone. Now multiply different ones together.",
+    "Three times seven is twenty-one. Three times thirty-one is ninety-three. Both fit!",
+    "Seven times thirty-one is two hundred seventeen. Too big, and all three together is even bigger.",
+    "Three primes plus two products makes five numbers. The answer is C!"
+   ]
+  },
+  {
+   "id": "sol2-cap",
+   "chapter": "Solution 2: Start from the sum",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Start from the sum, and work backwards.",
+    "We still know that n is odd, with no repeated prime. Three times five times seven is already too big.",
+    "So n has at most two primes. That means at most two brackets.",
+    "The smallest prime we can use is three. So each bracket is at most four thirds of its prime.",
+    "Two brackets give at most sixteen ninths of n. That's less than double, so the sum is under two hundred."
+   ]
+  },
+  {
+   "id": "sol2-targets",
+   "hold": 0.8,
+   "lines": [
+    "The smallest bracket is four. That leaves six targets, from four up to one hundred twenty-eight.",
+    "Take one away from a bracket to get its prime. Four gives three, and eight gives seven.",
+    "Sixteen would need fifteen, or three used twice. Neither is allowed.",
+    "Thirty-two gives thirty-one. It's also four times eight, and that gives twenty-one.",
+    "Sixty-four would need sixty-three, or fifteen, or seven used twice. Nothing works.",
+    "One hundred twenty-eight alone needs a prime over one hundred. Eight times sixteen needs fifteen again.",
+    "But four times thirty-two gives three times thirty-one. That's ninety-three.",
+    "Five numbers again! Use this way to check that no product is missing."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, three, counts only the primes three, seven and thirty-one. It misses the products.",
+    "Choice B, four, is what you'd get if you missed ninety-three. Always try every pair.",
+    "Choice D, six, is what you'd get if you counted n equals one. Its sum is one, but n starts at two.",
+    "Choice E, eight, is what you'd get if you also counted one, fifteen and sixty-three.",
+    "But fifteen gives twenty-four, and sixty-three gives one hundred four. Neither is a power of two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many whole numbers n from one hundred to four hundred is sigma of n a power of two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and look for a new prime first."
+   ]
+  },
+  {
+   "id": "var-sol",
+   "hold": 1.0,
+   "lines": [
+    "Repeated primes still fail. Squares give odd sums, and these cubes and fifth power fail too.",
+    "The next candidate is one hundred twenty-seven. It's prime, so it works alone!",
+    "Two hundred fifty-five is five times fifty-one, so it's not prime. The candidate after that is too big.",
+    "Seven times thirty-one is two hundred seventeen. Three times one hundred twenty-seven is three hundred eighty-one.",
+    "Every other product is out of range. So the answer is three numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "If a product is a power of two, every whole-number piece is one too. So test one prime at a time.",
+    "Great work today! See you at the next one!"
+   ]
+  }
+ ]
+}

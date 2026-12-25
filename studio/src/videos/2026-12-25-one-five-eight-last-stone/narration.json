@@ -1,0 +1,117 @@
+{
+ "title": "Take 1, 5 or 8 Stones: Who Wins? | AMC 10 Game Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+   "Choice C, thirty, is what you'd get if you took four thirteenths of one hundred, and rounded down.": "Choice C, 30, is what you'd get if you took 4/13 of 100, and rounded down.",
+   "Two friends, one pile of stones. Whoever takes the last stone wins!": "2 friends, 1 pile of stones. Whoever takes the last stone wins!",
+   "Both play perfectly from n stones. For how many n from one to one hundred does the second player win?": "Both play perfectly from n stones. For how many n from 1 to 100 does the second player win?",
+   "From two, you can only take one. That leaves your opponent a green, so two is red.": "From 2, you can only take 1. That leaves your opponent a green, so 2 is red.",
+   "From five, take all five and win: green. Six can leave five or one. Both are green, so six is red.": "From 5, take all 5 and win: green. 6 can leave 5 or 1. Both are green, so 6 is red.",
+   "Now look! Thirteen to twenty has the same colors as zero to seven. That's eight matching piles in a row.": "Now look! 13 to 20 has the same colors as 0 to 7. That's 8 matching piles in a row.",
+   "Put the piles in rows of thirteen, starting at zero. Every full row has four reds.": "Put the piles in rows of 13, starting at 0. Every full row has 4 reds.",
+   "Zero to ninety makes seven full rows. Seven times four is twenty-eight reds.": "0 to 90 makes 7 full rows. 7 times 4 is 28 reds.",
+   "What if they take one? From remainder two, four or six, you take one too. The remainder drops by two: red!": "What if they take 1? From remainder 2, 4 or 6, you take 1 too. The remainder drops by 2: red!",
+   "From remainder zero, you take eight. That's nine stones gone, and thirteen minus nine is four: red again!": "From remainder 0, you take 8. That's 9 stones gone, and 13 minus 9 is 4: red again!",
+   "Now count the reds by column. Remainder zero: thirteen up to ninety-one. That's seven piles.": "Now count the reds by column. Remainder 0: 13 up to 91. That's 7 piles.",
+   "Choice E, thirty-two, counts the empty pile too. Our piles start at one stone.": "Choice E, 32, counts the empty pile too. Our piles start at 1 stone.",
+   "For how many values of n from one to thirty does the second player win?": "For how many values of n from 1 to 30 does the second player win?",
+   "Zero is red and one is green. Two can only leave one, so two is red.": "0 is red and 1 is green. 2 can only leave 1, so 2 is red.",
+   "Then eight is green, nine is red and ten is green. That matches zero to three, so it repeats every seven.": "Then 8 is green, 9 is red and 10 is green. That matches 0 to 3, so it repeats every 7.",
+   "Make rows again, starting at zero. Four full rows of seven have two reds each, so that's eight.": "Make rows again, starting at 0. Four full rows of 7 have 2 reds each, so that's 8.",
+   "The last row adds twenty-eight and thirty. That's ten reds. Take away zero, and we get…": "The last row adds 28 and 30. That's 10 reds. Take away 0, and we get…"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Two friends, one pile of stones. Whoever takes the last stone wins!"
+  ]},
+  {"id": "question", "hold": 0.6, "lines": [
+   "They take turns. On each turn, a player removes one, five or eight stones.",
+   "Both play perfectly from n stones. For how many n from one to one hundred does the second player win?",
+   "Is it twenty-eight, twenty-nine, thirty, thirty-one, or thirty-two?"
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "Hi, I'm Vantee.",
+   "We want the piles where the first player is stuck losing, whatever they take."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "table", "chapter": "Solution 1: color the piles", "hold": 0.6, "lines": [
+   "Welcome back! Let's start tiny. Red means the player to move loses. Green means that player can win.",
+   "Zero stones is red. The pile is empty, so your opponent just took the last stone.",
+   "With one stone, you take it and win. So one is green.",
+   "From two, you can only take one. That leaves your opponent a green, so two is red.",
+   "Here's our rule. A pile is green if SOME move leaves a red. It's red if EVERY move leaves a green."
+  ]},
+  {"id": "table-small", "hold": 0.6, "lines": [
+   "Three can leave two, a red, so three is green. Four can only leave three, so four is red.",
+   "From five, take all five and win: green. Six can leave five or one. Both are green, so six is red.",
+   "Seven can leave six, so it's green. But from eight, take all eight and win: green! The even pattern breaks.",
+   "Nine and eleven can take five, and leave four or six. Those are reds, so both piles are green.",
+   "Ten and twelve can take eight, and leave two or four. Reds again, so both piles are green."
+  ]},
+  {"id": "table-repeat", "hold": 0.8, "lines": [
+   "Thirteen can leave twelve, eight or five. All three are green, so thirteen is red.",
+   "Keep going with the same rule. Fifteen, seventeen and nineteen are red. The piles between them are green.",
+   "Now look! Thirteen to twenty has the same colors as zero to seven. That's eight matching piles in a row.",
+   "The biggest move is eight, so a color only depends on the eight piles before it.",
+   "Same eight colors, same next color, and so on. So the pattern repeats every thirteen piles!"
+  ]},
+  {"id": "count", "hold": 1.2, "lines": [
+   "Put the piles in rows of thirteen, starting at zero. Every full row has four reds.",
+   "Zero to ninety makes seven full rows. Seven times four is twenty-eight reds.",
+   "The last row is cut off at one hundred, but its four reds still fit.",
+   "They are ninety-one, ninety-three, ninety-five and ninety-seven. So that makes thirty-two reds.",
+   "But zero isn't one of our piles, so we take it away.",
+   "The answer is <short pause> thirty-one. Choice D!"
+  ]},
+  {"id": "plan", "chapter": "Solution 2: a winning plan", "hold": 0.6, "lines": [
+   "Why thirteen? Because five plus eight is thirteen. That gives the second player a plan!",
+   "Divide a red pile by thirteen. The remainder is zero, two, four or six.",
+   "If they take five, you take eight. If they take eight, you take five.",
+   "Together that's thirteen stones, so the remainder stays the same. You hand back a red!"
+  ]},
+  {"id": "plan-ones", "hold": 0.8, "lines": [
+   "What if they take one? From remainder two, four or six, you take one too. The remainder drops by two: red!",
+   "From remainder zero, you take eight. That's nine stones gone, and thirteen minus nine is four: red again!",
+   "Last case: with only six stones left, if they take five, you take the last stone and win.",
+   "So you always hand back a red. The pile keeps shrinking, until you hand back zero. You win!"
+  ]},
+  {"id": "plan-count", "hold": 1, "lines": [
+   "What about a green pile? There, the first player leaves a red, then uses our plan. So you lose.",
+   "Now count the reds by column. Remainder zero: thirteen up to ninety-one. That's seven piles.",
+   "Remainder two goes from two up to ninety-three. That's eight. Remainders four and six give eight each, too.",
+   "Seven, plus eight, plus eight, plus eight. That's thirty-one again!",
+   "Use the table to discover the pattern. Use the plan to prove it, and to play the game."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.6, "lines": [
+   "Choice A, twenty-eight, is what you'd get if you stopped after seven rows of four.",
+   "Choice B, twenty-nine, is what you'd get if your list of reds stopped at ninety-three.",
+   "Choice C, thirty, is what you'd get if you took four thirteenths of one hundred, and rounded down.",
+   "Reds sit at the START of each row. The cut-off row still has all four, so don't just use a fraction.",
+   "Choice E, thirty-two, counts the empty pile too. Our piles start at one stone."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a new game", "hold": 0.5, "lines": [
+   "Your turn! In this game you take one, three or four stones. The last stone still wins.",
+   "For how many values of n from one to thirty does the second player win?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause the video, and color those piles!"
+  ]},
+  {"id": "variant-answer", "chapter": "The new game: the answer", "hold": 1.2, "lines": [
+   "Zero is red and one is green. Two can only leave one, so two is red.",
+   "Three and four are green: take them all. Five can leave two stones, and so can six. Both are green.",
+   "Seven can leave six, four or three. All are green, so seven is red.",
+   "Then eight is green, nine is red and ten is green. That matches zero to three, so it repeats every seven.",
+   "Make rows again, starting at zero. Four full rows of seven have two reds each, so that's eight.",
+   "The last row adds twenty-eight and thirty. That's ten reds. Take away zero, and we get…",
+   "Nine piles!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.5, "lines": [
+   "The big idea: in a take-away game, color the small piles until the pattern repeats.",
+   "Then count the full rows, and check the last row by hand.",
+   "Keep that pencil moving, and I'll see you next time!"
+  ]}
+ ]
+}

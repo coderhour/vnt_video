@@ -1,0 +1,179 @@
+{
+ "title": "16 Dots: How Many Different Lines? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Sixteen pins on a board. Lay a ruler across any two, and draw a line.": "16 pins on a board. Lay a ruler across any two, and draw a line.",
+  "Sixteen points x, y are marked, with x and y each zero, one, two, or three.": "16 points (x, y) are marked, with x and y each 0, 1, 2, or 3.",
+  "How many different lines pass through at least two of the marked points?": "How many different lines pass through at least two of the marked points?",
+  "Each line needs at least two dots. Slanted lines count too, at any angle.": "Each line needs at least two dots. Slanted lines count too, at any angle.",
+  "Welcome back! Any two dots fix exactly one line. So let's count pairs of dots first.": "Welcome back! Any two dots fix exactly one line. So let's count pairs of dots first.",
+  "Its first dot pairs with three others, the next with two more, and then one more.": "Its first dot pairs with 3 others, the next with 2 more, and then 1 more.",
+  "Two hops of two steps would need four. So a hop moves at most one across, and at most one up or down.": "2 hops of 2 steps would need 4. So a hop moves at most 1 across, and at most 1 up or down.",
+  "Now go one across, one up. That slant has the long diagonal, two shorter ones, and two near the corners.": "Now go 1 across, 1 up. That slant has the long diagonal, 2 shorter ones, and 2 near the corners.",
+  "Next, two across, one up. Where can the left dot go?": "Next, 2 across, 1 up. Where can the left dot go?",
+  "We can go down instead of up, swap the two and the one, or do both.": "We can go down instead of up, swap the 2 and the 1, or do both.",
+  "Three across, one up: the left dot has one column and three rows. Four slants times three is twelve lines.": "3 across, 1 up: the left dot has 1 column and 3 rows. 4 slants times 3 is 12 lines.",
+  "Three across, two up: one column and two rows. Four slants times two is eight lines.": "3 across, 2 up: 1 column and 2 rows. 4 slants times 2 is 8 lines."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Sixteen pins on a board. Lay a ruler across any two, and draw a line.",
+    "How many different lines can you draw?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Sixteen points x, y are marked, with x and y each zero, one, two, or three.",
+    "How many different lines pass through at least two of the marked points?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The pins make a square of dots, four across and four tall.",
+    "Each line needs at least two dots. Slanted lines count too, at any angle.",
+    "And each different line counts only once."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "chapter": "Solution 1: count pairs, then fix",
+   "lines": [
+    "Welcome back! Any two dots fix exactly one line. So let's count pairs of dots first.",
+    "There are sixteen choices for the first dot, and then fifteen for the second.",
+    "But picking A then B gives the same pair as picking B then A. So we divide by two.",
+    "Sixteen times fifteen, over two, is one hundred twenty pairs."
+   ]
+  },
+  {
+   "id": "sol1-repeat",
+   "lines": [
+    "Does that mean one hundred twenty lines? Look at the bottom row.",
+    "Its first dot pairs with three others, the next with two more, and then one more.",
+    "That's six pairs, all on ONE line! We counted that line six times.",
+    "We want it once, so we take away five.",
+    "A line with exactly three dots holds three pairs. To count it once, we take away two.",
+    "And a line with exactly two dots was counted once. That's already right."
+   ]
+  },
+  {
+   "id": "sol1-hunt",
+   "lines": [
+    "So let's hunt for the crowded lines, the ones with three dots or more.",
+    "The dots on a line are evenly spaced. To hit three dots, you need two equal hops.",
+    "But the whole square is only three steps wide and three steps tall.",
+    "Two hops of two steps would need four. So a hop moves at most one across, and at most one up or down.",
+    "That leaves only rows, columns, and diagonals. Any other slant hits two dots at most."
+   ]
+  },
+  {
+   "id": "sol1-lines",
+   "lines": [
+    "Four rows and four columns have four dots each. That's eight lines.",
+    "The two long diagonals have four dots too. So that makes ten lines with four dots.",
+    "Next to each long diagonal sit two shorter ones, with three dots each. That's four lines.",
+    "The diagonals near the corners hit just two dots, so they need no fix."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.5,
+   "lines": [
+    "Ten lines, with five extra counts each. One hundred twenty minus fifty is seventy.",
+    "Four lines, with two extra counts each. Seventy minus eight is <short pause> sixty-two. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2-flat",
+   "chapter": "Solution 2: sort by slant",
+   "lines": [
+    "Can we check it with no fixing at all? Let's sort the lines by their slant.",
+    "Four rows and four columns make eight lines.",
+    "Now go one across, one up. That slant has the long diagonal, two shorter ones, and two near the corners.",
+    "That's five lines. Leaning the other way gives five more, so ten."
+   ]
+  },
+  {
+   "id": "sol2-steep",
+   "lines": [
+    "Next, two across, one up. Where can the left dot go?",
+    "It must be in the first two columns and the bottom three rows, or we run out of board.",
+    "Two times three is six lines. No third dot fits, so nothing gets counted twice.",
+    "We can go down instead of up, swap the two and the one, or do both.",
+    "That's four slants like this, with six lines each. So twenty-four lines.",
+    "Three across, one up: the left dot has one column and three rows. Four slants times three is twelve lines.",
+    "Three across, two up: one column and two rows. Four slants times two is eight lines."
+   ]
+  },
+  {
+   "id": "sol2-answer",
+   "hold": 1,
+   "lines": [
+    "What about two across, two up? That's the diagonal slant again. We already have those lines.",
+    "So we add. Eight, ten, twenty-four, twelve, and eight total sixty-two. It matches!",
+    "Use pairs when only a few lines are crowded. Sorting by slant is a great way to check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A: fifty-eight takes away three for each line with three dots. That erases the line completely!",
+    "Choice C: seventy forgets to fix the four shorter diagonals with three dots.",
+    "Choice D: seventy-two forgets that the two long diagonals also have four dots.",
+    "Choice E: one hundred twenty counts pairs of dots, not lines."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "lines": [
+    "Your turn! Now the dots are four across, but only three tall. That's twelve dots.",
+    "How many different lines pass through at least two of these dots?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and hunt for the crowded lines!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "Pairs first. Twelve times eleven, over two, is sixty-six.",
+    "Each of the three rows has four dots. Five extra counts each makes fifteen.",
+    "Each of the four columns has three dots. So do four diagonals, two leaning each way.",
+    "That's eight lines, with two extra counts each. So sixteen more to take away.",
+    "Sixty-six minus fifteen minus sixteen is <short pause> thirty-five lines!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Count the pairs first. Then fix every crowded line, so it counts only once.",
+    "Four dots in a line? Take away five. Three dots in a line? Take away two.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

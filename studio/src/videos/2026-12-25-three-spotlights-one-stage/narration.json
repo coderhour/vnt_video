@@ -1,0 +1,117 @@
+{
+ "title": "3 Overlapping Circles: Find the Area | AMC 10 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three circles of radius one are centered at the vertices of an equilateral triangle.": "Three circles of radius 1 are centered at the vertices of an equilateral triangle.",
+  "The triangle's side length is one, too.": "The triangle's side length is 1, too.",
+  "Choice A: pi plus three root three over two. Choice B: two pi.": "Choice A: π + 3√3/2. Choice B: 2π.",
+  "Choice C: three pi over two, plus root three.": "Choice C: 3π/2 + √3.",
+  "Choice D: two pi plus root three over two. Choice E: three pi.": "Choice D: 2π + √3/2. Choice E: 3π.",
+  "A circle of radius one has area pi. So three of them add up to three pi.": "A circle of radius 1 has area π. So 3 of them add up to 3π.",
+  "So our plan is three pi, minus three lenses, plus the middle.": "So our plan is 3π, minus 3 lenses, plus the middle.",
+  "Cut it in half. The bottom is one half, and the slanted side is one.": "Cut it in half. The bottom is 1/2, and the slanted side is 1.",
+  "By Pythagoras, the height squared is three over four. So the height is root three over two.": "By Pythagoras, the height squared is 3/4. So the height is √3/2.",
+  "The base is one, so the area is half the height. That's root three over four.": "The base is 1, so the area is half the height. That's √3/4.",
+  "At A, sixty plus sixty makes one hundred twenty degrees. That slice is a third of a circle, pi over three.": "At A, 60 + 60 makes 120°. That slice is a third of a circle, π/3.",
+  "The same slice from B finishes the lens. The two slices add up to two pi over three.": "The same slice from B finishes the lens. The 2 slices add up to 2π/3.",
+  "But both slices hold the two triangles. Take them away once: that's root three over two.": "But both slices hold the 2 triangles. Take them away once: that's √3/2.",
+  "So one lens is two pi over three, minus root three over two.": "So one lens is 2π/3 − √3/2.",
+  "Next, the middle. Draw a slice of sixty degrees from each corner. Each slice is a sixth of its circle.": "Next, the middle. Draw a slice of 60° from each corner. Each slice is a sixth of its circle.",
+  "Together the three slices add up to pi over two, and they cover the whole middle.": "Together the 3 slices add up to π/2, and they cover the whole middle.",
+  "But all three hold the triangle. We need it once, so take away two triangles: root three over two.": "But all three hold the triangle. We need it once, so take away 2 triangles: √3/2.",
+  "So the middle is pi over two, minus root three over two.": "So the middle is π/2 − √3/2.",
+  "Time to put it together. Three lenses make two pi, minus three root three over two.": "Time to put it together. 3 lenses make 2π − 3√3/2.",
+  "Three pi minus two pi leaves pi. We took away too much, so three root three over two comes back.": "3π − 2π leaves π. We took away too much, so 3√3/2 comes back.",
+  "Now add the middle. The pi parts make three pi over two, and the root parts make root three.": "Now add the middle. The π parts make 3π/2, and the root parts make √3.",
+  "Three pi over two, plus root three. The answer is C!": "3π/2 + √3. The answer is C!",
+  "At each center, three sixty degree corners meet. That's one hundred eighty degrees, a straight line!": "At each center, three 60° corners meet. That's 180°, a straight line!",
+  "So the four small triangles make one big triangle, with sides of length two.": "So the 4 small triangles make 1 big triangle, with sides of length 2.",
+  "Four small triangles make root three. Three half circles make three pi over two. Same answer!": "4 small triangles make √3. 3 half circles make 3π/2. Same answer!",
+  "Choice E, three pi, only adds the circles. It never fixes the overlaps.": "Choice E, 3π, only adds the circles. It never fixes the overlaps.",
+  "Choice B, two pi, is what you'd get by guessing it looks like two circles. It's a bit too small.": "Choice B, 2π, is what you'd get by guessing it looks like 2 circles. It's a bit too small.",
+  "Your turn! Four circles of radius one are centered at the corners of a square.": "Your turn! Four circles of radius 1 are centered at the corners of a square.",
+  "Every side is a radius, and a square's diagonals cross at right angles. So we get four small squares.": "Every side is a radius, and a square's diagonals cross at right angles. So we get 4 small squares.",
+  "They make one big square, two by two. Its area is four, and all of it is covered.": "They make one big square, 2 by 2. Its area is 4, and all of it is covered.",
+  "Four half circles make two full circles. Their area is two pi.": "4 half circles make 2 full circles. Their area is 2π.",
+  "So the total area is four plus two pi!": "So the total area is 4 + 2π!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.2, "lines": [
+    "Three spotlights shine on a dark stage, and their circles overlap.",
+    "How much of the floor is lit?"]},
+  {"id": "question", "hold": 0.6, "lines": [
+    "Three circles of radius one are centered at the vertices of an equilateral triangle.",
+    "The triangle's side length is one, too.",
+    "What is the area of the region covered by at least one of the circles?",
+    "Hi, I'm Vantee.",
+    "Choice A: pi plus three root three over two. Choice B: two pi.",
+    "Choice C: three pi over two, plus root three.",
+    "Choice D: two pi plus root three over two. Choice E: three pi."]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "At least one means one, two or all three circles. So we want the whole lit shape.",
+    "And every lit spot counts just once, even where the lights overlap."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-plan", "chapter": "Solution 1: Add, subtract, add back", "hold": 0.8, "lines": [
+    "A circle of radius one has area pi. So three of them add up to three pi.",
+    "But overlaps got counted too often. Each pair of circles shares a lens, so take away three lenses.",
+    "Now watch the middle. It was counted three times, then taken away three times. It's gone!",
+    "So our plan is three pi, minus three lenses, plus the middle."]},
+  {"id": "sol1-triangle", "hold": 0.6, "lines": [
+    "Both shapes are built around this triangle, so let's find its area first.",
+    "Cut it in half. The bottom is one half, and the slanted side is one.",
+    "By Pythagoras, the height squared is three over four. So the height is root three over two.",
+    "The base is one, so the area is half the height. That's root three over four."]},
+  {"id": "sol1-lens", "hold": 0.8, "lines": [
+    "Now one lens. The circles around A and B cross at C, and again below.",
+    "Join A and B to both crossing points. Every side is a radius, so we get two equilateral triangles.",
+    "At A, sixty plus sixty makes one hundred twenty degrees. That slice is a third of a circle, pi over three.",
+    "The same slice from B finishes the lens. The two slices add up to two pi over three.",
+    "But both slices hold the two triangles. Take them away once: that's root three over two.",
+    "So one lens is two pi over three, minus root three over two."]},
+  {"id": "sol1-middle", "hold": 0.8, "lines": [
+    "Next, the middle. Draw a slice of sixty degrees from each corner. Each slice is a sixth of its circle.",
+    "Together the three slices add up to pi over two, and they cover the whole middle.",
+    "But all three hold the triangle. We need it once, so take away two triangles: root three over two.",
+    "So the middle is pi over two, minus root three over two."]},
+  {"id": "sol1-total", "hold": 1.5, "lines": [
+    "Time to put it together. Three lenses make two pi, minus three root three over two.",
+    "Three pi minus two pi leaves pi. We took away too much, so three root three over two comes back.",
+    "Now add the middle. The pi parts make three pi over two, and the root parts make root three.",
+    "Three pi over two, plus root three. The answer is C!"]},
+  {"id": "sol2-triangle", "chapter": "Solution 2: The hidden big triangle", "hold": 0.8, "lines": [
+    "Here's a way with no lenses at all. Look at the three outer points where circles cross.",
+    "Join each one to its two centers. That adds three more triangles, exactly like the first.",
+    "At each center, three sixty degree corners meet. That's one hundred eighty degrees, a straight line!",
+    "So the four small triangles make one big triangle, with sides of length two.",
+    "Is all of it lit? Yes! Each small triangle fits inside a slice of a circle."]},
+  {"id": "sol2-halves", "hold": 1.2, "lines": [
+    "Each center is the middle of a big side. So exactly half of its circle is outside that side.",
+    "Slivers of the other two circles poke out there too. But they're inside that same half circle.",
+    "So the lit shape is the big triangle plus three half circles, and nothing gets counted twice.",
+    "Four small triangles make root three. Three half circles make three pi over two. Same answer!",
+    "Use this way when circles pass through each other's centers."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+    "Choice A forgets to add the middle back. The brightest spot counts zero times!",
+    "Choice D adds the middle back twice, so it counts double.",
+    "Choice E, three pi, only adds the circles. It never fixes the overlaps.",
+    "Choice B, two pi, is what you'd get by guessing it looks like two circles. It's a bit too small."]},
+  {"id": "variant", "chapter": "Your turn: a variant", "hold": 0.3, "lines": [
+    "Your turn! Four circles of radius one are centered at the corners of a square.",
+    "All four pass through the square's center. What area do they cover in total?"]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Pause here, and look for a hidden big shape!"]},
+  {"id": "variant-ans", "hold": 1.5, "lines": [
+    "Next-door circles cross at the middle, and again outside. Join each crossing to its two centers.",
+    "Every side is a radius, and a square's diagonals cross at right angles. So we get four small squares.",
+    "They make one big square, two by two. Its area is four, and all of it is covered.",
+    "Each center is the middle of a big side, so half of its circle sticks out.",
+    "Four half circles make two full circles. Their area is two pi.",
+    "So the total area is four plus two pi!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+    "Remember: add the circles, take away the overlaps, then add the middle back.",
+    "And try joining the crossing points. A big, friendly shape may be hiding there!",
+    "Keep that pencil moving!"]}
+ ]
+}

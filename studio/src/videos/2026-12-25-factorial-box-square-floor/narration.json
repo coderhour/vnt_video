@@ -1,0 +1,188 @@
+{
+ "title": "x² = y! + 2024: How Many Pairs? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "You have two thousand twenty-four square tiles, plus one extra box.": "You have 2024 square tiles, plus one extra box.",
+  "make x squared equal y factorial plus two thousand twenty-four?": "make x² equal y! + 2024?",
+  "The symbol y factorial means one times two times three, all the way up to y.": "The symbol y! (y factorial) means 1 × 2 × 3, all the way up to y.",
+  "Choice A: zero. B: one. C: two. D: three. E: four.": "Choice A: 0. B: 1. C: 2. D: 3. E: 4.",
+  "In our tile story, box number y holds y factorial tiles. The floor is x tiles by x tiles.": "In our tile story, box number y holds y! tiles. The floor is x tiles by x tiles.",
+  "For example, box three holds one times two times three. That's six tiles.": "For example, box 3 holds 1 × 2 × 3. That's 6 tiles.",
+  "Look at twelve. It has two twos. Square it, and one hundred forty-four has four twos.": "Look at 12. It has two 2s. Square it, and 144 has four 2s.",
+  "Squaring doubles the number of twos. So a perfect square always has an EVEN number of twos.": "Squaring doubles the number of 2s. So a perfect square always has an EVEN number of 2s.",
+  "Now split two thousand twenty-four. It's eight times two hundred fifty-three, and that's an odd number.": "Now split 2024. It's 8 × 253, and 253 is an odd number.",
+  "Eight is two times two times two. So two thousand twenty-four has exactly three twos.": "8 is 2 × 2 × 2. So 2024 has exactly three 2s.",
+  "Next, look at six factorial. The two, the four and the six give us four twos.": "Next, look at 6!. The 2, the 4 and the 6 give us four 2s.",
+  "Three of them make an eight, and one two is left over. So it's eight times an EVEN number.": "Three of them make an 8, and one 2 is left over. So it's 8 times an EVEN number.",
+  "Every bigger factorial has six factorial inside. So it's eight times an even number too.": "Every bigger factorial has 6! inside. So it's 8 times an even number too.",
+  "Now add the tiles. Even plus odd is odd, so the total is eight times an ODD number.": "Now add the tiles. Even + odd is odd, so the total is 8 times an ODD number.",
+  "That's exactly three twos, and three isn't even. So the total is never a square!": "That's exactly three 2s, and 3 isn't even. So the total is never a square!",
+  "Every box from six on is out. Only boxes one to five are left.": "Every box from 6 on is out. Only boxes 1 to 5 are left.",
+  "Let's list them. The factorials are one, two, six, twenty-four and one hundred twenty.": "Let's list them. The factorials are 1, 2, 6, 24 and 120.",
+  "Add two thousand twenty-four to each one. Now, which totals are squares?": "Add 2024 to each one. Now, which totals are squares?",
+  "Forty-five squared is two thousand twenty-five. Forty-six squared is two thousand one hundred sixteen.": "45² is 2025. 46² is 2116.",
+  "So box one works! Boxes two, three and four land between those squares, so they fail.": "So box 1 works! Boxes 2, 3 and 4 land between those squares, so they fail.",
+  "Box five lands between forty-six squared and forty-seven squared. It fails too.": "Box 5 lands between 46² and 47². It fails too.",
+  "Only y equals one works, with x equal to forty-five. So there is <short pause> ONE pair. Choice B!": "Only y = 1 works, with x = 45. So there is ONE pair. Choice B!",
+  "Can we rule out even more boxes? Let's divide by three and look at the remainders.": "Can we rule out even more boxes? Let's divide by 3 and look at the remainders.",
+  "Every whole number is a multiple of three, or one away from a multiple of three.": "Every whole number is a multiple of 3, or 1 away from a multiple of 3.",
+  "Call that multiple three k. Its square is nine k squared, so the remainder is zero.": "Call that multiple 3k. Its square is 9k², so the remainder is 0.",
+  "Now square three k plus or minus one. The first two parts divide by three, so one is left over.": "Now square 3k ± 1. The first two parts divide by 3, so 1 is left over.",
+  "So a perfect square leaves zero or one. It NEVER leaves two.": "So a perfect square leaves 0 or 1. It NEVER leaves 2.",
+  "But two thousand twenty-four leaves two. And from box three on, the box holds a multiple of three.": "But 2024 leaves 2. And from box 3 on, the box holds a multiple of 3.",
+  "So from box three on, the total always leaves two. It's never a square!": "So from box 3 on, the total always leaves 2. It's never a square!",
+  "Only boxes one and two are left. Box one works, and box two doesn't. One pair again!": "Only boxes 1 and 2 are left. Box 1 works, and box 2 doesn't. One pair again!",
+  "Test a small number like three first, because it's quick. If it doesn't help, count the twos, or check last digits.": "Test a small number like 3 first, because it's quick. If it doesn't help, count the 2s, or check last digits.",
+  "Choice A: zero. You'd get that if you ruled out the big boxes and forgot to test box one.": "Choice A: 0. You'd get that if you ruled out the big boxes and forgot to test box 1.",
+  "Choice C: two. You'd get that if you counted negative forty-five too. But x must be positive.": "Choice C: 2. You'd get that if you counted −45 too. But x must be positive.",
+  "Choice D: three. You'd get that if you let in two near misses, box two and box three.": "Choice D: 3. You'd get that if you let in two near misses, box 2 and box 3.",
+  "Choice E: four. That lets in box four as well. All of these square roots round to forty-five.": "Choice E: 4. That lets in box 4 as well. All of these square roots round to 45.",
+  "Your turn! This time, x squared equals y factorial plus three.": "Your turn! This time, x² = y! + 3.",
+  "Dividing by three doesn't help here. From box three on, the total leaves zero, and a square is allowed to leave zero.": "Dividing by 3 doesn't help here. From box 3 on, the total leaves 0, and a square is allowed to leave 0.",
+  "So let's divide by ten, and look at last digits. From five factorial on, there's a two and a five inside.": "So let's divide by 10, and look at last digits. From 5! on, there's a 2 and a 5 inside.",
+  "So the factorial ends in zero, and the total ends in three. But no square ends in three!": "So the factorial ends in 0, and the total ends in 3. But no square ends in 3.",
+  "Only boxes one to four are left. Their totals are four, five, nine and twenty-seven.": "Only boxes 1 to 4 are left. Their totals are 4, 5, 9 and 27.",
+  "Four and nine are squares, so boxes one and three work. The answer is <short pause> TWO pairs!": "4 and 9 are squares, so boxes 1 and 3 work. The answer is TWO pairs!",
+  "Pick a number to divide by. Once the factorial is big enough, it leaves zero and drops out.": "Pick a number to divide by. Once the factorial is big enough, it leaves 0 and drops out."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "You have two thousand twenty-four square tiles, plus one extra box.",
+    "Can ALL the tiles make one perfect square floor?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.4,
+   "lines": [
+    "Here's the question. How many ordered pairs of positive integers, x and y,",
+    "make x squared equal y factorial plus two thousand twenty-four?",
+    "The symbol y factorial means one times two times three, all the way up to y.",
+    "Choice A: zero. B: one. C: two. D: three. E: four.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "In our tile story, box number y holds y factorial tiles. The floor is x tiles by x tiles.",
+    "For example, box three holds one times two times three. That's six tiles.",
+    "So which boxes make the total a perfect square? Each box that works gives one pair."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-twos",
+   "chapter": "Solution 1: count the twos",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The boxes never end, so we can't check them all. Let's count factors of two.",
+    "Look at twelve. It has two twos. Square it, and one hundred forty-four has four twos.",
+    "Squaring doubles the number of twos. So a perfect square always has an EVEN number of twos.",
+    "Now split two thousand twenty-four. It's eight times two hundred fifty-three, and that's an odd number.",
+    "Eight is two times two times two. So two thousand twenty-four has exactly three twos."
+   ]
+  },
+  {
+   "id": "sol1-big",
+   "hold": 0.6,
+   "lines": [
+    "Next, look at six factorial. The two, the four and the six give us four twos.",
+    "Three of them make an eight, and one two is left over. So it's eight times an EVEN number.",
+    "Every bigger factorial has six factorial inside. So it's eight times an even number too.",
+    "Now add the tiles. Even plus odd is odd, so the total is eight times an ODD number.",
+    "That's exactly three twos, and three isn't even. So the total is never a square!",
+    "Every box from six on is out. Only boxes one to five are left."
+   ]
+  },
+  {
+   "id": "sol1-check",
+   "hold": 1,
+   "lines": [
+    "Let's list them. The factorials are one, two, six, twenty-four and one hundred twenty.",
+    "Add two thousand twenty-four to each one. Now, which totals are squares?",
+    "Forty-five squared is two thousand twenty-five. Forty-six squared is two thousand one hundred sixteen.",
+    "So box one works! Boxes two, three and four land between those squares, so they fail.",
+    "Box five lands between forty-six squared and forty-seven squared. It fails too.",
+    "Only y equals one works, with x equal to forty-five. So there is <short pause> ONE pair. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: divide by three",
+   "hold": 0.8,
+   "lines": [
+    "Can we rule out even more boxes? Let's divide by three and look at the remainders.",
+    "Every whole number is a multiple of three, or one away from a multiple of three.",
+    "Call that multiple three k. Its square is nine k squared, so the remainder is zero.",
+    "Now square three k plus or minus one. The first two parts divide by three, so one is left over.",
+    "So a perfect square leaves zero or one. It NEVER leaves two.",
+    "But two thousand twenty-four leaves two. And from box three on, the box holds a multiple of three.",
+    "So from box three on, the total always leaves two. It's never a square!",
+    "Only boxes one and two are left. Box one works, and box two doesn't. One pair again!",
+    "Test a small number like three first, because it's quick. If it doesn't help, count the twos, or check last digits."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A: zero. You'd get that if you ruled out the big boxes and forgot to test box one.",
+    "Choice C: two. You'd get that if you counted negative forty-five too. But x must be positive.",
+    "Choice D: three. You'd get that if you let in two near misses, box two and box three.",
+    "Choice E: four. That lets in box four as well. All of these square roots round to forty-five.",
+    "But close isn't enough. A perfect square has to match exactly."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! This time, x squared equals y factorial plus three.",
+    "How many ordered pairs of positive integers work now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and choose what to divide by!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.2,
+   "lines": [
+    "Dividing by three doesn't help here. From box three on, the total leaves zero, and a square is allowed to leave zero.",
+    "So let's divide by ten, and look at last digits. From five factorial on, there's a two and a five inside.",
+    "So the factorial ends in zero, and the total ends in three. But no square ends in three!",
+    "Only boxes one to four are left. Their totals are four, five, nine and twenty-seven.",
+    "Four and nine are squares, so boxes one and three work. The answer is <short pause> TWO pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Pick a number to divide by. Once the factorial is big enough, it leaves zero and drops out.",
+    "If the leftover can't come from a square, all the big cases are gone. Then check the few small ones.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

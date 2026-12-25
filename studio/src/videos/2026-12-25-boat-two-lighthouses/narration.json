@@ -1,0 +1,201 @@
+{
+ "title": "A Boat, Two Lighthouses: Biggest Triangle?",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "A boat stays twice as far from lighthouse A as from lighthouse B.",
+    "How big can this triangle get?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Here's the AMC 10-style version. Points A and B are twelve units apart.",
+    "A point P moves so that P A equals two times P B at all times.",
+    "What is the largest possible area of triangle P A B?",
+    "Is it twenty-four, thirty-six, forty-eight, seventy-two, or ninety-six?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The base A B is always twelve. Only the height changes.",
+    "So the real question is: how far from line A B can P get?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: Drop the height",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's drop the height h from P straight down to line A B.",
+    "Say it lands x units past B. Then it lands twelve plus x units from A.",
+    "What if it lands before B? Then x is negative, and the same rule works.",
+    "Now we have two right triangles, both with height h. That's Pythagoras, twice!"
+   ]
+  },
+  {
+   "id": "sol1-equation",
+   "hold": 0.6,
+   "lines": [
+    "The small triangle says P B squared is x squared plus h squared.",
+    "The big one says P A squared is the square of twelve plus x, plus h squared.",
+    "P A is twice P B, so P A squared is FOUR times P B squared.",
+    "So the square of twelve plus x, plus h squared, equals four x squared plus four h squared.",
+    "The square of twelve plus x opens up to one hundred forty-four plus twenty-four x plus x squared.",
+    "Take x squared and h squared away from both sides. On the right, three of each are left.",
+    "Divide everything by three: forty-eight plus eight x equals x squared plus h squared."
+   ]
+  },
+  {
+   "id": "sol1-max",
+   "hold": 1.2,
+   "lines": [
+    "Get h squared alone: it's forty-eight plus eight x minus x squared.",
+    "Let's complete the square. The square of x minus four is x squared minus eight x plus sixteen.",
+    "So h squared is sixty-four, minus the square of x minus four.",
+    "A square is never negative, so h squared is at most sixty-four. The height is at most eight!",
+    "It gets there when x is four. Let's check: P B squared is sixteen plus sixty-four, so eighty.",
+    "P A squared is sixteen squared plus sixty-four: three hundred twenty. That's four times eighty!",
+    "So the largest area is half of twelve times eight. <short pause> That's forty-eight, choice C!"
+   ]
+  },
+  {
+   "id": "sol2-spots",
+   "chapter": "Solution 2: Find two special spots",
+   "hold": 0.6,
+   "lines": [
+    "Now a faster way. Where could P sit on line A B itself?",
+    "Between A and B, split twelve into eight and four. Call that spot D.",
+    "Past B, go twelve more. That's twenty-four from A and twelve from B. Call it E.",
+    "From D to E is four plus twelve, so sixteen."
+   ]
+  },
+  {
+   "id": "sol2-why",
+   "hold": 0.8,
+   "lines": [
+    "Now take any P off the line. Triangles P A D and P D B have bases eight and four, and the same height.",
+    "So their areas are two to one. But look at sides P A and P B: they're two to one as well!",
+    "Use those sides as bases, and the heights from D must match. D is equally far from both sides!",
+    "So line P D cuts angle A P B exactly in half.",
+    "Now stretch side A P on past P. That makes a second angle, right next to angle A P B.",
+    "E works the same way, with bases twenty-four and twelve. So line P E cuts that second angle in half.",
+    "The two angles make a straight line. Half of each adds up to ninety degrees: a right angle at P!"
+   ]
+  },
+  {
+   "id": "sol2-answer",
+   "hold": 1.2,
+   "lines": [
+    "So D P E is a right triangle, and D E is its longest side.",
+    "In a right triangle, the middle of the longest side is equally far from all three corners.",
+    "So P is always eight from the middle of D E. P moves on a circle with radius eight!",
+    "Its center is on line A B, four past B. So P can get eight away from that line, and no more.",
+    "Half of twelve times eight is forty-eight. Choice C again!",
+    "Pick this way when you remember the circle. If not, Solution 1 needs only Pythagoras and algebra."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Most of them come from a wrong height.",
+    "Choice A, twenty-four, uses height four, from B to the near spot D.",
+    "Choice D, seventy-two, uses twelve, from B to the far spot E. But B isn't the circle's center!",
+    "Choice E, ninety-six, uses sixteen, the whole diameter. Forgetting the half in the area gives it too.",
+    "Choice B, thirty-six, is what you'd get from sides twelve and six with a right angle between them.",
+    "But then A B squared would be one hundred eighty. It has to be twelve squared, one hundred forty-four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now A and B are eight units apart, and P A is always THREE times P B."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "What's the largest possible area of triangle P A B? Pause and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Let's find the two spots. Between A and B, split eight into six and two.",
+    "Past B, go four more. That's twelve from A and four from B: three times as far!",
+    "The diameter is two plus four, so six. The radius is three.",
+    "The largest area is half of eight times three. <short pause> That's twelve!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.8,
+   "lines": [
+    "When P stays twice as far from one point as from another, it moves on a circle.",
+    "Two spots on the line are the ends of a diameter. The greatest height is the radius.",
+    "See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "A point P moves so that P A equals two times P B at all times.": "A point P moves so that PA = 2 · PB at all times.",
+  "The small triangle says P B squared is x squared plus h squared.": "The small triangle says PB² = x² + h².",
+  "The big one says P A squared is the square of twelve plus x, plus h squared.": "The big one says PA² = (12 + x)² + h².",
+  "P A is twice P B, so P A squared is FOUR times P B squared.": "PA is twice PB, so PA² is FOUR times PB².",
+  "So the square of twelve plus x, plus h squared, equals four x squared plus four h squared.": "So (12 + x)² + h² = 4x² + 4h².",
+  "The square of twelve plus x opens up to one hundred forty-four plus twenty-four x plus x squared.": "(12 + x)² opens up to 144 + 24x + x².",
+  "Take x squared and h squared away from both sides. On the right, three of each are left.": "Take x² and h² away from both sides. On the right, 3 of each are left.",
+  "Divide everything by three: forty-eight plus eight x equals x squared plus h squared.": "Divide everything by 3: 48 + 8x = x² + h².",
+  "Get h squared alone: it's forty-eight plus eight x minus x squared.": "Get h² alone: h² = 48 + 8x − x².",
+  "Let's complete the square. The square of x minus four is x squared minus eight x plus sixteen.": "Let's complete the square: (x − 4)² = x² − 8x + 16.",
+  "So h squared is sixty-four, minus the square of x minus four.": "So h² = 64 − (x − 4)².",
+  "A square is never negative, so h squared is at most sixty-four. The height is at most eight!": "A square is never negative, so h² is at most 64. The height is at most 8!",
+  "It gets there when x is four. Let's check: P B squared is sixteen plus sixty-four, so eighty.": "It gets there when x = 4. Let's check: PB² = 16 + 64 = 80.",
+  "P A squared is sixteen squared plus sixty-four: three hundred twenty. That's four times eighty!": "PA² = 16² + 64 = 320. That's 4 × 80!",
+  "So the largest area is half of twelve times eight. <short pause> That's forty-eight, choice C!": "So the largest area is half of 12 × 8. That's 48, choice C!",
+  "Half of twelve times eight is forty-eight. Choice C again!": "Half of 12 × 8 is 48. Choice C again!",
+  "But then A B squared would be one hundred eighty. It has to be twelve squared, one hundred forty-four.": "But then AB² would be 180. It has to be 12² = 144.",
+  "The largest area is half of eight times three. <short pause> That's twelve!": "The largest area is half of 8 × 3. That's 12!",
+  "What is the largest possible area of triangle P A B?": "What is the largest possible area of triangle PAB?",
+  "The base A B is always twelve. Only the height changes.": "The base AB is always 12. Only the height changes.",
+  "So the real question is: how far from line A B can P get?": "So the real question is: how far from line AB can P get?",
+  "Welcome back! Let's drop the height h from P straight down to line A B.": "Welcome back! Let's drop the height h from P straight down to line AB.",
+  "Now a faster way. Where could P sit on line A B itself?": "Now a faster way. Where could P sit on line AB itself?",
+  "Now take any P off the line. Triangles P A D and P D B have bases eight and four, and the same height.": "Now take any P off the line. Triangles PAD and PDB have bases 8 and 4, and the same height.",
+  "So their areas are two to one. But look at sides P A and P B: they're two to one as well!": "So their areas are 2 to 1. But look at sides PA and PB: they're 2 to 1 as well!",
+  "So line P D cuts angle A P B exactly in half.": "So line PD cuts angle APB exactly in half.",
+  "Now stretch side A P on past P. That makes a second angle, right next to angle A P B.": "Now stretch side AP on past P. That makes a second angle, right next to angle APB.",
+  "E works the same way, with bases twenty-four and twelve. So line P E cuts that second angle in half.": "E works the same way, with bases 24 and 12. So line PE cuts that second angle in half.",
+  "So D P E is a right triangle, and D E is its longest side.": "So DPE is a right triangle, and DE is its longest side.",
+  "So P is always eight from the middle of D E. P moves on a circle with radius eight!": "So P is always 8 from the middle of DE. P moves on a circle with radius 8!",
+  "Its center is on line A B, four past B. So P can get eight away from that line, and no more.": "Its center is on line AB, 4 past B. So P can get 8 away from that line, and no more.",
+  "Your turn! Now A and B are eight units apart, and P A is always THREE times P B.": "Your turn! Now A and B are 8 units apart, and PA is always 3 times PB.",
+  "What's the largest possible area of triangle P A B? Pause and give it a go!": "What's the largest possible area of triangle PAB? Pause and give it a go!",
+  "Two spots on the line are the ends of a diameter. The greatest height is the radius.": "Two spots on the line are the ends of a diameter. The greatest height is the radius."
+ }
+}

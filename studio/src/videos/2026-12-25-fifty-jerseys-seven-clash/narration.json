@@ -1,0 +1,123 @@
+{
+ "title": "50 Jerseys, No Sum Divisible by 7 | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+   "Fifty players wear jerseys one to fifty.": "50 players wear jerseys 1 to 50.",
+   "But if two numbers add up to a multiple of seven, they can't be teammates!": "But if two numbers add up to a multiple of 7, they can't be teammates!",
+   "So we choose a set of numbers from one to fifty.": "So we choose a set of numbers from 1 to 50.",
+   "No two different numbers in the set may have a sum divisible by seven.": "No two different numbers in the set may have a sum divisible by 7.",
+   "Column one is one, eight, fifteen and so on. They all leave remainder one.": "Column 1 is 1, 8, 15 and so on. They all leave remainder 1.",
+   "The last column holds the multiples of seven. They leave remainder zero.": "The last column holds the multiples of 7. They leave remainder 0.",
+   "Now look at eight plus thirteen. That's seven plus one, and seven plus six.": "Now look at 8 plus 13. That's 7 plus 1, and 7 plus 6.",
+   "The extra sevens don't matter. Only the remainders, one and six, decide if there's a clash.": "The extra sevens don't matter. Only the remainders, 1 and 6, decide if there's a clash.",
+   "One clashes with six. Two clashes with five. Three clashes with four.": "1 clashes with 6. 2 clashes with 5. 3 clashes with 4.",
+   "Pick anyone from column one, and nobody from column six can join.": "Pick anyone from column 1, and nobody from column 6 can join.",
+   "The last column is special. Two multiples of seven always add up to a multiple of seven.": "The last column is special. Two multiples of 7 always add up to a multiple of 7.",
+   "But jersey fifty is left over! It lands in column one, so that column has eight.": "But jersey 50 is left over! It lands in column 1, so that column has 8.",
+   "Column one beats column six, eight to seven. Take column one.": "Column 1 beats column 6, 8 to 7. Take column 1.",
+   "Last, add one multiple of seven. Eight plus seven plus seven plus one is twenty-three.": "Last, add one multiple of 7. 8 plus 7 plus 7 plus 1 is 23.",
+   "Does this team really work? We kept remainders one, two and three, and a single zero.": "Does this team really work? We kept remainders 1, 2 and 3, and a single 0.",
+   "Add any two of them. The smallest sum is one, and the biggest is six.": "Add any two of them. The smallest sum is 1, and the biggest is 6.",
+   "We never hit zero or seven, so nobody clashes. The answer is twenty-three, choice B!": "We never hit 0 or 7, so nobody clashes. The answer is 23, choice B!",
+   "In the first row, pair one with six, two with five, and three with four. Each pair makes seven.": "In the first row, pair 1 with 6, 2 with 5, and 3 with 4. Each pair makes 7.",
+   "Two rivals can't both join. So we get at most twenty-one players from these pairs.": "Two rivals can't both join. So we get at most 21 players from these pairs.",
+   "So at most twenty-one plus one plus one. That's twenty-three again!": "So at most 21 plus 1 plus 1. That's 23 again!",
+   "Choice A, twenty-two, is what you'd get if you forget that fifty makes column one longer.": "Choice A, 22, is what you'd get if you forget that 50 makes column 1 longer.",
+   "Choice C, twenty-four, is what you'd get if you keep two multiples of seven. But seven plus fourteen is twenty-one.": "Choice C, 24, is what you'd get if you keep two multiples of 7. But 7 plus 14 is 21.",
+   "Your turn! Now the jerseys go from one to sixty.": "Your turn! Now the jerseys go from 1 to 60.",
+   "This time, no two teammates may add up to a multiple of eight. How big can the team be?": "This time, no two teammates may add up to a multiple of 8. How big can the team be?",
+   "Use eight columns. One clashes with seven, two clashes with six, and three clashes with five.": "Use 8 columns. 1 clashes with 7, 2 clashes with 6, and 3 clashes with 5.",
+   "Add one player from column four, and one multiple of eight. No two of these players clash.": "Add one player from column 4, and one multiple of 8. No two of these players clash."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+    "Fifty players wear jerseys one to fifty.",
+    "But if two numbers add up to a multiple of seven, they can't be teammates!"
+  ], "hold": 0.3},
+  {"id": "question", "lines": [
+    "So we choose a set of numbers from one to fifty.",
+    "No two different numbers in the set may have a sum divisible by seven.",
+    "What is the largest possible size of the set?",
+    "Choice A: twenty-two. Choice B: twenty-three. Choice C: twenty-four. Choice D: twenty-nine. Choice E: thirty.",
+    "Hi, I'm Vantee."
+  ], "hold": 0.5},
+  {"id": "asked", "lines": [
+    "Three and four can't be teammates, because three plus four is seven.",
+    "Ten and eleven can't either. They make twenty-one, and that's three times seven.",
+    "But three and ten are fine. Thirteen is not a multiple of seven.",
+    "We want the biggest team with no clash at all."
+  ], "hold": 0.5},
+  {"id": "try1", "kind": "pause", "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ], "hold": 5},
+  {"id": "sol1-columns", "chapter": "Solution 1: Seven columns", "lines": [
+    "Let's line up the jerseys in seven columns, like a calendar.",
+    "Each step down a column adds seven. So a whole column shares the same remainder when you divide by seven.",
+    "Column one is one, eight, fifteen and so on. They all leave remainder one.",
+    "The last column holds the multiples of seven. They leave remainder zero.",
+    "Now look at eight plus thirteen. That's seven plus one, and seven plus six.",
+    "The extra sevens don't matter. Only the remainders, one and six, decide if there's a clash."
+  ], "hold": 0.8},
+  {"id": "sol1-clash", "lines": [
+    "So which columns clash? The ones whose remainders add up to seven.",
+    "One clashes with six. Two clashes with five. Three clashes with four.",
+    "Pick anyone from column one, and nobody from column six can join.",
+    "So each clashing pair of columns gives us players from only one side.",
+    "The last column is special. Two multiples of seven always add up to a multiple of seven.",
+    "That column clashes with itself! So at most one of its players can join."
+  ], "hold": 0.8},
+  {"id": "sol1-count", "lines": [
+    "Next, let's count. Seven full rows use up forty-nine jerseys, so every column has seven.",
+    "But jersey fifty is left over! It lands in column one, so that column has eight.",
+    "Column one beats column six, eight to seven. Take column one.",
+    "Two and five are tied, and so are three and four. Let's take columns two and three.",
+    "Last, add one multiple of seven. Eight plus seven plus seven plus one is twenty-three."
+  ], "hold": 0.8},
+  {"id": "sol1-check", "lines": [
+    "Does this team really work? We kept remainders one, two and three, and a single zero.",
+    "Add any two of them. The smallest sum is one, and the biggest is six.",
+    "We never hit zero or seven, so nobody clashes. The answer is twenty-three, choice B!"
+  ], "hold": 1.5},
+  {"id": "sol2-pairs", "chapter": "Solution 2: Pair up rivals", "lines": [
+    "Here's another way, and it needs no remainders. Let's pair up rivals.",
+    "In the first row, pair one with six, two with five, and three with four. Each pair makes seven.",
+    "In the second row, pair eight with thirteen, nine with twelve, and ten with eleven. Each pair makes twenty-one.",
+    "Each new row adds fourteen to every pair's sum. So the sum stays a multiple of seven."
+  ], "hold": 0.8},
+  {"id": "sol2-limit", "lines": [
+    "Seven rows, with three pairs in each row, make twenty-one pairs.",
+    "Two rivals can't both join. So we get at most twenty-one players from these pairs.",
+    "Who is left? The multiples of seven, where only one can join. And jersey fifty, who got no partner.",
+    "So at most twenty-one plus one plus one. That's twenty-three again!",
+    "Pairing rivals proves that no team can be bigger. The columns show how to build the team."
+  ], "hold": 1},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+    "Choice A, twenty-two, is what you'd get if you forget that fifty makes column one longer.",
+    "Choice C, twenty-four, is what you'd get if you keep two multiples of seven. But seven plus fourteen is twenty-one.",
+    "Choice D, twenty-nine, is what you'd get if you keep all seven multiples of seven.",
+    "Choice E, thirty, is what you'd get if you keep columns one, two, three and four, plus one multiple of seven.",
+    "But columns three and four are rivals, so they can't both play."
+  ], "hold": 0.8},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! Now the jerseys go from one to sixty.",
+    "This time, no two teammates may add up to a multiple of eight. How big can the team be?"
+  ], "hold": 0.3},
+  {"id": "try2", "kind": "pause", "lines": [
+    "Pause and work it out. Watch for one sneaky column!"
+  ], "hold": 5},
+  {"id": "variant-ans", "lines": [
+    "Use eight columns. One clashes with seven, two clashes with six, and three clashes with five.",
+    "Here's the sneaky one. Four plus four is eight, so column four clashes with itself!",
+    "Seven full rows reach fifty-six. The last four jerseys land in columns one, two, three and four.",
+    "So columns one, two and three have eight players each. Their rivals have only seven each.",
+    "Add one player from column four, and one multiple of eight. No two of these players clash.",
+    "Three times eight is twenty-four, and two more makes twenty-six!"
+  ], "hold": 1.5},
+  {"id": "recap", "chapter": "Recap", "lines": [
+    "Remember: sort by remainder, then find the groups that clash.",
+    "Take the bigger group from each clashing pair. If a group clashes with itself, take just one.",
+    "See you at the next one!"
+  ], "hold": 2}
+ ]
+}

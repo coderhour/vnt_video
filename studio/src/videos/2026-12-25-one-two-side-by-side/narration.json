@@ -1,0 +1,179 @@
+{
+ "title": "5-Digit Numbers With a 12 Hiding Inside",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "See a one right before a two? That runner wins a medal!": "See a 1 right before a 2? That runner wins a medal!",
+  "How many contain the digits one and two next to each other, in that order, like this one?": "How many contain the digits 1 and 2 next to each other, in that order, like this one?",
+  "So we need a one, and right behind it, a two. A two before a one doesn't count.": "So we need a 1, and right behind it, a 2. A 2 before a 1 doesn't count.",
+  "Welcome back! Let's glue the one and the two together into a single block.": "Welcome back! Let's glue the 1 and the 2 together into a single block.",
+  "It can start at place one, two, three or four. At place five, the two would fall off the end.": "It can start at place 1, 2, 3 or 4. At place 5, the 2 would fall off the end.",
+  "Add one thousand, nine hundred, nine hundred and nine hundred. That's three thousand seven hundred.": "Add 1000, 900, 900 and 900. That's 3700.",
+  "We counted it when the block started at place one, and AGAIN at place three.": "We counted it when the block started at place 1, and AGAIN at place 3.",
+  "Not right next door. The shared place would have to be a two and a one at the same time.": "Not right next door. The shared place would have to be a 2 and a 1 at the same time.",
+  "That leaves three pairs of starts: one and three, one and four, or two and four.": "That leaves 3 pairs of starts: 1 and 3, 1 and 4, or 2 and 4.",
+  "First block at place one: the other three places are free. One thousand numbers.": "First block at place 1: the other 3 places are free. 1000 numbers.",
+  "But when the block leads, the first digit is already a one. The other three places get all ten digits.": "But when the block leads, the first digit is already a 1. The other 3 places get all 10 digits.",
+  "Your turn! Now the block is a zero, then a one, like in this number.": "Your turn! Now the block is a 0, then a 1, like in this number.",
+  "Only the starts at place two and place four fit together. The first digit can't be zero, so that's nine numbers.": "Only the starts at place 2 and place 4 fit together. The first digit can't be 0, so that's 9 numbers."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Every runner in a giant race wears a five-digit number.",
+    "See a one right before a two? That runner wins a medal!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 10-style question. It's about five-digit numbers.",
+    "How many contain the digits one and two next to each other, in that order, like this one?",
+    "Is it three thousand six hundred, three thousand six hundred seventy-one, or three thousand seven hundred?",
+    "Or is it three thousand seven hundred twenty-nine, or four thousand?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we need a one, and right behind it, a two. A two before a one doesn't count.",
+    "And they must touch. A digit in between breaks the pair.",
+    "Remember, a five-digit number can't start with zero. The smallest is ten thousand."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-block",
+   "chapter": "Solution 1: slide the block",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's glue the one and the two together into a single block.",
+    "The block fills two of the five places. Where can it start?",
+    "It can start at place one, two, three or four. At place five, the two would fall off the end."
+   ]
+  },
+  {
+   "id": "sol1-starts",
+   "hold": 0.6,
+   "lines": [
+    "Put the block in front. The other three places can each be any of ten digits.",
+    "Ten times ten times ten is one thousand numbers.",
+    "Now start the block at place two. The first digit can't be zero, so it has nine choices.",
+    "Nine times ten times ten is nine hundred.",
+    "Starting at place three or place four works the same way. That's nine hundred each.",
+    "Add one thousand, nine hundred, nine hundred and nine hundred. That's three thousand seven hundred."
+   ]
+  },
+  {
+   "id": "sol1-twice",
+   "hold": 0.6,
+   "lines": [
+    "But wait! Look at this number. It has TWO blocks.",
+    "We counted it when the block started at place one, and AGAIN at place three.",
+    "So let's find every number with two blocks. Where can they start?",
+    "Not right next door. The shared place would have to be a two and a one at the same time.",
+    "That leaves three pairs of starts: one and three, one and four, or two and four.",
+    "In the first two pairs, one place is free, and it can be any digit. Ten numbers each.",
+    "In the last pair, the free place comes first. It can't be zero, so nine numbers.",
+    "Could three blocks fit? No, they would need six places."
+   ]
+  },
+  {
+   "id": "sol1-fix",
+   "hold": 1.2,
+   "lines": [
+    "Ten plus ten plus nine is twenty-nine numbers, and we counted each one twice.",
+    "Each should count only once. So we take away twenty-nine.",
+    "Three thousand seven hundred minus twenty-nine is three thousand six hundred seventy-one. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2-idea",
+   "chapter": "Solution 2: find the first block",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way, where nothing gets counted twice.",
+    "Read each number from the left, and stop at the FIRST block you meet.",
+    "Each winning number has exactly one first block. So let's sort them by where it starts."
+   ]
+  },
+  {
+   "id": "sol2-cases",
+   "hold": 1.2,
+   "lines": [
+    "First block at place one: the other three places are free. One thousand numbers.",
+    "First block at place two: one digit in front can't hide a block. So it's nine hundred, as before.",
+    "First block at place three: a two-digit number comes before it. There are ninety of those.",
+    "But it can't be our block, or THAT one would be first. So eighty-nine are left.",
+    "Times ten for the last digit, that's eight hundred ninety.",
+    "First block at place four: a three-digit number comes before it. There are nine hundred of those.",
+    "Ten of them start with the block, and nine end with it. Take those out: eight hundred eighty-one.",
+    "Add all four cases. It's three thousand six hundred seventy-one again!",
+    "When would you pick this one? When finding all the double counts gets messy."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice C, three thousand seven hundred, stops too early. It counts twenty-nine numbers twice.",
+    "Choice D, three thousand seven hundred twenty-nine, adds the twenty-nine instead of taking it away.",
+    "Choice E, four thousand, is what you'd get with one thousand numbers at all four starts.",
+    "But that lets zero go first, like here. That isn't a five-digit number!",
+    "Choice A, three thousand six hundred, is what you'd get with nine hundred at all four starts.",
+    "But when the block leads, the first digit is already a one. The other three places get all ten digits."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now the block is a zero, then a one, like in this number.",
+    "How many five-digit numbers contain that block?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go! Where can this block start?"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.2,
+   "lines": [
+    "This block can't go in front, because then the number would start with zero.",
+    "So it starts at place two, three or four. Each start gives nine times ten times ten, or nine hundred.",
+    "That's two thousand seven hundred. Now, which numbers have two blocks?",
+    "Only the starts at place two and place four fit together. The first digit can't be zero, so that's nine numbers.",
+    "Two thousand seven hundred minus nine is two thousand six hundred ninety-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "Glue the pair into one block. Count the numbers for each start, then take away the double counts.",
+    "Super work today. Keep that pencil moving!"
+   ]
+  }
+ ]
+}

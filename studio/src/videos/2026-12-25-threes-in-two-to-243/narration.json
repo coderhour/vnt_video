@@ -1,0 +1,224 @@
+{
+ "title": "How Many 3s Hide in 2²⁴³ + 1? | AMC 10 Number Theory",
+ "fps": 30,
+ "captions": {
+  "This number has seventy-four digits.": "This number has 74 digits.",
+  "How many times in a row can you divide it by three? Guess now!": "How many times in a row can you divide it by 3? Guess now!",
+  "Here's the AMC 10-style question. What is the largest integer k": "Here's the AMC 10-style question. What is the largest integer k",
+  "for which three to the k divides two to the power of two hundred forty-three, plus one?": "for which 3ᵏ divides 2²⁴³ + 1?",
+  "The choices are one, two, five, six, and ten.": "The choices are 1, 2, 5, 6, and 10.",
+  "Three to the k means k threes multiplied together. So k counts the threes hiding in our number.": "3ᵏ means k threes multiplied together. So k counts the 3s hiding in our number.",
+  "For example, eighteen is two times three times three. It holds two threes, so its k is two.": "For example, 18 = 2 × 3 × 3. It holds two 3s, so its k is 2.",
+  "Two to the first power, plus one, is three. That holds one three.": "2¹ + 1 = 3. That holds one 3.",
+  "Now triple the exponent. Two to the third, plus one, is nine. That holds two threes!": "Now triple the exponent. 2³ + 1 = 9. That holds two 3s!",
+  "Triple it again. Two to the ninth, plus one, is five hundred thirteen.": "Triple it again. 2⁹ + 1 = 513.",
+  "That's twenty-seven times nineteen, and nineteen has no three in it. So it holds three threes!": "That's 27 × 19, and 19 has no 3 in it. So it holds three 3s!",
+  "One, two, three. Will every tripling add one more three? A pattern isn't a proof, so let's find out why.": "One, two, three. Will every tripling add one more 3? A pattern isn't a proof, so let's find out why.",
+  "Tripling the exponent means cubing the power. Two to the ninth is two to the third, cubed.": "Tripling the exponent means cubing the power. 2⁹ = (2³)³.",
+  "So call our power of two x. Each step goes from x plus one to x cubed plus one.": "So call our power of two x. Each step goes from x + 1 to x³ + 1.",
+  "Here's a rule for factoring it: x plus one, times x squared minus x plus one.": "Here's a rule for factoring it: (x + 1)(x² − x + 1).",
+  "Multiply it out. The middle terms cancel, and only x cubed plus one is left.": "Multiply it out. The middle terms cancel, and only x³ + 1 is left.",
+  "The first part, x plus one, keeps all the threes we had. Any new ones must come from the second part.": "The first part, x + 1, keeps all the 3s we had. Any new ones must come from the second part.",
+  "So how many threes are in the second part? Let's rewrite it as x plus one, squared, minus three x.": "So how many 3s are in the second part? Let's rewrite it as (x + 1)² − 3x.",
+  "It's the same thing: the square gives plus two x, and taking away three x leaves minus x.": "It's the same thing: the square gives +2x, and taking away 3x leaves −x.",
+  "On our ladder, x plus one always has a three in it. So its square has at least TWO threes.": "On our ladder, x + 1 always has a 3 in it. So its square has at least TWO 3s.",
+  "But three x has exactly ONE three, because x is a power of two.": "But 3x has exactly ONE 3, because x is a power of 2.",
+  "So three divides both pieces, but nine divides only the square. Their difference has exactly one three!": "So 3 divides both pieces, but 9 divides only the square. Their difference has exactly one 3!",
+  "Test it with x equals eight. Eighty-one minus twenty-four is fifty-seven, and that's three times nineteen.": "Test it with x = 8. 81 − 24 = 57, and that's 3 × 19.",
+  "Now we can climb. The bottom of the ladder is exponent one, and it holds one three.": "Now we can climb. The bottom of the ladder is exponent 1, and it holds one 3.",
+  "Keep tripling: three, nine, twenty-seven, eighty-one, two hundred forty-three. That's five steps.": "Keep tripling: 3, 9, 27, 81, 243. That's five steps.",
+  "Each step adds exactly one three. So that's one to start, plus five more.": "Each step adds exactly one 3. So that's 1 to start, plus 5 more.",
+  "One plus five is six. The answer is choice D: six!": "1 + 5 = 6. The answer is choice D: 6!",
+  "Here's another way. Two hundred forty-three is three times eighty-one.": "Here's another way. 243 = 3 × 81.",
+  "So our power of two is eight to the eighty-first. And eight is nine minus one!": "So our power of two is 8⁸¹. And 8 = 9 − 1!",
+  "Picture eighty-one brackets multiplied together, and each one holds nine minus one.": "Picture 81 brackets multiplied together, and each one holds 9 − 1.",
+  "To multiply them out, pick the nine or the minus one from each bracket. Do that in every possible way, and add.": "To multiply them out, pick the 9 or the −1 from each bracket. Do that in every possible way, and add.",
+  "Pick no nines at all. Eighty-one minus ones multiply to minus one, and that cancels our plus one!": "Pick no 9s at all. Eighty-one −1s multiply to −1, and that cancels our + 1!",
+  "Pick exactly one nine. It can come from any of eighty-one brackets, and the other eighty minus ones make one.": "Pick exactly one 9. It can come from any of 81 brackets, and the other 80 copies of −1 make 1.",
+  "Eighty-one times nine is seven hundred twenty-nine. That's exactly six threes multiplied together!": "81 × 9 = 729. That's exactly six 3s multiplied together!",
+  "Pick two nines. There are eighty-one times eighty, over two, pairs of brackets. That's eighty-one times forty.": "Pick two 9s. There are 81 × 80 / 2 pairs of brackets. That's 81 × 40.",
+  "Eighty-one holds four threes, and the two nines bring four more. That's eight threes.": "81 holds four 3s, and the two 9s bring four more. That's eight 3s.",
+  "Pick exactly three nines. That can happen in twenty-seven times three thousand one hundred sixty ways.": "Pick exactly three 9s. That can happen in 27 × 3160 ways.",
+  "Three threes there, and six from the nines: nine in all. Four or more nines hold at least eight by themselves.": "Three 3s there, and six from the 9s: nine in all. Four or more 9s hold at least eight by themselves.",
+  "Every other piece holds at least eight threes. Three to the seventh divides them all, but not seven hundred twenty-nine.": "Every other piece holds at least eight 3s. 3⁷ divides them all, but not 729.",
+  "So the total holds six threes and no more. It's choice D, six, again!": "So the total holds six 3s and no more. It's choice D, 6, again!",
+  "Climb when the exponent is a power of three. This way handles any odd multiple of three, like forty-five.": "Climb when the exponent is a power of 3. This way handles any odd multiple of 3, like 45.",
+  "Choice A, one, is what you'd get if you checked that three divides it, and stopped there.": "Choice A, 1, is what you'd get if you checked that 3 divides it, and stopped there.",
+  "Choice B, two, is what you'd get if you saw that nine divides it, and stopped there. Keep dividing!": "Choice B, 2, is what you'd get if you saw that 9 divides it, and stopped there. Keep dividing!",
+  "Choice C, five, counts the five steps but forgets the start. Two plus one is already a three!": "Choice C, 5, counts the five steps but forgets the start. 2 + 1 is already a 3!",
+  "Choice E, ten, is what you'd get if each of the five steps added two threes. But each step adds just one.": "Choice E, 10, is what you'd get if each of the five steps added two 3s. But each step adds just one.",
+  "Your turn! What is the largest integer k": "Your turn! What is the largest integer k",
+  "for which three to the k divides seventeen to the twenty-seventh, plus one?": "for which 3ᵏ divides 17²⁷ + 1?",
+  "Start at the bottom. Seventeen plus one is eighteen, and that holds TWO threes.": "Start at the bottom. 17 + 1 = 18, and that holds TWO 3s.",
+  "Does our rule still work? Yes! Eighteen has a three in it, and seventeen doesn't.": "Does our rule still work? Yes! 18 has a 3 in it, and 17 doesn't.",
+  "So each tripling adds exactly one three. From exponent one: three, nine, twenty-seven. Three steps.": "So each tripling adds exactly one 3. From exponent 1: 3, 9, 27. Three steps.",
+  "Two to start, plus three more. The answer is five!": "2 to start, plus 3 more. The answer is 5!",
+  "Four is what you'd get if you started with one three, so always check the bottom.": "4 is what you'd get if you started with one 3, so always check the bottom.",
+  "If three divides x plus one, then going up to x cubed plus one adds exactly one more three.": "If 3 divides x + 1, then going up to x³ + 1 adds exactly one more 3.",
+  "So count the threes at the bottom, then count the steps.": "So count the 3s at the bottom, then count the steps."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "This number has seventy-four digits.",
+    "How many times in a row can you divide it by three? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the AMC 10-style question. What is the largest integer k",
+    "for which three to the k divides two to the power of two hundred forty-three, plus one?",
+    "The choices are one, two, five, six, and ten.",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Three to the k means k threes multiplied together. So k counts the threes hiding in our number.",
+    "For example, eighteen is two times three times three. It holds two threes, so its k is two."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: climb by cubing",
+   "lines": [
+    "Welcome back! The number is huge, so let's start small and look for a pattern.",
+    "Two to the first power, plus one, is three. That holds one three.",
+    "Now triple the exponent. Two to the third, plus one, is nine. That holds two threes!",
+    "Triple it again. Two to the ninth, plus one, is five hundred thirteen.",
+    "That's twenty-seven times nineteen, and nineteen has no three in it. So it holds three threes!",
+    "One, two, three. Will every tripling add one more three? A pattern isn't a proof, so let's find out why."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-factor",
+   "lines": [
+    "Tripling the exponent means cubing the power. Two to the ninth is two to the third, cubed.",
+    "So call our power of two x. Each step goes from x plus one to x cubed plus one.",
+    "Here's a rule for factoring it: x plus one, times x squared minus x plus one.",
+    "Multiply it out. The middle terms cancel, and only x cubed plus one is left.",
+    "The first part, x plus one, keeps all the threes we had. Any new ones must come from the second part."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-one",
+   "lines": [
+    "So how many threes are in the second part? Let's rewrite it as x plus one, squared, minus three x.",
+    "It's the same thing: the square gives plus two x, and taking away three x leaves minus x.",
+    "On our ladder, x plus one always has a three in it. So its square has at least TWO threes.",
+    "But three x has exactly ONE three, because x is a power of two.",
+    "So three divides both pieces, but nine divides only the square. Their difference has exactly one three!",
+    "Test it with x equals eight. Eighty-one minus twenty-four is fifty-seven, and that's three times nineteen."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-climb",
+   "lines": [
+    "Now we can climb. The bottom of the ladder is exponent one, and it holds one three.",
+    "Keep tripling: three, nine, twenty-seven, eighty-one, two hundred forty-three. That's five steps.",
+    "Each step adds exactly one three. So that's one to start, plus five more.",
+    "One plus five is six. The answer is choice D: six!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2-setup",
+   "chapter": "Solution 2: nine minus one",
+   "lines": [
+    "Here's another way. Two hundred forty-three is three times eighty-one.",
+    "So our power of two is eight to the eighty-first. And eight is nine minus one!",
+    "Picture eighty-one brackets multiplied together, and each one holds nine minus one.",
+    "To multiply them out, pick the nine or the minus one from each bracket. Do that in every possible way, and add."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-pieces",
+   "lines": [
+    "Pick no nines at all. Eighty-one minus ones multiply to minus one, and that cancels our plus one!",
+    "Pick exactly one nine. It can come from any of eighty-one brackets, and the other eighty minus ones make one.",
+    "Eighty-one times nine is seven hundred twenty-nine. That's exactly six threes multiplied together!",
+    "Pick two nines. There are eighty-one times eighty, over two, pairs of brackets. That's eighty-one times forty.",
+    "Eighty-one holds four threes, and the two nines bring four more. That's eight threes.",
+    "Pick exactly three nines. That can happen in twenty-seven times three thousand one hundred sixty ways.",
+    "Three threes there, and six from the nines: nine in all. Four or more nines hold at least eight by themselves."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-finish",
+   "lines": [
+    "Every other piece holds at least eight threes. Three to the seventh divides them all, but not seven hundred twenty-nine.",
+    "So the total holds six threes and no more. It's choice D, six, again!",
+    "Climb when the exponent is a power of three. This way handles any odd multiple of three, like forty-five."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, one, is what you'd get if you checked that three divides it, and stopped there.",
+    "Choice B, two, is what you'd get if you saw that nine divides it, and stopped there. Keep dividing!",
+    "Choice C, five, counts the five steps but forgets the start. Two plus one is already a three!",
+    "Choice E, ten, is what you'd get if each of the five steps added two threes. But each step adds just one."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! What is the largest integer k",
+    "for which three to the k divides seventeen to the twenty-seventh, plus one?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause here, and climb your own ladder! Watch the bottom step."
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-a",
+   "lines": [
+    "Start at the bottom. Seventeen plus one is eighteen, and that holds TWO threes.",
+    "Does our rule still work? Yes! Eighteen has a three in it, and seventeen doesn't.",
+    "So each tripling adds exactly one three. From exponent one: three, nine, twenty-seven. Three steps.",
+    "Two to start, plus three more. The answer is five!",
+    "Four is what you'd get if you started with one three, so always check the bottom."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "If three divides x plus one, then going up to x cubed plus one adds exactly one more three.",
+    "So count the threes at the bottom, then count the steps.",
+    "You have got this!"
+   ],
+   "hold": 2
+  }
+ ]
+}

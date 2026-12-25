@@ -1,0 +1,223 @@
+{
+ "title": "Four in a Row Plus 1849: A Square? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the AMC 10-style question. Multiply n, n plus one, n plus two, and n plus three.": "Here's the AMC 10-style question. Multiply n, n + 1, n + 2, and n + 3.",
+  "Then add one thousand eight hundred forty-nine. For how many positive integers n is that a perfect square?": "Then add 1849. For how many positive integers n is that a perfect square?",
+  "Choice A: two. Choice B: three. Choice C: four. Choice D: seven. Choice E: eight.": "Choice A: 2. Choice B: 3. Choice C: 4. Choice D: 7. Choice E: 8.",
+  "Let's test n equals one. The product is twenty-four, and the total is one thousand eight hundred seventy-three.": "Let's test n = 1. The product is 24, and the total is 1873.",
+  "That's between forty-three squared and forty-four squared, so n equals one fails.": "That's between 43² and 44², so n = 1 fails.",
+  "Let's look at the product alone. One times two times three times four is one less than twenty-five.": "Let's look at the product alone. 1 × 2 × 3 × 4 is one less than 25.",
+  "Next, two times three times four times five is one hundred twenty. That's one less than one hundred twenty-one!": "Next, 2 × 3 × 4 × 5 is 120. That's one less than 121!",
+  "Draw the outer pair as a rectangle: n tall, and n plus three wide.": "Draw the outer pair as a rectangle: n tall, and n + 3 wide.",
+  "Now it's n plus one tall and n plus two wide, except for two missing squares.": "Now it's n + 1 tall and n + 2 wide, except for two missing squares.",
+  "Let's call the number between them x. The outer product is x minus one, and the inner is x plus one.": "Let's call the number between them x. The outer product is x − 1, and the inner is x + 1.",
+  "Multiply those, and we get x squared minus one. That's our pattern!": "Multiply those, and we get x² − 1. That's our pattern!",
+  "Now add one thousand eight hundred forty-nine. Our total is x squared plus one thousand eight hundred forty-eight.": "Now add 1849. Our total is x² + 1848.",
+  "We want that to be a square, y squared. So y squared minus x squared is one thousand eight hundred forty-eight.": "We want that to be a square, y². So y² − x² is 1848.",
+  "A difference of squares factors: y minus x, times y plus x.": "A difference of squares factors: (y − x) × (y + x).",
+  "These two factors are two x apart, so they're both even or both odd.": "These two factors are 2x apart, so they're both even or both odd.",
+  "The halves multiply to four hundred sixty-two. And the big half minus the small half is exactly x.": "The halves multiply to 462. And the big half minus the small half is exactly x.",
+  "Four hundred sixty-two is two times three times seven times eleven. Sharing out those primes gives eight factor pairs.": "462 is 2 × 3 × 7 × 11. Sharing out those primes gives 8 factor pairs.",
+  "Subtract inside each pair. That gives eight values of x, from four hundred sixty-one down to one.": "Subtract inside each pair. That gives 8 values of x, from 461 down to 1.",
+  "But x has to come from an n. So x minus one must equal n times the quantity n plus three.": "But x has to come from an n. So x − 1 must equal n(n + 3).",
+  "Four hundred sixty is twenty times twenty-three. So n equals twenty works!": "460 is 20 × 23. So n = 20 works!",
+  "Seventy is seven times ten, and eighteen is three times six. So seven and three work too!": "70 is 7 × 10, and 18 is 3 × 6. So 7 and 3 work too!",
+  "Two hundred twenty-eight falls between thirteen times sixteen and fourteen times seventeen. No whole number n fits there.": "228 falls between 13 × 16 and 14 × 17. No whole number n fits there.",
+  "One hundred fifty, fifty-eight and thirty fall into gaps the same way.": "150, 58 and 30 fall into gaps the same way.",
+  "The last x is one. That needs n equals zero, which isn't positive.": "The last x is 1. That needs n = 0, which isn't positive.",
+  "Check n equals three. Three hundred sixty plus our extra is two thousand two hundred nine, or forty-seven squared!": "Check n = 3. 360 plus our extra is 2209, or 47²!",
+  "So n can be three, seven or twenty. That's three values, choice B!": "So n can be 3, 7 or 20. That's 3 values, choice B!",
+  "Here's a faster way to check that list. Draw a square with side two n plus three.": "Here's a faster way to check that list. Draw a square with side 2n + 3.",
+  "Inside are four blocks of n squared, twelve strips of n, and nine small squares.": "Inside are 4 blocks of n², 12 strips of n, and 9 small squares.",
+  "Now, x is n squared plus three n, plus one. So four x is four n squared, plus twelve n, plus four.": "Now, x is n² + 3n + 1. So 4x is 4n² + 12n + 4.",
+  "The big square has five more. So four x plus five must be an odd perfect square.": "The big square has 5 more. So 4x + 5 must be an odd perfect square.",
+  "Start with four hundred sixty-one. Four times that, plus five, is one thousand eight hundred forty-nine.": "Start with 461. 4 times that, plus 5, is 1849.",
+  "The number from the question! It's forty-three squared. So two n plus three is forty-three, and n is twenty.": "The number from the question! It's 43². So 2n + 3 is 43, and n is 20.",
+  "Seventy-one gives seventeen squared, so n is seven. Nineteen gives nine squared, so n is three.": "71 gives 17², so n is 7. 19 gives 9², so n is 3.",
+  "The value one gives three squared. That's n equals zero again, so it's out.": "The value 1 gives 3². That's n = 0 again, so it's out.",
+  "The other four values of x all land between two perfect squares. They're out too.": "The other 4 values of x all land between two perfect squares. They're out too.",
+  "Choice C, four, counts x equals one. But that's n equals zero, and zero isn't positive.": "Choice C, 4, counts x = 1. But that's n = 0, and 0 isn't positive.",
+  "Choice D, seven, drops x equals one, but trusts all seven other values of x.": "Choice D, 7, drops x = 1, but trusts all 7 other values of x.",
+  "Choice E, eight, counts every factor pair and never checks for an n.": "Choice E, 8, counts every factor pair and never checks for an n.",
+  "Choice A, two, is what you'd get if you tested only small n and stopped before twenty.": "Choice A, 2, is what you'd get if you tested only small n and stopped before 20.",
+  "Your turn! Take four numbers in a row again, but now add one thousand three hundred sixty-nine.": "Your turn! Take four numbers in a row again, but now add 1369.",
+  "Now y squared minus x squared is one thousand three hundred sixty-eight. The halves multiply to three hundred forty-two.": "Now y² − x² is 1368. The halves multiply to 342.",
+  "That has six factor pairs. Subtract inside each one to get six values of x.": "That has 6 factor pairs. Subtract inside each one to get 6 values of x.",
+  "Three hundred forty is seventeen times twenty, and twenty-eight is four times seven. Those two work!": "340 is 17 × 20, and 28 is 4 × 7. Those two work!",
+  "One of the others needs n equals zero, and three have no n. So the answer is two!": "One of the others needs n = 0, and three have no n. So the answer is 2!",
+  "Four whole numbers in a row always multiply to one less than a perfect square.": "Four whole numbers in a row always multiply to one less than a perfect square."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Multiply four numbers in a row, then add this.",
+    "Perfect squares: a few, or endless? Guess!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the AMC 10-style question. Multiply n, n plus one, n plus two, and n plus three.",
+    "Then add one thousand eight hundred forty-nine. For how many positive integers n is that a perfect square?",
+    "Hi, I'm Vantee.",
+    "Choice A: two. Choice B: three. Choice C: four. Choice D: seven. Choice E: eight."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's test n equals one. The product is twenty-four, and the total is one thousand eight hundred seventy-three.",
+    "That's between forty-three squared and forty-four squared, so n equals one fails.",
+    "We want to count EVERY n that works, even the big ones."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-pattern",
+   "chapter": "Solution 1: Pair, Then Factor",
+   "lines": [
+    "Let's look at the product alone. One times two times three times four is one less than twenty-five.",
+    "Next, two times three times four times five is one hundred twenty. That's one less than one hundred twenty-one!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-pair",
+   "lines": [
+    "One below a square, both times! To see why, pair the outer numbers, and pair the inner numbers.",
+    "Draw the outer pair as a rectangle: n tall, and n plus three wide.",
+    "Cut off the last column, turn it, and lay it on top.",
+    "Now it's n plus one tall and n plus two wide, except for two missing squares.",
+    "So the inner product is always exactly two more than the outer product."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-middle",
+   "lines": [
+    "Let's call the number between them x. The outer product is x minus one, and the inner is x plus one.",
+    "Multiply those, and we get x squared minus one. That's our pattern!",
+    "Now add one thousand eight hundred forty-nine. Our total is x squared plus one thousand eight hundred forty-eight."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-factor",
+   "lines": [
+    "We want that to be a square, y squared. So y squared minus x squared is one thousand eight hundred forty-eight.",
+    "A difference of squares factors: y minus x, times y plus x.",
+    "These two factors are two x apart, so they're both even or both odd.",
+    "Their product is even, so both must be even. Let's cut each one in half!",
+    "The halves multiply to four hundred sixty-two. And the big half minus the small half is exactly x."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-list",
+   "lines": [
+    "Four hundred sixty-two is two times three times seven times eleven. Sharing out those primes gives eight factor pairs.",
+    "Subtract inside each pair. That gives eight values of x, from four hundred sixty-one down to one."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol1-check",
+   "lines": [
+    "But x has to come from an n. So x minus one must equal n times the quantity n plus three.",
+    "Four hundred sixty is twenty times twenty-three. So n equals twenty works!",
+    "Seventy is seven times ten, and eighteen is three times six. So seven and three work too!",
+    "Two hundred twenty-eight falls between thirteen times sixteen and fourteen times seventeen. No whole number n fits there.",
+    "One hundred fifty, fifty-eight and thirty fall into gaps the same way.",
+    "The last x is one. That needs n equals zero, which isn't positive.",
+    "Check n equals three. Three hundred sixty plus our extra is two thousand two hundred nine, or forty-seven squared!",
+    "So n can be three, seven or twenty. That's three values, choice B!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-test",
+   "chapter": "Solution 2: The Odd Square Test",
+   "lines": [
+    "Here's a faster way to check that list. Draw a square with side two n plus three.",
+    "Inside are four blocks of n squared, twelve strips of n, and nine small squares.",
+    "Now, x is n squared plus three n, plus one. So four x is four n squared, plus twelve n, plus four.",
+    "The big square has five more. So four x plus five must be an odd perfect square."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2-run",
+   "lines": [
+    "Start with four hundred sixty-one. Four times that, plus five, is one thousand eight hundred forty-nine.",
+    "The number from the question! It's forty-three squared. So two n plus three is forty-three, and n is twenty.",
+    "Seventy-one gives seventeen squared, so n is seven. Nineteen gives nine squared, so n is three.",
+    "The value one gives three squared. That's n equals zero again, so it's out.",
+    "The other four values of x all land between two perfect squares. They're out too.",
+    "For small values, hunt for n directly. For big ones, the odd square test is quicker."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice C, four, counts x equals one. But that's n equals zero, and zero isn't positive.",
+    "Choice D, seven, drops x equals one, but trusts all seven other values of x.",
+    "Choice E, eight, counts every factor pair and never checks for an n.",
+    "Choice A, two, is what you'd get if you tested only small n and stopped before twenty."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Take four numbers in a row again, but now add one thousand three hundred sixty-nine.",
+    "For how many positive integers n is the result a perfect square?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and hunt for every n!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Now y squared minus x squared is one thousand three hundred sixty-eight. The halves multiply to three hundred forty-two.",
+    "That has six factor pairs. Subtract inside each one to get six values of x.",
+    "Three hundred forty is seventeen times twenty, and twenty-eight is four times seven. Those two work!",
+    "One of the others needs n equals zero, and three have no n. So the answer is two!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Four whole numbers in a row always multiply to one less than a perfect square.",
+    "Turn that into a difference of squares, list the factor pairs, and check each x for a positive n.",
+    "Keep exploring!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "title": "Only 5s and 9s: Which Totals Fail? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One nine lands in the fourth column. Two nines make eighteen, in the third column.": "One nine lands in the fourth column. Two nines make 18, in the third column.",
+  "Three nines make twenty-seven, in the second. Four nines make thirty-six, in the first.": "Three nines make 27, in the second. Four nines make 36, in the first.",
+  "Two nines: eighteen, twenty-three and twenty-eight. That's sixty-nine. Three nines: just twenty-seven.": "Two nines: 18, 23 and 28. That's 69. Three nines: just 27.",
+  "What is the sum of all positive integers that can NOT be written as five a plus nine b?": "What is the sum of all positive integers that can NOT be written as 5a + 9b?",
+  "Here, a and b are non-negative integers. That means zero, one, two, three, and so on.": "Here, a and b are nonnegative integers. That means 0, 1, 2, 3, and so on.",
+  "Think of the rings: a is how many fives, and b is how many nines. Zero is allowed.": "Think of the rings: a is how many 5s, and b is how many 9s. Zero is allowed.",
+  "Eight times three is twenty-four. Twelve times five is sixty.": "8 × 3 = 24. 12 × 5 = 60.",
+  "Sixteen times seven is one hundred twelve.": "16 × 7 = 112.",
+  "Four plus twenty-four plus sixty plus one hundred twelve is two hundred. That's choice B!": "4 + 24 + 60 + 112 = 200. That's choice B!",
+  "And thirty-one? Take away zero, one, two or three nines. You get thirty-one, twenty-two, thirteen or four.": "And 31? Take away 0, 1, 2 or 3 nines. You get 31, 22, 13 or 4.",
+  "The McNugget formula agrees: five times nine, minus five, minus nine, is thirty-one.": "The McNugget formula agrees: 5 × 9 − 5 − 9 = 31.",
+  "The middle of one to thirty-one is sixteen. Thirty-one times sixteen is four hundred ninety-six.": "The middle of 1 to 31 is 16. And 31 × 16 = 496.",
+  "Next, one nine gives nine, fourteen, nineteen, twenty-four and twenty-nine. That's ninety-five.": "Next, one nine gives 9, 14, 19, 24 and 29. That's 95.",
+  "All together, that's two hundred ninety-six.": "All together, that's 296.",
+  "Four hundred ninety-six minus two hundred ninety-six is two hundred. It matches!": "496 − 296 = 200. It matches!",
+  "Choice D, two hundred fifty-six, is sixteen gaps times sixteen, the middle of one to thirty-one.": "Choice D, 256, is 16 gaps times 16, the middle of 1 to 31.",
+  "Choice E, four hundred sixty-five, adds EVERY number from one to thirty, even the ones that work.": "Choice E, 465, adds EVERY number from 1 to 30, even the ones that work.",
+  "Above twenty-one: one, five, nine, thirteen and seventeen.": "Above 21: 1, 5, 9, 13 and 17.",
+  "Above thirty-six: one, six, eleven, sixteen, twenty-one, twenty-six and thirty-one.": "Above 36: 1, 6, 11, 16, 21, 26 and 31.",
+  "Middle times how many: six times three is eighteen. Nine times five is forty-five.": "Middle times how many: 6 × 3 = 18. 9 × 5 = 45.",
+  "Three plus eighteen plus forty-five is sixty-six. That's the answer!": "3 + 18 + 45 = 66. That's the answer!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+   "At this ring toss, every ring scores five points or nine points.",
+   "Can you score exactly thirteen? Never!"
+  ], "hold": 0.2},
+  {"id": "question", "lines": [
+   "What is the sum of all positive integers that can NOT be written as five a plus nine b?",
+   "Here, a and b are non-negative integers. That means zero, one, two, three, and so on.",
+   "Choices: one hundred sixty-nine, two hundred, two hundred thirty-one, two hundred fifty-six, or four hundred sixty-five.",
+   "Hi, I'm Vantee."
+  ], "hold": 0.5},
+  {"id": "asked", "lines": [
+   "Think of the rings: a is how many fives, and b is how many nines. Zero is allowed.",
+   "Some totals are impossible, like thirteen. Let's call those gaps. We want to add up all the gaps."
+  ], "hold": 0.5},
+  {"id": "try1", "kind": "pause", "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ], "hold": 5},
+  {"id": "sol1-table", "chapter": "Solution 1: Five columns", "lines": [
+   "Let's make a table, with the numbers in rows of five.",
+   "One more five-point ring moves you straight down one row, in the same column.",
+   "So once a number works, everything below it in its column works too.",
+   "That means we only need the FIRST number that works in each column. Let's call it the starter."
+  ], "hold": 0.6},
+  {"id": "sol1-starters", "lines": [
+   "Fives never change your column. Only the nines can do that.",
+   "With no nines, you get five, ten, fifteen. So the last column starts at five. It has no gaps!",
+   "One nine lands in the fourth column. Two nines make eighteen, in the third column.",
+   "Three nines make twenty-seven, in the second. Four nines make thirty-six, in the first.",
+   "Could the first column start sooner? No. With fewer than four nines, you're in some other column.",
+   "And five nines? That's forty-five, back in the last column. So we have every starter."
+  ], "hold": 0.8},
+  {"id": "sol1-gaps", "lines": [
+   "Now, everything above a starter is a gap. Above nine, there's just one gap: four.",
+   "Above eighteen: three, eight and thirteen. There's our impossible thirteen!",
+   "Above twenty-seven: two, seven, twelve, seventeen and twenty-two.",
+   "Above thirty-six: one, six, eleven, sixteen, twenty-one, twenty-six and thirty-one."
+  ], "hold": 0.6},
+  {"id": "sol1-sum", "lines": [
+   "Now add each column. The steps are all equal, so the middle number is the average.",
+   "So each column's sum is its middle number, times how many gaps it has.",
+   "Eight times three is twenty-four. Twelve times five is sixty.",
+   "Sixteen times seven is one hundred twelve.",
+   "Four plus twenty-four plus sixty plus one hundred twelve is two hundred. That's choice B!"
+  ], "hold": 1.2},
+  {"id": "sol2-stop", "chapter": "Solution 2: Add all, then subtract", "lines": [
+   "Here's a second way. Add up ALL the numbers, then take away the ones that work.",
+   "But where do the gaps stop? Look: thirty-two, thirty-three, thirty-four, thirty-five and thirty-six all work.",
+   "That's five in a row. Add five to each one, again and again, and you reach every number after them.",
+   "And thirty-one? Take away zero, one, two or three nines. You get thirty-one, twenty-two, thirteen or four.",
+   "None of those is a multiple of five. So thirty-one is the last gap.",
+   "The McNugget formula agrees: five times nine, minus five, minus nine, is thirty-one."
+  ], "hold": 0.6},
+  {"id": "sol2-sum", "lines": [
+   "The middle of one to thirty-one is sixteen. Thirty-one times sixteen is four hundred ninety-six.",
+   "Now the ones that work. With no nines, we get five, ten, and so on up to thirty. That's one hundred five.",
+   "Next, one nine gives nine, fourteen, nineteen, twenty-four and twenty-nine. That's ninety-five.",
+   "Two nines: eighteen, twenty-three and twenty-eight. That's sixty-nine. Three nines: just twenty-seven.",
+   "All together, that's two hundred ninety-six.",
+   "Four hundred ninety-six minus two hundred ninety-six is two hundred. It matches!",
+   "When would you pick this one? It's a great way to double-check your columns."
+  ], "hold": 1.0},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+   "Now the traps. Choice A, one hundred sixty-nine, is what you'd get if you forgot thirty-one, the last gap.",
+   "Choice C, two hundred thirty-one, is what you'd get if you added thirty-one twice.",
+   "Choice D, two hundred fifty-six, is sixteen gaps times sixteen, the middle of one to thirty-one.",
+   "But the gaps lean toward the small numbers. Ten of them are below sixteen, and only five are above it.",
+   "Choice E, four hundred sixty-five, adds EVERY number from one to thirty, even the ones that work."
+  ], "hold": 0.8},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+   "Your turn! Now each ring scores four points or seven points.",
+   "What do all the impossible positive totals add up to?"
+  ], "hold": 0.5},
+  {"id": "try2", "kind": "pause", "lines": [
+   "How many columns do you need this time? Pause and give it a go!"
+  ], "hold": 5},
+  {"id": "variant-answer", "lines": [
+   "This time we use rows of four. The last column starts at four, so it has no gaps.",
+   "The sevens give the other three starters: seven, fourteen and twenty-one.",
+   "Above seven, the only gap is three. Above fourteen: two, six and ten.",
+   "Above twenty-one: one, five, nine, thirteen and seventeen.",
+   "Middle times how many: six times three is eighteen. Nine times five is forty-five.",
+   "Three plus eighteen plus forty-five is sixty-six. That's the answer!"
+  ], "hold": 1.0},
+  {"id": "recap", "chapter": "Recap", "lines": [
+   "Here's the big idea. Make rows as wide as the smaller score, and find each column's starter.",
+   "In each column, everything above the starter is a gap. From the starter down, everything works.",
+   "Happy solving!"
+  ], "hold": 1.5}
+ ]
+}

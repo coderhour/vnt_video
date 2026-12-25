@@ -1,0 +1,556 @@
+{
+ "fps": 30,
+ "durationInFrames": 10909,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 250,
+   "lines": [
+    {
+     "text": "This delivery robot always rolls at least two blocks before it turns or stops.",
+     "caption": "This delivery robot always rolls at least 2 blocks before it turns or stops.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/c7c7d95098a8acaa.wav",
+     "from": 0,
+     "frames": 160
+    },
+    {
+     "text": "How many routes can it take?",
+     "caption": "How many routes can it take?",
+     "file": "2026-12-25-robot-min-two-blocks/audio/f96001890442dcb6.wav",
+     "from": 170,
+     "frames": 57
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 250,
+   "frames": 627,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "The path goes from zero, zero to eight, eight. It takes sixteen steps, each one right or up.",
+     "caption": "The path goes from (0, 0) to (8, 8). It takes 16 steps, each one right or up.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/fa93dd4342f80451.wav",
+     "from": 75,
+     "frames": 253
+    },
+    {
+     "text": "A run is a longest block of steps in the same direction.",
+     "caption": "A run is a longest block of steps in the same direction.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/eff5ee33039cdc3a.wav",
+     "from": 337,
+     "frames": 115
+    },
+    {
+     "text": "How many of these paths have EVERY run at least two steps long?",
+     "caption": "How many of these paths have EVERY run at least 2 steps long?",
+     "file": "2026-12-25-robot-min-two-blocks/audio/5d9aedbeddd961cc.wav",
+     "from": 462,
+     "frames": 141
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 877,
+   "frames": 547,
+   "lines": [
+    {
+     "text": "Here's a path with six runs: three, two, two, four, three, and two steps long. It works!",
+     "caption": "Here's a path with 6 runs: 3, 2, 2, 4, 3, and 2 steps long. It works!",
+     "file": "2026-12-25-robot-min-two-blocks/audio/75b437e2256ad406.wav",
+     "from": 0,
+     "frames": 261
+    },
+    {
+     "text": "This one fails. Its third run is just a single step.",
+     "caption": "This one fails. Its third run is just a single step.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/3084466ecae87c18.wav",
+     "from": 272,
+     "frames": 125
+    },
+    {
+     "text": "The first run and the last run must follow the rule, too.",
+     "caption": "The first run and the last run must follow the rule, too.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/90e4fb17a3e41b79.wav",
+     "from": 406,
+     "frames": 117
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1424,
+   "frames": 268,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-25-robot-min-two-blocks/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 95
+    }
+   ]
+  },
+  {
+   "id": "sol1-runs",
+   "kind": "scene",
+   "chapter": "Solution 1: count the runs",
+   "from": 1692,
+   "frames": 480,
+   "lines": [
+    {
+     "text": "Instead of drawing every path, let's describe each path by its runs.",
+     "caption": "Instead of drawing every path, let's describe each path by its runs.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/e45245fbeef7b3f4.wav",
+     "from": 0,
+     "frames": 141
+    },
+    {
+     "text": "The right runs must add up to eight steps, and so must the up runs.",
+     "caption": "The right runs must add up to 8 steps, and so must the up runs.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/8103ef6a9f2a2754.wav",
+     "from": 152,
+     "frames": 154
+    },
+    {
+     "text": "So first, let's split eight into parts that are each at least two.",
+     "caption": "So first, let's split 8 into parts that are each at least 2.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/197c4225c8ba9cea.wav",
+     "from": 316,
+     "frames": 141
+    }
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2172,
+   "frames": 1364,
+   "lines": [
+    {
+     "text": "One part is just eight. That's one way.",
+     "caption": "One part is just 8. That's one way.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/02921000c2b7ea1c.wav",
+     "from": 0,
+     "frames": 89
+    },
+    {
+     "text": "For two parts, the first can be two, three, four, five, or six. That's five ways.",
+     "caption": "For 2 parts, the first can be 2, 3, 4, 5, or 6. That's 5 ways.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/d02d13e2b661382e.wav",
+     "from": 99,
+     "frames": 230
+    },
+    {
+     "text": "Order counts here. Two then six is a different path from six then two.",
+     "caption": "Order counts here. 2 then 6 is a different path from 6 then 2.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/a244e041eae67a59.wav",
+     "from": 339,
+     "frames": 161
+    },
+    {
+     "text": "For three parts, give each part two steps. That uses six, so two extra steps are left.",
+     "caption": "For 3 parts, give each part 2 steps. That uses 6, so 2 extra steps are left.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/8b9ee10d61e9fc0f.wav",
+     "from": 510,
+     "frames": 201
+    },
+    {
+     "text": "Put both extras in the same part: three ways. Or in two different parts: three more. That's six.",
+     "caption": "Put both extras in the same part: 3 ways. Or in 2 different parts: 3 more. That's 6.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/8f3f4e0d31325c86.wav",
+     "from": 721,
+     "frames": 225
+    },
+    {
+     "text": "Four parts must all be twos. That's one way. Five parts would need at least ten steps.",
+     "caption": "4 parts must all be twos. That's one way. 5 parts would need at least 10 steps.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/6ace40f4cd3952b9.wav",
+     "from": 956,
+     "frames": 207
+    },
+    {
+     "text": "So here's our table: one, five, six, one.",
+     "caption": "So here's our table: 1, 5, 6, 1.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/16ba644d53c16b78.wav",
+     "from": 1173,
+     "frames": 168
+    }
+   ]
+  },
+  {
+   "id": "sol1-same",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3536,
+   "frames": 873,
+   "lines": [
+    {
+     "text": "Right runs and up runs take turns. So their numbers are equal, or they differ by one.",
+     "caption": "Right runs and up runs take turns. So their numbers are equal, or they differ by one.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/819305f35869138a.wav",
+     "from": 0,
+     "frames": 177
+    },
+    {
+     "text": "Say there are two of each. Pick a right split, then an up split: five times five is twenty-five.",
+     "caption": "Say there are 2 of each. Pick a right split, then an up split: 5 \u00d7 5 is 25.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/afd0ff6c77942941.wav",
+     "from": 187,
+     "frames": 254
+    },
+    {
+     "text": "Do that for one, two, three, and four runs each. The sum is sixty-three.",
+     "caption": "Do that for 1, 2, 3, and 4 runs each. The sum is 63.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/9c9eed4229f13092.wav",
+     "from": 451,
+     "frames": 192
+    },
+    {
+     "text": "But each of those paths could start right OR up. So double it: one hundred twenty-six.",
+     "caption": "But each of those paths could start right OR up. So double it: 126.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/2d58bbdb74797787.wav",
+     "from": 653,
+     "frames": 197
+    }
+   ]
+  },
+  {
+   "id": "sol1-differ",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4409,
+   "frames": 947,
+   "lines": [
+    {
+     "text": "Now say there's one more right run. Then the path must start AND end going right.",
+     "caption": "Now say there's one more right run. Then the path must start AND end going right.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/94d2f1f996678f58.wav",
+     "from": 0,
+     "frames": 194
+    },
+    {
+     "text": "Two right runs and one up run: five times one is five.",
+     "caption": "2 right runs and 1 up run: 5 \u00d7 1 is 5.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/3b18a7b1448942de.wav",
+     "from": 204,
+     "frames": 135
+    },
+    {
+     "text": "Three and two: six times five is thirty. Four and three: one times six is six.",
+     "caption": "3 and 2: 6 \u00d7 5 is 30. 4 and 3: 1 \u00d7 6 is 6.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/0d2f789d6bbff2a1.wav",
+     "from": 350,
+     "frames": 233
+    },
+    {
+     "text": "Five plus thirty plus six is forty-one paths.",
+     "caption": "5 + 30 + 6 is 41 paths.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/9554e5695108a9e4.wav",
+     "from": 592,
+     "frames": 138
+    },
+    {
+     "text": "The extra run could be an up run instead. That's forty-one more, so eighty-two.",
+     "caption": "The extra run could be an up run instead. That's 41 more, so 82.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/a6a3adadec8724f1.wav",
+     "from": 741,
+     "frames": 183
+    }
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5356,
+   "frames": 263,
+   "lines": [
+    {
+     "text": "One hundred twenty-six plus eighty-two is <short pause> two hundred eight! That's choice E.",
+     "caption": "126 plus 82 is 208! That's choice E.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/74b292d40078c9fe.wav",
+     "from": 0,
+     "frames": 195
+    }
+   ]
+  },
+  {
+   "id": "sol2-corners",
+   "kind": "scene",
+   "chapter": "Solution 2: mark one kind of corner",
+   "from": 5619,
+   "frames": 940,
+   "lines": [
+    {
+     "text": "Here's a slicker way. Mark only the corners where a right run turns up.",
+     "caption": "Here's a slicker way. Mark only the corners where a right run turns up.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/9b8b06bebffb57d9.wav",
+     "from": 0,
+     "frames": 158
+    },
+    {
+     "text": "Say there are exactly two marked corners. That gives us right, up, right, up.",
+     "caption": "Say there are exactly 2 marked corners. That gives us right, up, right, up.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/38c7c12cd9231fcb.wav",
+     "from": 169,
+     "frames": 206
+    },
+    {
+     "text": "What else could fit? Only an extra up run at the START, or an extra right run at the END.",
+     "caption": "What else could fit? Only an extra up run at the START, or an extra right run at the END.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/c1ce07700cee4de9.wav",
+     "from": 385,
+     "frames": 200
+    },
+    {
+     "text": "Anywhere else, an extra run would make another marked corner.",
+     "caption": "Anywhere else, an extra run would make another marked corner.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/2fd24c24a398f2d5.wav",
+     "from": 595,
+     "frames": 112
+    },
+    {
+     "text": "So there are two or three right runs, and two or three up runs. The two choices are separate.",
+     "caption": "So there are 2 or 3 right runs, and 2 or 3 up runs. The 2 choices are separate.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/2a4de67fc573af67.wav",
+     "from": 716,
+     "frames": 200
+    }
+   ]
+  },
+  {
+   "id": "sol2-squares",
+   "kind": "scene",
+   "chapter": null,
+   "from": 6559,
+   "frames": 1242,
+   "lines": [
+    {
+     "text": "Our table says two runs give five ways, and three runs give six. That's eleven ways.",
+     "caption": "Our table says 2 runs give 5 ways, and 3 runs give 6. That's 11 ways.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/fca18de37bccff31.wav",
+     "from": 0,
+     "frames": 194
+    },
+    {
+     "text": "Eleven for right, times eleven for up, is one hundred twenty-one paths!",
+     "caption": "11 for right, times 11 for up, is 121 paths!",
+     "file": "2026-12-25-robot-min-two-blocks/audio/3c0766f97a018d4d.wav",
+     "from": 204,
+     "frames": 165
+    },
+    {
+     "text": "Now do the same for zero to four corners: one, six, eleven, seven, and one way per direction.",
+     "caption": "Now do the same for 0 to 4 corners: 1, 6, 11, 7, and 1 way per direction.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/140e587a8dcc07fb.wav",
+     "from": 379,
+     "frames": 259
+    },
+    {
+     "text": "Square each number: one, thirty-six, one hundred twenty-one, forty-nine, and one.",
+     "caption": "Square each number: 1, 36, 121, 49, and 1.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/d164713470bb60e0.wav",
+     "from": 648,
+     "frames": 252
+    },
+    {
+     "text": "Add them up, and it's two hundred eight again. It matches!",
+     "caption": "Add them up, and it's 208 again. It matches!",
+     "file": "2026-12-25-robot-min-two-blocks/audio/545a89c7ee7cf0d3.wav",
+     "from": 909,
+     "frames": 117
+    },
+    {
+     "text": "The first way goes case by case. Pick the corner way to skip the doubling step.",
+     "caption": "The first way goes case by case. Pick the corner way to skip the doubling step.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/6da0963889f89294.wav",
+     "from": 1037,
+     "frames": 151
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 7801,
+   "frames": 1086,
+   "lines": [
+    {
+     "text": "Choice A, sixty-three, has equal numbers of runs, but only the paths that start right.",
+     "caption": "Choice A, 63, has equal numbers of runs, but only the paths that start right.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/56b490acf763856c.wav",
+     "from": 0,
+     "frames": 181
+    },
+    {
+     "text": "Choice C, one hundred twenty-six, has both starts, but no paths with an extra run.",
+     "caption": "Choice C, 126, has both starts, but no paths with an extra run.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/684ff9369e455360.wav",
+     "from": 191,
+     "frames": 169
+    },
+    {
+     "text": "Choice B, eighty-two, is the opposite. It has ONLY the paths with an extra run.",
+     "caption": "Choice B, 82, is the opposite. It has ONLY the paths with an extra run.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/eba9b129a005d364.wav",
+     "from": 369,
+     "frames": 176
+    },
+    {
+     "text": "Choice D, one hundred forty-five, is sixty-three plus eighty-two. The sixty-three never got doubled.",
+     "caption": "Choice D, 145, is 63 plus 82. The 63 never got doubled.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/d070a536b128611d.wav",
+     "from": 556,
+     "frames": 191
+    },
+    {
+     "text": "So remember: with equal numbers of runs, either direction can start.",
+     "caption": "So remember: with equal numbers of runs, either direction can start.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/b4917bf3144cb5c6.wav",
+     "from": 757,
+     "frames": 144
+    },
+    {
+     "text": "With an extra run, there's no choice. The direction with more runs goes first.",
+     "caption": "With an extra run, there's no choice. The direction with more runs goes first.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/6a03581b08276da8.wav",
+     "from": 911,
+     "frames": 152
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a variant",
+   "from": 8887,
+   "frames": 358,
+   "lines": [
+    {
+     "text": "Your turn! Now the robot goes from zero, zero to six, six, in twelve steps.",
+     "caption": "Your turn! Now the robot goes from (0, 0) to (6, 6), in 12 steps.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/b9e398cec19ac956.wav",
+     "from": 0,
+     "frames": 192
+    },
+    {
+     "text": "How many paths have every run at least two steps long?",
+     "caption": "How many paths have every run at least 2 steps long?",
+     "file": "2026-12-25-robot-min-two-blocks/audio/a065144b5844e9fd.wav",
+     "from": 203,
+     "frames": 132
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 9245,
+   "frames": 241,
+   "lines": [
+    {
+     "text": "Pause the video here and give it a go!",
+     "caption": "Pause the video here and give it a go!",
+     "file": "2026-12-25-robot-min-two-blocks/audio/7189e7ab33649878.wav",
+     "from": 0,
+     "frames": 67
+    }
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "kind": "scene",
+   "chapter": null,
+   "from": 9486,
+   "frames": 963,
+   "lines": [
+    {
+     "text": "Split six: one part, one way. Two parts, three ways. Three parts, one way.",
+     "caption": "Split 6: 1 part, 1 way. 2 parts, 3 ways. 3 parts, 1 way.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/444266bb302b26c4.wav",
+     "from": 0,
+     "frames": 184
+    },
+    {
+     "text": "Equal runs: one plus nine plus one is eleven. Double it to get twenty-two.",
+     "caption": "Equal runs: 1 + 9 + 1 is 11. Double it to get 22.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/22666fe8c312c6cd.wav",
+     "from": 193,
+     "frames": 186
+    },
+    {
+     "text": "One extra right run: three plus three is six. Double it for up, and that's twelve.",
+     "caption": "One extra right run: 3 plus 3 is 6. Double it for up, and that's 12.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/a7f39637434e8b88.wav",
+     "from": 389,
+     "frames": 197
+    },
+    {
+     "text": "Twenty-two plus twelve is thirty-four paths!",
+     "caption": "22 plus 12 is 34 paths!",
+     "file": "2026-12-25-robot-min-two-blocks/audio/4e5ec04e39bb9f13.wav",
+     "from": 596,
+     "frames": 106
+    },
+    {
+     "text": "The corner way agrees: one plus sixteen plus sixteen plus one is thirty-four.",
+     "caption": "The corner way agrees: 1 + 16 + 16 + 1 is 34.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/380c66c3804758cc.wav",
+     "from": 712,
+     "frames": 182
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 10449,
+   "frames": 460,
+   "lines": [
+    {
+     "text": "Describe a path by its runs, count the splits, then combine the two directions.",
+     "caption": "Describe a path by its runs, count the splits, then combine the 2 directions.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/de7b4dd38e58fb59.wav",
+     "from": 0,
+     "frames": 171
+    },
+    {
+     "text": "And always ask which direction can start.",
+     "caption": "And always ask which direction can start.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/b07e0310d32f656b.wav",
+     "from": 181,
+     "frames": 88
+    },
+    {
+     "text": "Happy solving! Roll on, and I'll see you at the next corner.",
+     "caption": "Happy solving! Roll on, and I'll see you at the next corner.",
+     "file": "2026-12-25-robot-min-two-blocks/audio/e09aa6cf5a362087.wav",
+     "from": 280,
+     "frames": 111
+    }
+   ]
+  }
+ ]
+}

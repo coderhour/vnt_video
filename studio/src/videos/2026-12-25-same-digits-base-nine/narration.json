@@ -1,0 +1,200 @@
+{
+ "title": "Base 10 Minus Base 9: How Close? | AMC 10 Number Theory",
+ "fps": 30,
+ "captions": {
+  "The digits one, zero, zero can mean one hundred. Or they can mean eighty-one!": "The digits 1, 0, 0 can mean 100. Or they can mean 81!",
+  "Take a three-digit number with every digit at most eight.": "Take a three-digit number with every digit at most 8.",
+  "Read it in base ten. Read the same digits in base nine. Then subtract.": "Read it in base 10. Read the same digits in base 9. Then subtract.",
+  "For how many of these numbers is the difference at most sixty?": "For how many of these numbers is the difference at most 60?",
+  "In base ten, the places are worth one hundred, ten, and one.": "In base 10, the places are worth 100, 10, and 1.",
+  "In base nine, they're worth eighty-one, nine, and one. Its digits only go up to eight.": "In base 9, they're worth 81, 9, and 1. Its digits only go up to 8.",
+  "Take the digits two, five, seven. In base ten, that's two hundred fifty-seven.": "Take the digits 2, 5, 7. In base 10, that's 257.",
+  "In base nine, it's two eighty-ones, five nines, and seven ones. That's two hundred fourteen.": "In base 9, it's two 81s, five 9s, and seven 1s. That's 214.",
+  "The difference is forty-three. That's at most sixty, so this number counts!": "The difference is 43. That's at most 60, so this number counts!",
+  "The middle digit counts tens in one base and nines in the other. Each one of them adds one to the gap.": "The middle digit counts 10s in one base and 9s in the other. Each of them adds 1 to the gap.",
+  "The first digit counts hundreds or eighty-ones. Each one of them adds nineteen.": "The first digit counts 100s or 81s. Each of them adds 19.",
+  "So the gap is nineteen times the first digit, plus the middle digit.": "So the gap is 19 times the first digit, plus the middle digit.",
+  "Test it on two, five, seven. Thirty-eight plus five is forty-three. It works!": "Test it on 2, 5, 7. 38 + 5 is 43. It works!",
+  "Now let's go through the first digit. It can't be zero, or we wouldn't have a three-digit number.": "Now let's go through the first digit. It can't be 0, or we wouldn't have a three-digit number.",
+  "If it's one, the biggest gap is nineteen plus eight, which is twenty-seven.": "If it's 1, the biggest gap is 19 + 8, which is 27.",
+  "That's fine! So all nine middle digits work, from zero to eight.": "That's fine! So all nine middle digits work, from 0 to 8.",
+  "If it's two, the biggest gap is thirty-eight plus eight, forty-six. All nine work again.": "If it's 2, the biggest gap is 38 + 8, 46. All nine work again.",
+  "If it's three, we start at fifty-seven. Careful, sixty is close!": "If it's 3, we start at 57. Careful, 60 is close!",
+  "We can add at most three. So the middle digit is zero, one, two, or three. That's four choices.": "We can add at most 3. So the middle digit is 0, 1, 2, or 3. That's four choices.",
+  "If it's four, the gap starts at seventy-six. Too big! Larger first digits are even worse.": "If it's 4, the gap starts at 76. Too big! Larger first digits are even worse.",
+  "Nine plus nine plus four is twenty-two. That's how many pairs we have for the first two digits.": "9 + 9 + 4 is 22. That's how many pairs we have for the first two digits.",
+  "The last digit dropped out, so it's free. Zero to eight gives nine choices for every pair.": "The last digit dropped out, so it's free. 0 to 8 gives nine choices for every pair.",
+  "Twenty-two times nine is one hundred ninety-eight. That's choice C!": "22 × 9 is 198. That's choice C!",
+  "When the first digit goes up, we gain nineteen. The middle digit can lose at most eight.": "When the first digit goes up, we gain 19. The middle digit can lose at most 8.",
+  "So the numbers that work all come first. The last one is three, three, eight, with a gap of sixty.": "So the numbers that work all come first. The last one is 338, with a gap of 60.",
+  "We never use the digit nine, so next comes three, four, zero. That's the first one that fails.": "We never use the digit 9, so next comes 340. That's the first one that fails.",
+  "Only the digits zero to eight, in order? That's just counting in base nine!": "Only the digits 0 to 8, in order? That's just counting in base 9!",
+  "For three, four, zero, that's three eighty-ones plus four nines. Two hundred seventy-nine come before it.": "For 340, that's three 81s plus four 9s. So 279 numbers come before it.",
+  "But eighty-one of those come before one, zero, zero. They have fewer than three digits, so take them out.": "But 81 of those come before 100. They have fewer than three digits, so take them out.",
+  "Two hundred seventy-nine minus eighty-one is one hundred ninety-eight. It matches!": "279 − 81 is 198. It matches!",
+  "Every wrong choice can come from one row: the one where the first digit is three.": "Every wrong choice can come from one row: the one where the first digit is 3.",
+  "Choice B: one hundred eighty-nine. You'd get it if you stopped at a middle digit of two.": "Choice B: 189. You'd get it if you stopped at a middle digit of 2.",
+  "But three gives a gap of exactly sixty. And at most sixty includes sixty!": "But 3 gives a gap of exactly 60. And \"at most 60\" includes 60!",
+  "Choice A: one hundred eighty. You'd get it if you also forgot that the middle digit can be zero.": "Choice A: 180. You'd get it if you also forgot that the middle digit can be 0.",
+  "Choice D: two hundred seven. You'd get it if you let four in. But that gap is sixty-one.": "Choice D: 207. You'd get it if you let 4 in. But that gap is 61.",
+  "Choice E: two hundred sixteen. You'd get it if you let five in as well. That gap is sixty-two.": "Choice E: 216. You'd get it if you let 5 in as well. That gap is 62.",
+  "Your turn! Now every digit is at most seven, and we subtract the base eight reading.": "Your turn! Now every digit is at most 7, and we subtract the base 8 reading.",
+  "For how many three-digit numbers is the difference at most eighty?": "For how many three-digit numbers is the difference at most 80?",
+  "In base eight, the places are worth sixty-four, eight, and one.": "In base 8, the places are worth 64, 8, and 1.",
+  "So the gap is thirty-six times the first digit, plus two times the middle digit.": "So the gap is 36 times the first digit, plus 2 times the middle digit.",
+  "If the first digit is one, the biggest gap is thirty-six plus fourteen, fifty. All eight middle digits work.": "If the first digit is 1, the biggest gap is 36 + 14, 50. All eight middle digits work.",
+  "If it's two, we start at seventy-two. We can add at most eight, so the middle digit is zero to four.": "If it's 2, we start at 72. We can add at most 8, so the middle digit is 0 to 4.",
+  "If it's three, the gap starts at one hundred eight. Too big!": "If it's 3, the gap starts at 108. Too big!",
+  "Eight plus five is thirteen pairs. Times eight last digits, that's one hundred four!": "8 + 5 is 13 pairs. Times 8 last digits, that's 104!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The digits one, zero, zero can mean one hundred. Or they can mean eighty-one!",
+    "It depends on the base you read them in."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Take a three-digit number with every digit at most eight.",
+    "Read it in base ten. Read the same digits in base nine. Then subtract.",
+    "For how many of these numbers is the difference at most sixty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "In base ten, the places are worth one hundred, ten, and one.",
+    "In base nine, they're worth eighty-one, nine, and one. Its digits only go up to eight.",
+    "Take the digits two, five, seven. In base ten, that's two hundred fifty-seven.",
+    "In base nine, it's two eighty-ones, five nines, and seven ones. That's two hundred fourteen.",
+    "The difference is forty-three. That's at most sixty, so this number counts!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gap",
+   "chapter": "Solution 1: subtract by place",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's compare the two readings one place at a time.",
+    "The last digit counts ones in both bases. So it cancels, whatever it is!",
+    "The middle digit counts tens in one base and nines in the other. Each one of them adds one to the gap.",
+    "The first digit counts hundreds or eighty-ones. Each one of them adds nineteen.",
+    "So the gap is nineteen times the first digit, plus the middle digit.",
+    "Test it on two, five, seven. Thirty-eight plus five is forty-three. It works!"
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 0.5,
+   "lines": [
+    "Now let's go through the first digit. It can't be zero, or we wouldn't have a three-digit number.",
+    "If it's one, the biggest gap is nineteen plus eight, which is twenty-seven.",
+    "That's fine! So all nine middle digits work, from zero to eight.",
+    "If it's two, the biggest gap is thirty-eight plus eight, forty-six. All nine work again.",
+    "If it's three, we start at fifty-seven. Careful, sixty is close!",
+    "We can add at most three. So the middle digit is zero, one, two, or three. That's four choices.",
+    "If it's four, the gap starts at seventy-six. Too big! Larger first digits are even worse."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.5,
+   "lines": [
+    "Nine plus nine plus four is twenty-two. That's how many pairs we have for the first two digits.",
+    "The last digit dropped out, so it's free. Zero to eight gives nine choices for every pair.",
+    "Twenty-two times nine is one hundred ninety-eight. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2-line",
+   "chapter": "Solution 2: count in base nine",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Let's line up all the numbers we're allowed to use, from smallest to largest.",
+    "As we move along the line, the gap never gets smaller.",
+    "When the first digit goes up, we gain nineteen. The middle digit can lose at most eight.",
+    "So the numbers that work all come first. The last one is three, three, eight, with a gap of sixty.",
+    "We never use the digit nine, so next comes three, four, zero. That's the first one that fails."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "Only the digits zero to eight, in order? That's just counting in base nine!",
+    "So a number's base nine value tells us how many numbers come before it, starting from zero.",
+    "For three, four, zero, that's three eighty-ones plus four nines. Two hundred seventy-nine come before it.",
+    "But eighty-one of those come before one, zero, zero. They have fewer than three digits, so take them out.",
+    "Two hundred seventy-nine minus eighty-one is one hundred ninety-eight. It matches!",
+    "Pick this way when the numbers that work form one unbroken run."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Every wrong choice can come from one row: the one where the first digit is three.",
+    "Choice B: one hundred eighty-nine. You'd get it if you stopped at a middle digit of two.",
+    "But three gives a gap of exactly sixty. And at most sixty includes sixty!",
+    "Choice A: one hundred eighty. You'd get it if you also forgot that the middle digit can be zero.",
+    "Choice D: two hundred seven. You'd get it if you let four in. But that gap is sixty-one.",
+    "Choice E: two hundred sixteen. You'd get it if you let five in as well. That gap is sixty-two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now every digit is at most seven, and we subtract the base eight reading.",
+    "For how many three-digit numbers is the difference at most eighty?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause here, and find the gap for each place first!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.5,
+   "lines": [
+    "In base eight, the places are worth sixty-four, eight, and one.",
+    "So the gap is thirty-six times the first digit, plus two times the middle digit.",
+    "If the first digit is one, the biggest gap is thirty-six plus fourteen, fifty. All eight middle digits work.",
+    "If it's two, we start at seventy-two. We can add at most eight, so the middle digit is zero to four.",
+    "If it's three, the gap starts at one hundred eight. Too big!",
+    "Eight plus five is thirteen pairs. Times eight last digits, that's one hundred four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "When the same digits are read in two bases, subtract place by place.",
+    "Count the digits that stay within the limit, then multiply by the choices for the free digit.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Angles Go Up by 1: How Many Sides? | AMC 10 Polygons",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Start with the smallest turns: one, two, three, and so on. Let's try going up to twenty-six.": "Start with the smallest turns: 1, 2, 3, and so on. Let's try going up to 26.",
+  "Pair the ends. One plus twenty-six is twenty-seven, and there are thirteen pairs.": "Pair the ends. 1 + 26 = 27, and there are 13 pairs.",
+  "Now sixteen. One to sixteen is eight pairs of seventeen: one hundred thirty-six.": "Now 16. 1 to 16 is 8 pairs of 17: 136.",
+  "Five sides can work. We want the MOST sides that can work.": "Five sides can work. We want the MOST sides that can work.",
+  "Nine degrees can't give twenty-six turns even one degree each. So twenty-six fails.": "9 degrees can't give 26 turns even 1 degree each. So 26 fails.",
+  "Two rows make seven hundred twenty. There's one column per side, so sides times column total is seven hundred twenty.": "Two rows make 720. There's one column per side, so sides × column total = 720.",
+  "Each column total is first plus last. And the last number is the first, plus one less than the number of sides.": "Each column total is first + last. And last = first + (sides − 1).",
+  "So it's two firsts, an even number, plus one less than the sides. That makes one of our two numbers odd, and one even.": "So it's 2 × first, an even number, plus (sides − 1). One of our two numbers is odd, and one is even.",
+  "Now break up seven hundred twenty. It's sixteen times forty-five, and forty-five is odd.": "Now break up 720. It's 16 × 45, and 45 is odd.",
+  "But with sixteen sides, the average turn is twenty-two and a half, right between two whole numbers.": "But with 16 sides, the average turn is 22½, right between two whole numbers.",
+  "The first eighteen odd numbers go from one to thirty-five. Nine pairs of thirty-six make three hundred twenty-four.": "The first 18 odd numbers go from 1 to 35. Nine pairs of 36 make 324.",
+  "The next one is thirty-seven. That makes three hundred sixty-one, just ONE degree too many!": "The next one is 37. That makes 361, just ONE degree too many!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "The tempting answer is twenty-six sides. It's wrong!",
+   "It misses by just nine degrees. So where's the trap?"]},
+  {"id": "question", "hold": 0.6, "lines": [
+   "The interior angles of a convex polygon are consecutive whole numbers of degrees.",
+   "What is the largest possible number of sides?",
+   "Is it nine, fifteen, sixteen, twenty-five or twenty-six?",
+   "Hi, I'm Vantee."]},
+  {"id": "asked", "hold": 0.6, "lines": [
+   "Consecutive means the angles go up by one, like in this five-sided shape. They can sit in any order.",
+   "Convex means no dents: every inside angle is less than one hundred eighty degrees.",
+   "Five sides can work. We want the MOST sides that can work."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-turn", "chapter": "Solution 1: share the leftover", "hold": 0.8, "lines": [
+   "Welcome back! Let's walk around the shape, and turn at every corner.",
+   "Each turn and its inside angle make a straight line, one hundred eighty degrees.",
+   "So when the inside angles go up by one, the turns go down by one. The turns are consecutive too!",
+   "One trip around is one full spin. So all the turns add up to three hundred sixty degrees.",
+   "And with no dents, every turn is at least one degree."]},
+  {"id": "sol1-cap", "hold": 1, "lines": [
+   "So here's our new puzzle. What's the longest run of consecutive whole numbers that adds to three hundred sixty?",
+   "Start with the smallest turns: one, two, three, and so on. Let's try going up to twenty-six.",
+   "Pair the ends. One plus twenty-six is twenty-seven, and there are thirteen pairs.",
+   "That's three hundred fifty-one. Add a turn of twenty-seven, and we go past three hundred sixty.",
+   "So twenty-six is the limit. But we still need nine more degrees!"]},
+  {"id": "sol1-share", "hold": 0.8, "lines": [
+   "Could one turn take all nine degrees? No! Then the turns aren't consecutive anymore.",
+   "The whole run has to move up together. Every turn grows by the same amount.",
+   "Nine degrees can't give twenty-six turns even one degree each. So twenty-six fails.",
+   "That's our test: the leftover must split evenly among all the turns."]},
+  {"id": "sol1-list", "hold": 1.5, "lines": [
+   "Now let's work down. Drop the twenty-six, and twenty-five turns have thirty-five left over. Not even!",
+   "Twenty-four turns leave sixty. That's two each, with twelve extra. No!",
+   "Keep going down to seventeen. Every one of them has some extra degrees.",
+   "Now sixteen. One to sixteen is eight pairs of seventeen: one hundred thirty-six.",
+   "That leaves two hundred twenty-four. Split it sixteen ways, and it's exactly fourteen each!",
+   "So the turns run from fifteen up to thirty, and the inside angles from one hundred fifty to one hundred sixty-five.",
+   "The largest possible number of sides is sixteen, choice C!"]},
+  {"id": "sol2-pairs", "chapter": "Solution 2: odd meets even", "hold": 1, "lines": [
+   "Want to skip the long list? Put the turn angles in a row, then again backward below.",
+   "The top row goes up by one, and the bottom row goes down by one. So every column total is the same.",
+   "Two rows make seven hundred twenty. There's one column per side, so sides times column total is seven hundred twenty.",
+   "Each column total is first plus last. And the last number is the first, plus one less than the number of sides.",
+   "So it's two firsts, an even number, plus one less than the sides. That makes one of our two numbers odd, and one even."]},
+  {"id": "sol2-solve", "hold": 1.5, "lines": [
+   "Now break up seven hundred twenty. It's sixteen times forty-five, and forty-five is odd.",
+   "Sixteen is all twos, and an odd number can't hold any twos. So the even number is a multiple of sixteen.",
+   "We know the limit is twenty-six sides. So if the sides are even, sixteen is the only choice.",
+   "If the sides are odd, they must divide forty-five. The best we can do is fifteen.",
+   "Sixteen wins again! Pick this way when the total is big and the list gets long."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+   "Choice A, nine, really works, with turns from thirty-six to forty-four. But it isn't the most.",
+   "Choice B, fifteen, works too. You'd stop there if you thought the average turn must be whole.",
+   "But with sixteen sides, the average turn is twenty-two and a half, right between two whole numbers.",
+   "Choice D, twenty-five, is what you'd get from the turns two to twenty-six. They're ten degrees short.",
+   "Choice E, twenty-six, stops just under three hundred sixty. We must land on it EXACTLY."]},
+  {"id": "variant-q", "chapter": "Your turn: odd angles only", "hold": 0.6, "lines": [
+   "Your turn! Now the interior angles of a convex polygon are consecutive ODD numbers of degrees.",
+   "What is the largest possible number of sides?"]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause here, and remember to share the leftover!"]},
+  {"id": "variant-a", "hold": 1.5, "lines": [
+   "One hundred eighty minus an odd number is odd. So the turns are consecutive odd numbers too.",
+   "The first eighteen odd numbers go from one to thirty-five. Nine pairs of thirty-six make three hundred twenty-four.",
+   "The next one is thirty-seven. That makes three hundred sixty-one, just ONE degree too many!",
+   "So eighteen is the limit. We have thirty-six degrees left, and that's exactly two each.",
+   "The turns run from three to thirty-seven, all odd. So eighteen sides is the most!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+   "The big idea: walk around any convex polygon, and the turns add to three hundred sixty degrees.",
+   "Consecutive turns must grow together. So being close isn't enough: the leftover has to split evenly.",
+   "Keep exploring!"]}
+ ]
+}

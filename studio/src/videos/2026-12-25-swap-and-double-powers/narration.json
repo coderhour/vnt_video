@@ -1,0 +1,233 @@
+{
+ "title": "aᵇ = b²ᵃ: Can You Find Every Pair? | AMC 10 Exponents",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 10-style question. The whole numbers a and b are both bigger than one.": "Here's an AMC 10-style question. The whole numbers a and b are both bigger than 1.",
+  "a to the power b equals b to the power two a.": "aᵇ = b²ᵃ.",
+  "Add up a plus b over every pair that works. What's the total?": "Add up a + b over every pair that works. What's the total?",
+  "Our guess was the pair a equals two, b equals twenty. Two to the twentieth is over a million.": "Our guess was the pair a = 2, b = 20. 2²⁰ is over a million.",
+  "Twenty to the fourth is just one hundred sixty thousand. So two to the twentieth wins. No tie!": "20⁴ is just 160,000. So 2²⁰ wins. No tie!",
+  "Welcome back! Two unknowns is a lot. Let's see if one number is a multiple of the other.": "Welcome back! Two unknowns is a lot. Let's see if one number is a multiple of the other.",
+  "Suppose b is at least two a. Then a to the power two a divides the left side.": "Suppose b is at least 2a. Then a²ᵃ divides the left side.",
+  "The two sides are equal, so it also divides the right side, b to the power two a.": "The two sides are equal, so it also divides the right side, b²ᵃ.",
+  "So b is k times a, for some whole number k.": "So b = k × a, for some whole number k.",
+  "What if b is smaller than two a? Then the same idea flips, and b divides a.": "What if b is smaller than 2a? Then the same idea flips, and b divides a.",
+  "Write a as m times b. Then the equation shrinks to m times b equals b to the power of two times m.": "Write a = m × b. Then the equation shrinks to m × b = b²ᵐ.",
+  "Divide by b, and m equals b to the power of two times m, minus one.": "Divide by b, and m = b²ᵐ⁻¹.",
+  "But b is at least two, so that power is always bigger than m. No pairs here!": "But b is at least 2, so that power is always bigger than m. No pairs here!",
+  "Put k times a in place of b. The left side is a to the k, all to the power a.": "Put k × a in place of b. The left side is (aᵏ)ᵃ.",
+  "The right side is k times a, squared, all to the power a.": "The right side is ((ka)²)ᵃ.",
+  "The outside exponents match, so the insides match: a to the k equals k squared times a squared.": "The outside exponents match, so the insides match: aᵏ = k² × a².",
+  "Let's test k. If k is one, then a equals a squared, so a is one. Too small!": "Let's test k. If k = 1, then a = a², so a = 1. Too small!",
+  "If k is two, then a squared equals four times a squared. Impossible!": "If k = 2, then a² = 4 × a². Impossible!",
+  "From three on, divide by a squared: a to the power k minus two equals k squared.": "From 3 on, divide by a²: aᵏ⁻² = k².",
+  "k equals three: a is nine, so b is twenty-seven. Our first pair!": "k = 3: a is 9, so b is 27. Our first pair!",
+  "k equals four: a squared is sixteen, so a is four and b is sixteen. Pair two!": "k = 4: a² = 16, so a is 4 and b is 16. Pair two!",
+  "k equals five: a cubed is twenty-five. But two cubed is eight, and three cubed is twenty-seven. That fails.": "k = 5: a³ = 25. But 2³ = 8, and 3³ = 27. That fails.",
+  "k equals six needs a fourth power equal to thirty-six. k equals seven needs a fifth power equal to forty-nine. No and no.": "k = 6 needs a⁴ = 36. k = 7 needs a⁵ = 49. No and no.",
+  "Don't stop yet! k equals eight: a to the sixth is sixty-four. So a is two, and b is sixteen!": "Don't stop yet! k = 8: a⁶ = 64. So a is 2, and b is 16!",
+  "k equals nine: even two to the seventh is one hundred twenty-eight. That's past eighty-one.": "k = 9: even 2⁷ is 128. That's past 81.",
+  "After that, each step at least doubles the left side, and k squared can't keep up. We can stop!": "After that, each step at least doubles the left side, and k² can't keep up. We can stop!",
+  "Quick check: nine to the twenty-seventh and twenty-seven to the eighteenth are both three to the fifty-fourth!": "Quick check: 9²⁷ and 27¹⁸ are both 3⁵⁴!",
+  "Thirty-six, plus twenty, plus eighteen makes seventy-four. The answer is choice E!": "36 + 20 + 18 = 74. The answer is choice E!",
+  "Look at our pairs. Nine and twenty-seven are powers of three. The others are powers of two. Was that luck?": "Look at our pairs. 9 and 27 are powers of 3. The others are powers of 2. Was that luck?",
+  "No! For any prime, its copies in a, times b, equal its copies in b, times two a.": "No! For any prime: (copies in a) × b = (copies in b) × 2a.",
+  "Say a is n to the x. b is bigger, so call it n to the x plus h.": "Say a = nˣ. b is bigger, so call it nˣ⁺ʰ.",
+  "Match the exponents and divide by a. Then x times n to the power h equals two x plus two h.": "Match the exponents and divide by a. Then x × nʰ = 2x + 2h.",
+  "Take away two x: x times the bracket, n to the h minus two, equals two h.": "Take away 2x: x(nʰ − 2) = 2h.",
+  "If h is one, n is three or four. That's nine and twenty-seven, and four and sixteen.": "If h = 1, n is 3 or 4. That's 9 and 27, and 4 and 16.",
+  "If h is two, n is two. That's four and sixteen again, so count it once.": "If h = 2, n is 2. That's 4 and 16 again, so count it once.",
+  "If h is three, n is two: two and sixteen. From four on, the bracket is bigger than two h.": "If h = 3, n is 2: 2 and 16. From 4 on, the bracket is bigger than 2h.",
+  "Same three pairs! Testing k is quicker, but the shared base shows WHY they look alike.": "Same three pairs! Testing k is quicker, but the shared base shows WHY they look alike.",
+  "Choice D, fifty-six, is what you get if you stop testing at k equals four. Two and sixteen is lost.": "Choice D, 56, is what you get if you stop testing at k = 4. 2 and 16 is lost.",
+  "Choice B, thirty-eight, tries only powers of two. Nine and twenty-seven is lost.": "Choice B, 38, tries only powers of 2. 9 and 27 is lost.",
+  "Choice C, fifty-four, misses four and sixteen.": "Choice C, 54, misses 4 and 16.",
+  "Choice A, eighteen, is just one pair, two and sixteen. It loses the other two!": "Choice A, 18, is just one pair, 2 and 16. It loses the other two!",
+  "Your turn! This time, a to the b equals b to the a.": "Your turn! This time, aᵇ = bᵃ.",
+  "Both are whole numbers bigger than one, and a is smaller than b. Find every pair.": "Both are whole numbers bigger than 1, and a is smaller than b. Find every pair.",
+  "Here b is bigger, so a to the a divides both sides. Again, b is k times a.": "Here b is bigger, so aᵃ divides both sides. Again, b = k × a.",
+  "The insides say a to the k equals k times a. So a to the power k minus one equals k.": "The insides say aᵏ = k × a. So aᵏ⁻¹ = k.",
+  "k equals two: a is two, and b is four. Two to the fourth and four squared are both sixteen!": "k = 2: a is 2, and b is 4. 2⁴ and 4² are both 16!",
+  "From three on, even two to the k minus one is bigger than k. So two and four is the ONLY pair!": "From 3 on, even 2ᵏ⁻¹ is bigger than k. So 2 and 4 is the ONLY pair!",
+  "When two powers are equal, make the exponents match. Then compare what's inside.": "When two powers are equal, make the exponents match. Then compare what's inside.",
+  "Which is bigger: two to the twentieth, or twenty to the fourth?": "Which is bigger: 2²⁰ or 20⁴?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Which is bigger: two to the twentieth, or twenty to the fourth?",
+    "When can powers like these tie?"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's an AMC 10-style question. The whole numbers a and b are both bigger than one.",
+    "a to the power b equals b to the power two a.",
+    "Add up a plus b over every pair that works. What's the total?",
+    "Is it eighteen, thirty-eight, fifty-four, fifty-six, or seventy-four?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Our guess was the pair a equals two, b equals twenty. Two to the twentieth is over a million.",
+    "Twenty to the fourth is just one hundred sixty thousand. So two to the twentieth wins. No tie!",
+    "We need EVERY pair that does tie, and then one grand total."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-fit",
+   "chapter": "Solution 1: one is a multiple",
+   "lines": [
+    "Welcome back! Two unknowns is a lot. Let's see if one number is a multiple of the other.",
+    "Suppose b is at least two a. Then a to the power two a divides the left side.",
+    "The two sides are equal, so it also divides the right side, b to the power two a.",
+    "Same exponent on both! Check prime by prime, and a itself must divide b.",
+    "So b is k times a, for some whole number k."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-other",
+   "lines": [
+    "What if b is smaller than two a? Then the same idea flips, and b divides a.",
+    "Write a as m times b. Then the equation shrinks to m times b equals b to the power of two times m.",
+    "Divide by b, and m equals b to the power of two times m, minus one.",
+    "But b is at least two, so that power is always bigger than m. No pairs here!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-equation",
+   "lines": [
+    "Put k times a in place of b. The left side is a to the k, all to the power a.",
+    "The right side is k times a, squared, all to the power a.",
+    "The outside exponents match, so the insides match: a to the k equals k squared times a squared."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-small",
+   "lines": [
+    "Let's test k. If k is one, then a equals a squared, so a is one. Too small!",
+    "If k is two, then a squared equals four times a squared. Impossible!",
+    "From three on, divide by a squared: a to the power k minus two equals k squared."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-test",
+   "lines": [
+    "k equals three: a is nine, so b is twenty-seven. Our first pair!",
+    "k equals four: a squared is sixteen, so a is four and b is sixteen. Pair two!",
+    "k equals five: a cubed is twenty-five. But two cubed is eight, and three cubed is twenty-seven. That fails.",
+    "k equals six needs a fourth power equal to thirty-six. k equals seven needs a fifth power equal to forty-nine. No and no.",
+    "Don't stop yet! k equals eight: a to the sixth is sixty-four. So a is two, and b is sixteen!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-stop",
+   "lines": [
+    "k equals nine: even two to the seventh is one hundred twenty-eight. That's past eighty-one.",
+    "After that, each step at least doubles the left side, and k squared can't keep up. We can stop!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-sum",
+   "lines": [
+    "Quick check: nine to the twenty-seventh and twenty-seven to the eighteenth are both three to the fifty-fourth!",
+    "Thirty-six, plus twenty, plus eighteen makes seventy-four. The answer is choice E!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-base",
+   "chapter": "Solution 2: one shared base",
+   "lines": [
+    "Look at our pairs. Nine and twenty-seven are powers of three. The others are powers of two. Was that luck?",
+    "No! For any prime, its copies in a, times b, equal its copies in b, times two a.",
+    "So every prime shows the same ratio of copies. That forces one shared base, n.",
+    "Say a is n to the x. b is bigger, so call it n to the x plus h."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-solve",
+   "lines": [
+    "Match the exponents and divide by a. Then x times n to the power h equals two x plus two h.",
+    "Take away two x: x times the bracket, n to the h minus two, equals two h.",
+    "If h is one, n is three or four. That's nine and twenty-seven, and four and sixteen.",
+    "If h is two, n is two. That's four and sixteen again, so count it once.",
+    "If h is three, n is two: two and sixteen. From four on, the bracket is bigger than two h.",
+    "Same three pairs! Testing k is quicker, but the shared base shows WHY they look alike."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, fifty-six, is what you get if you stop testing at k equals four. Two and sixteen is lost.",
+    "Choice B, thirty-eight, tries only powers of two. Nine and twenty-seven is lost.",
+    "Choice C, fifty-four, misses four and sixteen.",
+    "Choice A, eighteen, is just one pair, two and sixteen. It loses the other two!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! This time, a to the b equals b to the a.",
+    "Both are whole numbers bigger than one, and a is smaller than b. Find every pair."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause here, and test k again!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-a",
+   "lines": [
+    "Here b is bigger, so a to the a divides both sides. Again, b is k times a.",
+    "The insides say a to the k equals k times a. So a to the power k minus one equals k.",
+    "k equals two: a is two, and b is four. Two to the fourth and four squared are both sixteen!",
+    "From three on, even two to the k minus one is bigger than k. So two and four is the ONLY pair!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When two powers are equal, make the exponents match. Then compare what's inside.",
+    "Test the small cases, and don't stop until you know why nothing bigger can work.",
+    "Now go try the variant again without me!"
+   ],
+   "hold": 2
+  }
+ ]
+}

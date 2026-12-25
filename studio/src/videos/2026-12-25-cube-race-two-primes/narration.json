@@ -1,0 +1,201 @@
+{
+ "title": "Square vs Cube: How Many Prime Pairs? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two primes, p and q, are hiding in this equation.": "Two primes, p and q, are hiding in this equation.",
+  "q squared minus q equals p cubed minus p.": "q² − q = p³ − p.",
+  "Your choices are zero, one, two, three, or four.": "Your choices are 0, 1, 2, 3, or 4.",
+  "Both must be prime. A prime has exactly two factors: one and itself.": "Both must be prime. A prime has exactly two factors: 1 and itself.",
+  "Welcome back! Let's test small primes for p. Two cubed is eight, minus two is six.": "Welcome back! Let's test small primes for p. 2³ = 8, and 8 − 2 = 6.",
+  "Now q squared minus q must be six. Nine minus three is six, so q equals three works!": "Now q² − q must be 6. And 9 − 3 = 6, so q = 3 works!",
+  "Next, let p equal three. Twenty-seven minus three is twenty-four.": "Next, let p = 3. 27 − 3 = 24.",
+  "But when q is five, we get twenty. When q is seven, we get forty-two. We jumped over it!": "But q = 5 gives 20, and q = 7 gives 42. We jumped over it!",
+  "When p is five, we need one hundred twenty. But eleven gives one hundred ten, and thirteen gives one hundred fifty-six.": "When p = 5, we need 120. But q\u00a0=\u00a011 gives 110, and q\u00a0=\u00a013 gives 156.",
+  "Let's factor both sides. On the left, take out q. That leaves q times q minus one.": "Let's factor both sides. On the left, take out q: q(q − 1).",
+  "On the right, take out p. That leaves p squared minus one, which is p minus one, times p plus one.": "On the right, take out p. That leaves p² − 1 = (p − 1)(p + 1).",
+  "So the right side is three neighbors multiplied: p minus one, p, and p plus one.": "So the right side is three neighbors multiplied: p − 1, p, and p + 1.",
+  "Test it with our pair. Three times two is six, and one times two times three is six!": "Test it with our pair. 3 × 2 = 6, and 1 × 2 × 3 = 6!",
+  "Here's the key. q divides the left side, so q divides the product of the three neighbors too.": "Here's the key. q divides the left side, so q divides the product of the three neighbors too.",
+  "Some numbers can split up to do that. Six divides three times four, but it doesn't divide three, and it doesn't divide four.": "Some numbers split up to do that. 6 divides 3 × 4, but it doesn't divide 3 or 4.",
+  "And a divisor of a positive number is never bigger than that number. So q is at most p plus one.": "A divisor of a positive number is never bigger than that number. So q is at most p + 1.",
+  "If q is at most p plus one, then q minus one is at most p.": "If q is at most p + 1, then q − 1 is at most p.",
+  "So the left side is at most p plus one, times p.": "So the left side is at most (p + 1) × p.",
+  "The right side has those same two factors. But it's also multiplied by p minus one!": "The right side has those same two factors. But it's also multiplied by p − 1!",
+  "When p is five, the left side is at most thirty. But the right side is thirty times four!": "When p = 5, the left side is at most 30. But the right side is 30 × 4!",
+  "For the sides to be equal, p minus one can't be more than one. So p can't be more than two.": "For the sides to be equal, p − 1 can't be more than 1. So p can't be more than 2.",
+  "The only prime that small is two. And then q times q minus one is six, so q is three.": "The only prime that small is 2. Then q(q − 1) = 6, so q = 3.",
+  "Just one pair: two and three. The answer is B, one!": "Just one pair: (2, 3). The answer is B, 1!",
+  "If q were equal to p, the left side would be p times p minus one.": "If q were equal to p, the left side would be p(p − 1).",
+  "But the right side also has the factor p plus one. That makes it at least three times as big!": "But the right side also has the factor p\u00a0+\u00a01. That makes it at least 3 times as big!",
+  "From solution one, q is at most p plus one. But it's also bigger than p. So q IS p plus one!": "From solution 1, q is at most p + 1. But it's also bigger than p. So q IS p + 1!",
+  "Two primes, side by side! One of any two neighbors is even, and the only even prime is two.": "Two primes, side by side! One of any two neighbors is even, and the only even prime is 2.",
+  "Its neighbors are one and three, and one isn't prime. So it's two and three, the pair that worked!": "Its neighbors are 1 and 3, and 1 isn't prime. So it's 2 and 3, the pair that worked!",
+  "Choice A, zero, is what you'd get if you crossed out p equals two with all the other primes.": "Choice A, 0, is what you'd get if you crossed out p = 2 with all the other primes.",
+  "Choice C, two, is what you'd get if you also counted one and one. It fits, but one is not a prime.": "Choice C, 2, is what you'd get if you also counted (1, 1). It fits, but 1 is not a prime.",
+  "Choice D, three, is what you'd get if you added six and fifteen too. Both sides are two hundred ten!": "Choice D, 3, is what you'd get if you added (6, 15) too. Both sides are 210!",
+  "But fifteen isn't prime, so it can split up: a three from the six, and a five from the five. It jumps over our cap!": "But 15 isn't prime, so it can split up: a 3 from the 6, and a 5 from the 5. It jumps over our cap!",
+  "Choice E, four, is what you'd get if you even let in one and zero. Zero isn't a prime either.": "Choice E, 4, is what you'd get if you even let in (1, 0). Zero isn't a prime either.",
+  "Your turn! This time, six times the quantity q squared minus q equals p cubed minus p.": "Your turn! This time, 6(q² − q) = p³ − p.",
+  "The right side is the same three neighbors, so the cap still works: q is at most p plus one.": "The right side is the same three neighbors, so the cap still works: q is at most p + 1.",
+  "So the left side is at most six times p plus one, times p. That means p minus one is at most six.": "So the left side is at most 6(p\u00a0+\u00a01)p. That means p\u00a0−\u00a01 is at most 6.",
+  "Then p is at most seven. Only four primes to test: two, three, five, and seven!": "Then p is at most 7. Only four primes to test: 2, 3, 5, and 7!",
+  "Divide each right side by six. We get one, four, twenty, and fifty-six. Those must equal q times q minus one.": "Divide each right side by 6. We get 1, 4, 20, and 56. Those must equal q(q − 1).",
+  "One and four don't work. When q is two we get two, and when q is three we jump to six.": "1 and 4 don't work. q = 2 gives 2, and q = 3 jumps to 6.",
+  "Fifty-six is eight times seven. So close, but eight is not a prime!": "56 = 8 × 7. So close, but 8 is not a prime!",
+  "And twenty is five times four, so q is five. The only pair is five and five. Yes, they can match!": "And 20 = 5 × 4, so q = 5. The only pair is (5, 5). Yes, they can match!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two primes, p and q, are hiding in this equation.",
+    "Which one is bigger? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "q squared minus q equals p cubed minus p.",
+    "How many ordered pairs of primes, p and q, make that true?",
+    "Your choices are zero, one, two, three, or four.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Ordered pair means p goes first, and q goes second.",
+    "Both must be prime. A prime has exactly two factors: one and itself."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "test-small",
+   "chapter": "First look: test small primes",
+   "lines": [
+    "Welcome back! Let's test small primes for p. Two cubed is eight, minus two is six.",
+    "Now q squared minus q must be six. Nine minus three is six, so q equals three works!",
+    "Next, let p equal three. Twenty-seven minus three is twenty-four.",
+    "But when q is five, we get twenty. When q is seven, we get forty-two. We jumped over it!",
+    "When p is five, we need one hundred twenty. But eleven gives one hundred ten, and thirteen gives one hundred fifty-six.",
+    "So we have one pair so far. But primes never run out, so we need a reason, not a longer list."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-factor",
+   "chapter": "Solution 1: put a cap on q",
+   "lines": [
+    "Let's factor both sides. On the left, take out q. That leaves q times q minus one.",
+    "On the right, take out p. That leaves p squared minus one, which is p minus one, times p plus one.",
+    "So the right side is three neighbors multiplied: p minus one, p, and p plus one.",
+    "Test it with our pair. Three times two is six, and one times two times three is six!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-cap",
+   "lines": [
+    "Here's the key. q divides the left side, so q divides the product of the three neighbors too.",
+    "Some numbers can split up to do that. Six divides three times four, but it doesn't divide three, and it doesn't divide four.",
+    "But a prime can't be split into smaller factors. So q must divide one whole neighbor.",
+    "And a divisor of a positive number is never bigger than that number. So q is at most p plus one."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-compare",
+   "lines": [
+    "If q is at most p plus one, then q minus one is at most p.",
+    "So the left side is at most p plus one, times p.",
+    "The right side has those same two factors. But it's also multiplied by p minus one!",
+    "When p is five, the left side is at most thirty. But the right side is thirty times four!",
+    "For the sides to be equal, p minus one can't be more than one. So p can't be more than two.",
+    "The only prime that small is two. And then q times q minus one is six, so q is three.",
+    "Just one pair: two and three. The answer is B, one!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-floor",
+   "chapter": "Solution 2: squeeze q",
+   "lines": [
+    "Remember our guess? Which prime is bigger? Let's check without testing any numbers.",
+    "If q were equal to p, the left side would be p times p minus one.",
+    "But the right side also has the factor p plus one. That makes it at least three times as big!",
+    "And a smaller q makes the left side even smaller. So q must be bigger than p!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-squeeze",
+   "lines": [
+    "From solution one, q is at most p plus one. But it's also bigger than p. So q IS p plus one!",
+    "Two primes, side by side! One of any two neighbors is even, and the only even prime is two.",
+    "Its neighbors are one and three, and one isn't prime. So it's two and three, the pair that worked!",
+    "When would you pick this one? When you can trap a number from both sides, until one spot is left."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, zero, is what you'd get if you crossed out p equals two with all the other primes.",
+    "Choice C, two, is what you'd get if you also counted one and one. It fits, but one is not a prime.",
+    "Choice D, three, is what you'd get if you added six and fifteen too. Both sides are two hundred ten!",
+    "But fifteen isn't prime, so it can split up: a three from the six, and a five from the five. It jumps over our cap!",
+    "Choice E, four, is what you'd get if you even let in one and zero. Zero isn't a prime either."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! This time, six times the quantity q squared minus q equals p cubed minus p.",
+    "Find every pair of primes, p and q, that makes it true."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a try!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "var-answer",
+   "lines": [
+    "The right side is the same three neighbors, so the cap still works: q is at most p plus one.",
+    "So the left side is at most six times p plus one, times p. That means p minus one is at most six.",
+    "Then p is at most seven. Only four primes to test: two, three, five, and seven!",
+    "Divide each right side by six. We get one, four, twenty, and fifty-six. Those must equal q times q minus one.",
+    "One and four don't work. When q is two we get two, and when q is three we jump to six.",
+    "Fifty-six is eight times seven. So close, but eight is not a prime!",
+    "And twenty is five times four, so q is five. The only pair is five and five. Yes, they can match!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When a prime divides a product, it must divide one of the factors. That puts a cap on its size.",
+    "Compare the cap with the other side, and an endless list can shrink to just a few cases.",
+    "You have got this!"
+   ],
+   "hold": 2
+  }
+ ]
+}

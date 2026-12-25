@@ -1,0 +1,209 @@
+{
+ "title": "p(x) Inside p(x): Can You Find p(3)? | AMC 10 Polynomials",
+ "fps": 30,
+ "captions": {
+  "The polynomial p of x is x squared plus b x plus c.": "The polynomial p(x) is x² + bx + c.",
+  "Put p of x inside p itself. That gives p of p of x.": "Put p(x) inside p itself. That gives p(p(x)).",
+  "It's divisible by p of x, minus one, and also by p of x, plus two.": "It's divisible by p(x) − 1, and also by p(x) + 2.",
+  "What is p of three? Is it two, four, ten, eighteen, or twenty?": "What is p(3)? Is it 2, 4, 10, 18, or 20?",
+  "Careful: the minus one sits outside. Find p of x first, then subtract one.": "Careful: the −1 sits outside. Find p(x) first, then subtract 1.",
+  "Welcome back! We could write p of p of x all the way out. But look at that mess!": "Welcome back! We could write p(p(x)) all the way out. But look at that mess!",
+  "Here's a better strategy. Leave the inside wrapped up. Treat p of x as one closed box.": "Here's a better strategy. Leave the inside wrapped up. Treat p(x) as one closed box.",
+  "And our two divisors are the box minus one, and the box plus two.": "And our two divisors are the box minus 1, and the box plus 2.",
+  "Let's divide by the box minus one, one piece at a time.": "Let's divide by the box minus 1, one piece at a time.",
+  "The box squared is box minus one, times box plus one, with one left over.": "The box squared is (box − 1) times (box + 1), with 1 left over.",
+  "Next, b times the box is b groups of box minus one, with b left over.": "Next, b times the box is b groups of (box − 1), with b left over.",
+  "And c is a plain number, so it's all left over. Together: one plus b plus c.": "And c is a plain number, so it's all left over. Together: 1 + b + c.",
+  "Look, that's p of one! It's as if we put one in the box.": "Look, that's p(1)! It's as if we put 1 in the box.",
+  "Now, the box minus one has an x squared inside. So it can't go evenly into a plain number like seven.": "Now, the box minus 1 has an x² inside. So it can't go evenly into a plain number like 7.",
+  "The only plain number that works is zero. So p of one must equal zero.": "The only plain number that works is 0. So p(1) must equal 0.",
+  "Next divisor: the box plus two. Which number in the box makes that zero? Negative two!": "Next divisor: the box plus 2. Which number in the box makes that 0? −2!",
+  "The same three pieces leave four, minus two b, plus c. That's p of negative two.": "The same three pieces leave 4 − 2b + c. That's p(−2).",
+  "It must be zero as well.": "It must be 0 as well.",
+  "We get three b minus three equals zero. So b is one.": "We get 3b − 3 = 0. So b is 1.",
+  "Then one plus one plus c is zero, so c is negative two.": "Then 1 + 1 + c = 0, so c is −2.",
+  "So p of three is nine plus three minus two. That's ten, choice C!": "So p(3) is 9 + 3 − 2. That's 10, choice C!",
+  "Here's a faster finish. We know p is zero at one, and zero at negative two.": "Here's a faster finish. We know p is 0 at 1, and 0 at −2.",
+  "It also starts with x squared. So it must be x minus one, times x plus two.": "It also starts with x². So it must be (x − 1)(x + 2).",
+  "Put in three: that's two times five. Ten again! We never needed b or c.": "At 3, that's 2 × 5. 10 again! We never needed b or c.",
+  "Let's test it with x equal to three. The inside is ten, so we need p of ten.": "Let's test it with x = 3. The inside is 10, so we need p(10).",
+  "That's nine times twelve, which is one hundred eight.": "That's 9 × 12, which is 108.",
+  "And the divisors? Ten minus one is nine. Ten plus two is twelve. Both go in evenly!": "And the divisors? 10 − 1 is 9. 10 + 2 is 12. Both go in evenly!",
+  "When would you pick this way? When both leftovers are zero. If they're not, use the equations.": "When would you pick this way? When both leftovers are 0. If they're not, use the equations.",
+  "Now the traps. Choice B, four, is what you'd get if you flipped both signs.": "Now the traps. Choice B, 4, is what you'd get if you flipped both signs.",
+  "That puts the zeros at negative one and two.": "That puts the zeros at −1 and 2.",
+  "Choice A, two, is what you'd get if you flipped just one sign: zeros at one and two.": "Choice A, 2, is what you'd get if you flipped just one sign: zeros at 1 and 2.",
+  "Choice E, twenty, flips the other sign instead: zeros at negative one and negative two.": "Choice E, 20, flips the other sign instead: zeros at −1 and −2.",
+  "And choice D, eighteen, is p of four. That's what you'd get if you put in the wrong number.": "And choice D, 18, is p(4). That's what you'd get if you put in the wrong number.",
+  "To stay safe, ask: which number makes the divisor zero?": "To stay safe, ask: which number makes the divisor 0?",
+  "Your turn! We have a new p of x. It's still x squared plus b x plus c.": "Your turn! We have a new p(x). It's still x² + bx + c.",
+  "This time, p of p of x is divisible by p of x, minus two.": "This time, p(p(x)) is divisible by p(x) − 2.",
+  "But when we divide it by p of x, minus four, the remainder is six. What is p of five?": "But when we divide it by p(x) − 4, the remainder is 6. What is p(5)?",
+  "Dividing by the box minus two leaves p of two. That's zero.": "Dividing by the box minus 2 leaves p(2). That's 0.",
+  "Dividing by the box minus four leaves p of four. This time, that's six, not zero!": "Dividing by the box minus 4 leaves p(4). This time, that's 6, not 0!",
+  "So four plus two b plus c is zero, and sixteen plus four b plus c is six.": "So 4 + 2b + c = 0, and 16 + 4b + c = 6.",
+  "Subtract: twelve plus two b is six. So b is negative three, and then c is two.": "Subtract: 12 + 2b = 6. So b is −3, and then c is 2.",
+  "So p of five is twenty-five minus fifteen plus two. That's twelve!": "So p(5) is 25 − 15 + 2. That's 12!",
+  "Nothing left over? Then p of that number is zero.": "Nothing left over? Then p of that number is 0."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Put a gift box inside another gift box.",
+    "Now do the same thing with a polynomial!"
+   ],
+   "hold": 0.2
+  },
+  {
+   "id": "question",
+   "lines": [
+    "The polynomial p of x is x squared plus b x plus c.",
+    "Put p of x inside p itself. That gives p of p of x.",
+    "It's divisible by p of x, minus one, and also by p of x, plus two.",
+    "What is p of three? Is it two, four, ten, eighteen, or twenty?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Divisible means the division leaves nothing over.",
+    "Careful: the minus one sits outside. Find p of x first, then subtract one.",
+    "We don't know b or c yet. Those are what we're hunting for."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-box",
+   "chapter": "Solution 1: keep the box closed",
+   "lines": [
+    "Welcome back! We could write p of p of x all the way out. But look at that mess!",
+    "Here's a better strategy. Leave the inside wrapped up. Treat p of x as one closed box.",
+    "The outer function says: square the box, add b times the box, then add c.",
+    "And our two divisors are the box minus one, and the box plus two."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-leftover",
+   "lines": [
+    "Let's divide by the box minus one, one piece at a time.",
+    "The box squared is box minus one, times box plus one, with one left over.",
+    "Next, b times the box is b groups of box minus one, with b left over.",
+    "And c is a plain number, so it's all left over. Together: one plus b plus c.",
+    "Look, that's p of one! It's as if we put one in the box."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-zero",
+   "lines": [
+    "Now, the box minus one has an x squared inside. So it can't go evenly into a plain number like seven.",
+    "The only plain number that works is zero. So p of one must equal zero."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-second",
+   "lines": [
+    "Next divisor: the box plus two. Which number in the box makes that zero? Negative two!",
+    "The same three pieces leave four, minus two b, plus c. That's p of negative two.",
+    "It must be zero as well."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-solve",
+   "lines": [
+    "Two equations, two unknowns. Subtract the second one from the first, and c disappears.",
+    "We get three b minus three equals zero. So b is one.",
+    "Then one plus one plus c is zero, so c is negative two.",
+    "So p of three is nine plus three minus two. That's ten, choice C!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: use the two zeros",
+   "lines": [
+    "Here's a faster finish. We know p is zero at one, and zero at negative two.",
+    "It also starts with x squared. So it must be x minus one, times x plus two.",
+    "Put in three: that's two times five. Ten again! We never needed b or c."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-check",
+   "lines": [
+    "Let's test it with x equal to three. The inside is ten, so we need p of ten.",
+    "That's nine times twelve, which is one hundred eight.",
+    "And the divisors? Ten minus one is nine. Ten plus two is twelve. Both go in evenly!",
+    "When would you pick this way? When both leftovers are zero. If they're not, use the equations."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice B, four, is what you'd get if you flipped both signs.",
+    "That puts the zeros at negative one and two.",
+    "Choice A, two, is what you'd get if you flipped just one sign: zeros at one and two.",
+    "Choice E, twenty, flips the other sign instead: zeros at negative one and negative two.",
+    "And choice D, eighteen, is p of four. That's what you'd get if you put in the wrong number.",
+    "To stay safe, ask: which number makes the divisor zero?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! We have a new p of x. It's still x squared plus b x plus c.",
+    "This time, p of p of x is divisible by p of x, minus two.",
+    "But when we divide it by p of x, minus four, the remainder is six. What is p of five?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause here, and remember to keep the box closed!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Dividing by the box minus two leaves p of two. That's zero.",
+    "Dividing by the box minus four leaves p of four. This time, that's six, not zero!",
+    "So four plus two b plus c is zero, and sixteen plus four b plus c is six.",
+    "Subtract: twelve plus two b is six. So b is negative three, and then c is two.",
+    "So p of five is twenty-five minus fifteen plus two. That's twelve!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Keep the box closed. Divide by the box minus a number, and p of that number is left over.",
+    "Nothing left over? Then p of that number is zero.",
+    "Happy solving!"
+   ],
+   "hold": 1
+  }
+ ]
+}

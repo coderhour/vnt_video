@@ -1,0 +1,132 @@
+{
+ "title": "No Sum Divisible by 3 or 4! | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A hundred numbers to pick from, and you can't even take twenty!": "100 numbers to pick from, and you can't even take 20!",
+  "Two tiny rules about sums get in the way.": "Two tiny rules about sums get in the way.",
+  "We're building a set of whole numbers from one to one hundred.": "We're building a set of whole numbers from 1 to 100.",
+  "Add any two different numbers in the set. The sum can't be divisible by three, or by four.": "Add any two different numbers in the set. The sum can't be divisible by 3, or by 4.",
+  "Two multiples of three add up to a multiple of three. So the set holds at most one of them.": "Two multiples of 3 add up to a multiple of 3. So the set holds at most one of them.",
+  "Next, add a remainder one and a remainder two. The remainders make three, so that fails too.": "Next, add a remainder 1 and a remainder 2. The remainders make 3, so that fails too.",
+  "So we have at most three loners. Everybody else is the main group.": "So we have at most 3 loners. Everybody else is the main group.",
+  "So any two of its numbers differ by a multiple of three and of four. That means a multiple of twelve!": "So any two of its numbers differ by a multiple of 3 and of 4. That means a multiple of 12!",
+  "So at most nine main numbers, plus at most three loners. The set can't pass twelve.": "So at most 9 main numbers, plus at most 3 loners. The set can't pass 12.",
+  "Every main number is one plus some twelves. Adding twelves never changes either test.": "Every main number is 1 plus some 12s. Adding 12s never changes either test.",
+  "So for a loner, we only test it with one. Nine is a multiple of three, and nine plus one is ten. It passes!": "So for a loner, we only test it with 1. Nine is a multiple of 3, and 9 + 1 = 10. It passes!",
+  "And two main numbers always add up to remainder two, for both rules. They pass too.": "And two main numbers always add up to remainder 2, for both rules. They pass too.",
+  "One, thirteen and twenty-five all land on spot one.": "1, 13 and 25 all land on spot 1.",
+  "Can two of these big spots team up? One plus five is six, and all the other pairs fail too.": "Can two of these big spots team up? 1 + 5 = 6, and all the other pairs fail too.",
+  "So we get just one big spot. Spot one holds nine numbers. The others hold only eight each.": "So we get just one big spot. Spot 1 holds 9 numbers. The others hold only 8 each.",
+  "Nine fits with both four and ten. So nine numbers plus three more is twelve again!": "9 fits with both 4 and 10. So 9 numbers plus 3 more is 12 again!",
+  "Any other big spot gets at most three loners too. Eight plus three is only eleven.": "Any other big spot gets at most 3 loners too. 8 + 3 is only 11.",
+  "Pick solution one to prove a limit. Pick solution two to find the numbers themselves.": "Pick solution 1 to prove a limit. Pick solution 2 to find the numbers themselves.",
+  "Choice C, eleven, is what you'd get if you stop after two loners, or start from spot five.": "Choice C, 11, is what you'd get if you stop after two loners, or start from spot 5.",
+  "Choice E, seventeen, is what you'd get if you mix spots one and five. That's nine plus eight.": "Choice E, 17, is what you'd get if you mix spots 1 and 5. That's 9 + 8.",
+  "Your turn! Pick whole numbers from one to fifty. No two of them may add up to a multiple of six.": "Your turn! Pick whole numbers from 1 to 50. No two of them may add up to a multiple of 6.",
+  "Sort by remainder for six. Remainders zero and three are loners: at most one number each.": "Sort by remainder for 6. Remainders 0 and 3 are loners: at most one number each.",
+  "Remainder one clashes with five, and two clashes with four. So take one side of each pair.": "Remainder 1 clashes with 5, and 2 clashes with 4. So take one side of each pair.",
+  "Remainder one has nine numbers, and five has eight. Remainder two has nine, and four has eight.": "Remainder 1 has 9 numbers, and 5 has 8. Remainder 2 has 9, and 4 has 8.",
+  "This time, the two big groups fit together, because one plus two is only three!": "This time, the two big groups fit together, because 1 + 2 is only 3!",
+  "The two lone numbers fit as well. Nine plus nine, plus two more, makes twenty!": "The two lone numbers fit as well. 9 + 9, plus two more, makes 20!",
+  "Choice A: nine. Choice B: ten. Choice C: eleven. Choice D: twelve. Choice E: seventeen.": "Choice A: 9. Choice B: 10. Choice C: 11. Choice D: 12. Choice E: 17.",
+  "Start at one and keep adding twelve: one, thirteen, twenty-five, all the way to ninety-seven.": "Start at 1 and keep adding 12: 1, 13, 25, all the way to 97.",
+  "Remainder two is a loner too, because two plus two is four. So at most one of those.": "Remainder 2 is a loner too, because 2 + 2 = 4. So at most 1 of those.",
+  "And remainder one can't mix with remainder three, because one plus three is four.": "And remainder 1 can't mix with remainder 3, because 1 + 3 = 4.",
+  "Next, take four, a multiple of four. Four plus one is five. It passes!": "Next, take 4, a multiple of 4. 4 + 1 = 5. It passes!",
+  "Last, take ten. It has remainder two for four, and ten plus one is eleven. It passes!": "Last, take 10. It has remainder 2 for 4, and 10 + 1 = 11. It passes!",
+  "With spot one, only spots zero, four, six, nine and ten pass both tests.": "With spot 1, only spots 0, 4, 6, 9 and 10 pass both tests.",
+  "But one plus five is six, and six is divisible by three.": "But 1 + 5 = 6, and 6 is divisible by 3."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+    "A hundred numbers to pick from, and you can't even take twenty!",
+    "Two tiny rules about sums get in the way."
+  ], "hold": 0.3},
+  {"id": "question", "lines": [
+    "We're building a set of whole numbers from one to one hundred.",
+    "Add any two different numbers in the set. The sum can't be divisible by three, or by four.",
+    "What is the largest number of elements the set can have?",
+    "Choice A: nine. Choice B: ten. Choice C: eleven. Choice D: twelve. Choice E: seventeen.",
+    "Hi, I'm Vantee."
+  ], "hold": 0.5},
+  {"id": "asked", "lines": [
+    "So two and five can be together. Their sum is seven, and seven passes both tests.",
+    "But two and six can't. Their sum is eight, and eight is divisible by four.",
+    "We want the biggest set where every single pair passes."
+  ], "hold": 0.5},
+  {"id": "try1", "kind": "pause", "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ], "hold": 5},
+  {"id": "sol1-three", "chapter": "Solution 1: One rule at a time", "lines": [
+    "Let's take the rule for three first, and sort the numbers by remainder.",
+    "Two multiples of three add up to a multiple of three. So the set holds at most one of them.",
+    "Next, add a remainder one and a remainder two. The remainders make three, so that fails too.",
+    "So apart from one possible multiple of three, all the numbers share one remainder."
+  ], "hold": 0.6},
+  {"id": "sol1-four", "lines": [
+    "Now the rule for four. At most one multiple of four can join.",
+    "Remainder two is a loner too, because two plus two is four. So at most one of those.",
+    "And remainder one can't mix with remainder three, because one plus three is four."
+  ], "hold": 0.5},
+  {"id": "sol1-group", "lines": [
+    "So we have at most three loners. Everybody else is the main group.",
+    "The main group shares one remainder for three, and one remainder for four.",
+    "So any two of its numbers differ by a multiple of three and of four. That means a multiple of twelve!",
+    "Start at one and keep adding twelve: one, thirteen, twenty-five, all the way to ninety-seven.",
+    "That's nine numbers. Ten numbers would need nine jumps of twelve, and that's too far to fit.",
+    "So at most nine main numbers, plus at most three loners. The set can't pass twelve."
+  ], "hold": 0.8},
+  {"id": "sol1-build", "lines": [
+    "But can we really reach twelve? Let's hunt for three loners that fit.",
+    "Every main number is one plus some twelves. Adding twelves never changes either test.",
+    "So for a loner, we only test it with one. Nine is a multiple of three, and nine plus one is ten. It passes!",
+    "Next, take four, a multiple of four. Four plus one is five. It passes!",
+    "Last, take ten. It has remainder two for four, and ten plus one is eleven. It passes!",
+    "The loners with each other make thirteen, fourteen and nineteen. Those all pass.",
+    "And two main numbers always add up to remainder two, for both rules. They pass too.",
+    "Every pair works! The largest set has twelve numbers, so the answer is D!"
+  ], "hold": 1.5},
+  {"id": "sol2-clock", "chapter": "Solution 2: The remainder clock", "lines": [
+    "Here's another way. Remainders for twelve cover both rules at once, so let's draw a clock.",
+    "One, thirteen and twenty-five all land on spot one.",
+    "Which spots can hold many? Two numbers on one spot add up to that spot doubled, so test the double.",
+    "Only one, five, seven and eleven pass. Every other spot holds at most one number.",
+    "Can two of these big spots team up? One plus five is six, and all the other pairs fail too."
+  ], "hold": 0.8},
+  {"id": "sol2-fit", "lines": [
+    "So we get just one big spot. Spot one holds nine numbers. The others hold only eight each.",
+    "With spot one, only spots zero, four, six, nine and ten pass both tests.",
+    "Zero, six and nine are all multiples of three, so we get just one of those.",
+    "Nine fits with both four and ten. So nine numbers plus three more is twelve again!",
+    "Any other big spot gets at most three loners too. Eight plus three is only eleven.",
+    "Pick solution one to prove a limit. Pick solution two to find the numbers themselves."
+  ], "hold": 1},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+    "Choice A, nine, is what you'd get if you keep the main group and forget the loners.",
+    "Choice B, ten, is what you'd get if you add only one loner.",
+    "Choice C, eleven, is what you'd get if you stop after two loners, or start from spot five.",
+    "Choice E, seventeen, is what you'd get if you mix spots one and five. That's nine plus eight.",
+    "But one plus five is six, and six is divisible by three."
+  ], "hold": 0.8},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! Pick whole numbers from one to fifty. No two of them may add up to a multiple of six.",
+    "What is the largest number of elements your set can have?"
+  ], "hold": 0.3},
+  {"id": "try2", "kind": "pause", "lines": [
+    "Pause and work it out, then comment what you got!"
+  ], "hold": 5},
+  {"id": "variant-ans", "lines": [
+    "Sort by remainder for six. Remainders zero and three are loners: at most one number each.",
+    "Remainder one clashes with five, and two clashes with four. So take one side of each pair.",
+    "Remainder one has nine numbers, and five has eight. Remainder two has nine, and four has eight.",
+    "This time, the two big groups fit together, because one plus two is only three!",
+    "The two lone numbers fit as well. Nine plus nine, plus two more, makes twenty!"
+  ], "hold": 1.5},
+  {"id": "recap", "chapter": "Recap", "lines": [
+    "Remember: sort by remainder. Ask which groups can hold many, and which hold only one.",
+    "Then build the biggest mix of groups that don't clash.",
+    "See you at the next one!"
+  ], "hold": 2}
+ ]
+}

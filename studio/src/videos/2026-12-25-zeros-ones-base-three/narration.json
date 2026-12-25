@@ -1,0 +1,118 @@
+{
+ "title": "Ban the 2s in Base 3: Divisible by 4? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Take away multiples of four, and the score is left. So it's a multiple of four exactly when its score is.": "Take away multiples of 4, and the score is left. So it's a multiple of 4 exactly when its score is.",
+  "One plus twenty-seven is twenty-eight, and that's four times seven. So it counts!": "1 + 27 is 28, and that's 4 × 7. So it counts!",
+  "First, compare each place with the multiples of four. One is one extra, past zero.": "First, compare each place with the multiples of 4. 1 is one extra, past 0.",
+  "So the signs take turns: plus, minus, plus, minus. Four plus places, three minus places.": "So the signs take turns: plus, minus, plus, minus. 4 plus places, 3 minus places.",
+  "Each one in a plus place scores plus one. Each one in a minus place scores minus one.": "Each 1 in a plus place scores +1. Each 1 in a minus place scores −1.",
+  "Take one plus twenty-seven. Plus one, minus one: the score is zero, a multiple of four.": "Take 1 + 27. Plus 1, minus 1: the score is 0, a multiple of 4.",
+  "The highest score is four, and the lowest is minus three. In that range, only zero and four work.": "The highest score is 4, and the lowest is −3. In that range, only 0 and 4 work.",
+  "Score zero means as many pluses as minuses. None of each is just the number zero, so start with one of each.": "Score 0 means as many pluses as minuses. None of each is just the number 0, so start with one of each.",
+  "Four plus places, times three minus places. That's twelve.": "4 plus places × 3 minus places. That's 12.",
+  "Now two of each. There are six pairs of plus places and three pairs of minus places. Eighteen!": "Now two of each. There are 6 pairs of plus places and 3 pairs of minus places. 18!",
+  "Now three of each. Leave out one plus place: four ways. Use every minus place: one way. That's four.": "Now three of each. Leave out one plus place: 4 ways. Use every minus place: 1 way. That's 4.",
+  "Don't stop yet! Score four works too: all four plus places, and no minus places.": "Don't stop yet! Score 4 works too: all 4 plus places, and no minus places.",
+  "One plus nine plus eighty-one plus seven hundred twenty-nine is eight hundred twenty.": "1 + 9 + 81 + 729 is 820.",
+  "Twelve plus eighteen plus four plus one is thirty-five. Choice C!": "12 + 18 + 4 + 1 is 35. Choice C!",
+  "All zeros has three painted places: the three minus places.": "All zeros has 3 painted places: the 3 minus places.",
+  "A one in a plus place adds paint. A one in a minus place removes it. So painted is score plus three!": "A 1 in a plus place adds paint. A 1 in a minus place removes it. So painted = score + 3!",
+  "Pick three places in order: seven times six times five. Each trio shows up six times, so thirty-five trios.": "Pick 3 places in order: 7 × 6 × 5. Each trio shows up 6 times, so 35 trios.",
+  "Painting all seven is one more, so thirty-six. But one of those trios is all zeros. That's the number zero!": "Painting all 7 is one more, so 36. But one of those trios is all zeros. That's the number 0!",
+  "Zero isn't positive. Thirty-six minus one is thirty-five. It matches!": "0 isn't positive. 36 − 1 is 35. It matches!",
+  "One plus nine is ten, which is even. But ten isn't a multiple of four!": "1 + 9 is 10, which is even. But 10 isn't a multiple of 4!",
+  "How many positive integers less than one thousand twenty-four are divisible by FIVE, and use only zeros and ones in base four?": "How many positive integers less than 1024 are divisible by 5, and use only 0s and 1s in base 4?",
+  "Four is one less than five, so the signs take turns again: three plus places and two minus places.": "4 is one less than 5, so the signs take turns again: 3 plus places and 2 minus places.",
+  "The score goes from minus two to three. So this time only zero is a multiple of five.": "The score goes from −2 to 3. So this time only 0 is a multiple of 5.",
+  "One of each: three times two is six. Two of each: three pairs times one pair is three.": "One of each: 3 × 2 is 6. Two of each: 3 pairs × 1 pair is 3.",
+  "Six plus three is nine! Or paint two of the five places: ten ways, minus one for the number zero.": "6 + 3 is 9! Or paint 2 of the 5 places: 10 ways, minus 1 for the number 0.",
+  "When a base is one less than its divisor, the places take turns: plus one, minus one.": "When a base is one less than its divisor, the places take turns: +1, −1."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+   "Take seven places in base three, and ban the digit two.",
+   "Is exactly a quarter divisible by four? Guess now!"
+  ]},
+  {"id": "question", "lines": [
+   "Here's the full question. Look at the positive integers less than two thousand one hundred eighty-seven.",
+   "How many are divisible by four and have no digit two in base three?",
+   "Hi, I'm Vantee."
+  ]},
+  {"id": "asked", "lines": [
+   "Two thousand one hundred eighty-seven is three to the seventh. So our numbers have at most seven places.",
+   "Each place is worth three times the one to its right. With no twos, a place is zero or one: off or on.",
+   "Let's turn on the one and the twenty-seven.",
+   "One plus twenty-seven is twenty-eight, and that's four times seven. So it counts!"
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "signs", "chapter": "Solution 1: keep a score", "lines": [
+   "First, compare each place with the multiples of four. One is one extra, past zero.",
+   "Three is one short of four. Nine is one extra, past eight.",
+   "Why does it flip? Triple one extra, and you get three extra. That's one short of the next multiple.",
+   "Triple one short, and you get three short. That's one extra again!",
+   "So the signs take turns: plus, minus, plus, minus. Four plus places, three minus places."
+  ]},
+  {"id": "score", "lines": [
+   "Each one in a plus place scores plus one. Each one in a minus place scores minus one.",
+   "Take away multiples of four, and the score is left. So it's a multiple of four exactly when its score is.",
+   "Take one plus twenty-seven. Plus one, minus one: the score is zero, a multiple of four.",
+   "The highest score is four, and the lowest is minus three. In that range, only zero and four work."
+  ]},
+  {"id": "sol1-zero", "lines": [
+   "Score zero means as many pluses as minuses. None of each is just the number zero, so start with one of each.",
+   "Four plus places, times three minus places. That's twelve.",
+   "Now two of each. There are six pairs of plus places and three pairs of minus places. Eighteen!",
+   "Now three of each. Leave out one plus place: four ways. Use every minus place: one way. That's four."
+  ]},
+  {"id": "sol1-four", "hold": 1.5, "lines": [
+   "Don't stop yet! Score four works too: all four plus places, and no minus places.",
+   "One plus nine plus eighty-one plus seven hundred twenty-nine is eight hundred twenty.",
+   "That's four times two hundred five. One more number!",
+   "Twelve plus eighteen plus four plus one is thirty-five. Choice C!"
+  ]},
+  {"id": "sol2-paint", "chapter": "Solution 2: the paint trick", "lines": [
+   "Thirty-five is also the number of ways to pick three things from seven. Is that luck? Let's see!",
+   "Paint a plus place when it's on. Paint a minus place when it's OFF.",
+   "All zeros has three painted places: the three minus places.",
+   "A one in a plus place adds paint. A one in a minus place removes it. So painted is score plus three!"
+  ]},
+  {"id": "sol2-count", "hold": 1.5, "lines": [
+   "Score zero means three painted places. Score four means all seven.",
+   "And any three painted places tell us exactly one number. So let's count the trios.",
+   "Pick three places in order: seven times six times five. Each trio shows up six times, so thirty-five trios.",
+   "Painting all seven is one more, so thirty-six. But one of those trios is all zeros. That's the number zero!",
+   "Zero isn't positive. Thirty-six minus one is thirty-five. It matches!",
+   "Pick this way when the list of cases gets long."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+   "Choice A, thirty-two, is a quarter of all one hundred twenty-eight on and off patterns. But that's only a guess.",
+   "The true count is a little more than a quarter. Was your guess right?",
+   "Choice B, thirty-four, stops at score zero. It misses eight hundred twenty.",
+   "Choice D, thirty-six, counts the number zero. The question says positive!",
+   "Choice E, sixty-four, is what you'd get if you counted every even number on the list, and zero too.",
+   "One plus nine is ten, which is even. But ten isn't a multiple of four!"
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+   "Your turn! Now we're in base four, with five places.",
+   "How many positive integers less than one thousand twenty-four are divisible by FIVE, and use only zeros and ones in base four?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause here, and find the signs first!"
+  ]},
+  {"id": "variant-sol", "hold": 1.5, "lines": [
+   "Four is one less than five, so the signs take turns again: three plus places and two minus places.",
+   "The score goes from minus two to three. So this time only zero is a multiple of five.",
+   "One of each: three times two is six. Two of each: three pairs times one pair is three.",
+   "Six plus three is nine! Or paint two of the five places: ten ways, minus one for the number zero."
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+   "When a base is one less than its divisor, the places take turns: plus one, minus one.",
+   "So a divisibility question becomes a balancing game. Then check for zero, and for the biggest score!",
+   "Keep exploring!"
+  ]}
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "title": "2x + 3y = 1000: Which Pairs Survive? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How many ordered pairs of positive whole numbers x and y make two x plus three y equal one thousand,": "How many ordered pairs of positive whole numbers x and y make 2x + 3y = 1000,",
+  "and have a greatest common divisor of one?": "and have a greatest common divisor of 1?",
+  "A greatest common divisor of one means x and y share no factor bigger than one.": "A greatest common divisor of 1 means x and y share no factor bigger than 1.",
+  "Here's a pair that counts: x is four hundred ninety-seven, and y is two.": "Here's a pair that counts: x is 497, and y is 2.",
+  "But four hundred ninety-four and four are both even. That pair is out.": "But 494 and 4 are both even. That pair is out.",
+  "Picture a bar one thousand long, built from short tiles of two and long tiles of three.": "Picture a bar 1000 long, built from short tiles of 2 and long tiles of 3.",
+  "Three short tiles make six, and two long tiles make six too. So we can trade!": "3 short tiles make 6, and 2 long tiles make 6 too. So we can trade!",
+  "After t trades, y is two t, and x is five hundred minus three t.": "After t trades, y is 2t, and x is 500 − 3t.",
+  "Does trading find every pair? Two x and one thousand are both even, so three y is even too.": "Does trading find every pair? 2x and 1000 are both even, so 3y is even too.",
+  "That makes y even, so y is always two t for some whole number t. We didn't miss any!": "That makes y even, so y is always 2t for some whole number t. We didn't miss any!",
+  "We need at least one trade, so that y is positive.": "We need at least 1 trade, so that y is positive.",
+  "After one hundred sixty-six trades, just two short tiles remain. We cannot trade again.": "After 166 trades, just 2 short tiles remain. We cannot trade again.",
+  "So t runs from one to one hundred sixty-six.": "So t runs from 1 to 166.",
+  "Then d divides two x, and d divides three y. So d divides their sum, one thousand!": "Then d divides 2x, and d divides 3y. So d divides their sum, 1000!",
+  "The only primes inside one thousand are two and five.": "The only primes inside 1000 are 2 and 5.",
+  "So we don't have to test every factor. We only test two and five!": "So we don't have to test every factor. We only test 2 and 5!",
+  "Test two first. We know y is always even, so a pair fails when x is even.": "Test 2 first. We know y is always even, so a pair fails when x is even.",
+  "Five hundred minus three t is even exactly when t is even. So t has to be odd.": "500 − 3t is even exactly when t is even. So t has to be odd.",
+  "Now test five. Two t is a multiple of five only when t is a multiple of five.": "Now test 5. 2t is a multiple of 5 only when t is a multiple of 5.",
+  "Then five hundred minus three t is a multiple of five as well. So those pairs fail.": "Then 500 − 3t is a multiple of 5 as well. So those pairs fail.",
+  "From one to one hundred sixty-six, half of the numbers are odd. That's eighty-three.": "From 1 to 166, half of the numbers are odd. That's 83.",
+  "But we must remove the odd multiples of five: five, fifteen, twenty-five, up to one hundred sixty-five.": "But we must remove the odd multiples of 5: 5, 15, 25, up to 165.",
+  "They have zero tens, one ten, two tens, up to sixteen tens. That's seventeen numbers.": "They have 0 tens, 1 ten, 2 tens, up to 16 tens. That's 17 numbers.",
+  "Odd numbers that aren't multiples of five end in one, three, seven or nine.": "Odd numbers that aren't multiples of 5 end in 1, 3, 7 or 9.",
+  "So every block of ten has exactly four good numbers.": "So every block of 10 has exactly 4 good numbers.",
+  "The numbers up to one hundred sixty fill sixteen blocks. Sixteen times four is sixty-four.": "The numbers up to 160 fill 16 blocks. 16 × 4 is 64.",
+  "Sixty-four plus two is sixty-six. It matches!": "64 + 2 is 66. It matches!",
+  "Pick this way when two and five are the only primes to avoid.": "Pick this way when 2 and 5 are the only primes to avoid.",
+  "Look at t equals five. We get four hundred eighty-five and ten, and five divides both!": "Look at t = 5. We get 485 and 10, and 5 divides both!",
+  "Choice C: sixty-seven. That's what you'd get by removing sixteen, one from every five odd numbers.": "Choice C: 67. That's what you'd get by removing 16, one from every 5 odd numbers.",
+  "But sixteen groups of five odd numbers stop at one hundred fifty-nine. We still have to remove one hundred sixty-five!": "But 16 groups of 5 odd numbers stop at 159. We still have to remove 165!",
+  "Choice A: thirty-three. That's how many values of t are multiples of five. Those are all out!": "Choice A: 33. That's how many values of t are multiples of 5. Those are all out!",
+  "Your turn! How many ordered pairs of positive whole numbers x and y make": "Your turn! How many ordered pairs of positive whole numbers x and y make",
+  "two x plus five y equal one hundred ninety-six, and share no factor bigger than one?": "2x + 5y = 196, and share no factor bigger than 1?",
+  "Again y must be even, so y is two t. Then x is ninety-eight minus five t.": "Again y must be even, so y is 2t. Then x is 98 − 5t.",
+  "Nineteen trades leave x equal to three, so t runs from one to nineteen.": "19 trades leave x equal to 3, so t runs from 1 to 19.",
+  "The only primes inside one hundred ninety-six are two and seven. So this time, five is harmless!": "The only primes inside 196 are 2 and 7. So this time, 5 is harmless!",
+  "Multiples of seven fail too. Up to nineteen, the only odd one is seven itself.": "Multiples of 7 fail too. Up to 19, the only odd one is 7 itself.",
+  "Ten minus one is nine. So there are nine ordered pairs!": "10 − 1 is 9. So there are 9 ordered pairs!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is eighty-three. It's wrong!",
+    "Let's find out which pairs it forgot to throw away."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many ordered pairs of positive whole numbers x and y make two x plus three y equal one thousand,",
+    "and have a greatest common divisor of one?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "A greatest common divisor of one means x and y share no factor bigger than one.",
+    "Here's a pair that counts: x is four hundred ninety-seven, and y is two.",
+    "But four hundred ninety-four and four are both even. That pair is out."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-trade",
+   "chapter": "Solution 1: trade and test",
+   "lines": [
+    "Picture a bar one thousand long, built from short tiles of two and long tiles of three.",
+    "Let's start with only short tiles. That takes five hundred of them.",
+    "Three short tiles make six, and two long tiles make six too. So we can trade!",
+    "After t trades, y is two t, and x is five hundred minus three t."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-range",
+   "lines": [
+    "Does trading find every pair? Two x and one thousand are both even, so three y is even too.",
+    "That makes y even, so y is always two t for some whole number t. We didn't miss any!",
+    "We need at least one trade, so that y is positive.",
+    "After one hundred sixty-six trades, just two short tiles remain. We cannot trade again.",
+    "So t runs from one to one hundred sixty-six."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-key",
+   "lines": [
+    "Now for the big idea. Say some whole number d divides both x and y.",
+    "Then d divides two x, and d divides three y. So d divides their sum, one thousand!",
+    "The only primes inside one thousand are two and five.",
+    "So we don't have to test every factor. We only test two and five!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-test",
+   "lines": [
+    "Test two first. We know y is always even, so a pair fails when x is even.",
+    "Five hundred minus three t is even exactly when t is even. So t has to be odd.",
+    "Now test five. Two t is a multiple of five only when t is a multiple of five.",
+    "Then five hundred minus three t is a multiple of five as well. So those pairs fail."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "From one to one hundred sixty-six, half of the numbers are odd. That's eighty-three.",
+    "But we must remove the odd multiples of five: five, fifteen, twenty-five, up to one hundred sixty-five.",
+    "They have zero tens, one ten, two tens, up to sixteen tens. That's seventeen numbers.",
+    "Eighty-three minus seventeen is sixty-six. That's choice B!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-digit",
+   "chapter": "Solution 2: just the last digit",
+   "lines": [
+    "Here's a faster way to count. Look only at the last digit of the number called t.",
+    "Odd numbers that aren't multiples of five end in one, three, seven or nine.",
+    "So every block of ten has exactly four good numbers."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "The numbers up to one hundred sixty fill sixteen blocks. Sixteen times four is sixty-four.",
+    "Six numbers are left. Only one hundred sixty-one and one hundred sixty-three are good.",
+    "Sixty-four plus two is sixty-six. It matches!",
+    "Pick this way when two and five are the only primes to avoid."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D: eighty-three. That keeps every odd t, but forgets to test five.",
+    "Look at t equals five. We get four hundred eighty-five and ten, and five divides both!",
+    "Choice E: one hundred sixty-six. That counts every pair, and never tests for shared factors.",
+    "Choice C: sixty-seven. That's what you'd get by removing sixteen, one from every five odd numbers.",
+    "But sixteen groups of five odd numbers stop at one hundred fifty-nine. We still have to remove one hundred sixty-five!",
+    "Choice A: thirty-three. That's how many values of t are multiples of five. Those are all out!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! How many ordered pairs of positive whole numbers x and y make",
+    "two x plus five y equal one hundred ninety-six, and share no factor bigger than one?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video here and see what you get!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Again y must be even, so y is two t. Then x is ninety-eight minus five t.",
+    "Nineteen trades leave x equal to three, so t runs from one to nineteen.",
+    "The only primes inside one hundred ninety-six are two and seven. So this time, five is harmless!",
+    "Even values of t fail, just like before. That leaves ten odd values.",
+    "Multiples of seven fail too. Up to nineteen, the only odd one is seven itself.",
+    "Ten minus one is nine. So there are nine ordered pairs!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "If x and y share a factor, it must also divide the total they build.",
+    "So test only the primes of that total, then count the pairs that pass.",
+    "Keep exploring!"
+   ],
+   "hold": 2
+  }
+ ]
+}

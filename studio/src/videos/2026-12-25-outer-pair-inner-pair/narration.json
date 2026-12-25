@@ -1,0 +1,191 @@
+{
+ "title": "Two Pairs, Same Sum, 1 to 20",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Use two different numbers from one to twenty. Guess now!": "Use two different numbers from 1 to 20. Guess now!",
+  "Here's an AMC 10-style question. Pick four different integers from one to twenty, in order.": "Here's an AMC 10-style question. Pick four different integers from 1 to 20, in order.",
+  "The set one, four, six, nine works. One plus nine is ten, and four plus six is ten.": "The set 1, 4, 6, 9 works. 1 plus 9 is 10, and 4 plus 6 is 10.",
+  "But one, two, three, five fails. One plus five is six, and two plus three is only five.": "But 1, 2, 3, 5 fails. 1 plus 5 is 6, and 2 plus 3 is only 5.",
+  "Sum three has one pair, one plus two. Sum four has one pair too, one plus three. Two plus two repeats a number.": "Sum 3 has one pair, 1 plus 2. Sum 4 has one pair too, 1 plus 3. 2 plus 2 repeats a number.",
+  "Now twenty-one: one plus twenty, all the way to ten plus eleven. Ten pairs! So twenty-one wins.": "Now 21: 1 plus 20, all the way to 10 plus 11. Ten pairs! So 21 wins.",
+  "One becomes twenty, two becomes nineteen. So pairs with small sums turn into pairs with big sums.": "1 becomes 20, 2 becomes 19. So pairs with small sums turn into pairs with big sums.",
+  "One pair alone can't make a set. Two pairs give one set, three pairs give three, four pairs give six.": "One pair alone can't make a set. 2 pairs give 1 set, 3 pairs give 3, 4 pairs give 6.",
+  "Here's a second way: look at the gaps. One to four is three steps, and six to nine is three steps.": "Here's a second way: look at the gaps. 1 to 4 is 3 steps, and 6 to 9 is 3 steps.",
+  "A gap of one leaves eighteen tiles, and a gap of two leaves sixteen. The biggest gap, nine, leaves only two tiles.": "A gap of 1 leaves 18 tiles, and a gap of 2 leaves 16. The biggest gap, 9, leaves only 2 tiles.",
+  "So the counts are one hundred fifty-three, one hundred twenty, ninety-one, sixty-six, forty-five, twenty-eight, fifteen, six and one.": "So the counts are 153, 120, 91, 66, 45, 28, 15, 6 and 1.",
+  "Your turn! It's the same puzzle, but now the four numbers come from one to eleven.": "Your turn! It's the same puzzle, but now the four numbers come from 1 to 11.",
+  "Below sum eleven, the counts are one, one, two, two, three, three, four, four.": "Below sum 11, the counts are 1, 1, 2, 2, 3, 3, 4, 4.",
+  "Choosing two pairs gives one plus three plus six, twice. That's twenty, and the mirror gives twenty more.": "Choosing two pairs gives 1 plus 3 plus 6, twice. That's 20, and the mirror gives 20 more."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Which sum can you build in more ways: twenty, or twenty-one?",
+    "Use two different numbers from one to twenty. Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Here's an AMC 10-style question. Pick four different integers from one to twenty, in order.",
+    "How many sets have the smallest plus the largest equal to the middle two added together?",
+    "The choices are two hundred eighty-five, five hundred twenty-five, five hundred seventy, one thousand fifty, and one thousand one hundred forty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "So the outer pair and the inner pair must have the same sum.",
+    "The set one, four, six, nine works. One plus nine is ten, and four plus six is ten.",
+    "But one, two, three, five fails. One plus five is six, and two plus three is only five."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "chapter": "Solution 1: group pairs by sum",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! There are thousands of sets of four, so let's look at pairs instead.",
+    "Let's work backwards. Take any two different pairs with sum ten, like two plus eight and three plus seven.",
+    "Could they share a number? If both had the two, both partners would be eight. Same pair!",
+    "So we always get four different numbers. And the smallest one needs the biggest partner.",
+    "That makes them the outer pair. So for each sum, count its pairs, then choose two of them."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.5,
+   "lines": [
+    "Sum three has one pair, one plus two. Sum four has one pair too, one plus three. Two plus two repeats a number.",
+    "Sum five has two pairs, and sum six has two pairs. Each count shows up twice.",
+    "Keep going, and sums nineteen and twenty have nine pairs each. For twenty, ten plus ten is out.",
+    "Now twenty-one: one plus twenty, all the way to ten plus eleven. Ten pairs! So twenty-one wins."
+   ]
+  },
+  {
+   "id": "sol1-mirror",
+   "hold": 0.5,
+   "lines": [
+    "What about the bigger sums? Use a mirror! Swap each number for twenty-one minus that number.",
+    "One becomes twenty, two becomes nineteen. So pairs with small sums turn into pairs with big sums.",
+    "The sums twenty and twenty-two match, and so do the sums three and thirty-nine."
+   ]
+  },
+  {
+   "id": "sol1-choose",
+   "hold": 0.5,
+   "lines": [
+    "Now choose two pairs. With nine pairs, that's nine choices, then eight choices. Nine times eight is seventy-two.",
+    "But picking the same two in the other order gives the same set. Cut it in half: thirty-six.",
+    "One pair alone can't make a set. Two pairs give one set, three pairs give three, four pairs give six.",
+    "Keep going up to nine pairs: ten, fifteen, twenty-one, twenty-eight, thirty-six. Together, that's one hundred twenty sets."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1,
+   "lines": [
+    "Each count shows up twice below twenty-one, so that's two hundred forty sets. The mirror side gives two hundred forty more.",
+    "Last, the middle sum. Its ten pairs give ten times nine, over two. That's forty-five.",
+    "Two hundred forty, plus two hundred forty, plus forty-five is…",
+    "Five hundred twenty-five! The answer is choice B."
+   ]
+  },
+  {
+   "id": "sol2-gaps",
+   "chapter": "Solution 2: match the gaps",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way: look at the gaps. One to four is three steps, and six to nine is three steps.",
+    "That's no accident. From the outer pair to the inner pair, the small number goes up by some steps.",
+    "To keep the same sum, the big number must come down by just as many. So the two end gaps match!"
+   ]
+  },
+  {
+   "id": "sol2-cut",
+   "hold": 0.5,
+   "lines": [
+    "Line up twenty tiles, and mark the four numbers. Say both end gaps are three.",
+    "Cut out the three tiles after the first number, and the three tiles after the third number.",
+    "The second and fourth numbers go with them. Fourteen tiles are left, with two still marked.",
+    "You can go back, too! Mark any two of the fourteen, and put three tiles after each one.",
+    "So we just choose two tiles. Fourteen times thirteen, over two, is ninety-one sets."
+   ]
+  },
+  {
+   "id": "sol2-add",
+   "hold": 0.5,
+   "lines": [
+    "A gap of one leaves eighteen tiles, and a gap of two leaves sixteen. The biggest gap, nine, leaves only two tiles.",
+    "So the counts are one hundred fifty-three, one hundred twenty, ninety-one, sixty-six, forty-five, twenty-eight, fifteen, six and one.",
+    "Add them all, and we get five hundred twenty-five again!",
+    "When would you pick this one? When equal sums can turn into equal gaps. No mirror needed!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, two hundred eighty-five, is what you'd get if you stop at sum twenty-one. The mirror side is missing.",
+    "Choice C, five hundred seventy, doubles that. But then the forty-five middle sets are counted twice.",
+    "Choice D, one thousand fifty, is what you'd get if you forget to cut in half. Every set is counted twice.",
+    "Choice E, one thousand one hundred forty, is what you'd get if you pick any three numbers and force the largest.",
+    "But pick one, nineteen, twenty. The largest would have to be thirty-eight. That's too big!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to eleven",
+   "lines": [
+    "Your turn! It's the same puzzle, but now the four numbers come from one to eleven.",
+    "How many sets have an outer pair and an inner pair with the same sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause here and work it out. Watch the middle sums!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to eleven: the answer",
+   "hold": 1,
+   "lines": [
+    "Below sum eleven, the counts are one, one, two, two, three, three, four, four.",
+    "Here's the twist: sums eleven, twelve and thirteen ALL have five pairs.",
+    "Choosing two pairs gives one plus three plus six, twice. That's twenty, and the mirror gives twenty more.",
+    "Five pairs give ten sets, and that happens three times. That's thirty.",
+    "Twenty plus twenty plus thirty is…",
+    "Seventy!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "The big idea: when two pairs must have the same sum, group the pairs by sum, then choose two.",
+    "Or turn equal sums into equal gaps, and count one gap at a time.",
+    "You have got this!"
+   ]
+  }
+ ]
+}

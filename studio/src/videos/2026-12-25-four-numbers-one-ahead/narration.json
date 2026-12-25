@@ -1,0 +1,204 @@
+{
+ "title": "Squares Add to 1: How Big Can the Sum Get?",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Take four numbers. Their squares add up to just one.",
+    "Yet the numbers themselves can add up to two!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Now add a second rule. Here's our AMC 10-style question.",
+    "The squares of a, b, c and d add up to one. And a plus b equals c plus d plus one.",
+    "What is the largest possible value of a plus b plus c plus d?",
+    "Hi, I'm Vantee.",
+    "Is it one plus root three, all over two? Root two, root three, root six, or one plus root three?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "These are real numbers. So fractions, roots and negatives are all allowed.",
+    "The second rule says the first pair is one ahead. Four halves make a tie, so they're out!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: share evenly",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's call the total T.",
+    "The first pair is one ahead of the second pair. Set that extra one aside.",
+    "Now T minus one is left, and it splits into two equal parts.",
+    "So c plus d is T minus one, all over two.",
+    "Give the extra one back, and a plus b is T plus one, all over two."
+   ]
+  },
+  {
+   "id": "sol1-even",
+   "hold": 0.8,
+   "lines": [
+    "Think of the squares as a budget. We can spend exactly one.",
+    "How should a pair share its sum, to spend the least? Let's test a sum of six.",
+    "Five and one cost twenty-six. Four and two cost twenty. Three and three cost only eighteen!",
+    "Here's why. Start both numbers at the middle, m. Move one up by k, and the other down by k.",
+    "Square both, and add. The plus two m k and the minus two m k cancel.",
+    "That leaves two m squared, plus two k squared. The k part is wasted budget!",
+    "The waste is zero only when k is zero. So an even share is the cheapest."
+   ]
+  },
+  {
+   "id": "sol1-cost",
+   "hold": 0.8,
+   "lines": [
+    "Share each pair evenly. Then a and b are each T plus one, over four.",
+    "And c and d are each T minus one, over four.",
+    "Next, total up the four squares. Four squared is sixteen, so everything sits over sixteen.",
+    "Multiply out both squares. The plus two T and the minus two T cancel again!",
+    "We're left with four T squared plus four, over sixteen. That's T squared plus one, over four."
+   ]
+  },
+  {
+   "id": "sol1-max",
+   "hold": 1.2,
+   "lines": [
+    "That's the cheapest way to reach a total of T. And our budget is one.",
+    "So T squared plus one is at most four, and T squared is at most three.",
+    "That means T is at most root three. But can we really reach it?",
+    "Yes! Put T equals root three into our even shares. The first pair is still one ahead.",
+    "The cost is three plus one, over four. That's exactly one! The answer is root three, choice C."
+   ]
+  },
+  {
+   "id": "sol2-fact",
+   "chapter": "Solution 2: one fact, used twice",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way, with one handy fact about any two numbers.",
+    "Square their sum, and square their difference. Then add those two results.",
+    "The result is always twice the sum of their squares.",
+    "Test it with three and one. Sixteen plus four is twenty, and that's twice ten."
+   ]
+  },
+  {
+   "id": "sol2-use",
+   "hold": 1.0,
+   "lines": [
+    "Use it on a and b. Their difference squared is never negative, so let's drop it.",
+    "Now the square of a plus b is at most two a squared plus two b squared.",
+    "The same works for c and d. Let's write x for a plus b, and y for c plus d.",
+    "Add both lines. The four squares make one, so x squared plus y squared is at most two.",
+    "Here's the fun part. Use the SAME fact again, on x and y! Their difference is one.",
+    "So the total squared, plus one squared, is twice the squares of x and y together. That's at most four.",
+    "The total squared is at most three. And our even shares really do reach root three!",
+    "When would you pick this one? When sums, differences and squares show up together."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, one plus root three, all over two, is only a plus b. Don't forget c plus d!",
+    "Choice B, root two, spends the whole budget on a and b. Then the first pair is root two ahead, not one!",
+    "Choice E, one plus root three, doubles a plus b. But c plus d is one less, so take one away.",
+    "Choice D, root six, is what you'd get if you multiply the three by two before taking the root.",
+    "Here's a quick check. The total squared can't pass four, so the total can't pass two. D and E both do!"
+   ]
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! Now the four squares add up to ten, and the first pair is TWO ahead.",
+    "What is the largest possible value of a plus b plus c plus d?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-a",
+   "hold": 1.0,
+   "lines": [
+    "Let's use our fact. The pair sums, x and y, have squares that add to at most twice ten. That's twenty.",
+    "Use it again. The total squared, plus two squared, is at most twice twenty. That's forty.",
+    "Take away four. The total squared is at most thirty-six, so the total is at most six.",
+    "Can we reach it? The pairs must add to four and two. Share evenly: two, two, one, one.",
+    "Their squares are four, four, one and one. That makes ten, so it works! The answer is six."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "For a fixed sum, an equal share makes the squares add up to the least.",
+    "So share each pair evenly to stretch your budget. Then check that your numbers really work.",
+    "Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Yet the numbers themselves can add up to two!": "Yet the numbers themselves can add up to 2!",
+  "The squares of a, b, c and d add up to one. And a plus b equals c plus d plus one.": "The squares of a, b, c and d add up to 1. And a + b = c + d + 1.",
+  "What is the largest possible value of a plus b plus c plus d?": "What is the largest possible value of a + b + c + d?",
+  "Is it one plus root three, all over two? Root two, root three, root six, or one plus root three?": "Is it (1 + √3)/2? √2, √3, √6, or 1 + √3?",
+  "The second rule says the first pair is one ahead. Four halves make a tie, so they're out!": "The second rule says the first pair is 1 ahead. Four halves make a tie, so they're out!",
+  "Now T minus one is left, and it splits into two equal parts.": "Now T − 1 is left, and it splits into two equal parts.",
+  "So c plus d is T minus one, all over two.": "So c + d = (T − 1)/2.",
+  "Give the extra one back, and a plus b is T plus one, all over two.": "Give the extra 1 back, and a + b = (T + 1)/2.",
+  "Five and one cost twenty-six. Four and two cost twenty. Three and three cost only eighteen!": "5 and 1 cost 26. 4 and 2 cost 20. 3 and 3 cost only 18!",
+  "Square both, and add. The plus two m k and the minus two m k cancel.": "Square both, and add. The + 2mk and the − 2mk cancel.",
+  "That leaves two m squared, plus two k squared. The k part is wasted budget!": "That leaves 2m² + 2k². The k part is wasted budget!",
+  "Share each pair evenly. Then a and b are each T plus one, over four.": "Share each pair evenly. Then a and b are each (T + 1)/4.",
+  "And c and d are each T minus one, over four.": "And c and d are each (T − 1)/4.",
+  "Next, total up the four squares. Four squared is sixteen, so everything sits over sixteen.": "Next, total up the four squares. 4² is 16, so everything sits over 16.",
+  "Multiply out both squares. The plus two T and the minus two T cancel again!": "Multiply out both squares. The + 2T and the − 2T cancel again!",
+  "We're left with four T squared plus four, over sixteen. That's T squared plus one, over four.": "We're left with (4T² + 4)/16. That's (T² + 1)/4.",
+  "So T squared plus one is at most four, and T squared is at most three.": "So T² + 1 is at most 4, and T² is at most 3.",
+  "That means T is at most root three. But can we really reach it?": "That means T is at most √3. But can we really reach it?",
+  "Yes! Put T equals root three into our even shares. The first pair is still one ahead.": "Yes! Put T = √3 into our even shares. The first pair is still 1 ahead.",
+  "The cost is three plus one, over four. That's exactly one! The answer is root three, choice C.": "The cost is (3 + 1)/4, exactly 1. The answer is √3, choice C.",
+  "Test it with three and one. Sixteen plus four is twenty, and that's twice ten.": "Test it with 3 and 1. 16 + 4 is 20, and that's 2 × 10.",
+  "Use it on a and b. Their difference squared is never negative, so let's drop it.": "Use it on a and b. Their difference squared is never negative, so let's drop it.",
+  "Now the square of a plus b is at most two a squared plus two b squared.": "Now (a + b)² is at most 2a² + 2b².",
+  "The same works for c and d. Let's write x for a plus b, and y for c plus d.": "The same works for c and d. Let's write x for a + b, and y for c + d.",
+  "Add both lines. The four squares make one, so x squared plus y squared is at most two.": "Add both lines. The four squares make 1, so x² + y² is at most 2.",
+  "So the total squared, plus one squared, is twice the squares of x and y together. That's at most four.": "So the total squared, plus 1², is twice the squares of x and y together. That's at most 4.",
+  "The total squared is at most three. And our even shares really do reach root three!": "The total squared is at most 3. And our even shares really do reach √3!",
+  "Choice A, one plus root three, all over two, is only a plus b. Don't forget c plus d!": "Choice A, (1 + √3)/2, is only a + b. Don't forget c + d!",
+  "Choice B, root two, spends the whole budget on a and b. Then the first pair is root two ahead, not one!": "Choice B, √2, spends the whole budget on a and b. Then the first pair is √2 ahead, not 1!",
+  "Choice E, one plus root three, doubles a plus b. But c plus d is one less, so take one away.": "Choice E, 1 + √3, doubles a + b. But c + d is 1 less, so take 1 away.",
+  "Choice D, root six, is what you'd get if you multiply the three by two before taking the root.": "Choice D, √6, is what you'd get if you multiply the 3 by 2 before taking the root.",
+  "Here's a quick check. The total squared can't pass four, so the total can't pass two. D and E both do!": "Here's a quick check. The total squared can't pass 4, so the total can't pass 2. D and E both do!",
+  "Let's use our fact. The pair sums, x and y, have squares that add to at most twice ten. That's twenty.": "Let's use our fact. x² + y² is at most 2 × 10. That's 20.",
+  "Use it again. The total squared, plus two squared, is at most twice twenty. That's forty.": "Use it again. The total squared, plus 2², is at most 2 × 20. That's 40.",
+  "Take away four. The total squared is at most thirty-six, so the total is at most six.": "Take away 4. The total squared is at most 36, so the total is at most 6.",
+  "Can we reach it? The pairs must add to four and two. Share evenly: two, two, one, one.": "Can we reach it? The pairs must add to 4 and 2. Share evenly: 2, 2, 1, 1.",
+  "Their squares are four, four, one and one. That makes ten, so it works! The answer is six.": "Their squares are 4, 4, 1 and 1. That makes 10, so it works! The answer is 6."
+ }
+}
