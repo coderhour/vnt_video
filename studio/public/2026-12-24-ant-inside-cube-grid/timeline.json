@@ -1,0 +1,436 @@
+{
+ "fps": 30,
+ "durationInFrames": 8802,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 179,
+   "lines": [
+    {
+     "text": "One ant, eight small cubes, and a whole maze of edges.",
+     "caption": "One ant, 8 small cubes, and a whole maze of edges.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/c835711388478a8b.wav",
+     "from": 0,
+     "frames": 146
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 179,
+   "frames": 912,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Here's today's AMC 8-style puzzle. Eight small cubes make a two by two by two cube.",
+     "caption": "Here's today's AMC 8-style puzzle. 8 small cubes make a 2 by 2 by 2 cube.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/f4f199993e07bf22.wav",
+     "from": 74,
+     "frames": 225
+    },
+    {
+     "text": "An ant walks along the small cubes' edges, from one corner of the big cube to the opposite corner.",
+     "caption": "An ant walks along the small cubes' edges, from one corner of the big cube to the opposite corner.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/65575eae430bb384.wav",
+     "from": 309,
+     "frames": 189
+    },
+    {
+     "text": "It takes a shortest route. How many different shortest routes are there?",
+     "caption": "It takes a shortest route. How many different shortest routes are there?",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/66aa63d9db9b38a5.wav",
+     "from": 508,
+     "frames": 133
+    },
+    {
+     "text": "Is it twenty-seven, thirty-six, sixty, ninety, or two hundred sixteen?",
+     "caption": "Is it 27, 36, 60, 90, or 216?",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/cce87d783bafda0f.wav",
+     "from": 651,
+     "frames": 213
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1091,
+   "frames": 345,
+   "lines": [
+    {
+     "text": "The edges inside the big cube count too. The ant can squeeze along any of them.",
+     "caption": "The edges inside the big cube count too. The ant can squeeze along any of them.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/f278a9dfa9f41476.wav",
+     "from": 0,
+     "frames": 152
+    },
+    {
+     "text": "Our goal: count every route that uses as few edges as possible.",
+     "caption": "Our goal: count every route that uses as few edges as possible.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/59fd1fbdfac837fa.wav",
+     "from": 162,
+     "frames": 145
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1436,
+   "frames": 274,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 101
+    }
+   ]
+  },
+  {
+   "id": "sol1-moves",
+   "kind": "scene",
+   "chapter": "Solution 1: spell the route",
+   "from": 1710,
+   "frames": 888,
+   "lines": [
+    {
+     "text": "Welcome back! Every edge points one of three ways: right, back, or up.",
+     "caption": "Welcome back! Every edge points one of 3 ways: right, back, or up.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/1757ce1812963bc7.wav",
+     "from": 0,
+     "frames": 208
+    },
+    {
+     "text": "To reach the opposite corner, the ant must go two right, two back, and two up.",
+     "caption": "To reach the opposite corner, the ant must go 2 right, 2 back, and 2 up.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/7861b7ef3e1b901d.wav",
+     "from": 218,
+     "frames": 174
+    },
+    {
+     "text": "That's six moves. A shortest route never goes left, forward, or down, because that wastes steps.",
+     "caption": "That's 6 moves. A shortest route never goes left, forward, or down, because that wastes steps.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/abf8e4aacff051ca.wav",
+     "from": 402,
+     "frames": 199
+    },
+    {
+     "text": "So each route is a list of six moves. For example: right, up, back, back, up, right.",
+     "caption": "So each route is a list of 6 moves. For example: right, up, back, back, up, right.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/634212597bbd8619.wav",
+     "from": 611,
+     "frames": 235
+    }
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2598,
+   "frames": 1193,
+   "lines": [
+    {
+     "text": "Let's count the lists. Make six empty slots, one for each move.",
+     "caption": "Let's count the lists. Make 6 empty slots, one for each move.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/6920064a7eca9cc9.wav",
+     "from": 0,
+     "frames": 136
+    },
+    {
+     "text": "First, pick two slots for the rights. Six choices for one, then five for the other: that's thirty.",
+     "caption": "First, pick 2 slots for the rights. 6 choices for one, then 5 for the other: that's 30.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/3d039f61de428a51.wav",
+     "from": 146,
+     "frames": 188
+    },
+    {
+     "text": "But picking slots one and four is the same as picking four and one. So we cut it in half: fifteen ways.",
+     "caption": "But picking slots 1 and 4 is the same as picking 4 and 1. So we cut it in half: 15 ways.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/b8f238c743487fbc.wav",
+     "from": 344,
+     "frames": 205
+    },
+    {
+     "text": "Four slots are left. Pick two for the backs: four times three is twelve, and half of that is six.",
+     "caption": "4 slots are left. Pick 2 for the backs: 4 times 3 is 12, and half of that is 6.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/0f117a1d667cb249.wav",
+     "from": 559,
+     "frames": 219
+    },
+    {
+     "text": "The last two slots both get up. There's just one way to do that.",
+     "caption": "The last 2 slots both get up. There's just one way to do that.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/6f25d660cdfab48c.wav",
+     "from": 788,
+     "frames": 138
+    },
+    {
+     "text": "Now multiply. Fifteen times six is...",
+     "caption": "Now multiply. 15 times 6 is...",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/607c4c362175fb78.wav",
+     "from": 936,
+     "frames": 105
+    },
+    {
+     "text": "Ninety routes!",
+     "caption": "90 routes!",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/22a11b2f6080658f.wav",
+     "from": 1051,
+     "frames": 40
+    },
+    {
+     "text": "That's choice D.",
+     "caption": "That's choice D.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/821609171fbbe5d8.wav",
+     "from": 1101,
+     "frames": 38
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: number the corners",
+   "from": 3791,
+   "frames": 1814,
+   "lines": [
+    {
+     "text": "Here's another way. On each corner, write how many shortest routes reach it from the start.",
+     "caption": "Here's another way. On each corner, write how many shortest routes reach it from the start.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/6dbf1ec53088a1b7.wav",
+     "from": 0,
+     "frames": 175
+    },
+    {
+     "text": "The last step into a corner comes from the left, the front, or below. So add up those neighbors.",
+     "caption": "The last step into a corner comes from the left, the front, or below. So add up those neighbors.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/3b9d27ee18892ed7.wav",
+     "from": 185,
+     "frames": 203
+    },
+    {
+     "text": "The bottom layer starts with ones along two sides. The rest fill in: two, three, three, six.",
+     "caption": "The bottom layer starts with ones along 2 sides. The rest fill in: 2, 3, 3, 6.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/47d5641ea75a4d3e.wav",
+     "from": 398,
+     "frames": 258
+    },
+    {
+     "text": "In the middle layer, add the number below as well. The very center gets two plus two plus two, six.",
+     "caption": "In the middle layer, add the number below as well. The very center gets 2 + 2 + 2 = 6.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/355cda6703d7e767.wav",
+     "from": 665,
+     "frames": 228
+    },
+    {
+     "text": "The corners right after it get three plus three plus six, twelve. The last one gets twelve plus twelve plus six, thirty.",
+     "caption": "The corners right after it get 3 + 3 + 6 = 12. The last one gets 12 + 12 + 6 = 30.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/430b676563c3e175.wav",
+     "from": 904,
+     "frames": 333
+    },
+    {
+     "text": "On the top layer, the last corner has three neighbors. The one below it holds that thirty.",
+     "caption": "On the top layer, the last corner has 3 neighbors. The one below it holds that 30.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/515dbebdfe2901d3.wav",
+     "from": 1247,
+     "frames": 175
+    },
+    {
+     "text": "The cube looks the same in all three directions, so the other two are thirty as well. That makes ninety again!",
+     "caption": "The cube looks the same in all 3 directions, so the other two are 30 as well. 90 again!",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/994c97e41ece77f5.wav",
+     "from": 1431,
+     "frames": 195
+    },
+    {
+     "text": "Use this one when some edges are blocked, because you can just skip them.",
+     "caption": "Use this one when some edges are blocked, because you can just skip them.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/c84353bdf2f746d2.wav",
+     "from": 1636,
+     "frames": 124
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 5605,
+   "frames": 1175,
+   "lines": [
+    {
+     "text": "Choice A, twenty-seven, is three times three times three. That counts the dots where edges meet, not the routes.",
+     "caption": "Choice A, 27, is 3 times 3 times 3. That counts the dots where edges meet, not the routes.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/711cdbe78efcf3b7.wav",
+     "from": 0,
+     "frames": 247
+    },
+    {
+     "text": "Choice B, thirty-six, is what you'd get if you counted only the routes through the very center.",
+     "caption": "Choice B, 36, is what you'd get if you counted only the routes through the very center.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/eb01804e785f56ef.wav",
+     "from": 257,
+     "frames": 167
+    },
+    {
+     "text": "There are six ways to get to the center, and six ways on from there. But the ant can go around it.",
+     "caption": "There are 6 ways to get to the center, and 6 ways on from there. But the ant can go around it.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/850d420d939525ec.wav",
+     "from": 434,
+     "frames": 202
+    },
+    {
+     "text": "Choice E, two hundred sixteen, is what you'd get if you gave each direction six choices: six times six times six.",
+     "caption": "Choice E, 216, is what you'd get if you gave each direction 6 choices: 6 \u00d7 6 \u00d7 6.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/4d63011aa4ddd56d.wav",
+     "from": 646,
+     "frames": 270
+    },
+    {
+     "text": "Choice C, sixty, is fifteen times four. You'd get it by picking just one slot for back, not two.",
+     "caption": "Choice C, 60, is 15 times 4. You'd get it by picking just one slot for back, not 2.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/820009cf3aec54bd.wav",
+     "from": 926,
+     "frames": 196
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a longer box",
+   "from": 6780,
+   "frames": 543,
+   "lines": [
+    {
+     "text": "Your turn! Now the eight small cubes are stacked into a box that's four long, two deep, and one tall.",
+     "caption": "Your turn! Now the 8 small cubes are stacked into a box that's 4 long, 2 deep, and 1 tall.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/4ceba21156505af5.wav",
+     "from": 0,
+     "frames": 237
+    },
+    {
+     "text": "The ant walks along the edges of the small cubes again, from one corner to the opposite corner.",
+     "caption": "The ant walks along the edges of the small cubes again, from one corner to the opposite corner.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/a26e33c71ed5919a.wav",
+     "from": 247,
+     "frames": 183
+    },
+    {
+     "text": "How many shortest routes are there now?",
+     "caption": "How many shortest routes are there now?",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/1f5d38e60a34f597.wav",
+     "from": 441,
+     "frames": 64
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 7323,
+   "frames": 248,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and try it!",
+     "caption": "Comment your answer, then pause and try it!",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/ae838743359228c2.wav",
+     "from": 0,
+     "frames": 75
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Longer box: the answer",
+   "from": 7571,
+   "frames": 736,
+   "lines": [
+    {
+     "text": "Now the ant needs four rights, two backs, and one up. That's seven moves.",
+     "caption": "Now the ant needs 4 rights, 2 backs, and 1 up. That's 7 moves.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/ccb8e0961ae1dbe8.wav",
+     "from": 0,
+     "frames": 187
+    },
+    {
+     "text": "Pick a slot for the up: seven ways. That leaves six slots.",
+     "caption": "Pick a slot for the up: 7 ways. That leaves 6 slots.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/2dd9ae2180a9bd55.wav",
+     "from": 198,
+     "frames": 116
+    },
+    {
+     "text": "Pick two of them for the backs. Six times five, halved, is fifteen.",
+     "caption": "Pick 2 of them for the backs. 6 times 5, halved, is 15.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/fb4a7f1417285e1d.wav",
+     "from": 323,
+     "frames": 147
+    },
+    {
+     "text": "The four right moves fill the rest. Seven times fifteen is...",
+     "caption": "The 4 right moves fill the rest. 7 times 15 is...",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/4db14d37b21fd3b2.wav",
+     "from": 481,
+     "frames": 145
+    },
+    {
+     "text": "One hundred five routes!",
+     "caption": "105 routes!",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/59503e0d6be12e05.wav",
+     "from": 636,
+     "frames": 53
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 8307,
+   "frames": 495,
+   "lines": [
+    {
+     "text": "The big idea: write each route as a list of moves, then count the orders.",
+     "caption": "The big idea: write each route as a list of moves, then count the orders.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/e39771827e4d94b7.wav",
+     "from": 0,
+     "frames": 150
+    },
+    {
+     "text": "When a move repeats, swapping its copies doesn't make a new route.",
+     "caption": "When a move repeats, swapping its copies doesn't make a new route.",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/df78793dea234cab.wav",
+     "from": 161,
+     "frames": 127
+    },
+    {
+     "text": "Try it with a stack of sugar cubes, and trace a route with your finger. Bye for now!",
+     "caption": "Try it with a stack of sugar cubes, and trace a route with your finger. Bye for now!",
+     "file": "2026-12-24-ant-inside-cube-grid/audio/0c3b9670c2081372.wav",
+     "from": 298,
+     "frames": 150
+    }
+   ]
+  }
+ ]
+}

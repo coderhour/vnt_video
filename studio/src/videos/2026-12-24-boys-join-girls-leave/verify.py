@@ -53,7 +53,7 @@ say(f"{ans} students! Choice {'ABCDE'[q['correct_index']]}.")
 y = g1 // 2
 assert 2 * b + g == 2 * b1 + g1 == 10 * k == 8 * y and 5 * k == 4 * y
 say(f"give {2 * 3}k plus 4k: {2 * 3 + 4}k points.")
-say(f"give {2 * 3}y plus 2y: {2 * 3 + 2}y points.")
+say(f"make {2 * 3}y plus 2y: {2 * 3 + 2}y points.")
 assert gcd(4, 5) == 1 and [kk for kk in range(1, 50) if 7 * kk < 50 and 5 * kk % 4 == 0] == [k]
 say(f"Under 50 students, k is {k}. So 4y is {5 * k}, and y is {y}. 3y plus 2y is 5 fives: {5 * y} again!")
 # traps

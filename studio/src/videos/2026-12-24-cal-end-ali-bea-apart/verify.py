@@ -23,7 +23,7 @@ pairs=sorted({tuple(sorted((s.index('A'),s.index('B')))) for s in left})
 say('sol1-pairs',1,' '.join(f"{a} and {b}." for a,b in pairs)); say('sol1-pairs',1,f"The other {comb(4,2)-len(pairs)} pairs touch")
 say('sol1-pairs',2,f"there are {len(pairs)} good pairs"); say('sol1-pairs',2,f"{len(pairs)} times 2 is {2*len(pairs)} ways")
 say('sol1-rest',0,f"{2*len(pairs)} times 2 is {len(left)}"); say('sol1-rest',1,f"{len(left)} seatings with Cal on the left"); say('sol1-rest',1,f"{len(right)} more")
-say('sol1-rest',2,f"{len(left)} plus {len(right)}"); say('sol1-rest',3,f"{A} seatings! Choice {'ABCDE'[CI]}")
+say('sol1-rest',2,f"{len(left)} plus {len(right)}"); say('sol1-rest',3,f"{A}! That's choice {'ABCDE'[CI]}")
 L=[s for s in S if s[0]=='C']; bad=[s for s in L if not ap(s)]
 say('sol2-all',1,f"That's {len(L)}"); assert len(L)==A
 say('sol2-bad',1,f"3 pieces. 3 times 2 times 1 is {f(3)} orders"); say('sol2-bad',2,f"{f(3)} times 2 is {len(bad)} bad")
@@ -31,7 +31,7 @@ say('sol2-bad',3,f"{len(L)} minus {len(bad)} leaves {len(L)-len(bad)} good ones.
 E=[s for s in S if end(s)]; noCal=[s for s in S if ap(s)]; tog=len(S)-len(noCal)
 assert [len(left),A,len(E)-len(bad),len(E),len(noCal)]==CH and len(E)-2*len(bad)==A
 for i,k in ((0,0),(1,3),(2,2),(4,4)): say('traps',i,f"{'ABCDE'[k]}, {CH[k]},")
-say('traps',1,f"2 ends, times {len(L)}"); say('traps',2,f"{len(bad)} bad seatings away from that {len(E)}"); say('traps',5,f"{len(S)} orders. {tog} put Ali next to Bea, and that leaves {len(noCal)}")
+say('traps',1,f"2 ends, times {len(L)}"); say('traps',2,f"away {len(bad)} bad ones from that {len(E)}"); say('traps',5,f"{len(S)} orders. {tog} put Ali next to Bea, and that leaves {len(noCal)}")
 v=[s for s in allo(6) if end(s) and ap(s)]; vl=[s for s in allo(6) if s[0]=='C']; vb=[s for s in vl if not ap(s)]
 assert len(v)==2*(len(vl)-len(vb)) and len(v) not in CH and len(vb)==f(4)*2
 say('variant-answer',0,f"{len(vl)} ways"); say('variant-answer',1,f"4 pieces, {f(4)} orders, times 2 flips. That's {len(vb)} bad"); say('variant-answer',2,f"{len(vl)} minus {len(vb)} is {len(vl)-len(vb)}")

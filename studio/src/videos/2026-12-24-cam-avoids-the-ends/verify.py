@@ -29,7 +29,7 @@ ali=[p for p in P if p.index(0)<p.index(1)]; assert len(ali)==2520
 assert sum(p[0]==2 for p in ali)==360==sum(p[-1]==2 for p in ali) and 2520-720==1800
 say('sol2',5040,2520,720,360,'eighteen hundred')
 assert 1800//2==900==C[0] and 3*2400==2*3600 and C[2]==2400
-say('traps','thirty-six hundred',720,5040,'nine hundred','twenty-four hundred','two thirds')
+say('traps','three thousand six hundred',720,5040,'nine hundred','two thousand four hundred','two thirds')
 # variant: dictionary 2, blue 0, red 1
 Q=[p for p in permutations(range(6)) if p.index(2) not in(0,5)]; g=[p for p in Q if p.index(0)<p.index(1)]
 assert len(Q)==4*120 and len(g)==240==4*60

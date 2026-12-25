@@ -1,151 +1,152 @@
 {
- "title": "AB2BA and the Number 9 | AMC 8-Style Level 4",
- "fps": 30,
- "caption_digits": true,
- "captions": {
-  "Here's a five-digit number with a pattern. Its digits are A, B, two, B, A.": "Here's a five-digit number with a pattern. Its digits are A, B, 2, B, A.",
-  "Here A and B are digits. A can't be zero, and A and B may be equal.": "Here A and B are digits. A can't be 0, and A and B may be equal.",
-  "If A is three and B is four, we get three, four, two, four, three.": "If A is 3 and B is 4, we get 34243.",
-  "So A can be one, two, three, all the way up to eight. B is whatever is left. That's eight ways.": "So A can be 1, 2, 3, all the way up to 8. B is whatever is left. That's 8 ways.",
-  "Why not A equals zero? Because a five-digit number can't start with zero.": "Why not A = 0? Because a five-digit number can't start with 0.",
-  "Say A is one. For eight, B is seven. For seventeen, B would be sixteen, and that's not a digit.": "Say A is 1. For 8, B is 7. For 17, B would be 16, and that's not a digit.",
-  "It's the same for every A from one to seven: one B works. That's seven numbers.": "It's the same for every A from 1 to 7: one B works. That's 7 numbers.",
-  "Now A is eight. B can be zero, or B can be nine. That's two more!": "Now A is 8. B can be 0, or B can be 9. That's two more!",
-  "Choice B, nine, is what you'd get if you forgot seventeen, and also let A be zero.": "Choice B, 9, is what you'd get if you forgot 17, and also let A be 0.",
-  "Choice D, eleven, finds both sums, but it lets A be zero. Then the number has only four digits.": "Choice D, 11, finds both sums, but it lets A be 0. Then the number has only 4 digits.",
-  "But the list already has both orders, like one and seven, and seven and one.": "But the list already has both orders, like 1 and 7, and 7 and 1.",
-  "Your turn! Now the digits are A, B, five, B, A. A still can't be zero.": "Your turn! Now the digits are A, B, 5, B, A. A still can't be 0.",
-  "For nine, A plus B is two. One and one are equal, so only A equals two, B equals zero works. One way.": "For 9, A plus B is 2. 1 and 1 are equal, so only A = 2, B = 0 works. One way.",
-  "One plus eight makes…": "1 plus 8 makes…",
-  "Then list the letter pairs for each total, and keep zero out of first place.": "Then list the letter pairs for each total, and keep 0 out of first place.",
-  "Seven, plus two, plus one. That's ten again!": "7, plus 2, plus 1. That's 10 again!"
- },
- "scenes": [
-  {
-   "id": "intro",
-   "chapter": "The question",
-   "hold": 0.3,
-   "lines": [
-    "This number reads the same backward. When does nine divide it evenly?"
-   ]
+  "title": "AB2BA and the Number 9 | AMC 8-Style Level 4",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Here's a five-digit number with a pattern. Its digits are A, B, two, B, A.": "Here's a five-digit number with a pattern. Its digits are A, B, 2, B, A.",
+    "Here A and B are digits. A can't be zero, and A and B may be equal.": "Here A and B are digits. A can't be 0, and A and B may be equal.",
+    "If A is three and B is four, we get three, four, two, four, three.": "If A is 3 and B is 4, we get 34243.",
+    "So A can be one, two, three, all the way up to eight. B is whatever is left. That's eight ways.": "So A can be 1, 2, 3, all the way up to 8. B is whatever is left. That's 8 ways.",
+    "Why not A equals zero? Because a five-digit number can't start with zero.": "Why not A = 0? Because a five-digit number can't start with 0.",
+    "Say A is one. For eight, B is seven. For seventeen, B would be sixteen, and that's not a digit.": "Say A is 1. For 8, B is 7. For 17, B would be 16, and that's not a digit.",
+    "It's the same for every A from one to seven: one B works. That's seven numbers.": "It's the same for every A from 1 to 7: one B works. That's 7 numbers.",
+    "Now A is eight. B can be zero, or B can be nine. That's two more!": "Now A is 8. B can be 0, or B can be 9. That's two more!",
+    "Choice B, nine, is what you'd get if you forgot seventeen, and also let A be zero.": "Choice B, 9, is what you'd get if you forgot 17, and also let A be 0.",
+    "Choice D, eleven, finds both sums, but it lets A be zero. Then the number has only four digits.": "Choice D, 11, finds both sums, but it lets A be 0. Then the number has only 4 digits.",
+    "But the list already has both orders, like one and seven, and seven and one.": "But the list already has both orders, like 1 and 7, and 7 and 1.",
+    "Your turn! Now the digits are A, B, five, B, A. A still can't be zero.": "Your turn! Now the digits are A, B, 5, B, A. A still can't be 0.",
+    "For nine, A plus B is two. One and one are equal, so only A equals two, B equals zero works. One way.": "For 9, A plus B is 2. 1 and 1 are equal, so only A = 2, B = 0 works. One way.",
+    "One plus eight makes…": "1 plus 8 makes…",
+    "Then list the letter pairs for each total, and keep zero out of first place.": "Then list the letter pairs for each total, and keep 0 out of first place.",
+    "Seven, plus two, plus one. That's ten again!": "7, plus 2, plus 1. That's 10 again!",
+    "So the outside digits match, the next two match, and the middle is always two.": "So the outside digits match, the next two match, and the middle is always 2."
   },
-  {
-   "id": "question",
-   "hold": 0.8,
-   "lines": [
-    "Hi, I'm Vantee.",
-    "Here's a five-digit number with a pattern. Its digits are A, B, two, B, A.",
-    "How many numbers of this form are divisible by nine?",
-    "Here A and B are digits. A can't be zero, and A and B may be equal.",
-    "Is it eight, nine, ten, eleven, or twenty?"
-   ]
-  },
-  {
-   "id": "asked",
-   "hold": 0.5,
-   "lines": [
-    "So the outside digits match, the next two match, and the middle is always two.",
-    "If A is three and B is four, we get three, four, two, four, three."
-   ]
-  },
-  {
-   "id": "try1",
-   "kind": "pause",
-   "hold": 5,
-   "lines": [
-    "Comment your answer, then pause the video and give it a go!"
-   ]
-  },
-  {
-   "id": "sol1",
-   "chapter": "Solution 1: add up the digits",
-   "hold": 0.6,
-   "lines": [
-    "Welcome back! Here's a handy rule. Add up the digits of a number.",
-    "If nine divides that sum, it divides the number too. If it doesn't, it doesn't.",
-    "Our digits add up to A plus B plus two plus B plus A. That's twice A, plus twice B, plus two.",
-    "Every part is even, so the sum is even. The biggest it can be is thirty-eight, with nines around the two.",
-    "The multiples of nine up to there are nine, eighteen, twenty-seven, and thirty-six.",
-    "Only eighteen and thirty-six are even. So there are just two sums to check."
-   ]
-  },
-  {
-   "id": "sol1-list",
-   "hold": 1.2,
-   "lines": [
-    "First, eighteen. Take away the two in the middle, and sixteen is left. Half of that is A plus B: eight.",
-    "So A can be one, two, three, all the way up to eight. B is whatever is left. That's eight ways.",
-    "Why not A equals zero? Because a five-digit number can't start with zero.",
-    "Next, thirty-six. Take away two, and thirty-four is left. Half of that is seventeen.",
-    "Digits only go up to nine. So it's eight and nine, or nine and eight. Two ways.",
-    "Eight plus two makes…",
-    "Ten numbers! That's choice C."
-   ]
-  },
-  {
-   "id": "sol2",
-   "chapter": "Solution 2: one A at a time",
-   "hold": 1.0,
-   "lines": [
-    "Here's another way to count. Go through A, one digit at a time. A plus B must be eight or seventeen.",
-    "Say A is one. For eight, B is seven. For seventeen, B would be sixteen, and that's not a digit.",
-    "It's the same for every A from one to seven: one B works. That's seven numbers.",
-    "Now A is eight. B can be zero, or B can be nine. That's two more!",
-    "Last, A is nine. That's already past eight, so we need seventeen, and B is eight. One more.",
-    "Seven, plus two, plus one. That's ten again!",
-    "When would you pick this way? When you want to be sure you didn't skip a digit."
-   ]
-  },
-  {
-   "id": "traps",
-   "chapter": "Common traps",
-   "hold": 1.0,
-   "lines": [
-    "Choice A, eight, is what you'd get if you stopped at the first sum, and forgot about seventeen.",
-    "Choice B, nine, is what you'd get if you forgot seventeen, and also let A be zero.",
-    "Choice D, eleven, finds both sums, but it lets A be zero. Then the number has only four digits.",
-    "Choice E, twenty, is what you'd get if you doubled the ten for swapping A and B.",
-    "But the list already has both orders, like one and seven, and seven and one."
-   ]
-  },
-  {
-   "id": "variant",
-   "chapter": "Your turn: five in the middle",
-   "hold": 0.5,
-   "lines": [
-    "Your turn! Now the digits are A, B, five, B, A. A still can't be zero.",
-    "This time, A and B must be different. How many of these numbers are divisible by nine?"
-   ]
-  },
-  {
-   "id": "try2",
-   "kind": "pause",
-   "hold": 5,
-   "lines": [
-    "Pause the video, work it out, then comment your count!"
-   ]
-  },
-  {
-   "id": "variant-answer",
-   "hold": 1.2,
-   "lines": [
-    "Now the sum is twice A, plus twice B, plus five. That's always odd, and never more than forty-one.",
-    "The odd multiples of nine up to forty-one are nine and twenty-seven.",
-    "For nine, A plus B is two. One and one are equal, so only A equals two, B equals zero works. One way.",
-    "For twenty-seven, A plus B is eleven. That's odd, so A and B can't match. A is two to nine: eight ways.",
-    "One plus eight makes…",
-    "Nine numbers!"
-   ]
-  },
-  {
-   "id": "recap",
-   "chapter": "Recap",
-   "hold": 1.5,
-   "lines": [
-    "The big idea: add up the digits, letters and all, and see which totals nine can divide.",
-    "Then list the letter pairs for each total, and keep zero out of first place.",
-    "Try your own number pattern, and I'll see you next time!"
-   ]
-  }
- ]
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "This number reads the same backward. When does nine divide it evenly?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's a five-digit number with a pattern. Its digits are A, B, two, B, A.",
+        "How many numbers of this form are divisible by nine?",
+        "Here A and B are digits. A can't be zero, and A and B may be equal.",
+        "Is it eight, nine, ten, eleven, or twenty?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "So the outside digits match, the next two match, and the middle is always two.",
+        "If A is three and B is four, we get three, four, two, four, three."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1",
+      "chapter": "Solution 1: add up the digits",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Here's a handy rule. Add up the digits of a number.",
+        "If nine divides that sum, it divides the number too. If it doesn't, it doesn't.",
+        "Our digits add up to A plus B plus two plus B plus A. That's twice A, plus twice B, plus two.",
+        "Every part is even, so the sum is even. The biggest it can be is thirty-eight, with nines around the two.",
+        "The multiples of nine up to there are nine, eighteen, twenty-seven, and thirty-six.",
+        "Only eighteen and thirty-six are even. So there are just two sums to check."
+      ]
+    },
+    {
+      "id": "sol1-list",
+      "hold": 1.2,
+      "lines": [
+        "First, eighteen. Take away the two in the middle, and sixteen is left. Half of that is A plus B: eight.",
+        "So A can be one, two, three, all the way up to eight. B is whatever is left. That's eight ways.",
+        "Why not A equals zero? Because a five-digit number can't start with zero.",
+        "Next, thirty-six. Take away two, and thirty-four is left. Half of that is seventeen.",
+        "Digits only go up to nine. So it's eight and nine, or nine and eight. Two ways.",
+        "Eight plus two makes…",
+        "Ten numbers! That's choice C."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: one A at a time",
+      "hold": 1.0,
+      "lines": [
+        "Here's another way to count. Go through A, one digit at a time. A plus B must be eight or seventeen.",
+        "Say A is one. For eight, B is seven. For seventeen, B would be sixteen, and that's not a digit.",
+        "It's the same for every A from one to seven: one B works. That's seven numbers.",
+        "Now A is eight. B can be zero, or B can be nine. That's two more!",
+        "Last, A is nine. That's already past eight, so we need seventeen, and B is eight. One more.",
+        "Seven, plus two, plus one. That's ten again!",
+        "When would you pick this way? When you want to be sure you didn't skip a digit."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice A, eight, is what you'd get if you stopped at the first sum, and forgot about seventeen.",
+        "Choice B, nine, is what you'd get if you forgot seventeen, and also let A be zero.",
+        "Choice D, eleven, finds both sums, but it lets A be zero. Then the number has only four digits.",
+        "Choice E, twenty, is what you'd get if you doubled the ten for swapping A and B.",
+        "But the list already has both orders, like one and seven, and seven and one."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: five in the middle",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Now the digits are A, B, five, B, A. A still can't be zero.",
+        "This time, A and B must be different. How many of these numbers are divisible by nine?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause the video, work it out, then comment your count!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "hold": 1.2,
+      "lines": [
+        "Now the sum is twice A, plus twice B, plus five. That's always odd, and never more than forty-one.",
+        "The odd multiples of nine up to forty-one are nine and twenty-seven.",
+        "For nine, A plus B is two. One and one are equal, so only A equals two, B equals zero works. One way.",
+        "For twenty-seven, A plus B is eleven. That's odd, so A and B can't match. A is two to nine: eight ways.",
+        "One plus eight makes…",
+        "Nine numbers!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: add up the digits, letters and all, and see which totals nine can divide.",
+        "Then list the letter pairs for each total, and keep zero out of first place.",
+        "Try your own number pattern, and I'll see you next time!"
+      ]
+    }
+  ]
 }

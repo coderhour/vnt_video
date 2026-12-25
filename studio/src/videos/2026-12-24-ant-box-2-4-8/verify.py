@@ -125,7 +125,7 @@ assert spoken(a[0]) == [2, vlo, vhi, vp, VL] and spoken(a[1]) == [vp, VL, vp, VL
 assert spoken(a[2]) == [vans ** 2] and spoken(a[3]) == [vans, vans, vans, vans ** 2]
 assert spoken(a[4]) == [vlo, VL, vlo + VL, vhi, vlo + VL, vhi, V[(vlo, VL)][2]] and V[(vlo, VL)][2] > vans ** 2
 # nothing says the answer before its reveal
-W = 'Ten. This route is ten inches long.'
+W = 'Ten. So this route measures ten inches.'
 for l in ALL[ALL.index(SC['asked'][0]):ALL.index(W)]: assert ans not in spoken(l), l
 for l in SC['variant'] + SC['try2'] + a[:3]: assert vans not in spoken(l), l
 

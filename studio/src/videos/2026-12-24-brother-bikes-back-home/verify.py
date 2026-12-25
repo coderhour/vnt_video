@@ -62,5 +62,6 @@ said("traps", f"{w(tr[0])} is when he catches", f"{w(tr[1])}? that's", f"takes {
 c, m, v = run(4, 10, 15); assert (c, v) == (25, 35) and v not in choices
 g, k = F(4 * 15, 60), 10 - 4
 said("variant", "four miles per hour", "fifteen minutes later", "ten miles per hour")
-said("variant-answer", f"is {w(F(15,60))} of an hour, so ivy gets {w(g)} mile ahead", f"ten minus four, {w(k)} miles", f"takes {w(g/k)} of an hour: {w(c-15)} minutes", f"fifteen plus {w(c-15)} plus {w(v-c)}", f"{w(v)} minutes!")
+assert g / k == F(1, 6)  # spoken "a sixth" (TTS hears "one sixth" as "1/6")
+said("variant-answer", f"is {w(F(15,60))} of an hour, so ivy gets {w(g)} mile ahead", f"ten minus four, {w(k)} miles", f"takes a sixth of an hour: {w(c-15)} minutes", f"fifteen plus {w(c-15)} plus {w(v-c)}", f"{w(v)} minutes!")
 print("all checks pass: 60, variant 35")
