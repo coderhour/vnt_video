@@ -1,0 +1,176 @@
+{
+ "title": "Two Random Cuts: Is a Piece of 6 Left?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The tempting answer is eight over twenty-five.": "The tempting answer is 8/25.",
+  "At least six means six or more. So pieces of two, seven and one win.": "At least 6 means 6 or more. So pieces of 2, 7 and 1 win.",
+  "Each cut does that with probability four over ten.": "Each cut does that with probability 4/10.",
+  "The cuts are independent, so we multiply. Four over ten times four over ten is sixteen over one hundred.": "The cuts are independent, so we multiply. 4/10 times 4/10 is 16/100.",
+  "Divide top and bottom by four, and that's four over twenty-five.": "Divide top and bottom by 4, and that's 4/25.",
+  "The right piece is the mirror image: both cuts in the first four units. Four over twenty-five again.": "The right piece is the mirror image: both cuts in the first 4 units. 4/25 again.",
+  "Either cut can be the left one. That's two ways, each four over twenty-five: eight over twenty-five in all.": "Either cut can be the left one. That's 2 ways, each 4/25: 8/25 in all.",
+  "Each end piece is anywhere from zero to four. Trade each length for four minus that length.": "Each end piece is anywhere from 0 to 4. Trade each length for 4 minus that length.",
+  "Ends of one and two total three. That wins. Trade them for three and two, total five. That loses.": "Ends of 1 and 2 total 3. That wins. Trade them for 3 and 2, total 5. That loses.",
+  "Half of eight over twenty-five is four over twenty-five. Same as the other two pieces!": "Half of 8/25 is 4/25. Same as the other 2 pieces!",
+  "So nothing gets counted twice, and we can add. Three times four over twenty-five is twelve over twenty-five. That's choice D!": "So nothing gets counted twice, and we can add. 3 times 4/25 is 12/25. That's choice D!",
+  "With the first cut at zero, the second can be anywhere from six to ten.": "With the first cut at 0, the second can be anywhere from 6 to 10.",
+  "Three sixteens make forty-eight. Forty-eight over one hundred is twelve over twenty-five. It matches!": "3 sixteens make 48. 48/100 is 12/25. It matches!",
+  "Choice A, four over twenty-five, checks only one piece. Any of the three can be the long one.": "Choice A, 4/25, checks only one piece. Any of the 3 can be the long one.",
+  "Choice B, eight over twenty-five, checks only the left and right pieces. It forgets the middle!": "Choice B, 8/25, checks only the left and right pieces. It forgets the middle!",
+  "Choice C, nine over twenty-five, squares six over ten. But the cuts must MISS the long piece: four units, not six.": "Choice C, 9/25, squares 6/10. But the cuts must MISS the long piece: 4 units, not 6.",
+  "Choice E, sixteen over twenty-five, is what you'd get if any two cuts in the end zones won.": "Choice E, 16/25, is what you'd get if any 2 cuts in the end zones won.",
+  "For a long left piece, both cuts land in the last four units of twelve. That's one over three for each cut.": "For a long left piece, both cuts land in the last 4 units of 12. That's 1/3 for each cut.",
+  "One over three times one over three is one over nine.": "1/3 times 1/3 is 1/9.",
+  "So we add. Three times one over nine is one over three.": "So we add. 3 times 1/9 is 1/3.",
+  "That's the chance we DON'T want. One minus one over three is two over three!": "That's the chance we DON'T want. 1 minus 1/3 is 2/3!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is eight over twenty-five.",
+    "It's wrong, because it forgets one sneaky piece!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A stick of length ten is cut at two random points, making three pieces.",
+    "Each point can be anywhere on the stick, and neither point affects the other.",
+    "What's the probability that the longest piece is at least six long?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "At least six means six or more. So pieces of two, seven and one win.",
+    "Pieces of three, four and three do not win. The longest is only four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-ends",
+   "chapter": "Solution 1: one piece at a time",
+   "lines": [
+    "Welcome back! Let's check one piece at a time, starting with the left piece.",
+    "The left piece is at least six when no cut lands before the six mark.",
+    "So both cuts must land in the last four units, out of ten.",
+    "Each cut does that with probability four over ten.",
+    "The cuts are independent, so we multiply. Four over ten times four over ten is sixteen over one hundred.",
+    "Divide top and bottom by four, and that's four over twenty-five.",
+    "The right piece is the mirror image: both cuts in the first four units. Four over twenty-five again."
+   ]
+  },
+  {
+   "id": "sol1-middle",
+   "lines": [
+    "Now the sneaky middle piece. If it's six or more, the two end pieces total four or less.",
+    "So one cut lands in the first four units, and the other lands in the last four.",
+    "Either cut can be the left one. That's two ways, each four over twenty-five: eight over twenty-five in all.",
+    "But that's not enough! Cuts at three and seven leave a middle of only four."
+   ]
+  },
+  {
+   "id": "sol1-trade",
+   "lines": [
+    "So how often do the two end pieces total four or less? Let's try trading lengths.",
+    "Each end piece is anywhere from zero to four. Trade each length for four minus that length.",
+    "Ends of one and two total three. That wins. Trade them for three and two, total five. That loses.",
+    "The two totals always add to eight. So a total below four always trades with a total above four.",
+    "Trading just flips each four-unit stretch around, so wins and losses are equally likely.",
+    "And a total of exactly four has probability zero. So it's a perfect half.",
+    "Half of eight over twenty-five is four over twenty-five. Same as the other two pieces!"
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.5,
+   "lines": [
+    "Can two pieces both be six or more? No! That's at least twelve, longer than the stick.",
+    "So nothing gets counted twice, and we can add. Three times four over twenty-five is twelve over twenty-five. That's choice D!"
+   ]
+  },
+  {
+   "id": "sol2-map",
+   "chapter": "Solution 2: draw a map",
+   "lines": [
+    "Here's another way. Let's draw a map: go across for the first cut, and up for the second.",
+    "Every pair of cuts is one dot in a ten by ten square. So the chance is a share of its area. The area is one hundred.",
+    "The left piece wins when both cuts are six or more. That's this square, four by four. Area sixteen.",
+    "The right piece wins when both cuts are four or less. Another square, area sixteen."
+   ]
+  },
+  {
+   "id": "sol2-corners",
+   "hold": 1,
+   "lines": [
+    "The middle piece wins when the cuts are at least six apart. Look at the top left corner.",
+    "With the first cut at zero, the second can be anywhere from six to ten.",
+    "With the first cut at four, the second must be exactly ten. So this region is a triangle!",
+    "Half of four times four is eight. Swap the two cuts, and its twin sits in the opposite corner.",
+    "Eight plus eight is sixteen. So all three pieces get sixteen!",
+    "Three sixteens make forty-eight. Forty-eight over one hundred is twelve over twenty-five. It matches!",
+    "Pick the map when you want to SEE that nothing overlaps."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, four over twenty-five, checks only one piece. Any of the three can be the long one.",
+    "Choice B, eight over twenty-five, checks only the left and right pieces. It forgets the middle!",
+    "Choice C, nine over twenty-five, squares six over ten. But the cuts must MISS the long piece: four units, not six.",
+    "Choice E, sixteen over twenty-five, is what you'd get if any two cuts in the end zones won.",
+    "The end zones are eight of the ten units. But cuts at three and seven are both in there, and they lose."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the stick is twelve long, again with two random cuts.",
+    "What's the probability that EVERY piece is shorter than eight?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video here and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.5,
+   "lines": [
+    "Let's flip it. First, find the chance that some piece is eight or more.",
+    "For a long left piece, both cuts land in the last four units of twelve. That's one over three for each cut.",
+    "One over three times one over three is one over nine.",
+    "The middle and right pieces have the same chance, and two pieces of eight can't fit in twelve.",
+    "So we add. Three times one over nine is one over three.",
+    "That's the chance we DON'T want. One minus one over three is two over three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "To find the chance of a long piece, check each piece on its own. Don't forget the middle!",
+    "If long means more than half the stick, only one piece can be long. So add the three chances.",
+    "You have got this!"
+   ]
+  }
+ ]
+}

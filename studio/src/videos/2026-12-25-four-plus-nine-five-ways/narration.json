@@ -1,0 +1,191 @@
+{
+ "title": "Five Solutions for 4x + 9y = N? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "What is the smallest positive integer N for which four x plus nine y equals N": "What is the smallest positive integer N for which 4x + 9y = N",
+  "Two fours and one nine make seventeen. So x equals two, y equals one is a solution for seventeen.": "Two 4s and one 9 make 17. So x = 2, y = 1 is a solution for 17.",
+  "Nine fours make thirty-six. And four nines make thirty-six too!": "Nine 4s make 36. And four 9s make 36 too!",
+  "So trade nine fours for four nines. The total stays the same, and we get a new solution!": "So trade nine 4s for four 9s. The total stays the same, and we get a new solution!",
+  "Is there a smaller trade? The piece we swap must be all fours before, and all nines after.": "Is there a smaller trade? The piece we swap must be all 4s before, and all 9s after.",
+  "So its length is a multiple of both. Thirty-six is the smallest, and the rest are multiples of thirty-six.": "So its length is a multiple of both. 36 is the smallest, and the rest are multiples of 36.",
+  "Now line the solutions up in a chain, starting with the one that has the most four-strips.": "Now line the solutions up in a chain, starting with the one that has the most 4-strips.",
+  "Each step down is one trade: nine fewer fours, and four more nines.": "Each step down is one trade: nine fewer 4s, and four more 9s.",
+  "Each swap uses up nine four-strips, so four swaps use up thirty-six of them.": "Each swap uses up nine 4-strips, so four swaps use up 36 of them.",
+  "The last solution still needs a four. So the first needs at least thirty-seven fours.": "The last solution still needs a 4. So the first needs at least 37 of them.",
+  "And the first solution also needs at least one nine.": "And the first solution also needs at least one 9.",
+  "So the shortest start is thirty-seven fours and one nine.": "So the shortest start is 37 fours and one 9.",
+  "Thirty-seven times four is one hundred forty-eight. Add nine, and we get one hundred fifty-seven.": "37 × 4 = 148. Add 9, and we get 157.",
+  "Let's check the chain. The fours count down by nine: thirty-seven, twenty-eight, nineteen, ten, one.": "Let's check the chain. The 4s count down by nine: 37, 28, 19, 10, 1.",
+  "The number of nines counts up by four: one, five, nine, thirteen, seventeen.": "The number of 9s counts up by four: 1, 5, 9, 13, 17.",
+  "Could it go further? At the bottom, only a single four is left. No more trades.": "Could it go further? At the bottom, only a single 4 is left. No more trades.",
+  "At the top, there's only a single nine, so we can't trade back. That's exactly five!": "At the top, there's only a single 9, so we can't trade back. That's exactly five!",
+  "Here's another way. Every solution has at least one four and at least one nine.": "Here's another way. Every solution has at least one 4 and at least one 9.",
+  "Now the rest can use any number of fours and nines. Even zero is allowed!": "Now the rest can use any number of 4s and 9s. Even zero is allowed!",
+  "Count the nines in the rest. Every swap adds four nines, so the counts go up by four.": "Count the 9s in the rest. Every swap adds four 9s, so the counts go up by four.",
+  "Start as low as we can: zero, four, eight, twelve, sixteen. That's five counts.": "Start as low as we can: 0, 4, 8, 12, 16. That's five counts.",
+  "Sixteen nines need a length of one hundred forty-four. So the rest can't be any shorter.": "Sixteen 9s need a length of 144. So the rest can't be any shorter.",
+  "With fewer nines, the empty part is made of thirty-sixes, and nine fours fill each one.": "With fewer 9s, the empty part is made of 36s, and nine 4s fill each one.",
+  "And twenty nines would be one hundred eighty. Too long! So we have exactly five.": "And twenty 9s would be 180. Too long! So we have exactly five.",
+  "Now put the thirteen back. One hundred forty-four plus thirteen is one hundred fifty-seven. Same answer!": "Now put the 13 back. 144 + 13 = 157. Same answer!",
+  "But one of those has no nines, and another has no fours. Zero isn't positive! Only three count.": "But one of those has no 9s, and another has no 4s. Zero isn't positive! Only three count.",
+  "Choice B: one hundred forty-eight. That's what you'd get if you put back the four but forgot the nine.": "Choice B: 148. That's what you'd get if you put back the 4 but forgot the 9.",
+  "The trade is five threes for three fives. Both make fifteen cents.": "The trade is five 3s for three 5s. Both make 15 cents.",
+  "Four ways means three trades, and those use up fifteen threes.": "Four ways means three trades, and those use up fifteen 3s.",
+  "Keep one more three for the last way. So start with sixteen threes and one five.": "Keep one more 3 for the last way. So start with sixteen 3s and one 5.",
+  "Forty-eight plus five is fifty-three cents!": "48 + 5 = 53 cents!",
+  "Check the threes: sixteen, eleven, six, one. That's four ways, and no more trades fit!": "Check the 3s: 16, 11, 6, 1. That's four ways, and no more trades fit!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is one hundred forty-four. It's wrong!",
+    "It seems to have five solutions, but two break a rule."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.4,
+   "lines": [
+    "What is the smallest positive integer N for which four x plus nine y equals N",
+    "has exactly five solutions in positive integers?",
+    "Choice A: one hundred forty-four. B: one hundred forty-eight. C: one hundred fifty-seven.",
+    "Choice D: one hundred seventy. E: one hundred ninety-three.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Think of strips: x strips of length four, and y strips of length nine, laid end to end.",
+    "Two fours and one nine make seventeen. So x equals two, y equals one is a solution for seventeen.",
+    "Both x and y must be positive, so we need at least one strip of each kind.",
+    "Our goal is the shortest total length with exactly five solutions."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-trade",
+   "chapter": "Solution 1: trade the strips",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Can we turn one solution into another one?",
+    "Nine fours make thirty-six. And four nines make thirty-six too!",
+    "So trade nine fours for four nines. The total stays the same, and we get a new solution!",
+    "Is there a smaller trade? The piece we swap must be all fours before, and all nines after.",
+    "So its length is a multiple of both. Thirty-six is the smallest, and the rest are multiples of thirty-six.",
+    "That means any two solutions are one or more of these trades apart."
+   ]
+  },
+  {
+   "id": "sol1-chain",
+   "hold": 0.6,
+   "lines": [
+    "Now line the solutions up in a chain, starting with the one that has the most four-strips.",
+    "Each step down is one trade: nine fewer fours, and four more nines.",
+    "Five solutions in a chain. How many trades is that? Count the gaps: four, not five!",
+    "Each swap uses up nine four-strips, so four swaps use up thirty-six of them.",
+    "The last solution still needs a four. So the first needs at least thirty-seven fours.",
+    "And the first solution also needs at least one nine."
+   ]
+  },
+  {
+   "id": "sol1-finish",
+   "hold": 0.8,
+   "lines": [
+    "So the shortest start is thirty-seven fours and one nine.",
+    "Thirty-seven times four is one hundred forty-eight. Add nine, and we get one hundred fifty-seven.",
+    "Let's check the chain. The fours count down by nine: thirty-seven, twenty-eight, nineteen, ten, one.",
+    "The number of nines counts up by four: one, five, nine, thirteen, seventeen.",
+    "Could it go further? At the bottom, only a single four is left. No more trades.",
+    "At the top, there's only a single nine, so we can't trade back. That's exactly five!",
+    "The answer is <short pause> C, one hundred fifty-seven!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: set one of each aside",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. Every solution has at least one four and at least one nine.",
+    "So set one of each aside first. Together, they have length thirteen.",
+    "Now the rest can use any number of fours and nines. Even zero is allowed!",
+    "Count the nines in the rest. Every swap adds four nines, so the counts go up by four.",
+    "Start as low as we can: zero, four, eight, twelve, sixteen. That's five counts."
+   ]
+  },
+  {
+   "id": "sol2-finish",
+   "hold": 0.8,
+   "lines": [
+    "Sixteen nines need a length of one hundred forty-four. So the rest can't be any shorter.",
+    "With fewer nines, the empty part is made of thirty-sixes, and nine fours fill each one.",
+    "And twenty nines would be one hundred eighty. Too long! So we have exactly five.",
+    "Now put the thirteen back. One hundred forty-four plus thirteen is one hundred fifty-seven. Same answer!",
+    "Use this way when a problem says positive. Set one of each aside, and zero is allowed again."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A: one hundred forty-four. If zero were allowed, it would have five solutions.",
+    "But one of those has no nines, and another has no fours. Zero isn't positive! Only three count.",
+    "Choice B: one hundred forty-eight. That's what you'd get if you put back the four but forgot the nine.",
+    "It has only four solutions. One short!",
+    "Choice D: one hundred seventy. That adds the thirteen twice. It does have five solutions, but it isn't the smallest.",
+    "Choice E: one hundred ninety-three. That makes five trades instead of four, so it has six solutions."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! You have three-cent stamps and five-cent stamps, and you must use at least one of each.",
+    "What is the smallest total you can make in exactly four ways?",
+    "A way means how many of each stamp you use. Their order doesn't matter."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and find the trade first!"
+   ]
+  },
+  {
+   "id": "variant-solve",
+   "hold": 1.2,
+   "lines": [
+    "The trade is five threes for three fives. Both make fifteen cents.",
+    "Four ways means three trades, and those use up fifteen threes.",
+    "Keep one more three for the last way. So start with sixteen threes and one five.",
+    "Forty-eight plus five is fifty-three cents!",
+    "Check the threes: sixteen, eleven, six, one. That's four ways, and no more trades fit!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Find the smallest trade that keeps the total the same. It takes you from each solution to the next.",
+    "Then count the gaps, and make sure both ends still have at least one of each.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ]
+}

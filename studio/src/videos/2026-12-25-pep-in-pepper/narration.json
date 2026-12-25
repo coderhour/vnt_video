@@ -1,0 +1,187 @@
+{
+ "title": "Shuffle PEPPER, Count Every PEP | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "This card counts as two. Pep starts here, and again here. They share the middle P.": "This card counts as 2. PEP starts here, and again here. They share the middle P.",
+  "Now, where can PEP start? At letter one, letter two, letter three or letter four.": "Now, where can PEP start? At letter 1, letter 2, letter 3 or letter 4.",
+  "But three tiles are P. Swap them around in any of six ways, and the word looks the same.": "But three tiles are P. Swap them around in any of 6 ways, and the word looks the same.",
+  "Two tiles are E, and swapping those gives two orders that look the same.": "Two tiles are E, and swapping those gives 2 orders that look the same.",
+  "What is the expected number of times PEP appears as three letters in a row?": "What is the expected number of times PEP appears as three letters in a row?",
+  "Put PEP in the first spot. That uses two P tiles and one E tile.": "Put PEP in the first spot. That uses two P tiles and one E tile.",
+  "They fill the three empty places: three choices, then two, then one. That makes six cards.": "They fill the three empty places: 3 choices, then 2, then 1. That makes 6 cards.",
+  "Hold on. Did we count this card twice? Yes! Once for spot one, and once for spot three.": "Hold on. Did we count this card twice? Yes! Once for spot 1, and once for spot 3.",
+  "All four spots work this way. Four times six is twenty-four sightings of Pep.": "All four spots work this way. 4 times 6 is 24 sightings of PEP.",
+  "Only twenty-two cards show PEP. Twenty cards score one, and two cards score two. That's our twenty-four.": "Only 22 cards show PEP. 20 cards score 1, and 2 cards score 2. That's our 24.",
+  "For example, P E P E P R counts two.": "For example, PEPEPR counts 2.",
+  "The tempting answer is three tenths. It's wrong!": "The tempting answer is 3/10. It's wrong!",
+  "Is it one fifth, three tenths, two fifths, one half, or four fifths?": "Is it 1/5, 3/10, 2/5, 1/2, or 4/5?",
+  "Twenty-four over sixty is <short pause> two fifths. Choice C!": "24/60 is 2/5. Choice C!",
+  "Three of the six tiles are P. So the chance that P comes first is three over six.": "3 of the 6 tiles are P. So the chance that P comes first is 3/6.",
+  "Five tiles are left, and two are E. The chance that E comes next is two over five.": "5 tiles are left, and 2 are E. The chance that E comes next is 2/5.",
+  "Four tiles are left, and two are P. The chance of that last P is two over four.": "4 tiles are left, and 2 are P. The chance of that last P is 2/4.",
+  "Multiply the three chances: twelve over one hundred twenty. That is a tenth.": "Multiply the three chances: 12/120. That is 1/10.",
+  "Each spot shows Pep on a tenth of the cards, so it adds a tenth to the average.": "Each spot shows PEP on 1/10 of the cards, so it adds 1/10 to the average.",
+  "Four spots, one tenth each: four tenths. That's two fifths again!": "4 spots, 1/10 each: 4/10. That's 2/5 again!",
+  "What is the expected number of times A N A appears as three letters in a row?": "What is the expected number of times ANA appears as three letters in a row?",
+  "Take one spot. Three of the seven tiles are the letter A, so the first chance is three over seven.": "Take one spot. 3 of the 7 tiles are the letter A, so the first chance is 3/7.",
+  "Multiply: twelve over two hundred ten, which is two over thirty-five.": "Multiply: 12/210, which is 2/35.",
+  "Five spots make ten over thirty-five. That's <short pause> two sevenths!": "5 spots make 10/35. That's 2/7!",
+  "Seven letters, and A N A needs three. It can start at letters one to five, so that's five spots.": "7 letters, and ANA needs 3. It can start at letters 1 to 5, so that's 5 spots.",
+  "Choice B, three tenths, checks only three spots. Six minus three is three, but you still have to add one.": "Choice B, 3/10, checks only 3 spots. 6 − 3 is 3, but you still have to add 1.",
+  "Choice D, one half, is what you'd get with five spots. But the fifth one runs off the end.": "Choice D, 1/2, is what you'd get with 5 spots. But the fifth one runs off the end.",
+  "Choice A, one fifth, is the chance of P then E at one spot. It never checks the last P.": "Choice A, 1/5, is the chance of P then E at one spot. It never checks the last P.",
+  "Choice E, four fifths, adds that one fifth for all four spots. It's counting P E, not PEP.": "Choice E, 4/5, adds that 1/5 for all 4 spots. It's counting PE, not PEP."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Shuffle the word PEPPER. How often will you see PEP, on average?",
+    "The tempting answer is three tenths. It's wrong!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "The letters of PEPPER are arranged in a random order, with each different arrangement equally likely.",
+    "What is the expected number of times PEP appears as three letters in a row?",
+    "For example, P E P E P R counts two.",
+    "Is it one fifth, three tenths, two fifths, one half, or four fifths?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Expected number means the average. Picture one card for each different arrangement.",
+    "Count how many times PEP appears on each card. Add it all up, then divide by the number of cards.",
+    "This card counts as two. Pep starts here, and again here. They share the middle P."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-cards",
+   "chapter": "Solution 1: count every PEP",
+   "lines": [
+    "Welcome back! First, how many cards are there?",
+    "If all six letters were different, there would be seven hundred twenty orders.",
+    "But three tiles are P. Swap them around in any of six ways, and the word looks the same.",
+    "Two tiles are E, and swapping those gives two orders that look the same.",
+    "So every card got counted six times two, or twelve times. Seven hundred twenty divided by twelve is sixty cards."
+   ]
+  },
+  {
+   "id": "sol1-spots",
+   "lines": [
+    "Now, where can PEP start? At letter one, letter two, letter three or letter four.",
+    "Starting at letter five, it would run off the end. So there are four starting spots."
+   ]
+  },
+  {
+   "id": "sol1-fill",
+   "lines": [
+    "Put PEP in the first spot. That uses two P tiles and one E tile.",
+    "Which letters are left? One P, one E and one R.",
+    "They fill the three empty places: three choices, then two, then one. That makes six cards.",
+    "Slide PEP to the next spot. The same three letters are left, so we get six cards again.",
+    "All four spots work this way. Four times six is twenty-four sightings of Pep."
+   ]
+  },
+  {
+   "id": "sol1-double",
+   "lines": [
+    "Hold on. Did we count this card twice? Yes! Once for spot one, and once for spot three.",
+    "That's exactly right, because this card really does score two."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "Now find the average: twenty-four sightings, shared over sixty cards.",
+    "Twenty-four over sixty is <short pause> two fifths. Choice C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-one",
+   "chapter": "Solution 2: one spot at a time",
+   "lines": [
+    "Here's a way that never counts the cards. Look at only the first three letters.",
+    "Pull tiles from a bag, one by one. Every card comes from twelve tile orders, so that's still fair.",
+    "Three of the six tiles are P. So the chance that P comes first is three over six.",
+    "Five tiles are left, and two are E. The chance that E comes next is two over five.",
+    "Four tiles are left, and two are P. The chance of that last P is two over four.",
+    "Multiply the three chances: twelve over one hundred twenty. That is a tenth."
+   ]
+  },
+  {
+   "id": "sol2-add",
+   "lines": [
+    "What about the other spots? A shuffle has no favorite places, so each spot has the same chance.",
+    "Each spot shows Pep on a tenth of the cards, so it adds a tenth to the average.",
+    "Can we add them, even when spots overlap? Yes! Every sighting adds one to the total, wherever it is.",
+    "Four spots, one tenth each: four tenths. That's two fifths again!",
+    "When would you pick this one? When there are too many arrangements to count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice B, three tenths, checks only three spots. Six minus three is three, but you still have to add one.",
+    "Choice D, one half, is what you'd get with five spots. But the fifth one runs off the end.",
+    "Choice A, one fifth, is the chance of P then E at one spot. It never checks the last P.",
+    "Choice E, four fifths, adds that one fifth for all four spots. It's counting P E, not PEP.",
+    "One more trap: we don't want the chance of seeing PEP at least once.",
+    "Only twenty-two cards show PEP. Twenty cards score one, and two cards score two. That's our twenty-four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn, and this one is bananas!",
+    "The seven letters of BANANAS are arranged at random, with each different arrangement equally likely.",
+    "What is the expected number of times A N A appears as three letters in a row?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and count your starting spots with care!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: the answer",
+   "lines": [
+    "Seven letters, and A N A needs three. It can start at letters one to five, so that's five spots.",
+    "Take one spot. Three of the seven tiles are the letter A, so the first chance is three over seven.",
+    "Then N is two of the six tiles left. Then another A is two of the five tiles left.",
+    "Multiply: twelve over two hundred ten, which is two over thirty-five.",
+    "Five spots make ten over thirty-five. That's <short pause> two sevenths!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: give each starting spot its own chance, then add the chances.",
+    "Count the starting spots with care, and the average takes care of itself.",
+    "Now go try BANANAS again without me!"
+   ]
+  }
+ ]
+}

@@ -41,7 +41,7 @@ WORKERS = 8        # parallel TTS / transcribe calls (429s back off in post())
 PRONOUNCE = {"144": "the cardinal number one hundred forty-four (Mandarin: yì bǎi sì shí sì), read as one whole number, never digit by digit",
              "2,025": "the cardinal number two thousand twenty-five (Mandarin: liǎng qiān líng èr shí wǔ), read as one whole number, never digit by digit like a year",
              "Vantee": '/ˈvæn.ti/ (VAN-tee, rhymes with "can tea")',
-             "Ali": '/ˈɑː.li/ (AH-lee, as in the boxer Muhammad Ali: first syllable "ah" like "father", never "al" or "oll")', "Bea": '/ˈbiː.ə/ (BEE-uh, as in the name Beatrice without "trice": two syllables, never just the letter B)'}
+             "Ali": '/ˈɑː.li/ (AH-lee, as in the boxer Muhammad Ali: first syllable "ah" like "father", never "al" or "oll")', "Cy": '/saɪ/ (rhymes with "sigh": a first name, never the letter C)', "Di": '/ˈdaɪ/ (rhymes with "die" and "sigh": a first name, never the letter D or "Dee")', "Dee": '/diː/ (a first name, said as a word like "Dee", not spelled out as the letter D)', "Bea": '/ˈbiː.ə/ (BEE-uh, as in the name Beatrice without "trice": two syllables, never just the letter B)'}
 
 
 # The only line an explainer says the name in: recorded once, checked (name_check.py), and reused by every video, because

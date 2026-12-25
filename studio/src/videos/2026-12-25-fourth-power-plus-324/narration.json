@@ -1,0 +1,212 @@
+{
+ "title": "949 Looks Prime. Is It? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The recipe is n to the fourth, plus three hundred twenty-four.": "The recipe is n⁴ + 324.",
+  "Your choices are zero, one, two, three, or four.": "Your choices are 0, 1, 2, 3, or 4.",
+  "Positive integers are one, two, three, and so on, forever.": "Positive integers are 1, 2, 3, and so on, forever.",
+  "A prime has exactly two factors: one and itself. We count the outputs that are prime.": "A prime has exactly two factors: 1 and itself. We count the outputs that are prime.",
+  "If n is even, n to the fourth is even. Add three hundred twenty-four, and it's still even.": "If n is even, n⁴ is even. Add 324, and it's still even.",
+  "Look: one, eighty-one, two thousand four hundred one, and six thousand five hundred sixty-one.": "Look: 1, 81, 2401, and 6561.",
+  "Only n ending in five is left. Five to the fourth is six hundred twenty-five, so we get nine hundred forty-nine.": "Only n ending in 5 is left. 5⁴ = 625, so we get 949.",
+  "And fifteen, twenty-five, thirty-five are still waiting. We need one idea that covers every single number.": "And 15, 25, 35, … are still waiting. We need one idea that covers every single number.",
+  "Let's build with squares. n to the fourth is n squared, all squared.": "Let's build with squares. n⁴ is (n²)².",
+  "And three hundred twenty-four is eighteen squared.": "And 324 is 18².",
+  "So try one big square: n squared plus eighteen, all squared.": "So try one big square: (n² + 18)².",
+  "Multiply it out. Eighteen n squared shows up twice, so the middle is thirty-six n squared.": "Multiply it out. 18n² shows up twice, so the middle is 36n².",
+  "That's thirty-six n squared too much, so we take it away.": "That's 36n² too much, so we take it away.",
+  "Here's the lucky part: thirty-six n squared is six n, all squared!": "Here's the lucky part: 36n² is (6n)²!",
+  "Its sides are n squared plus eighteen, minus six n, and n squared plus eighteen, plus six n.": "Its sides are n² + 18 − 6n and n² + 18 + 6n.",
+  "Test it with five. Forty-three minus thirty is thirteen, and forty-three plus thirty is seventy-three!": "Test it with n = 5:  43 − 30 = 13  and  43 + 30 = 73!",
+  "So every output is a product. But careful: one times a prime is still a prime!": "So every output is a product. But careful: 1 × a prime is still a prime!",
+  "Could the shorter side be one? Let's rewrite it as n minus three, all squared, plus nine.": "Could the shorter side be 1? Let's rewrite it as (n − 3)² + 9.",
+  "Check it: n squared, minus six n, plus nine, plus nine more. Nine and nine make eighteen.": "Check it: n² − 6n + 9 + 9 = n² − 6n + 18.",
+  "n equals one gives three hundred twenty-five, which is thirteen times twenty-five.": "n = 1 gives 325 = 13 × 25.",
+  "Two gives three hundred forty: ten times thirty-four. Three gives four hundred five: nine times forty-five.": "n = 2 gives 340 = 10 × 34.  n = 3 gives 405 = 9 × 45.",
+  "Four gives five hundred eighty: ten times fifty-eight. And five gave us thirteen times seventy-three.": "n = 4 gives 580 = 10 × 58.  And n = 5 gave us 13 × 73.",
+  "Take nine from each small factor. That leaves four, one, zero, one, four. All squares!": "Take 9 from each small factor. That leaves 4, 1, 0, 1, 4. All squares!",
+  "Take nine from each big factor: sixteen, twenty-five, thirty-six, forty-nine, sixty-four. Squares again!": "Take 9 from each big factor: 16, 25, 36, 49, 64. Squares again!",
+  "So the small one is n minus three, squared, plus nine. The big one is n plus three, squared, plus nine.": "Small factor: (n − 3)² + 9.  Big factor: (n + 3)² + 9.",
+  "Choice B, one, is what you'd get if you trusted nine hundred forty-nine.": "Choice B, 1, is what you'd get if you trusted 949.",
+  "But three hundred ninety thousand, nine hundred forty-nine is four hundred ninety-three times seven hundred ninety-three.": "But 390,949 = 493 × 793.",
+  "Their smallest prime factors are one thousand thirty-three, and two thousand seven hundred thirteen. Sneaky!": "Their smallest prime factors are 1033 and 2713. Sneaky!",
+  "Your turn! For how many positive integers n is n to the fourth, plus four, a prime number?": "Your turn! For how many positive integers n is n⁴ + 4 a prime number?",
+  "Four is two squared, so build n squared plus two, all squared.": "4 is 2², so build (n² + 2)².",
+  "That's four n squared too much. And four n squared is two n, all squared.": "That's 4n² too much. And 4n² is (2n)².",
+  "So the factors are n squared plus two, minus two n, and n squared plus two, plus two n.": "So the factors are n² + 2 − 2n and n² + 2 + 2n.",
+  "The smaller one is n minus one, squared, plus one. When n is one, that's just one!": "The smaller one is (n − 1)² + 1. When n = 1, that's just 1!",
+  "Then the output is one times five. Five is prime!": "Then the output is 1 × 5 = 5. Five is prime!",
+  "It looks prime. But try dividing by thirteen: it's thirteen times seventy-three!": "It looks prime. But try dividing by 13: it's 13 × 73!",
+  "Five rows aren't a proof. But open the brackets, and you get our rectangle's two sides. It always works!": "Five rows aren't a proof. But open the brackets, and you get our rectangle's two sides. It always works!",
+  "A fourth power plus a square? Build one big square. If the extra part is a square too, it splits!": "A fourth power plus a square? Build one big square. If the extra part is a square too, it splits!",
+  "Add three hundred twenty-four, and the last digit is one plus four. That's five!": "Add 324, and the last digit is 1 + 4. That's 5!",
+  "Next, take n ending in one, three, seven, or nine. The fourth power always ends in one.": "Next, take n ending in 1, 3, 7, or 9. The fourth power always ends in 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Leo's secret code needs a prime number.",
+    "His recipe turns five into nine hundred forty-nine. Is that prime?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "The recipe is n to the fourth, plus three hundred twenty-four.",
+    "For how many positive integers n is the result a prime number?",
+    "Your choices are zero, one, two, three, or four.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Positive integers are one, two, three, and so on, forever.",
+    "A prime has exactly two factors: one and itself. We count the outputs that are prime."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "digits-even",
+   "chapter": "First look: last digits",
+   "lines": [
+    "Welcome back! We can't test every n, because the list never ends. So let's look at last digits.",
+    "If n is even, n to the fourth is even. Add three hundred twenty-four, and it's still even.",
+    "It's also bigger than two, so it isn't prime. Cross out every even tile."
+   ]
+  },
+  {
+   "id": "digits-odd",
+   "lines": [
+    "Next, take n ending in one, three, seven, or nine. The fourth power always ends in one.",
+    "Look: one, eighty-one, two thousand four hundred one, and six thousand five hundred sixty-one.",
+    "Add three hundred twenty-four, and the last digit is one plus four. That's five!",
+    "A number that ends in five is a multiple of five. These are all bigger than five, so cross them out too."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "digits-five",
+   "lines": [
+    "Only n ending in five is left. Five to the fourth is six hundred twenty-five, so we get nine hundred forty-nine.",
+    "It looks prime. But try dividing by thirteen: it's thirteen times seventy-three!",
+    "And fifteen, twenty-five, thirty-five are still waiting. We need one idea that covers every single number."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-square",
+   "chapter": "Solution 1: build a square",
+   "lines": [
+    "Let's build with squares. n to the fourth is n squared, all squared.",
+    "And three hundred twenty-four is eighteen squared.",
+    "So try one big square: n squared plus eighteen, all squared.",
+    "Multiply it out. Eighteen n squared shows up twice, so the middle is thirty-six n squared.",
+    "That's thirty-six n squared too much, so we take it away.",
+    "Here's the lucky part: thirty-six n squared is six n, all squared!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-area",
+   "lines": [
+    "So our number is a big square, with a smaller square cut out of its corner.",
+    "Slice what's left, turn one piece, and slide it over. It's a rectangle!",
+    "Its sides are n squared plus eighteen, minus six n, and n squared plus eighteen, plus six n.",
+    "Test it with five. Forty-three minus thirty is thirteen, and forty-three plus thirty is seventy-three!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-check",
+   "lines": [
+    "So every output is a product. But careful: one times a prime is still a prime!",
+    "Could the shorter side be one? Let's rewrite it as n minus three, all squared, plus nine.",
+    "Check it: n squared, minus six n, plus nine, plus nine more. Nine and nine make eighteen.",
+    "A square is never negative. So the shorter side is at least nine, and the other side is even longer.",
+    "Both factors are always bigger than one, so no output is ever prime. The answer is A, zero!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-table",
+   "chapter": "Solution 2: spot the pattern",
+   "lines": [
+    "Here's another way in. Make a table, and hunt for factor pairs.",
+    "n equals one gives three hundred twenty-five, which is thirteen times twenty-five.",
+    "Two gives three hundred forty: ten times thirty-four. Three gives four hundred five: nine times forty-five.",
+    "Four gives five hundred eighty: ten times fifty-eight. And five gave us thirteen times seventy-three."
+   ]
+  },
+  {
+   "id": "sol2-spot",
+   "lines": [
+    "Take nine from each small factor. That leaves four, one, zero, one, four. All squares!",
+    "Take nine from each big factor: sixteen, twenty-five, thirty-six, forty-nine, sixty-four. Squares again!",
+    "So the small one is n minus three, squared, plus nine. The big one is n plus three, squared, plus nine.",
+    "Five rows aren't a proof. But open the brackets, and you get our rectangle's two sides. It always works!",
+    "When would you pick this one? When you can't see the square, a small table can show you the factors."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice B, one, is what you'd get if you trusted nine hundred forty-nine.",
+    "Choice C, two, is what you'd get if you also trusted the output for n equals twenty-five.",
+    "But three hundred ninety thousand, nine hundred forty-nine is four hundred ninety-three times seven hundred ninety-three.",
+    "Choice D, three, also trusts the output for thirty-five. Choice E, four, adds the one for fifty-five.",
+    "Their smallest prime factors are one thousand thirty-three, and two thousand seven hundred thirteen. Sneaky!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! For how many positive integers n is n to the fourth, plus four, a prime number?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a try!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "var-answer",
+   "lines": [
+    "Four is two squared, so build n squared plus two, all squared.",
+    "That's four n squared too much. And four n squared is two n, all squared.",
+    "So the factors are n squared plus two, minus two n, and n squared plus two, plus two n.",
+    "The smaller one is n minus one, squared, plus one. When n is one, that's just one!",
+    "Then the output is one times five. Five is prime!",
+    "For every bigger n, both factors are bigger than one. So the answer is exactly one."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "A fourth power plus a square? Build one big square. If the extra part is a square too, it splits!",
+    "Then a prime can only hide where the smaller factor is one.",
+    "Happy solving!"
+   ],
+   "hold": 2
+  }
+ ]
+}

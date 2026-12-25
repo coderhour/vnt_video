@@ -1,0 +1,213 @@
+{
+ "title": "Add 1, Halve the Digit Sum: How Many? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Which has the bigger digit sum: two hundred ninety-nine, or three hundred? Guess now!": "Which has the bigger digit sum: 299, or 300? Guess now!",
+  "For how many four-digit numbers n is the digit sum of n TWICE the digit sum of n plus one?": "For how many four-digit numbers n is the digit sum of n twice the digit sum of n + 1?",
+  "Is it two, twenty-six, twenty-eight, thirty, or thirty-two?": "Is it 2, 26, 28, 30, or 32?",
+  "Two hundred ninety-nine has digit sum twenty. Three hundred has digit sum three!": "299 has digit sum 20. 300 has digit sum 3!",
+  "Now that nine rolls over to zero, and the digit before it grows by one.": "Now that 9 rolls over to 0, and the digit before it grows by 1.",
+  "Lose nine, gain one. With one nine at the end, the digit sum falls by eight.": "Lose 9, gain 1. With one 9 at the end, the digit sum falls by 8.",
+  "With two nines, we lose eighteen and gain one. It falls by seventeen.": "With two 9s, we lose 18 and gain 1. It falls by 17.",
+  "With three nines, we lose twenty-seven and gain one. It falls by twenty-six.": "With three 9s, we lose 27 and gain 1. It falls by 26.",
+  "One nine: we lose eight, so eight is left. The digit sum of n was sixteen.": "One 9: we lose 8, so 8 is left. The digit sum of n was 16.",
+  "Two nines: we lose seventeen, so seventeen is left. The digit sum was thirty-four.": "Two 9s: we lose 17, so 17 is left. The digit sum was 34.",
+  "Three nines: we lose twenty-six, so the sum was fifty-two. But four digits only reach thirty-six!": "Three 9s: we lose 26, so the sum was 52. But four digits only reach 36!",
+  "Four nines? That's one number, and its digit sum goes from thirty-six to one. Not half!": "Four 9s? That's one number, and its digit sum goes from 36 to 1. Not half!",
+  "Case one: digit sum sixteen. Take away the nine, and the first three digits add up to seven.": "Case one: digit sum 16. Take away the 9, and the first three digits add up to 7.",
+  "The third digit can't be nine, so there's no second nine to worry about.": "The third digit can't be 9, so there's no second 9 to worry about.",
+  "Go by the first digit. It can't be zero. If it's one, the next two add up to six.": "Go by the first digit. It can't be 0. If it's 1, the next two add up to 6.",
+  "The second digit can be zero to six, and the third makes up the rest. Seven numbers.": "The second digit can be 0 to 6, and the third makes up the rest. Seven numbers.",
+  "If it's two, the next two add up to five. Six numbers. Each step up, we lose one.": "If it's 2, the next two add up to 5. Six numbers. Each step up, we lose one.",
+  "Seven, six, five, four, three, two, one. Case one gives twenty-eight numbers.": "7 + 6 + 5 + 4 + 3 + 2 + 1. Case one gives 28 numbers.",
+  "Case two: digit sum thirty-four. Take away both nines, and the first two digits add up to sixteen.": "Case two: digit sum 34. Take away both 9s, and the first two digits add up to 16.",
+  "That's eight and eight, nine and seven, or seven and nine.": "That's 8 and 8, 9 and 7, or 7 and 9.",
+  "Careful! Seven and nine gives us THREE nines at the end. So it's out, and two numbers stay.": "Careful! 7 and 9 gives us three 9s at the end. So it's out, and two numbers stay.",
+  "Twenty-eight plus two makes thirty numbers! That's choice D.": "28 + 2 makes 30 numbers! That's choice D.",
+  "The nines at the end of n turned into zeros. So let's count those zeros.": "The 9s at the end of n turned into 0s. So let's count those 0s.",
+  "One zero: the digit sum left is eight. So the first three digits add up to eight.": "One 0: the digit sum left is 8. So the first three digits add up to 8.",
+  "Picture eight dots to share among those digits. With only eight, no digit can pass nine.": "Picture 8 dots to share among those digits. With only 8, no digit can pass 9.",
+  "Give one dot to the first digit, and one to the third. Six dots are left.": "Give 1 dot to the first digit, and 1 to the third. 6 dots are left.",
+  "Line them up with two dividers, to make three groups. That's eight spots in a row.": "Line them up with 2 dividers, to make 3 groups. That's 8 spots in a row.",
+  "Pick two spots for the dividers: eight times seven, divided by two, since the dividers look the same.": "Pick 2 spots for the dividers: 8 × 7, divided by 2, since the dividers look the same.",
+  "That's twenty-eight, with no list at all!": "That's 28, with no list at all!",
+  "Two zeros: seventeen is left. So the first two digits are nine and eight, or eight and nine.": "Two 0s: 17 is left. So the first two digits are 9 and 8, or 8 and 9.",
+  "Twenty-eight plus two is thirty again! And no fakes to throw out.": "28 + 2 is 30 again! And no fakes to throw out.",
+  "Choice C, twenty-eight, forgets the numbers that end in two nines.": "Choice C, 28, forgets the numbers that end in two 9s.",
+  "But eight thousand eight hundred ninety-nine works! Thirty-four falls to seventeen.": "But 8899 works! 34 falls to 17.",
+  "Choice A, two, counts only those two numbers.": "Choice A, 2, counts only those two numbers.",
+  "Choice B, twenty-six, is what you'd get if you took the two away instead of adding them.": "Choice B, 26, is what you'd get if you took the two away instead of adding them.",
+  "Choice E, thirty-two, is what you'd get if you also let in these two fakes.": "Choice E, 32, is what you'd get if you also let in these two fakes.",
+  "Their digit sums fall from thirty-four to eight, and from thirty-six to one. That's not half!": "Their digit sums fall from 34 to 8, and from 36 to 1. That's not half!",
+  "Your turn! For how many four-digit numbers n is the digit sum THREE times the digit sum of n plus one?": "Your turn! For how many four-digit numbers n is the digit sum 3 times the digit sum of n + 1?",
+  "With one nine, we lose eight, so four is left. So the digit sum of n was twelve.": "With one 9, we lose 8, so 4 is left. So the digit sum of n was 12.",
+  "Take away the nine, and the first three digits add up to three.": "Take away the 9, and the first three digits add up to 3.",
+  "First digit one gives three numbers, two gives two, and three gives one.": "First digit 1 gives three numbers, 2 gives two, and 3 gives one.",
+  "For two nines at the end, we lose seventeen. That's odd, so it can't be twice a whole number.": "For two 9s at the end, we lose 17. That's odd, so it can't be twice a whole number.",
+  "Three nines would need thirty-nine. Too big! And four nines goes from thirty-six to one.": "Three 9s would need 39. Too big! And four 9s goes from 36 to 1.",
+  "Three plus two plus one. The answer is six numbers!": "3 + 2 + 1. The answer is 6 numbers!",
+  "When you add one, each nine at the end loses nine, and the carry gives back just one.": "When you add 1, each 9 at the end loses 9, and the carry gives back just 1.",
+  "So sort by the nines at the end. They fix the digit sum. Then count the digits in front.": "So sort by the 9s at the end. They fix the digit sum. Then count the digits in front."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "Which has the bigger digit sum: two hundred ninety-nine, or three hundred? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "For how many four-digit numbers n is the digit sum of n TWICE the digit sum of n plus one?",
+    "Is it two, twenty-six, twenty-eight, thirty, or thirty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two hundred ninety-nine has digit sum twenty. Three hundred has digit sum three!",
+    "So adding one can make a digit sum fall. We want it to fall to exactly half."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-drop",
+   "chapter": "Solution 1: count the nines",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Usually, adding one makes the last digit one bigger. So the digit sum goes UP.",
+    "That can't cut it in half. So n has to end in a nine.",
+    "Now that nine rolls over to zero, and the digit before it grows by one.",
+    "Lose nine, gain one. With one nine at the end, the digit sum falls by eight.",
+    "With two nines, we lose eighteen and gain one. It falls by seventeen.",
+    "With three nines, we lose twenty-seven and gain one. It falls by twenty-six."
+   ]
+  },
+  {
+   "id": "sol1-half",
+   "hold": 0.8,
+   "lines": [
+    "Here's the key. When a sum is cut in half, the part we lose equals the part that's left.",
+    "One nine: we lose eight, so eight is left. The digit sum of n was sixteen.",
+    "Two nines: we lose seventeen, so seventeen is left. The digit sum was thirty-four.",
+    "Three nines: we lose twenty-six, so the sum was fifty-two. But four digits only reach thirty-six!",
+    "Four nines? That's one number, and its digit sum goes from thirty-six to one. Not half!"
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "hold": 0.8,
+   "lines": [
+    "Case one: digit sum sixteen. Take away the nine, and the first three digits add up to seven.",
+    "The third digit can't be nine, so there's no second nine to worry about.",
+    "Go by the first digit. It can't be zero. If it's one, the next two add up to six.",
+    "The second digit can be zero to six, and the third makes up the rest. Seven numbers.",
+    "If it's two, the next two add up to five. Six numbers. Each step up, we lose one.",
+    "Seven, six, five, four, three, two, one. Case one gives twenty-eight numbers."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 1.2,
+   "lines": [
+    "Case two: digit sum thirty-four. Take away both nines, and the first two digits add up to sixteen.",
+    "That's eight and eight, nine and seven, or seven and nine.",
+    "Careful! Seven and nine gives us THREE nines at the end. So it's out, and two numbers stay.",
+    "Twenty-eight plus two makes thirty numbers! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2-back",
+   "chapter": "Solution 2: work backwards",
+   "hold": 0.6,
+   "lines": [
+    "Here's a sneaky way: work backwards from n plus one.",
+    "The nines at the end of n turned into zeros. So let's count those zeros.",
+    "One zero: the digit sum left is eight. So the first three digits add up to eight.",
+    "The first digit can't be zero. Neither can the third, or we'd have two zeros at the end."
+   ]
+  },
+  {
+   "id": "sol2-dots",
+   "hold": 0.8,
+   "lines": [
+    "Picture eight dots to share among those digits. With only eight, no digit can pass nine.",
+    "Give one dot to the first digit, and one to the third. Six dots are left.",
+    "Line them up with two dividers, to make three groups. That's eight spots in a row.",
+    "Pick two spots for the dividers: eight times seven, divided by two, since the dividers look the same.",
+    "That's twenty-eight, with no list at all!",
+    "Two zeros: seventeen is left. So the first two digits are nine and eight, or eight and nine.",
+    "Three or four zeros can't work, just like before.",
+    "Twenty-eight plus two is thirty again! And no fakes to throw out.",
+    "When would you pick this one? When the list would get long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice C, twenty-eight, forgets the numbers that end in two nines.",
+    "But eight thousand eight hundred ninety-nine works! Thirty-four falls to seventeen.",
+    "Choice A, two, counts only those two numbers.",
+    "Choice B, twenty-six, is what you'd get if you took the two away instead of adding them.",
+    "Choice E, thirty-two, is what you'd get if you also let in these two fakes.",
+    "Their digit sums fall from thirty-four to eight, and from thirty-six to one. That's not half!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three times",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many four-digit numbers n is the digit sum THREE times the digit sum of n plus one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video here, and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "chapter": "Three times: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Now only one third is left. So the part we lose is twice the part that's left.",
+    "With one nine, we lose eight, so four is left. So the digit sum of n was twelve.",
+    "Take away the nine, and the first three digits add up to three.",
+    "First digit one gives three numbers, two gives two, and three gives one.",
+    "For two nines at the end, we lose seventeen. That's odd, so it can't be twice a whole number.",
+    "Three nines would need thirty-nine. Too big! And four nines goes from thirty-six to one.",
+    "Three plus two plus one. The answer is six numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "When you add one, each nine at the end loses nine, and the carry gives back just one.",
+    "So sort by the nines at the end. They fix the digit sum. Then count the digits in front.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ]
+}

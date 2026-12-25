@@ -1,0 +1,164 @@
+{
+ "title": "LCM 360, GCD 1: How Many Triples?",
+ "fps": 30,
+ "captions": {
+  "Three numbers have L C M three hundred sixty and G C D one.": "Three numbers have LCM three hundred sixty and GCD one.",
+  "Here's one that works: forty, nine, eighteen. The L C M is three hundred sixty.": "Here's one that works: forty, nine, eighteen. The LCM is three hundred sixty.",
+  "The L C M keeps the biggest score. So someone must score three.": "The LCM keeps the biggest score. So someone must score three.",
+  "The G C D keeps the smallest score. So someone must score zero.": "The GCD keeps the smallest score. So someone must score zero.",
+  "Choice E, four thousand nine hundred twenty-one, forgets the G C D. Nobody has to score zero.": "Choice E, four thousand nine hundred twenty-one, forgets the GCD. Nobody has to score zero.",
+  "But all zeros loses the five from the L C M, and all ones makes five divide all three.": "But all zeros loses the five from the LCM, and all ones makes five divide all three.",
+  "Your turn! This time, the G C D is not one.": "Your turn! This time, the GCD is not one.",
+  "How many ordered triples have L C M two hundred, and G C D five?": "How many ordered triples have LCM two hundred, and GCD five?",
+  "Two hundred is two cubed times five squared. And the G C D, five, has no twos and one five.": "Two hundred is two cubed times five squared. And the GCD, five, has no twos and one five.",
+  "The big idea: for each prime, the L C M sets the top score, and the G C D sets the bottom score.": "The big idea: for each prime, the LCM sets the top score, and the GCD sets the bottom score."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Three numbers have L C M three hundred sixty and G C D one.",
+    "Are there MORE than a thousand such triples, or fewer? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style question. How many ordered triples a, b, c of positive integers",
+    "have least common multiple three hundred sixty, and greatest common divisor one?",
+    "Here are the five choices. Take a good look."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Here's one that works: forty, nine, eighteen. The L C M is three hundred sixty.",
+    "Nine and eighteen do share a nine. That's fine! Nothing above one divides ALL three.",
+    "Ordered means nine, forty, eighteen counts as a different triple."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: score each prime",
+   "lines": [
+    "Welcome back! Three hundred sixty is two cubed times three squared times five.",
+    "Each number divides three hundred sixty, so it's built only from twos, threes and fives.",
+    "Let's look at just the twos. Give each number a score: how many twos it has, from zero to three.",
+    "The L C M keeps the biggest score. So someone must score three.",
+    "The G C D keeps the smallest score. So someone must score zero."
+   ]
+  },
+  {
+   "id": "sol1-twos",
+   "hold": 1,
+   "lines": [
+    "So one number scores three and another scores zero. What about the last number?",
+    "Maybe it scores one. Then the scores are three, one and zero, in some order.",
+    "There are three spots for the three, then two spots for the zero. That's six orders.",
+    "Maybe it scores two. Three, two and zero: that's six more orders.",
+    "Or it repeats the three. Three, three, zero: now pick who holds the zero. Three ways.",
+    "Or it copies the zero. Three, zero, zero: just pick who gets the three. Three ways.",
+    "Six plus six plus three plus three: eighteen ways for the twos."
+   ]
+  },
+  {
+   "id": "sol1-rest",
+   "lines": [
+    "Now the threes. Scores go from zero to two, and we need a two and a zero.",
+    "If the last number scores one, that's six orders. If it copies, that's three plus three.",
+    "So there are twelve ways for the threes.",
+    "There's only one five, so scores are zero or one. No middle score this time!",
+    "Only the copies are left. Three plus three is six ways for the fives."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1,
+   "lines": [
+    "Any pattern of twos goes with any pattern of threes and any pattern of fives. So we multiply.",
+    "Here's one pick for each prime. Read down the columns, and we get forty, nine and eighteen again!",
+    "Eighteen times twelve is two hundred sixteen. Then two hundred sixteen times six is…",
+    "One thousand two hundred ninety-six! So yes, more than a thousand."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: throw out the bad ones",
+   "hold": 1,
+   "lines": [
+    "Here's a second way: count ALL the score patterns, then throw out the bad ones.",
+    "For the twos, each number has four possible scores. Four times four times four is sixty-four.",
+    "Some patterns have no three. They use only zero, one and two. Three cubed is twenty-seven.",
+    "Some patterns have no zero. They use only one, two and three. That's twenty-seven again.",
+    "But careful! Patterns with no three AND no zero got thrown out twice.",
+    "Those use only one and two. Two cubed is eight, so add eight back.",
+    "Sixty-four minus twenty-seven minus twenty-seven plus eight is eighteen. It matches!",
+    "For the threes, twenty-seven minus eight minus eight plus one is twelve.",
+    "For the fives, eight minus one minus one is six. Same counts, so the same answer!",
+    "When would you pick this one? When there are more numbers, and the list of patterns gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice E, four thousand nine hundred twenty-one, forgets the G C D. Nobody has to score zero.",
+    "That gives thirty-seven, nineteen and seven ways, which is far too many.",
+    "Choice A, six hundred sixty, never adds back the patterns thrown out twice.",
+    "Choice C, one thousand seven hundred twenty-eight, lets the fives be anything: eight ways.",
+    "But all zeros loses the five from the L C M, and all ones makes five divide all three.",
+    "Choice D, two thousand nine hundred sixteen, is what you'd get if the threes could be anything."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new GCD",
+   "lines": [
+    "Your turn! This time, the G C D is not one.",
+    "How many ordered triples have L C M two hundred, and G C D five?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The new GCD: the answer",
+   "hold": 1,
+   "lines": [
+    "Two hundred is two cubed times five squared. And the G C D, five, has no twos and one five.",
+    "So the twos score from zero to three, just like before: eighteen ways.",
+    "For the fives, the top score is two. But the smallest score is now one, not zero.",
+    "So scores are one or two, with no middle. Only the copies are left: three plus three, six ways.",
+    "Eighteen times six is…",
+    "One hundred eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "The big idea: for each prime, the L C M sets the top score, and the G C D sets the bottom score.",
+    "Someone must hit the top, and someone must hit the bottom. Count each prime, then multiply.",
+    "You have got this!"
+   ]
+  }
+ ]
+}

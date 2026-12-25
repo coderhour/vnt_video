@@ -1,0 +1,186 @@
+{
+ "title": "8 Balls, 3 Boxes, One Picky Rule | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Balls numbered one to eight are put into three boxes, labeled A, B and C.": "Balls numbered 1 to 8 are put into three boxes, labeled A, B and C.",
+  "Here's one way that works. Box A holds one, three and six. Box B holds two and eight.": "Here's one way that works. Box A holds 1, 3 and 6. Box B holds 2 and 8.",
+  "Box C holds four, five and seven. All that matters is which box each ball is in.": "Box C holds 4, 5 and 7. All that matters is which box each ball is in.",
+  "The smallest numbers are one, two and four. They go up from A to B to C.": "The smallest numbers are 1, 2 and 4. They go up from A to B to C.",
+  "Each ball picks one of three boxes. That's three to the eighth: six thousand five hundred sixty-one ways.": "Each ball picks one of three boxes. That's 3⁸ = 6561 ways.",
+  "Say box A is empty. Each ball has two boxes left: two to the eighth, two hundred fifty-six ways.": "Say box A is empty. Each ball has two boxes left: 2⁸ = 256 ways.",
+  "The empty box could be A, B or C. Three times two hundred fifty-six is seven hundred sixty-eight.": "The empty box could be A, B or C. 3 × 256 = 768.",
+  "Six thousand five hundred sixty-one, minus seven hundred sixty-eight, is five thousand seven hundred ninety-three.": "6561 − 768 = 5793.",
+  "How many ways can we label the groups? Three choices for A, two for B, one for C. That's six.": "How many ways can we label the groups? 3 choices for A, 2 for B, 1 for C. That's 6.",
+  "Five thousand seven hundred ninety-six, divided by six, is nine hundred sixty-six. The answer is B!": "5796 ÷ 6 = 966. The answer is B!",
+  "Here's another way. Put the balls in one at a time, in order, from one up to eight.": "Here's another way. Put the balls in one at a time, in order, from 1 up to 8.",
+  "So double and add one, all the way down: one, three, seven, fifteen, thirty-one, sixty-three.": "So double and add one, all the way down: 1, 3, 7, 15, 31, 63.",
+  "Three balls: one way. Four balls: three times one, plus three, is six.": "3 balls: 1 way. 4 balls: 3 × 1 + 3 = 6.",
+  "Keep going the same way: twenty-five, ninety, three hundred one.": "Keep going the same way: 25, 90, 301.",
+  "Last row: three times three hundred one, plus sixty-three, is nine hundred sixty-six. It matches!": "Last row: 3 × 301 + 63 = 966. It matches!",
+  "Pick solution one if you like powers, and solution two if you like building up.": "Pick solution 1 if you like powers, and solution 2 if you like building up.",
+  "Your turn! Balls numbered one to six go into boxes A, B and C, and no box is empty.": "Your turn! Balls numbered 1 to 6 go into boxes A, B and C, and no box is empty.",
+  "Drop the order rule first. Three to the sixth is seven hundred twenty-nine.": "Drop the order rule first. 3⁶ = 729.",
+  "Take away three times two to the sixth, one hundred ninety-two. Add three back: five hundred forty.": "Take away 3 × 2⁶ = 192. Add 3 back: 540.",
+  "Five hundred forty, divided by two, is two hundred seventy!": "540 ÷ 2 = 270!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The tempting answer is five thousand seven hundred ninety-six.",
+    "It's wrong, and one little rule is why."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Balls numbered one to eight are put into three boxes, labeled A, B and C.",
+    "Every box gets at least one ball.",
+    "The smallest number in box A is less than the smallest number in box B,",
+    "which is less than the smallest number in box C. In how many ways can this be done?",
+    "Choice A: three hundred one. Choice B: nine hundred sixty-six. Choice C: one thousand nine hundred thirty-two.",
+    "Choice D: five thousand seven hundred ninety-six. Choice E: six thousand five hundred sixty-one.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Here's one way that works. Box A holds one, three and six. Box B holds two and eight.",
+    "Box C holds four, five and seven. All that matters is which box each ball is in.",
+    "The smallest numbers are one, two and four. They go up from A to B to C."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-free",
+   "chapter": "Solution 1: Drop the rule, then divide",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! That smallest-number rule is fussy. Let's drop it for now.",
+    "Each ball picks one of three boxes. That's three to the eighth: six thousand five hundred sixty-one ways."
+   ]
+  },
+  {
+   "id": "sol1-empty",
+   "hold": 0.8,
+   "lines": [
+    "But some of those ways leave a box empty. Let's take them out.",
+    "Say box A is empty. Each ball has two boxes left: two to the eighth, two hundred fifty-six ways.",
+    "The empty box could be A, B or C. Three times two hundred fifty-six is seven hundred sixty-eight.",
+    "Six thousand five hundred sixty-one, minus seven hundred sixty-eight, is five thousand seven hundred ninety-three.",
+    "Hold on! What if all eight balls land in box A? Then B is empty, and C is empty too.",
+    "So we took that filling out twice. It should be out only once, so put one back.",
+    "The same goes for all in B, and all in C. Add three back: five thousand seven hundred ninety-six."
+   ]
+  },
+  {
+   "id": "sol1-divide",
+   "hold": 1.5,
+   "lines": [
+    "Now bring the rule back. Take any one split of the balls into three groups. No labels yet.",
+    "How many ways can we label the groups? Three choices for A, two for B, one for C. That's six.",
+    "The three smallest numbers are all different. So how many of those six labelings follow the rule?",
+    "Just ONE! The lowest must be in A, the middle one in B, and the highest in C.",
+    "That's true for every split. So exactly one in every six ways follows the rule.",
+    "Five thousand seven hundred ninety-six, divided by six, is nine hundred sixty-six. The answer is B!"
+   ]
+  },
+  {
+   "id": "sol2-start",
+   "chapter": "Solution 2: One ball at a time",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. Put the balls in one at a time, in order, from one up to eight.",
+    "The first ball in a box is always its smallest. So the rule says: start A, then B, then C.",
+    "Ball one has to go in box A. After that, each ball has two kinds of moves.",
+    "It can join a box we've already started, or it can start the next empty box."
+   ]
+  },
+  {
+   "id": "sol2-table",
+   "hold": 0.8,
+   "lines": [
+    "Let's keep score in a table. Each row adds one ball. Each column is how many boxes we've started.",
+    "With only box A started, every ball is in A. That's always one way.",
+    "Now two started boxes. The new ball joins A or B, so double the number above.",
+    "Or the new ball starts box B. That adds one more way.",
+    "So double and add one, all the way down: one, three, seven, fifteen, thirty-one, sixty-three."
+   ]
+  },
+  {
+   "id": "sol2-fill",
+   "hold": 1.2,
+   "lines": [
+    "Now three started boxes. The new ball can join any of the three, so triple the number above.",
+    "Or it starts box C. So add the two-box number from the row above.",
+    "Three balls: one way. Four balls: three times one, plus three, is six.",
+    "Keep going the same way: twenty-five, ninety, three hundred one.",
+    "Last row: three times three hundred one, plus sixty-three, is nine hundred sixty-six. It matches!",
+    "Pick solution one if you like powers, and solution two if you like building up."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice D, five thousand seven hundred ninety-six, is the tempting one. It never brings the order rule back.",
+    "Choice E, six thousand five hundred sixty-one, forgets both rules, so boxes can even stay empty.",
+    "Choice C, one thousand nine hundred thirty-two, comes from dividing by three. But three labels shuffle in six ways, not three.",
+    "Choice A, three hundred one, is in our table. It's the count for seven balls, so it stops one ball early."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Balls numbered one to six go into boxes A, B and C, and no box is empty.",
+    "This time, the only order rule is that the smallest number in A is less than the smallest in B.",
+    "In how many ways can this be done?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause and work it out, then comment what you got!"
+   ]
+  },
+  {
+   "id": "variant-ans",
+   "hold": 1.5,
+   "lines": [
+    "Drop the order rule first. Three to the sixth is seven hundred twenty-nine.",
+    "Take away three times two to the sixth, one hundred ninety-two. Add three back: five hundred forty.",
+    "Now pair up the ways. Swap everything in A with everything in B, and leave C alone.",
+    "In each pair, exactly one way follows the rule. So this time we divide by TWO.",
+    "Five hundred forty, divided by two, is two hundred seventy!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Remember: if only an order rule tells some boxes apart, drop that rule and count.",
+    "Then divide by the number of ways to shuffle those boxes.",
+    "Keep exploring!"
+   ]
+  }
+ ]
+}

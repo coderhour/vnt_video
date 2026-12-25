@@ -1,0 +1,700 @@
+import { Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { ease, pop } from '../../lib/anim';
+import { Explainer, at, type Scene, type SceneComponent, type Timeline } from '../../lib/Explainer';
+import { Countdown } from '../../lib/PauseCard';
+import { SignOff } from '../../lib/Brand';
+import { Tex } from '../../lib/Tex';
+import { Confetti, Mark } from '../../lib/ui';
+import { C } from '../../lib/theme';
+import { ThumbFrame } from '../../lib/Thumb';
+
+export const SLUG = '2026-12-24-lcm-360-gcd-1-triples';
+const CHIME = staticFile(`${SLUG}/sfx/fs-541985.mp3`); // Freesound CC0, see sfx/FREESOUND-CREDITS.md
+const TICK = staticFile(`${SLUG}/sfx/fs-668355.mp3`);
+
+const T = String.raw;
+const INF = 1e9;
+const GRN = C.primary; // 2s
+const VIO = C.violet; // 3s
+const ORG = '#f59e0b'; // 5s
+const OK = C.green;
+const RED = C.red;
+const MET = '#8d9ab3';
+const NEU = '#e8eaf1';
+
+const colOf = (g: number) => [GRN, VIO, ORG][g];
+const lineEnd = (s: Scene, i: number) => s.lines[i].from + s.lines[i].frames - 8;
+
+// ---------- building blocks ----------
+const Eq: React.FC<{ x: number; y: number; tex: string; start: number; size?: number; color?: string }> = ({ x, y, tex, start, size = 72, color = C.ink }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, transform: `translateX(-50%) translateY(${(1 - ease(f, start, 10)) * 12}px)`, whiteSpace: 'nowrap', opacity: ease(f, start, 8), fontWeight: 800 }}>
+      <Tex tex={tex} size={size} color={color} />
+    </div>
+  );
+};
+
+const Label: React.FC<{ x: number; y: number; start: number; size?: number; color?: string; weight?: number; w?: number; children: React.ReactNode }> = ({ x, y, start, size = 52, color = C.ink, weight = 800, w, children }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, textAlign: 'center', transform: 'translateX(-50%)', whiteSpace: w ? 'normal' : 'nowrap', lineHeight: 1.2, fontSize: size, fontWeight: weight, color, opacity: ease(f, start, 10) }}>{children}</div>
+  );
+};
+
+const Pillx: React.FC<{ x: number; y: number; start: number; color: string; size?: number; soft?: boolean; pulse?: boolean; children: React.ReactNode }> = ({ x, y, start, color, size = 56, soft = false, pulse = false, children }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  const k = pulse ? 1 + 0.04 * Math.sin((f - start) / 5) : 1;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, transform: `translateX(-50%) scale(${pop(f, start) * k})`, opacity: ease(f, start, 6), whiteSpace: 'nowrap', background: soft ? '#fff' : color, color: soft ? color : '#fff', border: soft ? `5px solid ${color}` : 'none', borderRadius: 999, padding: '8px 32px', fontSize: size, fontWeight: 900, boxShadow: '0 4px 14px rgba(30,40,80,0.10)' }}>
+      {children}
+    </div>
+  );
+};
+
+const Card: React.FC<{ x: number; y: number; w: number; h: number; start: number; color?: string }> = ({ x, y, w, h, start, color = RED }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return <div style={{ position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box', background: '#fff', border: `6px solid ${color}`, borderRadius: 30, boxShadow: '0 6px 24px rgba(30,40,80,0.08)', opacity: ease(f, start, 8) }} />;
+};
+
+const Win: React.FC<{ from?: number; to?: number; children: React.ReactNode }> = ({ from = 0, to = INF, children }) => {
+  const f = useCurrentFrame();
+  if (f < from - 1 || f >= to) return null;
+  return <div style={{ position: 'absolute', inset: 0, opacity: ease(f, from, 10) * (1 - ease(f, to - 8, 8)) }}>{children}</div>;
+};
+
+const Cross: React.FC<{ x: number; y: number; start: number; size?: number }> = ({ x, y, start, size = 90 }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, transform: `translate(-50%, -50%) scale(${pop(f, start)})`, width: size, height: size, borderRadius: '50%', background: RED, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.7, fontWeight: 900 }}>✕</div>
+  );
+};
+
+const Tick: React.FC<{ x: number; y: number; start: number; size?: number; color?: string; children: React.ReactNode }> = ({ x, y, start, size = 52, color = OK, children }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: 16, whiteSpace: 'nowrap', fontSize: size, fontWeight: 900, color, opacity: ease(f, start, 8) }}>
+      <svg width={size + 8} height={size + 8} viewBox="0 0 54 54"><circle cx={27} cy={27} r={27} fill={color} /><path d="M14 28 L24 38 L41 17" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      {children}
+    </div>
+  );
+};
+
+const Chime: React.FC<{ at: number }> = ({ at: a }) => (
+  <Sequence from={a} durationInFrames={60} layout="none"><Audio src={CHIME} volume={0.3} /></Sequence>
+);
+
+// ---------- question card ----------
+const QCard: React.FC<{ x?: number; y?: number; w: number; sz: number; start?: number; children: React.ReactNode }> = ({ x = 60, y = 170, w, sz, start = 0, children }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, width: w, boxSizing: 'border-box', background: C.card, borderRadius: 28, padding: '18px 44px', boxShadow: '0 6px 24px rgba(30,40,80,0.08)', fontSize: sz, fontWeight: 700, lineHeight: 1.45, opacity: ease(f, start, 8) }}>
+      {children}
+    </div>
+  );
+};
+const CHOICES: [string, string][] = [['A', '660'], ['B', '1296'], ['C', '1728'], ['D', '2916'], ['E', '4921']];
+const ChoiceRow: React.FC<{ cx: number; y: number; size: number; pulses?: number[]; start?: number; good?: number; goodAt?: number }> = ({ cx, y, size, pulses = [], start = 0, good = -1, goodAt = INF }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: cx, top: y, display: 'flex', gap: 22, whiteSpace: 'nowrap', opacity: ease(f, start, 6), transform: 'translateX(-50%)' }}>
+      {CHOICES.map(([l, v], i) => {
+        const p = pulses[i] === undefined ? 0 : Math.sin(Math.PI * Math.min(1, Math.max(0, (f - pulses[i]) / 30)));
+        const g = i === good && f >= goodAt;
+        const gp = g ? 1 + 0.08 * Math.sin(Math.min(1, (f - goodAt) / 20) * Math.PI) : 1;
+        return (
+          <div key={l} style={{ background: g ? OK : C.card, color: g ? '#fff' : C.ink, border: `4px solid ${g ? OK : p > 0.05 ? VIO : 'transparent'}`, borderRadius: 18, padding: '8px 26px', fontSize: size, fontWeight: 800, boxShadow: '0 4px 14px rgba(30,40,80,0.08)', transform: `scale(${(1 + 0.1 * p) * gp})` }}>
+            <span style={{ color: g ? '#fff' : VIO, marginRight: 12 }}>{l}</span>
+            {v}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const QTEXT = (sz: number, on0 = INF, on1 = INF, on2 = INF) => (
+  <>
+    How many <Mark on={on0}>ordered</Mark> triples <Tex tex="(a, b, c)" size={sz} /> of positive integers satisfy <Mark on={on1}><Tex tex={T`\operatorname{lcm}(a,b,c)=360`} size={sz} /></Mark> and <Mark on={on2}><Tex tex={T`\gcd(a,b,c)=1`} size={sz} /></Mark>?
+  </>
+);
+
+// ---------- score tower ----------
+type Geo = { xs: number[]; lx: number; base: number; dy: number };
+const MAIN: Geo = { xs: [560, 960, 1360], lx: 330, base: 720, dy: 110 };
+const SIDE: Geo = { xs: [400, 600, 800], lx: 230, base: 720, dy: 110 };
+const ly = (g: Geo, lv: number) => g.base - g.dy * lv;
+
+const Tower: React.FC<{ geo: Geo; n: number; g: number; start: number; topAt?: number; botAt?: number; top?: number; bot?: number; tags?: [string, string]; greyBelow?: number; labels?: boolean }> = ({ geo, n, g, start, topAt = INF, botAt = INF, top = n, bot = 0, tags, greyBelow = 0, labels = true }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  const col = colOf(g);
+  const x0 = geo.xs[0] - 110, x1 = geo.xs[2] + 110;
+  return (
+    <div style={{ opacity: ease(f, start, 10) }}>
+      {Array.from({ length: n + 1 }, (_, lv) => {
+        const y = ly(geo, lv);
+        const lit = (lv === top && f >= topAt) || (lv === bot && f >= botAt);
+        const grey = lv < greyBelow;
+        return (
+          <div key={lv}>
+            <div style={{ position: 'absolute', left: x0, top: y - (lit ? 4 : 2), width: x1 - x0, height: lit ? 8 : 4, borderRadius: 4, background: lit ? col : grey ? '#d6dae4' : '#c9cfdd' }} />
+            <div style={{ position: 'absolute', left: geo.lx - 40, top: y - 32, width: 80, textAlign: 'center', fontSize: 56, fontWeight: 900, color: grey ? '#b5bbca' : lit ? col : C.ink }}>{lv}</div>
+            {geo.xs.map((x, i) => <div key={i} style={{ position: 'absolute', left: x - 8, top: y - 8, width: 16, height: 16, borderRadius: 8, background: '#dfe3ee' }} />)}
+          </div>
+        );
+      })}
+      {tags && (
+        <>
+          <div style={{ position: 'absolute', left: x1 + 30, top: ly(geo, top) - 28, fontSize: 44, fontWeight: 900, color: col, whiteSpace: 'nowrap', opacity: ease(f, topAt, 8) }}>{tags[0]}</div>
+          <div style={{ position: 'absolute', left: x1 + 30, top: ly(geo, bot) - 28, fontSize: 44, fontWeight: 900, color: col, whiteSpace: 'nowrap', opacity: ease(f, botAt, 8) }}>{tags[1]}</div>
+        </>
+      )}
+      {labels && geo.xs.map((x, i) => <div key={i} style={{ position: 'absolute', left: x - 40, top: geo.base + 42, width: 80, textAlign: 'center', fontSize: 52, fontWeight: 900, color: C.ink }}>{'abc'[i]}</div>)}
+    </div>
+  );
+};
+
+/** A chip on a column; path = [[frame, level], ...] (first frame ignored); qUntil = it shows "?" (hovering) until then. */
+const Chip: React.FC<{ geo: Geo; col: number; g: number; path: [number, number][]; appear: number; qUntil?: number; ring?: number; fade?: number }> = ({ geo, col, g, path, appear, qUntil = -1, ring = INF, fade = INF }) => {
+  const f = useCurrentFrame();
+  if (f < appear) return null;
+  let lv = path[0][1];
+  path.forEach(([t, v], i) => {
+    if (i === 0) return;
+    const e = ease(f, t, 16);
+    const o = path[i - 1][1];
+    if (f >= t) lv = o + (v - o) * e;
+  });
+  const q = f < qUntil;
+  const c = colOf(g);
+  const S = 74;
+  const x = geo.xs[col], y = ly(geo, lv);
+  return (
+    <>
+      <div style={{ position: 'absolute', left: x - S / 2, top: y - S / 2 - (q ? 6 * Math.sin(f / 8) : 0), width: S, height: S, borderRadius: '50%', boxSizing: 'border-box', background: q ? '#fff' : c, border: q ? `5px dashed ${c}` : 'none', color: q ? c : '#fff', fontSize: 50, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${Math.min(1.05, pop(f, appear))})`, opacity: ease(f, appear, 6) * (1 - ease(f, fade, 8)), boxShadow: q ? 'none' : '0 3px 10px rgba(30,40,80,0.18)' }}>
+        {q ? '?' : Math.round(lv)}
+      </div>
+      {f >= ring && <div style={{ position: 'absolute', left: x - S / 2 - 12, top: y - S / 2 - 12, width: S + 24, height: S + 24, borderRadius: '50%', border: `6px solid ${RED}`, boxSizing: 'border-box', opacity: ease(f, ring, 6) }} />}
+    </>
+  );
+};
+
+/** Row of the running list (left-aligned). */
+const ListRow: React.FC<{ x: number; y: number; tex: string; start: number; color: string; size?: number }> = ({ x, y, tex, start, color, size = 60 }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x, top: y, whiteSpace: 'nowrap', opacity: ease(f, start, 8), transform: `translateX(${(1 - ease(f, start, 10)) * 30}px)`, fontWeight: 800 }}>
+      <Tex tex={tex} size={size} color={color} />
+    </div>
+  );
+};
+/** The orders of one shape, 3 per row. */
+const Orders: React.FC<{ list: string[]; start: number; color: string; per?: number }> = ({ list, start, color, per = 4 }) => (
+  <>
+    {list.map((o, i) => (
+      <Eq key={i} x={1130 + (i % 3) * 270} y={600 + Math.floor(i / 3) * 92} tex={o} start={start + i * per} size={54} color={color} />
+    ))}
+  </>
+);
+const ord = (a: number[][]) => a.map((v) => `(${v.join(',')})`);
+const perm = (v: number[]) => {
+  const out = new Set<string>();
+  const rec = (p: number[], rest: number[]) => { if (!rest.length) out.add(p.join(',')); rest.forEach((r, i) => rec([...p, r], rest.filter((_, j) => j !== i))); };
+  rec([], v);
+  return [...out].map((s) => s.split(',').map(Number));
+};
+const P_310 = ord([[3, 1, 0], [3, 0, 1], [1, 3, 0], [0, 3, 1], [1, 0, 3], [0, 1, 3]]);
+
+const EmptySlot: React.FC<{ x: number; y: number; w: number; h: number; start: number }> = ({ x, y, w, h, start }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return <div style={{ position: 'absolute', left: x - w / 2, top: y, width: w, height: h, boxSizing: 'border-box', border: `6px dashed ${MET}`, borderRadius: 28, opacity: ease(f, start, 8) }} />;
+};
+
+// ---------- intro ----------
+const BlankCards: React.FC<{ y?: number; start?: number }> = ({ y = 250, start = 0 }) => (
+  <>
+    {BX.map((x, i) => (
+      <Win key={i} from={start}>
+        <div style={{ position: 'absolute', left: x - 130, top: y, width: 260, height: 270, boxSizing: 'border-box', border: '6px solid #b8bfd0', borderRadius: 28, background: '#fff', boxShadow: '0 6px 24px rgba(30,40,80,0.08)', textAlign: 'center' }}>
+          <div style={{ fontSize: 60, fontWeight: 900, marginTop: 14, color: C.ink }}>{'abc'[i]}</div>
+          <div style={{ fontSize: 120, fontWeight: 900, color: '#c9cfdd', lineHeight: 1 }}>?</div>
+        </div>
+      </Win>
+    ))}
+  </>
+);
+const BX = [560, 960, 1360];
+const Intro: SceneComponent = ({ scene }) => {
+  const L1 = at(scene, 1);
+  return (
+    <>
+      <Win from={0} to={L1}>
+        <BlankCards />
+        <Eq x={640} y={590} tex={T`\operatorname{lcm} = 360`} start={2} size={92} />
+        <Eq x={1340} y={590} tex={T`\gcd = 1`} start={4} size={92} />
+      </Win>
+      <Win from={L1}>
+        <QCard x={60} y={170} w={1800} sz={58} start={L1}>{QTEXT(58)}</QCard>
+        <Pillx x={600} y={470} start={at(scene, 1, 0.15)} color={VIO} size={56} pulse>MORE than 1000</Pillx>
+        <Pillx x={1320} y={470} start={at(scene, 1, 0.3)} color={GRN} size={56} pulse>FEWER than 1000</Pillx>
+        <Label x={960} y={680} start={at(scene, 1, 0.7)} size={80} weight={900} color={C.ink}>Guess now!</Label>
+      </Win>
+    </>
+  );
+};
+
+// ---------- question ----------
+const Question: SceneComponent = ({ scene }) => {
+  const pulses = [0.05, 0.25, 0.45, 0.65, 0.85].map((t) => at(scene, 3, t));
+  return (
+    <>
+      <QCard x={60} y={170} w={1800} sz={58} start={0}>{QTEXT(58, at(scene, 1, 0.5), at(scene, 2, 0.15), at(scene, 2, 0.6))}</QCard>
+      <ChoiceRow cx={960} y={540} size={80} start={at(scene, 3, 0)} pulses={pulses} />
+    </>
+  );
+};
+
+// ---------- asked ----------
+const NumCard: React.FC<{ x: number; y: number; n: string; start: number }> = ({ x, y, n, start }) => {
+  const f = useCurrentFrame();
+  if (f < start) return null;
+  return (
+    <div style={{ position: 'absolute', left: x - 130, top: y, width: 260, height: 180, boxSizing: 'border-box', border: `6px solid ${VIO}`, borderRadius: 28, background: '#fff', textAlign: 'center', fontSize: 110, fontWeight: 900, lineHeight: '168px', opacity: ease(f, start, 8), transform: `scale(${Math.min(1.04, pop(f, start))})` }}>{n}</div>
+  );
+};
+const Asked: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame();
+  const L = (i: number, t = 0) => at(scene, i, t);
+  return (
+    <>
+      <Win from={0} to={L(2)}>
+        {['40', '9', '18'].map((n, i) => <NumCard key={n} x={BX[i]} y={230} n={n} start={L(0, 0.1 + 0.12 * i)} />)}
+        <Eq x={960} y={530} tex={T`\operatorname{lcm}(40, 9, 18) = 360`} start={L(0, 0.5)} size={76} />
+        <Tick x={1520} y={520} start={L(0, 0.75)} size={64}>{''}</Tick>
+        <Win from={L(1)}>
+          <div style={{ position: 'absolute', left: BX[1] - 100, top: 190, width: BX[2] - BX[1] + 200, height: 24, boxSizing: 'border-box', border: `6px solid ${GRN}`, borderBottom: 'none', borderRadius: '18px 18px 0 0' }} />
+          <Label x={1160} y={118} start={L(1, 0.05)} size={52} color={GRN} weight={900}>both ÷ 9: fine</Label>
+          <Label x={BX[0]} y={420} start={L(1, 0.35)} size={64} color={C.muted} weight={900}>÷ 9</Label>
+          <div style={{ position: 'absolute', left: BX[0] - 60, top: 452, width: 120, height: 8, background: RED, borderRadius: 4, transform: 'rotate(-12deg)', opacity: ease(f, L(1, 0.4), 8) }} />
+          <Eq x={960} y={640} tex={T`\gcd(40, 9, 18) = 1`} start={L(1, 0.6)} size={76} />
+          <Tick x={1470} y={630} start={L(1, 0.8)} size={64}>{''}</Tick>
+        </Win>
+      </Win>
+      <Win from={L(2)}>
+        <Eq x={960} y={300} tex={T`(40, 9, 18) \neq (9, 40, 18)`} start={L(2, 0.15)} size={88} />
+        <Label x={960} y={470} start={L(2, 0.55)} size={72} color={VIO} weight={900}>ordered: both count</Label>
+      </Win>
+    </>
+  );
+};
+
+const Pause: SceneComponent = ({ scene }) => (
+  <>
+    <QCard x={60} y={170} w={1240} sz={48}>{QTEXT(48)}</QCard>
+    <ChoiceRow cx={680} y={560} size={56} />
+    <Countdown scene={scene} seconds={5} x={1600} y={590} tick={TICK} />
+  </>
+);
+
+// ---------- solution 1 ----------
+const Split: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  return (
+    <>
+      <Win from={0} to={L(2)}>
+        <Eq x={960} y={150} tex={T`360 = \textcolor{#0cc281}{2^3} \times \textcolor{#7b61ff}{3^2} \times \textcolor{#f59e0b}{5}`} start={L(0, 0.35)} size={96} />
+        <Win from={L(1)}>
+          {['a', 'b', 'c'].map((v, i) => (
+            <Eq key={v} x={960} y={330 + i * 130} tex={`${v} = \\textcolor{#0cc281}{2^{\\square}} \\times \\textcolor{#7b61ff}{3^{\\square}} \\times \\textcolor{#f59e0b}{5^{\\square}}`} start={L(1, 0.15 + 0.2 * i)} size={84} />
+          ))}
+        </Win>
+      </Win>
+      <Win from={L(2)}>
+        <Eq x={960} y={130} tex={T`360 = \textcolor{#0cc281}{2^3} \times 3^2 \times 5`} start={L(2, 0)} size={64} />
+        <Tower geo={MAIN} n={3} g={0} start={L(2, 0.1)} topAt={L(3, 0.35)} botAt={L(4, 0.35)} tags={['TOP (LCM)', 'BOTTOM (GCD)']} />
+        <Chip geo={MAIN} col={0} g={0} appear={L(2, 0.4)} path={[[0, 3]]} ring={L(3, 0.45)} />
+        <Chip geo={MAIN} col={1} g={0} appear={L(2, 0.5)} path={[[0, 0]]} ring={L(4, 0.45)} />
+        <Chip geo={MAIN} col={2} g={0} appear={L(2, 0.6)} path={[[0, 1]]} />
+        <Label x={1640} y={540} start={L(2, 0.7)} size={48} color={C.muted} w={380}>score = how many 2s</Label>
+      </Win>
+      <Win from={L(3)} to={L(4)}>
+        <Label x={960} y={225} start={L(3, 0.3)} size={52} color={GRN} weight={900} w={1500}>LCM keeps the biggest → someone scores 3</Label>
+      </Win>
+      <Win from={L(4)}>
+        <Label x={960} y={225} start={L(4, 0.3)} size={52} color={GRN} weight={900} w={1500}>GCD keeps the smallest → someone scores 0</Label>
+      </Win>
+    </>
+  );
+};
+
+const TOWX = 560; // left-panel layout
+const SolTwos: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  const rx = 1010;
+  const rowY = (i: number) => 150 + i * 92;
+  const Ch = (c: number, path: [number, number][], app: number, q = -1) => <Chip geo={SIDE} col={c} g={0} appear={app} path={path} qUntil={q} />;
+  return (
+    <>
+      <Tower geo={SIDE} n={3} g={0} start={2} topAt={4} botAt={4} />
+      <Label x={600} y={200} start={4} size={48} color={GRN} weight={900}>score = how many 2s</Label>
+      {Ch(0, [[0, 3]], 6)}
+      {Ch(1, [[0, 0]], 8)}
+      <Chip geo={SIDE} col={2} g={0} appear={L(0, 0.5)} path={[[0, 3.9], [L(1, 0.2), 1], [L(3, 0.2), 2], [L(4, 0.2), 3], [L(5, 0.2), 0]]} qUntil={L(1, 0.2) + 6} />
+      <ListRow x={rx} y={rowY(0)} start={L(1, 0.4)} color={GRN} tex={T`\{3,1,0\} \to 3 \times 2 = 6`} />
+      <ListRow x={rx} y={rowY(1)} start={L(3, 0.3)} color={GRN} tex={T`\{3,2,0\} \to 6`} />
+      <ListRow x={rx} y={rowY(2)} start={L(4, 0.3)} color={GRN} tex={T`\{3,3,0\} \to 3`} />
+      <ListRow x={rx} y={rowY(3)} start={L(5, 0.3)} color={GRN} tex={T`\{3,0,0\} \to 3`} />
+      <Win from={L(2)} to={L(3)}><Orders list={P_310} start={L(2, 0.1)} color={GRN} per={9} /></Win>
+      <Win from={L(3)} to={L(4)}><Orders list={ord([[3, 2, 0], [3, 0, 2], [2, 3, 0], [0, 3, 2], [2, 0, 3], [0, 2, 3]])} start={L(3, 0.2)} color={GRN} per={5} /></Win>
+      <Win from={L(4)} to={L(5)}><Orders list={ord([[3, 3, 0], [3, 0, 3], [0, 3, 3]])} start={L(4, 0.2)} color={GRN} per={8} /></Win>
+      <Win from={L(5)} to={L(6)}><Orders list={ord([[3, 0, 0], [0, 3, 0], [0, 0, 3]])} start={L(5, 0.2)} color={GRN} per={8} /></Win>
+      <Win from={L(6)}>
+        <Eq x={1380} y={560} tex={T`6 + 6 + 3 + 3 = 18`} start={L(6, 0.15)} size={84} />
+        <Pillx x={1380} y={700} start={L(6, 0.5)} color={GRN} size={64}>2s: 18 ways</Pillx>
+      </Win>
+    </>
+  );
+};
+
+const SolRest: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  const rx = 1010;
+  const rowY = (i: number) => 150 + i * 92;
+  const L3 = L(3);
+  return (
+    <>
+      <Win from={0} to={L3}>
+        <Tower geo={SIDE} n={2} g={1} start={2} topAt={L(0, 0.3)} botAt={L(0, 0.3)} />
+        <Label x={600} y={200} start={4} size={48} color={VIO} weight={900}>score = how many 3s</Label>
+        <Chip geo={SIDE} col={0} g={1} appear={5} path={[[0, 2]]} />
+        <Chip geo={SIDE} col={1} g={1} appear={7} path={[[0, 0]]} />
+        <Chip geo={SIDE} col={2} g={1} appear={L(0, 0.45)} path={[[0, 2.9], [L(1, 0.1), 1], [L(1, 0.4), 2], [L(1, 0.7), 0]]} qUntil={L(1, 0.1) + 6} />
+        <ListRow x={rx} y={rowY(0)} start={L(1, 0.2)} color={VIO} tex={T`\{2,1,0\} \to 6`} />
+        <ListRow x={rx} y={rowY(1)} start={L(1, 0.5)} color={VIO} tex={T`\{2,2,0\} \to 3`} />
+        <ListRow x={rx} y={rowY(2)} start={L(1, 0.8)} color={VIO} tex={T`\{2,0,0\} \to 3`} />
+        <Win from={L(2)}>
+          <Eq x={1380} y={460} tex={T`6 + 3 + 3 = 12`} start={L(2, 0.15)} size={84} />
+          <Pillx x={1380} y={600} start={L(2, 0.45)} color={VIO} size={64}>3s: 12 ways</Pillx>
+        </Win>
+      </Win>
+      <Win from={L3}>
+        <Tower geo={SIDE} n={1} g={2} start={L3} topAt={L3 + 4} botAt={L3 + 4} />
+        <Label x={600} y={200} start={L3 + 4} size={48} color={ORG} weight={900}>score = how many 5s</Label>
+        <Chip geo={SIDE} col={0} g={2} appear={L3 + 6} path={[[0, 1]]} />
+        <Chip geo={SIDE} col={1} g={2} appear={L3 + 8} path={[[0, 0]]} />
+        <Chip geo={SIDE} col={2} g={2} appear={L3 + 10} path={[[0, 1.9], [L(4, 0.15), 1], [L(4, 0.55), 0]]} qUntil={L(4, 0.15) + 6} />
+        <Win from={L3} to={L(4)}>
+          <Pillx x={1150} y={640} start={L(3, 0.45)} color={RED} soft size={48}>no middle</Pillx>
+        </Win>
+        <ListRow x={rx} y={rowY(0)} start={L(4, 0.2)} color={ORG} tex={T`\{1,1,0\} \to 3`} />
+        <ListRow x={rx} y={rowY(1)} start={L(4, 0.6)} color={ORG} tex={T`\{1,0,0\} \to 3`} />
+        <Win from={L(4, 0.75)}>
+          <Eq x={1380} y={400} tex={T`3 + 3 = 6`} start={L(4, 0.75)} size={84} />
+          <Pillx x={1380} y={540} start={L(4, 0.85)} color={ORG} size={64}>5s: 6 ways</Pillx>
+        </Win>
+      </Win>
+    </>
+  );
+};
+
+const Table: React.FC<{ scene: Scene }> = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  const xs = [600, 1000, 1400];
+  const rows: [number[], number, string, number][] = [[[3, 0, 1], 0, '2s', 0.1], [[0, 2, 2], 1, '3s', 0.22], [[1, 0, 0], 2, '5s', 0.34]];
+  const reads = [T`2^3 \times 5 = 40`, T`3^2 = 9`, T`2 \times 3^2 = 18`];
+  return (
+    <>
+      {xs.map((x, i) => <Label key={i} x={x} y={120} start={L(1, 0.05)} size={64} weight={900}>{'abc'[i]}</Label>)}
+      {rows.map(([v, g, name, t]) => (
+        <div key={name}>
+          <Label x={330} y={200 + g * 120} start={L(1, t)} size={64} color={colOf(g)} weight={900}>{name}</Label>
+          {v.map((n, i) => (
+            <Label key={i} x={xs[i]} y={196 + g * 120} start={L(1, t + 0.03 * i)} size={72} color={colOf(g)} weight={900}>
+              <span style={{ display: 'inline-block', width: 110, height: 90, lineHeight: '90px', borderRadius: 18, background: '#fff', border: `5px solid ${colOf(g)}` }}>{n}</span>
+            </Label>
+          ))}
+        </div>
+      ))}
+      {reads.map((r, i) => <Eq key={i} x={xs[i]} y={590} tex={r} start={L(1, 0.5 + 0.17 * i)} size={64} />)}
+    </>
+  );
+};
+const SolAnswer: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  return (
+    <>
+      <Win from={0} to={L(1)}>
+        <Pillx x={500} y={300} start={L(0, 0.35)} color={GRN} size={80}>2s: 18</Pillx>
+        <Eq x={780} y={300} tex={T`\times`} start={L(0, 0.55)} size={110} />
+        <Pillx x={1060} y={300} start={L(0, 0.6)} color={VIO} size={80}>3s: 12</Pillx>
+        <Eq x={1340} y={300} tex={T`\times`} start={L(0, 0.8)} size={110} />
+        <Pillx x={1620} y={300} start={L(0, 0.85)} color={ORG} size={80}>5s: 6</Pillx>
+      </Win>
+      <Win from={L(1)} to={L(2)}><Table scene={scene} /></Win>
+      <Win from={L(2)}>
+        <Eq x={960} y={150} tex={T`18 \times 12 = 216`} start={L(2, 0.1)} size={110} />
+        <Eq x={720} y={340} tex={T`216 \times 6 =`} start={L(2, 0.6)} size={130} />
+        <EmptySlot x={1340} y={345} w={480} h={170} start={L(2, 0.65)} />
+        <Win from={L(3)}>
+          <Eq x={1340} y={345} tex={T`1296`} start={L(3, 0.05)} size={130} color={OK} />
+          <Confetti x={1340} y={430} start={L(3, 0.05)} seed={11} />
+          <ChoiceRow cx={960} y={560} size={64} start={L(3, 0.2)} good={1} goodAt={L(3, 0.3)} />
+          <Tick x={960} y={700} start={L(3, 0.5)} size={60}>more than 1000</Tick>
+        </Win>
+        <Chime at={lineEnd(scene, 3)} />
+      </Win>
+    </>
+  );
+};
+
+// ---------- solution 2 ----------
+const Sol2: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  const f = useCurrentFrame();
+  const CY = 535, R = 175, CL = 330, CR = 630;
+  const rows: [number, string, string, number][] = [
+    [6, T`64 - 27 - 27 + 8 = 18`, GRN, 300],
+    [7, T`27 - 8 - 8 + 1 = 12`, VIO, 420],
+    [8, T`8 - 1 - 1 = 6`, ORG, 540],
+  ];
+  const lensOn = f >= L(4);
+  return (
+    <>
+      <Label x={960} y={118} start={L(0, 0.2)} size={64} weight={900} w={1700}>All patterns − bad patterns</Label>
+      <Win from={L(1)} to={L(9)}>
+        <div style={{ position: 'absolute', left: 100, top: 210, width: 780, height: 590, boxSizing: 'border-box', border: '6px solid #b8bfd0', borderRadius: 28, background: '#fff' }} />
+        <Win from={L(7)}>
+          {([[T`3s · all: 3 × 3 × 3 = 27`, 7, VIO, 245], [T`no 2: 2 × 2 × 2 = 8`, 7, VIO, 310], [T`no 0: 2 × 2 × 2 = 8`, 7, VIO, 375], [T`no 2, no 0: only (1,1,1) = 1`, 7, VIO, 440],
+            [T`5s · all: 2 × 2 × 2 = 8`, 8, ORG, 530], [T`no 1: (0,0,0) = 1`, 8, ORG, 595], [T`no 0: (1,1,1) = 1`, 8, ORG, 660], [T`no 1 and no 0: none`, 8, ORG, 725]] as [string, number, string, number][]).map(([t, i, c, y], k) => (
+            <Label key={k} x={490} y={y} start={L(i, 0.08 + 0.2 * (k % 4))} size={46} color={c} weight={800} w={720}>{t}</Label>
+          ))}
+        </Win>
+        <Win to={L(7)}>
+        <Label x={175} y={228} start={L(1, 0.3)} size={56} color={GRN} weight={900}>2s</Label>        <Eq x={490} y={225} tex={T`4 \times 4 \times 4 = 64`} start={L(1, 0.3)} size={60} />
+        <Label x={490} y={298} start={L(1, 0.5)} size={48} color={C.muted}>scores 0, 1, 2, 3</Label>
+        <Win from={L(2)}>
+          <div style={{ position: 'absolute', left: CL - R, top: CY - R, width: 2 * R, height: 2 * R, borderRadius: '50%', background: 'rgba(12,194,129,0.20)', border: `5px solid ${GRN}`, boxSizing: 'border-box' }} />
+          <Label x={290} y={475} start={L(2, 0.3)} size={52} weight={900}>no 3</Label>
+          <Eq x={290} y={545} tex={T`3^3 = 27`} start={L(2, 0.45)} size={52} />
+          <Label x={290} y={722} start={L(2, 0.6)} size={48} color={GRN}>only 0, 1, 2</Label>
+        </Win>
+        <Win from={L(3)}>
+          <div style={{ position: 'absolute', left: CR - R, top: CY - R, width: 2 * R, height: 2 * R, borderRadius: '50%', background: 'rgba(123,97,255,0.20)', border: `5px solid ${VIO}`, boxSizing: 'border-box' }} />
+          <Label x={670} y={475} start={L(3, 0.3)} size={52} weight={900}>no 0</Label>
+          <Eq x={670} y={545} tex={T`3^3 = 27`} start={L(3, 0.45)} size={52} />
+          <Label x={670} y={722} start={L(3, 0.6)} size={48} color={VIO}>only 1, 2, 3</Label>
+        </Win>
+        {lensOn && (
+          <div style={{ position: 'absolute', left: CR - R, top: CY - 90, width: 2 * R - (CR - CL), height: 180, overflow: 'hidden', opacity: ease(f, L(4), 8), clipPath: 'ellipse(50% 50%)', background: `rgba(239,67,67,${0.35 + 0.15 * Math.sin((f - L(4)) / 4)})` }} />
+        )}
+        </Win>
+      </Win>
+      <Win from={L(4)} to={L(6)}>
+        <Pillx x={1400} y={330} start={L(4, 0.2)} color={RED} size={60} pulse>thrown out twice!</Pillx>
+        <Win from={L(5)}>
+          <Label x={1400} y={450} start={L(5, 0.1)} size={52} weight={900} w={800}>the lens: only 1, 2</Label>
+          <Eq x={1400} y={560} tex={T`2^3 = 8`} start={L(5, 0.35)} size={90} />
+          <Pillx x={1400} y={700} start={L(5, 0.6)} color={OK} size={64}>+ 8</Pillx>
+        </Win>
+      </Win>
+      <Win from={L(6)} to={L(9)}>
+        {rows.map(([i, tex, c, y]) => (
+          <div key={i}>
+            <Eq x={1320} y={y - 50} tex={tex} start={L(i, 0.2)} size={64} color={c} />
+            <Tick x={1800} y={y - 40} start={L(i, i === 8 ? 0.45 : 0.7)} size={52} color={c}>{''}</Tick>
+          </div>
+        ))}
+        <Win from={L(8)}>
+          <Label x={1320} y={585} start={L(8, 0.25)} size={46} color={RED} weight={900} w={900}>nothing thrown out twice</Label>
+          <Eq x={1320} y={670} tex={T`18 \times 12 \times 6 = 1296`} start={L(8, 0.6)} size={64} color={OK} />
+          <Tick x={1320} y={775} start={L(8, 0.75)} size={52}>same answer!</Tick>
+        </Win>
+      </Win>
+      <Win from={L(9)}>
+        <Card x={260} y={270} w={1400} h={200} start={L(9)} color={GRN} />
+        <Label x={960} y={335} start={L(9) + 8} size={64} weight={900} w={1250}>Pick this when there are more numbers.</Label>
+      </Win>
+    </>
+  );
+};
+
+// ---------- traps ----------
+const TrapCard: React.FC<{ from: number; to?: number; head: string; children: React.ReactNode }> = ({ from, to = INF, head, children }) => (
+  <Win from={from} to={to}>
+    <Card x={160} y={165} w={1600} h={640} start={from} color={RED} />
+    <Pillx x={500} y={190} start={from + 4} color={RED} size={64}>{head}</Pillx>
+    {children}
+  </Win>
+);
+const Traps: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  const cx = [480, 960, 1440];
+  return (
+    <>
+      <TrapCard from={0} to={L(2)} head="Choice E · 4921">
+        <Label x={960} y={340} start={L(0, 0.3)} size={64} color={RED} weight={900} w={1400}>forgets gcd = 1: nobody has to score 0</Label>
+        <Win from={L(1)}>
+          {[T`64 - 27 = 37`, T`27 - 8 = 19`, T`8 - 1 = 7`].map((t, i) => <Eq key={i} x={cx[i]} y={460} tex={t} start={L(1, 0.15 + 0.15 * i)} size={64} />)}
+          <Eq x={960} y={620} tex={T`37 \times 19 \times 7 = 4921`} start={L(1, 0.65)} size={100} />
+        </Win>
+      </TrapCard>
+      <TrapCard from={L(2)} to={L(3)} head="Choice A · 660">
+        {[T`64 - 27 - 27 = 10`, T`27 - 8 - 8 = 11`, T`8 - 1 - 1 = 6`].map((t, i) => <Eq key={i} x={[450, 960, 1470][i]} y={330} tex={t} start={L(2, 0.1 + 0.12 * i)} size={48} />)}
+        <Label x={450} y={430} start={L(2, 0.5)} size={52} color={RED} weight={900}>no + 8</Label>
+        <Label x={960} y={430} start={L(2, 0.6)} size={52} color={RED} weight={900}>no + 1</Label>
+        <Eq x={960} y={580} tex={T`10 \times 11 \times 6 = 660`} start={L(2, 0.7)} size={100} />
+      </TrapCard>
+      <TrapCard from={L(3)} to={L(5)} head="Choice C · 1728">
+        <Eq x={960} y={320} tex={T`18 \times 12 \times \textcolor{#ef4343}{8} = 1728`} start={L(3, 0.2)} size={104} />
+        <Eq x={960} y={460} tex={T`8 = 2 \times 2 \times 2: \text{ all patterns}`} start={L(3, 0.6)} size={64} color={RED} />
+        <Win from={L(4)}>
+          <Eq x={600} y={560} tex={T`(0, 0, 0)`} start={L(4, 0.15)} size={80} />
+          <Label x={600} y={700} start={L(4, 0.25)} size={46} color={RED} weight={900}>no 5 in the LCM</Label>
+          <Cross x={820} y={590} start={L(4, 0.3)} size={80} />
+          <Eq x={1260} y={560} tex={T`(1, 1, 1)`} start={L(4, 0.55)} size={80} />
+          <Label x={1260} y={700} start={L(4, 0.65)} size={46} color={RED} weight={900}>5 divides all three</Label>
+          <Cross x={1480} y={590} start={L(4, 0.7)} size={80} />
+        </Win>
+      </TrapCard>
+      <TrapCard from={L(5)} head="Choice D · 2916">
+        <Eq x={960} y={340} tex={T`18 \times \textcolor{#ef4343}{27} \times 6 = 2916`} start={L(5, 0.2)} size={104} />
+        <Eq x={960} y={500} tex={T`27 = 3 \times 3 \times 3: \text{ anything goes, not } 12`} start={L(5, 0.55)} size={60} color={RED} />
+      </TrapCard>
+    </>
+  );
+};
+
+// ---------- variant ----------
+const VCard: React.FC<{ w: number; sz: number; mk?: number }> = ({ w, sz, mk = INF }) => (
+  <QCard x={60} y={170} w={w} sz={sz}>
+    How many ordered triples <Tex tex="(a, b, c)" size={sz} /> of positive integers have <Tex tex={T`\operatorname{lcm}(a,b,c)=200`} size={sz} /> and <Mark on={mk}><Tex tex={T`\gcd(a,b,c)=5`} size={sz} /></Mark>?
+  </QCard>
+);
+const Variant: SceneComponent = ({ scene }) => (
+  <>
+    <VCard w={1800} sz={58} mk={at(scene, 0, 0.5)} />
+    <Pillx x={960} y={520} start={at(scene, 0, 0.7)} color={RED} size={72} pulse>{'gcd ≠ 1 this time'}</Pillx>
+  </>
+);
+const Pause2: SceneComponent = ({ scene }) => (
+  <>
+    <VCard w={1240} sz={48} />
+    <Countdown scene={scene} seconds={5} x={1600} y={590} tick={TICK} />
+  </>
+);
+
+const VarAns: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  const L2 = L(2), L4 = L(4);
+  const rx = 1010;
+  return (
+    <>
+      <Eq x={960} y={100} tex={T`200 = 2^3 \times 5^2`} start={L(0, 0.15)} size={68} />
+      <Eq x={960} y={195} tex={T`5 = 2^0 \times 5^1`} start={L(0, 0.55)} size={68} />
+      <Win from={L(1)} to={L2}>
+        <Tower geo={MAIN} n={3} g={0} start={L(1)} topAt={L(1, 0.3)} botAt={L(1, 0.3)} tags={['TOP (LCM)', 'BOTTOM (GCD)']} />
+        <Chip geo={MAIN} col={0} g={0} appear={L(1, 0.3)} path={[[0, 3]]} />
+        <Chip geo={MAIN} col={1} g={0} appear={L(1, 0.4)} path={[[0, 0]]} />
+        <Chip geo={MAIN} col={2} g={0} appear={L(1, 0.5)} path={[[0, 1]]} />
+        <Pillx x={1700} y={530} start={L(1, 0.55)} color={GRN} size={52}>2s: 18 ways</Pillx>
+      </Win>
+      <Win from={L2} to={L4}>
+        <Tower geo={SIDE} n={2} g={2} start={L2} topAt={L2 + 6} botAt={L2 + 6} bot={1} greyBelow={1} />
+        <Cross x={SIDE.xs[1]} y={ly(SIDE, 0) + 2} start={L(2, 0.5)} size={80} />
+        <Chip geo={SIDE} col={0} g={2} appear={L2 + 8} path={[[0, 2]]} />
+        <Chip geo={SIDE} col={1} g={2} appear={L2 + 10} path={[[0, 1]]} />
+        <Chip geo={SIDE} col={2} g={2} appear={L2 + 12} path={[[0, 2.9], [L(3, 0.1), 2], [L(3, 0.5), 1]]} qUntil={L(3, 0.1) + 6} />
+        <ListRow x={rx} y={330} start={L(3, 0.2)} color={ORG} tex={T`\{2,2,1\} \to 3`} />
+        <ListRow x={rx} y={425} start={L(3, 0.55)} color={ORG} tex={T`\{2,1,1\} \to 3`} />
+        <Win from={L(3, 0.75)}>
+          <Eq x={1380} y={540} tex={T`3 + 3 = 6`} start={L(3, 0.75)} size={84} />
+          <Pillx x={1380} y={670} start={L(3, 0.85)} color={ORG} size={64}>5s: 6 ways</Pillx>
+        </Win>
+      </Win>
+      <Win from={L4}>
+        <Eq x={720} y={340} tex={T`18 \times 6 =`} start={L4 + 2} size={150} />
+        <EmptySlot x={1340} y={350} w={480} h={190} start={L4 + 4} />
+        <Win from={L(5)}>
+          <Eq x={1340} y={350} tex={T`108`} start={L(5, 0.1)} size={150} color={OK} />
+          <Confetti x={1340} y={440} start={L(5, 0.1)} seed={9} />
+        </Win>
+        <Chime at={lineEnd(scene, 5)} />
+      </Win>
+    </>
+  );
+};
+
+// ---------- recap ----------
+const Recap: SceneComponent = ({ scene }) => {
+  const L = (i: number, t = 0) => at(scene, i, t);
+  return (
+    <>
+      <Win from={0} to={L(2)}>
+        <Tower geo={MAIN} n={3} g={0} start={4} topAt={L(0, 0.4)} botAt={L(0, 0.55)} tags={['TOP = LCM', 'BOTTOM = GCD']} />
+        <Chip geo={MAIN} col={0} g={0} appear={L(0, 0.2)} path={[[0, 3]]} ring={L(1, 0.2)} />
+        <Chip geo={MAIN} col={1} g={0} appear={L(0, 0.3)} path={[[0, 1]]} />
+        <Chip geo={MAIN} col={2} g={0} appear={L(0, 0.4)} path={[[0, 0]]} ring={L(1, 0.4)} />
+        <Win from={L(1)}>
+          <Label x={960} y={150} start={L(1, 0.5)} size={60} weight={900} w={1700}>count each prime, then multiply</Label>
+        </Win>
+      </Win>
+      <SignOff start={at(scene, 2, 0.1)} text="You have got this!" />
+    </>
+  );
+};
+
+const SCENES: Record<string, SceneComponent> = {
+  intro: Intro,
+  question: Question,
+  asked: Asked,
+  try1: Pause,
+  'sol1-split': Split,
+  'sol1-twos': SolTwos,
+  'sol1-rest': SolRest,
+  'sol1-answer': SolAnswer,
+  sol2: Sol2,
+  traps: Traps,
+  variant: Variant,
+  try2: Pause2,
+  'variant-answer': VarAns,
+  recap: Recap,
+};
+
+export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
+  timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 10-style · Level 4" /> : null;
+
+// ---------- thumbnail ----------
+export const Thumb: React.FC = () => {
+  const bx = [110, 330, 550];
+  return (
+    <ThumbFrame chip="AMC 10 Practice" lines={['Over', <span key="u" style={{ color: VIO }}>1000?</span>]}>
+      <div style={{ position: 'relative', width: 660, height: 600 }}>
+        <div style={{ position: 'absolute', left: 330, top: 10, transform: 'translateX(-50%)', whiteSpace: 'nowrap', fontWeight: 900 }}>
+          <Tex tex={T`\operatorname{lcm} = 360`} size={96} />
+        </div>
+        {bx.map((x, i) => (
+          <div key={i} style={{ position: 'absolute', left: x - 92, top: 170, width: 184, height: 240, boxSizing: 'border-box', border: '6px solid #b8bfd0', borderRadius: 24, background: '#fff', textAlign: 'center' }}>
+            <div style={{ fontSize: 56, fontWeight: 900, marginTop: 8 }}>{'abc'[i]}</div>
+            <div style={{ fontSize: 110, fontWeight: 900, color: '#c9cfdd', lineHeight: 1 }}>?</div>
+          </div>
+        ))}
+        <div style={{ position: 'absolute', left: 330, top: 450, transform: 'translateX(-50%)', whiteSpace: 'nowrap', fontWeight: 900 }}>
+          <Tex tex={T`\gcd = 1`} size={96} />
+        </div>
+      </div>
+    </ThumbFrame>
+  );
+};
+
+export type { Scene };

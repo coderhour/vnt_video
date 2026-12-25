@@ -1,0 +1,215 @@
+{
+ "title": "Divisible by Its Own Rounded Root? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The roots of one, two and three all round down to one. That's row one.": "The roots of 1, 2 and 3 all round down to 1. That's row 1.",
+  "The tempting answer is one hundred thirty-two. It's wrong!": "The tempting answer is 132. It's wrong!",
+  "The trap hides right at the end of the list.": "The trap hides right at the end of the list.",
+  "Here's an AMC 10-style question. Take every whole number k from one to two thousand.": "Here's an AMC 10-style question. Take every whole number k from 1 to 2000.",
+  "How many of them are divisible by the square root of k, rounded down?": "How many of them are divisible by the square root of k, rounded down?",
+  "Hi, I'm Vantee.": "Hi, I'm Vantee.",
+  "These brackets mean: round down to a whole number.": "These brackets mean: round down to a whole number.",
+  "Choice A: one hundred twenty-nine. Choice B: one hundred thirty. Choice C: one hundred thirty-one.": "Choice A: 129. Choice B: 130. Choice C: 131.",
+  "Choice D: one hundred thirty-two. Choice E: one hundred thirty-three.": "Choice D: 132. Choice E: 133.",
+  "Let's test ten. Its square root is a bit more than three, so it rounds down to three.": "Let's test 10. Its square root is a bit more than 3, so it rounds down to 3.",
+  "Ten isn't divisible by three, so ten fails. Twelve's root rounds down to three too, and twelve passes!": "10 isn't divisible by 3, so 10 fails. 12's root rounds down to 3 too, and 12 passes!",
+  "Comment your answer, then pause the video and give it a go!": "Comment your answer, then pause the video and give it a go!",
+  "Testing two thousand numbers is slow. So let's sort them by their rounded root.": "Testing 2000 numbers is slow. So let's sort them by their rounded root.",
+  "Two squared is four, so row two starts there. It stops at eight, because nine starts row three.": "2² is 4, so row 2 starts there. It stops at 8, because 9 starts row 3.",
+  "Row three is nine to fifteen, and row four is sixteen to twenty-four. We're building a pyramid!": "Row 3 is 9 to 15, and row 4 is 16 to 24. We're building a pyramid!",
+  "Now we test each row. Every number is divisible by one, so row one passes. That's three hits!": "Now we test each row. Every number is divisible by 1, so row 1 passes. That's three hits!",
+  "Row two needs multiples of two. The hits are four, six and eight.": "Row 2 needs multiples of 2. The hits are 4, 6 and 8.",
+  "Row three needs multiples of three. The hits are nine, twelve and fifteen. Three again!": "Row 3 needs multiples of 3. The hits are 9, 12 and 15. Three again!",
+  "Look where they sit: the left end, the exact middle, and the right end.": "Look where they sit: the left end, the exact middle, and the right end.",
+  "Does every row do that? Let's call the row number m. The row starts at m squared.": "Does every row do that? Let's call the row number m. The row starts at m².",
+  "The next row starts at the next square. That means adding m, then m again, then one corner.": "The next row starts at the next square. That means adding m, then m again, then one corner.",
+  "So our row stops one number earlier, at m squared plus two times m.": "So our row stops one number earlier, at m² + 2m.",
+  "Multiples of m are m steps apart, and m squared is one of them.": "Multiples of m are m steps apart, and m² is one of them.",
+  "So we land on the start, the middle and the end. Every full row has exactly three hits!": "So we land on the start, the middle and the end. Every full row has exactly three hits!",
+  "Where does two thousand sit? Forty-four squared is one thousand nine hundred thirty-six.": "Where does 2000 sit? 44² is 1936.",
+  "Forty-five squared is two thousand twenty-five. Too big! So two thousand is in row forty-four.": "45² is 2025. Too big! So 2000 is in row 44.",
+  "That means rows one to forty-three are full. Forty-three times three is one hundred twenty-nine.": "That means rows 1 to 43 are full. 43 × 3 is 129.",
+  "But row forty-four is cut off. Start with one thousand nine hundred thirty-six, and add forty-four.": "But row 44 is cut off. Start with 1936, and add 44.",
+  "That's one thousand nine hundred eighty. Add forty-four again: two thousand twenty-four. Past the end!": "That's 1980. Add 44 again: 2024. Past the end!",
+  "So the last row has only two hits. One hundred twenty-nine plus two is one hundred thirty-one. It's C!": "So the last row has only two hits. 129 + 2 is 131. It's C!",
+  "Here's a faster way. Let's count DOWN the pyramid, not across.": "Here's a faster way. Let's count DOWN the pyramid, not across.",
+  "Every hit is on one of three paths: the left edge, the middle, or the right edge.": "Every hit is on one of three paths: the left edge, the middle, or the right edge.",
+  "On the left edge, we have m times m. In the middle, m times one more than m.": "On the left edge, we have m × m. In the middle, m × (m + 1).",
+  "On the right edge, we have m times two more than m.": "On the right edge, we have m × (m + 2).",
+  "Left edge first. Forty-four squared fits, but forty-five squared doesn't. That's forty-four hits.": "Left edge first. 44² fits, but 45² doesn't. That's 44 hits.",
+  "In the middle, forty-four times forty-five is one thousand nine hundred eighty. It fits! Forty-four hits again.": "In the middle, 44 × 45 is 1980. It fits! 44 hits again.",
+  "On the right edge, forty-four times forty-six is two thousand twenty-four. Too big!": "On the right edge, 44 × 46 is 2024. Too big!",
+  "But forty-three times forty-five is one thousand nine hundred thirty-five. So that's forty-three hits.": "But 43 × 45 is 1935. So that's 43 hits.",
+  "Add them up: forty-four, forty-four and forty-three make one hundred thirty-one. Same answer!": "Add them up: 44, 44 and 43 make 131. Same answer!",
+  "Rows show you WHY it works. The edges are quick, because the cut-off row takes care of itself.": "Rows show you WHY it works. The edges are quick, because the cut-off row takes care of itself.",
+  "Choice D, one hundred thirty-two, gives all forty-four rows three hits. But the last hit is two thousand twenty-four!": "Choice D, 132, gives all 44 rows three hits. But the last hit is 2024!",
+  "Choice A, one hundred twenty-nine, counts only the full rows. It forgets row forty-four.": "Choice A, 129, counts only the full rows. It forgets row 44.",
+  "Choice B, one hundred thirty, is what you'd get if you counted the start of row forty-four, but missed the middle.": "Choice B, 130, is what you'd get if you counted the start of row 44, but missed the middle.",
+  "Choice E, one hundred thirty-three, is what you'd get if you kept counting to two thousand twenty-five.": "Choice E, 133, is what you'd get if you kept counting to 2025.",
+  "Your turn! Same question, but now k stops at five hundred.": "Your turn! Same question, but now k stops at 500.",
+  "How many numbers are divisible by their rounded-down square root? Watch that last row!": "How many numbers are divisible by their rounded-down square root? Watch that last row!",
+  "Pause the video, and count the hits!": "Pause the video, and count the hits!",
+  "Twenty-two squared is four hundred eighty-four, and twenty-three squared is five hundred twenty-nine.": "22² is 484, and 23² is 529.",
+  "So five hundred is in row twenty-two, and twenty-one rows are full. That's sixty-three hits.": "So 500 is in row 22, and 21 rows are full. That's 63 hits.",
+  "In row twenty-two, the start is a hit. Add twenty-two, and we're at five hundred six. Past the end!": "In row 22, the start is a hit. Add 22, and we're at 506. Past the end!",
+  "So the last row has just ONE hit this time. Sixty-three plus one is sixty-four!": "So the last row has just ONE hit this time. 63 + 1 is 64!",
+  "Sort the numbers by their rounded root, and every full row gives three hits.": "Sort the numbers by their rounded root, and every full row gives three hits.",
+  "Then check the last row by itself, because it may be cut off.": "Then check the last row by itself, because it may be cut off.",
+  "Keep exploring!": "Keep exploring!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is one hundred thirty-two. It's wrong!",
+    "The trap hides right at the end of the list."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's an AMC 10-style question. Take every whole number k from one to two thousand.",
+    "How many of them are divisible by the square root of k, rounded down?",
+    "Hi, I'm Vantee.",
+    "These brackets mean: round down to a whole number.",
+    "Choice A: one hundred twenty-nine. Choice B: one hundred thirty. Choice C: one hundred thirty-one.",
+    "Choice D: one hundred thirty-two. Choice E: one hundred thirty-three."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's test ten. Its square root is a bit more than three, so it rounds down to three.",
+    "Ten isn't divisible by three, so ten fails. Twelve's root rounds down to three too, and twelve passes!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-rows",
+   "chapter": "Solution 1: Sort into Rows",
+   "lines": [
+    "Testing two thousand numbers is slow. So let's sort them by their rounded root.",
+    "The roots of one, two and three all round down to one. That's row one.",
+    "Two squared is four, so row two starts there. It stops at eight, because nine starts row three.",
+    "Row three is nine to fifteen, and row four is sixteen to twenty-four. We're building a pyramid!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-hits",
+   "lines": [
+    "Now we test each row. Every number is divisible by one, so row one passes. That's three hits!",
+    "Row two needs multiples of two. The hits are four, six and eight.",
+    "Row three needs multiples of three. The hits are nine, twelve and fifteen. Three again!",
+    "Look where they sit: the left end, the exact middle, and the right end."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-why",
+   "lines": [
+    "Does every row do that? Let's call the row number m. The row starts at m squared.",
+    "The next row starts at the next square. That means adding m, then m again, then one corner.",
+    "So our row stops one number earlier, at m squared plus two times m.",
+    "Multiples of m are m steps apart, and m squared is one of them.",
+    "So we land on the start, the middle and the end. Every full row has exactly three hits!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-last",
+   "lines": [
+    "Where does two thousand sit? Forty-four squared is one thousand nine hundred thirty-six.",
+    "Forty-five squared is two thousand twenty-five. Too big! So two thousand is in row forty-four.",
+    "That means rows one to forty-three are full. Forty-three times three is one hundred twenty-nine.",
+    "But row forty-four is cut off. Start with one thousand nine hundred thirty-six, and add forty-four.",
+    "That's one thousand nine hundred eighty. Add forty-four again: two thousand twenty-four. Past the end!",
+    "So the last row has only two hits. One hundred twenty-nine plus two is one hundred thirty-one. It's C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-paths",
+   "chapter": "Solution 2: Follow the Edges",
+   "lines": [
+    "Here's a faster way. Let's count DOWN the pyramid, not across.",
+    "Every hit is on one of three paths: the left edge, the middle, or the right edge.",
+    "On the left edge, we have m times m. In the middle, m times one more than m.",
+    "On the right edge, we have m times two more than m."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "Left edge first. Forty-four squared fits, but forty-five squared doesn't. That's forty-four hits.",
+    "In the middle, forty-four times forty-five is one thousand nine hundred eighty. It fits! Forty-four hits again.",
+    "On the right edge, forty-four times forty-six is two thousand twenty-four. Too big!",
+    "But forty-three times forty-five is one thousand nine hundred thirty-five. So that's forty-three hits.",
+    "Add them up: forty-four, forty-four and forty-three make one hundred thirty-one. Same answer!",
+    "Rows show you WHY it works. The edges are quick, because the cut-off row takes care of itself."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, one hundred thirty-two, gives all forty-four rows three hits. But the last hit is two thousand twenty-four!",
+    "Choice A, one hundred twenty-nine, counts only the full rows. It forgets row forty-four.",
+    "Choice B, one hundred thirty, is what you'd get if you counted the start of row forty-four, but missed the middle.",
+    "Choice E, one hundred thirty-three, is what you'd get if you kept counting to two thousand twenty-five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Same question, but now k stops at five hundred.",
+    "How many numbers are divisible by their rounded-down square root? Watch that last row!"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and count the hits!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Twenty-two squared is four hundred eighty-four, and twenty-three squared is five hundred twenty-nine.",
+    "So five hundred is in row twenty-two, and twenty-one rows are full. That's sixty-three hits.",
+    "In row twenty-two, the start is a hit. Add twenty-two, and we're at five hundred six. Past the end!",
+    "So the last row has just ONE hit this time. Sixty-three plus one is sixty-four!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Sort the numbers by their rounded root, and every full row gives three hits.",
+    "Then check the last row by itself, because it may be cut off.",
+    "Keep exploring!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

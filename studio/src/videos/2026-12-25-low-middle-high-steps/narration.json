@@ -1,0 +1,200 @@
+{
+  "title": "Must Hit 1 AND 3 in Small Steps | AMC 10 Counting Sequences",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "The tempting answer is one hundred eleven. It's wrong!": "The tempting answer is 111. It's wrong!",
+    "How many sequences of length six, made of the numbers one, two, and three,": "How many sequences of length 6, made of the numbers 1, 2, and 3,",
+    "have neighboring terms that differ by at most one, and contain both a one and a three?": "have neighboring terms that differ by at most 1, and contain both a 1 and a 3?",
+    "Choice A: sixty-four. Choice B: one hundred eleven. Choice C: one hundred twelve.": "Choice A: 64. Choice B: 111. Choice C: 112.",
+    "Choice D: one hundred seventy-five. Choice E: two hundred thirty-nine.": "Choice D: 175. Choice E: 239.",
+    "We want the gentle paths that touch level one AND level three, in either order.": "We want the gentle paths that touch level 1 AND level 3, in either order.",
+    "We'll keep a tally of where the paths end. With one number, there's one path on each level.": "We'll keep a tally of where the paths end. With 1 number, there's 1 path on each level.",
+    "Add a second number. To end on level one, come from level one or two: one plus one is two.": "Add a second number. To end on level 1, come from level 1 or 2: 1 + 1 = 2.",
+    "Level two can be reached from all three levels. That makes three paths.": "Level 2 can be reached from all three levels: 1 + 1 + 1 = 3 paths.",
+    "Level three works like level one, turned upside down. So it always gets the same count.": "Level 3 works like level 1, turned upside down. So it always gets the same count.",
+    "Third number: two plus three is five, and two plus three plus two is seven.": "Third number: 2 + 3 = 5, and 2 + 3 + 2 = 7.",
+    "The same rule gives twelve, seventeen, twelve. Then twenty-nine, forty-one, twenty-nine.": "The same rule gives 12, 17, 12. Then 29, 41, 29.",
+    "With six numbers, it's seventy, ninety-nine, seventy. That's two hundred thirty-nine gentle paths!": "With 6 numbers, it's 70, 99, 70. That's 239 gentle paths!",
+    "Which paths never touch level one? The ones that use only two and three.": "Which paths never touch level 1? The ones that use only 2 and 3.",
+    "Two and three are just one apart, so every mix is gentle. Each of the six spots has two choices.": "2 and 3 are just 1 apart, so every mix is gentle. Each of the 6 spots has 2 choices.",
+    "That's two to the sixth power, sixty-four paths.": "That's 2⁶ = 64 paths.",
+    "Now flip the picture. Paths that never touch level three use only one and two: sixty-four more.": "Now flip the picture. Paths that never touch level 3 use only 1 and 2: 64 more.",
+    "It's the flat path, all twos. It misses level one, and it misses level three.": "It's the flat path, all 2s. It misses level 1, and it misses level 3.",
+    "We'd remove it twice, but it should only go once. So we have to add one back.": "We'd remove it twice, but it should only go once. So we have to add 1 back.",
+    "Two hundred thirty-nine minus sixty-four is one hundred seventy-five.": "239 − 64 = 175.",
+    "Take away sixty-four again, and we're at one hundred eleven. That's the trap!": "Take away 64 again: 175 − 64 = 111. That's the trap!",
+    "Add the flat path back, and we get one hundred twelve. The answer is choice C!": "Add the flat path back: 111 + 1 = 112. The answer is choice C!",
+    "Say it touched level one already. Now it lands on level three for the first time.": "Say it touched level 1 already. Now it lands on level 3 for the first time.",
+    "Right before the win, it must be on level two, because it can't jump from one to three.": "Right before the win, it must be on level 2, because it can't jump from 1 to 3.",
+    "Every spot before that can be one or two. But they can't all be two, since it touched level one.": "Every spot before that can be 1 or 2. But they can't all be 2, since it touched level 1.",
+    "The star on spot three: one free spot has two choices, minus the all-two choice. That's one way.": "The star on spot 3: 1 free spot has 2 choices, minus the all-2 choice. 2 − 1 = 1 way.",
+    "The star on spot four: two free spots, so two times two, minus one. That's three ways.": "The star on spot 4: 2 free spots, so 2 × 2 − 1 = 3 ways.",
+    "The star on spot five: eight minus one, seven ways. The star on spot six: sixteen minus one, fifteen ways.": "The star on spot 5: 8 − 1 = 7 ways. The star on spot 6: 16 − 1 = 15 ways.",
+    "Read a path backwards, and it's still gentle. So paths starting on three match our tally of paths ending on three.": "Read a path backwards, and it's still gentle. So paths starting on 3 match our tally of paths ending on 3.",
+    "Win at spot three, and four numbers start from the win: twelve ways. After that: five, two, and one.": "Win at spot 3, and 4 numbers start from the win: 12 ways. After that: 5, 2, and 1.",
+    "Multiply each pair, then add: twelve plus fifteen plus fourteen plus fifteen is fifty-six.": "Multiply each pair, then add: 12 + 15 + 14 + 15 = 56.",
+    "Flip those paths, and three comes before one: fifty-six more. Together, one hundred twelve. It matches!": "Flip those paths, and 3 comes before 1: 56 more. 56 + 56 = 112. It matches!",
+    "Choice B, one hundred eleven, is what you'd get if you forgot to add the flat path back.": "Choice B, 111, is what you'd get if you forgot to add the flat path back.",
+    "Choice D, one hundred seventy-five, removes the paths that miss level one, but not the others that miss level three.": "Choice D, 175, removes the paths that miss level 1, but not the others that miss level 3.",
+    "Choice E, two hundred thirty-nine, is every gentle path, even the ones that miss a level.": "Choice E, 239, is every gentle path, even the ones that miss a level.",
+    "Choice A, sixty-four, is only the paths that miss level one. Those are paths we throw away!": "Choice A, 64, is only the paths that miss level 1. Those are paths we throw away!",
+    "Your turn! Now use the numbers one, two, three, and four, in sequences of length five.": "Your turn! Now use the numbers 1, 2, 3, and 4, in sequences of length 5.",
+    "Neighboring terms still differ by at most one. How many contain both a one and a four?": "Neighboring terms still differ by at most 1. How many contain both a 1 and a 4?",
+    "Tally four levels, and the fifth number gives thirty-four, fifty-five, fifty-five, thirty-four.": "Tally 4 levels, and the fifth number gives 34, 55, 55, 34.",
+    "That's one hundred seventy-eight gentle paths in all.": "That's 34 + 55 + 55 + 34 = 178 gentle paths in all.",
+    "Miss level one, and three levels are left. Our old tally says ninety-nine. Miss level four: ninety-nine too.": "Miss level 1, and 3 levels are left. Our old tally says 29 + 41 + 29 = 99. Miss level 4: 99 too.",
+    "This time the overlap is bigger: every path on levels two and three. That's two to the fifth power, thirty-two.": "This time the overlap is bigger: every path on levels 2 and 3. That's 2⁵ = 32.",
+    "Add the overlap first: two hundred ten. Take away ninety-nine twice, and twelve paths are left!": "Add the overlap first: 178 + 32 = 210. Take away 99 twice: 12 paths are left!"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "lines": [
+        "The tempting answer is one hundred eleven. It's wrong!",
+        "The trap is hiding in these gentle little paths."
+      ]
+    },
+    {
+      "id": "question",
+      "lines": [
+        "How many sequences of length six, made of the numbers one, two, and three,",
+        "have neighboring terms that differ by at most one, and contain both a one and a three?",
+        "Choice A: sixty-four. Choice B: one hundred eleven. Choice C: one hundred twelve.",
+        "Choice D: one hundred seventy-five. Choice E: two hundred thirty-nine."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "asked",
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Let's draw each sequence as a path on three levels: low, middle, and high.",
+        "In a gentle path, each step stays level, or moves just one level up or down.",
+        "We want the gentle paths that touch level one AND level three, in either order."
+      ],
+      "hold": 0.6
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "sol1-tally",
+      "chapter": "Solution 1: Count All, Then Remove",
+      "lines": [
+        "Let's count ALL the gentle paths first. Then we'll remove the ones that miss a level.",
+        "We'll keep a tally of where the paths end. With one number, there's one path on each level.",
+        "Add a second number. To end on level one, come from level one or two: one plus one is two.",
+        "Level two can be reached from all three levels. That makes three paths.",
+        "Level three works like level one, turned upside down. So it always gets the same count.",
+        "Third number: two plus three is five, and two plus three plus two is seven.",
+        "The same rule gives twelve, seventeen, twelve. Then twenty-nine, forty-one, twenty-nine.",
+        "With six numbers, it's seventy, ninety-nine, seventy. That's two hundred thirty-nine gentle paths!"
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "sol1-remove",
+      "lines": [
+        "Which paths never touch level one? The ones that use only two and three.",
+        "Two and three are just one apart, so every mix is gentle. Each of the six spots has two choices.",
+        "That's two to the sixth power, sixty-four paths.",
+        "Now flip the picture. Paths that never touch level three use only one and two: sixty-four more.",
+        "But one path is hiding in BOTH groups. Can you spot it?",
+        "It's the flat path, all twos. It misses level one, and it misses level three.",
+        "We'd remove it twice, but it should only go once. So we have to add one back."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "sol1-answer",
+      "lines": [
+        "Two hundred thirty-nine minus sixty-four is one hundred seventy-five.",
+        "Take away sixty-four again, and we're at one hundred eleven. That's the trap!",
+        "Add the flat path back, and we get one hundred twelve. The answer is choice C!"
+      ],
+      "hold": 1.5
+    },
+    {
+      "id": "sol2-moment",
+      "chapter": "Solution 2: Catch the Winning Moment",
+      "lines": [
+        "Can we count the good paths directly? Let's catch the moment a path has touched both ends.",
+        "Say it touched level one already. Now it lands on level three for the first time.",
+        "That's the winning moment! From here on, both levels are touched.",
+        "Right before the win, it must be on level two, because it can't jump from one to three.",
+        "Every spot before that can be one or two. But they can't all be two, since it touched level one.",
+        "The star on spot three: one free spot has two choices, minus the all-two choice. That's one way.",
+        "The star on spot four: two free spots, so two times two, minus one. That's three ways.",
+        "The star on spot five: eight minus one, seven ways. The star on spot six: sixteen minus one, fifteen ways."
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "sol2-total",
+      "lines": [
+        "After the win, any gentle steps will do. So how many ways are there to finish?",
+        "Read a path backwards, and it's still gentle. So paths starting on three match our tally of paths ending on three.",
+        "Win at spot three, and four numbers start from the win: twelve ways. After that: five, two, and one.",
+        "Multiply each pair, then add: twelve plus fifteen plus fourteen plus fifteen is fifty-six.",
+        "Flip those paths, and three comes before one: fifty-six more. Together, one hundred twelve. It matches!",
+        "When would you pick this one? When you'd rather have no overlap to fix."
+      ],
+      "hold": 1.0
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "lines": [
+        "Choice B, one hundred eleven, is what you'd get if you forgot to add the flat path back.",
+        "Choice D, one hundred seventy-five, removes the paths that miss level one, but not the others that miss level three.",
+        "Choice E, two hundred thirty-nine, is every gentle path, even the ones that miss a level.",
+        "Choice A, sixty-four, is only the paths that miss level one. Those are paths we throw away!"
+      ],
+      "hold": 0.8
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "lines": [
+        "Your turn! Now use the numbers one, two, three, and four, in sequences of length five.",
+        "Neighboring terms still differ by at most one. How many contain both a one and a four?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "lines": [
+        "Pause the video, make your tally, and watch out for the overlap!"
+      ],
+      "hold": 5
+    },
+    {
+      "id": "variant-answer",
+      "lines": [
+        "Tally four levels, and the fifth number gives thirty-four, fifty-five, fifty-five, thirty-four.",
+        "That's one hundred seventy-eight gentle paths in all.",
+        "Miss level one, and three levels are left. Our old tally says ninety-nine. Miss level four: ninety-nine too.",
+        "This time the overlap is bigger: every path on levels two and three. That's two to the fifth power, thirty-two.",
+        "Add the overlap first: two hundred ten. Take away ninety-nine twice, and twelve paths are left!"
+      ],
+      "hold": 3.0
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "lines": [
+        "When a path must touch two levels, count them all and remove the misses.",
+        "Then add back everything you removed twice. It isn't always just one path!",
+        "Keep exploring!"
+      ],
+      "hold": 1.5
+    }
+  ]
+}

@@ -167,6 +167,17 @@ Tutor voice:
 `hold` = extra seconds after the scene's last line (for an animation to finish or to let a
 result breathe). Only the scenes that start a chapter carry `chapter`.
 
+### 3b. Script-only stage (only when the user asks for scripts alone)
+Skip this section unless the user asked to stop at the script. Do steps 1–3, then stop: no TTS, scenes, stills or render.
+- Leave each video ready for a builder who has no other context: `narration.json`, `verify.py` (passing), `brief.md` next to them
+  (key visuals per scene and line, figure coordinates, trap-card sums, Thumb design) and `videos/<slug>/meta.json` (it marks the
+  question as used), with a `CHAPTERS` line in the description for the builder to replace after step 4.
+- Before stopping, have a fresh-context `model: "opus"` agent check the script: step 8's maths, kid test and title checks. A mistake
+  caught here costs one line; after step 6 it costs new voice clips and scenes. Several scripts: one checker per ~5.
+- A scripted, unbuilt video has `narration.json` and `brief.md` but no `Composition.tsx`. List them:
+  `for d in studio/src/videos/*/; do [ -f $d/brief.md ] && [ -f $d/narration.json ] && [ ! -f $d/Composition.tsx ] && basename $d; done`
+- To continue ("build the scripted videos"), take that list, run steps 4–8 and leave the maths and the script as they are.
+
 ### 4. Voice
 `python3 .claude/skills/math-explainer/scripts/tts.py <slug> --check` (needs `GOOGLE_API_KEY`; model `gemini-3.8-flash-tts`). This
 creates one WAV per line (unchanged lines are cached), `studio/public/<slug>/timeline.json` and

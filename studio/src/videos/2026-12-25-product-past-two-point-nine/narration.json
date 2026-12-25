@@ -1,0 +1,201 @@
+{
+ "title": "How Many Brackets to Beat 2.9?",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is fifty-seven. It's wrong, and one tiny symbol is to blame.",
+    "Can you spot it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 1,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Multiply these brackets: one plus two over one times four, then one plus two over two times five.",
+    "Keep going, up to one plus two over n times n plus three.",
+    "We want the product to be greater than twenty-nine over ten. What's the smallest n that works?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "n counts the brackets. Each bracket is bigger than one, so the product grows every time.",
+    "Twenty-nine over ten is just under three. We want the first time the product passes it."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-tops",
+   "chapter": "Solution 1: Two chains",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, let's turn each bracket into a single fraction.",
+    "One times four is four. Add two to get six. So the first bracket is six over four.",
+    "The next bracket is twelve over ten, and then twenty over eighteen. Look at the tops!",
+    "Six is two times three. Twelve is three times four. Twenty is four times five.",
+    "On the bottom, one times four. On top, two times three: the two numbers in between!"
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "hold": 0.5,
+   "lines": [
+    "Does that always work? Call the first number k. The bottom is k times k plus three.",
+    "That's k squared plus three k. Add two for the top: k squared plus three k plus two.",
+    "And that factors into k plus one, times k plus two. So yes, it always works!"
+   ]
+  },
+  {
+   "id": "sol1-chains",
+   "hold": 0.5,
+   "lines": [
+    "Now split each fraction in two. Six over four is two over one, times three over four.",
+    "The next one is three over two, times four over five. Then four over three, times five over six.",
+    "Line up the first parts: two over one, three over two, four over three, up to n plus one over n.",
+    "Each top cancels the next bottom. Only the last top survives: n plus one.",
+    "Now the second parts: three over four, four over five, up to n plus two over n plus three.",
+    "Here each bottom cancels the next top. What's left is three over n plus three.",
+    "Multiply the two parts. The whole product is three times n plus one, over n plus three."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 1.5,
+   "lines": [
+    "We need that to be greater than twenty-nine over ten.",
+    "Both bottoms are positive, so let's multiply both sides by ten, and by n plus three.",
+    "Multiply out: thirty n plus thirty is greater than twenty-nine n plus eighty-seven.",
+    "Take away twenty-nine n and thirty from both sides. So n is greater than fifty-seven.",
+    "Greater than, NOT equal! The smallest whole number is fifty-eight. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2-gap",
+   "chapter": "Solution 2: Measure the gap",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Multiply one bracket at a time, and watch the product grow.",
+    "We get three over two, then nine over five, two, fifteen over seven, and nine over four.",
+    "It creeps toward three. So let's measure how far below three we are each time.",
+    "The gaps are three over two, six over five, one, six over seven, and three over four.",
+    "Now write each gap with six on top: six over four, six over five, six over six. See it?",
+    "After n brackets, the gap is six over n plus three. But will that pattern last?",
+    "Yes! Take three minus our product from Solution 1. The top is always nine minus three, six."
+   ]
+  },
+  {
+   "id": "sol2-finish",
+   "hold": 1,
+   "lines": [
+    "Twenty-nine over ten is one tenth below three. So our gap must be smaller than one tenth.",
+    "Six over sixty is exactly one tenth. So the bottom, n plus three, must be greater than sixty.",
+    "That makes n greater than fifty-seven. It's fifty-eight again!",
+    "Measure the gap when a product creeps toward a number.",
+    "Use chains when you want the exact formula."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice B, fifty-seven, makes the product exactly twenty-nine over ten.",
+    "But the question says greater than. Equal isn't enough. That's the tiny symbol!",
+    "Choice D, fifty-nine, works too. But we want the smallest, and fifty-eight already works.",
+    "Choice A, twenty-nine, is a number from the target. Its gap is six over thirty-two: still too big.",
+    "Choice E, eighty-seven, is twenty-nine times three, from the middle of our work. It passes, but not first."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now it's one plus four over one times six, then one plus four over two times seven.",
+    "Keep going, up to one plus four over n times n plus five.",
+    "What's the smallest n that makes the product at least nine over two? Read that carefully!"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and work it out!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.5,
+   "lines": [
+    "The tops are ten and eighteen. Ten is two times five, and eighteen is three times six.",
+    "So every bracket is k plus one over k, times k plus four over k plus five.",
+    "The first chain leaves n plus one. The second chain leaves five over n plus five.",
+    "Multiply both sides by two, and by n plus five. Ten n plus ten is at least nine n plus forty-five.",
+    "So n is at least thirty-five.",
+    "At least means equal counts! This time, the border number wins: thirty-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "When a long product looks scary, split each bracket so the pieces cancel down a chain.",
+    "Then check the border. Does equal count, or not?",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Multiply these brackets: one plus two over one times four, then one plus two over two times five.": "Multiply these brackets: 1\u00a0+\u00a02/\u2060(1\u00a0×\u00a04), then 1\u00a0+\u00a02/\u2060(2\u00a0×\u00a05).",
+  "Keep going, up to one plus two over n times n plus three.": "Keep going, up to 1\u00a0+\u00a02/\u2060(n(n\u00a0+\u00a03)).",
+  "We want the product to be greater than twenty-nine over ten. What's the smallest n that works?": "We want the product to be greater than 29/10. What's the smallest n that works?",
+  "Twenty-nine over ten is just under three. We want the first time the product passes it.": "29/10 is just under 3. We want the first time the product passes it.",
+  "One times four is four. Add two to get six. So the first bracket is six over four.": "1\u00a0×\u00a04 is 4. Add 2 to get 6. So the first bracket is 6/4.",
+  "The next bracket is twelve over ten, and then twenty over eighteen. Look at the tops!": "The next bracket is 12/10, and then 20/18. Look at the tops!",
+  "Six is two times three. Twelve is three times four. Twenty is four times five.": "6 is 2\u00a0×\u00a03. 12 is 3\u00a0×\u00a04. 20 is 4\u00a0×\u00a05.",
+  "On the bottom, one times four. On top, two times three: the two numbers in between!": "On the bottom, 1\u00a0×\u00a04. On top, 2\u00a0×\u00a03: the two numbers in between!",
+  "Does that always work? Call the first number k. The bottom is k times k plus three.": "Does that always work? Call the first number k. The bottom is k(k\u00a0+\u00a03).",
+  "That's k squared plus three k. Add two for the top: k squared plus three k plus two.": "That's k²\u00a0+\u00a03k. Add 2 for the top: k²\u00a0+\u00a03k\u00a0+\u00a02.",
+  "And that factors into k plus one, times k plus two. So yes, it always works!": "And that factors into (k\u00a0+\u00a01)\u2060(k\u00a0+\u00a02). So yes, it always works!",
+  "Now split each fraction in two. Six over four is two over one, times three over four.": "Now split each fraction in two. 6/4 is 2/1\u00a0×\u00a03/4.",
+  "The next one is three over two, times four over five. Then four over three, times five over six.": "The next one is 3/2\u00a0×\u00a04/5. Then 4/3\u00a0×\u00a05/6.",
+  "Line up the first parts: two over one, three over two, four over three, up to n plus one over n.": "Line up the first parts: 2/1, 3/2, 4/3, up to (n\u00a0+\u00a01)/n.",
+  "Each top cancels the next bottom. Only the last top survives: n plus one.": "Each top cancels the next bottom. Only the last top survives: n\u00a0+\u00a01.",
+  "Now the second parts: three over four, four over five, up to n plus two over n plus three.": "Now the second parts: 3/4, 4/5, up to (n\u00a0+\u00a02)/\u2060(n\u00a0+\u00a03).",
+  "Here each bottom cancels the next top. What's left is three over n plus three.": "Here each bottom cancels the next top. What's left is 3/\u2060(n\u00a0+\u00a03).",
+  "Multiply the two parts. The whole product is three times n plus one, over n plus three.": "Multiply the two parts. The whole product is 3(n\u00a0+\u00a01)/\u2060(n\u00a0+\u00a03).",
+  "We need that to be greater than twenty-nine over ten.": "We need that to be greater than 29/10.",
+  "Both bottoms are positive, so let's multiply both sides by ten, and by n plus three.": "Both bottoms are positive, so let's multiply both sides by 10, and by n\u00a0+\u00a03.",
+  "Multiply out: thirty n plus thirty is greater than twenty-nine n plus eighty-seven.": "Multiply out: 30n\u00a0+\u00a030 is greater than 29n\u00a0+\u00a087.",
+  "Take away twenty-nine n and thirty from both sides. So n is greater than fifty-seven.": "Take away 29n and 30 from both sides. So n is greater than 57.",
+  "We get three over two, then nine over five, two, fifteen over seven, and nine over four.": "We get 3/2, then 9/5, 2, 15/7, and 9/4.",
+  "The gaps are three over two, six over five, one, six over seven, and three over four.": "The gaps are 3/2, 6/5, 1, 6/7, and 3/4.",
+  "Now write each gap with six on top: six over four, six over five, six over six. See it?": "Now write each gap with 6 on top: 6/4, 6/5, 6/6. See it?",
+  "After n brackets, the gap is six over n plus three. But will that pattern last?": "After n brackets, the gap is 6/\u2060(n\u00a0+\u00a03). But will that pattern last?",
+  "Yes! Take three minus our product from Solution 1. The top is always nine minus three, six.": "Yes! Take 3 minus our product from Solution 1. The top is always 9\u00a0−\u00a03\u00a0=\u00a06.",
+  "Twenty-nine over ten is one tenth below three. So our gap must be smaller than one tenth.": "29/10 is one tenth below 3. So our gap must be smaller than one tenth.",
+  "Six over sixty is exactly one tenth. So the bottom, n plus three, must be greater than sixty.": "6/60 is exactly one tenth. So the bottom, n\u00a0+\u00a03, must be greater than 60.",
+  "Choice B, fifty-seven, makes the product exactly twenty-nine over ten.": "Choice B, 57, makes the product exactly 29/10.",
+  "Choice A, twenty-nine, is a number from the target. Its gap is six over thirty-two: still too big.": "Choice A, 29, is a number from the target. Its gap is 6/32: still too big.",
+  "Choice E, eighty-seven, is twenty-nine times three, from the middle of our work. It passes, but not first.": "Choice E, 87, is 29\u00a0×\u00a03, from the middle of our work. It passes, but not first.",
+  "Your turn! Now it's one plus four over one times six, then one plus four over two times seven.": "Your turn! Now it's 1\u00a0+\u00a04/\u2060(1\u00a0×\u00a06), then 1\u00a0+\u00a04/\u2060(2\u00a0×\u00a07).",
+  "Keep going, up to one plus four over n times n plus five.": "Keep going, up to 1\u00a0+\u00a04/\u2060(n(n\u00a0+\u00a05)).",
+  "What's the smallest n that makes the product at least nine over two? Read that carefully!": "What's the smallest n that makes the product at least 9/2? Read that carefully!",
+  "The tops are ten and eighteen. Ten is two times five, and eighteen is three times six.": "The tops are 10 and 18. 10 is 2\u00a0×\u00a05, and 18 is 3\u00a0×\u00a06.",
+  "So every bracket is k plus one over k, times k plus four over k plus five.": "So every bracket is (k\u00a0+\u00a01)/k\u00a0×\u00a0(k\u00a0+\u00a04)/\u2060(k\u00a0+\u00a05).",
+  "The first chain leaves n plus one. The second chain leaves five over n plus five.": "The first chain leaves n\u00a0+\u00a01. The second chain leaves 5/\u2060(n\u00a0+\u00a05).",
+  "Multiply both sides by two, and by n plus five. Ten n plus ten is at least nine n plus forty-five.": "Multiply both sides by 2, and by n\u00a0+\u00a05. 10n\u00a0+\u00a010 is at least 9n\u00a0+\u00a045."
+ }
+}

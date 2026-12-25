@@ -1,0 +1,106 @@
+{
+  "title": "Why This Sum Isn't 14 Choose 7",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "It starts with seven choose zero times seven choose two.": "It starts with 7 choose 0 times 7 choose 2.",
+    "Next comes seven choose one times seven choose three, and so on.": "Next comes 7 choose 1 times 7 choose 3, and so on.",
+    "Welcome back! Let's work out row seven: seven choose zero, seven choose one, up to seven choose seven.": "Welcome back! Let's work out row 7: 7 choose 0, 7 choose 1, up to 7 choose 7.",
+    "One times twenty-one is twenty-one.": "1 × 21 = 21.",
+    "Seven times thirty-five is two hundred forty-five.": "7 × 35 = 245.",
+    "Twenty-one times thirty-five is seven hundred thirty-five.": "21 × 35 = 735.",
+    "Take the second term: seven choose one times seven choose three.": "Take the second term: 7 choose 1 times 7 choose 3.",
+    "Together, the terms cover groups of five with zero, one, two, three, four or five greens.": "Together, the terms cover groups of 5 with 0, 1, 2, 3, 4 or 5 greens.",
+    "It starts with six choose zero times six choose two. It ends with six choose four times six choose six.": "It starts with 6 choose 0 times 6 choose 2. It ends with 6 choose 4 times 6 choose 6.",
+    "Flip the second number: six choose two becomes six choose four. Zero plus four is four.": "Flip the second number: 6 choose 2 becomes 6 choose 4. 0 + 4 = 4.",
+    "Check the next term: six choose three is its own mirror, and one plus three is four again.": "Check the next term: 6 choose 3 is its own mirror, and 1 + 3 = 4 again."
+  },
+  "scenes": [
+    {"id": "intro", "chapter": "The question", "lines": [
+      "The tempting answer is three thousand four hundred thirty-two.",
+      "It's wrong. That shortcut is missing one more step!"
+    ]},
+    {"id": "question", "lines": [
+      "Here's the full AMC 10-style question. We multiply pairs of choose numbers, then add.",
+      "It starts with seven choose zero times seven choose two.",
+      "Next comes seven choose one times seven choose three, and so on.",
+      "The last term is seven choose five times seven choose seven. What is the value of the sum?"
+    ]},
+    {"id": "asked", "lines": [
+      "Hi, I'm Vantee.",
+      "Seven choose two means the number of ways to pick two things out of seven.",
+      "Notice that in every term, the second bottom number is two more than the first.",
+      "We have six terms like that to add up."
+    ]},
+    {"id": "try1", "kind": "pause", "lines": [
+      "Comment your answer, then pause the video and give it a go!"
+    ], "hold": 5},
+    {"id": "sol1-row", "chapter": "Solution 1: Multiply and add", "lines": [
+      "Welcome back! Let's work out row seven: seven choose zero, seven choose one, up to seven choose seven.",
+      "There's one way to pick nothing, and there are seven ways to pick a single thing.",
+      "To pick two: seven times six, divided by two, since order doesn't matter. That's twenty-one.",
+      "To pick three: seven times six times five, divided by the six orders. That's thirty-five.",
+      "The other half is a mirror. Picking four to take is the same as picking three to leave behind."
+    ]},
+    {"id": "sol1-mult", "lines": [
+      "Now let's multiply numbers that sit two places apart in the row.",
+      "One times twenty-one is twenty-one.",
+      "Seven times thirty-five is two hundred forty-five.",
+      "Twenty-one times thirty-five is seven hundred thirty-five.",
+      "Keep sliding, and the same three products come back in reverse order."
+    ]},
+    {"id": "sol1-add", "lines": [
+      "The first three products add up to one thousand one.",
+      "The last three match them, so we double it. <short pause> Two thousand two! The answer is B."
+    ], "hold": 1.5},
+    {"id": "sol2-story", "chapter": "Solution 2: One big pick", "lines": [
+      "Here's a second way, with a story. Seven kids wear green shirts, and seven kids wear purple.",
+      "Take the second term: seven choose one times seven choose three.",
+      "It picks one green kid and three purple kids. That's four kids in all.",
+      "The third term picks two greens and four purples. Now it's six kids!",
+      "The group size keeps changing, so we can't count these groups all together yet."
+    ]},
+    {"id": "sol2-flip", "lines": [
+      "Here's the missing step: flip the purple side to its mirror.",
+      "Picking three purples leaves out four. So seven choose three equals seven choose four.",
+      "Swap that in, and the second term picks one green and four purples. That's FIVE kids.",
+      "Flip the third term too: two greens and three purples. Five kids again!",
+      "From term to term, greens go up by one and purples go down by one. So it's always five."
+    ]},
+    {"id": "sol2-count", "lines": [
+      "Together, the terms cover groups of five with zero, one, two, three, four or five greens.",
+      "Every group of five from all fourteen kids is counted in exactly one term.",
+      "So the whole sum is just fourteen choose five!",
+      "Multiply fourteen, thirteen, twelve, eleven and ten. Divide by one hundred twenty, the orders of five kids.",
+      "Twelve times ten is one hundred twenty, so those cancel.",
+      "Fourteen times thirteen times eleven is two thousand two. It matches!",
+      "Multiplying is fine for short rows. For long rows, one big pick saves a lot of work."
+    ], "hold": 1},
+    {"id": "traps", "chapter": "Common traps", "lines": [
+      "Now the traps. Choice D: three thousand four hundred thirty-two is fourteen choose SEVEN.",
+      "That's what you'd get by squaring every number in row seven, then adding. Our pairs sit two apart.",
+      "Choice C: three thousand three is fourteen choose six. But after flipping, our groups have five kids.",
+      "Choice A: one thousand one is only half the sum. It's what you'd get from the first three terms.",
+      "Choice E: four thousand four is what you'd get if you doubled one time too many."
+    ]},
+    {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+      "Your turn! Now we use row six, and the bottom numbers are still two apart.",
+      "It starts with six choose zero times six choose two. It ends with six choose four times six choose six."
+    ]},
+    {"id": "try2", "kind": "pause", "lines": [
+      "What is the value of this sum? Pause and work it out!"
+    ], "hold": 5},
+    {"id": "variant-sol", "lines": [
+      "Flip the second number: six choose two becomes six choose four. Zero plus four is four.",
+      "Check the next term: six choose three is its own mirror, and one plus three is four again.",
+      "So we pick four kids from twelve. That's twelve choose four.",
+      "Multiply twelve, eleven, ten and nine, then divide by twenty-four, the orders of four kids.",
+      "That's four hundred ninety-five. Did you get it?"
+    ], "hold": 1.5},
+    {"id": "recap", "chapter": "Recap", "lines": [
+      "When the bottom numbers stay the same distance apart, flip one side to its mirror.",
+      "Now the bottoms add to one fixed total. If every split is there, the sum is one big pick.",
+      "Now go try the variant again without me!"
+    ], "hold": 1.5}
+  ]
+}

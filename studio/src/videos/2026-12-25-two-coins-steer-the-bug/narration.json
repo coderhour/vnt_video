@@ -1,0 +1,200 @@
+{
+ "title": "8 Random Steps: Is the Bug Home? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A bug takes eight random steps on a grid. Where is it now?": "A bug takes 8 random steps on a grid. Where is it now?",
+  "A bug starts at the origin of a grid. Each second it moves one unit north, south, east, or west.": "A bug starts at the origin of a grid. Each second it moves 1 unit north, south, east, or west.",
+  "Each direction has probability one over four, and the moves are independent.": "Each direction has probability 1/4, and the moves are independent.",
+  "What is the probability that the bug is back at the origin after eight seconds?": "What is the probability that the bug is back at the origin after 8 seconds?",
+  "Choice A: thirty-five over five hundred twelve.": "Choice A: 35/512.",
+  "Choice B: one thousand two hundred twenty-five over sixteen thousand three hundred eighty-four.": "Choice B: 1225/16384.",
+  "Choice C: one hundred seventy-five over two thousand forty-eight.": "Choice C: 175/2048.",
+  "Choice D: one thousand two hundred twenty-five over eight thousand one hundred ninety-two. Choice E: thirty-five over one hundred twenty-eight.": "Choice D: 1225/8192. Choice E: 35/128.",
+  "It may pass through home early. We only check where it is after the eighth move.": "It may pass through home early. We only check where it is after the 8th move.",
+  "Let's count routes. Each move has four choices, so eight moves give four to the eighth routes.": "Let's count routes. Each move has 4 choices, so 8 moves give 4⁸ routes.",
+  "That's sixty-five thousand five hundred thirty-six routes, all equally likely.": "That's 65,536 routes, all equally likely.",
+  "So the eight moves form four pairs. Let's sort by how many of them are north-south pairs.": "So the 8 moves form 4 pairs. Let's sort by how many of them are north-south pairs.",
+  "First, no north-south pairs. That means four easts and four wests.": "First, no north-south pairs. That means 4 easts and 4 wests.",
+  "Pick four of the eight seconds for east. In order, that's eight times seven times six times five picks.": "Pick 4 of the 8 seconds for east. In order, that's 8 × 7 × 6 × 5 picks.",
+  "But each group of four shows up in twenty-four orders. So divide by twenty-four: seventy ways.": "But each group of 4 shows up in 24 orders. So divide by 24: 70 ways.",
+  "Next, one north-south pair. North has eight moves to pick from, then south has seven: fifty-six ways.": "Next, one north-south pair. North has 8 moves to pick from, then south has 7: 56 ways.",
+  "Pick three of the other six moves for east. That's six times five times four, over six: twenty ways.": "Pick 3 of the other 6 moves for east. That's 6 × 5 × 4, over 6: 20 ways.",
+  "Fifty-six times twenty is one thousand one hundred twenty routes.": "56 × 20 = 1120 routes.",
+  "Now two north-south pairs. Pick four of the eight moves for them: seventy ways again.": "Now two north-south pairs. Pick 4 of the 8 moves for them: 70 ways again.",
+  "Two of those four are norths. That's four times three, over two: six ways. The easts get six ways too.": "2 of those 4 are norths. That's 4 × 3, over 2: 6 ways. The easts get 6 ways too.",
+  "Seventy times six times six is two thousand five hundred twenty routes.": "70 × 6 × 6 = 2520 routes.",
+  "Three pairs or four pairs? Turn the map sideways, and they match the one-pair and no-pair cases.": "3 pairs or 4 pairs? Turn the map sideways, and they match the 1-pair and 0-pair cases.",
+  "Add all five cases, and we get four thousand nine hundred routes home.": "Add all 5 cases, and we get 4900 routes home.",
+  "So the probability is four thousand nine hundred over sixty-five thousand five hundred thirty-six.": "So the probability is 4900/65536.",
+  "Divide the top and bottom by four: one thousand two hundred twenty-five over sixteen thousand three hundred eighty-four. Choice B!": "Divide the top and bottom by 4: 1225/16384. Choice B!",
+  "But wait. Four thousand nine hundred is seventy times seventy. Is that an accident?": "But wait. 4900 is 70 × 70. Is that an accident?",
+  "Two fair coins give four equally likely results, and they match the bug's four moves exactly.": "2 fair coins give 4 equally likely results, and they match the bug's 4 moves exactly.",
+  "So blue must balance by itself: four northeasts and four southwests. And orange must balance too.": "So blue must balance by itself: 4 northeasts and 4 southwests. And orange must balance too.",
+  "Eight blue flips have two to the eighth, or two hundred fifty-six, results. Seventy balance, as in our first case.": "8 blue flips have 2⁸ = 256 results. 70 balance, as in our first case.",
+  "Seventy over two hundred fifty-six is thirty-five over one hundred twenty-eight.": "70/256 = 35/128.",
+  "Thirty-five over one hundred twenty-eight, times itself, is one thousand two hundred twenty-five over sixteen thousand three hundred eighty-four.": "35/128 × 35/128 = 1225/16384.",
+  "Choice E, thirty-five over one hundred twenty-eight, balances only one coin. Home needs both.": "Choice E, 35/128, balances only one coin. Home needs both.",
+  "Choice D doubles the answer. Blue AND orange must balance, so we multiply, and nothing gets doubled.": "Choice D doubles the answer. Blue AND orange must balance, so we multiply, and nothing gets doubled.",
+  "Choice C is what you'd get if orange had only six flips. But every second flips both coins.": "Choice C is what you'd get if orange had only 6 flips. But every second flips both coins.",
+  "Choice A is what you'd get if orange balanced with chance one over four. Its real chance is a bit bigger.": "Choice A is what you'd get if orange balanced with chance 1/4. Its real chance is a bit bigger.",
+  "Your turn! The same bug starts at the origin again, but it takes only four random steps.": "Your turn! The same bug starts at the origin again, but it takes only 4 random steps.",
+  "What is the probability that it ends exactly two units east of the origin?": "What is the probability that it ends exactly 2 units east of the origin?",
+  "Two steps east make two northeast half moves and two southeast half moves.": "2 steps east make 2 northeast half moves and 2 southeast half moves.",
+  "So blue must end two ahead. In four flips, that's three northeasts and one southwest.": "So blue must end 2 ahead. In 4 flips, that's 3 northeasts and 1 southwest.",
+  "The southwest can be any of the four flips. That's four of the sixteen results, or one over four.": "The southwest can be any of the 4 flips. That's 4 of the 16 results, or 1/4.",
+  "Orange needs three southeasts and one northwest. That's one over four too.": "Orange needs 3 southeasts and 1 northwest. That's 1/4 too.",
+  "One over four times one over four is one over sixteen. That's the answer!": "1/4 × 1/4 = 1/16. That's the answer!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "A bug takes eight random steps on a grid. Where is it now?",
+    "The single most likely spot is right back home!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "A bug starts at the origin of a grid. Each second it moves one unit north, south, east, or west.",
+    "Each direction has probability one over four, and the moves are independent.",
+    "What is the probability that the bug is back at the origin after eight seconds?",
+    "Choice A: thirty-five over five hundred twelve.",
+    "Choice B: one thousand two hundred twenty-five over sixteen thousand three hundred eighty-four.",
+    "Choice C: one hundred seventy-five over two thousand forty-eight.",
+    "Choice D: one thousand two hundred twenty-five over eight thousand one hundred ninety-two. Choice E: thirty-five over one hundred twenty-eight."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Independent means that the bug forgets. No move changes the chances of the next one.",
+    "It may pass through home early. We only check where it is after the eighth move."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-balance",
+   "chapter": "Solution 1: Sort the Routes",
+   "lines": [
+    "Let's count routes. Each move has four choices, so eight moves give four to the eighth routes.",
+    "That's sixty-five thousand five hundred thirty-six routes, all equally likely.",
+    "To end at home, every north needs a south, and every east needs a west.",
+    "So the eight moves form four pairs. Let's sort by how many of them are north-south pairs."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-cases",
+   "lines": [
+    "First, no north-south pairs. That means four easts and four wests.",
+    "Pick four of the eight seconds for east. In order, that's eight times seven times six times five picks.",
+    "But each group of four shows up in twenty-four orders. So divide by twenty-four: seventy ways.",
+    "Next, one north-south pair. North has eight moves to pick from, then south has seven: fifty-six ways.",
+    "Pick three of the other six moves for east. That's six times five times four, over six: twenty ways.",
+    "Fifty-six times twenty is one thousand one hundred twenty routes.",
+    "Now two north-south pairs. Pick four of the eight moves for them: seventy ways again.",
+    "Two of those four are norths. That's four times three, over two: six ways. The easts get six ways too.",
+    "Seventy times six times six is two thousand five hundred twenty routes.",
+    "Three pairs or four pairs? Turn the map sideways, and they match the one-pair and no-pair cases."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Add all five cases, and we get four thousand nine hundred routes home.",
+    "So the probability is four thousand nine hundred over sixty-five thousand five hundred thirty-six.",
+    "Divide the top and bottom by four: one thousand two hundred twenty-five over sixteen thousand three hundred eighty-four. Choice B!",
+    "But wait. Four thousand nine hundred is seventy times seventy. Is that an accident?"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2-coins",
+   "chapter": "Solution 2: Two Hidden Coins",
+   "lines": [
+    "It's no accident! Let's look along the diagonals. One step east is the same as two half moves.",
+    "Go half a diagonal northeast, then half a diagonal southeast. You land one step east!",
+    "Every step splits like this: one half move on the blue diagonal, and one on the orange diagonal.",
+    "So flip two coins. Blue picks northeast or southwest. Orange picks northwest or southeast.",
+    "Two fair coins give four equally likely results, and they match the bug's four moves exactly."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-home",
+   "lines": [
+    "When is the bug home? Blue moves can't undo orange moves, because the diagonals cross.",
+    "So blue must balance by itself: four northeasts and four southwests. And orange must balance too.",
+    "Eight blue flips have two to the eighth, or two hundred fifty-six, results. Seventy balance, as in our first case.",
+    "Seventy over two hundred fifty-six is thirty-five over one hundred twenty-eight.",
+    "Orange has the same chance, and the two coins are independent. So we multiply!",
+    "Thirty-five over one hundred twenty-eight, times itself, is one thousand two hundred twenty-five over sixteen thousand three hundred eighty-four.",
+    "Our surprise makes sense now. An even split is the likeliest result for each coin, so home wins!",
+    "When would you pick this one? When all four directions are equally likely."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, thirty-five over one hundred twenty-eight, balances only one coin. Home needs both.",
+    "Choice D doubles the answer. Blue AND orange must balance, so we multiply, and nothing gets doubled.",
+    "Choice C is what you'd get if orange had only six flips. But every second flips both coins.",
+    "Choice A is what you'd get if orange balanced with chance one over four. Its real chance is a bit bigger."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! The same bug starts at the origin again, but it takes only four random steps.",
+    "What is the probability that it ends exactly two units east of the origin?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and see what the two coins must do!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Two steps east make two northeast half moves and two southeast half moves.",
+    "So blue must end two ahead. In four flips, that's three northeasts and one southwest.",
+    "The southwest can be any of the four flips. That's four of the sixteen results, or one over four.",
+    "Orange needs three southeasts and one northwest. That's one over four too.",
+    "One over four times one over four is one over sixteen. That's the answer!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Four equally likely directions on a grid are really two coins, one for each diagonal.",
+    "Solve one coin at a time, then multiply.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

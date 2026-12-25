@@ -1,0 +1,203 @@
+{
+ "title": "How Many Mini Sudokus Exist? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A puzzle maker fills in tiny sudokus, just four by four.": "A puzzle maker fills in tiny sudokus, just 4 × 4.",
+  "A four by four grid is filled with the numbers one, two, three and four.": "A 4 × 4 grid is filled with the numbers 1, 2, 3 and 4.",
+  "Each row, each column and each two by two corner block contains each number exactly once.": "Each row, each column and each 2 × 2 corner block contains each number exactly once.",
+  "Choice D: five hundred seventy-six. E: one thousand one hundred fifty-two.": "Choice D: 576. E: 1152.",
+  "In the top-left block, the first square has four choices, the next three, then two, then one.": "In the top-left block, the first square has 4 choices, the next 3, then 2, then 1.",
+  "Four times three times two times one is twenty-four. So there are twenty-four starts.": "4 × 3 × 2 × 1 = 24. So there are 24 starts.",
+  "Row one already has one and two. So three and four go on the right, in either order.": "Row 1 already has 1 and 2. So 3 and 4 go on the right, in either order.",
+  "Row two already has three and four. So one and two go on the right, in either order.": "Row 2 already has 3 and 4. So 1 and 2 go on the right, in either order.",
+  "Two times two is four possible tops. Does every top have the same number of finishes? Let's check!": "2 × 2 = 4 possible tops. Does every top have the same number of finishes? Let's check!",
+  "Columns one and three are both missing two and four. Columns two and four are both missing one and three.": "Columns 1 and 3 are both missing 2 and 4. Columns 2 and 4 are both missing 1 and 3.",
+  "In column one, choose which number goes in row three: two or four. Column three must do the opposite.": "In column 1, choose which number goes in row 3: 2 or 4. Column 3 must do the opposite.",
+  "Columns two and four work the same way. Two choices times two choices makes four finishes.": "Columns 2 and 4 work the same way. 2 choices × 2 choices = 4 finishes.",
+  "Now swap the one and the two in row two. The missing pairs on the right change!": "Now swap the 1 and the 2 in row 2. The missing pairs on the right change!",
+  "Column three is missing one and four. Column four is missing two and three. No pairs match now.": "Column 3 is missing 1 and 4. Column 4 is missing 2 and 3. No pairs match now.",
+  "Say row three starts with two. Then column four can't put its two there, so it puts three.": "Say row 3 starts with 2. Then column 4 can't put its 2 there, so it puts 3.",
+  "Now row three has a three, so column two puts one. And that leaves four for column three.": "Now row 3 has a 3, so column 2 puts 1. And that leaves 4 for column 3.",
+  "One choice, and the rest falls like dominoes! Start with four instead, and it happens again. Two finishes.": "One choice, and the rest falls like dominoes! Start with 4 instead, and it happens again. 2 finishes.",
+  "The other two tops swap three and four in row one. One has matching columns, and one doesn't.": "The other 2 tops swap 3 and 4 in row 1. One has matching columns, and one doesn't.",
+  "Are the bottom blocks okay? Yes! Each one joins two missing pairs that share no number.": "Are the bottom blocks okay? Yes! Each one joins 2 missing pairs that share no number.",
+  "So the finishes are four plus two plus four plus two. That's twelve.": "So the finishes are 4 + 2 + 4 + 2 = 12.",
+  "Twenty-four starts times twelve finishes is <short pause> two hundred eighty-eight. The answer is C!": "24 starts × 12 finishes = 288. The answer is C!",
+  "Four times four is sixteen attempts. Only the bottom-right block is still empty.": "4 × 4 = 16 attempts. Only the bottom-right block is still empty.",
+  "Either one pairs with three, and two with four. Or two pairs with three, and one with four.": "Either 1 pairs with 3, and 2 with 4. Or 2 pairs with 3, and 1 with 4.",
+  "The rows on the left: one pairs with two, and three with four. Or two with three, and one with four.": "The rows on the left: 1 pairs with 2, and 3 with 4. Or 2 with 3, and 1 with 4.",
+  "Two of the four tops use that split, and so do two of the four left sides. Two times two is four dead ends.": "2 of the 4 tops use that split, and so do 2 of the 4 left sides. 2 × 2 = 4 dead ends.",
+  "With different splits, each empty square sees three numbers. One number fits, a different one in each.": "With different splits, each empty square sees 3 numbers. One number fits, a different one in each.",
+  "Sixteen minus four is twelve. Times twenty-four, that's two hundred eighty-eight again!": "16 − 4 = 12. Times 24, that's 288 again!",
+  "Choice A, one hundred forty-four, is what you'd get from four plus two finishes. But there are two tops of each kind.": "Choice A, 144, is what you'd get from 4 + 2 finishes. But there are 2 tops of each kind.",
+  "Choice B, one hundred ninety-two, is what you'd get with two finishes for every top. Matching columns give four.": "Choice B, 192, is what you'd get with 2 finishes for every top. Matching columns give 4.",
+  "Look at this grid. Every row and column works, but the top-left block has the number two twice.": "Look at this grid. Every row and column works, but the top-left block has the number 2 twice.",
+  "Choice E, one thousand one hundred fifty-two, needs forty-eight finishes per start. But four tops, with at most four finishes each, give only sixteen!": "Choice E, 1152, needs 48 finishes per start. But 4 tops, with at most 4 finishes each, give only 16!",
+  "Begin with our twenty-four starts, and use the same one. The top-right corner is three or four.": "Begin with our 24 starts, and use the same one. The top-right corner is 3 or 4.",
+  "Say it's three, and slide down that diagonal. The column two square needs one or three, so it's one.": "Say it's 3, and slide down that diagonal. The column 2 square needs 1 or 3, so it's 1.",
+  "The row two square needs one or two, so it's two. The bottom corner needs two or four, so it's four.": "The row 2 square needs 1 or 2, so it's 2. The bottom corner needs 2 or 4, so it's 4.",
+  "The rest is forced, and the other diagonal works too: one, four, three, two.": "The rest is forced, and the other diagonal works too: 1, 4, 3, 2.",
+  "Put four in the corner instead, and again exactly one finish works.": "Put 4 in the corner instead, and again exactly 1 finish works.",
+  "So each start has two finishes. Twenty-four times two is forty-eight!": "So each start has 2 finishes. 24 × 2 = 48!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "A puzzle maker fills in tiny sudokus, just four by four.",
+    "How many different finished grids can she make?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "A four by four grid is filled with the numbers one, two, three and four.",
+    "Each row, each column and each two by two corner block contains each number exactly once.",
+    "How many fillings are there?",
+    "Choice A: one hundred forty-four. B: one hundred ninety-two. C: two hundred eighty-eight.",
+    "Choice D: five hundred seventy-six. E: one thousand one hundred fifty-two."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "So every row, every column and every colored block needs all four numbers, with no repeats.",
+    "We aren't solving one puzzle here. We're counting ALL the finished grids."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-start",
+   "chapter": "Solution 1: fill one block first",
+   "lines": [
+    "Our strategy: fill one block first. Then ask what the rules force.",
+    "In the top-left block, the first square has four choices, the next three, then two, then one.",
+    "Four times three times two times one is twenty-four. So there are twenty-four starts.",
+    "Let's use this start. Any other start is the same puzzle with the numbers renamed.",
+    "So we count the ways to finish THIS one, and multiply by twenty-four."
+   ]
+  },
+  {
+   "id": "sol1-tops",
+   "lines": [
+    "Row one already has one and two. So three and four go on the right, in either order.",
+    "Row two already has three and four. So one and two go on the right, in either order.",
+    "Two times two is four possible tops. Does every top have the same number of finishes? Let's check!"
+   ]
+  },
+  {
+   "id": "sol1-match",
+   "hold": 1,
+   "lines": [
+    "Take this top, and read down each column. Which numbers are missing?",
+    "Columns one and three are both missing two and four. Columns two and four are both missing one and three.",
+    "In column one, choose which number goes in row three: two or four. Column three must do the opposite.",
+    "Columns two and four work the same way. Two choices times two choices makes four finishes."
+   ]
+  },
+  {
+   "id": "sol1-mix",
+   "hold": 1,
+   "lines": [
+    "Now swap the one and the two in row two. The missing pairs on the right change!",
+    "Column three is missing one and four. Column four is missing two and three. No pairs match now.",
+    "Say row three starts with two. Then column four can't put its two there, so it puts three.",
+    "Now row three has a three, so column two puts one. And that leaves four for column three.",
+    "One choice, and the rest falls like dominoes! Start with four instead, and it happens again. Two finishes."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1.5,
+   "lines": [
+    "The other two tops swap three and four in row one. One has matching columns, and one doesn't.",
+    "Are the bottom blocks okay? Yes! Each one joins two missing pairs that share no number.",
+    "So the finishes are four plus two plus four plus two. That's twelve.",
+    "Twenty-four starts times twelve finishes is <short pause> two hundred eighty-eight. The answer is C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the dead ends",
+   "lines": [
+    "Here's a second way: count every attempt, then throw out the dead ends.",
+    "Use the same start. The top-right block has four fillings, and so does the bottom-left block.",
+    "Four times four is sixteen attempts. Only the bottom-right block is still empty.",
+    "Each empty square sees two numbers in its row and two in its column. If it sees all four, we're stuck!"
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "hold": 1,
+   "lines": [
+    "When does that happen? Look at how the columns above split our four numbers into pairs.",
+    "Either one pairs with three, and two with four. Or two pairs with three, and one with four.",
+    "The rows on the left: one pairs with two, and three with four. Or two with three, and one with four.",
+    "If both use the SAME split, some squares see all four numbers. Dead end!",
+    "Two of the four tops use that split, and so do two of the four left sides. Two times two is four dead ends.",
+    "With different splits, each empty square sees three numbers. One number fits, a different one in each.",
+    "Sixteen minus four is twelve. Times twenty-four, that's two hundred eighty-eight again!",
+    "When would you pick this one? When dead ends are quicker to count than successes."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice A, one hundred forty-four, is what you'd get from four plus two finishes. But there are two tops of each kind.",
+    "Choice B, one hundred ninety-two, is what you'd get with two finishes for every top. Matching columns give four.",
+    "Choice D, five hundred seventy-six, forgets the block rule. It only checks rows and columns.",
+    "Look at this grid. Every row and column works, but the top-left block has the number two twice.",
+    "Choice E, one thousand one hundred fifty-two, needs forty-eight finishes per start. But four tops, with at most four finishes each, give only sixteen!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Keep all the rules, and add one: both long diagonals must have all four numbers too.",
+    "How many fillings are there now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "var-sol",
+   "hold": 1.5,
+   "lines": [
+    "Begin with our twenty-four starts, and use the same one. The top-right corner is three or four.",
+    "Say it's three, and slide down that diagonal. The column two square needs one or three, so it's one.",
+    "The row two square needs one or two, so it's two. The bottom corner needs two or four, so it's four.",
+    "The rest is forced, and the other diagonal works too: one, four, three, two.",
+    "Put four in the corner instead, and again exactly one finish works.",
+    "So each start has two finishes. Twenty-four times two is forty-eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Fill one block, then follow what's forced. And check each case: some have more finishes than others.",
+    "Happy solving! I'll see you at the next puzzle."
+   ]
+  }
+ ]
+}

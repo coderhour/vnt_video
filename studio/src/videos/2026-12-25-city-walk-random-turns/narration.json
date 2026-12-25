@@ -1,0 +1,205 @@
+{
+ "title": "Random City Walk: How Many Turns? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Your friend lives six blocks east and four north.": "Your friend lives 6 blocks east and 4 north.",
+  "On a random shortest route, how many turns, on average?": "On a random shortest route, how many turns, on average?",
+  "A path from the point zero, zero to the point six, four is chosen at random.": "A path from (0, 0) to (6, 4) is chosen at random.",
+  "Each step moves one unit right or one unit up, and all such paths are equally likely.": "Each step moves 1 unit right or 1 unit up, and all such paths are equally likely.",
+  "Choice A: twelve over five. Choice B: one hundred eight over twenty-five. Choice C: twenty-four over five.": "Choice A: 12/5. Choice B: 108/25. Choice C: 24/5.",
+  "Choice D: sixteen over three. Choice E: forty-eight over five.": "Choice D: 16/3. Choice E: 48/5.",
+  "This path changes direction three times, so it has three turns.": "This path changes direction 3 times, so it has 3 turns.",
+  "Some paths have only one turn, and some have as many as eight.": "Some paths have only 1 turn, and some have as many as 8.",
+  "Let's warm up on a tiny map: two steps right and one step up.": "Let's warm up on a tiny map: 2 steps right and 1 step up.",
+  "There are only three paths. They have one turn, two turns, and one turn.": "There are only 3 paths. They have 1 turn, 2 turns, and 1 turn.",
+  "That's four turns in three paths, so the average is four over three.": "That's 4 turns in 3 paths, so the average is 4/3.",
+  "Now let's count by place. Three steps have two checkpoints, where one step meets the next.": "Now let's count by place. 3 steps have 2 checkpoints, where one step meets the next.",
+  "Two of the three paths turn at the first checkpoint, and two of the three turn at the second.": "2 of the 3 paths turn at the first checkpoint, and 2 of the 3 turn at the second.",
+  "Add the chances: two over three plus two over three is four over three again!": "Add the chances: 2/3 + 2/3 = 4/3 again!",
+  "Back to the big map. Every path has six right steps and four up steps, ten in all.": "Back to the big map. Every path has 6 right steps and 4 up steps, 10 in all.",
+  "Let's write them on cards, six that say right and four that say up. Shuffle, then walk in that order.": "Let's write them on cards: 6 say right, 4 say up. Shuffle, then walk in that order.",
+  "Ten steps in a row meet at nine checkpoints.": "10 steps in a row meet at 9 checkpoints.",
+  "Look at the first checkpoint. Which first two cards in the row make a turn?": "Look at the first checkpoint. Which first two cards in the row make a turn?",
+  "Say it's right, then up. The first card says right with chance six over ten.": "Say it's right, then up. The first card says right with chance 6/10.",
+  "Now nine cards are left, and four of them say up. So that's times four over nine: twenty-four over ninety.": "Now 9 cards are left, and 4 of them say up. So 6/10 × 4/9 = 24/90.",
+  "Up, then right is four over ten times six over nine. That's twenty-four over ninety too.": "Up, then right is 4/10 × 6/9. That's 24/90 too.",
+  "Add them: forty-eight over ninety. Divide the top and bottom by six, and it's eight over fifteen.": "Add them: 48/90. Divide the top and bottom by 6, and it's 8/15.",
+  "Any two cards side by side are two random cards from the deck. So the chance is the same everywhere.": "Any 2 cards side by side are 2 random cards from the deck. So the chance is the same everywhere.",
+  "Nine checkpoints times eight over fifteen is seventy-two over fifteen.": "9 checkpoints × 8/15 = 72/15.",
+  "Divide the top and bottom by three. The answer is twenty-four over five, choice C!": "Divide the top and bottom by 3. The answer is 24/5, choice C!",
+  "So on average, you make a little less than five turns.": "So on average, you make a little less than 5 turns.",
+  "Pick one of each, like right two and up three. What's the chance that they land side by side?": "Pick one of each, like right 2 and up 3. What's the chance that they land side by side?",
+  "Ten places make ten times nine, divided by two, or forty-five pairs of places.": "10 places make 10 × 9 ÷ 2 = 45 pairs of places.",
+  "Only nine of those pairs are side by side. So the chance is nine over forty-five, or one over five.": "Only 9 of those pairs are side by side. So the chance is 9/45 = 1/5.",
+  "How many ways can we pick one of each? Six right cards times four up cards is twenty-four pairs.": "How many ways can we pick one of each? 6 right cards × 4 up cards = 24 pairs.",
+  "On average, each pair adds one over five of a turn. Twenty-four times one over five is twenty-four over five. It matches!": "On average, each pair adds 1/5 of a turn. 24 × 1/5 = 24/5. It matches!",
+  "Choice A, twelve over five, is what you'd get from right-then-up only. Up-then-right is a turn too!": "Choice A, 12/5, is what you'd get from right-then-up only. Up-then-right is a turn too!",
+  "Choice B, one hundred eight over twenty-five, is what you'd get if the second step also had ten cards.": "Choice B, 108/25, is what you'd get if the second step also had 10 cards.",
+  "But the first card is already gone, so only nine are left.": "But the first card is already gone, so only 9 are left.",
+  "Choice D, sixteen over three, is what you'd get with ten checkpoints. Ten steps have only nine.": "Choice D, 16/3, is what you'd get with 10 checkpoints. 10 steps have only 9.",
+  "Choice E, forty-eight over five, is double the answer. It's more than nine, so it can't be an average here!": "Choice E, 48/5, is double the answer. It's more than 9, so it can't be an average here!",
+  "Your turn! Five red beads and three blue beads are put in a row in random order.": "Your turn! 5 red beads and 3 blue beads are put in a row in random order.",
+  "What is the expected number of places where two neighboring beads have different colors?": "What is the expected number of places where two neighboring beads have different colors?",
+  "Eight beads in a row have seven places where two beads meet.": "8 beads in a row have 7 places where two beads meet.",
+  "Red, then blue is five over eight times three over seven. That's fifteen over fifty-six.": "Red, then blue is 5/8 × 3/7. That's 15/56.",
+  "Blue, then red is the same. Together, that's thirty over fifty-six, or fifteen over twenty-eight.": "Blue, then red is the same. Together, that's 30/56 = 15/28.",
+  "Seven places times fifteen over twenty-eight is fifteen over four. That's the answer!": "7 places × 15/28 = 15/4. That's the answer!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Your friend lives six blocks east and four north.",
+    "On a random shortest route, how many turns, on average?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "A path from the point zero, zero to the point six, four is chosen at random.",
+    "Each step moves one unit right or one unit up, and all such paths are equally likely.",
+    "A turn is a place where an up step follows a right step, or a right step follows an up step.",
+    "What is the expected number of turns?",
+    "Choice A: twelve over five. Choice B: one hundred eight over twenty-five. Choice C: twenty-four over five.",
+    "Choice D: sixteen over three. Choice E: forty-eight over five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The expected number means the average, taken over all the paths.",
+    "This path changes direction three times, so it has three turns.",
+    "Some paths have only one turn, and some have as many as eight."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-tiny",
+   "chapter": "Solution 1: Nine Checkpoints",
+   "lines": [
+    "Let's warm up on a tiny map: two steps right and one step up.",
+    "There are only three paths. They have one turn, two turns, and one turn.",
+    "That's four turns in three paths, so the average is four over three.",
+    "Now let's count by place. Three steps have two checkpoints, where one step meets the next.",
+    "Two of the three paths turn at the first checkpoint, and two of the three turn at the second.",
+    "Add the chances: two over three plus two over three is four over three again!",
+    "So here's our plan: find the chance of a turn at each checkpoint, then add."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-cards",
+   "lines": [
+    "Back to the big map. Every path has six right steps and four up steps, ten in all.",
+    "Let's write them on cards, six that say right and four that say up. Shuffle, then walk in that order.",
+    "Every path is equally likely to come out, just as the question says.",
+    "Ten steps in a row meet at nine checkpoints."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-chance",
+   "lines": [
+    "Look at the first checkpoint. Which first two cards in the row make a turn?",
+    "Say it's right, then up. The first card says right with chance six over ten.",
+    "Now nine cards are left, and four of them say up. So that's times four over nine: twenty-four over ninety.",
+    "Up, then right is four over ten times six over nine. That's twenty-four over ninety too.",
+    "Add them: forty-eight over ninety. Divide the top and bottom by six, and it's eight over fifteen."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "What about the other checkpoints? A shuffled deck has no favorite places.",
+    "Any two cards side by side are two random cards from the deck. So the chance is the same everywhere.",
+    "A turn here can change the chance of a turn there. But averages still add, just like on the tiny map.",
+    "Nine checkpoints times eight over fifteen is seventy-two over fifteen.",
+    "Divide the top and bottom by three. The answer is twenty-four over five, choice C!",
+    "So on average, you make a little less than five turns."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-pair",
+   "chapter": "Solution 2: Pair Up the Cards",
+   "lines": [
+    "Here's a clever way. Number the cards, so that every card is different.",
+    "A turn is a right card side by side with an up card.",
+    "Pick one of each, like right two and up three. What's the chance that they land side by side?",
+    "Ten places make ten times nine, divided by two, or forty-five pairs of places.",
+    "Only nine of those pairs are side by side. So the chance is nine over forty-five, or one over five."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-total",
+   "lines": [
+    "How many ways can we pick one of each? Six right cards times four up cards is twenty-four pairs.",
+    "On average, each pair adds one over five of a turn. Twenty-four times one over five is twenty-four over five. It matches!",
+    "When would you pick this one? When you're counting neighbors in a shuffled row."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, twelve over five, is what you'd get from right-then-up only. Up-then-right is a turn too!",
+    "Choice B, one hundred eight over twenty-five, is what you'd get if the second step also had ten cards.",
+    "But the first card is already gone, so only nine are left.",
+    "Choice D, sixteen over three, is what you'd get with ten checkpoints. Ten steps have only nine.",
+    "Choice E, forty-eight over five, is double the answer. It's more than nine, so it can't be an average here!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Five red beads and three blue beads are put in a row in random order.",
+    "What is the expected number of places where two neighboring beads have different colors?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and use the way you like best!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Eight beads in a row have seven places where two beads meet.",
+    "Red, then blue is five over eight times three over seven. That's fifteen over fifty-six.",
+    "Blue, then red is the same. Together, that's thirty over fifty-six, or fifteen over twenty-eight.",
+    "Seven places times fifteen over twenty-eight is fifteen over four. That's the answer!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To find an average count, find the chance at each place, then add them up.",
+    "It works even when the places affect each other.",
+    "See you at the next one!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

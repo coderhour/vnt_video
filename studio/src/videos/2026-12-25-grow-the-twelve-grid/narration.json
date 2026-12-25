@@ -1,0 +1,194 @@
+{
+ "title": "Multiples of 12 With 12 Divisors | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Let's start with twelve and make it grow. Twelve is two squared times three.": "Let's start with 12 and make it grow. 12 = 2² × 3.",
+  "Put its divisors in a grid. Going across, we use zero, one or two twos.": "Put its divisors in a grid. Going across, we use 0, 1 or 2 twos.",
+  "Going down, we use zero threes or one three. Three columns, two rows, six divisors.": "Going down, we use 0 threes or 1 three. 3 columns, 2 rows, 6 divisors.",
+  "First, a new prime, like five. All six old divisors stay, and each one gets a partner: itself times five.": "First, a new prime, like 5. All 6 old divisors stay, and each one gets a partner: itself × 5.",
+  "How big can the prime be? Twelve times eighty-three is nine hundred ninety-six. It just fits!": "How big can the prime be? 12 × 83 = 996. It just fits!",
+  "The next prime is eighty-nine, and twelve times eighty-nine is over one thousand.": "The next prime is 89, and 12 × 89 is over 1000.",
+  "Three columns and four rows works. Two squared times three cubed is one hundred eight.": "3 columns and 4 rows works. 2² × 3³ = 108.",
+  "Four columns and three rows works. Two cubed times three squared is seventy-two.": "4 columns and 3 rows works. 2³ × 3² = 72.",
+  "Six columns and two rows works. Two to the fifth times three is ninety-six.": "6 columns and 2 rows works. 2⁵ × 3 = 96.",
+  "Every other grid with twelve boxes has only one row, or fewer than three columns. So we get three numbers.": "Every other grid with 12 boxes has only 1 row, or fewer than 3 columns. So we get 3 numbers.",
+  "Now add the two ways: twenty-one plus three.": "Now add the two ways: 21 + 3.",
+  "Our grid showed a rule: add one to each exponent, then multiply. So which multiplications make twelve?": "Our grid showed a rule: add 1 to each exponent, then multiply. So which multiplications make 12?",
+  "Twelve alone, six times two, four times three, or three times two times two.": "12 alone, 6 × 2, 4 × 3, or 3 × 2 × 2.",
+  "To be divisible by twelve, a number needs at least two twos and one three.": "To be divisible by 12, a number needs at least two 2s and one 3.",
+  "Next, a fifth power times a prime. We need two squared, so two takes the fifth power. That's ninety-six.": "Next, a 5th power times a prime. We need 2², so 2 takes the 5th power. That's 96.",
+  "Last, a square times two other primes. Two takes the square, three is next, and the last prime is free.": "Last, a square times two other primes. 2 takes the square, 3 is next, and the last prime is free.",
+  "That's twelve times a new prime again: twenty-one numbers. Twenty-one plus three is twenty-four!": "That's 12 times a new prime again: 21 numbers. 21 + 3 = 24!",
+  "But four by three turned sideways is three by four, and we already have that one.": "But 4 by 3 turned sideways is 3 by 4, and we already have that one.",
+  "And six by two turned sideways is four hundred eighty-six. It has only one two, so twelve doesn't go in.": "And 6 by 2 turned sideways is 486. It has only one 2, so 12 doesn't go in.",
+  "Eighteen is two times three squared. Two columns, three rows: six divisors.": "18 = 2 × 3². 2 columns, 3 rows: 6 divisors.",
+  "A new prime doubles that. Eighteen times twenty-three is four hundred fourteen. Twenty-nine is too big.": "A new prime doubles that. 18 × 23 = 414. 29 is too big.",
+  "Flat grids: four by three is seventy-two, three by four is one hundred eight, two by six is four hundred eighty-six.": "Flat grids: 4 by 3 is 72, 3 by 4 is 108, 2 by 6 is 486.",
+  "Seven plus three makes ten. There are ten such numbers!": "7 + 3 = 10. There are 10 such numbers!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Twenty-one numbers fit one neat pattern. But twenty-one is NOT the answer!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "How many positive integers less than one thousand are divisible by twelve and have exactly twelve positive divisors?",
+    "Choice A, twenty. Choice B, twenty-one. Choice C, twenty-three.",
+    "Choice D, twenty-four. Choice E, twenty-seven.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes in evenly. Twelve itself has six: one, two, three, four, six and twelve.",
+    "So we need a multiple of twelve, under one thousand, with exactly twelve divisors."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-grid",
+   "chapter": "Solution 1: Grow the grid",
+   "hold": 0.8,
+   "lines": [
+    "Let's start with twelve and make it grow. Twelve is two squared times three.",
+    "Put its divisors in a grid. Going across, we use zero, one or two twos.",
+    "Going down, we use zero threes or one three. Three columns, two rows, six divisors.",
+    "Every multiple of twelve keeps these six boxes. We need to grow the grid to exactly twelve boxes.",
+    "There are two ways to grow it: bring in a new prime, or use more twos and threes."
+   ]
+  },
+  {
+   "id": "sol1-new",
+   "hold": 0.8,
+   "lines": [
+    "First, a new prime, like five. All six old divisors stay, and each one gets a partner: itself times five.",
+    "So one new prime makes a second copy of the grid. Six becomes twelve. That's exactly enough!",
+    "Any extra prime on top, even a second five, is too much. So this way gives twelve times one new prime."
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "hold": 0.8,
+   "lines": [
+    "How big can the prime be? Twelve times eighty-three is nine hundred ninety-six. It just fits!",
+    "The next prime is eighty-nine, and twelve times eighty-nine is over one thousand.",
+    "Let's list the primes from five to eighty-three. We start with five and seven. That's two.",
+    "Four more between ten and twenty makes six. Two in the twenties and two in the thirties makes ten.",
+    "Three in the forties, two in the fifties and two in the sixties. That's seventeen.",
+    "Three in the seventies makes twenty, and eighty-three is the last one. That's twenty-one numbers."
+   ]
+  },
+  {
+   "id": "sol1-flat",
+   "hold": 0.8,
+   "lines": [
+    "It's tempting to stop here. But there's still the other way to grow.",
+    "With only twos and threes, there's just one flat grid. It must have twelve boxes.",
+    "It also needs at least three columns and two rows, so that twelve still fits inside.",
+    "Three columns and four rows works. Two squared times three cubed is one hundred eight.",
+    "Four columns and three rows works. Two cubed times three squared is seventy-two.",
+    "Six columns and two rows works. Two to the fifth times three is ninety-six.",
+    "Every other grid with twelve boxes has only one row, or fewer than three columns. So we get three numbers."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Now add the two ways: twenty-one plus three.",
+    "That makes twenty-four. The answer is D!"
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "chapter": "Solution 2: Split the count",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. This time, start from the number of divisors.",
+    "Our grid showed a rule: add one to each exponent, then multiply. So which multiplications make twelve?",
+    "Twelve alone, six times two, four times three, or three times two times two.",
+    "Take one off each number, and we get the exponents. That gives four shapes."
+   ]
+  },
+  {
+   "id": "sol2-fit",
+   "hold": 0.8,
+   "lines": [
+    "To be divisible by twelve, a number needs at least two twos and one three.",
+    "An eleventh power uses only one prime. It can't have both twos and threes, so it's out.",
+    "Next, a fifth power times a prime. We need two squared, so two takes the fifth power. That's ninety-six.",
+    "Then a cube times a square. Either prime can take the cube: seventy-two and one hundred eight.",
+    "Last, a square times two other primes. Two takes the square, three is next, and the last prime is free.",
+    "That's twelve times a new prime again: twenty-one numbers. Twenty-one plus three is twenty-four!",
+    "Grow the grid when you know a factor. Split the count when you only know how many divisors."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, twenty-one, counts only twelve times one new prime. It forgets the three flat grids.",
+    "Choice C, twenty-three, is what you'd get if you missed the prime eighty-three. Always test the last one!",
+    "Choice A, twenty, is what you'd get if you made both slips: no eighty-three, and no flat grids.",
+    "Choice E, twenty-seven, is what you'd get if you counted each flat grid twice, once turned sideways.",
+    "But four by three turned sideways is three by four, and we already have that one.",
+    "And six by two turned sideways is four hundred eighty-six. It has only one two, so twelve doesn't go in."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This time, the number is less than five hundred, and it's divisible by eighteen.",
+    "It still has exactly twelve positive divisors. How many such numbers are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and draw the grid for eighteen first."
+   ]
+  },
+  {
+   "id": "var-sol",
+   "hold": 1.0,
+   "lines": [
+    "Eighteen is two times three squared. Two columns, three rows: six divisors.",
+    "A new prime doubles that. Eighteen times twenty-three is four hundred fourteen. Twenty-nine is too big.",
+    "The primes from five to twenty-three give seven numbers.",
+    "Flat grids: four by three is seventy-two, three by four is one hundred eight, two by six is four hundred eighty-six.",
+    "Seven plus three makes ten. There are ten such numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Draw the grid your number must contain. Then find every way to grow it to the right size.",
+    "You have got this! See you next time."
+   ]
+  }
+ ]
+}

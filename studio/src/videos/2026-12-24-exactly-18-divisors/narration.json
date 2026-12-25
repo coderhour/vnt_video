@@ -1,0 +1,196 @@
+{
+ "title": "18 Divisors: Think It's 13? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "First, let's see why twelve has six divisors. Twelve is two squared times three.": "First, let's see why 12 has 6 divisors. 12 = 2² × 3.",
+  "Eighteen alone, nine times two, six times three, or three times three times two.": "18 alone, 9 × 2, 6 × 3, or 3 × 3 × 2.",
+  "Twelve alone, six times two, four times three, or three times two times two.": "12 alone, 6 × 2, 4 × 3, or 3 × 2 × 2.",
+  "Thirteen counts only one family of numbers.": "Thirteen counts only one family of numbers.",
+  "A divisor of twelve can use zero, one or two twos. That's three choices.": "A divisor of 12 can use 0, 1 or 2 twos. That's 3 choices.",
+  "It can use zero threes or one three. That's two choices.": "It can use 0 threes or 1 three. That's 2 choices.",
+  "Three choices times two choices gives six divisors. So add one to each exponent, then multiply.": "3 choices × 2 choices = 6 divisors. So add 1 to each exponent, then multiply.",
+  "Start with the seventeenth power. Two to the seventeenth is already over one hundred thousand. Too big!": "Start with the 17th power. 2¹⁷ is already over 100,000. Too big!",
+  "Next, an eighth power times another prime. Two to the eighth is two hundred fifty-six.": "Next, an 8th power times another prime. 2⁸ is 256.",
+  "Times five is too big, and so is three to the eighth. This shape gives one number.": "Times 5 is too big, and so is 3⁸. This shape gives 1 number.",
+  "Now a fifth power times a square. Two to the fifth is thirty-two.": "Now a 5th power times a square. 2⁵ is 32.",
+  "Now swap the primes. Three to the fifth is two hundred forty-three.": "Now swap the primes. 3⁵ is 243.",
+  "Last shape: two squares times a third prime. Let's go pair by pair.": "Last shape: two squares times a third prime. Let's go pair by pair.",
+  "Two squared times three squared is thirty-six. So the third prime is at most twenty-seven.": "2² × 3² is 36. So the third prime is at most 27.",
+  "Seven plus two plus two plus one plus one is thirteen.": "7 + 2 + 2 + 1 + 1 is 13.",
+  "Now add the families: one plus three plus thirteen.": "Now add the families: 1 + 3 + 13.",
+  "One plus thirteen plus three is seventeen again!": "1 + 13 + 3 is 17 again!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "The tempting answer is thirteen. It's wrong, and here's the trap.",
+    "Thirteen counts only one family of numbers."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "How many positive integers less than one thousand have exactly eighteen positive divisors?",
+    "Choice A, thirteen. Choice B, fifteen. Choice C, seventeen.",
+    "Choice D, eighteen. Choice E, nineteen.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes in evenly. Twelve has six: one, two, three, four, six and twelve.",
+    "We count every number under one thousand with exactly eighteen divisors."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: Find the shapes",
+   "hold": 0.8,
+   "lines": [
+    "First, let's see why twelve has six divisors. Twelve is two squared times three.",
+    "A divisor of twelve can use zero, one or two twos. That's three choices.",
+    "It can use zero threes or one three. That's two choices.",
+    "Three choices times two choices gives six divisors. So add one to each exponent, then multiply."
+   ]
+  },
+  {
+   "id": "sol1-shapes",
+   "hold": 0.8,
+   "lines": [
+    "Now run it backwards. Which multiplications make eighteen?",
+    "Eighteen alone, nine times two, six times three, or three times three times two.",
+    "Take one off each number to get the exponents. That gives four shapes.",
+    "The letters p, q and r stand for different primes."
+   ]
+  },
+  {
+   "id": "sol1-eight",
+   "hold": 0.6,
+   "lines": [
+    "Start with the seventeenth power. Two to the seventeenth is already over one hundred thousand. Too big!",
+    "Next, an eighth power times another prime. Two to the eighth is two hundred fifty-six.",
+    "Times three is seven hundred sixty-eight. That works!",
+    "Times five is too big, and so is three to the eighth. This shape gives one number."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.6,
+   "lines": [
+    "Now a fifth power times a square. Two to the fifth is thirty-two.",
+    "Times nine is two hundred eighty-eight. Times twenty-five is eight hundred. Times forty-nine is too big.",
+    "Now swap the primes. Three to the fifth is two hundred forty-three.",
+    "Times four is nine hundred seventy-two. That just fits! So this shape gives three numbers."
+   ]
+  },
+  {
+   "id": "sol1-squares",
+   "hold": 0.8,
+   "lines": [
+    "Last shape: two squares times a third prime. Let's go pair by pair.",
+    "Two squared times three squared is thirty-six. So the third prime is at most twenty-seven.",
+    "Two and three are used up. From five to twenty-three, that leaves seven primes.",
+    "Two and five make one hundred. Times three or times seven works.",
+    "Two and seven make one hundred ninety-six. Times three or times five works.",
+    "Three and five make two hundred twenty-five. Only times two works.",
+    "Three and seven make four hundred forty-one. Again, only times two works.",
+    "Every other pair is too big, even with the smallest prime left.",
+    "Seven plus two plus two plus one plus one is thirteen."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Now add the families: one plus three plus thirteen.",
+    "That makes seventeen. The answer is C!"
+   ]
+  },
+  {
+   "id": "sol2-idea",
+   "chapter": "Solution 2: Square times prime",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way, and it checks our list. In each shape, exactly one exponent is odd.",
+    "Take out one copy of that prime. What's left is a perfect square!",
+    "So every answer is a square times one prime. That prime is two or more, so the square is under five hundred.",
+    "Twenty-two squared is four hundred eighty-four. So we only square numbers up to twenty-two."
+   ]
+  },
+  {
+   "id": "sol2-scan",
+   "hold": 0.8,
+   "lines": [
+    "If the square uses one prime, it must be an eighth power. That's sixteen squared, times three.",
+    "The other squares use two primes. Here are the numbers to square.",
+    "Six, ten, fourteen, fifteen and twenty-one each need a new prime. That's our thirteen again.",
+    "Twelve, eighteen and twenty have a doubled prime. Multiply by that same prime once more.",
+    "Twenty-two needs a new prime too, but even times three is too big.",
+    "One plus thirteen plus three is seventeen again!",
+    "Use shapes to build the list, and squares to check that nothing is missing."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, thirteen, counts only the last shape. It leaves out the other two families.",
+    "Choice B, fifteen, is what you'd get if you added only two hundred eighty-eight and eight hundred.",
+    "Choice D, eighteen, is what you'd get if you took twenty-seven for a prime. Then nine hundred seventy-two counts twice.",
+    "Choice E, nineteen, is what you'd get if you let two and three be the third prime with thirty-six.",
+    "But thirty-six times two is seventy-two, and that has only twelve divisors."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many positive integers less than one hundred have exactly twelve positive divisors?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and find the shapes first."
+   ]
+  },
+  {
+   "id": "var-sol",
+   "hold": 1.0,
+   "lines": [
+    "Twelve alone, six times two, four times three, or three times two times two.",
+    "An eleventh power is too big. A fifth power times a prime gives only ninety-six.",
+    "A cube times a square gives only seventy-two.",
+    "A square times two other primes gives sixty, eighty-four and ninety. In total, five numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "To count by divisors, find every exponent shape. Then list each one from the smallest primes up.",
+    "You have got this! See you at the next one."
+   ]
+  }
+ ]
+}

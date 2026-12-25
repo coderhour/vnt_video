@@ -1,0 +1,207 @@
+{
+ "title": "4 Dice: Highest 5, Lowest 2. Odds? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "What is the probability that the largest number rolled is exactly five, and the smallest is exactly two?": "What is the probability that the largest number rolled is exactly 5, and the smallest is exactly 2?",
+  "Choice A, forty-seven over six hundred forty-eight. Choice B, fifty-five over six hundred forty-eight.": "Choice A: 47/648. Choice B: 55/648.",
+  "Choice C, one hundred seventy-five over one thousand two hundred ninety-six.": "Choice C: 175/1296.",
+  "Choice D, four over twenty-seven. Choice E, sixteen over eighty-one.": "Choice D: 4/27. Choice E: 16/81.",
+  "The rolls two, five, three, five work. The largest is five and the smallest is two.": "The rolls 2, 5, 3, 5 work. The largest is 5 and the smallest is 2.",
+  "But three, five, four, five doesn't work. Its smallest number is three.": "But 3, 5, 4, 5 doesn't work. Its smallest number is 3.",
+  "Each roll has six choices. Six to the fourth is one thousand two hundred ninety-six equally likely outcomes.": "Each roll has 6 choices. 6⁴ = 1296 equally likely outcomes.",
+  "Rule one: every roll is two, three, four, or five. No ones and no sixes.": "Rule 1: every roll is 2, 3, 4, or 5. No 1s and no 6s.",
+  "Rule two: a five must show up, and a two must show up.": "Rule 2: a 5 must show up, and a 2 must show up.",
+  "Start with rule one. Four choices for each roll: four to the fourth is two hundred fifty-six outcomes.": "Start with rule 1. 4 choices for each roll: 4⁴ = 256 outcomes.",
+  "With no five, each roll is two, three, or four. Three to the fourth is eighty-one outcomes.": "With no 5, each roll is 2, 3, or 4. 3⁴ = 81 outcomes.",
+  "With no two, each roll is three, four, or five. That's eighty-one outcomes again.": "With no 2, each roll is 3, 4, or 5. That's 81 outcomes again.",
+  "But look at three, four, four, three. It has no five AND no two, so it's in both groups.": "But look at 3, 4, 4, 3. It has no 5 AND no 2, so it's in both groups.",
+  "If each roll is three or four, there are two to the fourth, sixteen outcomes like that.": "If each roll is 3 or 4, there are 2⁴ = 16 outcomes like that.",
+  "Two hundred fifty-six minus eighty-one, minus eighty-one, plus sixteen is one hundred ten.": "256 − 81 − 81 + 16 = 110.",
+  "The probability is one hundred ten over one thousand two hundred ninety-six. Divide the top and bottom by two.": "The probability is 110/1296. Divide the top and bottom by 2.",
+  "The answer is fifty-five over six hundred forty-eight, choice B!": "The answer is 55/648, choice B!",
+  "Call three and four the middle numbers. How many of the four rolls are middle numbers?": "Call 3 and 4 the middle numbers. How many of the 4 rolls are middle numbers?",
+  "It's zero, one, or two. We need two open rolls, one for a two and one for a five.": "It's 0, 1, or 2. We need 2 open rolls: one for a 2 and one for a 5.",
+  "Case one: zero middle numbers. Every roll is a two or a five: two to the fourth, sixteen outcomes.": "Case 1: zero middle numbers. Every roll is a 2 or a 5: 2⁴ = 16 outcomes.",
+  "But all twos and all fives don't work. Sixteen minus two leaves fourteen.": "But all 2s and all 5s don't work. 16 − 2 = 14.",
+  "Case two: one middle number. It has four places to sit, and it can be a three or a four.": "Case 2: one middle number. It has 4 places to sit, and it can be a 3 or a 4.",
+  "The other three rolls use twos and fives, but not all the same. That's eight minus two, six ways.": "The other 3 rolls use 2s and 5s, but not all the same. That's 8 − 2 = 6 ways.",
+  "Four times two times six is forty-eight.": "4 × 2 × 6 = 48.",
+  "Case three: two middle numbers. There are six ways to pick their two places.": "Case 3: two middle numbers. There are 6 ways to pick their 2 places.",
+  "Each one is a three or a four, so two times two, four ways to fill them.": "Each one is a 3 or a 4, so 2 × 2 = 4 ways to fill them.",
+  "The last two rolls are a two and a five, in either order: two ways.": "The last 2 rolls are a 2 and a 5, in either order: 2 ways.",
+  "Six times four times two is forty-eight again.": "6 × 4 × 2 = 48 again.",
+  "Fourteen plus forty-eight plus forty-eight is one hundred ten. Both ways agree!": "14 + 48 + 48 = 110. Both ways agree!",
+  "Choice E, sixteen over eighty-one, is two hundred fifty-six over one thousand two hundred ninety-six.": "Choice E, 16/81, is 256/1296.",
+  "That only keeps the rolls from two to five. It forgets that a two and a five must really appear.": "That only keeps the rolls from 2 to 5. It forgets that a 2 and a 5 must really appear.",
+  "Choice C, one hundred seventy-five over one thousand two hundred ninety-six, removes only the outcomes with no five.": "Choice C, 175/1296, removes only the outcomes with no 5.",
+  "Choice A, forty-seven over six hundred forty-eight, is what you'd get if you forgot to add back the sixteen.": "Choice A, 47/648, is what you'd get if you forgot to add back the 16.",
+  "Choice D, four over twenty-seven, is what you'd get if you placed one two, then one five, then filled the rest.": "Choice D, 4/27, is what you'd get if you placed one 2, then one 5, then filled the rest.",
+  "Four places, times three places, times four, times four is one hundred ninety-two. That's too many!": "4 places × 3 places × 4 × 4 = 192. That's too many!",
+  "The outcome two, five, five, three gets counted twice, because either five could be the placed one.": "The outcome 2, 5, 5, 3 gets counted twice, because either 5 could be the placed one.",
+  "Your turn! Now roll a fair die THREE times.": "Your turn! Now roll a fair die 3 times.",
+  "What is the probability that the largest number is exactly six, and the smallest is exactly two?": "What is the probability that the largest number is exactly 6, and the smallest is exactly 2?",
+  "There are six cubed, two hundred sixteen outcomes. From two to six, each roll has five choices.": "There are 6³ = 216 outcomes. From 2 to 6, each roll has 5 choices.",
+  "Five cubed is one hundred twenty-five.": "5³ = 125.",
+  "No six leaves four choices: four cubed is sixty-four. No two is sixty-four as well.": "No 6 leaves 4 choices: 4³ = 64. No 2 is 64 as well.",
+  "Neither one leaves three, four, and five: three cubed is twenty-seven.": "Neither one leaves 3, 4, and 5: 3³ = 27.",
+  "One hundred twenty-five minus sixty-four, minus sixty-four, plus twenty-seven is twenty-four.": "125 − 64 − 64 + 27 = 24.",
+  "Twenty-four over two hundred sixteen is <short pause> one over nine!": "24/216 = 1/9!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Four dice lock a treasure chest.",
+    "The highest must be exactly five, the lowest exactly two."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "A fair die is rolled four times.",
+    "What is the probability that the largest number rolled is exactly five, and the smallest is exactly two?",
+    "Hi, I'm Vantee.",
+    "Choice A, forty-seven over six hundred forty-eight. Choice B, fifty-five over six hundred forty-eight.",
+    "Choice C, one hundred seventy-five over one thousand two hundred ninety-six.",
+    "Choice D, four over twenty-seven. Choice E, sixteen over eighty-one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The rolls two, five, three, five work. The largest is five and the smallest is two.",
+    "But three, five, four, five doesn't work. Its smallest number is three.",
+    "Each roll has six choices. Six to the fourth is one thousand two hundred ninety-six equally likely outcomes."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-translate",
+   "chapter": "Solution 1: Remove the Misses",
+   "lines": [
+    "Let's turn largest and smallest into rules we can count.",
+    "Rule one: every roll is two, three, four, or five. No ones and no sixes.",
+    "Rule two: a five must show up, and a two must show up.",
+    "Start with rule one. Four choices for each roll: four to the fourth is two hundred fifty-six outcomes."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-misses",
+   "lines": [
+    "Some of those outcomes break rule two. Let's take them out.",
+    "With no five, each roll is two, three, or four. Three to the fourth is eighty-one outcomes.",
+    "With no two, each roll is three, four, or five. That's eighty-one outcomes again.",
+    "But look at three, four, four, three. It has no five AND no two, so it's in both groups.",
+    "If each roll is three or four, there are two to the fourth, sixteen outcomes like that.",
+    "We removed those sixteen twice, so we add them back once."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Two hundred fifty-six minus eighty-one, minus eighty-one, plus sixteen is one hundred ten.",
+    "The probability is one hundred ten over one thousand two hundred ninety-six. Divide the top and bottom by two.",
+    "The answer is fifty-five over six hundred forty-eight, choice B!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-sort",
+   "chapter": "Solution 2: Sort by the Middle",
+   "lines": [
+    "Here's another way, with no subtracting of overlapping groups.",
+    "Call three and four the middle numbers. How many of the four rolls are middle numbers?",
+    "It's zero, one, or two. We need two open rolls, one for a two and one for a five."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-cases",
+   "lines": [
+    "Case one: zero middle numbers. Every roll is a two or a five: two to the fourth, sixteen outcomes.",
+    "But all twos and all fives don't work. Sixteen minus two leaves fourteen.",
+    "Case two: one middle number. It has four places to sit, and it can be a three or a four.",
+    "The other three rolls use twos and fives, but not all the same. That's eight minus two, six ways.",
+    "Four times two times six is forty-eight.",
+    "Case three: two middle numbers. There are six ways to pick their two places.",
+    "Each one is a three or a four, so two times two, four ways to fill them.",
+    "The last two rolls are a two and a five, in either order: two ways.",
+    "Six times four times two is forty-eight again."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-total",
+   "lines": [
+    "Fourteen plus forty-eight plus forty-eight is one hundred ten. Both ways agree!",
+    "When would you pick this one? When there are only a few rolls, so the cases stay short."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, sixteen over eighty-one, is two hundred fifty-six over one thousand two hundred ninety-six.",
+    "That only keeps the rolls from two to five. It forgets that a two and a five must really appear.",
+    "Choice C, one hundred seventy-five over one thousand two hundred ninety-six, removes only the outcomes with no five.",
+    "Choice A, forty-seven over six hundred forty-eight, is what you'd get if you forgot to add back the sixteen.",
+    "Choice D, four over twenty-seven, is what you'd get if you placed one two, then one five, then filled the rest.",
+    "Four places, times three places, times four, times four is one hundred ninety-two. That's too many!",
+    "The outcome two, five, five, three gets counted twice, because either five could be the placed one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now roll a fair die THREE times.",
+    "What is the probability that the largest number is exactly six, and the smallest is exactly two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "There are six cubed, two hundred sixteen outcomes. From two to six, each roll has five choices.",
+    "Five cubed is one hundred twenty-five.",
+    "No six leaves four choices: four cubed is sixty-four. No two is sixty-four as well.",
+    "Neither one leaves three, four, and five: three cubed is twenty-seven.",
+    "One hundred twenty-five minus sixty-four, minus sixty-four, plus twenty-seven is twenty-four.",
+    "Twenty-four over two hundred sixteen is <short pause> one over nine!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To hit an exact largest and smallest, first count everything inside the range.",
+    "Then remove outcomes that miss each end, and add back the ones you removed twice.",
+    "See you at the next one!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "title": "10 Balls, 4 Boxes: Can You Count the Ways? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+   "Choose three spots for the dividers: nine times eight times seven, over three times two times one, is eighty-four.": "Choose 3 spots for the dividers: (9 × 8 × 7) ÷ (3 × 2 × 1) = 84.",
+   "One each leaves six: one way. Two each leaves four: three ways. Three each leaves two: three ways.": "1 each leaves 6: 1 way. 2 each leaves 4: 3 ways. 3 each leaves 2: 3 ways.",
+   "Ten identical balls are put into four boxes, numbered one to four.": "10 identical balls are put into 4 boxes, numbered 1 to 4.",
+   "Each box gets at most four balls, and box one gets more balls than box two.": "Each box gets at most 4 balls, and box 1 gets more balls than box 2.",
+   "Here's one way: box one gets four, box two gets one, box three gets two, and box four gets three.": "Here's one way: box 1 gets 4, box 2 gets 1, box 3 gets 2, and box 4 gets 3.",
+   "Welcome back! Let's make two teams: boxes one and two, and boxes three and four.": "Welcome back! Let's make 2 teams: boxes 1 and 2, and boxes 3 and 4.",
+   "Say the first team has two balls. Box one must be ahead, so only two and zero works. One way.": "Say the first team has 2 balls. Box 1 must be ahead, so only 2 and 0 works. 1 way.",
+   "The other team has eight balls: four and four. One way too. One times one is one.": "The other team has 8 balls: 4 and 4. 1 way too. 1 × 1 = 1.",
+   "Next, the first team has three balls: three and zero, or two and one. Two ways.": "Next, the first team has 3 balls: 3 and 0, or 2 and 1. 2 ways.",
+   "Each way for the first team goes with each way for the other team. Two times two is four.": "Each way for the first team goes with each way for the other team. 2 × 2 = 4.",
+   "Four balls: four and zero, or three and one. Two ways. Two and two is a tie, so it's out.": "4 balls: 4 and 0, or 3 and 1. 2 ways. 2 and 2 is a tie, so it's out.",
+   "The other team has six: four and two, three and three, or two and four. Two times three is six.": "The other team has 6: 4 and 2, 3 and 3, or 2 and 4. 2 × 3 = 6.",
+   "Five balls: four and one, or three and two. The other five can split four ways. Two times four is eight.": "5 balls: 4 and 1, or 3 and 2. The other 5 can split 4 ways. 2 × 4 = 8.",
+   "Six balls: only four and two. The other four can split five ways. One times five is five.": "6 balls: only 4 and 2. The other 4 can split 5 ways. 1 × 5 = 5.",
+   "Seven balls: only four and three. The other three can split four ways. One times four is four.": "7 balls: only 4 and 3. The other 3 can split 4 ways. 1 × 4 = 4.",
+   "Eight balls: four and four. That's a tie, so zero ways.": "8 balls: 4 and 4. That's a tie, so 0 ways.",
+   "Now add the table: one plus four plus six plus eight plus five plus four. Altogether, that's…": "Now add the table: 1 + 4 + 6 + 8 + 5 + 4. Altogether, that's…",
+   "Here's another way. Forget the box one rule for now, and count every way that fits.": "Here's another way. Forget the box 1 rule for now, and count every way that fits.",
+   "Any of the four boxes could be too empty, so that's sixteen. Two at once would need ten empties.": "Any of the 4 boxes could be too empty, so that's 16. Two at once would need 10 empties.",
+   "Now bring the rule back. Sometimes boxes one and two tie, so let's take out the ties.": "Now bring the rule back. Sometimes boxes 1 and 2 tie, so let's take out the ties.",
+   "One ball each leaves eight for the other team: one way. Two each leaves six: three ways.": "1 ball each leaves 8 for the other team: 1 way. 2 each leaves 6: 3 ways.",
+   "Zero each won't work, because ten balls can't fit in the other two boxes. So there are twelve ties.": "0 each won't work, because 10 balls can't fit in the other 2 boxes. So there are 12 ties.",
+   "Sixty-eight minus twelve is fifty-six. In each of those, box one or box two is ahead.": "68 minus 12 is 56. In each of those, box 1 or box 2 is ahead.",
+   "Swap those two boxes' balls, and a box one win becomes a box two win. So the wins split evenly.": "Swap those 2 boxes' balls, and a box 1 win becomes a box 2 win. So the wins split evenly.",
+   "Choice E, sixty-eight, forgets the rule about boxes one and two.": "Choice E, 68, forgets the rule about boxes 1 and 2.",
+   "Box one still gets more balls than box two. In how many ways can this be done?": "Box 1 still gets more balls than box 2. In how many ways can this be done?",
+   "Half is fair, because every box one win can be swapped into a box two win.": "Half is fair, because every box 1 win can be swapped into a box 2 win."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "The tempting answer is thirty-four. It's wrong, and one small word is why."
+  ]},
+  {"id": "question", "hold": 0.6, "lines": [
+   "Ten identical balls are put into four boxes, numbered one to four.",
+   "Each box gets at most four balls, and box one gets more balls than box two.",
+   "In how many ways can this be done?",
+   "Is it twenty-eight, thirty-four, forty, fifty-six or sixty-eight?",
+   "Hi, I'm Vantee."
+  ]},
+  {"id": "asked", "hold": 0.6, "lines": [
+   "The balls are identical, so all that matters is how many balls each box gets.",
+   "Here's one way: box one gets four, box two gets one, box three gets two, and box four gets three.",
+   "At most four means four is okay, but five is too many. And a box may stay empty."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-teams", "chapter": "Solution 1: Split the boxes into teams", "hold": 0.6, "lines": [
+   "Welcome back! Let's make two teams: boxes one and two, and boxes three and four.",
+   "There are ten balls, and a team can hold eight at most. So each team needs at least two.",
+   "That means the first team holds anywhere from two to eight balls. Let's make a table."
+  ]},
+  {"id": "sol1-start", "hold": 0.6, "lines": [
+   "Say the first team has two balls. Box one must be ahead, so only two and zero works. One way.",
+   "The other team has eight balls: four and four. One way too. One times one is one.",
+   "Next, the first team has three balls: three and zero, or two and one. Two ways.",
+   "The other team has seven: four and three, or three and four. No rule there, so both count.",
+   "Each way for the first team goes with each way for the other team. Two times two is four."
+  ]},
+  {"id": "sol1-rest", "hold": 1.2, "lines": [
+   "Four balls: four and zero, or three and one. Two ways. Two and two is a tie, so it's out.",
+   "The other team has six: four and two, three and three, or two and four. Two times three is six.",
+   "Five balls: four and one, or three and two. The other five can split four ways. Two times four is eight.",
+   "Six balls: only four and two. The other four can split five ways. One times five is five.",
+   "Seven balls: only four and three. The other three can split four ways. One times four is four.",
+   "Eight balls: four and four. That's a tie, so zero ways.",
+   "Now add the table: one plus four plus six plus eight plus five plus four. Altogether, that's…",
+   "Twenty-eight ways! The answer is choice A."
+  ]},
+  {"id": "sol2-empties", "chapter": "Solution 2: Count all, then swap", "hold": 0.8, "lines": [
+   "Here's another way. Forget the box one rule for now, and count every way that fits.",
+   "Four boxes with four spaces each make sixteen spaces. Ten hold balls, so six stay empty.",
+   "Let's share out the empties instead! Line up all six of them, with three dividers.",
+   "The dividers cut the row into four piles, one for each box. That's nine spots in the row.",
+   "Choose three spots for the dividers: nine times eight times seven, over three times two times one, is eighty-four.",
+   "But a box has only four spaces, so it can't have five empties or more. Let's take those out.",
+   "Give one box five empties. One is left, and it can go to any of the four boxes. Four bad ways.",
+   "Any of the four boxes could be too empty, so that's sixteen. Two at once would need ten empties.",
+   "Eighty-four minus sixteen is sixty-eight ways that fit."
+  ]},
+  {"id": "sol2-swap", "hold": 1.2, "lines": [
+   "Now bring the rule back. Sometimes boxes one and two tie, so let's take out the ties.",
+   "One ball each leaves eight for the other team: one way. Two each leaves six: three ways.",
+   "Three each leaves four: five ways. Four each leaves two: three ways.",
+   "Zero each won't work, because ten balls can't fit in the other two boxes. So there are twelve ties.",
+   "Sixty-eight minus twelve is fifty-six. In each of those, box one or box two is ahead.",
+   "Swap those two boxes' balls, and a box one win becomes a box two win. So the wins split evenly.",
+   "Half of fifty-six is twenty-eight. It matches!",
+   "When would you pick this one? When you can swap two boxes and every other rule still holds."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice B, thirty-four, is half of sixty-eight, with the ties still inside. But a tie is not MORE!",
+   "Choice C, forty, is what you'd get if you let the ties count: twenty-eight plus twelve.",
+   "Choice D, fifty-six, takes out the ties but never halves. Box two is ahead in half of those.",
+   "Choice E, sixty-eight, forgets the rule about boxes one and two."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "hold": 0.5, "lines": [
+   "Your turn! Now eight identical balls go into four boxes, and each box gets at most THREE.",
+   "Box one still gets more balls than box two. In how many ways can this be done?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause and work it out, then comment what you got!"
+  ]},
+  {"id": "variant-ans", "hold": 1.5, "lines": [
+   "Four boxes with three spaces each make twelve spaces. Eight hold balls, so four stay empty.",
+   "Four empties and three dividers make seven spots. Choose three of them: thirty-five ways.",
+   "A box can't have all four empties. That's one bad way for each box. Thirty-five minus four is thirty-one.",
+   "One each leaves six: one way. Two each leaves four: three ways. Three each leaves two: three ways.",
+   "That's seven ties. Thirty-one minus seven is twenty-four, and half of that is…",
+   "Twelve ways!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+   "The big idea: count every way that fits, take out the ties, then take half of what's left.",
+   "Half is fair, because every box one win can be swapped into a box two win.",
+   "You have got this!"
+  ]}
+ ]
+}

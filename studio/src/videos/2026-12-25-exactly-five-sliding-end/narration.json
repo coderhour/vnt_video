@@ -1,0 +1,199 @@
+{
+ "title": "Can You Trap Exactly 5 Integers?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Exactly five integers fit this puzzle. How many values of k do that?": "Exactly 5 integers fit this puzzle. How many values of k do that?",
+  "One, two or three? Guess now!": "One, two or three? Guess now!",
+  "On top: x minus k, times x minus twelve. On the bottom: x minus six, squared.": "On top: (x − k)(x − 12). On the bottom: (x − 6)².",
+  "The whole fraction is less than or equal to zero, for exactly five integers x.": "The whole fraction is ≤ 0, for exactly 5 integers x.",
+  "We want every k that gives a count of exactly five. Then we add those values of k.": "We want every k that gives a count of exactly 5. Then we add those values of k.",
+  "The bottom is a square. When x isn't six, that square is positive.": "The bottom is a square. When x isn't 6, that square is positive.",
+  "When x is six, the bottom is zero, and we can't divide by zero. So six is banned!": "When x is 6, the bottom is 0, and we can't divide by 0. So 6 is banned!",
+  "The top is zero when x is k, and when x is twelve. So the two ends count, as long as they aren't six.": "The top is 0 when x is k, and when x is 12. So the two ends count, as long as they aren't 6.",
+  "If x is between k and twelve, one piece is negative and the other is positive. The product is negative!": "If x is between k and 12, one piece is negative and the other is positive. The product is negative!",
+  "Outside the two ends, both pieces have the same sign. The product is positive, so that's out.": "Outside the two ends, both pieces have the same sign. The product is positive, so that's out.",
+  "So x runs from k to twelve, both ends included, and we skip six.": "So x runs from k to 12, both ends included, and we skip 6.",
+  "But is k to the left of twelve, or to the right? Nobody told us, so let's try both!": "But is k to the left of 12, or to the right? Nobody told us, so let's try both!",
+  "First, k on the left. Let's start at twelve and count back until we have five integers.": "First, k on the left. Let's start at 12 and count back until we have 5 integers.",
+  "Twelve, eleven, ten, nine, eight. That's five, so k equals eight works!": "12, 11, 10, 9, 8. That's 5, so k = 8 works!",
+  "Could the hole at six help us find another one? Slide k to seven, and we have six integers. Too many.": "Could the hole at 6 give us another one? Slide k to 7, and we have 6 integers. Too many.",
+  "Slide k to six. That spot is banned, so nothing new joins. We still have six integers.": "Slide k to 6. That spot is banned, so nothing new joins. We still have 6 integers.",
+  "After that, every slide adds one more. We never get back to five.": "After that, every slide adds one more. We never get back to 5.",
+  "Now put k on the right, and count up from twelve.": "Now put k on the right, and count up from 12.",
+  "Twelve, thirteen, fourteen, fifteen, sixteen. Five again, so k equals sixteen works too!": "12, 13, 14, 15, 16. That's 5 again, so k = 16 works too!",
+  "Any closer to twelve gives fewer than five. Any further right gives more.": "Any closer to 12 gives fewer than 5. Any further right gives more.",
+  "Eight plus sixteen. The answer is twenty-four, choice D!": "8 + 16. The answer is 24, choice D!",
+  "From eight to twelve is four steps, but it's five integers, because we count both ends.": "From 8 to 12 is 4 steps, but it's 5 integers, because we count both ends.",
+  "So from k to twelve, there are d plus one integers. That's before we take out six.": "So from k to 12, there are d + 1 integers. That's before we take out 6.",
+  "Case one: six isn't in the list. Then d plus one is five, so d is four.": "Case 1: 6 isn't in the list. Then d + 1 = 5, so d = 4.",
+  "Four steps from twelve lands on eight, or on sixteen. Six isn't in either list, so both work!": "4 steps from 12 lands on 8, or on 16. 6 isn't in either list, so both work!",
+  "Case two: six is in the list, so we take it out. That leaves d integers, so d is five.": "Case 2: 6 is in the list, so we take it out. That leaves d integers, so d = 5.",
+  "Five steps from twelve lands on seven, or on seventeen. But six isn't in those lists!": "5 steps from 12 lands on 7, or on 17. But 6 isn't in those lists!",
+  "So case two gives us nothing. Eight plus sixteen is twenty-four again!": "So case 2 gives us nothing. 8 + 16 = 24 again!",
+  "Choice C: twenty. You'd get that if you add eight and twelve, the two ends of one list. But twelve isn't a k that works.": "Choice C: 20. You'd get that from 8 + 12, the two ends of one list. But k = 12 doesn't work.",
+  "Choice E: thirty-one. You'd get that if you also let k be seven, and take away one for the hole.": "Choice E: 31. You'd get that if you also let k be 7, and take away one for the hole.",
+  "But seven to twelve never reaches the hole at six. There's nothing to take away!": "But 7 to 12 never reaches the hole at 6. There's nothing to take away!",
+  "Your turn! On top: x minus k, times x minus TEN. On the bottom: x minus SEVEN, squared.": "Your turn! On top: (x − k)(x − 10). On the bottom: (x − 7)².",
+  "This time, exactly FOUR integers x make it negative or zero. What is the sum of all possible values of k?": "This time, exactly 4 integers x make it negative or zero. What is the sum of all possible values of k?",
+  "Now x runs from k to ten, and seven is banned.": "Now x runs from k to 10, and 7 is banned.",
+  "On the right: ten, eleven, twelve, thirteen. That's four, so k can be thirteen.": "On the right: 10, 11, 12, 13. That's 4, so k can be 13.",
+  "On the left: ten, nine, eight. That's only three, and the next spot is the hole!": "On the left: 10, 9, 8. That's only 3, and the next spot is the hole!",
+  "So we hop over seven and land on six. That's four, so k can be six.": "So we hop over 7 and land on 6. That's 4, so k can be 6.",
+  "Six plus thirteen. The answer is nineteen!": "6 + 13. The answer is 19!",
+  "The square on the bottom can't change the sign. It only makes a hole.": "The square on the bottom can't change the sign. It only makes a hole.",
+  "So find the two ends, mark the hole, and check both sides.": "So find the two ends, mark the hole, and check both sides.",
+  "Here's a second way, with no sliding. Let d be the distance from k to twelve.": "Here's a second way, with no sliding. Let d be the distance from k to 12.",
+  "Dividing by a positive number never changes the sign. So the top must be negative or zero.": "Dividing by a positive number never changes the sign. So the top must be negative or 0.",
+  "Choice B: sixteen. You'd get that if you only check the right of twelve.": "Choice B: 16. You'd get that if you only check the right of 12.",
+  "Choice A is eight. You'd get that if you only count the left side of twelve.": "Choice A is 8. You'd get that if you only count the left side of 12.",
+  "If you got twenty, you used seven and thirteen. This time, the missing spot really mattered.": "If you got 20, you used 7 and 13. This time, the missing spot really mattered."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Exactly five integers fit this puzzle. How many values of k do that?",
+    "One, two or three? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "On top: x minus k, times x minus twelve. On the bottom: x minus six, squared.",
+    "The whole fraction is less than or equal to zero, for exactly five integers x.",
+    "If k is an integer too, what is the sum of all possible values of k?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "We choose k. Then we count the integers x that make the fraction negative or zero.",
+    "We want every k that gives a count of exactly five. Then we add those values of k."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-bottom",
+   "chapter": "Solution 1: Slide k",
+   "lines": [
+    "Let's split the job. First the bottom, then the top.",
+    "The bottom is a square. When x isn't six, that square is positive.",
+    "When x is six, the bottom is zero, and we can't divide by zero. So six is banned!",
+    "Dividing by a positive number never changes the sign. So the top must be negative or zero."
+   ]
+  },
+  {
+   "id": "sol1-top",
+   "lines": [
+    "The top is zero when x is k, and when x is twelve. So the two ends count, as long as they aren't six.",
+    "If x is between k and twelve, one piece is negative and the other is positive. The product is negative!",
+    "Outside the two ends, both pieces have the same sign. The product is positive, so that's out.",
+    "So x runs from k to twelve, both ends included, and we skip six.",
+    "But is k to the left of twelve, or to the right? Nobody told us, so let's try both!"
+   ]
+  },
+  {
+   "id": "sol1-left",
+   "lines": [
+    "First, k on the left. Let's start at twelve and count back until we have five integers.",
+    "Twelve, eleven, ten, nine, eight. That's five, so k equals eight works!",
+    "Could the hole at six help us find another one? Slide k to seven, and we have six integers. Too many.",
+    "Slide k to six. That spot is banned, so nothing new joins. We still have six integers.",
+    "After that, every slide adds one more. We never get back to five."
+   ]
+  },
+  {
+   "id": "sol1-right",
+   "lines": [
+    "Now put k on the right, and count up from twelve.",
+    "Twelve, thirteen, fourteen, fifteen, sixteen. Five again, so k equals sixteen works too!",
+    "Any closer to twelve gives fewer than five. Any further right gives more."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.5,
+   "lines": [
+    "Eight plus sixteen. The answer is twenty-four, choice D!"
+   ]
+  },
+  {
+   "id": "sol2-distance",
+   "chapter": "Solution 2: Use distance",
+   "lines": [
+    "Here's a second way, with no sliding. Let d be the distance from k to twelve.",
+    "From eight to twelve is four steps, but it's five integers, because we count both ends.",
+    "So from k to twelve, there are d plus one integers. That's before we take out six."
+   ]
+  },
+  {
+   "id": "sol2-cases",
+   "lines": [
+    "Case one: six isn't in the list. Then d plus one is five, so d is four.",
+    "Four steps from twelve lands on eight, or on sixteen. Six isn't in either list, so both work!",
+    "Case two: six is in the list, so we take it out. That leaves d integers, so d is five.",
+    "Five steps from twelve lands on seven, or on seventeen. But six isn't in those lists!",
+    "So case two gives us nothing. Eight plus sixteen is twenty-four again!",
+    "Slide k when the numbers are small. Use distance when the list is too long to count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A is eight. You'd get that if you only count the left side of twelve.",
+    "Choice B: sixteen. You'd get that if you only check the right of twelve.",
+    "Choice C: twenty. You'd get that if you add eight and twelve, the two ends of one list. But twelve isn't a k that works.",
+    "Choice E: thirty-one. You'd get that if you also let k be seven, and take away one for the hole.",
+    "But seven to twelve never reaches the hole at six. There's nothing to take away!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "lines": [
+    "Your turn! On top: x minus k, times x minus TEN. On the bottom: x minus SEVEN, squared.",
+    "This time, exactly FOUR integers x make it negative or zero. What is the sum of all possible values of k?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause here, and keep an eye on the hole!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.5,
+   "lines": [
+    "Now x runs from k to ten, and seven is banned.",
+    "On the right: ten, eleven, twelve, thirteen. That's four, so k can be thirteen.",
+    "On the left: ten, nine, eight. That's only three, and the next spot is the hole!",
+    "So we hop over seven and land on six. That's four, so k can be six.",
+    "Six plus thirteen. The answer is nineteen!",
+    "If you got twenty, you used seven and thirteen. This time, the missing spot really mattered."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The square on the bottom can't change the sign. It only makes a hole.",
+    "So find the two ends, mark the hole, and check both sides.",
+    "Keep exploring, and I'll see you next time!"
+   ]
+  }
+ ]
+}

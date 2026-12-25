@@ -1,0 +1,215 @@
+{
+ "title": "Four 0s and 1s. How Many Next Values? | AMC 10 Polynomials",
+ "fps": 30,
+ "captions": {
+  "This curve hits one, zero, one, zero.": "This curve hits 1, 0, 1, 0.",
+  "Its very next value is negative seven!": "Its very next value is −7!",
+  "Here's the AMC 10-style question. A polynomial P of x has degree at most three.": "Here's the AMC 10-style question. A polynomial P(x) has degree at most 3.",
+  "P of zero, P of one, P of two and P of three are each equal to zero or one.": "P(0), P(1), P(2) and P(3) are each equal to 0 or 1.",
+  "How many different values can P of four take?": "How many different values can P(4) take?",
+  "Is it six, eight, nine, twelve, or sixteen?": "Is it 6, 8, 9, 12, or 16?",
+  "Think of four switches. Each one is off, for zero, or on, for one.": "Think of four switches. Each one is off, for 0, or on, for 1.",
+  "Two settings for each switch makes two times two times two times two, or sixteen settings.": "Two settings for each switch makes 2 × 2 × 2 × 2 = 16 settings.",
+  "We want the different results at x equals four. Two settings might give the same one.": "We want the different results at x = 4. Two settings might give the same one.",
+  "Welcome back! Let's warm up with the cubes: zero, one, eight, twenty-seven, sixty-four.": "Welcome back! Let's warm up with the cubes: 0, 1, 8, 27, 64.",
+  "Subtract neighbors, and you get one, seven, nineteen, thirty-seven.": "Subtract neighbors, and you get 1, 7, 19, 37.",
+  "Subtract again: six, twelve, eighteen. Once more: six and six. The third row is constant!": "Subtract again: 6, 12, 18. Once more: 6 and 6. The third row is constant!",
+  "So for any polynomial of degree at most three, the third row is constant.": "So for any polynomial of degree at most 3, the third row is constant.",
+  "Now do the same with our five values, P of zero up to P of four.": "Now do the same with our five values, P(0) up to P(4).",
+  "Row two starts with P of two, minus two P of one, plus P of zero.": "Row two starts with P(2) − 2P(1) + P(0).",
+  "Row three starts with P of three, minus three P of two, plus three P of one, minus P of zero.": "Row three starts with P(3) − 3P(2) + 3P(1) − P(0).",
+  "Next to it is P of four, minus three P of three, plus three P of two, minus P of one.": "Next to it is P(4) − 3P(3) + 3P(2) − P(1).",
+  "P of four equals four P of three, minus six P of two, plus four P of one, minus P of zero.": "P(4) = 4P(3) − 6P(2) + 4P(1) − P(0)",
+  "The third row is constant, so those two are equal. Now solve for P of four by itself.": "The third row is constant, so those two are equal. Now solve for P(4) by itself.",
+  "So each switch has a weight: negative one, four, negative six, and four.": "So each switch has a weight: −1, 4, −6, and 4.",
+  "Add the weights of the switches that are on. That total is P of four.": "Add the weights of the switches that are on. That total is P(4).",
+  "Start with negative one and negative six. They make zero, negative one, negative six, or negative seven.": "Start with −1 and −6. They make 0, −1, −6, or −7.",
+  "Now the two fours. Together they add zero, four, or eight.": "Now the two 4s. Together they add 0, 4, or 8.",
+  "Add four to our row: four, three, negative two, negative three.": "Add 4 to our row: 4, 3, −2, −3.",
+  "Add eight to our row instead: eight, seven, two, one.": "Add 8 to our row instead: 8, 7, 2, 1.",
+  "Three rows of four, and no number repeats. The answer is choice D: twelve!": "3 rows of 4, and no number repeats. The answer is choice D: 12!",
+  "The block for x equals one must be one there, and zero at zero, two and three.": "The block for x = 1 must be 1 there, and 0 at 0, 2 and 3.",
+  "Zeros give factors. So multiply x, x minus two, and x minus three.": "Zeros give factors. So multiply x, x − 2, and x − 3.",
+  "At x equals one, that makes two. We need one, so divide by two.": "At x = 1, that makes 2. We need 1, so divide by 2.",
+  "At x equals four, it's four times two times one, all over two. That makes four, the weight we found!": "At x = 4, it's (4 × 2 × 1) / 2. That makes 4, the weight we found!",
+  "Build the other three blocks the same way. Their weights are negative one, negative six and four.": "Build the other three blocks the same way. Their weights are −1, −6 and 4.",
+  "Degree at most three allows only three zeros, unless it's zero everywhere. So there's just one.": "Degree at most 3 allows only 3 zeros, unless it's 0 everywhere. So there's just one.",
+  "Add up the blocks that are on, and you hit any setting you like. So all sixteen settings work.": "Add up the blocks that are on, and you hit any setting you like. So all 16 settings work.",
+  "Now hunt for repeats. Switch one and switch three both weigh four, so they're twins.": "Now hunt for repeats. Switch 1 and switch 3 both weigh 4, so they're twins.",
+  "If just one twin is on, swap it for the other. P of four stays the same.": "If just one twin is on, swap it for the other. P(4) stays the same.",
+  "The other two switches have four settings, so that's four repeats.": "The other two switches have 4 settings, so that's 4 repeats.",
+  "Any more? Zero, negative one, negative six and negative seven never differ by four or eight. So no more repeats.": "Any more? 0, −1, −6 and −7 never differ by 4 or 8. So no more repeats.",
+  "Sixteen minus four is twelve. It matches!": "16 − 4 = 12. It matches!",
+  "Choice E, sixteen, counts settings, not values. The twins make four repeats.": "Choice E, 16, counts settings, not values. The twins make 4 repeats.",
+  "Choice B, eight, is the largest value of P of four. We want how many values there are.": "Choice B, 8, is the largest value of P(4). We want how many values there are.",
+  "Choice A, six, is what you'd get with the rule for degree at most two. Degree three needs one more weight.": "Choice A, 6, is what you'd get with the rule for degree at most 2. Degree 3 needs one more weight.",
+  "Choice C, nine, is what you'd get with one, three, three, one. That's row three without its minus signs.": "Choice C, 9, is what you'd get with 1, 3, 3, 1. That's row three without its minus signs.",
+  "Your turn! Now the degree is at most two, and P of zero, P of one and P of two are each zero, one, or two.": "Your turn! Now the degree is at most 2, and P(0), P(1) and P(2) are each 0, 1, or 2.",
+  "How many different values can P of three take?": "How many different values can P(3) take?",
+  "For degree at most two, row two is constant. So its two entries are equal.": "For degree at most 2, row two is constant. So its two entries are equal.",
+  "That gives P of three equals three P of two, minus three P of one, plus P of zero.": "That gives P(3) = 3P(2) − 3P(1) + P(0).",
+  "P of two minus P of one runs from negative two to two. Times three, that's negative six, negative three, zero, three, or six.": "P(2) − P(1) runs from −2 to 2. Times 3, that's −6, −3, 0, 3, or 6.",
+  "Then add P of zero: zero, one, or two. That fills in every gap, from negative six to eight.": "Then add P(0): 0, 1, or 2. That fills in every gap, from −6 to 8.",
+  "Five groups of three makes fifteen different values!": "5 groups of 3 makes 15 different values!",
+  "If a polynomial has degree at most three, four values in a row decide the next one.": "If a polynomial has degree at most 3, four values in a row decide the next one."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "This curve hits one, zero, one, zero.",
+    "Its very next value is negative seven!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the AMC 10-style question. A polynomial P of x has degree at most three.",
+    "P of zero, P of one, P of two and P of three are each equal to zero or one.",
+    "How many different values can P of four take?",
+    "Is it six, eight, nine, twelve, or sixteen?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Think of four switches. Each one is off, for zero, or on, for one.",
+    "Two settings for each switch makes two times two times two times two, or sixteen settings.",
+    "We want the different results at x equals four. Two settings might give the same one."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-cubes",
+   "chapter": "Solution 1: a difference table",
+   "lines": [
+    "Welcome back! Let's warm up with the cubes: zero, one, eight, twenty-seven, sixty-four.",
+    "Subtract neighbors, and you get one, seven, nineteen, thirty-seven.",
+    "Subtract again: six, twelve, eighteen. Once more: six and six. The third row is constant!",
+    "That's no accident. When you subtract neighbors, the top power cancels, so the degree drops.",
+    "So for any polynomial of degree at most three, the third row is constant."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-rule",
+   "lines": [
+    "Now do the same with our five values, P of zero up to P of four.",
+    "Row two starts with P of two, minus two P of one, plus P of zero.",
+    "Row three starts with P of three, minus three P of two, plus three P of one, minus P of zero.",
+    "Next to it is P of four, minus three P of three, plus three P of two, minus P of one.",
+    "The third row is constant, so those two are equal. Now solve for P of four by itself.",
+    "P of four equals four P of three, minus six P of two, plus four P of one, minus P of zero."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "So each switch has a weight: negative one, four, negative six, and four.",
+    "Add the weights of the switches that are on. That total is P of four.",
+    "Start with negative one and negative six. They make zero, negative one, negative six, or negative seven.",
+    "Now the two fours. Together they add zero, four, or eight.",
+    "Add four to our row: four, three, negative two, negative three.",
+    "Add eight to our row instead: eight, seven, two, one.",
+    "Three rows of four, and no number repeats. The answer is choice D: twelve!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-block",
+   "chapter": "Solution 2: building blocks",
+   "lines": [
+    "Here's another way. Build the polynomial from four blocks, one for each switch.",
+    "The block for x equals one must be one there, and zero at zero, two and three.",
+    "Zeros give factors. So multiply x, x minus two, and x minus three.",
+    "At x equals one, that makes two. We need one, so divide by two.",
+    "At x equals four, it's four times two times one, all over two. That makes four, the weight we found!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-all",
+   "lines": [
+    "Build the other three blocks the same way. Their weights are negative one, negative six and four.",
+    "Add up the blocks that are on, and you hit any setting you like. So all sixteen settings work.",
+    "Could two polynomials share a setting? Their difference would be zero at four places.",
+    "Degree at most three allows only three zeros, unless it's zero everywhere. So there's just one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-twins",
+   "lines": [
+    "Now hunt for repeats. Switch one and switch three both weigh four, so they're twins.",
+    "If just one twin is on, swap it for the other. P of four stays the same.",
+    "The other two switches have four settings, so that's four repeats.",
+    "Any more? Zero, negative one, negative six and negative seven never differ by four or eight. So no more repeats.",
+    "Sixteen minus four is twelve. It matches!",
+    "Pick the table when the x values are evenly spaced. Blocks work even when they aren't."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, sixteen, counts settings, not values. The twins make four repeats.",
+    "Choice B, eight, is the largest value of P of four. We want how many values there are.",
+    "Choice A, six, is what you'd get with the rule for degree at most two. Degree three needs one more weight.",
+    "Choice C, nine, is what you'd get with one, three, three, one. That's row three without its minus signs."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the degree is at most two, and P of zero, P of one and P of two are each zero, one, or two.",
+    "How many different values can P of three take?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause here, and find the weights first!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-a",
+   "lines": [
+    "For degree at most two, row two is constant. So its two entries are equal.",
+    "That gives P of three equals three P of two, minus three P of one, plus P of zero.",
+    "P of two minus P of one runs from negative two to two. Times three, that's negative six, negative three, zero, three, or six.",
+    "Then add P of zero: zero, one, or two. That fills in every gap, from negative six to eight.",
+    "Five groups of three makes fifteen different values!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "If a polynomial has degree at most three, four values in a row decide the next one.",
+    "Find the weights with a difference table. Then count different totals, not settings.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

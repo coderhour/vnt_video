@@ -1,0 +1,213 @@
+{
+ "title": "x⁵⁰ + x³⁰, Divided: Find the Remainder | AMC 10 Algebra",
+ "fps": 30,
+ "caption_digits": false,
+ "captions": {
+  "Here's the question. We add x to the fiftieth and x to the thirtieth.": "Here's the question. We add x⁵⁰ and x³⁰.",
+  "Then we divide that sum by x squared minus two x plus one.": "Then we divide that sum by x² − 2x + 1.",
+  "The remainder is a x plus b. What is b?": "The remainder is ax + b. What is b?",
+  "Is it negative eighty, negative seventy-nine, negative seventy-eight, the number two, or positive seventy-eight?": "Is it −80, −79, −78, 2, or 78?",
+  "You know remainders. Seventeen is three fives, with two left over.": "You know remainders. 17 is three 5s, with 2 left over.",
+  "The leftover has no x squared, or we could take out more. We only want its plain number, b.": "The leftover has no x², or we could take out more. We only want its plain number, b.",
+  "Let's start small. What does x squared leave?": "Let's start small. What does x² leave?",
+  "It's one whole divisor, plus two x minus one.": "It's one whole divisor, plus 2x − 1.",
+  "Whole divisors don't change the remainder. So we can swap x squared for two x minus one.": "Whole divisors don't change the remainder. So we can swap x² for 2x − 1.",
+  "Now climb to x cubed. Multiply by x, and we get two x squared minus x.": "Now climb to x³. Multiply by x, and we get 2x² − x.",
+  "Swap again: two x squared becomes four x minus two.": "Swap again: 2x² becomes 4x − 2.",
+  "Take away the x, and three x minus two is left.": "Take away the x, and 3x − 2 is left.",
+  "One more climb, and x to the fourth leaves four x minus three.": "One more climb, and x⁴ leaves 4x − 3.",
+  "Will it last? Test one climb, starting from ten x minus nine.": "Will it last? Test one climb, starting from 10x − 9.",
+  "Times x, that's ten x squared minus nine x.": "Times x, that's 10x² − 9x.",
+  "Swap, and we have twenty x minus ten, minus nine x. That's eleven x minus ten!": "Swap, and we have 20x − 10 − 9x. That's 11x − 10!",
+  "So x to the fiftieth leaves fifty x minus forty-nine.": "So x⁵⁰ leaves 50x − 49.",
+  "And x to the thirtieth leaves thirty x minus twenty-nine.": "And x³⁰ leaves 30x − 29.",
+  "Add the x parts first. Fifty x plus thirty x is eighty x.": "Add the x parts first. 50x + 30x is 80x.",
+  "Now take away forty-nine, then twenty-nine. That makes our number <short pause> NEGATIVE SEVENTY-EIGHT!": "Now take away 49, then 29. That makes our number NEGATIVE 78!",
+  "Let's call x minus one by a short name, t. So x is one plus t.": "Let's call x − 1 by a short name, t. So x is 1 + t.",
+  "And the whole divisor is just t squared!": "And the whole divisor is just t²!",
+  "Now x to the fiftieth is fifty brackets multiplied together. Each one holds one plus t.": "Now x⁵⁰ is 50 brackets multiplied together. Each one holds 1 + t.",
+  "From each bracket we pick the number one or the letter t. Then we add up every possible way.": "From each bracket we pick the number 1 or the letter t. Then we add up every possible way.",
+  "Pick the one every time, and we get just one.": "Pick the 1 every time, and we get just 1.",
+  "Pick t from a single bracket. There are fifty brackets to choose from, so that gives fifty t.": "Pick t from a single bracket. There are 50 brackets to choose from, so that gives 50t.",
+  "Every other way uses t at least twice, so t squared divides it. All of that drops out!": "Every other way uses t at least twice, so t² divides it. All of that drops out!",
+  "So the fiftieth power leaves one plus fifty t, and the thirtieth power leaves one plus thirty t.": "So x⁵⁰ leaves 1 + 50t, and x³⁰ leaves 1 + 30t.",
+  "Together, that's two plus eighty times t. But don't stop yet!": "Together, that's 2 + 80t. But don't stop yet!",
+  "Swap t back to x minus one. Eighty t is eighty x minus eighty.": "Swap t back to x − 1. 80t is 80x − 80.",
+  "Two minus eighty is negative seventy-eight. Same answer!": "2 − 80 is −78. Same answer!",
+  "Here's a quick check. When x is one, the divisor is zero.": "Here's a quick check. When x is 1, the divisor is 0.",
+  "So the powers must equal the remainder there. One plus one is two, so a plus b is two.": "So the powers must equal the remainder there. 1 + 1 is 2, so a + b is 2.",
+  "Choice D: two is a plus b together, not b alone.": "Choice D: 2 is a + b together, not b alone.",
+  "Choice A: negative eighty is what you'd get if you forgot to add the two.": "Choice A: −80 is what you'd get if you forgot to add the 2.",
+  "Choice B: negative seventy-nine is one minus eighty. That counts only one of the two ones.": "Choice B: −79 is 1 − 80. That counts only one of the two 1s.",
+  "Choice E: seventy-eight has a flipped sign. Eighty plus seventy-eight is far from two.": "Choice E: 78 has a flipped sign. 80 + 78 is far from 2.",
+  "Your turn! Now take x to the fortieth MINUS x to the tenth, with the same divisor.": "Your turn! Now take x⁴⁰ MINUS x¹⁰, with the same divisor.",
+  "The remainder is a x plus b again. What is b this time?": "The remainder is ax + b again. What is b this time?",
+  "The fortieth power leaves forty x minus thirty-nine. The tenth power leaves ten x minus nine.": "x⁴⁰ leaves 40x − 39. x¹⁰ leaves 10x − 9.",
+  "Subtract the x parts: forty x minus ten x is thirty x.": "Subtract the x parts: 40x − 10x is 30x.",
+  "Careful with the signs! Taking away negative nine means adding nine.": "Careful with the signs! Taking away −9 means adding 9.",
+  "Negative thirty-nine plus nine makes our number <short pause> NEGATIVE THIRTY!": "−39 + 9 makes our number NEGATIVE 30!",
+  "Quick check: when x is one, both sides are zero. It works!": "Quick check: when x is 1, both sides are 0. It works!",
+  "When you divide by the square of x minus one, let t be x minus one.": "When you divide by the square of x − 1, let t = x − 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Divide these giant powers, and the remainder hides a number called b.",
+    "Is that number positive or negative? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the question. We add x to the fiftieth and x to the thirtieth.",
+    "Then we divide that sum by x squared minus two x plus one.",
+    "The remainder is a x plus b. What is b?",
+    "Is it negative eighty, negative seventy-nine, negative seventy-eight, the number two, or positive seventy-eight?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "You know remainders. Seventeen is three fives, with two left over.",
+    "Same idea here: take out as many copies of the divisor as we can, and keep the leftover.",
+    "The leftover has no x squared, or we could take out more. We only want its plain number, b."
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "s1-swap",
+   "chapter": "Solution 1: Swap and climb",
+   "lines": [
+    "Let's start small. What does x squared leave?",
+    "It's one whole divisor, plus two x minus one.",
+    "Whole divisors don't change the remainder. So we can swap x squared for two x minus one."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "s1-climb",
+   "lines": [
+    "Now climb to x cubed. Multiply by x, and we get two x squared minus x.",
+    "Swap again: two x squared becomes four x minus two.",
+    "Take away the x, and three x minus two is left.",
+    "One more climb, and x to the fourth leaves four x minus three."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "s1-pattern",
+   "lines": [
+    "See the pattern? The power goes in front of x. Then we subtract one less than the power.",
+    "Will it last? Test one climb, starting from ten x minus nine.",
+    "Times x, that's ten x squared minus nine x.",
+    "Swap, and we have twenty x minus ten, minus nine x. That's eleven x minus ten!",
+    "The same steps work from any power, so the pattern never breaks."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "s1-answer",
+   "lines": [
+    "So x to the fiftieth leaves fifty x minus forty-nine.",
+    "And x to the thirtieth leaves thirty x minus twenty-nine.",
+    "Add the x parts first. Fifty x plus thirty x is eighty x.",
+    "Now take away forty-nine, then twenty-nine. That makes our number <short pause> NEGATIVE SEVENTY-EIGHT!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "s2-shift",
+   "chapter": "Solution 2: Rename it t",
+   "lines": [
+    "Here's a faster way. This divisor is a perfect square: x minus one, times itself.",
+    "Let's call x minus one by a short name, t. So x is one plus t.",
+    "And the whole divisor is just t squared!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "s2-pick",
+   "lines": [
+    "Now x to the fiftieth is fifty brackets multiplied together. Each one holds one plus t.",
+    "From each bracket we pick the number one or the letter t. Then we add up every possible way.",
+    "Pick the one every time, and we get just one.",
+    "Pick t from a single bracket. There are fifty brackets to choose from, so that gives fifty t.",
+    "Every other way uses t at least twice, so t squared divides it. All of that drops out!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "s2-back",
+   "lines": [
+    "So the fiftieth power leaves one plus fifty t, and the thirtieth power leaves one plus thirty t.",
+    "Together, that's two plus eighty times t. But don't stop yet!",
+    "Swap t back to x minus one. Eighty t is eighty x minus eighty.",
+    "Two minus eighty is negative seventy-eight. Same answer!",
+    "Pick this way when the divisor is a perfect square."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Here's a quick check. When x is one, the divisor is zero.",
+    "So the powers must equal the remainder there. One plus one is two, so a plus b is two.",
+    "Choice D: two is a plus b together, not b alone.",
+    "Choice A: negative eighty is what you'd get if you forgot to add the two.",
+    "Choice B: negative seventy-nine is one minus eighty. That counts only one of the two ones.",
+    "Choice E: seventy-eight has a flipped sign. Eighty plus seventy-eight is far from two."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now take x to the fortieth MINUS x to the tenth, with the same divisor.",
+    "The remainder is a x plus b again. What is b this time?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "The fortieth power leaves forty x minus thirty-nine. The tenth power leaves ten x minus nine.",
+    "Subtract the x parts: forty x minus ten x is thirty x.",
+    "Careful with the signs! Taking away negative nine means adding nine.",
+    "Negative thirty-nine plus nine makes our number <short pause> NEGATIVE THIRTY!",
+    "Quick check: when x is one, both sides are zero. It works!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When you divide by the square of x minus one, let t be x minus one.",
+    "Keep only the plain number and the t term. Then swap back to x.",
+    "You have got this!"
+   ],
+   "hold": 2
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "title": "When Does φ(n) Divide n? Count Them | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Thirty-one or ninety: which shares no factor with MORE of the numbers below it?",
+    "Take a guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's today's AMC 10-style question.",
+    "Phi of n counts the numbers from one to n that have no common factor with n, other than one.",
+    "For how many whole numbers n, from one to one hundred, does phi of n divide n?",
+    "Choice A: fifteen. B: sixteen. C: seventeen. D: twenty. E: twenty-five.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's call those numbers the strangers of n.",
+    "Twelve has four strangers: one, five, seven and eleven. So phi of twelve is four.",
+    "Four goes into twelve evenly, so twelve counts. We want every number n like that."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-share",
+   "chapter": "Solution 1: flip the fractions",
+   "hold": 0.5,
+   "lines": [
+    "Let's count strangers the fast way. Twelve is two times two times three.",
+    "Strike out the multiples of two. Half of the twelve numbers stay.",
+    "From those six, strike out the multiples of three: three and nine. Two thirds stay: four strangers!",
+    "Why a third again? Half of the multiples of three left with the evens, just like everyone else.",
+    "Each new prime that divides n strikes one in every p numbers still standing.",
+    "And the second two in twelve strikes nobody new. So what matters is WHICH primes are in n."
+   ]
+  },
+  {
+   "id": "sol1-guess",
+   "hold": 0.5,
+   "lines": [
+    "Back to our guess. Thirty-one is prime, so it strikes only itself. Thirty strangers!",
+    "Ninety has the primes two, three and five. Keep one over two, then two over three, then four over five.",
+    "That leaves only twenty-four strangers. Little thirty-one wins!"
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "hold": 1,
+   "lines": [
+    "Now, phi of n divides n when n over phi of n is a whole number.",
+    "Phi of n is n times those fractions. So when we divide, n cancels, and every fraction flips.",
+    "Two gives two over one. Three gives three over two, and so on.",
+    "Twelve gives two over one times three over two. That's three, a whole number!"
+   ]
+  },
+  {
+   "id": "sol1-twos",
+   "lines": [
+    "Every odd prime p sits over p minus one. That's even, so it puts a factor of two on the bottom.",
+    "To cancel those twos, we need twos on top. But the top is different primes, so it has at most ONE two.",
+    "So there's room for at most one odd prime, and only if two is there to help.",
+    "That leaves no primes, only two, or two with one odd prime p."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.5,
+   "lines": [
+    "No primes gives one, and two alone gives two. Both are whole!",
+    "With two and p, we get two p over p minus one.",
+    "Neighbors like p and p minus one share no factor except one. So p minus one must divide two.",
+    "It's even, so it has to be two. Then p is three, and six over two is three. Whole again!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.5,
+   "lines": [
+    "So n is one, or only twos, or twos AND threes. Let's list them.",
+    "The number one is its own only stranger. Phi of one is one, so it works.",
+    "Only twos: two, four, eight, sixteen, thirty-two and sixty-four. That's six numbers.",
+    "With both, n is six times a number up to sixteen that has no primes except two and three.",
+    "Six, twelve, eighteen, twenty-four, thirty-six, forty-eight, fifty-four, seventy-two and ninety-six. That's nine.",
+    "One plus six plus nine is <short pause> sixteen. The answer is B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: squeeze the ratio",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. If k is a stranger of n, then n minus k is one too. Strangers come in pairs!",
+    "Past two, no stranger is its own partner. So phi of n is even, and it can only divide an even n.",
+    "An even n loses at least half its numbers, so n over phi of n is at least two.",
+    "How big can it get? Two, three, five and seven multiply to two hundred ten, so n has at most three primes.",
+    "The biggest comes from two, three and five: fifteen over four. That's less than four!",
+    "So a whole ratio is two or three. Two means only the prime two. Three needs three over two from the odd primes.",
+    "The prime three does that alone. Without it, the best is five and seven: thirty-five over twenty-four. Too small!",
+    "Same sixteen numbers! Pick this way when n has a limit, so few ratios are possible."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, fifteen, is what you'd get if you forgot n equals one.",
+    "Choice C, seventeen, is what you'd get if you counted n equals one twice.",
+    "Choice D, twenty, lets in three, nine, twenty-seven and eighty-one. But phi of three is two, and two doesn't divide three.",
+    "Choice E, twenty-five, is what you'd get if the prime five could join in. But phi of ten is four, and four doesn't divide ten."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! For how many whole numbers n, from one hundred one to two hundred, does phi of n divide n?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and make your list!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1,
+   "lines": [
+    "Only twos: just one hundred twenty-eight.",
+    "Twos and threes: one hundred eight, one hundred forty-four, one hundred sixty-two and one hundred ninety-two.",
+    "One plus four makes five numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "The big idea: write n over phi of n as one fraction for each prime.",
+    "Each odd prime puts a two on the bottom, and the top has at most one two to cancel it.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Phi of n counts the numbers from one to n that have no common factor with n, other than one.": "φ(n) counts the numbers from 1 to n that have no common factor with n, other than 1.",
+  "For how many whole numbers n, from one to one hundred, does phi of n divide n?": "For how many whole numbers n, from 1 to 100, does φ(n) divide n?",
+  "Twelve has four strangers: one, five, seven and eleven. So phi of twelve is four.": "12 has 4 strangers: 1, 5, 7 and 11. So φ(12) = 4.",
+  "From those six, strike out the multiples of three: three and nine. Two thirds stay: four strangers!": "From those 6, strike out the multiples of 3: 3 and 9. Two thirds stay: 4 strangers!",
+  "Each new prime that divides n strikes one in every p numbers still standing.": "Each new prime p dividing n strikes 1 in every p numbers still standing.",
+  "Ninety has the primes two, three and five. Keep one over two, then two over three, then four over five.": "90 has the primes 2, 3 and 5. Keep 1/2, then 2/3, then 4/5.",
+  "Now, phi of n divides n when n over phi of n is a whole number.": "Now, φ(n) divides n when n/φ(n) is a whole number.",
+  "Phi of n is n times those fractions. So when we divide, n cancels, and every fraction flips.": "φ(n) is n times those fractions. So when we divide, n cancels, and every fraction flips.",
+  "Two gives two over one. Three gives three over two, and so on.": "2 gives 2/1. 3 gives 3/2, and so on.",
+  "Twelve gives two over one times three over two. That's three, a whole number!": "12 gives 2/1 × 3/2. That's 3, a whole number!",
+  "Every odd prime p sits over p minus one. That's even, so it puts a factor of two on the bottom.": "Every odd prime p sits over p − 1. That's even, so it puts a factor of 2 on the bottom.",
+  "To cancel those twos, we need twos on top. But the top is different primes, so it has at most ONE two.": "To cancel those 2s, we need 2s on top. But the top is different primes, so it has at most ONE 2.",
+  "That leaves no primes, only two, or two with one odd prime p.": "That leaves no primes, only 2, or 2 with one odd prime p.",
+  "With two and p, we get two p over p minus one.": "With 2 and p, we get 2p/(p − 1).",
+  "Neighbors like p and p minus one share no factor except one. So p minus one must divide two.": "Neighbors like p and p − 1 share no factor except 1. So p − 1 must divide 2.",
+  "It's even, so it has to be two. Then p is three, and six over two is three. Whole again!": "It's even, so it has to be 2. Then p = 3, and 6/2 = 3. Whole again!",
+  "The number one is its own only stranger. Phi of one is one, so it works.": "The number 1 is its own only stranger. φ(1) = 1, so it works.",
+  "One plus six plus nine is <short pause> sixteen. The answer is B!": "1 + 6 + 9 = 16. The answer is B!",
+  "Here's another way. If k is a stranger of n, then n minus k is one too. Strangers come in pairs!": "Here's another way. If k is a stranger of n, then n − k is one too. Strangers come in pairs!",
+  "Past two, no stranger is its own partner. So phi of n is even, and it can only divide an even n.": "Past 2, no stranger is its own partner. So φ(n) is even, and it can only divide an even n.",
+  "An even n loses at least half its numbers, so n over phi of n is at least two.": "An even n loses at least half its numbers, so n/φ(n) is at least 2.",
+  "The biggest comes from two, three and five: fifteen over four. That's less than four!": "The biggest comes from 2, 3 and 5: 15/4. That's less than 4!",
+  "So a whole ratio is two or three. Two means only the prime two. Three needs three over two from the odd primes.": "So a whole ratio is 2 or 3. Two means only the prime 2. Three needs 3/2 from the odd primes.",
+  "The prime three does that alone. Without it, the best is five and seven: thirty-five over twenty-four. Too small!": "The prime 3 does that alone. Without it, the best is 5 and 7: 35/24. Too small!",
+  "Choice A, fifteen, is what you'd get if you forgot n equals one.": "Choice A, 15, is what you'd get if you forgot n = 1.",
+  "Choice C, seventeen, is what you'd get if you counted n equals one twice.": "Choice C, 17, is what you'd get if you counted n = 1 twice.",
+  "Choice D, twenty, lets in three, nine, twenty-seven and eighty-one. But phi of three is two, and two doesn't divide three.": "Choice D, 20, lets in 3, 9, 27 and 81. But φ(3) = 2, and 2 doesn't divide 3.",
+  "Choice E, twenty-five, is what you'd get if the prime five could join in. But phi of ten is four, and four doesn't divide ten.": "Choice E, 25, is what you'd get if the prime 5 could join in. But φ(10) = 4, and 4 doesn't divide 10.",
+  "Your turn! For how many whole numbers n, from one hundred one to two hundred, does phi of n divide n?": "Your turn! For how many whole numbers n, from 101 to 200, does φ(n) divide n?",
+  "One plus four makes five numbers!": "1 + 4 makes 5 numbers!",
+  "The big idea: write n over phi of n as one fraction for each prime.": "The big idea: write n/φ(n) as one fraction for each prime.",
+  "Each odd prime puts a two on the bottom, and the top has at most one two to cancel it.": "Each odd prime puts a 2 on the bottom, and the top has at most one 2 to cancel it."
+ }
+}

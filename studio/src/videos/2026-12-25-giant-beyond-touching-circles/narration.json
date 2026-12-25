@@ -1,0 +1,183 @@
+{
+ "title": "One Giant Circle Touches Both 4 and 9",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Exactly two circles can touch both of these and the line.",
+    "One hides in the gap. How big is the giant?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style question. Circles with radii four and nine touch each other.",
+    "Both sit on the same line, on the same side of it.",
+    "A third circle, with radius greater than nine, sits there too. It touches the line and both circles.",
+    "What is the radius of the third circle?",
+    "Is it thirty-six over twenty-five, six, thirty-six over five, eighteen, or thirty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Touching from outside means the circles share just one point, with no overlap.",
+    "The third circle is bigger than the other two, so let's call it the giant. Its radius is r."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gap",
+   "chapter": "Solution 1: walk along the line",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Mark where the circles touch the line. Let's measure each walk between them.",
+    "Start with the nine and the four. Their centers are nine plus four, thirteen apart.",
+    "One center is nine above the line, the other is four above it. The height difference is five.",
+    "That makes a right triangle, with long side thirteen and one short side five.",
+    "Pythagoras: one hundred sixty-nine minus twenty-five is one hundred forty-four. So this walk is twelve."
+   ]
+  },
+  {
+   "id": "sol1-walks",
+   "hold": 0.6,
+   "lines": [
+    "Now the four and the giant. The centers are r plus four apart. The height difference is r minus four.",
+    "So the walk squared is the square of r plus four, minus the square of r minus four.",
+    "Multiply out. The r squareds cancel, and the sixteens cancel. Eight r plus eight r leaves sixteen r.",
+    "The square root of sixteen r is four times root r. That's the walk from the four to the giant.",
+    "The nine works the same way. Its walk squared is thirty-six r, so its walk is six times root r."
+   ]
+  },
+  {
+   "id": "sol1-side",
+   "hold": 0.6,
+   "lines": [
+    "Where does the giant sit? Six root r is longer than four root r, so it's farther from the nine.",
+    "Could it be between the two spots? Then both walks must fit inside the twelve.",
+    "But r is more than nine, so root r is more than three. Four root r is already more than twelve. Too long!",
+    "So the giant sits past the four. Along the line, the order is nine, four, giant."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "hold": 1.2,
+   "lines": [
+    "Now look at the long walk, from the nine to the giant. It's the twelve plus the walk from the four.",
+    "So six root r equals twelve plus four root r.",
+    "Take away four root r from both sides. Two root r equals twelve, so root r is six.",
+    "Careful, that's not r yet! Square it, and the radius is <short pause> thirty-six. That's choice E!",
+    "Let's check the giant and the four. The centers are forty apart, and the height difference is thirty-two.",
+    "The walk is four times six, twenty-four. And twenty-four, thirty-two, forty is a three, four, five triangle times eight!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: swap the roles",
+   "hold": 0.8,
+   "lines": [
+    "Here's a neat twist. The four sits in the gap between the nine and the giant!",
+    "Every walk follows one pattern: two, times the root of one radius, times the root of the other.",
+    "Why? For radii a and b, the square of a plus b, minus the square of a minus b, is always four a b.",
+    "The long walk is two times three times root r. The four splits it into two smaller walks.",
+    "Those are two times three times two, and two times two times root r.",
+    "Divide all three walks by two times two times three times root r.",
+    "That gives a flip rule: one over two equals one over root r, plus one over three.",
+    "One half minus one third is one sixth. Flip it: root r is six, so r is thirty-six again!",
+    "When would you pick this one? When three circles sit on one line and all touch each other."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Remember, the giant's radius is more than nine. That knocks out choices A, B and C right away!",
+    "Choice A, thirty-six over twenty-five, is the tiny circle in the gap. There, the two walks add up to twelve.",
+    "Choice B, six, is root r. That's stopping one step too early.",
+    "Choice C, thirty-six over five, is what you'd get if you flipped one over four minus one over nine.",
+    "The flip rule needs the roots, two and three, not the radii.",
+    "Choice D, eighteen, is half of four times nine. Then the walks differ by two root eighteen. That's under nine, not twelve!",
+    "Did you notice that four times nine is thirty-six? That's luck, not a rule. Let's test it!"
+   ]
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a bigger pair",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! Circles with radii thirty-six and one hundred touch each other, and both sit on a line.",
+    "A giant, bigger than both, touches the line and both circles from outside. What is its radius?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-a",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! The roots are six and ten. So the first walk is two times six times ten, one hundred twenty.",
+    "The walks to the giant are twenty root r and twelve root r. They differ by one hundred twenty.",
+    "So eight root r equals one hundred twenty, and root r is fifteen.",
+    "Square it, and the radius is two hundred twenty-five. Multiplying the radii would give three thousand six hundred!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "When touching circles sit on one line, the walk between their spots is two times root a times root b.",
+    "Find the order along the line first. Then the two short walks add up to the long one.",
+    "Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Is it thirty-six over twenty-five, six, thirty-six over five, eighteen, or thirty-six?": "Is it 36/25, 6, 36/5, 18, or 36?",
+  "Now the four and the giant. The centers are r plus four apart. The height difference is r minus four.": "Now the 4 and the giant. The centers are r + 4 apart. The height difference is r − 4.",
+  "So the walk squared is the square of r plus four, minus the square of r minus four.": "So the walk squared is (r + 4)² − (r − 4)².",
+  "Multiply out. The r squareds cancel, and the sixteens cancel. Eight r plus eight r leaves sixteen r.": "Multiply out. The r²s cancel, and the 16s cancel. 8r plus 8r leaves 16r.",
+  "The square root of sixteen r is four times root r. That's the walk from the four to the giant.": "The square root of 16r is 4 times √r. That's the walk from the 4 to the giant.",
+  "The nine works the same way. Its walk squared is thirty-six r, so its walk is six times root r.": "The 9 works the same way. Its walk squared is 36r, so its walk is 6 times √r.",
+  "Where does the giant sit? Six root r is longer than four root r, so it's farther from the nine.": "Where does the giant sit? 6√r is longer than 4√r, so it's farther from the 9.",
+  "But r is more than nine, so root r is more than three. Four root r is already more than twelve. Too long!": "But r is more than 9, so √r is more than 3. 4√r is already more than 12. Too long!",
+  "So six root r equals twelve plus four root r.": "So 6√r equals 12 plus 4√r.",
+  "Take away four root r from both sides. Two root r equals twelve, so root r is six.": "Take away 4√r from both sides. 2√r equals 12, so √r is 6.",
+  "The walk is four times six, twenty-four. And twenty-four, thirty-two, forty is a three, four, five triangle times eight!": "The walk is 4 × 6 = 24. And 24, 32, 40 is a 3, 4, 5 triangle times 8!",
+  "Why? For radii a and b, the square of a plus b, minus the square of a minus b, is always four a b.": "Why? For radii a and b, (a + b)² − (a − b)² is always 4ab.",
+  "The long walk is two times three times root r. The four splits it into two smaller walks.": "The long walk is 2 × 3 × √r. The 4 splits it into two smaller walks.",
+  "Those are two times three times two, and two times two times root r.": "Those are 2 × 3 × 2, and 2 × 2 × √r.",
+  "Divide all three walks by two times two times three times root r.": "Divide all three walks by 2 × 2 × 3 × √r.",
+  "That gives a flip rule: one over two equals one over root r, plus one over three.": "That gives a flip rule: 1/2 = 1/√r + 1/3.",
+  "One half minus one third is one sixth. Flip it: root r is six, so r is thirty-six again!": "1/2 minus 1/3 is 1/6. Flip it: √r is 6, so r is 36 again!",
+  "Choice A, thirty-six over twenty-five, is the tiny circle in the gap. There, the two walks add up to twelve.": "Choice A, 36/25, is the tiny circle in the gap. There, the two walks add up to 12.",
+  "Choice B, six, is root r. That's stopping one step too early.": "Choice B, 6, is √r. That's stopping one step too early.",
+  "Choice C, thirty-six over five, is what you'd get if you flipped one over four minus one over nine.": "Choice C, 36/5, is what you'd get if you flipped 1/4 − 1/9.",
+  "Choice D, eighteen, is half of four times nine. Then the walks differ by two root eighteen. That's under nine, not twelve!": "Choice D, 18, is half of 4 × 9. Then the walks differ by 2√18. That's under 9, not 12!",
+  "The walks to the giant are twenty root r and twelve root r. They differ by one hundred twenty.": "The walks to the giant are 20√r and 12√r. They differ by 120.",
+  "So eight root r equals one hundred twenty, and root r is fifteen.": "So 8√r equals 120, and √r is 15.",
+  "Square it, and the radius is two hundred twenty-five. Multiplying the radii would give three thousand six hundred!": "Square it, and the radius is 225. Multiplying the radii would give 3600!",
+  "When touching circles sit on one line, the walk between their spots is two times root a times root b.": "When touching circles sit on one line, the walk between their spots is 2 × √a × √b."
+ }
+}

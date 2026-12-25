@@ -1,0 +1,210 @@
+{
+ "title": "Round Down First or Last: Same Sum? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The tempting answer is one over four. It's wrong, and this picture shows why.": "The tempting answer is 1/4. It's wrong, and this picture shows why.",
+  "Two numbers, x and y, are chosen independently, at random, from zero to one.": "Two numbers, x and y, are chosen independently, at random, from 0 to 1.",
+  "We want the floor of two x plus two y to equal the floor of two x, plus the floor of two y.": "We want ⌊2x + 2y⌋ to equal ⌊2x⌋ + ⌊2y⌋.",
+  "Think of two x and two y as money. The floor keeps only the whole dollars.": "Think of 2x and 2y as money. The floor keeps only the whole dollars.",
+  "Add one dollar thirty and one dollar forty. The floor is two, and one plus one is two. It works!": "$1.30 + $1.40 = $2.70. The floor is 2, and 1 + 1 = 2. It works!",
+  "Add eighty cents and sixty cents. The floor is one, but zero plus zero is zero. It fails!": "$0.80 + $0.60 = $1.40. The floor is 1, but 0 + 0 = 0. It fails!",
+  "Welcome back! Look at the cents left over. Thirty and forty stay under a dollar, so that works.": "Welcome back! Look at the cents left over. 30 and 40 stay under a dollar, so that works.",
+  "But eighty and sixty make an extra dollar, and that breaks the rule.": "But 80 and 60 make an extra dollar, and that breaks the rule.",
+  "So the floor rule really says: the two leftovers add up to LESS than one.": "So the floor rule really says: the two leftovers add up to LESS than 1.",
+  "The square has area one, so our chance is the AREA of the winning spots.": "The square has area 1, so our chance is the AREA of the winning spots.",
+  "When x is one half, two x reaches one. The same goes for y. So let's cut the square there.": "When x is 1/2, 2x reaches 1. The same goes for y. So let's cut the square there.",
+  "In the bottom left square, both floors are zero, so the leftovers are two x and two y.": "In the bottom left square, both floors are 0, so the leftovers are 2x and 2y.",
+  "Their sum is less than one when x plus y is less than one half. That's this triangle.": "Their sum is less than 1 when x + y < 1/2. That's this triangle.",
+  "The leftovers restart at each square's own corner. So we get the same triangle, four times!": "The leftovers restart at each square's own corner. So we get the same triangle, four times!",
+  "Each triangle has two legs of one half, so its area is one over eight.": "Each triangle has two legs of 1/2, so its area is 1/8.",
+  "Next, the second rule. Since y is at most double x, we stay under this steep line.": "Next, the second rule. Since y is at most 2x, we stay under this steep line.",
+  "Bottom left first. On the steep line, y is two x. On the long side, x plus y is one half.": "Bottom left first. On the steep line, y = 2x. On the long side, x + y = 1/2.",
+  "Where they cross, three x is one half. So x is one over six.": "Where they cross, 3x = 1/2. So x = 1/6.",
+  "The gentle line is the mirror image. There, y is one over six, so x is two over six.": "The gentle line is the mirror image. There, y = 1/6, so x = 2/6.",
+  "So the cuts are at one sixth and two sixths, and the side ends at three sixths. Three EQUAL parts!": "So the cuts are at 1/6 and 2/6, and the side ends at 3/6. Three EQUAL parts!",
+  "On the left edge, x is one half, so the line is one over four high.": "On the left edge, x = 1/2, so the line is 1/4 high.",
+  "On the long side, x plus y is one, and x is double y. So y is one third, and x is two thirds.": "On the long side, x + y = 1 and x = 2y. So y = 1/3 and x = 2/3.",
+  "Turn your head sideways! The base is one over four, and the height is two thirds minus one half.": "Turn your head sideways! The base is 1/4, and the height is 2/3 − 1/2.",
+  "So the height is one sixth, and the area is one over forty-eight. That's a sixth of the whole triangle.": "So the height is 1/6, and the area is 1/48. That's 1/6 of the whole triangle.",
+  "At the top right, two corners sit exactly ON our lines. So the WHOLE triangle fits in the wedge!": "At the top right, two corners sit exactly ON our lines. So the WHOLE triangle fits in the wedge!",
+  "Add them up: one third, plus one sixth, plus one sixth, plus one. That's five thirds.": "Add them up: 1/3 + 1/6 + 1/6 + 1. That's 5/3.",
+  "Five thirds of one over eight is <short pause> five over twenty-four, choice B!": "5/3 of 1/8 is 5/24, choice B!",
+  "The bottom left piece is a square of four, minus corners of one, one, and one half. That's one and a half.": "The bottom left piece is a square of 4, minus corners of 1, 1 and 1/2. That's 1 1/2.",
+  "Each side piece has base one and a half, and height one. That's three quarters of a box, twice.": "Each side piece has base 1 1/2 and height 1. That's 3/4 of a box, twice.",
+  "The top right triangle has two legs of three. That's four and a half boxes.": "The top right triangle has two legs of 3. That's 4 1/2 boxes.",
+  "All together, seven and a half boxes out of thirty-six. That's five over twenty-four again!": "All together, 7 1/2 boxes out of 36. That's 5/24 again!",
+  "Choice C, one over four, is a half times a half, the chance that each rule holds alone.": "Choice C, 1/4, is 1/2 × 1/2, the chance that each rule holds alone.",
+  "Choice E, one over two, forgets the wedge. Choice A, one over eight, is only the top right triangle.": "Choice E, 1/2, forgets the wedge. Choice A, 1/8, is only the top right triangle.",
+  "Choice D, seven over twenty-four, is what you'd get from the wedge spots that BREAK the floor rule.": "Choice D, 7/24, is what you'd get from the wedge spots that BREAK the floor rule.",
+  "At the bottom left, four x is one half. The cuts are at x equals one over eight, and three over eight.": "At the bottom left, 4x = 1/2. The cuts are at x = 1/8 and x = 3/8.",
+  "So the wedge keeps the middle half of that triangle. That's one over sixteen.": "So the wedge keeps the middle half of that triangle. That's 1/16.",
+  "The bottom right piece has base one third and height one over four. That's one over twenty-four.": "The bottom right piece has base 1/3 and height 1/4. That's 1/24.",
+  "Its mirror partner matches, and the top right still wins completely: one over eight.": "Its mirror partner matches, and the top right still wins completely: 1/8.",
+  "Over forty-eight: three, plus two, plus two, plus six. That's <short pause> thirteen over forty-eight!": "Over 48: 3 + 2 + 2 + 6. That's 13/48!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The tempting answer is one over four. It's wrong, and this picture shows why."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Two numbers, x and y, are chosen independently, at random, from zero to one.",
+    "The floor of a number rounds it down to a whole number.",
+    "We want the floor of two x plus two y to equal the floor of two x, plus the floor of two y.",
+    "And y must be at least half of x, and at most double x. What's the chance of both?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Think of two x and two y as money. The floor keeps only the whole dollars.",
+    "Add one dollar thirty and one dollar forty. The floor is two, and one plus one is two. It works!",
+    "Add eighty cents and sixty cents. The floor is one, but zero plus zero is zero. It fails!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-leftovers",
+   "chapter": "Solution 1: draw both rules",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Look at the cents left over. Thirty and forty stay under a dollar, so that works.",
+    "But eighty and sixty make an extra dollar, and that breaks the rule.",
+    "So the floor rule really says: the two leftovers add up to LESS than one."
+   ]
+  },
+  {
+   "id": "sol1-map",
+   "hold": 0.6,
+   "lines": [
+    "Let's draw it, with x across and y up. Each spot in this square is one random pair.",
+    "The square has area one, so our chance is the AREA of the winning spots.",
+    "When x is one half, two x reaches one. The same goes for y. So let's cut the square there.",
+    "In the bottom left square, both floors are zero, so the leftovers are two x and two y.",
+    "Their sum is less than one when x plus y is less than one half. That's this triangle.",
+    "The leftovers restart at each square's own corner. So we get the same triangle, four times!",
+    "Each triangle has two legs of one half, so its area is one over eight."
+   ]
+  },
+  {
+   "id": "sol1-wedge",
+   "hold": 0.6,
+   "lines": [
+    "Next, the second rule. Since y is at most double x, we stay under this steep line.",
+    "And y is at least half of x, so we stay above this gentle line.",
+    "That leaves a wedge. We win where it covers a triangle."
+   ]
+  },
+  {
+   "id": "sol1-bottomleft",
+   "hold": 0.6,
+   "lines": [
+    "Bottom left first. On the steep line, y is two x. On the long side, x plus y is one half.",
+    "Where they cross, three x is one half. So x is one over six.",
+    "The gentle line is the mirror image. There, y is one over six, so x is two over six.",
+    "So the cuts are at one sixth and two sixths, and the side ends at three sixths. Three EQUAL parts!",
+    "Equal bases and the same height mean equal areas. The wedge keeps the middle third."
+   ]
+  },
+  {
+   "id": "sol1-sides",
+   "hold": 0.6,
+   "lines": [
+    "At the bottom right, only the gentle line cuts the triangle. We keep the piece above it.",
+    "On the left edge, x is one half, so the line is one over four high.",
+    "On the long side, x plus y is one, and x is double y. So y is one third, and x is two thirds.",
+    "Turn your head sideways! The base is one over four, and the height is two thirds minus one half.",
+    "So the height is one sixth, and the area is one over forty-eight. That's a sixth of the whole triangle.",
+    "The top left triangle is its mirror twin, so it keeps one sixth too."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.5,
+   "lines": [
+    "At the top right, two corners sit exactly ON our lines. So the WHOLE triangle fits in the wedge!",
+    "Add them up: one third, plus one sixth, plus one sixth, plus one. That's five thirds.",
+    "Five thirds of one over eight is <short pause> five over twenty-four, choice B!"
+   ]
+  },
+  {
+   "id": "sol2-grid",
+   "chapter": "Solution 2: a six by six grid",
+   "hold": 1.5,
+   "lines": [
+    "Here's another way, on graph paper. Stretch the square to six by six, so there are thirty-six boxes.",
+    "The bottom left piece is a square of four, minus corners of one, one, and one half. That's one and a half.",
+    "Each side piece has base one and a half, and height one. That's three quarters of a box, twice.",
+    "The top right triangle has two legs of three. That's four and a half boxes.",
+    "All together, seven and a half boxes out of thirty-six. That's five over twenty-four again!",
+    "Pick triangle parts when you spot equal pieces, and the grid when you'd rather measure."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice C, one over four, is a half times a half, the chance that each rule holds alone.",
+    "But these rules aren't independent. Inside the wedge, the floor rule works LESS than half the time.",
+    "Choice E, one over two, forgets the wedge. Choice A, one over eight, is only the top right triangle.",
+    "Choice D, seven over twenty-four, is what you'd get from the wedge spots that BREAK the floor rule."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a wider wedge",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! Same x and y, same floor rule, but a wider wedge.",
+    "Now y is at least one third of x, and at most triple x. What's the chance of both rules?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause here, and visit one triangle at a time!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.5,
+   "lines": [
+    "At the bottom left, four x is one half. The cuts are at x equals one over eight, and three over eight.",
+    "So the wedge keeps the middle half of that triangle. That's one over sixteen.",
+    "The bottom right piece has base one third and height one over four. That's one over twenty-four.",
+    "Its mirror partner matches, and the top right still wins completely: one over eight.",
+    "Over forty-eight: three, plus two, plus two, plus six. That's <short pause> thirteen over forty-eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "The big idea: turn each rule into a shape, then measure where the shapes overlap.",
+    "And floors add up perfectly when the leftovers make less than one whole.",
+    "Keep exploring!"
+   ]
+  }
+ ]
+}

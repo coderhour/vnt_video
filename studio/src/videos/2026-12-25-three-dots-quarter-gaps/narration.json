@@ -1,0 +1,180 @@
+{
+  "title": "Can 3 Random Points Keep 1/4 Apart? | AMC 10 Probability",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Three points are chosen at random, independently, on a segment of length one.": "Three points are chosen at random, independently, on a segment of length 1.",
+    "One over sixty-four, one over twenty-seven, one over sixteen, one over eight, or one over four?": "1/64, 1/27, 1/16, 1/8, or 1/4?",
+    "So what's the chance that one point lands in the left half? One over two.": "So what's the chance that one point lands in the left half? 1/2.",
+    "The three points are independent, so we multiply: one over two, three times.": "The three points are independent, so we multiply: 1/2 × 1/2 × 1/2.",
+    "That's <short pause> one over eight, choice D!": "That's 1/8, choice D!",
+    "Slide the triangles together, and they make a square with side three over four!": "Slide the triangles together, and they make a square with side 3/4!",
+    "Its area is nine over sixteen. That's over half, just like I said at the start.": "Its area is 9/16. That's over half, just like I said at the start.",
+    "The side is one, minus one quarter for each of the two gaps. That's one over two.": "The side is 1, minus one quarter for each of the two gaps. That's 1/2.",
+    "So the volume is one over two, cubed. One over eight again!": "So the volume is (1/2)³. That's 1/8 again!",
+    "Choice E, one over four, is one over two, squared. That multiplies for only two points.": "Choice E, 1/4, is (1/2)². That multiplies for only two points.",
+    "Choice A, one over sixty-four, is what you'd get if you took out three quarters, one per point.": "Choice A, 1/64, is what you'd get if you took out three quarters, one per point.",
+    "Choice C, one over sixteen, is a quarter times a quarter, one for each gap.": "Choice C, 1/16, is 1/4 × 1/4, one for each gap.",
+    "Choice B, one over twenty-seven, is one over three, cubed. That fits a bigger gap, a third.": "Choice B, 1/27, is (1/3)³. That fits a bigger gap, a third.",
+    "Your turn! Now FOUR points are chosen at random, independently, on a segment of length one.": "Your turn! Now FOUR points are chosen at random, independently, on a segment of length 1.",
+    "What's the probability that every two of them are more than one over nine apart?": "What's the probability that every two of them are more than 1/9 apart?",
+    "Take out one over nine for each gap. That's three over nine, or one third.": "Take out 1/9 for each gap. That's 3/9, or 1/3.",
+    "So all four points must land in the two thirds that's left.": "So all four points must land in the 2/3 that's left.",
+    "Multiply two over three, four times. That's <short pause> sixteen over eighty-one!": "Multiply 2/3 four times. That's 16/81!"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0,
+      "lines": [
+        "Two random points usually land over a quarter apart.",
+        "Add ONE more, and the chance crashes!"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Three points are chosen at random, independently, on a segment of length one.",
+        "What's the probability that every two of the points are more than a quarter apart?",
+        "One over sixty-four, one over twenty-seven, one over sixteen, one over eight, or one over four?",
+        "Hi, I'm Vantee."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.6,
+      "lines": [
+        "Let's picture a meter stick, one hundred centimeters long. A quarter of it is twenty-five.",
+        "Points at ten, forty-five and eighty-five win. The gaps are thirty-five and forty.",
+        "Points at ten, thirty and eighty-five lose. Ten and thirty are only twenty apart."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-gaps",
+      "chapter": "Solution 1: squeeze out the gaps",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! First, let's name the points by where they land: left, middle and right.",
+        "We only need to check neighbors. If both of those gaps are big enough, left to right is even bigger.",
+        "So a winning trio has more than twenty-five centimeters in EACH of its two gaps.",
+        "All of that is space the points must always leave empty. What if we squeeze it out?"
+      ]
+    },
+    {
+      "id": "sol1-squeeze",
+      "hold": 1,
+      "lines": [
+        "Take our winners: ten, forty-five and eighty-five.",
+        "Cut twenty-five out of the first gap. The middle and right points both slide left.",
+        "Now cut twenty-five out of the second gap. Only the right point slides.",
+        "We get ten, twenty and thirty-five. They're still in order, because each gap was MORE than twenty-five.",
+        "The right point moved fifty in all, so it can't end past fifty. Every winning trio fits in the left half!"
+      ]
+    },
+    {
+      "id": "sol1-back",
+      "hold": 1,
+      "lines": [
+        "Does it work backward? Let's test a crowded trio in the left half: twenty, twenty-one and twenty-two.",
+        "Put the gaps back. The middle point moves twenty-five, and the right point moves fifty.",
+        "Now they're at twenty, forty-six and seventy-two. Both gaps are twenty-six. A winner!",
+        "So every winning trio has one partner in the left half, and every left-half trio has one winner."
+      ]
+    },
+    {
+      "id": "sol1-answer",
+      "hold": 1.5,
+      "lines": [
+        "And sliding never stretches anything. So the winners take up just as much room as the left-half trios.",
+        "That means our chance equals the chance that all three points land in the left half.",
+        "So what's the chance that one point lands in the left half? One over two.",
+        "The three points are independent, so we multiply: one over two, three times.",
+        "That's <short pause> one over eight, choice D!"
+      ]
+    },
+    {
+      "id": "sol2-square",
+      "chapter": "Solution 2: see it as a shape",
+      "hold": 1,
+      "lines": [
+        "Want to SEE that sliding? Let's warm up with just two points.",
+        "The first point goes across, and the second goes up. Each spot in this square is one random pair.",
+        "Pairs that are too close fill a band along the diagonal. The winners are two corner triangles.",
+        "Slide the triangles together, and they make a square with side three over four!",
+        "Its area is nine over sixteen. That's over half, just like I said at the start."
+      ]
+    },
+    {
+      "id": "sol2-cube",
+      "hold": 1.5,
+      "lines": [
+        "Now add the third point as the height. The square becomes a cube.",
+        "Three points can land in six different orders, so the winners form six matching pieces.",
+        "Slide out the two gaps in each piece, and the six pieces fit together into a smaller cube.",
+        "The side is one, minus one quarter for each of the two gaps. That's one over two.",
+        "So the volume is one over two, cubed. One over eight again!",
+        "Use the squeeze when you want speed. Use the shape when you want to see why it works."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.8,
+      "lines": [
+        "Choice E, one over four, is one over two, squared. That multiplies for only two points.",
+        "Choice A, one over sixty-four, is what you'd get if you took out three quarters, one per point.",
+        "But three points have only TWO gaps between them. Count the gaps, not the points!",
+        "Choice C, one over sixteen, is a quarter times a quarter, one for each gap.",
+        "But a quarter is the length we take away, not the chance we're after.",
+        "Choice B, one over twenty-seven, is one over three, cubed. That fits a bigger gap, a third."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: four points",
+      "hold": 0.6,
+      "lines": [
+        "Your turn! Now FOUR points are chosen at random, independently, on a segment of length one.",
+        "What's the probability that every two of them are more than one over nine apart?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause here, and count the gaps first!"
+      ]
+    },
+    {
+      "id": "variant-sol",
+      "hold": 1.5,
+      "lines": [
+        "Four points in a row have three gaps between them.",
+        "Take out one over nine for each gap. That's three over nine, or one third.",
+        "So all four points must land in the two thirds that's left.",
+        "Multiply two over three, four times. That's <short pause> sixteen over eighty-one!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 2,
+      "lines": [
+        "The big idea: squeeze out the space the points must leave empty.",
+        "Then ask for the chance that every point lands in the length that's left.",
+        "See you at the next one!"
+      ]
+    }
+  ]
+}

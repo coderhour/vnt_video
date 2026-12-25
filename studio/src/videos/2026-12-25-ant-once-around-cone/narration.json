@@ -1,0 +1,105 @@
+{
+ "title": "Ant Around a Cone: Shortest Path?",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+   "An ant must get around this cone.",
+   "Over the tip, or around the side: which can be shorter? Guess now!"]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Here's the full puzzle. A cone has slant height six and base radius two.",
+   "Its tip is V. Point A is on the edge of the base, and M is the midpoint of V A.",
+   "An ant walks on the curved surface from A, goes once all the way around, and stops at M.",
+   "What is the shortest possible length of its path?",
+   "Hi, I'm Vantee."]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "Slant height is measured along the side. So V to A is six, and V to M is half of that, three.",
+   "Straight up from A to M is only three. But that doesn't count: the ant must go all the way around."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-unroll", "chapter": "Solution 1: Unroll the cone", "hold": 0.8, "lines": [
+   "Curved paths are hard to measure. So let's cut the cone from V to A, and roll it out flat.",
+   "Every point on the base's edge is six from the tip. So we get a slice of a circle with radius six.",
+   "The slice's curved edge used to wrap around the base. That's two pi times two, or four pi.",
+   "A full circle of radius six is twelve pi around. Four pi is one third of that.",
+   "So our slice is one third of a circle, and its angle at V is one hundred twenty degrees.",
+   "Our cut went through A and M. So each one shows up twice, once on each straight edge.",
+   "Going once around means we start at A on one edge, and end at M on the OTHER edge."]},
+  {"id": "sol1-line", "hold": 0.6, "lines": [
+   "On flat paper, the shortest path is a straight line. And this line stays inside the slice.",
+   "Together with V, it makes a triangle. Two sides are six and three, with one hundred twenty degrees between them."]},
+  {"id": "sol1-measure", "hold": 1.2, "lines": [
+   "There's no right angle here. So let's build one! Stretch the line from M to V, out past the tip.",
+   "Now drop a line from A straight down onto it. It lands at a right angle, at a point we'll call H.",
+   "A straight line is one hundred eighty degrees, so the angle next to our one hundred twenty is sixty degrees.",
+   "That makes this small triangle half of an equilateral triangle with side six. So V to H is three.",
+   "Pythagoras: A H squared is thirty-six minus nine, which is twenty-seven.",
+   "Now look at the BIG right triangle: A, H, M. Its bottom side is three plus three, six.",
+   "So the path squared is thirty-six plus twenty-seven. That's sixty-three.",
+   "Sixty-three is nine times seven, so the path is three root seven. That's choice C!"]},
+  {"id": "sol1-back", "hold": 1, "lines": [
+   "Over the tip is six plus three, nine, which is root eighty-one. So the loop wins! Did you guess it?",
+   "Roll the cone back up, and watch the ant. It climbs higher than M, then comes back down to it!"]},
+  {"id": "sol2", "chapter": "Solution 2: Squeeze the choices", "hold": 0.8, "lines": [
+   "Here's a quicker finish. Start with the same flat triangle: six, three, and one hundred twenty degrees.",
+   "The straight line is shorter than going from A to V to M. So the path is less than nine.",
+   "What if the angle at V were only ninety degrees? Then the path squared would be thirty-six plus nine, forty-five.",
+   "Open the angle wider, like a door, and the ends move farther apart. So ours is MORE than forty-five.",
+   "Nine squared is eighty-one. So the path squared is between forty-five and eighty-one.",
+   "Now square the choices: twenty-seven, forty-five, sixty-three, eighty-one, and one hundred eight.",
+   "Only sixty-three is strictly between them. It's choice C again!",
+   "Squeezing is great when you have choices. With no choices, build the right triangle."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1, "lines": [
+   "Choice D, nine, goes up to the tip and down to M. Cutting straight across the slice is shorter.",
+   "Choice B, three root five, uses Pythagoras on six and three. But the angle at V isn't a right angle.",
+   "Choice A, three root three, is what you'd get with sixty degrees at V. That's the angle NEXT to the slice.",
+   "Choice E, six root three, goes all the way back to A. Our ant stops at M."]},
+  {"id": "variant", "chapter": "Your turn: a taller cone", "hold": 0.5, "lines": [
+   "Your turn! A taller cone has slant height eight, and its base radius is still two.",
+   "Again, the ant starts at A, goes once around, and stops at M, the midpoint of V A.",
+   "What's its shortest path now?"]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause the video and work it out!"]},
+  {"id": "variant-answer", "hold": 1.2, "lines": [
+   "The base is still four pi around. But a full circle of radius eight is sixteen pi.",
+   "Four pi is one quarter of that. So this slice has an angle of ninety degrees at V!",
+   "V to A is eight, and V to M on the other edge is four.",
+   "This time, Pythagoras works right away: sixty-four plus sixteen is eighty.",
+   "Eighty is sixteen times five, so the shortest path is four root five!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.2, "lines": [
+   "To go around a cone, cut it and roll it flat. Compare the base with the full circle to get the angle.",
+   "If that angle is less than one hundred eighty degrees, the shortest path is one straight line.",
+   "Now go try the variant again without me!"]}
+ ],
+ "captions": {
+  "Slant height is measured along the side. So V to A is six, and V to M is half of that, three.": "Slant height is measured along the side. So VA is 6, and VM is half of that, 3.",
+  "Its tip is V. Point A is on the edge of the base, and M is the midpoint of V A.": "Its tip is V. Point A is on the edge of the base, and M is the midpoint of VA.",
+  "Straight up from A to M is only three. But that doesn't count: the ant must go all the way around.": "Straight up from A to M is only 3. But that doesn't count: the ant must go all the way around.",
+  "The slice's curved edge used to wrap around the base. That's two pi times two, or four pi.": "The slice's curved edge used to wrap around the base. That's 2π × 2, or 4π.",
+  "A full circle of radius six is twelve pi around. Four pi is one third of that.": "A full circle of radius 6 is 12π around. 4π is one third of that.",
+  "So our slice is one third of a circle, and its angle at V is one hundred twenty degrees.": "So our slice is one third of a circle, and its angle at V is 120°.",
+  "Together with V, it makes a triangle. Two sides are six and three, with one hundred twenty degrees between them.": "Together with V, it makes a triangle. Two sides are 6 and 3, with 120° between them.",
+  "A straight line is one hundred eighty degrees, so the angle next to our one hundred twenty is sixty degrees.": "A straight line is 180°, so the angle next to our 120° is 60°.",
+  "That makes this small triangle half of an equilateral triangle with side six. So V to H is three.": "That makes this small triangle half of an equilateral triangle with side 6. So VH is 3.",
+  "Pythagoras: A H squared is thirty-six minus nine, which is twenty-seven.": "Pythagoras: AH² is 36 − 9, which is 27.",
+  "Now look at the BIG right triangle: A, H, M. Its bottom side is three plus three, six.": "Now look at the big right triangle: A, H, M. Its bottom side is 3 + 3, 6.",
+  "So the path squared is thirty-six plus twenty-seven. That's sixty-three.": "So the path squared is 36 + 27. That's 63.",
+  "Sixty-three is nine times seven, so the path is three root seven. That's choice C!": "63 is 9 × 7, so the path is 3√7. That's choice C!",
+  "Over the tip is six plus three, nine, which is root eighty-one. So the loop wins! Did you guess it?": "Over the tip is 6 + 3 = 9, which is √81. So the loop wins! Did you guess it?",
+  "Here's a quicker finish. Start with the same flat triangle: six, three, and one hundred twenty degrees.": "Here's a quicker finish. Start with the same flat triangle: 6, 3, and 120°.",
+  "What if the angle at V were only ninety degrees? Then the path squared would be thirty-six plus nine, forty-five.": "What if the angle at V were only 90°? Then the path squared would be 36 + 9 = 45.",
+  "Open the angle wider, like a door, and the ends move farther apart. So ours is MORE than forty-five.": "Open the angle wider, like a door, and the ends move farther apart. So ours is more than 45.",
+  "Nine squared is eighty-one. So the path squared is between forty-five and eighty-one.": "9² is 81. So the path squared is between 45 and 81.",
+  "Now square the choices: twenty-seven, forty-five, sixty-three, eighty-one, and one hundred eight.": "Now square the choices: 27, 45, 63, 81, and 108.",
+  "Only sixty-three is strictly between them. It's choice C again!": "Only 63 is strictly between them. It's choice C again!",
+  "Choice B, three root five, uses Pythagoras on six and three. But the angle at V isn't a right angle.": "Choice B, 3√5, uses Pythagoras on 6 and 3. But the angle at V isn't a right angle.",
+  "Choice A, three root three, is what you'd get with sixty degrees at V. That's the angle NEXT to the slice.": "Choice A, 3√3, is what you'd get with 60° at V. That's the angle next to the slice.",
+  "Choice E, six root three, goes all the way back to A. Our ant stops at M.": "Choice E, 6√3, goes all the way back to A. Our ant stops at M.",
+  "Again, the ant starts at A, goes once around, and stops at M, the midpoint of V A.": "Again, the ant starts at A, goes once around, and stops at M, the midpoint of VA.",
+  "The base is still four pi around. But a full circle of radius eight is sixteen pi.": "The base is still 4π around. But a full circle of radius 8 is 16π.",
+  "Four pi is one quarter of that. So this slice has an angle of ninety degrees at V!": "4π is one quarter of that. So this slice has a 90° angle at V!",
+  "This time, Pythagoras works right away: sixty-four plus sixteen is eighty.": "This time, Pythagoras works right away: 64 + 16 = 80.",
+  "Eighty is sixteen times five, so the shortest path is four root five!": "80 is 16 × 5, so the shortest path is 4√5!",
+  "If that angle is less than one hundred eighty degrees, the shortest path is one straight line.": "If that angle is less than 180°, the shortest path is one straight line."
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "title": "Can Ben Win All 10 Tokens? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Is Ben's chance above or below one in three? Guess now!": "Is Ben's chance above or below 1 in 3? Guess now!",
+  "Welcome back! Let's put Ben on a ladder. The rungs go from zero to ten, and he starts on rung three.": "Welcome back! Let's put Ben on a ladder. The rungs go from 0 to 10, and he starts on rung 3.",
+  "If he gets to ten, he wins it all. If he drops to zero, he's out.": "If he gets to 10, he wins it all. If he drops to 0, he's out.",
+  "Rung zero gets a zero, because he's out. Rung ten gets a one, because he has already won.": "Rung 0 gets a 0, because he's out. Rung 10 gets a 1, because he has already won.",
+  "The same thing happens at every rung from one to nine. So all the steps are equal!": "The same thing happens at every rung from 1 to 9. So all the steps are equal!",
+  "Ten equal steps lead from the bottom to the top. Together, they add up to one.": "10 equal steps lead from the bottom to the top. Together, they add up to 1.",
+  "So each step adds one over ten.": "So each step adds 1/10.",
+  "Ben starts three steps up. His chance is <short pause> three over ten! That's choice C.": "Ben starts 3 steps up. His chance is 3/10! That's choice C.",
+  "And that's a little below one in three. Did you guess it?": "And that's a little below 1 in 3. Did you guess it?",
+  "After another flip, the two becomes one or three. The four becomes three or five.": "After another flip, the 2 becomes 1 or 3. The 4 becomes 3 or 5.",
+  "Sooner or later, the game ends. Then Ben has ten tokens or zero tokens.": "Sooner or later, the game ends. Then Ben has 10 tokens or 0 tokens.",
+  "Say his chance of winning is p. Zero tokens add nothing, so his average at the end is ten times p.": "Say his chance of winning is p. 0 tokens add nothing, so his average at the end is 10 × p.",
+  "That average must still be three. So ten times p equals three, and p equals three over ten again!": "That average must still be 3. So 10 × p = 3, and p = 3/10 again!",
+  "Choice A, one over five, is the same as two over ten. That's Ana's chance, not Ben's.": "Choice A, 1/5, is the same as 2/10. That's Ana's chance, not Ben's.",
+  "Choice E, one over two, is Cal's chance: five over ten.": "Choice E, 1/2, is Cal's chance: 5/10.",
+  "It's also what you'd get from saying: the coin is fair, so the chance is fifty percent.": "It's also what you'd get from saying: the coin is fair, so the chance is 50 percent.",
+  "But one flip moves just one token. Ben is seven steps from winning, and only three steps from losing.": "But one flip moves just 1 token. Ben is 7 steps from winning, and only 3 steps from losing.",
+  "Choice D, one over three, is what you'd get if all three players were equally likely to win.": "Choice D, 1/3, is what you'd get if all 3 players were equally likely to win.",
+  "Choice B, nine over thirty-eight, is what you'd get if you used the squares of the token counts.": "Choice B, 9/38, is what you'd get if you used the squares of the token counts.",
+  "Then Ben's average would be ninety over thirty-eight. That's less than three, so it can't be right.": "Then Ben's average would be 90/38. That's less than 3, so it can't be right.",
+  "Your turn! Zoe has four tokens. On each fair flip, she wins one token or loses one token.": "Your turn! Zoe has 4 tokens. On each fair flip, she wins 1 token or loses 1 token.",
+  "This ladder goes from two to seven. Rung two gets a zero, and rung seven gets a one.": "This ladder goes from 2 to 7. Rung 2 gets a 0, and rung 7 gets a 1.",
+  "That makes five equal steps, so each step adds one over five.": "That makes 5 equal steps, so each step adds 1/5.",
+  "Zoe starts on rung four, two steps up. So her chance is <short pause> two over five!": "Zoe starts on rung 4, 2 steps up. So her chance is 2/5!",
+  "Let's check with the average. Seven times two over five is fourteen over five.": "Let's check with the average. 7 × 2/5 = 14/5.",
+  "Two times three over five is six over five. Together, that's twenty over five, or four. That matches the four tokens she started with!": "2 × 3/5 = 6/5. Together, that's 20/5, or 4. That matches the four tokens she started with!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Three players, ten tokens, one winner.",
+   "Is Ben's chance above or below one in three? Guess now!"]},
+  {"id": "question", "hold": 0.6, "lines": [
+   "Ana, Ben and Cal have two, three and five tokens.",
+   "In each round, two players who still have tokens are chosen at random. They flip a fair coin.",
+   "The loser gives one token to the winner. A player with no tokens is out.",
+   "The game ends when one player has all ten tokens. What is the probability that it's Ben?"]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "Hi, I'm Vantee.",
+   "We only need to follow Ben. He starts with three tokens.",
+   "If he gets to ten, he wins it all. If he drops to zero, he's out."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-ladder", "chapter": "Solution 1: Ben's ladder", "hold": 0.6, "lines": [
+   "Welcome back! Let's put Ben on a ladder. The rungs go from zero to ten, and he starts on rung three.",
+   "When Ben isn't chosen, he stays where he is. So we can skip those rounds.",
+   "When he is chosen, the coin is fair. He goes up one rung or down one rung, with equal chances.",
+   "And that's true no matter who he plays."]},
+  {"id": "sol1-ends", "hold": 0.5, "lines": [
+   "Now let's label each rung with Ben's chance of winning from there.",
+   "Rung zero gets a zero, because he's out. Rung ten gets a one, because he has already won.",
+   "But what goes on the rungs in between?"]},
+  {"id": "sol1-halfway", "hold": 0.8, "lines": [
+   "Look at rung three. The next flip takes him to rung two or rung four, half the time each.",
+   "So his chance on rung three is the average of the chances on rungs two and four.",
+   "An average of two numbers sits exactly halfway between them.",
+   "So the chance grows by the same amount from two to three as from three to four.",
+   "The same thing happens at every rung from one to nine. So all the steps are equal!"]},
+  {"id": "sol1-answer", "hold": 1, "lines": [
+   "Ten equal steps lead from the bottom to the top. Together, they add up to one.",
+   "So each step adds one over ten.",
+   "Ben starts three steps up. His chance is <short pause> three over ten! That's choice C.",
+   "And that's a little below one in three. Did you guess it?"]},
+  {"id": "sol2-average", "chapter": "Solution 2: follow the average", "hold": 0.6, "lines": [
+   "Here's a faster way. Say Ben plays many, many games. Let's track his average number of tokens.",
+   "He starts with three. After one flip, he has two or four, and the average is still three.",
+   "After another flip, the two becomes one or three. The four becomes three or five.",
+   "One, three, three and five add up to twelve. Divide by four, and the average is three again!",
+   "A fair flip never moves the average. Sitting out a round doesn't move it either."]},
+  {"id": "sol2-end", "hold": 1, "lines": [
+   "Sooner or later, the game ends. Then Ben has ten tokens or zero tokens.",
+   "Say his chance of winning is p. Zero tokens add nothing, so his average at the end is ten times p.",
+   "That average must still be three. So ten times p equals three, and p equals three over ten again!",
+   "Use the ladder when you want to see every step. Use the average when you want to be quick."]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+   "Choice A, one over five, is the same as two over ten. That's Ana's chance, not Ben's.",
+   "Choice E, one over two, is Cal's chance: five over ten.",
+   "It's also what you'd get from saying: the coin is fair, so the chance is fifty percent.",
+   "But one flip moves just one token. Ben is seven steps from winning, and only three steps from losing.",
+   "Choice D, one over three, is what you'd get if all three players were equally likely to win.",
+   "But then Ana's average would go from two tokens to more than three. Fair flips can't do that.",
+   "Choice B, nine over thirty-eight, is what you'd get if you used the squares of the token counts.",
+   "Then Ben's average would be ninety over thirty-eight. That's less than three, so it can't be right."]},
+  {"id": "variant", "chapter": "Your turn", "hold": 0.5, "lines": [
+   "Your turn! Zoe has four tokens. On each fair flip, she wins one token or loses one token.",
+   "She stops when she has seven tokens, or when she is down to two tokens.",
+   "What is the probability that she stops with seven tokens?"]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause here, and draw your own ladder. Watch where it starts!"]},
+  {"id": "variant-answer", "hold": 1, "lines": [
+   "This ladder goes from two to seven. Rung two gets a zero, and rung seven gets a one.",
+   "That makes five equal steps, so each step adds one over five.",
+   "Zoe starts on rung four, two steps up. So her chance is <short pause> two over five!",
+   "Let's check with the average. Seven times two over five is fourteen over five.",
+   "Two times three over five is six over five. Together, that's twenty over five, or four. That matches the four tokens she started with!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.2, "lines": [
+   "In a fair game, your average never changes, no matter how long you play.",
+   "So when one winner takes everything, your chance of winning is the share you start with.",
+   "Keep exploring!"]}
+ ]
+}

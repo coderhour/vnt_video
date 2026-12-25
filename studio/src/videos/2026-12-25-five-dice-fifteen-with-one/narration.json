@@ -1,0 +1,216 @@
+{
+ "title": "5 Dice, Sum 15: How Many Rolls Show a 1? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In how many outcomes is the sum fifteen, and at least one die shows a one?": "In how many outcomes is the sum 15, and at least one die shows a 1?",
+  "Outcomes are ordered, so one, two, three, four, five differs from five, four, three, two, one.": "Outcomes are ordered, so (1, 2, 3, 4, 5) differs from (5, 4, 3, 2, 1).",
+  "The five dice must add to fifteen, and at least one of them, maybe more, shows a one.": "The 5 dice must add to 15, and at least one of them, maybe more, shows a 1.",
+  "Welcome back! Let's count every roll that adds to fifteen, then take away the rolls without a one.": "Welcome back! Let's count every roll that adds to 15, then take away the rolls without a 1.",
+  "Every roll that's left has at least one die showing a one.": "Every roll that's left has at least one die showing a 1.",
+  "Two bars side by side? That die gets no extra dots, so it stays at one.": "Two bars side by side? That die gets no extra dots, so it stays at 1.",
+  "Pick them in order: fourteen times thirteen times twelve times eleven.": "Pick them in order: 14 × 13 × 12 × 11.",
+  "The bars look alike, so divide by the twenty-four ways to order them. That's one thousand one.": "The bars look alike, so divide by the 24 ways to order them. That's 1001.",
+  "Any of the five dice could go over. Five times seventy is three hundred fifty bad ways.": "Any of the 5 dice could go over. 5 × 70 is 350 bad ways.",
+  "One thousand one minus three hundred fifty is six hundred fifty-one rolls that add to fifteen.": "1001 − 350 is 651 rolls that add to 15.",
+  "Now count the rolls without a one. Every die shows two or more, so give each die two dots.": "Now count the rolls without a 1. Every die shows 2 or more, so give each die 2 dots.",
+  "Five dice, so five bad ways. That leaves one hundred twenty-one rolls without a one.": "5 dice, so 5 bad ways. That leaves 121 rolls without a 1.",
+  "Six hundred fifty-one minus one hundred twenty-one is <short pause> five hundred thirty! Choice C.": "651 − 121 is 530! Choice C.",
+  "Here's another way: sort the rolls by exactly how many dice show a one.": "Here's another way: sort the rolls by exactly how many dice show a 1.",
+  "First, exactly one die shows a one. It can be any of the five dice.": "First, exactly one die shows a 1. It can be any of the 5 dice.",
+  "Four dice, four ways each: sixteen bad ways. Eighty-four minus sixteen is sixty-eight.": "4 dice, 4 ways each: 16 bad ways. 84 − 16 is 68.",
+  "Five places for the one, times sixty-eight, is three hundred forty rolls.": "5 places for the 1, times 68, is 340 rolls.",
+  "Next, exactly two dice show a one. Five choices, then four, cut in half: ten pairs of dice.": "Next, exactly two dice show a 1. 5 choices, then 4, cut in half: 10 pairs of dice.",
+  "The other three dice add to thirteen, with no more ones. Let's make a list, biggest numbers first.": "The other 3 dice add to 13, with no more 1s. Let's make a list, biggest numbers first.",
+  "Six, five, two can be ordered six ways. So can six, four, three.": "6, 5, 2 can be ordered 6 ways. So can 6, 4, 3.",
+  "Five, five, three has only three orders, because the fives match. Same for five, four, four.": "5, 5, 3 has only 3 orders, because the 5s match. Same for 5, 4, 4.",
+  "That's eighteen in all. Ten pairs times eighteen is one hundred eighty rolls.": "That's 18 in all. 10 pairs times 18 is 180 rolls.",
+  "Three ones? The other two dice must both be sixes. Ten pairs of dice, so ten rolls.": "Three 1s? The other 2 dice must both be 6s. 10 pairs of dice, so 10 rolls.",
+  "Four ones would need an eleven on the last die, and five ones add to only five. Impossible!": "Four 1s would need an 11 on the last die, and five 1s add to only 5. Impossible!",
+  "Three hundred forty, plus one hundred eighty, plus ten is <short pause> five hundred thirty again!": "340 + 180 + 10 is 530 again!",
+  "Choice E, six hundred fifty-one, forgets to take away the rolls without a one.": "Choice E, 651, forgets to take away the rolls without a 1.",
+  "Choice A, one hundred twenty-one, counts the rolls without a one. That's the part we take away!": "Choice A, 121, counts the rolls without a 1. That's the part we take away!",
+  "Choice B, five hundred, is what you'd get if you left off the roll five, four, four.": "Choice B, 500, is what you'd get if you left off the roll 5, 4, 4.",
+  "Choice D, five hundred sixty, is what you'd get if you counted six orders of five, five, three, not three.": "Choice D, 560, is what you'd get if you counted six orders of 5, 5, 3, not three.",
+  "In how many outcomes is the sum twelve, and at least one die shows a one?": "In how many outcomes is the sum 12, and at least one die shows a 1?",
+  "One hundred sixty-five minus forty is one hundred twenty-five rolls that add to twelve.": "165 − 40 is 125 rolls that add to 12.",
+  "Without a one, each die gets two dots. Only four are left, so no die goes over: thirty-five ways.": "Without a 1, each die gets 2 dots. Only 4 are left, so no die goes over: 35 ways.",
+  "One hundred twenty-five minus thirty-five is <short pause> ninety!": "125 − 35 is 90!",
+  "To count rolls that show a one, count them all, then take away the rolls without a one.": "To count rolls that show a 1, count them all, then take away the rolls without a 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "The tempting answer is six hundred fifty-one. It's wrong!",
+    "It forgets about one little dot."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Five fair six-sided dice are rolled.",
+    "In how many outcomes is the sum fifteen, and at least one die shows a one?",
+    "Outcomes are ordered, so one, two, three, four, five differs from five, four, three, two, one.",
+    "Is it one hundred twenty-one, five hundred, five hundred thirty, five hundred sixty, or six hundred fifty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The five dice must add to fifteen, and at least one of them, maybe more, shows a one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-plan",
+   "chapter": "Solution 1: take away the rolls with no 1",
+   "lines": [
+    "Welcome back! Let's count every roll that adds to fifteen, then take away the rolls without a one.",
+    "Every roll that's left has at least one die showing a one."
+   ]
+  },
+  {
+   "id": "sol1-dots",
+   "lines": [
+    "Every die shows at least one dot. So give each die one dot first. Ten dots are left.",
+    "Line up the ten dots, and use four bars to split them among the five dice.",
+    "The first group goes to the first die, the next group to the second die, and so on.",
+    "Two bars side by side? That die gets no extra dots, so it stays at one."
+   ]
+  },
+  {
+   "id": "sol1-choose",
+   "lines": [
+    "Ten dots and four bars fill fourteen spots. Which four spots get the bars?",
+    "Pick them in order: fourteen times thirteen times twelve times eleven.",
+    "The bars look alike, so divide by the twenty-four ways to order them. That's one thousand one."
+   ]
+  },
+  {
+   "id": "sol1-cap",
+   "lines": [
+    "But wait! A die stops at six. It already has one dot, so it can take only five more.",
+    "Say one die takes six or more. Hand it six of the ten, and four dots are left to share.",
+    "Four dots and four bars fill eight spots. Pick four for the bars: seventy ways.",
+    "Any of the five dice could go over. Five times seventy is three hundred fifty bad ways.",
+    "Two dice can't both go over. That would take twelve extra dots, and we only have ten.",
+    "One thousand one minus three hundred fifty is six hundred fifty-one rolls that add to fifteen."
+   ]
+  },
+  {
+   "id": "sol1-no-ones",
+   "lines": [
+    "Now count the rolls without a one. Every die shows two or more, so give each die two dots.",
+    "Five dots are left. With four bars, that's nine spots. Pick four: one hundred twenty-six ways.",
+    "Now a die can take only four more. To go over, one die must grab all five dots.",
+    "Five dice, so five bad ways. That leaves one hundred twenty-one rolls without a one."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.5,
+   "lines": [
+    "Six hundred fifty-one minus one hundred twenty-one is <short pause> five hundred thirty! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-plan",
+   "chapter": "Solution 2: sort by how many 1s",
+   "lines": [
+    "Here's another way: sort the rolls by exactly how many dice show a one."
+   ]
+  },
+  {
+   "id": "sol2-one",
+   "lines": [
+    "First, exactly one die shows a one. It can be any of the five dice.",
+    "The other four dice add to fourteen. Give each of them two dots, and six dots are left.",
+    "Six dots and three bars fill nine spots. Pick three for the bars: eighty-four ways.",
+    "If one die takes five or more, hand it five. The last dot can go to any of the four dice.",
+    "Four dice, four ways each: sixteen bad ways. Eighty-four minus sixteen is sixty-eight.",
+    "Five places for the one, times sixty-eight, is three hundred forty rolls."
+   ]
+  },
+  {
+   "id": "sol2-two",
+   "lines": [
+    "Next, exactly two dice show a one. Five choices, then four, cut in half: ten pairs of dice.",
+    "The other three dice add to thirteen, with no more ones. Let's make a list, biggest numbers first.",
+    "Six, five, two can be ordered six ways. So can six, four, three.",
+    "Five, five, three has only three orders, because the fives match. Same for five, four, four.",
+    "That's eighteen in all. Ten pairs times eighteen is one hundred eighty rolls."
+   ]
+  },
+  {
+   "id": "sol2-rest",
+   "lines": [
+    "Three ones? The other two dice must both be sixes. Ten pairs of dice, so ten rolls.",
+    "Four ones would need an eleven on the last die, and five ones add to only five. Impossible!"
+   ]
+  },
+  {
+   "id": "sol2-total",
+   "lines": [
+    "Three hundred forty, plus one hundred eighty, plus ten is <short pause> five hundred thirty again!",
+    "When would you pick this one? When there are only a few cases, or to check your first answer."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, six hundred fifty-one, forgets to take away the rolls without a one.",
+    "Choice A, one hundred twenty-one, counts the rolls without a one. That's the part we take away!",
+    "Choice B, five hundred, is what you'd get if you left off the roll five, four, four.",
+    "Choice D, five hundred sixty, is what you'd get if you counted six orders of five, five, three, not three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Roll four fair dice this time. Order still counts.",
+    "In how many outcomes is the sum twelve, and at least one die shows a one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and watch out for dice that go over six!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: the answer",
+   "hold": 1.5,
+   "lines": [
+    "Give each die one dot. Eight dots and three bars fill eleven spots: one hundred sixty-five ways.",
+    "If a die takes six or more, give it exactly six. Two dots are left: ten ways. Four dice make forty.",
+    "One hundred sixty-five minus forty is one hundred twenty-five rolls that add to twelve.",
+    "Without a one, each die gets two dots. Only four are left, so no die goes over: thirty-five ways.",
+    "One hundred twenty-five minus thirty-five is <short pause> ninety!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To count rolls that show a one, count them all, then take away the rolls without a one.",
+    "And when you share out dots, check that no die goes over six.",
+    "Now try the four dice again without me. You have got this!"
+   ]
+  }
+ ]
+}

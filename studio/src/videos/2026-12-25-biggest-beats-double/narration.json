@@ -1,0 +1,209 @@
+{
+ "title": "3, 3, 4, 6: Does This Roll Win? | AMC 10 Dice Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A roll of two, two, four, five wins. Twice two is four, and five beats four.": "A roll of 2, 2, 4, 5 wins. Twice 2 is 4, and 5 beats 4.",
+  "But three, three, four, six loses. An exact double is not enough.": "But 3, 3, 4, 6 loses. An exact double is not enough.",
+  "Six times six times six times six is one thousand two hundred ninety-six rolls, all equally likely.": "6 × 6 × 6 × 6 = 1296 rolls, all equally likely.",
+  "Say the smallest is one. Twice one is two, so a losing roll has only ones and twos.": "Say the smallest is 1. Twice 1 is 2, so a losing roll has only 1s and 2s.",
+  "But one of those is all twos, and its smallest isn't one! Take it away, and fifteen are left.": "But one of those is all 2s, and its smallest isn't 1! Take it away, and 15 are left.",
+  "Next, the smallest is two. Twice two is four, so each die shows two, three or four.": "Next, the smallest is 2. Twice 2 is 4, so each die shows 2, 3 or 4.",
+  "Three choices, four times. Three to the fourth is eighty-one.": "Three choices, four times. 3⁴ is 81.",
+  "But a two must show up. Rolls with only threes and fours don't count here, and there are sixteen of those.": "But a 2 must show up. Rolls with only 3s and 4s don't count here, and there are 16 of those.",
+  "Now the smallest is three. Twice three is six, so each die can go from three all the way to six.": "Now the smallest is 3. Twice 3 is 6, so each die can go from 3 all the way to 6.",
+  "Four to the fourth is two hundred fifty-six. Take away the eighty-one rolls with only fours, fives and sixes.": "4⁴ is 256. Take away the 81 rolls with only 4s, 5s and 6s.",
+  "If the smallest is four, twice four is eight. But a die stops at six, so we have four, five and six.": "If the smallest is 4, twice 4 is 8. But a die stops at 6, so we have 4, 5 and 6.",
+  "Smallest five leaves two numbers, so that's fifteen. And smallest six is just one roll, all sixes.": "Smallest 5 leaves two numbers, so that's 15. And smallest 6 is just one roll, all 6s.",
+  "Divide the top and the bottom by forty-eight, and we get twenty over twenty-seven. Choice C!": "Divide the top and the bottom by 48, and we get 20/27. Choice C!",
+  "Here's a shorter way. Picture windows sliding along the numbers one to six.": "Here's a shorter way. Picture windows sliding along the numbers 1 to 6.",
+  "Each window starts at a number and stops at its double. One to two. Two to four. Three to six.": "Each window starts at a number and stops at its double. 1 to 2. 2 to 4. 3 to 6.",
+  "And what if the smallest is four, five or six? Those rolls already fit in the last window.": "And what if the smallest is 4, 5 or 6? Those rolls already fit in the last window.",
+  "The first two windows share only the number two. So one roll, all twos, was counted twice.": "The first two windows share only the number 2. So one roll, all 2s, was counted twice.",
+  "The last two windows share three and four. That's two choices, four times, so sixteen rolls.": "The last two windows share 3 and 4. That's two choices, four times, so 16 rolls.",
+  "Take away the one and the sixteen, and three hundred thirty-six rolls lose. It matches!": "Take away the 1 and the 16, and 336 rolls lose. It matches!",
+  "So nine hundred sixty rolls win, and that's twenty over twenty-seven again.": "So 960 rolls win, and that's 20/27 again.",
+  "Choice A, seven over twenty-seven, is the chance of LOSING. Don't forget the last step!": "Choice A, 7/27, is the chance of LOSING. Don't forget the last step!",
+  "Choice B, seven over twelve, is what you'd get if you rolled only THREE dice.": "Choice B, 7/12, is what you'd get if you rolled only THREE dice.",
+  "Choice D, five over six, would leave only two hundred sixteen losing rolls.": "Choice D, 5/6, would leave only 216 losing rolls.",
+  "But the window from three to six holds two hundred fifty-six all by itself. So D is too big!": "But the window from 3 to 6 holds 256 all by itself. So D is too big!",
+  "Choice E is even bigger. It's what you'd get if you skipped smallest two and smallest three.": "Choice E is even bigger. It's what you'd get if you skipped smallest 2 and smallest 3.",
+  "Three dice make six times six times six rolls. That's two hundred sixteen.": "Three dice make 6 × 6 × 6 rolls. That's 216.",
+  "Three times one is three, so the first window is one to three. Three cubed is twenty-seven.": "3 times 1 is 3, so the first window is 1 to 3. 3³ is 27.",
+  "Three times two is six, so the next window is two to six. Every later start fits inside it too.": "3 times 2 is 6, so the next window is 2 to 6. Every later start fits inside it too.",
+  "Five cubed is one hundred twenty-five. So we have two windows to count.": "5³ is 125. So we have 2 windows to count.",
+  "Both windows hold two and three. Two cubed is eight, so eight rolls were counted twice.": "Both windows hold 2 and 3. 2³ is 8, so 8 rolls were counted twice.",
+  "Twenty-seven plus one hundred twenty-five minus eight is one hundred forty-four losing rolls.": "27 + 125 − 8 = 144 losing rolls.",
+  "That leaves seventy-two winning rolls out of two hundred sixteen. The answer is one over three!": "That leaves 72 winning rolls out of 216. The answer is 1/3!",
+  "Largest six, smallest three. Is that MORE than twice?": "Largest 6, smallest 3. Is that MORE than twice?",
+  "No! Six is EXACTLY twice three.": "No! 6 is EXACTLY twice 3."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Largest six, smallest three. Is that MORE than twice?",
+    "No! Six is EXACTLY twice three."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the full question. Four fair six-sided dice are rolled.",
+    "What is the probability that the largest number is more than twice the smallest number?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's say a roll WINS if its largest number is more than twice its smallest.",
+    "A roll of two, two, four, five wins. Twice two is four, and five beats four.",
+    "But three, three, four, six loses. An exact double is not enough."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-plan",
+   "chapter": "Solution 1: sort by the smallest",
+   "lines": [
+    "First, how many rolls are there? Six choices for each of the four dice.",
+    "Six times six times six times six is one thousand two hundred ninety-six rolls, all equally likely.",
+    "Winning rolls come in many shapes. But a losing roll never goes past double its smallest number.",
+    "So let's count the losing rolls, then subtract. We'll sort them by their smallest number."
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "lines": [
+    "Say the smallest is one. Twice one is two, so a losing roll has only ones and twos.",
+    "Two choices for each of four dice give sixteen rolls.",
+    "But one of those is all twos, and its smallest isn't one! Take it away, and fifteen are left."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "lines": [
+    "Next, the smallest is two. Twice two is four, so each die shows two, three or four.",
+    "Three choices, four times. Three to the fourth is eighty-one.",
+    "But a two must show up. Rolls with only threes and fours don't count here, and there are sixteen of those.",
+    "Eighty-one minus sixteen is sixty-five."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-three",
+   "lines": [
+    "Now the smallest is three. Twice three is six, so each die can go from three all the way to six.",
+    "Four to the fourth is two hundred fifty-six. Take away the eighty-one rolls with only fours, fives and sixes.",
+    "That leaves one hundred seventy-five."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-rest",
+   "lines": [
+    "If the smallest is four, twice four is eight. But a die stops at six, so we have four, five and six.",
+    "That's three numbers again, and the smallest must show up again. So it's sixty-five again!",
+    "Smallest five leaves two numbers, so that's fifteen. And smallest six is just one roll, all sixes."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Add all six cases, and we get three hundred thirty-six losing rolls.",
+    "One thousand two hundred ninety-six minus three hundred thirty-six leaves nine hundred sixty winning rolls.",
+    "Divide the top and the bottom by forty-eight, and we get twenty over twenty-seven. Choice C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-windows",
+   "chapter": "Solution 2: three windows",
+   "lines": [
+    "Here's a shorter way. Picture windows sliding along the numbers one to six.",
+    "Each window starts at a number and stops at its double. One to two. Two to four. Three to six.",
+    "If all four dice fit in one window, the largest can't pass double the smallest. So the roll loses.",
+    "And what if the smallest is four, five or six? Those rolls already fit in the last window.",
+    "So every losing roll fits in at least one of these three windows. Let's count them!"
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "Count each window. We get sixteen, eighty-one, and two hundred fifty-six.",
+    "That adds up to three hundred fifty-three. But some rolls were counted twice!",
+    "The first two windows share only the number two. So one roll, all twos, was counted twice.",
+    "The last two windows share three and four. That's two choices, four times, so sixteen rolls.",
+    "The first and last windows share nothing."
+   ]
+  },
+  {
+   "id": "sol2-total",
+   "lines": [
+    "Take away the one and the sixteen, and three hundred thirty-six rolls lose. It matches!",
+    "So nine hundred sixty rolls win, and that's twenty over twenty-seven again.",
+    "Pick this way when each group is a range, and the ranges overlap only a little."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, seven over twenty-seven, is the chance of LOSING. Don't forget the last step!",
+    "Choice B, seven over twelve, is what you'd get if you rolled only THREE dice.",
+    "Choice D, five over six, would leave only two hundred sixteen losing rolls.",
+    "But the window from three to six holds two hundred fifty-six all by itself. So D is too big!",
+    "Choice E is even bigger. It's what you'd get if you skipped smallest two and smallest three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! This time, roll just three dice.",
+    "What is the probability that the largest number is more than THREE times the smallest number?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause here, and find the new windows!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Three dice make six times six times six rolls. That's two hundred sixteen.",
+    "Three times one is three, so the first window is one to three. Three cubed is twenty-seven.",
+    "Three times two is six, so the next window is two to six. Every later start fits inside it too.",
+    "Five cubed is one hundred twenty-five. So we have two windows to count.",
+    "Both windows hold two and three. Two cubed is eight, so eight rolls were counted twice.",
+    "Twenty-seven plus one hundred twenty-five minus eight is one hundred forty-four losing rolls.",
+    "That leaves seventy-two winning rolls out of two hundred sixteen. The answer is one over three!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Comparing the largest and the smallest? Fix the smallest, then see how far the rest can go.",
+    "And when winning is messy, count the losing rolls and subtract.",
+    "Keep exploring!"
+   ],
+   "hold": 2
+  }
+ ]
+}

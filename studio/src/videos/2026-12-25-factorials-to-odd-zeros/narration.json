@@ -1,0 +1,120 @@
+{
+ "title": "125 Factorials: Odd Zeros or Even?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "For how many integers n, from one to one hundred twenty-five, does n factorial end in an odd number of zeros?": "For how many integers n, from 1 to 125, does n! end in an odd number of zeros?",
+  "Is it fifty, fifty-one, fifty-five, sixty, or sixty-three?": "Is it 50, 51, 55, 60, or 63?",
+  "n factorial means one times two times three, all the way up to n.": "n! means 1 × 2 × 3, all the way up to n.",
+  "Five factorial is one hundred twenty. It ends in one zero, and one is odd. So five counts!": "5! is 120. It ends in 1 zero, and 1 is odd. So 5 counts!",
+  "Ten factorial ends in two zeros. Two is even, so ten doesn't count.": "10! ends in 2 zeros. 2 is even, so 10 doesn't count.",
+  "At n equals five, we pick up our first five. The count goes up to one.": "At n = 5, we pick up our first 5. The count goes up to 1.",
+  "So the count jumps from four right up to six. It skips five!": "So the count jumps from 4 right up to 6. It skips 5.",
+  "Up to there, twenty-five numbers are multiples of five, and each one brings a five.": "Up to there, 25 numbers are multiples of 5, and each one brings a five.",
+  "Multiples of twenty-five add five more, and one hundred twenty-five adds one more. That's thirty-one: odd!": "Multiples of 25 add 5 more, and 125 adds 1 more. That's 31: odd!",
+  "Five plus one is six. So moving ahead by twenty-five always adds six zeros.": "5 + 1 = 6. So moving ahead by 25 always adds 6 zeros.",
+  "Each odd step holds five numbers. Ten times five is fifty.": "Each odd step holds 5 numbers. 10 × 5 = 50.",
+  "From one to four, there's no five at all. That means zero zeros, and zero is even.": "From 1 to 4, there's no 5 at all. That means 0 zeros, and 0 is even.",
+  "Six, seven, eight and nine bring no new fives. So the count stays at one.": "6, 7, 8 and 9 bring no new fives. So the count stays at 1.",
+  "So far we have zero, one, two, three, four. Is five next?": "So far we have 0, 1, 2, 3, 4. Is 5 next?",
+  "Row one is zero, one, two, three, four. Row two is six, seven, eight, nine, ten.": "Row 1 is 0, 1, 2, 3, 4. Row 2 is 6, 7, 8, 9, 10.",
+  "Now find the odd counts. One and three, seven and nine, thirteen and fifteen.": "Now find the odd counts. 1 and 3, 7 and 9, 13 and 15.",
+  "Fifty plus one is fifty-one! That's choice B.": "50 + 1 = 51. That's choice B!",
+  "In row one, the odd counts are one and three. That's five to nine, and fifteen to nineteen: ten numbers.": "In row 1, the odd counts are 1 and 3. That's 5 to 9, and 15 to 19: 10 numbers.",
+  "Your turn! This time, n goes from one to fifty-seven.": "Your turn! This time, n goes from 1 to 57.",
+  "For how many of these does n factorial end in an odd number of zeros?": "For how many of these does n! end in an odd number of zeros?",
+  "Two full rows take us up to forty-nine. Ten from each row makes twenty.": "Two full rows take us up to 49. 10 from each row makes 20.",
+  "But we stop at fifty-seven! So we only get fifty-five, fifty-six and fifty-seven.": "But we stop at 57. So we only get 55, 56 and 57.",
+  "Twenty plus three is twenty-three!": "20 + 3 = 23"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+   "A printer types one factorial a day, up to day one hundred twenty-five.",
+   "How many of those pages end in an odd number of zeros?"
+  ]},
+  {"id": "question", "hold": 1, "lines": [
+   "Hi, I'm Vantee.",
+   "For how many integers n, from one to one hundred twenty-five, does n factorial end in an odd number of zeros?",
+   "Is it fifty, fifty-one, fifty-five, sixty, or sixty-three?"
+  ]},
+  {"id": "asked", "lines": [
+   "n factorial means one times two times three, all the way up to n.",
+   "Five factorial is one hundred twenty. It ends in one zero, and one is odd. So five counts!",
+   "Ten factorial ends in two zeros. Two is even, so ten doesn't count."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-fives", "chapter": "Solution 1: Climb the steps", "lines": [
+   "Where do zeros come from? Each zero at the end needs a ten, and ten is two times five.",
+   "A factorial always has enough twos to go around. So let's count just the fives.",
+   "From one to four, there's no five at all. That means zero zeros, and zero is even.",
+   "At n equals five, we pick up our first five. The count goes up to one.",
+   "Six, seven, eight and nine bring no new fives. So the count stays at one.",
+   "It only climbs at multiples of five. So from here on, each step is five numbers wide."
+  ]},
+  {"id": "sol1-jump", "lines": [
+   "So far we have zero, one, two, three, four. Is five next?",
+   "Careful! Twenty-five is five times five, so it brings TWO fives.",
+   "So the count jumps from four right up to six. It skips five!",
+   "The same double jump happens at fifty, seventy-five, and one hundred."
+  ]},
+  {"id": "sol1-list", "lines": [
+   "Let's make a list of every step, with five steps in each row.",
+   "Row one is zero, one, two, three, four. Row two is six, seven, eight, nine, ten.",
+   "Row three starts at twelve. Row four starts at eighteen. Row five starts at twenty-four.",
+   "The last step here is twenty-eight. It takes us up to one hundred twenty-four.",
+   "Now find the odd counts. One and three, seven and nine, thirteen and fifteen.",
+   "Then nineteen and twenty-one, twenty-five and twenty-seven. That's ten odd steps.",
+   "Each odd step holds five numbers. Ten times five is fifty."
+  ]},
+  {"id": "sol1-last", "hold": 1.5, "lines": [
+   "Are we done? Not yet! One number is still left: one hundred twenty-five.",
+   "It's five times five times five, so it brings THREE fives.",
+   "Twenty-eight plus three is thirty-one. That's odd, so one hundred twenty-five counts too.",
+   "Fifty plus one is fifty-one! That's choice B."
+  ]},
+  {"id": "sol2-six", "chapter": "Solution 2: Only odd or even", "lines": [
+   "Could we skip the long list? We only care about odd or even.",
+   "Say we move n ahead by twenty-five, and stay below one hundred twenty-five.",
+   "We pass five multiples of five. One of them is a multiple of twenty-five, with an extra five.",
+   "Five plus one is six. So moving ahead by twenty-five always adds six zeros.",
+   "Six is even! And adding an even number keeps odd counts odd, and even counts even.",
+   "So below one hundred twenty-five, the odd and even pattern repeats every twenty-five numbers."
+  ]},
+  {"id": "sol2-count", "hold": 1, "lines": [
+   "In row one, the odd counts are one and three. That's five to nine, and fifteen to nineteen: ten numbers.",
+   "That is five rows, up to one hundred twenty-four. Five times ten is fifty.",
+   "Then check one hundred twenty-five by itself.",
+   "Up to there, twenty-five numbers are multiples of five, and each one brings a five.",
+   "Multiples of twenty-five add five more, and one hundred twenty-five adds one more. That's thirty-one: odd!",
+   "So we get fifty-one again! For a long range, look for a pattern that repeats."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+   "Now the traps. Choice A, fifty, is what you'd get if you forgot one hundred twenty-five.",
+   "Choice C, fifty-five, is what you'd get if you gave the last step all five numbers. Only one is in range.",
+   "Choice D, sixty, is what you'd get if every step climbed by one, and you forgot the last number.",
+   "Then the odd counts would be one, three, five, up to twenty-three. That's twelve steps of five.",
+   "Choice E, sixty-three, is what you'd get if you counted the odd values of n. We want an odd number of ZEROS."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+   "Your turn! This time, n goes from one to fifty-seven.",
+   "For how many of these does n factorial end in an odd number of zeros?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause the video and give it a go!"
+  ]},
+  {"id": "variant-sol", "hold": 1.5, "lines": [
+   "Two full rows take us up to forty-nine. Ten from each row makes twenty.",
+   "Fifty brings two fives, so the count goes from ten to twelve. That's even, so this step is out.",
+   "Fifty-five brings one more five. Thirteen is odd, so this step counts.",
+   "But we stop at fifty-seven! So we only get fifty-five, fifty-six and fifty-seven.",
+   "Twenty plus three is twenty-three!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+   "The zero count only climbs at multiples of five. So count in steps, not one number at a time.",
+   "Watch for the bigger jumps, and always check where the last step ends.",
+   "Happy solving!"
+  ]}
+ ]
+}

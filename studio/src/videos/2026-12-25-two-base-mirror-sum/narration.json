@@ -1,0 +1,92 @@
+{
+ "title": "Palindromes in Base 3 AND Base 4?",
+ "fps": 30,
+ "captions": {
+   "Twenty-three and twenty-six start with a one worth sixteen. They end in three and two. Both are out.": "23 and 26 start with a 1 worth 16. They end in 3 and 2. Both are out.",
+   "From sixty-four up, the first digit counts the sixty-fours. Five more numbers have ends that don't match.": "From 64 up, the first digit counts the 64s. Five more numbers have ends that don't match.",
+   "Three of them fail. But one hundred thirty is two sixty-fours plus two, with two zeros in the middle!": "Three of them fail. But 130 is two 64s plus 2, with two zeros in the middle!",
+   "Our thirteen numbers from eighty-two up all have four digits in base four. So the rule works on them.": "Our 13 numbers from 82 up all have four digits in base 4. So the rule works on them.",
+   "Which positive integers less than fifty are palindromes in both base three and base five? Find their sum.": "Which positive integers less than 50 are palindromes in both base 3 and base 5? Find their sum.",
+   "Twenty-eight is one twenty-five plus three, so it's out. Twenty-six is one twenty-five plus one. It passes!": "28 is one 25 plus 3, so it's out. 26 is one 25 plus 1. It passes!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+    "Two robots count marbles, in base three and base four.",
+    "Do BOTH numbers read the same backwards?"]},
+  {"id": "question", "lines": [
+    "Here's the full question. Look at the positive integers less than two hundred.",
+    "Some read the same forwards and backwards in base three, and also in base four.",
+    "What is the sum of all of those?"]},
+  {"id": "asked", "lines": [
+    "Hi, I'm Vantee.",
+    "A number that reads the same both ways is a palindrome. Let's test the number five.",
+    "In base four, five is one four plus one. The two digits match. That's a palindrome!",
+    "In base three, five is one three plus two. The digits don't match. So five is out.",
+    "BOTH bases have to say yes. Then we add up the winners."]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"]},
+  {"id": "sol1-plan", "chapter": "Solution 1: list, then test", "lines": [
+    "Welcome back! Let's make a list of the base three palindromes, then test each one in base four.",
+    "Base three uses only the digits zero, one and two.",
+    "With one digit, we get one and two. With two matching digits, we get four and eight."]},
+  {"id": "sol1-three", "lines": [
+    "Three places are worth nine, three and one. The last digit copies the first, which can't be zero.",
+    "Ones on the outside make nine plus one. That's ten. Each step in the middle adds three.",
+    "Twos on the outside make twenty. Add threes again: twenty-three and twenty-six."]},
+  {"id": "sol1-four", "lines": [
+    "With four digits, the outside pair is twenty-seven plus one. The inside pair is nine plus three.",
+    "So start at twenty-eight and add twelve, twice. Then do the same from fifty-six."]},
+  {"id": "sol1-five", "lines": [
+    "With five digits, the outside pair is worth eighty-two, the inside pair thirty, and the middle nine.",
+    "Start at eighty-two and add nine, twice: ninety-one, then one hundred.",
+    "Add thirty to that whole row. Then add thirty once more.",
+    "Twos on the outside start at one hundred sixty-four. Only four of those stay under two hundred.",
+    "That's the whole list: twenty-nine numbers to test, instead of one hundred ninety-nine!"]},
+  {"id": "sol1-fours", "hold": 1, "lines": [
+    "Now for base four. A multiple of four always ends in zero there.",
+    "Read it backwards, and it would start with zero. No number does! So cross out the multiples of four.",
+    "Fourteen numbers are gone, including the whole four-digit row. Fifteen are left."]},
+  {"id": "sol1-ends", "lines": [
+    "One and two are single digits in base four, so they pass.",
+    "For the others, compare the two ends. The last digit is the remainder when you divide by four.",
+    "Ten is two fours plus two. It's a match! Thirteen is three fours plus one, so it's out.",
+    "Twenty-three and twenty-six start with a one worth sixteen. They end in three and two. Both are out.",
+    "From sixty-four up, the first digit counts the sixty-fours. Five more numbers have ends that don't match."]},
+  {"id": "sol1-last", "hold": 1.5, "lines": [
+    "Four numbers still have matching ends. Let's check their middle digits.",
+    "Three of them fail. But one hundred thirty is two sixty-fours plus two, with two zeros in the middle!",
+    "One, two, ten and one hundred thirty add up to one hundred forty-three. That's choice C!"]},
+  {"id": "sol2-five", "chapter": "Solution 2: the rule of five", "lines": [
+    "Can we test faster? Let's look inside a four-digit palindrome in base four.",
+    "The outside pair is sixty-four plus one: sixty-five. The inside pair is sixteen plus four: twenty.",
+    "Both are multiples of five. So EVERY four-digit palindrome in base four is a multiple of five!"]},
+  {"id": "sol2-use", "hold": 1.5, "lines": [
+    "Our thirteen numbers from eighty-two up all have four digits in base four. So the rule works on them.",
+    "Only one hundred, one hundred thirty and one hundred sixty are multiples of five.",
+    "One hundred and one hundred sixty are multiples of four, so they're out. One hundred thirty is left!",
+    "It passes, and the small numbers are quick to check. We get one hundred forty-three again.",
+    "Pick this way when the list is long. One rule can clear most of it."]},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+    "Choice A, one hundred thirty-three, is missing ten. But ten is a palindrome in both bases.",
+    "Choice B, one hundred forty-two, forgets the number one. A single digit is a palindrome too!",
+    "Choice D, one hundred fifty-three, is what you'd get if you added ten twice.",
+    "Choice E, two hundred seventy-three, is what you'd get if you added one hundred thirty twice.",
+    "A winner is on the list for both bases, but it's still one number. Add it once."]},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! Let's swap base four for base five, and stop before fifty.",
+    "Which positive integers less than fifty are palindromes in both base three and base five? Find their sum."]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Pause here, and use your base three list!"]},
+  {"id": "variant-sol", "hold": 1.5, "lines": [
+    "Twelve numbers on our base three list are less than fifty.",
+    "In base five, multiples of five end in zero. So ten, twenty and forty are out.",
+    "One, two and four are single digits in base five. They pass!",
+    "Eight, thirteen, sixteen and twenty-three have two digits in base five, and they never match.",
+    "Twenty-eight is one twenty-five plus three, so it's out. Twenty-six is one twenty-five plus one. It passes!",
+    "One plus two plus four plus twenty-six is thirty-three!"]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+    "Two rules at once? List the numbers that fit one rule, then test them with the other.",
+    "And cross out big groups first, like the multiples of four in base four.",
+    "See you at the next one!"]}
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "title": "Pair 1 to 10 So Every Sum Is Prime | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Ten dancers wear the numbers one to ten.": "10 dancers wear the numbers 1 to 10.",
+  "The numbers one to ten are split into five pairs, so that the two numbers in each pair add up to a prime.": "The numbers 1 to 10 are split into 5 pairs, so that the 2 numbers in each pair add up to a prime.",
+  "Welcome back! The smallest sum we can make is one plus two, and that's three.": "Welcome back! The smallest sum we can make is 1 + 2, and that's 3.",
+  "Case one: five dances with two. Now seven can take four, ten or six.": "Case 1: 5 dances with 2. Now 7 can take 4, 10 or 6.",
+  "If seven takes four, who dances with six? The twins refuse it, so number one must.": "If 7 takes 4, who dances with 6? The twins refuse it, so number 1 must.",
+  "If seven takes ten, number one takes six again, and the twins share four and eight. Two more ways.": "If 7 takes 10, number 1 takes 6 again, and the twins share 4 and 8. Two more ways.",
+  "If seven takes six, number one refuses eight, so it picks four or ten. Then the twins swap. That's four ways.": "If 7 takes 6, number 1 refuses 8, so it picks 4 or 10. Then the twins swap. That's 4 ways.",
+  "Two plus two plus four makes eight ways.": "2 + 2 + 4 = 8 ways.",
+  "Three even numbers are left. Number one refuses eight, so it picks one of the other two.": "3 even numbers are left. Number 1 refuses 8, so it picks one of the other two.",
+  "The twins refuse six, so number one takes it. Then the twins swap. Two ways each time, so four ways.": "The twins refuse 6, so number 1 takes it. Then the twins swap. 2 ways each time, so 4 ways.",
+  "Three times two times one is six ways. Four plus six makes ten ways.": "3 × 2 × 1 = 6 ways. 4 + 6 = 10 ways.",
+  "Eight plus eight plus ten is <short pause> twenty-six ways. Choice E!": "8 + 8 + 10 = 26 ways. Choice E!",
+  "Read down the columns. Six refuses three and nine. Eight refuses one and seven.": "Read down the columns. 6 refuses 3 and 9. Eight refuses 1 and 7.",
+  "Say five dances with six. Then eight picks three or nine. Two has three dancers left, but refuses seven.": "Say 5 dances with 6. Then 8 picks 3 or 9. Two has 3 dancers left, but refuses 7.",
+  "Say five dances with two. Then six picks one or seven, and eight picks three or nine.": "Say 5 dances with 2. Then 6 picks 1 or 7, and 8 picks 3 or 9.",
+  "Four and ten fill the last two spots in two ways. Two times two times two is eight.": "4 and 10 fill the last 2 spots in 2 ways. 2 × 2 × 2 = 8.",
+  "If six picks one, then two still refuses seven. Two times two is four ways. That's ten in all.": "If 6 picks 1, then 2 still refuses 7. 2 × 2 = 4 ways. That's 10 in all.",
+  "Eight plus eight plus ten is twenty-six. It matches!": "8 + 8 + 10 = 26. It matches!",
+  "Choice A, twelve, is four times three. That only counts how the twins can choose. The others matter too!": "Choice A, 12, is 4 × 3. That only counts how the twins can choose. The others matter too!",
+  "Your turn! Split the numbers one to eight into four pairs, so that every pair adds up to a prime.": "Your turn! Split the numbers 1 to 8 into 4 pairs, so that every pair adds up to a prime.",
+  "If seven takes four, let number one take two. Then three refuses six, so it takes eight, and five takes six. One way.": "If 7 takes 4, let number 1 take 2. Then 3 refuses 6, so it takes 8, and 5 takes 6. One way.",
+  "Or let number one take six. Then three and five share two and eight. Two more ways, so three.": "Or let number 1 take 6. Then 3 and 5 share 2 and 8. Two more ways, so 3.",
+  "If seven takes six, let number one take two. Then five refuses four, so it takes eight, and three takes four. One way.": "If 7 takes 6, let number 1 take 2. Then 5 refuses 4, so it takes 8, and 3 takes 4. One way.",
+  "Or let number one take four. Then three and five share two and eight. That makes three ways again.": "Or let number 1 take 4. Then 3 and 5 share 2 and 8. That makes 3 ways again.",
+  "Three plus three is <short pause> six ways!": "3 + 3 = 6 ways!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Ten dancers wear the numbers one to ten.",
+    "A pair can dance only if its two numbers add up to a prime."
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "The numbers one to ten are split into five pairs, so that the two numbers in each pair add up to a prime.",
+    "In how many ways can this be done? The order of the pairs does not matter.",
+    "Is it twelve, eighteen, twenty, twenty-four, or twenty-six?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Two and three can dance, because they add up to five, a prime.",
+    "One way means all ten dancers have a partner at the same time."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-parity",
+   "chapter": "Solution 1: Make a Grid",
+   "lines": [
+    "Welcome back! The smallest sum we can make is one plus two, and that's three.",
+    "Two is the only even prime, and it's too small. So every prime sum here is odd.",
+    "Odd plus odd is even, and even plus even is even. So each pair mixes an odd number with an even one."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-grid",
+   "lines": [
+    "Let's draw a grid. Odd numbers go down the side, and even numbers go across the top.",
+    "Each box holds a sum, an odd number from three to nineteen. Only nine and fifteen are not prime.",
+    "So cross out every nine and every fifteen. The open boxes are good pairs.",
+    "For one full dance, pick an open box in every row, and never use a column twice."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-plan",
+   "lines": [
+    "Rows five and seven have the fewest open boxes, only three each. Let's start with row five.",
+    "And look at rows three and nine. They match! Both allow two, four, eight and ten. Let's call them twins."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-case2",
+   "lines": [
+    "Case one: five dances with two. Now seven can take four, ten or six.",
+    "If seven takes four, who dances with six? The twins refuse it, so number one must.",
+    "The twins share eight and ten. They can swap, so that's two ways.",
+    "If seven takes ten, number one takes six again, and the twins share four and eight. Two more ways.",
+    "If seven takes six, number one refuses eight, so it picks four or ten. Then the twins swap. That's four ways.",
+    "Two plus two plus four makes eight ways."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-case6",
+   "lines": [
+    "Case two: five dances with six. Now seven takes four or ten.",
+    "Three even numbers are left. Number one refuses eight, so it picks one of the other two.",
+    "Then the twins swap, so that's four ways. Seven had two choices, so we get eight ways again!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-case8",
+   "lines": [
+    "Case three: five dances with eight. First, let seven take four or ten.",
+    "The twins refuse six, so number one takes it. Then the twins swap. Two ways each time, so four ways.",
+    "If seven takes six, then two, four and ten are left, and nobody left refuses any of them!",
+    "Three times two times one is six ways. Four plus six makes ten ways."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Eight plus eight plus ten is <short pause> twenty-six ways. Choice E!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-columns",
+   "chapter": "Solution 2: Pickiest Goes First",
+   "lines": [
+    "Here's a faster count. Let the even numbers be picky too!",
+    "Read down the columns. Six refuses three and nine. Eight refuses one and seven.",
+    "Two refuses only seven. Four and ten refuse only five, so they can go last."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "Say five dances with two. Then six picks one or seven, and eight picks three or nine.",
+    "Four and ten fill the last two spots in two ways. Two times two times two is eight.",
+    "Say five dances with six. Then eight picks three or nine. Two has three dancers left, but refuses seven.",
+    "So two has two choices, and then four and ten fill in. That's eight again.",
+    "Say five dances with eight. If six picks seven, nobody left refuses anybody. That's six ways.",
+    "If six picks one, then two still refuses seven. Two times two is four ways. That's ten in all."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-total",
+   "lines": [
+    "Eight plus eight plus ten is twenty-six. It matches!",
+    "When would you pick this one? When both sides have picky numbers, like six and eight here."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common Traps",
+   "lines": [
+    "Now the traps. Choice D, twenty-four, is what you'd get if you guessed eight ways for the third case too.",
+    "Choice C, twenty, is what you'd get if you missed the six ways with five and eight, seven and six.",
+    "Choice B, eighteen, counts the open boxes in the grid. Those are good pairs, not full dances.",
+    "Choice A, twelve, is four times three. That only counts how the twins can choose. The others matter too!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your Turn: A Variant",
+   "lines": [
+    "Your turn! Split the numbers one to eight into four pairs, so that every pair adds up to a prime.",
+    "In how many ways can you do it?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video now, and find the pickiest number first!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Seven and eight are the pickiest, with two choices each. Let's start with seven: it takes four or six.",
+    "If seven takes four, let number one take two. Then three refuses six, so it takes eight, and five takes six. One way.",
+    "Or let number one take six. Then three and five share two and eight. Two more ways, so three.",
+    "If seven takes six, let number one take two. Then five refuses four, so it takes eight, and three takes four. One way.",
+    "Or let number one take four. Then three and five share two and eight. That makes three ways again.",
+    "Three plus three is <short pause> six ways!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: a prime bigger than two is odd, so match odd numbers with even numbers.",
+    "Then let the pickiest number choose first, and count case by case.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

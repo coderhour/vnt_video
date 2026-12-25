@@ -1,0 +1,197 @@
+{
+ "title": "Steep or Shallow Cut? Smallest Triangle",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two lines go through one dot. Which one makes the smaller triangle?": "Two lines go through one dot. Which one makes the smaller triangle?",
+  "A line through P, the point three, one, meets the line y equals x at a point A in the first quadrant.": "A line through P = (3, 1) meets the line y = x at a point A in the first quadrant.",
+  "Its base is three and its height is three. One over two times three times three is four and a half.": "Its base is 3 and its height is 3. ½ × 3 × 3 = 4½.",
+  "Now the shallow line. From B at six, zero, go three left and one up to reach P.": "Now the shallow line. From B = (6, 0), go 3 left and 1 up to reach P.",
+  "Keep going, half as far again. We hit y equals x at height one and a half.": "Keep going, half as far again. We hit y = x at height 1½.",
+  "One over two times six times one and a half is four and a half. It's a tie!": "½ × 6 × 1½ = 4½. It's a tie!",
+  "B is on the ground and P is one high. So A must be two high.": "B is on the ground and P is 1 high. So A must be 2 high.",
+  "A is on y equals x, so A is the point two, two.": "A is on y = x, so A = (2, 2).",
+  "From A to P is one right, one down. Do it again, and B is four, zero.": "From A to P is 1 right, 1 down. Do it again, and B = (4, 0).",
+  "One over two times four times two is four. That beats four and a half!": "½ × 4 × 2 = 4. That beats 4½!",
+  "The turned piece has a flat top edge, but the line y equals x keeps climbing above it.": "The turned piece has a flat top edge, but the line y = x keeps climbing above it.",
+  "Half the base, times the height, is the area. So the area is h times m.": "Half the base, times the height, is the area. So the area is h × m.",
+  "Now join O to P. That cuts the triangle into two pieces.": "Now join O to P. That cuts the triangle into two pieces.",
+  "The bottom piece has base O B and height one, so that piece has area m.": "The bottom piece has base O B and height 1, so that piece has area m.",
+  "In the top piece, go straight left from P. We hit y equals x at the point one, one, two steps away.": "In the top piece, go straight left from P. We hit y = x at (1, 1), 2 steps away.",
+  "So the top piece is one over two times two times h. That's h!": "So the top piece is ½ × 2 × h. That's h!",
+  "The whole area is h plus m, and it's also h times m.": "The whole area is h + m, and it's also h × m.",
+  "Call the area T. Now build a square with side h plus m, so its side is T.": "Call the area T. Now build a square with side h + m, so its side is T.",
+  "Four rectangles, each h by m, fit inside, around a square hole.": "Four rectangles, each h by m, fit inside, around a square hole.",
+  "Each rectangle has area T. So T times T is at least four times T.": "Each rectangle has area T. So T × T is at least 4 × T.",
+  "When would you pick this one? When you can write one area in two ways.": "When would you pick this one? When you can write one area in two ways.",
+  "Now the traps. The steep and shallow lines tie at four and a half, but a line in between wins.": "Now the traps. The steep and shallow lines tie at 4½, but a line in between wins.",
+  "Choice B, six, is what you'd get if you added the base and height, four plus two.": "Choice B, 6, is what you'd get if you added the base and height, 4 + 2.",
+  "Choice C, eight, is what you'd get if you forgot the one over two.": "Choice C, 8, is what you'd get if you forgot the ½.",
+  "Choice D, nine, is the steep line's three times three. It forgets the one over two as well.": "Choice D, 9, is the steep line's 3 × 3. It forgets the ½ as well.",
+  "Choice E, twelve, is four times three. But that three is how far across P is, not a height.": "Choice E, 12, is 4 × 3. But that 3 is how far across P is, not a height.",
+  "Your turn! Now P is the point five, two.": "Your turn! Now P = (5, 2).",
+  "The line still meets y equals x at A, and the positive x-axis at B. What's the smallest area now?": "The line still meets y = x at A, and the positive x-axis at B. What's the smallest area now?",
+  "Make P the middle again. P is two high, so A is four high, at four, four.": "Make P the middle again. P is 2 high, so A is 4 high, at (4, 4).",
+  "From A to P is one right, two down. Do it again, and B is six, zero.": "From A to P is 1 right, 2 down. Do it again, and B = (6, 0).",
+  "One over two times six times four is twelve!": "½ × 6 × 4 = 12!",
+  "Check the steep line: one over two times five times five is twelve and a half. Twelve wins!": "Check the steep line: ½ × 5 × 5 = 12½. 12 wins!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two lines go through one dot. Which one makes the smaller triangle?",
+    "The steep one, or the shallow one? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "A line through P, the point three, one, meets the line y equals x at a point A in the first quadrant.",
+    "It meets the positive x-axis at B.",
+    "What is the smallest possible area of triangle O A B, where O is the origin?",
+    "Is it four, six, eight, nine, or twelve?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "P is nailed in place, but the line can swing around it.",
+    "Each swing moves A and B, so the triangle changes. We want the smallest one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-test",
+   "chapter": "Solution 1: Swing the line",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's test the steep line first. It goes straight up through P.",
+    "Its base is three and its height is three. One over two times three times three is four and a half.",
+    "Now the shallow line. From B at six, zero, go three left and one up to reach P.",
+    "Keep going, half as far again. We hit y equals x at height one and a half.",
+    "One over two times six times one and a half is four and a half. It's a tie!"
+   ]
+  },
+  {
+   "id": "sol1-middle",
+   "hold": 0.8,
+   "lines": [
+    "So let's try a line in between. Let's make P the exact middle of A B.",
+    "B is on the ground and P is one high. So A must be two high.",
+    "A is on y equals x, so A is the point two, two.",
+    "From A to P is one right, one down. Do it again, and B is four, zero.",
+    "One over two times four times two is four. That beats four and a half!"
+   ]
+  },
+  {
+   "id": "sol1-swing-right",
+   "hold": 0.8,
+   "lines": [
+    "But could another line do even better? Let's swing the top to the right.",
+    "We gain a piece at the top, and we lose a piece at the bottom.",
+    "Which piece is bigger? Give the lost piece a half turn around P.",
+    "P is the middle of A B, so B lands exactly on A.",
+    "The turned piece has a flat top edge, but the line y equals x keeps climbing above it.",
+    "So the lost piece fits inside the gained piece, with room to spare. The area grew!"
+   ]
+  },
+  {
+   "id": "sol1-swing-left",
+   "hold": 1.2,
+   "lines": [
+    "Now swing the top to the left. This time we lose the top piece and gain the bottom one.",
+    "Do the half turn again. A lands on B, and the lost piece fits inside the gained one.",
+    "Every other line is one of these two swings, so its triangle is bigger.",
+    "The smallest area is four. That's choice A!"
+   ]
+  },
+  {
+   "id": "sol2-pieces",
+   "chapter": "Solution 2: One area, two ways",
+   "hold": 0.6,
+   "lines": [
+    "Here's an algebra way. Let h be the height of A, and let m be half of the base O B.",
+    "Half the base, times the height, is the area. So the area is h times m.",
+    "Now join O to P. That cuts the triangle into two pieces.",
+    "The bottom piece has base O B and height one, so that piece has area m.",
+    "In the top piece, go straight left from P. We hit y equals x at the point one, one, two steps away.",
+    "That cut is the base of two small triangles, and their heights add up to h.",
+    "So the top piece is one over two times two times h. That's h!",
+    "The whole area is h plus m, and it's also h times m."
+   ]
+  },
+  {
+   "id": "sol2-square",
+   "hold": 0.8,
+   "lines": [
+    "Call the area T. Now build a square with side h plus m, so its side is T.",
+    "Four rectangles, each h by m, fit inside, around a square hole.",
+    "Each rectangle has area T. So T times T is at least four times T.",
+    "Divide by T, and T is at least four!",
+    "It's exactly four when the hole vanishes. Then h and m are both two, the same triangle as before.",
+    "When would you pick this one? When you can write one area in two ways."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. The steep and shallow lines tie at four and a half, but a line in between wins.",
+    "Choice B, six, is what you'd get if you added the base and height, four plus two.",
+    "Choice C, eight, is what you'd get if you forgot the one over two.",
+    "Choice D, nine, is the steep line's three times three. It forgets the one over two as well.",
+    "Choice E, twelve, is four times three. But that three is how far across P is, not a height."
+   ]
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now P is the point five, two.",
+    "The line still meets y equals x at A, and the positive x-axis at B. What's the smallest area now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and find the best line!"
+   ]
+  },
+  {
+   "id": "variant-a",
+   "hold": 1.0,
+   "lines": [
+    "Make P the middle again. P is two high, so A is four high, at four, four.",
+    "From A to P is one right, two down. Do it again, and B is six, zero.",
+    "One over two times six times four is twelve!",
+    "Check the steep line: one over two times five times five is twelve and a half. Twelve wins!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "To cut the smallest triangle off a corner, make your point the middle of the cut.",
+    "Swing away from the middle, and you gain more than you lose.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "title": "p² + 23: Which Primes Make the Cut? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "For which primes does p squared plus twenty-three have at most twelve positive divisors?": "For which primes does p² + 23 have at most 12 positive divisors?",
+  "Choice A: ten. Choice B: twelve. Choice C: fifteen. Choice D: seventeen. Choice E: twenty-eight.": "Choice A: 10. Choice B: 12. Choice C: 15. Choice D: 17. Choice E: 28.",
+  "Let's begin with the smallest prime. Two squared plus twenty-three is twenty-seven.": "Let's begin with the smallest prime. 2² + 23 = 27.",
+  "Twenty-seven is three to the third. A divisor can use zero, one, two or three of those threes.": "27 = 3³. A divisor can use 0, 1, 2 or 3 of those threes.",
+  "Three gives thirty-two, which is two to the fifth. Five plus one is six divisors.": "3 gives 32 = 2⁵. 5 + 1 = 6 divisors.",
+  "Five gives our forty-eight players: two to the fourth times three. Five times two is ten divisors.": "5 gives our 48 players = 2⁴ × 3. 5 × 2 = 10 divisors.",
+  "Seven gives seventy-two: two cubed times three squared. Four times three is twelve. It just fits!": "7 gives 72 = 2³ × 3². 4 × 3 = 12. It just fits!",
+  "Eleven gives one hundred forty-four: two to the fourth times three squared. Five times three is fifteen. Too many!": "11 gives 144 = 2⁴ × 3². 5 × 3 = 15. Too many!",
+  "To see why, write twenty-three as twenty-four minus one. We get p squared minus one, plus twenty-four.": "To see why, write 23 as 24 − 1. We get p² − 1, plus 24.",
+  "And p squared minus one is p minus one, times p plus one. Those are the two neighbors of p.": "p² − 1 = (p − 1)(p + 1). Those are the two neighbors of p.",
+  "They're two even numbers in a row, so one is a multiple of four. Their product is a multiple of eight.": "They're two even numbers in a row, so one is a multiple of 4. Their product is a multiple of 8.",
+  "Also, one of any three numbers in a row is a multiple of three. It isn't p, so it's a neighbor.": "Also, one of any three numbers in a row is a multiple of 3. It isn't p, so it's a neighbor.",
+  "Twenty-four is two cubed times three. Four times two is eight divisors already.": "24 = 2³ × 3. 4 × 2 = 8 divisors already.",
+  "So we can only add extra twos and threes. No extras leaves twenty-four, with eight divisors.": "So we can only add extra 2s and 3s. No extras leaves 24, with 8 divisors.",
+  "One extra two makes forty-eight, with ten. Two make ninety-six, with twelve. One extra three makes seventy-two, with twelve.": "One extra 2 makes 48, with 10. Two make 96, with 12. One extra 3 makes 72, with 12.",
+  "Three extra twos give fourteen. Two extra threes give sixteen. One of each gives fifteen. All too many!": "Three extra 2s give 14. Two extra 3s give 16. One of each gives 15. All too many!",
+  "Take twenty-three away from each, and p squared is one, twenty-five, seventy-three or forty-nine.": "Take 23 away from each, and p² is 1, 25, 73 or 49.",
+  "Now bring back two and three, the primes we tested first. Two plus three plus five plus seven is…": "Now bring back 2 and 3, the primes we tested first. 2 + 3 + 5 + 7 = …",
+  "Seventeen! The answer is choice D.": "17! The answer is choice D.",
+  "Their partners are the number over one, over two, and so on. The smallest is the number over twenty-four.": "Their partners are the number over 1, over 2, and so on. The smallest is the number over 24.",
+  "What if the number is bigger than twenty-four times twenty-four? Then every partner is bigger than twenty-four.": "What if the number is bigger than 24 × 24? Then every partner is bigger than 24.",
+  "Twenty-four times twenty-four is five hundred seventy-six. So only primes up to twenty-three are left to test.": "24 × 24 = 576. So only primes up to 23 are left to test.",
+  "What is the sum of all primes for which p squared plus seventy-one has at most twelve positive divisors?": "What is the sum of all primes for which p² + 71 has at most 12 positive divisors?",
+  "Seventy-one is seventy-two minus one. So from five onward, we get multiples of twenty-four again.": "71 = 72 − 1. So from 5 onward, we get multiples of 24 again.",
+  "Take away seventy-one. Two are too small, and the others leave p squared as one or twenty-five.": "Take away 71. Two are too small, and the others leave p² as 1 or 25.",
+  "Only five is a prime. So the sum is two plus three plus five, which is ten. Great job!": "Only 5 is a prime. So the sum is 2 + 3 + 5 = 10. Great job!",
+  "For every prime bigger than three, p squared is one more than a multiple of twenty-four.": "For every prime bigger than 3, p² is 1 more than a multiple of 24."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A marching band stands five by five. Then twenty-three more players join.",
+    "In how many ways can they all line up in equal rows?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "The number of rows must be a divisor. Now swap five for any prime, p.",
+    "For which primes does p squared plus twenty-three have at most twelve positive divisors?",
+    "What is the sum of all those primes?",
+    "Choice A: ten. Choice B: twelve. Choice C: fifteen. Choice D: seventeen. Choice E: twenty-eight.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "At most twelve means that exactly twelve is allowed, too.",
+    "Primes go on forever, so we also need a reason to stop looking."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-tool",
+   "chapter": "Solution 1: The hidden 24",
+   "hold": 0.5,
+   "lines": [
+    "Let's begin with the smallest prime. Two squared plus twenty-three is twenty-seven.",
+    "Twenty-seven is three to the third. A divisor can use zero, one, two or three of those threes.",
+    "Four choices means four divisors. So here's the shortcut: add one to each exponent, then multiply."
+   ]
+  },
+  {
+   "id": "sol1-test",
+   "hold": 0.8,
+   "lines": [
+    "Three gives thirty-two, which is two to the fifth. Five plus one is six divisors.",
+    "Five gives our forty-eight players: two to the fourth times three. Five times two is ten divisors.",
+    "Seven gives seventy-two: two cubed times three squared. Four times three is twelve. It just fits!",
+    "Eleven gives one hundred forty-four: two to the fourth times three squared. Five times three is fifteen. Too many!",
+    "But could a giant prime sneak back in? Let's find out."
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "hold": 0.5,
+   "lines": [
+    "Look at forty-eight, seventy-two and one hundred forty-four. They're all multiples of twenty-four!",
+    "To see why, write twenty-three as twenty-four minus one. We get p squared minus one, plus twenty-four.",
+    "And p squared minus one is p minus one, times p plus one. Those are the two neighbors of p."
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "hold": 0.5,
+   "lines": [
+    "Take any prime bigger than three. It's odd, so both of its neighbors are even.",
+    "They're two even numbers in a row, so one is a multiple of four. Their product is a multiple of eight.",
+    "Also, one of any three numbers in a row is a multiple of three. It isn't p, so it's a neighbor.",
+    "Eight and three share no prime factors, so the neighbors' product is a multiple of twenty-four.",
+    "Add twenty-four, and it's still a multiple of twenty-four. So it wasn't luck!"
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 0.8,
+   "lines": [
+    "Twenty-four is two cubed times three. Four times two is eight divisors already.",
+    "A new prime factor, like five or seven, at least doubles that to sixteen. Too many!",
+    "So we can only add extra twos and threes. No extras leaves twenty-four, with eight divisors.",
+    "One extra two makes forty-eight, with ten. Two make ninety-six, with twelve. One extra three makes seventy-two, with twelve.",
+    "Three extra twos give fourteen. Two extra threes give sixteen. One of each gives fifteen. All too many!"
+   ]
+  },
+  {
+   "id": "sol1-finish",
+   "hold": 1.2,
+   "lines": [
+    "Take twenty-three away from each, and p squared is one, twenty-five, seventy-three or forty-nine.",
+    "One isn't a prime, and seventy-three isn't a perfect square. That leaves only five and seven.",
+    "Now bring back two and three, the primes we tested first. Two plus three plus five plus seven is…",
+    "Seventeen! The answer is choice D."
+   ]
+  },
+  {
+   "id": "sol2-partners",
+   "chapter": "Solution 2: Partner up",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way to stop the giants. Divisors come in partners that multiply to the number.",
+    "From five onward, all eight divisors of twenty-four divide our number, too.",
+    "Their partners are the number over one, over two, and so on. The smallest is the number over twenty-four.",
+    "What if the number is bigger than twenty-four times twenty-four? Then every partner is bigger than twenty-four.",
+    "That's eight small divisors plus eight new partners. At least sixteen, so too many!"
+   ]
+  },
+  {
+   "id": "sol2-check",
+   "hold": 0.8,
+   "lines": [
+    "Twenty-four times twenty-four is five hundred seventy-six. So only primes up to twenty-three are left to test.",
+    "Eleven gave fifteen. Thirteen gives fourteen. Seventeen, nineteen and twenty-three each give sixteen.",
+    "So the list still stops at seven. Pick partners when you want a safe place to stop testing."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, ten, leaves out seven. That's what you'd get if you read at most twelve as less than twelve.",
+    "Choice B, twelve, is only five plus seven. The pattern starts at five, so test two and three by hand.",
+    "Choice C, fifteen, forgets two, the only even prime.",
+    "Choice E, twenty-eight, adds eleven too. But one hundred forty-four has fifteen divisors, not twelve."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new number",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Let's change twenty-three to seventy-one.",
+    "What is the sum of all primes for which p squared plus seventy-one has at most twelve positive divisors?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and look for the hidden twenty-four!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1,
+   "lines": [
+    "Two gives seventy-five, with six divisors. Three gives eighty, with ten. Both work!",
+    "Seventy-one is seventy-two minus one. So from five onward, we get multiples of twenty-four again.",
+    "As before, only twenty-four, forty-eight, seventy-two and ninety-six have at most twelve divisors.",
+    "Take away seventy-one. Two are too small, and the others leave p squared as one or twenty-five.",
+    "Only five is a prime. So the sum is two plus three plus five, which is ten. Great job!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "For every prime bigger than three, p squared is one more than a multiple of twenty-four.",
+    "Test the small primes by hand, then let that hidden twenty-four rule out the giants.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

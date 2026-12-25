@@ -1,0 +1,547 @@
+{
+ "fps": 30,
+ "durationInFrames": 10964,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 255,
+   "lines": [
+    {
+     "text": "Can the sum of one to n divide the product?",
+     "caption": "Can the sum of one to n divide the product?",
+     "file": "2026-12-25-sum-divides-factorial/audio/b8374fdafb2ae92f.wav",
+     "from": 0,
+     "frames": 100
+    },
+    {
+     "text": "Up to fifty: mostly yes, or mostly no? Guess now!",
+     "caption": "Up to 50: mostly yes, or mostly no? Guess now!",
+     "file": "2026-12-25-sum-divides-factorial/audio/8789b2ee713485f2.wav",
+     "from": 110,
+     "frames": 121
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 255,
+   "frames": 589,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "For how many integers n, from one to fifty, does one plus two, all the way up to n, divide n factorial?",
+     "caption": "For how many integers n, from 1 to 50, does 1 + 2 + \u2026 + n divide n!?",
+     "file": "2026-12-25-sum-divides-factorial/audio/bb77a72f99b3d231.wav",
+     "from": 74,
+     "frames": 221
+    },
+    {
+     "text": "Is it thirty-four, thirty-five, thirty-six, thirty-seven, or all fifty?",
+     "caption": "Is it 34, 35, 36, 37, or all 50?",
+     "file": "2026-12-25-sum-divides-factorial/audio/182037bbdddc8978.wav",
+     "from": 306,
+     "frames": 230
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 844,
+   "frames": 497,
+   "lines": [
+    {
+     "text": "n factorial is the product: one times two times three, all the way up to n.",
+     "caption": "n! is the product: 1 \u00d7 2 \u00d7 3, all the way up to n.",
+     "file": "2026-12-25-sum-divides-factorial/audio/af865b3bec64d3fd.wav",
+     "from": 0,
+     "frames": 215
+    },
+    {
+     "text": "Divide means it goes in evenly, with nothing left over.",
+     "caption": "Divide means it goes in evenly, with nothing left over.",
+     "file": "2026-12-25-sum-divides-factorial/audio/95033c316a8b795e.wav",
+     "from": 225,
+     "frames": 103
+    },
+    {
+     "text": "So we test every n from one to fifty, and count the ones that pass.",
+     "caption": "So we test every n from one to 50, and count the ones that pass.",
+     "file": "2026-12-25-sum-divides-factorial/audio/c4c41c0e2fcdd060.wav",
+     "from": 338,
+     "frames": 136
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1341,
+   "frames": 284,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-25-sum-divides-factorial/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 110
+    }
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "kind": "scene",
+   "chapter": "Solution 1: Test small cases",
+   "from": 1625,
+   "frames": 1068,
+   "lines": [
+    {
+     "text": "Let's start small and make a list.",
+     "caption": "Let's start small and make a list.",
+     "file": "2026-12-25-sum-divides-factorial/audio/28352b8b8f2504cf.wav",
+     "from": 0,
+     "frames": 63
+    },
+    {
+     "text": "When n is three, the sum is six, and the product is six too. That's a pass!",
+     "caption": "When n is 3, the sum is 6, and the product is 6 too. That's a pass!",
+     "file": "2026-12-25-sum-divides-factorial/audio/c5d11043d83838b8.wav",
+     "from": 72,
+     "frames": 174
+    },
+    {
+     "text": "When n is four, the sum is ten, but the product is twenty-four. That's a fail.",
+     "caption": "When n is 4, the sum is 10, but the product is 24. That's a fail.",
+     "file": "2026-12-25-sum-divides-factorial/audio/809fdf381b2afe1f.wav",
+     "from": 256,
+     "frames": 186
+    },
+    {
+     "text": "When n is five, fifteen goes into one hundred twenty exactly eight times. Pass!",
+     "caption": "When n is 5, 15 goes into 120 exactly 8 times. Pass!",
+     "file": "2026-12-25-sum-divides-factorial/audio/d045f6dd433f02c1.wav",
+     "from": 452,
+     "frames": 189
+    },
+    {
+     "text": "When n is six, the sum is twenty-one. Seven hundred twenty isn't a multiple of twenty-one, so that's a fail.",
+     "caption": "When n is 6, the sum is 21. 720 isn't a multiple of 21, so that's a fail.",
+     "file": "2026-12-25-sum-divides-factorial/audio/5a7aa722e9e3e9e3.wav",
+     "from": 651,
+     "frames": 207
+    },
+    {
+     "text": "Here's every n from one to ten. The fails are two, four, six, and ten.",
+     "caption": "Here's every n from one to 10. The fails are 2, 4, 6, and 10.",
+     "file": "2026-12-25-sum-divides-factorial/audio/161ccf01b152e7e8.wav",
+     "from": 869,
+     "frames": 176
+    }
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2693,
+   "frames": 1477,
+   "lines": [
+    {
+     "text": "Now add one to each fail: three, five, seven, eleven. Those are all odd primes!",
+     "caption": "Now add 1 to each fail: 3, 5, 7, 11. Those are all odd primes!",
+     "file": "2026-12-25-sum-divides-factorial/audio/19d8ba8bdb5e23cb.wav",
+     "from": 0,
+     "frames": 243
+    },
+    {
+     "text": "Why would that break it? Let's write the sum twice, the second time backwards.",
+     "caption": "Why would that break it? Let's write the sum twice, the second time backwards.",
+     "file": "2026-12-25-sum-divides-factorial/audio/be4cc75938ea1129.wav",
+     "from": 253,
+     "frames": 150
+    },
+    {
+     "text": "Every column adds to n plus one, and there are n columns.",
+     "caption": "Every column adds to n plus one, and there are n columns.",
+     "file": "2026-12-25-sum-divides-factorial/audio/17eb7e77649045f2.wav",
+     "from": 413,
+     "frames": 152
+    },
+    {
+     "text": "So the sum is n times n plus one, divided by two.",
+     "caption": "So the sum is n \u00d7 (n + 1), divided by 2.",
+     "file": "2026-12-25-sum-divides-factorial/audio/46bc80ca4756f736.wav",
+     "from": 574,
+     "frames": 150
+    },
+    {
+     "text": "When n is ten, that's ten times eleven, divided by two. Fifty-five! It has a factor of eleven.",
+     "caption": "When n is 10, that's 10 \u00d7 11 \u00f7 2, or 55. It has a factor of 11.",
+     "file": "2026-12-25-sum-divides-factorial/audio/6e6da59d2fa1bb81.wav",
+     "from": 734,
+     "frames": 212
+    },
+    {
+     "text": "But ten factorial only multiplies numbers up to ten. None of them has a factor of eleven.",
+     "caption": "But 10! only multiplies numbers up to 10. None of them has a factor of 11.",
+     "file": "2026-12-25-sum-divides-factorial/audio/4211e2046832a9ac.wav",
+     "from": 956,
+     "frames": 172
+    },
+    {
+     "text": "And a prime can't divide a product unless it divides one of the numbers in it.",
+     "caption": "And a prime can't divide a product unless it divides one of the numbers in it.",
+     "file": "2026-12-25-sum-divides-factorial/audio/1a5b4099d7511923.wav",
+     "from": 1139,
+     "frames": 129
+    },
+    {
+     "text": "Any other odd prime does the same thing. Dividing by two can't remove it from the sum.",
+     "caption": "Any other odd prime does the same thing. Dividing by 2 can't remove it from the sum.",
+     "file": "2026-12-25-sum-divides-factorial/audio/5d29ff6b076461d0.wav",
+     "from": 1277,
+     "frames": 161
+    }
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4170,
+   "frames": 1216,
+   "lines": [
+    {
+     "text": "So let's count. n goes from one to fifty, so n plus one goes from two to fifty-one.",
+     "caption": "So let's count. n goes from one to 50, so n plus one goes from 2 to 51.",
+     "file": "2026-12-25-sum-divides-factorial/audio/bfca5657b70c3f16.wav",
+     "from": 0,
+     "frames": 202
+    },
+    {
+     "text": "The odd primes there start with three, five, seven, eleven, thirteen, seventeen, and nineteen.",
+     "caption": "The odd primes there start with 3, 5, 7, 11, 13, 17, and 19.",
+     "file": "2026-12-25-sum-divides-factorial/audio/d24eed108e9f999a.wav",
+     "from": 212,
+     "frames": 265
+    },
+    {
+     "text": "Then come twenty-three, twenty-nine, thirty-one, thirty-seven, forty-one, forty-three, and forty-seven.",
+     "caption": "Then come 23, 29, 31, 37, 41, 43, and 47.",
+     "file": "2026-12-25-sum-divides-factorial/audio/b9c11c74f15f3d38.wav",
+     "from": 487,
+     "frames": 309
+    },
+    {
+     "text": "That's fourteen fails. If all the others pass, we get fifty minus fourteen, which is thirty-six.",
+     "caption": "That's 14 fails. If all the others pass, we get 50 minus 14, which is 36.",
+     "file": "2026-12-25-sum-divides-factorial/audio/313ff0ee9d62441c.wav",
+     "from": 806,
+     "frames": 217
+    },
+    {
+     "text": "But our list only went up to ten. How do we know all the others pass?",
+     "caption": "But our list only went up to 10. How do we know all the others pass?",
+     "file": "2026-12-25-sum-divides-factorial/audio/dbf8fadb2dacbae3.wav",
+     "from": 1034,
+     "frames": 129
+    }
+   ]
+  },
+  {
+   "id": "sol2-cancel",
+   "kind": "scene",
+   "chapter": "Solution 2: Cancel first",
+   "from": 5386,
+   "frames": 748,
+   "lines": [
+    {
+     "text": "Let's prove it. Put n factorial over the sum, and cancel.",
+     "caption": "Let's prove it. Put n! over the sum, and cancel.",
+     "file": "2026-12-25-sum-divides-factorial/audio/636adbd0568b31d0.wav",
+     "from": 0,
+     "frames": 128
+    },
+    {
+     "text": "The sum has a divided by two in it, so that two flips up to the top.",
+     "caption": "The sum has a divided by 2 in it, so that 2 flips up to the top.",
+     "file": "2026-12-25-sum-divides-factorial/audio/a05f168c5ccddffd.wav",
+     "from": 138,
+     "frames": 154
+    },
+    {
+     "text": "Then n factorial is n minus one factorial, times n. So the letter n cancels.",
+     "caption": "Then n! is (n \u2212 1)! \u00d7 n. So the letter n cancels.",
+     "file": "2026-12-25-sum-divides-factorial/audio/35b91206e19fef6e.wav",
+     "from": 302,
+     "frames": 201
+    },
+    {
+     "text": "Now the sum divides n factorial exactly when n plus one divides what's left on top.",
+     "caption": "Now the sum divides n! exactly when n + 1 divides what's left on top.",
+     "file": "2026-12-25-sum-divides-factorial/audio/8c9f3ed60a4e3af4.wav",
+     "from": 513,
+     "frames": 211
+    }
+   ]
+  },
+  {
+   "id": "sol2-cases",
+   "kind": "scene",
+   "chapter": null,
+   "from": 6134,
+   "frames": 1528,
+   "lines": [
+    {
+     "text": "Say n plus one is not a prime, like fifteen. That's three times five.",
+     "caption": "Say n plus one is not a prime, like 15. That's 3 times 5.",
+     "file": "2026-12-25-sum-divides-factorial/audio/c58a5891570b090a.wav",
+     "from": 0,
+     "frames": 160
+    },
+    {
+     "text": "Then n is fourteen, and thirteen factorial has both three and five in it. Pass!",
+     "caption": "Then n is 14, and 13! has both 3 and 5 in it. Pass!",
+     "file": "2026-12-25-sum-divides-factorial/audio/1ef2721c12844f24.wav",
+     "from": 170,
+     "frames": 165
+    },
+    {
+     "text": "Any two different factors work like that, as long as neither one is just one.",
+     "caption": "Any 2 different factors work like that, as long as neither one is just one.",
+     "file": "2026-12-25-sum-divides-factorial/audio/952171c5f3a77731.wav",
+     "from": 345,
+     "frames": 141
+    },
+    {
+     "text": "Each factor is then at most half of n plus one, so both numbers show up on top.",
+     "caption": "Each factor is then at most half of n plus one, so both numbers show up on top.",
+     "file": "2026-12-25-sum-divides-factorial/audio/0735a756f3112d2e.wav",
+     "from": 495,
+     "frames": 183
+    },
+    {
+     "text": "What about a prime times itself? Twenty-five needs two fives.",
+     "caption": "What about a prime times itself? 25 needs 2 fives.",
+     "file": "2026-12-25-sum-divides-factorial/audio/5a0c6543b2bf6fff.wav",
+     "from": 688,
+     "frames": 158
+    },
+    {
+     "text": "Twenty-three factorial has them, in five and in ten. Nine and forty-nine work the same way.",
+     "caption": "23! has them, in 5 and in 10. 9 and 49 work the same way.",
+     "file": "2026-12-25-sum-divides-factorial/audio/878ac0271fa379e0.wav",
+     "from": 856,
+     "frames": 200
+    },
+    {
+     "text": "Four is the tight one. The top is two times two factorial, which is four. Just enough!",
+     "caption": "4 is the tight one. The top is 2 \u00d7 2!, which is 4. Just enough!",
+     "file": "2026-12-25-sum-divides-factorial/audio/1dbd5ba6910282c0.wav",
+     "from": 1066,
+     "frames": 215
+    },
+    {
+     "text": "Last, n plus one can be two. Then n is one, and one divides one. Pass!",
+     "caption": "Last, n plus one can be 2. Then n is one, and one divides one. Pass!",
+     "file": "2026-12-25-sum-divides-factorial/audio/c7f79d07dc82f3cb.wav",
+     "from": 1292,
+     "frames": 213
+    }
+   ]
+  },
+  {
+   "id": "sol2-answer",
+   "kind": "scene",
+   "chapter": null,
+   "from": 7662,
+   "frames": 413,
+   "lines": [
+    {
+     "text": "So only the fourteen odd primes fail. It's mostly yes: thirty-six, choice C!",
+     "caption": "So only the 14 odd primes fail. It's mostly yes: 36, choice C!",
+     "file": "2026-12-25-sum-divides-factorial/audio/ac23ee2aad0d23d8.wav",
+     "from": 0,
+     "frames": 198
+    },
+    {
+     "text": "Use small cases to find a pattern. Use canceling to prove it.",
+     "caption": "Use small cases to find a pattern. Use canceling to prove it.",
+     "file": "2026-12-25-sum-divides-factorial/audio/58a3a591eb63209a.wav",
+     "from": 208,
+     "frames": 136
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 8075,
+   "frames": 977,
+   "lines": [
+    {
+     "text": "Now the traps. Choice E, fifty, counts every n without checking.",
+     "caption": "Now the traps. Choice E, 50, counts every n without checking.",
+     "file": "2026-12-25-sum-divides-factorial/audio/bb7c476b89a50069.wav",
+     "from": 0,
+     "frames": 155
+    },
+    {
+     "text": "Choice B, thirty-five, is what you'd get if you threw out two with the other primes.",
+     "caption": "Choice B, 35, is what you'd get if you threw out 2 with the other primes.",
+     "file": "2026-12-25-sum-divides-factorial/audio/75295e3ba886a832.wav",
+     "from": 165,
+     "frames": 156
+    },
+    {
+     "text": "But two isn't odd. It means n is one, and we saw that pass.",
+     "caption": "But 2 isn't odd. It means n is one, and we saw that pass.",
+     "file": "2026-12-25-sum-divides-factorial/audio/8ecf1f796b09d342.wav",
+     "from": 331,
+     "frames": 143
+    },
+    {
+     "text": "Choice A, thirty-four, is what you'd get if you lost the two on top.",
+     "caption": "Choice A, 34, is what you'd get if you lost the 2 on top.",
+     "file": "2026-12-25-sum-divides-factorial/audio/712bc8a9bcbfc9a0.wav",
+     "from": 484,
+     "frames": 131
+    },
+    {
+     "text": "Without it, n equals one and n equals three both look like fails.",
+     "caption": "Without it, n equals one and n equals 3 both look like fails.",
+     "file": "2026-12-25-sum-divides-factorial/audio/0f82118eb57c5782.wav",
+     "from": 625,
+     "frames": 153
+    },
+    {
+     "text": "Choice D, thirty-seven, is what you'd get if you missed one prime, like forty-seven.",
+     "caption": "Choice D, 37, is what you'd get if you missed one prime, like 47.",
+     "file": "2026-12-25-sum-divides-factorial/audio/bb2f4011ad5bdc15.wav",
+     "from": 788,
+     "frames": 166
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a variant",
+   "from": 9052,
+   "frames": 355,
+   "lines": [
+    {
+     "text": "Your turn! This time, n only goes from one to thirty.",
+     "caption": "Your turn! This time, n only goes from one to 30.",
+     "file": "2026-12-25-sum-divides-factorial/audio/957aecf43a7931bf.wav",
+     "from": 0,
+     "frames": 135
+    },
+    {
+     "text": "For how many of these does one plus two, all the way up to n, divide n factorial?",
+     "caption": "For how many of these does 1 + 2 + \u2026 + n divide n!?",
+     "file": "2026-12-25-sum-divides-factorial/audio/4bf8389a3afe1afd.wav",
+     "from": 145,
+     "frames": 186
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 9407,
+   "frames": 238,
+   "lines": [
+    {
+     "text": "Pause the video and give it a go!",
+     "caption": "Pause the video and give it a go!",
+     "file": "2026-12-25-sum-divides-factorial/audio/aeb44623cef87e42.wav",
+     "from": 0,
+     "frames": 64
+    }
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "kind": "scene",
+   "chapter": null,
+   "from": 9645,
+   "frames": 830,
+   "lines": [
+    {
+     "text": "Now n plus one goes from two to thirty-one.",
+     "caption": "Now n plus one goes from 2 to 31.",
+     "file": "2026-12-25-sum-divides-factorial/audio/0ced4539be8ee468.wav",
+     "from": 0,
+     "frames": 112
+    },
+    {
+     "text": "The odd primes there are three, five, seven, eleven, thirteen, seventeen, nineteen, twenty-three, twenty-nine, and thirty-one.",
+     "caption": "The odd primes there are 3, 5, 7, 11, 13, 17, 19, 23, 29, and 31.",
+     "file": "2026-12-25-sum-divides-factorial/audio/2e5c9cdc4cbc0054.wav",
+     "from": 122,
+     "frames": 378
+    },
+    {
+     "text": "Don't miss thirty-one! It counts, because n can be thirty.",
+     "caption": "Don't miss 31! It counts, because n can be 30.",
+     "file": "2026-12-25-sum-divides-factorial/audio/fdb935749e5d7857.wav",
+     "from": 510,
+     "frames": 123
+    },
+    {
+     "text": "That's ten fails. Thirty minus ten is twenty!",
+     "caption": "That's 10 fails. 30 minus 10 is 20!",
+     "file": "2026-12-25-sum-divides-factorial/audio/c04aaebccc821b88.wav",
+     "from": 643,
+     "frames": 118
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 10475,
+   "frames": 489,
+   "lines": [
+    {
+     "text": "Cancel what you can, then ask if the number left below divides what's on top.",
+     "caption": "Cancel what you can, then ask if the number left below divides what's on top.",
+     "file": "2026-12-25-sum-divides-factorial/audio/75f959286f562339.wav",
+     "from": 0,
+     "frames": 165
+    },
+    {
+     "text": "Here, the sum fails exactly when n plus one is an odd prime.",
+     "caption": "Here, the sum fails exactly when n plus one is an odd prime.",
+     "file": "2026-12-25-sum-divides-factorial/audio/81dd345c070fc750.wav",
+     "from": 175,
+     "frames": 148
+    },
+    {
+     "text": "Now go try the variant again without me!",
+     "caption": "Now go try the variant again without me!",
+     "file": "2026-12-25-sum-divides-factorial/audio/b8c199ba9cec4b60.wav",
+     "from": 333,
+     "frames": 73
+    }
+   ]
+  }
+ ]
+}

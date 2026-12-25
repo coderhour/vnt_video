@@ -1,0 +1,180 @@
+{
+ "title": "Dodge the Diagonal: How Many Ways? | AMC 10 Grid Paths",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the AMC 10-style version. A path goes from zero, zero to six, six.": "Here's the AMC 10-style version. A path goes from (0,\u00a00) to (6,\u00a06).",
+  "Each step moves one unit right or one unit up.": "Each step moves 1 unit right or 1 unit up.",
+  "How many such paths touch the line y equals x only at their two endpoints?": "How many such paths touch the line y = x only at their two endpoints?",
+  "This one doesn't. It bumps the line at three, three. That's a touch, even without crossing.": "This one doesn't. It bumps the line at (3,\u00a03). That's a touch, even without crossing.",
+  "The first step lands on one, zero. From there, the bottom row is all ones.": "The first step lands on (1,\u00a00). From there, the bottom row is all 1s.",
+  "Next row up: the first dot gets the one below it. Then one plus one is two, then three, four, and five.": "Next row up: the first dot gets the 1 below it. Then 1 plus 1 is 2, then 3, 4, and 5.",
+  "Last, the dot at six, five. It copies the forty-two.": "Last, the dot at (6,\u00a05). It copies the 42.",
+  "So the middle runs from one, zero to six, five. That's ten steps: five right and five up.": "So the middle runs from (1,\u00a00) to (6,\u00a05). That's 10 steps: 5 right and 5 up.",
+  "Flip everything before that touch over the line. Now the path starts at zero, one instead.": "Flip everything before that touch over the line. Now the path starts at (0,\u00a01) instead.",
+  "It works backward, too. Any path from zero, one to six, five starts above the line and ends below.": "It works backward, too. Any path from (0,\u00a01) to (6,\u00a05) starts above the line and ends below.",
+  "They pair up perfectly! So count the paths from zero, one to six, five.": "They pair up perfectly! So count the paths from (0,\u00a01) to (6,\u00a05).",
+  "Ten times nine times eight times seven, over four times three times two times one, is two hundred ten.": "(10 × 9 × 8 × 7) ÷ (4 × 3 × 2 × 1) is 210.",
+  "Your turn! Now the path goes from zero, zero to seven, three.": "Your turn! Now the path goes from (0,\u00a00) to (7,\u00a03).",
+  "How many paths touch the line y equals x only at the starting point?": "How many paths touch the line y = x only at the starting point?",
+  "A path arrives from the left or from below. So we add those two numbers.": "A path arrives from the left or from below. So we add those two numbers.",
+  "The first step must go right, and the last step must go up. Those two are fixed.": "The first step must go right, and the last step must go up. Those two are fixed.",
+  "The order of our picks doesn't matter, so divide by five times four times three times two times one.": "The order of our picks doesn't matter, so divide by 5 × 4 × 3 × 2 × 1.",
+  "Paths that bump the line win, ten to one!": "Paths that bump the line win, 10 to 1!",
+  "Give our table one more column. The bottom row gets another one. Next, five plus one is six.": "Give our table one more column. The bottom row gets another 1. Next, 5 plus 1 is 6."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Some grid paths dodge this line. The rest bump into it.",
+    "Which group is bigger, and by how much? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the AMC 10-style version. A path goes from zero, zero to six, six.",
+    "Each step moves one unit right or one unit up.",
+    "How many such paths touch the line y equals x only at their two endpoints?",
+    "Is it forty-two, eighty-four, one hundred thirty-two, two hundred sixty-four, or nine hundred twenty-four?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "This path counts. It leaves the line at the start, and only comes back at the finish.",
+    "This one doesn't. It bumps the line at three, three. That's a touch, even without crossing.",
+    "Our job: count the paths with no touches in between."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-side",
+   "chapter": "Solution 1: One side, then double",
+   "lines": [
+    "Welcome back! Say the first step goes right. Now the path is below the line.",
+    "Can it get above? Each step moves just one unit, so it would have to land on the line first.",
+    "That's not allowed. So this path is stuck below the line until the finish.",
+    "Now flip it over the line, like a mirror. You get a path that stays above.",
+    "So let's count the paths that stay below, then double."
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "lines": [
+    "Let's make a counting table. On each dot, we write how many good paths reach it.",
+    "A path arrives from the left or from below. So we add those two numbers.",
+    "Dots on the line are off limits, and so are the dots above it. They count as zero.",
+    "The first step lands on one, zero. From there, the bottom row is all ones."
+   ]
+  },
+  {
+   "id": "sol1-fill",
+   "lines": [
+    "Next row up: the first dot gets the one below it. Then one plus one is two, then three, four, and five.",
+    "Next row: copy the two. Two plus three is five. Five plus four is nine, and nine plus five is fourteen.",
+    "Next row: copy the five. Five plus nine is fourteen, and fourteen plus fourteen is twenty-eight.",
+    "Next row: copy the fourteen. Then fourteen plus twenty-eight is forty-two.",
+    "Last, the dot at six, five. It copies the forty-two."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "From there, one step up reaches the finish. So forty-two paths stay below the line.",
+    "The mirror gives forty-two more above. Forty-two times two is <short pause> eighty-four! Choice B."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-middle",
+   "chapter": "Solution 2: The mirror trick",
+   "lines": [
+    "Here's a second way, with no table. Again, we count the below paths first.",
+    "The first step must go right, and the last step must go up. Those two are fixed.",
+    "So the middle runs from one, zero to six, five. That's ten steps: five right and five up.",
+    "Pick which five steps go up: ten choices for the first pick, then nine, eight, seven, and six.",
+    "The order of our picks doesn't matter, so divide by five times four times three times two times one.",
+    "That's two hundred fifty-two middles. But some of them touch the line."
+   ]
+  },
+  {
+   "id": "sol2-flip",
+   "lines": [
+    "Take a bad one. Find the very first place it touches the line.",
+    "Flip everything before that touch over the line. Now the path starts at zero, one instead.",
+    "It works backward, too. Any path from zero, one to six, five starts above the line and ends below.",
+    "So it must touch the line. Flip the part before its first touch, and you get a bad middle back.",
+    "They pair up perfectly! So count the paths from zero, one to six, five."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "That trip also takes ten steps, but this time six go right and four go up.",
+    "Ten times nine times eight times seven, over four times three times two times one, is two hundred ten.",
+    "Two hundred fifty-two minus two hundred ten is forty-two below. Double it: eighty-four again!",
+    "Pick this way when the grid is big, and the table would get long."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A: forty-two counts only the paths below the line. It forgets the ones above.",
+    "Choice C: one hundred thirty-two is what you'd get if below paths could also touch the line.",
+    "Choice D: two hundred sixty-four doubles that. Both sides are in, but so are paths that touch.",
+    "Choice E: nine hundred twenty-four counts every path, with no rule at all.",
+    "So what about our guess? Nine hundred twenty-four minus eighty-four is eight hundred forty.",
+    "Paths that bump the line win, ten to one!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new finish",
+   "lines": [
+    "Your turn! Now the path goes from zero, zero to seven, three.",
+    "How many paths touch the line y equals x only at the starting point?",
+    "Before you double, look at where the finish is."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and find your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "The finish is below the line. If the first step goes up, the path must touch the line to get there.",
+    "So every good path starts right and stays below. No doubling this time!",
+    "Give our table one more column. The bottom row gets another one. Next, five plus one is six.",
+    "Then fourteen plus six is twenty. And twenty-eight plus twenty is <short pause> forty-eight paths!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Once a path leaves the line and can't touch it again, it's stuck on one side.",
+    "So count one side. Then ask: can the other side reach the finish, too?",
+    "You have got this!"
+   ]
+  }
+ ]
+}

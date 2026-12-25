@@ -1,0 +1,208 @@
+{
+ "title": "100! Hides Exactly 97 Twos. Why? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One hundred factorial has exactly ninety-seven twos as prime factors.": "100! has exactly 97 twos as prime factors.",
+  "Here's the question. n factorial means one times two times three, all the way up to n.": "Here's the question. n! means 1 × 2 × 3, all the way up to n.",
+  "For how many whole numbers n, from two to one hundred,": "For how many whole numbers n, from 2 to 100,",
+  "is n factorial divisible by two to the power n minus two?": "is n! divisible by 2 to the power n − 2?",
+  "Take n equals six. Six factorial is seven hundred twenty, which is sixteen times forty-five.": "Take n = 6. 6! is 720, which is 16 × 45.",
+  "Sixteen is four twos multiplied together, and six minus two is four. So six counts!": "16 is four 2s multiplied together, and 6 − 2 = 4. So 6 counts!",
+  "In kid words: n factorial may be at most two twos short of n.": "In kid words: n! may be at most two 2s short of n.",
+  "Welcome back! Let's count the twos inside twelve factorial.": "Welcome back! Let's count the 2s inside 12!.",
+  "Every even number gives a two. Half of twelve is six, so that's six twos.": "Every even number gives a 2. Half of 12 is 6, so that's six 2s.",
+  "Multiples of four give a second two. Half of six is three, so three more.": "Multiples of 4 give a second 2. Half of 6 is 3, so three more.",
+  "Eight gives a third two. Half of three, rounded down, is one more.": "8 gives a third 2. Half of 3, rounded down, is 1 more.",
+  "Six plus three plus one is ten. So twelve factorial is two short of twelve.": "6 + 3 + 1 = 10. So 12! is two short of 12.",
+  "Use it on a power of two, like eight. Four plus two plus one makes seven.": "Use it on a power of 2, like 8. 4 + 2 + 1 = 7.",
+  "Halving uses up every square except the last one. So eight is ONE short.": "Halving uses up every square except the last one. So 8 is ONE short.",
+  "Every power of two works this way: exactly one short.": "Every power of 2 works this way: exactly one short.",
+  "That's ten twos. Two blocks, so two short!": "That's ten 2s. Two blocks, so two short!",
+  "An odd number like thirteen has an extra block of one. Half of one rounds down to zero.": "An odd number like 13 has an extra block of 1. Half of 1 rounds down to 0.",
+  "So that block gives no twos, and it's one short too.": "So that block gives no 2s, and it's one short too.",
+  "One hundred is sixty-four plus thirty-two plus four. Three blocks, three short. Not luck!": "100 = 64 + 32 + 4. Three blocks, three short. Not luck!",
+  "We may be at most two short. So n needs one block, or two different blocks.": "We may be at most two short. So n needs one block, or two different blocks.",
+  "One block: two, four, eight, sixteen, thirty-two, sixty-four. That's six numbers.": "One block: 2, 4, 8, 16, 32, 64. That's six numbers.",
+  "For two blocks, pick two of these seven: one, two, four, eight, sixteen, thirty-two, sixty-four.": "For two blocks, pick two of these seven: 1, 2, 4, 8, 16, 32, 64.",
+  "Seven for the first, six for the second, over two, because order doesn't matter. Twenty-one pairs.": "7 for the first, 6 for the second, over 2, because order doesn't matter. 21 pairs.",
+  "The biggest pair makes ninety-six, so every pair fits. And no two pairs make the same number.": "The biggest pair makes 96, so every pair fits. And no two pairs make the same number.",
+  "Six plus twenty-one is <short pause> twenty-seven. Choice C!": "6 + 21 = 27. Choice C!",
+  "Here's another way. Let's track the shortage: how many twos n factorial is short of n.": "Here's another way. Let's track the shortage: how many 2s n! is short of n.",
+  "Step from an even number to the next odd one. An odd number brings no new twos.": "Step from an even number to the next odd one. An odd number brings no new 2s.",
+  "So n grows by one, the twos don't, and the shortage grows by one.": "So n grows by 1, the 2s don't, and the shortage grows by 1.",
+  "Now double a number, like three to six. The even numbers up to six are two, four and six.": "Now double a number, like 3 to 6. The even numbers up to 6 are 2, 4 and 6.",
+  "Take a two out of each. That's three twos, and one times two times three is left: three factorial!": "Take a 2 out of each. That's three 2s, and 1 × 2 × 3 is left: 3!",
+  "So n grew by three, and so did the twos. Doubling keeps the shortage the same!": "So n grew by 3, and so did the 2s. Doubling keeps the shortage the same!",
+  "One factorial has no twos, so one has shortage one. Its doubles do too: six numbers in our range.": "1! has no 2s, so 1 has shortage 1. Its doubles do too: six numbers in our range.",
+  "Add one to each of those six, and we get shortage two: three, five, nine, seventeen, thirty-three, sixty-five.": "Add 1 to each of those six, and we get shortage 2: 3, 5, 9, 17, 33, 65.",
+  "Now double those, staying within one hundred. The rows hold six, five, four, three, two and one.": "Now double those, staying within 100. The rows hold 6, 5, 4, 3, 2 and 1.",
+  "That's twenty-one again, plus the six powers of two. Twenty-seven!": "That's 21 again, plus the six powers of 2. Total: 27",
+  "Use blocks to test one number fast. Use doubling to build the whole list.": "Use blocks to test one number fast. Use doubling to build the whole list.",
+  "Choice B: twenty-one. That counts only the numbers exactly two short. One short is even better!": "Choice B: 21. That counts only the numbers exactly two short. One short is even better!",
+  "Choice D: twenty-eight. That lets in n equals one, but our range starts at two.": "Choice D: 28. That lets in n = 1, but our range starts at 2.",
+  "Choice E: thirty-four. That's what you'd get from twenty-eight by counting the six powers of two again.": "Choice E: 34. That's what you'd get from 28 by counting the six powers of 2 again.",
+  "Your turn! Same question, but now n goes from two to only forty.": "Your turn! Same question, but now n goes from 2 to only 40.",
+  "For how many of those n is n factorial divisible by two to the power n minus two?": "For how many of those n is n! divisible by 2 to the power n − 2?",
+  "One block: two, four, eight, sixteen and thirty-two. That's five numbers.": "One block: 2, 4, 8, 16 and 32. That's five numbers.",
+  "For two blocks, add in the one. Six times five, over two, is fifteen pairs.": "For two blocks, add in the 1. 6 × 5, over 2, is 15 pairs.",
+  "But thirty-two plus sixteen is forty-eight. Too big! The other fourteen pairs fit.": "But 32 + 16 = 48. Too big! The other 14 pairs fit.",
+  "Five plus fourteen is <short pause> nineteen!": "5 + 14 = 19.",
+  "Cut n into different powers of two. Count the blocks, and that's how many twos n factorial is short.": "Cut n into different powers of 2. Count the blocks, and that's how many 2s n! is short.",
+  "Three short of one hundred. Is that just luck?": "3 short of 100. Is that just luck?",
+  "The rule: cut n into different powers of two. The number of blocks is how short we are.": "The rule: cut n into different powers of 2. The number of blocks is how short we are.",
+  "Twelve is eight plus four. Each block halves on its own. Eight gives seven twos, and four gives three twos.": "12 = 8 + 4. Each block halves on its own. 8 gives seven 2s, and 4 gives three 2s.",
+  "Nothing is missed. Take any number that lacks exactly two twos. Halve it until it's odd, take away one, and you hit a power of two.": "Nothing is missed: halve any two-short number until it's odd, take away 1: a power of 2.",
+  "Choice A: six. That counts only the powers of two. But numbers that miss two twos count as well.": "Choice A: 6. That counts only the powers of 2. But numbers that miss two 2s count as well."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One hundred factorial has exactly ninety-seven twos as prime factors.",
+    "Three short of one hundred. Is that just luck?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.4,
+   "lines": [
+    "Here's the question. n factorial means one times two times three, all the way up to n.",
+    "For how many whole numbers n, from two to one hundred,",
+    "is n factorial divisible by two to the power n minus two?",
+    "Choice A: six. B: twenty-one. C: twenty-seven. D: twenty-eight. E: thirty-four.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Take n equals six. Six factorial is seven hundred twenty, which is sixteen times forty-five.",
+    "Sixteen is four twos multiplied together, and six minus two is four. So six counts!",
+    "In kid words: n factorial may be at most two twos short of n."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-halve",
+   "chapter": "Solution 1: cut n into blocks",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's count the twos inside twelve factorial.",
+    "Every even number gives a two. Half of twelve is six, so that's six twos.",
+    "Multiples of four give a second two. Half of six is three, so three more.",
+    "Eight gives a third two. Half of three, rounded down, is one more.",
+    "Six plus three plus one is ten. So twelve factorial is two short of twelve."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 0.6,
+   "lines": [
+    "So the recipe is: keep halving, round down, and add.",
+    "Use it on a power of two, like eight. Four plus two plus one makes seven.",
+    "Halving uses up every square except the last one. So eight is ONE short.",
+    "Every power of two works this way: exactly one short.",
+    "Twelve is eight plus four. Each block halves on its own. Eight gives seven twos, and four gives three twos.",
+    "That's ten twos. Two blocks, so two short!",
+    "An odd number like thirteen has an extra block of one. Half of one rounds down to zero.",
+    "So that block gives no twos, and it's one short too.",
+    "The rule: cut n into different powers of two. The number of blocks is how short we are.",
+    "One hundred is sixty-four plus thirty-two plus four. Three blocks, three short. Not luck!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "We may be at most two short. So n needs one block, or two different blocks.",
+    "One block: two, four, eight, sixteen, thirty-two, sixty-four. That's six numbers.",
+    "For two blocks, pick two of these seven: one, two, four, eight, sixteen, thirty-two, sixty-four.",
+    "Seven for the first, six for the second, over two, because order doesn't matter. Twenty-one pairs.",
+    "The biggest pair makes ninety-six, so every pair fits. And no two pairs make the same number.",
+    "Six plus twenty-one is <short pause> twenty-seven. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: grow the list by doubling",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. Let's track the shortage: how many twos n factorial is short of n.",
+    "Step from an even number to the next odd one. An odd number brings no new twos.",
+    "So n grows by one, the twos don't, and the shortage grows by one.",
+    "Now double a number, like three to six. The even numbers up to six are two, four and six.",
+    "Take a two out of each. That's three twos, and one times two times three is left: three factorial!",
+    "So n grew by three, and so did the twos. Doubling keeps the shortage the same!"
+   ]
+  },
+  {
+   "id": "sol2-list",
+   "hold": 0.8,
+   "lines": [
+    "One factorial has no twos, so one has shortage one. Its doubles do too: six numbers in our range.",
+    "Add one to each of those six, and we get shortage two: three, five, nine, seventeen, thirty-three, sixty-five.",
+    "Now double those, staying within one hundred. The rows hold six, five, four, three, two and one.",
+    "Nothing is missed. Take any number that lacks exactly two twos. Halve it until it's odd, take away one, and you hit a power of two.",
+    "That's twenty-one again, plus the six powers of two. Twenty-seven!",
+    "Use blocks to test one number fast. Use doubling to build the whole list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A: six. That counts only the powers of two. But numbers that miss two twos count as well.",
+    "Choice B: twenty-one. That counts only the numbers exactly two short. One short is even better!",
+    "Choice D: twenty-eight. That lets in n equals one, but our range starts at two.",
+    "Choice E: thirty-four. That's what you'd get from twenty-eight by counting the six powers of two again."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Same question, but now n goes from two to only forty.",
+    "For how many of those n is n factorial divisible by two to the power n minus two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and check that your blocks fit!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.2,
+   "lines": [
+    "One block: two, four, eight, sixteen and thirty-two. That's five numbers.",
+    "For two blocks, add in the one. Six times five, over two, is fifteen pairs.",
+    "But thirty-two plus sixteen is forty-eight. Too big! The other fourteen pairs fit.",
+    "Five plus fourteen is <short pause> nineteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Cut n into different powers of two. Count the blocks, and that's how many twos n factorial is short.",
+    "A question about giant factorials turned into counting a few blocks.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

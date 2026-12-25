@@ -1,0 +1,182 @@
+{
+ "title": "100 Fibonacci Squares: Last Digit? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A quilter cuts square patches with sides one, one, two, three, five.": "A quilter cuts square patches with sides 1, 1, 2, 3, 5.",
+  "She cuts ONE HUNDRED. What's the last digit of their total area?": "She cuts 100. What's the last digit of their total area?",
+  "The sides are the Fibonacci numbers. After one and one, each number adds the two before it.": "The sides are the Fibonacci numbers. After 1 and 1, each number adds the two before it.",
+  "What is the units digit of F one squared, plus F two squared, all the way up to F one hundred squared?": "What is the units digit of F₁² + F₂² + ⋯ + F₁₀₀²?",
+  "F one hundred means the one hundredth number in the list. We square each number, then add them all.": "F₁₀₀ means the 100th number in the list. We square each number, then add them all.",
+  "Two patches of side one make a one by two rectangle. A patch of side two fits its long side.": "Two patches of side 1 make a 1 by 2 rectangle. A patch of side 2 fits its long side.",
+  "Let's check. One plus one plus four plus nine plus twenty-five plus sixty-four is one hundred four.": "Let's check. 1 + 1 + 4 + 9 + 25 + 64 is 104.",
+  "And eight times thirteen is one hundred four. It works!": "And 8 × 13 is 104. It works!",
+  "The new long side is eight plus thirteen. That's twenty-one, the next Fibonacci number again!": "The new long side is 8 + 13. That's 21, the next Fibonacci number again!",
+  "So one hundred patches make one giant rectangle: F one hundred by F one hundred one.": "So 100 patches make one giant rectangle: F₁₀₀ by F₁₀₁.",
+  "Five x is a multiple of five too! So the pattern starts over, and it never stops.": "5x is a multiple of 5 too! So the pattern starts over, and it never stops.",
+  "Three doesn't divide one hundred or one hundred one. So both sides of our rectangle are odd!": "3 doesn't divide 100 or 101. So both sides of our rectangle are odd!",
+  "Add the last two digits, and keep only the units digit. Five plus eight is thirteen, so write three.": "Add the last two digits, and keep only the units digit. 5 + 8 is 13, so write 3.",
+  "One hundred minus sixty is forty. So F one hundred ends like F forty, in five.": "100 − 60 is 40. So F₁₀₀ ends like F₄₀, in 5.",
+  "Five times one is five. It matches!": "5 × 1 is 5. It matches!",
+  "Choice A: one. That's how F one hundred one ends. But that's just one side, not the area.": "Choice A: 1. That's how F₁₀₁ ends. But that's just one side, not the area.",
+  "Choice D: six. You'd get it by adding the last digits, five plus one. But for area, we multiply the sides.": "Choice D: 6. You'd get it by adding the last digits, 5 + 1. But for area, we multiply the sides.",
+  "That's F one squared, plus F two squared, all the way up to F fifty squared.": "That's F₁² + F₂² + ⋯ + F₅₀².",
+  "Five divides fifty, so F fifty is a multiple of five.": "5 divides 50, so F₅₀ is a multiple of 5.",
+  "But three divides fifty-one, so F fifty-one is EVEN this time.": "But 3 divides 51, so F₅₁ is EVEN this time.",
+  "Five divides one hundred, so the number F one hundred is a multiple of five. It ends in zero or five.": "5 divides 100, so F₁₀₀ is a multiple of 5. It ends in 0 or 5.",
+  "Fifty patches make a rectangle. Its sides are F fifty and F fifty-one.": "50 patches make a rectangle. Its sides are F₅₀ and F₅₁.",
+  "Place one hundred one ends like place forty-one, in one.": "Place 101 ends like place 41, in 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "A quilter cuts square patches with sides one, one, two, three, five.",
+    "She cuts ONE HUNDRED. What's the last digit of their total area?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The sides are the Fibonacci numbers. After one and one, each number adds the two before it.",
+    "What is the units digit of F one squared, plus F two squared, all the way up to F one hundred squared?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "F one hundred means the one hundredth number in the list. We square each number, then add them all.",
+    "We only want the units digit. That's the last digit of the total.",
+    "Good thing, too! If patch one is a centimeter wide, patch one hundred is over three hundred light years wide."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-sew",
+   "chapter": "Solution 1: sew the quilt",
+   "lines": [
+    "The square of each number is the area of one patch. So let's sew the patches together and see the shape.",
+    "Two patches of side one make a one by two rectangle. A patch of side two fits its long side.",
+    "Now the quilt is two by three. The three fits the long side, then the five, and then the eight.",
+    "Six patches make one rectangle, eight by thirteen. No gaps, and no overlaps!",
+    "Let's check. One plus one plus four plus nine plus twenty-five plus sixty-four is one hundred four.",
+    "And eight times thirteen is one hundred four. It works!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-why",
+   "lines": [
+    "Will the next patch always fit? The long side is thirteen, and the next patch has side thirteen. Perfect!",
+    "The new long side is eight plus thirteen. That's twenty-one, the next Fibonacci number again!",
+    "Each new long side adds the last two patch sides. That's the Fibonacci rule, so the next patch fits.",
+    "So one hundred patches make one giant rectangle: F one hundred by F one hundred one.",
+    "Our long sum is now ONE product! We just need to know how it ends."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-five",
+   "lines": [
+    "Let's hunt for multiples of five. Place five is five, place ten is fifty-five, and place fifteen is six hundred ten.",
+    "Every fifth place! Why? Start at any multiple of five, and call the next number x.",
+    "Keep adding, and ignore any multiples of five. We get x, then x again, two x, three x, and five x.",
+    "Why can we ignore them? Adding a multiple of five never changes the remainder when we divide by five.",
+    "Five x is a multiple of five too! So the pattern starts over, and it never stops.",
+    "Five divides one hundred, so the number F one hundred is a multiple of five. It ends in zero or five."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-odd",
+   "lines": [
+    "Which one? Let's look at odd and even. The list goes odd, odd, even, then odd, odd, even again.",
+    "It has to repeat: odd plus odd is even, and odd plus even is odd. So every third place is even.",
+    "Three doesn't divide one hundred or one hundred one. So both sides of our rectangle are odd!",
+    "Odd times odd is odd. So the area is odd, and it's still a multiple of five.",
+    "An odd multiple of five always ends in five. That's choice C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-loop",
+   "chapter": "Solution 2: the last-digit loop",
+   "lines": [
+    "Here's another way to finish. Keep the rectangle, but write down only last digits.",
+    "Add the last two digits, and keep only the units digit. Five plus eight is thirteen, so write three.",
+    "Keep going, row by row. Place sixty is zero, and then come one and one again!",
+    "The same start and the same rule give the same digits. So the loop is sixty places long."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-end",
+   "lines": [
+    "One hundred minus sixty is forty. So F one hundred ends like F forty, in five.",
+    "Place one hundred one ends like place forty-one, in one.",
+    "Five times one is five. It matches!",
+    "The loop works for any place, but it takes sixty steps. Try fives and odds first, because they're quicker."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A: one. That's how F one hundred one ends. But that's just one side, not the area.",
+    "Choice D: six. You'd get it by adding the last digits, five plus one. But for area, we multiply the sides.",
+    "Choice E: nine. It's the biggest digit, so it's a tempting guess. But a big total can end in any digit.",
+    "Choice B: three. It's another guess. Our area is a multiple of five, so it can't end in three or nine."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! This time, the quilter stops at fifty patches. What's the last digit of the total area?",
+    "That's F one squared, plus F two squared, all the way up to F fifty squared."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video here and see what you get!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Fifty patches make a rectangle. Its sides are F fifty and F fifty-one.",
+    "Five divides fifty, so F fifty is a multiple of five.",
+    "But three divides fifty-one, so F fifty-one is EVEN this time.",
+    "An even multiple of five is a multiple of ten. So the last digit is zero!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To add Fibonacci squares, sew them into one rectangle: the last number times the next one.",
+    "Then the last digits of its two sides give you the last digit of the area.",
+    "Keep stitching ideas together!"
+   ],
+   "hold": 2
+  }
+ ]
+}

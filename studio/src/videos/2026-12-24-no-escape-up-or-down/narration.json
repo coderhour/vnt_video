@@ -1,0 +1,163 @@
+{
+ "title": "3 Up or 4 Down: You Can't Escape! | AMC 10 Pigeonhole",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In a dodging list, the up score is one or two. The down score is one, two, or three.": "In a dodging list, the up score is 1 or 2. The down score is 1, 2, or 3.",
+  "Look at five, two, eight, one, nine. See two, eight, nine? That's a rising three, even with gaps.": "Look at 5, 2, 8, 1, 9. See 2, 8, 9? That's a rising three, even with gaps.",
+  "A falling four works the same way, going down.": "A falling four works the same way, going down.",
+  "A falling three is allowed. So start with three, two, one.": "A falling three is allowed. So start with 3, 2, 1.",
+  "Could a cleverer list be longer? Take any list with no rising three, and split it into two teams.": "Could a cleverer list be longer? Take any list with no rising three, and split it into two teams.",
+  "The earlier Climb number already has something smaller before it. That would make a rising three!": "The earlier Climb number already has something smaller before it. That would make a rising three!",
+  "Now dodge the falling four as well. Each team can hold at most three numbers.": "Now dodge the falling four as well. Each team can hold at most 3 numbers."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Scramble a long list of numbers any way you like.",
+    "Some order ALWAYS survives!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Maya lists some different numbers in a row. What is the fewest she must list to be sure of a pattern?",
+    "The pattern: three numbers increasing left to right, or four numbers decreasing left to right.",
+    "These numbers need not be next to each other.",
+    "Is it six, seven, eight, twelve, or thirteen?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Look at five, two, eight, one, nine. See two, eight, nine? That's a rising three, even with gaps.",
+    "A falling four works the same way, going down.",
+    "But a lucky list isn't enough. We want a length where EVERY order has one or the other."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-dodge",
+   "chapter": "Solution 1: Two Teams",
+   "lines": [
+    "Let's plan for the worst case. How long can a row of numbers dodge both patterns?",
+    "A falling three is allowed. So start with three, two, one.",
+    "Next, jump up and fall again: six, five, four.",
+    "A rising chain takes at most one number from each block. That's only two numbers.",
+    "A falling chain must stay inside one block. That's only three numbers.",
+    "So six numbers can dodge both patterns. Six is not enough!"
+   ]
+  },
+  {
+   "id": "sol1-teams",
+   "lines": [
+    "Could a cleverer list be longer? Take any list with no rising three, and split it into two teams.",
+    "Walk left to right. If nothing smaller came before a number, it joins the Low team.",
+    "If something smaller did come before, it joins the Climb team.",
+    "Let's use the list four, two, six, one, five, three.",
+    "The Low team is four, two, one. The Climb team is six, five, three. Both teams fall!"
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "lines": [
+    "Is that luck? No. Each Low number is smaller than everything before it, so the Low team always falls.",
+    "Now suppose a later Climb number were bigger than an earlier Climb number.",
+    "The earlier Climb number already has something smaller before it. That would make a rising three!",
+    "We ruled that out, so the Climb team must fall too."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1,
+   "lines": [
+    "Now dodge the falling four as well. Each team can hold at most three numbers.",
+    "Two teams of three make six numbers at most.",
+    "So a seventh number always forces a pattern.",
+    "The fewest is seven, choice B!"
+   ]
+  },
+  {
+   "id": "sol2-scores",
+   "chapter": "Solution 2: The Seating Chart",
+   "lines": [
+    "Here's another way. Give every number two scores.",
+    "Its up score is the length of the longest rising chain that ends there.",
+    "Its down score is the length of the longest falling chain that ends there.",
+    "Use the same list, and look at the five. The chain two, five rises, so its up score is two.",
+    "Six then five is a falling chain, so its down score is two."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-grid",
+   "hold": 0.5,
+   "lines": [
+    "In a dodging list, the up score is one or two. The down score is one, two, or three.",
+    "Two columns times three rows makes six seats.",
+    "Can two numbers share a seat? Compare an earlier number with a later number.",
+    "If the later number is bigger, it makes the rising chain longer. Its up score is higher.",
+    "If the later number is smaller, it makes the falling chain longer. Its down score is higher.",
+    "So no two numbers share a seat. Six seats, six numbers at most.",
+    "A seventh number has no seat, so a pattern must appear. Seven again!",
+    "The two teams show you why it works. The chart is quick when the pattern sizes change."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, six, is the longest list that dodges. You need one more number to be sure.",
+    "Choice D, twelve, is three times four. But a dodging list never reaches three up or four down.",
+    "So lower both numbers first: two times three.",
+    "Choice E, thirteen, is twelve plus one. The plus one is right, but the twelve is not.",
+    "Choice C, eight, is what you'd get from two times four. That lowers the three but forgets the four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now Maya wants four numbers increasing, or four numbers decreasing.",
+    "What is the fewest numbers she must list to be sure?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause here, and draw your own seating chart!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1,
+   "lines": [
+    "In a dodging list, both scores can only be one, two, or three.",
+    "Three times three makes nine seats, so nine numbers at most.",
+    "And nine can dodge: three, two, one, then six, five, four, then nine, eight, seven.",
+    "One more number forces a pattern. The answer is ten!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Find the longest list that dodges, prove nothing longer can, then add one.",
+    "To prove it, give each number its own seat, and count the seats.",
+    "See you at the next one!"
+   ]
+  }
+ ]
+}
