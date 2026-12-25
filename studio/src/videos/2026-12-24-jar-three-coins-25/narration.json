@@ -1,0 +1,148 @@
+{
+ "title": "3 Coins From a Jar: Exactly 25¢? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Is it one over twenty, one over ten, three over twenty, one over five, or three over ten?": "Is it 1/20, 1/10, 3/20, 1/5, or 3/10?",
+  "But each group comes out in six orders: three times two times one.": "But each group comes out in 6 orders: 3 times 2 times 1.",
+  "One hundred twenty over six is twenty groups.": "120/6 is 20 groups.",
+  "Three over twenty.": "3/20.",
+  "Three over six, times two over five, times one over four, is six over one hundred twenty.": "3/6, times 2/5, times 1/4, is 6/120.",
+  "That's one over twenty. But the nickel could also come second, or third.": "That's 1/20. But the nickel could also come second, or third.",
+  "Three times one over twenty is three over twenty again.": "3 times 1/20 is 3/20 again.",
+  "Choice A, one over twenty, is what you'd get if you counted the nickels as just one way.": "Choice A, 1/20, is what you'd get if you counted the nickels as just one way.",
+  "Choice B, one over ten, means two good groups out of twenty. But three nickels give three groups.": "Choice B, 1/10, means 2 good groups out of 20. But 3 nickels give 3 groups.",
+  "Choice D, one over five, is four out of twenty: what you'd get if you added the quarter as a fourth way.": "Choice D, 1/5, is 4 out of 20: what you'd get if you added the quarter as a fourth way.",
+  "Choice E, three over ten, is six out of twenty: what you'd get from three nickels times two dimes.": "Choice E, 3/10, is 6 out of 20: what you'd get from 3 nickels times 2 dimes.",
+  "Eight over thirty-five.": "8/35."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Six coins in a jar. Can three of them make twenty-five cents?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A jar holds three nickels, two dimes and one quarter.",
+    "Three coins are taken out at random.",
+    "What is the probability that they are worth exactly twenty-five cents?",
+    "Is it one over twenty, one over ten, three over twenty, one over five, or three over ten?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "A nickel is five cents, a dime is ten, and a quarter is twenty-five.",
+    "We want the fraction of all three-coin groups that add up to twenty-five cents."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: count the groups",
+   "lines": [
+    "Welcome back! First, how many groups of three are there? Treat every coin as its own.",
+    "In order: six choices, then five, then four. Multiplied, that's one hundred twenty.",
+    "But each group comes out in six orders: three times two times one.",
+    "One hundred twenty over six is twenty groups."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-hit",
+   "lines": [
+    "Now, which groups make twenty-five cents? Try the quarter first.",
+    "The quarter is already twenty-five, and two more coins come with it. That's too much!",
+    "So all three coins are nickels and dimes. With no dimes, three nickels make fifteen cents.",
+    "One dime and two nickels make twenty. Two dimes and one nickel make twenty-five cents!",
+    "There's one way to take both dimes, and three nickels to choose from.",
+    "So there are three good groups. Put that over all the groups, and the probability is…",
+    "Three over twenty.",
+    "That's choice C."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one coin at a time",
+   "lines": [
+    "Here's another way: draw one coin at a time. Say a nickel comes first, then both dimes.",
+    "Three of the six coins are nickels. Then two of the five left are dimes. Then one of the last four.",
+    "Three over six, times two over five, times one over four, is six over one hundred twenty.",
+    "That's one over twenty. But the nickel could also come second, or third.",
+    "Every order multiplies the same numbers, top and bottom. So all three are equally likely.",
+    "Three times one over twenty is three over twenty again.",
+    "When would you pick this one? When following the coins feels easier than counting groups."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, one over twenty, is what you'd get if you counted the nickels as just one way.",
+    "But any of the three nickels can join the dimes.",
+    "Choice B, one over ten, means two good groups out of twenty. But three nickels give three groups.",
+    "Choice D, one over five, is four out of twenty: what you'd get if you added the quarter as a fourth way.",
+    "But three coins come out, and the quarter alone already uses up the twenty-five cents.",
+    "Choice E, three over ten, is six out of twenty: what you'd get from three nickels times two dimes.",
+    "But that takes only one dime. We need both, and there's just one way to take both."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: forty cents",
+   "lines": [
+    "Your turn! A jar holds four nickels, two dimes and one quarter. Three coins are taken out at random.",
+    "What is the probability that they are worth exactly forty cents?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Forty cents: the answer",
+   "lines": [
+    "Seven times six times five is two hundred ten. Divide by six orders: thirty-five groups.",
+    "Without the quarter, the most we can get is two dimes and a nickel: twenty-five cents.",
+    "So the quarter must be in. That leaves fifteen cents for two coins: one nickel and one dime.",
+    "Four nickels times two dimes makes eight good groups. So the probability is…",
+    "Eight over thirty-five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: count the groups that hit the target, then divide by all the groups.",
+    "And treat every coin as its own, even when two coins look the same.",
+    "Grab some change and see what three coins can make. See you next time!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

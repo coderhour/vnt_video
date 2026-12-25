@@ -1,0 +1,81 @@
+{
+ "title": "Sum 144, GCF 12: How Many Pairs? | AMC 8 GCF",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "So the parts to try run from one to five. Two, three and four each share a factor with twelve. Out!": "So the parts to try run from 1 to 5. 2, 3 and 4 each share a factor with 12. Out!",
+  "One and five are left. One goes with eleven, and five goes with seven. No shared factors there!": "1 and 5 are left. 1 goes with 11, and 5 goes with 7. No shared factors there!",
+  "Choice E, eleven, counts every x from one to eleven. That skips the check, and flips pairs too.": "Choice E, 11, counts every x from 1 to 11. That skips the check, and flips pairs too."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Can you split one hundred forty-four so that both parts pass a test?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's an AMC 8-style puzzle. Two different positive whole numbers add up to one hundred forty-four.",
+   "Their greatest common factor is twelve. How many such pairs are there?",
+   "Choice A is two, B is four, C is five, D is six, and E is eleven."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "The greatest common factor is the biggest number that divides both.",
+   "It must be exactly twelve. Twelve divides both numbers, and nothing bigger does.",
+   "The question names the smaller number first. So flipping a pair doesn't make a new one."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-list", "chapter": "Solution 1: list and check", "hold": 0.6, "lines": [
+   "Welcome back! Twelve divides both numbers, so both are multiples of twelve. Let's list the pairs.",
+   "The smaller number is less than half of one hundred forty-four, so it's less than seventy-two.",
+   "That leaves twelve, twenty-four, thirty-six, forty-eight and sixty. Now check each one with its partner."
+  ]},
+  {"id": "sol1-check", "hold": 1.2, "lines": [
+   "Twelve and one hundred thirty-two. Nothing bigger than twelve divides twelve, so this pair works.",
+   "Twenty-four and one hundred twenty. Twenty-four divides both. That's too big, so it's out.",
+   "Thirty-six and one hundred eight. Thirty-six divides both. Out!",
+   "Forty-eight and ninety-six. Forty-eight divides both. Out!",
+   "Sixty and eighty-four. They differ by twenty-four, so a common factor must divide twenty-four too.",
+   "Twenty-four doesn't divide sixty. The next factor down, twelve, divides both. It works! That makes…",
+   "Two pairs! Choice A."
+  ]},
+  {"id": "sol2-parts", "chapter": "Solution 2: shrink the numbers", "hold": 0.6, "lines": [
+   "Here's a faster way. Call the numbers twelve times x, and twelve times y.",
+   "Together, that's twelve times the sum of x and y. One hundred forty-four over twelve is twelve, so x plus y is twelve.",
+   "Also, x and y share no factor bigger than one, or twelve wouldn't be the greatest."
+  ]},
+  {"id": "sol2-pick", "hold": 0.8, "lines": [
+   "Now y is twelve minus x. So a factor shared by x and twelve divides y too. That's not allowed!",
+   "The smaller part is less than six, since six and six would be equal.",
+   "So the parts to try run from one to five. Two, three and four each share a factor with twelve. Out!",
+   "One and five are left. One goes with eleven, and five goes with seven. No shared factors there!",
+   "Times twelve, that's twelve and one hundred thirty-two, then sixty and eighty-four. The same two pairs!",
+   "When would you pick this one? When the list of multiples gets long."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice C, five, counts every pair on our list. It skips the greatest common factor check.",
+   "Choice E, eleven, counts every x from one to eleven. That skips the check, and flips pairs too.",
+   "Choice B, four, is what you'd get if you checked each pair, but counted the good ones in both orders.",
+   "Choice D, six, is what you'd get if you kept all five pairs, and added seventy-two with seventy-two.",
+   "But those two are equal, and their greatest common factor is seventy-two."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a new sum", "hold": 0.5, "lines": [
+   "Your turn! Two different positive whole numbers add up to one hundred fifty.",
+   "Their greatest common factor is ten. How many such pairs are there?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "New sum: the answer", "hold": 0.8, "lines": [
+   "One hundred fifty over ten is fifteen, so the parts add up to fifteen. The smaller part is at most seven.",
+   "It can't share a factor with fifteen. Three, five and six do, so they're out.",
+   "One, two, four and seven are left. Their partners are fourteen, thirteen, eleven and eight. That makes…",
+   "Four pairs!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+   "The big idea: write both numbers as the greatest common factor times a part.",
+   "Then the parts need the right sum, and no shared factor bigger than one.",
+   "Now pick a sum of your own, and split it up. Happy pair hunting!"
+  ]}
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "title": "13 Sixes Inside n!: Smallest n? | AMC 8 Factorials",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style puzzle. n factorial means one times two times three, all the way up to n.": "Here's an AMC 8-style puzzle. n! means 1 × 2 × 3 × ⋯ × n.",
+  "What is the smallest positive whole number n such that six to the thirteenth divides n factorial?": "What is the smallest positive whole number n such that 6¹³ divides n!?",
+  "Six to the thirteenth is thirteen sixes multiplied together.": "6¹³ is thirteen 6s multiplied together.",
+  "Each six is two times three. So n factorial needs thirteen twos and thirteen threes inside.": "Each 6 is 2 × 3. So n! needs thirteen 2s and thirteen 3s inside.",
+  "Welcome back! Every second number brings a two, but only every third number brings a three.": "Welcome back! Every second number brings a 2, but only every third number brings a 3.",
+  "So threes are harder to find. Let's collect them first, and check the twos at the end.": "So 3s are harder to find. Let's collect them first, and check the 2s at the end.",
+  "Three and six bring one three each. Nine is three times three, so it brings two. That's four so far.": "3 and 6 bring one 3 each. 9 = 3 × 3, so it brings two. That's four so far.",
+  "Twelve and fifteen bring one each: six. Eighteen is two times three times three, so it brings two: eight.": "12 and 15 bring one each: six. 18 = 2 × 3 × 3, so it brings two: eight.",
+  "Twenty-one and twenty-four bring one each. Now we have ten, and we need three more.": "21 and 24 bring one each. Now we have ten, and we need three more.",
+  "The next multiple of three is a special one: three times three times three.": "The next multiple of 3 is a special one: 3 × 3 × 3.",
+  "It brings three at once, so we jump from ten straight to thirteen!": "It brings three at once, so we jump from ten straight to thirteen!",
+  "And the twos? We've passed thirteen even numbers, each with at least one two. That's enough.": "And the 2s? We've passed thirteen even numbers, each with at least one 2. That's enough.",
+  "One step earlier we had only ten threes, so nothing smaller works.": "One step earlier we had only ten 3s, so nothing smaller works.",
+  "Here's a faster count. Count the multiples of three, then of nine, then of twenty-seven.": "Here's a faster count. Count the multiples of 3, then of 9, then of 27.",
+  "Why? A multiple of nine hides a second three, and a multiple of twenty-seven hides a third.": "Why? A multiple of 9 hides a second 3, and a multiple of 27 hides a third.",
+  "The next layer would be eighty-one, far past all our choices, so we stop there.": "The next layer would be 81, far past all our choices, so we stop there.",
+  "Test twenty-six factorial: eight multiples of three, plus two multiples of nine. Ten threes, not enough.": "Test 26!: eight multiples of 3, plus two multiples of 9. Ten 3s, not enough.",
+  "Test twenty-seven factorial: nine, plus three, plus one. That's thirteen, exactly! And twos are easy, as before.": "Test 27!: 9 + 3 + 1. That's 13, exactly! And 2s are easy, as before.",
+  "Choice A, twenty-four, is too early. It is a multiple of six, but twenty-four factorial has only ten threes.": "Choice A, 24, is too early. It is a multiple of 6, but 24! has only ten 3s.",
+  "Choice B, twenty-six, has the same ten threes. Twenty-five and twenty-six don't bring any.": "Choice B, 26, has the same ten 3s. 25 and 26 don't bring any.",
+  "Choice E, thirty, is what you'd get if you counted only two threes in twenty-seven.": "Choice E, 30, is what you'd get if you counted only two 3s in 27.",
+  "You'd be stuck at twelve, and wait for thirty to bring the last one.": "You'd be stuck at 12, and wait for 30 to bring the last one.",
+  "Choice D, twenty-eight, does work, because twenty-eight factorial contains twenty-seven factorial. It just isn't the smallest.": "Choice D, 28, does work, because 28! contains 27!. It just isn't the smallest.",
+  "such that fourteen to the eighth divides n factorial?": "such that 14⁸ divides n!?",
+  "Fourteen is two times seven. Sevens are harder to find than twos, and we need eight of them.": "14 = 2 × 7. 7s are harder to find than 2s, and we need eight of them.",
+  "Seven, fourteen, twenty-one, twenty-eight, thirty-five and forty-two bring one each. That's six.": "7, 14, 21, 28, 35 and 42 bring one each. That's six.",
+  "The next multiple of seven is seven times seven. It brings two at once, and six becomes eight!": "The next multiple of 7 is 7 × 7. It brings two at once, and six becomes eight!",
+  "By then we've passed twenty-four even numbers, so there are plenty of twos. The smallest n is…": "By then we've passed 24 even numbers, so there are plenty of 2s. The smallest n is…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "How far must a factorial grow before it holds thirteen sixes?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. n factorial means one times two times three, all the way up to n.",
+    "What is the smallest positive whole number n such that six to the thirteenth divides n factorial?",
+    "Is it twenty-four, twenty-six, twenty-seven, twenty-eight, or thirty?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Six to the thirteenth is thirteen sixes multiplied together.",
+    "Each six is two times three. So n factorial needs thirteen twos and thirteen threes inside.",
+    "We want the first factorial that has enough of both."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-scarce",
+   "chapter": "Solution 1: collect the threes",
+   "lines": [
+    "Welcome back! Every second number brings a two, but only every third number brings a three.",
+    "So threes are harder to find. Let's collect them first, and check the twos at the end."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-grow",
+   "lines": [
+    "Three and six bring one three each. Nine is three times three, so it brings two. That's four so far.",
+    "Twelve and fifteen bring one each: six. Eighteen is two times three times three, so it brings two: eight.",
+    "Twenty-one and twenty-four bring one each. Now we have ten, and we need three more.",
+    "The next multiple of three is a special one: three times three times three.",
+    "It brings three at once, so we jump from ten straight to thirteen!",
+    "And the twos? We've passed thirteen even numbers, each with at least one two. That's enough.",
+    "So the smallest n is…",
+    "Twenty-seven. Choice C!",
+    "One step earlier we had only ten threes, so nothing smaller works."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count in layers",
+   "lines": [
+    "Here's a faster count. Count the multiples of three, then of nine, then of twenty-seven.",
+    "Why? A multiple of nine hides a second three, and a multiple of twenty-seven hides a third.",
+    "The next layer would be eighty-one, far past all our choices, so we stop there.",
+    "Test twenty-six factorial: eight multiples of three, plus two multiples of nine. Ten threes, not enough.",
+    "Test twenty-seven factorial: nine, plus three, plus one. That's thirteen, exactly! And twos are easy, as before.",
+    "When would you pick this one? When the factorial is big, or when you have choices to test."
+   ],
+   "hold": 0.7
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, twenty-four, is too early. It is a multiple of six, but twenty-four factorial has only ten threes.",
+    "Choice B, twenty-six, has the same ten threes. Twenty-five and twenty-six don't bring any.",
+    "Choice E, thirty, is what you'd get if you counted only two threes in twenty-seven.",
+    "You'd be stuck at twelve, and wait for thirty to bring the last one.",
+    "Choice D, twenty-eight, does work, because twenty-eight factorial contains twenty-seven factorial. It just isn't the smallest."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new base",
+   "lines": [
+    "Your turn! What is the smallest positive whole number n",
+    "such that fourteen to the eighth divides n factorial?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A new base: the answer",
+   "lines": [
+    "Fourteen is two times seven. Sevens are harder to find than twos, and we need eight of them.",
+    "Seven, fourteen, twenty-one, twenty-eight, thirty-five and forty-two bring one each. That's six.",
+    "The next multiple of seven is seven times seven. It brings two at once, and six becomes eight!",
+    "By then we've passed twenty-four even numbers, so there are plenty of twos. The smallest n is…",
+    "Forty-nine."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: split the base into primes, and find the prime that's hardest to collect.",
+    "Then grow the factorial until it has enough, and watch for numbers that bring extra copies.",
+    "Happy factor hunting, and I'll see you next time!"
+   ],
+   "hold": 1
+  }
+ ]
+}

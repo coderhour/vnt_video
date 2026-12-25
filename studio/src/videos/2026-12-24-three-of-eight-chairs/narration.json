@@ -1,0 +1,165 @@
+{
+ "title": "Pick 3 of 8 Chairs, None Touching | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Welcome back! A circle has no ends, so let's break it open. Look at seat one.": "Welcome back! A circle has no ends, so let's break it open. Look at seat 1.",
+  "Either we pick seat one, or we don't. Two cases, with no overlap.": "Either we pick seat 1, or we don't. 2 cases, with no overlap.",
+  "Case one: seat one is picked. Then its neighbors, seats two and eight, are off limits.": "Case 1: seat 1 is picked. Then its neighbors, seats 2 and 8, are off limits.",
+  "Case two: seat one is empty. Seats two through eight make a straight row of seven.": "Case 2: seat 1 is empty. Seats 2 through 8 make a straight row of 7.",
+  "Careful: the table is a circle, so seat eight and seat one are neighbors too!": "Careful: the table is a circle, so seat 8 and seat 1 are neighbors too!",
+  "The seats stay put, so picking one, three, five is different from picking two, four, six.": "The seats stay put, so picking 1, 3, 5 is different from picking 2, 4, 6.",
+  "Case one: seat one is picked. Seats two and eleven are out, leaving a row of eight.": "Case 1: seat 1 is picked. Seats 2 and 11 are out, leaving a row of 8.",
+  "Case two: seat one is empty, leaving a row of ten. Three picks, seven empty seats, eight gaps.": "Case 2: seat 1 is empty, leaving a row of 10. 3 picks, 7 empty seats, 8 gaps.",
+  "Ten is what you'd get if you drop the case where seat one is picked. Those six count too!": "10 is what you'd get if you drop the case where seat 1 is picked. Those 6 count too!",
+  "Let's number the seats one to eight. We pick three, and no two picked seats can touch.": "Let's number the seats 1 to 8. We pick 3, and no 2 picked seats can touch.",
+  "Pick three of the eight gaps. Eight times seven times six, over three times two times one, is fifty-six.": "Pick 3 of the 8 gaps. 8 times 7 times 6, over 3 times 2 times 1, is 56."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Eight chairs in a circle, and three picks that can't touch."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Eight chairs stand around a round table.",
+    "How many ways can you choose three chairs so that no two chosen chairs are next to each other?",
+    "Ten, sixteen, twenty, twenty-four, or fifty-six?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's number the seats one to eight. We pick three, and no two picked seats can touch.",
+    "Careful: the table is a circle, so seat eight and seat one are neighbors too!",
+    "The seats stay put, so picking one, three, five is different from picking two, four, six."
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: break the circle open",
+   "lines": [
+    "Welcome back! A circle has no ends, so let's break it open. Look at seat one.",
+    "Either we pick seat one, or we don't. Two cases, with no overlap."
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "sol1-case-in",
+   "lines": [
+    "Case one: seat one is picked. Then its neighbors, seats two and eight, are off limits.",
+    "That leaves seats three through seven, a straight row of five. We need two more picks there."
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "sol1-gaps",
+   "lines": [
+    "Five seats minus two picks is three empty seats. Line them up: four gaps, counting both ends.",
+    "Drop each pick into a different gap, and no two can ever touch!",
+    "Four gaps times three gaps is twelve. But order doesn't matter, so take half: six ways."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-case-out",
+   "lines": [
+    "Case two: seat one is empty. Seats two through eight make a straight row of seven.",
+    "Seven seats and three picks leave four empty seats. That makes five gaps.",
+    "Pick three of the five gaps, or leave two out. Five times four, over two, is ten."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Add the two cases, six plus ten, and the number of ways is…",
+    "Sixteen ways! Choice B."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: put a star on one pick",
+   "lines": [
+    "Second way: put a star on one picked seat. The star can go on any of the eight seats.",
+    "Walk clockwise from the star. The five empty seats fall into three gaps, at least one per gap.",
+    "Put one empty seat in each gap. The two extra empty seats can share a gap: three ways.",
+    "Or they go in two different gaps: three ways again. That's six ways in all.",
+    "Eight star seats times six is forty-eight. But any of the three picked seats could wear the star.",
+    "So each choice got counted three times. Forty-eight over three is…",
+    "Sixteen again!",
+    "When would you pick this one? When every seat looks the same, like around a round table."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Ten is what you'd get if you drop the case where seat one is picked. Those six count too!",
+    "Twenty treats the table like a straight row. Five empty seats make six gaps, and we pick three.",
+    "But that lets in four extra choices: both end seats, plus one of seats three to six.",
+    "Twenty-four adds those four instead of taking them away. Twenty minus four is sixteen.",
+    "And fifty-six ignores the rule completely: it's any three of the eight seats."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eleven chairs",
+   "lines": [
+    "Your turn! Now eleven chairs stand around a round table.",
+    "Choose three of them, with no two next to each other. How many ways?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eleven chairs: the answer",
+   "lines": [
+    "Case one: seat one is picked. Seats two and eleven are out, leaving a row of eight.",
+    "Pick two more: six empty seats, seven gaps. Seven times six, over two, is twenty-one.",
+    "Case two: seat one is empty, leaving a row of ten. Three picks, seven empty seats, eight gaps.",
+    "Pick three of the eight gaps. Eight times seven times six, over three times two times one, is fifty-six.",
+    "Twenty-one plus fifty-six makes…",
+    "Seventy-seven ways!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: break the circle open at one seat. Is it picked, or not?",
+    "Then count each row: line up the empty seats, and drop the picks into the gaps.",
+    "Next time you sit at a round table, look for the gaps. See you soon!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

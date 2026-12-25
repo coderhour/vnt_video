@@ -1,0 +1,151 @@
+{
+ "title": "Perimeter 10 on a 5×4 Grid: How Many Rectangles? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "List the sizes by width. One wide, four tall. Two wide, three tall.": "List the sizes by width. 1 wide, 4 tall. 2 wide, 3 tall.",
+  "Three wide, two tall. Four wide, one tall.": "3 wide, 2 tall. 4 wide, 1 tall.",
+  "One wide, four tall fills the whole height. It can only move sideways: five spots.": "1 wide, 4 tall fills the whole height. It can only move sideways: 5 spots.",
+  "Four wide, one tall has two spots across and four spots down. That's eight.": "4 wide, 1 tall has 2 spots across and 4 spots down. That's 8.",
+  "Slide along the top line. The next corner fits four too, then three, two and one as the width runs out.": "Slide along the top line. The next corner fits 4 too, then 3, 2 and 1 as the width runs out.",
+  "Four plus four plus three plus two plus one is fourteen.": "4 plus 4 plus 3 plus 2 plus 1 is 14.",
+  "One line down, the tallest size won't fit anymore. We get three, three, two and one. That's nine.": "One line down, the tallest size won't fit anymore. We get 3, 3, 2 and 1. That's 9.",
+  "The next line gives two, two and one: five. The line after that gives one and one: two.": "The next line gives 2, 2 and 1: that's 5. The line after that gives 1 and 1: that's 2.",
+  "One wide, three tall: six spots across, one spot down. That's six.": "1 wide, 3 tall: 6 spots across, 1 spot down. That's 6.",
+  "Three wide, one tall: four spots across, three spots down. That's twelve.": "3 wide, 1 tall: 4 spots across, 3 spots down. That's 12."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "How many rectangles with perimeter ten hide in this little grid?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "This AMC 8-style grid is made of unit squares, five squares wide and four squares tall.",
+    "How many rectangles drawn along the grid lines have perimeter ten?",
+    "Is it thirteen, twenty, twenty-six, thirty, or forty?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Perimeter is the distance all the way around. Here, it has to be exactly ten.",
+    "The rectangle can sit anywhere in the grid, as long as its sides are on the lines."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-sizes",
+   "chapter": "Solution 1: list the sizes, then slide",
+   "lines": [
+    "Welcome back! Going around a rectangle, you walk its width twice and its height twice.",
+    "So width plus height is half of ten. That's five.",
+    "List the sizes by width. One wide, four tall. Two wide, three tall.",
+    "Three wide, two tall. Four wide, one tall.",
+    "Five wide would leave no height at all, so the list stops. Four sizes."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-slide",
+   "lines": [
+    "Now slide each size around the grid and count its spots.",
+    "One wide, four tall fills the whole height. It can only move sideways: five spots.",
+    "Two wide, three tall has four spots across and two spots down. Four times two is eight.",
+    "Three wide, two tall has three spots across and three spots down. That's nine.",
+    "Four wide, one tall has two spots across and four spots down. That's eight."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Add them all up: five plus eight plus nine plus eight makes…",
+    "Thirty rectangles!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: start from a corner",
+   "lines": [
+    "Here's another way. Choose where the top left corner goes, then count the sizes that fit there.",
+    "Start at the grid's own top left corner. All four sizes fit.",
+    "Slide along the top line. The next corner fits four too, then three, two and one as the width runs out.",
+    "Four plus four plus three plus two plus one is fourteen.",
+    "One line down, the tallest size won't fit anymore. We get three, three, two and one. That's nine.",
+    "The next line gives two, two and one: five. The line after that gives one and one: two.",
+    "Fourteen plus nine plus five plus two is thirty. Same answer!",
+    "When would you pick this one? When you want to check a count in a completely different order."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Thirteen is what you'd get if you counted only the standing sizes: five plus eight. They can lie down too!",
+    "Twenty-six is thirteen doubled. That's what you'd get if you thought lying down gives the same count.",
+    "But the grid is wider than it is tall. Lying down, the counts are eight and nine, not five and eight.",
+    "Twenty is what you'd get if you counted the little squares. But each has perimeter four, not ten.",
+    "And forty is too many. There are four sizes, and each one has fewer than ten spots."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: perimeter 8",
+   "lines": [
+    "Your turn! Now the grid is six squares wide and three squares tall.",
+    "How many rectangles along its lines have perimeter eight? Squares count as rectangles."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Perimeter 8: the answer",
+   "lines": [
+    "Half of eight is four. So width plus height is four, and the width can be one, two or three.",
+    "One wide, three tall: six spots across, one spot down. That's six.",
+    "Two wide, two tall is a square. Five spots across, two spots down. That's ten.",
+    "Three wide, one tall: four spots across, three spots down. That's twelve.",
+    "Six plus ten plus twelve makes…",
+    "Twenty-eight rectangles!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: half the perimeter is width plus height. List every size, standing and lying.",
+    "Then slide each size around, and multiply the spots across by the spots down.",
+    "Grab some graph paper and try perimeter twelve. Keep sliding!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

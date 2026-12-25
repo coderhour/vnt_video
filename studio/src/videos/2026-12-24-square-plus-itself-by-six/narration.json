@@ -1,0 +1,145 @@
+{
+ "title": "Square It, Add It: Does Six Divide It? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Take every whole number n from one to one hundred.": "Here's an AMC 8-style question. Take every whole number n from 1 to 100.",
+  "For how many of them is n squared, plus n, a multiple of six?": "For how many of them is n² + n a multiple of 6?",
+  "So n squared plus n is n times the next number. For five, that's five times six, which is thirty.": "So n² + n is n times the next number. For 5, that's 5 times 6, which is 30.",
+  "Two and three share no factor except one, so passing both tests is enough.": "2 and 3 share no factor except 1, so passing both tests is enough.",
+  "Or three divides the next number. Then n is one below a multiple of three: two, five, eight, up to ninety-eight.": "Or 3 divides the next number. Then n is 1 below a multiple of 3: 2, 5, 8, up to 98.",
+  "The only way to fail is when three divides neither neighbor. Then n divided by three leaves one.": "The only way to fail is when 3 divides neither neighbor. Then n divided by 3 leaves 1.",
+  "Those are one, four, seven, and so on, up to one hundred.": "Those are 1, 4, 7, and so on, up to 100.",
+  "From one to one hundred is thirty-three steps of three. Count the start too, and thirty-four numbers fail.": "From 1 to 100 is 33 steps of 3. Count the start too, and 34 numbers fail.",
+  "Choice D, sixty-seven, is what you'd get if you added the wrong group: one, four, seven, instead of two, five, eight.": "Choice D, 67, is what you'd get if you added the wrong group: 1, 4, 7, instead of 2, 5, 8.",
+  "Your turn! Take every whole number n from one to eighty.": "Your turn! Take every whole number n from 1 to 80.",
+  "For how many of them is n squared, plus n, a multiple of ten?": "For how many of them is n² + n a multiple of 10?",
+  "If five divides n, then n ends in zero or five. If it divides the next number, n ends in four or nine.": "If 5 divides n, then n ends in 0 or 5. If it divides the next number, n ends in 4 or 9.",
+  "That's four endings, so four numbers in every ten. One to eighty is eight groups of ten. Eight times four is…": "That's 4 endings, so 4 numbers in every 10. 1 to 80 is 8 groups of 10. 8 times 4 is…",
+  "The big idea: n squared plus n is two neighbors multiplied together.": "The big idea: n² + n is two neighbors multiplied together."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Square a number, then add the number. When does six divide it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Take every whole number n from one to one hundred.",
+    "For how many of them is n squared, plus n, a multiple of six?",
+    "Is it thirty-three, fifty, sixty-six, sixty-seven, or one hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's test five. Five squared is twenty-five, plus five is thirty. That's a multiple of six, so five counts!",
+    "Now test four. Four squared is sixteen, plus four is twenty. Six doesn't divide twenty, so four is out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pair",
+   "chapter": "Solution 1: two neighbors",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Picture n squared as n rows of n dots. Adding n gives one more row.",
+    "So n squared plus n is n times the next number. For five, that's five times six, which is thirty.",
+    "Now, six is two times three. So our product has to be a multiple of two and a multiple of three.",
+    "Two and three share no factor except one, so passing both tests is enough."
+   ]
+  },
+  {
+   "id": "sol1-tests",
+   "hold": 0.6,
+   "lines": [
+    "The test for two is easy. Of two neighbors, one is always even, so every n passes.",
+    "Next, the test for three. Three is prime, so to pass, it must divide one of the two neighbors.",
+    "Maybe three divides n. Three times thirty-three is ninety-nine, so that's thirty-three numbers.",
+    "Or three divides the next number. Then n is one below a multiple of three: two, five, eight, up to ninety-eight.",
+    "That's one for each multiple of three from three to ninety-nine, so thirty-three more.",
+    "Three can't divide two neighbors at once, so no number is counted twice. Thirty-three plus thirty-three is…",
+    "Sixty-six numbers! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the misses",
+   "hold": 0.6,
+   "lines": [
+    "Here's a shorter way: count the numbers that fail.",
+    "The only way to fail is when three divides neither neighbor. Then n divided by three leaves one.",
+    "Those are one, four, seven, and so on, up to one hundred.",
+    "From one to one hundred is thirty-three steps of three. Count the start too, and thirty-four numbers fail.",
+    "One hundred minus thirty-four is sixty-six. Same answer!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, thirty-three, counts only the multiples of three. But five works too, because its neighbor is six.",
+    "Choice D, sixty-seven, is what you'd get if you added the wrong group: one, four, seven, instead of two, five, eight.",
+    "That group has thirty-four numbers, and all of them fail. Remember, four gave us twenty.",
+    "Choice E, one hundred, only checks that the product is even. Twenty is even, but six doesn't divide it.",
+    "Choice B, fifty, is what you'd get if you counted just the even numbers.",
+    "But five is odd, and it works. Four is even, and it fails."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: multiples of ten",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Take every whole number n from one to eighty.",
+    "For how many of them is n squared, plus n, a multiple of ten?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Multiples of ten: the answer",
+   "hold": 1.0,
+   "lines": [
+    "It's n times the next number again. Ten is two times five, and one neighbor is always even.",
+    "So we only need five to divide one of the two neighbors.",
+    "If five divides n, then n ends in zero or five. If it divides the next number, n ends in four or nine.",
+    "That's four endings, so four numbers in every ten. One to eighty is eight groups of ten. Eight times four is…",
+    "Thirty-two numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: n squared plus n is two neighbors multiplied together.",
+    "Then split six into two and three, and test each prime on its own.",
+    "Look out for friendly neighbors in your next problem. See you soon!"
+   ]
+  }
+ ]
+}

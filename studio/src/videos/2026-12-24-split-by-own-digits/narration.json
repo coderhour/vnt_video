@@ -1,0 +1,152 @@
+{
+ "title": "Two-Digit Numbers Divisible by Their Digit Sum | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twelve can be split evenly by its own digit sum. Who else can?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many two-digit numbers can be divided evenly by the sum of their own digits?",
+    "For example, twelve works, because twelve divided by three is four.",
+    "Is it eighteen, twenty-one, twenty-three, twenty-five, or thirty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Thirteen fails. Its digits add to four, and thirteen divided by four leaves one.",
+    "There are ninety two-digit numbers, so we need an organized way to check them."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: group by digit sum",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's group the numbers by digit sum. Then each group needs just one test.",
+    "Digit sum one is just ten, and it works. Digit sum two is eleven and twenty. Eleven is odd, so only twenty works.",
+    "Digit sum three is twelve, twenty-one and thirty. All three of them work!",
+    "With digit sum four, only forty is a multiple of four. With digit sum five, only fifty is a multiple of five."
+   ]
+  },
+  {
+   "id": "sol1-mid",
+   "hold": 0.6,
+   "lines": [
+    "With digit sum six, three numbers work: twenty-four, forty-two and sixty. The odd ones fail.",
+    "With digit sum seven, only seventy works. With digit sum eight, only eighty works.",
+    "Digit sum nine is the big group. If the digits add to nine, the number is always a multiple of nine.",
+    "So all nine of them work: eighteen, twenty-seven, thirty-six, and so on up to ninety."
+   ]
+  },
+  {
+   "id": "sol1-big",
+   "hold": 1.2,
+   "lines": [
+    "Digit sum ten? A two-digit multiple of ten ends in zero, so its digit sum is nine or less. None work.",
+    "Digit sum eleven? Two-digit multiples are twins like thirty-three, and twins add to an even number. None work.",
+    "Digit sum twelve has two that work: forty-eight and eighty-four.",
+    "Digit sums thirteen to eighteen have at most six numbers each. Check them all, and none work.",
+    "Now add up the groups: one, one, three, one, one, three, one, one, nine and two. That makes…",
+    "Twenty-three numbers! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a faster test",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster test. Forty-eight is four tens and eight ones, and each ten is nine plus one.",
+    "So forty-eight is four nines, plus four, plus eight. That's thirty-six, plus the digit sum, twelve.",
+    "Twelve goes into itself. So the only question is: does twelve go into thirty-six? Yes!",
+    "It works for every two-digit number: the digit sum has to divide nine times the tens digit.",
+    "From ten to nineteen, that's nine. The digit sums run from one to ten, and one, three and nine divide it.",
+    "That's ten, twelve and eighteen.",
+    "In the forties, that's thirty-six. The digit sums run from four to thirteen, and four, six, nine and twelve divide it.",
+    "Row by row, you get three, four, two, four, two, two, two, three and one. That's twenty-three again."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, twenty-five, counts eleven and twenty-two as well. But neither one divides evenly.",
+    "Eleven divided by two leaves one, and twenty-two divided by four leaves two.",
+    "Choice B, twenty-one, is what you'd get if you stopped at digit sum nine and missed forty-eight and eighty-four.",
+    "Choice A, eighteen, is what you'd get if you added nine multiples of ten and nine numbers with digit sum nine.",
+    "That counts ninety twice, and it misses numbers like twelve.",
+    "Choice E, thirty, is how many two-digit multiples of three there are. But fifteen, for one, doesn't work."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: past one hundred",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Look at the whole numbers from one hundred to one hundred twenty.",
+    "How many of them can be divided evenly by the sum of their own digits?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Past one hundred: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Group them again. Digit sum one: one hundred works. Digit sum two: one hundred ten works.",
+    "Digit sum three: one hundred two, one hundred eleven and one hundred twenty all work.",
+    "Digit sum four: one hundred twelve works. Digit sum six: one hundred fourteen works.",
+    "Digit sum nine: one hundred eight and one hundred seventeen work. No other group has any, so the count is…",
+    "Nine numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: group the numbers by digit sum, so each group needs just one test.",
+    "Does your age pass the test? Go and check. Keep on counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Digit sum one is just ten, and it works. Digit sum two is eleven and twenty. Eleven is odd, so only twenty works.": "Digit sum 1 is just 10, and it works. Digit sum 2 is 11 and 20. 11 is odd, so only 20 works.",
+  "Digit sum three is twelve, twenty-one and thirty. All three of them work!": "Digit sum 3 is 12, 21 and 30. All three of them work!",
+  "With digit sum four, only forty is a multiple of four. With digit sum five, only fifty is a multiple of five.": "With digit sum 4, only 40 is a multiple of 4. With digit sum 5, only 50 is a multiple of 5.",
+  "Digit sum ten? A two-digit multiple of ten ends in zero, so its digit sum is nine or less. None work.": "Digit sum 10? A two-digit multiple of 10 ends in 0, so its digit sum is 9 or less. None work.",
+  "Now add up the groups: one, one, three, one, one, three, one, one, nine and two. That makes…": "Now add up the groups: 1 + 1 + 3 + 1 + 1 + 3 + 1 + 1 + 9 + 2. That makes…",
+  "From ten to nineteen, that's nine. The digit sums run from one to ten, and one, three and nine divide it.": "From 10 to 19, that's 9. The digit sums run from 1 to 10, and 1, 3 and 9 divide it.",
+  "Row by row, you get three, four, two, four, two, two, two, three and one. That's twenty-three again.": "Row by row, you get 3 + 4 + 2 + 4 + 2 + 2 + 2 + 3 + 1. That's 23 again.",
+  "Group them again. Digit sum one: one hundred works. Digit sum two: one hundred ten works.": "Group them again. Digit sum 1: 100 works. Digit sum 2: 110 works.",
+  "Digit sum three: one hundred two, one hundred eleven and one hundred twenty all work.": "Digit sum 3: 102, 111 and 120 all work.",
+  "Digit sum nine: one hundred eight and one hundred seventeen work. No other group has any, so the count is…": "Digit sum 9: 108 and 117 work. No other group has any, so the count is…"
+ }
+}

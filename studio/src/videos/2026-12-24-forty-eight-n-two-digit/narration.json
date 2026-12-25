@@ -1,0 +1,146 @@
+{
+ "title": "Add Every Two-Digit n | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Take the two-digit positive integers n that make forty-eight n a perfect square.": "Take the two-digit positive integers n that make 48n a perfect square.",
+  "Forty-eight n means forty-eight times n. A perfect square is a whole number times itself, like nine, or four hundred.": "48n means 48 × n. A perfect square is a whole number times itself, like 9, or 400.",
+  "Welcome back! Let's break forty-eight into primes. It's sixteen times three: four twos and a three.": "Welcome back! Let's break 48 into primes. It's 16 × 3: four 2s and a 3.",
+  "The four twos already pair up. But the three is alone, so n must bring another three.": "The four 2s already pair up. But the 3 is alone, so n must bring another 3.",
+  "Here's another way. Say forty-eight n is some whole number times itself, and call that number the root.": "Here's another way. Say 48n is some whole number times itself, and call that number the root.",
+  "The root squared has at least four twos and a three. So the root needs two twos and a three.": "The root squared has at least four 2s and a 3. So the root needs two 2s and a 3.",
+  "That makes it a multiple of twelve. Twelve squared is one hundred forty-four, or forty-eight times three. So n is three: too small.": "That makes it a multiple of 12. 12² is 144, or 48 × 3. So n is 3: too small.",
+  "Double the root, and n gets four times as big: twelve. Triple it, nine times as big: twenty-seven.": "Double the root, and n gets 4 times as big: 12. Triple it, 9 times as big: 27.",
+  "Forty-eight times forty-eight is a square, so n can be forty-eight. But it goes on the list only once.": "48 × 48 is a square, so n can be 48. But it goes on the list only once.",
+  "Your turn! Now make twenty n a perfect square.": "Your turn! Now make 20n a perfect square.",
+  "Twenty is two times two times five. The five needs a partner, so n is five times a perfect square.": "20 is 2 × 2 × 5. The 5 needs a partner, so n is 5 times a perfect square.",
+  "But our four squares, four, nine, sixteen and twenty-five, add up to fifty-four. So we need three times fifty-four.": "But our four squares, 4, 9, 16 and 25, add up to 54. So we need 3 × 54."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Some two-digit numbers turn forty-eight into a perfect square. Find them all!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question.",
+    "Take the two-digit positive integers n that make forty-eight n a perfect square.",
+    "What is the sum of all of them?",
+    "Is it one hundred fifty, one hundred fifty-nine, one hundred sixty-two, one hundred sixty-five, or two hundred ten?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Forty-eight n means forty-eight times n. A perfect square is a whole number times itself, like nine, or four hundred.",
+    "So n runs from ten to ninety-nine. We want every n that works, and then we add them up."
+   ]
+  },
+  {
+   "id": "try1",
+   "hold": 5,
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: pair up the primes",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's break forty-eight into primes. It's sixteen times three: four twos and a three.",
+    "In a perfect square, every prime shows up an even number of times.",
+    "The four twos already pair up. But the three is alone, so n must bring another three.",
+    "Whatever else n brings must be a perfect square by itself. So n is three times a perfect square."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.2,
+   "lines": [
+    "Now go through the squares in order. Three times one is three. That works, but it has only one digit.",
+    "Three times four is twelve. Three times nine is twenty-seven.",
+    "Three times sixteen is forty-eight. Three times twenty-five is seventy-five.",
+    "Three times thirty-six is one hundred eight. That's three digits, and bigger squares only go higher.",
+    "So exactly four numbers work: twelve, twenty-seven, forty-eight and seventy-five.",
+    "Twelve and forty-eight make sixty. Twenty-seven and seventy-five make one hundred two. Together that's…",
+    "One hundred sixty-two.",
+    "That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: look at the square root",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Say forty-eight n is some whole number times itself, and call that number the root.",
+    "The root squared has at least four twos and a three. So the root needs two twos and a three.",
+    "That makes it a multiple of twelve. Twelve squared is one hundred forty-four, or forty-eight times three. So n is three: too small.",
+    "Double the root, and n gets four times as big: twelve. Triple it, nine times as big: twenty-seven.",
+    "Four times the root gives forty-eight, and five times gives seventy-five. Six times gives one hundred eight, too big.",
+    "The same four numbers! Pick this way when you want to see the squares themselves."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, one hundred sixty-five, adds in three. It does make a square, but it isn't a two-digit number.",
+    "Choice A, one hundred fifty, leaves out twelve. Start right at the first two-digit one!",
+    "Choice E, two hundred ten, counts forty-eight twice.",
+    "Forty-eight times forty-eight is a square, so n can be forty-eight. But it goes on the list only once.",
+    "Choice B, one hundred fifty-nine, is three times fifty-three.",
+    "But our four squares, four, nine, sixteen and twenty-five, add up to fifty-four. So we need three times fifty-four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: twenty n",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now make twenty n a perfect square.",
+    "What is the sum of all the two-digit positive integers n that work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "hold": 5,
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Twenty n: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Twenty is two times two times five. The five needs a partner, so n is five times a perfect square.",
+    "Five times one is five. Only one digit, so it's out.",
+    "Five times four, nine and sixteen: twenty, forty-five and eighty.",
+    "Five times twenty-five is one hundred twenty-five. Too big. So we add the three that are left, and get…",
+    "One hundred forty-five."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: find the prime with no partner. Then n is that leftover, times a perfect square.",
+    "List the squares in order, keep the ones in range, and add.",
+    "Try it with your own street number. Bye for now!"
+   ]
+  }
+ ]
+}

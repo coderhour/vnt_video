@@ -1,0 +1,148 @@
+{
+ "title": "ABAB Divisible by 12 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style puzzle. Look at four-digit numbers of the form A B A B.": "Here's an AMC 8-style puzzle. Look at four-digit numbers of the form ABAB.",
+  "That's one hundred thirty-ones, plus one more. So it's thirty-one times one hundred one!": "That's 100 thirty-ones, plus one more. So it's 31 times 101.",
+  "This works for every block. A B A B equals A B times one hundred one.": "This works for every block. ABAB equals AB times 101.",
+  "That means A B must be a two-digit multiple of twelve.": "That means AB must be a two-digit multiple of 12.",
+  "Nine lets the block be zero zero. But four zeros in a row don't make a four-digit number.": "9 lets the block be 00. But four zeros in a row don't make a four-digit number.",
+  "Your turn! Same kind of number, A B A B, but a new divisor.": "Your turn! Same kind of number, ABAB, but a new divisor.",
+  "Eight! Choice C.": "8. Choice C!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Copy, paste, and test for twelve. How many numbers pass?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Look at four-digit numbers of the form A B A B.",
+    "That's a two-digit block written twice. Thirty-one gives three thousand one hundred thirty-one.",
+    "How many of these numbers are divisible by twelve?",
+    "Four, six, eight, nine, or twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Four-digit means the first digit, A, can't be zero. And A and B may be the same digit.",
+    "Our goal: count the blocks that make the whole number a multiple of twelve."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: the 101 trick",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's split our example into two parts.",
+    "Three thousand one hundred thirty-one is three thousand one hundred, plus thirty-one.",
+    "That's one hundred thirty-ones, plus one more. So it's thirty-one times one hundred one!",
+    "This works for every block. A B A B equals A B times one hundred one."
+   ]
+  },
+  {
+   "id": "sol1-factor",
+   "hold": 0.5,
+   "lines": [
+    "Twelve is two times two times three. Can one hundred one help with any of that?",
+    "It's odd, so it has no factor of two. Its digits add up to two, so it has no factor of three.",
+    "No help at all! So the block has to bring the whole twelve.",
+    "That means A B must be a two-digit multiple of twelve."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Let's list them. Twelve, twenty-four, thirty-six, forty-eight.",
+    "Then sixty, seventy-two, eighty-four, ninety-six.",
+    "The next multiple has three digits, so it's too long for the block. The list stops.",
+    "So how many blocks do we have?",
+    "Eight! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: divisibility rules",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way, with divisibility rules. Twelve is three times four, and those share no factor except one.",
+    "So a number divisible by both three and four is divisible by twelve.",
+    "The rule for four: check the last two digits. That's the block, so the block must be a multiple of four.",
+    "The rule for three: add the digits. Each one appears twice, so the sum is double the block's.",
+    "Doubling can't add a factor of three. So the block itself must be a multiple of three.",
+    "So it's a multiple of twelve. Ninety-nine divided by twelve is eight and a bit. Eight blocks again!",
+    "When would you pick this one? When you know your divisibility rules by heart."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. We'll call the choices by their numbers, because A and B are digits here.",
+    "Nine lets the block be zero zero. But four zeros in a row don't make a four-digit number.",
+    "Four is what you'd get if you doubled the twelve, because the block is written twice.",
+    "But writing it twice multiplies by one hundred one, not by two. So multiples of twelve are enough.",
+    "Six is what you'd get if your list stopped at seventy-two. Eighty-four and ninety-six still have two digits.",
+    "And twelve is just the number we divide by. The twelfth multiple of twelve is one hundred forty-four. Too long!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: fifteen",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Same kind of number, A B A B, but a new divisor.",
+    "How many of these four-digit numbers are divisible by fifteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Drop your answer in the comments, then pause and work it out!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Again, the number is the block times one hundred one. And fifteen is three times five.",
+    "One hundred one has no factor of three, and it doesn't end in zero or five. No help again!",
+    "So the block must be a two-digit multiple of fifteen.",
+    "Fifteen, thirty, forty-five, sixty, seventy-five, ninety. The next one has three digits. So we have…",
+    "Six numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: writing a two-digit block twice multiplies it by one hundred one.",
+    "Whatever one hundred one can't give, the block has to bring.",
+    "Try it with your own two digits on a calculator. Happy copying!"
+   ]
+  }
+ ]
+}

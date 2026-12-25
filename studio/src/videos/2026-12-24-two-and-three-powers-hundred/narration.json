@@ -1,0 +1,154 @@
+{
+ "title": "Two Giant Powers, Split by Five | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Take every whole number n from one to one hundred.": "Here's an AMC 8-style question. Take every whole number n from 1 to 100.",
+  "For how many of them is two to the n, plus three to the n, a multiple of five?": "For how many of them is 2ⁿ + 3ⁿ a multiple of 5?",
+  "Two to the n means n twos multiplied together. Three to the n means n threes multiplied together.": "2ⁿ means n twos multiplied together. 3ⁿ means n threes multiplied together.",
+  "Try n equals one. Two plus three is five. That's a multiple of five, so one counts!": "Try n = 1. 2 plus 3 is 5. That's a multiple of 5, so 1 counts!",
+  "Powers of two: two, four, eight, sixteen, thirty-two. The last digits go two, four, eight, six, then two again.": "Powers of 2: 2, 4, 8, 16, 32. The last digits go 2, 4, 8, 6, then 2 again.",
+  "Powers of three: three, nine, twenty-seven, eighty-one, two hundred forty-three. They end in three, nine, seven, one, then three again.": "Powers of 3: 3, 9, 27, 81, 243. They end in 3, 9, 7, 1, then 3 again.",
+  "First step: two plus three is five. Yes!": "First step: 2 plus 3 is 5. Yes!",
+  "Fourth step: six plus one is seven. No. Then both loops start over.": "Fourth step: 6 plus 1 is 7. No. Then both loops start over.",
+  "From one to one hundred, odd and even take turns, so half the numbers are odd. The count is…": "From 1 to 100, odd and even take turns, so half the numbers are odd. The count is…",
+  "Start at n equals one: the total is five, a yes. Jump by two, and every odd n is a yes.": "Start at n = 1: the total is 5, a yes. Jump by 2, and every odd n is a yes.",
+  "Start at n equals two: four plus nine is thirteen, a no. So every even n is a no. Same count!": "Start at n = 2: 4 plus 9 is 13, a no. So every even n is a no. Same count!",
+  "But nine is four plus five. So the new total is four times the old total, plus five times the old power of three.": "But 9 is 4 plus 5. So the new total is 4 times the old total, plus 5 times the old power of 3.",
+  "Choice B, twenty-five, counts only the first step of each loop: one, five, nine, and so on.": "Choice B, 25, counts only the first step of each loop: 1, 5, 9, and so on.",
+  "Your turn! Take every whole number n from one to seventy.": "Your turn! Take every whole number n from 1 to 70.",
+  "For how many of them is two to the n, plus four to the n, a multiple of five?": "For how many of them is 2ⁿ + 4ⁿ a multiple of 5?",
+  "Add them step by step. The totals end in six, zero, two, two. Only the second step works.": "Add them step by step. The totals end in 6, 0, 2, 2. Only the second step works.",
+  "Sixty-nine is a first step, so it fails. Seventy is a second step, so it works. Seventeen plus one is…": "69 is a first step, so it fails. 70 is a second step, so it works. 17 plus 1 is…",
+  "Here's why: a whole number is a multiple of five exactly when it ends in zero or five.": "Here's why: a whole number is a multiple of 5 exactly when it ends in 0 or 5."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Add two giant powers. When does the total split perfectly into fives?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Take every whole number n from one to one hundred.",
+    "For how many of them is two to the n, plus three to the n, a multiple of five?",
+    "Is it twenty, twenty-five, fifty, fifty-one, or seventy-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two to the n means n twos multiplied together. Three to the n means n threes multiplied together.",
+    "Try n equals one. Two plus three is five. That's a multiple of five, so one counts!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-loops",
+   "chapter": "Solution 1: follow the last digits",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! These powers get huge, but we only need their last digits.",
+    "Here's why: a whole number is a multiple of five exactly when it ends in zero or five.",
+    "Powers of two: two, four, eight, sixteen, thirty-two. The last digits go two, four, eight, six, then two again.",
+    "Each last digit decides the next one, so once two comes back, the loop repeats.",
+    "Powers of three: three, nine, twenty-seven, eighty-one, two hundred forty-three. They end in three, nine, seven, one, then three again."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 0.6,
+   "lines": [
+    "Both loops have four steps. So let's add the last digits, step by step.",
+    "First step: two plus three is five. Yes!",
+    "Second step: four plus nine is thirteen. That ends in three. No.",
+    "Third step: eight plus seven is fifteen. That ends in five. Yes!",
+    "Fourth step: six plus one is seven. No. Then both loops start over.",
+    "So it goes yes, no, yes, no, over and over. The odd values of n work, and the even ones don't.",
+    "From one to one hundred, odd and even take turns, so half the numbers are odd. The count is…",
+    "Fifty values! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: jump by two",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way, with no last digits. What happens when n goes up by two?",
+    "The power of two gets multiplied by four. The power of three gets multiplied by nine.",
+    "But nine is four plus five. So the new total is four times the old total, plus five times the old power of three.",
+    "That extra part is a multiple of five. So we only need to check four times the old total.",
+    "Four has no factor of five. So the new total is a multiple of five exactly when the old total is.",
+    "Start at n equals one: the total is five, a yes. Jump by two, and every odd n is a yes.",
+    "Start at n equals two: four plus nine is thirteen, a no. So every even n is a no. Same count!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, twenty-five, counts only the first step of each loop: one, five, nine, and so on.",
+    "But the third step works too: three, seven, eleven, and so on. That's another twenty-five.",
+    "Choice D, fifty-one, counts the odd numbers up to one hundred one. Our range stops at one hundred.",
+    "Choice A, twenty, is what you'd get if you counted the multiples of five up to one hundred.",
+    "But the total must be a multiple of five, not n. Three works, and ten doesn't.",
+    "Choice E, seventy-five, would need three yes steps in every loop of four. There are only two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: powers of two and four",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Take every whole number n from one to seventy.",
+    "For how many of them is two to the n, plus four to the n, a multiple of five?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Powers of two and four: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Powers of two end in two, four, eight, six. Powers of four end in four, six, four, six.",
+    "Add them step by step. The totals end in six, zero, two, two. Only the second step works.",
+    "So n is two, six, ten, and so on, going up by four.",
+    "Seventeen loops of four reach sixty-eight. That gives seventeen values.",
+    "Sixty-nine is a first step, so it fails. Seventy is a second step, so it works. Seventeen plus one is…",
+    "Eighteen values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: last digits of powers repeat in a loop, so test one loop, then count.",
+    "And always check where the range stops.",
+    "Keep chasing patterns, and I'll see you next time!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "title": "Squares of Area 5 on a 5 by 5 Dot Grid | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "This AMC 8-style grid has five rows of five dots, one unit apart.": "This AMC 8-style grid has 5 rows of 5 dots, 1 unit apart.",
+  "So by Pythagoras, the area is steps across squared, plus steps up squared.": "So by Pythagoras, the area is (steps across)² plus (steps up)².",
+  "Which two square numbers add up to five? We can use zero, one, and four. The next one, nine, is too big.": "Which two square numbers add up to 5? We can use 0, 1, and 4. The next one, 9, is too big.",
+  "Only four plus one works. So every side goes two steps one way, and one step the other way.": "Only 4 + 1 works. So every side goes 2 steps one way, and 1 step the other way.",
+  "Now put a snug upright box around our square. Its bottom side is one plus two, so three wide.": "Now put a snug upright box around our square. Its bottom side is 1 + 2, so 3 wide.",
+  "The lowest corner is one step along the box, or two steps along. No other spot works.": "The lowest corner is 1 step along the box, or 2 steps along. No other spot works.",
+  "From there, our square reaches one step left, two steps right, and three steps up.": "From there, our square reaches 1 step left, 2 steps right, and 3 steps up.",
+  "The mirror twin reaches two left and one right. That's four more. Four plus four is eight again!": "The mirror twin reaches 2 left and 1 right. That's 4 more. 4 + 4 is 8 again!",
+  "Your turn! Now the grid has six rows of seven dots, one unit apart.": "Your turn! Now the grid has 6 rows of 7 dots, 1 unit apart.",
+  "Which two square numbers add up to ten? Sixteen is too big, so we have zero, one, four, and nine.": "Which two square numbers add up to 10? 16 is too big, so we have 0, 1, 4, and 9.",
+  "Only nine plus one works. So every side goes three steps one way and one the other.": "Only 9 + 1 works. So every side goes 3 steps one way and 1 the other."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A square leans on twenty-five dots. Where else could it go?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "This AMC 8-style grid has five rows of five dots, one unit apart.",
+    "One square with its corners on dots and area five is shown dashed.",
+    "How many squares with all four corners on dots have area five?",
+    "Is it two, four, six, eight, or sixteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The dashed square counts too. We want every square with area five, wherever it sits.",
+    "And every corner must land exactly on a dot."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-side",
+   "chapter": "Solution 1: use a snug box",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! What do area five squares look like? Follow one side: steps across, then steps up.",
+    "The steps and the side make a right triangle. The square's area is the side times itself.",
+    "So by Pythagoras, the area is steps across squared, plus steps up squared.",
+    "Which two square numbers add up to five? We can use zero, one, and four. The next one, nine, is too big.",
+    "Only four plus one works. So every side goes two steps one way, and one step the other way."
+   ]
+  },
+  {
+   "id": "sol1-box",
+   "hold": 0.6,
+   "lines": [
+    "Now put a snug upright box around our square. Its bottom side is one plus two, so three wide.",
+    "It's three tall, too. So every square we want sits in a three by three box.",
+    "Where can that box go? Five dots in a row span four units, so the grid is four by four.",
+    "The box is three wide, so it can sit left or right, and low or high. Two times two is four places."
+   ]
+  },
+  {
+   "id": "sol1-tilt",
+   "hold": 1,
+   "lines": [
+    "Inside each box, the square can lean two ways: this way, or like its mirror twin.",
+    "The lowest corner is one step along the box, or two steps along. No other spot works.",
+    "Four places, with two squares in each, makes…",
+    "Eight squares! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: track one corner",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: track only the lowest corner. Each leaning square has exactly one.",
+    "From there, our square reaches one step left, two steps right, and three steps up.",
+    "So its lowest corner can't be in the first column, or in the last two. Two columns are left.",
+    "It needs three rows above it, so it sits in one of the two bottom rows. Two times two is four.",
+    "The mirror twin reaches two left and one right. That's four more. Four plus four is eight again!",
+    "When would you pick this one? When a shape is lopsided, and one dot is easier to follow."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, four, counts only one of the two leans. It forgets the mirror twins.",
+    "Choice A, two, is what you'd get if you found both leans in one box, but never moved the box.",
+    "Choice C, six, is what you'd get if you missed one of the four places for the box.",
+    "Choice E, sixteen, is what you'd get if you turned the square four ways in each of the four boxes.",
+    "But a quarter turn puts the square right back on itself. Only the mirror flip makes a new one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the grid has six rows of seven dots, one unit apart.",
+    "How many squares with all four corners on dots have area ten?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Area ten: the answer",
+   "hold": 1,
+   "lines": [
+    "Which two square numbers add up to ten? Sixteen is too big, so we have zero, one, four, and nine.",
+    "Only nine plus one works. So every side goes three steps one way and one the other.",
+    "The snug box is four by four, on a grid six units wide and five units tall.",
+    "So the box has three spots across and two spots up.",
+    "Three times two is six places. With two leans in each, that makes…",
+    "Twelve squares!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: a leaning square sits in a snug upright box. Count the places for the box.",
+    "Then count the ways the square can lean inside it.",
+    "Tilt your head, find the twins, and I'll see you next time!"
+   ]
+  }
+ ]
+}

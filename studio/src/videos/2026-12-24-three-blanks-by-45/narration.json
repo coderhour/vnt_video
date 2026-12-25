@@ -1,0 +1,174 @@
+{
+ "title": "Fill In 3a2b5c: Multiples of 45 Only | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 8-style puzzle is the six-digit number three, A, two, B, five, C.": "Today's AMC 8-style puzzle is the six-digit number 3a2b5c.",
+  "The letters A, B and C are digits, and the number is a multiple of forty-five.": "The letters a, b and c are digits, and the number is a multiple of 45.",
+  "Each letter can be any digit from zero to nine, and letters may repeat.": "Each letter can be any digit from 0 to 9, and letters may repeat.",
+  "So the number must pass two tests. For five, the last digit must be zero or five. That's C.": "So the number must pass 2 tests. For 5, the last digit must be 0 or 5. That's c.",
+  "Case one: C is zero. The total is ten plus A plus B.": "Case 1: c is 0. The total is 10 plus a plus b.",
+  "The multiples of nine in there are eighteen and twenty-seven. So A plus B is eight or seventeen.": "The multiples of 9 in there are 18 and 27. So a plus b is 8 or 17.",
+  "For eight, A can be anything from zero to eight, and B is the rest. That's nine ways.": "For 8, a can be anything from 0 to 8, and b is the rest. That's 9 ways.",
+  "For seventeen, it's eight then nine, or nine then eight. That's two more ways, so case one gives eleven.": "For 17, it's 8 then 9, or 9 then 8. That's 2 more ways, so case 1 gives 11.",
+  "Case two: C is five. Now the digits we know add up to fifteen.": "Case 2: c is 5. Now the digits we know add up to 15.",
+  "The total goes from fifteen to thirty-three. Again it's eighteen or twenty-seven, so A plus B is three or twelve.": "The total goes from 15 to 33. Again it's 18 or 27, so a plus b is 3 or 12.",
+  "For three, A is zero, one, two or three. That's four ways.": "For 3, a is 0, 1, 2 or 3. That's 4 ways.",
+  "For twelve, A goes from three to nine. That's seven ways. If A were two, B would have to be ten.": "For 12, a goes from 3 to 9. That's 7 ways. If a were 2, b would have to be 10.",
+  "Here's a quicker count. Pick C, then pick A. Now B has to bring the total to a multiple of nine.": "Here's a quicker count. Pick c, then pick a. Now b has to bring the total to a multiple of 9.",
+  "Multiples of nine are nine apart, so usually just one digit works for B.": "Multiples of 9 are 9 apart, so usually just one digit works for b.",
+  "The exception: if the total so far is a multiple of nine, B can be zero or nine.": "The exception: if the total so far is a multiple of 9, b can be 0 or 9.",
+  "When C is zero, that happens only at A equals eight: ten plus eight is eighteen.": "When c is 0, that happens only at a equals 8: 10 plus 8 is 18.",
+  "When C is five, it happens only at A equals three: fifteen plus three is eighteen.": "When c is 5, it happens only at a equals 3: 15 plus 3 is 18.",
+  "So each case has ten choices for A, plus one bonus. Eleven and eleven: twenty-two again!": "So each case has 10 choices for a, plus 1 bonus. 11 and 11: 22 again!",
+  "Eleven counts only the numbers that end in zero. A last digit of five passes the five test too.": "11 counts only the numbers that end in 0. A last digit of 5 passes the 5 test too.",
+  "Twenty? That's what you'd get if you missed A plus B equal to seventeen. That loses two ways.": "20? That's what you'd get if you missed a plus b equal to 17. That loses 2 ways.",
+  "Eighteen? That's what you'd get if you missed A plus B equal to three. That loses four ways.": "18? That's what you'd get if you missed a plus b equal to 3. That loses 4 ways.",
+  "Your turn! Now the number is six, A, two, B, one, C. Letters may repeat again.": "Your turn! Now the number is 6a2b1c. Letters may repeat again.",
+  "The digits we know add up to nine. If C is zero, A plus B can be zero, nine or eighteen.": "The digits we know add up to 9. If c is 0, a plus b can be 0, 9 or 18.",
+  "Zero has one way, nine has ten ways, and eighteen has one way. That's twelve in all.": "0 has one way, 9 has 10 ways, and 18 has one way. That's 12 in all.",
+  "If C is five, the digits we know make fourteen. So A plus B is four or thirteen.": "If c is 5, the digits we know make 14. So a plus b is 4 or 13.",
+  "Four has five ways. Thirteen has six, with A from four to nine. That's eleven more, so the count is…": "4 has 5 ways. 13 has 6, with a from 4 to 9. That's 11 more, so the count is…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three blanks, one rule: the number must split into forty-fives."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle is the six-digit number three, A, two, B, five, C.",
+    "The letters A, B and C are digits, and the number is a multiple of forty-five.",
+    "How many such numbers are there? Eleven, eighteen, twenty, twenty-two, or twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each letter can be any digit from zero to nine, and letters may repeat.",
+    "We're counting every way to fill all three blanks."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: split by the last digit",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Forty-five is five times nine, and those two share no factor except one.",
+    "So the number must pass two tests. For five, the last digit must be zero or five. That's C.",
+    "For nine, the digits must add up to a multiple of nine. The three, two and five already make ten."
+   ]
+  },
+  {
+   "id": "sol1-zero",
+   "hold": 0.6,
+   "lines": [
+    "Case one: C is zero. The total is ten plus A plus B.",
+    "Two digits add up to at most eighteen, so the total is somewhere from ten to twenty-eight.",
+    "The multiples of nine in there are eighteen and twenty-seven. So A plus B is eight or seventeen.",
+    "For eight, A can be anything from zero to eight, and B is the rest. That's nine ways.",
+    "For seventeen, it's eight then nine, or nine then eight. That's two more ways, so case one gives eleven."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.6,
+   "lines": [
+    "Case two: C is five. Now the digits we know add up to fifteen.",
+    "The total goes from fifteen to thirty-three. Again it's eighteen or twenty-seven, so A plus B is three or twelve.",
+    "For three, A is zero, one, two or three. That's four ways.",
+    "For twelve, A goes from three to nine. That's seven ways. If A were two, B would have to be ten."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Four plus seven is another eleven. Put the two cases together, and the count is…",
+    "Twenty-two numbers!",
+    "That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: let B do the work",
+   "hold": 0.6,
+   "lines": [
+    "Here's a quicker count. Pick C, then pick A. Now B has to bring the total to a multiple of nine.",
+    "Multiples of nine are nine apart, so usually just one digit works for B.",
+    "The exception: if the total so far is a multiple of nine, B can be zero or nine.",
+    "When C is zero, that happens only at A equals eight: ten plus eight is eighteen.",
+    "When C is five, it happens only at A equals three: fifteen plus three is eighteen.",
+    "So each case has ten choices for A, plus one bonus. Eleven and eleven: twenty-two again!",
+    "When would you pick this one? When you'd rather not list pairs."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Eleven counts only the numbers that end in zero. A last digit of five passes the five test too.",
+    "Twenty? That's what you'd get if you missed A plus B equal to seventeen. That loses two ways.",
+    "Eighteen? That's what you'd get if you missed A plus B equal to three. That loses four ways.",
+    "Twenty-four? That's what you'd get if you counted nine ways to make twelve, just like for eight.",
+    "But to make twelve, neither digit can be below three. So it's seven ways, not nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 6a2b1c",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! Now the number is six, A, two, B, one, C. Letters may repeat again.",
+    "How many of these numbers are multiples of forty-five?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "6a2b1c: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The digits we know add up to nine. If C is zero, A plus B can be zero, nine or eighteen.",
+    "Zero has one way, nine has ten ways, and eighteen has one way. That's twelve in all.",
+    "If C is five, the digits we know make fourteen. So A plus B is four or thirteen.",
+    "Four has five ways. Thirteen has six, with A from four to nine. That's eleven more, so the count is…",
+    "Twenty-three numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "For forty-five, use the five test and the nine test. The last digit splits the work into two cases.",
+    "In each case, find every digit sum that works, and count the pairs for each one.",
+    "Now try the nine test on your house number. Happy counting!"
+   ]
+  }
+ ]
+}

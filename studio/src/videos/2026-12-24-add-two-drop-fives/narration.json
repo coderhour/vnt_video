@@ -1,0 +1,168 @@
+{
+ "title": "Sum of a Remainder List | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "To get each new number, add the two before it, divide by five, and keep the remainder.": "To get each new number, add the two before it, divide by 5, and keep the remainder.",
+  "Each number depends only on the two before it. So the same twenty numbers repeat forever.": "Each number depends only on the two before it. So the same 20 numbers repeat forever.",
+  "Let's add one block of twenty. The first ten numbers add up to twenty-one.": "Let's add one block of 20. The first ten numbers add up to 21.",
+  "The next ten add up to nineteen. Together, that's forty.": "The next ten add up to 19. Together, that's 40.",
+  "Here's a neat way to see that forty. Put the second ten right under the first ten.": "Here's a neat way to see that 40. Put the second ten right under the first ten.",
+  "When would you pick this one? When a long block splits into two matching halves.": "When would you pick this one? When a long block splits into two matching halves.",
+  "The big idea: when each number depends on the two before it, watch for the same pair to return.": "The big idea: when each number depends on the two before it, watch for the same pair to return.",
+  "Here's an AMC 8-style question. A list starts with one, then two.": "Here's an AMC 8-style question. A list starts with 1, then 2.",
+  "Let's build a few. One plus two is three. That's less than five, so the remainder is three.": "Let's build a few. 1 + 2 is 3. That's less than 5, so the remainder is 3.",
+  "Next, two plus three is five. Nothing is left over, so the fourth number is zero.": "Next, 2 + 3 is 5. Nothing is left over, so the 4th number is 0.",
+  "We have one, two, three, zero. Three plus zero is three, and zero plus three is three again.": "We have 1, 2, 3, 0. 3 + 0 is 3, and 0 + 3 is 3 again.",
+  "Three plus three is six, which leaves one. Three plus one is four.": "3 + 3 is 6, which leaves 1. 3 + 1 is 4.",
+  "One plus four is five, so we get zero. Four plus zero is four. That's ten numbers.": "1 + 4 is 5, so we get 0. 4 + 0 is 4. That's 10 numbers.",
+  "The same rule gives the next ten: four, three, two, zero, two, two, four, one, zero, one.": "The same rule gives the next 10: 4, 3, 2, 0, 2, 2, 4, 1, 0, 1.",
+  "Now look! Zero plus one is one, and one plus one is two. We're back to one, two!": "Now look! 0 + 1 is 1, and 1 + 1 is 2. We're back to 1, 2.",
+  "A hundred numbers make exactly five blocks of twenty. So the sum is five times forty…": "100 numbers make exactly 5 blocks of 20. So the sum is 5 × 40…",
+  "One sits over four. Two sits over three. Three sits over two. And zero sits over zero.": "1 sits over 4. 2 sits over 3. 3 sits over 2. And 0 sits over 0.",
+  "Every column adds up to five, except two columns of zeros. That's eight fives, or forty!": "Every column adds up to 5, except two columns of 0s. That's eight 5s, or 40.",
+  "And two remainders are at most four each, so together they can only make zero or five.": "And two remainders are at most 4 each, so together they can only make 0 or 5.",
+  "Choice B, one hundred ninety-nine, leaves out the very first number, the one.": "Choice B, 199, leaves out the very first number, the 1.",
+  "Choice D, two hundred one, adds one number too many. The next number after our hundred is a one.": "Choice D, 201, adds one number too many. The next number after our 100 is a 1.",
+  "Choice E, two hundred fifty, is what you'd get if you forgot the zeros.": "Choice E, 250, is what you'd get if you forgot the 0s.",
+  "But zero comes up just as often as each of them, and that pulls the average down to two.": "But 0 comes up just as often as each of them, and that pulls the average down to 2.",
+  "Your turn! Same rule, but now the list starts with one, then three.": "Your turn! Same rule, but now the list starts with 1, then 3.",
+  "What is the sum of its first fifty numbers?": "What is the sum of its first 50 numbers?",
+  "One plus three is four. Three plus four is seven, which leaves two. Four plus two is six, which leaves one.": "1 + 3 is 4. 3 + 4 is 7, which leaves 2. 4 + 2 is 6, which leaves 1.",
+  "Then two plus one is three. One, three again! So this list repeats after just four numbers.": "Then 2 + 1 is 3. 1, 3 again! So this list repeats after just 4 numbers.",
+  "One plus three plus four plus two is ten. Fifty is twelve blocks of four, with two numbers left.": "1 + 3 + 4 + 2 is 10. 50 is 12 blocks of 4, with 2 numbers left.",
+  "Twelve blocks make one hundred twenty. The last two numbers, one and three, add four more…": "12 blocks make 120. The last two numbers, 1 and 3, add 4 more…",
+  "Is that luck? No. Each new column is the two columns before it, added up, with some fives taken away.": "Is that luck? No. Each new column is the two before it, added up, with some 5s taken away.",
+  "The first two columns both make five. So every column after them makes a multiple of five too.": "The first two columns both make 5. So every column after them makes a multiple of 5 too.",
+  "One, two, three and four come up equally often, averaging two and a half. A hundred of those make two hundred fifty.": "1, 2, 3 and 4 come up equally often, averaging 2 and a half. A hundred of those make 250."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Add two numbers, divide by five, keep the leftover. Now repeat!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A list starts with one, then two.",
+    "To get each new number, add the two before it, divide by five, and keep the remainder.",
+    "What is the sum of the first hundred numbers in the list?",
+    "Is it one hundred sixty, one hundred ninety-nine, two hundred, two hundred one, or two hundred fifty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's build a few. One plus two is three. That's less than five, so the remainder is three.",
+    "Next, two plus three is five. Nothing is left over, so the fourth number is zero.",
+    "And so on. We want the first hundred numbers, all added up."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: find the repeat",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's write out more of the list and look for a pattern.",
+    "We have one, two, three, zero. Three plus zero is three, and zero plus three is three again.",
+    "Three plus three is six, which leaves one. Three plus one is four.",
+    "One plus four is five, so we get zero. Four plus zero is four. That's ten numbers.",
+    "The same rule gives the next ten: four, three, two, zero, two, two, four, one, zero, one.",
+    "Now look! Zero plus one is one, and one plus one is two. We're back to one, two!",
+    "Each number depends only on the two before it. So the same twenty numbers repeat forever."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "Let's add one block of twenty. The first ten numbers add up to twenty-one.",
+    "The next ten add up to nineteen. Together, that's forty.",
+    "A hundred numbers make exactly five blocks of twenty. So the sum is five times forty…",
+    "It's two hundred. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair up the block",
+   "hold": 0.8,
+   "lines": [
+    "Here's a neat way to see that forty. Put the second ten right under the first ten.",
+    "One sits over four. Two sits over three. Three sits over two. And zero sits over zero.",
+    "Every column adds up to five, except two columns of zeros. That's eight fives, or forty!",
+    "Is that luck? No. Each new column is the two columns before it, added up, with some fives taken away.",
+    "The first two columns both make five. So every column after them makes a multiple of five too.",
+    "And two remainders are at most four each, so together they can only make zero or five.",
+    "So each block adds up to forty, and five blocks make two hundred again.",
+    "When would you pick this one? When a long block splits into two matching halves."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, one hundred ninety-nine, leaves out the very first number, the one.",
+    "Choice D, two hundred one, adds one number too many. The next number after our hundred is a one.",
+    "Choice A, one hundred sixty, is what you'd get if you added only four blocks. That's just eighty numbers.",
+    "Choice E, two hundred fifty, is what you'd get if you forgot the zeros.",
+    "One, two, three and four come up equally often, averaging two and a half. A hundred of those make two hundred fifty.",
+    "But zero comes up just as often as each of them, and that pulls the average down to two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new start",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rule, but now the list starts with one, then three.",
+    "What is the sum of its first fifty numbers?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A new start: the answer",
+   "hold": 1.2,
+   "lines": [
+    "One plus three is four. Three plus four is seven, which leaves two. Four plus two is six, which leaves one.",
+    "Then two plus one is three. One, three again! So this list repeats after just four numbers.",
+    "One plus three plus four plus two is ten. Fifty is twelve blocks of four, with two numbers left.",
+    "Twelve blocks make one hundred twenty. The last two numbers, one and three, add four more…",
+    "One hundred twenty-four. Great work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when each number depends on the two before it, watch for the same pair to return.",
+    "Then add up one block, and count how many blocks you need.",
+    "Keep hunting for loops, and I'll see you soon!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+  "title": "3 Heads in a Row in 5 Flips? | AMC 8 Probability",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Start at flip one: the first three flips are heads, and flips four and five are free. Two times two is four rows.": "Start at flip 1: the first 3 flips are heads, flips 4 and 5 are free. 2 × 2 = 4 rows.",
+    "Three in a row needs three flips, so the run can start at flip one, flip two or flip three.": "3 in a row needs 3 flips, so the run can start at flip 1, flip 2 or flip 3.",
+    "Start at flip two: flips two, three and four are heads. But now flip one must be tails.": "Start at flip 2: flips 2, 3 and 4 are heads. But now flip 1 must be tails.",
+    "If flip one were heads, the run would start at flip one, and we already counted that row.": "If flip 1 were heads, the run would start at flip 1, and we already counted that row.",
+    "Start at flip three: flip two must be tails, and flip one is free. Two more rows.": "Start at flip 3: flip 2 must be tails, and flip 1 is free. 2 more rows.",
+    "Start at flip one: the other three flips are free. Two times two times two is eight rows.": "Start at flip 1: the other 3 flips are free. 2 × 2 × 2 = 8 rows.",
+    "Three heads: they must all be side by side, starting at flip one, two or three. Three rows.": "3 heads: they must all be side by side, starting at flip 1, 2 or 3. That's 3 rows.",
+    "A run of five can start at flip one, two, three or four. After that, there's no room.": "A run of 5 can start at flip 1, 2, 3 or 4. After that, there's no room.",
+    "Choice B, three over sixteen, is six over thirty-two. You'd get that if you missed the last starting spot.": "Choice B, 3/16, is 6/32. You'd get that if you missed the last starting spot.",
+    "Four plus two plus two is eight rows, out of thirty-two. So the probability is…": "4 + 2 + 2 = 8 rows, out of 32. So the probability is…",
+    "One over four. Choice C!": "1/4. Choice C!",
+    "Five heads: just one row, and it works.": "5 heads: just 1 row, and it works.",
+    "One plus four plus three is eight. Same answer!": "1 + 4 + 3 = 8. Same answer!",
+    "Now the traps. Choice D, three over eight, is twelve over thirty-two.": "Now the traps. Choice D, 3/8, is 12/32.",
+    "Choice A, five over thirty-two, is what you'd get if you only took runs of exactly three.": "Choice A, 5/32, is what you'd get if you only took runs of exactly 3.",
+    "Choice E, one over two, is the chance of at least three heads in any spots, even split up. Wrong question!": "Choice E, 1/2, is the chance of at least 3 heads in any spots, even split up. Wrong question!",
+    "Three later starts make twelve rows, and eight plus twelve is twenty.": "3 later starts make 12 rows, and 8 + 12 = 20.",
+    "Five over sixty-four. That's the answer!": "5/64. That's the answer!"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Five coin flips. Will three heads line up in a row?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.5,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Today's AMC 8-style puzzle: a fair coin is flipped five times.",
+        "What is the probability of getting at least three heads in a row somewhere? Here are the choices."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "This row counts: tails, heads, heads, heads, tails. Three heads side by side.",
+        "This one doesn't: heads, heads, tails, heads, heads. Four heads, but the tail splits them up.",
+        "And at least three means four in a row or five in a row count too.",
+        "Each flip doubles the rows, so five flips make thirty-two rows, all equally likely."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-start",
+      "chapter": "Solution 1: where does it start?",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Let's sort the rows by where the run of heads starts.",
+        "Three in a row needs three flips, so the run can start at flip one, flip two or flip three.",
+        "Start at flip one: the first three flips are heads, and flips four and five are free. Two times two is four rows.",
+        "Start at flip two: flips two, three and four are heads. But now flip one must be tails.",
+        "If flip one were heads, the run would start at flip one, and we already counted that row.",
+        "Only flip five is free, so that's two rows."
+      ]
+    },
+    {
+      "id": "sol1-add",
+      "hold": 1.2,
+      "lines": [
+        "Start at flip three: flip two must be tails, and flip one is free. Two more rows.",
+        "Two separate runs would need seven flips: three heads, a tail, three heads. So no row is counted twice.",
+        "Four plus two plus two is eight rows, out of thirty-two. So the probability is…",
+        "One over four. Choice C!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: sort by heads",
+      "hold": 0.8,
+      "lines": [
+        "Here's another way: sort the rows by how many heads they have. We need at least three.",
+        "Five heads: just one row, and it works.",
+        "Four heads: the one tail can sit in any of five spots.",
+        "In the middle, it splits the heads two and two. In the other four spots, the row works.",
+        "Three heads: they must all be side by side, starting at flip one, two or three. Three rows.",
+        "One plus four plus three is eight. Same answer!"
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.8,
+      "lines": [
+        "Now the traps. Choice D, three over eight, is twelve over thirty-two.",
+        "That's what you'd get if you gave every starting spot four rows, and forgot the tail in front.",
+        "Then the all-heads row gets counted three times, once for each starting spot.",
+        "Choice A, five over thirty-two, is what you'd get if you only took runs of exactly three.",
+        "But at least three lets in longer runs. That's three more rows: two with four in a row, and all heads.",
+        "Choice B, three over sixteen, is six over thirty-two. You'd get that if you missed the last starting spot.",
+        "Choice E, one over two, is the chance of at least three heads in any spots, even split up. Wrong question!"
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: five in a row",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Flip a fair coin eight times.",
+        "What is the probability of getting at least FIVE heads in a row somewhere?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Five in a row: the answer",
+      "hold": 1.2,
+      "lines": [
+        "A run of five can start at flip one, two, three or four. After that, there's no room.",
+        "Start at flip one: the other three flips are free. Two times two times two is eight rows.",
+        "Any later start needs a tail just before it. That leaves two free flips, so four rows each.",
+        "Three later starts make twelve rows, and eight plus twelve is twenty.",
+        "Eight flips make two hundred fifty-six rows. Divide twenty and two hundred fifty-six by four, and it's…",
+        "Five over sixty-four. That's the answer!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.2,
+      "lines": [
+        "The big idea: sort by where the run starts, and put a tail right in front of it.",
+        "That tail keeps you from counting any row twice.",
+        "Flip a coin five times, and watch for a run of heads. See you next time!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+ "title": "AMC 8 Practice: Fold a Corner Onto the Diagonal",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Rectangle A B C D has A B equal to six, and B C equal to eight.": "Here's an AMC 8-style question. Rectangle ABCD has AB equal to 6, and BC equal to 8.",
+  "It's folded along A E, with E on side B C.": "It's folded along AE, with E on side BC.",
+  "Corner B lands at B prime, right on the diagonal A C. What is B E?": "Corner B lands at B′, right on the diagonal AC. What is BE?",
+  "So A B prime is still six. And B prime E is the same as B E. Let's call it x.": "So AB′ is still 6. And B′E is the same as BE. Let's call it x.",
+  "Now the diagonal. Six squared plus eight squared is thirty-six plus sixty-four, one hundred. So A C is ten.": "Now the diagonal. 6² + 8² = 36 + 64 = 100. So AC is 10.",
+  "Point B prime is six along it. That leaves four, from B prime to C.": "Point B′ is 6 along it. That leaves 4, from B′ to C.",
+  "A fold keeps angles too. So at B prime, the flap has the square corner from B.": "A fold keeps angles too. So at B′, the flap has the square corner from B.",
+  "Diagonal A C is straight, so there's a right angle on the other side of B prime as well.": "Diagonal AC is straight, so there's a right angle on the other side of B′ as well.",
+  "That makes E B prime C a right triangle, with legs x and four.": "That makes EB′C a right triangle, with legs x and 4.",
+  "Its longest side is E C. All of B C is eight, so E C is eight minus x.": "Its longest side is EC. All of BC is 8, so EC is 8 minus x.",
+  "By Pythagoras, x squared plus four squared equals eight minus x, squared.": "By Pythagoras, x² + 4² = (8 − x)².",
+  "Multiply out eight minus x, squared: sixty-four, minus sixteen x, plus x squared.": "Multiply out (8 − x)²: 64 − 16x + x².",
+  "Both sides have x squared, so those cancel. That leaves sixteen equals sixty-four minus sixteen x.": "Both sides have x², so those cancel. That leaves 16 = 64 − 16x.",
+  "So sixteen x is forty-eight. Divide by sixteen, and we have B E.": "So 16x is 48. Divide by 16, and we have BE.",
+  "Here's another way: areas. Triangle A B C is half of six times eight. That's twenty-four.": "Here's another way: areas. Triangle ABC is half of 6 times 8. That's 24.",
+  "Fold line A E cuts it into two triangles, A B E and A E C.": "Fold line AE cuts it into 2 triangles, ABE and AEC.",
+  "Triangle A B E has legs six and x. Half of six times x is three x.": "Triangle ABE has legs 6 and x. Half of 6 times x is 3x.",
+  "Triangle A E C has base A C, ten. Its height is B prime E, which is x, because of that right angle.": "Triangle AEC has base AC, 10. Its height is B′E, which is x, because of that right angle.",
+  "Three x plus five x is eight x. That's twenty-four, so x is three again!": "3x + 5x = 8x. That's 24, so x is 3 again!",
+  "Four is B prime C, the leftover part of the diagonal. The question asks for B E.": "4 is B′C, the leftover part of the diagonal. The question asks for BE.",
+  "If B E were four, E C would be four too. But E C is the longest side there, so it's longer than B prime C.": "If BE were 4, EC would be 4 too. But EC is the longest side there, so it's longer than B′C.",
+  "Five is half of the diagonal. It's also E C, the other part of side B C, past point E.": "5 is half of the diagonal. It's also EC, the other part of side BC, past point E.",
+  "Six is A B prime, the same as A B. That runs along the diagonal, not along side B C.": "6 is AB′, the same as AB. That runs along the diagonal, not along side BC.",
+  "Your turn! Now A B is five and B C is twelve, and corner B lands on diagonal A C again.": "Your turn! Now AB is 5 and BC is 12, and corner B lands on diagonal AC again.",
+  "What is B E this time? Watch out, it's a fraction!": "What is BE this time? Watch out, it's a fraction!",
+  "Five squared plus twelve squared is twenty-five plus one hundred forty-four, one hundred sixty-nine. So A C is thirteen.": "5² + 12² = 25 + 144 = 169. So AC is 13.",
+  "Triangle A B C has area half of five times twelve: thirty.": "Triangle ABC has area half of 5 times 12: 30.",
+  "Its two parts are half of five x and half of thirteen x. Together, that's half of eighteen x: nine x.": "Its two parts are half of 5x and half of 13x. Together, that's half of 18x: 9x.",
+  "So nine x is thirty, and x is thirty over nine. Now divide top and bottom by three.": "So 9x is 30, and x is 30/9. Now divide top and bottom by 3.",
+  "That makes B E ten thirds.": "That makes BE 10/3.",
+  "Eight is all of side B C. Then the fold line would be the diagonal itself, and B would land off it.": "8 is all of side BC. Then the fold line would be the diagonal itself, and B would land off it."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One corner, one fold, and it lands right on the diagonal!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Rectangle A B C D has A B equal to six, and B C equal to eight.",
+    "It's folded along A E, with E on side B C.",
+    "Corner B lands at B prime, right on the diagonal A C. What is B E?",
+    "The choices are three, four, five, six, and eight."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The fold line starts at corner A and ends at point E.",
+    "We want to know how far E is from corner B."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: one small right triangle",
+   "lines": [
+    "Welcome back! A fold doesn't stretch paper, so lengths on the flap stay the same.",
+    "So A B prime is still six. And B prime E is the same as B E. Let's call it x.",
+    "Now the diagonal. Six squared plus eight squared is thirty-six plus sixty-four, one hundred. So A C is ten.",
+    "Point B prime is six along it. That leaves four, from B prime to C.",
+    "A fold keeps angles too. So at B prime, the flap has the square corner from B.",
+    "Diagonal A C is straight, so there's a right angle on the other side of B prime as well."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1b",
+   "lines": [
+    "That makes E B prime C a right triangle, with legs x and four.",
+    "Its longest side is E C. All of B C is eight, so E C is eight minus x.",
+    "By Pythagoras, x squared plus four squared equals eight minus x, squared.",
+    "Multiply out eight minus x, squared: sixty-four, minus sixteen x, plus x squared.",
+    "Both sides have x squared, so those cancel. That leaves sixteen equals sixty-four minus sixteen x.",
+    "So sixteen x is forty-eight. Divide by sixteen, and we have B E.",
+    "Three units long!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: split the area",
+   "lines": [
+    "Here's another way: areas. Triangle A B C is half of six times eight. That's twenty-four.",
+    "Fold line A E cuts it into two triangles, A B E and A E C.",
+    "Triangle A B E has legs six and x. Half of six times x is three x.",
+    "Triangle A E C has base A C, ten. Its height is B prime E, which is x, because of that right angle.",
+    "Half of ten times x is five x.",
+    "Three x plus five x is eight x. That's twenty-four, so x is three again!",
+    "When would you pick this one? When you'd like to skip multiplying out squares."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Four is B prime C, the leftover part of the diagonal. The question asks for B E.",
+    "If B E were four, E C would be four too. But E C is the longest side there, so it's longer than B prime C.",
+    "Five is half of the diagonal. It's also E C, the other part of side B C, past point E.",
+    "Six is A B prime, the same as A B. That runs along the diagonal, not along side B C.",
+    "Eight is all of side B C. Then the fold line would be the diagonal itself, and B would land off it."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a five by twelve rectangle",
+   "lines": [
+    "Your turn! Now A B is five and B C is twelve, and corner B lands on diagonal A C again.",
+    "What is B E this time? Watch out, it's a fraction!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and try it now!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Five squared plus twelve squared is twenty-five plus one hundred forty-four, one hundred sixty-nine. So A C is thirteen.",
+    "Triangle A B C has area half of five times twelve: thirty.",
+    "Its two parts are half of five x and half of thirteen x. Together, that's half of eighteen x: nine x.",
+    "So nine x is thirty, and x is thirty over nine. Now divide top and bottom by three.",
+    "That makes B E ten thirds."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "After a fold, lengths and angles stay the same. So hunt for the new right triangle.",
+    "Try it with real paper, and check it with a ruler. See you at the next fold!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

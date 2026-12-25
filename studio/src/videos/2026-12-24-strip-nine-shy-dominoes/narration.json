@@ -1,0 +1,142 @@
+{
+ "title": "1×9 Strip, Dominoes Can't Touch | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine spaces in a row, and the dominoes refuse to touch."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: we cover a one by nine strip, with no gaps or overlaps.",
+    "The pieces are one by one squares and one by two dominoes.",
+    "No two dominoes may touch end to end. In how many ways can this be done?",
+    "Is it twenty-one, twenty-four, twenty-eight, thirty-four, or fifty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Pieces of the same kind look alike, so only the order along the strip matters.",
+    "Between any two dominoes, there must be at least one square."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: squares make gaps",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's sort the coverings by the number of dominoes.",
+    "Line up the squares first. There's a gap before them, after them, and between each two neighbors.",
+    "Three squares make four gaps. There's always one more gap than squares.",
+    "Each gap holds one domino or none. Two in the same gap would touch."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 1.2,
+   "lines": [
+    "No dominoes: nine squares in a row. That's one way.",
+    "One domino covers two spaces. Seven squares are left, with eight gaps. Eight ways.",
+    "Two dominoes leave five squares and six gaps. Pick two of the six gaps.",
+    "Six times five is thirty. The dominoes look alike, so cut it in half: fifteen ways.",
+    "Three dominoes leave three squares and four gaps. Just one gap stays empty, so four ways.",
+    "Four dominoes leave one square and two gaps. They won't fit! And five would need ten spaces.",
+    "One plus eight plus fifteen plus four is…",
+    "Twenty-eight ways! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: build it up",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: build a table, one strip length at a time.",
+    "Look at the last piece. If it's a square, take it off. What's left is a strip one shorter.",
+    "If it's a domino, the piece before it must be a square. Take both off: three shorter.",
+    "So from length four on, add the count one back and the count three back.",
+    "Short strips by hand: length one has one way, length two has two, and length three has three.",
+    "Length four: three plus one is four. Length five: four plus two is six.",
+    "Length six: six plus three is nine. Length seven: nine plus four is thirteen.",
+    "Length eight: thirteen plus six is nineteen. And length nine: nineteen plus nine.",
+    "Twenty-eight again! Pick this way when the strip is long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice E, fifty-five, counts every covering, even the ones where dominoes touch.",
+    "Choice D, thirty-four, is what you'd get if you ignored the rule on a strip only eight long.",
+    "Choice B, twenty-four, is what you'd get if you missed the four ways with three dominoes.",
+    "But three do fit: domino, square, domino, square, domino, square. That fills all nine spaces.",
+    "Choice A, twenty-one, is too small. One or two dominoes already give eight plus fifteen. That's twenty-three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Make the strip one by ten, with the same pieces and the same rule.",
+    "In how many ways can it be covered?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "No dominoes: one way. One domino leaves eight squares and nine gaps: nine ways.",
+    "Two dominoes leave six squares and seven gaps. Seven times six, cut in half, is twenty-one.",
+    "Three dominoes leave four squares and five gaps, so two stay empty. Half of five times four is ten.",
+    "Four dominoes leave two squares and only three gaps. No room, and more dominoes is even worse.",
+    "One plus nine plus twenty-one plus ten is…",
+    "Forty-one ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: line up the single squares first, then drop the dominoes into separate gaps.",
+    "Give your dominoes some space, and have a great day!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: we cover a one by nine strip, with no gaps or overlaps.": "Today's AMC 8-style puzzle: we cover a 1 by 9 strip, with no gaps or overlaps.",
+  "The pieces are one by one squares and one by two dominoes.": "The pieces are 1 by 1 squares and 1 by 2 dominoes.",
+  "One plus eight plus fifteen plus four is…": "1 plus 8 plus 15 plus 4 is…",
+  "Short strips by hand: length one has one way, length two has two, and length three has three.": "Short strips by hand: length 1 has 1 way, length 2 has 2, and length 3 has 3.",
+  "Length four: three plus one is four. Length five: four plus two is six.": "Length 4: 3 plus 1 is 4. Length 5: 4 plus 2 is 6.",
+  "Your turn! Make the strip one by ten, with the same pieces and the same rule.": "Your turn! Make the strip 1 by 10, with the same pieces and the same rule.",
+  "One plus nine plus twenty-one plus ten is…": "1 plus 9 plus 21 plus 10 is…"
+ }
+}

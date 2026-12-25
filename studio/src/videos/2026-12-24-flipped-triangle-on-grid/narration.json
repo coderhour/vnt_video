@@ -1,0 +1,149 @@
+{
+ "title": "One Triangle Up, One Down: Shared Area | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One has corners zero, zero; eight, zero; and four, eight.": "One has corners (0, 0), (8, 0) and (4, 8).",
+  "The other has corners zero, eight; eight, eight; and four, zero.": "The other has corners (0, 8), (8, 8) and (4, 0).",
+  "Welcome back! Follow the left side of the first triangle, from zero, zero up to four, eight.": "Welcome back! Follow the left side of the first triangle, from (0, 0) up to (4, 8).",
+  "It goes four across and eight up. So for every one across, it climbs two.": "It goes 4 across and 8 up. So for every 1 across, it climbs 2.",
+  "Now the other triangle's left side, from zero, eight down to four, zero. For every one across, it drops two.": "Now the other triangle's left side, from (0, 8) down to (4, 0). For every 1 across, it drops 2.",
+  "The other side started at eight and dropped four. It's at height four too! They cross at two, four.": "The other side started at 8 and dropped 4. It's at height 4 too! They cross at (2, 4).",
+  "The right half is a mirror image of the left, so the right sides cross at six, four.": "The right half is a mirror image of the left, so the right sides cross at (6, 4).",
+  "So the shaded shape has corners four, zero; six, four; four, eight; and two, four.": "So the shaded shape has corners (4, 0), (6, 4), (4, 8) and (2, 4).",
+  "Your turn! One triangle has corners zero, zero; twelve, zero; and six, six.": "Your turn! One triangle has corners (0, 0), (12, 0) and (6, 6).",
+  "The other has corners zero, six; twelve, six; and six, zero.": "The other has corners (0, 6), (12, 6) and (6, 0).",
+  "Welcome back! On the left, one side climbs one for each step across. The other drops one, from six.": "Welcome back! On the left, one side climbs 1 for each step across. The other drops 1, from 6.",
+  "After three steps, both are at height three. So they cross at three, three, and the mirror image is nine, three.": "After 3 steps, both are at height 3. So they cross at (3, 3), and the mirror image is (9, 3).",
+  "The whole triangle is half of eight times eight, thirty-two. Half of that is sixteen again!": "The whole triangle is half of 8 × 8, so 32. Half of that is 16 again!",
+  "Each one is half of six times three, nine. Together they make…": "Each one is half of 6 × 3, so 9. Together they make…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Put an upside-down copy on top of a triangle. How much do they share?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.7,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle has two triangles, drawn on a grid of unit squares.",
+    "One has corners zero, zero; eight, zero; and four, eight.",
+    "The other has corners zero, eight; eight, eight; and four, zero.",
+    "What is the area of the shaded region inside both triangles?",
+    "Eight, twelve, sixteen, twenty-four, or thirty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "One triangle points up, and the other points down. We want the part they share.",
+    "The catch: its slanted sides cut through the grid squares, so counting squares gets messy."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "chapter": "Solution 1: find where the sides cross",
+   "hold": 0.7,
+   "lines": [
+    "Welcome back! Follow the left side of the first triangle, from zero, zero up to four, eight.",
+    "It goes four across and eight up. So for every one across, it climbs two.",
+    "Now the other triangle's left side, from zero, eight down to four, zero. For every one across, it drops two.",
+    "Go two across. The first side has climbed four, so it's at height four.",
+    "The other side started at eight and dropped four. It's at height four too! They cross at two, four.",
+    "The right half is a mirror image of the left, so the right sides cross at six, four."
+   ]
+  },
+  {
+   "id": "sol1-area",
+   "hold": 1.0,
+   "lines": [
+    "So the shaded shape has corners four, zero; six, four; four, eight; and two, four.",
+    "Join the two crossings. That line runs from two to six, so it's four long.",
+    "It's at height four, so it splits the shape into two triangles, each with base four and height four.",
+    "Half of four times four is eight, and there are two of them. So the area is…",
+    "Sixteen, choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: four equal triangles",
+   "hold": 0.7,
+   "lines": [
+    "Here's another way. Look only at the triangle that points up.",
+    "Each crossing is halfway up its side. Join them, then join both to the middle of the bottom.",
+    "That makes four small triangles, each with base four and height four. So all four areas are equal.",
+    "The shaded part is the top one and the middle one. That's two out of four, or half.",
+    "The whole triangle is half of eight times eight, thirty-two. Half of that is sixteen again!",
+    "Pick this way when the crossings are the middles of the sides."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.7,
+   "lines": [
+    "Now the traps. Choice E, thirty-two, is one whole triangle. But its bottom corners aren't shaded.",
+    "Choice A, eight: that's what you'd get if you found the top half of the shape and stopped there.",
+    "Choice B, twelve: that's what you'd get if you added the shape's width and height, four plus eight.",
+    "But adding two lengths gives a length, not an area.",
+    "Choice D, twenty-four: that's what you'd get if you counted every grid square the shading touches.",
+    "Many of those squares are only partly shaded, so that's too much."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a wider pair",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! One triangle has corners zero, zero; twelve, zero; and six, six.",
+    "The other has corners zero, six; twelve, six; and six, zero.",
+    "What is the area of the region inside both triangles?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A wider pair: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! On the left, one side climbs one for each step across. The other drops one, from six.",
+    "After three steps, both are at height three. So they cross at three, three, and the mirror image is nine, three.",
+    "From three to nine is six. So we get two triangles with base six and height three.",
+    "Each one is half of six times three, nine. Together they make…",
+    "Eighteen square units!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: find where the sides cross. Those crossings are corners of the shared shape.",
+    "Then cut the shape into triangles you can measure.",
+    "Draw a triangle on grid paper, flip it, and color in what's shared. Happy drawing!"
+   ]
+  }
+ ]
+}

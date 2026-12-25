@@ -1,0 +1,150 @@
+{
+ "title": "Trim 9 Factorial to a Square | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "It means one times two times three, all the way up to times nine.": "It means 1 times 2 times 3, all the way up to times 9.",
+  "Now count the twos. Two has one, four has two, six has one, and eight has three.": "Now count the twos. 2 has 1, 4 has 2, 6 has 1, and 8 has 3.",
+  "One plus two plus one plus three. That's seven twos!": "1 + 2 + 1 + 3. That's 7 twos!",
+  "Now the threes. Three has one, six has one, and nine has two. That's four threes.": "Now the threes. 3 has 1, 6 has 1, and 9 has 2. That's 4 threes.",
+  "So look for the odd counts. Seven twos is odd. Take out one two, and six are left.": "So look for the odd counts. 7 twos is odd. Take out one 2, and 6 are left.",
+  "One five is odd, and so is one seven. Both have to go.": "One 5 is odd, and so is one 7. Both have to go.",
+  "Here's another way. Look for squares among the factors, one through nine.": "Here's another way. Look for squares among the factors, 1 through 9.",
+  "Now there are eight twos, four threes, two fives, one seven and one eleven.": "Now there are 8 twos, 4 threes, 2 fives, one 7 and one 11."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine factorial isn't a perfect square. How little can you divide out?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Let's read the question. Nine with an exclamation mark is called nine factorial.",
+    "It means one times two times three, all the way up to times nine.",
+    "What is the smallest positive integer n, such that nine factorial over n is a perfect square?",
+    "Here are the five choices. Take a good look.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 1,
+   "lines": [
+    "Let's break it down. A perfect square is a whole number times itself, like nine, or four hundred.",
+    "Dividing takes factors out. What's left must be a square. And n must be as small as possible."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: count the primes",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's break nine factorial into primes, its building blocks.",
+    "Now count the twos. Two has one, four has two, six has one, and eight has three.",
+    "One plus two plus one plus three. That's seven twos!",
+    "Now the threes. Three has one, six has one, and nine has two. That's four threes.",
+    "Five and seven show up just once each."
+   ]
+  },
+  {
+   "id": "sol1-even",
+   "hold": 1,
+   "lines": [
+    "What makes a square? Look at six times six. That's two times three, times two times three.",
+    "Two twos and two threes. Squaring doubles every prime count, so every count is even.",
+    "If every count is even, split the primes into two equal halves. Half times half: a square!"
+   ]
+  },
+  {
+   "id": "sol1-cut",
+   "hold": 1,
+   "lines": [
+    "So look for the odd counts. Seven twos is odd. Take out one two, and six are left.",
+    "Four threes is already even, so the threes stay.",
+    "One five is odd, and so is one seven. Both have to go.",
+    "So n is two times five times seven.",
+    "That's seventy, Choice C!",
+    "Every odd count must lose at least one, so no smaller n can work."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair up the factors",
+   "hold": 1.2,
+   "lines": [
+    "Here's another way. Look for squares among the factors, one through nine.",
+    "One, four and nine are squares already. Two times eight is sixteen, another square.",
+    "Three times six is eighteen. That's nine times two: a square, and a spare two.",
+    "Five and seven are spare too. Two, five and seven are different primes, so none of them can pair up.",
+    "Multiply the spares, and it's seventy again!",
+    "The squares left are four, nine, sixteen and nine. Together, they make seventy-two times seventy-two.",
+    "When would you pick this way? When the factors are small enough to pair up by eye."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now the traps. Choice A, fourteen, takes out a two and the seven, but forgets the five.",
+    "Choice B, thirty-five, takes out the five and the seven, but forgets the twos. Seven twos is still odd.",
+    "Choice D, one hundred five, forgets the twos too. And it takes out a three, so now three threes are left. Odd!",
+    "Choice E, two hundred ten, fixes the twos, the five and the seven. But it also takes out a three.",
+    "Four threes were even already. Only touch a prime when its count is odd."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Go all the way up to times eleven.",
+    "What is the smallest positive integer n, such that eleven factorial over n is a perfect square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1,
+   "lines": [
+    "Ten is two times five, so we get one more two, and one more five. Eleven is a new prime.",
+    "Now there are eight twos, four threes, two fives, one seven and one eleven.",
+    "The five has a partner now! Only the seven and the eleven have odd counts.",
+    "So n is seven times eleven.",
+    "That's seventy-seven. Great job if you got it!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: a perfect square uses an even number of each prime.",
+    "So count each prime, and divide out one copy wherever the count is odd.",
+    "Go even out a big number of your own, and I'll see you next time!"
+   ]
+  }
+ ]
+}

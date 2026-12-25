@@ -1,0 +1,166 @@
+{
+ "title": "Digits Add to 5: Number 30 in the List | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's a list from an AMC 8-style question: five, fourteen, twenty-three, thirty-two, forty-one, fifty, one hundred four, one hundred thirteen, and so on.": "Here's a list from an AMC 8-style question: 5, 14, 23, 32, 41, 50, 104, 113, and so on.",
+  "What is the thirtieth number in the list?": "What is the 30th number in the list?",
+  "Look at one hundred four. One plus zero plus four is five, so it's on the list.": "Look at 104. 1 + 0 + 4 is 5, so it's on the list.",
+  "One digit: just five. That's one number.": "One digit: just 5. That's one number.",
+  "Two digits: fourteen, twenty-three, thirty-two, forty-one and fifty. That's five numbers.": "Two digits: 14, 23, 32, 41 and 50. That's five numbers.",
+  "Three digits: pick the hundreds digit, and the last two digits share what's left of the five.": "Three digits: pick the hundreds digit, and the last two digits share what's left of the 5.",
+  "A one in front leaves four to share: one hundred four, one hundred thirteen, one hundred twenty-two, one hundred thirty-one, one hundred forty. Five numbers.": "A 1 in front leaves 4 to share: 104, 113, 122, 131, 140. Five numbers.",
+  "A two in front leaves three to share: four numbers. Each step up loses one, down to just five hundred.": "A 2 in front leaves 3 to share: four numbers. Each step up loses one, down to just 500.",
+  "Five plus four plus three plus two plus one is fifteen.": "5 + 4 + 3 + 2 + 1 is 15.",
+  "One plus five plus fifteen is twenty-one. So the four-digit numbers start in place twenty-two.": "1 + 5 + 15 is 21. So the four-digit numbers start in place 22.",
+  "Smallest first: one thousand four, one thousand thirteen, one thousand twenty-two, one thousand thirty-one, one thousand forty.": "Smallest first: 1004, 1013, 1022, 1031, 1040.",
+  "Those five fill places twenty-two to twenty-six. Next, the hundreds digit becomes one.": "Those five fill places 22 to 26. Next, the hundreds digit becomes 1.",
+  "Here's a faster way. Count the four-digit numbers in blocks, by their first two digits.": "Here's a faster way. Count the four-digit numbers in blocks, by their first two digits.",
+  "Second block: one, one. The last two digits add to three, so that's four numbers. We reach place thirty.": "Second block: 1, 1. The last two digits add to 3, so that's 4 numbers. We reach place 30.",
+  "So we want the LAST number in that block. Its tens digit is as big as it can be: three, then zero.": "So we want the LAST number in that block. Its tens digit is as big as it can be: 3, then 0.",
+  "One, one, three, zero. The same number!": "1, 1, 3, 0. The same number!",
+  "Choice A, one thousand twenty-two, lets three-digit numbers start with zero. That counts twenty-one of them, not fifteen.": "Choice A, 1022, lets three-digit numbers start with 0. That counts 21 of them, not 15.",
+  "But zero one four is just fourteen, and we already counted it.": "But 014 is just 14, and we already counted it.",
+  "Choice E, one thousand three hundred ten, is what you'd get if you forgot the five two-digit numbers.": "Choice E, 1310, is what you'd get if you forgot the five two-digit numbers.",
+  "It starts four, thirteen, twenty-two. What is the twentieth number?": "It starts 4, 13, 22. What is the 20th number?",
+  "One digit: just four. Two digits: thirteen, twenty-two, thirty-one and forty. That's five so far.": "One digit: just 4. Two digits: 13, 22, 31 and 40. That's 5 so far.",
+  "Three digits: four, plus three, plus two, plus one. Ten more makes fifteen.": "Three digits: 4 + 3 + 2 + 1. Ten more makes 15.",
+  "Next: one thousand three, one thousand twelve, one thousand twenty-one, one thousand thirty. Places sixteen to nineteen.": "Next: 1003, 1012, 1021, 1030. Places 16 to 19.",
+  "Then the hundreds digit becomes one, with the smallest ending that fits. Place twenty is <short pause>": "Then the hundreds digit becomes 1, with the smallest ending that fits. Place 20 is",
+  "First block: one, zero. The last two digits add to four: five numbers. Twenty-one plus five is place twenty-six.": "First block: 1, 0. The last two digits add to 4: five numbers. 21 plus 5 is place 26."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Five, fourteen, twenty-three. Who's sitting in seat number thirty?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's a list from an AMC 8-style question: five, fourteen, twenty-three, thirty-two, forty-one, fifty, one hundred four, one hundred thirteen, and so on.",
+    "It holds every positive whole number whose digits add up to five, in increasing order.",
+    "What is the thirtieth number in the list?",
+    "Is it one thousand twenty-two, one thousand one hundred twenty-one, one thousand one hundred thirty, one thousand two hundred two, or one thousand three hundred ten?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Look at one hundred four. One plus zero plus four is five, so it's on the list.",
+    "Fourteen sits in place two, and fifty sits in place six. We want place thirty."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-short",
+   "chapter": "Solution 1: count by length",
+   "lines": [
+    "Welcome back! Let's sort the list by how many digits each number has.",
+    "One digit: just five. That's one number.",
+    "Two digits: fourteen, twenty-three, thirty-two, forty-one and fifty. That's five numbers."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-three",
+   "lines": [
+    "Three digits: pick the hundreds digit, and the last two digits share what's left of the five.",
+    "A one in front leaves four to share: one hundred four, one hundred thirteen, one hundred twenty-two, one hundred thirty-one, one hundred forty. Five numbers.",
+    "A two in front leaves three to share: four numbers. Each step up loses one, down to just five hundred.",
+    "Five plus four plus three plus two plus one is fifteen.",
+    "One plus five plus fifteen is twenty-one. So the four-digit numbers start in place twenty-two."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-list",
+   "lines": [
+    "Thirty minus twenty-one is nine. So we want the ninth four-digit number.",
+    "Smallest first: one thousand four, one thousand thirteen, one thousand twenty-two, one thousand thirty-one, one thousand forty.",
+    "Those five fill places twenty-two to twenty-six. Next, the hundreds digit becomes one.",
+    "One thousand one hundred three, one thousand one hundred twelve, one thousand one hundred twenty-one. Places twenty-seven to twenty-nine.",
+    "So place thirty goes to <short pause>",
+    "One thousand one hundred thirty. Choice C!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: skip whole blocks",
+   "lines": [
+    "Here's a faster way. Count the four-digit numbers in blocks, by their first two digits.",
+    "First block: one, zero. The last two digits add to four: five numbers. Twenty-one plus five is place twenty-six.",
+    "Second block: one, one. The last two digits add to three, so that's four numbers. We reach place thirty.",
+    "So we want the LAST number in that block. Its tens digit is as big as it can be: three, then zero.",
+    "One, one, three, zero. The same number!",
+    "When would you pick this one? When the list is long, and you only need one spot."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice B, one thousand one hundred twenty-one, is in place twenty-nine. That's one step too early.",
+    "Choice D, one thousand two hundred two, is in place thirty-one. That's one step too late.",
+    "Choice A, one thousand twenty-two, lets three-digit numbers start with zero. That counts twenty-one of them, not fifteen.",
+    "But zero one four is just fourteen, and we already counted it.",
+    "Choice E, one thousand three hundred ten, is what you'd get if you forgot the five two-digit numbers."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: digits that add to 4",
+   "lines": [
+    "Your turn! A new list holds every positive whole number whose digits add up to four.",
+    "It starts four, thirteen, twenty-two. What is the twentieth number?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Digits that add to 4: the answer",
+   "lines": [
+    "One digit: just four. Two digits: thirteen, twenty-two, thirty-one and forty. That's five so far.",
+    "Three digits: four, plus three, plus two, plus one. Ten more makes fifteen.",
+    "Next: one thousand three, one thousand twelve, one thousand twenty-one, one thousand thirty. Places sixteen to nineteen.",
+    "Then the hundreds digit becomes one, with the smallest ending that fits. Place twenty is <short pause>",
+    "One thousand one hundred two. You found it!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: count the list in blocks, first by length, then by the leading digits.",
+    "Skip the blocks you don't need, and list only the last few.",
+    "What's next after place thirty? You already know how to find it. Keep on counting!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

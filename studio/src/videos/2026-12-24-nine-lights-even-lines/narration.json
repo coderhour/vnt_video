@@ -1,0 +1,178 @@
+{
+ "title": "Nine Lights, Even in Every Row and Column | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the AMC 8-style question. A three by three panel has nine lights, and each one is on or off.": "Here's the AMC 8-style question. A 3-by-3 panel has 9 lights, and each one is on or off.",
+  "A row has three lights. Even means zero on, or two on. One or three on is odd.": "A row has 3 lights. Even means 0 on, or 2 on. 1 or 3 on is odd.",
+  "Start with the top left two by two block. Set those lights any way you like, like this.": "Start with the top left 2-by-2 block. Set those lights any way you like, like this.",
+  "The second row has just one on. So its third light must be on, to make two.": "The second row has just 1 on. So its third light must be on, to make 2.",
+  "Column one has two on, so its bottom light stays off. Column two has one, so its bottom light goes on.": "Column 1 has 2 on, so its bottom light stays off. Column 2 has 1, so its bottom light goes on.",
+  "Last, the corner. The bottom row has one on so far, so the corner goes on too.": "Last, the corner. The bottom row has 1 on so far, so the corner goes on too.",
+  "Columns one and two are even. So what's left over, in column three, is even too!": "Columns 1 and 2 are even. So what's left over, in column 3, is even too!",
+  "So each block pattern gives exactly one good panel. And each good panel comes from its own block.": "So each block pattern gives exactly 1 good panel. Each good panel comes from its own block.",
+  "Two times two times two times two makes <short pause>": "2 × 2 × 2 × 2 makes…",
+  "No rows? That's the panel with every light off. One pattern.": "0 rows? That's the panel with every light off. 1 pattern.",
+  "Any other row has exactly two lights on. It leaves out one of its three lights: three ways.": "A row with lights on has exactly 2 on. It leaves out 1 of its 3 lights: 3 ways.",
+  "Just one row? Its two lights sit in two columns, alone. One is odd, so that fails.": "Just 1 row? Its 2 lights sit in 2 columns, alone. 1 is odd, so that fails.",
+  "Two rows? They must light the SAME two columns, or some column gets just one.": "2 rows? They must light the SAME 2 columns, or some column gets just 1.",
+  "Pick the two rows: leave one out, three ways. Same for the two columns. Three times three is nine.": "Pick the 2 rows: leave 1 out, 3 ways. Same for the 2 columns. 3 × 3 = 9.",
+  "All three rows? Three rows of two is six. Each column holds zero or two, since three is odd.": "All 3 rows? 3 rows of 2 is 6. Each column holds 0 or 2, since 3 is odd.",
+  "So every column gets exactly two. Now each row and each column has one light off.": "So every column gets exactly 2. Now each row and each column has 1 light off.",
+  "The top row's off light has three spots. The next has two left, and the last has one.": "The top row's off light has 3 spots. The next has 2 left, and the last has 1.",
+  "So it's three times two times one. Six ways.": "So it's 3 × 2 × 1 = 6 ways.",
+  "One plus nine plus six is sixteen again!": "1 + 9 + 6 = 16 again!",
+  "Now the traps. Eight counts only three of the four free lights: two times two times two.": "Now the traps. 8 counts only 3 of the 4 free lights: 2 × 2 × 2.",
+  "Thirty-two is what you'd get if the whole top row and left column were free. That's five lights, so five twos multiplied.": "32 is what you'd get if the top row and left column were free: 5 lights, 2 × 2 × 2 × 2 × 2.",
+  "Sixty-four is what you'd get if the top two rows were free. That's six lights, so six twos multiplied.": "64 is what you'd get if the top 2 rows were free: 6 lights, 2 × 2 × 2 × 2 × 2 × 2.",
+  "Five hundred twelve treats all nine lights as free: nine twos multiplied. That skips the even rule completely.": "512 treats all 9 lights as free: nine 2s multiplied. That skips the even rule completely.",
+  "Your turn! Now the panel has three rows of five lights. Same even rule for every row and column. How many patterns?": "Your turn! Now the panel has 3 rows of 5 lights. Same even rule. How many patterns?",
+  "The free block is now two rows by four columns. That's eight free lights.": "The free block is now 2 rows by 4 columns. 2 × 4 = 8 free lights.",
+  "Eight free lights, two choices each: eight twos multiplied make <short pause>": "8 free lights, 2 choices each: eight 2s multiplied make…",
+  "With this even rule, the free ones are everything except one row and one column.": "With this even rule, the free ones are everything except one row and one column."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine lights, nine switches, and every row and column has a rule."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. A three by three panel has nine lights, and each one is on or off.",
+    "Every row and every column must have an even number of lights on. Zero counts as even.",
+    "How many patterns are there? Eight, sixteen, thirty-two, sixty-four, or five hundred twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.8,
+   "lines": [
+    "A row has three lights. Even means zero on, or two on. One or three on is odd.",
+    "And that goes for all three rows AND all three columns.",
+    "What about the panel with every light off? Zero is even, so that pattern counts too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "free",
+   "chapter": "Solution 1: free and forced lights",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Our strategy: find the lights we can set freely, then see what's forced.",
+    "Start with the top left two by two block. Set those lights any way you like, like this.",
+    "The top row already has two on. So its third light must stay off.",
+    "The second row has just one on. So its third light must be on, to make two.",
+    "Column one has two on, so its bottom light stays off. Column two has one, so its bottom light goes on.",
+    "Last, the corner. The bottom row has one on so far, so the corner goes on too."
+   ]
+  },
+  {
+   "id": "check",
+   "hold": 0.8,
+   "lines": [
+    "But wait. Is the right column always even? We never made sure of that!",
+    "Three even rows add up to an even total of lights on.",
+    "Columns one and two are even. So what's left over, in column three, is even too!",
+    "So each block pattern gives exactly one good panel. And each good panel comes from its own block."
+   ]
+  },
+  {
+   "id": "count",
+   "hold": 1.2,
+   "lines": [
+    "Each of the four block lights is on or off. That's two choices, four times.",
+    "Two times two times two times two makes <short pause>",
+    "Sixteen patterns! Choice B."
+   ]
+  },
+  {
+   "id": "rows",
+   "chapter": "Solution 2: count the lit rows",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Let's sort the panels by how many rows have lights on.",
+    "No rows? That's the panel with every light off. One pattern.",
+    "Any other row has exactly two lights on. It leaves out one of its three lights: three ways.",
+    "Just one row? Its two lights sit in two columns, alone. One is odd, so that fails.",
+    "Two rows? They must light the SAME two columns, or some column gets just one.",
+    "Pick the two rows: leave one out, three ways. Same for the two columns. Three times three is nine."
+   ]
+  },
+  {
+   "id": "three-rows",
+   "hold": 1.2,
+   "lines": [
+    "All three rows? Three rows of two is six. Each column holds zero or two, since three is odd.",
+    "So every column gets exactly two. Now each row and each column has one light off.",
+    "The top row's off light has three spots. The next has two left, and the last has one.",
+    "So it's three times two times one. Six ways.",
+    "One plus nine plus six is sixteen again!",
+    "When would you pick this way? On a small grid, when you want to see every shape."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Eight counts only three of the four free lights: two times two times two.",
+    "Thirty-two is what you'd get if the whole top row and left column were free. That's five lights, so five twos multiplied.",
+    "Sixty-four is what you'd get if the top two rows were free. That's six lights, so six twos multiplied.",
+    "But a full row or column is never free. It has to be even itself!",
+    "Five hundred twelve treats all nine lights as free: nine twos multiplied. That skips the even rule completely."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a wider panel",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the panel has three rows of five lights. Same even rule for every row and column. How many patterns?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A wider panel: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The free block is now two rows by four columns. That's eight free lights.",
+    "The top two rows force their last lights. The first four columns force their bottom ones.",
+    "The corner fixes the bottom row, and the even total makes the right column even too.",
+    "Eight free lights, two choices each: eight twos multiplied make <short pause>",
+    "Two hundred fifty-six patterns!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: find the lights you can set freely, then check that the forced ones always work.",
+    "With this even rule, the free ones are everything except one row and one column.",
+    "Draw a panel, set the top left block, and let the rule finish it. Lights out, good night!"
+   ]
+  }
+ ]
+}

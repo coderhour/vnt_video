@@ -1,0 +1,168 @@
+{
+ "title": "A Factorial With Five Zeros | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Five zeros at the end. How many factorials look like that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here, n factorial means one times two times three, all the way up to n.",
+    "This AMC 8-style question asks: how many positive integers n make n factorial end in exactly five zeros?",
+    "Is it zero, one, four, five, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Take five factorial. One times two times three times four times five is one hundred twenty.",
+    "It ends in one zero. We only count the zeros at the very end.",
+    "We want how many n give exactly five of them, no more and no less."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-fives",
+   "chapter": "Solution 1: watch the fives arrive",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Where does a zero at the end come from? From a ten, and ten is two times five.",
+    "Even numbers show up far more often than multiples of five, so there are plenty of twos.",
+    "That means each five makes one zero. Count the fives, and you've counted the zeros."
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "hold": 0.8,
+   "lines": [
+    "Let's grow the factorial, one number at a time. Up to four, there's no five yet.",
+    "Five brings the first five. Ten brings the second, fifteen the third, and twenty the fourth.",
+    "So twenty factorial ends in four zeros. Twenty-one to twenty-four bring no five, so the count stays at four.",
+    "Then comes twenty-five. It's five times five, so it brings TWO fives at once!",
+    "Four plus two is six. So twenty-five factorial ends in six zeros."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Can the count come back down later? No. Growing the factorial keeps every five it already has.",
+    "So up to twenty-four, we have at most four zeros. From twenty-five on, we have at least six.",
+    "So how many n give exactly five zeros?",
+    "Zero of them! Choice A.",
+    "It looks strange, but zero is a fine answer. The count jumps right over five."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: divide and round down",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to count the fives. Divide n by five, and round down. That counts the multiples of five.",
+    "Then divide n by twenty-five, and round down. That adds the extra five from each multiple of twenty-five.",
+    "If n is under twenty-five, the first part is at most four, and the second part is zero. Not enough.",
+    "If n is twenty-five or more, the first part is at least five, and the second is at least one.",
+    "That's at least six. Too many! So exactly five never happens.",
+    "When would you pick this one? When n is big. From one hundred twenty-five on, divide by that too."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice C, four, is how many zeros twenty-four factorial has. That's a zero count, not a number of n.",
+    "Choice E, six, is the same slip with twenty-five factorial.",
+    "Choice D, five, is what you'd get if you thought twenty-five brings only one five.",
+    "Then twenty-five to twenty-nine would all end in five zeros. That's five values, but twenty-five brings two!",
+    "Choice B, one, is what you'd get if you thought each zero count belongs to a single n.",
+    "But twenty to twenty-four all share four zeros, and five zeros never shows up."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger factorial",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many positive integers n make n factorial end in sixteen, seventeen, or eighteen zeros?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A bigger factorial: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Look at seventy. Seventy over five is fourteen, and twenty-five and fifty each bring an extra five.",
+    "Fourteen plus two is sixteen zeros. Sixty-nine has one fewer five, so sixteen starts at seventy.",
+    "It stays at sixteen up to seventy-four. That's five values of n.",
+    "Seventy-five is three times twenty-five, so it brings two fives. The count jumps to eighteen, right over seventeen.",
+    "It stays at eighteen up to seventy-nine. That's five more, and eighty makes nineteen zeros.",
+    "Five plus five, so the number of values is…",
+    "Ten values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the zero count of a factorial goes up only at multiples of five.",
+    "At a multiple of twenty-five, it jumps by two or more. So check that your target is really hit.",
+    "Watch out for jumps, and see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "If n is twenty-five or more, the first part is at least five, and the second is at least one.": "If n is 25 or more, the first part is at least 5, and the second is at least 1.",
+  "Five zeros at the end. How many factorials look like that?": "Five zeros at the end. How many factorials look like that?",
+  "Even numbers show up far more often than multiples of five, so there are plenty of twos.": "Even numbers show up far more often than multiples of 5, so there are plenty of twos.",
+  "Let's grow the factorial, one number at a time. Up to four, there's no five yet.": "Let's grow the factorial, one number at a time. Up to 4, there's no five yet.",
+  "Can the count come back down later? No. Growing the factorial keeps every five it already has.": "Can the count come back down later? No. Growing the factorial keeps every five it already has.",
+  "This AMC 8-style question asks: how many positive integers n make n factorial end in exactly five zeros?": "This AMC 8-style question asks: how many positive integers n make n! end in exactly 5 zeros?",
+  "Here, n factorial means one times two times three, all the way up to n.": "Here, n! means 1 × 2 × 3, all the way up to n.",
+  "Is it zero, one, four, five, or six?": "Is it 0, 1, 4, 5, or 6?",
+  "Take five factorial. One times two times three times four times five is one hundred twenty.": "Take 5 factorial. 1 × 2 × 3 × 4 × 5 = 120.",
+  "It ends in one zero. We only count the zeros at the very end.": "It ends in 1 zero. We only count the zeros at the very end.",
+  "That means each five makes one zero. Count the fives, and you've counted the zeros.": "That means each five makes 1 zero. Count the fives, and you've counted the zeros.",
+  "So twenty factorial ends in four zeros. Twenty-one to twenty-four bring no five, so the count stays at four.": "So 20 factorial ends in 4 zeros. 21 to 24 bring no five, so the count stays at 4.",
+  "Then comes twenty-five. It's five times five, so it brings TWO fives at once!": "Then comes 25. It's 5 × 5, so it brings TWO fives at once!",
+  "Five brings the first five. Ten brings the second, fifteen the third, and twenty the fourth.": "5 brings the first five. 10 brings the second, 15 the third, and 20 the fourth.",
+  "Here's a faster way to count the fives. Divide n by five, and round down. That counts the multiples of five.": "A faster way to count the fives: divide n by 5, and round down. That counts the multiples of 5.",
+  "Then divide n by twenty-five, and round down. That adds the extra five from each multiple of twenty-five.": "Then divide n by 25, and round down. That adds the extra five from each multiple of 25.",
+  "If n is under twenty-five, the first part is at most four, and the second part is zero. Not enough.": "If n is under 25, the first part is at most 4, and the second part is 0. Not enough.",
+  "Choice B, one, is what you'd get if you thought each zero count belongs to a single n.": "Choice B, 1, is what you'd get if you thought each zero count belongs to a single n.",
+  "Choice D, five, is what you'd get if you thought twenty-five brings only one five.": "Choice D, 5, is what you'd get if you thought 25 brings only one five.",
+  "Then twenty-five to twenty-nine would all end in five zeros. That's five values, but twenty-five brings two!": "Then 25 to 29 would all give 5 zeros. That's 5 values, but 25 brings two!",
+  "Your turn! How many positive integers n make n factorial end in sixteen, seventeen, or eighteen zeros?": "Your turn! How many positive integers n make n! end in 16, 17, or 18 zeros?",
+  "Look at seventy. Seventy over five is fourteen, and twenty-five and fifty each bring an extra five.": "Look at 70. 70/5 is 14, and 25 and 50 each bring an extra five.",
+  "Seventy-five is three times twenty-five, so it brings two fives. The count jumps to eighteen, right over seventeen.": "75 is 3 × 25, so it brings two fives. The count jumps to 18, right over 17.",
+  "We want how many n give exactly five of them, no more and no less.": "We want how many n give exactly 5 of them, no more and no less.",
+  "When would you pick this one? When n is big. From one hundred twenty-five on, divide by that too.": "When would you pick this one? When n is big. From 125 on, divide by 125 too.",
+  "Fourteen plus two is sixteen zeros. Sixty-nine has one fewer five, so sixteen starts at seventy.": "14 + 2 is 16 zeros. 69 has one fewer five, so 16 starts at 70."
+ }
+}

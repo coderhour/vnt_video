@@ -1,0 +1,143 @@
+{
+ "title": "At Least One 6: Is the Sum 10 or More? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "There's a six on the table! Will the total be big?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Two fair six-sided dice are rolled, and at least one of them shows a six.",
+    "What is the probability that the sum is at least ten? Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "At least one six means one die is a six, or both are. We don't know which die it is.",
+    "At least ten means a sum of ten, eleven, or twelve.",
+    "To keep the dice apart, let's color one gold and one silver."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-world",
+   "chapter": "Solution 1: list the rolls",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! We already know there's a six. So let's list only the rolls that have one.",
+    "Say the gold die is the six. The silver die can be anything from one to six. That's six rolls.",
+    "Now say the silver die is the six. Gold can be one, two, three, four, or five.",
+    "Why not gold six again? Because six and six is already on our list. So that's five new rolls.",
+    "Six plus five is eleven rolls. Each one is equally likely, so this is our whole world now."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Which of them reach ten? One die gives six, so the other die needs at least four.",
+    "Gold six: silver can be four, five, or six. That's three good rolls.",
+    "Silver six: gold can be four or five. That's two more.",
+    "Three plus two is five good rolls. So the probability is",
+    "Five over eleven!",
+    "That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: draw the grid",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Draw all thirty-six rolls in a grid. Gold picks the row, silver the column.",
+    "Cross out every roll with no six. That's five rows times five columns, twenty-five rolls.",
+    "Thirty-six minus twenty-five leaves eleven: just the last row and the last column.",
+    "Now shade the sums of ten or more. Sum ten: four and six, five and five, six and four.",
+    "Sum eleven: five and six, six and five. Sum twelve: six and six. That's six squares in the corner.",
+    "But five and five was crossed out. It has no six! So five squares are left, out of eleven."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, five over thirty-six, counts the good rolls correctly, but divides by all thirty-six.",
+    "We know there's a six, so twenty-five of those rolls can't be what happened.",
+    "Choice E, six over eleven, sneaks in five and five. The sum is ten, but there's no six.",
+    "Choice D, one over two, is what you'd get if you said one die is six, so the other needs four, five, or six.",
+    "That's three out of six. It works if you know WHICH die is the six. Here, it could be either one.",
+    "Choice B, one over three, is too small. A third of eleven is less than four, and we found five good rolls."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: at least one die shows a one",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Roll two fair dice again. This time, at least one of them shows a one.",
+    "What is the probability that the sum is at most five?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "At least one die shows a one: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Same shape as before: six rolls with gold one, plus five new rolls with silver one. Eleven rolls.",
+    "For a sum of at most five, the other die can be at most four.",
+    "Gold one: silver is one, two, three, or four. Silver one: gold is two, three, or four.",
+    "Four plus three is seven good rolls. The probability is",
+    "Seven over eleven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when you're told something, first keep only the rolls that fit it.",
+    "Then count your target inside that smaller group. Happy rolling, and see you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Sum eleven: five and six, six and five. Sum twelve: six and six. That's six squares in the corner.": "Sum 11: 5 and 6, 6 and 5. Sum 12: 6 and 6. That's 6 squares in the corner.",
+  "At least one six means one die is a six, or both are. We don't know which die it is.": "At least one 6 means one die is a 6, or both are. We don't know which die it is.",
+  "Say the gold die is the six. The silver die can be anything from one to six. That's six rolls.": "Say the gold die is the 6. The silver die can be anything from 1 to 6. That's 6 rolls.",
+  "Five over eleven!": "5/11.",
+  "But five and five was crossed out. It has no six! So five squares are left, out of eleven.": "But 5 and 5 was crossed out. It has no 6. So 5 squares are left, out of 11.",
+  "Choice A, five over thirty-six, counts the good rolls correctly, but divides by all thirty-six.": "Choice A, 5/36, counts the good rolls correctly, but divides by all 36.",
+  "Choice E, six over eleven, sneaks in five and five. The sum is ten, but there's no six.": "Choice E, 6/11, sneaks in 5 and 5. The sum is 10, but there's no 6.",
+  "Choice D, one over two, is what you'd get if you said one die is six, so the other needs four, five, or six.": "Choice D, 1/2, is what you'd get if you said one die is 6, so the other needs 4, 5, or 6.",
+  "Choice B, one over three, is too small. A third of eleven is less than four, and we found five good rolls.": "Choice B, 1/3, is too small. A third of 11 is less than 4, and we found 5 good rolls.",
+  "Same shape as before: six rolls with gold one, plus five new rolls with silver one. Eleven rolls.": "Same shape as before: 6 rolls with gold 1, plus 5 new rolls with silver 1. Eleven rolls.",
+  "Gold one: silver is one, two, three, or four. Silver one: gold is two, three, or four.": "Gold 1: silver is 1, 2, 3, or 4. Silver 1: gold is 2, 3, or 4.",
+  "Seven over eleven!": "7/11."
+ }
+}

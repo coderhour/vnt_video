@@ -1,0 +1,134 @@
+{
+ "title": "Two X's on the Map: How Many Routes? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two corners are off limits. How many ways across are left?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "This is a four by four grid of streets. You move only right or up along the streets.",
+    "How many shortest routes go from A to B without passing through either corner marked X?",
+    "Is it twelve, fourteen, twenty-four, thirty, or forty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "One X is one block right and one block up from A. The other is one left and one down from B.",
+    "A route that touches even one X is out. We want the routes that miss both."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: subtract, then add back",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! Let's count every route first, then take away the bad ones.",
+    "Every route has eight steps: four rights and four ups. Pick which four of the eight go up.",
+    "Eight times seven times six times five, over four times three times two times one, is seventy routes.",
+    "We divide because the same four steps can be picked in twenty-four different orders.",
+    "Now the routes through the lower X. Two ways lead there: right then up, or up then right.",
+    "From that X to B is three rights and three ups. Six times five times four, over six, is twenty ways.",
+    "Two times twenty is forty bad routes.",
+    "The grid looks the same from B's end. So the upper X spoils forty routes as well.",
+    "But seventy minus forty minus forty is less than zero! What went wrong?",
+    "Some routes go through both X corners, and we took those away twice.",
+    "From one X to the other is two rights and two ups. Four times three, over two, is six ways.",
+    "So that's two ways to the lower X, six ways between the X corners, and two ways on to B.",
+    "Two times six times two is twenty-four routes through both.",
+    "They should come off only once, so add twenty-four back. Seventy minus forty minus forty plus twenty-four is…",
+    "Fourteen routes! That's Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: look at the ends",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. How can you leave A and miss the lower X?",
+    "Right then up lands on X. So does up then right. So start with two rights, or with two ups.",
+    "Start with two rights. To miss the upper X, you must also end with two rights, or with two ups.",
+    "Ending with two rights, the middle has no rights left. It's just four ups: one route.",
+    "Ending with two ups, the middle is two rights and two ups, in any order: six routes.",
+    "So starting with two rights gives seven routes. Starting with two ups is the mirror image: seven more.",
+    "Seven and seven is fourteen again. This is quick when the X corners sit right beside A and B."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice C, twenty-four, counts only the routes that go through both X corners.",
+    "Choice D, thirty, takes away the routes through one X, but forgets the other X.",
+    "Choice E, forty-six, is seventy minus twenty-four. It takes away only the routes that hit both.",
+    "Twelve is what you'd get if you missed the two routes that go all the way around the edge."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a shorter grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This grid is four blocks wide and three blocks tall.",
+    "Again, one X is one right and one up from A. The other is one left and one down from B.",
+    "How many shortest routes miss both?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A shorter grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "There are thirty-five routes in all. That's seven times six times five, over six.",
+    "Through the lower X: two ways in, ten ways on to B. That's twenty. The upper X spoils twenty too.",
+    "Through both: two, times three, times two is twelve. Add those back once.",
+    "Thirty-five minus twenty minus twenty plus twelve is…",
+    "Seven routes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: take away the bad routes, then add back any you took away twice.",
+    "Two X corners, one small fix. Watch for that overlap, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Again, one X is one right and one up from A. The other is one left and one down from B.": "Again, one X is 1 right and 1 up from A. The other is 1 left and 1 down from B.",
+  "From one X to the other is two rights and two ups. Four times three, over two, is six ways.": "From one X to the other is 2 rights and 2 ups. 4 times 3, over 2, is 6 ways.",
+  "One X is one block right and one block up from A. The other is one left and one down from B.": "One X is 1 block right and 1 block up from A. The other is 1 left and 1 down from B.",
+  "Eight times seven times six times five, over four times three times two times one, is seventy routes.": "8 times 7 times 6 times 5, over 4 times 3 times 2 times 1, is 70 routes.",
+  "Two X corners, one small fix. Watch for that overlap, and I'll see you next time!": "2 X corners, 1 small fix. Watch for that overlap, and I'll see you next time!"
+ }
+}

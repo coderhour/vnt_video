@@ -1,0 +1,157 @@
+{
+ "title": "Odd Number of Odd Factors | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Sixty has twelve factors, but only four of them are odd."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Look at the whole numbers n from one to one hundred.",
+    "For how many of them is the number of odd positive factors an odd number?",
+    "Choice A is five, B is ten, C is fourteen, D is seventeen, and E is twenty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A factor goes into a number evenly. Six has four: one, two, three and six.",
+    "Only one and three are odd. That's two odd factors, an even count, so six is out.",
+    "We want the numbers whose count of odd factors is odd: one of them, or three, or five, and so on."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-oddpart",
+   "chapter": "Solution 1: the odd part",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Try thirty-six. Its odd factors are one, three and nine. Three of them, so it counts!",
+    "Where do they come from? Thirty-six is four times nine. Take out every two, and nine is left.",
+    "Call nine the odd part. An odd factor has no twos in it, so it must go into the odd part.",
+    "So the odd factors of n are exactly the factors of its odd part."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 0.8,
+   "lines": [
+    "When is that count odd? Factors come in pairs. For nine, pair the ones that multiply to nine.",
+    "One goes with nine. But three goes with itself! That makes three factors, an odd count.",
+    "Now fifteen. One goes with fifteen, and three goes with five. All in pairs, so the count is even.",
+    "Only a perfect square has a factor that is its own partner.",
+    "So n counts exactly when its odd part is a perfect square."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "The odd squares up to one hundred are one, nine, twenty-five, forty-nine and eighty-one.",
+    "The next one is eleven squared, one hundred twenty-one. Too big!",
+    "Doubling a number keeps its odd part. So start at each odd square, and keep doubling.",
+    "From one: one, two, four, eight, sixteen, thirty-two and sixty-four. Seven numbers.",
+    "From nine: nine, eighteen, thirty-six and seventy-two. Four numbers.",
+    "From twenty-five: twenty-five, fifty and one hundred. Three numbers.",
+    "From forty-nine: forty-nine and ninety-eight. Two numbers. And eighty-one is alone: its double is too big.",
+    "Seven, plus four, plus three, plus two, plus one. Altogether, that's…",
+    "Seventeen numbers! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: squares and doubles",
+   "hold": 1.0,
+   "lines": [
+    "Here's a faster count. Each n that works is an odd square times some twos, maybe none.",
+    "An even number of twos keeps it a square: four times nine is six squared.",
+    "An odd number of twos makes twice a square: eight times nine is two times six squared.",
+    "And every square, or twice a square, works: take out the twos, and an odd square is left.",
+    "Squares up to one hundred: one squared, two squared, all the way to ten squared. That's ten.",
+    "Twice a square: two times k squared is at most one hundred, so k squared is at most fifty.",
+    "Seven squared is forty-nine. Eight squared is sixty-four, too big. So there are seven doubles.",
+    "No number is on both lists. Squares have an even number of twos, doubles an odd number.",
+    "Ten plus seven is seventeen again! Pick this way when the range is big."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, five, counts only the odd squares. But eighteen has the same odd factors as nine.",
+    "Choice B, ten, is what you'd get if you counted all the factors, not just the odd ones.",
+    "That gives only the squares. Two has two factors, but just one of them is odd, so two counts.",
+    "Choice C, fourteen, is what you'd get if you stopped both lists, squares and doubles, at seven squared.",
+    "Choice E, twenty, is what you'd get if you ran both to ten squared. But twice ten squared is two hundred!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: up to 200",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many n from one to two hundred is the number of odd factors an odd number?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Up to 200: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The rule is the same: n must be a square, or twice a square.",
+    "Fourteen squared is one hundred ninety-six. Fifteen squared is too big. So there are fourteen squares.",
+    "For doubles, k squared is at most one hundred. So k goes from one to ten: ten doubles.",
+    "Fourteen plus ten makes…",
+    "Twenty-four numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The odd part holds all the odd factors, and only squares have an odd number of factors.",
+    "Try it with the number on your front door. Keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice E, twenty, is what you'd get if you ran both to ten squared. But twice ten squared is two hundred!": "Choice E, 20, is what you'd get if you ran both to 10 squared. But twice 10 squared is 200.",
+  "Here's an AMC 8-style puzzle. Look at the whole numbers n from one to one hundred.": "Here's an AMC 8-style puzzle. Look at the whole numbers n from 1 to 100.",
+  "We want the numbers whose count of odd factors is odd: one of them, or three, or five, and so on.": "We want the numbers whose count of odd factors is odd: 1 of them, or 3, or 5, and so on.",
+  "One goes with nine. But three goes with itself! That makes three factors, an odd count.": "1 goes with 9. But 3 goes with itself! That makes 3 factors, an odd count.",
+  "Now fifteen. One goes with fifteen, and three goes with five. All in pairs, so the count is even.": "Now 15. 1 goes with 15, and 3 goes with 5. All in pairs, so the count is even.",
+  "From one: one, two, four, eight, sixteen, thirty-two and sixty-four. Seven numbers.": "From 1: 1, 2, 4, 8, 16, 32 and 64. 7 numbers.",
+  "Seven, plus four, plus three, plus two, plus one. Altogether, that's…": "7, plus 4, plus 3, plus 2, plus 1. Altogether, that's…",
+  "Squares up to one hundred: one squared, two squared, all the way to ten squared. That's ten.": "Squares up to 100: 1², 2², all the way to 10². That's 10.",
+  "Your turn! For how many n from one to two hundred is the number of odd factors an odd number?": "Your turn! For how many n from 1 to 200 is the number of odd factors an odd number?",
+  "For doubles, k squared is at most one hundred. So k goes from one to ten: ten doubles.": "For doubles, k² is at most 100. So k goes from 1 to 10: 10 doubles.",
+  "Only one and three are odd. That's two odd factors, an even count, so six is out.": "Only 1 and 3 are odd. That's 2 odd factors, an even count, so 6 is out."
+ }
+}

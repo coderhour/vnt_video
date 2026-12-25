@@ -1,0 +1,162 @@
+{
+ "title": "4 Digits, Product 36: How Many Numbers? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Eight and seven don't divide thirty-six, so skip them. Biggest digit six: the other three make six.": "8 and 7 don't divide 36, so skip them. Biggest digit 6: the other three make 6.",
+  "Biggest digit three: the other three make twelve, each three or less. Only two, two, three works.": "Biggest digit 3: the other three make 12, each 3 or less. Only 2, 2, 3 works.",
+  "Seventy-two! Choice C.": "72. Choice C.",
+  "Biggest digit nine: the other three multiply to four. That's one, one, four, or one, two, two.": "Biggest digit 9: the other three multiply to 4. That's 1, 1, 4, or 1, 2, 2.",
+  "That's one, one, six, or one, two, three.": "That's 1, 1, 6, or 1, 2, 3.",
+  "Now count the orders of each set. Four different digits: four choices, then three, then two, then one.": "Now count the orders of each set. 4 different digits: 4 choices, then 3, then 2, then 1.",
+  "Three sets have one matching pair: one, one, four, nine. One, two, two, nine. And one, three, three, four.": "Three sets have one matching pair: 1, 1, 4, 9. 1, 2, 2, 9. And 1, 3, 3, 4.",
+  "With two matching pairs, take half again: six orders. That's one, one, six, six, and two, two, three, three.": "With two matching pairs, take half again: 6 orders. That's 1, 1, 6, 6, and 2, 2, 3, 3.",
+  "An empty box is a one. Now, both twos can share a single box: that's four ways.": "An empty box is a 1. Now, both twos can share a single box: that's 4 ways.",
+  "A box with twelve holds both twos and a three. Four places for it, then three places for the last piece: twelve ways.": "A box with 12 holds both twos and a 3. 4 places for it, then 3 for the last piece: 12 ways.",
+  "Choice A, sixty, misses one set with twelve orders, like one, one, four, nine.": "Choice A, 60, misses one set with 12 orders, like 1, 1, 4, 9.",
+  "Choice E, eighty-four, counts one, one, four, nine twice. That's twelve too many.": "Choice E, 84, counts 1, 1, 4, 9 twice. That's 12 too many.",
+  "One hundred is two times two times five times five. Of the digits one to nine, only five is a multiple of five.": "100 is 2 times 2 times 5 times 5. Of the digits 1 to 9, only 5 is a multiple of 5.",
+  "So two of the digits are fives, and the other two multiply to four: one and four, or two and two.": "So two of the digits are fives, and the other two multiply to 4: 1 and 4, or 2 and 2.",
+  "Take one thousand two hundred thirty-six. One times two times three times six is thirty-six, so it counts!": "Take 1236. 1 times 2 times 3 times 6 is 36, so it counts!",
+  "Five doesn't divide thirty-six. Biggest digit four: the other three make nine, each four or less. One, three, three!": "5 doesn't divide 36. Biggest digit 4: the other three make 9, each 4 or less. 1, 3, 3.",
+  "But a digit can't go past nine! Twelve, eighteen and thirty-six are too big, and at most one box can be that big.": "But a digit can't go past 9. 12, 18 and 36 are too big, and at most one box can be that big."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This house number has four digits. Multiply them, and you get thirty-six."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question: how many four-digit numbers have digits that multiply to thirty-six?",
+    "Is it sixty, sixty-six, seventy-two, seventy-eight, or eighty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Take one thousand two hundred thirty-six. One times two times three times six is thirty-six, so it counts!",
+    "And no digit can be zero, because a single zero makes the whole product zero."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: list the digit sets",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Forget the order for now. Which sets of four digits multiply to thirty-six?",
+    "Let's list them neatly, starting with the biggest digit.",
+    "Biggest digit nine: the other three multiply to four. That's one, one, four, or one, two, two.",
+    "Eight and seven don't divide thirty-six, so skip them. Biggest digit six: the other three make six.",
+    "That's one, one, six, or one, two, three.",
+    "Five doesn't divide thirty-six. Biggest digit four: the other three make nine, each four or less. One, three, three!",
+    "Biggest digit three: the other three make twelve, each three or less. Only two, two, three works.",
+    "With every digit two or less, the most you can make is sixteen. So we stop, with six sets."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 0.6,
+   "lines": [
+    "Now count the orders of each set. Four different digits: four choices, then three, then two, then one.",
+    "That's twenty-four orders. Only one, two, three, six has four different digits.",
+    "If two digits match, swapping them changes nothing. So take half of twenty-four: twelve orders.",
+    "Three sets have one matching pair: one, one, four, nine. One, two, two, nine. And one, three, three, four.",
+    "With two matching pairs, take half again: six orders. That's one, one, six, six, and two, two, three, three."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Now add all six sets: twenty-four, plus three twelves, plus two sixes.",
+    "So the number of four-digit numbers whose digits multiply to thirty-six is <short pause>",
+    "Seventy-two! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: share the factors",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: build the digits from the pieces of thirty-six.",
+    "Thirty-six is two times two times three times three. Let's share these pieces among four digit boxes.",
+    "An empty box is a one. Now, both twos can share a single box: that's four ways.",
+    "Or they take two different boxes: four times three. But the twos are the same, so halve it: six ways.",
+    "That's ten ways. The two threes have ten ways too. Ten times ten is one hundred ways to share.",
+    "But a digit can't go past nine! Twelve, eighteen and thirty-six are too big, and at most one box can be that big.",
+    "A box with twelve holds both twos and a three. Four places for it, then three places for the last piece: twelve ways.",
+    "A box with eighteen holds both threes and a two: twelve more. A box with thirty-six holds everything: four ways.",
+    "Twelve plus twelve plus four is twenty-eight. One hundred minus twenty-eight is seventy-two again!",
+    "When would you pick this one? When the list of digit sets gets long and one is easy to miss."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, sixty, misses one set with twelve orders, like one, one, four, nine.",
+    "Choice B, sixty-six, misses two, two, three, three. It has no big digit, so it's easy to stop too soon.",
+    "Choice D, seventy-eight, counts two, two, three, three twice. That's six too many.",
+    "Three, three, two, two is the same set, and its orders are already counted.",
+    "Choice E, eighty-four, counts one, one, four, nine twice. That's twelve too many.",
+    "You'd also get eighty-four if you gave both sets with two pairs twelve orders each, instead of six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: product one hundred",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many four-digit numbers have digits that multiply to one hundred?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Product one hundred: the answer",
+   "hold": 0.8,
+   "lines": [
+    "One hundred is two times two times five times five. Of the digits one to nine, only five is a multiple of five.",
+    "So two of the digits are fives, and the other two multiply to four: one and four, or two and two.",
+    "One, four, five, five has one matching pair: twelve orders. Two, two, five, five has two pairs: six orders.",
+    "Twelve plus six makes <short pause>",
+    "Eighteen numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: list the digit sets first, biggest digit down. Then count the orders of each set.",
+    "And watch for twins: one matching pair halves the orders, and two pairs halve them twice.",
+    "Next time you pass a house number, multiply its digits. See you soon!"
+   ]
+  }
+ ]
+}

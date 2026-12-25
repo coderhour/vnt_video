@@ -1,0 +1,174 @@
+{
+ "title": "Square It, Take Away 1: By 24? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Square a number, take away one. Does twenty-four go in?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A whole number n is chosen at random from two to one hundred one.",
+    "What is the probability that n squared minus one is a multiple of twenty-four?",
+    "Choice A: eight over twenty-five. Choice B: thirty-three over one hundred. Choice C: one over three.",
+    "Choice D: seventeen over fifty. Choice E: one over two."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's test seven. Seven times seven is forty-nine, minus one is forty-eight. That's two times twenty-four. It works!",
+    "From two to one hundred one, there are one hundred numbers. How many of them work?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: look at the neighbors",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Here's the key: n squared minus one equals n minus one, times n plus one.",
+    "Multiply it out: n squared, plus n, minus n, minus one. The plus n and minus n cancel.",
+    "Those are the two neighbors of n. For seven, six times eight is forty-eight.",
+    "Twenty-four is eight times three, and eight and three share no factor but one. So we test for eight, then for three."
+   ]
+  },
+  {
+   "id": "sol1-eight",
+   "hold": 0.5,
+   "lines": [
+    "First, the eight. If n is even, both neighbors are odd, and odd times odd is odd. That fails.",
+    "If n is odd, the neighbors are two even numbers in a row, like ten and twelve.",
+    "One of them is a multiple of four, and the other brings one more two. So eight always goes in."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.5,
+   "lines": [
+    "Now the three. Among three numbers in a row, exactly one is a multiple of three.",
+    "If it's n, then neither neighbor is, so n fails. If it's a neighbor, n passes.",
+    "So n works exactly when it's odd and not a multiple of three."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.5,
+   "lines": [
+    "Let's count. From two to seven, only five and seven work. The pattern repeats: two in every block of six.",
+    "Sixteen blocks of six take us from two to ninety-seven. That's thirty-two numbers that work.",
+    "Four numbers are left: ninety-eight to one hundred one. Only one hundred one works."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Thirty-two, plus one more, out of one hundred numbers. The probability is <short pause>",
+    "Thirty-three over one hundred!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: cross out the ones that fail",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way to count: cross out the numbers that fail.",
+    "Even numbers, two to one hundred: fifty. Multiples of three, three to ninety-nine: thirty-three.",
+    "But multiples of six got crossed out twice. Six to ninety-six: that's sixteen of them.",
+    "Fifty plus thirty-three minus sixteen is sixty-seven numbers that fail.",
+    "One hundred minus sixty-seven leaves thirty-three. Same answer!",
+    "When would you pick this one? When the range doesn't split into neat blocks."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice C, one over three, is what you'd get from two in every six.",
+    "But one hundred numbers don't split evenly into sixes, so it's close, not exact.",
+    "Choice A, eight over twenty-five, is thirty-two over one hundred. That's what you'd get if you forgot one hundred one.",
+    "Choice D, seventeen over fifty, is thirty-four over one hundred. It lets in the number one.",
+    "One squared minus one is zero, and zero is a multiple of twenty-four. But our range starts at two!",
+    "Choice E, one over two, keeps every odd number. But three squared minus one is eight. Too small!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ten to forty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now n is chosen at random from ten to forty.",
+    "What is the probability that n squared minus one is a multiple of twenty-four?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Forty minus ten is thirty, plus one for the ten itself: thirty-one numbers.",
+    "Odd ones only: eleven, thirteen, fifteen, all the way to thirty-nine. That's fifteen numbers.",
+    "Cross out the multiples of three: fifteen, twenty-one, twenty-seven, thirty-three and thirty-nine. Five go.",
+    "Fifteen minus five is ten numbers that work. The probability is <short pause>",
+    "Ten over thirty-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: n squared minus one is the product of n's two neighbors. So see what the neighbors bring.",
+    "Does your house number pass the test? Go find out, and see you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "What is the probability that n squared minus one is a multiple of twenty-four?": "What is the probability that n² − 1 is a multiple of 24?",
+  "Choice A: eight over twenty-five. Choice B: thirty-three over one hundred. Choice C: one over three.": "Choice A: 8/25. Choice B: 33/100. Choice C: 1/3.",
+  "Choice D: seventeen over fifty. Choice E: one over two.": "Choice D: 17/50. Choice E: 1/2.",
+  "Let's test seven. Seven times seven is forty-nine, minus one is forty-eight. That's two times twenty-four. It works!": "Let's test 7. 7 × 7 = 49, and 49 − 1 = 48. That's 2 × 24. It works!",
+  "Those are the two neighbors of n. For seven, six times eight is forty-eight.": "Those are the 2 neighbors of n. For 7, 6 × 8 is 48.",
+  "Thirty-two, plus one more, out of one hundred numbers. The probability is <short pause>": "32 + 1 more, out of 100 numbers. The probability is…",
+  "Thirty-three over one hundred!": "33/100.",
+  "Fifty plus thirty-three minus sixteen is sixty-seven numbers that fail.": "50 + 33 − 16 = 67 numbers that fail.",
+  "One hundred minus sixty-seven leaves thirty-three. Same answer!": "100 − 67 leaves 33. Same answer!",
+  "Now the traps. Choice C, one over three, is what you'd get from two in every six.": "Now the traps. Choice C, 1/3, is what you'd get from 2 in every 6.",
+  "Choice A, eight over twenty-five, is thirty-two over one hundred. That's what you'd get if you forgot one hundred one.": "Choice A, 8/25, is 32/100. That's what you'd get if you forgot 101.",
+  "Choice D, seventeen over fifty, is thirty-four over one hundred. It lets in the number one.": "Choice D, 17/50, is 34/100. It lets in the number 1.",
+  "One squared minus one is zero, and zero is a multiple of twenty-four. But our range starts at two!": "1² − 1 = 0, and 0 is a multiple of 24. But our range starts at 2.",
+  "Choice E, one over two, keeps every odd number. But three squared minus one is eight. Too small!": "Choice E, 1/2, keeps every odd number. But 3² − 1 is 8. Too small!",
+  "Forty minus ten is thirty, plus one for the ten itself: thirty-one numbers.": "40 − 10 = 30, plus 1 for the 10 itself: 31 numbers.",
+  "Fifteen minus five is ten numbers that work. The probability is <short pause>": "15 − 5 = 10 numbers that work. The probability is…",
+  "Ten over thirty-one!": "10/31.",
+  "The big idea: n squared minus one is the product of n's two neighbors. So see what the neighbors bring.": "The big idea: n² − 1 is the product of n's 2 neighbors. So see what the neighbors bring.",
+  "Welcome back! Here's the key: n squared minus one equals n minus one, times n plus one.": "Welcome back! Here's the key: n² − 1 = (n − 1) × (n + 1).",
+  "Multiply it out: n squared, plus n, minus n, minus one. The plus n and minus n cancel.": "Multiply it out: n² + n − n − 1. The + n and − n cancel.",
+  "Twenty-four is eight times three, and eight and three share no factor but one. So we test for eight, then for three.": "24 is 8 × 3, and 8 and 3 share no factor but 1. So we test for 8, then for 3."
+ }
+}

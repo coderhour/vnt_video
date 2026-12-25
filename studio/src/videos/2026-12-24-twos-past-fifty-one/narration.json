@@ -1,0 +1,157 @@
+{
+ "title": "51 × 52 × … × 100: How Many 2s Hide?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "What is the largest whole number k so that two to the k divides that product?": "What is the largest whole number k so that 2^k divides that product?",
+  "Two to the k means two times two times two, with k twos.": "2^k means 2 times 2 times 2…, with k twos.",
+  "Like twelve: it's two times two times three. That's two twos.": "Like 12: it's 2 times 2 times 3. That's two 2s.",
+  "Each group of ten, like fifty-one to sixty, has five even numbers. Five groups make twenty-five evens.": "Each group of ten, like 51 to 60, has 5 even numbers. Five groups make 25 evens.",
+  "Each gives one two. But fifty-two is four times thirteen. It hides TWO twos!": "Each gives one 2. But 52 is 4 times 13. It hides TWO 2s!",
+  "So let's count in layers. Multiples of four give a second two. Multiples of eight give a third, and so on.": "So let's count in layers. Multiples of 4 give a second 2. Multiples of 8, a third, and so on.",
+  "Twenty-five minus thirteen, plus one, is thirteen. So the second layer adds thirteen twos.": "25 minus 13, plus 1, is 13. So the second layer adds 13 twos.",
+  "Add the layers: twenty-five plus thirteen plus six plus three plus two plus one is <short pause>": "Add the layers: 25 + 13 + 6 + 3 + 2 + 1 is",
+  "Here's another way. One times two, all the way to one hundred, splits into two parts.": "Here's another way. 1 times 2, all the way to 100, splits into two parts.",
+  "One to fifty, times our product. So our twos are the twos up to one hundred, minus the twos up to fifty.": "1 to 50, times our product. So our 2s are the 2s up to 100, minus the 2s up to 50.",
+  "Counting from one is quick. One hundred divided by two is fifty multiples of two.": "Counting from 1 is quick. 100 divided by 2 is 50 multiples of 2.",
+  "Divide by four, eight, sixteen, thirty-two and sixty-four, ignoring remainders: twenty-five, twelve, six, three and one.": "Divide by 4, 8, 16, 32 and 64, ignoring remainders: 25, 12, 6, 3 and 1.",
+  "Now divide fifty by two, four, eight, sixteen and thirty-two, the last that fits: twenty-five, twelve, six, three and one.": "Now divide 50 by 2, 4, 8, 16 and 32, the last that fits: 25, 12, 6, 3 and 1.",
+  "That's the same list, without the fifty in front! Subtract, and just that fifty is left. Same answer!": "Same list, without the 50 in front! Subtract, and just that 50 is left. Same answer!",
+  "Choice B, forty-seven, is the count for one to fifty. That's the part we take away, not our product.": "Choice B, 47, is the count for 1 to 50. That's the part we take away, not our product.",
+  "But sixty-four hides one more two, so that count misses it.": "But 64 hides one more 2, so that count misses it.",
+  "Choice E, ninety-seven, is every two up to one hundred. You'd get it if you forgot to take away one to fifty.": "Choice E, 97, is every 2 up to 100. You'd get it if you forgot to take away 1 to 50.",
+  "Thirty-one to sixty is three groups of ten, with five evens each. That's fifteen.": "31 to 60 is three groups of ten, with 5 evens each. That's 15.",
+  "Multiples of sixteen: thirty-two and forty-eight. Two more. Thirty-two hides one last two, and sixty-four is too big.": "Multiples of 16: 32 and 48. Two more. 32 hides one last 2, and 64 is too big.",
+  "Fifteen plus eight plus four plus two plus one is <short pause>": "15 + 8 + 4 + 2 + 1 is",
+  "Multiples of two give one two each. Multiples of four give one more, then eight, and so on.": "Multiples of 2 give one 2 each. Multiples of 4 give one more, then 8, and so on."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "How many times can you cut this giant product exactly in half?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 1,
+   "lines": [
+    "Here's an AMC 8-style question. Multiply every whole number from fifty-one to one hundred.",
+    "What is the largest whole number k so that two to the k divides that product?",
+    "The choices are twenty-five, forty-seven, forty-nine, fifty, and ninety-seven.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Two to the k means two times two times two, with k twos.",
+    "So k is how many factors of two hide inside the product, counting repeats.",
+    "Like twelve: it's two times two times three. That's two twos."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: count in layers",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! An odd number adds no twos. So only the even numbers matter.",
+    "Each group of ten, like fifty-one to sixty, has five even numbers. Five groups make twenty-five evens.",
+    "Each gives one two. But fifty-two is four times thirteen. It hides TWO twos!",
+    "So let's count in layers. Multiples of four give a second two. Multiples of eight give a third, and so on."
+   ]
+  },
+  {
+   "id": "sol1-layers",
+   "hold": 1.2,
+   "lines": [
+    "Multiples of four run from fifty-two, four times thirteen, to one hundred, four times twenty-five.",
+    "Twenty-five minus thirteen, plus one, is thirteen. So the second layer adds thirteen twos.",
+    "Multiples of eight: fifty-six, sixty-four, seventy-two, eighty, eighty-eight, ninety-six. Six more.",
+    "Multiples of sixteen: sixty-four, eighty, ninety-six. Three more.",
+    "Multiples of thirty-two: sixty-four and ninety-six. Two more.",
+    "Sixty-four is the only multiple of sixty-four here. One more. Next is one hundred twenty-eight, too big!",
+    "Add the layers: twenty-five plus thirteen plus six plus three plus two plus one is <short pause>",
+    "Fifty twos! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: top minus bottom",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. One times two, all the way to one hundred, splits into two parts.",
+    "One to fifty, times our product. So our twos are the twos up to one hundred, minus the twos up to fifty.",
+    "Counting from one is quick. One hundred divided by two is fifty multiples of two.",
+    "Divide by four, eight, sixteen, thirty-two and sixty-four, ignoring remainders: twenty-five, twelve, six, three and one.",
+    "Now divide fifty by two, four, eight, sixteen and thirty-two, the last that fits: twenty-five, twelve, six, three and one.",
+    "That's the same list, without the fifty in front! Subtract, and just that fifty is left. Same answer!",
+    "Why the same? Dividing one hundred by four is like halving it to fifty, then dividing by two.",
+    "When would you pick this one? When finding the first multiple inside the range is a pain."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twenty-five, counts only the first layer. It misses the extra twos in numbers like sixty-four.",
+    "Choice B, forty-seven, is the count for one to fifty. That's the part we take away, not our product.",
+    "Choice C, forty-nine, is what you'd get if you stopped after the multiples of thirty-two.",
+    "But sixty-four hides one more two, so that count misses it.",
+    "Choice E, ninety-seven, is every two up to one hundred. You'd get it if you forgot to take away one to fifty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! Multiply every whole number from thirty-one to sixty.",
+    "How many factors of two does that product have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Drop your answer in the comments, then pause and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: the answer",
+   "hold": 1.5,
+   "lines": [
+    "Thirty-one to sixty is three groups of ten, with five evens each. That's fifteen.",
+    "Multiples of four run from four times eight to four times fifteen. That's eight more.",
+    "Multiples of eight: thirty-two, forty, forty-eight, fifty-six. Four more.",
+    "Multiples of sixteen: thirty-two and forty-eight. Two more. Thirty-two hides one last two, and sixty-four is too big.",
+    "Fifteen plus eight plus four plus two plus one is <short pause>",
+    "Thirty twos!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: to count the twos in a product, count in layers.",
+    "Multiples of two give one two each. Multiples of four give one more, then eight, and so on.",
+    "Now go hunt for hidden twos, and I'll see you next time!"
+   ]
+  }
+ ]
+}

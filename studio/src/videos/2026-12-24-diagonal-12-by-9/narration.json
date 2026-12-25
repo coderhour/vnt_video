@@ -1,0 +1,146 @@
+{
+ "title": "Corner to Corner: How Many Squares Cut? | AMC 8 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One straight line, corner to corner. How many grid squares does it slice?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "A rectangle has corners at zero, zero, then twelve, zero, then twelve, nine, and zero, nine.",
+    "It's split into one by one grid squares, and a diagonal goes from zero, zero to twelve, nine.",
+    "How many grid squares does the diagonal pass through the inside of?",
+    "Is it twelve, eighteen, nineteen, twenty, or twenty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The rectangle is twelve squares wide and nine squares tall.",
+    "A square counts only if the diagonal goes through its inside. Just touching a corner doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-walk",
+   "chapter": "Solution 1: count the crossings",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's ride along the diagonal, from the bottom-left corner to the top-right.",
+    "It starts inside the first square. That's one.",
+    "Each time it crosses a grid line, it moves into a new square.",
+    "Twelve columns have eleven lines between them. The diagonal crosses all eleven.",
+    "Nine rows have eight lines between them. It crosses those too.",
+    "One plus eleven plus eight is twenty. Done? Not quite!"
+   ]
+  },
+  {
+   "id": "sol1-points",
+   "hold": 1.0,
+   "lines": [
+    "Sometimes the diagonal passes right through a grid point, where two lines meet.",
+    "There it crosses two lines at once, but moves into only ONE new square. We counted it twice!",
+    "Let's find those points. The diagonal climbs nine while it goes twelve across.",
+    "Divide both by three, the biggest number that divides both: three up for every four across.",
+    "Three and four share no factor, so its height is a whole number only every four across.",
+    "That's at four and at eight. Two grid points inside.",
+    "Twenty minus two is <short pause>",
+    "Eighteen squares!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: small blocks",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Those two points cut the diagonal into three equal pieces.",
+    "Each piece is the diagonal of its own small block, four by three.",
+    "Inside one block, count the crossings: one, plus three vertical lines, plus two horizontal lines. Six squares.",
+    "The blocks only touch at corners, so no square is counted twice.",
+    "Three blocks, six squares each. Three times six is eighteen again!",
+    "That gives a shortcut: width plus height, minus the biggest number that divides both.",
+    "Each block is four plus three, minus one. So three blocks are twelve plus nine, minus three.",
+    "Pick blocks when the sides share a big factor: solve one small block, then multiply."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, twenty-one, is what you'd get if you just add twelve and nine.",
+    "Choice D, twenty, is our first count, before taking off the two double crossings.",
+    "Choice C, nineteen, takes two away from twenty-one, one for each grid point inside.",
+    "But twelve plus nine is already one more than our first count. So the shortcut takes away three.",
+    "Choice A, twelve, counts one square in each column. But in some columns, the diagonal cuts two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 25 by 10",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the grid is twenty-five squares wide and ten squares tall.",
+    "Through the inside of how many squares does its diagonal pass?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause now, and count it your way!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "25 by 10: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The biggest number that divides twenty-five and ten is five. So there are five blocks, each five by two.",
+    "In one block: one, plus four vertical lines, plus one horizontal line. Six squares.",
+    "Five times six is <short pause>",
+    "Thirty squares!",
+    "Shortcut check: twenty-five plus ten is thirty-five. Minus five is thirty."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: one square, plus every grid line crossed, minus every grid point passed inside.",
+    "Grab some grid paper, draw a long diagonal, and test it yourself. Happy counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "A rectangle has corners at zero, zero, then twelve, zero, then twelve, nine, and zero, nine.": "A rectangle has corners at (0, 0), (12, 0), (12, 9) and (0, 9).",
+  "It's split into one by one grid squares, and a diagonal goes from zero, zero to twelve, nine.": "It's split into 1 by 1 grid squares, and a diagonal goes from (0, 0) to (12, 9).",
+  "One plus eleven plus eight is twenty. Done? Not quite!": "1 plus 11 plus 8 is 20. Done? Not quite!",
+  "There it crosses two lines at once, but moves into only ONE new square. We counted it twice!": "There it crosses 2 lines at once, but moves into only ONE new square. We counted it twice!",
+  "That's at four and at eight. Two grid points inside.": "That's at 4 and at 8. Two grid points inside.",
+  "Twenty minus two is <short pause>": "20 minus 2 is",
+  "Inside one block, count the crossings: one, plus three vertical lines, plus two horizontal lines. Six squares.": "Inside one block, count: 1, plus 3 vertical lines, plus 2 horizontal lines. 6 squares.",
+  "Each block is four plus three, minus one. So three blocks are twelve plus nine, minus three.": "Each block is 4 + 3 − 1. So 3 blocks are 12 + 9 − 3.",
+  "Choice C, nineteen, takes two away from twenty-one, one for each grid point inside.": "Choice C, 19, takes 2 away from 21, one for each grid point inside.",
+  "In one block: one, plus four vertical lines, plus one horizontal line. Six squares.": "In one block: 1, plus 4 vertical lines, plus 1 horizontal line. 6 squares."
+ }
+}

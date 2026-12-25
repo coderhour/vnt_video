@@ -1,0 +1,154 @@
+{
+ "title": "The Mystery Pile of Green Beads | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Red beads, blue beads, and a mystery pile of green ones!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 8-style puzzle, Nina has eighty-four red beads and one hundred twenty-six blue beads.",
+    "She also has between one hundred and two hundred green beads.",
+    "The greatest number of identical bags she can make, using all the beads, is fourteen.",
+    "How many numbers of green beads are possible? Two, three, four, five, or seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Identical means every bag gets the same number of each color,",
+    "with nothing left over.",
+    "And fourteen is the MOST bags possible."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: list and cross out",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! The number of bags must split the red, the blue and the green beads evenly.",
+    "Fourteen bags works, so the green count is a multiple of fourteen. Let's list them.",
+    "Fourteen times seven is ninety-eight, too small. So start at fourteen times eight, one hundred twelve.",
+    "One hundred twelve, one hundred twenty-six, one hundred forty, one hundred fifty-four, one hundred sixty-eight, one hundred eighty-two, one hundred ninety-six.",
+    "Next comes two hundred ten, too big. So our list has seven numbers."
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "hold": 0.6,
+   "lines": [
+    "But fourteen must be the MOST bags. Which bigger numbers of bags split the red and the blue evenly?",
+    "Past fourteen, eighty-four red beads split into twenty-one, twenty-eight, forty-two or eighty-four bags.",
+    "Of those, only twenty-one and forty-two also split one hundred twenty-six. If one of them splits the green too, it beats fourteen.",
+    "Twenty-one times six is one hundred twenty-six, and twenty-one times eight is one hundred sixty-eight. Both are on our list!",
+    "No other multiple of twenty-one is. And forty-two is two twenty-ones, so it can't cross out anything new.",
+    "Cross those two out. Seven numbers, minus two, leaves...",
+    "Five numbers. Choice D!",
+    "They are one hundred twelve, one hundred forty, one hundred fifty-four, one hundred eighty-two and one hundred ninety-six."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: open the bags",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Eighty-four red beads in fourteen bags is six per bag. One hundred twenty-six blue beads is nine per bag.",
+    "Say each bag also gets k green beads. Then the green count is fourteen times k.",
+    "Our list went from fourteen times eight to fourteen times fourteen. So k goes from eight to fourteen: seven values.",
+    "Six and nine share a three. If k has a factor of three too, cut every bag into three smaller ones. That's forty-two bags!",
+    "Six and nine share nothing else bigger than one. So the only rule is: k can't be a multiple of three.",
+    "From eight to fourteen, cross out nine and twelve. Five values of k are left. Same answer!",
+    "When would you pick this one? When the limit is big, and a list of multiples would get long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, two, is what you'd get if you counted the numbers we crossed out, not the ones we kept.",
+    "Choice B, three, is what you'd get if k had to share no factor with fourteen, the number of bags.",
+    "That keeps only nine, eleven and thirteen. But nine is bad: six, nine and nine all split by three!",
+    "Choice C, four, is what you'd get if your list stopped at one hundred eighty-two. But one hundred ninety-six fits too!",
+    "Choice E, seven, is what you'd get if you kept every multiple of fourteen. But two of them allow forty-two bags.",
+    "So here's a great habit.",
+    "Compare the beads INSIDE one bag with each other, not with the number of bags."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: twelve bags",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now Nina has forty-eight red beads, seventy-two blue beads, and between fifty and one hundred fifty green beads.",
+    "The greatest number of identical bags is twelve. How many numbers of green beads are possible?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Twelve bags: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Twelve bags means four red beads and six blue beads in each bag, plus k green beads.",
+    "Twelve times four is forty-eight, too small. Twelve times thirteen is one hundred fifty-six, too big. So k goes from five to twelve.",
+    "Four and six share a two, and nothing else bigger than one. So k can't be even.",
+    "That leaves five, seven, nine and eleven. So how many is that?",
+    "Four numbers of green beads!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the green count is the number of bags times the green beads in each bag.",
+    "The bag count is the greatest when the colors in one bag share no factor bigger than one.",
+    "Next time you pack party bags, peek inside one first. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Fourteen times seven is ninety-eight, too small. So start at fourteen times eight, one hundred twelve.": "14 × 7 = 98, too small. So start at 14 × 8 = 112.",
+  "One hundred twelve, one hundred twenty-six, one hundred forty, one hundred fifty-four, one hundred sixty-eight, one hundred eighty-two, one hundred ninety-six.": "112, 126, 140, 154, 168, 182, 196.",
+  "Past fourteen, eighty-four red beads split into twenty-one, twenty-eight, forty-two or eighty-four bags.": "Past 14, 84 red beads split into 21, 28, 42 or 84 bags.",
+  "Of those, only twenty-one and forty-two also split one hundred twenty-six. If one of them splits the green too, it beats fourteen.": "Of those, only 21 and 42 also split 126. If one of them splits the green too, it beats 14.",
+  "Twenty-one times six is one hundred twenty-six, and twenty-one times eight is one hundred sixty-eight. Both are on our list!": "21 × 6 = 126, and 21 × 8 = 168. Both are on our list!",
+  "No other multiple of twenty-one is. And forty-two is two twenty-ones, so it can't cross out anything new.": "No other multiple of 21 is. And 42 is two 21s, so it can't cross out anything new.",
+  "Cross those two out. Seven numbers, minus two, leaves...": "Cross those two out. 7 numbers, minus 2, leaves...",
+  "They are one hundred twelve, one hundred forty, one hundred fifty-four, one hundred eighty-two and one hundred ninety-six.": "They are 112, 140, 154, 182 and 196.",
+  "Here's a faster way. Eighty-four red beads in fourteen bags is six per bag. One hundred twenty-six blue beads is nine per bag.": "Here's a faster way. 84 red beads in 14 bags is 6 per bag. 126 blue beads is 9 per bag.",
+  "Our list went from fourteen times eight to fourteen times fourteen. So k goes from eight to fourteen: seven values.": "Our list went from 14 × 8 to 14 × 14. So k goes from 8 to 14: seven values.",
+  "Six and nine share a three. If k has a factor of three too, cut every bag into three smaller ones. That's forty-two bags!": "6 and 9 share a 3. If k has a factor of 3 too, cut every bag into three. That's 42 bags!",
+  "From eight to fourteen, cross out nine and twelve. Five values of k are left. Same answer!": "From 8 to 14, cross out 9 and 12. 5 values of k are left. Same answer!",
+  "That keeps only nine, eleven and thirteen. But nine is bad: six, nine and nine all split by three!": "That keeps only 9, 11 and 13. But 9 is bad: 6, 9 and 9 all split by 3.",
+  "Choice E, seven, is what you'd get if you kept every multiple of fourteen. But two of them allow forty-two bags.": "Choice E, 7, is what you'd get if you kept every multiple of 14. But two of them allow 42 bags.",
+  "Your turn! Now Nina has forty-eight red beads, seventy-two blue beads, and between fifty and one hundred fifty green beads.": "Your turn! Now Nina has 48 red beads, 72 blue beads, and between 50 and 150 green beads.",
+  "Twelve times four is forty-eight, too small. Twelve times thirteen is one hundred fifty-six, too big. So k goes from five to twelve.": "12 × 4 = 48, too small. 12 × 13 = 156, too big. So k goes from 5 to 12."
+ }
+}

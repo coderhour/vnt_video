@@ -1,0 +1,143 @@
+{
+ "title": "Fewest Picks for Two Numbers 3 Apart | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One, four, seven, ten. Two, five, eight, eleven. Three, six, nine, twelve. That's all twelve numbers.": "1, 4, 7, 10 · 2, 5, 8, 11 · 3, 6, 9, 12. That's all 12 numbers.",
+  "One to twelve. How many picks force a gap of exactly three?": "1 to 12. How many picks force a gap of exactly 3?",
+  "Today's AMC 8-style puzzle: different whole numbers are chosen from one to twelve.": "Today's AMC 8-style puzzle: different whole numbers are chosen from 1 to 12.",
+  "One and four, two and five, three and six. Then seven and ten, eight and eleven, nine and twelve.": "1 and 4, 2 and 5, 3 and 6. Then 7 and 10, 8 and 11, 9 and 12.",
+  "That's six boxes, and every number from one to twelve is in one of them.": "That's 6 boxes, and every number from 1 to 12 is in one of them.",
+  "But two picks from the same chain can be six apart, like one and seven.": "But 2 picks from the same chain can be 6 apart, like 1 and 7.",
+  "Your turn! Now the numbers run from one to fifteen.": "Your turn! Now the numbers run from 1 to 15.",
+  "With no two neighbors, a dodger's best is both ends, like one and eleven. That's two per chain.": "With no 2 neighbors, a dodger's best is both ends, like 1 and 11. That's 2 per chain.",
+  "Write one to twelve on sticky notes, and dare a friend to dodge. Good luck!": "Write 1 to 12 on sticky notes, and dare a friend to dodge. Good luck!",
+  "Chains going up by five: one, six, eleven. Then two, seven, twelve. And so on, up to five, ten, fifteen.": "Chains going up by 5: 1, 6, 11 · then 2, 7, 12 · and so on, up to 5, 10, 15."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One to twelve. How many picks force a gap of exactly three?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: different whole numbers are chosen from one to twelve.",
+    "What's the fewest you must choose to be sure that two of them differ by exactly three?",
+    "Is it four, five, six, seven, or ten?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Five and eight work: they differ by three. Five and nine don't: they're four apart.",
+    "And to be sure means it must happen no matter which numbers get picked."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-dodge",
+   "chapter": "Solution 1: play the dodger",
+   "lines": [
+    "Welcome back! Let's play the dodger: pick all you can, but never two numbers that are three apart.",
+    "Take one, two and three. Now four, five and six are out, since each is three more than one of those.",
+    "Seven, eight and nine are safe. Then ten, eleven and twelve are out.",
+    "That's six picks with no gap of three. So six picks are not enough."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-chains",
+   "lines": [
+    "But could a smarter dodger pick more? Let's sort the numbers into chains, going up by three.",
+    "One, four, seven, ten. Two, five, eight, eleven. Three, six, nine, twelve. That's all twelve numbers.",
+    "Two numbers that differ by three always sit side by side in the same chain.",
+    "So the dodger can't take two neighbors. From a chain of four, that means two at most.",
+    "Three chains times two is six. No dodger can ever do better.",
+    "One more pick breaks every dodge. So the fewest is six plus one, which is…",
+    "Seven picks! That's choice D."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: six boxes",
+   "lines": [
+    "Here's another way: build boxes, where the two numbers in each box are three apart.",
+    "One and four, two and five, three and six. Then seven and ten, eight and eleven, nine and twelve.",
+    "That's six boxes, and every number from one to twelve is in one of them.",
+    "Now make seven picks. Some box must give two of them, and those two differ by exactly three.",
+    "Six picks can still dodge, as we saw. So seven is the fewest.",
+    "When would you pick this one? When the numbers pair up with nothing left over."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice C, six, is the most you can pick with no gap of three. You need one more.",
+    "Choice A, four, is what you'd get if you used the three chains as boxes, and added one.",
+    "But two picks from the same chain can be six apart, like one and seven.",
+    "Choice B, five, is what you'd get if you took the four numbers in one chain, and added one.",
+    "But our dodger made six safe picks, so five can't be enough.",
+    "Choice E, ten, is what you'd get if you counted all nine pairs that are three apart, and added one.",
+    "Ten picks do force it. But seven picks already do, and we want the fewest."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a gap of five",
+   "lines": [
+    "Your turn! Now the numbers run from one to fifteen.",
+    "What's the fewest you must choose to be sure that two of them differ by exactly FIVE?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A gap of five: the answer",
+   "lines": [
+    "Chains going up by five: one, six, eleven. Then two, seven, twelve. And so on, up to five, ten, fifteen.",
+    "That's five chains, with three numbers in each.",
+    "With no two neighbors, a dodger's best is both ends, like one and eleven. That's two per chain.",
+    "Five times two is ten. So the fewest is ten plus one, which is…",
+    "Eleven picks!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: split the numbers into chains that go up by the gap you want.",
+    "Take the most you can from each chain with no two neighbors. Then add one.",
+    "Write one to twelve on sticky notes, and dare a friend to dodge. Good luck!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

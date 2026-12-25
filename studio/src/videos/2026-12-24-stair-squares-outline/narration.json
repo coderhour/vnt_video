@@ -1,0 +1,148 @@
+{
+ "title": "A Staircase of Squares: How Many Steps? | AMC 8 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The perimeter is only the outline. Where two squares touch, that piece doesn't count.": "The perimeter is only the outline. Where two squares touch, that piece doesn't count.",
+  "And n does two jobs. It's the side of the biggest square, and it's how many squares there are.": "And n does two jobs. It's the side of the biggest square, and it's how many squares there are.",
+  "The bottom is one straight line. Its length is one plus two plus three, all the way up to n.": "The bottom is one straight line. Its length is 1 plus 2 plus 3, all the way up to n.",
+  "One sits above n. Two sits above n minus one. Every column adds to n plus one.": "1 sits above n. 2 sits above n minus 1. Every column adds to n plus 1.",
+  "There are n columns. So the flat parts are n times the next number, n plus one.": "There are n columns. So the flat parts are n times the next number, n plus 1.",
+  "Now the walls. From the ground, we climb one to reach the first top.": "Now the walls. From the ground, we climb 1 to reach the first top.",
+  "Each new square is one taller, so each step up is one. All the climbs add up to n.": "Each new square is 1 taller, so each step up is 1. All the climbs add up to n.",
+  "There's one more step to climb, and the last wall is one taller. So all together, we add six.": "There's one more step to climb, and the last wall is 1 taller. So all together, we add 6.",
+  "Each new square is one wider, bottom and top. So the next ones add eight, then ten, and so on.": "Each new square is 1 wider, bottom and top. So the next ones add 8, then 10, and so on.",
+  "The flat parts are n times the next number, and the walls add two n. We need one hundred eighty.": "The flat parts are n times the next number, and the walls add 2n. We need 180."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Walk once around this staircase of squares. How many squares are there?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Squares with sides one, two, three, up to n, stand in a row.",
+    "They go from smallest to largest, bottoms on one line, and each touches the next.",
+    "The perimeter of the whole shape is one hundred thirty. What is n?",
+    "Is it eight, nine, ten, eleven, or thirteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The perimeter is only the outline. Where two squares touch, that piece doesn't count.",
+    "And n does two jobs. It's the side of the biggest square, and it's how many squares there are."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-flat",
+   "chapter": "Solution 1: walk the outline",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's walk around the shape. We'll add the flat parts first, then the walls.",
+    "The bottom is one straight line. Its length is one plus two plus three, all the way up to n.",
+    "Each square's top is as long as its bottom. So the tops add up to that same sum.",
+    "So we need that sum twice. Write it forward, and then backward below it.",
+    "One sits above n. Two sits above n minus one. Every column adds to n plus one.",
+    "There are n columns. So the flat parts are n times the next number, n plus one."
+   ]
+  },
+  {
+   "id": "sol1-walls",
+   "hold": 0.5,
+   "lines": [
+    "Now the walls. From the ground, we climb one to reach the first top.",
+    "Each new square is one taller, so each step up is one. All the climbs add up to n.",
+    "At the right end, one big wall drops all the way down. That's n again. So the walls add two n."
+   ]
+  },
+  {
+   "id": "sol1-find",
+   "hold": 1,
+   "lines": [
+    "The total must be one hundred thirty. Try eight: eight times nine is seventy-two, plus sixteen is eighty-eight.",
+    "That's too small. Try nine the same way: ninety plus eighteen is one hundred eight. Still too small.",
+    "The next number gives one hundred ten plus twenty. That's one hundred thirty, just right.",
+    "Ten squares! That's choice C.",
+    "More squares always make a longer outline, so no other n works."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add one square at a time",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Start with one little square, perimeter four, and grow the row.",
+    "Add the square with side two. The bottom grows by two, and the tops grow by two.",
+    "There's one more step to climb, and the last wall is one taller. So all together, we add six.",
+    "Each new square is one wider, bottom and top. So the next ones add eight, then ten, and so on.",
+    "Four, ten, eighteen, twenty-eight, forty, fifty-four, seventy, eighty-eight, one hundred eight, one hundred thirty.",
+    "That's one number for each square. Count them: ten again! This way is great for a short row."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, thirteen. The walls add two more to each of the n columns, so each one makes n plus three.",
+    "And ten columns of thirteen make one hundred thirty. Thirteen is what you'd get if you picked n plus three, not n.",
+    "Choice D, eleven, is what you'd get if you forgot the walls. Eleven times twelve is one hundred thirty-two, which looks close.",
+    "But eleven squares, with their walls, make one hundred fifty-four. That's too long.",
+    "Choice B, nine, is what you'd get if you counted the places where squares touch. There are nine.",
+    "Choice A, eight, is too small. We tried it, and the outline is only eighty-eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The same kind of row, but now the perimeter is one hundred eighty. How many squares are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause now, and walk the outline!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1,
+   "lines": [
+    "The flat parts are n times the next number, and the walls add two n. We need one hundred eighty.",
+    "Ten squares gave one hundred thirty, so go higher. Eleven gives one hundred fifty-four. Too small.",
+    "One more square gives one hundred fifty-six plus twenty-four. That's one hundred eighty.",
+    "Twelve squares!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.5,
+   "lines": [
+    "The big idea: steps across add up to the full width, and steps up add up to the full height.",
+    "So this outline is as long as a plain box around it: twice the width, plus twice the height.",
+    "Now draw your own staircase, and take a walk around it. See you soon!"
+   ]
+  }
+ ]
+}

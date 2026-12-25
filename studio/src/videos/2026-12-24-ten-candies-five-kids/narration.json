@@ -1,0 +1,159 @@
+{
+ "title": "Five Kids, Ten Candies, No More Than 3 | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Each kid gets at least one and at most three candies. In how many ways can the candies be shared?": "Each kid gets at least 1 and at most 3 candies. In how many ways can the candies be shared?",
+  "With two threes, it's three, three, two, one, one.": "With 2 threes, it's 3, 3, 2, 1, 1.",
+  "Three, three, two, one, one: five kids can get the two. Then two of the other four get threes.": "3, 3, 2, 1, 1: 5 kids can get the 2. Then 2 of the other 4 get threes.",
+  "That's four times three, over two, since each pair is counted twice. Six pairs, and five times six is thirty.": "That's (4 × 3) ÷ 2, since each pair is counted twice. 6 pairs, and 5 × 6 = 30.",
+  "One plus twenty plus thirty.": "1 plus 20 plus 30.",
+  "Each kid can take at most two more, since one plus two is three.": "Each kid can take at most 2 more, since 1 plus 2 is 3.",
+  "Nine times eight times seven times six, over four times three times two times one: one hundred twenty-six.": "(9 × 8 × 7 × 6) ÷ (4 × 3 × 2 × 1) = 126.",
+  "Pick two for the candies: six times five, over two, since order doesn't matter. Fifteen bad ways.": "Pick 2 for the candies: (6 × 5) ÷ 2, since order doesn't matter. 15 bad ways.",
+  "Could two kids both go over? That needs three plus three, six extras. We only have five.": "Could 2 kids both go over? That needs 3 + 3 = 6 extras. We only have 5.",
+  "One hundred twenty-six minus seventy-five. Fifty-one again!": "126 − 75 = 51 again!",
+  "Each kid gets at least one and at most three. In how many ways?": "Each kid gets at least 1 and at most 3. In how many ways?",
+  "Three, three, one, one: pick two of the four kids for the threes. Four times three, over two, is six ways.": "3, 3, 1, 1: pick 2 of the 4 kids for the threes. (4 × 3) ÷ 2 = 6 ways.",
+  "One plus twelve plus six.": "1 plus 12 plus 6.",
+  "But the kids differ. Three for you and one for me isn't the same as one for you and three for me.": "But the kids differ. 3 for you and 1 for me isn't the same as 1 for you and 3 for me.",
+  "If every kid gets two, that's ten already. So each three has to be balanced by a one.": "If every kid gets 2, that's 10 already. So each 3 has to be balanced by a 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Ten candies, five kids, and nobody may take more than three."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. Five kids share ten identical candies.",
+    "Each kid gets at least one and at most three candies. In how many ways can the candies be shared?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Identical candies means only HOW MANY each kid gets matters, not which ones.",
+    "But the kids differ. Three for you and one for me isn't the same as one for you and three for me."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: make a list",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's make a list. First, forget who gets what. List the shares, biggest first.",
+    "If every kid gets two, that's ten already. So each three has to be balanced by a one.",
+    "With no threes, every kid gets two. With a single three, it's three, two, two, two, one.",
+    "With two threes, it's three, three, two, one, one.",
+    "Three threes would need three ones. That's six kids, and we only have five. The list is done!"
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 1.0,
+   "lines": [
+    "Now let's hand them out. If every kid gets two, there's just one way.",
+    "Three, two, two, two, one: five kids can get the three, then four can get the one. Twenty ways.",
+    "Three, three, two, one, one: five kids can get the two. Then two of the other four get threes.",
+    "That's four times three, over two, since each pair is counted twice. Six pairs, and five times six is thirty.",
+    "One plus twenty plus thirty.",
+    "The answer is <short pause> fifty-one ways! Choice B."
+   ]
+  },
+  {
+   "id": "sol2-dividers",
+   "chapter": "Solution 2: candies and dividers",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. First, hand every kid one candy. That uses five, so five extras are left.",
+    "Each kid can take at most two more, since one plus two is three.",
+    "Forget that limit for a moment. Line up the five candies with four dividers.",
+    "The dividers cut the row into five piles, one per kid. This trick is called stars and bars.",
+    "Five candies plus four dividers make nine spots. Choose four for the dividers. Order doesn't matter.",
+    "Nine times eight times seven times six, over four times three times two times one: one hundred twenty-six."
+   ]
+  },
+  {
+   "id": "sol2-remove",
+   "hold": 1.0,
+   "lines": [
+    "Now take away the bad ones. Say the first kid gets three or more extras. That's four candies or more.",
+    "Hand that kid three extras right away. Two candies are left, with four dividers. That's six spots.",
+    "Pick two for the candies: six times five, over two, since order doesn't matter. Fifteen bad ways.",
+    "Any of the five kids could be the one who goes over. Five times fifteen is seventy-five.",
+    "Could two kids both go over? That needs three plus three, six extras. We only have five.",
+    "One hundred twenty-six minus seventy-five. Fifty-one again!",
+    "When would you pick this one? When the list would be long, with more kids or more candies."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, one hundred twenty-six, forgets the limit. It even counts one kid taking all five extras: six candies!",
+    "Choice D, seventy-six, is what you'd get if you only removed ways where a kid gets exactly three extras.",
+    "Then the last two candies go to the other four kids: both to one kid, four ways, or split, six ways.",
+    "That's ten ways for each kid, so only fifty to remove. But four or five extras break the limit too!",
+    "Choice C, sixty-six, is what you'd get if you took away fifteen for only four of the five kids.",
+    "Choice A, thirty-one, is what you'd get if your list missed three, two, two, two, one. That's twenty ways gone."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight candies",
+   "hold": 0.5,
+   "lines": [
+    "Your turn. Now four kids share EIGHT identical candies.",
+    "Each kid gets at least one and at most three. In how many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight candies: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Make the list. Each three needs a one again, so four kids can have at most two threes.",
+    "Every kid gets two: one way. Three, two, two, one: four times three is twelve ways.",
+    "Three, three, one, one: pick two of the four kids for the threes. Four times three, over two, is six ways.",
+    "One plus twelve plus six.",
+    "That's <short pause> nineteen ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: hand out the minimum first, then count with dividers and no limit.",
+    "If only one kid can go over at a time, take those ways away once for each kid.",
+    "Three candies is plenty. I'll see you next time!"
+   ]
+  }
+ ]
+}

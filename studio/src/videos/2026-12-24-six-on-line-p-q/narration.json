@@ -1,0 +1,151 @@
+{
+ "title": "6 Dots on a Line, 2 Off It: Triangles? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six dots on a line, two dots off it. How many triangles?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 8-style figure, six points lie on a line.",
+    "Points P and Q are on opposite sides of it, and segment P Q passes through one of the six points.",
+    "How many triangles have all three vertices among these eight points?",
+    "Is it thirty, thirty-five, thirty-six, forty-one, or fifty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Vertices are just corners. So we pick three of the eight dots and connect them.",
+    "Different dots make different triangles, even when they overlap."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "chapter": "Solution 1: sort by P and Q",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! What if all three dots come from the line? They sit in a row, so there's no triangle.",
+    "So every triangle uses P, or Q, or both. Let's take those three cases in order.",
+    "Case one: P, but not Q. Then we need two dots from the line.",
+    "Six choices, then five, is thirty. But each pair got counted in both orders, so it's half: fifteen pairs.",
+    "Point P is off the line, so all fifteen pairs make real triangles.",
+    "Case two: Q, but not P. The same fifteen pairs work here. That's fifteen more."
+   ]
+  },
+  {
+   "id": "sol1-both",
+   "hold": 0.6,
+   "lines": [
+    "Case three: both P and Q, plus one dot from the line. There are six dots to try.",
+    "But watch out! One of them sits right on segment P Q. Those three dots are in a straight line.",
+    "So only five of the six dots make a triangle."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Fifteen, plus fifteen, plus five. That makes…",
+    "Thirty-five triangles! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count all, cross out",
+   "hold": 1.0,
+   "lines": [
+    "Here's a second way. Count every group of three dots, then cross out the flat ones.",
+    "Eight times seven times six is three hundred thirty-six. Each group comes in six orders.",
+    "Three hundred thirty-six over six is fifty-six groups of three dots.",
+    "Now the flat ones. Three of the six dots on the line: six times five times four, over six. That's twenty.",
+    "One more flat group hides on segment P Q: P, Q, and the dot between them.",
+    "Segment P Q crosses the line only once, so no other dot lines up with P and Q.",
+    "Any others? Two dots on the line, with P or Q, never line up, because P and Q are off that line.",
+    "Fifty-six, minus twenty, minus one, is thirty-five again!",
+    "When would you pick this one? When just a few lines hold three or more dots."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice A, thirty, leaves out every triangle that uses both P and Q.",
+    "Choice C, thirty-six, forgets that P, Q, and the dot between them are flat.",
+    "Choice E, fifty-six, doesn't take away any flat groups at all.",
+    "Choice D, forty-one, is what you'd get if you took away only fifteen: fifty-six minus fifteen.",
+    "But fifteen counts PAIRS of dots on the line. A flat group has three dots, not two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: seven on the line",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now seven points lie on the line, with P and Q still on opposite sides.",
+    "Segment P Q passes through one of the seven. How many triangles can these nine points make?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Seven on the line: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Case one, P but not Q: seven times six is forty-two, and half of that is twenty-one pairs.",
+    "Case two, Q but not P: twenty-one more.",
+    "Case three, both: seven dots to try, but the one on segment P Q is flat. That leaves six.",
+    "Twenty-one, plus twenty-one, plus six. That makes…",
+    "Forty-eight triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: sort into cases, so no triangle gets missed and none gets counted twice.",
+    "And before you count three dots as a triangle, check that they don't line up.",
+    "Draw your own line of dots, add two more, and test it. Until next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Points P and Q are on opposite sides of it, and segment P Q passes through one of the six points.": "Points P and Q are on opposite sides of it, and segment PQ passes through one of the 6 points.",
+  "Case one: P, but not Q. Then we need two dots from the line.": "Case 1: P, but not Q. Then we need 2 dots from the line.",
+  "Case three: both P and Q, plus one dot from the line. There are six dots to try.": "Case 3: both P and Q, plus 1 dot from the line. There are 6 dots to try.",
+  "But watch out! One of them sits right on segment P Q. Those three dots are in a straight line.": "But watch out! One of them sits right on segment PQ. Those 3 dots are in a straight line.",
+  "One more flat group hides on segment P Q: P, Q, and the dot between them.": "One more flat group hides on segment PQ: P, Q, and the dot between them.",
+  "Segment P Q crosses the line only once, so no other dot lines up with P and Q.": "Segment PQ crosses the line only once, so no other dot lines up with P and Q.",
+  "Fifty-six, minus twenty, minus one, is thirty-five again!": "56, minus 20, minus 1, is 35 again!",
+  "Segment P Q passes through one of the seven. How many triangles can these nine points make?": "Segment PQ passes through one of the 7. How many triangles can these 9 points make?",
+  "Case one, P but not Q: seven times six is forty-two, and half of that is twenty-one pairs.": "Case 1, P but not Q: 7 times 6 is 42, and half of that is 21 pairs.",
+  "Case three, both: seven dots to try, but the one on segment P Q is flat. That leaves six.": "Case 3, both: 7 dots to try, but the one on segment PQ is flat. That leaves 6."
+ }
+}

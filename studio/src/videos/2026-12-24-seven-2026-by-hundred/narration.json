@@ -1,0 +1,153 @@
+{
+ "title": "7^2026 ÷ 100: Find the Remainder | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "What is the remainder when seven to the two thousand twenty-six is divided by one hundred?": "What is the remainder when 7²⁰²⁶ is divided by 100?",
+  "Is it one, seven, forty-three, forty-nine, or fifty-one?": "Is it 1, 7, 43, 49, or 51?",
+  "Start with seven. Seven times seven is forty-nine.": "Start with 7. Then 7 times 7 is 49.",
+  "Forty-three times seven is three hundred one. Keep zero one, which is just one.": "43 times 7 is 301. Keep 01, which is just 1.",
+  "One times seven is seven, and we're back at the start! The endings repeat every four powers.": "1 times 7 is 7, and we're back at the start! The endings repeat every 4 powers.",
+  "Forty-nine! That's choice D.": "Forty-nine! That's choice D.",
+  "What is forty-nine times forty-nine? Fifty forty-nines make two thousand four hundred fifty.": "What is 49 times 49? Fifty 49s make 2450.",
+  "Take away one forty-nine, and you get two thousand four hundred one. It ends in zero one!": "Take away one 49, and you get 2401. It ends in 01.",
+  "One thousand thirteen is odd. So the forty-nines pair up, and one is left without a partner.": "1013 is odd. So the 49s pair up, and one is left without a partner.",
+  "All the pairs end in zero one. Times one more forty-nine, that ends in forty-nine. Same answer!": "All the pairs end in 01. Times one more 49, that ends in 49. Same answer!",
+  "When would you pick this one? When squaring a small power gives an ending of zero one.": "When would you pick this one? When squaring a small power gives an ending of 01.",
+  "Choice A, one, is what you'd get if you stopped after the full rounds. But two sevens are left.": "Choice A, 1, is what you'd get if you stopped after the full rounds. But two 7s are left.",
+  "Your turn! What is the remainder when forty-three to the eighty-third is divided by one hundred?": "Your turn! What is the remainder when 43⁸³ is divided by 100?",
+  "Forty-nine times forty-three is two thousand one hundred seven. Keep zero seven.": "49 times 43 is 2107. Keep 07.",
+  "Seven times forty-three is three hundred one. Keep zero one. So this list repeats every four, too.": "7 times 43 is 301. Keep 01. So this list repeats every 4, too.",
+  "Eighty-three is eighty plus three. That's twenty full rounds, and three more steps.": "83 is 80 + 3. That's 20 full rounds, and 3 more steps.",
+  "Seven!": "Seven!",
+  "Once you reach zero one, the list starts over. So only the steps after the full rounds matter.": "Once you reach 01, the list starts over. So only the steps after the full rounds matter.",
+  "Forty-three is first. Times forty-three is one thousand eight hundred forty-nine. Keep forty-nine.": "43 is first. Times 43 is 1849. Keep 49.",
+  "Keep two digits again: zero one times zero one is still zero one, however often you multiply.": "Keep two digits again: 01 times 01 is still 01, however often you multiply."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This number has one thousand seven hundred thirteen digits. Let's divide it!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "What is the remainder when seven to the two thousand twenty-six is divided by one hundred?",
+    "Is it one, seven, forty-three, forty-nine, or fifty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "When you divide by one hundred, the remainder is just the last two digits.",
+    "For example, three hundred sixty-five leaves sixty-five.",
+    "So we need the last two digits of two thousand twenty-six sevens, all multiplied together."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: keep two digits",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's list the powers of seven, but keep only the last two digits.",
+    "Can we drop the hundreds? Yes! Hundreds times seven are still hundreds.",
+    "Start with seven. Seven times seven is forty-nine.",
+    "Forty-nine times seven is three hundred forty-three. Keep the forty-three.",
+    "Forty-three times seven is three hundred one. Keep zero one, which is just one.",
+    "One times seven is seven, and we're back at the start! The endings repeat every four powers."
+   ]
+  },
+  {
+   "id": "sol1-rounds",
+   "hold": 1.2,
+   "lines": [
+    "Now split two thousand twenty-six into rounds of four.",
+    "Four times five hundred six is two thousand twenty-four. That's five hundred six full rounds.",
+    "Two more steps are left. So we need the second spot in the list.",
+    "The first spot is seven. One step later, the remainder is…",
+    "Forty-nine! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair up the sevens",
+   "hold": 1,
+   "lines": [
+    "Here's a second way. Pair up the sevens. Each pair makes forty-nine.",
+    "Half of two thousand twenty-six is one thousand thirteen. So we multiply that many forty-nines.",
+    "What is forty-nine times forty-nine? Fifty forty-nines make two thousand four hundred fifty.",
+    "Take away one forty-nine, and you get two thousand four hundred one. It ends in zero one!",
+    "Keep two digits again: zero one times zero one is still zero one, however often you multiply.",
+    "One thousand thirteen is odd. So the forty-nines pair up, and one is left without a partner.",
+    "All the pairs end in zero one. Times one more forty-nine, that ends in forty-nine. Same answer!",
+    "When would you pick this one? When squaring a small power gives an ending of zero one."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice A, one, is what you'd get if you stopped after the full rounds. But two sevens are left.",
+    "Choice B, seven, is what one extra step would give. Choice C, forty-three, is what three extra steps would give.",
+    "Here's a quick check. The exponent is even, so we must land on the second or the fourth spot.",
+    "Choice E, fifty-one, is what you'd get if you took forty-nine away from one hundred.",
+    "But no power of seven ends in fifty-one. It isn't in our list of four endings."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the remainder when forty-three to the eighty-third is divided by one hundred?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Forty-three is first. Times forty-three is one thousand eight hundred forty-nine. Keep forty-nine.",
+    "Forty-nine times forty-three is two thousand one hundred seven. Keep zero seven.",
+    "Seven times forty-three is three hundred one. Keep zero one. So this list repeats every four, too.",
+    "Eighty-three is eighty plus three. That's twenty full rounds, and three more steps.",
+    "So we stop at the third spot in the list, and the remainder is…",
+    "Seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when you divide by one hundred, keep only the last two digits as you multiply.",
+    "Once you reach zero one, the list starts over. So only the steps after the full rounds matter.",
+    "Happy multiplying, and see you at the next giant number!"
+   ]
+  }
+ ]
+}

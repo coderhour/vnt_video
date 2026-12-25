@@ -1,0 +1,147 @@
+{
+ "title": "Sum of the Divisors of 144 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Check twelve: one, two, three, four, six and twelve. Yes, that's twenty-eight. Now we need the same total for one hundred forty-four.": "Check 12: 1, 2, 3, 4, 6 and 12. Yes, that's 28. Now we need the same total for 144.",
+  "Welcome back! First, split one hundred forty-four into primes. Sixteen times nine: two to the fourth, times three squared.": "Welcome back! First, split 144 into primes. 16 × 9: 2⁴ × 3².",
+  "So a divisor uses zero to four twos, and zero to two threes. Let's put them all in a grid.": "So a divisor uses 0 to 4 twos, and 0 to 2 threes. Let's put them all in a grid.",
+  "Now add. The top row is one plus two plus four plus eight plus sixteen: thirty-one.": "Now add. The top row is 1 + 2 + 4 + 8 + 16: 31.",
+  "One and three and nine make thirteen. So the whole grid is thirteen thirty-ones.": "1 + 3 + 9 = 13. So the whole grid is thirteen 31s.",
+  "One and one hundred forty-four. Two and seventy-two. Three and forty-eight. Four and thirty-six.": "1 and 144. 2 and 72. 3 and 48. 4 and 36.",
+  "Three hundred ten, plus eighty-one, plus twelve: four hundred three again!": "310 + 81 + 12: 403 again!",
+  "But look at one times twelve, two times six, and three times four.": "But look at 1 × 12, 2 × 6, and 3 × 4.",
+  "One hundred is four times twenty-five: two squared, times five squared.": "100 is 4 × 25: 2² × 5².",
+  "The rows are worth one, five and twenty-five sevens. That's thirty-one sevens.": "The rows are worth one, five and twenty-five 7s. That's thirty-one 7s.",
+  "Add the top row, add the first column, and multiply those two sums.": "Add the top row, add the first column, and multiply those two sums."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "If you know twelve's divisor sum, what about twelve times twelve?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. The positive divisors of twelve add up to twenty-eight.",
+    "What is the sum of the positive divisors of one hundred forty-four?",
+    "Is it fifty-six, two hundred fifty-nine, four hundred two, four hundred three, or seven hundred eighty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor divides the number with nothing left over. One and the number itself both count.",
+    "Check twelve: one, two, three, four, six and twelve. Yes, that's twenty-eight. Now we need the same total for one hundred forty-four."
+   ]
+  },
+  {
+   "id": "try1",
+   "hold": 5,
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-grid",
+   "chapter": "Solution 1: the divisor grid",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, split one hundred forty-four into primes. Sixteen times nine: two to the fourth, times three squared.",
+    "So a divisor uses zero to four twos, and zero to two threes. Let's put them all in a grid.",
+    "The top row has no threes: one, two, four, eight, sixteen.",
+    "The middle row is three times that: three, six, twelve, twenty-four, forty-eight.",
+    "The bottom row is nine times that: nine, eighteen, thirty-six, seventy-two, one hundred forty-four.",
+    "Five columns times three rows: fifteen divisors, and each one shows up exactly once."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "Now add. The top row is one plus two plus four plus eight plus sixteen: thirty-one.",
+    "The middle row is three times as big, so it's three thirty-ones. The bottom row is nine thirty-ones.",
+    "One and three and nine make thirteen. So the whole grid is thirteen thirty-ones.",
+    "Ten of them make three hundred ten, and three more make ninety-three. Together that's…",
+    "Four hundred three.",
+    "That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add the pairs",
+   "hold": 0.8,
+   "lines": [
+    "Let's check it by listing. Divisors come in partners that multiply to one hundred forty-four.",
+    "One and one hundred forty-four. Two and seventy-two. Three and forty-eight. Four and thirty-six.",
+    "Six and twenty-four. Eight and eighteen. Nine and sixteen.",
+    "And twelve is its own partner, so we add it only once. That's fifteen divisors, just like the grid.",
+    "The first four pairs add up to one hundred forty-five, seventy-four, fifty-one and forty. That's three hundred ten.",
+    "The other three add up to thirty, twenty-six and twenty-five. That's eighty-one more.",
+    "Three hundred ten, plus eighty-one, plus twelve: four hundred three again!",
+    "Listing works here. The grid is faster when a number has lots of divisors."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E is a sneaky one. Twelve times twelve is one hundred forty-four, so why not twenty-eight times twenty-eight?",
+    "That would multiply every divisor of twelve by every divisor of twelve.",
+    "But look at one times twelve, two times six, and three times four.",
+    "They all make twelve. The same divisor gets counted again and again, so seven hundred eighty-four is too big.",
+    "Choice A, fifty-six, is what you'd get if you doubled twenty-eight. But one hundred forty-four alone is more than that!",
+    "Choice B, two hundred fifty-nine, leaves out one hundred forty-four itself.",
+    "And choice C, four hundred two, leaves out the divisor one. Both ends of the list count!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: from 10 to 100",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The positive divisors of ten add up to eighteen.",
+    "What is the sum of the positive divisors of one hundred?"
+   ]
+  },
+  {
+   "id": "try2",
+   "hold": 5,
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "From 10 to 100: the answer",
+   "hold": 1.0,
+   "lines": [
+    "One hundred is four times twenty-five: two squared, times five squared.",
+    "The top row is one, two, four. That adds up to seven.",
+    "The rows are worth one, five and twenty-five sevens. That's thirty-one sevens.",
+    "So the divisors add up to…",
+    "Two hundred seventeen."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: split the number into primes, and put its divisors in a grid.",
+    "Add the top row, add the first column, and multiply those two sums.",
+    "Now build a grid for fifty. Happy adding!"
+   ]
+  }
+ ]
+}

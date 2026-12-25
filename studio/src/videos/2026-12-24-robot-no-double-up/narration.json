@@ -1,0 +1,140 @@
+{
+ "title": "This Robot Never Goes Up Twice in a Row | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "An AMC 8-style puzzle: a robot moves from the point zero, zero to the point five, three.": "An AMC 8-style puzzle: a robot moves from the point (0, 0) to the point (5, 3).",
+  "Your turn! Now the robot moves from the point zero, zero to the point six, two.": "Your turn! Now the robot moves from the point (0, 0) to the point (6, 2).",
+  "Here's a second way, right on the grid. It has six up-and-down lines. Number them zero to five.": "Here's a second way, right on the grid. It has 6 up-and-down lines. Number them 0 to 5.",
+  "Say the first up is on line zero. The other two are on lines one to five.": "Say the first up is on line 0. The other 2 are on lines 1 to 5.",
+  "Line one pairs with four later lines, line two with three, then two, then one: ten pairs in all.": "Line 1 pairs with 4 later lines, line 2 with 3, then 2, then 1: 10 pairs in all.",
+  "First up on line one: the other two are on lines two to five. Three plus two plus one is six.": "First up on line 1: the other 2 are on lines 2 to 5. 3 plus 2 plus 1 is 6.",
+  "First up on line two: two plus one is three. First up on line three: just one.": "First up on line 2: 2 plus 1 is 3. First up on line 3: just one.",
+  "Any later, and there aren't enough lines left. Ten plus six plus three plus one is twenty again!": "Any later, and there aren't enough lines left. 10 plus 6 plus 3 plus 1 is 20 again!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This robot won't go up twice in a row. Count its paths!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "An AMC 8-style puzzle: a robot moves from the point zero, zero to the point five, three.",
+    "Each step moves it one unit right or one unit up.",
+    "It never moves up two times in a row. How many different paths can it take?",
+    "Ten, fifteen, twenty, thirty-five, or fifty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Every path has eight steps: five rights and three ups, in some order.",
+    "Two rights in a row are fine. Two ups in a row are not."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: rights first, then gaps",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's put down the easy moves first: five rights in a row.",
+    "Now slip in the ups. They can go before, between, or after the rights.",
+    "That's one gap in front, four gaps between, and one gap at the end. Six gaps.",
+    "Two ups in the same gap would be two ups in a row. So a gap holds one up at most.",
+    "Ups in different gaps always have a right between them. So we just pick three different gaps."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "The first up has six gaps to choose from, the next has five, and the last has four.",
+    "Six times five times four is one hundred twenty.",
+    "But the ups all look alike. The same three gaps can be picked in three times two times one, six orders.",
+    "So we counted each path six times. One hundred twenty over six is…",
+    "Twenty paths!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: list on the grid",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way, right on the grid. It has six up-and-down lines. Number them zero to five.",
+    "Two ups on the same line would be two ups in a row. So the three ups use three different lines.",
+    "Say the first up is on line zero. The other two are on lines one to five.",
+    "Line one pairs with four later lines, line two with three, then two, then one: ten pairs in all.",
+    "First up on line one: the other two are on lines two to five. Three plus two plus one is six.",
+    "First up on line two: two plus one is three. First up on line three: just one.",
+    "Any later, and there aren't enough lines left. Ten plus six plus three plus one is twenty again!",
+    "When would you pick this one? When the grid is small enough for a careful list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Fifty-six is every path with five rights and three ups. It ignores the robot's rule.",
+    "Thirty-five is what you'd get if you picked from seven gaps. But five rights make only six gaps.",
+    "Ten is what you'd get if you picked from five gaps, and forgot the gap at one end.",
+    "The robot may start with an up, and it may finish with an up. Both ends count.",
+    "Fifteen is what you'd get if you picked two gaps instead of three. There are three ups to place."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a longer walk",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the robot moves from the point zero, zero to the point six, two.",
+    "It still never moves up two times in a row. How many different paths can it take?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A longer walk: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Put down six rights. One gap in front, five between, and one at the end makes seven gaps.",
+    "The two ups need two different gaps. Seven choices, then six: seven times six is forty-two.",
+    "The ups look alike, so each pair of gaps got counted twice. Half of forty-two is…",
+    "Twenty-one paths!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when some moves can't be next to each other, put the other moves down first.",
+    "Then pick a different gap for each fussy move.",
+    "Next time you walk a city block, try the robot's rule. Happy exploring!"
+   ]
+  }
+ ]
+}

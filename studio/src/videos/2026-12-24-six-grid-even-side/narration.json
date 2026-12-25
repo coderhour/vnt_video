@@ -1,0 +1,149 @@
+{
+ "title": "At Least One Even Side in a 6 by 6 Grid | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six rows, six columns. Which rectangles have a side of even length?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a six by six grid of unit squares.",
+    "How many rectangles have at least one side of even length? Squares count too.",
+    "Is it one hundred forty-four, two hundred twenty-five, two hundred eighty-eight, two hundred ninety-seven, or four hundred forty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Here, a rectangle has its sides on the grid lines, from one little square up to the whole grid.",
+    "Each small square is one by one, so every side is a whole number, from one to six.",
+    "We want the width even, or the height even, or both."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-widths",
+   "chapter": "Solution 1: split by the width",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, where can a rectangle's width go?",
+    "A rectangle's left and right sides sit on two of the seven upright grid lines.",
+    "A width of six fits one way. A width of five, two ways. A width of four, three ways.",
+    "A width of three, four ways. A width of two, five ways. A width of one, six ways.",
+    "One plus two plus three plus four plus five plus six: twenty-one widths. Heights work the same way: twenty-one."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 1.2,
+   "lines": [
+    "Case one: even widths. Five spots for width two, three for width four, one for width six: nine in all.",
+    "Any of the twenty-one heights works with them. Nine times twenty-one: one hundred eighty-nine rectangles.",
+    "Case two: the width is odd. Then the height has to be even.",
+    "Odd widths: six spots for width one, four for width three, two for width five. That's twelve.",
+    "There are nine even heights, just like the even widths. Twelve times nine: one hundred eight.",
+    "Every rectangle we want lands in exactly one case. So we add one hundred eighty-nine and one hundred eight.",
+    "Two hundred ninety-seven rectangles! Choice D is our answer."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: take away the odd ones",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: count the rectangles we DON'T want, and take them away.",
+    "All of them first: twenty-one widths times twenty-one heights is four hundred forty-one.",
+    "No even side means both sides are odd. Here's a trick for spotting odd sides.",
+    "Number the upright lines zero to six. Color the even ones blue and the odd ones orange.",
+    "A width is the gap between two line numbers, like three minus zero.",
+    "That gap is odd exactly when one line is blue and the other is orange.",
+    "Four blue lines times three orange lines: twelve odd widths, just like before.",
+    "Twelve odd widths times twelve odd heights: one hundred forty-four rectangles with both sides odd.",
+    "Four hundred forty-one minus one hundred forty-four is two hundred ninety-seven, same as before!",
+    "When would you pick this one? When a question says at least one, try counting the ones with none."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "One hundred forty-four counts the rectangles with both sides odd. Those are the ones we DON'T want.",
+    "Four hundred forty-one counts every rectangle. The ones with both sides odd still have to go.",
+    "Two hundred twenty-five is what you'd get if you counted every rectangle, but with six lines each way.",
+    "Six lines give fifteen widths, and fifteen times fifteen is two hundred twenty-five.",
+    "But six squares in a row have seven lines, because both ends count.",
+    "Two hundred eighty-eight would leave one hundred fifty-three rectangles with both sides odd.",
+    "But there are exactly one hundred forty-four: twelve times twelve. So it doesn't fit."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three rows, seven columns",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This grid has three rows and seven columns.",
+    "How many rectangles have at least one side of even length?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three rows, seven columns: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Eight upright lines, numbered zero to seven. Four blue times four orange: sixteen odd widths.",
+    "Four level lines, zero to three. Two blue times two orange: four odd heights.",
+    "Sixteen times four is sixty-four rectangles with both sides odd.",
+    "Now all of them. Widths: one through seven add up to twenty-eight. Heights: one plus two plus three is six.",
+    "Twenty-eight times six is one hundred sixty-eight. Take away sixty-four, and we get… <short pause>",
+    "One hundred four rectangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: for at least one, count the ones with none, and take them away from the total.",
+    "On numbered lines, an odd length joins an even line to an odd line.",
+    "Draw a grid on paper, color its lines, and test the trick yourself. Keep counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each small square is one by one, so every side is a whole number, from one to six.": "Each small square is 1 by 1, so every side is a whole number, from 1 to 6.",
+  "Case one: even widths. Five spots for width two, three for width four, one for width six: nine in all.": "Case 1: even widths. 5 spots for width 2, 3 for width 4, 1 for width 6: 9 in all.",
+  "Number the upright lines zero to six. Color the even ones blue and the odd ones orange.": "Number the upright lines 0 to 6. Color the even ones blue and the odd ones orange.",
+  "A width is the gap between two line numbers, like three minus zero.": "A width is the gap between two line numbers, like 3 minus 0.",
+  "A width of six fits one way. A width of five, two ways. A width of four, three ways.": "A width of 6 fits 1 way. A width of 5, 2 ways. A width of 4, 3 ways.",
+  "One plus two plus three plus four plus five plus six: twenty-one widths. Heights work the same way: twenty-one.": "1 plus 2 plus 3 plus 4 plus 5 plus 6: 21 widths. Heights work the same way: 21.",
+  "Eight upright lines, numbered zero to seven. Four blue times four orange: sixteen odd widths.": "8 upright lines, numbered 0 to 7. Four blue times four orange: 16 odd widths.",
+  "Four level lines, zero to three. Two blue times two orange: four odd heights.": "4 level lines, 0 to 3. Two blue times two orange: 4 odd heights.",
+  "Now all of them. Widths: one through seven add up to twenty-eight. Heights: one plus two plus three is six.": "Now all of them. Widths: 1 through 7 add up to 28. Heights: 1 plus 2 plus 3 is 6."
+ }
+}

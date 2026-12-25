@@ -1,0 +1,148 @@
+{
+ "title": "Digits That Switch Between Odd and Even | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three, four, seven, zero: these digits keep taking turns!": "3, 4, 7, 0: these digits keep taking turns!",
+  "The digits of three four seven zero switch between odd and even.": "The digits of 3470 switch between odd and even.",
+  "And digits may repeat: three four three four is fine.": "And digits may repeat: 3434 is fine.",
+  "Choice A, six hundred twenty-five, counts only the odd-first numbers. It forgets numbers like four seven two one.": "Choice A, 625, counts only the odd-first numbers. It forgets numbers like 4721.",
+  "Choice D, one thousand two hundred fifty, doubles six hundred twenty-five. That lets zero lead, like zero three four seven.": "Choice D, 1250, doubles 625. That lets 0 lead, like 0347.",
+  "The first digit can be anything from one to nine. That's nine choices.": "The first digit can be anything from 1 to 9. That's 9 choices."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three, four, seven, zero: these digits keep taking turns!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The digits of three four seven zero switch between odd and even.",
+    "How many four-digit numbers have digits that switch between odd and even?",
+    "Is it six hundred twenty-five, one thousand, or one thousand one hundred twenty-five?",
+    "Or is it one thousand two hundred fifty, or one thousand five hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Switch means that neighbors never match. Next to an odd digit, you always find an even one.",
+    "Zero counts as even. But a four-digit number can't start with zero.",
+    "And digits may repeat: three four three four is fine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "patterns",
+   "chapter": "Solution 1: two patterns",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the numbers by the first digit. Is it odd or even?",
+    "If it starts odd, the pattern must be odd, even, odd, even.",
+    "If it starts even, it must be even, odd, even, odd. Each one we want fits just one pattern."
+   ]
+  },
+  {
+   "id": "odd-first",
+   "hold": 0.5,
+   "lines": [
+    "There are five odd digits: one, three, five, seven and nine.",
+    "And there are five even digits: zero, two, four, six and eight.",
+    "Start with the odd-first pattern. Each of the four places has five choices.",
+    "Any choice goes with any other, so multiply: five times five times five times five.",
+    "That's six hundred twenty-five numbers."
+   ]
+  },
+  {
+   "id": "even-first",
+   "hold": 0.8,
+   "lines": [
+    "Now the even-first pattern. The first digit can't be zero, so it's two, four, six or eight. Four choices.",
+    "The other three places still have five choices each. Zero is fine there.",
+    "Four times five times five times five is five hundred numbers.",
+    "Add the two patterns: six hundred twenty-five plus five hundred. That makes <short pause>",
+    "One thousand one hundred twenty-five numbers! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: digit by digit",
+   "hold": 0.6,
+   "lines": [
+    "Here's a quicker way. Build the number from left to right, digit by digit.",
+    "The first digit can be anything from one to nine. That's nine choices.",
+    "After an odd digit comes an even one: five choices. After an even digit comes an odd one: five again!",
+    "So every digit after the first has five choices, whatever came before it.",
+    "Nine times five times five times five is nine times one hundred twenty-five.",
+    "That's one thousand one hundred twenty-five again!",
+    "When would you pick this one? When each new digit has the same number of choices every time."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, six hundred twenty-five, counts only the odd-first numbers. It forgets numbers like four seven two one.",
+    "Choice D, one thousand two hundred fifty, doubles six hundred twenty-five. That lets zero lead, like zero three four seven.",
+    "Zero in front, then five times five times five: one hundred twenty-five fakes. Take them away, and you get our answer.",
+    "Choice B, one thousand, is what you'd get if both patterns had just four choices for the first digit.",
+    "But an odd first digit still has five choices.",
+    "Choice E, one thousand five hundred, is just too big. Even if zero could go first, there are only one thousand two hundred fifty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three digits",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many three-digit numbers have digits that switch between odd and even?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Odd first means odd, even, odd. Five times five times five is one hundred twenty-five.",
+    "Even first means even, odd, even. Four times five times five is one hundred.",
+    "Add them up, and you get <short pause>",
+    "Two hundred twenty-five numbers!",
+    "Check it digit by digit: nine times five times five. It matches!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: split by pattern, multiply the choices inside each pattern, then add.",
+    "And always ask which place can't be zero.",
+    "Look for a number that takes turns on your next walk. See you soon!"
+   ]
+  }
+ ]
+}

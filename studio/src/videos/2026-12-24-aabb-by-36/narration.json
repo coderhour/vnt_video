@@ -1,0 +1,152 @@
+{
+ "title": "AABB Numbers Divisible by 36 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 8-style question is about four-digit numbers of the form A, A, B, B.": "Today's AMC 8-style question is about four-digit numbers of the form AABB.",
+  "For example, three three five five has this form. And A may equal B.": "For example, 3355 has this form. And A may equal B.",
+  "The test for four looks at the last two digits. Here, that's B, B.": "The test for 4 looks at the last two digits. Here, that's BB.",
+  "And B, B is eleven times B. Eleven has no factor of two, so B itself must be a multiple of four.": "And BB is 11 times B. 11 has no factor of 2, so B itself must be a multiple of 4.",
+  "Another way: pull out an eleven. Three three five five is eleven times three hundred five.": "Another way: pull out an 11. 3355 is 11 times 305.",
+  "It always works: A, A, B, B is eleven times the three-digit number A, zero, B.": "It always works: AABB is 11 times the three-digit number A0B.",
+  "Eleven and thirty-six share no factor bigger than one, so A, zero, B must be a multiple of thirty-six.": "11 and 36 share no factor bigger than 1, so A0B must be a multiple of 36.",
+  "The big idea: split the divisor into parts that share no factor above one, then pass every test.": "The big idea: split the divisor into parts that share no factor above 1, then pass every test.",
+  "Out of twenty-five multiples, only one hundred eight, five hundred four, and nine hundred have one.": "Out of 25 multiples, only 108, 504, and 900 have one.",
+  "Eleven times each gives eleven eighty-eight, fifty-five forty-four, and ninety-nine hundred. It matches!": "11 times each gives 1188, 5544, and 9900. It matches!",
+  "Choice B, two, is what you'd get if you forgot that B can be zero. Ninety-nine hundred counts.": "Choice B, 2, is what you'd get if you forgot that B can be 0. 9900 counts.",
+  "Your turn! Use the same form: A, A, B, B.": "Your turn! Use the same form: AABB.",
+  "Three choices for A, for each of three B's. That makes…": "3 choices for A, for each of 3 B's. That makes…",
+  "The factor two doesn't help with nine, so A plus B itself must be a multiple of nine.": "The factor 2 doesn't help with 9, so A plus B itself must be a multiple of 9.",
+  "Two digits add up to at most eighteen, and eighteen needs two nines. But B can't be nine.": "Two digits add up to at most 18, and 18 needs two 9s. But B can't be 9.",
+  "If B is zero, A is nine. If B is four, A is five. If B is eight, A is one.": "If B is 0, A is 9. If B is 4, A is 5. If B is 8, A is 1.",
+  "If B is zero, A is three, six, or nine. If B is four, A is two, five, or eight.": "If B is 0, A is 3, 6, or 9. If B is 4, A is 2, 5, or 8.",
+  "Choice A, one, is what you'd get if you stopped at the first number you found. Test every B!": "Choice A, 1, is what you'd get if you stopped at the first number you found. Test every B!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two matching digits, then two more. Can thirty-six divide a number like that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question is about four-digit numbers of the form A, A, B, B.",
+    "For example, three three five five has this form. And A may equal B.",
+    "How many of these numbers are divisible by thirty-six?",
+    "One, two, three, four, or five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "So we pick a digit for the front pair, and a digit for the back pair.",
+    "The front digit A can't be zero, because then it wouldn't be a four-digit number."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "chapter": "Solution 1: split thirty-six",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Thirty-six is hard to test all at once, so let's split it into four times nine.",
+    "Four and nine share no factor bigger than one.",
+    "So a number that passes the test for four and the test for nine is divisible by thirty-six.",
+    "The test for four looks at the last two digits. Here, that's B, B.",
+    "And B, B is eleven times B. Eleven has no factor of two, so B itself must be a multiple of four.",
+    "So B is zero, four, or eight."
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "hold": 0.6,
+   "lines": [
+    "The test for nine adds the digits. Two A's and two B's make twice the sum of A and B.",
+    "The factor two doesn't help with nine, so A plus B itself must be a multiple of nine.",
+    "Two digits add up to at most eighteen, and eighteen needs two nines. But B can't be nine.",
+    "And A isn't zero, so the sum isn't zero. That leaves exactly nine for A plus B.",
+    "If B is zero, A is nine. If B is four, A is five. If B is eight, A is one.",
+    "So how many numbers work?",
+    "Three numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pull out an eleven",
+   "hold": 0.6,
+   "lines": [
+    "Another way: pull out an eleven. Three three five five is eleven times three hundred five.",
+    "It always works: A, A, B, B is eleven times the three-digit number A, zero, B.",
+    "Eleven and thirty-six share no factor bigger than one, so A, zero, B must be a multiple of thirty-six.",
+    "Now list the three-digit multiples of thirty-six, and look for a zero in the middle.",
+    "Out of twenty-five multiples, only one hundred eight, five hundred four, and nine hundred have one.",
+    "Eleven times each gives eleven eighty-eight, fifty-five forty-four, and ninety-nine hundred. It matches!",
+    "When would you pick this one? When the digits repeat in pairs."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, one, is what you'd get if you stopped at the first number you found. Test every B!",
+    "Choice B, two, is what you'd get if you forgot that B can be zero. Ninety-nine hundred counts.",
+    "Choice D, four, is what you'd get if you let A be zero too. But four zeros isn't a four-digit number.",
+    "Choice E, five, is what you'd get if you tested for two and nine. That only checks for eighteen."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: divide by twelve",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Use the same form: A, A, B, B.",
+    "How many of these four-digit numbers are divisible by twelve?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Divide by twelve: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Twelve is four times three. The test for four is the same, so B is zero, four, or eight.",
+    "For three, A plus B must be a multiple of three.",
+    "If B is zero, A is three, six, or nine. If B is four, A is two, five, or eight.",
+    "If B is eight, A is one, four, or seven.",
+    "Three choices for A, for each of three B's. That makes…",
+    "Nine numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: split the divisor into parts that share no factor above one, then pass every test.",
+    "Hunt for more numbers with matching pairs. Keep counting, and see you soon!"
+   ]
+  }
+ ]
+}

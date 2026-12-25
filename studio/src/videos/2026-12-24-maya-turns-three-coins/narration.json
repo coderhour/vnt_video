@@ -1,0 +1,148 @@
+{
+ "title": "10 Coins, Turn 3 at a Time: How Many Moves?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "She must turn exactly three coins every move. Not two, not one.": "She must turn exactly 3 coins every move. Not 2, not 1.",
+  "Where can the extra turns go? Follow one coin. One turn: tails. Two turns: heads again. Three turns: tails.": "Where can the extra turns go? Follow one coin. 1 turn: tails. 2 turns: heads. 3 turns: tails.",
+  "So let's turn coin one three times, and the other nine coins once each.": "So let's turn coin 1 three times, and the other 9 coins once each.",
+  "Next move: coin one again, with coins four and five. Then coin one again, with coins six and seven.": "Next move: coin 1 again, with coins 4 and 5. Then coin 1 again, with coins 6 and 7.",
+  "Move one: turn coins one, two and three.": "Move 1: turn coins 1, 2 and 3.",
+  "Coin one went tails, heads, tails. Coins two through seven turned once, so they're tails too.": "Coin 1 went tails, heads, tails. Coins 2 through 7 turned once, so they're tails too.",
+  "The last move turns three coins and leaves no heads. So right before it, exactly three heads are showing.": "The last move turns 3 coins and leaves no heads. So right before it, exactly 3 heads show.",
+  "How do we get from four heads to three? Turn two heads and one tail. Two go away, and one comes back.": "How do we get from 4 heads to 3? Turn 2 heads and 1 tail. 2 go away, and 1 comes back.",
+  "Then turn the last three. Ten, seven, four, three, zero. Four moves again!": "Then turn the last 3. 10, 7, 4, 3, 0. Four moves again!",
+  "When would you pick this one? To find a plan fast. Counting turns shows that nothing shorter works.": "When would you pick this one? To find a plan fast. Counting turns shows nothing shorter works.",
+  "From one head, you need three more moves: up to two heads, up to three heads, then zero.": "From 1 head, you need 3 more moves: up to 2 heads, up to 3 heads, then 0.",
+  "Choice C, five, can't work. Each move changes the number of heads by one or three, both odd.": "Choice C, 5, can't work. Each move changes the number of heads by 1 or 3, both odd.",
+  "So it goes even, odd, even, odd. After five moves it's odd, and zero is even.": "So it goes even, odd, even, odd. After 5 moves it's odd, and 0 is even."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ten coins, three turned at a time. How soon are they all tails?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Ten coins lie heads up.",
+    "In each move, Maya turns over exactly three different coins.",
+    "What is the fewest moves she needs to make all ten coins tails up?",
+    "Is it three, four, five, six, or ten?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "She must turn exactly three coins every move. Not two, not one.",
+    "But she may turn a coin again in a later move. That flips it back.",
+    "To be sure it's the fewest, we show a plan that works, and show that nothing shorter can."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-turns",
+   "chapter": "Solution 1: count the turns",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, what can't work? Every coin must be turned at least once.",
+    "Three moves make only nine turns. With ten coins, at least one never gets touched.",
+    "So three moves or fewer can't do it. One more move makes twelve turns. That's two extra.",
+    "Where can the extra turns go? Follow one coin. One turn: tails. Two turns: heads again. Three turns: tails.",
+    "So each coin needs an odd number of turns. That means both extra turns go to the same coin."
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 1.2,
+   "lines": [
+    "So let's turn coin one three times, and the other nine coins once each.",
+    "Move one: turn coins one, two and three.",
+    "Next move: coin one again, with coins four and five. Then coin one again, with coins six and seven.",
+    "Coin one went tails, heads, tails. Coins two through seven turned once, so they're tails too.",
+    "The last move turns coins eight, nine and ten. All tails! So the fewest is <short pause>",
+    "Four moves! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the heads",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: forget which coin is which, and just count the heads.",
+    "The last move turns three coins and leaves no heads. So right before it, exactly three heads are showing.",
+    "Start with ten heads. Turn three heads, and seven are left. Turn three more, and four are left.",
+    "How do we get from four heads to three? Turn two heads and one tail. Two go away, and one comes back.",
+    "Then turn the last three. Ten, seven, four, three, zero. Four moves again!",
+    "When would you pick this one? To find a plan fast. Counting turns shows that nothing shorter works."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, three, is what you'd get if you divided ten by three and dropped the remainder.",
+    "But that leftover coin is still heads up!",
+    "Choice D, six, is what you'd get if you turned three heads each time you could: ten, seven, four, one.",
+    "From one head, you need three more moves: up to two heads, up to three heads, then zero.",
+    "Choice C, five, can't work. Each move changes the number of heads by one or three, both odd.",
+    "So it goes even, odd, even, odd. After five moves it's odd, and zero is even.",
+    "Choice E, ten, is one move for each coin. But every move turns three coins!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.6,
+   "lines": [
+    "Your turn! Now fourteen coins lie heads up, and each move still turns exactly three.",
+    "What is the fewest moves to make all fourteen tails up?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Drop your answer in the comments, then pause and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Fourteen coins need at least fourteen turns. Four moves make only twelve. Too few.",
+    "Five moves make fifteen turns. That's one extra, but extra turns come in pairs. So five fails!",
+    "One more move makes eighteen turns. That's four extra, so it might work. Let's count the heads.",
+    "Fourteen, eleven, eight, five, four, three, zero. It works! So the fewest is <short pause>",
+    "Six moves!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "The big idea: each coin needs an odd number of turns, so extra turns come in pairs.",
+    "Find the smallest total of turns that could work, then check it with a real plan.",
+    "Keep turning puzzles over, and I'll see you next time!"
+   ]
+  }
+ ]
+}

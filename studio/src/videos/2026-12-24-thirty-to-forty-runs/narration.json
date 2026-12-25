@@ -1,0 +1,163 @@
+{
+ "title": "30 to 40: Which Sums Work Just Once? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Pick one number, thirty to forty. Can neighbors build it just once?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many numbers from thirty to forty can be written",
+    "as the sum of two or more consecutive positive integers in exactly one way?",
+    "Is it three, four, five, six, or eleven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A run means numbers in a row with no gaps, like four, five, six. That run makes fifteen.",
+    "Each run needs two or more numbers, all positive. We want the numbers with exactly one run."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-board",
+   "chapter": "Solution 1: tally every run",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Put thirty to forty on a board. Each run gives its total one tally mark.",
+    "Runs of two: fifteen plus sixteen is thirty-one. Slide both up by one, and the total grows by two.",
+    "So thirty-one, thirty-three, thirty-five, thirty-seven and thirty-nine each get a mark.",
+    "Runs of three go up by three. Nine through eleven makes thirty, then thirty-three, thirty-six and thirty-nine.",
+    "Runs of four go up by four. Six through nine makes thirty, then thirty-four and thirty-eight.",
+    "Runs of five go up by five. Four through eight makes thirty, then thirty-five and forty."
+   ]
+  },
+  {
+   "id": "sol1-board2",
+   "hold": 0.8,
+   "lines": [
+    "Runs of six: three through eight makes thirty-three, and the next is thirty-nine.",
+    "Runs of seven: two through eight makes thirty-five. The next is forty-two, too big.",
+    "Runs of eight: one through eight makes thirty-six. The next is forty-four, too big.",
+    "Nine numbers make at least forty-five, so longer runs can't fit. The board is done!",
+    "Now find exactly one mark: thirty-one, thirty-four, thirty-seven, thirty-eight and forty. That's…",
+    "Five numbers! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-rows",
+   "chapter": "Solution 2: odd divisors",
+   "hold": 0.5,
+   "lines": [
+    "Second way: find a rule. Write four, five, six, then write it backwards underneath.",
+    "Each column adds to ten, the first plus the last. Three columns make thirty, twice fifteen!",
+    "So the count times first plus last always makes twice the total.",
+    "First plus last is twice the first, plus the count minus one. So one is odd, one even.",
+    "And the count is the smaller one, since first plus last is at least the count plus one."
+   ]
+  },
+  {
+   "id": "sol2-splits",
+   "hold": 0.6,
+   "lines": [
+    "So to find every run of fifteen, split thirty into an odd number times an even number.",
+    "Two times fifteen: seven, eight. Three times ten: four, five, six. Five times six: one to five.",
+    "It always works: the gap between the sides, plus one, is even. Half of it is the first number.",
+    "One times thirty is just fifteen alone, too short. So fifteen has three runs.",
+    "Each split uses one odd divisor of fifteen. So runs equal odd divisors, minus one.",
+    "Thirty has the same odd divisors as fifteen. Twos never add a run!"
+   ]
+  },
+  {
+   "id": "sol2-halve",
+   "hold": 0.8,
+   "lines": [
+    "Exactly one run means exactly two odd divisors: one, and an odd prime.",
+    "So halve each number until it's odd. If a prime is left, it counts.",
+    "Thirty-one and thirty-seven are prime already. Thirty-four leaves seventeen. Thirty-eight leaves nineteen.",
+    "Forty halves to twenty, ten, five. Prime! But thirty-two halves all the way to one: no runs at all.",
+    "The rest leave fifteen, thirty-three, thirty-five, nine and thirty-nine. None of those is prime.",
+    "Five numbers again! Pick this way when the list is too long for a board."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, three, is what you'd get if you skipped the primes themselves, thirty-one and thirty-seven.",
+    "Choice B, four, is what you'd get if you halved only once. Forty stops at twenty, and you'd lose it.",
+    "Choice D, six, counts thirty-two as having one way. But it's all twos, so it has no runs.",
+    "Choice E, eleven, counts every number from thirty to forty. But six of them don't have exactly one run."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: the twenties",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many numbers from twenty to twenty-nine have exactly one run?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Halve until odd. Twenty leaves five, twenty-two leaves eleven, and twenty-four leaves three.",
+    "Twenty-six leaves thirteen, twenty-eight leaves seven. Twenty-three and twenty-nine are prime already.",
+    "Twenty-one, twenty-five and twenty-seven are odd but not prime, so they're out. That makes…",
+    "Seven numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: a number's runs match its odd divisors, minus one.",
+    "So for exactly one run, take out all the twos, and an odd prime is left.",
+    "Test today's date tonight and count its runs. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "Runs of two: fifteen plus sixteen is thirty-one. Slide both up by one, and the total grows by two.": "Runs of 2: 15 plus 16 is 31. Slide both up by 1, and the total grows by 2.",
+  "Runs of eight: one through eight makes thirty-six. The next is forty-four, too big.": "Runs of 8: 1 through 8 makes 36. The next is 44, too big.",
+  "Each column adds to ten, the first plus the last. Three columns make thirty, twice fifteen!": "Each column adds to 10, the first plus the last. 3 columns make 30, twice 15.",
+  "First plus last is twice the first, plus the count minus one. So one is odd, one even.": "First plus last is twice the first, plus the count minus 1. So one is odd, one even.",
+  "And the count is the smaller one, since first plus last is at least the count plus one.": "And the count is the smaller one, since first plus last is at least the count plus 1.",
+  "Two times fifteen: seven, eight. Three times ten: four, five, six. Five times six: one to five.": "2 times 15: 7, 8. 3 times 10: 4, 5, 6. 5 times 6: 1 to 5.",
+  "It always works: the gap between the sides, plus one, is even. Half of it is the first number.": "It always works: the gap between the sides, plus 1, is even. Half of it is the first number.",
+  "One times thirty is just fifteen alone, too short. So fifteen has three runs.": "1 times 30 is just 15 alone, too short. So 15 has 3 runs.",
+  "Each split uses one odd divisor of fifteen. So runs equal odd divisors, minus one.": "Each split uses one odd divisor of 15. So runs equal odd divisors, minus 1.",
+  "Exactly one run means exactly two odd divisors: one, and an odd prime.": "Exactly one run means exactly 2 odd divisors: 1, and an odd prime.",
+  "Forty halves to twenty, ten, five. Prime! But thirty-two halves all the way to one: no runs at all.": "40 halves to 20, 10, 5. Prime! But 32 halves all the way to 1: no runs at all.",
+  "The big idea: a number's runs match its odd divisors, minus one.": "The big idea: a number's runs match its odd divisors, minus 1."
+ }
+}

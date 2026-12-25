@@ -1,0 +1,159 @@
+{
+ "title": "How Many Dots Inside a Leaning Square? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 8-style square sits on dot paper, with the dots one unit apart.": "Today's AMC 8-style square sits on dot paper, with the dots 1 unit apart.",
+  "Its corners are at zero, three; four, zero; seven, four; and three, seven.": "Its corners are at (0, 3), (4, 0), (7, 4) and (3, 7).",
+  "Does the slanted cut hit any of them? It drops three over four with every step across.": "Does the slanted cut hit any of them? It drops 3/4 with every step across.",
+  "After one, two, or three steps, it's never at a whole height. So it slips between the dots.": "After 1, 2, or 3 steps, it's never at a whole height. So it slips between the dots.",
+  "Area equals the inside dots, plus half the edge dots, minus one.": "Area equals the inside dots, plus half the edge dots, minus 1.",
+  "Turn it around: inside dots equal the area, minus half the edge dots, plus one.": "Turn it around: inside dots equal the area, minus half the edge dots, plus 1.",
+  "Each side goes four one way and three the other. Pythagoras: the area is sixteen plus nine, twenty-five.": "Each side goes 4 one way and 3 the other. Pythagoras: the area is 16 + 9 = 25.",
+  "Twenty-five, minus two, plus one. That's twenty-four again!": "25, minus 2, plus 1. That's 24 again!",
+  "Choice D, twenty-three, forgets the plus one: twenty-five minus two.": "Choice D, 23, forgets the plus 1: 25 minus 2.",
+  "Choice C, twenty-two, takes away all four edge dots, not half: twenty-five, minus four, plus one.": "Choice C, 22, takes away all 4 edge dots, not half: 25, minus 4, plus 1.",
+  "Choice A, twenty, is what you'd get if you took away all four edge dots, and then one more.": "Choice A, 20, is what you'd get if you took away all 4 edge dots, and then 1 more.",
+  "Test the rule on a two by two square. Its area is four, and it has eight edge dots.": "Test the rule on a 2 by 2 square. Its area is 4, and it has 8 edge dots.",
+  "Four, minus four, plus one makes one: just the middle dot!": "4, minus 4, plus 1 makes 1: just the middle dot!",
+  "Your turn! A new square has corners at zero, three; five, zero; eight, five; and three, eight.": "Your turn! A new square has corners at (0, 3), (5, 0), (8, 5) and (3, 8).",
+  "The cut drops three over five each step, so it misses them all. Each half gets four.": "The cut drops 3/5 each step, so it misses them all. Each half gets 4.",
+  "Pick's rule agrees. The area is twenty-five plus nine, thirty-four. Minus two, plus one: thirty-three.": "Pick's rule agrees. The area is 25 + 9 = 34. Minus 2, plus 1: 33.",
+  "Just remember: half the edge dots, and don't forget the plus one.": "Just remember: half the edge dots, and don't forget the plus 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A square leans across dot paper. How many dots can it swallow?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style square sits on dot paper, with the dots one unit apart.",
+    "Its corners are at zero, three; four, zero; seven, four; and three, seven.",
+    "How many dots lie strictly inside the square?",
+    "Is it twenty, twenty-one, twenty-two, twenty-three, or twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Strictly inside means a dot sitting right on an edge doesn't count.",
+    "So the four corner dots are out. We only want dots with the square all around them."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-box",
+   "chapter": "Solution 1: box it in",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Put a snug upright box around the square. It's seven wide and seven tall.",
+    "Inside the box, not on its sides, there are six rows of six dots. That's thirty-six.",
+    "But in each corner of the box, there's a triangle outside our square. Those dots must go."
+   ]
+  },
+  {
+   "id": "sol1-corner",
+   "hold": 0.8,
+   "lines": [
+    "Look at the bottom left triangle. It's half of a rectangle, four wide and three tall.",
+    "Strictly inside that rectangle are three columns of two dots. That's six dots.",
+    "Does the slanted cut hit any of them? It drops three over four with every step across.",
+    "After one, two, or three steps, it's never at a whole height. So it slips between the dots.",
+    "The two halves of the rectangle match, so each one gets three of the six dots."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1,
+   "lines": [
+    "All four corner triangles are the same, just turned. Four times three is twelve dots.",
+    "The cuts are the square's sides, so no extra dots sit there. Thirty-six minus twelve makes…",
+    "Twenty-four dots! That's choice E."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Pick's rule",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way, called Pick's rule. It links the dots to the area.",
+    "It works for any straight-sided shape with no holes, whose corners sit on dots.",
+    "Area equals the inside dots, plus half the edge dots, minus one.",
+    "Turn it around: inside dots equal the area, minus half the edge dots, plus one.",
+    "Each side goes four one way and three the other. Pythagoras: the area is sixteen plus nine, twenty-five.",
+    "The only edge dots are the four corners. Half of four is two.",
+    "Twenty-five, minus two, plus one. That's twenty-four again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice D, twenty-three, forgets the plus one: twenty-five minus two.",
+    "Choice C, twenty-two, takes away all four edge dots, not half: twenty-five, minus four, plus one.",
+    "Choice B, twenty-one, is what you'd get if you made both slips: twenty-five minus four.",
+    "Choice A, twenty, is what you'd get if you took away all four edge dots, and then one more.",
+    "Test the rule on a two by two square. Its area is four, and it has eight edge dots.",
+    "Four, minus four, plus one makes one: just the middle dot!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new square",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A new square has corners at zero, three; five, zero; eight, five; and three, eight.",
+    "How many dots lie strictly inside this one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New square: the answer",
+   "hold": 1,
+   "lines": [
+    "The snug box is eight by eight. Strictly inside it are seven rows of seven dots. That's forty-nine.",
+    "Each corner triangle is half of a rectangle, five wide and three tall, or the same one turned.",
+    "That rectangle has four columns of two dots inside. That's eight dots.",
+    "The cut drops three over five each step, so it misses them all. Each half gets four.",
+    "Four triangles hold sixteen dots. Forty-nine minus sixteen makes…",
+    "Thirty-three dots!",
+    "Pick's rule agrees. The area is twenty-five plus nine, thirty-four. Minus two, plus one: thirty-three."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "Box it in and take away the corners, or find the area and use Pick's rule.",
+    "Just remember: half the edge dots, and don't forget the plus one.",
+    "Now lean a square of your own on some dot paper. See you at the next one!"
+   ]
+  }
+ ]
+}

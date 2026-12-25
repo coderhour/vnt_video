@@ -1,0 +1,164 @@
+{
+ "title": "3 Rising Digits, a Multiple of 9 | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two five eight climbs. Which climbing numbers does nine divide?": "258 climbs. Which climbing numbers does 9 divide?",
+  "A three-digit number has three different digits that increase from left to right, like two five eight.": "A three-digit number has 3 different digits that increase from left to right, like 258.",
+  "Rising digits means no repeats. And no zero, because a zero could only sit in front.": "Rising digits means no repeats. And no 0, because a 0 could only sit in front.",
+  "Only one order rises: one four eight. So each set of digits makes exactly one number. We just count sets!": "Only one order rises: 148. So each set of digits makes exactly one number. We just count sets!",
+  "The smallest sum is one plus two plus three, six. The biggest is seven plus eight plus nine, twenty-four.": "The smallest sum is 1 plus 2 plus 3 = 6. The biggest is 7 plus 8 plus 9 = 24.",
+  "Biggest digit six: one, two, six. Biggest digit five: one, three, five. Biggest digit four: two, three, four.": "Biggest digit 6: 126. Biggest digit 5: 135. Biggest digit 4: 234.",
+  "Now eighteen. Biggest digit nine: the other two add to nine. One, eight. Two, seven. Three, six. Four, five.": "Now 18. Biggest digit 9: the other 2 add to 9. 1, 8 | 2, 7 | 3, 6 | 4, 5",
+  "Four plus two plus one: seven sets with sum eighteen.": "4 plus 2 plus 1: 7 sets with sum 18.",
+  "Second way: start from the bottom. One two three is the smallest rising number. Its sum is six.": "Second way: start from the bottom. 123 is the smallest rising number. Its sum is 6.",
+  "For nine, add three. Never add more to a digit than to the one on its right, so the digits keep rising.": "For 9, add 3. Never add more to a digit than to the one on its right, so digits keep rising.",
+  "Three to the last digit: one two six. One and two: one three five. One, one, one: two three four.": "3 to the last digit: 126. 1 and 2: 135. 1, 1, 1: 234.",
+  "This time, never take more from a digit than from the one on its left. Four, one, one leaves three seven eight.": "This time, never take more from a digit than from the one on its left. 4, 1, 1 leaves 378.",
+  "Here are the splits of six: six alone. Five one. Four two. Three three. Four one one. Three two one. Two two two.": "Here are the splits of 6: 6 | 5+1 | 4+2 | 3+3 | 4+1+1 | 3+2+1 | 2+2+2",
+  "Choice B, nine, is what you'd get if one set slipped away, like three seven eight.": "Choice B, 9, is what you'd get if one set slipped away, like 378.",
+  "Choice E, thirteen, is what you'd get if you let in two eight eight, four seven seven and five five eight. Repeats don't rise!": "Choice E, 13, is what you'd get if you let in 288, 477 and 558. Repeats don't rise!",
+  "Sum eight: one two five, and one three four. Two sets. Sum twenty-four: only seven eight nine. One set.": "Sum 8: 125, and 134. 2 sets. Sum 24: only 789. 1 set.",
+  "Sum sixteen, with a nine on top: one six, two five, three four. With an eight on top: one seven, two six, three five.": "Sum 16, with a 9 on top: 1+6, 2+5, 3+4. With an 8 on top: 1+7, 2+6, 3+5.",
+  "With a seven on top: three six, four five. A six on top reaches only fifteen. So that's eight sets.": "With a 7 on top: 3+6, 4+5. A 6 on top reaches only 15. So that's 8 sets.",
+  "Two plus one plus eight. The answer is…": "2 plus 1 plus 8. The answer is…",
+  "Biggest digit eight: the others add to ten. Three, seven. Four, six. Two, eight and five, five would be repeats.": "Biggest digit 8: the others add to 10. 3, 7 | 4, 6. (2, 8 and 5, 5 would be repeats.)"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two five eight climbs. Which climbing numbers does nine divide?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "A three-digit number has three different digits that increase from left to right, like two five eight.",
+    "How many such numbers are multiples of nine?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Rising digits means no repeats. And no zero, because a zero could only sit in front.",
+    "A number is a multiple of nine when its digits add up to a multiple of nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sets",
+   "chapter": "Solution 1: count digit sets",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Here's the key. Pick any three different digits, like eight, one, four.",
+    "Only one order rises: one four eight. So each set of digits makes exactly one number. We just count sets!",
+    "The smallest sum is one plus two plus three, six. The biggest is seven plus eight plus nine, twenty-four.",
+    "Multiples of nine from six to twenty-four: just nine and eighteen."
+   ]
+  },
+  {
+   "id": "list9",
+   "hold": 0.5,
+   "lines": [
+    "Sum nine first. Let's make an organized list, by the biggest digit.",
+    "Biggest digit six: one, two, six. Biggest digit five: one, three, five. Biggest digit four: two, three, four.",
+    "With a seven or more, the sum is already past nine. With a three, it's only six. So three sets have sum nine."
+   ]
+  },
+  {
+   "id": "list18",
+   "hold": 1,
+   "lines": [
+    "Now eighteen. Biggest digit nine: the other two add to nine. One, eight. Two, seven. Three, six. Four, five.",
+    "Biggest digit eight: the others add to ten. Three, seven. Four, six. Two, eight and five, five would be repeats.",
+    "Biggest digit seven: the others add to eleven. Only five, six.",
+    "Biggest digit six? Six plus five plus four is only fifteen. Too small!",
+    "Four plus two plus one: seven sets with sum eighteen.",
+    "Three sets plus seven sets. The answer is…",
+    "Ten numbers! That's choice C."
+   ]
+  },
+  {
+   "id": "bottom",
+   "chapter": "Solution 2: climb the staircase",
+   "hold": 0.5,
+   "lines": [
+    "Second way: start from the bottom. One two three is the smallest rising number. Its sum is six.",
+    "For nine, add three. Never add more to a digit than to the one on its right, so the digits keep rising.",
+    "Three to the last digit: one two six. One and two: one three five. One, one, one: two three four."
+   ]
+  },
+  {
+   "id": "top",
+   "hold": 0.5,
+   "lines": [
+    "For eighteen, start from the top: seven eight nine, with sum twenty-four. Take away six.",
+    "This time, never take more from a digit than from the one on its left. Four, one, one leaves three seven eight.",
+    "Here are the splits of six: six alone. Five one. Four two. Three three. Four one one. Three two one. Two two two.",
+    "Seven ways, plus the three from before. Ten again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, seven, counts only the sets with sum eighteen. Nine is a multiple of nine too!",
+    "Choice B, nine, is what you'd get if one set slipped away, like three seven eight.",
+    "Choice E, thirteen, is what you'd get if you let in two eight eight, four seven seven and five five eight. Repeats don't rise!",
+    "Choice D, twelve, needs two more sets. But we checked every biggest digit, so there are no more."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take three-digit numbers with rising digits again.",
+    "How many have digits that add up to a multiple of eight?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1,
+   "lines": [
+    "Sums go from six to twenty-four, so three sums work: eight, sixteen and twenty-four.",
+    "Sum eight: one two five, and one three four. Two sets. Sum twenty-four: only seven eight nine. One set.",
+    "Sum sixteen, with a nine on top: one six, two five, three four. With an eight on top: one seven, two six, three five.",
+    "With a seven on top: three six, four five. A six on top reaches only fifteen. So that's eight sets.",
+    "Two plus one plus eight. The answer is…",
+    "Eleven numbers! Nicely climbed!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: when digits must rise, each set makes exactly one number. Count the sets.",
+    "Keep climbing, and see you on the next one!"
+   ]
+  }
+ ]
+}

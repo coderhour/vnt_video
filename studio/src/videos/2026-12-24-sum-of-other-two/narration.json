@@ -1,0 +1,146 @@
+{
+ "title": "This Board Changed 3 Times: What Was First? | AMC 8 Logic",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This board changed three times. Which numbers were there first?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Three numbers are on a board.",
+    "In each step, every number is replaced by the sum of the other two.",
+    "After three steps, the numbers are thirty-nine, forty-three and forty-six.",
+    "What was the largest number on the board at the start?",
+    "Is it seven, nine, eleven, fourteen, or twenty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Try one step on a tiny board: one, two, three.",
+    "Two plus three is five, one plus three is four, and one plus two is three.",
+    "So one, two, three turns into five, four, three. All three numbers change at the same time."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: undo one step at a time",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! On that tiny board, the total went from six to twelve. It doubled!",
+    "That's because each old number gets used in two of the new sums.",
+    "So to go back one step, cut the total in half. That's the old total.",
+    "Each new number is the old total minus the old number in its place.",
+    "So take the new number away from the old total, and the old number comes back."
+   ]
+  },
+  {
+   "id": "sol1-back",
+   "hold": 0.6,
+   "lines": [
+    "Now our board. Thirty-nine, forty-three and forty-six add up to one hundred twenty-eight. Half is sixty-four.",
+    "Take each number away from sixty-four: twenty-five, twenty-one and eighteen. That's the board after two steps.",
+    "Those add up to sixty-four, so half is thirty-two.",
+    "Take each one away from thirty-two: seven, eleven and fourteen. That's the board after one step."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "One more step back! The total is thirty-two, so half is sixteen.",
+    "Sixteen minus fourteen is two, and sixteen minus eleven is five.",
+    "Sixteen minus seven gives the largest starting number: <short pause>",
+    "It's nine!",
+    "Check it forward: two, five, nine turns into fourteen, eleven, seven.",
+    "Then eighteen, twenty-one, twenty-five. Then forty-six, forty-three, thirty-nine. It works!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: watch the gaps",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Going up, the final numbers are four apart, then three apart.",
+    "Each step flips the order. The largest number isn't in its own sum, so that sum is the smallest.",
+    "But the gaps stay the same, because any two of the new sums share the third number.",
+    "Three steps make three flips. So thirty-nine, the smallest now, sits where the largest began.",
+    "At the start, then, the other two were four less and seven less than the largest.",
+    "The starting total is one hundred twenty-eight, halved three times: sixteen.",
+    "Add back the four and the seven, and you get twenty-seven. That's three times the largest, so it's nine again.",
+    "When would you pick this one? When there are many steps, and undoing each one takes too long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice E, twenty-five, is the largest number after the second step. That's only one step back.",
+    "Choice D, fourteen, is the largest number after the first step. There's still one more step to undo.",
+    "Choices A and C, seven and eleven, are on that same board: the smallest number and the middle one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: only two steps",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rule on a new board, but only two steps this time.",
+    "The numbers end up as twenty-three, twenty-seven and thirty-four.",
+    "What was the largest number at the start?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Only two steps: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The total is eighty-four, and half is forty-two. Take each number away: nineteen, fifteen and eight.",
+    "Half of forty-two is twenty-one. Take away again: two, six, and the largest one <short pause>",
+    "It's thirteen!",
+    "This time, thirty-four sits where the largest began. Two flips put the order back."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: find what a step does to the total, and you can undo it.",
+    "Play this with a friend: you do the steps, and they find the first board. Have fun!"
+   ]
+  }
+ ],
+ "captions": {
+  "It's nine!": "It's 9.",
+  "It's thirteen!": "It's 13.",
+  "Two plus three is five, one plus three is four, and one plus two is three.": "2 plus 3 is 5, 1 plus 3 is 4, and 1 plus 2 is 3."
+ }
+}

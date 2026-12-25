@@ -1,0 +1,172 @@
+{
+ "title": "Is a Random Rectangle a Square? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A width of six fits one way. A width of five, two ways. Each step down adds one more way.": "A width of 6 fits 1 way. A width of 5, 2 ways. Each step down adds one more way.",
+  "One plus two plus three plus four plus five plus six: twenty-one places for the width.": "1 + 2 + 3 + 4 + 5 + 6 = 21 places for the width.",
+  "Twenty-one times twenty-one: four hundred forty-one rectangles.": "21 × 21 = 441 rectangles.",
+  "Now the squares. One by one: six spots across, six down. Thirty-six.": "Now the squares. 1 by 1: 6 spots across, 6 down. 36.",
+  "Each size up loses one more spot each way: sixteen, nine, four, and one for the whole grid.": "Each size up loses one more spot each way: 16, 9, 4, and 1 for the whole grid.",
+  "How often is the width one? Look at the seven upright lines again.": "How often is the width 1? Look at the 7 upright lines again.",
+  "Each line pairs with six others. Seven times six is forty-two, but that counts every pair twice. So twenty-one pairs.": "Each line pairs with 6 others. 7 × 6 = 42, but that counts every pair twice. So 21 pairs.",
+  "Six of those pairs are next-door lines. So width one has chance six over twenty-one.": "6 of those pairs are next-door lines. So width 1 has chance 6/21.",
+  "The height is picked separately, and must be one too. Six over twenty-one, times itself: thirty-six over four hundred forty-one.": "The height is picked separately, and must be 1 too. 6/21, times itself: 36/441.",
+  "Five pairs are two apart. So for two by two: five over twenty-one, times itself. Twenty-five over four hundred forty-one.": "5 pairs are 2 apart. So for 2 by 2: 5/21, times itself. 25/441.",
+  "Keep going to six, and add. The tops are thirty-six, twenty-five, sixteen, nine, four and one: ninety-one again!": "Keep going to 6, and add. The tops: 36 + 25 + 16 + 9 + 4 + 1 = 91 again!",
+  "When would you pick this one? When two random picks have to match, take one value at a time.": "When would you pick this one? When two random picks have to match, take one value at a time.",
+  "Choice A, four over forty-nine, is what you'd get if you only counted the one by one squares.": "Choice A, 4/49, is what you'd get if you only counted the 1 by 1 squares.",
+  "But a width of one fits in six places, and a width of six fits in only one.": "But a width of 1 fits in 6 places, and a width of 6 fits in only 1.",
+  "Choice E, ninety-one over two hundred twenty-five, mixes the two grids up.": "Choice E, 91/225, mixes the two grids up.",
+  "Widths: one plus two plus three plus four plus five, fifteen places. Heights: one plus two plus three plus four, ten.": "Widths: 1 + 2 + 3 + 4 + 5 = 15 places. Heights: 1 + 2 + 3 + 4 = 10.",
+  "One by one squares: five across, four down, twenty. Two by two: four across, three down, twelve.": "1 by 1 squares: 5 across, 4 down, 20. 2 by 2: 4 across, 3 down, 12.",
+  "Three by three: three across, two down, six. Four by four: two across, one down, two.": "3 by 3: 3 across, 2 down, 6. 4 by 4: 2 across, 1 down, 2.",
+  "So the probability is ninety-one over four hundred forty-one.": "So the probability is 91/441.",
+  "Seven divides both numbers. Simplify, and the answer is <short pause>": "7 divides both numbers. Simplify, and the answer is…",
+  "Thirteen over sixty-three. Choice C!": "13/63. Choice C!",
+  "That's thirty-six over four hundred forty-one. But bigger squares count too!": "That's 36/441. But bigger squares count too!",
+  "Choice B, one over six, is what you'd get if all six widths and all six heights were equally likely.": "Choice B, 1/6, is what you'd get if all 6 widths and all 6 heights were equally likely.",
+  "Choice D, eleven over forty-five, is what you'd get if you used six lines each way instead of seven.": "Choice D, 11/45, is what you'd get if you used 6 lines each way instead of 7.",
+  "Forty over one hundred fifty. Divide both by ten, and the answer is <short pause>": "40/150. Divide both by 10, and the answer is…",
+  "Four over fifteen!": "4/15."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Pick any rectangle in this grid. How often is it a square?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a six by six grid of small squares is drawn.",
+    "One rectangle with sides on the grid lines is picked at random, each one equally likely.",
+    "What's the probability that it's a square? Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Any size works, from one small square to the whole grid. And squares count as rectangles.",
+    "We want the fraction of all those rectangles that are squares."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-widths",
+   "chapter": "Solution 1: count both kinds",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, where can a rectangle's width go?",
+    "A rectangle's left and right sides sit on two of the seven upright grid lines.",
+    "A width of six fits one way. A width of five, two ways. Each step down adds one more way.",
+    "One plus two plus three plus four plus five plus six: twenty-one places for the width.",
+    "Heights work the same way, and any width goes with any height.",
+    "Twenty-one times twenty-one: four hundred forty-one rectangles."
+   ]
+  },
+  {
+   "id": "sol1-squares",
+   "hold": 0.6,
+   "lines": [
+    "Now the squares. One by one: six spots across, six down. Thirty-six.",
+    "A two by two square fits five spots across and five down. Twenty-five.",
+    "Each size up loses one more spot each way: sixteen, nine, four, and one for the whole grid.",
+    "Add all six sizes, and we get ninety-one squares."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "So the probability is ninety-one over four hundred forty-one.",
+    "Seven divides both numbers. Simplify, and the answer is <short pause>",
+    "Thirteen over sixty-three. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: match the height",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: pick the width first, then ask if the height matches.",
+    "How often is the width one? Look at the seven upright lines again.",
+    "Each line pairs with six others. Seven times six is forty-two, but that counts every pair twice. So twenty-one pairs.",
+    "Six of those pairs are next-door lines. So width one has chance six over twenty-one.",
+    "The height is picked separately, and must be one too. Six over twenty-one, times itself: thirty-six over four hundred forty-one.",
+    "Five pairs are two apart. So for two by two: five over twenty-one, times itself. Twenty-five over four hundred forty-one.",
+    "Keep going to six, and add. The tops are thirty-six, twenty-five, sixteen, nine, four and one: ninety-one again!",
+    "When would you pick this one? When two random picks have to match, take one value at a time."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, four over forty-nine, is what you'd get if you only counted the one by one squares.",
+    "That's thirty-six over four hundred forty-one. But bigger squares count too!",
+    "Choice B, one over six, is what you'd get if all six widths and all six heights were equally likely.",
+    "But a width of one fits in six places, and a width of six fits in only one.",
+    "Choice D, eleven over forty-five, is what you'd get if you used six lines each way instead of seven.",
+    "That's a five by five grid: fifty-five squares out of two hundred twenty-five rectangles.",
+    "Choice E, ninety-one over two hundred twenty-five, mixes the two grids up.",
+    "Its squares come from the six by six grid, but its rectangles come from the five by five."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a 5 by 4 grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This grid isn't square: five small squares across, and four down.",
+    "One rectangle is picked at random, each one equally likely. What's the chance it's a square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "5 by 4 grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Widths: one plus two plus three plus four plus five, fifteen places. Heights: one plus two plus three plus four, ten.",
+    "Fifteen times ten is one hundred fifty rectangles.",
+    "One by one squares: five across, four down, twenty. Two by two: four across, three down, twelve.",
+    "Three by three: three across, two down, six. Four by four: two across, one down, two.",
+    "Five by five won't fit, because the grid is only four tall. So that's forty squares.",
+    "Forty over one hundred fifty. Divide both by ten, and the answer is <short pause>",
+    "Four over fifteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: count the squares, count all the rectangles, then divide.",
+    "Rectangles come from pairs of lines. Squares go size by size, losing one spot each way.",
+    "Find a tiled wall today, and look for squares of every size. Happy square spotting!"
+   ]
+  }
+ ]
+}

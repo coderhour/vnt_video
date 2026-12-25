@@ -1,0 +1,149 @@
+{
+ "title": "No Repeats, Divisible by 25: How Many? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One thousand two hundred twenty-five is a multiple of twenty-five too. But it has two twos, so it's out.": "1225 is a multiple of 25 too. But it has two 2s, so it's out.",
+  "Welcome back! Four twenty-fives make one hundred. So only the last two digits matter.": "Welcome back! Four 25s make 100. So only the last two digits matter.",
+  "Multiples of twenty-five end in zero zero, twenty-five, fifty, or seventy-five.": "Multiples of 25 end in 00, 25, 50, or 75.",
+  "Zero zero repeats a digit, so cross it out. Three endings are left.": "00 repeats a digit, so cross it out. Three endings are left.",
+  "Ending fifty: five and zero are used. So the first digit can be any of the eight digits left.": "Ending 50: 5 and 0 are used. So the first digit can be any of the 8 digits left.",
+  "Now the fakes, like zero one two five. Zero is first, so seven digits can go second.": "Now the fakes, like 0125. 0 is first, so 7 digits can go second.",
+  "But zero one two five is really one hundred twenty-five, with only three digits.": "But 0125 is really 125, with only three digits.",
+  "Choice E, one hundred ninety-six, is what you'd get if you gave all four endings forty-nine, even zero zero.": "Choice E, 196, is what you'd get if you gave all four endings 49, even 00."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Four different digits, and twenty-five must divide the number. Count them all!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many four-digit numbers with four different digits are divisible by twenty-five?",
+    "Is it one hundred forty-seven, one hundred fifty, one hundred fifty-four, one hundred sixty-eight, or one hundred ninety-six?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "One thousand three hundred twenty-five counts. Its digits are all different, and it's twenty-five times fifty-three.",
+    "One thousand two hundred twenty-five is a multiple of twenty-five too. But it has two twos, so it's out."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-end",
+   "chapter": "Solution 1: start from the end",
+   "lines": [
+    "Welcome back! Four twenty-fives make one hundred. So only the last two digits matter.",
+    "Multiples of twenty-five end in zero zero, twenty-five, fifty, or seventy-five.",
+    "Zero zero repeats a digit, so cross it out. Three endings are left."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-fifty",
+   "lines": [
+    "Ending fifty: five and zero are used. So the first digit can be any of the eight digits left.",
+    "Then the second digit has seven choices. Eight times seven is fifty-six numbers."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-others",
+   "lines": [
+    "Ending twenty-five: two and five are used. Eight digits are left again, but one of them is zero.",
+    "The first digit can't be zero, so it has only seven choices.",
+    "Now the second digit. Zero is allowed here, so seven of the eight digits are still free.",
+    "Seven times seven is forty-nine numbers.",
+    "Ending seventy-five works the same way, because zero is still unused. That's forty-nine more.",
+    "Fifty-six plus forty-nine plus forty-nine is…",
+    "One hundred fifty-four numbers! Choice C."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count extra, then remove",
+   "lines": [
+    "Here's another way. Let zero go first for now, and take those fakes out later.",
+    "Each ending uses two digits. That leaves eight choices, then seven: fifty-six for each ending.",
+    "Three times fifty-six is one hundred sixty-eight.",
+    "Now the fakes, like zero one two five. Zero is first, so seven digits can go second.",
+    "That's seven fakes ending in twenty-five, and seven ending in seventy-five.",
+    "Ending fifty has none, because its zero is already at the end.",
+    "One hundred sixty-eight minus fourteen is one hundred fifty-four again!",
+    "When would you pick this one? When the fakes are quick to count."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, one hundred forty-seven, is what you'd get if you gave all three endings forty-nine numbers.",
+    "But when fifty is at the end, zero is already used. So that ending gets fifty-six.",
+    "Choice B, one hundred fifty, is what you'd get if you guessed fifty numbers for each ending.",
+    "But the exact counts are fifty-six, forty-nine and forty-nine.",
+    "Choice D, one hundred sixty-eight, keeps the fakes that start with zero.",
+    "But zero one two five is really one hundred twenty-five, with only three digits.",
+    "Choice E, one hundred ninety-six, is what you'd get if you gave all four endings forty-nine, even zero zero."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five digits",
+   "lines": [
+    "Your turn! Let's make the numbers one digit longer.",
+    "How many five-digit numbers with five different digits are divisible by twenty-five?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five digits: the answer",
+   "lines": [
+    "The same three endings work. Now there are three places to fill in front.",
+    "Ending fifty: eight choices, then seven, then six. That's three hundred thirty-six.",
+    "Ending twenty-five: zero can't go first, so seven choices. Then seven, then six: two hundred ninety-four.",
+    "Ending seventy-five gives two hundred ninety-four more. Add all three, and you get…",
+    "Nine hundred twenty-four numbers!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: when a rule fixes the last digits, count one ending at a time.",
+    "Then fill the first place next, and always ask: is zero still unused?",
+    "Save a quarter, and I'll see you next time!"
+   ],
+   "hold": 1.0
+  }
+ ]
+}

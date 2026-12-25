@@ -1,0 +1,170 @@
+{
+ "title": "mn = 2m + 2n: How Many Pairs Work? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How many ordered pairs of positive whole numbers, m and n, satisfy this equation?": "How many ordered pairs of positive whole numbers (m, n) satisfy this equation?",
+  "The equation says m times n equals two m plus two n.": "The equation says mn = 2m + 2n.",
+  "Picture a rectangle, m wide and n tall. Its area is m times n, and its perimeter is two m plus two n.": "Picture a rectangle, m wide and n tall. Its area is mn, and its perimeter is 2m + 2n.",
+  "Welcome back! Let's bring everything to one side: m n, minus two m, minus two n, equals zero.": "Welcome back! Let's bring everything to one side: mn − 2m − 2n = 0.",
+  "Multiply it out, and you get m n, minus two m, minus two n, plus four.": "Multiply it out, and you get mn − 2m − 2n + 4.",
+  "Now m minus two, times n minus two, equals four.": "Now (m − 2)(n − 2) = 4.",
+  "Now add two to each factor. We get three and six, four and four, and six and three.": "Now add 2 to each factor. We get (3, 6), (4, 4) and (6, 3).",
+  "Check three by six: the area is eighteen, and the perimeter is six plus twelve. Eighteen too!": "Check 3 by 6: the area is 18, and the perimeter is 6 + 12. That's 18 too!",
+  "Then two m is at most two n. So two m plus two n is at most four n.": "Then 2m is at most 2n. So 2m + 2n is at most 4n.",
+  "That means m times n is at most four n, so m is at most four. Only four numbers to test!": "That means mn is at most 4n, so m is at most 4. Only 4 numbers to test!",
+  "If m is one, we need n to equal two plus two n. But two plus two n is bigger than n.": "If m = 1, we need n = 2 + 2n. But 2 + 2n is bigger than n.",
+  "If m is two, we need two n to equal four plus two n. That can't happen.": "If m = 2, we need 2n = 4 + 2n. That can't happen.",
+  "If m is three, three n equals six plus two n. So n is six.": "If m = 3, 3n = 6 + 2n. So n = 6.",
+  "If m is four, four n equals eight plus two n. So two n is eight, and n is four.": "If m = 4, 4n = 8 + 2n. So 2n = 8, and n = 4.",
+  "Now swap. Three and six also gives six and three. Four and four stays the same. Three pairs again!": "Now swap. (3, 6) also gives (6, 3). (4, 4) stays the same. 3 pairs again!",
+  "Choice A, one, keeps only four and four. But the two sides don't have to be equal.": "Choice A, 1, keeps only (4, 4). But the two sides don't have to be equal.",
+  "Choice B, two, counts three and six in just one order. Ordered pairs need both.": "Choice B, 2, counts (3, 6) in just one order. Ordered pairs need both.",
+  "Choice E, six, lets in negative factors, like negative one times negative four.": "Choice E, 6, lets in negative factors, like (−1) × (−4).",
+  "Add two to each, and you get one and negative two. But both numbers must be positive.": "Add 2 to each, and you get 1 and −2. But both numbers must be positive.",
+  "Your turn! Now m times n equals four m plus four n.": "Your turn! Now mn = 4m + 4n.",
+  "This time, m minus four, times n minus four, equals sixteen.": "This time, (m − 4)(n − 4) = 16.",
+  "Both negative? Each is at least negative three, so they multiply to nine at most. That's too small.": "Both negative? Each is at least −3, so they multiply to 9 at most. That's too small.",
+  "Add four back: five and twenty, six and twelve, eight and eight, twelve and six, twenty and five.": "Add 4 back: (5, 20), (6, 12), (8, 8), (12, 6), (20, 5).",
+  "Both letters come with a minus two, so try this product: m minus two, times n minus two.": "Both letters come with a −2, so try this product: (m − 2)(n − 2).",
+  "No. m and n are at least one, so each factor is at least negative one. That makes one at most, not four.": "No. m and n are at least 1, so each factor is at least −1. That makes 1 at most, not 4.",
+  "So both are positive. Four is one times four, two times two, or four times one.": "So both are positive: 4 = 1 × 4 = 2 × 2 = 4 × 1",
+  "Choice D, four, is what you'd get if you doubled those two. But swapping four and four gives nothing new.": "Choice D, 4, is what you'd get if you doubled those two. But swapping (4, 4) gives nothing new.",
+  "So m minus four can be one, two, four, eight, or sixteen, each with one partner. That makes…": "So m − 4 can be 1, 2, 4, 8 or 16, each with one partner. That makes…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A rectangle's area and perimeter can be the same number. How often?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many ordered pairs of positive whole numbers, m and n, satisfy this equation?",
+    "The equation says m times n equals two m plus two n.",
+    "Is it one, two, three, four, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Picture a rectangle, m wide and n tall. Its area is m times n, and its perimeter is two m plus two n.",
+    "So we want whole number sides where those two numbers match.",
+    "Ordered means the order matters. If m and n are different, swapping them makes a new pair."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-factor",
+   "chapter": "Solution 1: Make it factor",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's bring everything to one side: m n, minus two m, minus two n, equals zero.",
+    "Both letters come with a minus two, so try this product: m minus two, times n minus two.",
+    "Multiply it out, and you get m n, minus two m, minus two n, plus four.",
+    "That's our left side, with four extra. So add four to both sides.",
+    "Now m minus two, times n minus two, equals four."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 1.2,
+   "lines": [
+    "The product is positive, so the factors have the same sign. Could both be negative?",
+    "No. m and n are at least one, so each factor is at least negative one. That makes one at most, not four.",
+    "So both are positive. Four is one times four, two times two, or four times one.",
+    "Now add two to each factor. We get three and six, four and four, and six and three.",
+    "So the number of ordered pairs is…",
+    "Three pairs! Choice C.",
+    "Check three by six: the area is eighteen, and the perimeter is six plus twelve. Eighteen too!"
+   ]
+  },
+  {
+   "id": "sol2-squeeze",
+   "chapter": "Solution 2: Squeeze and test",
+   "hold": 0.6,
+   "lines": [
+    "Here's a way with no factoring. First, say m is the smaller side, or the sides are equal.",
+    "Then two m is at most two n. So two m plus two n is at most four n.",
+    "That means m times n is at most four n, so m is at most four. Only four numbers to test!"
+   ]
+  },
+  {
+   "id": "sol2-test",
+   "hold": 0.8,
+   "lines": [
+    "If m is one, we need n to equal two plus two n. But two plus two n is bigger than n.",
+    "If m is two, we need two n to equal four plus two n. That can't happen.",
+    "If m is three, three n equals six plus two n. So n is six.",
+    "If m is four, four n equals eight plus two n. So two n is eight, and n is four.",
+    "Now swap. Three and six also gives six and three. Four and four stays the same. Three pairs again!",
+    "When would you pick this one? When you don't see how to factor."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one, keeps only four and four. But the two sides don't have to be equal.",
+    "Choice B, two, counts three and six in just one order. Ordered pairs need both.",
+    "Choice D, four, is what you'd get if you doubled those two. But swapping four and four gives nothing new.",
+    "Choice E, six, lets in negative factors, like negative one times negative four.",
+    "Add two to each, and you get one and negative two. But both numbers must be positive."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four m plus four n",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now m times n equals four m plus four n.",
+    "How many ordered pairs of positive whole numbers work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four m plus four n: the answer",
+   "hold": 1.2,
+   "lines": [
+    "This time, m minus four, times n minus four, equals sixteen.",
+    "Both negative? Each is at least negative three, so they multiply to nine at most. That's too small.",
+    "So m minus four can be one, two, four, eight, or sixteen, each with one partner. That makes…",
+    "Five pairs!",
+    "Add four back: five and twenty, six and twelve, eight and eight, twelve and six, twenty and five."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: add a number to both sides so the equation turns into a product.",
+    "Then count the factor pairs, in both orders.",
+    "Keep exploring those rectangles!"
+   ]
+  }
+ ]
+}

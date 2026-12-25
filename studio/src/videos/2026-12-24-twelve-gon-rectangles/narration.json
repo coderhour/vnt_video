@@ -1,0 +1,139 @@
+{
+ "title": "12 Corners: How Many Rectangles? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twelve corners in a ring. How many rectangles can you connect?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Take a regular polygon with twelve sides.",
+    "How many rectangles, including squares, have all four corners among its corners?",
+    "Is it six, twelve, fifteen, thirty, or sixty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Regular means equal sides and equal angles, so all twelve corners sit on one circle.",
+    "A square counts too: it's a rectangle with four equal sides.",
+    "And if you turn a rectangle to a new set of corners, that's a different rectangle."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-center",
+   "chapter": "Solution 1: use the diagonals",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's draw one rectangle, and both of its diagonals.",
+    "A rectangle's diagonals are equal, and they cut each other in half.",
+    "So the crossing point is equally far from all four corners.",
+    "Only one point is equally far from all four: the center of our circle.",
+    "So both diagonals go through the center. Let's call lines like these long diagonals.",
+    "It works backwards too. Any two long diagonals are equal, and they cut each other in half.",
+    "So their four ends always make a rectangle."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "So one rectangle is one pair of long diagonals. How many long diagonals are there?",
+    "Each one joins two opposite corners. Twelve corners make six opposite pairs, so there are six.",
+    "Now pick two. Six choices for the first, then five for the second. Six times five is thirty.",
+    "But red then blue is the same pair as blue then red. We counted every pair twice.",
+    "So we need half of thirty, and that's…",
+    "Fifteen! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by shape",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: sort by shape. Count the steps around the ring from corner to corner.",
+    "Opposite sides match, so the steps repeat, like one, five, one, five. All four add up to twelve.",
+    "So two steps in a row make six: one and five, two and four, or three and three.",
+    "Take one and five. Turn it one corner at a time. After six turns, it lands on itself: six rectangles.",
+    "Two and four works the same way. That's six more.",
+    "Three and three is a square. It lands on itself after just three turns, so there are three squares.",
+    "Six plus six plus three. Fifteen again!",
+    "When would you pick this one? When you need to know how many there are of each shape."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, six, is just the number of long diagonals. A rectangle needs two of them.",
+    "Choice B, twelve, is what you'd get if you left out the three squares. But the question says they count.",
+    "Choice D, thirty, counts each rectangle twice, once for each order of its two diagonals.",
+    "Choice E, sixty-six, takes any two corners as opposite corners of a rectangle.",
+    "But opposite corners have to be the two ends of a long diagonal, and most pairs aren't."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now take a regular polygon with sixteen sides.",
+    "How many rectangles, including squares, have all four corners among its corners?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Sixteen corners make eight opposite pairs, so there are eight long diagonals.",
+    "Pick two: eight choices, then seven. Eight times seven is fifty-six.",
+    "That counts every pair twice, so take half. That makes…",
+    "Twenty-eight rectangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: a rectangle with its corners on a circle is just two lines through the center.",
+    "So don't hunt for rectangles. Count the long diagonals, and pick two.",
+    "Draw a clock face, and try to find all fifteen. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Opposite sides match, so the steps repeat, like one, five, one, five. All four add up to twelve.": "Opposite sides match, so the steps repeat, like 1, 5, 1, 5. All four add up to 12.",
+  "Fifteen! Choice C.": "Fifteen! Choice C.",
+  "So two steps in a row make six: one and five, two and four, or three and three.": "So two steps in a row make 6: 1 and 5, 2 and 4, or 3 and 3.",
+  "Take one and five. Turn it one corner at a time. After six turns, it lands on itself: six rectangles.": "Take 1 and 5. Turn it one corner at a time. After 6 turns, it lands on itself: 6 rectangles.",
+  "Six plus six plus three. Fifteen again!": "6 plus 6 plus 3. Fifteen again!"
+ }
+}

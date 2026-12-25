@@ -1,0 +1,154 @@
+{
+ "title": "AMC 8 Practice: Four Points on a Number Line",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Length A B is four, B C is six, and C D is nine.": "Length AB is 4, BC is 6, and CD is 9.",
+  "What is the sum of all the possible values of A D?": "What is the sum of all the possible values of AD?",
+  "The value of A D is the distance between A and D, so it's never negative.": "The value of AD is the distance between A and D, so it's never negative.",
+  "And notice the word all. The question hints that A D could have more than one value.": "And notice the word all. The question hints that AD could have more than one value.",
+  "Put A at zero, and let's say the first step goes right. So B is at four.": "Put A at 0, and let's say the first step goes right. So B is at 4.",
+  "Now step six from B. Going right, C lands at ten. Going left, C lands at negative two.": "Now step 6 from B. Going right, C lands at 10. Going left, C lands at −2.",
+  "Take C at ten, and step nine. To the right, D is at nineteen. To the left, D is at one.": "Take C at 10, and step 9. To the right, D is at 19. To the left, D is at 1.",
+  "So A D can be nineteen or one.": "So AD can be 19 or 1.",
+  "Now take C at negative two. To the right, nine steps reach seven. To the left, they reach negative eleven.": "Now take C at −2. To the right, 9 steps reach 7. To the left, they reach −11.",
+  "So A D can be seven or eleven, because negative eleven is eleven away from zero.": "So AD can be 7 or 11, because −11 is 11 away from 0.",
+  "Nineteen plus one is twenty. And seven plus eleven is eighteen more.": "19 + 1 = 20. And 7 + 11 is 18 more.",
+  "Here's a faster way. Find the distance A C first.": "Here's a faster way. Find the distance AC first.",
+  "The four and the six either add up or fold back, so A C is ten or two.": "The 4 and the 6 either add up or fold back, so AC is 10 or 2.",
+  "Now the nine. Start with A C equal to ten: A D is ten plus nine, or ten minus nine.": "Now the 9. Start with AC equal to 10: AD is 10 plus 9, or 10 minus 9.",
+  "Next, A C equal to two: A D is nine plus two, or nine minus two. Now the twos cancel. Nine twice is eighteen.": "Next, AC equal to 2: AD is 9 plus 2, or 9 minus 2. Now the twos cancel. 9 twice is 18.",
+  "Thirty-one is one plus eleven plus nineteen. That's what you'd get if you missed the seven.": "31 is 1 + 11 + 19. That's what you'd get if you missed the 7.",
+  "But nineteen to the left and nineteen to the right are the same value of A D. So it counts once.": "But 19 to the left and 19 to the right are the same value of AD. So it counts once.",
+  "Your turn! Now A B is three, B C is eight, and C D is seven.": "Your turn! Now AB is 3, BC is 8, and CD is 7.",
+  "First, A C is eight plus three, or eight minus three. That's eleven or five.": "First, AC is 8 plus 3, or 8 minus 3. That's 11 or 5.",
+  "From eleven, going seven more or seven less makes A D eighteen or four.": "From 11, going 7 more or 7 less makes AD 18 or 4.",
+  "From five, we get seven plus five, twelve, or seven minus five, two.": "From 5, we get 7 + 5 = 12, or 7 − 5 = 2.",
+  "All four values are different, so add everything: twenty plus eighteen is thirty-eight again!": "All 4 values are different, so add everything: 20 + 18 is 38 again!",
+  "All four are different. Eighteen plus four is twenty-two. And twelve plus two is fourteen more.": "All 4 are different. 18 + 4 = 22. And 12 + 2 is 14 more."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Three jumps along a number line. Where could you end up?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Points A, B, C and D are on a number line.",
+    "Length A B is four, B C is six, and C D is nine.",
+    "What is the sum of all the possible values of A D?",
+    "The choices are nineteen, thirty-one, thirty-eight, fifty-seven, and seventy-six."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The value of A D is the distance between A and D, so it's never negative.",
+    "And notice the word all. The question hints that A D could have more than one value."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: walk the line",
+   "lines": [
+    "Welcome back! Let's walk from A to B to C to D. Each step can go right or left.",
+    "Put A at zero, and let's say the first step goes right. So B is at four.",
+    "If it went left, we'd get the mirror picture, with exactly the same distances.",
+    "Now step six from B. Going right, C lands at ten. Going left, C lands at negative two."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1b",
+   "lines": [
+    "Take C at ten, and step nine. To the right, D is at nineteen. To the left, D is at one.",
+    "So A D can be nineteen or one.",
+    "Now take C at negative two. To the right, nine steps reach seven. To the left, they reach negative eleven.",
+    "So A D can be seven or eleven, because negative eleven is eleven away from zero.",
+    "That's every case: two spots for C, times two ways to step to D, makes four.",
+    "Nineteen plus one is twenty. And seven plus eleven is eighteen more.",
+    "Thirty-eight in all!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: two gaps at a time",
+   "lines": [
+    "Here's a faster way. Find the distance A C first.",
+    "The four and the six either add up or fold back, so A C is ten or two.",
+    "Now the nine. Start with A C equal to ten: A D is ten plus nine, or ten minus nine.",
+    "Add those two, and the nines cancel. You just get ten twice: twenty.",
+    "Next, A C equal to two: A D is nine plus two, or nine minus two. Now the twos cancel. Nine twice is eighteen.",
+    "All four values are different, so add everything: twenty plus eighteen is thirty-eight again!",
+    "When would you pick this one? When you want the sum fast. Just check that no value repeats."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Nineteen is four plus six plus nine. That's only the case where every step goes the same way.",
+    "Thirty-one is one plus eleven plus nineteen. That's what you'd get if you missed the seven.",
+    "Fifty-seven: that's what you'd get if you counted nineteen twice.",
+    "Seventy-six: that's what you'd get if you counted every distance twice, once for each mirror picture.",
+    "But nineteen to the left and nineteen to the right are the same value of A D. So it counts once."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: gaps of three, eight and seven",
+   "lines": [
+    "Your turn! Now A B is three, B C is eight, and C D is seven.",
+    "What is the sum of all the possible values of A D?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and try it now!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "First, A C is eight plus three, or eight minus three. That's eleven or five.",
+    "From eleven, going seven more or seven less makes A D eighteen or four.",
+    "From five, we get seven plus five, twelve, or seven minus five, two.",
+    "All four are different. Eighteen plus four is twenty-two. And twelve plus two is fourteen more.",
+    "Thirty-six in all!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Knowing how long a step is doesn't tell you which way it goes. So try both, every time.",
+    "Then add up each different distance once. Keep hopping, and I'll see you down the line!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

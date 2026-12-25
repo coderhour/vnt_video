@@ -1,0 +1,182 @@
+{
+ "title": "Paint a Spinner So Neighbors Differ | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four paints, one spinner, and touching sections never match. Guess the count!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. A spinner has five sections in a circle, numbered one to five.",
+    "Each section is painted one of four colors, and sections that touch must be different colors.",
+    "How many ways can the spinner be painted? One hundred eighty, two hundred forty, two hundred forty-three, three hundred twenty-four, or nine hundred seventy-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "It's a circle, so section five touches section one, too.",
+    "The sections are numbered, so a turned paint job counts as a new one. And you may skip a color."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: sections one and three first",
+   "hold": 0.5,
+   "lines": [
+    "Let's color sections one and three first. They don't touch, so they can match or differ.",
+    "Section two sits between them. Sections four and five fill the other side, and they touch each other."
+   ]
+  },
+  {
+   "id": "sol1-match",
+   "hold": 0.5,
+   "lines": [
+    "Case one: sections one and three match. Pick their color: four ways.",
+    "Section two just has to avoid that one color. Three choices.",
+    "Section four avoids it too: three choices. Section five avoids it and section four's color: two choices.",
+    "Four times three times three times two makes seventy-two."
+   ]
+  },
+  {
+   "id": "sol1-differ",
+   "hold": 0.5,
+   "lines": [
+    "Case two: sections one and three differ. That's four times three, twelve ways.",
+    "Say section one is red and section three is blue. Section two avoids both, so it has two choices.",
+    "Section four can't be blue. If it's red, section five only has to avoid red. Three choices.",
+    "If section four is one of the other two colors, section five has two choices. Two times two is four.",
+    "So sections four and five together have three plus four, seven ways.",
+    "Twelve times two times seven is one hundred sixty-eight."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Add up the two cases: seventy-two plus one hundred sixty-eight makes…",
+    "Two hundred forty ways! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2-row",
+   "chapter": "Solution 2: cut the circle open",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Cut the circle between sections five and one, and straighten it into a row.",
+    "Section one has four choices, and each next section has three.",
+    "Four times three to the fourth is three hundred twenty-four rows."
+   ]
+  },
+  {
+   "id": "sol2-glue",
+   "hold": 0.8,
+   "lines": [
+    "But in some rows, sections one and five match. Those can't close back into a circle.",
+    "How many? Glue the matching ends into one section. That leaves a circle of four sections!",
+    "So to count circles of five: count the rows of five, then take away the circles of four."
+   ]
+  },
+  {
+   "id": "sol2-chain",
+   "hold": 1.2,
+   "lines": [
+    "Start small. In a circle of three, all three sections touch: four times three times two, twenty-four ways.",
+    "Circle of four: four times three cubed is one hundred eight rows. Minus twenty-four, that's eighty-four.",
+    "Circle of five: three hundred twenty-four minus eighty-four is…",
+    "Two hundred forty again!"
+   ]
+  },
+  {
+   "id": "sol2-when",
+   "hold": 0.5,
+   "lines": [
+    "When would you pick this one? When the circle has more sections, and the cases pile up."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice D, three hundred twenty-four, counts a row. It forgets that sections five and one touch.",
+    "Choice C, two hundred forty-three, is what you'd get if every section had three choices, even section one.",
+    "That's three to the fifth. But section one has four choices, and section five has to fit on both sides.",
+    "Choice E, nine hundred seventy-two, is what you'd get if you multiplied by three once too often.",
+    "Choice A, one hundred eighty, is too small. Sections one to four alone make one hundred eight rows.",
+    "Section five touches two sections, so it always has at least two choices. That's at least two hundred sixteen."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four sections, five paints",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now the spinner has four numbered sections, and there are five paints to choose from.",
+    "Again, sections that touch must be different colors. How many ways can it be painted?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four sections, five paints: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Cut it open. A row of four is five times four cubed, three hundred twenty.",
+    "Now take away the rows whose ends match. Glue those ends, and you get a circle of three.",
+    "All three sections touch, so that's five times four times three, sixty.",
+    "Three hundred twenty minus sixty is…",
+    "Two hundred sixty ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Big idea: count the row first, then take away the rows whose two ends match.",
+    "Next time a board game comes out, take a good look at the spinner. Your turn to spin!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's today's AMC 8-style puzzle. A spinner has five sections in a circle, numbered one to five.": "Here's today's AMC 8-style puzzle. A spinner has 5 sections in a circle, numbered 1 to 5.",
+  "It's a circle, so section five touches section one, too.": "It's a circle, so section 5 touches section 1, too.",
+  "Let's color sections one and three first. They don't touch, so they can match or differ.": "Let's color sections 1 and 3 first. They don't touch, so they can match or differ.",
+  "Case one: sections one and three match. Pick their color: four ways.": "Case 1: sections 1 and 3 match. Pick their color: 4 ways.",
+  "Case two: sections one and three differ. That's four times three, twelve ways.": "Case 2: sections 1 and 3 differ. That's 4 times 3, 12 ways.",
+  "Say section one is red and section three is blue. Section two avoids both, so it has two choices.": "Say section 1 is red and section 3 is blue. Section 2 avoids both, so it has 2 choices.",
+  "Here's another way. Cut the circle between sections five and one, and straighten it into a row.": "Here's another way. Cut the circle between sections 5 and 1, and straighten it into a row.",
+  "Section one has four choices, and each next section has three.": "Section 1 has 4 choices, and each next section has 3.",
+  "But in some rows, sections one and five match. Those can't close back into a circle.": "But in some rows, sections 1 and 5 match. Those can't close back into a circle.",
+  "Now the traps. Choice D, three hundred twenty-four, counts a row. It forgets that sections five and one touch.": "Now the traps. Choice D, 324, counts a row. It forgets that sections 5 and 1 touch.",
+  "Choice C, two hundred forty-three, is what you'd get if every section had three choices, even section one.": "Choice C, 243, is what you'd get if every section had 3 choices, even section 1.",
+  "That's three to the fifth. But section one has four choices, and section five has to fit on both sides.": "That's 3 to the fifth. But section 1 has 4 choices, and section 5 has to fit on both sides.",
+  "Choice A, one hundred eighty, is too small. Sections one to four alone make one hundred eight rows.": "Choice A, 180, is too small. Sections 1 to 4 alone make 108 rows."
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "title": "Coin Triangle: How Many Pairs Touch? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In a row, each coin after the first touches the coin before it. So four coins make three pairs.": "In a row, each coin after the first touches the one before it. So 4 coins make 3 pairs.",
+  "The rows have one, two, three and four coins.": "The rows have 1, 2, 3 and 4 coins.",
+  "The rows give zero, one, two and three pairs. That's six flat pairs.": "The rows give 0, 1, 2 and 3 pairs. That's 6 flat pairs.",
+  "Each row has one pair fewer than coins. So we add one plus two, all the way up to nine.": "Each row has one pair fewer than coins. So we add 1 plus 2, all the way up to 9.",
+  "One and nine make ten. So do two and eight, three and seven, four and six. Then add the five: forty-five.": "1 and 9 make 10. So do 2 and 8, 3 and 7, 4 and 6. Then add the 5: 45.",
+  "One plus two, up to ten, is fifty-five coins in all. Take away three and twenty-four: twenty-eight inside.": "1 plus 2, up to 10, is 55 coins in all. Take away 3 and 24: 28 inside.",
+  "One plus two, up to six, is twenty-one pairs in one direction.": "1 plus 2, up to 6, is 21 pairs in one direction.",
+  "Now the big triangle. Its rows have one coin, two coins, and so on, up to ten.": "Now the big triangle. Its rows have 1 coin, 2 coins, and so on, up to 10.",
+  "The rows have one coin up to seven coins, so the last row has six pairs.": "The rows have 1 coin up to 7 coins, so the last row has 6 pairs.",
+  "The three corner coins touch two each. That's six touches.": "The 3 corner coins touch 2 each. That's 6 touches."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Pack coins into a big triangle. How many pairs are touching?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Equal coins are laid flat in a triangle, four on each side.",
+    "Neighboring coins touch. A bigger triangle like this has ten coins on each side.",
+    "How many pairs of touching coins does the bigger triangle have?",
+    "Is it fifty-five, ninety, one hundred thirty-five, one hundred fifty, or one hundred sixty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "We're counting pairs, not coins.",
+    "Look at the coin in the middle of the small triangle. It touches six others, so it's in six pairs."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: three directions",
+   "lines": [
+    "Welcome back! Let's start with the small triangle, and look only at the flat rows.",
+    "The rows have one, two, three and four coins.",
+    "In a row, each coin after the first touches the coin before it. So four coins make three pairs.",
+    "The rows give zero, one, two and three pairs. That's six flat pairs.",
+    "But coins also touch along two slanted directions. Turn the triangle: those rows look the same.",
+    "Every touching pair lies along one of the three directions. Three times six is eighteen pairs."
+   ]
+  },
+  {
+   "id": "sol1-big",
+   "lines": [
+    "Now the big triangle. Its rows have one coin, two coins, and so on, up to ten.",
+    "Each row has one pair fewer than coins. So we add one plus two, all the way up to nine.",
+    "One and nine make ten. So do two and eight, three and seven, four and six. Then add the five: forty-five.",
+    "That's one direction. Three directions means three times forty-five…",
+    "One hundred thirty-five pairs!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: ask every coin",
+   "lines": [
+    "That's choice C. Let's check another way: ask each coin how many coins it touches.",
+    "The three corner coins touch two each. That's six touches.",
+    "Between the corners, each side has eight more coins. That's twenty-four coins touching four each: ninety-six.",
+    "One plus two, up to ten, is fifty-five coins in all. Take away three and twenty-four: twenty-eight inside.",
+    "Each inside coin touches six. Twenty-eight times six is one hundred sixty-eight.",
+    "Six, plus ninety-six, plus one hundred sixty-eight, is two hundred seventy touches.",
+    "But each pair got counted twice, once by each coin. Half of two hundred seventy is one hundred thirty-five again.",
+    "Use this one when it's easy to see how many neighbors each piece has."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice A, fifty-five, is the number of coins, not pairs.",
+    "Choice B, ninety, counts only two of the three directions.",
+    "Choice D, one hundred fifty, would need fifty pairs in each direction. We found just forty-five.",
+    "Choice E, one hundred sixty-five, is three times fifty-five. That counts coins in each row instead of pairs."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 7 coins on each side",
+   "lines": [
+    "Your turn! Now the triangle has seven coins on each side.",
+    "How many pairs of touching coins does it have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "7 on each side: the answer",
+   "lines": [
+    "The rows have one coin up to seven coins, so the last row has six pairs.",
+    "One plus two, up to six, is twenty-one pairs in one direction.",
+    "Three directions means three times twenty-one…",
+    "Sixty-three pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: count touching pairs in one direction, then multiply by the number of directions.",
+    "Next time you have some spare change, build a triangle and count!"
+   ]
+  }
+ ]
+}

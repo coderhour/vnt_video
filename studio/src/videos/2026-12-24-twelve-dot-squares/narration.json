@@ -1,0 +1,139 @@
+{
+ "title": "Squares on Twelve Dots | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The smallest are one by one. The grid is three squares across, and two down.": "The smallest are 1 by 1. The grid is 3 squares across, and 2 down.",
+  "A one by one box holds just one square: the box itself.": "A 1 by 1 box holds just one square: the box itself.",
+  "Look at this two by two box. It holds the box itself, plus one tilted square. That's two squares.": "Look at this 2 by 2 box. It holds the box itself, plus 1 tilted square. That's 2 squares.",
+  "So count the boxes. Six small boxes, times one, is six.": "So count the boxes. 6 small boxes, times 1, is 6.",
+  "Let's check. One by one boxes: four across, two down. That's eight squares.": "Let's check. 1 by 1 boxes: 4 across, 2 down. That's 8 squares."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three rows of four dots. How many squares can you connect?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A grid has three rows of four dots, equally spaced.",
+    "How many squares have all four corners at these dots? The squares may be tilted.",
+    "Is it six, eight, nine, ten, or twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Pick any four dots. If they make a perfect square, it counts.",
+    "Our job is to count them ALL, without missing any, and without counting any twice."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "upright",
+   "chapter": "Solution 1: sort by size",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's sort by size, upright squares first. They sit straight, like floor tiles.",
+    "The smallest are one by one. The grid is three squares across, and two down.",
+    "That's three times two, so six squares.",
+    "Two by two squares fit in two spots across, but only one spot down. That's two.",
+    "Can we go bigger? A three by three square needs three units of height, but our grid is only two tall. So, no.",
+    "Six plus two is eight upright squares."
+   ]
+  },
+  {
+   "id": "tilted",
+   "hold": 1.2,
+   "lines": [
+    "Eight so far. Are we done? <short pause> Not yet. Remember the tilted squares?",
+    "Here's the smallest tilted square. Each side goes one across, and one up or down.",
+    "It fits snugly inside a two by two box, with its corners at the middles of the sides.",
+    "We already found those boxes, left and right. Each holds one tilted square. So, two more!",
+    "A bigger tilted square would need at least a three by three box. And that won't fit.",
+    "Eight plus two makes…",
+    "Ten squares! That's choice D."
+   ]
+  },
+  {
+   "id": "boxtrick",
+   "chapter": "Solution 2: the box trick",
+   "hold": 1.0,
+   "lines": [
+    "Now here's a faster way, great for big grids. I call it the box trick.",
+    "Every square, upright or tilted, has one snug upright box, with its corners on the sides.",
+    "A one by one box holds just one square: the box itself.",
+    "Look at this two by two box. It holds the box itself, plus one tilted square. That's two squares.",
+    "So count the boxes. Six small boxes, times one, is six.",
+    "Two bigger boxes, times two, is four.",
+    "Six plus four. That's ten again!",
+    "When should you use the box trick? When the grid gets big. It saves a LOT of drawing."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, six, counts only the smallest upright squares, and no bigger ones.",
+    "Choice B, eight, counts only the upright squares. It forgets the tilted ones.",
+    "Choice C, nine, is what you'd get if you found one tilted square, but missed its neighbor.",
+    "Choice E, twelve, is what you'd get if you counted each tilted square twice, leaning left and right.",
+    "But flip this one in a mirror, and it lands on the very same dots. It's one square, not two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a longer grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now there are fifteen dots, in three rows of five.",
+    "How many squares have all four corners on dots? Tilted ones count too."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Let's check. One by one boxes: four across, two down. That's eight squares.",
+    "Two by two boxes: three across, one down. Three boxes, two squares each: six.",
+    "A three by three box won't fit. Three rows of dots are only two units tall.",
+    "Eight plus six makes…",
+    "Fourteen squares!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: sort squares by the snug box they fit in, and count the boxes.",
+    "And never forget the tilted ones!",
+    "Draw a dot grid of your own, and see what you can find. Bye for now!"
+   ]
+  }
+ ]
+}

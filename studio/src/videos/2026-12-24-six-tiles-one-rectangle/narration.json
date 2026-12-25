@@ -1,0 +1,145 @@
+{
+ "title": "Six 1×2 Tiles, One 2×6 Rectangle | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Six tiles, each one by two, cover a two by six rectangle.": "Here's an AMC 8-style question. 6 tiles, each 1 by 2, cover a 2 by 6 rectangle.",
+  "Three wide: two plus one, three. Here they are, so our rule checks out.": "3 wide: 2 + 1 = 3. Here they are, so our rule checks out.",
+  "Four wide: three plus two, five. Five wide: five plus three, eight.": "4 wide: 3 + 2 = 5. 5 wide: 5 + 3 = 8.",
+  "Six wide is eight plus five. That makes…": "6 wide is 8 + 5. That makes…",
+  "Four times three is twelve. The blocks look alike, so cut it in half: six ways.": "4 × 3 = 12. The blocks look alike, so cut it in half: 6 ways.",
+  "One plus five plus six plus one is thirteen. It matches!": "1 + 5 + 6 + 1 = 13. It matches!",
+  "Choice D, twenty-one, goes one step too far. Thirteen plus eight is the count for seven columns.": "Choice D, 21, goes one step too far. 13 + 8 is the count for 7 columns.",
+  "Cover it with one by two and one by three tiles. You can use both kinds, or just one. How many ways?": "Cover it with 1 by 2 and 1 by 3 tiles. You can use both kinds, or just one. How many ways?",
+  "Length one: no way at all. Lengths two, three and four: one way each.": "Length 1: no way at all. Lengths 2, 3 and 4: one way each.",
+  "Length five: one plus one, two. Length six: one plus one, two.": "Length 5: 1 + 1 = 2. Length 6: 1 + 1 = 2.",
+  "Length seven: two plus one, three. Length eight: two plus two, four.": "Length 7: 2 + 1 = 3. Length 8: 2 + 2 = 4."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six matching tiles, one rectangle. How many ways do they fit?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Six tiles, each one by two, cover a two by six rectangle.",
+    "There are no gaps and no overlaps. In how many ways can it be done?",
+    "Is it eight, twelve, thirteen, twenty-one, or thirty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The rectangle is two squares tall and six squares wide.",
+    "A tile can stand upright and fill one column, or lie flat across two columns."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-end",
+   "chapter": "Solution 1: look at one end",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's look at just the left end. What covers the top left corner?",
+    "It could be an upright tile. That fills the first column, and the rest is one column shorter.",
+    "Or it's a flat tile. Then the corner square below it needs a flat tile too. Nothing else fits.",
+    "Those two flat tiles fill two columns, and the rest is two columns shorter.",
+    "Every covering starts in one of these two ways. So each count is the sum of the two before it."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 1.2,
+   "lines": [
+    "Now build up from small. One column wide: one upright tile. That's one way.",
+    "Two columns wide: two upright tiles, or two flat ones. That's two ways.",
+    "Three wide: two plus one, three. Here they are, so our rule checks out.",
+    "Four wide: three plus two, five. Five wide: five plus three, eight.",
+    "Six wide is eight plus five. That makes…",
+    "Thirteen ways! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the blocks",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Working in from the left, flat tiles always come in stacked pairs.",
+    "Let's glue each pair into a block. A block is two columns wide, and an upright tile is one.",
+    "Now sort by the number of blocks. No blocks: six upright tiles. That's one way.",
+    "One block and four upright tiles make five pieces in a row. The block has five spots, so five ways.",
+    "Two blocks and two upright tiles: four pieces. Pick two of the four spots for the blocks.",
+    "Four times three is twelve. The blocks look alike, so cut it in half: six ways.",
+    "Three blocks fill all six columns. That's one way, and more blocks can't fit.",
+    "One plus five plus six plus one is thirteen. It matches!",
+    "When would you pick this one? When the question limits how many tiles stand upright."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, thirty-two, is what you'd get if the count doubled each time: one, two, four, eight, and so on.",
+    "But three columns already break that pattern. There are three ways, not four.",
+    "Choice A, eight, stops one step early. That's the count for a rectangle five columns wide.",
+    "Choice D, twenty-one, goes one step too far. Thirteen plus eight is the count for seven columns.",
+    "Choice B, twelve, is what you'd get if you missed one covering, like six upright tiles."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A strip is one square wide and ten squares long.",
+    "Cover it with one by two and one by three tiles. You can use both kinds, or just one. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Look at one end again. A short tile leaves the strip two squares shorter. A long tile, three shorter.",
+    "So each count is the count two back, plus the count three back.",
+    "Length one: no way at all. Lengths two, three and four: one way each.",
+    "Length five: one plus one, two. Length six: one plus one, two.",
+    "Length seven: two plus one, three. Length eight: two plus two, four.",
+    "We can skip nine. Length ten is the count for eight plus the count for seven. That makes…",
+    "Seven ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: look at one end, see how it can be covered, and build up from small.",
+    "Pick an end, start small, and keep going. See you soon!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "title": "A Park in the Way: Count the Routes | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A park blocks the middle of town. How many ways around it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "This grid of streets is four blocks wide and four blocks tall.",
+    "A square park fills the middle, and there are no streets inside it.",
+    "Moving only right or up along the streets, how many different routes go from A to B?",
+    "Is it thirty-four, thirty-six, fifty-two, sixty-four, or seventy?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The streets around the edge of the park are open. The streets inside it are gone.",
+    "Every route is eight blocks long: four rights and four ups, in some order."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: number the corners",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! Let's write a number on every corner: the number of ways to reach it.",
+    "The bottom street can only be walked right, and the left street only up. So those are all ones.",
+    "At any other corner, your last step comes from the left, or from below.",
+    "So add the number on the left and the number below. One plus one is two.",
+    "The second row goes one, two, three, four, five.",
+    "In the middle of the park, no street leads to the corner. So it gets a zero.",
+    "Third row: one, three, zero. Next, only the four from below. Then four plus five is nine.",
+    "Fourth row: one, four, four, eight, seventeen.",
+    "The top row starts one, five, nine, seventeen. At B, seventeen plus seventeen is…",
+    "Thirty-four routes! That's Choice A."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: stop halfway",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Stop every route halfway, after four blocks.",
+    "Four steps from A, you must be on this slanted line of five corners.",
+    "The middle corner is inside the park, so four corners are left.",
+    "Way up at the top left: one way in, all ups, and one way on to B, all rights.",
+    "Next corner: one right and three ups. The right can come first, second, third or fourth: four ways.",
+    "From there to B is three rights and one up. That's four ways again.",
+    "Any start can join any finish, so multiply: four times four is sixteen routes.",
+    "The other two corners mirror these. One plus sixteen plus sixteen plus one is thirty-four again.",
+    "Pick this way when a square grid has something blocking its middle."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "With streets in the park, its middle corner would get three plus three: six ways in.",
+    "There would be six ways on to B as well. Six times six is thirty-six more routes.",
+    "Choice B, thirty-six, counts only those routes through the park. They're the ones you can't walk!",
+    "Choice E, seventy, is thirty-four plus thirty-six. It counts the full grid and forgets the park.",
+    "Sixty-four is what you'd get if you took away the six ways in, but forgot to multiply by the six ways out.",
+    "Fifty-two is what you'd get if you took away only the routes going straight across the park.",
+    "There are eighteen of those, but a route could also turn in the middle."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: move the park",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This grid is four blocks wide and three blocks tall.",
+    "The park now fills the two by two square at the bottom right. The streets along its edge are open.",
+    "With the same moves, how many routes go from A to B?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Move the park: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The bottom row is all ones, and the corner in the middle of the park gets a zero.",
+    "So the second row goes one, two, three, zero, one.",
+    "The third row goes one, three, six, six, seven.",
+    "The top row starts one, four, ten, sixteen. At B, sixteen plus seven is…",
+    "Twenty-three routes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: add the left number and the number below, with a zero where no street leads.",
+    "Next time you walk around a park, count your ways home. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "So add the number on the left and the number below. One plus one is two.": "So add the number on the left and the number below. 1 plus 1 is 2.",
+  "Next corner: one right and three ups. The right can come first, second, third or fourth: four ways.": "Next corner: 1 right and 3 ups. The right can come first, second, third or fourth: 4 ways.",
+  "From there to B is three rights and one up. That's four ways again.": "From there to B is 3 rights and 1 up. That's 4 ways again.",
+  "The other two corners mirror these. One plus sixteen plus sixteen plus one is thirty-four again.": "The other 2 corners mirror these. 1 plus 16 plus 16 plus 1 is 34 again.",
+  "So the second row goes one, two, three, zero, one.": "So the second row goes 1, 2, 3, 0, 1."
+ }
+}

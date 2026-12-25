@@ -1,0 +1,153 @@
+{
+ "title": "3 Cards From 9: Is the Sum Even? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Nine cards are numbered one to nine.": "Here's an AMC 8-style question. 9 cards are numbered 1 to 9.",
+  "Is it one over twenty-one, three over seven, ten over twenty-one, one over two, or eleven over twenty-one?": "Is it 1/21, 3/7, 10/21, 1/2, or 11/21?",
+  "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets.": "But each set comes out in 6 orders: 3 times 2 times 1. 504/6 is 84 sets.",
+  "One to nine has five odd cards and four even cards.": "1 to 9 has 5 odd cards and 4 even cards.",
+  "Eleven over twenty-one.": "11/21.",
+  "Choice D, one over two, treats even and odd sums as equally likely.": "Choice D, 1/2, treats even and odd sums as equally likely.",
+  "Choice C, ten over twenty-one, is forty out of eighty-four. It counts only the sets with two odd cards.": "Choice C, 10/21, is 40 out of 84. It counts only the sets with 2 odd cards.",
+  "Choice A, one over twenty-one, is four out of eighty-four: what you'd get from only the all-even sets.": "Choice A, 1/21, is 4 out of 84: what you'd get from only the all-even sets.",
+  "Choice B, three over seven, means thirty-six sets. But two odd cards alone already give forty.": "Choice B, 3/7, means 36 sets. But 2 odd cards alone already give 40.",
+  "Your turn! Now there are seven cards, numbered one to seven. Three are drawn at random.": "Your turn! Now there are 7 cards, numbered 1 to 7. 3 are drawn at random.",
+  "Nineteen over thirty-five.": "19/35."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Draw three cards and add them. Would you bet on even?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Nine cards are numbered one to nine.",
+    "Three cards are drawn at random, without putting any back.",
+    "What is the probability that the sum of the three numbers is even?",
+    "Is it one over twenty-one, three over seven, ten over twenty-one, one over two, or eleven over twenty-one?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Draw two, four and nine: the sum is fifteen, and that's odd. Draw two, three and nine: fourteen, even.",
+    "We want the fraction of all three-card sets whose sum is even."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: count the odd cards",
+   "lines": [
+    "Welcome back! First, how many sets of three cards are there?",
+    "In order: nine choices, then eight, then seven. Nine times eight times seven is five hundred four.",
+    "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-flip",
+   "lines": [
+    "When is a sum even? Start at zero, which is even. Every odd card you add flips it.",
+    "Even cards don't change it. So one flip makes odd, two flips make even, three flips make odd.",
+    "With three cards, an even sum needs zero odd cards, or exactly two."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "One to nine has five odd cards and four even cards.",
+    "Zero odd cards: take three of the four even cards. That means leaving one out, so four sets.",
+    "Two odd cards: five times four, then halved, is ten pairs. We halve because each pair got counted twice.",
+    "The third card is one of the four even ones. Ten times four is forty sets.",
+    "Four plus forty is forty-four, out of eighty-four. Divide both by four, and the probability is…",
+    "Eleven over twenty-one.",
+    "That's choice E."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the odd sums",
+   "lines": [
+    "Here's another way: count the sets with an odd sum, and take them away.",
+    "An odd sum needs exactly one odd card, or three.",
+    "One odd card: five choices. Then two even cards: four times three, then halved, is six pairs. So thirty sets.",
+    "Three odd cards: five times four times three is sixty. Divide by six orders: ten sets.",
+    "Thirty plus ten is forty odd sums. Eighty-four minus forty is forty-four even sums. Same answer!",
+    "When would you pick this one? When you want to check your count from the other side."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, one over two, treats even and odd sums as equally likely.",
+    "But it's forty-four sets against forty. Close to half, but not half!",
+    "Choice C, ten over twenty-one, is forty out of eighty-four. It counts only the sets with two odd cards.",
+    "It forgets the four all-even sets, like two, four, six.",
+    "Choice A, one over twenty-one, is four out of eighty-four: what you'd get from only the all-even sets.",
+    "Choice B, three over seven, means thirty-six sets. But two odd cards alone already give forty."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: seven cards",
+   "lines": [
+    "Your turn! Now there are seven cards, numbered one to seven. Three are drawn at random.",
+    "What is the probability that their sum is even?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Seven cards: the answer",
+   "lines": [
+    "Seven times six times five is two hundred ten. Divide by six orders: thirty-five sets.",
+    "The odd cards are one, three, five and seven. The even cards are two, four and six.",
+    "Zero odd cards: take all three even cards. That's one set.",
+    "Two odd cards: four times three, then halved, is six pairs. Times three even cards is eighteen sets.",
+    "Add the two cases, put them over all the sets, and the probability is…",
+    "Nineteen over thirty-five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: only the number of odd cards decides whether the sum is even.",
+    "So split into cases by odd cards, count each case, and add them up.",
+    "Next time someone offers you an even or odd bet, count first. See you soon!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

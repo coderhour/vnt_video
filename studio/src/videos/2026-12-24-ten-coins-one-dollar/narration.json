@@ -1,0 +1,155 @@
+{
+ "title": "10 Coins, Exactly $1: How Many Ways? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Five pennies: the other seven coins must make one hundred fifteen cents. Seven nickels make thirty-five, so gain eighty.": "5 pennies: the other 7 coins must make 115 cents. 7 nickels make 35, so gain 80.",
+  "But ten pennies use up all ten coins, and that's just ten cents. So it's zero or five.": "But 10 pennies use up all 10 coins, and that's just 10 cents. So it's 0 or 5.",
+  "Case one: no pennies. Pretend all ten coins are nickels. That's fifty cents, so we need fifty more.": "Case 1: no pennies. Pretend all 10 coins are nickels. That's 50 cents, so we need 50 more.",
+  "One quarter gains twenty. Six dimes gain the other thirty, and three nickels stay.": "1 quarter gains 20. 6 dimes gain the other 30, and 3 nickels stay.",
+  "Three quarters gain sixty, too much. So case one has three ways.": "3 quarters gain 60, too much. So case 1 has 3 ways.",
+  "So we need three quarters. That's seventy-five cents, and two dimes make the last twenty. One way.": "So we need 3 quarters. That's 75 cents, and 2 dimes make the last 20. 1 way.",
+  "Three ways plus one way gives…": "3 ways plus 1 way gives…",
+  "We know it's zero pennies or five. Five pennies are forty-five under, so they need at least three quarters.": "We know it's 0 pennies or 5. 5 pennies are 45 under, so they need at least 3 quarters.",
+  "One quarter is fifteen over: three nickels cancel it. Two quarters are thirty over: six nickels cancel it.": "1 quarter is 15 over: 3 nickels cancel it. 2 quarters are 30 over: 6 nickels cancel it.",
+  "Six is too many. Every mix has zero pennies or five, and those cases give three ways and one way.": "6 is too many. Every mix has 0 pennies or 5, and those cases give 3 ways and 1 way.",
+  "Your turn! Now use exactly twelve coins to make exactly one dollar and twenty cents.": "Your turn! Now use exactly 12 coins to make exactly $1.20.",
+  "Zero, one, two or three quarters all work, and dimes gain the rest. That's four ways.": "0, 1, 2 or 3 quarters all work, and dimes gain the rest. That's 4 ways.",
+  "Ten pennies leave two coins for one dollar and ten cents. Impossible! So four plus two gives…": "10 pennies leave 2 coins for $1.10. Impossible! So 4 plus 2 gives…",
+  "Three quarters and four dimes, or four quarters and three nickels. Fewer quarters gain too little. Two ways.": "3 quarters and 4 dimes, or 4 quarters and 3 nickels. Fewer quarters gain too little. 2 ways."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ten coins, exactly one dollar. How many ways can you do it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. You use exactly ten coins: pennies, nickels, dimes or quarters.",
+    "How many different combinations of coins make exactly one dollar?",
+    "Is it two, three, four, five, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A penny is one cent, a nickel is five, a dime is ten, and a quarter is twenty-five.",
+    "Two rules at once: ten coins, and one hundred cents. You can skip a kind of coin. Order doesn't matter."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pennies",
+   "chapter": "Solution 1: pennies first",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's start with the pennies. Every other coin is worth a multiple of five cents.",
+    "One hundred is a multiple of five too. So the number of pennies must be zero, five or ten.",
+    "But ten pennies use up all ten coins, and that's just ten cents. So it's zero or five."
+   ]
+  },
+  {
+   "id": "sol1-none",
+   "hold": 0.6,
+   "lines": [
+    "Case one: no pennies. Pretend all ten coins are nickels. That's fifty cents, so we need fifty more.",
+    "Swap a nickel for a dime and you gain five cents. Swap it for a quarter and you gain twenty.",
+    "No quarters: ten swaps to dimes gain fifty. That's ten dimes.",
+    "One quarter gains twenty. Six dimes gain the other thirty, and three nickels stay.",
+    "Two quarters gain forty. Two dimes gain the other ten, and six nickels stay.",
+    "Three quarters gain sixty, too much. So case one has three ways."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.8,
+   "lines": [
+    "Case two: five pennies. The other five coins must make ninety-five cents.",
+    "Four quarters are already too much. With two quarters, the most you can make is eighty cents.",
+    "So we need three quarters. That's seventy-five cents, and two dimes make the last twenty. One way.",
+    "Three ways plus one way gives…",
+    "Four combinations!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: balance on a dime",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Ten coins make one hundred cents, so the average coin is worth ten cents. A dime!",
+    "Compare each coin with a dime. A quarter is fifteen over. A nickel is five under. A penny is nine under.",
+    "The overs and unders must cancel. No quarters means nothing is over, so all ten coins are dimes.",
+    "We know it's zero pennies or five. Five pennies are forty-five under, so they need at least three quarters.",
+    "One quarter is fifteen over: three nickels cancel it. Two quarters are thirty over: six nickels cancel it.",
+    "Three quarters are forty-five over. Nine nickels would be too many coins, but five pennies cancel it and fit!",
+    "Four quarters are sixty over. The other six coins cancel at most fifty-four. More quarters are worse. So we have…",
+    "Four ways again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Three is what you'd get if you forgot the mix with five pennies.",
+    "Two is what you'd get if you counted only mixes with nickels. The other two mixes count too.",
+    "Five is what you'd get if you let in four quarters. That's one dollar, but it's just four coins.",
+    "Six is too many. Every mix has zero pennies or five, and those cases give three ways and one way."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: twelve coins",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now use exactly twelve coins to make exactly one dollar and twenty cents.",
+    "Same four kinds of coins. How many different combinations are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "No pennies: twelve nickels make sixty cents, so we need to gain sixty more.",
+    "Zero, one, two or three quarters all work, and dimes gain the rest. That's four ways.",
+    "Five pennies: the other seven coins must make one hundred fifteen cents. Seven nickels make thirty-five, so gain eighty.",
+    "Three quarters and four dimes, or four quarters and three nickels. Fewer quarters gain too little. Two ways.",
+    "Ten pennies leave two coins for one dollar and ten cents. Impossible! So four plus two gives…",
+    "Six combinations! Great work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: pretend every coin is a nickel, then count what each swap gains.",
+    "And ask about the pennies first. Here, they had to come in fives.",
+    "Next time you find a jar of change, try making a dollar with ten coins. Happy counting!"
+   ]
+  }
+ ]
+}

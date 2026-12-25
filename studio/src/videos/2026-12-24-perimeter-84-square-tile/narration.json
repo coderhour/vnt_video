@@ -1,0 +1,154 @@
+{
+ "title": "Perimeter 84, Largest Tile 2 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Same perimeter, same biggest tile. How many different rectangles can hide here?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a rectangle has whole-number sides and a perimeter of eighty-four centimeters.",
+    "The largest square tile with a whole-number side that covers it exactly has side two centimeters.",
+    "How many such rectangles are there?",
+    "A rectangle and the same one turned sideways count only once.",
+    "The choices: three, four, five, six, or ten."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Going around, we pass each side twice. So length plus width is half of eighty-four, forty-two.",
+    "A square tile covers the rectangle exactly when its side divides both the length and the width.",
+    "So the greatest common factor of the length and the width must be exactly two."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-tiles",
+   "chapter": "Solution 1: count in tiles",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's measure in tiles. Say it's x tiles by y tiles, with x the short side.",
+    "Each tile is two wide, so the real sides are two x and two y.",
+    "Those add to forty-two. So x plus y is half of that, twenty-one tiles."
+   ]
+  },
+  {
+   "id": "sol1-catch",
+   "hold": 0.6,
+   "lines": [
+    "Here's the catch. If x and y share a factor, a bigger tile fits.",
+    "Take three tiles by eighteen tiles. Every three by three block merges into one big tile, with side six.",
+    "Then two isn't the largest. So x and y must share no factor except one."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.8,
+   "lines": [
+    "Let's make a list. The short side x goes from one up to ten tiles.",
+    "Past ten, we'd only repeat a rectangle turned sideways. So we have ten rows to test.",
+    "Any factor that x and y share must also divide their sum, twenty-one.",
+    "Twenty-one is three times seven. Twenty-one itself is too big, so the suspects are three and seven.",
+    "If x is a multiple of three, so is twenty-one minus x. Cross out three, six and nine.",
+    "Seven works the same way. Cross out seven.",
+    "Ten rows take away four leaves this many. <short pause>",
+    "Six rectangles!",
+    "The short sides, in tiles: one, two, four, five, eight and ten. The real sides are twice as long."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count, then pair up",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Let x be any number of tiles from one to twenty, short side or long.",
+    "Cross out the multiples of three: three, six, nine, twelve, fifteen and eighteen. That's six gone.",
+    "Cross out the multiples of seven: seven and fourteen. That's two more, and neither was gone already.",
+    "Twenty take away eight leaves twelve good numbers.",
+    "But each rectangle shows up twice: five by sixteen, and sixteen by five. So we halve twelve.",
+    "Six rectangles again!",
+    "When would you pick this one? When the total is big, and listing every pair takes too long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice E, ten, counts every split without checking for a common factor.",
+    "Choice B, four, is what you'd get if you counted the rows you crossed out, not the ones you kept.",
+    "Choice C, five, is what you'd get if you also crossed out one by twenty, because one divides both.",
+    "But one divides every whole number. Only a shared factor bigger than one makes a bigger tile.",
+    "Choice A, three, is what you'd get if you halved the six rows in our list.",
+    "But that list stops at ten, so each rectangle is already there just once."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: perimeter 210",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now the perimeter is two hundred ten, and the largest square tile has side three.",
+    "How many rectangles are there this time?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and find the count!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Half of two hundred ten is one hundred five. Divide by three: the sides add to thirty-five tiles.",
+    "Thirty-five is five times seven. So the suspects are five and seven.",
+    "In tiles, the short side runs from one to seventeen. Cross out five, ten and fifteen, then seven and fourteen.",
+    "Seventeen take away those five leaves this many. <short pause>",
+    "Twelve rectangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "Remember: count both sides in largest tiles. Those two counts share no factor except one.",
+    "And if two numbers share a factor, that factor divides their sum too.",
+    "Next time you see a tiled floor, look for its biggest square. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each tile is two wide, so the real sides are two x and two y.": "Each tile is 2 wide, so the real sides are 2x and 2y.",
+  "Then two isn't the largest. So x and y must share no factor except one.": "Then 2 isn't the largest. So x and y must share no factor except 1.",
+  "Let's make a list. The short side x goes from one up to ten tiles.": "Let's make a list. The short side x goes from 1 up to 10 tiles.",
+  "Seven works the same way. Cross out seven.": "Seven works the same way. Cross out 7.",
+  "Here's another way. Let x be any number of tiles from one to twenty, short side or long.": "Here's another way. Let x be any number of tiles from 1 to 20, short side or long.",
+  "Choice C, five, is what you'd get if you also crossed out one by twenty, because one divides both.": "Choice C, 5, is what you'd get if you also crossed out 1 by 20, because 1 divides both.",
+  "But one divides every whole number. Only a shared factor bigger than one makes a bigger tile.": "But 1 divides every whole number. Only a shared factor bigger than 1 makes a bigger tile.",
+  "Remember: count both sides in largest tiles. Those two counts share no factor except one.": "Remember: count both sides in largest tiles. Those 2 counts share no factor except 1.",
+  "In tiles, the short side runs from one to seventeen. Cross out five, ten and fifteen, then seven and fourteen.": "In tiles, the short side runs from 1 to 17. Cross out 5, 10 and 15, then 7 and 14."
+ }
+}

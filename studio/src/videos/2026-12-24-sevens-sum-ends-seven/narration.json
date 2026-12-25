@@ -1,0 +1,160 @@
+{
+ "title": "When Does a Sum of Sevens End in Seven? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style puzzle. Take seven to the first, plus seven squared, plus seven cubed.": "Here's an AMC 8-style puzzle. Take 7¹ + 7² + 7³.",
+  "Keep going, all the way up to seven to the n. The units digit of the sum is seven.": "Keep going, all the way up to 7ⁿ. The units digit of the sum is 7.",
+  "Two thousand twenty-four, twenty twenty-five, twenty twenty-six, twenty twenty-seven, or twenty twenty-eight?": "2024, 2025, 2026, 2027, or 2028?",
+  "Seven to the first ends in seven. Seven times seven is forty-nine, so the next power ends in nine.": "7¹ ends in 7. 7 times 7 is 49, so the next power ends in 9.",
+  "Nine times seven is sixty-three, so three. Three times seven is twenty-one, so one.": "9 times 7 is 63, so 3. 3 times 7 is 21, so 1.",
+  "One times seven is seven, and we're back at the start. The powers end in seven, nine, three, one, again and again.": "1 times 7 is 7: back at the start. The powers end in 7, 9, 3, 1, again and again.",
+  "Now add them up, and keep only the last digit. After one power, the total ends in seven.": "Now add them up, and keep only the last digit. After 1 power, the total ends in 7.",
+  "Four times five hundred six is two thousand twenty-four. One more step makes n…": "4 times 506 is 2024. One more step makes n…",
+  "Two thousand twenty-five. That's choice B.": "2025. That's choice B.",
+  "Any four powers in a row end in seven, nine, three and one, in some order. Those add to twenty.": "Any 4 powers in a row end in 7, 9, 3 and 1, in some order. Those add to 20.",
+  "Could one, two or three powers be left? They'd end in nine, then three, then one.": "Could 1, 2 or 3 powers be left? They'd end in 9, then 3, then 1.",
+  "So n minus one is a multiple of four. Only two thousand twenty-five fits.": "So n − 1 is a multiple of 4. Only 2025 fits.",
+  "Two thousand twenty-four is what you'd get if you stopped at the multiple of four.": "2024 is what you'd get if you stopped at the multiple of 4.",
+  "Two thousand twenty-six is two steps into a lap: seven plus nine. That total ends in six.": "2026 is 2 steps into a lap: 7 plus 9. That total ends in 6.",
+  "Two thousand twenty-seven is three steps in. That total ends in nine.": "2027 is 3 steps in. That total ends in 9.",
+  "And two thousand twenty-eight finishes the next lap, so it's back to zero.": "And 2028 finishes the next lap, so it's back to 0.",
+  "Your turn! Take three to the first, plus three squared, and so on, up to three to the n. The sum ends in nine.": "Your turn! Take 3¹ + 3², and so on, up to 3ⁿ. The sum ends in 9.",
+  "Which could n be: twenty thirty, twenty thirty-one, twenty thirty-two, twenty thirty-three, or twenty thirty-four?": "Which could n be: 2030, 2031, 2032, 2033, or 2034?",
+  "Powers of three end in three, nine, seven, one, and then repeat.": "Powers of 3 end in 3, 9, 7, 1, and then repeat.",
+  "Two thousand twenty-eight is a multiple of four. Three more steps make n…": "2028 is a multiple of 4. 3 more steps make n…",
+  "Two thousand thirty-one. Fantastic if you got it!": "2031. Fantastic if you got it!",
+  "After four: nine plus one is ten, so it ends in zero. Zero means a fresh start!": "After 4: 9 plus 1 is 10, so it ends in zero. Zero means a fresh start!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Thousands of powers of seven, added up. Which total ends in seven?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Take seven to the first, plus seven squared, plus seven cubed.",
+    "Keep going, all the way up to seven to the n. The units digit of the sum is seven.",
+    "Which of these could n be?",
+    "Two thousand twenty-four, twenty twenty-five, twenty twenty-six, twenty twenty-seven, or twenty twenty-eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The units digit is the last digit, in the ones place. And n tells us how many powers we add.",
+    "These totals are gigantic. But we only need the very last digit."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-powers",
+   "chapter": "Solution 1: track the running total",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! When you add or multiply, the last digits decide the new last digit.",
+    "Seven to the first ends in seven. Seven times seven is forty-nine, so the next power ends in nine.",
+    "Nine times seven is sixty-three, so three. Three times seven is twenty-one, so one.",
+    "One times seven is seven, and we're back at the start. The powers end in seven, nine, three, one, again and again."
+   ]
+  },
+  {
+   "id": "sol1-totals",
+   "hold": 0.6,
+   "lines": [
+    "Now add them up, and keep only the last digit. After one power, the total ends in seven.",
+    "After two: seven plus nine is sixteen, so it ends in six. After three: six plus three is nine.",
+    "After four: nine plus one is ten, so it ends in zero. Zero means a fresh start!",
+    "The powers start over too. So the totals end in seven, six, nine, zero, again and again.",
+    "A total ends in seven only at the first step of a lap. So n is one more than a multiple of four."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1,
+   "lines": [
+    "Four times five hundred six is two thousand twenty-four. One more step makes n…",
+    "Two thousand twenty-five. That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: set the first seven aside",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Set the first seven aside. The total ends in seven, so the rest must end in zero.",
+    "Any four powers in a row end in seven, nine, three and one, in some order. Those add to twenty.",
+    "Twenty ends in zero! So from the back, we can throw away groups of four.",
+    "Could one, two or three powers be left? They'd end in nine, then three, then one.",
+    "Those totals are nine, twelve or thirteen. None of them ends in zero, so nothing can be left.",
+    "So n minus one is a multiple of four. Only two thousand twenty-five fits.",
+    "Pick this way when a group of terms adds up to something ending in zero."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Two thousand twenty-four is what you'd get if you stopped at the multiple of four.",
+    "But there the lap is finished, so the total ends in zero. You need one more step.",
+    "Two thousand twenty-six is two steps into a lap: seven plus nine. That total ends in six.",
+    "Two thousand twenty-seven is three steps in. That total ends in nine.",
+    "And two thousand twenty-eight finishes the next lap, so it's back to zero."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take three to the first, plus three squared, and so on, up to three to the n. The sum ends in nine.",
+    "Which could n be: twenty thirty, twenty thirty-one, twenty thirty-two, twenty thirty-three, or twenty thirty-four?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1,
+   "lines": [
+    "Powers of three end in three, nine, seven, one, and then repeat.",
+    "So the running totals end in three, then two, then nine, then zero. Nine is step three of each lap.",
+    "Two thousand twenty-eight is a multiple of four. Three more steps make n…",
+    "Two thousand thirty-one. Fantastic if you got it!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: follow only the last digit of the running total, and find where it repeats.",
+    "Then check which step of the lap your number lands on.",
+    "Next, try it with powers of two. Keep exploring!"
+   ]
+  }
+ ]
+}

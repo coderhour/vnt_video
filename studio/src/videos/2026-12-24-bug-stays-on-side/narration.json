@@ -1,0 +1,177 @@
+{
+ "title": "AMC 8 Practice: A Bug That Never Crosses the Line",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Every path has ten steps: five to the right, and five up.": "Every path has 10 steps: 5 to the right, and 5 up.",
+  "Points above the diagonal are off limits. They get a zero.": "Points above the diagonal are off limits. They get a 0.",
+  "The bottom row is all ones. The only way there is straight to the right.": "The bottom row is all 1s. The only way there is straight to the right.",
+  "Row one: the diagonal copies one. Then one plus one is two, then three, four, and five.": "Row 1: the diagonal copies 1. Then 1 + 1 = 2, then 3, 4, and 5.",
+  "Row two: copy the two. Then two plus three is five, five plus four is nine, and nine plus five is fourteen.": "Row 2: copy the 2. Then 2 + 3 = 5, 5 + 4 = 9, and 9 + 5 = 14.",
+  "Row three: copy the five. Then five plus nine is fourteen, and fourteen plus fourteen is twenty-eight.": "Row 3: copy the 5. Then 5 + 9 = 14, and 14 + 14 = 28.",
+  "Row four: copy the fourteen. One more sum: fourteen plus twenty-eight.": "Row 4: copy the 14. One more sum: 14 + 28.",
+  "With no rule, just pick which five of the ten steps go up.": "With no rule, just pick which 5 of the 10 steps go up.",
+  "But the order of the five doesn't matter, so divide by five times four times three times two times one. Two hundred fifty-two!": "But the order of the 5 doesn't matter, so divide by 5 × 4 × 3 × 2 × 1. That's 252 in all.",
+  "The flipped path ends at the corner's mirror image: one left and one up.": "The flipped path ends at the corner's mirror image: 1 left and 1 up.",
+  "That's the point four, six. Every bad path gets its own twin ending there!": "That's the point (4, 6). Every bad path gets its own twin ending there!",
+  "Going back works too. Every path to four, six starts below the dashed line and ends above it.": "Going back works too. Every path to (4, 6) starts below the dashed line and ends above it.",
+  "So count the paths to four, six. Pick which four of the ten steps go right.": "So count the paths to (4, 6). Pick which 4 of the 10 steps go right.",
+  "Ten times nine times eight times seven, over four times three times two times one. Two hundred ten bad paths.": "(10 × 9 × 8 × 7) ÷ (4 × 3 × 2 × 1) = 210 bad paths.",
+  "Two hundred fifty-two minus two hundred ten is forty-two. Same answer!": "252 − 210 = 42. Same answer!",
+  "Choice A, fourteen, is the number at the point four, four: what you'd get if you stopped one point too soon.": "Choice A, 14, is the number at (4, 4): what you'd get if you stopped one point too soon.",
+  "But two hundred fifty-two minus forty-two minus forty-two leaves one hundred sixty-eight paths that cross the line. So it's not half.": "But 252 − 42 − 42 leaves 168 paths that cross the line. So it's not half.",
+  "Choice E, two hundred fifty-two, is what you'd get if you ignore the diagonal and count every path.": "Choice E, 252, is what you'd get if you ignore the diagonal and count every path.",
+  "A bug walks from the point zero, zero to the point five, five. Each step is one unit right or one unit up.": "A bug walks from (0, 0) to (5, 5). Each step is 1 unit right or 1 unit up.",
+  "It may touch the diagonal line, y equals x, but it is never allowed above it.": "It may touch the diagonal line, y = x, but it is never allowed above it.",
+  "How many paths can it take? Fourteen, forty-two, one hundred twenty-six, one hundred thirty-two, or two hundred fifty-two?": "How many paths can it take? 14, 42, 126, 132, or 252?",
+  "Choice D, one hundred thirty-two, is the number at the point six, six: what you'd get if you went one point too far.": "Choice D, 132, is the number at (6, 6): what you'd get if you went one point too far.",
+  "Let's use the table. The bottom row is all ones, and row one goes one, two, three, four, five, six.": "Let's use the table. The bottom row is all 1s, and row 1 goes 1, 2, 3, 4, 5, 6.",
+  "Row two: copy the two. Then five, then nine, then fourteen, and fourteen plus six is twenty.": "Row 2: copy the 2. Then 5, then 9, then 14, and 14 + 6 = 20.",
+  "One sum left: twenty-eight plus twenty.": "One sum left: 28 + 20."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One bug, one line, one rule. How many ways to the corner?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A bug walks from the point zero, zero to the point five, five. Each step is one unit right or one unit up.",
+    "It may touch the diagonal line, y equals x, but it is never allowed above it.",
+    "How many paths can it take? Fourteen, forty-two, one hundred twenty-six, one hundred thirty-two, or two hundred fifty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Every path has ten steps: five to the right, and five up.",
+    "This staircase hugs the diagonal, so it counts. So does this one: along the bottom, then up.",
+    "Our job: count every path that stays on or below the diagonal."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: a counting table",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's write a number at every point: how many good paths reach it.",
+    "To reach a point, your last step came from the left, or from below.",
+    "So each number is the number on its left, plus the number below it.",
+    "Points above the diagonal are off limits. They get a zero.",
+    "The bottom row is all ones. The only way there is straight to the right.",
+    "On the diagonal, the left neighbor is off limits. So a diagonal point copies the number below it."
+   ]
+  },
+  {
+   "id": "sol1-fill",
+   "hold": 1.2,
+   "lines": [
+    "Row one: the diagonal copies one. Then one plus one is two, then three, four, and five.",
+    "Row two: copy the two. Then two plus three is five, five plus four is nine, and nine plus five is fourteen.",
+    "Row three: copy the five. Then five plus nine is fourteen, and fourteen plus fourteen is twenty-eight.",
+    "Row four: copy the fourteen. One more sum: fourteen plus twenty-eight.",
+    "The top corner copies that sum, because its left neighbor is off limits.",
+    "Forty-two paths! Choice B."
+   ]
+  },
+  {
+   "id": "sol2-all",
+   "chapter": "Solution 2: the mirror trick",
+   "hold": 0.4,
+   "lines": [
+    "Here's a clever way: count ALL the paths, then take away the bad ones.",
+    "With no rule, just pick which five of the ten steps go up.",
+    "Ten choices for the first pick, nine for the next, and so on down to six.",
+    "But the order of the five doesn't matter, so divide by five times four times three times two times one. Two hundred fifty-two!"
+   ]
+  },
+  {
+   "id": "sol2-flip",
+   "hold": 0.6,
+   "lines": [
+    "A bad path goes above the diagonal. Its first bad step lands on this dashed line, one step higher.",
+    "At that first touch, flip the rest in the dashed line. Rights become ups, ups become rights.",
+    "The flipped path ends at the corner's mirror image: one left and one up.",
+    "That's the point four, six. Every bad path gets its own twin ending there!",
+    "Going back works too. Every path to four, six starts below the dashed line and ends above it.",
+    "So it must touch the line. Flip it back there, and you get a bad path. They pair up perfectly!"
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 1,
+   "lines": [
+    "So count the paths to four, six. Pick which four of the ten steps go right.",
+    "Ten times nine times eight times seven, over four times three times two times one. Two hundred ten bad paths.",
+    "Two hundred fifty-two minus two hundred ten is forty-two. Same answer!",
+    "When would you pick this one? On a huge grid, where the table would take forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, fourteen, is the number at the point four, four: what you'd get if you stopped one point too soon.",
+    "Choice D, one hundred thirty-two, is the number at the point six, six: what you'd get if you went one point too far.",
+    "Choice C, one hundred twenty-six, is half of two hundred fifty-two. By symmetry, forty-two paths stay on or above the line, too.",
+    "But two hundred fifty-two minus forty-two minus forty-two leaves one hundred sixty-eight paths that cross the line. So it's not half.",
+    "Choice E, two hundred fifty-two, is what you'd get if you ignore the diagonal and count every path."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new corner",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Same start, same rule, but now the bug stops six to the right and three up. How many paths?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A new corner: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Let's use the table. The bottom row is all ones, and row one goes one, two, three, four, five, six.",
+    "Row two: copy the two. Then five, then nine, then fourteen, and fourteen plus six is twenty.",
+    "Row three: copy the five. Then five plus nine is fourteen, and fourteen plus fourteen is twenty-eight.",
+    "One sum left: twenty-eight plus twenty.",
+    "Forty-eight paths!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: each point gets the number on its left plus the number below. Blocked points get zero.",
+    "For a diagonal wall, flip each bad path at its first touch of the line just above. Count the twins.",
+    "Grab some graph paper, try both the table and the mirror, and I'll see you soon!"
+   ]
+  }
+ ]
+}

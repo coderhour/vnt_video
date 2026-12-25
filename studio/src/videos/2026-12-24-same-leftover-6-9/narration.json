@@ -1,0 +1,147 @@
+{
+ "title": "Same Remainder by 6 and 9 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Take the whole numbers from one to two hundred.": "Here's an AMC 8-style question. Take the whole numbers from 1 to 200.",
+  "Take ten players. Rows of six leave four extras, but rows of nine leave one. No match.": "Take 10 players. Rows of 6 leave 4 extras, but rows of 9 leave 1. No match.",
+  "One to five players can't fill a row either way, so everyone is extra. All five match.": "1 to 5 players can't fill a row either way, so everyone is extra. All 5 match.",
+  "Six fills a row of six, so zero are left. But rows of nine still leave six. No match.": "6 fills a row of 6, so 0 are left. But rows of 9 still leave 6. No match.",
+  "Seven and eight miss too: rows of six leave one and two, rows of nine leave seven and eight.": "7 and 8 miss too: rows of 6 leave 1 and 2, rows of 9 leave 7 and 8.",
+  "Eighteen fills whole rows both ways: zero and zero. A match! So that's six matches up to eighteen.": "18 fills whole rows both ways: 0 and 0. A match! So that's 6 matches up to 18.",
+  "Two numbers are left: one hundred ninety-nine and two hundred. They act like one and two, so both match.": "2 numbers are left: 199 and 200. They act like 1 and 2, so both match.",
+  "How many went home? Rows of six leave at most five, so it's zero, one, two, three, four, or five.": "How many went home? Rows of 6 leave at most 5, so it's 0, 1, 2, 3, 4, or 5.",
+  "Multiples of eighteen from zero to one hundred ninety-eight: that's twelve of them. Twelve times six is seventy-two.": "Multiples of 18 from 0 to 198: that's 12 of them. 12 times 6 is 72.",
+  "But four of those are out of range: zero itself, and two hundred one, two hundred two, and two hundred three.": "But 4 of those are out of range: 0 itself, and 201, 202, and 203.",
+  "Choice C, sixty-seven, counts one hundred ninety-nine, but leaves out two hundred.": "Choice C, 67, counts 199, but leaves out 200.",
+  "Your turn! Take the whole numbers from one to one hundred fifty.": "Your turn! Take the whole numbers from 1 to 150.",
+  "Then one hundred forty-one, forty-two, and forty-three match too. Twenty-eight plus three makes…": "Then 141, 142, and 143 match too. 28 plus 3 makes…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Rows of six, or rows of nine: when do the extras match?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Take the whole numbers from one to two hundred.",
+    "How many leave the same remainder when divided by six as when divided by nine?",
+    "Is it twenty-two, sixty-six, sixty-seven, sixty-eight, or one hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Picture a marching band. Line up in rows of six, and count the extras. Then try rows of nine.",
+    "We want the band sizes where both ways leave the same number of extras. Zero extras is fine.",
+    "Take ten players. Rows of six leave four extras, but rows of nine leave one. No match."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-block",
+   "chapter": "Solution 1: one block, then repeat",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's start small, and write both remainders under each number.",
+    "One to five players can't fill a row either way, so everyone is extra. All five match.",
+    "Six fills a row of six, so zero are left. But rows of nine still leave six. No match.",
+    "Seven and eight miss too: rows of six leave one and two, rows of nine leave seven and eight.",
+    "Nine to seventeen? The two remainders are always three apart. No matches there.",
+    "Eighteen fills whole rows both ways: zero and zero. A match! So that's six matches up to eighteen."
+   ]
+  },
+  {
+   "id": "sol1-repeat",
+   "hold": 1.0,
+   "lines": [
+    "Now add eighteen more players. They fill whole rows both ways, so neither remainder changes.",
+    "So the pattern repeats every eighteen numbers, with six matches each time.",
+    "Eleven blocks of eighteen reach one hundred ninety-eight. Eleven times six is sixty-six.",
+    "Two numbers are left: one hundred ninety-nine and two hundred. They act like one and two, so both match.",
+    "Sixty-six plus two makes…",
+    "Sixty-eight numbers! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: send the extras home",
+   "hold": 0.8,
+   "lines": [
+    "Let's check it another way. When the extras match, send them home.",
+    "The players who stay fill rows of six and rows of nine. So they're a multiple of both.",
+    "The smallest common multiple is eighteen, so the players who stay are a multiple of eighteen.",
+    "How many went home? Rows of six leave at most five, so it's zero, one, two, three, four, or five.",
+    "Multiples of eighteen from zero to one hundred ninety-eight: that's twelve of them. Twelve times six is seventy-two.",
+    "But four of those are out of range: zero itself, and two hundred one, two hundred two, and two hundred three.",
+    "Seventy-two minus four is sixty-eight again. This way is handy when the blocks are long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twenty-two, is what you'd get if you counted the multiples of nine. But nine in rows of six leaves three.",
+    "Choice B, sixty-six, is what you'd get if you counted full blocks, and forgot the numbers after them.",
+    "Choice C, sixty-seven, counts one hundred ninety-nine, but leaves out two hundred.",
+    "Choice E, one hundred, would be half of all the numbers.",
+    "But only six in every eighteen match. That's one third, so half is far too many."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: rows of four and ten",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Take the whole numbers from one to one hundred fifty.",
+    "How many leave the same remainder when divided by four as when divided by ten?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Rows of four and ten: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The smallest common multiple of four and ten is twenty, so the blocks have twenty numbers.",
+    "Rows of four leave at most three. So in the first block, one, two, three, and twenty match: four per block.",
+    "Seven blocks reach one hundred forty. Seven times four is twenty-eight.",
+    "Then one hundred forty-one, forty-two, and forty-three match too. Twenty-eight plus three makes…",
+    "Thirty-one numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: matching remainders repeat at the smallest common multiple.",
+    "Count one block, multiply by the full blocks, then check the numbers left at the end.",
+    "Next time you see a marching band, count the extras. See you soon!"
+   ]
+  }
+ ]
+}

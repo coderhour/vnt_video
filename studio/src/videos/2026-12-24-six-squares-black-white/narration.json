@@ -1,0 +1,149 @@
+{
+ "title": "Six Squares, Black or White: How Many? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "No black squares: everything is white. That's one coloring.": "No black squares: everything is white. That's 1 coloring.",
+  "Now add up the cases: one, plus six, plus eight, plus two. That makes…": "Now add up the cases: 1, plus 6, plus 8, plus 2. That makes…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Black or white, six squares, one rule. How many colorings are allowed?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a grid has two rows and three columns of squares.",
+    "Each square is black or white, and no two black squares may share a side.",
+    "How many colorings are possible? Coloring every square white counts.",
+    "Is it thirteen, sixteen, seventeen, eighteen, or twenty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Black squares can't sit side by side, or one right above the other.",
+    "But two black squares may touch at just a corner. And white squares can go anywhere."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-few",
+   "chapter": "Solution 1: count the black squares",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the colorings by how many squares are black.",
+    "No black squares: everything is white. That's one coloring.",
+    "One black square: it can go in any of the six spots. That's six."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.6,
+   "lines": [
+    "Two black squares: the first has six spots to pick from, and the second has five. That's thirty.",
+    "But each pair got counted in both orders, so cut it in half: fifteen pairs.",
+    "Now take away the pairs that touch. Side by side: two in each row, so four.",
+    "One above the other: one in each column, so three. Four plus three is seven touching pairs.",
+    "Fifteen minus seven is eight."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.6,
+   "lines": [
+    "Three black squares: a column can hold only one, so each of the three columns gets exactly one.",
+    "And they must take turns: top, bottom, top, or bottom, top, bottom. That's two.",
+    "Four or more black squares won't fit, because there are only three columns."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Now add up the cases: one, plus six, plus eight, plus two. That makes…",
+    "Seventeen colorings! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: middle column first",
+   "hold": 0.8,
+   "lines": [
+    "Here's a quicker way. Start with the middle column, since it touches both of the others.",
+    "Say it's all white. Each side column can be white, black on top, or black on the bottom.",
+    "Three choices on the left, three on the right. That's nine.",
+    "Now say the middle column is black on top. Then a side column can't be black on top.",
+    "It's all white, or black on the bottom. Two times two is four.",
+    "Black on the bottom works the same way: four more.",
+    "Nine plus four plus four is seventeen again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice B, sixteen, leaves out the all-white coloring. The question says it counts!",
+    "Choice D, eighteen, counts the all-white coloring twice.",
+    "Choice A, thirteen, is what you'd get if your only black pairs were the four that touch at a corner.",
+    "Choice E, twenty-one, is what you'd get if you took away only the three pairs stacked in a column.",
+    "The four side by side pairs break the rule too."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a missing corner",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Same rule, but now the bottom right square is cut off. Five squares are left.",
+    "How many colorings are possible?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A missing corner: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Start with the middle column again. If it's all white, the left column has three choices.",
+    "The right side is just one square now, black or white. Three times two is six.",
+    "Middle black on top: the left has two choices, and the right square must be white. That's two.",
+    "Middle black on the bottom: the left has two choices, and the right square is free. That's four.",
+    "Six plus two plus four makes…",
+    "Twelve colorings!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Sort the colorings into cases that don't overlap, count each case, and add.",
+    "And don't forget the case with nothing in it! Keep that pencil moving, and see you soon!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "title": "4, 6 and 10 Days: Exactly Two There? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three friends, one library. On how many days is exactly one missing?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "On day zero, Ana, Ben and Cal are all at the library.",
+    "After that, Ana goes every four days, Ben every six days, and Cal every ten days.",
+    "On how many of days one through one hundred twenty are exactly two of them at the library?",
+    "Is it twelve, fourteen, sixteen, eighteen, or twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we're hunting for days when two friends are there, but the third one isn't.",
+    "Day zero is only the starting line. We count from day one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-lcm",
+   "chapter": "Solution 1: one sixty-day block",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! When do all three meet again? Find the first day that four, six and ten all divide.",
+    "Break them into primes. Four is two times two. Six is two times three. Ten is two times five.",
+    "Keep each prime as many times as it shows up in any one number: two twos, one three, one five.",
+    "Two times two times three times five is sixty. So all three meet on day sixty, and again on day one hundred twenty.",
+    "That cuts our days into two blocks of sixty, and both blocks follow the same pattern."
+   ]
+  },
+  {
+   "id": "sol1-block",
+   "hold": 1.2,
+   "lines": [
+    "Zoom in on the first block. Ana goes on days four, eight, twelve. Ben goes on days six and twelve.",
+    "So they meet every twelve days. That's their least common multiple.",
+    "Before day sixty, that's day twelve, twenty-four, thirty-six, and forty-eight. Four times.",
+    "Ana and Cal meet every twenty days: day twenty and day forty. Two times.",
+    "Ben and Cal meet every thirty days: just day thirty. One time.",
+    "All three only meet at a block's end, so the third friend never joins these. Each is a true pair!",
+    "That's four plus two plus one, seven pair days per block. Two blocks, so seven times two is…",
+    "Fourteen days! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count every pair, then fix",
+   "hold": 1.0,
+   "lines": [
+    "Now count all one hundred twenty days at once. Ana and Ben meet every twelve days, so ten times.",
+    "Ana and Cal, every twenty days: six times. Ben and Cal, every thirty days: four times.",
+    "Ten plus six plus four is twenty. But those lists include the all-three days!",
+    "Days sixty and one hundred twenty each sit in all three lists. So take away three times two, six.",
+    "Twenty minus six leaves fourteen, the same answer.",
+    "When would you pick this one? When the time window stops partway through a block."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, twenty, is the pair total with nothing taken away. It counts all-three days as pairs.",
+    "Choice D, eighteen, takes the two all-three days away only once: twenty minus two.",
+    "Choice C, sixteen, is what you'd get if you took them away twice: the days with at least two friends.",
+    "But each all-three day sat in three lists, so it must go three times. The question says exactly two.",
+    "Choice A, twelve, is what you'd get if you took them away four times: twenty minus eight. One time too many!",
+    "And day zero? All three are there, and it's before day one, so it never counts."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three swimmers",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! On day zero, Mia, Omar and Lily all swim.",
+    "After that, Mia swims every four days, Omar every six days, and Lily every nine days.",
+    "On how many of days one through one hundred eighty do exactly two of them swim?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three swimmers: the answer",
+   "hold": 0.8,
+   "lines": [
+    "All three meet every thirty-six days, the least common multiple of four, six and nine. So one hundred eighty days make five blocks.",
+    "In one block, Mia and Omar meet every twelve days: day twelve and day twenty-four. Two times.",
+    "Omar and Lily meet every eighteen days: just day eighteen. One time.",
+    "Mia and Lily meet every thirty-six days, but Omar is there too! So they never swim as just a pair.",
+    "Two plus one is three per block. Five blocks, so three times five is…",
+    "Fifteen days!",
+    "Check with the full lists: fifteen, ten and five make thirty. Take away three times five, and fifteen are left."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: least common multiples tell when friends meet. Count one block, or every pair.",
+    "Each all-three day hides in all three pair lists, so take it away three times.",
+    "Now go find days when two of your own plans meet. Happy reading!"
+   ]
+  }
+ ],
+ "captions": {
+  "All three only meet at a block's end, so the third friend never joins these. Each is a true pair!": "All 3 only meet at a block's end, so the third friend never joins these. Each is a true pair!",
+  "Ten plus six plus four is twenty. But those lists include the all-three days!": "10 plus 6 plus 4 is 20. But those lists include the all-three days!",
+  "Choice E, twenty, is the pair total with nothing taken away. It counts all-three days as pairs.": "Choice E, 20, is the pair total with nothing taken away. It counts all-three days as pairs.",
+  "Choice D, eighteen, takes the two all-three days away only once: twenty minus two.": "Choice D, 18, takes the 2 all-three days away only once: 20 minus 2.",
+  "But each all-three day sat in three lists, so it must go three times. The question says exactly two.": "But each all-three day sat in 3 lists, so it must go 3 times. The question says exactly 2.",
+  "Each all-three day hides in all three pair lists, so take it away three times.": "Each all-three day hides in all 3 pair lists, so take it away 3 times.",
+  "Three friends, one library. On how many days is exactly one missing?": "3 friends, one library. On how many days is exactly one missing?",
+  "On how many of days one through one hundred twenty are exactly two of them at the library?": "On how many of days 1 through 120 are exactly two of them at the library?",
+  "Day zero is only the starting line. We count from day one.": "Day 0 is only the starting line. We count from day 1.",
+  "On day zero, Ana, Ben and Cal are all at the library.": "On day 0, Ana, Ben and Cal are all at the library.",
+  "Keep each prime as many times as it shows up in any one number: two twos, one three, one five.": "Keep each prime as many times as it shows up in any one number: two 2s, one 3, one 5.",
+  "Break them into primes. Four is two times two. Six is two times three. Ten is two times five.": "Break them into primes. 4 is 2 times 2. 6 is 2 times 3. 10 is 2 times 5.",
+  "Ben and Cal meet every thirty days: just day thirty. One time.": "Ben and Cal meet every 30 days: just day 30. One time.",
+  "That's four plus two plus one, seven pair days per block. Two blocks, so seven times two is…": "That's 4 plus 2 plus 1: 7 pair days per block. Two blocks, so 7 times 2 is…",
+  "And day zero? All three are there, and it's before day one, so it never counts.": "And day 0? All 3 are there, and it's before day 1, so it never counts.",
+  "Your turn! On day zero, Mia, Omar and Lily all swim.": "Your turn! On day 0, Mia, Omar and Lily all swim.",
+  "On how many of days one through one hundred eighty do exactly two of them swim?": "On how many of days 1 through 180 do exactly two of them swim?",
+  "Omar and Lily meet every eighteen days: just day eighteen. One time.": "Omar and Lily meet every 18 days: just day 18. One time.",
+  "Two plus one is three per block. Five blocks, so three times five is…": "2 plus 1 is 3 per block. Five blocks, so 3 times 5 is…",
+  "All three meet every thirty-six days, the least common multiple of four, six and nine. So one hundred eighty days make five blocks.": "All 3 meet every 36 days, the least common multiple of 4, 6 and 9. So 180 days make 5 blocks.",
+  "Before day sixty, that's day twelve, twenty-four, thirty-six, and forty-eight. Four times.": "Before day 60, that's day 12, 24, 36, and 48. Four times.",
+  "Ana and Cal meet every twenty days: day twenty and day forty. Two times.": "Ana and Cal meet every 20 days: day 20 and day 40. Two times.",
+  "In one block, Mia and Omar meet every twelve days: day twelve and day twenty-four. Two times.": "In one block, Mia and Omar meet every 12 days: day 12 and day 24. Two times."
+ }
+}

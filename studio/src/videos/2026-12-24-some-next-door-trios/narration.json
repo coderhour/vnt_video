@@ -1,0 +1,145 @@
+{
+ "title": "Pick 3 of 1–10: Any Neighbors? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Three different numbers are chosen from one to ten.": "Here's an AMC 8-style question. 3 different numbers are chosen from 1 to 10.",
+  "How many of these choices include at least two consecutive numbers, like four and five?": "How many of these choices include at least two consecutive numbers, like 4 and 5?",
+  "What about four, five, six? At least two means two or more, so three in a row counts too.": "What about 4, 5, 6? At least two means 2 or more, so 3 in a row counts too.",
+  "But each trio comes in six orders: three times two times one.": "But each trio comes in 6 orders: 3 times 2 times 1.",
+  "And we can always go back: add zero, one and two, and every gap is at least two again.": "And we can always go back: add 0, 1 and 2, and every gap is at least two again.",
+  "So just count plain trios from one to eight. Eight times seven times six is three hundred thirty-six.": "So just count plain trios from 1 to 8. 8 times 7 times 6 is 336.",
+  "Here's another way: start from the neighbors. One and two, two and three, up to nine and ten.": "Here's another way: start from the neighbors. 1 and 2, 2 and 3, up to 9 and 10.",
+  "The lower number goes from one to nine, so there are nine neighbor pairs.": "The lower number goes from 1 to 9, so there are 9 neighbor pairs.",
+  "Only runs of three in a row got counted twice. They start at one through eight, so that's eight runs.": "Only runs of 3 in a row got counted twice. They start at 1 through 8, so that's 8 runs.",
+  "Your turn! Now three different numbers are chosen from one to twelve.": "Your turn! Now 3 different numbers are chosen from 1 to 12.",
+  "How many of these choices include at least two consecutive numbers?": "How many of these choices include at least two consecutive numbers?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three picks from ten numbers. How often do next-door neighbors show up?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Three different numbers are chosen from one to ten.",
+    "How many of these choices include at least two consecutive numbers, like four and five?",
+    "Is it fifty-six, sixty-four, seventy-two, eighty, or one hundred twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two, four, five counts, because four and five are neighbors. Two, five, eight doesn't count.",
+    "What about four, five, six? At least two means two or more, so three in a row counts too.",
+    "Order doesn't matter. A choice is just a group of three numbers."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "all",
+   "chapter": "Solution 1: count, then take away",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's count all the trios, then take away the ones with no neighbors.",
+    "Pick in order: ten, then nine, then eight choices. Ten times nine times eight is seven hundred twenty.",
+    "But each trio comes in six orders: three times two times one.",
+    "Seven hundred twenty over six is one hundred twenty trios in all."
+   ]
+  },
+  {
+   "id": "squeeze",
+   "hold": 1.0,
+   "lines": [
+    "Now, which trios have no neighbors? Here's a trick. Let's squeeze the gaps out of two, five, eight.",
+    "Keep the small number. Take one off the middle one, and two off the big one. That's two, four, six.",
+    "Why does it work? Each gap shrinks by exactly one, and a gap of two still leaves one.",
+    "The big one is at most ten, so after the squeeze it's at most eight.",
+    "And we can always go back: add zero, one and two, and every gap is at least two again.",
+    "So just count plain trios from one to eight. Eight times seven times six is three hundred thirty-six.",
+    "Divide by the six orders: fifty-six trios with no neighbors.",
+    "One hundred twenty minus fifty-six leaves…",
+    "Sixty-four choices! That's choice B."
+   ]
+  },
+  {
+   "id": "pairs",
+   "chapter": "Solution 2: start from the neighbors",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way: start from the neighbors. One and two, two and three, up to nine and ten.",
+    "The lower number goes from one to nine, so there are nine neighbor pairs.",
+    "Each pair can join any of the other eight numbers. Nine times eight is seventy-two.",
+    "But look at four, five, six. We counted it for four and five, and again for five and six.",
+    "Only runs of three in a row got counted twice. They start at one through eight, so that's eight runs.",
+    "Seventy-two minus eight is sixty-four. It matches!",
+    "When would you pick this one? When it's easy to spot what got counted twice."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, fifty-six, counts the trios with no neighbors. That's the part we take away.",
+    "Choice E, one hundred twenty, counts every trio, and never takes any away.",
+    "Choice C, seventy-two, is what you'd get if you stopped at nine times eight. The runs are in there twice!",
+    "Choice D, eighty, is what you'd get if you added the eight runs. Then each run is counted three times!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to twelve",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now three different numbers are chosen from one to twelve.",
+    "How many of these choices include at least two consecutive numbers?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to twelve: the answer",
+   "hold": 1.2,
+   "lines": [
+    "All the trios: twelve times eleven times ten, over six orders. That's two hundred twenty.",
+    "No neighbors: twelve squeezes down to ten. Ten times nine times eight, over six, is one hundred twenty.",
+    "Two hundred twenty minus one hundred twenty leaves…",
+    "One hundred choices!",
+    "Check: eleven pairs times ten others is one hundred ten. Minus ten runs, that's one hundred. It matches!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: count all the trios, then take away the ones you don't want.",
+    "And to count picks with no neighbors, squeeze out the gaps.",
+    "Say hello to your own neighbors, and I'll see you soon!"
+   ]
+  }
+ ]
+}

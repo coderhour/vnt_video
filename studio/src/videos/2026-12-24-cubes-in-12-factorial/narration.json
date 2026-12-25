@@ -1,0 +1,164 @@
+{
+ "title": "Cubes Inside Twelve Factorial | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twelve factorial is over four hundred million. Which perfect cubes divide it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Twelve with an exclamation mark is called twelve factorial.",
+    "It means one times two times three, all the way up to times twelve.",
+    "How many positive perfect cubes divide twelve factorial?",
+    "Is it four, six, eight, nine, or twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A perfect cube is a whole number used three times, like two times two times two, eight.",
+    "One is a perfect cube too, and it divides every whole number. So one counts."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: count the primes",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's break twelve factorial into primes. Twos first: they come only from the even numbers.",
+    "Two has one, four has two, six has one, eight has three, ten has one, and twelve has two.",
+    "One plus two plus one plus three plus one plus two. That's ten twos!",
+    "Now the threes. Three has one, six has one, nine has two, and twelve has one. That's five threes.",
+    "Five and ten each have a five, so that's two fives. Seven and eleven show up just once each."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "In a perfect cube, the primes split into three equal groups, one for each copy of the number.",
+    "So each prime is used a multiple of three times.",
+    "We have ten twos. A cube can use zero, three, six or nine of them. Four choices.",
+    "We have five threes. A cube can use zero or three of them. Six is too many. Two choices.",
+    "Two fives, one seven and one eleven can't make a group of three. So a cube uses none of those.",
+    "Four times two gives…",
+    "Eight cubes!",
+    "That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: list the roots",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Every perfect cube is some whole number, cubed. Call that number the root.",
+    "Cubing uses each prime three times as often. Three twos in the root make nine. That fits. Four make twelve. Too many.",
+    "One three in the root makes three in the cube. That fits. Two would make six. Too many.",
+    "Even one five in the root would make three. We have only two. Seven and eleven fail the same way.",
+    "Three twos and one three multiply to twenty-four. So the root can be any divisor of twenty-four.",
+    "Those are one, two, three, four, six, eight, twelve and twenty-four. Eight roots, so eight cubes again!",
+    "When would you pick this one? When the biggest root is small, so its factors are quick to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, four, counts only the choices for the twos. It misses twenty-seven, for example.",
+    "Choice E, twelve, lets a cube use six threes. But twelve factorial has only five.",
+    "Choice B, six, is what you'd get if you counted just a single two in each even number.",
+    "That finds only six twos, so three choices instead of four. But eight alone holds three twos!",
+    "Choice D, nine, is what you'd get if you also counted one hundred twenty-five. That needs three fives, and we have two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: sixteen factorial",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Go all the way up to times sixteen. How many perfect cubes divide sixteen factorial?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Start with the ten twos from twelve factorial. Fourteen adds one, and sixteen adds four. That's fifteen twos.",
+    "Fifteen adds one three and one five. So now we have six threes and three fives.",
+    "Twos: zero, three, six, nine, twelve or fifteen. Six choices.",
+    "Threes: zero, three or six. Three choices. Fives: zero or three. Two choices.",
+    "Fourteen adds a second seven, but that's still not three. Eleven and thirteen show up just once.",
+    "Six times three times two gives…",
+    "Thirty-six cubes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: count each prime, then use it in groups of three.",
+    "Count the choices for each prime, don't forget zero, and multiply.",
+    "Factorials look scary, but inside they're just a pile of primes. Keep on counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "It means one times two times three, all the way up to times twelve.": "It means 1 × 2 × 3, all the way up to times 12.",
+  "A perfect cube is a whole number used three times, like two times two times two, eight.": "A perfect cube is a whole number used three times, like 2 × 2 × 2 = 8.",
+  "One is a perfect cube too, and it divides every whole number. So one counts.": "1 is a perfect cube too, and it divides every whole number. So 1 counts.",
+  "Two has one, four has two, six has one, eight has three, ten has one, and twelve has two.": "2 has one, 4 has two, 6 has one, 8 has three, 10 has one, and 12 has two.",
+  "One plus two plus one plus three plus one plus two. That's ten twos!": "1 + 2 + 1 + 3 + 1 + 2. That's ten twos!",
+  "Now the threes. Three has one, six has one, nine has two, and twelve has one. That's five threes.": "Now the 3s. 3 has one, 6 has one, 9 has two, and 12 has one. That's five 3s.",
+  "Five and ten each have a five, so that's two fives. Seven and eleven show up just once each.": "5 and 10 each have a 5, so that's two 5s. 7 and 11 show up just once each.",
+  "In a perfect cube, the primes split into three equal groups, one for each copy of the number.": "In a perfect cube, the primes split into 3 equal groups, one for each copy of the number.",
+  "We have ten twos. A cube can use zero, three, six or nine of them. Four choices.": "We have ten 2s. A cube can use 0, 3, 6 or 9 of them. 4 choices.",
+  "We have five threes. A cube can use zero or three of them. Six is too many. Two choices.": "We have five 3s. A cube can use 0 or 3 of them. 6 is too many. 2 choices.",
+  "Two fives, one seven and one eleven can't make a group of three. So a cube uses none of those.": "Two 5s, one 7 and one 11 can't make a group of three. So a cube uses none of those.",
+  "Four times two gives…": "4 × 2 gives…",
+  "One three in the root makes three in the cube. That fits. Two would make six. Too many.": "One 3 in the root makes 3 in the cube. That fits. Two would make 6. Too many.",
+  "Three twos and one three multiply to twenty-four. So the root can be any divisor of twenty-four.": "Three 2s and one 3 multiply to 24. So the root can be any divisor of 24.",
+  "Those are one, two, three, four, six, eight, twelve and twenty-four. Eight roots, so eight cubes again!": "Those are 1, 2, 3, 4, 6, 8, 12 and 24. 8 roots, so 8 cubes again!",
+  "Choice A, four, counts only the choices for the twos. It misses twenty-seven, for example.": "Choice A, 4, counts only the choices for the 2s. It misses 27, for example.",
+  "Choice E, twelve, lets a cube use six threes. But twelve factorial has only five.": "Choice E, 12, lets a cube use six 3s. But 12 factorial has only five.",
+  "Choice B, six, is what you'd get if you counted just a single two in each even number.": "Choice B, 6, is what you'd get if you counted just a single 2 in each even number.",
+  "That finds only six twos, so three choices instead of four. But eight alone holds three twos!": "That finds only six 2s, so 3 choices instead of 4. But 8 alone holds three twos!",
+  "Choice D, nine, is what you'd get if you also counted one hundred twenty-five. That needs three fives, and we have two.": "Choice D, 9, is what you'd get if you also counted 125. That needs three 5s, and we have two.",
+  "Start with the ten twos from twelve factorial. Fourteen adds one, and sixteen adds four. That's fifteen twos.": "Start with the ten 2s from 12 factorial. 14 adds one, and 16 adds four. That's fifteen 2s.",
+  "Fifteen adds one three and one five. So now we have six threes and three fives.": "15 adds one 3 and one 5. So now we have six 3s and three 5s.",
+  "Twos: zero, three, six, nine, twelve or fifteen. Six choices.": "2s: 0, 3, 6, 9, 12 or 15. 6 choices.",
+  "Threes: zero, three or six. Three choices. Fives: zero or three. Two choices.": "3s: 0, 3 or 6. 3 choices. 5s: 0 or 3. 2 choices.",
+  "Fourteen adds a second seven, but that's still not three. Eleven and thirteen show up just once.": "14 adds a second 7, but that's still not three. 11 and 13 show up just once.",
+  "Six times three times two gives…": "6 × 3 × 2 gives…",
+  "Cubing uses each prime three times as often. Three twos in the root make nine. That fits. Four make twelve. Too many.": "Cubing uses each prime 3 times as often. Three 2s make 9. That fits. Four make 12. Too many.",
+  "Welcome back! Let's break twelve factorial into primes. Twos first: they come only from the even numbers.": "Welcome back! Let's break 12 factorial into primes. 2s first: they come only from the even numbers.",
+  "Even one five in the root would make three. We have only two. Seven and eleven fail the same way.": "Even one 5 in the root would make 3. We have only two. 7 and 11 fail the same way."
+ }
+}

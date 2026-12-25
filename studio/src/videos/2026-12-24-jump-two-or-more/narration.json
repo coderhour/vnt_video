@@ -1,0 +1,165 @@
+{
+ "title": "Digits That Jump by 2 or More: How Many? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One, four, seven. Every digit takes a big jump up!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many three-digit numbers have each digit at least two larger than the digit to its left?",
+    "Like one, four, seven. In this AMC 8-style puzzle, is it twenty, thirty-five, fifty-six, eighty-four, or one hundred twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "At least two larger means a jump of two or more. So two, four, nine works.",
+    "But two, three, nine fails. From two to three is a jump of just one.",
+    "The first digit can't be zero, and the others are larger. So all three digits come from one to nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: fix the middle digit",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the numbers by their middle digit, because both jumps touch it.",
+    "The left digit is at least two smaller. The right digit is at least two larger.",
+    "A middle of one or two leaves nothing for the left. And eight or nine leaves nothing for the right.",
+    "So the middle digit goes from three to seven."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1,
+   "lines": [
+    "Middle three. Left: only one. Right: five to nine, that's five choices. One times five is five.",
+    "Middle four. Left: one or two. Right: six to nine. Two times four is eight.",
+    "Middle five. Left: one to three. Right: seven to nine. Three times three is nine.",
+    "Middle six. Left: one to four. Right: eight or nine. Four times two is eight.",
+    "Middle seven. Left: one to five. Right: only nine. Five times one is five.",
+    "Now add them up: five, eight, nine, eight and five. That makes…",
+    "Thirty-five numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: squeeze the jumps",
+   "hold": 0.6,
+   "lines": [
+    "Here's a clever trick: squeeze the extra space out of the jumps.",
+    "Keep the first digit. Take one away from the second digit, and two away from the third.",
+    "One, four, seven turns into one, three, five. And two, four, nine turns into two, three, seven.",
+    "Each jump shrinks by one. So now a jump of one is enough: the digits just have to climb.",
+    "The last digit was at most nine, so now it's at most seven.",
+    "And we can undo it: add the one and the two back. So we just pick three different digits from one to seven."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "Seven choices, then six, then five: two hundred ten ways to pick them in order.",
+    "But each set of three has six orders, and only one climbs. Two hundred ten over six is thirty-five again!",
+    "When would you pick this one? When the numbers get longer, and one middle digit isn't enough."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice A, twenty, is what you'd get if you never used a nine. But one, four, nine is a good number!",
+    "Choice C, fifty-six, is what you'd get if you let the second jump be as small as one.",
+    "Then one, four, five sneaks in. But from four to five is a jump of just one.",
+    "Choice D, eighty-four, forgets the jumps. It counts all climbing numbers, even one, two, three.",
+    "Choice E, one hundred twenty, also lets in the zero. But zero, one, two is not a three-digit number."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: bigger jumps",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now each digit is at least three larger than the digit to its left, like one, four, eight.",
+    "How many three-digit numbers work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Bigger jumps: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Sort by the middle digit again. It needs room for a jump of three on both sides: four, five or six.",
+    "Middle four. Left: only one. Right: seven, eight or nine. Three numbers.",
+    "Middle five. Left: one or two. Right: eight or nine. Two times two is four numbers.",
+    "Middle six. Left: one, two or three. Right: only nine. Three numbers.",
+    "Three plus four plus three makes…",
+    "Ten numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: squeeze out the jumps, and a jumping rule turns into a plain climbing rule.",
+    "Or fix the middle digit, and multiply the choices on its two sides.",
+    "Keep on jumping, and I'll see you at the next puzzle!"
+   ]
+  }
+ ],
+ "captions": {
+  "One, four, seven. Every digit takes a big jump up!": "1, 4, 7. Every digit takes a big jump up!",
+  "Like one, four, seven. In this AMC 8-style puzzle, is it twenty, thirty-five, fifty-six, eighty-four, or one hundred twenty?": "Like 147. In this AMC 8-style puzzle, is it 20, 35, 56, 84, or 120?",
+  "At least two larger means a jump of two or more. So two, four, nine works.": "At least 2 larger means a jump of 2 or more. So 249 works.",
+  "But two, three, nine fails. From two to three is a jump of just one.": "But 239 fails. From 2 to 3 is a jump of just 1.",
+  "The first digit can't be zero, and the others are larger. So all three digits come from one to nine.": "The first digit can't be 0, and the others are larger. So all 3 digits come from 1 to 9.",
+  "A middle of one or two leaves nothing for the left. And eight or nine leaves nothing for the right.": "A middle of 1 or 2 leaves nothing for the left. And 8 or 9 leaves nothing for the right.",
+  "Middle three. Left: only one. Right: five to nine, that's five choices. One times five is five.": "Middle 3. Left: only 1. Right: 5 to 9, that's 5 choices. 1 × 5 is 5.",
+  "Middle four. Left: one or two. Right: six to nine. Two times four is eight.": "Middle 4. Left: 1 or 2. Right: 6 to 9. 2 × 4 is 8.",
+  "Middle five. Left: one to three. Right: seven to nine. Three times three is nine.": "Middle 5. Left: 1 to 3. Right: 7 to 9. 3 × 3 is 9.",
+  "Middle six. Left: one to four. Right: eight or nine. Four times two is eight.": "Middle 6. Left: 1 to 4. Right: 8 or 9. 4 × 2 is 8.",
+  "Middle seven. Left: one to five. Right: only nine. Five times one is five.": "Middle 7. Left: 1 to 5. Right: only 9. 5 × 1 is 5.",
+  "Keep the first digit. Take one away from the second digit, and two away from the third.": "Keep the first digit. Take 1 away from the second digit, and 2 away from the third.",
+  "One, four, seven turns into one, three, five. And two, four, nine turns into two, three, seven.": "147 turns into 135. And 249 turns into 237.",
+  "Each jump shrinks by one. So now a jump of one is enough: the digits just have to climb.": "Each jump shrinks by 1. So now a jump of 1 is enough: the digits just have to climb.",
+  "And we can undo it: add the one and the two back. So we just pick three different digits from one to seven.": "And we can undo it: add the 1 and the 2 back. So we just pick 3 different digits from 1 to 7.",
+  "Choice A, twenty, is what you'd get if you never used a nine. But one, four, nine is a good number!": "Choice A, 20, is what you'd get if you never used a 9. But 149 is a good number!",
+  "Then one, four, five sneaks in. But from four to five is a jump of just one.": "Then 145 sneaks in. But from 4 to 5 is a jump of just 1.",
+  "Choice D, eighty-four, forgets the jumps. It counts all climbing numbers, even one, two, three.": "Choice D, 84, forgets the jumps. It counts all climbing numbers, even 123.",
+  "Choice E, one hundred twenty, also lets in the zero. But zero, one, two is not a three-digit number.": "Choice E, 120, also lets in the 0. But 012 is not a 3-digit number.",
+  "Your turn! Now each digit is at least three larger than the digit to its left, like one, four, eight.": "Your turn! Now each digit is at least 3 larger than the digit to its left, like 148.",
+  "Middle four. Left: only one. Right: seven, eight or nine. Three numbers.": "Middle 4. Left: only 1. Right: 7, 8 or 9. 3 numbers.",
+  "Middle five. Left: one or two. Right: eight or nine. Two times two is four numbers.": "Middle 5. Left: 1 or 2. Right: 8 or 9. 2 × 2 is 4 numbers.",
+  "Middle six. Left: one, two or three. Right: only nine. Three numbers.": "Middle 6. Left: 1, 2 or 3. Right: only 9. 3 numbers.",
+  "But each set of three has six orders, and only one climbs. Two hundred ten over six is thirty-five again!": "But each set of 3 has 6 orders, and only one climbs. 210 over 6 is 35 again!"
+ }
+}

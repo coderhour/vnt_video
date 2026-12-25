@@ -1,0 +1,155 @@
+{
+ "title": "Two Smudged Digits: Find A + B | AMC 8 Divisibility",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A and B are digits, so each one is a whole number from zero to nine.": "A and B are digits, so each one is a whole number from 0 to 9.",
+  "Could another multiple start that way? One step down is four thousand six hundred fifty-three.": "Could another multiple start that way? One step down is 4,653.",
+  "One step up is four thousand eight hundred fifty-one. Both miss, so our number is the only one.": "One step up is 4,851. Both miss, so our number is the only one.",
+  "Here's our AMC 8-style question. A four-digit number reads four, seven, A, B.": "Here's our AMC 8-style question. A four-digit number reads 47AB.",
+  "Welcome back! Let's cut the number into two blocks: forty-seven, and the block A B.": "Welcome back! Let's cut the number into two blocks: 47, and the block AB.",
+  "The first block counts hundreds. So our number is forty-seven hundreds, plus A B.": "The first block counts hundreds. So our number is 47 hundreds, plus AB.",
+  "Now the key. One hundred is ninety-nine plus one.": "Now the key. 100 is 99 plus 1.",
+  "So each hundred is one full ninety-nine, with one left over.": "So each hundred is one full 99, with 1 left over.",
+  "Forty-seven hundreds give forty-seven full ninety-nines, and forty-seven left over.": "47 hundreds give 47 full 99s, and 47 left over.",
+  "So what's left to split up? That forty-seven, plus the block A B.": "So what's left to split up? That 47, plus the block AB.",
+  "How big can it be? A B is at most ninety-nine, so the total is at most one hundred forty-six.": "How big can it be? AB is at most 99, so the total is at most 146.",
+  "It's at least forty-seven, so it isn't zero. And two ninety-nines are one hundred ninety-eight, too big.": "It's at least 47, so it isn't 0. And two 99s are 198, too big.",
+  "So the total is exactly ninety-nine. Take away forty-seven, and A B is fifty-two.": "So the total is exactly 99. Take away 47, and AB is 52.",
+  "Ninety-nine is one less than a hundred. So forty-eight ninety-nines are forty-eight hundreds, minus forty-eight.": "99 is one less than 100. So forty-eight 99s are 48 hundreds, minus 48.",
+  "Four thousand eight hundred minus forty-eight is four thousand seven hundred fifty-two. It starts with forty-seven, just as we need.": "4,800 minus 48 is 4,752. It starts with 47, just as we need.",
+  "The blocks are A B and fifteen. Together they must make a multiple of ninety-nine.": "The blocks are AB and 15. Together they must make a multiple of 99.",
+  "A B is at least ten and at most ninety-nine. So the total is between twenty-five and one hundred fourteen.": "AB is at least 10 and at most 99. So the total is between 25 and 114.",
+  "That leaves only ninety-nine. Take away fifteen, and A B is eighty-four. So A plus B is…": "That leaves only 99. Take away 15, and AB is 84. So A plus B is…",
+  "Your turn! This time the front is missing: A, B, one, five.": "Your turn! This time the front is missing: AB15.",
+  "Divisible by ninety-nine means it splits into ninety-nines with nothing left over.": "Divisible by 99 means it splits into 99s with nothing left over.",
+  "Choice D hides a sneaky one: four thousand seven hundred seventy-four is eleven times four hundred thirty-four.": "Choice D hides a sneaky one: 4,774 is 11 times 434."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This number lost its last two digits. Can you win them back?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's our AMC 8-style question. A four-digit number reads four, seven, A, B.",
+    "It's divisible by ninety-nine. What is A plus B?",
+    "Is it five, seven, nine, eleven, or thirteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A and B are digits, so each one is a whole number from zero to nine.",
+    "Divisible by ninety-nine means it splits into ninety-nines with nothing left over."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: two-digit blocks",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's cut the number into two blocks: forty-seven, and the block A B.",
+    "The first block counts hundreds. So our number is forty-seven hundreds, plus A B.",
+    "Now the key. One hundred is ninety-nine plus one.",
+    "So each hundred is one full ninety-nine, with one left over.",
+    "Forty-seven hundreds give forty-seven full ninety-nines, and forty-seven left over."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1,
+   "lines": [
+    "So what's left to split up? That forty-seven, plus the block A B.",
+    "This total must be a multiple of ninety-nine, or something would be left over.",
+    "How big can it be? A B is at most ninety-nine, so the total is at most one hundred forty-six.",
+    "It's at least forty-seven, so it isn't zero. And two ninety-nines are one hundred ninety-eight, too big.",
+    "So the total is exactly ninety-nine. Take away forty-seven, and A B is fifty-two.",
+    "That makes A five and B two. So A plus B is…",
+    "It's seven. That's choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: just under the hundreds",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: build multiples of ninety-nine from hundreds.",
+    "Ninety-nine is one less than a hundred. So forty-eight ninety-nines are forty-eight hundreds, minus forty-eight.",
+    "Four thousand eight hundred minus forty-eight is four thousand seven hundred fifty-two. It starts with forty-seven, just as we need.",
+    "Could another multiple start that way? One step down is four thousand six hundred fifty-three.",
+    "One step up is four thousand eight hundred fifty-one. Both miss, so our number is the only one.",
+    "Five plus two is seven. Same answer!",
+    "When would you pick this one? When you already know the front of the number."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now the wrong choices. Ninety-nine is nine times eleven, so our number must pass the nine test too.",
+    "All four digits must add to a multiple of nine. Four plus seven is already eleven.",
+    "Choice C, nine, is what you'd get if you added only A and B, and forgot the four and the seven.",
+    "With all four digits, nine makes twenty. Five makes sixteen, eleven makes twenty-two, and thirteen makes twenty-four.",
+    "None of those is a multiple of nine. With A plus B equal to seven, the total is eighteen. That one is!",
+    "Choice D hides a sneaky one: four thousand seven hundred seventy-four is eleven times four hundred thirty-four.",
+    "It passes the eleven test, but its digits add to twenty-two. Ninety-nine needs nine AND eleven."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This time the front is missing: A, B, one, five.",
+    "It's a four-digit number, and it's divisible by ninety-nine. What is A plus B?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1,
+   "lines": [
+    "The blocks are A B and fifteen. Together they must make a multiple of ninety-nine.",
+    "A B is at least ten and at most ninety-nine. So the total is between twenty-five and one hundred fourteen.",
+    "That leaves only ninety-nine. Take away fifteen, and A B is eighty-four. So A plus B is…",
+    "It's twelve. Nicely done!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: to test for ninety-nine, cut the number into two-digit blocks from the right, and add them.",
+    "If the blocks add up to a multiple of ninety-nine, the whole number is one too.",
+    "Now no smudge can stop you. See you at the next puzzle!"
+   ]
+  }
+ ]
+}

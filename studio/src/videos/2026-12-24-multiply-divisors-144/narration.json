@@ -1,0 +1,169 @@
+{
+ "title": "Multiply Every Divisor of 144 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The product equals two to the x, times three to the y. What is x plus y?": "The product equals 2ˣ × 3ʸ. What is x + y?",
+  "So we need two counts: how many twos, and how many threes, hide in that giant product.": "So we need two counts: how many 2s, and how many 3s, hide in that giant product.",
+  "The letter x counts the twos, the letter y counts the threes, and then we add them.": "The letter x counts the 2s, the letter y counts the 3s, and then we add them.",
+  "Welcome back! First, split one hundred forty-four into primes. Sixteen times nine: two to the fourth, times three squared.": "Welcome back! First, split 144 into primes. 16 × 9: 2⁴ × 3².",
+  "So every factor uses zero to four twos: five choices. And zero to two threes: three choices.": "So every factor uses 0 to 4 twos: 5 choices. And 0 to 2 threes: 3 choices.",
+  "Let's make a table. The twos go across: one, two, four, eight, sixteen. The threes go down: times one, three, nine.": "Let's make a table. Across: 1, 2, 4, 8, 16. Down: times 1, 3, 9.",
+  "Row by row: one, two, four, eight, sixteen. Then three, six, twelve, twenty-four, forty-eight.": "Row by row: 1, 2, 4, 8, 16. Then 3, 6, 12, 24, 48.",
+  "Now count the twos in the whole product. Look down one column at a time.": "Now count the 2s in the whole product. Look down one column at a time.",
+  "The numbers in column one have no twos. In column two, it's one each. Then two each, three each, and four each.": "The numbers in column 1 have no 2s. In column 2, it's one each. Then two, three, and four each.",
+  "Zero plus one plus two plus three plus four is ten. Each column holds three numbers, so that's thirty twos.": "0 + 1 + 2 + 3 + 4 = 10. Each column holds 3 numbers, so that's 30 twos.",
+  "Same idea for the threes, row by row. Top row: no threes. Middle row: one each. Bottom row: two each.": "Same idea for the 3s, row by row. Top row: no 3s. Middle row: one each. Bottom row: two each.",
+  "Zero plus one plus two is three. Each row holds five numbers, so that's fifteen threes.": "0 + 1 + 2 = 3. Each row holds 5 numbers, so that's 15 threes.",
+  "So x plus y is thirty plus fifteen.": "So x + y = 30 + 15.",
+  "One and one hundred forty-four. Two and seventy-two. Three and forty-eight. Four and thirty-six.": "1 and 144. 2 and 72. 3 and 48. 4 and 36.",
+  "Six and twenty-four. Eight and eighteen. Nine and sixteen.": "6 and 24. 8 and 18. 9 and 16.",
+  "Each pair is worth two twelves. Seven pairs make fourteen twelves, plus the one alone: twelve to the fifteenth.": "Each pair is worth two 12s. 7 pairs make fourteen 12s, plus the one alone: 12¹⁵.",
+  "Twelve is two squared times three. So that's two to the thirtieth, times three to the fifteenth. Same counts!": "12 = 2² × 3. So 12¹⁵ = 2³⁰ × 3¹⁵. Same counts!",
+  "Choice A, six, is what you'd get if you used one hundred forty-four itself: four twos and two threes.": "Choice A, 6, is what you'd get if you used 144 itself: four 2s and two 3s.",
+  "Choice E, ninety, is what you'd get from one hundred forty-four to the fifteenth, one for every factor.": "Choice E, 90, is what you'd get from 144¹⁵, one 144 for every factor.",
+  "The product equals two to the x, times five to the y. Now what is x plus y?": "The product equals 2ˣ × 5ʸ. Now what is x + y?",
+  "One hundred is two squared times five squared. So the table has three columns and three rows.": "100 = 2² × 5². So the table has 3 columns and 3 rows.",
+  "The twos: zero plus one plus two is three, times three rows. That's nine.": "The 2s: 0 + 1 + 2 = 3, times 3 rows. That's 9.",
+  "The fives work the same way: nine more.": "The 5s work the same way: 9 more.",
+  "Check with pairs: four pairs, plus ten alone, make nine tens. Each ten has one two and one five.": "Check with pairs: 4 pairs, plus 10 alone, make nine 10s. Each 10 has one 2 and one 5.",
+  "Or build a table, and count the twos column by column and the threes row by row.": "Or build a table, and count the 2s column by column and the 3s row by row.",
+  "That's seven pairs. Twelve is its own partner: twelve times twelve. That makes all fifteen factors.": "That's 7 pairs. 12 is its own partner: 12 × 12. That makes all 15 factors.",
+  "Now the traps. Choice C, thirty, counts only the twos. Choice B, fifteen, only the threes. We need both.": "Now the traps. Choice C, 30, counts only the 2s. Choice B, 15, only the 3s. We need both."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Multiply every divisor of one hundred forty-four. What's hiding inside?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Multiply all the positive divisors of one hundred forty-four together.",
+    "The product equals two to the x, times three to the y. What is x plus y?",
+    "Is it six, fifteen, thirty, forty-five, or ninety?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Divisors are just factors: the numbers that go into one hundred forty-four with nothing left over.",
+    "So we need two counts: how many twos, and how many threes, hide in that giant product.",
+    "The letter x counts the twos, the letter y counts the threes, and then we add them."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "chapter": "Solution 1: a table of factors",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, split one hundred forty-four into primes. Sixteen times nine: two to the fourth, times three squared.",
+    "So every factor uses zero to four twos: five choices. And zero to two threes: three choices.",
+    "Let's make a table. The twos go across: one, two, four, eight, sixteen. The threes go down: times one, three, nine.",
+    "Row by row: one, two, four, eight, sixteen. Then three, six, twelve, twenty-four, forty-eight.",
+    "Then nine, eighteen, thirty-six, seventy-two, one hundred forty-four.",
+    "Five columns times three rows: fifteen factors, and each one shows up exactly once."
+   ]
+  },
+  {
+   "id": "sol1-twos",
+   "hold": 0.6,
+   "lines": [
+    "Now count the twos in the whole product. Look down one column at a time.",
+    "The numbers in column one have no twos. In column two, it's one each. Then two each, three each, and four each.",
+    "Zero plus one plus two plus three plus four is ten. Each column holds three numbers, so that's thirty twos."
+   ]
+  },
+  {
+   "id": "sol1-threes",
+   "hold": 1.2,
+   "lines": [
+    "Same idea for the threes, row by row. Top row: no threes. Middle row: one each. Bottom row: two each.",
+    "Zero plus one plus two is three. Each row holds five numbers, so that's fifteen threes.",
+    "So x plus y is thirty plus fifteen.",
+    "It's forty-five. Choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair them up",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Factors come in partners that multiply to one hundred forty-four.",
+    "One and one hundred forty-four. Two and seventy-two. Three and forty-eight. Four and thirty-six.",
+    "Six and twenty-four. Eight and eighteen. Nine and sixteen.",
+    "That's seven pairs. Twelve is its own partner: twelve times twelve. That makes all fifteen factors.",
+    "Each pair is worth two twelves. Seven pairs make fourteen twelves, plus the one alone: twelve to the fifteenth.",
+    "Twelve is two squared times three. So that's two to the thirtieth, times three to the fifteenth. Same counts!",
+    "Pick this way when the number is a perfect square: everything turns into its square root."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice C, thirty, counts only the twos. Choice B, fifteen, only the threes. We need both.",
+    "Choice A, six, is what you'd get if you used one hundred forty-four itself: four twos and two threes.",
+    "But that's just one factor. We need all fifteen, multiplied together.",
+    "Choice E, ninety, is what you'd get from one hundred forty-four to the fifteenth, one for every factor.",
+    "But it takes a pair of factors to make one hundred forty-four, so that counts everything twice."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: divisors of 100",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Multiply all the positive divisors of one hundred.",
+    "The product equals two to the x, times five to the y. Now what is x plus y?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Divisors of 100: the answer",
+   "hold": 1.2,
+   "lines": [
+    "One hundred is two squared times five squared. So the table has three columns and three rows.",
+    "The twos: zero plus one plus two is three, times three rows. That's nine.",
+    "The fives work the same way: nine more.",
+    "Check with pairs: four pairs, plus ten alone, make nine tens. Each ten has one two and one five.",
+    "Nine plus nine is…",
+    "Eighteen. Great counting!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Factors pair up to make the number. In a perfect square, the square root is left alone.",
+    "Or build a table, and count the twos column by column and the threes row by row.",
+    "Now pick a square number of your own and try it. See you next time!"
+   ]
+  }
+ ]
+}

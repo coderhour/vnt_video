@@ -1,0 +1,147 @@
+{
+ "title": "Cut 8 Factorial to a Cube | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "It means one times two times three, all the way up to times eight.": "It means 1 times 2 times 3, all the way up to times 8.",
+  "Now count the twos. Two has one, four has two, six has one, and eight has three.": "Now count the twos. 2 has 1, 4 has 2, 6 has 1, and 8 has 3.",
+  "One plus two plus one plus three. That's seven twos!": "1 + 2 + 1 + 3. That's 7 twos!",
+  "Now the threes. Three has one, and six has one. That's two threes.": "Now the threes. 3 has 1, and 6 has 1. That's 2 threes.",
+  "We have seven twos. The biggest multiple of three that fits is six, so one two goes out.": "We have 7 twos. The biggest multiple of 3 that fits is 6, so one 2 goes out.",
+  "Two threes aren't enough for a group of three. One five and one seven aren't either. They all go out.": "2 threes aren't enough for a group of 3. One 5 and one 7 aren't either. They all go out.",
+  "Choice B, two hundred ten, takes out just one three. The other three is left alone.": "Choice B, 210, takes out just one 3. The other 3 is left alone.",
+  "Choice E, one thousand two hundred sixty, takes out two twos instead of one. That leaves five twos, and five isn't a multiple of three.": "Choice E, 1260, takes out 2 twos instead of 1. That leaves 5 twos, and 5 isn't a multiple of 3.",
+  "So now there are eight twos, four threes, two fives and one seven.": "So now there are 8 twos, 4 threes, 2 fives and one 7.",
+  "Keep six twos and three threes. So two twos and one three go out.": "Keep 6 twos and 3 threes. So 2 twos and one 3 go out.",
+  "Two fives and one seven aren't enough for a group of three, so they all go out.": "2 fives and one 7 aren't enough for a group of 3, so they all go out."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Divide eight factorial by the right number, and a cube pops out."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Let's read the question. Eight with an exclamation mark is called eight factorial.",
+    "It means one times two times three, all the way up to times eight.",
+    "What is the smallest positive integer n, such that eight factorial over n is a perfect cube?",
+    "Here are the five choices. Take a good look.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 1,
+   "lines": [
+    "A perfect cube is a whole number times itself, times itself again, like eight, or one thousand.",
+    "Dividing takes factors out. What's left must be a cube, and n must be as small as possible."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: count the primes",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's break eight factorial into primes, its building blocks.",
+    "Now count the twos. Two has one, four has two, six has one, and eight has three.",
+    "One plus two plus one plus three. That's seven twos!",
+    "Now the threes. Three has one, and six has one. That's two threes.",
+    "Five and seven show up just once each."
+   ]
+  },
+  {
+   "id": "sol1-cut",
+   "hold": 1,
+   "lines": [
+    "In a perfect cube, the primes split into three equal sets, one for each copy of the number.",
+    "So each prime is used a multiple of three times. Zero is fine too.",
+    "We have seven twos. The biggest multiple of three that fits is six, so one two goes out.",
+    "Two threes aren't enough for a group of three. One five and one seven aren't either. They all go out.",
+    "So n is two times nine times five times seven.",
+    "That's six hundred thirty, Choice D!",
+    "Six twos are left: sixty-four, which is four times four times four. We kept all we could, so n is smallest."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: find the biggest cube",
+   "hold": 1.2,
+   "lines": [
+    "Here's a second way. A smaller n leaves a bigger cube. So let's find the biggest one that fits.",
+    "Say the cube is some number, times itself, times itself again. Call that number the root.",
+    "A three in the root puts three threes in the cube, and we have only two. A five or a seven fails the same way.",
+    "So the root is made of twos. Root four uses six twos, which fits. Root eight needs nine. Too many!",
+    "So the biggest cube is sixty-four. Eight factorial is forty thousand three hundred twenty.",
+    "Divide by eight, then by eight again, and you get six hundred thirty once more.",
+    "When would you pick this one? When only a few cubes can fit."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now the traps. Choice A, seventy, takes out a two, the five and the seven, but forgets the threes.",
+    "That leaves five hundred seventy-six, twenty-four times twenty-four. It's a square, not a cube!",
+    "Choice B, two hundred ten, takes out just one three. The other three is left alone.",
+    "Choice C, three hundred fifteen, forgets the twos. All seven stay, and seven isn't a multiple of three.",
+    "Choice E, one thousand two hundred sixty, takes out two twos instead of one. That leaves five twos, and five isn't a multiple of three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Go all the way up to times ten.",
+    "What is the smallest positive integer n, such that ten factorial over n is a perfect cube?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1,
+   "lines": [
+    "Nine adds two threes. Ten adds a two and a five.",
+    "So now there are eight twos, four threes, two fives and one seven.",
+    "Keep six twos and three threes. So two twos and one three go out.",
+    "Two fives and one seven aren't enough for a group of three, so they all go out.",
+    "So n is four times three times twenty-five times seven.",
+    "The number is two thousand one hundred.",
+    "Check: sixty-four times twenty-seven is left. That's twelve times twelve times twelve, a cube!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: in a perfect cube, each prime is used a multiple of three times.",
+    "Keep the biggest multiple of three you can, and divide out the rest.",
+    "Go find a cube hiding in a big number, and I'll see you next time!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "title": "Roll 3 Dice: Is 4 the Biggest? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Roll three dice, and keep the biggest. Will it be a four?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Three fair six-sided dice are rolled.",
+    "What is the probability that the largest number rolled is exactly four?",
+    "Is it one over eight, one over six, thirty-seven over two hundred sixteen, eight over twenty-seven, or ninety-one over two hundred sixteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Largest exactly four means two things: at least one die shows a four, and no die goes higher.",
+    "So one, four, two works. But four, six, one does not, because the six is larger."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-atmost",
+   "chapter": "Solution 1: count, then subtract",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Each die has six faces: six times six times six is two hundred sixteen equally likely rolls.",
+    "First, let every die be four or less. That's four choices for each die.",
+    "Four times four times four is sixty-four rolls."
+   ]
+  },
+  {
+   "id": "sol1-subtract",
+   "hold": 0.8,
+   "lines": [
+    "No die goes above four now. But some of these rolls have no four at all, like three, one, two.",
+    "So take those out. Every die is three or less: three times three times three, twenty-seven rolls.",
+    "Sixty-four minus twenty-seven leaves thirty-seven. Each one has a four, and nothing higher.",
+    "Thirty-seven over two hundred sixteen. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: how many fours?",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. Split the good rolls by how many dice show a four.",
+    "Exactly one four: any of the three dice can show it. The other two show one, two or three.",
+    "So three dice to choose, times three, times three. That's twenty-seven rolls.",
+    "Exactly two fours: three ways to choose the other die, times three numbers for it. Nine rolls.",
+    "Three fours: just one roll.",
+    "Twenty-seven plus nine plus one is thirty-seven. It matches!",
+    "The first way is great with lots of dice. You only need two counts and one subtraction."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now the traps. Choice A, one over eight, is twenty-seven out of two hundred sixteen.",
+    "Those are the rolls where every die is three or less. None of them has a four.",
+    "Choice B, one over six, is the chance that ONE die shows a four. But here we roll three dice.",
+    "Choice D, eight over twenty-seven, is sixty-four out of two hundred sixteen. It skips the subtraction.",
+    "So it still counts rolls like three, one, two, where the largest is only three.",
+    "Choice E, ninety-one over two hundred sixteen, is the chance that at least one die shows a four.",
+    "That lets in rolls like four, six, one, where the largest is six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Roll three fair six-sided dice again, but this time look at the SMALLEST number.",
+    "What is the probability that the smallest number rolled is exactly two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! First, let every die be two or more. That's five choices for each die.",
+    "Five times five times five is one hundred twenty-five rolls.",
+    "Now take out the rolls with no two. Every die is three or more: four times four times four, sixty-four.",
+    "One hundred twenty-five minus sixty-four leaves sixty-one good rolls.",
+    "Sixty-one over two hundred sixteen. Brilliant!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: to get largest exactly four, count four or less, then subtract three or less.",
+    "It works for any largest number: count everything up to it, then take away everything below it.",
+    "Roll three dice a few times and watch the biggest one. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Is it one over eight, one over six, thirty-seven over two hundred sixteen, eight over twenty-seven, or ninety-one over two hundred sixteen?": "Is it 1/8, 1/6, 37/216, 8/27, or 91/216?",
+  "Thirty-seven over two hundred sixteen. That's choice C!": "37/216. That's choice C!",
+  "Exactly one four: any of the three dice can show it. The other two show one, two or three.": "Exactly one 4: any of the 3 dice can show it. The other 2 show 1, 2 or 3.",
+  "Exactly two fours: three ways to choose the other die, times three numbers for it. Nine rolls.": "Exactly two 4s: 3 ways to choose the other die, times 3 numbers for it. 9 rolls.",
+  "Three fours: just one roll.": "Three 4s: just 1 roll.",
+  "Twenty-seven plus nine plus one is thirty-seven. It matches!": "27 plus 9 plus 1 is 37. It matches!",
+  "Now the traps. Choice A, one over eight, is twenty-seven out of two hundred sixteen.": "Now the traps. Choice A, 1/8, is 27 out of 216.",
+  "Choice B, one over six, is the chance that ONE die shows a four. But here we roll three dice.": "Choice B, 1/6, is the chance that ONE die shows a 4. But here we roll 3 dice.",
+  "Choice D, eight over twenty-seven, is sixty-four out of two hundred sixteen. It skips the subtraction.": "Choice D, 8/27, is 64 out of 216. It skips the subtraction.",
+  "Choice E, ninety-one over two hundred sixteen, is the chance that at least one die shows a four.": "Choice E, 91/216, is the chance that at least one die shows a 4.",
+  "Sixty-one over two hundred sixteen. Brilliant!": "61/216. Brilliant!"
+ }
+}

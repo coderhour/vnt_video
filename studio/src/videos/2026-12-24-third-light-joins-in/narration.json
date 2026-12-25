@@ -1,0 +1,150 @@
+{
+  "title": "A Third Light Joins In | AMC 8-Style Level 4",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Two lights share a rhythm. Can a third one join without changing it?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "One light blinks every eight seconds, and another blinks every twenty seconds.",
+        "Both blink at time zero, and next blink together at forty seconds.",
+        "A third light is added. It also blinks at time zero, and then every n seconds.",
+        "Here n is a whole number from one to fifty.",
+        "For how many values of n do all three lights still next blink together at forty seconds?",
+        "Is it four, six, eight, nine, or forty?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "So after time zero, the FIRST moment when all three blink at once must be forty seconds.",
+        "We aren't looking for one value of n. We're counting how many values work."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-test",
+      "chapter": "Solution 1: list the divisors",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Could all three meet before forty seconds? No, the first two never meet before then.",
+        "So only one thing matters: the new light has to blink at forty seconds.",
+        "Say it blinks every five seconds. Five, ten, fifteen, and so on. It lands exactly on forty. Good!",
+        "Now say every six seconds. It blinks at thirty-six, then forty-two. It jumps right over forty.",
+        "So n works exactly when it divides forty evenly."
+      ]
+    },
+    {
+      "id": "sol1-list",
+      "hold": 1.2,
+      "lines": [
+        "Let's list the divisors in pairs. One times forty, two times twenty, four times ten, five times eight.",
+        "Three, six and seven don't divide forty. After that comes eight, and the pairs repeat.",
+        "What about n bigger than forty? Then the first blink after zero already comes too late.",
+        "So the list is complete, and all of it fits between one and fifty. Four pairs make…",
+        "Eight values! That's choice C."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: count with primes",
+      "hold": 0.8,
+      "lines": [
+        "Here's another way: use primes. Forty is two times two times two times five.",
+        "To build a divisor, take zero, one, two or three of the twos. That's four choices.",
+        "Then take the five, or leave it out. That's two choices.",
+        "Four times two is eight. The same eight values!",
+        "When would you pick this one? When the list of divisors gets long."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.8,
+      "lines": [
+        "Choice A, four, counts only the divisors of eight: one, two, four and eight.",
+        "Choice B, six, counts only the divisors of twenty: one, two, four, five, ten and twenty.",
+        "But the new light doesn't have to match one of the old lights. It only has to blink at forty.",
+        "Choice D, nine, is one too many. We found four full pairs, and no other number divides forty.",
+        "Choice E, forty, is what you'd get if you thought every n up to forty works. But six already failed!"
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: new lights, new limit",
+      "hold": 0.4,
+      "lines": [
+        "Your turn! One light blinks every ten seconds, and another every twenty-five seconds.",
+        "Both blink at time zero, and next blink together at fifty seconds.",
+        "A third light also blinks at time zero, then every n seconds. This time n goes from one to FORTY.",
+        "For how many values of n do all three still next blink together at fifty seconds?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "New limit: the answer",
+      "hold": 1.0,
+      "lines": [
+        "The new light must blink at fifty seconds, so n divides fifty.",
+        "The pairs are one times fifty, two times twenty-five, and five times ten. That's six divisors.",
+        "Three, four, six and seven don't divide fifty. Eight times eight is past fifty, so the list is complete.",
+        "But n only goes up to forty, so fifty itself is out! Take one away, and we get…",
+        "Five values!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: a new light keeps the meeting time only if its number divides that time.",
+        "So list the divisors in pairs, then check which ones are in the allowed range.",
+        "Now you can add a light to any rhythm. Keep on blinking!"
+      ]
+    }
+  ],
+  "captions": {
+    "Three, four, six and seven don't divide fifty. Eight times eight is past fifty, so the list is complete.": "3, 4, 6 and 7 don't divide 50. 8 times 8 is past 50, so the list is complete.",
+    "Two lights share a rhythm. Can a third one join without changing it?": "Two lights share a rhythm. Can a third one join without changing it?",
+    "One light blinks every eight seconds, and another blinks every twenty seconds.": "One light blinks every 8 seconds, and another blinks every 20 seconds.",
+    "Here n is a whole number from one to fifty.": "Here n is a whole number from 1 to 50.",
+    "So after time zero, the FIRST moment when all three blink at once must be forty seconds.": "So after time 0, the FIRST moment when all three blink at once must be 40 seconds.",
+    "We aren't looking for one value of n. We're counting how many values work.": "We aren't looking for one value of n. We're counting how many values work.",
+    "Welcome back! Could all three meet before forty seconds? No, the first two never meet before then.": "Welcome back! Could all three meet before 40 seconds? No, the first two never meet before then.",
+    "Let's list the divisors in pairs. One times forty, two times twenty, four times ten, five times eight.": "Let's list the divisors in pairs: 1 × 40, 2 × 20, 4 × 10, 5 × 8.",
+    "So the list is complete, and all of it fits between one and fifty. Four pairs make…": "So the list is complete, and all of it fits between 1 and 50. Four pairs make…",
+    "To build a divisor, take zero, one, two or three of the twos. That's four choices.": "To build a divisor, take 0, 1, 2 or 3 of the 2s. That's 4 choices.",
+    "Then take the five, or leave it out. That's two choices.": "Then take the 5, or leave it out. That's 2 choices.",
+    "Choice D, nine, is one too many. We found four full pairs, and no other number divides forty.": "Choice D, 9, is one too many. We found four full pairs, and no other number divides 40.",
+    "Your turn! One light blinks every ten seconds, and another every twenty-five seconds.": "Your turn! One light blinks every 10 seconds, and another every 25 seconds.",
+    "A third light also blinks at time zero, then every n seconds. This time n goes from one to FORTY.": "A third light also blinks at time 0, then every n seconds. This time n goes from 1 to 40.",
+    "The pairs are one times fifty, two times twenty-five, and five times ten. That's six divisors.": "The pairs are 1 × 50, 2 × 25, and 5 × 10. That's 6 divisors.",
+    "But n only goes up to forty, so fifty itself is out! Take one away, and we get…": "But n only goes up to 40, so 50 itself is out! Take one away, and we get…"
+  }
+}

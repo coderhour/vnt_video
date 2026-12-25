@@ -1,0 +1,171 @@
+{
+ "title": "How Many n Make n² a Factor? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Our big number is two to the sixth, times three to the fourth, times five cubed.": "Here's an AMC 8-style question. Our big number is 2⁶ × 3⁴ × 5³.",
+  "For how many positive whole numbers n is n squared a factor of it?": "For how many positive whole numbers n is n² a factor of it?",
+  "The big number is built from six twos, four threes and three fives, all multiplied.": "The big number is built from six 2s, four 3s and three 5s, all multiplied.",
+  "Try n equals ten. Ten is two times five, so ten squared uses two twos and two fives. We have those, so ten counts.": "Try n = 10. 10 is 2 × 5, so 10² uses two 2s and two 5s. We have those, so 10 counts.",
+  "Try n equals seven. Seven squared needs two sevens, and we have none. So seven is out.": "Try n = 7. 7² needs two 7s, and we have none. So 7 is out.",
+  "If n has a single two, its square has two of them. If n has two, its square has four.": "If n has a single 2, its square has two of them. If n has two, its square has four.",
+  "And n can't use any other prime, because the big number has only twos, threes and fives.": "And n can't use any other prime, because the big number has only 2s, 3s and 5s.",
+  "Start with the twos. The big number has six, and half of six is three. So n has at most three twos.": "Start with the 2s. The big number has 6, and half of 6 is 3. So n has at most three 2s.",
+  "It can have zero, one, two or three of them. Zero is allowed too, so that's four choices.": "It can have 0, 1, 2 or 3 of them. 0 is allowed too, so that's 4 choices.",
+  "Next, the threes. There are four, and half of four is two. So n has zero, one or two of them. That's three choices.": "Next, the 3s. There are 4, and half of 4 is 2. So n has 0, 1 or 2 of them. That's 3 choices.",
+  "Now the fives. There are three. If n had two fives, its square would need four, and that's too many.": "Now the 5s. There are 3. If n had two 5s, its square would need four, and that's too many.",
+  "So n has no fives, or just one five. Two choices.": "So n has no 5s, or just one 5. 2 choices.",
+  "Any choice of twos goes with any choice of threes and any choice of fives. Four times three times two is…": "Any choice of 2s goes with any choice of 3s and any choice of 5s. 4 × 3 × 2 is…",
+  "Here's another way: build the biggest n. Take three twos, two threes and one five.": "Here's another way: build the biggest n. Take three 2s, two 3s and one 5.",
+  "Eight times nine times five is three hundred sixty.": "8 × 9 × 5 = 360.",
+  "Every n that works picks from those primes, so it divides three hundred sixty.": "Every n that works picks from those primes, so it divides 360.",
+  "No factor of three hundred sixty has too many of any prime, so every factor works.": "No factor of 360 has too many of any prime, so every factor works.",
+  "So let's list the factors in pairs. One and three sixty. Two and one eighty. Three and one twenty. Four and ninety.": "So let's list the factors in pairs. 1 and 360. 2 and 180. 3 and 120. 4 and 90.",
+  "Twelve pairs, with two numbers in each. That's twenty-four again!": "12 pairs, with two numbers in each. That's 24 again!",
+  "Choice A, eighteen, is what you get if you stop at two twos: three times three times two.": "Choice A, 18, is what you get if you stop at two 2s: 3 × 3 × 2.",
+  "But three twos in n make six in its square. That's exactly how many we have, so it fits!": "But three 2s in n make six in its square. That's exactly how many we have, so it fits!",
+  "Choice C, thirty-six, is what you get if n can have two fives: four times three times three.": "Choice C, 36, is what you get if n can have two 5s: 4 × 3 × 3.",
+  "Choice E, one hundred forty, counts every factor of the big number. With zero allowed, that's seven times five times four.": "Choice E, 140, counts every factor of the big number. With 0 allowed, that's 7 × 5 × 4.",
+  "But it's n squared that has to fit, not just n.": "But it's n² that has to fit, not just n.",
+  "Your turn! Now the big number is two to the eighth, times three to the fifth, times seven.": "Your turn! Now the big number is 2⁸ × 3⁵ × 7.",
+  "Eight twos: half is four, so n has zero to four of them. Five choices.": "Eight 2s: half is 4, so n has 0 to 4 of them. 5 choices.",
+  "Five threes: n can have two at most, because three would need six. So zero, one or two. Three choices.": "Five 3s: n can have two at most, because three would need six. So 0, 1 or 2. 3 choices.",
+  "There's only one seven, and a square would need two. So n has no sevens. One choice.": "There's only one 7, and a square would need two. So n has no 7s. 1 choice.",
+  "Five times three times one is…": "5 × 3 × 1 is…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Pick a number and square it. Does it still fit inside?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Our big number is two to the sixth, times three to the fourth, times five cubed.",
+    "For how many positive whole numbers n is n squared a factor of it?",
+    "Is it eighteen, twenty-four, thirty-six, seventy, or one hundred forty?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The big number is built from six twos, four threes and three fives, all multiplied.",
+    "Try n equals ten. Ten is two times five, so ten squared uses two twos and two fives. We have those, so ten counts.",
+    "Try n equals seven. Seven squared needs two sevens, and we have none. So seven is out."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-double",
+   "chapter": "Solution 1: halve each prime",
+   "lines": [
+    "Welcome back! Squaring n means n times n. So every prime in n shows up twice as many times.",
+    "If n has a single two, its square has two of them. If n has two, its square has four.",
+    "And n can't use any other prime, because the big number has only twos, threes and fives."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-each",
+   "lines": [
+    "Start with the twos. The big number has six, and half of six is three. So n has at most three twos.",
+    "It can have zero, one, two or three of them. Zero is allowed too, so that's four choices.",
+    "Next, the threes. There are four, and half of four is two. So n has zero, one or two of them. That's three choices.",
+    "Now the fives. There are three. If n had two fives, its square would need four, and that's too many.",
+    "So n has no fives, or just one five. Two choices."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "Any choice of twos goes with any choice of threes and any choice of fives. Four times three times two is…",
+    "Twenty-four numbers! Choice B."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: factors of the biggest n",
+   "lines": [
+    "Here's another way: build the biggest n. Take three twos, two threes and one five.",
+    "Eight times nine times five is three hundred sixty.",
+    "Every n that works picks from those primes, so it divides three hundred sixty.",
+    "No factor of three hundred sixty has too many of any prime, so every factor works.",
+    "So let's list the factors in pairs. One and three sixty. Two and one eighty. Three and one twenty. Four and ninety.",
+    "Five and seventy-two. Six and sixty. Eight and forty-five. Nine and forty.",
+    "Ten and thirty-six. Twelve and thirty. Fifteen and twenty-four. Eighteen and twenty.",
+    "After eighteen, the next factor is twenty, and we already have it. So the list is done.",
+    "Twelve pairs, with two numbers in each. That's twenty-four again!",
+    "When would you pick this one? When the biggest n is small enough to list its factors."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, eighteen, is what you get if you stop at two twos: three times three times two.",
+    "But three twos in n make six in its square. That's exactly how many we have, so it fits!",
+    "Choice C, thirty-six, is what you get if n can have two fives: four times three times three.",
+    "Choice E, one hundred forty, counts every factor of the big number. With zero allowed, that's seven times five times four.",
+    "But it's n squared that has to fit, not just n.",
+    "Choice D, seventy, is half of that. But we halve each prime's count, not the total."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the big number is two to the eighth, times three to the fifth, times seven.",
+    "For how many positive whole numbers n is n squared a factor of it?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "lines": [
+    "Eight twos: half is four, so n has zero to four of them. Five choices.",
+    "Five threes: n can have two at most, because three would need six. So zero, one or two. Three choices.",
+    "There's only one seven, and a square would need two. So n has no sevens. One choice.",
+    "Five times three times one is…",
+    "Fifteen numbers!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: squaring doubles every prime's count. So halve each exponent, and round down.",
+    "Then count the choices for each prime, with zero included, and multiply.",
+    "Don't be afraid to be square, and I'll see you next time!"
+   ],
+   "hold": 2.5
+  }
+ ]
+}

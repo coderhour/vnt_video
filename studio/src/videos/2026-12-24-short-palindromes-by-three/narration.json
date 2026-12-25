@@ -1,0 +1,161 @@
+{
+ "title": "Palindromes Under 1000 That 3 Divides | AMC 8 Divisibility",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. A palindrome reads the same forward and backward, like three, five, five, three.": "Here's an AMC 8-style question. A palindrome reads the same forward and backward, like 3553.",
+  "Is a one-digit number a palindrome? Yes! It reads the same both ways. So three, six and nine count.": "Is a one-digit number a palindrome? Yes! It reads the same both ways. So 3, 6 and 9 count.",
+  "A two-digit palindrome has matching digits. Three divides thirty-three, sixty-six and ninety-nine. Six so far.": "A two-digit palindrome has matching digits. 3 divides 33, 66 and 99. Six so far.",
+  "So two a's plus b must be a multiple of three.": "So 2a + b must be a multiple of 3.",
+  "If a is one, that's two plus b. So b can be one, four or seven. Three ways.": "If a is 1, that's 2 + b. So b can be 1, 4 or 7. Three ways.",
+  "If a is two, that's four plus b. So b can be two, five or eight. Three ways again.": "If a is 2, that's 4 + b. So b can be 2, 5 or 8. Three ways again.",
+  "If a is three, that's six plus b. So b can be zero, three, six or nine. Four ways!": "If a is 3, that's 6 + b. So b can be 0, 3, 6 or 9. Four ways!",
+  "Add three to a, and the sum grows by six. So the same b's work, and the pattern repeats.": "Add 3 to a, and the sum grows by 6. So the same b's work, and the pattern repeats.",
+  "Three plus three plus four is ten. And a goes from one to nine, never zero, so there are three groups like that: thirty.": "3 + 3 + 4 = 10. And a goes from 1 to 9, never 0, so there are three groups like that: 30.",
+  "Here's another way to count the three-digit ones. Two a's plus b is the same as three a's, plus b minus a.": "Here's another way to count the three-digit ones. 2a + b is the same as 3a + (b − a).",
+  "Three divides three a's. So it only has to divide b minus a.": "3 divides 3a. So it only has to divide b − a.",
+  "So sort the digits into piles: zero, three, six, nine. Then one, four, seven. Then two, five, eight.": "So sort the digits into piles: 0, 3, 6, 9. Then 1, 4, 7. Then 2, 5, 8.",
+  "Both digits come from the same pile. In the first pile, a can't be zero, so that's three times four: twelve.": "Both digits come from the same pile. In the first pile, a can't be 0, so that's 3 × 4 = 12.",
+  "Each of the other piles gives three times three: nine and nine.": "Each of the other piles gives 3 × 3: 9 and 9.",
+  "Choice D, thirty-nine, is what you'd get if you let a be zero: zero three zero, zero six zero, zero nine zero.": "Choice D, 39, is what you'd get if you let a be 0: 030, 060, 090.",
+  "Choice B, thirty-three, is what you'd get if you forgot three, six and nine. One digit is enough!": "Choice B, 33, is what you'd get if you forgot 3, 6 and 9. One digit is enough!",
+  "Now a, b, a. If a is two, b is two, five or eight. If a is four, b is one, four or seven.": "Now a, b, a. If a is 2, b is 2, 5 or 8. If a is 4, b is 1, 4 or 7.",
+  "Three plus three plus four plus three is thirteen. Add the two short ones…": "3 + 3 + 4 + 3 = 13. Add the 2 short ones…",
+  "The big idea: the test for three only looks at the digit sum. So go family by family, and add up the digits.": "The big idea: the test for 3 only looks at the digit sum. So add up digits, family by family.",
+  "And start with the shortest family, because it's the easiest one to forget.": "And start with the shortest family, because it's the easiest one to forget."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Flip these numbers around, and nothing changes. Does three divide them?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A palindrome reads the same forward and backward, like three, five, five, three.",
+    "How many palindromes less than one thousand are multiples of three?",
+    "Is it thirty, thirty-three, thirty-six, thirty-nine, or forty-five?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "One hundred eleven is a palindrome, and it's three times thirty-seven. So it counts.",
+    "We're counting positive numbers, so zero is not on our list."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-short",
+   "chapter": "Solution 1: family by family",
+   "lines": [
+    "Welcome back! Let's sort them by how many digits they have. Short ones first.",
+    "Is a one-digit number a palindrome? Yes! It reads the same both ways. So three, six and nine count.",
+    "A two-digit palindrome has matching digits. Three divides thirty-three, sixty-six and ninety-nine. Six so far."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-rule",
+   "lines": [
+    "In a three-digit palindrome, the outside digits match. So it looks like a, b, a.",
+    "Here's the test: three divides a number exactly when it divides the sum of the digits.",
+    "So two a's plus b must be a multiple of three."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-rows",
+   "lines": [
+    "If a is one, that's two plus b. So b can be one, four or seven. Three ways.",
+    "If a is two, that's four plus b. So b can be two, five or eight. Three ways again.",
+    "If a is three, that's six plus b. So b can be zero, three, six or nine. Four ways!",
+    "Add three to a, and the sum grows by six. So the same b's work, and the pattern repeats.",
+    "Three plus three plus four is ten. And a goes from one to nine, never zero, so there are three groups like that: thirty.",
+    "Now add the six short ones. That makes…",
+    "Thirty-six palindromes! Choice C."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort the digits",
+   "lines": [
+    "Here's another way to count the three-digit ones. Two a's plus b is the same as three a's, plus b minus a.",
+    "Three divides three a's. So it only has to divide b minus a.",
+    "That happens when a and b leave the same remainder when you divide by three.",
+    "So sort the digits into piles: zero, three, six, nine. Then one, four, seven. Then two, five, eight.",
+    "Both digits come from the same pile. In the first pile, a can't be zero, so that's three times four: twelve.",
+    "Each of the other piles gives three times three: nine and nine.",
+    "Twelve plus nine plus nine is thirty. Add the six short ones, and it's thirty-six again!",
+    "When would you pick this one? When you'd rather sort the digits than test them row by row."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, thirty, counts only the three-digit palindromes, and leaves out the shorter ones.",
+    "Choice B, thirty-three, is what you'd get if you forgot three, six and nine. One digit is enough!",
+    "Choice D, thirty-nine, is what you'd get if you let a be zero: zero three zero, zero six zero, zero nine zero.",
+    "But those are just thirty, sixty and ninety, and they don't read the same backward.",
+    "Choice E, forty-five, is too many. Even four ways for every a, plus the six short ones, makes only forty-two."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! How many positive palindromes less than one thousand are multiples of six?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "lines": [
+    "A multiple of six is an even multiple of three. So the last digit is even, and so is the first.",
+    "Among the short ones, only six and sixty-six work.",
+    "Now a, b, a. If a is two, b is two, five or eight. If a is four, b is one, four or seven.",
+    "If a is six, b is zero, three, six or nine. If a is eight, b is two, five or eight.",
+    "Three plus three plus four plus three is thirteen. Add the two short ones…",
+    "Fifteen palindromes!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: the test for three only looks at the digit sum. So go family by family, and add up the digits.",
+    "And start with the shortest family, because it's the easiest one to forget.",
+    "Now go catch a palindrome on a clock, and I'll see you next time!"
+   ],
+   "hold": 2.5
+  }
+ ]
+}

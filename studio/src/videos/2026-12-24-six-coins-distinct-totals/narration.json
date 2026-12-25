@@ -1,0 +1,153 @@
+{
+ "title": "6 Coins: How Many Different Totals? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "No quarters: zero to six dimes. That reaches steps zero to six.": "No quarters: 0 to 6 dimes. That reaches steps 0 to 6.",
+  "One quarter starts at step four. Up to five dimes take us to step nine.": "1 quarter starts at step 4. Up to 5 dimes take us to step 9.",
+  "Four quarters reach sixteen to eighteen. So far, we've hit every step from zero to eighteen.": "4 quarters reach 16 to 18. So far, we've hit every step from 0 to 18.",
+  "Counting step zero, that's nineteen totals.": "Counting step 0, that's 19 totals.",
+  "Nineteen plus two plus one gives…": "19 plus 2 plus 1 gives…",
+  "That means we only need piles with zero to three dimes. Do any of those tie?": "That means we only need piles with 0 to 3 dimes. Do any of those tie?",
+  "With zero, one, two or three quarters, the dimes can be zero to three. Four times four is sixteen.": "With 0, 1, 2 or 3 quarters, the dimes can be 0 to 3. 4 times 4 is 16.",
+  "Four quarters leave two coins: three ways. Five quarters: two ways. Six quarters: one way.": "4 quarters leave 2 coins: 3 ways. 5 quarters: 2 ways. 6 quarters: 1 way.",
+  "Sixteen plus three plus two plus one gives…": "16 plus 3 plus 2 plus 1 gives…",
+  "Twenty-five is what you'd get if you counted every step from zero to twenty-four.": "25 is what you'd get if you counted every step from 0 to 24.",
+  "Let's trade four dimes again, so we only count piles with zero to three dimes.": "Let's trade 4 dimes again, so we only count piles with 0 to 3 dimes.",
+  "With zero, one or two quarters, all four dime counts fit. Three times four is twelve.": "With 0, 1 or 2 quarters, all 4 dime counts fit. 3 times 4 is 12.",
+  "Three quarters leave two coins: three ways. Four quarters: two ways. Five quarters: one way.": "3 quarters leave 2 coins: 3 ways. 4 quarters: 2 ways. 5 quarters: 1 way.",
+  "Twelve plus three plus two plus one gives…": "12 plus 3 plus 2 plus 1 gives…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Grab six coins. How many different totals could you be holding?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. You use exactly six coins, each a nickel, dime or quarter.",
+    "How many different total amounts are possible?",
+    "Is it twenty-two, twenty-three, twenty-four, twenty-five, or twenty-eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "We're counting total amounts, not piles of coins.",
+    "If two piles are worth the same, that amount counts just once."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-steps",
+   "chapter": "Solution 1: climb from six nickels",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Start with six nickels. That's thirty cents, the smallest total.",
+    "Swap a nickel for a dime and you gain five cents. Let's call that one step.",
+    "Swap a nickel for a quarter and you gain twenty cents. That's four steps.",
+    "Now let's list how many steps we can climb with six coins."
+   ]
+  },
+  {
+   "id": "sol1-rows",
+   "hold": 0.8,
+   "lines": [
+    "No quarters: zero to six dimes. That reaches steps zero to six.",
+    "One quarter starts at step four. Up to five dimes take us to step nine.",
+    "Two quarters reach steps eight to twelve. Three quarters reach twelve to fifteen.",
+    "Four quarters reach sixteen to eighteen. So far, we've hit every step from zero to eighteen.",
+    "Counting step zero, that's nineteen totals.",
+    "Five quarters reach steps twenty and twenty-one. Six quarters reach only step twenty-four.",
+    "Nineteen plus two plus one gives…",
+    "Twenty-two totals!"
+   ]
+  },
+  {
+   "id": "sol2-trade",
+   "chapter": "Solution 2: trade four dimes",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Let's find out when two piles tie.",
+    "Four dimes make forty cents. One quarter and three nickels make forty cents too. And both are four coins!",
+    "So if a pile has four dimes or more, trade four of them. The total stays the same.",
+    "That means we only need piles with zero to three dimes. Do any of those tie?",
+    "No! Quarters climb four steps at a time, and three dimes can't climb a whole four."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "With zero, one, two or three quarters, the dimes can be zero to three. Four times four is sixteen.",
+    "Four quarters leave two coins: three ways. Five quarters: two ways. Six quarters: one way.",
+    "Sixteen plus three plus two plus one gives…",
+    "Twenty-two again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Twenty-eight counts every pile, even when two piles have the same total.",
+    "Twenty-five is what you'd get if you counted every step from zero to twenty-four.",
+    "But three steps are out of reach: nineteen, twenty-two and twenty-three. They fall between our quarter rows.",
+    "Twenty-four is what you'd get if you spotted just one of those gaps, and twenty-three if you spotted two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five coins",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now you use exactly five coins, each a nickel, dime or quarter.",
+    "How many different total amounts are possible?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Let's trade four dimes again, so we only count piles with zero to three dimes.",
+    "With zero, one or two quarters, all four dime counts fit. Three times four is twelve.",
+    "Three quarters leave two coins: three ways. Four quarters: two ways. Five quarters: one way.",
+    "Twelve plus three plus two plus one gives…",
+    "Eighteen totals! Great work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: start with the cheapest pile, then count the extra steps each swap adds.",
+    "And count totals, not piles. When two piles tie, they share one total.",
+    "Next time you have a handful of change, look for four dimes to trade. Catch you later!"
+   ]
+  }
+ ]
+}

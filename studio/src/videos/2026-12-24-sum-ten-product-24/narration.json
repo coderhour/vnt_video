@@ -1,0 +1,87 @@
+{
+ "title": "Digits Add to 10, Multiply to 24 | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Biggest digit three: the others multiply to eight, and none is bigger than three. That's two, two, two: sum nine.": "Biggest digit 3: the others multiply to 8, and none is bigger than 3. That's 2, 2, 2: sum 9.",
+   "And no digit can be zero, because that makes the whole product zero.": "And no digit can be 0, because that makes the whole product 0.",
+   "Biggest digit eight: the others multiply to three. That's one, one, three. The sum is thirteen. Too big!": "Biggest digit 8: the others multiply to 3. That's 1, 1, 3. The sum is 13. Too big!",
+   "Biggest digit six: the others multiply to four. One, one, four gives sum twelve. One, two, two gives sum eleven. Both out.": "Biggest digit 6: the others multiply to 4. 1, 1, 4 gives sum 12. 1, 2, 2 gives sum 11. Both out.",
+   "One plus two plus three plus four is ten. Both clues fit!": "1 plus 2 plus 3 plus 4 is 10. Both clues fit!",
+   "The first digit has four choices. Then three are left, then two, then one.": "The first digit has 4 choices. Then 3 are left, then 2, then 1.",
+   "Four times three times two times one. So the count is…": "4 times 3 times 2 times 1. So the count is…",
+   "Say it's six. The other three digits add up to four, so they must be one, one and two.": "Say it's 6. The other 3 digits add up to 4, so they must be 1, 1 and 2.",
+   "Three digits that multiply to eight: one, one, eight, or one, two, four, or two, two, two.": "3 digits that multiply to 8: 1, 1, 8, or 1, 2, 4, or 2, 2, 2.",
+   "That's right when one of four different digits is zero, since zero can't go first. We have no zero here.": "That's right when one of 4 different digits is 0, since 0 can't go first. We have no 0 here."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "A lock has four digits and two clues. How many codes could open it?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's an AMC 8-style puzzle. A four-digit number has digits that add up to ten.",
+   "The same digits multiply to twenty-four. How many such numbers are there?",
+   "Choice A is six, B is twelve, C is eighteen, D is twenty-four, and E is thirty."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "Both clues must be true at once. Take the digits two, two, two and three.",
+   "They multiply to twenty-four, but they add up to nine. So they're out.",
+   "And no digit can be zero, because that makes the whole product zero."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-sets", "chapter": "Solution 1: list the digits", "hold": 0.6, "lines": [
+   "Welcome back! Forget the order for now. Which four digits multiply to twenty-four?",
+   "Every digit must divide twenty-four, so nine, seven and five are out. Start with the biggest digit.",
+   "Biggest digit eight: the others multiply to three. That's one, one, three. The sum is thirteen. Too big!",
+   "Biggest digit six: the others multiply to four. One, one, four gives sum twelve. One, two, two gives sum eleven. Both out.",
+   "Biggest digit four: the others multiply to six, and none is bigger than four. That's one, two, three.",
+   "One plus two plus three plus four is ten. Both clues fit!",
+   "Biggest digit three: the others multiply to eight, and none is bigger than three. That's two, two, two: sum nine.",
+   "Biggest digit two? Four twos make only sixteen, so we can stop. Just one set works."
+  ]},
+  {"id": "sol1-orders", "hold": 1.2, "lines": [
+   "Now count the orders of one, two, three, four. All four digits are different.",
+   "The first digit has four choices. Then three are left, then two, then one.",
+   "Four times three times two times one. So the count is…",
+   "Twenty-four of them! Choice D."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: follow the three", "hold": 0.8, "lines": [
+   "Here's a second way to find the digits. Twenty-four is three times eight, and eight has no three inside.",
+   "So exactly one digit is a multiple of three. It's a three or a six, since nine doesn't divide twenty-four.",
+   "Say it's six. The other three digits add up to four, so they must be one, one and two.",
+   "Those multiply to two, but we need four. So six is out.",
+   "Then it's three. The other three digits add up to seven and multiply to eight.",
+   "Three digits that multiply to eight: one, one, eight, or one, two, four, or two, two, two.",
+   "Only one, two, four adds up to seven. The same four digits again!",
+   "When would you pick this one? When one factor can hide in just one place."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice A, six, counts only the orders of the last three digits. But the first digit can change too.",
+   "Choice B, twelve, halves the count, as if two digits matched. Here, all four are different.",
+   "Choice C, eighteen, is what you'd get if you gave the first digit only three choices.",
+   "That's right when one of four different digits is zero, since zero can't go first. We have no zero here.",
+   "Choice E, thirty, is too many. We have just one set, and four digits have at most twenty-four orders."
+  ]},
+  {"id": "variant", "chapter": "Your turn: new clues", "hold": 0.5, "lines": [
+   "Your turn! Now the four digits add up to eleven, and they multiply to forty.",
+   "How many such four-digit numbers are there?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "New clues: the answer", "hold": 0.8, "lines": [
+   "Forty is five times eight, so exactly one digit is a five. The others add up to six and multiply to eight.",
+   "This time, two, two, two fits. So the digits are two, two, two and five.",
+   "Swapping the twos changes nothing. Only the spot for the five matters. That makes…",
+   "Four numbers!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+   "The big idea: find the digits first, then count their orders.",
+   "And check for matching digits, because swapping those makes nothing new.",
+   "Now try two clues on your own lucky number. Until next time!"
+  ]}
+ ]
+}

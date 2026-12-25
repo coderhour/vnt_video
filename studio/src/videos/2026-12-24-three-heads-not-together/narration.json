@@ -1,0 +1,140 @@
+{
+ "title": "Three Heads in Six Flips, Not All in a Row | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One over four! That's choice C.": "1 over 4. That's choice C!",
+  "The block can start at flip one, two, three or four. Any later, and it runs off the end.": "The block can start at flip 1, 2, 3 or 4. Any later, and it runs off the end.",
+  "But the heads look alike. The same three spots can be picked in six orders: three times two times one.": "But the heads look alike. The same 3 spots can be picked in 6 orders: 3 times 2 times 1.",
+  "Five over sixteen is twenty over sixty-four. That's what you'd get if you forgot the rule about three in a row.": "5/16 is 20/64. That's what you'd get if you forgot the rule about 3 in a row.",
+  "One over sixteen is four over sixty-four. That counts the BAD lists, with all three heads together.": "1/16 is 4/64. That counts the BAD lists, with all 3 heads together.",
+  "Three over sixteen is twelve over sixty-four. That leaves out the four lists with every head apart.": "3/16 is 12/64. That leaves out the 4 lists with every head apart.",
+  "One over two is what you'd get if you guessed, since three is half of six.": "1/2 is what you'd get if you guessed, since 3 is half of 6.",
+  "In three of them, the heads are all together: the block starts at flip one, two or three.": "In 3 of them, the heads are all together: the block starts at flip 1, 2 or 3."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three heads in six flips, but never all together. How likely?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 8-style puzzle, a fair coin is flipped six times.",
+    "What is the probability of getting exactly three heads, with no three heads in a row?",
+    "Here are the five choices. Take a good look."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each flip doubles the outcomes, so six flips give sixty-four outcomes.",
+    "Every outcome is equally likely, so count the good ones and divide by sixty-four.",
+    "A good list has three heads and three tails, and the three heads aren't all together.",
+    "Two heads side by side are fine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: count all, then subtract",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, ignore the three in a row rule. Count every list with exactly three heads.",
+    "Pick three of the six spots for the heads: six choices, then five, then four.",
+    "Six times five times four is one hundred twenty.",
+    "But the heads look alike. The same three spots can be picked in six orders: three times two times one.",
+    "One hundred twenty over six is twenty. So twenty lists have exactly three heads."
+   ]
+  },
+  {
+   "id": "sol1-bad",
+   "hold": 1.2,
+   "lines": [
+    "Now find the ones that break the rule. All three heads sit together, like one big block.",
+    "The block can start at flip one, two, three or four. Any later, and it runs off the end.",
+    "So four lists are bad. Twenty minus four leaves sixteen good lists.",
+    "That's sixteen over sixty-four. Divide the top and the bottom by sixteen, and it's…",
+    "One over four! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: lay the tails first",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: count the good lists directly. Lay the three tails down first.",
+    "They make four gaps for heads: one before, one after, and two in between.",
+    "The three heads can't all share a gap. So they're all apart, or two share a gap and one is alone.",
+    "All apart: three gaps get a head, and one stays empty. Four ways to pick the empty one.",
+    "A pair and a single: four gaps for the pair, then three for the single. Twelve ways.",
+    "Four plus twelve is sixteen good lists again. It matches!",
+    "When would you pick this one? When the bad lists are hard to count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Five over sixteen is twenty over sixty-four. That's what you'd get if you forgot the rule about three in a row.",
+    "One over sixteen is four over sixty-four. That counts the BAD lists, with all three heads together.",
+    "Three over sixteen is twelve over sixty-four. That leaves out the four lists with every head apart.",
+    "One over two is what you'd get if you guessed, since three is half of six.",
+    "But only twenty of the sixty-four lists have three heads at all."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five flips",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now flip the coin five times.",
+    "What is the probability of getting exactly three heads, with no three heads in a row?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five flips: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Five flips give thirty-two outcomes. Three heads means two tails, so let's place the tails.",
+    "Five spots, then four: twenty. The tails look alike, so cut it in half. Ten lists.",
+    "In three of them, the heads are all together: the block starts at flip one, two or three.",
+    "Ten minus three leaves seven good lists, so the probability is…",
+    "Seven over thirty-two. Nice work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Count every list first. Then glue the heads into one block, and take away the bad lists.",
+    "Now go flip a real coin and see what you get. Bye for now!"
+   ]
+  }
+ ]
+}

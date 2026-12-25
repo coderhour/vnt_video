@@ -1,0 +1,148 @@
+{
+ "title": "Die First, Then Coins: All Heads? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Is it one over sixty-four, seven over sixty-four, one over eight, twenty-one over one hundred twenty-eight, or one over six?": "Is it 1/64, 7/64, 1/8, 21/128, or 1/6?",
+  "Welcome back! Let's split it by the roll. Each number on the die has chance one over six.": "Welcome back! Let's split it by the roll. Each number on the die has chance 1/6.",
+  "Roll a one: there's just one coin, so the chance of all heads is one over two.": "Roll a one: there's just one coin, so the chance of all heads is 1/2.",
+  "Roll a two: a half times a half is one over four. Each extra coin cuts the chance in half again.": "Roll a 2: a half times a half is 1/4. Each extra coin cuts the chance in half again.",
+  "So the next four rolls give one over eight, one over sixteen, one over thirty-two, and one over sixty-four.": "So the next 4 rolls give 1/8, 1/16, 1/32, and 1/64.",
+  "After six steps, the empty part is one over sixty-four. So the shaded part is sixty-three over sixty-four.": "After 6 steps, the empty part is 1/64. So the shaded part is 63/64.",
+  "That's sixty-three over three hundred eighty-four. Divide the top and bottom by three.": "That's 63/384. Divide the top and bottom by 3.",
+  "It's twenty-one over one hundred twenty-eight. Choice D!": "It's 21/128. Choice D!",
+  "Add them all up: sixty-three good outcomes. Sixty-three over three hundred eighty-four, same as before!": "Add them all up: 63 good outcomes. 63/384, same as before!",
+  "Choice E, one over six, is just the chance of any single roll. It forgets to flip the coins.": "Choice E, 1/6, is just the chance of any single roll. It forgets to flip the coins.",
+  "Choice A, one over sixty-four, uses only the roll of six. The other rolls can win too.": "Choice A, 1/64, uses only the roll of 6. The other rolls can win too.",
+  "Choice C, one over eight, uses only the roll of three. But that's just one of the six rolls.": "Choice C, 1/8, uses only the roll of 3. But that's just one of the 6 rolls.",
+  "Here's a quick test. A roll of one adds one sixth of a half, which is one over twelve.": "Here's a quick test. A roll of one adds one sixth of a half, which is 1/12.",
+  "A roll of two adds one sixth of a fourth, which is one over twenty-four.": "A roll of 2 adds one sixth of a fourth, which is 1/24.",
+  "Together that's already one over eight, with four more rolls to add. So the answer must be bigger.": "Together that's already 1/8, with 4 more rolls to add. So the answer must be bigger.",
+  "That rules out choice B too. Seven over sixty-four is even less than one over eight.": "That rules out choice B too. 7/64 is even less than 1/8.",
+  "Each number on the spinner has chance one over four.": "Each number on the spinner has chance 1/4.",
+  "The chances of all heads are one over two, one over four, one over eight, and one over sixteen.": "The chances of all heads are 1/2, 1/4, 1/8, and 1/16.",
+  "Use the bar: after four steps, one over sixteen is empty. So they add up to fifteen over sixteen.": "Use the bar: after 4 steps, 1/16 is empty. So they add up to 15/16.",
+  "It's fifteen over sixty-four. Well done!": "It's 15/64. Well done!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A die picks how many coins Jin flips. All heads, please!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Jin rolls a fair six-sided die and flips that many fair coins.",
+    "For example, if he rolls a three, he flips three coins.",
+    "What is the probability that all the coins he flips land heads?",
+    "Is it one over sixty-four, seven over sixty-four, one over eight, twenty-one over one hundred twenty-eight, or one over six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A roll of one means just one coin. A roll of six means six coins, and every one has to land heads.",
+    "We don't know the roll ahead of time, so every roll has to count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: one roll at a time",
+   "hold": 1.2,
+   "lines": [
+    "Welcome back! Let's split it by the roll. Each number on the die has chance one over six.",
+    "Roll a one: there's just one coin, so the chance of all heads is one over two.",
+    "Roll a two: a half times a half is one over four. Each extra coin cuts the chance in half again.",
+    "So the next four rolls give one over eight, one over sixteen, one over thirty-two, and one over sixty-four.",
+    "Let's add all six. Picture a bar. Shade half of it, then half of what's left, and keep going.",
+    "After six steps, the empty part is one over sixty-four. So the shaded part is sixty-three over sixty-four.",
+    "But each roll comes up only one time in six, so we take one sixth of that sum.",
+    "That's sixty-three over three hundred eighty-four. Divide the top and bottom by three.",
+    "It's twenty-one over one hundred twenty-eight. Choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: always flip six coins",
+   "hold": 1.2,
+   "lines": [
+    "Here's another way. Let Jin flip six coins every time, but only look at as many as the die says.",
+    "The extra coins don't change his chance, because nobody looks at them.",
+    "Each coin doubles the ways to land: two, four, eight, sixteen, thirty-two, then sixty-four for six coins.",
+    "Six rolls times sixty-four ways is three hundred eighty-four outcomes, all equally likely.",
+    "Roll a one: the first coin must be heads, and the other five are free. That's thirty-two ways.",
+    "Roll a two: one less free coin, so half as many, sixteen. Then eight, four, two, and just one for a six.",
+    "Add them all up: sixty-three good outcomes. Sixty-three over three hundred eighty-four, same as before!",
+    "When would you pick this one? When you'd rather count outcomes than add fractions."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, one over six, is just the chance of any single roll. It forgets to flip the coins.",
+    "Choice A, one over sixty-four, uses only the roll of six. The other rolls can win too.",
+    "Choice C, one over eight, uses only the roll of three. But that's just one of the six rolls.",
+    "Here's a quick test. A roll of one adds one sixth of a half, which is one over twelve.",
+    "A roll of two adds one sixth of a fourth, which is one over twenty-four.",
+    "Together that's already one over eight, with four more rolls to add. So the answer must be bigger.",
+    "That rules out choice B too. Seven over sixty-four is even less than one over eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: spin, then flip",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now Jin spins a spinner with four equal parts, marked one, two, three and four.",
+    "He flips that many fair coins. What's the chance that they all land heads?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Spin, then flip: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Each number on the spinner has chance one over four.",
+    "The chances of all heads are one over two, one over four, one over eight, and one over sixteen.",
+    "Use the bar: after four steps, one over sixteen is empty. So they add up to fifteen over sixteen.",
+    "Now take one fourth of that sum.",
+    "It's fifteen over sixty-four. Well done!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when the first step decides what happens next, split it into cases.",
+    "Find the chance in each case, multiply it by the chance of that case, and then add.",
+    "Grab a die and some coins, and see how often you get all heads. Good luck!"
+   ]
+  }
+ ]
+}

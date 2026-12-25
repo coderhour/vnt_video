@@ -1,0 +1,182 @@
+{
+ "title": "Two Midpoint Cuts on a Diagonal | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "How much of this rectangle is shaded? Make a guess first!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: rectangle A B C D is twelve by eight.",
+    "Point E is the midpoint of side A B, and point F is the midpoint of side B C.",
+    "Diagonal A C meets D E at point X, and D F at point Y.",
+    "What is the area of the shaded triangle D X Y? Sixteen, eighteen, twenty, twenty-four, or thirty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "We want the shaded triangle. Its corner D is easy.",
+    "The hard part: where exactly do X and Y land on the diagonal?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-x",
+   "chapter": "Solution 1: similar triangles",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Start with point X. Look at the two triangles that meet there: X A E and X C D.",
+    "Side A E is parallel to D C, so the two triangles have the same angles.",
+    "That makes one a shrunken copy of the other. They form a bowtie.",
+    "How much smaller? Side A E is half of A B, and A B equals D C. So A E is half of D C.",
+    "Every side shrinks by that same half. So A X is half of X C.",
+    "Split A C into three equal parts. A X takes one part, and X C takes two."
+   ]
+  },
+  {
+   "id": "sol1-y",
+   "hold": 0.6,
+   "lines": [
+    "Same trick for Y. Triangles Y C F and Y A D make another bowtie.",
+    "This time, side C F is half of C B, which equals A D. So C Y is half of Y A.",
+    "So C Y is also one third of A C."
+   ]
+  },
+  {
+   "id": "sol1-area",
+   "hold": 1.2,
+   "lines": [
+    "Now A C is cut into three equal pieces, and X Y is the middle third!",
+    "The rectangle is twelve times eight, ninety-six. Triangle D A C is half of it, forty-eight.",
+    "Triangle D X Y has the same corner D, so the same height to line A C.",
+    "Same height and a third of the base, so a third of the area. One third of forty-eight is <short pause>",
+    "Sixteen square units!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a grid of dots",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way, with no similar triangles. Try a three-by-three grid of nine equal boxes on top.",
+    "In boxes, point E is one and a half across and three down from D. So D E drops two for every one across.",
+    "From D, one across and two down hits a dot. From A, the diagonal goes one across, one up. Same dot! That's X.",
+    "Point F is three across and one and a half down from D. So D F drops one for every two across.",
+    "From D, two across and one down. From A, two across and two up. Same dot! That's Y.",
+    "Now fence in triangle D X Y with a two-by-two block of four boxes.",
+    "Cut away three corner triangles, each half a rectangle: one box, half a box, and one box.",
+    "One and a half boxes are left, out of nine. That's one sixth, and one sixth of ninety-six is sixteen again!",
+    "When would you pick this one? When the points sit at nice fractions of the sides, like midpoints."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Twenty-four is half of triangle D A C.",
+    "That's what you'd get if you took X Y as half of A C. It's only the middle third.",
+    "Thirty-two is two thirds of triangle D A C. That's the two white pieces, not the shaded one.",
+    "Eighteen and twenty fail a quick check. Three equal triangles must fill forty-eight.",
+    "But three times eighteen is fifty-four, and three times twenty is sixty. Both are too much."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: no more midpoints",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! In a new rectangle, A B is fifteen and B C is twelve.",
+    "Point E is on A B, with A E equal to five. Point F is on B C, with C F equal to four.",
+    "Diagonal A C meets D E at X and D F at Y. What is the area of triangle D X Y?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "No more midpoints: the answer",
+   "hold": 0.8,
+   "lines": [
+    "In the first bowtie, A E is five and D C is fifteen. That's one to three.",
+    "So A X is one part of four, one fourth of A C.",
+    "In the second bowtie, C F is four and A D is twelve. One to three again, so C Y is one fourth too.",
+    "Take away both fourths. X Y is half of A C.",
+    "Triangle D A C is half of fifteen times twelve, ninety. Half of ninety is <short pause>",
+    "Forty-five square units!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: a bowtie on the diagonal tells you how the diagonal splits.",
+    "Then a triangle from D, standing on one piece, takes that same fraction of triangle D A C.",
+    "Grab a ruler, draw your own rectangle, and find those thirds. Have fun drawing!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style puzzle: rectangle A B C D is twelve by eight.": "Today's AMC 8-style puzzle: rectangle ABCD is 12 by 8.",
+  "Point E is the midpoint of side A B, and point F is the midpoint of side B C.": "Point E is the midpoint of side AB, and point F is the midpoint of side BC.",
+  "Diagonal A C meets D E at point X, and D F at point Y.": "Diagonal AC meets DE at point X, and DF at point Y.",
+  "What is the area of the shaded triangle D X Y? Sixteen, eighteen, twenty, twenty-four, or thirty-two?": "What is the area of the shaded triangle DXY? 16, 18, 20, 24, or 32?",
+  "Welcome back! Start with point X. Look at the two triangles that meet there: X A E and X C D.": "Welcome back! Start with point X. Look at the 2 triangles that meet there: XAE and XCD.",
+  "How much smaller? Side A E is half of A B, and A B equals D C. So A E is half of D C.": "How much smaller? Side AE is half of AB, and AB equals DC. So AE is half of DC.",
+  "Every side shrinks by that same half. So A X is half of X C.": "Every side shrinks by that same half. So AX is half of XC.",
+  "Split A C into three equal parts. A X takes one part, and X C takes two.": "Split AC into 3 equal parts. AX takes 1 part, and XC takes 2.",
+  "Same trick for Y. Triangles Y C F and Y A D make another bowtie.": "Same trick for Y. Triangles YCF and YAD make another bowtie.",
+  "This time, side C F is half of C B, which equals A D. So C Y is half of Y A.": "This time, side CF is half of CB, which equals AD. So CY is half of YA.",
+  "So C Y is also one third of A C.": "So CY is also 1/3 of AC.",
+  "The rectangle is twelve times eight, ninety-six. Triangle D A C is half of it, forty-eight.": "The rectangle is 12 times 8, 96. Triangle DAC is half of it, 48.",
+  "Same height and a third of the base, so a third of the area. One third of forty-eight is <short pause>": "Same height and a third of the base, so a third of the area. 1/3 of 48 is",
+  "Here's another way, with no similar triangles. Try a three-by-three grid of nine equal boxes on top.": "Here's another way, with no similar triangles. Try a 3-by-3 grid of 9 equal boxes on top.",
+  "In boxes, point E is one and a half across and three down from D. So D E drops two for every one across.": "In boxes, point E is 1½ across and 3 down from D. So DE drops 2 for every 1 across.",
+  "Point F is three across and one and a half down from D. So D F drops one for every two across.": "Point F is 3 across and 1½ down from D. So DF drops 1 for every 2 across.",
+  "From D, two across and one down. From A, two across and two up. Same dot! That's Y.": "From D, 2 across and 1 down. From A, 2 across and 2 up. Same dot! That's Y.",
+  "Now fence in triangle D X Y with a two-by-two block of four boxes.": "Now fence in triangle DXY with a 2-by-2 block of 4 boxes.",
+  "Now the traps. Twenty-four is half of triangle D A C.": "Now the traps. 24 is half of triangle DAC.",
+  "That's what you'd get if you took X Y as half of A C. It's only the middle third.": "That's what you'd get if you took XY as half of AC. It's only the middle third.",
+  "Thirty-two is two thirds of triangle D A C. That's the two white pieces, not the shaded one.": "32 is 2/3 of triangle DAC. That's the 2 white pieces, not the shaded one.",
+  "Point E is on A B, with A E equal to five. Point F is on B C, with C F equal to four.": "Point E is on AB, with AE equal to 5. Point F is on BC, with CF equal to 4.",
+  "Diagonal A C meets D E at X and D F at Y. What is the area of triangle D X Y?": "Diagonal AC meets DE at X and DF at Y. What is the area of triangle DXY?",
+  "So A X is one part of four, one fourth of A C.": "So AX is 1 part of 4, 1/4 of AC.",
+  "In the second bowtie, C F is four and A D is twelve. One to three again, so C Y is one fourth too.": "In the second bowtie, CF is 4 and AD is 12. 1 to 3 again, so CY is 1/4 too.",
+  "Triangle D A C is half of fifteen times twelve, ninety. Half of ninety is <short pause>": "Triangle DAC is half of 15 times 12, 90. Half of 90 is",
+  "Then a triangle from D, standing on one piece, takes that same fraction of triangle D A C.": "Then a triangle from D, standing on one piece, takes that same fraction of triangle DAC.",
+  "Side A E is parallel to D C, so the two triangles have the same angles.": "Side AE is parallel to DC, so the 2 triangles have the same angles.",
+  "Now A C is cut into three equal pieces, and X Y is the middle third!": "Now AC is cut into 3 equal pieces, and XY is the middle third!",
+  "Triangle D X Y has the same corner D, so the same height to line A C.": "Triangle DXY has the same corner D, so the same height to line AC.",
+  "From D, one across and two down hits a dot. From A, the diagonal goes one across, one up. Same dot! That's X.": "From D, 1 across, 2 down hits a dot. From A, the diagonal goes 1 across, 1 up. Same dot! That's X.",
+  "Cut away three corner triangles, each half a rectangle: one box, half a box, and one box.": "Cut away 3 corner triangles, each half a rectangle: one box, half a box, and one box.",
+  "One and a half boxes are left, out of nine. That's one sixth, and one sixth of ninety-six is sixteen again!": "1½ boxes are left, out of 9. That's 1/6, and 1/6 of 96 is 16 again!",
+  "Your turn! In a new rectangle, A B is fifteen and B C is twelve.": "Your turn! In a new rectangle, AB is 15 and BC is 12.",
+  "In the first bowtie, A E is five and D C is fifteen. That's one to three.": "In the first bowtie, AE is 5 and DC is 15. That's 1 to 3.",
+  "Take away both fourths. X Y is half of A C.": "Take away both fourths. XY is half of AC."
+ }
+}

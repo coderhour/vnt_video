@@ -1,0 +1,154 @@
+{
+ "title": "Triangles of Area 4 on Two Dotted Lines | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In this AMC 8-style puzzle, the top line has four dots, one unit apart.": "In this AMC 8-style puzzle, the top line has 4 dots, 1 unit apart.",
+  "Start with bases on the top line. The dots are one apart, so a base of two skips over a dot.": "Start with bases on the top line. The dots are 1 apart, so a base of 2 skips over a dot.",
+  "On top, three pairs are one apart, two pairs are two apart, and one pair is three apart.": "On top, 3 pairs are 1 apart, 2 pairs are 2 apart, and 1 pair is 3 apart.",
+  "The bottom gaps are twice as big. Three pairs are two apart, two are four apart, and one is six apart.": "The bottom gaps are twice as big. 3 pairs are 2 apart, 2 are 4 apart, and 1 is 6 apart.",
+  "But neighbors on top are only one apart. Their triangles have area two, not four.": "But neighbors on top are only 1 apart. Their triangles have area 2, not 4.",
+  "Your turn! Now the lines are six units apart. The top line has six dots, one unit apart.": "Your turn! Now the lines are 6 units apart. The top line has 6 dots, 1 unit apart."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Eight dots, two lines, two different gaps. What could go wrong?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 8-style puzzle, the top line has four dots, one unit apart.",
+    "The bottom line is parallel to it, four units below. It has four dots, two units apart.",
+    "How many triangles with all three corners at these dots have area exactly four?",
+    "Is it eight, twelve, sixteen, twenty, or twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "We pick three dots and join them up. The triangle can lean any way it likes.",
+    "But its area has to be exactly four square units."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-base",
+   "chapter": "Solution 1: find the base",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Three dots on one line are flat, so they don't make a triangle.",
+    "So every triangle has two corners on one line. The side between them is our base.",
+    "The third corner is on the other line, four units away. So the height is always four.",
+    "Area is half of base times height. Half of four is two, so the area is two times the base.",
+    "Two times the base must be four. So the base is two."
+   ]
+  },
+  {
+   "id": "sol1-top",
+   "hold": 0.6,
+   "lines": [
+    "Start with bases on the top line. The dots are one apart, so a base of two skips over a dot.",
+    "First and third, or second and fourth. That's two bases.",
+    "The third corner can be any of the four bottom dots. Two times four is eight."
+   ]
+  },
+  {
+   "id": "sol1-bottom",
+   "hold": 0.6,
+   "lines": [
+    "Now bases on the bottom line. Here the dots are two apart, so any two neighbors work.",
+    "Four dots in a row have three pairs of neighbors. That's three bases.",
+    "The third corner can be any of the four top dots. Three times four is twelve."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1,
+   "lines": [
+    "Each triangle has just one side lying on a line, so none is counted twice. Eight plus twelve makes…",
+    "Twenty triangles! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort every base",
+   "hold": 0.8,
+   "lines": [
+    "Let's check by sorting every possible base. Remember, the area is two times the base.",
+    "On top, three pairs are one apart, two pairs are two apart, and one pair is three apart.",
+    "Those give areas of two, four, and six. Only the pairs two apart work.",
+    "The bottom gaps are twice as big. Three pairs are two apart, two are four apart, and one is six apart.",
+    "Those give areas of four, eight, and twelve. Only the three pairs of neighbors work.",
+    "Two plus three is five bases, with four dots across from each. Five times four is twenty again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, eight, counts only the triangles with two corners on the top line.",
+    "Choice B, twelve, counts only the triangles with two corners on the bottom line.",
+    "Choice C, sixteen, is what you'd get if you used two bases on each line: four bases, times four.",
+    "But the bottom line has three pairs of neighbors, not two.",
+    "Choice E, twenty-four, is what you'd get if you used every pair of neighbors: six bases, times four.",
+    "But neighbors on top are only one apart. Their triangles have area two, not four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: new lines",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the lines are six units apart. The top line has six dots, one unit apart.",
+    "The bottom line has three dots, three units apart. How many triangles have area exactly nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it your best shot!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New lines: the answer",
+   "hold": 1,
+   "lines": [
+    "The height is six. Half of six is three, so three times the base is nine. The base is three.",
+    "On top, a base of three starts at the first, second, or third dot. Three bases.",
+    "Each has three bottom dots to pick from. Three times three is nine.",
+    "On the bottom, neighbors are three apart. Two bases, with six top dots each, make twelve.",
+    "Nine plus twelve makes…",
+    "Twenty-one triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: the two lines fix the height, so the area tells you the base.",
+    "Then count the bases on each line on its own, because the gaps can be different.",
+    "Thanks for counting with me. See you at the next puzzle!"
+   ]
+  }
+ ]
+}

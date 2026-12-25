@@ -1,0 +1,158 @@
+{
+ "title": "Digits Add to 7, and 7 Divides It",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Fourteen passes the first test, but one plus four is five. It's out.": "14 passes the first test, but 1 + 4 is 5. It's out.",
+  "Welcome back! There are over a hundred multiples of seven to check. Let's shrink that list.": "Welcome back! There are over 100 multiples of 7 to check. Let's shrink that list.",
+  "Why? A ten is nine plus one, and a hundred is ninety-nine plus one.": "Why? 10 is 9 + 1, and 100 is 99 + 1.",
+  "Here's another way, using the digits. A hundred is ninety-eight plus two, and seven divides ninety-eight.": "Here's another way, using the digits. 100 is 98 + 2, and 7 divides 98.",
+  "A ten is seven plus three. So for the seven test, a hundred counts as two, and a ten counts as three.": "10 is 7 + 3. So for the 7 test, a hundred counts as 2, and a ten counts as 3.",
+  "Seven, seventy, one hundred thirty-three. All three have digit sum seven!": "7, 70, 133. All three have digit sum 7.",
+  "One ninety-six and two fifty-nine have digit sum sixteen, so they're out. Three twenty-two works.": "196 and 259 have digit sum 16, so they're out. 322 works.",
+  "Three eighty-five and four forty-eight are out. Five hundred eleven works.": "385 and 448 are out. 511 works.",
+  "Five seventy-four and six thirty-seven are out. Seven hundred works!": "574 and 637 are out. 700 works.",
+  "Seven sixty-three, eight twenty-six, eight eighty-nine and nine fifty-two all have digit sums over seven.": "763, 826, 889 and 952 all have digit sums over 7.",
+  "One plus one plus four is six again! Pick this way when you'd rather work with digits than a long list.": "1 + 1 + 4 is 6 again. Pick this way when you'd rather work with digits than a long list.",
+  "Eight, eighty, one fifty-two, two twenty-four. All four have digit sum eight!": "8, 80, 152, 224. All four have digit sum 8.",
+  "Two ninety-six and three sixty-eight have digit sum seventeen. Four forty works, and the next jump is past five hundred.": "296 and 368 have digit sum 17. 440 works, and the next jump is past 500.",
+  "It can't go past fourteen: even with all seven in the tens place, two times seven is fourteen.": "It can't go past 14: even with all 7 in the tens place, 2 × 7 is 14.",
+  "Zero gives just the number seven. Fourteen is that top case: seventy.": "0 gives just the number 7. 14 is that top case: 70.",
+  "And seven? With zero, one, two or three tens: seven hundred, five eleven, three twenty-two, one thirty-three. Four tens is too much.": "And 7? With 0, 1, 2 or 3 tens: 700, 511, 322, 133. Four tens is too much."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Seven goes into seventy, and seventy's digits add up to seven."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. How many multiples of seven less than one thousand",
+    "have digits that add up to seven?",
+    "Is it three, four, five, six, or seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So a number has to pass two tests: seven divides it, and its digits add to seven.",
+    "Fourteen passes the first test, but one plus four is five. It's out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "chapter": "Solution 1: jump by sixty-three",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! There are over a hundred multiples of seven to check. Let's shrink that list.",
+    "Here's a helper: a number and its digit sum leave the same remainder when you divide by nine.",
+    "Why? A ten is nine plus one, and a hundred is ninety-nine plus one.",
+    "Take out the nines, and each digit just counts ones. That's the digit sum.",
+    "So if the digits add to seven, our number is seven more than a multiple of nine."
+   ]
+  },
+  {
+   "id": "sol1-jump",
+   "hold": 0.6,
+   "lines": [
+    "It's also a multiple of seven. So take seven away, and seven still divides what's left.",
+    "Now both seven and nine divide what's left. They share no factors, so sixty-three divides it too.",
+    "So start at seven, and keep jumping by sixty-three."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.2,
+   "lines": [
+    "Seven, seventy, one hundred thirty-three. All three have digit sum seven!",
+    "One ninety-six and two fifty-nine have digit sum sixteen, so they're out. Three twenty-two works.",
+    "Three eighty-five and four forty-eight are out. Five hundred eleven works.",
+    "Five seventy-four and six thirty-seven are out. Seven hundred works!",
+    "Seven sixty-three, eight twenty-six, eight eighty-nine and nine fifty-two all have digit sums over seven.",
+    "The next jump lands past one thousand, so we stop. How many made it?",
+    "Six numbers! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: trade in the hundreds and tens",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way, using the digits. A hundred is ninety-eight plus two, and seven divides ninety-eight.",
+    "A ten is seven plus three. So for the seven test, a hundred counts as two, and a ten counts as three.",
+    "So seven must divide: two times the hundreds digit, plus three times the tens digit, plus the ones digit.",
+    "Now take away the digit sum. That's exactly seven, so seven still divides what's left.",
+    "What's left is the hundreds digit, plus two times the tens digit. It must be zero, seven, or fourteen.",
+    "It can't go past fourteen: even with all seven in the tens place, two times seven is fourteen.",
+    "Zero gives just the number seven. Fourteen is that top case: seventy.",
+    "And seven? With zero, one, two or three tens: seven hundred, five eleven, three twenty-two, one thirty-three. Four tens is too much.",
+    "One plus one plus four is six again! Pick this way when you'd rather work with digits than a long list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice C, five, is what you get if you stop the list at five hundred eleven. Seven hundred is still to come!",
+    "Choice B, four, is what you'd get if you counted only the three-digit numbers.",
+    "Choice A, three, is what you'd get if you skipped every number with a zero, and seven itself.",
+    "Choice E, seven, is what you'd get if you kept jumping to one thousand fifteen. It fits, but it's too big."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eights",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many multiples of eight less than five hundred have digits that add up to eight?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eights: the answer",
+   "hold": 1,
+   "lines": [
+    "Take eight away, and both eight and nine divide what's left. So start at eight, and jump by seventy-two.",
+    "Eight, eighty, one fifty-two, two twenty-four. All four have digit sum eight!",
+    "Two ninety-six and three sixty-eight have digit sum seventeen. Four forty works, and the next jump is past five hundred.",
+    "So the count is <short pause>",
+    "Five numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: a number and its digit sum leave the same remainder when you divide by nine.",
+    "Put that together with the other test, and a long list turns into a few big jumps.",
+    "Now pick your own lucky number, and go hunting!"
+   ]
+  }
+ ]
+}

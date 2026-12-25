@@ -1,0 +1,158 @@
+{
+ "title": "10 × 11 × … × 99: How Many 5s Inside? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Leo multiplies all the two-digit numbers. How many fives are hiding inside?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Leo multiplies all the two-digit numbers, from ten to ninety-nine.",
+    "What is the largest whole number k such that five to the k divides his product?",
+    "Is it seventeen, eighteen, nineteen, twenty-one, or twenty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Five to the k means five times five times five, and so on, with k fives.",
+    "So k is how many factors of five hide inside the product, counting repeats."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: count in layers",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Five is prime, so only multiples of five can bring in a five. Let's count them.",
+    "The first is ten, five times two. The last is ninety-five, five times nineteen.",
+    "So count from two to nineteen. Nineteen minus two is seventeen. Plus one, because both ends count: eighteen.",
+    "Each of those gives at least one five. But seventy-five is three times five times five. It hides TWO fives!"
+   ]
+  },
+  {
+   "id": "sol1-second",
+   "hold": 1.0,
+   "lines": [
+    "So we need a second layer: multiples of twenty-five. Each one brings an extra five.",
+    "Those are twenty-five, fifty and seventy-five. Next is one hundred, which has three digits. So three extra.",
+    "A third layer would need five times five times five. That's one hundred twenty-five: too big, so we stop.",
+    "Eighteen from the first layer, plus three from the second. So k is…",
+    "Twenty-one, choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count from one",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way. One times two, all the way to ninety-nine, splits into two parts.",
+    "One to nine, times Leo's product. So count the fives up to ninety-nine, then take away those up to nine.",
+    "Ninety-nine divided by five is nineteen, with a remainder. So there are nineteen multiples of five.",
+    "The three multiples of twenty-five bring three extra. That's twenty-two fives up to ninety-nine.",
+    "From one to nine, only the number five brings in a five. So take away one.",
+    "Twenty-two minus one is twenty-one. Same answer!",
+    "When would you pick this one? When finding the first multiple inside the range is a pain."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, eighteen, counts only the first layer. It misses the extra fives in twenty-five, fifty and seventy-five.",
+    "Choice A, seventeen, is what you'd get if you also forgot the plus one: nineteen minus two.",
+    "Choice C, nineteen, is what you'd get if you just counted multiples of five from one to ninety-nine.",
+    "But five itself has only one digit, so it's not in Leo's product. And the extra fives are missing.",
+    "Choice E, twenty-two, is the count for one to ninety-nine. You'd get it if you forgot to take away one to nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: count the sevens",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same product: ten times eleven, all the way to ninety-nine.",
+    "This time, how many factors of SEVEN does it have, counting repeats?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Sevens: the answer",
+   "hold": 1.2,
+   "lines": [
+    "First layer: from fourteen, seven times two, to ninety-eight, seven times fourteen.",
+    "Fourteen minus two, plus one, is thirteen multiples of seven.",
+    "Second layer: multiples of forty-nine. That's forty-nine and ninety-eight. Two extra.",
+    "Third layer: seven times seven times seven is three hundred forty-three. Too big, so we stop.",
+    "Thirteen plus two is…",
+    "Fifteen sevens, well done!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: count in layers. Multiples of five give one each, and multiples of twenty-five give one more.",
+    "If the numbers don't start at one, you can count from one, then take away the extra start.",
+    "Happy hunting, and see you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Leo multiplies all the two-digit numbers. How many fives are hiding inside?": "Leo multiplies all the two-digit numbers. How many 5s are hiding inside?",
+  "What is the largest whole number k such that five to the k divides his product?": "What is the largest whole number k such that 5^k divides his product?",
+  "Five to the k means five times five times five, and so on, with k fives.": "5^k means 5 × 5 × 5, and so on, with k fives.",
+  "So k is how many factors of five hide inside the product, counting repeats.": "So k is how many factors of 5 hide inside the product, counting repeats.",
+  "Welcome back! Five is prime, so only multiples of five can bring in a five. Let's count them.": "Welcome back! 5 is prime, so only multiples of 5 can bring in a 5. Let's count them.",
+  "The first is ten, five times two. The last is ninety-five, five times nineteen.": "The first is 10, 5 × 2. The last is 95, 5 × 19.",
+  "So count from two to nineteen. Nineteen minus two is seventeen. Plus one, because both ends count: eighteen.": "So count from 2 to 19. 19 − 2 = 17. Plus 1, because both ends count: 18.",
+  "So we need a second layer: multiples of twenty-five. Each one brings an extra five.": "So we need a second layer: multiples of 25. Each one brings an extra 5.",
+  "A third layer would need five times five times five. That's one hundred twenty-five: too big, so we stop.": "A third layer would need 5 × 5 × 5. That's 125: too big, so we stop.",
+  "Eighteen from the first layer, plus three from the second. So k is…": "18 from the first layer, plus 3 from the second. So k is…",
+  "Here's another way. One times two, all the way to ninety-nine, splits into two parts.": "Here's another way. 1 times 2, all the way to 99, splits into two parts.",
+  "Ninety-nine divided by five is nineteen, with a remainder. So there are nineteen multiples of five.": "99 divided by 5 is 19, with a remainder. So there are 19 multiples of 5.",
+  "The three multiples of twenty-five bring three extra. That's twenty-two fives up to ninety-nine.": "The 3 multiples of 25 bring 3 extra. That's twenty-two 5s up to 99.",
+  "From one to nine, only the number five brings in a five. So take away one.": "From 1 to 9, only the number 5 brings in a 5. So take away 1.",
+  "Twenty-two minus one is twenty-one. Same answer!": "22 minus 1 is 21. Same answer!",
+  "Choice A, seventeen, is what you'd get if you also forgot the plus one: nineteen minus two.": "Choice A, 17, is what you'd get if you also forgot the plus 1: 19 − 2.",
+  "Choice C, nineteen, is what you'd get if you just counted multiples of five from one to ninety-nine.": "Choice C, 19, is what you'd get if you just counted multiples of 5 from 1 to 99.",
+  "But five itself has only one digit, so it's not in Leo's product. And the extra fives are missing.": "But 5 itself has only one digit, so it's not in Leo's product. And the extra 5s are missing.",
+  "Choice E, twenty-two, is the count for one to ninety-nine. You'd get it if you forgot to take away one to nine.": "Choice E, 22, is the count for 1 to 99. You'd get it if you forgot to take away 1 to 9.",
+  "First layer: from fourteen, seven times two, to ninety-eight, seven times fourteen.": "First layer: from 14, 7 × 2, to 98, 7 × 14.",
+  "Fourteen minus two, plus one, is thirteen multiples of seven.": "14 − 2 + 1 = 13 multiples of 7.",
+  "Second layer: multiples of forty-nine. That's forty-nine and ninety-eight. Two extra.": "Second layer: multiples of 49. That's 49 and 98. 2 extra.",
+  "Third layer: seven times seven times seven is three hundred forty-three. Too big, so we stop.": "Third layer: 7 × 7 × 7 = 343. Too big, so we stop.",
+  "Thirteen plus two is…": "13 + 2 is…",
+  "The big idea: count in layers. Multiples of five give one each, and multiples of twenty-five give one more.": "The big idea: count in layers. Multiples of 5 give one each, and multiples of 25 give one more.",
+  "Each of those gives at least one five. But seventy-five is three times five times five. It hides TWO fives!": "Each of those gives at least one 5. But 75 is 3 × 5 × 5. It hides TWO 5s!",
+  "One to nine, times Leo's product. So count the fives up to ninety-nine, then take away those up to nine.": "1 to 9, times Leo's product. So count the 5s up to 99, then take away those up to 9."
+ }
+}

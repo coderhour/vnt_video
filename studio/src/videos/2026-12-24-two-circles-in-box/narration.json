@@ -1,0 +1,153 @@
+{
+ "title": "Two Circles in a Box",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {},
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two circles overlap in a box. How many ways to color it?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. Two circles overlap inside a rectangle, making four regions.",
+    "Each region is one of five colors. Regions that share a border must be different colors.",
+    "Regions that meet at only one point may match. And not every color has to be used.",
+    "How many colorings? One hundred eighty, two hundred forty, two hundred fifty-six, two hundred sixty, or three hundred twenty?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's name the regions: the outside, the left moon, the right moon, and the overlap.",
+    "Each moon shares a border with the outside and with the overlap.",
+    "The two moons meet only at points, so they may match. So may the outside and the overlap."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-cases",
+   "chapter": "Solution 1: match or not?",
+   "lines": [
+    "Welcome back! Both moons touch the same two regions: the outside and the overlap.",
+    "So each moon's choices depend on one thing: do the outside and the overlap match?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-same",
+   "lines": [
+    "First case: they match. Pick their color: five choices.",
+    "Each moon avoids only that color, so each moon has four choices.",
+    "Five times four times four is eighty."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-diff",
+   "lines": [
+    "Second case: they're different. The outside has five choices, and the overlap has four left.",
+    "Now each moon must avoid two colors, so each moon has three choices.",
+    "Five times four times three times three is one hundred eighty."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Add the two cases. Eighty plus one hundred eighty is…",
+    "Two hundred sixty colorings! That's choice D."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2-row",
+   "chapter": "Solution 2: count too many, then fix it",
+   "lines": [
+    "Here's another way. Go around in a loop: outside, left moon, overlap, right moon.",
+    "First, pretend each region only has to differ from the one before it.",
+    "That's five times four times four times four, or three hundred twenty."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-fix",
+   "lines": [
+    "But the right moon touches the outside too. So throw out the colorings where those two match.",
+    "In those, the overlap differs from the right moon, so it differs from the outside too.",
+    "So the outside, left moon and overlap are all different. Five times four times three is sixty.",
+    "Three hundred twenty minus sixty is…",
+    "Two hundred sixty again!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice A, one hundred eighty, counts only the second case. It misses the matching one.",
+    "Choice E, three hundred twenty, lets the right moon match the outside. But they share a border.",
+    "Choice B, two hundred forty, is what you'd get if you colored the overlap last, always with three choices.",
+    "But when the two moons match, the overlap has four choices.",
+    "Choice C, two hundred fifty-six, is four to the fourth: what you'd get if every region had four choices.",
+    "But the first region you color has all five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: the window",
+   "lines": [
+    "Your turn! A window has four square panes, two on top and two below.",
+    "Each pane is one of four colors. Panes that share a side must be different colors.",
+    "Panes that meet at only one point may match. And not every color has to be used.",
+    "How many ways can you color the window?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The window: the answer",
+   "lines": [
+    "Top left and bottom right meet only at a point. Do they match?",
+    "If they do: four colors for the pair, three for each other pane. Four times three times three is thirty-six.",
+    "If they don't: four times three for the pair, then two for each other pane. That's forty-eight.",
+    "Thirty-six plus forty-eight is…",
+    "Eighty-four ways!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Big idea: find two regions that meet only at a point, and ask if they match.",
+    "Count each case, then add. Now go draw two circles and color away!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

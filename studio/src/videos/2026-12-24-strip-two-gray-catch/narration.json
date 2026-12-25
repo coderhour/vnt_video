@@ -1,0 +1,149 @@
+{
+ "title": "6 Squares, 2 Gray: Rectangles That Catch Gray | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two gray squares sit in this strip. How many rectangles catch gray?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a strip has six unit squares in a row. Two of them are shaded.",
+    "They're the second square and the fifth square.",
+    "How many rectangles of any size contain at least one shaded square? Squares count too.",
+    "Is it five, ten, sixteen, twenty, or twenty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Here, a rectangle is any block of squares side by side: one square, two, up to all six.",
+    "It counts if it holds one shaded square, or both."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: take away the misses",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's count ALL the rectangles, then take away the ones that miss the gray.",
+    "Go by length. One square long: six places. Two squares long: slide it along, five places.",
+    "Each step longer loses one place: four, then three, then two, then one for the whole strip.",
+    "Six plus five plus four plus three plus two plus one: twenty-one rectangles in all."
+   ]
+  },
+  {
+   "id": "sol1-miss",
+   "hold": 0.6,
+   "lines": [
+    "Now the misses. A rectangle has no gaps, so a miss can't jump over a gray square.",
+    "It has to stay inside one white run. The runs are one square, two squares, and one square long.",
+    "A run of one holds just one rectangle.",
+    "The run of two holds two single squares and one pair. That's three.",
+    "One plus three plus one: five misses."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Twenty-one minus five gives us… <short pause>",
+    "Sixteen rectangles! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the catches",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: count the catches directly. Start with the first gray square.",
+    "Which rectangles contain it? The left end can be square one or square two: two ways.",
+    "The right end can be square two, three, four, five or six: five ways. Two times five is ten.",
+    "The strip looks the same from both sides, so ten rectangles contain the other gray square.",
+    "Careful! Some hold BOTH gray squares, so they're in both lists.",
+    "Those start at square one or two, and end at square five or six. Two times two is four.",
+    "Count those four only once. Ten plus ten minus four is sixteen again!",
+    "When would you pick this one? When the white runs are long, and there are lots of misses."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Five is only the misses. Don't stop there: take them away from all twenty-one.",
+    "Twenty-one is every rectangle in the strip, even the ones with no gray at all.",
+    "Ten is what you'd get if you counted the rectangles around just one gray square.",
+    "Twenty is what you'd get if you added ten and ten, and stopped.",
+    "But the four that hold both gray squares got counted twice. Take them away once."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a longer strip",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This strip has eight squares. The third and the sixth are shaded.",
+    "How many rectangles contain at least one shaded square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight squares: the answer",
+   "hold": 0.8,
+   "lines": [
+    "All the rectangles: eight plus seven plus six, all the way down to one. Thirty-six.",
+    "Now the white runs: two squares, then two squares, then two squares.",
+    "Each run of two holds three rectangles, so there are nine misses.",
+    "Thirty-six minus nine gives us… <short pause>",
+    "Twenty-seven rectangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when a question says at least one, try counting the ones with none.",
+    "Take those away from the total, and what's left is your answer.",
+    "Draw a strip of your own, shade two squares, and try it on a friend. Happy counting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here, a rectangle is any block of squares side by side: one square, two, up to all six.": "Here, a rectangle is any block of squares side by side: 1 square, 2, up to all 6.",
+  "Go by length. One square long: six places. Two squares long: slide it along, five places.": "Go by length. 1 square long: 6 places. 2 squares long: slide it along, 5 places.",
+  "Each step longer loses one place: four, then three, then two, then one for the whole strip.": "Each step longer loses one place: 4, then 3, then 2, then 1 for the whole strip.",
+  "Six plus five plus four plus three plus two plus one: twenty-one rectangles in all.": "6 plus 5 plus 4 plus 3 plus 2 plus 1: 21 rectangles in all.",
+  "It has to stay inside one white run. The runs are one square, two squares, and one square long.": "It has to stay inside one white run. The runs are 1 square, 2 squares, and 1 square long.",
+  "One plus three plus one: five misses.": "1 plus 3 plus 1: 5 misses.",
+  "Which rectangles contain it? The left end can be square one or square two: two ways.": "Which rectangles contain it? The left end can be square 1 or square 2: two ways.",
+  "The right end can be square two, three, four, five or six: five ways. Two times five is ten.": "The right end can be square 2, 3, 4, 5 or 6: five ways. 2 times 5 is 10.",
+  "Those start at square one or two, and end at square five or six. Two times two is four.": "Those start at square 1 or 2, and end at square 5 or 6. 2 times 2 is 4."
+ }
+}

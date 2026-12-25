@@ -1,0 +1,146 @@
+{
+ "title": "AAA + BBB = 1CC0: How Many Pairs? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style digit puzzle. A A A plus B B B equals one, C, C, zero.": "Here's an AMC 8-style digit puzzle. AAA plus BBB equals 1CC0.",
+  "How many ordered pairs A, B are possible? Four, six, seven, eight, or nine?": "How many ordered pairs (A, B) are possible? 4, 6, 7, 8, or 9?",
+  "So A A A is one digit written three times, like two hundred twenty-two.": "So AAA is one digit written 3 times, like 222.",
+  "Write the zero and carry the one. The tens column makes ten plus one, eleven. So C is one.": "Write the 0 and carry the 1. The tens column makes 10 plus 1, 11. So C is 1.",
+  "The one in front is printed, not a letter. So C is allowed to be one as well.": "The 1 in front is printed, not a letter. So C is allowed to be 1 as well.",
+  "Now let A go from one to nine, and let B be the rest of ten. That's nine pairs.": "Now let A go from 1 to 9, and let B be the rest of 10. That's 9 pairs.",
+  "Since C is one, A and B can't be one. Cross out one and nine, and nine and one.": "Since C is 1, A and B can't be 1. Cross out 1 and 9, and 9 and 1.",
+  "Ten gives one thousand one hundred ten. From eleven to seventeen, the last digit is one to seven, never zero.": "10 gives 1110. From 11 to 17, the last digit is 1 to 7, never 0.",
+  "So C is one. A can't be zero, one or five. It can't be nine, or B is one. That leaves six digits for A.": "So C is 1. A can't be 0, 1 or 5. It can't be 9, or B is 1. That leaves 6 digits for A.",
+  "Eight is what you get if you cross out five and five, but forget that C already used the one.": "8 is what you get if you cross out 5 and 5, but forget that C already used the 1.",
+  "Seven is what you'd get if you crossed out the pairs with a one, but kept five and five.": "7 is what you'd get if you crossed out the pairs with a 1, but kept 5 and 5.",
+  "Your turn! Now A A A plus B B B equals one, C, C, two, with the same letter rules.": "Your turn! Now AAA plus BBB equals 1CC2, with the same letter rules.",
+  "How many ordered pairs A, B are possible?": "How many ordered pairs (A, B) are possible?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Every letter hides a digit. How many pairs make this sum work?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style digit puzzle. A A A plus B B B equals one, C, C, zero.",
+    "Different letters stand for different digits, and no number starts with zero.",
+    "How many ordered pairs A, B are possible? Four, six, seven, eight, or nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So A A A is one digit written three times, like two hundred twenty-two.",
+    "Ordered means that if we swap A and B, it counts as a new pair."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-ones",
+   "chapter": "Solution 1: add in columns",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's add in columns. In the ones column, A plus B must end in zero.",
+    "A and B can't be zero, because no number starts with zero. So A plus B is from two to eighteen.",
+    "Only one number in that range ends in zero: ten. So A plus B is ten.",
+    "Write the zero and carry the one. The tens column makes ten plus one, eleven. So C is one.",
+    "The hundreds column makes eleven too. The sum is one thousand one hundred ten, and it fits!",
+    "The one in front is printed, not a letter. So C is allowed to be one as well."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 1.2,
+   "lines": [
+    "Now let A go from one to nine, and let B be the rest of ten. That's nine pairs.",
+    "Since C is one, A and B can't be one. Cross out one and nine, and nine and one.",
+    "Five and five is out too, because A and B must be different digits.",
+    "What's left? Two and eight, three and seven, four and six, and each of those flipped. That makes…",
+    "Six pairs!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: use 111",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Three matching digits is always that digit times one hundred eleven.",
+    "So the whole sum is A plus B, times one hundred eleven.",
+    "Nine times one hundred eleven has only three digits. So A plus B is at least ten.",
+    "A and B are different, so A plus B is at most nine plus eight, seventeen.",
+    "Ten gives one thousand one hundred ten. From eleven to seventeen, the last digit is one to seven, never zero.",
+    "So C is one. A can't be zero, one or five. It can't be nine, or B is one. That leaves six digits for A.",
+    "Each A gives just one B, so that's six pairs again.",
+    "When would you pick this one? When you see a number made of one repeated digit."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Nine is what you get if you count every pair that adds up to ten, and cross out nothing.",
+    "Eight is what you get if you cross out five and five, but forget that C already used the one.",
+    "Seven is what you'd get if you crossed out the pairs with a one, but kept five and five.",
+    "Four is what you'd get if you missed a pair and its flip, like four and six. List them in order!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new last digit",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now A A A plus B B B equals one, C, C, two, with the same letter rules.",
+    "How many ordered pairs A, B are possible?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A new last digit: the answer",
+   "hold": 0.8,
+   "lines": [
+    "A plus B ends in two, so it's two or twelve. Two would give only two hundred twenty-two, so it's twelve.",
+    "Twelve times one hundred eleven is one thousand three hundred thirty-two. So C is three.",
+    "A can go from three to nine. Any smaller, and B would be more than nine. That's seven pairs.",
+    "Since C is three, cross out three and nine, and nine and three. Six and six is out too.",
+    "Seven minus three makes…",
+    "Four pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find the forced digits first. Here, the last digit gave us A plus B, and then C.",
+    "Then list the pairs that are left, and cross out the ones that break a rule.",
+    "Next time letters hide digits, start with the ones column. Happy decoding!"
+   ]
+  }
+ ]
+}

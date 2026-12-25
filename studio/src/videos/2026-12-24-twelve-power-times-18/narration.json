@@ -1,0 +1,147 @@
+{
+ "title": "12 to the n Times 18: When Is It a Cube? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "For how many integers n from one to twenty is the result a perfect cube?": "For how many integers n from 1 to 20 is the result a perfect cube?",
+  "For how many integers n from one to twenty-five is the result a perfect cube?": "For how many integers n from 1 to 25 is the result a perfect cube?",
+  "So n twelves have two n twos, and n threes.": "So n twelves have 2n twos, and n threes.",
+  "Eighteen is two times three times three. It brings one more two and two more threes.": "18 is 2 times 3 times 3. It brings one more two and two more threes.",
+  "In total there are two n plus one twos, and n plus two threes.": "In total there are 2n + 1 twos, and n + 2 threes.",
+  "Both counts must be multiples of three. Start with the threes: n plus two.": "Both counts must be multiples of 3. Start with the threes: n + 2.",
+  "Now check the twos. When n is one, two n plus one is three. Good!": "Now check the twos. When n is 1, 2n + 1 is 3. Good!",
+  "Each time n goes up by three, two n plus one goes up by six. So it stays a multiple of three.": "Each time n goes up by 3, 2n + 1 goes up by 6. So it stays a multiple of 3.",
+  "The pattern is yes, no, no, over and over. One to eighteen is six full groups, so six yeses.": "The pattern is yes, no, no, over and over. 1 to 18 is 6 full groups, so 6 yeses.",
+  "Nineteen is a yes and twenty is a no. Six plus one: the answers match!": "19 is a yes and 20 is a no. 6 plus 1: the answers match!",
+  "Six to the n brings n twos and n threes. So we have n plus four twos, and n plus one threes.": "6 to the n brings n twos and n threes. So we have n + 4 twos, and n + 1 threes.",
+  "The threes work when n is two, five, eight, and so on. Then n plus four is six, nine, twelve: good too.": "The threes work when n is 2, 5, 8, and so on. Then n + 4 is 6, 9, 12: good too."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Keep multiplying by twelve, then throw in an eighteen. Perfect cube, or not?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question: take twelve to the n, and multiply it by eighteen.",
+    "For how many integers n from one to twenty is the result a perfect cube?",
+    "Five, six, seven, ten, or twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Twelve to the n means n twelves multiplied together.",
+    "A perfect cube is a whole number used as a factor three times. Eight is one: two times two times two."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "Solution 1: count the prime factors",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's break everything into prime factors.",
+    "A cube is three equal groups multiplied. So each prime must show up a multiple of three times.",
+    "And whenever every prime does, we can deal them out into three equal groups. That makes a cube!",
+    "Twelve is two times two times three. That's two twos and a three.",
+    "So n twelves have two n twos, and n threes.",
+    "Eighteen is two times three times three. It brings one more two and two more threes.",
+    "In total there are two n plus one twos, and n plus two threes."
+   ]
+  },
+  {
+   "id": "sol1-which",
+   "hold": 0.6,
+   "lines": [
+    "Both counts must be multiples of three. Start with the threes: n plus two.",
+    "That works when n is one, four, seven, and so on, going up by three.",
+    "Now check the twos. When n is one, two n plus one is three. Good!",
+    "Each time n goes up by three, two n plus one goes up by six. So it stays a multiple of three.",
+    "So n is one, four, seven, ten, thirteen, sixteen, or nineteen. After that comes twenty-two, too big.",
+    "How many values is that?",
+    "Seven values!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: jump by a cube",
+   "hold": 0.6,
+   "lines": [
+    "Another way: try small cases. Twelve times eighteen is two hundred sixteen, and that's six cubed.",
+    "When n is two, there are five twos. Not a multiple of three, so not a cube.",
+    "When n is three, there are seven twos. Not a cube either.",
+    "Going up three more steps multiplies by twelve cubed, which is a perfect cube.",
+    "That adds a multiple of three to each prime's count. So a yes stays a yes, and a no stays a no.",
+    "The pattern is yes, no, no, over and over. One to eighteen is six full groups, so six yeses.",
+    "Nineteen is a yes and twenty is a no. Six plus one: the answers match!",
+    "When would you pick this one? When the first few cases are small enough to check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, five, is what you'd get if you stopped at thirteen. Sixteen and nineteen still fit.",
+    "Choice B, six, counts the multiples of three: three, six, nine, up to eighteen. But the yeses start at one.",
+    "Choice D, ten, is what you'd get if you took every second n. That fits squares, not cubes.",
+    "Choice E, twenty, counts every n and forgets to test for a cube."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: six to the n times forty-eight",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Take six to the n, and multiply it by forty-eight.",
+    "For how many integers n from one to twenty-five is the result a perfect cube?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six to the n: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Forty-eight is sixteen times three. That's four twos and a three.",
+    "Six to the n brings n twos and n threes. So we have n plus four twos, and n plus one threes.",
+    "The threes work when n is two, five, eight, and so on. Then n plus four is six, nine, twelve: good too.",
+    "Up to twenty-five, that's two, five, eight, eleven, fourteen, seventeen, twenty, and twenty-three.",
+    "Count them up, and that makes…",
+    "Eight values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: in a perfect cube, each prime shows up a multiple of three times.",
+    "So count the primes, and let the pattern do the rest. Happy puzzling, and see you next time!"
+   ]
+  }
+ ]
+}

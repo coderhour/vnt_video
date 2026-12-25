@@ -1,0 +1,160 @@
+{
+ "title": "Points 25 Units From a Tree | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "So we want every integer point on a circle of radius twenty-five, centered at zero, zero.": "So we want every integer point on a circle of radius 25, centered at (0, 0).",
+  "Remember, integers can be negative, and zero is an integer too.": "Remember, integers can be negative, and 0 is an integer too.",
+  "Its long side is the distance from zero, zero. By Pythagoras, x squared plus y squared is twenty-five squared.": "Its long side is the distance from (0, 0). By Pythagoras, x² plus y² is 25².",
+  "Twenty-four squared leaves forty-nine, which is seven squared. Twenty-five squared leaves zero, and zero is zero squared!": "24² leaves 49, which is 7². 25² leaves 0, and 0 is 0².",
+  "Seven and twenty-four: x is seven or negative seven, and y is twenty-four or negative twenty-four. Four points.": "7 and 24: x is 7 or −7, and y is 24 or −24. 4 points.",
+  "Swap them, so x is twenty-four or negative twenty-four, and y is seven or negative seven. Four more, so eight!": "Swap them, so x is 24 or −24, and y is 7 or −7. 4 more, so that's eight!",
+  "Zero has no minus twin. So twenty-five and zero give just four points: right, left, top and bottom.": "0 has no minus twin. So 25 and 0 give just 4 points: right, left, top and bottom.",
+  "Here's a slicker way to count. Turn the whole picture a quarter turn around zero, zero.": "Here's a slicker way to count. Turn the whole picture a quarter turn around (0, 0).",
+  "Count the point at its right end, twenty-five, zero, but not the top one. That one starts the next quarter.": "Count the point at its right end, (25, 0), but not the top one. That one starts the next quarter.",
+  "In between sit twenty-four, seven, then twenty, fifteen, then fifteen, twenty, then seven, twenty-four.": "In between sit (24, 7), then (20, 15), then (15, 20), then (7, 24).",
+  "Choice D, sixteen, is what you'd get if you left out the axis points: eight plus eight. Zero is an integer too!": "Choice D, 16, is what you'd get if you left out the axis points: 8 + 8. 0 is an integer too!",
+  "Two different nonzero numbers give eight points. A pair with a zero gives four.": "Two different nonzero numbers give 8 points. A pair with a 0 gives 4.",
+  "So we have three pairs: twenty-five and zero, twenty-four and seven, and twenty and fifteen.": "So we have 3 pairs: 25 and 0, 24 and 7, and 20 and 15.",
+  "Twenty-one, twenty-two and twenty-three squared leave one hundred eighty-four, one hundred forty-one, and ninety-six. No luck.": "21², 22² and 23² leave 184, 141, and 96. No luck.",
+  "A tree is at the point zero, zero on a map grid.": "A tree is at the point (0, 0) on a map grid.",
+  "Forget the minus signs. Could both be seventeen or less? Seventeen squared, twice, is only five hundred seventy-eight.": "Forget the minus signs. Could both be 17 or less? 17², twice, is only 578.",
+  "The big idea: find every pair of squares that adds up to the distance squared.": "The big idea: find every pair of squares that adds up to the distance squared.",
+  "Eight squared leaves thirty-six, which is six squared. Nine squared leaves nineteen, not a square. Ten squared leaves zero.": "8² leaves 36, which is 6². 9² leaves 19, not a square. 10² leaves 0."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One tree, one map. How many points are exactly twenty-five units away?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A tree is at the point zero, zero on a map grid.",
+    "How many points with integer coordinates, negative ones too, are exactly twenty-five units from the tree?",
+    "The choices are four, eight, twelve, sixteen, and twenty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "So we want every integer point on a circle of radius twenty-five, centered at zero, zero.",
+    "Remember, integers can be negative, and zero is an integer too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Post your guess in the comments, then pause and try it!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: list the squares",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Start with a right triangle: go across x, then up y.",
+    "Its long side is the distance from zero, zero. By Pythagoras, x squared plus y squared is twenty-five squared.",
+    "Twenty-five squared is six hundred twenty-five. So we need two squares that add up to six hundred twenty-five.",
+    "Forget the minus signs. Could both be seventeen or less? Seventeen squared, twice, is only five hundred seventy-eight.",
+    "So the bigger number is at least eighteen. And it's at most twenty-five, or its square alone is too big."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list. Take each square away from six hundred twenty-five, and look for a square.",
+    "Eighteen squared leaves three hundred one. Nineteen squared leaves two hundred sixty-four. Not squares.",
+    "Twenty squared leaves two hundred twenty-five. That's fifteen squared! So twenty and fifteen work.",
+    "Twenty-one, twenty-two and twenty-three squared leave one hundred eighty-four, one hundred forty-one, and ninety-six. No luck.",
+    "Twenty-four squared leaves forty-nine, which is seven squared. Twenty-five squared leaves zero, and zero is zero squared!",
+    "So we have three pairs: twenty-five and zero, twenty-four and seven, and twenty and fifteen."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "Solution 1: signs and swaps",
+   "hold": 1.0,
+   "lines": [
+    "Now bring back the minus signs, and the order.",
+    "Seven and twenty-four: x is seven or negative seven, and y is twenty-four or negative twenty-four. Four points.",
+    "Swap them, so x is twenty-four or negative twenty-four, and y is seven or negative seven. Four more, so eight!",
+    "Twenty and fifteen work the same way: two signs, times two signs, times two orders. Eight more.",
+    "Zero has no minus twin. So twenty-five and zero give just four points: right, left, top and bottom.",
+    "Eight plus eight plus four makes…",
+    "Twenty points! That's choice E."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a quarter turn",
+   "hold": 1.0,
+   "lines": [
+    "Here's a slicker way to count. Turn the whole picture a quarter turn around zero, zero.",
+    "Every integer point lands on another one: the numbers swap, and one flips sign.",
+    "So the circle splits into four matching quarters. Let's count just the top-right one.",
+    "Count the point at its right end, twenty-five, zero, but not the top one. That one starts the next quarter.",
+    "In between sit twenty-four, seven, then twenty, fifteen, then fifteen, twenty, then seven, twenty-four.",
+    "That's five points. Four quarters, four times five: twenty again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, four, is what you'd get if you found only the four points on the axes.",
+    "Choice B, eight, is what you'd get from just seven and twenty-four, with all their signs and swaps.",
+    "Choice C, twelve, is what you'd get from the four points on the axes plus only one other pair's eight.",
+    "Choice D, sixteen, is what you'd get if you left out the axis points: eight plus eight. Zero is an integer too!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ten units away",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many points with integer coordinates are exactly ten units from the tree?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, find them all, and post your answer below!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Ten squared is one hundred. Could both numbers be seven or less?",
+    "Seven squared is forty-nine, and two of those make ninety-eight. Too small! So try eight to ten.",
+    "Eight squared leaves thirty-six, which is six squared. Nine squared leaves nineteen, not a square. Ten squared leaves zero.",
+    "Eight points from eight and six, plus four on the axes makes…",
+    "Twelve points!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: find every pair of squares that adds up to the distance squared.",
+    "Two different nonzero numbers give eight points. A pair with a zero gives four.",
+    "Pick a new distance, and hunt for its points. See you next time!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "title": "Multiples of 9 With Digit Sum 18: How Many?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The first eleven, nine up to ninety-nine, are too short. That leaves one hundred.": "The first 11 multiples, from 9 to 99, are too short. That leaves 100.",
+  "Raise the hundreds digit by one, and the tens digit can start one lower. That's one more way.": "Raise the hundreds digit by 1, and the tens digit can start 1 lower. That's 1 more way.",
+  "The last two digits add to at most eighteen. So the hundreds digit is at least three.": "The last two digits add to at most 18. So the hundreds digit is at least 3.",
+  "The tens digit can be zero up to eight, and the ones digit fills in the rest. Nine ways.": "The tens digit can be 0 up to 8, and the ones digit fills in the rest. 9 ways.",
+  "If it's nine, the others add to nine. The tens digit can be anything from zero to nine. Ten ways.": "If it's 9, the others add to 9. The tens digit can be anything from 0 to 9. 10 ways.",
+  "Eight hundred ninety-one: nine divides it, and its digits add to eighteen.": "891: 9 divides it, and its digits add to 18.",
+  "Eight plus nine plus one is eighteen, so eight hundred ninety-one counts.": "8 + 9 + 1 is 18, so 891 counts.",
+  "One hundred eight is a multiple of nine too, but its digits add to only nine. It's out.": "108 is a multiple of 9 too, but its digits add to only 9. It's out.",
+  "Nine times one hundred eleven is nine hundred ninety-nine. So up to there, we have one hundred eleven multiples.": "9 × 111 is 999. So up to there, we have 111 multiples.",
+  "Twenty-seven needs three nines. That's just one number: nine hundred ninety-nine.": "27 needs three 9s. That's just one number: 999.",
+  "Nine plus eight plus seven, all the way down to one, is forty-five.": "9 + 8 + 7, all the way down to 1, is 45.",
+  "One hundred, minus those forty-five, minus the one with sum twenty-seven, is <short pause>": "100, minus those 45, minus the one with sum 27, is",
+  "Fifty-four! Choice C.": "54. Choice C.",
+  "Here's another way: count the eighteens directly. Any number with digit sum eighteen is a multiple of nine.": "Here's another way: count the 18s directly. Any number with digit sum 18 is a multiple of 9.",
+  "If the hundreds digit is one, the other two must add to seventeen. Eight and nine, or nine and eight. Two ways.": "If the hundreds digit is 1, the other two must add to 17. 8 and 9, or 9 and 8. 2 ways.",
+  "Now digit sum nine. If the hundreds digit is one, the other two digits add to eight.": "Now digit sum 9. If the hundreds digit is 1, the other two digits add to 8.",
+  "Four and eight, and five and seven, too. Four twelves are forty-eight, plus the six in the middle.": "4 and 8, and 5 and 7, too. Four 12s are 48, plus the 6 in the middle.",
+  "Fifty-four again! Pick this way when you want one digit sum and don't need the others.": "54 again. Pick this way when you want one digit sum and don't need the others.",
+  "Choice B, fifty-two, is what you'd get if you missed the two that start with one: one eighty-nine and one ninety-eight.": "Choice B, 52, is what you'd get if you missed the two that start with 1: 189 and 198.",
+  "Three needs eighteen more: only nine and nine. One way. Four needs seventeen: two ways.": "3 needs 18 more: only 9 and 9. 1 way. 4 needs 17: 2 ways.",
+  "It grows by one each time, up to nine. That needs twelve more: three and nine, up to nine and three. Seven ways.": "It grows by 1 each time, up to 9. That needs 12 more: 3 and 9, up to 9 and 3. 7 ways.",
+  "One plus two plus three, up to seven, is <short pause>": "1 + 2 + 3, up to 7, is",
+  "If the hundreds digit is nine, only nine hundred works. One way.": "If the hundreds digit is 9, only 900 works. 1 way."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Eight hundred ninety-one: nine divides it, and its digits add to eighteen."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question.",
+    "How many three-digit multiples of nine have a digit sum of exactly eighteen?",
+    "Is it forty-five, fifty-two, fifty-four, fifty-five, or one hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Eight plus nine plus one is eighteen, so eight hundred ninety-one counts.",
+    "One hundred eight is a multiple of nine too, but its digits add to only nine. It's out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: sort by digit sum",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, how many three-digit multiples of nine are there?",
+    "Nine times one hundred eleven is nine hundred ninety-nine. So up to there, we have one hundred eleven multiples.",
+    "The first eleven, nine up to ninety-nine, are too short. That leaves one hundred."
+   ]
+  },
+  {
+   "id": "sol1-sums",
+   "hold": 0.6,
+   "lines": [
+    "Here's the nine rule: a number is a multiple of nine exactly when its digit sum is.",
+    "Three digits add to at most twenty-seven. So each digit sum is nine, eighteen, or twenty-seven.",
+    "So count the ones with sum nine or twenty-seven, and take them away."
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "hold": 0.8,
+   "lines": [
+    "Twenty-seven needs three nines. That's just one number: nine hundred ninety-nine.",
+    "Now digit sum nine. If the hundreds digit is one, the other two digits add to eight.",
+    "The tens digit can be zero up to eight, and the ones digit fills in the rest. Nine ways.",
+    "If the hundreds digit is two, the others add to seven. Eight ways. Then seven ways, and so on.",
+    "If the hundreds digit is nine, only nine hundred works. One way.",
+    "Nine plus eight plus seven, all the way down to one, is forty-five."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "One hundred, minus those forty-five, minus the one with sum twenty-seven, is <short pause>",
+    "Fifty-four! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count them directly",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: count the eighteens directly. Any number with digit sum eighteen is a multiple of nine.",
+    "If the hundreds digit is one, the other two must add to seventeen. Eight and nine, or nine and eight. Two ways.",
+    "If it's two, they add to sixteen. Seven and nine, eight and eight, nine and seven. Three ways.",
+    "Raise the hundreds digit by one, and the tens digit can start one lower. That's one more way.",
+    "If it's nine, the others add to nine. The tens digit can be anything from zero to nine. Ten ways.",
+    "So add two, three, four, all the way up to ten. Two and ten make twelve. So do three and nine.",
+    "Four and eight, and five and seven, too. Four twelves are forty-eight, plus the six in the middle.",
+    "Fifty-four again! Pick this way when you want one digit sum and don't need the others."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, one hundred, counts every three-digit multiple of nine and skips the digit sum.",
+    "Choice A, forty-five, counts the ones with digit sum nine instead of eighteen.",
+    "Choice D, fifty-five, is what you'd get if you took away the forty-five, but forgot nine hundred ninety-nine.",
+    "Choice B, fifty-two, is what you'd get if you missed the two that start with one: one eighty-nine and one ninety-eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: threes and twenty-one",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many three-digit multiples of three have a digit sum of exactly twenty-one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Twenty-one: the answer",
+   "hold": 1,
+   "lines": [
+    "Twenty-one is a multiple of three, so every number with that digit sum counts.",
+    "The last two digits add to at most eighteen. So the hundreds digit is at least three.",
+    "Three needs eighteen more: only nine and nine. One way. Four needs seventeen: two ways.",
+    "It grows by one each time, up to nine. That needs twelve more: three and nine, up to nine and three. Seven ways.",
+    "One plus two plus three, up to seven, is <short pause>",
+    "Twenty-eight numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: sort the multiples by digit sum, because each digit sum has its own count.",
+    "Then count only the group you want, or take the other groups away from the total.",
+    "Now try four digits with sum eighteen, if you dare. Bye for now!"
+   ]
+  }
+ ]
+}

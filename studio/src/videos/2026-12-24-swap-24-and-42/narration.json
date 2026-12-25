@@ -1,0 +1,136 @@
+{
+ "title": "24 × N = 42 × N Backwards: How Many? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "So N is ten x plus y, and its reverse is ten y plus x.": "So N is 10x plus y, and its reverse is 10y plus x.",
+  "These are equal. Take forty-two x and twenty-four y away from both sides.": "These are equal. Take 42x and 24y away from both sides.",
+  "That leaves one hundred ninety-eight x equals three hundred ninety-six y.": "That leaves 198x equals 396y.",
+  "Clean up: one hundred ninety-eight x equals five hundred ninety-four y. So x is triple y.": "Clean up: 198x equals 594y. So x is triple y.",
+  "Place value again: two hundred sixty x plus twenty-six y equals six hundred twenty y plus sixty-two x.": "Place value again: 260x plus 26y equals 620y plus 62x.",
+  "Choice C, three, is what you'd get if you left out forty-two, since it's in the question. It still counts!": "Choice C, 3: what you'd get if you left out 42, since it's in the question. It still counts!",
+  "Now the traps. Choice A, one, is what you'd get if you stopped at forty-two, the N hiding in the question.": "Choice A, 1, is what you'd get if you stopped at 42, the N hiding in the question.",
+  "Is it one, two, three, four, or five?": "Is it 1, 2, 3, 4, or 5?",
+  "The tens digit is double the ones digit. Let's list them, starting with y equals one.": "The tens digit is double the ones digit. Let's list them, starting with y = 1.",
+  "Their reverses are twelve, twenty-four, thirty-six and forty-eight. Four times each N matches seven times its reverse!": "Their reverses are 12, 24, 36 and 48. Four times each N matches 7 times its reverse!",
+  "Four and seven share no factor bigger than one, so N is a multiple of seven. Call it seven k.": "4 and 7 share no factor bigger than 1, so N is a multiple of 7. Call it 7k.",
+  "So three k is a multiple of nine. That makes k a multiple of three, and N a multiple of twenty-one.": "So 3k is a multiple of 9. That makes k a multiple of 3, and N a multiple of 21."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Swap the digits in both numbers. Can the product stay the same?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question about two-digit numbers N with no zero digits.",
+    "For how many of them is twenty-four times N equal to forty-two times the reverse of N?",
+    "Is it one, two, three, four, or five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The reverse has the same two digits, swapped. The reverse of thirty-one is thirteen.",
+    "Test it: twenty-four times thirty-one is seven hundred forty-four.",
+    "Forty-two times thirteen is five hundred forty-six. No match, so thirty-one is out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-place",
+   "chapter": "Solution 1: place value",
+   "lines": [
+    "Welcome back! Let's use place value. Call the tens digit x and the ones digit y.",
+    "So N is ten x plus y, and its reverse is ten y plus x.",
+    "Twenty-four times N is two hundred forty x, plus twenty-four y.",
+    "Forty-two times the reverse is four hundred twenty y, plus forty-two x."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "lines": [
+    "These are equal. Take forty-two x and twenty-four y away from both sides.",
+    "That leaves one hundred ninety-eight x equals three hundred ninety-six y.",
+    "Three hundred ninety-six is twice one hundred ninety-eight. So x is two times y!",
+    "The tens digit is double the ones digit. Let's list them, starting with y equals one.",
+    "Twenty-one, forty-two, sixty-three, eighty-four.",
+    "If y is five or more, x is at least ten, and that's not a digit. So the list stops. That's…",
+    "Four numbers!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: divide by 6 first",
+   "lines": [
+    "That's choice D. Here's another way. Divide both sides by six.",
+    "Now four times N equals seven times the reverse. So seven divides four times N.",
+    "Four and seven share no factor bigger than one, so N is a multiple of seven. Call it seven k.",
+    "Then the reverse is four k, and they differ by three k.",
+    "But a two-digit number and its reverse differ by nine times the difference of the digits.",
+    "So three k is a multiple of nine. That makes k a multiple of three, and N a multiple of twenty-one.",
+    "Twenty-one, forty-two, sixty-three, eighty-four. Next is one hundred five: too big.",
+    "Their reverses are twelve, twenty-four, thirty-six and forty-eight. Four times each N matches seven times its reverse!",
+    "Try this way when the two multipliers share a factor you can divide out."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice A, one, is what you'd get if you stopped at forty-two, the N hiding in the question.",
+    "Choice B, two, is what you'd get if you doubled forty-two to get eighty-four, and stopped there.",
+    "Choice C, three, is what you'd get if you left out forty-two, since it's in the question. It still counts!",
+    "Choice E, five, is what you'd get if you kept one hundred five. But that has three digits."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 26 and 62",
+   "lines": [
+    "Your turn! Again, N is a two-digit number with no zero digits.",
+    "For how many N is twenty-six times N equal to sixty-two times the reverse of N?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "26 and 62: the answer",
+   "lines": [
+    "Place value again: two hundred sixty x plus twenty-six y equals six hundred twenty y plus sixty-two x.",
+    "Clean up: one hundred ninety-eight x equals five hundred ninety-four y. So x is triple y.",
+    "Thirty-one, sixty-two, ninety-three. With y equals four, x would be twelve: not a digit. That's…",
+    "Three numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: write both sides in place value, and you get one simple rule linking the digits.",
+    "Then list the digits that fit, and stop when a digit gets too big.",
+    "Go find a digit swap of your own, and keep exploring!"
+   ]
+  }
+ ]
+}

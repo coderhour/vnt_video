@@ -1,0 +1,136 @@
+{
+ "title": "Add the Divisors of 360 That 6 Divides | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three hundred sixty has plenty of divisors. Let's add up some of them!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "What is the sum of all the positive divisors of three hundred sixty that are multiples of six?",
+    "Here are the choices: one hundred sixty-eight, six hundred forty-eight, one thousand two,",
+    "one thousand eight, or one thousand one hundred seventy."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "So each number must pass two tests. It goes into three hundred sixty evenly, and six goes into it evenly.",
+    "Twelve passes both. Eight goes into three hundred sixty, but it isn't a multiple of six, so it's out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-idea",
+   "chapter": "Solution 1: take out the six",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Every number we want is six times something. Let's call that something k.",
+    "Three hundred sixty is six times sixty. So six times k goes into six times sixty.",
+    "Cancel the six, and k must go into sixty.",
+    "It works backward too: take any divisor of sixty, times six, and it's on our list.",
+    "So we just need the divisors of sixty."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "List them in pairs that multiply to sixty: one and sixty, two and thirty, three and twenty,",
+    "four and fifteen, five and twelve, six and ten. Seven, eight and nine don't go in, and ten is already here.",
+    "The pair sums are sixty-one, thirty-two, twenty-three, nineteen, seventeen and sixteen.",
+    "Together that's one hundred sixty-eight.",
+    "But each one still needs its six back. So we multiply the whole sum: six times one hundred sixty-eight is…",
+    "One thousand eight. That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: build with primes",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way, with primes. Three hundred sixty is three twos, two threes and one five, all multiplied.",
+    "A multiple of six needs at least one two and at least one three. The five is up to us.",
+    "So the twos part is two, four or eight. The threes part is three or nine. The fives part is one or five.",
+    "Picking one from each group gives every divisor on our list exactly once.",
+    "So multiply the group sums, and every pick gets added in.",
+    "The group sums are fourteen, twelve and six.",
+    "Fourteen times twelve is one hundred sixty-eight. Times six is one thousand eight again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, one hundred sixty-eight, adds the divisors of sixty, but forgets to multiply by six.",
+    "Choice E, one thousand one hundred seventy, adds every divisor of three hundred sixty, even ones like eight.",
+    "Choice B, six hundred forty-eight, is what you'd get if you left out three hundred sixty. It's a divisor of itself!",
+    "Choice C, one thousand two, is what you'd get if you left out six. But six is a multiple of six, one times six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 200 and 10",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! What is the sum of all the positive divisors of two hundred that are multiples of ten?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "200 and 10: the answer",
+   "hold": 1,
+   "lines": [
+    "Two hundred is ten times twenty. So take ten out, and look at the divisors of twenty.",
+    "They're one, two, four, five, ten and twenty. They add up to forty-two.",
+    "Now give the ten back. Ten times forty-two is…",
+    "Four hundred twenty."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.6,
+   "lines": [
+    "The big idea: when every number in a sum is a multiple of six, take the six out first.",
+    "Add the small numbers, then multiply by six at the end.",
+    "And remember, a number is a divisor of itself. Happy adding!"
+   ]
+  }
+ ],
+ "captions": {
+  "Three hundred sixty is six times sixty. So six times k goes into six times sixty.": "360 is 6 × 60. So 6 × k goes into 6 × 60.",
+  "List them in pairs that multiply to sixty: one and sixty, two and thirty, three and twenty,": "List them in pairs that multiply to 60: 1 and 60, 2 and 30, 3 and 20,",
+  "But each one still needs its six back. So we multiply the whole sum: six times one hundred sixty-eight is…": "But each one still needs its 6 back. So we multiply the whole sum: 6 × 168 is…",
+  "Here's another way, with primes. Three hundred sixty is three twos, two threes and one five, all multiplied.": "Here's another way, with primes. 360 is 2 × 2 × 2 × 3 × 3 × 5.",
+  "A multiple of six needs at least one two and at least one three. The five is up to us.": "A multiple of 6 needs at least one 2 and at least one 3. The 5 is up to us.",
+  "So the twos part is two, four or eight. The threes part is three or nine. The fives part is one or five.": "So the 2s part is 2, 4 or 8. The 3s part is 3 or 9. The 5s part is 1 or 5.",
+  "Choice C, one thousand two, is what you'd get if you left out six. But six is a multiple of six, one times six.": "Choice C, 1002, is what you'd get if you left out 6. But 6 is a multiple of 6: 1 × 6."
+ }
+}

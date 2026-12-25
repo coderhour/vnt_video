@@ -1,0 +1,175 @@
+{
+ "title": "Tile It With 2s, but Nothing Bigger | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Small tiles fit this floor perfectly. Bigger ones don't. Which floors work?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. A rectangle has whole-number sides and an area of two hundred forty square centimeters.",
+    "Square tiles of side two centimeters cover it exactly. No larger square tiles with whole-number sides do.",
+    "How many such rectangles are there? Turning one sideways doesn't make a new one.",
+    "Choice A is one, B is two, C is three, D is four, and E is six."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Equal square tiles cover a rectangle exactly when the tile's side goes evenly into both sides.",
+    "So two goes into both sides, and nothing bigger does."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: make a list",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! In math words, the greatest common factor of the two sides is exactly two.",
+    "Let's make a list. Both sides are even, so try short sides two, four, six, and so on.",
+    "Stop before sixteen, since sixteen times sixteen is already two hundred fifty-six.",
+    "Two times one hundred twenty, four times sixty, and six times forty all make two hundred forty.",
+    "So do eight times thirty, ten times twenty-four, and twelve times twenty. Fourteen doesn't go into two hundred forty."
+   ]
+  },
+  {
+   "id": "sol1-check",
+   "hold": 1.0,
+   "lines": [
+    "Two by one hundred twenty: nothing bigger than two goes into two. Keep it!",
+    "Four by sixty: four goes into both sides, so tiles of side four fit. Cross it out!",
+    "Six by forty: three and six go into six, but neither goes into forty. Keep it!",
+    "Eight by thirty: four and eight go into eight, but neither goes into thirty. Keep it!",
+    "Ten by twenty-four: five and ten go into ten, but neither goes into twenty-four. Keep it!",
+    "Twelve by twenty: four goes into both sides again. Cross it out!",
+    "Now count the rectangles we kept...",
+    "Four rectangles. Choice D!"
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "chapter": "Solution 2: factor times partner",
+   "hold": 0.5,
+   "lines": [
+    "Here's a cleverer way. Write one side as two times x, and the other as two times y.",
+    "The area is two times two, times x times y. So four times x times y is two hundred forty, and x times y is sixty.",
+    "One more rule: x and y can't share any factor bigger than one.",
+    "If both had a three, then tiles of side two times three, which is six, would fit. Too big!"
+   ]
+  },
+  {
+   "id": "sol2-pairs",
+   "hold": 0.8,
+   "lines": [
+    "Sixty is two times two times three times five. The two twos stay together, or x and y would share a two.",
+    "That makes three chunks: four, three and five. Each whole chunk goes to x or to y.",
+    "Two choices, three times: two times two times two is eight ways.",
+    "But swapping x and y just turns it sideways, so each one counts twice. Half of eight is four again!",
+    "They are one times sixty, three times twenty, four times fifteen and five times twelve.",
+    "Pick this way when the area is huge and the list would be long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one, is what you'd get if you stopped at the first failure, four by sixty. But six by forty works!",
+    "Choice B, two, is too few. Six by forty, eight by thirty and ten by twenty-four already make three.",
+    "Choice C, three, is what you'd get if you threw out the thinnest floor, two by one hundred twenty.",
+    "But one row of sixty tiles covers it exactly.",
+    "Choice E, six, keeps the whole list. But four by sixty and twelve by twenty also fit tiles of side four.",
+    "Here's the habit: a common factor isn't always the greatest one. Check that nothing bigger fits."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: tiles of side 3",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the area is three hundred twenty-four square centimeters, and the largest square tiles that cover it have side three centimeters.",
+    "Again, both sides are whole numbers, and sideways isn't new. How many rectangles are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Tiles of side 3: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Write the sides as three times x and three times y. Then nine times x times y is three hundred twenty-four, so x times y is thirty-six.",
+    "Thirty-six is one times thirty-six, two times eighteen, three times twelve, four times nine, or six times six.",
+    "Two and eighteen share a two, three and twelve share a three, and six and six share a six. All out!",
+    "One and thirty-six, and four and nine are left. Times three, that's three by one hundred eight, and twelve by twenty-seven.",
+    "So how many is that?",
+    "Two rectangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: write each side as the greatest common factor times a partner.",
+    "And the partners can't share any factor bigger than one.",
+    "Now go measure a tile at home, and find a floor it fits. Happy tiling!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's the AMC 8-style question. A rectangle has whole-number sides and an area of two hundred forty square centimeters.": "Here's the AMC 8-style question. A rectangle has whole-number sides and an area of 240 cm².",
+  "Square tiles of side two centimeters cover it exactly. No larger square tiles with whole-number sides do.": "Square tiles of side 2 cm cover it exactly. No larger square tiles with whole-number sides do.",
+  "Choice A is one, B is two, C is three, D is four, and E is six.": "Choice A is 1, B is 2, C is 3, D is 4, and E is 6.",
+  "Two times one hundred twenty, four times sixty, and six times forty all make two hundred forty.": "2 × 120, 4 × 60, and 6 × 40 all make 240.",
+  "So do eight times thirty, ten times twenty-four, and twelve times twenty. Fourteen doesn't go into two hundred forty.": "So do 8 × 30, 10 × 24, and 12 × 20. 14 doesn't go into 240.",
+  "Two by one hundred twenty: nothing bigger than two goes into two. Keep it!": "2 by 120: nothing bigger than 2 goes into 2. Keep it!",
+  "Four by sixty: four goes into both sides, so tiles of side four fit. Cross it out!": "4 by 60: 4 goes into both sides, so tiles of side 4 fit. Cross it out!",
+  "Six by forty: three and six go into six, but neither goes into forty. Keep it!": "6 by 40: 3 and 6 go into 6, but neither goes into 40. Keep it!",
+  "Eight by thirty: four and eight go into eight, but neither goes into thirty. Keep it!": "8 by 30: 4 and 8 go into 8, but neither goes into 30. Keep it!",
+  "Ten by twenty-four: five and ten go into ten, but neither goes into twenty-four. Keep it!": "10 by 24: 5 and 10 go into 10, but neither goes into 24. Keep it!",
+  "Twelve by twenty: four goes into both sides again. Cross it out!": "12 by 20: 4 goes into both sides again. Cross it out!",
+  "The area is two times two, times x times y. So four times x times y is two hundred forty, and x times y is sixty.": "The area is 2 × 2 × x × y. So 4 × x × y = 240, and x × y = 60.",
+  "If both had a three, then tiles of side two times three, which is six, would fit. Too big!": "If both had a 3, then tiles of side 2 × 3, which is 6, would fit. Too big!",
+  "Sixty is two times two times three times five. The two twos stay together, or x and y would share a two.": "60 = 2 × 2 × 3 × 5. The two 2s stay together, or x and y would share a 2.",
+  "Two choices, three times: two times two times two is eight ways.": "Two choices, three times: 2 × 2 × 2 is 8 ways.",
+  "But swapping x and y just turns it sideways, so each one counts twice. Half of eight is four again!": "But swapping x and y just turns it sideways, so each one counts twice. Half of 8 is 4 again!",
+  "They are one times sixty, three times twenty, four times fifteen and five times twelve.": "They are 1 × 60, 3 × 20, 4 × 15 and 5 × 12.",
+  "Choice A, one, is what you'd get if you stopped at the first failure, four by sixty. But six by forty works!": "Choice A, 1, is what you'd get if you stopped at the first failure, 4 by 60. But 6 by 40 works!",
+  "Choice B, two, is too few. Six by forty, eight by thirty and ten by twenty-four already make three.": "Choice B, 2, is too few. 6 by 40, 8 by 30 and 10 by 24 already make 3.",
+  "Choice C, three, is what you'd get if you threw out the thinnest floor, two by one hundred twenty.": "Choice C, 3, is what you'd get if you threw out the thinnest floor, 2 by 120.",
+  "Choice E, six, keeps the whole list. But four by sixty and twelve by twenty also fit tiles of side four.": "Choice E, 6, keeps the whole list. But 4 by 60 and 12 by 20 also fit 4 cm tiles.",
+  "Here's the habit: a common factor isn't always the greatest one. Check that nothing bigger fits.": "The habit: a common factor isn't always the greatest one. Check that nothing bigger fits.",
+  "Your turn! Now the area is three hundred twenty-four square centimeters, and the largest square tiles that cover it have side three centimeters.": "Your turn! Now the area is 324 cm², and the largest square tiles that cover it have side 3 cm.",
+  "Write the sides as three times x and three times y. Then nine times x times y is three hundred twenty-four, so x times y is thirty-six.": "Write the sides as 3 × x and 3 × y. Then 9 × x × y = 324, so x × y = 36.",
+  "Thirty-six is one times thirty-six, two times eighteen, three times twelve, four times nine, or six times six.": "36 is 1 × 36, 2 × 18, 3 × 12, 4 × 9, or 6 × 6.",
+  "Two and eighteen share a two, three and twelve share a three, and six and six share a six. All out!": "2 and 18 share a 2, 3 and 12 share a 3, and 6 and 6 share a 6. All out!",
+  "One and thirty-six, and four and nine are left. Times three, that's three by one hundred eight, and twelve by twenty-seven.": "1 and 36, and 4 and 9 are left. Times 3, that's 3 by 108, and 12 by 27.",
+  "Welcome back! In math words, the greatest common factor of the two sides is exactly two.": "Welcome back! In math words, the greatest common factor of the two sides is exactly 2.",
+  "Stop before sixteen, since sixteen times sixteen is already two hundred fifty-six.": "Stop before 16, since 16 × 16 is already 256."
+ }
+}

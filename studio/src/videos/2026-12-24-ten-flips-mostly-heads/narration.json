@@ -1,0 +1,150 @@
+{
+ "title": "10 Coin Flips: 8 Heads or More? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ten coin flips. How often do eight or more land heads?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A fair coin is flipped ten times.",
+    "What is the probability of getting at least eight heads? Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "At least eight means eight heads, nine heads, or all ten.",
+    "Each flip is heads or tails, so the flips make a list, like heads, tails, tails, and so on."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: place the tails",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, how many lists are there in all? Each flip has two sides.",
+    "Multiply ten twos together. Two to the tenth is one thousand twenty-four.",
+    "The coin is fair, so every list is equally likely."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Now the good lists. Here's a nice trick: with so many heads, it's quicker to place the tails.",
+    "Ten heads means no tails at all. That's just one list.",
+    "Nine heads means one tail. It can sit at any of the ten flips. Ten lists.",
+    "Eight heads means two tails, so we pick two of the ten flips.",
+    "Ten choices for one tail, then nine for the other. Ten times nine is ninety.",
+    "But flips three and seven make the same list as flips seven and three. Every pair got counted twice.",
+    "So divide by two: forty-five lists."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1.2,
+   "lines": [
+    "Add the three cases: forty-five plus ten plus one is fifty-six good lists.",
+    "That's fifty-six out of one thousand twenty-four. Divide top and bottom by eight.",
+    "Seven over one hundred twenty-eight!",
+    "That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: find the first tail",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way to count lists with at most two tails. Ask where the FIRST tail is.",
+    "No tail anywhere: one list.",
+    "Say the first tail is at flip one. Nine flips come after it, with at most one more tail.",
+    "That extra tail can sit at any of those nine flips, or not show up at all. Ten lists.",
+    "First tail at flip two: only eight flips come after. Eight spots or none, so nine lists.",
+    "Each step later loses one: ten, nine, eight, down to one, when the first tail is at flip ten.",
+    "Ten plus nine plus eight, down to one, is fifty-five. Add the list with no tails: fifty-six again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, forty-five over one thousand twenty-four, counts exactly eight heads. At least eight includes nine and ten too.",
+    "Choice B, fifty-five over one thousand twenty-four, adds nine heads, but forgets the one list with all ten heads.",
+    "Choice E, three over eleven, is what you'd get if you took eleven head counts, zero to ten, with three good ones.",
+    "But those counts aren't equally likely. Ten heads is one list, and eight heads is forty-five lists.",
+    "Choice D, one over eight, is too big. It would need one hundred twenty-eight good lists, and we have fifty-six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight flips",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now flip a fair coin eight times.",
+    "What is the probability of getting at least six heads?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight flips: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Two to the eighth is two hundred fifty-six lists. At least six heads means at most two tails.",
+    "No tails: one list. One tail: eight lists. Two tails: eight times seven, over two, is twenty-eight lists.",
+    "Twenty-eight plus eight plus one is thirty-seven good lists. The probability is",
+    "Thirty-seven over two hundred fifty-six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: split at least eight into cases. Count each, add them, and divide by all the lists.",
+    "And when heads are everywhere, count the tails instead. Keep flipping, and see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Ten choices for one tail, then nine for the other. Ten times nine is ninety.": "10 choices for one tail, then 9 for the other. 10 × 9 = 90.",
+  "Add the three cases: forty-five plus ten plus one is fifty-six good lists.": "Add the 3 cases: 45 plus 10 plus 1 is 56 good lists.",
+  "Seven over one hundred twenty-eight!": "7/128.",
+  "Say the first tail is at flip one. Nine flips come after it, with at most one more tail.": "Say the first tail is at flip 1. Nine flips come after it, with at most one more tail.",
+  "Each step later loses one: ten, nine, eight, down to one, when the first tail is at flip ten.": "Each step later loses one: 10, 9, 8, down to 1, when the first tail is at flip 10.",
+  "Ten plus nine plus eight, down to one, is fifty-five. Add the list with no tails: fifty-six again!": "10 plus 9 plus 8, down to 1, is 55. Add the list with no tails: 56 again!",
+  "Choice A, forty-five over one thousand twenty-four, counts exactly eight heads. At least eight includes nine and ten too.": "Choice A, 45/1024, counts exactly 8 heads. At least 8 includes 9 and 10 too.",
+  "Choice B, fifty-five over one thousand twenty-four, adds nine heads, but forgets the one list with all ten heads.": "Choice B, 55/1024, adds 9 heads, but forgets the one list with all 10 heads.",
+  "Choice E, three over eleven, is what you'd get if you took eleven head counts, zero to ten, with three good ones.": "Choice E, 3/11, is what you'd get if you took 11 head counts, 0 to 10, with 3 good ones.",
+  "Choice D, one over eight, is too big. It would need one hundred twenty-eight good lists, and we have fifty-six.": "Choice D, 1/8, is too big. It would need 128 good lists, and we have 56.",
+  "Twenty-eight plus eight plus one is thirty-seven good lists. The probability is": "28 plus 8 plus 1 is 37 good lists. The probability is",
+  "Thirty-seven over two hundred fifty-six!": "37/256."
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "title": "Proper Divisors That Multiply to n² | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Multiply a number's other divisors. When do you get its square?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question. The proper divisors of a number are its positive divisors, except the number itself.",
+    "What is the smallest number n, bigger than one, whose proper divisors multiply to n squared?",
+    "Is it eight, twelve, sixteen, eighteen, or twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Take ten. Its proper divisors are one, two and five.",
+    "One times two times five is ten. That's just ten, not ten squared. So ten fails."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "chapter": "Solution 1: pair up the divisors",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's pair up divisors. Twenty has six: one, two, four, five, ten and twenty.",
+    "One times twenty is twenty. Two times ten, four times five: twenty every time!",
+    "That's three pairs. So all six divisors multiply to twenty cubed.",
+    "Proper divisors leave out twenty itself. Take away one twenty, and twenty squared is left. Twenty works!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "hold": 0.6,
+   "lines": [
+    "It's the same for any n. We want n squared without n itself, so n cubed with it.",
+    "And n cubed means three full pairs. So n needs exactly six divisors.",
+    "Square numbers have a middle divisor with no partner. That's only half a pair, so they never fit."
+   ]
+  },
+  {
+   "id": "sol1-hunt",
+   "hold": 1.2,
+   "lines": [
+    "Is there a number smaller than twenty? Let's hunt from the bottom.",
+    "Two, three, five, seven and eleven are prime. They have just two divisors each.",
+    "Four and nine have three divisors. Six, eight and ten have four.",
+    "The next number has one, two, three, four, six and itself. Six divisors! So the smallest n is <short pause>",
+    "Twelve, choice B!",
+    "Check: one times two times three times four times six is one hundred forty-four. That's twelve squared!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: build it from primes",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: build a number with six divisors out of primes.",
+    "To count divisors: for each prime, take how many times it appears, plus one. Multiply those together.",
+    "Why plus one? Because a divisor can also use that prime zero times.",
+    "We need six. That's six alone, or three times two.",
+    "Six alone means one prime, used five times. The smallest is two to the fifth, thirty-two.",
+    "Three times two means one prime twice, and another prime once. Two times two times three is twelve.",
+    "Swap them, and three times three times two is eighteen. Bigger primes only make it bigger. So twelve again!",
+    "When would you pick this way? When the answer could be too big to find by listing."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice D, eighteen, really works. One, two, three, six and nine multiply to eighteen squared. But twelve is smaller.",
+    "Choice A, eight, makes eight squared only if you keep the eight: one times two times four times eight.",
+    "Choice C, sixteen: one, two, four and eight multiply to sixty-four. Sixteen squared is much bigger.",
+    "Choice E, twenty-four, has eight divisors, so four pairs. Take out one twenty-four, and you get twenty-four cubed."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: back to n",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many numbers from two to thirty have proper divisors that multiply to the number itself?",
+    "Ten is one of them: one times two times five is ten."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Back to n: the answer",
+   "hold": 1,
+   "lines": [
+    "The proper divisors make n, so all the divisors make n squared. That's two pairs: four divisors.",
+    "Four is two times two, or four alone. So we need two different primes, or one prime cubed.",
+    "Two times three, five, seven, eleven or thirteen: six, ten, fourteen, twenty-two and twenty-six.",
+    "Three times five or seven: fifteen and twenty-one. Other pairs, like three times eleven, are over thirty.",
+    "And two cubes: eight and twenty-seven. Five plus two plus two makes <short pause>",
+    "Nine numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: divisors pair up, and each pair multiplies to the number itself.",
+    "Proper divisors lose one n. So to make n squared, start with three pairs.",
+    "Find a partner, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style question. The proper divisors of a number are its positive divisors, except the number itself.": "AMC 8-style: a number's proper divisors are its positive divisors, except the number itself.",
+  "What is the smallest number n, bigger than one, whose proper divisors multiply to n squared?": "What is the smallest number n > 1 whose proper divisors multiply to n²?",
+  "Take ten. Its proper divisors are one, two and five.": "Take 10. Its proper divisors are 1, 2 and 5.",
+  "One times two times five is ten. That's just ten, not ten squared. So ten fails.": "1 × 2 × 5 = 10. That's just 10, not 10². So 10 fails.",
+  "Welcome back! Let's pair up divisors. Twenty has six: one, two, four, five, ten and twenty.": "Welcome back! Let's pair up divisors. 20 has six: 1, 2, 4, 5, 10 and 20.",
+  "One times twenty is twenty. Two times ten, four times five: twenty every time!": "1 × 20 = 20. 2 × 10, 4 × 5: twenty every time!",
+  "That's three pairs. So all six divisors multiply to twenty cubed.": "That's three pairs. So all six divisors multiply to 20³.",
+  "Proper divisors leave out twenty itself. Take away one twenty, and twenty squared is left. Twenty works!": "Proper divisors leave out 20 itself. Take away one 20, and 20² is left. Twenty works!",
+  "It's the same for any n. We want n squared without n itself, so n cubed with it.": "It's the same for any n. We want n² without n itself, so n³ with it.",
+  "And n cubed means three full pairs. So n needs exactly six divisors.": "And n³ means three full pairs. So n needs exactly six divisors.",
+  "Square numbers have a middle divisor with no partner. That's only half a pair, so they never fit.": "Square numbers have a middle divisor with no partner. That's only half a pair: they never fit.",
+  "Two, three, five, seven and eleven are prime. They have just two divisors each.": "2, 3, 5, 7 and 11 are prime. They have just two divisors each.",
+  "Four and nine have three divisors. Six, eight and ten have four.": "4 and 9 have three divisors. 6, 8 and 10 have four.",
+  "The next number has one, two, three, four, six and itself. Six divisors! So the smallest n is <short pause>": "The next number has 1, 2, 3, 4, 6 and itself. Six divisors! So the smallest n is…",
+  "Check: one times two times three times four times six is one hundred forty-four. That's twelve squared!": "Check: 1 × 2 × 3 × 4 × 6 = 144. That's 12².",
+  "We need six. That's six alone, or three times two.": "We need 6. That's 6 alone, or 3 × 2.",
+  "Six alone means one prime, used five times. The smallest is two to the fifth, thirty-two.": "6 alone means one prime, used five times. The smallest is 2⁵ = 32.",
+  "Three times two means one prime twice, and another prime once. Two times two times three is twelve.": "3 × 2 means one prime twice, and another prime once. 2 × 2 × 3 = 12.",
+  "Swap them, and three times three times two is eighteen. Bigger primes only make it bigger. So twelve again!": "Swap them, and 3 × 3 × 2 = 18. Bigger primes only make it bigger. So 12 again!",
+  "Choice D, eighteen, really works. One, two, three, six and nine multiply to eighteen squared. But twelve is smaller.": "Choice D, 18, really works. 1 × 2 × 3 × 6 × 9 = 18². But 12 is smaller.",
+  "Choice A, eight, makes eight squared only if you keep the eight: one times two times four times eight.": "Choice A, 8, makes 8² only if you keep the 8: 1 × 2 × 4 × 8 = 64.",
+  "Choice C, sixteen: one, two, four and eight multiply to sixty-four. Sixteen squared is much bigger.": "Choice C, 16: 1 × 2 × 4 × 8 = 64. But 16² is much bigger.",
+  "Choice E, twenty-four, has eight divisors, so four pairs. Take out one twenty-four, and you get twenty-four cubed.": "Choice E, 24, has eight divisors, so four pairs. Take out one 24, and you get 24³.",
+  "Your turn! How many numbers from two to thirty have proper divisors that multiply to the number itself?": "Your turn! How many numbers from 2 to 30 have proper divisors that multiply to that number?",
+  "Ten is one of them: one times two times five is ten.": "10 is one of them: 1 × 2 × 5 = 10.",
+  "The proper divisors make n, so all the divisors make n squared. That's two pairs: four divisors.": "The proper divisors make n, so all the divisors make n². That's two pairs: four divisors.",
+  "Four is two times two, or four alone. So we need two different primes, or one prime cubed.": "4 is 2 × 2, or 4 alone. So we need two different primes, or one prime cubed.",
+  "Two times three, five, seven, eleven or thirteen: six, ten, fourteen, twenty-two and twenty-six.": "2 times 3, 5, 7, 11 or 13: that's 6, 10, 14, 22 and 26.",
+  "Three times five or seven: fifteen and twenty-one. Other pairs, like three times eleven, are over thirty.": "3 times 5 or 7: that's 15 and 21. Other pairs, like 3 × 11, are over 30.",
+  "And two cubes: eight and twenty-seven. Five plus two plus two makes <short pause>": "And two cubes: 8 and 27. 5 + 2 + 2 makes…",
+  "Proper divisors lose one n. So to make n squared, start with three pairs.": "Proper divisors lose one n. So to make n², start with three pairs.",
+  "To count divisors: for each prime, take how many times it appears, plus one. Multiply those together.": "To count divisors: for each prime, take how many times it appears, plus one. Then multiply."
+ }
+}

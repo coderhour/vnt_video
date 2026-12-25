@@ -1,0 +1,161 @@
+{
+ "title": "Proper Divisors Adding to n − 1 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Nine comes closest, four short of eight. We checked the rest, up to forty-nine: they miss by even more.": "9 comes closest, 4 short of 8. We checked the rest, up to 49: they miss by even more.",
+  "Then a few evens fit no group: twenty gives twenty-two, twenty-eight gives twenty-eight, and forty gives fifty. All too big.": "Then a few evens fit no group: 20 gives 22, 28 gives 28, and 40 gives 50. All too big.",
+  "Here's an AMC 8-style question. Take every whole number n from two to fifty.": "Here's an AMC 8-style question. Take every whole number n from 2 to 50.",
+  "For how many n is that total exactly n minus one?": "For how many n is that total exactly n − 1?",
+  "Let's try fourteen. Its proper divisors are one, two, and seven, and they add up to ten.": "Let's try 14. Its proper divisors are 1, 2, and 7, and they add up to 10.",
+  "We'd need thirteen, one less than fourteen. So fourteen is out.": "We'd need 13, one less than 14. So 14 is out.",
+  "First, primes. A prime's only proper divisor is one. So n minus one must be one, and only two works.": "First, primes. A prime's only proper divisor is 1. So n − 1 must be 1, and only 2 works.",
+  "Next, the odd numbers that aren't prime. Nine gives one plus three, just four. Fifteen gives nine.": "Next, the odd numbers that aren't prime. 9 gives 1 + 3, just 4. 15 gives 9.",
+  "Now the evens. In a multiple of six, a half, a third, and a sixth of n already add up to all of n.": "Now the evens. In a multiple of 6, a half, a third, and a sixth of n already add up to all of n.",
+  "Then two times a prime above three, like ten: one plus two plus five is eight. We need nine. So close!": "Then 2 times a prime above 3, like 10: 1 + 2 + 5 is 8. We need 9. So close!",
+  "One plus two is three. Add four: seven. Add eight: fifteen. Add sixteen: thirty-one.": "1 + 2 is 3. Add 4: 7. Add 8: 15. Add 16: 31.",
+  "Now the total must be n more: two n minus one. That's one less than double.": "Now the total must be n more: 2n − 1. That's one less than double.",
+  "Take sixteen. Its divisors are one, two, four, eight, and sixteen. Each one is double the one before.": "Take 16. Its divisors are 1, 2, 4, 8, and 16. Each one is double the one before.",
+  "Slip in one extra one. One and one make two. Two and two make four. It keeps doubling, up to thirty-two.": "Slip in one extra 1. 1 and 1 make 2. 2 and 2 make 4. It keeps doubling, up to 32.",
+  "Choice D, six, counts the number one as well. But our range starts at two.": "Choice D, 6, counts the number 1 as well. But our range starts at 2.",
+  "Choice E, fifteen, is what you'd get if you counted the primes up to fifty.": "Choice E, 15, is what you'd get if you counted the primes up to 50.",
+  "But a prime's total is always one. That's one short of n only when n is two.": "But a prime's total is always 1. That's one short of n only when n is 2.",
+  "Six has one, two, and three. They add up to six. A match!": "6 has 1, 2, and 3. They add up to 6. A match!",
+  "The big idea: add n back, and look for a total one less than double.": "The big idea: add n back, and look for a total one less than double."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Add up a number's smaller divisors. Can you land exactly one short?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Take every whole number n from two to fifty.",
+    "Add up the proper divisors of n. Those are all its positive divisors, except n itself.",
+    "For how many n is that total exactly n minus one?",
+    "Is it three, four, five, six, or fifteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's try fourteen. Its proper divisors are one, two, and seven, and they add up to ten.",
+    "We'd need thirteen, one less than fourteen. So fourteen is out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-odd",
+   "chapter": "Solution 1: sort, then check",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the numbers into groups, and check one group at a time.",
+    "First, primes. A prime's only proper divisor is one. So n minus one must be one, and only two works.",
+    "Next, the odd numbers that aren't prime. Nine gives one plus three, just four. Fifteen gives nine.",
+    "Nine comes closest, four short of eight. We checked the rest, up to forty-nine: they miss by even more."
+   ]
+  },
+  {
+   "id": "sol1-even",
+   "hold": 0.6,
+   "lines": [
+    "Now the evens. In a multiple of six, a half, a third, and a sixth of n already add up to all of n.",
+    "That's more than we want. So every multiple of six is out.",
+    "Then two times a prime above three, like ten: one plus two plus five is eight. We need nine. So close!",
+    "Fourteen misses by three, and after that the gap keeps growing. So they're all out."
+   ]
+  },
+  {
+   "id": "sol1-powers",
+   "hold": 1.0,
+   "lines": [
+    "Then a few evens fit no group: twenty gives twenty-two, twenty-eight gives twenty-eight, and forty gives fifty. All too big.",
+    "Forty-four gives forty, and fifty gives forty-three. Both too small.",
+    "What's left? Four, eight, sixteen, and thirty-two: the powers of two.",
+    "One plus two is three. Add four: seven. Add eight: fifteen. Add sixteen: thirty-one.",
+    "Each total is one short of the next power of two, so all of these work. And two works as well. That's…",
+    "Five numbers! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add the number back",
+   "hold": 0.8,
+   "lines": [
+    "Here's a way to see why. Put n back in with its proper divisors.",
+    "Now the total must be n more: two n minus one. That's one less than double.",
+    "Take sixteen. Its divisors are one, two, four, eight, and sixteen. Each one is double the one before.",
+    "Slip in one extra one. One and one make two. Two and two make four. It keeps doubling, up to thirty-two.",
+    "Take the extra one away: thirty-one. That's one less than double sixteen.",
+    "Every power of two works this way. Up to fifty, that's two, four, eight, sixteen, and thirty-two.",
+    "Use this to spot the winners fast. The groups make sure nothing else sneaks in."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, three, stops the list at eight. Sixteen and thirty-two fit too.",
+    "Choice B, four, leaves out thirty-two. The next power of two is sixty-four, so thirty-two is the last one in range.",
+    "Choice D, six, counts the number one as well. But our range starts at two.",
+    "Choice E, fifteen, is what you'd get if you counted the primes up to fifty.",
+    "But a prime's total is always one. That's one short of n only when n is two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a perfect landing",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! For how many numbers n from two to forty do the proper divisors add up to exactly n?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A perfect landing: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Use the same groups. Primes and other odd numbers are too small, and powers of two land one short.",
+    "Six has one, two, and three. They add up to six. A match!",
+    "In bigger multiples of six, a half, a third, and a sixth make n, and the divisor one pushes it over.",
+    "Two times a bigger prime falls short. Twenty and forty go over. But twenty-eight gives twenty-eight. A match!",
+    "So six and twenty-eight match. That's…",
+    "Two numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: add n back, and look for a total one less than double.",
+    "Powers of two land there every time. Then sort the rest into groups, and check them.",
+    "Try your own age: is its total too big, too small, or just right? Happy adding!"
+   ]
+  }
+ ]
+}

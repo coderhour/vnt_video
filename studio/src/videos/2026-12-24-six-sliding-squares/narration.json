@@ -1,0 +1,147 @@
+{
+ "title": "Six Sliding Squares | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six squares slide up like stairs. How much do they cover?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "We draw six squares, each with side five.",
+    "Each square is two to the right and one above the one before it.",
+    "What is the total area covered by the squares?",
+    "Seventy, seventy-eight, ninety, ninety-six, or one hundred fifty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each square overlaps the one before it. A spot covered more than once still counts just once.",
+    "So we want the area of the whole staircase shape."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-overlap",
+   "chapter": "Solution 1: what does each square add?",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's lay the squares down one at a time. How much NEW area does each one add?",
+    "The first square covers five times five: twenty-five.",
+    "The second one slides two right and one up. How much of it lies on the first?",
+    "Across, five minus two leaves three. Up, five minus one leaves four.",
+    "So the overlap is a three by four rectangle: twelve."
+   ]
+  },
+  {
+   "id": "sol1-new",
+   "hold": 0.6,
+   "lines": [
+    "So the second square adds only twenty-five minus twelve: thirteen.",
+    "Now the third square. It overlaps the second in a three by four rectangle too.",
+    "But it also reaches the first square, a little. Do we take that piece away as well?",
+    "No! That little piece is inside the three by four rectangle, so we've already taken it away.",
+    "Every later square works the same way: each one adds thirteen."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "After the first square, there are five more. Five thirteens are sixty-five.",
+    "Twenty-five plus sixty-five. The covered area is <short pause>",
+    "Ninety square units!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: box minus gaps",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: put the whole staircase in a box, and take away the two empty corners.",
+    "From the first square to the last is five slides: ten across. So the box is five plus ten, fifteen wide.",
+    "Five slides also go up five, so the box is ten tall. Fifteen times ten is one hundred fifty.",
+    "Look at the empty top left corner. It's made of strips two wide, and five, four, three, two and one tall.",
+    "Those heights add to fifteen, and two times fifteen is thirty.",
+    "The bottom right corner is the same shape, turned around: thirty more.",
+    "One hundred fifty minus sixty is ninety. It matches!",
+    "When would you pick this one? When the steps make a neat outline that fits a box."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "One hundred fifty is six times twenty-five. It counts the overlaps more than once.",
+    "Seventy-eight is one hundred fifty minus six twelves. But six squares in a row make only five overlaps.",
+    "Seventy is what you'd get if each overlap were four by four. That forgets the slide is TWO to the right.",
+    "And ninety-six? It would need every new square to add more than fourteen. But each one adds just thirteen."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight squares",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Draw eight squares with side six.",
+    "Each one is one to the right and two above the one before it. What is the total area covered?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight squares: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Across, six minus one leaves five. Up, six minus two leaves four. So the overlap is twenty.",
+    "A full square is thirty-six, so each new one adds sixteen.",
+    "Seven squares come after the first. Seven sixteens are one hundred twelve.",
+    "Thirty-six plus one hundred twelve is <short pause>",
+    "One hundred forty-eight square units!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when shapes pile up in steps, ask how much new area each one adds.",
+    "Fan out some sticky notes like stairs, and find the area they cover. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each square is two to the right and one above the one before it.": "Each square is 2 to the right and 1 above the one before it.",
+  "Six squares slide up like stairs. How much do they cover?": "Six squares slide up like stairs. How much do they cover?",
+  "The second one slides two right and one up. How much of it lies on the first?": "The second one slides 2 right and 1 up. How much of it lies on the first?",
+  "Across, five minus two leaves three. Up, five minus one leaves four.": "Across, 5 − 2 leaves 3. Up, 5 − 1 leaves 4.",
+  "Look at the empty top left corner. It's made of strips two wide, and five, four, three, two and one tall.": "Look at the empty top left corner. It's made of strips 2 wide, and 5, 4, 3, 2 and 1 tall.",
+  "Each one is one to the right and two above the one before it. What is the total area covered?": "Each one is 1 to the right and 2 above the one before it. What is the total area covered?",
+  "Across, six minus one leaves five. Up, six minus two leaves four. So the overlap is twenty.": "Across, 6 − 1 leaves 5. Up, 6 − 2 leaves 4. So the overlap is 5 × 4 = 20."
+ }
+}

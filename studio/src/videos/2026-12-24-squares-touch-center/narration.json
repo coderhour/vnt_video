@@ -1,0 +1,145 @@
+{
+ "title": "Squares That Reach the Center Point | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Your turn! Now the grid is eight by eight, and P is at its center.": "Your turn! Now the grid is 8 by 8, and P is at its center.",
+  "And the squares can be any size that fits, from one by one up to the whole grid.": "And the squares can be any size that fits, from 1 by 1 up to the whole grid.",
+  "Welcome back! Let's sort by size. First, number the upright grid lines, zero to six.": "Welcome back! Let's sort by size. First, number the upright grid lines, 0 to 6.",
+  "Start on line zero, and it ends at line two. Too short! Start on line four, and it's already past P.": "Start on line 0, and it ends at line 2. Too short! Start on line 4, and it's already past P.",
+  "Now the other sizes. A one by one can start on line two or three. Two spots each way: four squares.": "Now the other sizes. A 1 by 1 can start on line 2 or 3. 2 spots each way: 4 squares.",
+  "A three by three can start on line zero, one, two, or three. Four spots each way: sixteen squares.": "A 3 by 3 can start on line 0, 1, 2, or 3. 4 spots each way: 16 squares.",
+  "A four by four can start on line zero, one, or two. Any later, and it sticks out of the grid. That's nine.": "A 4 by 4 can start on line 0, 1, or 2. Any later, and it sticks out of the grid. That's 9.",
+  "In size order: four, plus nine, plus sixteen, plus nine, plus four, plus one makes…": "In size order: 4, plus 9, plus 16, plus 9, plus 4, plus 1 makes…",
+  "The edges are three units from P. So a three-wide square at least touches P. Only widths one and two can miss.": "The edges are 3 units from P. So a 3-wide square at least touches P. Only widths 1 and 2 can miss.",
+  "So every bigger square reaches P. Count all their spots: sixteen, plus nine, plus four, plus one. That's thirty.": "So every bigger square reaches P. Count all their spots: 16, plus 9, plus 4, plus 1. That's 30.",
+  "Now the small ones. If a one by one reaches P, then P is one of its four corners. So, four squares.": "Now the small ones. If a 1 by 1 reaches P, then P is one of its 4 corners. So, 4 squares.",
+  "Choice B, thirty-five, is even lower. Skip all the one by ones, and you'd still find thirty-nine.": "Choice B, 35, is even lower. Skip all the 1 by 1s, and you'd still find 39.",
+  "Then sixteen, nine, four, and one. Add up all eight sizes, and you get…": "Then 16, 9, 4, and 1. Add up all 8 sizes, and you get…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Point P sits right in the middle. How many squares can reach it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's a six by six grid. Point P is the center of the grid.",
+    "How many squares, with sides along the grid lines, have P inside them or on their edges?",
+    "Is it nineteen, thirty-five, thirty-nine, forty-three, or ninety-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The point can be deep inside the square, on a side, or right at a corner. All of those count.",
+    "And the squares can be any size that fits, from one by one up to the whole grid."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: slide each size",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's sort by size. First, number the upright grid lines, zero to six.",
+    "There are three squares on each side of P, so P sits on line three.",
+    "Try a two by two square. Its left side can sit on line one, two, or three, and it still reaches P.",
+    "Start on line zero, and it ends at line two. Too short! Start on line four, and it's already past P.",
+    "So, three spots across. Up and down works the same way: three spots. Three times three is nine squares."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.2,
+   "lines": [
+    "Now the other sizes. A one by one can start on line two or three. Two spots each way: four squares.",
+    "A three by three can start on line zero, one, two, or three. Four spots each way: sixteen squares.",
+    "A four by four can start on line zero, one, or two. Any later, and it sticks out of the grid. That's nine.",
+    "A five by five has two spots each way: four squares. And the six by six is the whole grid: just one.",
+    "In size order: four, plus nine, plus sixteen, plus nine, plus four, plus one makes…",
+    "Forty-three squares! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: who can miss P?",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way. Let's ask which squares can miss P.",
+    "To miss P, a square has to stay completely on one side of it: left, right, above, or below.",
+    "The edges are three units from P. So a three-wide square at least touches P. Only widths one and two can miss.",
+    "So every bigger square reaches P. Count all their spots: sixteen, plus nine, plus four, plus one. That's thirty.",
+    "Now the small ones. If a one by one reaches P, then P is one of its four corners. So, four squares.",
+    "A two by two has nine grid points. P can be any one of them, and the square still fits. So, nine.",
+    "Thirty, plus four, plus nine. It's forty-three again!",
+    "When would you pick this way? When the big shapes are too big to miss."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, nineteen, is what you'd get if you counted only the squares with P strictly inside.",
+    "But the question says on their edges, too.",
+    "Choice C, thirty-nine, is what you'd get if you forgot the four little squares with P at a corner.",
+    "Choice B, thirty-five, is even lower. Skip all the one by ones, and you'd still find thirty-nine.",
+    "Choice E, ninety-one, counts every square in the grid, even the ones that never reach P."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: an eight by eight grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the grid is eight by eight, and P is at its center.",
+    "How many squares along the grid lines have P inside them or on their edges?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, work it out, then comment your count!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Now P is four units from each edge. So squares up to three wide can miss, and bigger ones can't.",
+    "For the small ones, P can be any grid point of the square: four, then nine, then sixteen.",
+    "For the bigger ones, count every spot. A four by four has five spots each way: twenty-five.",
+    "Then sixteen, nine, four, and one. Add up all eight sizes, and you get…",
+    "Eighty-four squares!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: go size by size, and count the spots where each square reaches the point.",
+    "And read the rule closely. Here, touching the edge counts!",
+    "Grab some graph paper and pick a new point. See you at the next one!"
+   ]
+  }
+ ]
+}

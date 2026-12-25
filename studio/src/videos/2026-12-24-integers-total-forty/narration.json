@@ -1,0 +1,156 @@
+{
+ "title": "A Sum of Only 40: How Long Is the List? | AMC 8 Integers",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Five, four, three, two, one, zero, then negative one down to negative five.": "5, 4, 3, 2, 1, 0, then −1 down to −5.",
+  "So start at forty, and stretch the list down to negative thirty-nine.": "So start at 40, and stretch the list down to −39.",
+  "Every number from one to thirty-nine cancels its opposite. Only forty is left.": "Every number from 1 to 39 cancels its opposite. Only 40 is left.",
+  "Now count: thirty-nine negatives, one zero, and forty positives. That makes…": "Now count: 39 negatives, 1 zero, and 40 positives. That makes…",
+  "So a list with this total stays between negative thirty-nine and forty.": "So a list with this total stays between −39 and 40.",
+  "The column sum is a whole number, and it's above zero, so it's at least one.": "The column sum is a whole number, and it's above 0, so it's at least 1.",
+  "So there are at most eighty columns. Our list hits that: negative thirty-nine plus forty is one.": "So there are at most 80 columns. Our list hits that: −39 + 40 = 1.",
+  "Now the traps. Choice D, seventy-nine, leaves out zero because it's neither positive nor negative.": "Now the traps. Choice D, 79, leaves out 0 because it's neither positive nor negative.",
+  "Choice B, sixteen, is real: negative five up to ten. We just didn't stop there.": "Choice B, 16, is real: −5 up to 10. We just didn't stop there.",
+  "Your turn! A list of consecutive integers adds up to negative thirty. Positive numbers are allowed.": "Your turn! A list of consecutive integers adds up to −30. Positive numbers are allowed.",
+  "Flip the idea. The one number left over should be negative thirty.": "Flip the idea. The one number left over should be −30.",
+  "So start at negative thirty, and stretch up to twenty-nine. All the rest cancels.": "So start at −30, and stretch up to 29. All the rest cancels.",
+  "Count thirty negatives, one zero, and twenty-nine positives. That makes…": "Count 30 negatives, 1 zero, and 29 positives. That makes…",
+  "Sixty!": "60."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The total is only forty. How many integers can hide inside?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. A list of consecutive integers adds up to forty.",
+    "Consecutive means in a row, with no gaps, like five, six, seven.",
+    "Negative numbers are allowed.",
+    "What is the largest possible number of integers in the list?",
+    "Five, sixteen, forty, seventy-nine, or eighty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "We don't want the biggest number in the list. We want the list with the most numbers in it."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: let opposites cancel",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Start with a short list: six, seven, eight, nine, ten. It adds to forty.",
+    "Now let's add more numbers below six, without changing the total.",
+    "Five, four, three, two, one, zero, then negative one down to negative five.",
+    "Each number cancels its opposite, so the total is still forty. And now the list has sixteen numbers!"
+   ]
+  },
+  {
+   "id": "sol1-big",
+   "hold": 1,
+   "lines": [
+    "Can we cancel even more? What if just one number is left over: forty itself?",
+    "So start at forty, and stretch the list down to negative thirty-nine.",
+    "Every number from one to thirty-nine cancels its opposite. Only forty is left.",
+    "Now count: thirty-nine negatives, one zero, and forty positives. That makes…",
+    "Eighty. Choice E!"
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "hold": 0.6,
+   "lines": [
+    "Could another list be longer? After canceling, only positive numbers are left, adding to forty.",
+    "The top number is one of them, so it can't be more than forty.",
+    "And the negatives can't reach as far as the top, or the total wouldn't be positive.",
+    "So a list with this total stays between negative thirty-nine and forty.",
+    "Our list uses every integer in that range, so nothing is longer."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: forward and backward",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Write the list twice: once forward, and once backward underneath.",
+    "Moving right, the top row goes up by one each step, and the bottom row goes down by one.",
+    "So every column has the same sum. And the two copies add to eighty.",
+    "So the number of columns, times the column sum, is eighty.",
+    "The column sum is a whole number, and it's above zero, so it's at least one.",
+    "So there are at most eighty columns. Our list hits that: negative thirty-nine plus forty is one.",
+    "When would you pick this one? When you want to be sure that nothing longer exists."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now the traps. Choice D, seventy-nine, leaves out zero because it's neither positive nor negative.",
+    "Zero adds nothing to the total, but it's still an integer in the list.",
+    "Choice C, forty, takes the total itself as the number of integers. But a total isn't a count.",
+    "Choice B, sixteen, is real: negative five up to ten. We just didn't stop there.",
+    "Choice A, five, is our first list, six to ten. That's the longest list with only positive numbers."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A list of consecutive integers adds up to negative thirty. Positive numbers are allowed.",
+    "What is the largest possible number of integers in the list?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, let the opposites cancel, and comment your answer!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Flip the idea. The one number left over should be negative thirty.",
+    "So start at negative thirty, and stretch up to twenty-nine. All the rest cancels.",
+    "Count thirty negatives, one zero, and twenty-nine positives. That makes…",
+    "Sixty!",
+    "Nothing is longer. Flip every sign and the total is thirty, so the same reasoning works."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: opposites cancel, so a list can run deep into the negatives and leave only the total.",
+    "And when your list crosses zero, count the zero too.",
+    "Try it with your age as the total. How long is your list? Until next time!"
+   ]
+  }
+ ]
+}

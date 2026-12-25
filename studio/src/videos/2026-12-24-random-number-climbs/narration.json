@@ -1,0 +1,148 @@
+{
+ "title": "Pick a Three-Digit Number: Do Its Digits Climb? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Grab any three-digit number. How likely is it to climb?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A three-digit number is chosen at random.",
+    "What is the probability that each of its digits is larger than the digit to its left?",
+    "Choice A: twenty-one over two hundred fifty. Choice B: seven over seventy-five. Choice C: seven over fifty-four.",
+    "Choice D: two over fifteen. Choice E: one over six."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two hundred fifty-eight climbs: five is larger than two, and eight is larger than five.",
+    "Two hundred fifty-five doesn't, because its last step is flat. Every step has to go up.",
+    "We need two counts: the numbers that climb, and all the three-digit numbers."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: pick the digits",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! All the three-digit numbers run from one hundred to nine hundred ninety-nine. That's nine hundred.",
+    "Now the climbers. The smallest digit must go first, so a zero would have to lead.",
+    "But no three-digit number starts with zero. So the digits come from one to nine, all different.",
+    "Pick any three, like seven, two and four. Only one order climbs: two hundred forty-seven.",
+    "So each set of three digits makes exactly one climbing number. We just count sets!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Pick them one at a time: nine choices, then eight, then seven. Multiply, and you get five hundred four.",
+    "But each set shows up in six orders: three times two times one. Five hundred four over six is eighty-four.",
+    "So eighty-four numbers climb, out of nine hundred. Divide both by twelve, and the probability is…",
+    "Seven over seventy-five. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by the middle digit",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way to count the climbers. Sort them by the middle digit.",
+    "If it's five, the first digit is one to four, and the last is six to nine. Four times four is sixteen numbers.",
+    "If it's two, the first digit must be one, and the last is three to nine. That's seven numbers.",
+    "A middle one would need a zero in front, and nothing is above a middle nine. So use two to eight.",
+    "Count the same way for each: seven, twelve, fifteen, sixteen, fifteen, twelve and seven. Add them up: eighty-four again!",
+    "When would you pick this one? When you want to double-check a count with a short table."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice D, two over fifteen, is one hundred twenty over nine hundred.",
+    "That's what you'd get if you picked the digits from zero to nine. But then a zero could go first!",
+    "Choice A, twenty-one over two hundred fifty, is eighty-four over one thousand.",
+    "That's what you'd get if your total was every number from zero to nine hundred ninety-nine. But ninety-nine is too short!",
+    "Choice C, seven over fifty-four, is what you'd get if you divided by six hundred forty-eight.",
+    "That leaves out every number with a repeated digit. But two hundred fifty-five can be chosen, too!",
+    "Choice E, one over six, is what you'd get if you thought only of six orders. Zeros and repeats count, too!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: falling digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now a two-digit number is chosen at random.",
+    "What is the probability that its first digit is larger than its second digit?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and work it out!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Falling digits: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The two-digit numbers run from ten to ninety-nine. That's ninety numbers.",
+    "This time a zero is welcome, because it can go last, like in seventy.",
+    "Pick two different digits from zero to nine. Ten times nine, over two, makes forty-five sets.",
+    "Each set makes exactly one falling number, with the larger digit first. So forty-five out of ninety is…",
+    "One half."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Big idea: when digits must climb, each set of digits makes just one number. So count the sets.",
+    "Then divide by every number that could be chosen. And always ask where a zero can go.",
+    "Look at the next house number you pass. Is it a climber? Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice A: twenty-one over two hundred fifty. Choice B: seven over seventy-five. Choice C: seven over fifty-four.": "Choice A: 21/250. Choice B: 7/75. Choice C: 7/54.",
+  "Choice D: two over fifteen. Choice E: one over six.": "Choice D: 2/15. Choice E: 1/6.",
+  "But each set shows up in six orders: three times two times one. Five hundred four over six is eighty-four.": "But each set shows up in 6 orders: 3 times 2 times 1. 504 over 6 is 84.",
+  "Seven over seventy-five. Choice B!": "7/75. Choice B!",
+  "If it's five, the first digit is one to four, and the last is six to nine. Four times four is sixteen numbers.": "If it's 5, the first digit is 1 to 4, and the last is 6 to 9. 4 times 4 is 16 numbers.",
+  "If it's two, the first digit must be one, and the last is three to nine. That's seven numbers.": "If it's 2, the first digit must be 1, and the last is 3 to 9. That's 7 numbers.",
+  "A middle one would need a zero in front, and nothing is above a middle nine. So use two to eight.": "A middle 1 would need a 0 in front, and nothing is above a middle 9. So use 2 to 8.",
+  "Choice D, two over fifteen, is one hundred twenty over nine hundred.": "Choice D, 2/15, is 120/900.",
+  "That's what you'd get if you picked the digits from zero to nine. But then a zero could go first!": "That's what you'd get if you picked the digits from 0 to 9. But then a zero could go first!",
+  "Choice A, twenty-one over two hundred fifty, is eighty-four over one thousand.": "Choice A, 21/250, is 84/1000.",
+  "Choice C, seven over fifty-four, is what you'd get if you divided by six hundred forty-eight.": "Choice C, 7/54, is what you'd get if you divided by 648.",
+  "Choice E, one over six, is what you'd get if you thought only of six orders. Zeros and repeats count, too!": "Choice E, 1/6, is what you'd get if you thought only of 6 orders. Zeros and repeats count, too!",
+  "Pick two different digits from zero to nine. Ten times nine, over two, makes forty-five sets.": "Pick 2 different digits from 0 to 9. 10 times 9, over 2, makes 45 sets.",
+  "But no three-digit number starts with zero. So the digits come from one to nine, all different.": "But no three-digit number starts with zero. So the digits come from 1 to 9, all different.",
+  "That's what you'd get if your total was every number from zero to nine hundred ninety-nine. But ninety-nine is too short!": "That's what you'd get if your total was every number from 0 to 999. But 99 is too short!"
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "title": "1357 Takes Equal Steps. How Many Do? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One three five seven: equal steps! How many numbers do that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many four-digit numbers have digits that form an arithmetic sequence from left to right?",
+    "For example, one three five seven and five five five five count.",
+    "Is it twenty-one, twenty-four, thirty, thirty-three, or thirty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "In an arithmetic sequence, the step from each number to the next is always the same.",
+    "In one three five seven, the step is up two. In five five five five, the step is zero.",
+    "Steps can go down too, like eight seven six five. And a four-digit number can't start with zero."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-up",
+   "chapter": "Solution 1: sort by the step",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's sort by the step. Step zero first: all four digits match.",
+    "One one one one, up to nine nine nine nine. That's nine numbers.",
+    "Now climbing. It takes three steps to reach the last digit, and that digit can't pass nine.",
+    "Up one: the last digit is three more than the first. So start at one to six. Six numbers.",
+    "Up two: the last digit is six more. So start at one, two or three. Three numbers.",
+    "Up three: the last digit is nine more, so we'd have to start at zero. Not allowed!",
+    "Bigger steps go past nine. So six plus three is nine climbing numbers."
+   ]
+  },
+  {
+   "id": "sol1-down",
+   "hold": 1.2,
+   "lines": [
+    "Now falling. This time the last digit can't go below zero. But ending in zero is fine!",
+    "Down one: start at three to nine. That's seven numbers, and the smallest is three two one zero.",
+    "Down two: start at six to nine. Four numbers. Down three: just nine six three zero. One number.",
+    "Down four would have to start at twelve, so we stop. Seven plus four plus one is twelve.",
+    "Nine that stay flat, nine that climb, and twelve that fall. That makes…",
+    "Thirty! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pick the two ends",
+   "hold": 0.8,
+   "lines": [
+    "Here's a shortcut: pick just the first digit and the last digit.",
+    "Three equal steps join them, so the gap between them must be a multiple of three.",
+    "Then the middle digits are forced. One and seven at the ends? That gives one three five seven.",
+    "Say the first digit is one. The last can be one, four or seven. That's three choices.",
+    "Two, four, five, seven and eight get three choices each too.",
+    "But three, six and nine get four choices: zero, three, six or nine.",
+    "Six digits times three is eighteen. Three digits times four is twelve. Thirty again!",
+    "When would you pick this one? When there are lots of step sizes to check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twenty-one, is what you'd get if you left out the nine numbers with step zero, like five five five five.",
+    "Choice B, twenty-four, is too few. Step zero, falling, and up one already make twenty-seven.",
+    "Choice D, thirty-three, is what you'd get if you let in zero one two three, zero two four six and zero three six nine.",
+    "But a four-digit number can't start with zero.",
+    "Choice E, thirty-six, is what you'd get if you gave every first digit four choices for the last one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many three-digit numbers have digits that form an arithmetic sequence?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Pick the two ends again. Two equal steps join them, so the gap must be even.",
+    "That means both ends are odd, or both are even.",
+    "Both odd: five choices for the first digit, and five for the last. That's twenty-five.",
+    "Both even: the first can't be zero, so four choices. The last can, so five. That's twenty.",
+    "Twenty-five plus twenty makes…",
+    "Forty-five numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: sort by the step. Or pick the two ends, and let the middle fill itself in.",
+    "Look for equal steps on license plates this week. Catch you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "One three five seven: equal steps! How many numbers do that?": "1357: equal steps! How many numbers do that?",
+  "For example, one three five seven and five five five five count.": "For example, 1357 and 5555 count.",
+  "In one three five seven, the step is up two. In five five five five, the step is zero.": "In 1357, the step is up 2. In 5555, the step is 0.",
+  "Steps can go down too, like eight seven six five. And a four-digit number can't start with zero.": "Steps can go down too, like 8765. And a four-digit number can't start with 0.",
+  "Welcome back! Let's sort by the step. Step zero first: all four digits match.": "Welcome back! Let's sort by the step. Step 0 first: all four digits match.",
+  "One one one one, up to nine nine nine nine. That's nine numbers.": "1111, up to 9999. That's 9 numbers.",
+  "Up one: the last digit is three more than the first. So start at one to six. Six numbers.": "Up 1: the last digit is 3 more than the first. So start at 1 to 6. Six numbers.",
+  "Up two: the last digit is six more. So start at one, two or three. Three numbers.": "Up 2: the last digit is 6 more. So start at 1, 2 or 3. Three numbers.",
+  "Up three: the last digit is nine more, so we'd have to start at zero. Not allowed!": "Up 3: the last digit is 9 more, so we'd have to start at 0. Not allowed!",
+  "Bigger steps go past nine. So six plus three is nine climbing numbers.": "Bigger steps go past 9. So 6 plus 3 is 9 climbing numbers.",
+  "Now falling. This time the last digit can't go below zero. But ending in zero is fine!": "Now falling. This time the last digit can't go below 0. But ending in 0 is fine!",
+  "Down one: start at three to nine. That's seven numbers, and the smallest is three two one zero.": "Down 1: start at 3 to 9. That's 7 numbers, and the smallest is 3210.",
+  "Down two: start at six to nine. Four numbers. Down three: just nine six three zero. One number.": "Down 2: start at 6 to 9. Four numbers. Down 3: just 9630. One number.",
+  "Down four would have to start at twelve, so we stop. Seven plus four plus one is twelve.": "Down 4 would have to start at 12, so we stop. 7 plus 4 plus 1 is 12.",
+  "Nine that stay flat, nine that climb, and twelve that fall. That makes…": "9 that stay flat, 9 that climb, and 12 that fall. That makes…",
+  "Thirty! Choice C.": "Thirty! Choice C.",
+  "Then the middle digits are forced. One and seven at the ends? That gives one three five seven.": "Then the middle digits are forced. 1 and 7 at the ends? That gives 1357.",
+  "Say the first digit is one. The last can be one, four or seven. That's three choices.": "Say the first digit is 1. The last can be 1, 4 or 7. That's 3 choices.",
+  "Two, four, five, seven and eight get three choices each too.": "2, 4, 5, 7 and 8 get 3 choices each too.",
+  "But three, six and nine get four choices: zero, three, six or nine.": "But 3, 6 and 9 get 4 choices: 0, 3, 6 or 9.",
+  "Six digits times three is eighteen. Three digits times four is twelve. Thirty again!": "6 digits times 3 is 18. 3 digits times 4 is 12. Thirty again!",
+  "Choice A, twenty-one, is what you'd get if you left out the nine numbers with step zero, like five five five five.": "Choice A, 21, is what you'd get if you left out the 9 numbers with step 0, like 5555.",
+  "Choice B, twenty-four, is too few. Step zero, falling, and up one already make twenty-seven.": "Choice B, 24, is too few. Step 0, falling, and up 1 already make 27.",
+  "Choice D, thirty-three, is what you'd get if you let in zero one two three, zero two four six and zero three six nine.": "Choice D, 33, is what you'd get if you let in 0123, 0246 and 0369.",
+  "Both even: the first can't be zero, so four choices. The last can, so five. That's twenty.": "Both even: the first can't be 0, so 4 choices. The last can, so 5. That's 20."
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "title": "396 More Than Its Reverse | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "So N is one hundred x, plus ten y, plus z.": "So N is 100x, plus 10y, plus z.",
+  "Its reverse is one hundred z, plus ten y, plus x.": "Its reverse is 100z, plus 10y, plus x.",
+  "Subtract. The ten y is in both, so it cancels!": "Subtract. The 10y is in both, so it cancels!",
+  "That leaves ninety-nine x minus ninety-nine z. So it's ninety-nine times the difference x minus z.": "That leaves 99x minus 99z. So it's 99 times the difference x minus z.",
+  "Four ninety-nines are four hundred minus four: three hundred ninety-six. So x minus z is four.": "4 times 99 is 400 minus 4: 396. So x minus z is 4.",
+  "Six hundred ninety-three is seven ninety-nines. So the first digit is seven more than the last.": "693 is 7 times 99. So the first digit is 7 more than the last.",
+  "In the tens column, y plus nine, plus the carried one, is y plus ten. Write y, carry one. Any y works!": "In the tens column, y plus 9, plus the carried 1, is y plus 10. Write y, carry 1. Any y works!",
+  "In the hundreds column, z plus three, plus the carried one, is z plus four. That's x, so it all fits.": "In the hundreds column, z plus 3, plus the carried 1, is z plus 4. That's x, so it all fits.",
+  "Reversing means reading the digits backward: one, two, three becomes three, two, one.": "Reversing means reading the digits backward: 123 becomes 321.",
+  "Now list the outer digits, first and last. Nine and five. Eight and four. Seven and three. Six and two. Five and one.": "Now list the outer digits, first and last: 9 and 5, 8 and 4, 7 and 3, 6 and 2, 5 and 1.",
+  "The middle digit cancelled, so it can be anything from zero to nine. That's ten choices.": "The middle digit cancelled, so it can be anything from 0 to 9. That's 10 choices.",
+  "Choice E, sixty, adds four and zero as a sixth pair. But the question bans a zero in the ones place.": "Choice E, 60, adds 4 and 0 as a sixth pair. But the question bans a 0 in the ones place.",
+  "Next would be four and zero, but the ones digit can't be zero or less. So there are five pairs.": "Next would be 4 and 0, but the ones digit can't be 0 or less. So there are 5 pairs.",
+  "Seven and zero is out. That leaves eight and one, or nine and two. After that, the first digit would pass nine.": "7 and 0 is out. That leaves 8 and 1, or 9 and 2. After that, the first digit would pass 9.",
+  "Choice A, forty, is what you'd get if you missed one pair, like nine and five. Four pairs times ten.": "Choice A, 40, is what you'd get if you missed one pair, like 9 and 5. Four pairs times 10."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Flip a number around, and it shrinks by three hundred ninety-six."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question about three-digit numbers with ones digit not zero.",
+    "How many are exactly three hundred ninety-six more than the number formed by reversing their digits?",
+    "Is it forty, forty-five, fifty, fifty-five, or sixty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Reversing means reading the digits backward: one, two, three becomes three, two, one.",
+    "And the ones digit can't be zero. Keep that in mind!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-place",
+   "chapter": "Solution 1: place value",
+   "lines": [
+    "Welcome back! Let's use place value. Call the number N, and its digits x, y and z.",
+    "So N is one hundred x, plus ten y, plus z.",
+    "Its reverse is one hundred z, plus ten y, plus x.",
+    "Subtract. The ten y is in both, so it cancels!",
+    "That leaves ninety-nine x minus ninety-nine z. So it's ninety-nine times the difference x minus z.",
+    "Four ninety-nines are four hundred minus four: three hundred ninety-six. So x minus z is four."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "Now list the outer digits, first and last. Nine and five. Eight and four. Seven and three. Six and two. Five and one.",
+    "Next would be four and zero, but the ones digit can't be zero or less. So there are five pairs.",
+    "The middle digit cancelled, so it can be anything from zero to nine. That's ten choices.",
+    "Each of the five pairs goes with ten middle digits. Five times ten is…",
+    "Fifty numbers!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add it back",
+   "lines": [
+    "That's choice C. Another way: turn it into addition. The reverse plus three hundred ninety-six makes N.",
+    "In the ones column, x plus six has to end in z.",
+    "But N is bigger than its reverse, so x is bigger than z. That means the ones column carries.",
+    "So x plus six is z plus ten. Again, x is four more than z.",
+    "In the tens column, y plus nine, plus the carried one, is y plus ten. Write y, carry one. Any y works!",
+    "In the hundreds column, z plus three, plus the carried one, is z plus four. That's x, so it all fits.",
+    "Five pairs, ten middle digits: fifty again. This way shows why the middle digit is free."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice B, forty-five, doesn't let the middle digit be zero. But six hundred two works just fine.",
+    "Choice E, sixty, adds four and zero as a sixth pair. But the question bans a zero in the ones place.",
+    "Choice A, forty, is what you'd get if you missed one pair, like nine and five. Four pairs times ten.",
+    "Choice D, fifty-five, can't work. Every pair brings exactly ten numbers, so the count must end in zero."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a difference of 693",
+   "lines": [
+    "Your turn! Again, the ones digit is not zero.",
+    "How many three-digit numbers are exactly six hundred ninety-three more than their reverse?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A difference of 693: the answer",
+   "lines": [
+    "Six hundred ninety-three is seven ninety-nines. So the first digit is seven more than the last.",
+    "Seven and zero is out. That leaves eight and one, or nine and two. After that, the first digit would pass nine.",
+    "That's two pairs. The middle digit still has ten choices, so we have…",
+    "Twenty numbers!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: when you subtract the reverse of a three-digit number, the middle digit cancels.",
+    "What's left is ninety-nine times the difference of the outer digits.",
+    "Now flip a number of your own, and see what's left!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

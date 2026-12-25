@@ -1,0 +1,148 @@
+{
+ "title": "Longest Run That Adds to 100 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Welcome back! Picture the smallest run of each length as a staircase: one block, two, three.": "Welcome back! Picture the smallest run of each length as a staircase: 1 block, 2, 3.",
+  "Here's a fast way to add one to ten. Pair the ends: one with ten, two with nine.": "Here's a fast way to add 1 to 10. Pair the ends: 1 with 10, 2 with 9.",
+  "Each pair makes eleven, and there are five pairs. So one to ten is fifty-five.": "Each pair makes 11, and there are 5 pairs. So 1 to 10 is 55.",
+  "To start higher, lift every step by one block. Ten steps, so the sum grows by ten.": "To start higher, lift every step by 1 block. 10 steps, so the sum grows by 10.",
+  "Can we go longer? Add eleven, twelve and thirteen: one to thirteen is ninety-one.": "Can we go longer? Add 11, 12 and 13: 1 to 13 is 91.",
+  "Now take off the top step. Twelve steps hold seventy-eight and leave twenty-two. One lift is twelve, two is twenty-four. No!": "Now take off the top step. 12 steps hold 78 and leave 22. One lift is 12, two is 24. No!",
+  "One to thirteen is ninety-one. One too many! So thirteen or more can't work.": "1 to 13 is 91. One too many! So 13 or more can't work."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "How many counting numbers in a row can add up to one hundred?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The number one hundred is written as a sum of at least two consecutive positive whole numbers.",
+    "What is the largest possible number of terms in the sum? Here are your five choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Consecutive means in a row, like four, five, six. Positive means every number is one or more.",
+    "Terms are the numbers you add. Our job: find the LONGEST run that adds up to one hundred."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "stairs",
+   "chapter": "Solution 1: staircase and lift",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Picture the smallest run of each length as a staircase: one block, two, three.",
+    "Here's a fast way to add one to ten. Pair the ends: one with ten, two with nine.",
+    "Each pair makes eleven, and there are five pairs. So one to ten is fifty-five.",
+    "To start higher, lift every step by one block. Ten steps, so the sum grows by ten.",
+    "Fifty-five, sixty-five, seventy-five: it always ends in five. That's never one hundred, so ten fails!"
+   ]
+  },
+  {
+   "id": "longest",
+   "hold": 1.0,
+   "lines": [
+    "Can we go longer? Add eleven, twelve and thirteen: one to thirteen is ninety-one.",
+    "One more step, fourteen, makes one hundred five. So fourteen or more can't work!",
+    "Thirteen steps hold ninety-one and leave nine blocks. But one lift takes thirteen, so thirteen fails.",
+    "Now take off the top step. Twelve steps hold seventy-eight and leave twenty-two. One lift is twelve, two is twenty-four. No!",
+    "Eleven steps hold sixty-six and leave thirty-four. Three lifts take thirty-three. One block too many!",
+    "Ten already failed. Nine steps hold forty-five and leave fifty-five. Six lifts take fifty-four. No again!",
+    "One step shorter, the staircase holds thirty-six and leaves sixty-four. This time the lifts come out even!",
+    "So this is the longest run. Count its steps…",
+    "Eight terms! Choice C.",
+    "Sixty-four blocks lift all eight steps by eight. Nine through sixteen makes one hundred."
+   ]
+  },
+  {
+   "id": "middle",
+   "chapter": "Solution 2: the middle number",
+   "hold": 0.6,
+   "lines": [
+    "Second way: the middle number. Take three, four, five. Their sum is three times the middle number, four.",
+    "With an odd count, the sum is always the count times the middle number.",
+    "So an odd count divides one hundred: five or twenty-five. One is out, since we need at least two terms.",
+    "Five terms have a middle of twenty: eighteen through twenty-two. Five works!",
+    "Twenty-five terms need a middle of four, with twelve on each side. Four minus twelve is below one!"
+   ]
+  },
+  {
+   "id": "pairs",
+   "hold": 0.8,
+   "lines": [
+    "An even count has no middle number. So pair the first with the last, and keep pairing inward.",
+    "Numbers in a row go odd, even, odd, even. With an even count, one end is odd and one is even.",
+    "So every pair has the same odd sum, and that sum divides one hundred: twenty-five or five. One is too small.",
+    "Pairs of twenty-five: four pairs, eight terms. That's our run, nine through sixteen.",
+    "Pairs of five: twenty pairs, forty terms. The last term alone would be over five. So eight wins again.",
+    "When would you pick this one? For big totals: just list the odd factors."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, five, really works: eighteen to twenty-two. But it isn't the longest run.",
+    "Choices B and D, seven and nine, are odd, so they'd have to divide one hundred. Neither does.",
+    "Choice E, ten, is what you'd get if you added ten equal tens. But our numbers must be in a row!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ninety",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Write ninety as a sum of at least two consecutive positive whole numbers.",
+    "What is the largest possible number of terms this time?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Ninety: the answer",
+   "hold": 0.8,
+   "lines": [
+    "One to thirteen is ninety-one. One too many! So thirteen or more can't work.",
+    "Take off the top step, and seventy-eight blocks are left. To reach ninety, every step gets one more block!",
+    "That's two through thirteen. So the longest run has…",
+    "Twelve terms!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: the smallest staircase sets the limit. Go shorter until the lifts come out even.",
+    "Keep stacking, and see you at the next one!"
+   ]
+  }
+ ]
+}

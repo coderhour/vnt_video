@@ -1,0 +1,167 @@
+{
+ "title": "Digits Add to 30, and 12 Divides It | AMC 8 Divisibility",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Digits adding to thirty, and divisible by twelve: how small can we go?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question.",
+    "What is the smallest positive multiple of twelve whose digits add up to thirty?",
+    "The choices: thirty-nine ninety-nine, forty-nine ninety-eight, fifty-eight ninety-eight, fifty-nine eighty-eight, or sixty-eight eighty-eight."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So the number has two jobs. Its digits add up to thirty, and twelve divides it.",
+    "And of all the numbers that do both jobs, we want the smallest."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rules",
+   "chapter": "Solution 1: build it from the front",
+   "hold": 0.7,
+   "lines": [
+    "Welcome back! Twelve is three times four, and those two share no factor. So both must divide our number.",
+    "Three divides a number when it divides the digit sum. It divides thirty, so three is already happy.",
+    "Four divides every hundred, so for four we only check the last two digits.",
+    "Now, how many digits? Three nines make only twenty-seven, so we need at least four digits."
+   ]
+  },
+  {
+   "id": "sol1-low",
+   "hold": 0.7,
+   "lines": [
+    "A small number wants a small first digit. The other three give at most twenty-seven, so it's at least three.",
+    "Start with three, and the rest must be all nines. The ending is ninety-nine, which is odd. Four says no.",
+    "Start with four, and the rest add up to twenty-six. That's two nines and an eight.",
+    "So the ending is eighty-nine, ninety-eight or ninety-nine. Four doesn't divide any of them."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.7,
+   "lines": [
+    "Start with five, and the rest add up to twenty-five.",
+    "The last two digits give at most eighteen, so the second digit is at least seven.",
+    "Seven leaves eighteen, so the ending is ninety-nine. That's odd.",
+    "Eight leaves seventeen: eighty-nine or ninety-eight. Four doesn't divide those.",
+    "Nine leaves sixteen: seventy-nine, eighty-eight or ninety-seven. And eighty-eight is four times twenty-two.",
+    "So our smallest number is <short pause>",
+    "Fifty-nine eighty-eight. Choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: start from the ending",
+   "hold": 0.7,
+   "lines": [
+    "Here's another way: start at the back. Which ending that four divides has the biggest digit sum?",
+    "If it ends in eight, the tens digit must be even. The best is eighty-eight, which gives sixteen.",
+    "If it ends in six, the tens digit must be odd. The best is ninety-six, which gives fifteen.",
+    "A last digit of four or less gives at most nine plus four, thirteen. So sixteen is the most.",
+    "That means the first two digits add up to at least fourteen.",
+    "The second digit is at most nine, so the first is at least five.",
+    "With five in front, the rest is forced: nine, then eighty-eight. Same number again!",
+    "Pick this way when the digit sum is big, because then the digits have very little room."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.7,
+   "lines": [
+    "Choice A is the smallest number with digit sum thirty. But it ends in ninety-nine, so four fails.",
+    "Choice B is even, but even isn't enough. Ninety-eight is four times twenty-four, plus two.",
+    "Choice C ends in ninety-eight too, so it fails the same way.",
+    "Choice E does both jobs! Eighty-eight is a good ending, and six plus eight is the fourteen we still need.",
+    "But five plus nine is fourteen too, and that makes a smaller number."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new digit sum",
+   "hold": 0.7,
+   "lines": [
+    "Your turn! What is the smallest positive multiple of twelve whose digits add up to twenty-seven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The new digit sum: the answer",
+   "hold": 0.7,
+   "lines": [
+    "Three divides twenty-seven, so only four is left to check.",
+    "With three digits, all of them must be nines. That's odd, so we need four digits.",
+    "The ending gives at most sixteen, so the first two digits add up to at least eleven.",
+    "The second is at most nine, so the first is at least two. With two in front, the rest is forced.",
+    "The number is <short pause>",
+    "Twenty-nine eighty-eight."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.7,
+   "lines": [
+    "The big idea: split twelve into three and four. The digit sum checks three, and the last two digits check four.",
+    "Then keep the front as small as you can. Have fun hunting for digits!"
+   ]
+  }
+ ],
+ "captions": {
+  "The choices: thirty-nine ninety-nine, forty-nine ninety-eight, fifty-eight ninety-eight, fifty-nine eighty-eight, or sixty-eight eighty-eight.": "The choices: 3999, 4998, 5898, 5988, or 6888.",
+  "Three divides a number when it divides the digit sum. It divides thirty, so three is already happy.": "3 divides a number when it divides the digit sum. It divides 30, so 3 is already happy.",
+  "Four divides every hundred, so for four we only check the last two digits.": "4 divides every hundred, so for 4 we only check the last two digits.",
+  "Now, how many digits? Three nines make only twenty-seven, so we need at least four digits.": "Now, how many digits? Three 9s make only 27, so we need at least 4 digits.",
+  "A small number wants a small first digit. The other three give at most twenty-seven, so it's at least three.": "A small number wants a small first digit. The other three give at most 27, so it's at least 3.",
+  "Start with three, and the rest must be all nines. The ending is ninety-nine, which is odd. Four says no.": "Start with 3, and the rest must be all 9s. The ending is 99, which is odd. 4 says no.",
+  "Start with four, and the rest add up to twenty-six. That's two nines and an eight.": "Start with 4, and the rest add up to 26. That's two 9s and an 8.",
+  "The last two digits give at most eighteen, so the second digit is at least seven.": "The last two digits give at most 18, so the second digit is at least 7.",
+  "Fifty-nine eighty-eight. Choice D!": "5988. Choice D!",
+  "If it ends in eight, the tens digit must be even. The best is eighty-eight, which gives sixteen.": "If it ends in 8, the tens digit must be even. The best is 88, which gives 16.",
+  "If it ends in six, the tens digit must be odd. The best is ninety-six, which gives fifteen.": "If it ends in 6, the tens digit must be odd. The best is 96, which gives 15.",
+  "A last digit of four or less gives at most nine plus four, thirteen. So sixteen is the most.": "A last digit of 4 or less gives at most 9 + 4 = 13. So 16 is the most.",
+  "The second digit is at most nine, so the first is at least five.": "The second digit is at most 9, so the first is at least 5.",
+  "With five in front, the rest is forced: nine, then eighty-eight. Same number again!": "With 5 in front, the rest is forced: 9, then 88. Same number again!",
+  "Choice A is the smallest number with digit sum thirty. But it ends in ninety-nine, so four fails.": "Choice A is the smallest number with digit sum 30. But it ends in 99, so 4 fails.",
+  "Choice B is even, but even isn't enough. Ninety-eight is four times twenty-four, plus two.": "Choice B is even, but even isn't enough. 98 is 4 times 24, plus 2.",
+  "Choice E does both jobs! Eighty-eight is a good ending, and six plus eight is the fourteen we still need.": "Choice E does both jobs! 88 is a good ending, and 6 plus 8 is the 14 we still need.",
+  "But five plus nine is fourteen too, and that makes a smaller number.": "But 5 plus 9 is 14 too, and that makes a smaller number.",
+  "Three divides twenty-seven, so only four is left to check.": "3 divides 27, so only 4 is left to check.",
+  "With three digits, all of them must be nines. That's odd, so we need four digits.": "With 3 digits, all of them must be 9s. That's odd, so we need 4 digits.",
+  "The second is at most nine, so the first is at least two. With two in front, the rest is forced.": "The second is at most 9, so the first is at least 2. With 2 in front, the rest is forced.",
+  "Twenty-nine eighty-eight.": "2988.",
+  "The big idea: split twelve into three and four. The digit sum checks three, and the last two digits check four.": "The big idea: split 12 into 3 and 4. The digit sum checks 3, and the last two digits check 4.",
+  "What is the smallest positive multiple of twelve whose digits add up to thirty?": "What is the smallest positive multiple of 12 whose digits add up to 30?",
+  "Welcome back! Twelve is three times four, and those two share no factor. So both must divide our number.": "Welcome back! 12 is 3 times 4, and those two share no factor. So both must divide our number."
+ }
+}

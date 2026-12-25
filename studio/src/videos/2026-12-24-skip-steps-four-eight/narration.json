@@ -1,0 +1,164 @@
+{
+ "title": "Never Step on 4 or 8: Count the Climbs | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ten stairs, and Nora never touches two of them. How many climbs?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Here's an AMC 8-style puzzle. Nora climbs ten steps. Each move, she goes up one, two or three steps.",
+    "She never stands on step four or step eight.",
+    "In how many ways can she reach the top? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Order matters, so one then two is different from two then one.",
+    "Nora may pass over step four and step eight. She just can't land there."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-start",
+   "chapter": "Solution 1: count step by step",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! On each step, let's write how many ways reach it.",
+    "Her last move came from one, two or three steps below. So add those three counts.",
+    "The ground gets a one: there's one way to be there at the start.",
+    "Step one: only from the ground, so one way. Step two: one plus one is two.",
+    "Step three: one plus one plus two is four.",
+    "Step four is off limits. Nobody lands there, so write a zero."
+   ]
+  },
+  {
+   "id": "sol1-rest",
+   "hold": 1,
+   "lines": [
+    "Step five: two plus four plus zero is six.",
+    "Step six: four plus zero plus six is ten.",
+    "Step seven: zero plus six plus ten is sixteen.",
+    "Step eight is off limits too. Another zero.",
+    "Step nine: ten plus sixteen plus zero is twenty-six.",
+    "One more! Step ten, the top, is sixteen plus zero plus twenty-six. That makes...",
+    "Forty-two ways! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-top",
+   "chapter": "Solution 2: start at the top",
+   "hold": 0.5,
+   "lines": [
+    "Let's check it from the other end. On each step, write how many ways FINISH from there.",
+    "Now add the counts on the next three steps above. The top gets a one, and off-limits steps get a zero.",
+    "Step nine: one way. Step seven can jump to nine or ten, so two ways.",
+    "Step six: two plus zero plus one is three.",
+    "Step five: three plus two plus zero is five."
+   ]
+  },
+  {
+   "id": "sol2-bottom",
+   "hold": 0.8,
+   "lines": [
+    "Step three: zero plus five plus three is eight.",
+    "Step two: eight plus zero plus five is thirteen.",
+    "Step one: thirteen plus eight plus zero is twenty-one.",
+    "From the ground: twenty-one plus thirteen plus eight is forty-two. Same answer!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twenty-six, stops one step too early. That's the count for step nine.",
+    "Choice B, thirty-two, is what you'd get if you took step seven's sixteen ways, times two ways to finish.",
+    "That misses the climbs that jump from step six straight to step nine. There are ten of those.",
+    "Choice D, fifty-two, is what you'd get if you skipped the zero and added ten, sixteen and twenty-six.",
+    "But the ten sits on step six. That's four steps below the top, too far for one move.",
+    "Choice E, two hundred seventy-four, forgets the rule and counts every climb of ten steps."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one step to skip",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now Nora climbs nine steps, and only step five is off limits. Same moves. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine steps: the answer",
+   "hold": 1,
+   "lines": [
+    "Steps one, two and three are the same as before: one, two, four.",
+    "Step four is allowed now: one plus two plus four is seven. Step five gets a zero.",
+    "Step six: four plus seven plus zero is eleven. Step seven: seven plus zero plus eleven is eighteen.",
+    "Step eight: zero plus eleven plus eighteen is twenty-nine.",
+    "Step nine: eleven plus eighteen plus twenty-nine is...",
+    "Fifty-eight ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: the count on each step comes from the steps that can reach it in one move.",
+    "If a step is off limits, write a zero and keep adding.",
+    "Step by step, you got to the top. See you on the next staircase!"
+   ]
+  }
+ ],
+ "captions": {
+  "The ground gets a one: there's one way to be there at the start.": "The ground gets a 1: there's 1 way to be there at the start.",
+  "Now add the counts on the next three steps above. The top gets a one, and off-limits steps get a zero.": "Now add the counts on the next 3 steps above. The top gets a 1, and off-limits steps get a 0.",
+  "Steps one, two and three are the same as before: one, two, four.": "Steps 1, 2 and 3 are the same as before: 1, 2, 4.",
+  "Order matters, so one then two is different from two then one.": "Order matters, so 1 then 2 is different from 2 then 1.",
+  "Step one: only from the ground, so one way. Step two: one plus one is two.": "Step 1: only from the ground, so 1 way. Step 2: 1 plus 1 is 2.",
+  "Step three: one plus one plus two is four.": "Step 3: 1 plus 1 plus 2 is 4.",
+  "Step five: two plus four plus zero is six.": "Step 5: 2 plus 4 plus 0 is 6.",
+  "Step six: four plus zero plus six is ten.": "Step 6: 4 plus 0 plus 6 is 10.",
+  "Step seven: zero plus six plus ten is sixteen.": "Step 7: 0 plus 6 plus 10 is 16.",
+  "Step nine: ten plus sixteen plus zero is twenty-six.": "Step 9: 10 plus 16 plus 0 is 26.",
+  "One more! Step ten, the top, is sixteen plus zero plus twenty-six. That makes...": "One more! Step 10, the top, is 16 plus 0 plus 26. That makes...",
+  "Step nine: one way. Step seven can jump to nine or ten, so two ways.": "Step 9: 1 way. Step 7 can jump to 9 or 10, so 2 ways.",
+  "Step six: two plus zero plus one is three.": "Step 6: 2 plus 0 plus 1 is 3.",
+  "Step five: three plus two plus zero is five.": "Step 5: 3 plus 2 plus 0 is 5.",
+  "Step three: zero plus five plus three is eight.": "Step 3: 0 plus 5 plus 3 is 8.",
+  "Step two: eight plus zero plus five is thirteen.": "Step 2: 8 plus 0 plus 5 is 13.",
+  "Step one: thirteen plus eight plus zero is twenty-one.": "Step 1: 13 plus 8 plus 0 is 21.",
+  "Choice A, twenty-six, stops one step too early. That's the count for step nine.": "Choice A, 26, stops 1 step too early. That's the count for step 9.",
+  "Step four is allowed now: one plus two plus four is seven. Step five gets a zero.": "Step 4 is allowed now: 1 plus 2 plus 4 is 7. Step 5 gets a zero.",
+  "Step six: four plus seven plus zero is eleven. Step seven: seven plus zero plus eleven is eighteen.": "Step 6: 4 plus 7 plus 0 is 11. Step 7: 7 plus 0 plus 11 is 18.",
+  "Step eight: zero plus eleven plus eighteen is twenty-nine.": "Step 8: 0 plus 11 plus 18 is 29."
+ }
+}

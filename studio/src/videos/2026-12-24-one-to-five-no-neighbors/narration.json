@@ -1,0 +1,170 @@
+{
+ "title": "1 to 5, but 3 Can't Touch 4: How Many? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Four is the picky one. It can't touch three or five, so its only possible neighbors are one and seven.": "4 is the picky one. It can't touch 3 or 5, so its only possible neighbors are 1 and 7.",
+  "Each digit has a list of possible neighbors. One and five have three. Two, three and four have two.": "Each digit has a list of possible neighbors. 1 and 5 have three. 2, 3 and 4 have two.",
+  "Three can sit at an end, with one neighbor. Or in the middle, with two.": "3 can sit at an end, with one neighbor. Or in the middle, with two.",
+  "Case one: three goes first. Next to it comes one, or five.": "Case 1: 3 goes first. Next to it comes 1, or 5.",
+  "Case two: three sits in the middle. It needs two neighbors, so they must be one AND five.": "Case 2: 3 sits in the middle. It needs two neighbors, so they must be 1 AND 5.",
+  "That's four rows. Read each one backwards, and three is last. Four more! The ends give eight.": "That's four rows. Read each one backwards, and 3 is last. Four more! The ends give 8.",
+  "Block at the back: just read the front ones backwards. Two each time, three spots. Six!": "Block at the back: just read the front ones backwards. Two each time, three spots. Six!",
+  "Put each digit on a dot. Join two dots if they're allowed to be neighbors.": "Put each digit on a dot. Join two dots if they're allowed to be neighbors.",
+  "Every side is a line, plus one shortcut inside, from one to five.": "Every side is a line, plus one shortcut inside, from 1 to 5.",
+  "Three, one, five, two, four. And three, five, one, four, two. Backwards too, so four more!": "3, 1, 5, 2, 4. And 3, 5, 1, 4, 2. Backwards too, so four more!",
+  "Sixteen is what you'd get if the middle gave eight, like the ends. But its three spots give two each.": "16 is what you'd get if the middle gave 8, like the ends. But its three spots give two each.",
+  "Twenty is what you'd get if all five digits could start four rows, like three. But one starts only two!": "20 is what you'd get if all five digits could start four rows, like 3. But 1 starts only two!",
+  "Write the numbers one to five in a row, with no two consecutive numbers, like three and four, side by side.": "Write the numbers 1 to 5 in a row, with no two consecutive numbers, like 3 and 4, side by side.",
+  "One to five in a row, but some neighbors don't get along!": "1 to 5 in a row, but some neighbors don't get along!",
+  "So one and two can't touch. Neither can two and three, three and four, or four and five.": "So 1 and 2 can't touch. Neither can 2 and 3, 3 and 4, or 4 and 5.",
+  "Two, three or four would all work. Let's take three. Its only possible neighbors are one and five.": "2, 3 or 4 would all work. Let's take 3. Its only possible neighbors are 1 and 5.",
+  "Say three, one. Next comes four or five, because two can't touch one.": "Say 3, 1. Next comes 4 or 5, because 2 can't touch 1.",
+  "Now three, five. Next comes one or two, because four can't touch five.": "Now 3, 5. Next comes 1 or 2, because 4 can't touch 5.",
+  "Three, five, one forces four, then two. Three, five, two forces four, then one.": "3, 5, 1 forces 4, then 2. 3, 5, 2 forces 4, then 1.",
+  "Remember: four can't touch five, and two can't touch one. That decides the rest.": "Remember: 4 can't touch 5, and 2 can't touch 1. That decides the rest.",
+  "One joins three, four and five. Two joins four and five. And three joins five.": "1 joins 3, 4 and 5. 2 joins 4 and 5. And 3 joins 5.",
+  "Now use the shortcut, so one and five touch. Then three can't sit between them, so it goes at an end.": "Now use the shortcut, so 1 and 5 touch. Then 3 can't sit between them, so it goes at an end.",
+  "Ten is what you'd get on the map if you left out the shortcut from one to five.": "10 is what you'd get on the map if you left out the shortcut from 1 to 5.",
+  "Four first: next comes one or seven. No other numbers clash, so the last three go in any of six orders.": "4 first: next comes 1 or 7. No other numbers clash, so the last three go in any of 6 orders."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One to five in a row, but some neighbors don't get along!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 1,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Write the numbers one to five in a row, with no two consecutive numbers, like three and four, side by side.",
+    "How many ways can you do it? In this AMC 8-style puzzle, is it ten, twelve, fourteen, sixteen, or twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.8,
+   "lines": [
+    "So one and two can't touch. Neither can two and three, three and four, or four and five.",
+    "One, three, five, two, four works. Check each pair of neighbors!",
+    "Each number here is a single digit, so let's call them digits."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: the pickiest digit first",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Our strategy: place the pickiest digit first.",
+    "Each digit has a list of possible neighbors. One and five have three. Two, three and four have two.",
+    "Two, three or four would all work. Let's take three. Its only possible neighbors are one and five.",
+    "Three can sit at an end, with one neighbor. Or in the middle, with two."
+   ]
+  },
+  {
+   "id": "sol1-ends",
+   "hold": 1,
+   "lines": [
+    "Case one: three goes first. Next to it comes one, or five.",
+    "Say three, one. Next comes four or five, because two can't touch one.",
+    "Three, one, four forces two, then five. Three, one, five forces two, then four.",
+    "Now three, five. Next comes one or two, because four can't touch five.",
+    "Three, five, one forces four, then two. Three, five, two forces four, then one.",
+    "That's four rows. Read each one backwards, and three is last. Four more! The ends give eight."
+   ]
+  },
+  {
+   "id": "sol1-middle",
+   "hold": 1.5,
+   "lines": [
+    "Case two: three sits in the middle. It needs two neighbors, so they must be one AND five.",
+    "So one, three, five stick together, in this order or backwards. Let's call it the block.",
+    "Remember: four can't touch five, and two can't touch one. That decides the rest.",
+    "Block at the front: one, three, five, two, four. Or five, three, one, four, two.",
+    "Block in the center: four, one, three, five, two. Or two, five, three, one, four.",
+    "Block at the back: just read the front ones backwards. Two each time, three spots. Six!",
+    "Now add the ends and the middle: eight plus six.",
+    "That's <short pause> fourteen ways! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the hidden pentagon",
+   "hold": 1,
+   "lines": [
+    "Now here's a faster way. Let's draw a friendship map.",
+    "Put each digit on a dot. Join two dots if they're allowed to be neighbors.",
+    "One joins three, four and five. Two joins four and five. And three joins five.",
+    "Now slide the dots into the order one, three, five, two, four. It's a pentagon!",
+    "Every side is a line, plus one shortcut inside, from one to five.",
+    "A good row walks the lines, each dot once. Around the ring: five starts, two directions, ten trips.",
+    "Now use the shortcut, so one and five touch. Then three can't sit between them, so it goes at an end.",
+    "Three, one, five, two, four. And three, five, one, four, two. Backwards too, so four more!",
+    "Ten plus four. Fourteen again! Pick the map when the rule is about who sits next to whom."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Ten is what you'd get on the map if you left out the shortcut from one to five.",
+    "Twelve is what you'd get if you forgot the block can sit right in the center.",
+    "Sixteen is what you'd get if the middle gave eight, like the ends. But its three spots give two each.",
+    "Twenty is what you'd get if all five digits could start four rows, like three. But one starts only two!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new set",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rule, but now the numbers are one, three, four, five and seven. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and work it out!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "chapter": "The new set: the answer",
+   "hold": 1.5,
+   "lines": [
+    "Four is the picky one. It can't touch three or five, so its only possible neighbors are one and seven.",
+    "Four first: next comes one or seven. No other numbers clash, so the last three go in any of six orders.",
+    "Two times six is twelve. Read them backwards: twelve more with four last. The ends give twenty-four.",
+    "Four in the middle: one, four, seven is a block, in this order or backwards. That's two blocks.",
+    "Line up the block, the three and the five in six orders. Two times six is twelve. So, twenty-four plus twelve.",
+    "That's thirty-six ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when some digits can't be neighbors, place the pickiest digit first.",
+    "Then try every spot it can take, the ends and the middle, and count each case.",
+    "Be nice to picky neighbors, and I'll see you next time!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "title": "3, 5, 2, −3…: Add the First 100 | AMC 8 Patterns",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "That's the third number through the hundredth, added up. We still need the first two, so add them in.": "That's the 3rd number through the 100th, added up. We still need the first two, so add them in.",
+  "What is the sum of the first hundred numbers? Zero, two, five, seven, or ten?": "What is the sum of the first 100 numbers? 0, 2, 5, 7, or 10?",
+  "Let's test the rule. Five minus three is two. Then two minus five is negative three.": "Let's test the rule. 5 − 3 = 2. Then 2 − 5 = −3.",
+  "Negative three minus two is negative five. Negative five minus negative three is negative two.": "−3 − 2 = −5. −5 − (−3) = −2.",
+  "Negative two minus negative five is three. And three minus negative two is five.": "−2 − (−5) = 3. And 3 − (−2) = 5.",
+  "The repeating block has six numbers: three, five, two, negative three, negative five, negative two.": "The repeating block has 6 numbers: 3, 5, 2, −3, −5, −2.",
+  "Add up one block. Three cancels negative three, five cancels negative five, and two cancels negative two.": "Add up one block. 3 cancels −3, 5 cancels −5, and 2 cancels −2.",
+  "So every full block adds to zero.": "So every full block adds to 0.",
+  "The leftovers start a new block: three, five, two, negative three.": "The leftovers start a new block: 3, 5, 2, −3.",
+  "Three plus five plus two, minus three, makes…": "3 + 5 + 2 − 3 makes…",
+  "Keep going to the hundredth number. Everything in between cancels, leaving the ninety-ninth minus the first.": "Keep going to the 100th number. Everything in between cancels, leaving the 99th minus the 1st.",
+  "The first cancels too, so the whole sum is the second number plus the ninety-ninth.": "The 1st cancels too, so the whole sum is the 2nd number plus the 99th.",
+  "The sixteen blocks end at number ninety-six. So the ninety-ninth number is third in its block: two.": "The 16 blocks end at number 96. So the 99th number is third in its block: 2.",
+  "Five plus two is seven. Same answer!": "5 + 2 = 7. Same answer!",
+  "Choice A, zero, adds only the full blocks. It leaves out the four numbers at the end.": "Choice A, 0, adds only the full blocks. It leaves out the 4 numbers at the end.",
+  "Choice B, two, takes five leftovers instead of four. The extra one is negative five.": "Choice B, 2, takes 5 leftovers instead of 4. The extra one is −5.",
+  "Choice E, ten, is what you'd get if you added only three leftovers. It misses the negative three.": "Choice E, 10, is what you'd get if you added only 3 leftovers. It misses the −3.",
+  "What about choice C, five? Keep a running total: three, eight, ten, seven, two, zero.": "What about choice C, 5? Keep a running total: 3, 8, 10, 7, 2, 0.",
+  "The list goes two, nine, seven, negative two, negative nine, negative seven, and then it repeats.": "The list goes 2, 9, 7, −2, −9, −7, and then it repeats.",
+  "Again, each block adds to zero. Fifty divided by six is eight, remainder two.": "Again, each block adds to 0. 50 divided by 6 is 8, remainder 2."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three, five, two, then it dips below zero. What happens next?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style list starts with three, then five.",
+    "After that, each number is the one before it, minus the one before that.",
+    "So the list goes three, five, two, negative three, and so on.",
+    "What is the sum of the first hundred numbers? Zero, two, five, seven, or ten?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Let's test the rule. Five minus three is two. Then two minus five is negative three.",
+    "We need the total of one hundred numbers like that, and some of them are negative."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-repeat",
+   "chapter": "Solution 1: find the repeat",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's write out more of the list and look for a pattern.",
+    "Negative three minus two is negative five. Negative five minus negative three is negative two.",
+    "Negative two minus negative five is three. And three minus negative two is five.",
+    "Three, then five: that's how the list started!",
+    "Each number depends only on the two before it, so from here on, everything repeats.",
+    "The repeating block has six numbers: three, five, two, negative three, negative five, negative two."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "Add up one block. Three cancels negative three, five cancels negative five, and two cancels negative two.",
+    "So every full block adds to zero.",
+    "One hundred divided by six is sixteen, remainder four. So we get sixteen full blocks, and four numbers left over.",
+    "The leftovers start a new block: three, five, two, negative three.",
+    "Three plus five plus two, minus three, makes…",
+    "Seven. Choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: let the rule cancel",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way: add up the rule itself, and watch things cancel.",
+    "The third number is the second minus the first. The fourth is the third minus the second.",
+    "Add those two. The second cancels, and what's left is the third minus the first.",
+    "Keep going to the hundredth number. Everything in between cancels, leaving the ninety-ninth minus the first.",
+    "That's the third number through the hundredth, added up. We still need the first two, so add them in.",
+    "The first cancels too, so the whole sum is the second number plus the ninety-ninth.",
+    "The sixteen blocks end at number ninety-six. So the ninety-ninth number is third in its block: two.",
+    "Five plus two is seven. Same answer!",
+    "When would you pick this one? When the rule subtracts, so that a lot can cancel."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, zero, adds only the full blocks. It leaves out the four numbers at the end.",
+    "Choice B, two, takes five leftovers instead of four. The extra one is negative five.",
+    "Choice E, ten, is what you'd get if you added only three leftovers. It misses the negative three.",
+    "What about choice C, five? Keep a running total: three, eight, ten, seven, two, zero.",
+    "Then those totals repeat. So no matter where you stop, you never get five."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new start",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Same rule, but now the list starts with two, then nine.",
+    "What is the sum of its first fifty numbers?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New start: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The list goes two, nine, seven, negative two, negative nine, negative seven, and then it repeats.",
+    "Again, each block adds to zero. Fifty divided by six is eight, remainder two.",
+    "So just two numbers are left over, the two and the nine. The sum is…",
+    "Eleven."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: find the block that repeats, add it up once, then handle the leftovers.",
+    "A sum of one hundred numbers came down to just four of them.",
+    "Keep hunting for patterns, and see you soon!"
+   ]
+  }
+ ]
+}

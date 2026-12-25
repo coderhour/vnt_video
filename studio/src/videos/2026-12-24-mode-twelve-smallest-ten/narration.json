@@ -1,0 +1,166 @@
+{
+ "title": "7 Numbers, Mean 10: Raise the Smallest | AMC 8 Statistics",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "We're rooting for the smallest number. How high can it get?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style puzzle. A list of seven positive whole numbers has mean ten and median nine.",
+    "The number twelve appears more often than any other number.",
+    "What is the greatest possible value of the smallest number in the list?",
+    "Five, six, seven, eight, or nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Mean ten means the seven numbers add up to seven times ten, seventy.",
+    "Line them up from small to big. The median is the middle one, the fourth, and it's nine.",
+    "We want the smallest number, the one in front, to be as big as it can be."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-twelves",
+   "chapter": "Solution 1: count the twelves",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Picture the sorted list as seven seats in a row. The nine sits in the middle, seat four.",
+    "Twelve is bigger than nine, so every twelve must sit to the right, in seats five, six or seven.",
+    "A single twelve would only tie, since every number shows up at least once. So we need two or three."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.6,
+   "lines": [
+    "Try two twelves. Then every other number may show up only once. No ties allowed!",
+    "So the first three seats hold three different numbers, all below nine.",
+    "Step down from nine: one less, two less, three less. So seat one gets six at most."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 1.0,
+   "lines": [
+    "Now try three twelves, in seats five, six and seven. With the nine, that's forty-five.",
+    "Seventy minus forty-five leaves twenty-five for the first three seats.",
+    "Seat one is the smallest of the three. If it were nine, they'd need at least three nines, twenty-seven. Too much!",
+    "So the most seat one could hold is…",
+    "Eight! That's choice D."
+   ]
+  },
+  {
+   "id": "sol1-check",
+   "hold": 0.6,
+   "lines": [
+    "Does it really work? Eight, eight and nine make twenty-five.",
+    "The whole list is eight, eight, nine, nine, twelve, twelve, twelve.",
+    "Twelve shows up three times, eight and nine only twice. Every clue fits!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: test the choices",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: test the choices, starting with the biggest.",
+    "Try nine in seat one. Nothing before the median can pass nine, so the first four seats are all nines.",
+    "To beat four nines, twelve needs five copies. Only three seats are left. No!",
+    "Try eight. Seats two and three can only be eight or nine, so an eight or a nine shows up twice or more.",
+    "So we need three twelves. Add the eight and the middle nine, and that's fifty-three.",
+    "Seventeen is left for seats two and three: eight and nine. It works!",
+    "We tested from the top, so the first choice that works is the greatest."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Nine: that's what you'd get if you read the median as the smallest number.",
+    "But a nine in seat one forces four nines, and twelve can't beat that.",
+    "Seven is how many numbers are in the list, not the smallest one.",
+    "Six: that's what you'd get if you stopped at two twelves: six, seven, eight, nine, twelve, twelve, sixteen.",
+    "Five can really happen too: five, six, seven, nine, twelve, twelve, nineteen.",
+    "Both of those lists fit every clue, but their smallest numbers aren't the greatest possible."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Seven positive whole numbers have mean fourteen and median thirteen.",
+    "Seventeen appears more often than any other number. How big can the smallest number get?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and fill the seats. Then comment your answer!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "The total is seven times fourteen, ninety-eight. The thirteen sits in seat four.",
+    "With two seventeens, the first three are all different and below thirteen. So seat one gets ten at most.",
+    "Three seventeens and the thirteen make sixty-four. That leaves thirty-four for the first three seats.",
+    "Three twelves would be thirty-six. Too much! So seat one gets…",
+    "Eleven at most!",
+    "Check: eleven, eleven, twelve, thirteen, and three seventeens. The total is ninety-eight, and every clue fits."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: to lift the smallest number, keep its neighbors as equal as the rules allow.",
+    "Then check that the most common number still wins.",
+    "Next time a mode gives you trouble, count its copies first. See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "A single twelve would only tie, since every number shows up at least once. So we need two or three.": "A single 12 would only tie, since every number shows up at least once. So we need two or three.",
+  "Try two twelves. Then every other number may show up only once. No ties allowed!": "Try two twelves. Then every other number may show up only once. No ties allowed!",
+  "Step down from nine: one less, two less, three less. So seat one gets six at most.": "Step down from 9: 1 less, 2 less, 3 less. So seat 1 gets 6 at most.",
+  "Now try three twelves, in seats five, six and seven. With the nine, that's forty-five.": "Now try three twelves, in seats 5, 6 and 7. With the 9, that's 45.",
+  "Seat one is the smallest of the three. If it were nine, they'd need at least three nines, twenty-seven. Too much!": "Seat 1 is the smallest of the 3. If it were 9, they'd need at least three nines, 27. Too much!",
+  "So the most seat one could hold is…": "So the most seat 1 could hold is…",
+  "Eight! That's choice D.": "Eight! That's choice D.",
+  "Try nine in seat one. Nothing before the median can pass nine, so the first four seats are all nines.": "Try 9 in seat 1. Nothing before the median can pass 9, so the first 4 seats are all nines.",
+  "To beat four nines, twelve needs five copies. Only three seats are left. No!": "To beat four nines, 12 needs 5 copies. Only 3 seats are left. No!",
+  "So we need three twelves. Add the eight and the middle nine, and that's fifty-three.": "So we need three twelves. Add the 8 and the middle 9, and that's 53.",
+  "But a nine in seat one forces four nines, and twelve can't beat that.": "But a 9 in seat 1 forces four nines, and 12 can't beat that.",
+  "Six: that's what you'd get if you stopped at two twelves: six, seven, eight, nine, twelve, twelve, sixteen.": "6: that's what you'd get if you stopped at two twelves: 6, 7, 8, 9, 12, 12, 16.",
+  "With two seventeens, the first three are all different and below thirteen. So seat one gets ten at most.": "With two seventeens, the first 3 are all different and below 13. So seat 1 gets 10 at most.",
+  "Three seventeens and the thirteen make sixty-four. That leaves thirty-four for the first three seats.": "Three seventeens and the 13 make 64. That leaves 34 for the first 3 seats.",
+  "Three twelves would be thirty-six. Too much! So seat one gets…": "Three twelves would be 36. Too much! So seat 1 gets…",
+  "Check: eleven, eleven, twelve, thirteen, and three seventeens. The total is ninety-eight, and every clue fits.": "Check: 11, 11, 12, 13, and three seventeens. The total is 98, and every clue fits."
+ }
+}

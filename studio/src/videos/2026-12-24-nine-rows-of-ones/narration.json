@@ -1,0 +1,173 @@
+{
+ "title": "1 + 11 + 111 + … Divided by 11 | AMC 8 Remainders",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Nine numbers, and every single digit is a one.": "Nine numbers, and every single digit is a 1.",
+  "Add one, plus eleven, plus one hundred eleven, and so on. The last number has nine ones.": "Add 1 + 11 + 111, and so on. The last number has nine 1s.",
+  "Is it zero, one, four, five, or nine?": "Is it 0, 1, 4, 5, or 9?",
+  "So we add nine numbers. The first has one digit, the next has two, and the last has nine.": "So we add 9 numbers. The first has 1 digit, the next has 2, and the last has 9.",
+  "One leaves one. Eleven leaves zero, because it's exactly one eleven.": "1 leaves 1. 11 leaves 0, because it's exactly one 11.",
+  "One hundred eleven is one hundred ten plus one. That's ten elevens, and one is left.": "111 is 110 + 1. That's ten 11s, and 1 is left.",
+  "One thousand one hundred eleven is eleven hundred plus eleven. Both are multiples of eleven, so zero.": "1111 is 1100 + 11. Both are multiples of 11, so 0.",
+  "One, zero, one, zero. Will that keep going? Let's see why.": "1, 0, 1, 0. Will that keep going? Let's see why.",
+  "Take any of these numbers, and cut its ones into pairs, starting from the left.": "Take any of these numbers, and cut its 1s into pairs, starting from the left.",
+  "Each pair is worth eleven, or eleven with zeros after it. So each pair is a multiple of eleven.": "Each pair is worth 11, or 11 with zeros after it. So each pair is a multiple of 11.",
+  "With an even number of ones, everything pairs up, so nothing is left.": "With an even number of 1s, everything pairs up, so nothing is left.",
+  "With an odd number of ones, the last one has no partner. So the remainder is one.": "With an odd number of 1s, the last 1 has no partner. So the remainder is 1.",
+  "Which numbers leave one? The ones with one, three, five, seven, and nine digits.": "Which numbers leave 1? The ones with 1, 3, 5, 7, and 9 digits.",
+  "The other four have an even number of ones, so they leave zero.": "The other 4 have an even number of 1s, so they leave 0.",
+  "Five! That's choice D.": "Five! That's choice D.",
+  "The ones column has nine ones, the tens column has eight, the next has seven, and so on.": "The ones column has nine 1s, the tens column has eight, the next has seven, and so on.",
+  "Nothing carries, so N is one hundred twenty-three million, four hundred fifty-six thousand, seven hundred eighty-nine.": "Nothing carries, so N is 123,456,789.",
+  "Now use long division. Twelve leaves one. Bring down the three: thirteen leaves two.": "Now use long division. 12 leaves 1. Bring down the 3: 13 leaves 2.",
+  "Twenty-four leaves two. Twenty-five leaves three. Thirty-six leaves three. Thirty-seven leaves four.": "24 leaves 2. 25 leaves 3. 36 leaves 3. 37 leaves 4.",
+  "Forty-eight leaves four. Last, forty-nine leaves five. Same answer!": "48 leaves 4. Last, 49 leaves 5. Same answer!",
+  "Choice E, nine, is what you'd get if all nine numbers left one. But four of them leave zero.": "Choice E, 9, is what you'd get if all 9 numbers left 1. But 4 of them leave 0.",
+  "Choice C, four, leaves out the last number, the one with nine ones. It leaves one too!": "Choice C, 4, leaves out the last number, the one with nine 1s. It leaves 1 too!",
+  "Choice B, one, is what you'd get if you used only the last number, not the whole sum.": "Choice B, 1, is what you'd get if you used only the last number, not the whole sum.",
+  "Choice A, zero, is what you'd get if you thought eleven divides every number made of ones.": "Choice A, 0, is what you'd get if you thought 11 divides every number made of 1s.",
+  "But one hundred eleven isn't a multiple of eleven. It leaves one.": "But 111 isn't a multiple of 11. It leaves 1.",
+  "Your turn! Add two, plus twenty-two, plus two hundred twenty-two, up to the number with seven twos.": "Your turn! Add 2 + 22 + 222, up to the number with seven 2s.",
+  "Pair up the twos. Twenty-two is two elevens, so every pair leaves nothing.": "Pair up the 2s. 22 is two 11s, so every pair leaves nothing.",
+  "With an odd number of twos, a single two has no partner, so two is left.": "With an odd number of 2s, a single 2 has no partner, so 2 is left.",
+  "That happens for one, three, five, and seven digits. Four numbers!": "That happens for 1, 3, 5, and 7 digits. Four numbers!",
+  "Eight!": "Eight!",
+  "The big idea: an even number of ones is a multiple of eleven. An odd number of ones leaves one.": "The big idea: an even number of 1s is a multiple of 11. An odd number of 1s leaves 1.",
+  "The pairs are all multiples of eleven, so just add up the leftover ones. N leaves…": "The pairs are all multiples of 11, so just add up the leftover 1s. N leaves…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine numbers, and every single digit is a one."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Add one, plus eleven, plus one hundred eleven, and so on. The last number has nine ones.",
+    "The sum is called N. What is the remainder when N is divided by eleven?",
+    "Is it zero, one, four, five, or nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we add nine numbers. The first has one digit, the next has two, and the last has nine.",
+    "The remainder is what's left after we take out as many elevens as we can."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: pairs of ones",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's find what each number leaves, starting small.",
+    "One leaves one. Eleven leaves zero, because it's exactly one eleven.",
+    "One hundred eleven is one hundred ten plus one. That's ten elevens, and one is left.",
+    "One thousand one hundred eleven is eleven hundred plus eleven. Both are multiples of eleven, so zero.",
+    "One, zero, one, zero. Will that keep going? Let's see why."
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "hold": 0.6,
+   "lines": [
+    "Take any of these numbers, and cut its ones into pairs, starting from the left.",
+    "Each pair is worth eleven, or eleven with zeros after it. So each pair is a multiple of eleven.",
+    "With an even number of ones, everything pairs up, so nothing is left.",
+    "With an odd number of ones, the last one has no partner. So the remainder is one."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1,
+   "lines": [
+    "Which numbers leave one? The ones with one, three, five, seven, and nine digits.",
+    "The other four have an even number of ones, so they leave zero.",
+    "The pairs are all multiples of eleven, so just add up the leftover ones. N leaves…",
+    "Five! That's choice D.",
+    "Five is less than eleven, so there are no more elevens to take out."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add first, then divide",
+   "hold": 1,
+   "lines": [
+    "Here's another way. Stack the nine numbers, and add them column by column.",
+    "The ones column has nine ones, the tens column has eight, the next has seven, and so on.",
+    "Nothing carries, so N is one hundred twenty-three million, four hundred fifty-six thousand, seven hundred eighty-nine.",
+    "Now use long division. Twelve leaves one. Bring down the three: thirteen leaves two.",
+    "Twenty-four leaves two. Twenty-five leaves three. Thirty-six leaves three. Thirty-seven leaves four.",
+    "Forty-eight leaves four. Last, forty-nine leaves five. Same answer!",
+    "When would you pick this one? When the sum is short enough to write out."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice E, nine, is what you'd get if all nine numbers left one. But four of them leave zero.",
+    "Choice C, four, leaves out the last number, the one with nine ones. It leaves one too!",
+    "Choice B, one, is what you'd get if you used only the last number, not the whole sum.",
+    "Choice A, zero, is what you'd get if you thought eleven divides every number made of ones.",
+    "But one hundred eleven isn't a multiple of eleven. It leaves one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Add two, plus twenty-two, plus two hundred twenty-two, up to the number with seven twos.",
+    "What is the remainder when that sum is divided by eleven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Pair up the twos. Twenty-two is two elevens, so every pair leaves nothing.",
+    "With an odd number of twos, a single two has no partner, so two is left.",
+    "That happens for one, three, five, and seven digits. Four numbers!",
+    "Each of those four numbers leaves two. Add them up, and the remainder is…",
+    "Eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: an even number of ones is a multiple of eleven. An odd number of ones leaves one.",
+    "So you don't have to add giant numbers. Add up what each one leaves.",
+    "Thanks for pairing up all those ones with me. See you at the next puzzle!"
+   ]
+  }
+ ]
+}

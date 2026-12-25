@@ -1,0 +1,149 @@
+{
+ "title": "+3 Sides, +6° Corners: Which Polygon? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three hundred sixty over n, minus three hundred sixty over n plus three, equals six.": "360 over n, minus 360 over (n + 3), equals 6.",
+  "Give both fractions the same bottom: n times n plus three.": "Give both fractions the same bottom: n × (n + 3).",
+  "Which two numbers, three apart, multiply to one hundred eighty?": "Which two numbers, 3 apart, multiply to 180?",
+  "Outside angles again: three hundred sixty over n, minus three hundred sixty over n plus four, is twenty-four.": "Outside angles again: 360 over n, minus 360 over (n + 4), is 24.",
+  "Same bottom, n times n plus four. The top is three hundred sixty times four: one thousand four hundred forty.": "Same bottom, n × (n + 4). The top is 360 times 4: 1440.",
+  "Divide that by twenty-four: sixty. Which two numbers, four apart, multiply to sixty?": "Divide that by 24: 60. Which two numbers, 4 apart, multiply to 60?",
+  "Then test a few side counts, or make one fraction and hunt for two numbers that multiply.": "Then test a few side counts, or make one fraction and hunt for two numbers that multiply."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Mystery polygon P gains three sides, and each corner grows six degrees!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: regular polygon Q has three more sides than regular polygon P.",
+    "Each interior angle of Q is six degrees larger than each interior angle of P.",
+    "How many sides does P have? Nine, ten, twelve, fifteen, or eighteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Regular means every side is the same length, and every interior angle is the same size.",
+    "So three extra sides make each corner six degrees wider. We want P, the one with fewer sides."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-turns",
+   "chapter": "Solution 1: walk around the outside",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Inside angles are hard to compare, so let's walk around the outside instead.",
+    "Picture a bug walking along the edges. At each corner, it turns by the outside angle.",
+    "After one full lap, it faces the same way again. All its turns add up to three hundred sixty degrees.",
+    "A regular polygon has n equal turns, so each outside angle is three hundred sixty over n."
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "hold": 0.6,
+   "lines": [
+    "The inside angle and the outside angle make a straight line: one hundred eighty degrees.",
+    "So if the inside angle grows by six degrees, the outside angle shrinks by six."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 1.2,
+   "lines": [
+    "Now test the choices for P. Nine sides: each turn is forty degrees. With three more sides, thirty.",
+    "That's a gap of ten, and we want six. Too big.",
+    "More sides make smaller turns, and smaller gaps. So P needs more than nine sides.",
+    "Ten sides: thirty-six. Thirteen sides: a bit under twenty-eight. The gap is still over eight.",
+    "The next choice turns thirty degrees. With three more sides, twenty-four. The gap is exactly six, so P has…",
+    "Twelve sides!",
+    "That's choice C. Check the corners: one hundred fifty degrees, and one hundred fifty-six. Six apart."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one fraction",
+   "hold": 0.8,
+   "lines": [
+    "What if there were no choices to test? Write the gap as one equation.",
+    "Three hundred sixty over n, minus three hundred sixty over n plus three, equals six.",
+    "Give both fractions the same bottom: n times n plus three.",
+    "On top, the three hundred sixty n's cancel. That leaves three hundred sixty times three: one thousand eighty.",
+    "Now divide by the gap. One thousand eighty over six is one hundred eighty, so that's the bottom.",
+    "Which two numbers, three apart, multiply to one hundred eighty?",
+    "Ten times eighteen: too far apart. Twelve times fifteen: just right! So n is twelve again.",
+    "When would you pick this one? When there are no choices, or too many sides to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, fifteen, is the side count of Q. The question asks for P, which has three fewer.",
+    "Choice E, eighteen, is six degrees times three sides. But that product isn't a number of sides.",
+    "Test it: eighteen sides turn twenty degrees, twenty-one sides about seventeen. The gap is only about three.",
+    "Choices A and B, nine and ten, are near the answer, but their gaps are too big: ten, and over eight.",
+    "See the pattern? More sides, smaller gap. So only one n makes the gap exactly six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four more sides",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now regular polygon Q has four more sides than regular polygon P.",
+    "Each interior angle of Q is twenty-four degrees larger than each of P's. How many sides does P have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four more sides: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Outside angles again: three hundred sixty over n, minus three hundred sixty over n plus four, is twenty-four.",
+    "Same bottom, n times n plus four. The top is three hundred sixty times four: one thousand four hundred forty.",
+    "Divide that by twenty-four: sixty. Which two numbers, four apart, multiply to sixty?",
+    "Five times nine is forty-five, too small. Go up by one, and it fits. So P has…",
+    "Six sides!",
+    "Six times ten is sixty. Outside angles of sixty and thirty-six degrees: twenty-four apart."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: flip to the outside. Each outside angle of a regular polygon is three hundred sixty over n.",
+    "Then test a few side counts, or make one fraction and hunt for two numbers that multiply.",
+    "Draw a hexagon, stretch one side, and see how far it turns. Keep exploring!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "title": "Grab 3 Marbles: Do Two Match? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Is it two over seven, one over two, five over seven, sixty-five over eighty-one, or six over seven?": "Is it 2/7, 1/2, 5/7, 65/81, or 6/7?",
+  "Any three marbles can come out in six orders. Five hundred four over six is eighty-four groups.": "Any 3 marbles can come out in 6 orders. 504/6 is 84 groups.",
+  "Twenty-four over eighty-four is two over seven. That's the chance that no two match.": "24/84 is 2/7. That's the chance that no 2 match.",
+  "So the chance that at least two match is one minus two over seven. That's…": "So the chance that at least 2 match is 1 minus 2/7. That's…",
+  "Five over seven! That's choice C.": "5/7. That's choice C.",
+  "Sixty over eighty-four is five over seven again!": "60/84 is 5/7 again!",
+  "Choice A, two over seven, is the chance that all three are different. That's the opposite!": "Choice A, 2/7, is the chance that all 3 are different. That's the opposite!",
+  "Choice D, sixty-five over eighty-one, is what you'd get if you put each marble back.": "Choice D, 65/81, is what you'd get if you put each marble back.",
+  "Then the misses would be sixteen over eighty-one. But here, the marbles stay out.": "Then the misses would be 16/81. But here, the marbles stay out.",
+  "Choice E, six over seven, would mean only twelve misses. Four reds times three blues is twelve.": "Choice E, 6/7, would mean only 12 misses. 4 reds times 3 blues is 12.",
+  "Choice B, one over two, is what you'd get if you said they match or they don't, fifty fifty.": "Choice B, 1/2, is what you'd get if you said they match or they don't, 50-50.",
+  "Thirty-eight over fifty-six, with both divided by two, is…": "38/56, with both divided by 2, is…",
+  "Nineteen over twenty-eight!": "19/28."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Reach in and grab three marbles. Will any two match?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A bag has four red, three blue and two green marbles.",
+    "Three marbles are drawn at random without replacement.",
+    "What is the probability that at least two of them are the same color?",
+    "Is it two over seven, one over two, five over seven, sixty-five over eighty-one, or six over seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "At least two means exactly two of one color, or all three the same.",
+    "There are nine marbles in all, and a marble that comes out stays out."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: count the misses",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! What if no two marbles match? Then it's one red, one blue and one green.",
+    "With just three colors, that's the only way to miss. So count the misses, and take them away.",
+    "First, all the groups. Nine times eight times seven is five hundred four ways, in order.",
+    "Any three marbles can come out in six orders. Five hundred four over six is eighty-four groups."
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "hold": 1.2,
+   "lines": [
+    "Now the misses: four reds, times three blues, times two greens. That's twenty-four groups.",
+    "Twenty-four over eighty-four is two over seven. That's the chance that no two match.",
+    "So the chance that at least two match is one minus two over seven. That's…",
+    "Five over seven! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the matches",
+   "hold": 1,
+   "lines": [
+    "Here's a second way: count the matching groups directly.",
+    "Exactly two reds: four times three is twelve, but that counts each pair twice. So six pairs of reds.",
+    "Any of the five marbles that aren't red can join them. Six times five is thirty.",
+    "Exactly two blues: three pairs of blues, times six that aren't blue, is eighteen.",
+    "Exactly two greens: one pair of greens, times seven that aren't green, is seven.",
+    "All the same: four groups of three reds, one of three blues, and none of three greens. That's five.",
+    "Thirty plus eighteen plus seven plus five is sixty groups.",
+    "Sixty over eighty-four is five over seven again!",
+    "It works, but it takes more cases. Count the misses when they're one short case."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice A, two over seven, is the chance that all three are different. That's the opposite!",
+    "Choice D, sixty-five over eighty-one, is what you'd get if you put each marble back.",
+    "Then the misses would be sixteen over eighty-one. But here, the marbles stay out.",
+    "Choice E, six over seven, would mean only twelve misses. Four reds times three blues is twelve.",
+    "But each of those can go with either green, so there are twenty-four.",
+    "Choice B, one over two, is what you'd get if you said they match or they don't, fifty fifty.",
+    "But sixty groups match, and only twenty-four don't."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eight marbles",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A bag has three red, three blue and two green marbles.",
+    "Three marbles are drawn at random without replacement.",
+    "What is the probability that at least two of them match in color?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight marbles: the answer",
+   "hold": 1,
+   "lines": [
+    "Eight times seven times six, divided by six orders, is fifty-six groups.",
+    "All different: three times three times two is eighteen groups.",
+    "Fifty-six minus eighteen leaves thirty-eight groups with a match.",
+    "Thirty-eight over fifty-six, with both divided by two, is…",
+    "Nineteen over twenty-eight!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when you see at least, check the opposite. It may be one quick count.",
+    "Find its chance, then subtract from one.",
+    "Next time you grab three candies, guess first. Enjoy the treats!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "title": "Three Remainders, Sum from 100 to 300 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Which ones leave a remainder of five when divided by six, and seven when divided by eight?": "Which ones leave a remainder of 5 when divided by 6, and 7 when divided by 8?",
+  "Seventy-one is too small, and three hundred fifty-nine is too big. The three in the middle fit!": "71 is too small, and 359 is too big. The three in the middle fit!",
+  "Seventy-one is eleven sixes and five more. It passes all three tests!": "71 is 11 sixes and 5 more. It passes all three tests!",
+  "Choice D, seven hundred seventeen, swaps the last number for the next one, three hundred fifty-nine. That's past three hundred.": "Choice D, 717, swaps the last number for the next one, 359. That's past 300.",
+  "Six, eight and nine each leave something behind. Who fits all three?": "6, 8 and 9 each leave something behind. Who fits all three?",
+  "Here's an AMC 8-style question. Look at the whole numbers between one hundred and three hundred.": "Here's an AMC 8-style question. Look at the whole numbers between 100 and 300.",
+  "Eight and nine share no factor bigger than one. So a number they both divide is a multiple of seventy-two.": "8 and 9 share no factor bigger than 1. So a number they both divide is a multiple of 72.",
+  "But our numbers must pass all three tests. Then we add them up.": "But our numbers must pass all three tests. Then we add them up.",
+  "Welcome back! Picture the number as a batch of muffins, baked in trays.": "Welcome back! Picture the number as a batch of muffins, baked in trays.",
+  "The multiples of seventy-two go seventy-two, one hundred forty-four, two hundred sixteen, two hundred eighty-eight, three hundred sixty. That's far enough!": "The multiples of 72 go 72, 144, 216, 288, 360. That's far enough!",
+  "Divided by eight, those leave zero, one, two, three. Nine is one more than eight, so it goes up by one each time.": "Divided by 8, those leave 0, 1, 2, 3. 9 is 1 more than 8, so it goes up by 1 each time.",
+  "In range, that's one hundred forty-three, two hundred fifteen, two hundred eighty-seven. They're evenly spaced, so three times the middle one is six hundred forty-five again!": "In range, that's 143, 215, 287. They're evenly spaced, so 3 times the middle one is 645 again!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six, eight and nine each leave something behind. Who fits all three?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Look at the whole numbers between one hundred and three hundred.",
+    "Which ones leave a remainder of five when divided by six, and seven when divided by eight?",
+    "They must also leave a remainder of eight when divided by nine.",
+    "What is the sum of all those numbers?",
+    "Is it four hundred thirty, five hundred seventy-three, six hundred forty-five, seven hundred seventeen, or eight hundred sixty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A remainder is what's left over. Take one hundred one. It's sixteen sixes and five more, so it passes the six test.",
+    "But our numbers must pass all three tests. Then we add them up."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-missing",
+   "chapter": "Solution 1: what's missing?",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Picture the number as a batch of muffins, baked in trays.",
+    "In trays of six, the last tray has five muffins. Just one spot is empty.",
+    "In trays of eight, the last tray has seven. One empty spot again!",
+    "And in trays of nine, the last tray has eight. One empty spot every time!",
+    "So add one muffin, and every tray is full. Now six, eight and nine all divide the new number."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.2,
+   "lines": [
+    "Eight and nine share no factor bigger than one. So a number they both divide is a multiple of seventy-two.",
+    "And seventy-two is twelve sixes, so six divides it too.",
+    "The multiples of seventy-two go seventy-two, one hundred forty-four, two hundred sixteen, two hundred eighty-eight, three hundred sixty. That's far enough!",
+    "Now take that extra muffin back. That gives seventy-one, one hundred forty-three, two hundred fifteen, two hundred eighty-seven, three hundred fifty-nine.",
+    "Seventy-one is too small, and three hundred fifty-nine is too big. The three in the middle fit!",
+    "One hundred forty-three plus two hundred fifteen is three hundred fifty-eight. Add two hundred eighty-seven…",
+    "Six hundred forty-five. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: list and test",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: list and test. These leave eight by nine: eight, seventeen, twenty-six, thirty-five, and so on.",
+    "Divided by eight, those leave zero, one, two, three. Nine is one more than eight, so it goes up by one each time.",
+    "We need seven. That takes seven steps of nine from eight, and we land on seventy-one.",
+    "Seventy-one is eleven sixes and five more. It passes all three tests!",
+    "To keep all the remainders, step by seventy-two, the first number that six, eight and nine all divide.",
+    "In range, that's one hundred forty-three, two hundred fifteen, two hundred eighty-seven. They're evenly spaced, so three times the middle one is six hundred forty-five again!",
+    "When would you pick this one? When the trays aren't all missing the same amount."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, four hundred thirty, leaves out the middle number, two hundred fifteen.",
+    "Choice E, eight hundred sixty, adds that middle number twice.",
+    "Choice D, seven hundred seventeen, swaps the last number for the next one, three hundred fifty-nine. That's past three hundred.",
+    "Choice B, five hundred seventy-three, is what you'd get if you used seventy-one in place of one hundred forty-three.",
+    "But seventy-one is below one hundred. So write the whole list, then mark where the range starts and ends."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: new trays",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Stay between one hundred and three hundred.",
+    "Divided by five, a number leaves four. By six, it leaves five. By nine, it leaves eight.",
+    "What's the sum of all the numbers like that?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New trays: the answer",
+   "hold": 1.2,
+   "lines": [
+    "One spot is empty every time, so add one. Now five, six and nine all divide it.",
+    "Five and nine both divide forty-five, but six doesn't. Double it: ninety is fifteen sixes, so ninety works for all three.",
+    "The multiples are ninety, one hundred eighty, two hundred seventy, three hundred sixty. Take one away from each.",
+    "Eighty-nine is too small, and three hundred fifty-nine is too big. So add one hundred seventy-nine and two hundred sixty-nine…",
+    "Four hundred forty-eight. Great baking!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when every remainder is one short of full, add one and look for common multiples.",
+    "Then take the one away again, keep the numbers in range, and add them up.",
+    "Go share those muffins, and I'll see you at the next one!"
+   ]
+  }
+ ]
+}

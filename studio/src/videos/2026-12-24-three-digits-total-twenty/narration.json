@@ -1,0 +1,151 @@
+{
+ "title": "Three Digits That Add Up to 20 | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Nine nine two works, and so does two nine nine. Same digits, but two different numbers.": "992 works, and so does 299. Same digits, but two different numbers.",
+  "If it's one, the others must add to nineteen. But two digits reach only nine plus nine, eighteen. So one is out.": "If it's 1, the others must add to 19. But 2 digits reach only 9 plus 9, 18. So 1 is out.",
+  "If it's two, the others add to eighteen. That's nine and nine. One number, two nine nine.": "If it's 2, the others add to 18. That's 9 and 9. One number, 299.",
+  "See the pattern? When the first digit goes up by one, the others need one less.": "See the pattern? When the first digit goes up by 1, the others need 1 less.",
+  "So the smallest partner drops by one too, and one more pair fits each time.": "So the smallest partner drops by 1 too, and one more pair fits each time.",
+  "So we add one plus two plus three, all the way up to eight.": "So we add 1 plus 2 plus 3, all the way up to 8.",
+  "Pair the ends: one and eight, two and seven, three and six, four and five. Four nines make <short pause>": "Pair the ends: 1 and 8, 2 and 7, 3 and 6, 4 and 5. Four 9s make",
+  "Here's a second way: start at the top, with nine nine nine. Its digits add to twenty-seven.": "Here's a second way: start at the top, with 999. Its digits add to 27.",
+  "One dot, then four, then two turns nine nine nine into eight five seven. Eight plus five plus seven is twenty!": "1 dot, then 4, then 2 turns 999 into 857. 8 plus 5 plus 7 is 20.",
+  "Choice C, forty-four, is what you'd get if first digit two gave two ways, three gave three, and so on.": "Choice C, 44, is what you'd get if first digit 2 gave two ways, 3 gave three, and so on.",
+  "Choice D, forty-five, is what you'd get if you added one all the way up to nine. There are only eight rows.": "Choice D, 45, is what you'd get if you added 1 all the way up to 9. There are only 8 rows.",
+  "Choice E, fifty-five, is what you'd get if you added one all the way up to ten. That's two rows too many.": "Choice E, 55, is what you'd get if you added 1 all the way up to 10. That's 2 rows too many.",
+  "First digit four gives one number, four nine nine. Five gives two, and so on, up to nine, which gives six.": "First digit 4 gives one number, 499. 5 gives 2, and so on, up to 9, which gives 6.",
+  "One plus two plus three plus four plus five plus six makes <short pause>": "1 plus 2 plus 3 plus 4 plus 5 plus 6 makes"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine plus nine plus two is twenty. Which other digits do that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question.",
+    "How many three-digit numbers have digits that add up to twenty?",
+    "Is it twenty-eight, thirty-six, forty-four, forty-five, or fifty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Nine nine two works, and so does two nine nine. Same digits, but two different numbers.",
+    "Repeated digits are fine. Each digit just can't be bigger than nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "first",
+   "chapter": "Solution 1: fix the first digit",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's fix the first digit, and see what the other two must add to.",
+    "If it's one, the others must add to nineteen. But two digits reach only nine plus nine, eighteen. So one is out.",
+    "If it's two, the others add to eighteen. That's nine and nine. One number, two nine nine.",
+    "If it's three, they add to seventeen: eight and nine, or nine and eight. Two numbers.",
+    "If it's four, they add to sixteen: seven and nine, eight and eight, nine and seven. Three numbers."
+   ]
+  },
+  {
+   "id": "stairs",
+   "hold": 1.2,
+   "lines": [
+    "See the pattern? When the first digit goes up by one, the others need one less.",
+    "So the smallest partner drops by one too, and one more pair fits each time.",
+    "Check the last row, first digit nine. The others add to eleven: two and nine, up to nine and two. Eight numbers.",
+    "So we add one plus two plus three, all the way up to eight.",
+    "Pair the ends: one and eight, two and seven, three and six, four and five. Four nines make <short pause>",
+    "Thirty-six numbers! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: start at the top",
+   "hold": 0.6,
+   "lines": [
+    "Here's a second way: start at the top, with nine nine nine. Its digits add to twenty-seven.",
+    "We want twenty, so we take away seven in all. We just choose which digits lose how much.",
+    "No digit can lose more than seven, so each one stays at two or more. Every split is safe!",
+    "Now draw seven dots in a row, and drop in two dividers. They cut the dots into three parts."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "One dot, then four, then two turns nine nine nine into eight five seven. Eight plus five plus seven is twenty!",
+    "Seven dots and two dividers fill nine spots. Pick two spots for the dividers.",
+    "Nine times eight, over two, because the dividers look the same. That's thirty-six again!",
+    "When would you pick this one? When the sum is close to the top."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, twenty-eight, leaves out the eight numbers that start with nine.",
+    "Choice C, forty-four, is what you'd get if first digit two gave two ways, three gave three, and so on.",
+    "But first digit two gives just one way, and three gives two. Every row would be one too big.",
+    "Choice D, forty-five, is what you'd get if you added one all the way up to nine. There are only eight rows.",
+    "Choice E, fifty-five, is what you'd get if you added one all the way up to ten. That's two rows too many."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new sum",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many three-digit numbers have digits that add up to twenty-two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A new sum: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The others can add to eighteen at most, so the first digit must be at least four.",
+    "First digit four gives one number, four nine nine. Five gives two, and so on, up to nine, which gives six.",
+    "One plus two plus three plus four plus five plus six makes <short pause>",
+    "Twenty-one numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: fix the first digit, then count the pairs that make up the rest of the sum.",
+    "Look for the staircase, but always check where it starts and where it stops.",
+    "Now find a number near you with a big digit sum. Keep exploring!"
+   ]
+  }
+ ]
+}

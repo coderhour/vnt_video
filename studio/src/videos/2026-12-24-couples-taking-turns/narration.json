@@ -1,0 +1,151 @@
+{
+ "title": "Couples Taking Turns in a Row | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Welcome back! The person in chair one has just one neighbor, in chair two. So that's the partner.": "Welcome back! The person in chair 1 has just one neighbor, in chair 2. So that's the partner.",
+  "Chairs one and two are full, so chair three's partner must be in chair four.": "Chairs 1 and 2 are full, so chair 3's partner must be in chair 4.",
+  "Now the genders. Say a man sits in chair one. Then every couple sits man, woman.": "Now the genders. Say a man sits in chair 1. Then every couple sits man, woman.",
+  "Or a woman sits in chair one. Then every couple sits woman, man.": "Or a woman sits in chair 1. Then every couple sits woman, man.",
+  "Now seat the couples. The first pair of chairs gets any of four couples, then three, then two, then one.": "Now seat the couples. The first pair of chairs gets any of 4 couples, then 3, then 2, then 1.",
+  "Four times three times two times one is twenty-four orders.": "4 times 3 times 2 times 1 is 24 orders.",
+  "Forty-eight!": "Forty-eight!",
+  "Chair one can take anyone. Eight choices. Then chair two must be the partner. One choice.": "Chair 1 can take anyone. 8 choices. Then chair 2 must be the partner. One choice.",
+  "Chair three must match the gender in chair one. Three of those people are left, so three choices.": "Chair 3 must match the gender in chair 1. 3 of those people are left, so 3 choices.",
+  "Eight times three times two times one is forty-eight again!": "8 times 3 times 2 times 1 is 48 again!",
+  "The couples have five times four times three times two times one orders. That's one hundred twenty.": "The couples have 5 times 4 times 3 times 2 times 1 orders. That's 120.",
+  "Two hundred forty!": "Two hundred forty!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Can four couples follow two seating rules at once? Count the ways."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: four couples sit in a row of eight chairs.",
+    "Each couple is one man and one woman, and each couple sits side by side.",
+    "Men and women alternate along the row. How many seatings are possible?",
+    "Twenty-four, forty-eight, ninety-six, three hundred eighty-four, or one thousand one hundred fifty-two?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Alternate means they take turns. Two men never touch, and two women never touch.",
+    "And the people are all different. Swap two couples, and that's a new seating."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-pairs",
+   "chapter": "Solution 1: pattern first",
+   "lines": [
+    "Welcome back! The person in chair one has just one neighbor, in chair two. So that's the partner.",
+    "Chairs one and two are full, so chair three's partner must be in chair four.",
+    "Keep going: five with six, and seven with eight. Each couple gets one of these four pairs of chairs."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-pattern",
+   "lines": [
+    "Now the genders. Say a man sits in chair one. Then every couple sits man, woman.",
+    "Or a woman sits in chair one. Then every couple sits woman, man.",
+    "Could only some couples flip? Then two men or two women would touch. So there are just two patterns."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-order",
+   "lines": [
+    "Now seat the couples. The first pair of chairs gets any of four couples, then three, then two, then one.",
+    "Four times three times two times one is twenty-four orders.",
+    "Two patterns, with twenty-four orders each. So the number of seatings is…",
+    "Forty-eight!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: chair by chair",
+   "lines": [
+    "Second way: fill the chairs one at a time, from the left.",
+    "Chair one can take anyone. Eight choices. Then chair two must be the partner. One choice.",
+    "Chair three must match the gender in chair one. Three of those people are left, so three choices.",
+    "Chair four is the partner again. Then chair five has two choices, and chair seven has just one.",
+    "Eight times three times two times one is forty-eight again!",
+    "When would you pick this one? When each chair you fill tells you who can come next."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Twenty-four counts the orders of the couples, but only one pattern.",
+    "A man can start the row, or a woman can. That doubles it.",
+    "Ninety-six is what you'd get if you doubled twice: once for who starts, once for flipping the couples.",
+    "But that's the same choice! Pick who starts, and every couple's direction is set.",
+    "Three hundred eighty-four lets every couple face either way: sixteen ways, times twenty-four.",
+    "But in fourteen of those sixteen, two men or two women end up side by side.",
+    "One thousand one hundred fifty-two is what you'd get if you let the partners split up.",
+    "That's twenty-four orders of the men, times twenty-four of the women, times two for who starts."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five couples",
+   "lines": [
+    "Your turn! Now five couples sit in a row of ten chairs.",
+    "Partners still sit side by side, and men and women still alternate. How many seatings now?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five couples: the answer",
+   "lines": [
+    "There are still two patterns: every couple man-first, or every couple woman-first.",
+    "The couples have five times four times three times two times one orders. That's one hundred twenty.",
+    "Two times one hundred twenty is…",
+    "Two hundred forty!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: fix the alternating pattern first. It tells you the gender for every chair.",
+    "Then count the ways to put the couples in order.",
+    "Left foot, right foot, left foot: you alternate all day long. Happy walking!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "title": "Eleven Times the Digit Sum | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Add three digits, multiply by eleven. Do you ever land back home?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many three-digit numbers are equal to eleven times the sum of their digits?",
+    "Choice A: zero. Choice B: one. Choice C: two. Choice D: three. Choice E: nine."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So add up the digits, multiply by eleven, and you must land back on the number.",
+    "Try one hundred. Its digits add to one, and eleven times one is eleven. No match.",
+    "The first digit can't be zero, but the other two digits can."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-range",
+   "chapter": "Solution 1: check the multiples of 11",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Every number that works is eleven times something, so it's a multiple of eleven.",
+    "Which multiples? The digit sum is at most nine plus nine plus nine, twenty-seven.",
+    "And eleven times nine is ninety-nine, too small. So the digit sum is at least ten.",
+    "So let's make a list: eleven times ten, all the way up to eleven times twenty-seven."
+   ]
+  },
+  {
+   "id": "sol1-run",
+   "hold": 0.6,
+   "lines": [
+    "Eleven times ten is one hundred ten. Its digits add to two, but we need ten. That's eight short.",
+    "Eleven times eleven is one hundred twenty-one. Its digits add to four, but we need eleven. Seven short.",
+    "See the pattern? If nothing carries, adding eleven bumps two digits up by one. The digit sum grows by two.",
+    "But the target grows by just one. So the gap shrinks by one each step.",
+    "At eleven times eighteen, the gap is gone: one hundred ninety-eight. One plus nine plus eight is eighteen!"
+   ]
+  },
+  {
+   "id": "sol1-rest",
+   "hold": 0.6,
+   "lines": [
+    "Keep going. The next step carries: two hundred nine adds to eleven, but we need nineteen. Eight short.",
+    "One more carry: two hundred twenty adds to four, but we need twenty. Now it's sixteen short.",
+    "The gap shrinks by one each step again, but the list stops at two hundred ninety-seven, still nine short.",
+    "So the number of three-digit numbers that work is <short pause>",
+    "Just one. That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: place value",
+   "hold": 0.8,
+   "lines": [
+    "Now a faster way, with place value. Call the three digits a, b and c.",
+    "The number is one hundred a, plus ten b, plus c. Its digit sum is a plus b plus c.",
+    "So one hundred a plus ten b plus c equals eleven a plus eleven b plus eleven c.",
+    "Move like terms together: eighty-nine a equals b plus ten c.",
+    "Digits stop at nine, so the right side is at most nine plus ninety, ninety-nine.",
+    "If a were two or more, the left side would be at least one hundred seventy-eight. Too big! So a is one.",
+    "Now ten c plus b is eighty-nine. So c is the tens digit, eight, and b is the ones digit, nine.",
+    "That's one hundred ninety-eight again. Pick this way when the list of multiples gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, zero, is what you'd get if you gave up after the first few misses.",
+    "Choice C, two, is what you'd get if you counted two hundred ninety-seven too, because its digits also add to eighteen.",
+    "But eleven times eighteen is one hundred ninety-eight, not two hundred ninety-seven.",
+    "Choice D, three, is too many. The first digit must be one, and then only one pair fits b and c.",
+    "Choice E, nine, is how many multiples of eleven run from one hundred ten to one hundred ninety-eight.",
+    "But eight of those nine fail the digit check."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: thirteen times",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many three-digit numbers equal thirteen times the sum of their digits?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Thirteen times: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Same moves. One hundred a plus ten b plus c equals thirteen times a plus b plus c.",
+    "That gives eighty-seven a equals three b plus twelve c. Divide by three: twenty-nine a equals b plus four c.",
+    "The right side is at most nine plus thirty-six, forty-five. So a is one, and b plus four c is twenty-nine.",
+    "If c is four or less, b is thirteen or more. If c is eight or more, four c is too big.",
+    "So c is five, six or seven: one hundred ninety-five, one hundred fifty-six, one hundred seventeen. The count is <short pause>",
+    "Three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "Write the number with place value, pull like terms together, and see which digits fit.",
+    "Now pick your own multiplier and test it. Happy hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice A: zero. Choice B: one. Choice C: two. Choice D: three. Choice E: nine.": "Choice A: 0. Choice B: 1. Choice C: 2. Choice D: 3. Choice E: 9.",
+  "Which multiples? The digit sum is at most nine plus nine plus nine, twenty-seven.": "Which multiples? The digit sum is at most 9 + 9 + 9 = 27.",
+  "At eleven times eighteen, the gap is gone: one hundred ninety-eight. One plus nine plus eight is eighteen!": "At 11 times 18, the gap is gone: 198. And 1 + 9 + 8 is eighteen!",
+  "The number is one hundred a, plus ten b, plus c. Its digit sum is a plus b plus c.": "The number is 100a + 10b + c. Its digit sum is a + b + c.",
+  "So one hundred a plus ten b plus c equals eleven a plus eleven b plus eleven c.": "So 100a + 10b + c = 11a + 11b + 11c.",
+  "Move like terms together: eighty-nine a equals b plus ten c.": "Move like terms together: 89a = b + 10c.",
+  "Digits stop at nine, so the right side is at most nine plus ninety, ninety-nine.": "Digits stop at 9, so the right side is at most 9 + 90 = 99.",
+  "If a were two or more, the left side would be at least one hundred seventy-eight. Too big! So a is one.": "If a were 2 or more, the left side would be at least 178. Too big! So a is 1.",
+  "Now ten c plus b is eighty-nine. So c is the tens digit, eight, and b is the ones digit, nine.": "Now 10c + b is 89. So c is the tens digit, 8, and b is the ones digit, 9.",
+  "Same moves. One hundred a plus ten b plus c equals thirteen times a plus b plus c.": "Same moves. 100a + 10b + c = 13 × (a + b + c).",
+  "That gives eighty-seven a equals three b plus twelve c. Divide by three: twenty-nine a equals b plus four c.": "That gives 87a = 3b + 12c. Divide by 3: 29a = b + 4c.",
+  "The right side is at most nine plus thirty-six, forty-five. So a is one, and b plus four c is twenty-nine.": "The right side is at most 9 + 36 = 45. So a is 1, and b + 4c is 29.",
+  "If c is four or less, b is thirteen or more. If c is eight or more, four c is too big.": "If c is 4 or less, b is 13 or more. If c is 8 or more, 4c is too big.",
+  "Three!": "Three!"
+ }
+}

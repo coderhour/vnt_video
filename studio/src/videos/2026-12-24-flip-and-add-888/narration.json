@@ -1,0 +1,169 @@
+{
+ "title": "A Number Plus Its Flip Makes 888 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three eights in a row, from a number and its flip!": "Three 8s in a row, from a number and its flip!",
+  "Nine doubled is eighteen. That carries a one, and the sum would be nine hundred eighty-eight. Too big!": "9 doubled is 18. That carries a 1, and the sum would be 988. Too big!",
+  "Now list the end digits that add to eight. One and seven, two and six, three and five, four and four.": "Now list the end digits that add to 8: 1 and 7, 2 and 6, 3 and 5, 4 and 4.",
+  "Then five and three, six and two, and seven and one.": "Then 5 and 3, 6 and 2, and 7 and 1.",
+  "Eight in front would need a zero at the end. That's not allowed, so the list stops.": "8 in front would need a 0 at the end. That's not allowed, so the list stops.",
+  "Seven numbers! Choice B.": "Seven numbers! Choice B.",
+  "Here's a faster way. An end digit is worth one hundred in one number and one in the other. That's one hundred one.": "Here's a faster way. An end digit is worth 100 in one number and 1 in the other. That's 101.",
+  "Eighty is left over, and that's twenty times four. So the middle is four, with the same seven pairs.": "80 is left over, and that's 20 times 4. So the middle is 4, with the same seven pairs.",
+  "Choice C, eight, lets the last digit be zero. Eight hundred forty plus forty-eight does make eight hundred eighty-eight.": "Choice C, 8, lets the last digit be 0. 840 plus 48 does make 888.",
+  "Choice D, nine, is what you'd get if you also let a zero go in front, like zero four eight.": "Choice D, 9, is what you'd get if you also let a 0 go in front, like 048.",
+  "Choice E, ten, would need all ten digits to work in front. But nine is already more than eight.": "Choice E, 10, would need all ten digits to work in front. But 9 is already more than 8.",
+  "But the sum has a six in front, one more than five. So the tens column must carry a one.": "But the sum has a 6 in front, one more than 5. So the tens column must carry a 1.",
+  "The front digit can be one, two, three or four, and the last digit fills it up to five. That makes <short pause>": "The front digit can be 1, 2, 3 or 4, and the last digit fills it up to 5. That makes",
+  "Try it with the last three digits of a phone number. Stay sharp, and see you soon!": "Try it with the last three digits of a phone number. Stay sharp, and see you soon!",
+  "The middle digit counts ten, twice. That's twenty.": "The middle digit counts 10, twice. That's 20.",
+  "So the sum is one hundred one times the end digits' total, plus twenty times the middle digit.": "So the sum is 101 times the end digits' total, plus 20 times the middle digit.",
+  "Twenty times a digit ends in zero. So the end digits' total makes the final eight by itself.": "20 times a digit ends in 0. So the end digits' total makes the final 8 by itself.",
+  "Four numbers!": "Four numbers!",
+  "Check one: one hundred seventy-four plus four hundred seventy-one is six hundred forty-five.": "Check one: 174 plus 471 is 645."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Three eights in a row, from a number and its flip!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Take a three-digit number with no zero digits.",
+    "Add the number you get by reversing its digits. The sum is eight hundred eighty-eight.",
+    "How many such three-digit numbers are there?",
+    "Six, seven, eight, nine, or ten?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Try one hundred twenty-three. Add three hundred twenty-one, and you get four hundred forty-four. Not enough.",
+    "We want every starting number that lands exactly on eight hundred eighty-eight."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-columns",
+   "chapter": "Solution 1: column by column",
+   "lines": [
+    "Welcome back! Let's stack the number on top of its flip, and add column by column.",
+    "The first and last digits swap places. So the ones and hundreds columns add the same pair.",
+    "The tens column adds the middle digit to itself."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-ends",
+   "lines": [
+    "Start with the ones column. It must show an eight, so the end digits add to eight or eighteen.",
+    "Eighteen means nine and nine. But nine hundred plus nine hundred is far too big.",
+    "So the end digits add to eight, and the ones column carries nothing."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-middle",
+   "lines": [
+    "Now the tens column. Twice the middle digit must end in eight, so the middle is four or nine.",
+    "Nine doubled is eighteen. That carries a one, and the sum would be nine hundred eighty-eight. Too big!",
+    "So the middle digit is four."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "Now list the end digits that add to eight. One and seven, two and six, three and five, four and four.",
+    "Then five and three, six and two, and seven and one.",
+    "Eight in front would need a zero at the end. That's not allowed, so the list stops.",
+    "Each pair, with a four in the middle, is one number. That makes <short pause>",
+    "Seven numbers! Choice B."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: place value",
+   "lines": [
+    "Here's a faster way. An end digit is worth one hundred in one number and one in the other. That's one hundred one.",
+    "The middle digit counts ten, twice. That's twenty.",
+    "So the sum is one hundred one times the end digits' total, plus twenty times the middle digit.",
+    "Twenty times a digit ends in zero. So the end digits' total makes the final eight by itself.",
+    "A total of eight gives eight hundred eight. Eighteen would give one thousand eight hundred eighteen, too big.",
+    "Eighty is left over, and that's twenty times four. So the middle is four, with the same seven pairs.",
+    "When would you pick this one? When you know the sum, and you're looking for the digits."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice C, eight, lets the last digit be zero. Eight hundred forty plus forty-eight does make eight hundred eighty-eight.",
+    "But the question says no zero digits, so that one is out.",
+    "Choice D, nine, is what you'd get if you also let a zero go in front, like zero four eight.",
+    "Choice A, six, is what you'd get if you threw out four hundred forty-four, because it flips to itself.",
+    "Nothing says the flip must be different. Four hundred forty-four counts!",
+    "Choice E, ten, would need all ten digits to work in front. But nine is already more than eight."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a sum of 645",
+   "lines": [
+    "Your turn! Again, a three-digit number with no zero digits, plus its flip.",
+    "This time the sum is six hundred forty-five. How many numbers work?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A sum of 645: the answer",
+   "lines": [
+    "The ones column shows a five, so the end digits add to five. Fifteen would push the sum past one thousand.",
+    "But the sum has a six in front, one more than five. So the tens column must carry a one.",
+    "Twice the middle ends in four, so it's two or seven. Only seven carries. So the middle digit is seven.",
+    "The front digit can be one, two, three or four, and the last digit fills it up to five. That makes <short pause>",
+    "Four numbers!",
+    "Check one: one hundred seventy-four plus four hundred seventy-one is six hundred forty-five."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: line up a number with its flip, and match each column to the sum.",
+    "And always ask: does this column carry?",
+    "Try it with the last three digits of a phone number. Stay sharp, and see you soon!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

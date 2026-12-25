@@ -1,0 +1,154 @@
+{
+ "title": "How Many Times Must You Stamp 2026? | AMC 8 Divisibility",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A thousand is ten hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.": "A thousand is 10 hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.",
+  "Eleven times one hundred eighty-four is two thousand twenty-four. So one block leaves two.": "11 times 184 is 2,024. So one block leaves 2.",
+  "Now two blocks. The first block slides over four places, so it gets multiplied by ten thousand.": "Now two blocks. The first block slides over 4 places, so it gets multiplied by 10,000.",
+  "And nine thousand nine hundred ninety-nine is eleven times nine hundred nine. All elevens!": "And 9,999 is 11 times 909. All elevens!",
+  "Every slide multiplies by ten thousand again. So every block, wherever it sits, leaves two.": "Every slide multiplies by 10,000 again. So every block, wherever it sits, leaves 2.",
+  "One block, from the right: six minus two, plus zero, minus two. That's two, just like before!": "One block, from the right: 6 minus 2, plus 0, minus 2. That's 2, just like before!",
+  "This stamp prints twenty twenty-six. How many prints hit our target?": "This stamp prints 2026. How many prints hit our target?",
+  "For example, when n is two, the number is two, zero, two, six, two, zero, two, six.": "For example, when n is 2, the number is 20262026.",
+  "Three blocks! Well done.": "Three blocks! Well done.",
+  "One block adds three plus one plus two. That's six.": "One block adds 3 + 1 + 2. That's 6.",
+  "Here's the key. Ten thousand is nine thousand nine hundred ninety-nine, plus one.": "Here's the key. 10,000 is 9,999, plus 1.",
+  "Here's a faster way. Ten is eleven minus one, so when we divide by eleven, a ten acts like minus one.": "Here's a faster way. 10 is 11 minus 1, so when we divide by 11, a 10 acts like minus 1.",
+  "A hundred is ninety-nine plus one, and ninety-nine is nine elevens. So a hundred acts like plus one.": "A hundred is 99 plus 1, and 99 is 9 elevens. So a hundred acts like plus 1.",
+  "Choice C, six, comes close. Six blocks give twelve, but take out eleven, and one is still left.": "Choice C, 6, comes close. Six blocks give 12, but take out 11, and 1 is still left."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This stamp prints twenty twenty-six. How many prints hit our target?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Write two thousand twenty-six over and over, n times in a row.",
+    "What is the smallest n that makes this long number divisible by eleven?",
+    "Is it two, four, six, eleven, or twenty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "For example, when n is two, the number is two, zero, two, six, two, zero, two, six.",
+    "So n counts the blocks, not the digits. We want the first n that leaves nothing over."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "chapter": "Solution 1: block by block",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's start with just one block.",
+    "Eleven times one hundred eighty-four is two thousand twenty-four. So one block leaves two."
+   ]
+  },
+  {
+   "id": "sol1-slide",
+   "hold": 0.8,
+   "lines": [
+    "Now two blocks. The first block slides over four places, so it gets multiplied by ten thousand.",
+    "Here's the key. Ten thousand is nine thousand nine hundred ninety-nine, plus one.",
+    "And nine thousand nine hundred ninety-nine is eleven times nine hundred nine. All elevens!",
+    "So the block that slid is a pile of elevens, plus one more plain block.",
+    "Every slide multiplies by ten thousand again. So every block, wherever it sits, leaves two."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1,
+   "lines": [
+    "So with n blocks, the leftovers add up to two times n. That must be a multiple of eleven.",
+    "Eleven itself is odd, but two times n is always even. So that can't be it.",
+    "The next multiple is twenty-two. Two times what makes twenty-two?",
+    "It's eleven. That's choice D!",
+    "So we need eleven blocks. That number is forty-four digits long!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the plus-minus trick",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Ten is eleven minus one, so when we divide by eleven, a ten acts like minus one.",
+    "A hundred is ninety-nine plus one, and ninety-nine is nine elevens. So a hundred acts like plus one.",
+    "A thousand is ten hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.",
+    "One block, from the right: six minus two, plus zero, minus two. That's two, just like before!",
+    "Every block has four digits, so every block starts on a plus. Each one gives two.",
+    "Count up by twos: the first multiple of eleven you hit is twenty-two. That takes eleven blocks. Same answer!",
+    "When would you pick this one? When the block is long, because you never have to divide it."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice A, two, is what one block leaves. It's not the number of blocks. Two blocks leave four.",
+    "Choice B, four, is what you'd get if you counted the digits in a block. Four blocks leave eight.",
+    "Choice C, six, comes close. Six blocks give twelve, but take out eleven, and one is still left.",
+    "Choice E, twenty-two, is what you'd get if you stopped at the leftover total, not the number of blocks.",
+    "Twenty-two blocks do work: their leftovers make forty-four. But eleven blocks got there first."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Write three hundred twelve over and over, n times in a row.",
+    "What is the smallest n that makes the number divisible by nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1,
+   "lines": [
+    "For nine, the digits must add to a multiple of nine.",
+    "One block adds three plus one plus two. That's six.",
+    "So the total grows by six each time: six, twelve, eighteen. Stop! Eighteen is two nines.",
+    "How many blocks is that?",
+    "Three blocks! Well done.",
+    "Nine blocks work too, with a total of fifty-four. But we want the smallest n."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: find what ONE block adds to the total.",
+    "Then count up, block by block, to the first total that works.",
+    "Put your stamp on the next puzzle, too. See you there!"
+   ]
+  }
+ ]
+}

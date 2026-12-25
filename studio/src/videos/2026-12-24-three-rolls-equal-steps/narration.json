@@ -1,0 +1,148 @@
+{
+ "title": "Three Rolls in Equal Steps | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Is it one over thirty-six, one over eighteen, one over twelve, one over nine, or one over six?": "Is it 1/36, 1/18, 1/12, 1/9, or 1/6?",
+  "Step zero: all three the same, from one, one, one up to six, six, six. That's six outcomes.": "Step zero: all 3 the same, from 1, 1, 1 up to 6, 6, 6. That's 6 outcomes.",
+  "One over twelve. Choice C!": "1 over 12. Choice C!",
+  "Choice A, one over thirty-six, counts only the six outcomes like four, four, four.": "Choice A, 1 over 36, counts only the 6 outcomes like 4, 4, 4.",
+  "Choice B, one over eighteen, is what you'd get if you forgot the outcomes that go down. Only twelve are left.": "Choice B, 1 over 18, is what you'd get if you forgot the outcomes that go down. Only 12 are left.",
+  "Choice D, one over nine, would need twenty-four outcomes. Our full list has only eighteen.": "Choice D, 1 over 9, would need 24 outcomes. Our full list has only 18.",
+  "Choice E, one over six, is what you'd get if you let every pair of ends work. That's thirty-six pairs.": "Choice E, 1 over 6, is what you'd get if you let every pair of ends work. That's 36 pairs.",
+  "Your turn! A fair spinner has five equal parts, numbered one to five. You spin it three times.": "Your turn! A fair spinner has 5 equal parts, numbered 1 to 5. You spin it 3 times."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Roll, roll, roll. How often do the steps between numbers match?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A fair six-sided die is rolled three times.",
+    "What is the probability that the three numbers, in the order rolled, form an arithmetic sequence?",
+    "A sequence like four, four, four counts.",
+    "Is it one over thirty-six, one over eighteen, one over twelve, one over nine, or one over six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "In an arithmetic sequence, both steps add the same number. Take one, three, five: add two, then add two.",
+    "The order matters here. Three, one, five fails: that's down two, then up four."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: sort by step size",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Six faces, three rolls: six times six times six is two hundred sixteen equally likely outcomes.",
+    "Let's make a list of the ones that work, sorted by step."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.8,
+   "lines": [
+    "Step zero: all three the same, from one, one, one up to six, six, six. That's six outcomes.",
+    "Up by one: one, two, three. Two, three, four. Three, four, five. And four, five, six. That's four outcomes.",
+    "Up by two: one, three, five, and two, four, six. That's two outcomes.",
+    "Up by three would need one, four, seven. A die has no seven, so bigger steps can't fit.",
+    "Now the sneaky part. The numbers can go down, too! Six, four, two takes away two each time.",
+    "Read each going-up outcome backward. Four plus two is six going up, so six go down."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Six the same, six going up, and six going down. That's eighteen outcomes.",
+    "Eighteen out of two hundred sixteen. Divide both by eighteen, and the probability is…",
+    "One over twelve. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the ends pick the middle",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. The middle roll must sit exactly halfway between the first and the last.",
+    "Start with two, end with six: halfway is four. But end with five, and halfway is three and a half. No good!",
+    "Halfway is a whole number exactly when the two ends are both odd, or both even.",
+    "The first roll can be anything: six choices. The last must match it, odd or even: three choices.",
+    "Six times three is eighteen pairs of ends. Each pair allows just one middle roll. Eighteen again!",
+    "When would you pick this one? When there are lots of step sizes to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one over thirty-six, counts only the six outcomes like four, four, four.",
+    "Choice B, one over eighteen, is what you'd get if you forgot the outcomes that go down. Only twelve are left.",
+    "Choice D, one over nine, would need twenty-four outcomes. Our full list has only eighteen.",
+    "Choice E, one over six, is what you'd get if you let every pair of ends work. That's thirty-six pairs.",
+    "But half of those pairs mix odd and even, so no middle roll fits.",
+    "So remember: the numbers can go up, go down, or stay the same."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a spinner",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A fair spinner has five equal parts, numbered one to five. You spin it three times.",
+    "What's the probability that the three numbers, in the order spun, form an arithmetic sequence?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A spinner: the answer",
+   "hold": 1,
+   "lines": [
+    "Five times five times five is one hundred twenty-five outcomes.",
+    "Now the ends. Both odd means one, three, or five at each end. Three times three is nine pairs.",
+    "Both even means two or four at each end. Two times two is four pairs.",
+    "Each pair allows one middle number. Nine plus four, over one hundred twenty-five, so the probability is…",
+    "Thirteen over one hundred twenty-five.",
+    "Check by steps: five stay the same, four go up, and four go down. Thirteen again."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: in an arithmetic sequence of three numbers, the two ends decide the middle.",
+    "So count the pairs of ends that are both odd, or both even.",
+    "Roll on, and see you next time!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "title": "Three Different Digits, Multiples of 6 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six digits, three spots. How many multiples of six can you build?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A three-digit number uses three different digits.",
+    "All of them are chosen from one, two, three, four, five, and six.",
+    "How many such numbers are multiples of six?",
+    "Is it twelve, sixteen, twenty, twenty-four, or thirty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "One hundred thirty-two works. It's six times twenty-two.",
+    "Three hundred twelve uses the same digits in a new order. It's a multiple of six too, so it counts as well.",
+    "But two hundred twenty-two is out, because it repeats a digit."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-sets",
+   "chapter": "Solution 1: find the digit sets",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! A multiple of six is a multiple of three that's also even. Let's start with three.",
+    "A number is a multiple of three exactly when its digits add to a multiple of three.",
+    "The smallest sum is one plus two plus three, six. The largest is four plus five plus six, fifteen.",
+    "So the sum must be six, nine, twelve, or fifteen. Now list by the smallest digit.",
+    "Sum six: one, two, three. Sum fifteen: four, five, six.",
+    "Sum nine: one, two, six. Then one, three, five. Then two, three, four.",
+    "Sum twelve: one, five, six. Then two, four, six. Then three, four, five.",
+    "Start with a bigger digit, and the sum is already too big. That's eight sets in all."
+   ]
+  },
+  {
+   "id": "sol1-ends",
+   "hold": 0.8,
+   "lines": [
+    "The number must also be even. So any even digit can go last, and the other two go in two orders.",
+    "So let's count even digits, set by set. Sum six has one. Sum fifteen has two.",
+    "In sum nine: two, zero, and two. In sum twelve: one, three, and one.",
+    "Add them all up: twelve even endings. Two orders for each one makes <short pause>",
+    "Twenty-four numbers! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: start with the last digit",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Group the digits by their remainder when you divide by three.",
+    "One and four leave one. Two and five leave two. Three and six leave zero.",
+    "Could we use both digits from one group? Try one and four. They add to five.",
+    "We'd need a third digit that leaves one, but one and four are both used. The other groups get stuck too.",
+    "So we must take one digit from each group.",
+    "Now pick the last digit: two, four, or six. That's three choices, and it uses up its group.",
+    "Each of the other two groups gives two choices. Two times two is four, and two orders make eight.",
+    "Three times eight is twenty-four again!",
+    "When would you pick this one? When listing all the sets takes too long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, twelve, is what you'd get if you counted the even endings, but never swapped the other two.",
+    "Choice B, sixteen, is what you'd get if you gave each of the eight sets just one even ending, with two orders.",
+    "But two, four, six has three even endings, and one, three, five has none.",
+    "Choice C, twenty, is what you'd get if you took a third of the even numbers.",
+    "There are sixty: three times five times four. But twenty-four of them, not twenty, are multiples of three.",
+    "Choice E, thirty-six, is what you'd get if you let digits repeat, like two hundred twenty-two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: multiples of fifteen",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Again, three different digits from one to six. How many of those numbers are multiples of fifteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Multiples of fifteen: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Fifteen is three times five. A multiple of five ends in zero or five. We have no zero, so it ends in five.",
+    "Five uses up the group of two and five. So we need one digit from one and four, and one from three and six.",
+    "Two times two is four pairs, and each pair goes in two orders. That makes <short pause>",
+    "Eight numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: split six into two and three. The digit sum checks three, and the last digit checks two.",
+    "Now grab some digit cards and build a multiple of six yourself. Happy building!"
+   ]
+  }
+ ],
+ "captions": {
+  "The smallest sum is one plus two plus three, six. The largest is four plus five plus six, fifteen.": "The smallest sum is 1 plus 2 plus 3, 6. The largest is 4 plus 5 plus 6, 15.",
+  "In sum nine: two, zero, and two. In sum twelve: one, three, and one.": "In sum 9: 2, 0, and 2. In sum 12: 1, 3, and 1.",
+  "Six digits, three spots. How many multiples of six can you build?": "Six digits, three spots. How many multiples of 6 can you build?",
+  "One and four leave one. Two and five leave two. Three and six leave zero.": "1 and 4 leave 1. 2 and 5 leave 2. 3 and 6 leave 0.",
+  "Could we use both digits from one group? Try one and four. They add to five.": "Could we use both digits from one group? Try 1 and 4. They add to 5.",
+  "We'd need a third digit that leaves one, but one and four are both used. The other groups get stuck too.": "We'd need a third digit that leaves 1, but 1 and 4 are used. The other groups get stuck too.",
+  "Fifteen is three times five. A multiple of five ends in zero or five. We have no zero, so it ends in five.": "15 is 3 times 5. A multiple of 5 ends in 0 or 5. We have no 0, so it ends in 5.",
+  "Five uses up the group of two and five. So we need one digit from one and four, and one from three and six.": "5 uses up the group of 2 and 5. So we need one digit from 1 and 4, and one from 3 and 6.",
+  "Three hundred twelve uses the same digits in a new order. It's a multiple of six too, so it counts as well.": "312 uses the same digits in a new order. It's a multiple of 6 too, so it counts as well.",
+  "So let's count even digits, set by set. Sum six has one. Sum fifteen has two.": "So let's count even digits, set by set. Sum 6 has 1. Sum 15 has 2.",
+  "Your turn! Again, three different digits from one to six. How many of those numbers are multiples of fifteen?": "Your turn! Again, 3 different digits from 1 to 6. How many of those numbers are multiples of 15?"
+ }
+}

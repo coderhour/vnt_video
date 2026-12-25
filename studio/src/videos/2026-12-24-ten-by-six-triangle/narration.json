@@ -1,0 +1,149 @@
+{
+ "title": "10 by 6 Triangle: How Many Dots Inside? | AMC 8 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The slanted side starts at height six and drops six over ten columns. That's three fifths each column.": "The slanted side starts at height 6 and drops 6 over 10 columns. That's 3/5 each column.",
+  "Column one: the slant is at five and two fifths. Heights one to five fit. Five dots.": "Column one: the slant is at 5 and 2/5. Heights one to 5 fit. 5 dots.",
+  "Column two: four and four fifths, so four dots. Column three: four and one fifth, four dots again.": "Column 2: 4 and 4/5, so 4 dots. Column 3: 4 and 1/5, 4 dots again.",
+  "Column four: three and three fifths. Three dots.": "Column 4: 3 and 3/5. 3 dots.",
+  "Column six: two and two fifths. Two dots.": "Column 6: 2 and 2/5. 2 dots.",
+  "Column seven: one and four fifths, one dot. Column eight: one and one fifth, one dot.": "Column 7: 1 and 4/5, one dot. Column 8: 1 and 1/5, one dot.",
+  "Column nine: the slant is only three fifths high. No dots fit.": "Column 9: the slant is only 3/5 high. No dots fit."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ten across, six up. How many grid dots does this triangle hold?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "This AMC 8-style triangle has corners at zero, zero; ten, zero; and zero, six.",
+    "How many points with whole-number coordinates lie strictly inside it?",
+    "Eighteen, twenty, twenty-two, twenty-seven, or thirty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Whole-number points are grid dots, like three, four.",
+    "Strictly inside means a dot sitting on any of the three sides doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-slant",
+   "chapter": "Solution 1: count column by column",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's put the shape on a dot grid and count one column at a time.",
+    "The slanted side starts at height six and drops six over ten columns. That's three fifths each column.",
+    "In every column, we want the dots above the bottom side and below the slanted side."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Column one: the slant is at five and two fifths. Heights one to five fit. Five dots.",
+    "Column two: four and four fifths, so four dots. Column three: four and one fifth, four dots again.",
+    "Column four: three and three fifths. Three dots.",
+    "Careful at column five: the slant is at exactly three. That dot is on the edge, so only two count.",
+    "Column six: two and two fifths. Two dots.",
+    "Column seven: one and four fifths, one dot. Column eight: one and one fifth, one dot.",
+    "Column nine: the slant is only three fifths high. No dots fit."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Five plus four plus four plus three, plus two plus two plus one plus one. The dots inside come to…",
+    "Twenty-two dots!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: spin it into a rectangle",
+   "hold": 1.0,
+   "lines": [
+    "Here's a faster way. Spin a copy of the triangle halfway around the middle of its slanted side.",
+    "Together, the two triangles fill a ten by six rectangle.",
+    "Inside it, x runs from one to nine, and y from one to five. That's forty-five dots.",
+    "Does the slanted side pass through any of them? Ten and six share a factor of two.",
+    "So the slant is two equal steps, five across and three down. They meet at one dot: five, three.",
+    "That dot is on the edge. Take it away, and forty-four are left.",
+    "The spin swaps the two triangles, so each one holds exactly half the dots.",
+    "Forty-four over two. Once again, the answer is twenty-two.",
+    "When would you pick this one? When the legs are big: one multiply, one check, one halving."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice E, thirty, is the area: half of ten times six.",
+    "Area measures space. We need dots, and that's a different count.",
+    "Choice D, twenty-seven, comes from counting the five dots in the first column twice.",
+    "Choice B, twenty, is what you'd get if you thought the slanted side hit five dots, one in each row.",
+    "Forty-five minus five, then halved. But inside the rectangle, it hits only one dot.",
+    "Choice A, eighteen, is what you'd get if you thought it hit nine dots, one in each column."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new triangle",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A right triangle has corners at zero, zero; eight, zero; and zero, twelve.",
+    "How many whole-number points lie strictly inside it? Watch the slanted side closely!"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New triangle: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Spin a copy to make an eight by twelve rectangle. Inside it, seven times eleven is seventy-seven dots.",
+    "Eight and twelve share a factor of four. So the slant is four equal steps, two across and three down.",
+    "Between the steps, it lands on three dots: two, nine; four, six; and six, three.",
+    "Take those away: seventy-seven minus three is seventy-four. Half of that is…",
+    "Thirty-seven dots!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: spin the triangle into a rectangle, count the inside dots, and halve.",
+    "Check the slanted side first. If the legs share a factor, take its dots away before halving.",
+    "Now draw a triangle of your own, and see if both ways agree. Keep on counting!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "title": "3 Numbers: Is One the Average? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Pick three numbers. Is one of them the average of the others?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Three different numbers are chosen at random from one to nine.",
+    "What is the probability that one of the three numbers is the mean of the other two?",
+    "Choice A: one over seven. Choice B: four over twenty-one. Choice C: two over nine.",
+    "Choice D: one over three. Choice E: eight over twenty-one."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The mean of two numbers is their sum, divided by two.",
+    "Take two, five and eight. Two plus eight is ten, and half of ten is five. It works!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: count by gap",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, how many sets of three numbers are there?",
+    "In order: nine choices, then eight, then seven. Nine times eight times seven is five hundred four.",
+    "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets."
+   ]
+  },
+  {
+   "id": "sol1-gap",
+   "hold": 0.5,
+   "lines": [
+    "Now the good sets. A mean always lands between its two numbers, so it must be the middle one.",
+    "And it lands exactly halfway, so the gap below it equals the gap above it."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.5,
+   "lines": [
+    "Let's go gap by gap. Gap one starts with one, two, three and ends with seven, eight, nine. That's seven sets.",
+    "Gap two starts with one, three, five and ends with five, seven, nine. That's five sets.",
+    "Gap three: one, four, seven. Two, five, eight. Three, six, nine. Three sets.",
+    "Gap four: just one, five, nine. And gap five is too big: one, six, eleven goes past nine."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Seven plus five plus three plus one is sixteen good sets out of eighty-four.",
+    "Divide both by four, and the probability is <short pause>",
+    "Four over twenty-one!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pick the two ends",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way. Pick only the two outside numbers. The middle one must be halfway between.",
+    "Halfway is a whole number only when the two ends add to an even number: both odd, or both even.",
+    "Both odd, from one, three, five, seven, nine: five times four over two is ten pairs.",
+    "Both even, from two, four, six, eight: four times three over two is six pairs.",
+    "Ten plus six is sixteen. Same answer!",
+    "When would you pick this one? When there are lots of gaps to go through."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice E, eight over twenty-one, is thirty-two over eighty-four. It counts every good set twice.",
+    "One, two, three and three, two, one are the same set. Count it once.",
+    "Choice A, one over seven, is twelve over eighty-four. That's what you'd get if you stopped after gap two.",
+    "Choice D, one over three, is twenty-eight over eighty-four. That's what you'd get from seven sets for each of the four gaps.",
+    "But a bigger gap has less room to slide, so the count shrinks: seven, five, three, one.",
+    "Choice C, two over nine, is sixteen over seventy-two. That's what you'd get if you used nine times eight as the total."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to seven",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now three different numbers are chosen at random from one to seven.",
+    "What is the probability that one of them is the mean of the other two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Seven times six times five is two hundred ten. Divide by six orders: thirty-five sets.",
+    "Gap one: five sets. Gap two: three sets. Gap three: just one, four, seven. Gap four is too big.",
+    "Five plus three plus one is nine good sets. So the probability is <short pause>",
+    "Nine over thirty-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: the mean of two numbers sits halfway between them. So look for equal gaps.",
+    "Then count gap by gap, from small to big, until nothing fits.",
+    "Three friends' ages: is one the mean of the other two? Go and check. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style question. Three different numbers are chosen at random from one to nine.": "Here's an AMC 8-style question. 3 different numbers are chosen at random from 1 to 9.",
+  "Choice A: one over seven. Choice B: four over twenty-one. Choice C: two over nine.": "Choice A: 1/7. Choice B: 4/21. Choice C: 2/9.",
+  "Choice D: one over three. Choice E: eight over twenty-one.": "Choice D: 1/3. Choice E: 8/21.",
+  "Take two, five and eight. Two plus eight is ten, and half of ten is five. It works!": "Take 2, 5 and 8. 2 + 8 is 10, and half of 10 is 5. It works!",
+  "In order: nine choices, then eight, then seven. Nine times eight times seven is five hundred four.": "In order: 9 choices, then 8, then 7. 9 × 8 × 7 is 504.",
+  "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets.": "But each set comes out in 6 orders: 3 × 2 × 1. 504 ÷ 6 = 84 sets.",
+  "Let's go gap by gap. Gap one starts with one, two, three and ends with seven, eight, nine. That's seven sets.": "Let's go gap by gap. Gap 1 starts with 1, 2, 3 and ends with 7, 8, 9. That's 7 sets.",
+  "Gap three: one, four, seven. Two, five, eight. Three, six, nine. Three sets.": "Gap 3: 1, 4, 7; then 2, 5, 8; then 3, 6, 9. Three sets.",
+  "Seven plus five plus three plus one is sixteen good sets out of eighty-four.": "7 + 5 + 3 + 1 = 16 good sets out of 84.",
+  "Divide both by four, and the probability is <short pause>": "Divide both by 4, and the probability is…",
+  "Four over twenty-one!": "4/21.",
+  "Both odd, from one, three, five, seven, nine: five times four over two is ten pairs.": "Both odd, from 1, 3, 5, 7, 9: 5 × 4 ÷ 2 is 10 pairs.",
+  "Both even, from two, four, six, eight: four times three over two is six pairs.": "Both even, from 2, 4, 6, 8: 4 × 3 ÷ 2 is 6 pairs.",
+  "Ten plus six is sixteen. Same answer!": "10 + 6 is 16. Same answer!",
+  "Now the traps. Choice E, eight over twenty-one, is thirty-two over eighty-four. It counts every good set twice.": "Now the traps. Choice E, 8/21, is 32/84. It counts every good set twice.",
+  "Choice A, one over seven, is twelve over eighty-four. That's what you'd get if you stopped after gap two.": "Choice A, 1/7, is 12/84. That's what you'd get if you stopped after gap 2.",
+  "Choice C, two over nine, is sixteen over seventy-two. That's what you'd get if you used nine times eight as the total.": "Choice C, 2/9, is 16/72. That's what you'd get if you used 9 × 8 as the total.",
+  "Your turn! Now three different numbers are chosen at random from one to seven.": "Your turn! Now 3 different numbers are chosen at random from 1 to 7.",
+  "Seven times six times five is two hundred ten. Divide by six orders: thirty-five sets.": "7 × 6 × 5 is 210. Divide by 6 orders: 35 sets.",
+  "Five plus three plus one is nine good sets. So the probability is <short pause>": "5 + 3 + 1 = 9 good sets. So the probability is…",
+  "Nine over thirty-five!": "9/35.",
+  "Choice D, one over three, is twenty-eight over eighty-four. That's what you'd get from seven sets for each of the four gaps.": "Choice D, 1/3, is 28/84. That's what you'd get from 7 sets for each of the 4 gaps.",
+  "Gap one: five sets. Gap two: three sets. Gap three: just one, four, seven. Gap four is too big.": "Gap 1: 5 sets. Gap 2: 3 sets. Gap 3: just 1, 4, 7. Gap 4 is too big."
+ }
+}

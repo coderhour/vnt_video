@@ -1,0 +1,154 @@
+{
+ "title": "Two Lines Meet at O | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two roads share one lamp. How many triangles can the lamps make?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Lines L and M meet at point O.",
+    "Four more points are marked on L, and three more on M. Counting O, that's eight points.",
+    "How many triangles have all three vertices among these eight points?",
+    "Is it thirty, forty-two, forty-six, fifty-two, or fifty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Vertices are just corners. So we pick three of the eight points and connect them.",
+    "Point O is one of the eight, so it can be a corner too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pick",
+   "chapter": "Solution 1: count all, cross out",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Our plan: count every way to pick three dots, then cross out the non-triangles.",
+    "Eight choices for the first dot, seven for the second, six for the third. That's three hundred thirty-six.",
+    "But that counts each group in every order: three times two times one, or six orders.",
+    "Three hundred thirty-six over six is fifty-six groups of three dots."
+   ]
+  },
+  {
+   "id": "sol1-flat",
+   "hold": 0.8,
+   "lines": [
+    "Now, which groups are NOT triangles? The ones where all three dots sit on one straight line.",
+    "Start with line L, the slanted one. Four dots plus O makes five.",
+    "Pick three of those five: five times four times three, over six, is ten flat groups.",
+    "Now line M. Three dots plus O makes four. Leave out any one of them: four flat groups.",
+    "Any other line crosses L and M once each at most. That's two dots at most, so no flat group.",
+    "The two lines share only O, so no flat group got counted twice. Ten plus four is fourteen."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 0.8,
+   "lines": [
+    "Fifty-six groups, minus fourteen flat ones, leaves…",
+    "Forty-two triangles! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: with or without O",
+   "hold": 0.8,
+   "lines": [
+    "Let's check it another way. Sort the triangles: does O get used, or not?",
+    "With O, the other two corners can't both be on L, or both on M. That would be flat.",
+    "So take one of the four on L, and one of the three on M. Four times three is twelve.",
+    "Without O, two corners share a line, and the third sits on the other line.",
+    "Two on L: four times three, over two, is six pairs. Times three dots on M is eighteen.",
+    "Two on M: three dots make three pairs. Times four dots on L is twelve.",
+    "Twelve plus eighteen plus twelve is forty-two again!",
+    "When would you pick this one? When one special dot causes all the trouble."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice E, fifty-six, keeps every group, even the flat ones.",
+    "Choice C, forty-six, takes away the ten flat groups on L, but forgets the four on M.",
+    "Choice D, fifty-two, takes away the four on M, but forgets the ten on L.",
+    "Choice A, thirty, is what you'd get if you left out every triangle that uses O.",
+    "That's eighteen plus twelve. But O is a marked point too, and it's a corner of twelve triangles."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four and four",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now each line has four marked points, plus the point where they meet. That's nine points.",
+    "How many triangles have all three corners among these nine points?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four and four: the answer",
+   "hold": 1.0,
+   "lines": [
+    "First, every group of three: nine times eight times seven is five hundred four.",
+    "Over six orders, that's eighty-four groups.",
+    "Each line holds five dots now, so each has ten flat groups. That's twenty in all.",
+    "Eighty-four minus twenty leaves…",
+    "Sixty-four triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: count every group of three dots, then subtract the ones on one straight line.",
+    "And a dot where two lines cross belongs to both lines, so count it on each one.",
+    "Next time you reach a crossroads, look for a triangle. Safe travels!"
+   ]
+  }
+ ],
+ "captions": {
+  "With O, the other two corners can't both be on L, or both on M. That would be flat.": "With O, the other 2 corners can't both be on ℓ, or both on m. That would be flat.",
+  "Here's an AMC 8-style question. Lines L and M meet at point O.": "Here's an AMC 8-style question. Lines ℓ and m meet at point O.",
+  "Four more points are marked on L, and three more on M. Counting O, that's eight points.": "4 more points are marked on ℓ, and 3 more on m. Counting O, that's 8 points.",
+  "Start with line L, the slanted one. Four dots plus O makes five.": "Start with line ℓ, the slanted one. 4 dots plus O makes 5.",
+  "Now line M. Three dots plus O makes four. Leave out any one of them: four flat groups.": "Now line m. 3 dots plus O makes 4. Leave out any one of them: 4 flat groups.",
+  "Any other line crosses L and M once each at most. That's two dots at most, so no flat group.": "Any other line crosses ℓ and m once each at most. That's 2 dots at most, so no flat group.",
+  "The two lines share only O, so no flat group got counted twice. Ten plus four is fourteen.": "The 2 lines share only O, so no flat group got counted twice. 10 plus 4 is 14.",
+  "So take one of the four on L, and one of the three on M. Four times three is twelve.": "So take one of the 4 on ℓ, and one of the 3 on m. 4 times 3 is 12.",
+  "Two on L: four times three, over two, is six pairs. Times three dots on M is eighteen.": "Two on ℓ: 4 times 3, over 2, is 6 pairs. Times 3 dots on m is 18.",
+  "Two on M: three dots make three pairs. Times four dots on L is twelve.": "Two on m: 3 dots make 3 pairs. Times 4 dots on ℓ is 12.",
+  "Choice C, forty-six, takes away the ten flat groups on L, but forgets the four on M.": "Choice C, 46, takes away the 10 flat groups on ℓ, but forgets the 4 on m.",
+  "Choice D, fifty-two, takes away the four on M, but forgets the ten on L.": "Choice D, 52, takes away the 4 on m, but forgets the 10 on ℓ.",
+  "But that counts each group in every order: three times two times one, or six orders.": "But that counts each group in every order: 3 times 2 times 1, or 6 orders."
+ }
+}

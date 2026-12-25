@@ -1,0 +1,143 @@
+{
+ "title": "Not a Sum of Two Primes, 1 to 30 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. How many whole numbers from one to thirty": "Here's an AMC 8-style question. How many whole numbers from 1 to 30",
+  "Primes have exactly two divisors: two, three, five, seven, eleven, and so on. One is not a prime.": "Primes have exactly two divisors: 2, 3, 5, 7, 11, and so on. 1 is not a prime.",
+  "So one, two and three can't be made. That's three numbers already.": "So 1, 2 and 3 can't be made. That's 3 numbers already.",
+  "The only even prime is two. So one of the two primes must be the number two.": "The only even prime is 2. So one of the two primes must be the number 2.",
+  "Choice A, five, is what you'd get if you counted the odd failures but forgot one, two and three.": "Choice A, 5, is what you'd get if you counted the odd failures but forgot 1, 2 and 3.",
+  "Choice B, six, is what you'd get if you remembered three, but still forgot one and two.": "Choice B, 6, is what you'd get if you remembered 3, but still forgot 1 and 2.",
+  "Choice C, seven, is what you'd get if you forgot only the number one. But the list starts there!": "Choice C, 7, is what you'd get if you forgot only the number 1. But the list starts there!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ten is three plus seven, both prime. Which numbers can't do that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. How many whole numbers from one to thirty",
+    "cannot be written as the sum of two primes? The two primes may be the same.",
+    "Choice A: five. Choice B: six. Choice C: seven. Choice D: eight. Choice E: nine."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Primes have exactly two divisors: two, three, five, seven, eleven, and so on. One is not a prime.",
+    "Using the same prime twice is fine, like five plus five.",
+    "And careful: we're counting the numbers that CAN'T be made."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-even",
+   "chapter": "Solution 1: small, even, odd",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The smallest prime is two, so the smallest sum is two plus two, which is four.",
+    "So one, two and three can't be made. That's three numbers already.",
+    "Now the even numbers, from four up. Four is two plus two, and six is three plus three.",
+    "Add three to five, seven, eleven, thirteen, seventeen, nineteen and twenty-three.",
+    "That makes eight, ten, fourteen, sixteen, twenty, twenty-two and twenty-six.",
+    "Five plus seven is twelve. Five plus thirteen is eighteen. Five plus nineteen is twenty-four.",
+    "Five plus twenty-three is twenty-eight, and seven plus twenty-three is thirty. Every even number works!"
+   ]
+  },
+  {
+   "id": "sol1-odd",
+   "hold": 1.0,
+   "lines": [
+    "Odd numbers next. An odd sum needs one odd number and one even number.",
+    "The only even prime is two. So one of the two primes must be the number two.",
+    "So here's a quick test: take away two. If a prime is left, the number works.",
+    "Five, seven, nine, thirteen, fifteen, nineteen, twenty-one and twenty-five all pass.",
+    "But eleven leaves nine. Seventeen leaves fifteen. Twenty-three leaves twenty-one.",
+    "Twenty-seven leaves twenty-five, and twenty-nine leaves twenty-seven. None of those is prime.",
+    "So five odd numbers fail, plus the three small ones from the start. The count is…",
+    "Eight numbers! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count what works",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: count the numbers that DO work, and take them away from thirty.",
+    "The even numbers from four to thirty all work. There are fourteen of them.",
+    "For the odd ones, add two to each odd prime: three, five, seven, eleven, thirteen, seventeen, nineteen, twenty-three.",
+    "The next prime, twenty-nine, would make thirty-one. That's past thirty, so we stop with eight odd ones.",
+    "Fourteen plus eight is twenty-two numbers that work. Thirty minus twenty-two is eight again!",
+    "When would you pick this one? When what works is easier to list than what fails."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, five, is what you'd get if you counted the odd failures but forgot one, two and three.",
+    "Choice B, six, is what you'd get if you remembered three, but still forgot one and two.",
+    "Choice C, seven, is what you'd get if you forgot only the number one. But the list starts there!",
+    "Choice E, nine, counts twenty-five as a failure. But twenty-five is two plus twenty-three. It works!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: thirty-one to fifty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many whole numbers from thirty-one to fifty",
+    "cannot be written as the sum of two primes? Again, the two primes may be the same."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Thirty-one to fifty: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The even numbers all work again. Look at the splits, like thirty-two: three plus twenty-nine.",
+    "For the odd numbers, take away two and check.",
+    "Thirty-one, thirty-three, thirty-nine, forty-three, forty-five and forty-nine leave a prime. They work.",
+    "Thirty-five leaves thirty-three. Thirty-seven leaves thirty-five. Not prime.",
+    "Forty-one leaves thirty-nine. Forty-seven leaves forty-five. Not prime either. So the count is…",
+    "Four numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: an odd number needs the prime two, so take away two and check what's left.",
+    "And don't skip the tiny numbers at the start of the list.",
+    "Now try it with your age. Can you split it into two primes? Take care!"
+   ]
+  }
+ ]
+}

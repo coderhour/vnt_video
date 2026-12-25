@@ -1,0 +1,85 @@
+{
+ "title": "2A3B Divides by 33: How Many? | AMC 8 Divisibility",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A and B are digits, so each one is a whole number from zero to nine. They may be the same.": "A and B are digits, so each one is a whole number from 0 to 9. They may be the same.",
+  "Here's a faster way. One hundred is ninety-nine plus one, and ninety-nine is three thirty-threes.": "Here's a faster way. 100 is 99 plus 1, and 99 is 3 thirty-threes.",
+  "So every hundred leaves just one behind. Cut the number into two blocks: two A, and three B.": "So every 100 leaves just 1 behind. Cut the number into 2 blocks: 2A, and 3B.",
+  "Zero and five, one and four, and so on: six pairs. They pass the test for eleven, but fail the test for three.": "0 and 5, 1 and 4, and so on: 6 pairs. They pass the test for 11, but fail the test for 3.",
+  "One? That's what you'd get if you found eight and eight, and stopped looking.": "1? That's what you'd get if you found 8 and 8, and stopped looking.",
+  "Your turn! Now the number reads five, A, one, B, and it's divisible by thirty-three.": "Your turn! Now the number reads 5, A, 1, B, and it's divisible by 33.",
+  "A can be zero, one, two, three, four, five or six, and B is the rest of the six. That makes…": "A can be 0, 1, 2, 3, 4, 5 or 6, and B is the rest of the 6. That makes…"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Two digits of this number are hiding. How many ways can they come back?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's our AMC 8-style question. A four-digit number reads two, A, three, B.",
+   "It's divisible by thirty-three. How many such numbers are there?",
+   "Is it one, two, three, four, or six?"
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "A and B are digits, so each one is a whole number from zero to nine. They may be the same.",
+   "Divisible by thirty-three means it splits into thirty-threes with nothing left over."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-eleven", "chapter": "Solution 1: two tests", "hold": 0.6, "lines": [
+   "Welcome back! Thirty-three is three times eleven, both primes. So we need just two tests: for three and for eleven.",
+   "Start with eleven. Add the first and third digits, then add the second and fourth.",
+   "Those two sums must differ by a multiple of eleven. Zero counts too.",
+   "First and third: two plus three is five. Second and fourth: A plus B.",
+   "So A plus B is five, or eleven more, which is sixteen. The next one is twenty-seven.",
+   "Eleven less is below zero. And two digits add up to at most eighteen, so twenty-seven is too big."
+  ]},
+  {"id": "sol1-three", "hold": 0.6, "lines": [
+   "Now the test for three: all four digits must add up to a multiple of three.",
+   "Two and three already make five. If A plus B is five, the total is ten. That's not a multiple of three.",
+   "If A plus B is sixteen, the total is twenty-one. That's three times seven. It passes!"
+  ]},
+  {"id": "sol1-count", "hold": 1.2, "lines": [
+   "So A plus B must be sixteen. Which digits do that? Nine is the biggest digit, so A is at least seven.",
+   "Seven and nine. Eight and eight. Nine and seven. That's every pair, so the count is…",
+   "Three numbers!",
+   "They are two thousand seven hundred thirty-nine, two thousand eight hundred thirty-eight, and two thousand nine hundred thirty-seven."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: cut it in two", "hold": 0.8, "lines": [
+   "Here's a faster way. One hundred is ninety-nine plus one, and ninety-nine is three thirty-threes.",
+   "So every hundred leaves just one behind. Cut the number into two blocks: two A, and three B.",
+   "The first block counts the hundreds, so that's what they leave behind. Now add the second block.",
+   "Twenty plus A, plus thirty plus B. That's fifty plus A plus B, and it must be a multiple of thirty-three.",
+   "It's at least fifty and at most sixty-eight. The only multiple of thirty-three in there is sixty-six.",
+   "So A plus B is sixteen, and we get the same three numbers. This time, it took just one test.",
+   "When would you pick this one? When you divide by eleven, thirty-three, or ninety-nine."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Now the wrong choices. Six? That's what you'd get if you kept A plus B equal to five.",
+   "Zero and five, one and four, and so on: six pairs. They pass the test for eleven, but fail the test for three.",
+   "Two? That's what you'd get if you thought A and B had to be different. But eight and eight is allowed.",
+   "One? That's what you'd get if you found eight and eight, and stopped looking.",
+   "Four? That's what you'd get if you let in six and ten. But ten isn't a digit."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a new number", "hold": 0.5, "lines": [
+   "Your turn! Now the number reads five, A, one, B, and it's divisible by thirty-three.",
+   "How many such numbers are there?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "New number: the answer", "hold": 0.8, "lines": [
+   "The blocks are fifty plus A, and ten plus B. Together, that's sixty plus A plus B.",
+   "It's between sixty and seventy-eight. Only sixty-six fits, so A plus B is six.",
+   "A can be zero, one, two, three, four, five or six, and B is the rest of the six. That makes…",
+   "Seven numbers!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+   "The big idea: a number is divisible by thirty-three when it passes the tests for three and for eleven.",
+   "Put both clues together first. Then count the digit pairs.",
+   "Now hide two digits of your own, and test a friend. Keep on puzzling!"
+  ]}
+ ]
+}

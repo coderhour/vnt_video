@@ -1,0 +1,164 @@
+{
+ "title": "1² + 2² + … + 100², in Boxes of 7 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Break one hundred squares into tiles. Now box them by sevens!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Take one squared, plus two squared, plus three squared, up to one hundred squared.",
+    "What is the remainder when that sum is divided by seven?",
+    "Is it zero, one, two, five, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Picture each square made of tiles. One squared is one tile, two squared is four, three squared is nine.",
+    "Pour all the tiles into one pile, and pack boxes of seven. The remainder is the tiles left over."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cycle",
+   "chapter": "Solution 1: find the cycle",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Full boxes never change what's left. So let's see what each square leaves.",
+    "One squared leaves one. Two squared is four, so it leaves four.",
+    "Three squared is nine, and four squared is sixteen. Each one leaves two.",
+    "Five squared is twenty-five: three full boxes, four left. Six squared is thirty-six: five boxes, one left.",
+    "Seven squared is forty-nine. That's seven full boxes, so it leaves zero."
+   ]
+  },
+  {
+   "id": "sol1-why",
+   "hold": 0.8,
+   "lines": [
+    "What about eight squared? Make the side seven longer than one, and look at the new tiles.",
+    "Two strips, each seven tiles wide, and a seven by seven block. They all fill boxes exactly!",
+    "So adding seven to the side never changes what's left. The list repeats every seven squares."
+   ]
+  },
+  {
+   "id": "sol1-add",
+   "hold": 1.2,
+   "lines": [
+    "Add up one full cycle: one, four, two, two, four, one and zero make fourteen. Two full boxes, nothing left!",
+    "How many full cycles fit in one hundred? Fourteen cycles of seven squares make ninety-eight.",
+    "So the first ninety-eight squares leave nothing. Only ninety-nine squared and one hundred squared remain.",
+    "They start a new cycle, so they leave one and four, just like one squared and two squared.",
+    "One plus four, so the remainder is <short pause>",
+    "Five, choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: use the formula",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way, with the formula for adding squares.",
+    "Multiply n, n plus one, and two n plus one, then divide by six. Test it with three: three times four times seven, over six.",
+    "That's fourteen, and one plus four plus nine is fourteen too.",
+    "For one hundred: one hundred times one hundred one times two hundred one, over six.",
+    "That's three hundred thirty-eight thousand three hundred fifty tiles. Now take out sevens.",
+    "Take out three hundred thirty-six thousand, then two thousand three hundred forty-five. Five tiles are left again!",
+    "When would you pick this one? When you know the formula, and the division is friendly."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice A, zero, stops at ninety-eight. The cycles fit, but two squares are still waiting.",
+    "Choice B, one, drops the last square. Then only ninety-nine squared is left, and it leaves one.",
+    "Choice C, two, is what you'd get if you added cubes instead of squares.",
+    "Choice E, six, is one tile too many. The two extra squares leave one and four, and that's all."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: boxes of five",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take one squared, plus two squared, plus three squared, all the way up to thirty-three squared.",
+    "This time, divide by five. What's the remainder?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Boxes of five: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Divided by five, the first five squares leave one, four, four, one and zero.",
+    "Those make ten, two full boxes. So a full cycle leaves nothing again.",
+    "Six cycles reach thirty. Three squares are left, and they leave one, four and four.",
+    "That's nine. Take out one more five, and the remainder is <short pause>",
+    "Four. Nicely done!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find one cycle of remainders, add it up, and see how many full cycles fit.",
+    "Then don't forget the squares left at the end!",
+    "Keep an eye out for cycles. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style question. Take one squared, plus two squared, plus three squared, up to one hundred squared.": "Here's an AMC 8-style question. Take 1² + 2² + 3², and so on, up to 100².",
+  "Is it zero, one, two, five, or six?": "Is it 0, 1, 2, 5, or 6?",
+  "Picture each square made of tiles. One squared is one tile, two squared is four, three squared is nine.": "Picture each square made of tiles. 1² is 1 tile, 2² is 4, 3² is 9.",
+  "One squared leaves one. Two squared is four, so it leaves four.": "1² leaves 1. 2² is 4, so it leaves 4.",
+  "Three squared is nine, and four squared is sixteen. Each one leaves two.": "3² is 9, and 4² is 16. Each one leaves 2.",
+  "Five squared is twenty-five: three full boxes, four left. Six squared is thirty-six: five boxes, one left.": "5² is 25: 3 full boxes, 4 left. 6² is 36: 5 boxes, 1 left.",
+  "Seven squared is forty-nine. That's seven full boxes, so it leaves zero.": "7² is 49. That's 7 full boxes, so it leaves 0.",
+  "What about eight squared? Make the side seven longer than one, and look at the new tiles.": "What about 8²? Make the side 7 longer than 1, and look at the new tiles.",
+  "Add up one full cycle: one, four, two, two, four, one and zero make fourteen. Two full boxes, nothing left!": "Add up one full cycle: 1, 4, 2, 2, 4, 1 and 0 make 14. Two full boxes, nothing left!",
+  "So the first ninety-eight squares leave nothing. Only ninety-nine squared and one hundred squared remain.": "So the first 98 squares leave nothing. Only 99² and 100² remain.",
+  "They start a new cycle, so they leave one and four, just like one squared and two squared.": "They start a new cycle, so they leave 1 and 4, just like 1² and 2².",
+  "One plus four, so the remainder is <short pause>": "1 plus 4, so the remainder is",
+  "Multiply n, n plus one, and two n plus one, then divide by six. Test it with three: three times four times seven, over six.": "Multiply n, n + 1, and 2n + 1, then divide by 6. Test it with 3: 3 × 4 × 7, over 6.",
+  "That's fourteen, and one plus four plus nine is fourteen too.": "That's 14, and 1 + 4 + 9 is 14 too.",
+  "For one hundred: one hundred times one hundred one times two hundred one, over six.": "For 100: 100 × 101 × 201, over 6.",
+  "That's three hundred thirty-eight thousand three hundred fifty tiles. Now take out sevens.": "That's 338,350 tiles. Now take out sevens.",
+  "Take out three hundred thirty-six thousand, then two thousand three hundred forty-five. Five tiles are left again!": "Take out 336,000, then 2,345. 5 tiles are left again!",
+  "Now the traps. Choice A, zero, stops at ninety-eight. The cycles fit, but two squares are still waiting.": "Now the traps. Choice A, 0, stops at 98. The cycles fit, but two squares are still waiting.",
+  "Choice B, one, drops the last square. Then only ninety-nine squared is left, and it leaves one.": "Choice B, 1, drops the last square. Then only 99² is left, and it leaves 1.",
+  "Choice E, six, is one tile too many. The two extra squares leave one and four, and that's all.": "Choice E, 6, is one tile too many. The two extra squares leave 1 and 4, and that's all.",
+  "Your turn! Take one squared, plus two squared, plus three squared, all the way up to thirty-three squared.": "Your turn! Take 1² + 2² + 3², all the way up to 33².",
+  "Divided by five, the first five squares leave one, four, four, one and zero.": "Divided by 5, the first 5 squares leave 1, 4, 4, 1 and 0.",
+  "Six cycles reach thirty. Three squares are left, and they leave one, four and four.": "6 cycles reach 30. Three squares are left, and they leave 1, 4 and 4.",
+  "How many full cycles fit in one hundred? Fourteen cycles of seven squares make ninety-eight.": "How many full cycles fit in 100? 14 cycles of 7 squares make 98."
+ }
+}

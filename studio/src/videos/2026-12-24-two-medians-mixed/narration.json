@@ -1,0 +1,139 @@
+{
+ "title": "Mix Medians 10 and 20 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice D, eighteen. A is ten, ten, ten, eighteen, eighteen. B is eighteen, eighteen, twenty, twenty, twenty.": "Choice D, 18. A is 10, 10, 10, 18, 18. B is 18, 18, 20, 20, 20.",
+  "Nine! Choice A.": "9. Choice A!",
+  "It's thirty-one!": "It's 31.",
+  "Choice B, ten. A is five tens. B is zero, zero, twenty, twenty, twenty.": "Choice B, 10. A is 5 tens. B is 0, 0, 20, 20, 20."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two lists pour into one. Where can the middle land?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. List A has five numbers with median ten.",
+    "List B has five numbers with median twenty. We put them together into one list of ten numbers.",
+    "Which of these could NOT be the median of the ten numbers?",
+    "Nine, ten, fifteen, eighteen, or twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The median is the middle of a list in order. With five numbers, it's the third one.",
+    "With ten numbers, it's halfway between the middle pair: the fifth and the sixth."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-low",
+   "chapter": "Solution 1: count the low ones",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's see how low the middle can go. Put list A in order. Its third number is ten.",
+    "So how many of A's numbers can be less than ten? Only the first two. That's two at most.",
+    "Now list B. Its third number is twenty, so the third, fourth and fifth are all twenty or more.",
+    "So in B, too, at most two numbers can be less than ten."
+   ]
+  },
+  {
+   "id": "sol1-mix",
+   "hold": 0.8,
+   "lines": [
+    "Now mix the lists. Two from A and two from B: at most four numbers are less than ten.",
+    "Put all ten in order. The low numbers can only fill the first four spots.",
+    "So the fifth and sixth numbers are both ten or more.",
+    "Halfway between them is ten or more, too. The median can't drop below ten.",
+    "So which choice is impossible?",
+    "Nine! Choice A."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: floor and ceiling",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way: build a fence around the median, with a floor and a ceiling.",
+    "The floor: at least three numbers in each list are ten or more. So the top six are ten or more.",
+    "The ceiling: at least three in each list are twenty or less. So the bottom six are twenty or less.",
+    "Spots five and six are in both groups. So they, and the median, stay from ten to twenty.",
+    "Nine is outside the fence. That's our answer again.",
+    "When would you pick this one? When you want both limits for a median."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "The other choices are inside the fence. But can they really happen? Let's build each one.",
+    "Choice B, ten. A is five tens. B is zero, zero, twenty, twenty, twenty.",
+    "In order, spots three to seven are all ten. So B's big numbers don't have to pull the middle up.",
+    "Choice C, fifteen. A is five tens, and B is five twenties. The middle pair is ten and twenty.",
+    "Halfway is fifteen. That looks like the only answer, but it's just one way to fill the lists.",
+    "Choice D, eighteen. A is ten, ten, ten, eighteen, eighteen. B is eighteen, eighteen, twenty, twenty, twenty.",
+    "In order, spots four to seven are all eighteen, so the median is eighteen.",
+    "Choice E, twenty. A is ten, ten, ten, twenty, twenty. B is five twenties.",
+    "Spots five and six are both twenty. So all of these can happen. Only nine can't."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: seven and seven",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! List A has seven numbers with median twelve. List B has seven numbers with median thirty.",
+    "All fourteen go into one list. Which could NOT be the median: twelve, twenty-one, twenty-five, or thirty-one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Drop your answer in the comments, then pause and work it out!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "With fourteen numbers, the middle pair is the seventh and the eighth.",
+    "In each list of seven, the median is the fourth. So at most three numbers in each list are above thirty.",
+    "That's at most six above thirty in all, and they fit in the last six spots, nine to fourteen.",
+    "So the seventh and eighth are thirty or less. The impossible median is…",
+    "It's thirty-one!",
+    "The other three can all happen. Try building them!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: count how many numbers can sit at or below your target.",
+    "If there are too few to reach the middle, the target can't be the median.",
+    "Now mix two lists of your own. See you at the next one!"
+   ]
+  }
+ ]
+}

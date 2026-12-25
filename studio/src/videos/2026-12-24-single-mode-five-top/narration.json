@@ -1,0 +1,137 @@
+{
+ "title": "Mean 8, Median 7, Mode 5: Biggest Number? | AMC 8 Data",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A single five would only tie, since every number shows up at least once. So we need at least two.": "A single 5 would only tie, since every number shows up at least once. So we need at least two.",
+  "Five is smaller than seven, so every five must sit to the left, in seat one or seat two.": "5 is smaller than 7, so every 5 must sit to the left, in seat 1 or seat 2.",
+  "Each five is three below, and the seven is one below. Three plus three plus one is seven below.": "Each 5 is 3 below, and the 7 is 1 below. 3 plus 3 plus 1 is 7 below."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The most common number here is five. What hides at the top?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style puzzle. Five positive whole numbers have mean eight and median seven.",
+    "They have a single mode, five.",
+    "What is the largest the biggest of the five numbers can be?",
+    "Choices: twelve, fourteen, fifteen, sixteen, or twenty-three."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Mean eight means the five numbers add up to five times eight, forty.",
+    "Line them up from small to big. The median is the middle one, the third, and it's seven.",
+    "A single mode means five shows up more often than any other number, with no ties."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-seats",
+   "chapter": "Solution 1: fill the seats",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Picture the sorted list as five seats in a row. The seven sits in the middle, seat three.",
+    "Five is smaller than seven, so every five must sit to the left, in seat one or seat two.",
+    "A single five would only tie, since every number shows up at least once. So we need at least two.",
+    "Only two seats are open there, so both hold a five."
+   ]
+  },
+  {
+   "id": "sol1-last",
+   "hold": 1.0,
+   "lines": [
+    "Five plus five plus seven is seventeen. Forty minus seventeen leaves twenty-three for the last two seats.",
+    "To make the last number big, keep seat four small. It can't go below the median, seven.",
+    "Could seat four hold a seven? Then two sevens tie with two fives. Not allowed!",
+    "So seat four holds at least eight. Twenty-three minus eight leaves…",
+    "Fifteen at most!",
+    "Check: five, five, seven, eight, fifteen. The total is forty, and every clue fits."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: balance the list",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: balance the list around its mean, eight.",
+    "All the gaps below eight must add up to the same as all the gaps above. That's what a mean does.",
+    "Each five is three below, and the seven is one below. Three plus three plus one is seven below.",
+    "As we saw, seat four is at least eight, so it can't add anything below.",
+    "If it's exactly eight, the last number brings all seven above. More in seat four means less at the top.",
+    "So the biggest number is at most eight plus seven, fifteen again!",
+    "When would you pick this one? When you'd rather add small gaps than find a big total."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Sixteen: that's what you'd get if you put a second seven in seat four.",
+    "But two sevens tie with two fives, so five wouldn't be the single mode.",
+    "Twenty-three is what the last two seats share. The biggest number can't keep all of it.",
+    "Fourteen can really happen: five, five, seven, nine, fourteen.",
+    "So can twelve: five, five, seven, eleven, twelve.",
+    "Both lists fit every clue, but fifteen beats them."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: single mode 6",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Five positive whole numbers have mean eleven and median nine.",
+    "They have a single mode, six. How big can the biggest number be?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause now, seat the small numbers first, and comment your answer!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Single mode 6: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The total is five times eleven, fifty-five. The nine sits in the middle, with two sixes before it.",
+    "Six plus six plus nine is twenty-one. Fifty-five minus twenty-one leaves thirty-four for the last two.",
+    "A second nine would tie with the sixes, so seat four holds at least ten. That leaves…",
+    "Twenty-four at most!",
+    "Check: six, six, nine, ten, twenty-four. Every clue fits."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: to make one number large, keep the others as small as the rules allow.",
+    "But before you repeat a number, check that it doesn't tie with the mode.",
+    "Give every number a seat, and see who ends up on top. Catch you next time!"
+   ]
+  }
+ ]
+}

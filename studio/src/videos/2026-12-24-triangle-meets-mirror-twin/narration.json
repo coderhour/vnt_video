@@ -1,0 +1,153 @@
+{
+ "title": "Triangle and Its Mirror Image: Overlap Area | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 8-style puzzle: a triangle has corners zero, zero; six, zero; and zero, six.": "Today's AMC 8-style puzzle: a triangle has corners (0, 0), (6, 0), and (0, 6).",
+  "It's reflected across the dashed line x equals two.": "It's reflected across the dashed line x = 2.",
+  "Zero, zero is two left of the mirror, so it lands two right: four, zero.": "(0, 0) is 2 left of the mirror, so it lands 2 right: (4, 0).",
+  "In the same way, zero, six lands on four, six.": "In the same way, (0, 6) lands on (4, 6).",
+  "Six, zero is four right of the mirror, so it lands four left: negative two, zero.": "(6, 0) is 4 right of the mirror, so it lands 4 left: (−2, 0).",
+  "The first triangle starts at zero across, and the image stops at four. So the overlap is four wide.": "The first triangle starts at 0 across, and the image stops at 4. So the overlap is 4 wide.",
+  "On the first triangle's slanted side, across plus up is always six. At two across, it's four high.": "On the first triangle's slanted side, across + up is always 6. At 2 across, it's 4 high.",
+  "At four across, the first slanted side is two high. By the mirror, the image's is two high at zero.": "At 4 across, the first slanted side is 2 high. By the mirror, the image's is 2 high at 0.",
+  "Your turn! A triangle has corners zero, zero; eight, zero; and zero, eight.": "Your turn! A triangle has corners (0, 0), (8, 0), and (0, 8).",
+  "Reflect it across the line x equals three. What's the area of the overlap?": "Reflect it across the line x = 3. What's the area of the overlap?",
+  "Zero is three left of the mirror, so it lands on six. The overlap is six wide.": "0 is 3 left of the mirror, so it lands on 6. The overlap is 6 wide.",
+  "The slanted sides cross there, on the mirror. The overlap slopes down both ways from that top point.": "The slanted sides cross there, on the mirror. The overlap slopes down both ways from there."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Flip a triangle over a dashed line. How much do they share?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a triangle has corners zero, zero; six, zero; and zero, six.",
+    "It's reflected across the dashed line x equals two.",
+    "What is the area of the region that is inside both the triangle and its image?",
+    "Is it eight, ten, twelve, fourteen, or eighteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The image is the mirror copy of the triangle. The dashed line is the mirror.",
+    "We want the overlap: the part covered by both triangles."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-flip",
+   "chapter": "Solution 1: box it and cut",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, flip the corners. Each lands just as far past the mirror as it started.",
+    "Zero, zero is two left of the mirror, so it lands two right: four, zero.",
+    "In the same way, zero, six lands on four, six.",
+    "Six, zero is four right of the mirror, so it lands four left: negative two, zero.",
+    "Join them up. There's the image!"
+   ]
+  },
+  {
+   "id": "sol1-shape",
+   "hold": 0.6,
+   "lines": [
+    "The first triangle starts at zero across, and the image stops at four. So the overlap is four wide.",
+    "On the first triangle's slanted side, across plus up is always six. At two across, it's four high.",
+    "The slanted sides cross there, on the mirror. The overlap slopes down both ways from that top point.",
+    "At four across, the first slanted side is two high. By the mirror, the image's is two high at zero."
+   ]
+  },
+  {
+   "id": "sol1-cut",
+   "hold": 0.8,
+   "lines": [
+    "Draw a box around the overlap: four wide and four tall, area sixteen.",
+    "Two corners of the box aren't shared. Each is a triangle with legs two and two, so its area is two.",
+    "Sixteen minus two, minus two, is…",
+    "Twelve. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: find half, then double",
+   "hold": 0.8,
+   "lines": [
+    "Here's a shorter way. The mirror cuts the overlap into two matching halves.",
+    "Take the right half, from two to four across. Its sides are four high and two high.",
+    "The average height is three, and it's two wide. Three times two is six.",
+    "Double it: twelve again! Whenever a shape overlaps its own mirror image, one half is enough."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice E, eighteen, is the whole triangle: half of six times six.",
+    "But part of the triangle sticks out past the image, so the overlap must be smaller.",
+    "Choice D, fourteen, is what you'd get if you cut off only one corner triangle: sixteen minus two.",
+    "Right of the dashed line, the triangle has legs four and four: area eight. That leaves ten on the left.",
+    "Choice A, eight, is what you'd get if you took just the right piece.",
+    "Choice B, ten, is what you'd get if you took just the left piece.",
+    "But the overlap sits on both sides of the dashed line, with six on each side."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger triangle",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A triangle has corners zero, zero; eight, zero; and zero, eight.",
+    "Reflect it across the line x equals three. What's the area of the overlap?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The bigger triangle: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Zero is three left of the mirror, so it lands on six. The overlap is six wide.",
+    "On the slanted side, across plus up is now eight. At the mirror, three across, it's five high.",
+    "So the box is six by five: thirty.",
+    "At six across, the height is two. That's three below the top, so each corner triangle has legs three and three.",
+    "Two of those make a three by three square: nine. Thirty minus nine is…",
+    "Twenty-one. Well done!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Flip the corners first, then find where the slanted sides cross. They cross on the mirror.",
+    "Then box and cut, or find one half and double it.",
+    "Fold a paper triangle and see for yourself. Happy folding!"
+   ]
+  }
+ ]
+}

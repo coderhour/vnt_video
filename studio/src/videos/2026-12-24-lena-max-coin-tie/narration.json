@@ -1,0 +1,158 @@
+{
+  "title": "4 Coins Each: A Tie on Heads? | AMC 8 Probability",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Any four coins can be picked in four times three times two, or twenty-four, orders. Divide: seventy again!": "Any 4 coins can be picked in 4 × 3 × 2 = 24 orders. Divide: 70 again!",
+    "Pick in order: eight times seven times six times five is one thousand six hundred eighty.": "Pick in order: 8 × 7 × 6 × 5 = 1680.",
+    "No heads: one way. One head: four ways, because it can be any of the four coins.": "No heads: 1 way. 1 head: 4 ways, because it can be any of the 4 coins.",
+    "Two heads: pick two coins. Four times three, halved, since each pair gets counted twice. Six ways.": "2 heads: pick 2 coins. 4 × 3, halved, since each pair gets counted twice. 6 ways.",
+    "Three heads means one tail, so four ways again. Four heads: one way.": "3 heads means one tail, so 4 ways again. 4 heads: 1 way.",
+    "Now look for ties. Both get no heads: one times one is one.": "Now look for ties. Both get no heads: 1 × 1 = 1.",
+    "Both get one head: any of Lena's four ways can go with any of Max's four ways. Sixteen.": "Both get 1 head: any of Lena's 4 ways can go with any of Max's 4 ways. 16.",
+    "Both get two heads: six times six is thirty-six.": "Both get 2 heads: 6 × 6 = 36.",
+    "One plus sixteen plus thirty-six plus sixteen plus one is seventy ties.": "1 + 16 + 36 + 16 + 1 = 70 ties.",
+    "Thirty-five over one hundred twenty-eight. Choice D!": "35/128. Choice D!",
+    "Say they both get three heads. Then Max has one tail, and three plus one is four.": "Say they both get 3 heads. Then Max has one tail, and 3 + 1 = 4.",
+    "Now the traps. Choice B, one over five, is what you'd get if zero to four heads were equally likely.": "Now the traps. Choice B, 1/5, is what you'd get if 0 to 4 heads were equally likely.",
+    "But two heads can happen in six ways, and no heads in only one way.": "But 2 heads can happen in 6 ways, and no heads in only 1 way.",
+    "Choice A, thirty-five over two hundred fifty-six, is seventy ties divided by five hundred twelve.": "Choice A, 35/256, is 70 ties divided by 512.",
+    "Choice E, three over eight, is the chance that Lena alone gets exactly two heads. Wrong question!": "Choice E, 3/8, is the chance that Lena alone gets exactly 2 heads. Wrong question!",
+    "Choice C, one over four, would need sixty-four ties. Close, but we counted seventy.": "Choice C, 1/4, would need 64 ties. Close, but we counted 70.",
+    "Three coins show zero, one, two or three heads in one, three, three and one ways.": "3 coins show 0, 1, 2 or 3 heads in 1, 3, 3 and 1 ways.",
+    "Lena gets one head and Max gets none: three times one is three.": "Lena gets 1 head and Max gets none: 3 × 1 = 3.",
+    "Lena gets two and Max gets one: three times three is nine.": "Lena gets 2 and Max gets one: 3 × 3 = 9.",
+    "Three plus nine plus three is fifteen. Six coins have sixty-four outcomes, so it's…": "3 + 9 + 3 = 15. 6 coins have 64 outcomes, so it's…",
+    "Fifteen over sixty-four. That's the answer!": "15/64. That's the answer!",
+    "The last case: Lena gets all three and Max gets two. One times three is three.": "The last case: Lena gets all 3 and Max gets 2. 1 × 3 = 3."
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Lena and Max count their heads. How often is it a tie?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.5,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Lena flips four fair coins, and Max flips four fair coins.",
+        "What is the probability that they get the same number of heads? Here are the choices."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Same number means both get no heads, or both get one, all the way up to both getting four.",
+        "Which coins show heads doesn't matter. Only how many.",
+        "Eight coins in all, and each one doubles the outcomes. That's two hundred fifty-six, all equally likely."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-counts",
+      "chapter": "Solution 1: square and add",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Start with Lena's four coins. How many ways can she get each number of heads?",
+        "No heads: one way. One head: four ways, because it can be any of the four coins.",
+        "Two heads: pick two coins. Four times three, halved, since each pair gets counted twice. Six ways.",
+        "Three heads means one tail, so four ways again. Four heads: one way.",
+        "One, four, six, four, one. That's all sixteen of Lena's outcomes, and Max has the same list."
+      ]
+    },
+    {
+      "id": "sol1-match",
+      "hold": 1.2,
+      "lines": [
+        "Now look for ties. Both get no heads: one times one is one.",
+        "Both get one head: any of Lena's four ways can go with any of Max's four ways. Sixteen.",
+        "Both get two heads: six times six is thirty-six.",
+        "Both get three heads: sixteen again. Both get four heads: just one.",
+        "One plus sixteen plus thirty-six plus sixteen plus one is seventy ties.",
+        "Seventy out of two hundred fifty-six. Divide both numbers by two, and it's…",
+        "Thirty-five over one hundred twenty-eight. Choice D!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: one single count",
+      "hold": 0.8,
+      "lines": [
+        "Here's another way, with just one count. Look at Lena's heads and Max's TAILS.",
+        "Say they both get three heads. Then Max has one tail, and three plus one is four.",
+        "Max's tails are always four minus his heads. So in any tie, Lena's heads plus Max's tails make four.",
+        "It works backwards too: if that total is four, their heads must match.",
+        "So pick any four of the eight coins. Picked coins show heads for Lena, but tails for Max.",
+        "The coins you didn't pick show the other side. Each pick makes one tie, and no tie is missed.",
+        "Pick in order: eight times seven times six times five is one thousand six hundred eighty.",
+        "Any four coins can be picked in four times three times two, or twenty-four, orders. Divide: seventy again!"
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.8,
+      "lines": [
+        "Now the traps. Choice B, one over five, is what you'd get if zero to four heads were equally likely.",
+        "But two heads can happen in six ways, and no heads in only one way.",
+        "Choice A, thirty-five over two hundred fifty-six, is seventy ties divided by five hundred twelve.",
+        "But five hundred twelve is the total for nine coins. Lena and Max have eight.",
+        "Choice E, three over eight, is the chance that Lena alone gets exactly two heads. Wrong question!",
+        "Choice C, one over four, would need sixty-four ties. Close, but we counted seventy."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: one head ahead",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Now Lena and Max flip just three fair coins each.",
+        "What is the probability that Lena gets exactly ONE more head than Max?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "One head ahead: the answer",
+      "hold": 1.2,
+      "lines": [
+        "Three coins show zero, one, two or three heads in one, three, three and one ways.",
+        "Lena gets one head and Max gets none: three times one is three.",
+        "Lena gets two and Max gets one: three times three is nine.",
+        "The last case: Lena gets all three and Max gets two. One times three is three.",
+        "Three plus nine plus three is fifteen. Six coins have sixty-four outcomes, so it's…",
+        "Fifteen over sixty-four. That's the answer!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.2,
+      "lines": [
+        "The big idea: split by the number they share, square each count, and add.",
+        "And be careful: the middle numbers of heads happen in more ways than the ends.",
+        "Grab a friend and four coins each, and see how soon you tie. See you next time!"
+      ]
+    }
+  ]
+}

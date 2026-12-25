@@ -1,0 +1,159 @@
+{
+ "title": "Ivy Leads the Coin Race. Does She Win? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One point ahead in a coin race. Will Ivy hold on?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Ivy and Jon play a game. Each round, a fair coin is flipped.",
+    "Heads gives Ivy a point. Tails gives Jon a point. The first to reach three points wins.",
+    "Ivy leads one to zero. What is the probability that Ivy wins? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "So Ivy has one point and Jon has none. We want the chance that she gets to three before he does."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-need",
+   "chapter": "Solution 1: play every flip",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Ivy needs two more points, so two heads. Jon needs three points, so three tails.",
+    "How long can this last? While nobody has won, there's at most one new head and at most two tails.",
+    "That's at most three flips with no winner. So by flip number four, the race is always settled."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.5,
+   "lines": [
+    "Here's the trick: pretend they always flip all four times, even if someone has already won.",
+    "The extra flips can't change the winner. They just make every list the same length.",
+    "Four flips: two times two times two times two, sixteen lists, all equally likely.",
+    "With two or more heads, Ivy gets her points. At most two flips are tails, so Jon never gets three.",
+    "With fewer than two heads, there are at least three tails. Then Jon wins."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "So let's count the lists with at least two heads. Start with exactly two.",
+    "Flips one and two, one and three, one and four, two and three, two and four, three and four. Six lists.",
+    "Three heads means just one tail, in any of four places: four lists. Four heads: one more list.",
+    "Now add them up: six plus four plus one.",
+    "Eleven winning lists!",
+    "That's out of sixteen lists in all, so the probability is",
+    "Eleven over sixteen! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: stop at the win",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: stop the game the moment Ivy gets her second head.",
+    "She can win in two flips: heads, heads. One over two times one over two is one over four.",
+    "She can win on flip three. Then just one of the first two flips was heads. Two ways, each one over eight.",
+    "Or she wins on flip four. Then just one of the first three flips was heads. Three ways, each one over sixteen.",
+    "In sixteenths, that's four, plus four, plus three. Eleven over sixteen again!",
+    "When would you pick this one? When the list of endings is short."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one over two, is what you'd get if you forgot Ivy's lead. From zero to zero, the race is fair.",
+    "But she starts one point ahead, so her chance is better than that.",
+    "Choice B, five over eight, is ten over sixteen. That's what you'd get if you left out four heads in a row.",
+    "Choice C, two over three, can't be right. Every chance here is a number of lists out of sixteen.",
+    "And sixteen lists don't split into three equal parts.",
+    "Choice E, three over four, is Ivy's chance if she leads two to one. There, only two tails in a row beat her.",
+    "But here she has just one point."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a longer race",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Same coin, but now the first to reach FOUR points wins, and Ivy leads two to zero.",
+    "What is the probability that Ivy wins?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The longer race: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Ivy needs two more heads. Jon needs four tails.",
+    "With no winner yet, there's at most one new head and three tails. So flip five settles it at the latest.",
+    "Five flips make two to the fifth, thirty-two lists. Let's count Ivy's losses: fewer than two heads.",
+    "No heads: one list. One head: five places, so five lists. That's six losing lists.",
+    "Thirty-two minus six is twenty-six winning lists. Twenty-six over thirty-two is <short pause>",
+    "Thirteen over sixteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: find how many flips settle the race for sure, play them all, and count the wins.",
+    "Challenge a friend to a coin race, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Ivy leads one to zero. What is the probability that Ivy wins? Here are the choices.": "Ivy leads 1 to 0. What is the probability that Ivy wins? Here are the choices.",
+  "Four flips: two times two times two times two, sixteen lists, all equally likely.": "Four flips: 2 × 2 × 2 × 2 = 16 lists, all equally likely.",
+  "Flips one and two, one and three, one and four, two and three, two and four, three and four. Six lists.": "Flips 1 & 2, 1 & 3, 1 & 4, 2 & 3, 2 & 4, 3 & 4. Six lists.",
+  "Now add them up: six plus four plus one.": "Now add them up: 6 + 4 + 1.",
+  "Eleven over sixteen! Choice D.": "11/16. Choice D.",
+  "She can win in two flips: heads, heads. One over two times one over two is one over four.": "She can win in 2 flips: heads, heads. 1/2 × 1/2 is 1/4.",
+  "She can win on flip three. Then just one of the first two flips was heads. Two ways, each one over eight.": "She can win on flip 3. Then just one of the first 2 flips was heads. 2 ways, each 1/8.",
+  "Or she wins on flip four. Then just one of the first three flips was heads. Three ways, each one over sixteen.": "Or she wins on flip 4. Then just one of the first 3 flips was heads. 3 ways, each 1/16.",
+  "In sixteenths, that's four, plus four, plus three. Eleven over sixteen again!": "In sixteenths, that's 4 + 4 + 3. It's 11/16 again!",
+  "Choice A, one over two, is what you'd get if you forgot Ivy's lead. From zero to zero, the race is fair.": "Choice A, 1/2, is what you'd get if you forgot Ivy's lead. From 0 to 0, the race is fair.",
+  "Choice B, five over eight, is ten over sixteen. That's what you'd get if you left out four heads in a row.": "Choice B, 5/8, is 10/16. That's what you'd get if you left out 4 heads in a row.",
+  "Choice C, two over three, can't be right. Every chance here is a number of lists out of sixteen.": "Choice C, 2/3, can't be right. Every chance here is a number of lists out of 16.",
+  "Choice E, three over four, is Ivy's chance if she leads two to one. There, only two tails in a row beat her.": "Choice E, 3/4, is Ivy's chance if she leads 2 to 1. There, only 2 tails in a row beat her.",
+  "Your turn! Same coin, but now the first to reach FOUR points wins, and Ivy leads two to zero.": "Your turn! Same coin, but now the first to reach FOUR points wins, and Ivy leads 2 to 0.",
+  "Thirty-two minus six is twenty-six winning lists. Twenty-six over thirty-two is <short pause>": "32 − 6 is 26 winning lists. 26/32 is",
+  "Thirteen over sixteen!": "13/16.",
+  "Five flips make two to the fifth, thirty-two lists. Let's count Ivy's losses: fewer than two heads.": "Five flips make 2⁵ = 32 lists. Let's count Ivy's losses: fewer than 2 heads."
+ }
+}

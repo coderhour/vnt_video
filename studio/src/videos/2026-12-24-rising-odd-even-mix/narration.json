@@ -1,0 +1,144 @@
+{
+ "title": "Rising Digits With Both Odd and Even | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A, one hundred fifteen, is what you'd get if you took away two four six eight once, but the five all-odd numbers twice.": "Choice A, 115, is what you'd get if you took away 2468 once, but the 5 all-odd numbers twice.",
+  "So the digits rise, like two five six nine. It has odd digits and even digits, so it counts.": "So the digits rise, like 2569. It has odd digits and even digits, so it counts.",
+  "One three five nine rises too, but it has no even digit. It's out.": "1359 rises too, but it has no even digit. It's out.",
+  "Pick any four different digits from one to nine, like eight, three, six, one. Only one order rises: one three six eight.": "Pick any 4 different digits from 1 to 9, like 8, 3, 6, 1. Only one order rises: 1368.",
+  "Choice C, one hundred twenty-one, takes away the five all-odd numbers, but forgets two four six eight.": "Choice C, 121, takes away the 5 all-odd numbers, but forgets 2468.",
+  "Choice D, one hundred twenty-five, takes away two four six eight, but forgets the five all-odd numbers.": "Choice D, 125, takes away 2468, but forgets the 5 all-odd numbers.",
+  "But the same four digits can be picked in four times three times two times one, twenty-four orders.": "But the same 4 digits can be picked in 4 × 3 × 2 × 1 = 24 orders.",
+  "One odd and three evens: five choices for the odd, and four for the even we leave out. Five times four is twenty.": "1 odd and 3 evens: 5 choices for the odd, and 4 for the even we leave out. 5 times 4 is 20.",
+  "Two odds and two evens: first count the pairs. Five odd digits make four plus three plus two plus one, ten pairs.": "2 odds and 2 evens: first count the pairs. 5 odd digits make 4 + 3 + 2 + 1 = 10 pairs.",
+  "Four even digits make three plus two plus one, six pairs. Ten times six is sixty.": "4 even digits make 3 + 2 + 1 = 6 pairs. 10 times 6 is 60.",
+  "Three odds and one even: leave out a pair of odds, ten ways. Times four evens is forty.": "3 odds and 1 even: leave out a pair of odds, 10 ways. Times 4 evens is 40."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "These digits climb, and they need both odds and evens on the team!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many four-digit numbers have each digit larger than the digit to its left,",
+    "and contain at least one odd digit and at least one even digit?",
+    "Is it one hundred fifteen, one hundred twenty, or one hundred twenty-one?",
+    "Or is it one hundred twenty-five, or one hundred twenty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So the digits rise, like two five six nine. It has odd digits and even digits, so it counts.",
+    "One three five nine rises too, but it has no even digit. It's out.",
+    "And there's no zero. Zero is the smallest digit, so it would have to go first, and it can't."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sets",
+   "chapter": "Solution 1: count all, then remove",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, forget about odd and even. How many rising numbers are there?",
+    "Pick any four different digits from one to nine, like eight, three, six, one. Only one order rises: one three six eight.",
+    "So each set of four digits makes exactly one number. We just count sets!",
+    "Pick them one at a time: nine choices, then eight, then seven, then six. That's three thousand twenty-four ways.",
+    "But the same four digits can be picked in four times three times two times one, twenty-four orders.",
+    "So divide by twenty-four. That leaves one hundred twenty-six rising numbers."
+   ]
+  },
+  {
+   "id": "remove",
+   "hold": 0.8,
+   "lines": [
+    "Now remove the ones that break the rule. They're all odd, or all even.",
+    "All odd: use four of the five odd digits. That means leaving out one, so there are five numbers.",
+    "All even: with no zero, it has to be two, four, six and eight. Just one number.",
+    "So six numbers break the rule. Take them away from one hundred twenty-six, and you get <short pause>",
+    "One hundred twenty numbers! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by odd digits",
+   "hold": 0.6,
+   "lines": [
+    "A second way: sort by odd digits. A mix has one, two or three of them. We have five odds and four evens.",
+    "One odd and three evens: five choices for the odd, and four for the even we leave out. Five times four is twenty.",
+    "Two odds and two evens: first count the pairs. Five odd digits make four plus three plus two plus one, ten pairs.",
+    "Four even digits make three plus two plus one, six pairs. Ten times six is sixty.",
+    "Three odds and one even: leave out a pair of odds, ten ways. Times four evens is forty.",
+    "Twenty plus sixty plus forty is one hundred twenty again!",
+    "When would you pick the first way? When only a few numbers break the rule."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice E, one hundred twenty-six, counts every rising number and ignores the odd and even rule.",
+    "Choice C, one hundred twenty-one, takes away the five all-odd numbers, but forgets two four six eight.",
+    "Choice D, one hundred twenty-five, takes away two four six eight, but forgets the five all-odd numbers.",
+    "Choice A, one hundred fifteen, is what you'd get if you took away two four six eight once, but the five all-odd numbers twice."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three rising digits",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now use three digits. They still rise, with at least one odd and at least one even.",
+    "How many three-digit numbers like that are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three rising digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Count every rising number first: nine times eight times seven, over six orders. That's eighty-four.",
+    "All odd: use three of the five odd digits, so leave out a pair. Ten numbers.",
+    "All even: use three of the four even digits, so leave out one. Four numbers.",
+    "Take fourteen away from eighty-four, and you get <short pause>",
+    "Seventy numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: count every rising number, then subtract the ones that break the rule.",
+    "And when digits must rise, each set of digits makes exactly one number.",
+    "Hunt for a rising number on your street. Have a great day!"
+   ]
+  }
+ ]
+}

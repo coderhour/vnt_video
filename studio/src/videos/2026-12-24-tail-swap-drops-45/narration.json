@@ -1,0 +1,144 @@
+{
+ "title": "385 Becomes 358. Which Drop by 45? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Swap two digits, and lose exactly forty-five. How many numbers do that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Swap the tens and ones digits of three hundred eighty-five. You get three hundred fifty-eight, which is twenty-seven less.",
+    "How many three-digit numbers get exactly forty-five smaller when you swap their tens and ones digits?",
+    "Thirty-six, forty, forty-five, fifty, or fifty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "So the hundreds digit stays put. Only the last two digits trade places.",
+    "And the number must drop by exactly forty-five."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-swap",
+   "chapter": "Solution 1: what a swap does",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's see where that twenty-seven came from.",
+    "The eight was worth eighty, and now it's worth eight. That's seventy-two lost, or eight nines.",
+    "The five was worth five, and now it's worth fifty. That's forty-five gained, or five nines.",
+    "Eight nines lost, five nines gained: three nines lost. There's the twenty-seven. The three hundred never changed.",
+    "That works for any digit: ten of it in the tens place, just one of it in the ones place.",
+    "So the drop is always nine times the gap: the tens digit minus the ones digit."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "We need a drop of forty-five. That's five nines, so the tens digit is five more than the ones digit.",
+    "With ones digit zero, one, two, three or four, the endings are fifty, sixty-one, seventy-two, eighty-three and ninety-four.",
+    "Ones digit five would need a ten in the tens place. So there are just five endings.",
+    "The hundreds digit is free. It can be anything from one to nine, so nine choices.",
+    "Each hundreds digit goes with all five endings. So the count is nine times five, which is <short pause>",
+    "Forty-five numbers!",
+    "It's the same number as the drop, but only by luck."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: search one hundred",
+   "hold": 0.8,
+   "lines": [
+    "Another way: search the one hundreds first. One hundred fifty becomes one hundred five. That's forty-five less. A match!",
+    "Now add eleven. Both last digits go up by one, so the gap stays the same. So does the drop.",
+    "One hundred sixty-one, one hundred seventy-two, one hundred eighty-three, one hundred ninety-four. All match!",
+    "Did we miss any? The gap has to be five, so the ones digit stops at four. That's all of them.",
+    "That's five matches in the one hundreds. Every other hundred, up to the nine hundreds, has five as well.",
+    "Nine groups of five make forty-five again.",
+    "When would you pick this one? When you like to see the real numbers, not just a rule."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Thirty-six is what you'd get if you used a gap of six. Only four endings have that gap.",
+    "But a gap of six drops the number by six nines, fifty-four. That's too much.",
+    "Fifty-four is what you'd get if you used a gap of four. Six endings, but each drop is only thirty-six.",
+    "Forty is what you'd get if you counted the hundreds digits as nine minus one. But one to nine is nine digits!",
+    "Fifty is what you'd get if you let the hundreds digit be zero. Then it isn't a three-digit number."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: numbers that grow",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the number grows.",
+    "How many three-digit numbers get exactly sixty-three larger when their tens and ones digits are swapped?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Numbers that grow: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Sixty-three is seven nines. The number grows, so now the ones digit is seven more than the tens digit.",
+    "The tens digit can be zero, one or two, and the ones digit is seven, eight or nine. Three would need a ten.",
+    "Zero is fine in the tens place: one hundred seven becomes one hundred seventy, sixty-three more.",
+    "Three endings, times nine choices for the hundreds digit, is <short pause>",
+    "Twenty-seven numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: swapping the tens and ones digits changes a number by nine times their gap.",
+    "Find the gap, list the endings, then multiply by the choices for the hundreds digit.",
+    "Try it with a house number on your street. Happy swapping!"
+   ]
+  }
+ ],
+ "captions": {
+  "With ones digit zero, one, two, three or four, the endings are fifty, sixty-one, seventy-two, eighty-three and ninety-four.": "With ones digit 0, 1, 2, 3 or 4, the endings are 50, 61, 72, 83 and 94.",
+  "The hundreds digit is free. It can be anything from one to nine, so nine choices.": "The hundreds digit is free. It can be anything from 1 to 9, so 9 choices.",
+  "Each hundreds digit goes with all five endings. So the count is nine times five, which is <short pause>": "Each hundreds digit goes with all 5 endings. So the count is 9 times 5, which is…",
+  "Another way: search the one hundreds first. One hundred fifty becomes one hundred five. That's forty-five less. A match!": "Another way: search the 100s first. 150 becomes 105. That's 45 less. A match!",
+  "That's five matches in the one hundreds. Every other hundred, up to the nine hundreds, has five as well.": "That's 5 matches in the 100s. Every other hundred, up to the 900s, has 5 as well.",
+  "Fifty is what you'd get if you let the hundreds digit be zero. Then it isn't a three-digit number.": "50 is what you'd get if you let the hundreds digit be 0. Then it isn't a three-digit number.",
+  "Zero is fine in the tens place: one hundred seven becomes one hundred seventy, sixty-three more.": "0 is fine in the tens place: 107 becomes 170, 63 more.",
+  "Three endings, times nine choices for the hundreds digit, is <short pause>": "3 endings, times 9 choices for the hundreds digit, is…",
+  "Forty is what you'd get if you counted the hundreds digits as nine minus one. But one to nine is nine digits!": "40 is what you'd get if you counted the hundreds digits as 9 minus 1. But 1 to 9 is 9 digits!",
+  "The tens digit can be zero, one or two, and the ones digit is seven, eight or nine. Three would need a ten.": "The tens digit can be 0, 1 or 2, and the ones digit is 7, 8 or 9. 3 would need a 10."
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "title": "1, 2, 1, 2 for 30 Digits: What Remains? | AMC 8 Remainders",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A thousand is ten hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.": "A thousand is 10 hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.",
+  "Check: one thousand two hundred twelve is eleven times one hundred ten, plus two.": "Check: 1,212 is 11 times 110, plus 2.",
+  "Choice A, one, is the remainder of just one block. You still have to count all fifteen blocks.": "Choice A, 1, is the remainder of just one block. You still have to count all 15 blocks.",
+  "One, two, one, two… This number marches on for thirty digits.": "1, 2, 1, 2… This number marches on for 30 digits.",
+  "Here's our AMC 8-style question. Write the number twelve over and over, until you have fifteen of them.": "Here's our AMC 8-style question. Write the number 12 over and over, until you have 15 of them.",
+  "Each one, two is a block of two digits. Fifteen blocks make thirty digits.": "Each 1, 2 is a block of two digits. 15 blocks make 30 digits.",
+  "One block is twelve. Take out eleven, and one is left over.": "One block is 12. Take out 11, and 1 is left over.",
+  "Here's the key. One hundred is ninety-nine plus one, and ninety-nine is nine elevens.": "Here's the key. 100 is 99 plus 1, and 99 is 9 elevens.",
+  "That plain block leaves one. So two blocks leave one plus one, which is two.": "That plain block leaves 1. So 2 blocks leave 1 plus 1, which is 2.",
+  "Every slide multiplies by one hundred again. So every block, wherever it sits, leaves one.": "Every slide multiplies by 100 again. So every block, wherever it sits, leaves 1.",
+  "Fifteen blocks, one each. That's fifteen.": "15 blocks, 1 each. That's 15.",
+  "One block, from the right: two minus one. That's one, just like before!": "One block, from the right: 2 minus 1. That's 1, just like before!",
+  "Every block has two digits, so every block starts on a plus. Each one gives one.": "Every block has 2 digits, so every block starts on a plus. Each one gives 1.",
+  "Here's a faster way. Ten is eleven minus one, so when we divide by eleven, a ten acts like minus one.": "Here's a faster way. 10 is 11 minus 1, so when we divide by 11, a 10 acts like minus 1.",
+  "A hundred is ninety-nine plus one, and ninety-nine is nine elevens. So a hundred acts like plus one.": "A hundred is 99 plus 1, and 99 is 9 elevens. So a hundred acts like plus 1.",
+  "Choice D, seven, is what you'd get if you started the signs on the left: one minus two is minus one.": "Choice D, 7, is what you'd get if you started the signs on the left: 1 minus 2 is minus 1.",
+  "Choice E, ten, is what you'd get if you made that slip with only one block: minus one plus eleven.": "Choice E, 10, is what you'd get if you made that slip with only one block: minus 1 plus 11.",
+  "Your turn! A twenty-eight-digit number is four, seven, written again and again.": "Your turn! A 28-digit number is 4, 7, written again and again.",
+  "Nine! Great job!": "Nine! Great job!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One, two, one, two… This number marches on for thirty digits."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Here's our AMC 8-style question. Write the number twelve over and over, until you have fifteen of them.",
+    "That makes one long thirty-digit number.",
+    "What is the remainder when it is divided by eleven?",
+    "The choices are one, four, five, seven, and ten.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each one, two is a block of two digits. Fifteen blocks make thirty digits.",
+    "We want what's left over after we take out as many elevens as we can."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "chapter": "Solution 1: block by block",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! This number is far too long to divide. So let's start with one block.",
+    "One block is twelve. Take out eleven, and one is left over."
+   ]
+  },
+  {
+   "id": "sol1-slide",
+   "hold": 0.8,
+   "lines": [
+    "Now two blocks. The first block slides over two places, so it gets multiplied by one hundred.",
+    "Here's the key. One hundred is ninety-nine plus one, and ninety-nine is nine elevens.",
+    "So the block that slid is a pile of elevens, plus one more plain block.",
+    "That plain block leaves one. So two blocks leave one plus one, which is two.",
+    "Check: one thousand two hundred twelve is eleven times one hundred ten, plus two.",
+    "Every slide multiplies by one hundred again. So every block, wherever it sits, leaves one."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1,
+   "lines": [
+    "Fifteen blocks, one each. That's fifteen.",
+    "But a remainder must be smaller than eleven. Take out one more eleven, and what's left?",
+    "It's four. That's choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the plus-minus trick",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Ten is eleven minus one, so when we divide by eleven, a ten acts like minus one.",
+    "A hundred is ninety-nine plus one, and ninety-nine is nine elevens. So a hundred acts like plus one.",
+    "A thousand is ten hundreds, so it flips back to minus. From the ones digit: plus, minus, plus, minus.",
+    "One block, from the right: two minus one. That's one, just like before!",
+    "Every block has two digits, so every block starts on a plus. Each one gives one.",
+    "Fifteen blocks give fifteen. Take out eleven, and four is left. Same answer!",
+    "Use this trick for any big number divided by eleven. If the total goes negative, add elevens."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one, is the remainder of just one block. You still have to count all fifteen blocks.",
+    "Choice D, seven, is what you'd get if you started the signs on the left: one minus two is minus one.",
+    "Fifteen blocks would make minus fifteen. Add two elevens, twenty-two, and you get seven.",
+    "Choice E, ten, is what you'd get if you made that slip with only one block: minus one plus eleven.",
+    "So start at the ones digit. It always gets the plus.",
+    "Choice C, five, is what you'd get if you counted sixteen blocks. Sixteen minus eleven is five.",
+    "But two digits in each block, and thirty digits in all, make exactly fifteen blocks."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 47 on repeat",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A twenty-eight-digit number is four, seven, written again and again.",
+    "What is the remainder when it is divided by eleven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and solve it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "47 on repeat: the answer",
+   "hold": 1,
+   "lines": [
+    "Twenty-eight digits divided by two is fourteen blocks.",
+    "One block, from the right: seven minus four. That's three.",
+    "Check: forty-seven is four elevens, forty-four, plus three.",
+    "Fourteen blocks times three is forty-two. Take out three elevens, thirty-three, and that leaves…",
+    "Nine! Great job!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: split a long repeating number into blocks.",
+    "Find what one block leaves, find what sliding a block does, then count the blocks.",
+    "March through it one block at a time. See you at the next puzzle!"
+   ]
+  }
+ ]
+}

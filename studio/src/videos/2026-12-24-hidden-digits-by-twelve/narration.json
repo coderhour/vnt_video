@@ -1,0 +1,152 @@
+{
+ "title": "Hidden Digits, Multiple of Twelve",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The test for four never uses A. It always leaves three: seventy-five twenty, seventy-five twenty-four and seventy-five twenty-eight.": "The test for 4 never uses A. It always leaves three: 7520, 7524 and 7528.",
+  "Here it's seventy-five twenty-four: its digits add up to eighteen.": "Here it's 7524: its digits add up to 18.",
+  "Two digits are hiding. How many ways can we fill them in?": "Two digits are hiding. How many ways can we fill them in?",
+  "A and B can each be any digit from zero to nine. They can even be the same digit.": "A and B can each be any digit from 0 to 9. They can even be the same digit.",
+  "If B is zero, the sum is nine plus A. So A is zero, three, six or nine. That's four ways.": "If B is 0, the sum is 9 plus A. So A is 0, 3, 6 or 9. That's 4 ways.",
+  "If B is four, the sum is thirteen plus A. So A is two, five or eight. Three ways.": "If B is 4, the sum is 13 plus A. So A is 2, 5 or 8. Three ways.",
+  "If B is eight, the sum is seventeen plus A. So A is one, four or seven. Three ways.": "If B is 8, the sum is 17 plus A. So A is 1, 4 or 7. Three ways.",
+  "So we meet all three remainders: zero, one and two. Exactly one number is a multiple of three.": "So we meet all 3 remainders: 0, 1 and 2. Exactly one number is a multiple of 3.",
+  "Choice B, four, stops after the first case, where B is zero. But B can be four or eight too.": "Choice B, 4, stops after the first case, where B is 0. But B can be 4 or 8 too.",
+  "But when B is zero, A has four choices: zero, three, six AND nine.": "But when B is 0, A has 4 choices: 0, 3, 6 AND 9.",
+  "If B is two, the sum is ten plus A. So A is two, five or eight. Three ways.": "If B is 2, the sum is 10 plus A. So A is 2, 5 or 8. Three ways.",
+  "If B is six, the sum is fourteen plus A. So A is one, four or seven. Three ways.": "If B is 6, the sum is 14 plus A. So A is 1, 4 or 7. Three ways."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two digits are hiding. How many ways can we fill them in?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A four-digit number starts with seven, then a mystery digit A, then a two, then a mystery digit B.",
+    "For how many choices of the pair A and B is the number a multiple of twelve?",
+    "Is it three, four, nine, ten, or twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A and B can each be any digit from zero to nine. They can even be the same digit.",
+    "We're counting pairs: one digit for A together with one digit for B."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-tests",
+   "chapter": "Solution 1: test four, then three",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Twelve is three times four, and three and four share no factor bigger than one.",
+    "So a number is a multiple of twelve exactly when it passes both tests: four and three.",
+    "The test for four: the last two digits must make a multiple of four.",
+    "The test for three: all the digits must add up to a multiple of three."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.6,
+   "lines": [
+    "Start with four. The last two digits are two and B, so they make a number in the twenties.",
+    "The multiples of four there are twenty, twenty-four and twenty-eight. So B is zero, four or eight."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 1.0,
+   "lines": [
+    "Now the test for three. The digits we can see, seven and two, add up to nine.",
+    "If B is zero, the sum is nine plus A. So A is zero, three, six or nine. That's four ways.",
+    "If B is four, the sum is thirteen plus A. So A is two, five or eight. Three ways.",
+    "If B is eight, the sum is seventeen plus A. So A is one, four or seven. Three ways.",
+    "Add the cases. Four plus three plus three makes…",
+    "Ten pairs!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pick A first",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Pick any digit for A first. Let's say five.",
+    "The test for four never uses A. It always leaves three: seventy-five twenty, seventy-five twenty-four and seventy-five twenty-eight.",
+    "Now divide each by three. They go up by four, so the remainder moves along by one each time.",
+    "So we meet all three remainders: zero, one and two. Exactly one number is a multiple of three.",
+    "Here it's seventy-five twenty-four: its digits add up to eighteen.",
+    "The same thing happens for every A. Ten choices for A, one B for each: ten pairs again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, three: that's what you'd get if you counted only the choices for B.",
+    "Choice B, four, stops after the first case, where B is zero. But B can be four or eight too.",
+    "Choice C, nine: that's what you'd get from three times three, with three choices of A for each B.",
+    "But when B is zero, A has four choices: zero, three, six AND nine.",
+    "Choice E, twelve: that's what you'd get from three times four, with four choices of A for each B.",
+    "But when B is four or eight, only three choices of A work. Count each case on its own!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: new digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the number is five, then A, then three, then B.",
+    "For how many choices of the pair A and B is it a multiple of twelve?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New digits: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Last two digits first. In the thirties, only thirty-two and thirty-six are multiples of four. So B is two or six.",
+    "The digits we can see, five and three, add up to eight.",
+    "If B is two, the sum is ten plus A. So A is two, five or eight. Three ways.",
+    "If B is six, the sum is fourteen plus A. So A is one, four or seven. Three ways.",
+    "Three plus three makes…",
+    "Six pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split twelve into four and three, and test each part.",
+    "The test for four finds B. Then the test for three finds A, one case at a time.",
+    "Now hide two digits in a number for a friend to crack. Happy sleuthing!"
+   ]
+  }
+ ]
+}

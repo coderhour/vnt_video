@@ -1,0 +1,165 @@
+{
+ "title": "Area = 2 × Perimeter: How Many Rectangles? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Could a rectangle's area be exactly double its perimeter? Let's hunt."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A rectangle has whole-number side lengths, and its area is twice its perimeter.",
+    "How many rectangles like that are there? A square counts.",
+    "A rectangle and the same rectangle turned sideways count as one.",
+    "Is it two, three, four, five, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Call the shorter side a, and the other side b. The perimeter is two a plus two b.",
+    "Twice that is four a plus four b. So a times b must equal four a plus four b."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-bounds",
+   "chapter": "Solution 1: try the short side",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, let's trap the short side a between two numbers.",
+    "If a were four or less, then a times b would be at most four b.",
+    "But four a plus four b is MORE than four b. So a is at least five.",
+    "And b is the longer side, so four a plus four b is at most eight b.",
+    "So a times b is at most eight b. That means a is at most eight."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 1.2,
+   "lines": [
+    "Now solve for b. Take four b from both sides: a minus four, times b, equals four a.",
+    "So b is four a, divided by a minus four. Let's try every a from five to eight.",
+    "Five: twenty over one, so b is twenty. Six: twenty-four over two, so twelve.",
+    "Seven: twenty-eight over three. Not a whole number! Eight: thirty-two over four, so eight.",
+    "Check five by twenty. The area is one hundred. The perimeter is fifty, and twice fifty is one hundred. It fits!",
+    "Eight by eight is a square, and squares count. So all together we have… <short pause>",
+    "Three rectangles! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the corner trick",
+   "hold": 0.6,
+   "lines": [
+    "Here's a clever picture. Draw the rectangle, b wide and a tall. Both sides are at least five.",
+    "Shade a strip four tall along the bottom. Its area is four b.",
+    "Shade a strip four wide up the left side. Its area is four a.",
+    "The strips overlap in a four by four corner. That's sixteen, counted twice.",
+    "So the shaded L-shape is four a plus four b, minus sixteen. And that's a times b, minus sixteen.",
+    "So the unshaded corner has area exactly sixteen. Its sides are a minus four, and b minus four."
+   ]
+  },
+  {
+   "id": "sol2-pairs",
+   "hold": 0.8,
+   "lines": [
+    "List the pairs that multiply to sixteen: one times sixteen, two times eight, and four times four. After that, they flip.",
+    "Add four back to each: five by twenty, six by twelve, and eight by eight. Three again!",
+    "Pick this one when a times b equals a number times a, plus a number times b. Fill in the corner!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, two, leaves out the eight by eight square. But squares count!",
+    "Choice D, five, counts five by twenty and six by twelve again when they're turned sideways.",
+    "But turning a rectangle doesn't make a new one.",
+    "Choice E, six, is what you'd get if you doubled all three rectangles, even the square.",
+    "Choice C, four, is what you'd get if you counted both turns but skipped the square. Two times two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: area equals perimeter",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules, but now the area and the perimeter are the same number.",
+    "How many rectangles are there now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Area equals perimeter: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Now a times b equals two a plus two b. So the strips are two wide.",
+    "The overlap is two by two. So a minus two, times b minus two, equals four.",
+    "As before, both sides beat the strips, so both numbers are positive: one times four, or two times two.",
+    "Add two back to each: three by six, and four by four. So that makes… <short pause>",
+    "Two rectangles!",
+    "Check three by six: the area is eighteen, and the perimeter is eighteen. A perfect tie!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: when a times b equals four a plus four b, take four from a and from b. A corner appears.",
+    "List the pairs that multiply to that corner's area, and count the square just once.",
+    "Sketch a few rectangles tonight, and see which number wins, area or perimeter. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "Call the shorter side a, and the other side b. The perimeter is two a plus two b.": "Call the shorter side a, and the other side b. The perimeter is 2a + 2b.",
+  "Twice that is four a plus four b. So a times b must equal four a plus four b.": "Twice that is 4a + 4b. So a × b must equal 4a + 4b.",
+  "If a were four or less, then a times b would be at most four b.": "If a were 4 or less, then a × b would be at most 4b.",
+  "But four a plus four b is MORE than four b. So a is at least five.": "But 4a + 4b is MORE than 4b. So a is at least 5.",
+  "And b is the longer side, so four a plus four b is at most eight b.": "And b is the longer side, so 4a + 4b is at most 8b.",
+  "So a times b is at most eight b. That means a is at most eight.": "So a × b is at most 8b. That means a is at most 8.",
+  "Now solve for b. Take four b from both sides: a minus four, times b, equals four a.": "Now solve for b. Take 4b from both sides: (a − 4) × b = 4a.",
+  "So b is four a, divided by a minus four. Let's try every a from five to eight.": "So b = 4a ÷ (a − 4). Let's try every a from 5 to 8.",
+  "Five: twenty over one, so b is twenty. Six: twenty-four over two, so twelve.": "5: 20/1, so b is 20. 6: 24/2, so 12.",
+  "Seven: twenty-eight over three. Not a whole number! Eight: thirty-two over four, so eight.": "7: 28/3. Not a whole number! 8: 32/4, so 8.",
+  "Shade a strip four tall along the bottom. Its area is four b.": "Shade a strip 4 tall along the bottom. Its area is 4b.",
+  "Shade a strip four wide up the left side. Its area is four a.": "Shade a strip 4 wide up the left side. Its area is 4a.",
+  "The strips overlap in a four by four corner. That's sixteen, counted twice.": "The strips overlap in a 4 × 4 corner. That's 16, counted twice.",
+  "So the unshaded corner has area exactly sixteen. Its sides are a minus four, and b minus four.": "So the unshaded corner has area exactly 16. Its sides are a − 4 and b − 4.",
+  "List the pairs that multiply to sixteen: one times sixteen, two times eight, and four times four. After that, they flip.": "List the pairs that multiply to 16: 1 × 16, 2 × 8, and 4 × 4. After that, they flip.",
+  "Now a times b equals two a plus two b. So the strips are two wide.": "Now a × b = 2a + 2b. So the strips are 2 wide.",
+  "Big idea: when a times b equals four a plus four b, take four from a and from b. A corner appears.": "Big idea: when a × b equals 4a + 4b, take 4 from a and from b. A corner appears.",
+  "So the shaded L-shape is four a plus four b, minus sixteen. And that's a times b, minus sixteen.": "So the shaded L-shape is 4a + 4b − 16. And that's a × b − 16.",
+  "The overlap is two by two. So a minus two, times b minus two, equals four.": "The overlap is 2 × 2. So (a − 2) × (b − 2) = 4.",
+  "As before, both sides beat the strips, so both numbers are positive: one times four, or two times two.": "As before, both sides beat the strips, so both numbers are positive: 1 × 4, or 2 × 2.",
+  "Pick this one when a times b equals a number times a, plus a number times b. Fill in the corner!": "Pick this one when a × b equals a number times a, plus a number times b. Fill in the corner!",
+  "Choice C, four, is what you'd get if you counted both turns but skipped the square. Two times two.": "Choice C, 4, is what you'd get if you counted both turns but skipped the square. 2 × 2."
+ }
+}

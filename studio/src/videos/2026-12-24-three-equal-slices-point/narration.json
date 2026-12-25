@@ -1,0 +1,148 @@
+{
+ "title": "Three Equal Slices | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the AMC 8-style question. Triangle A B C has corner A at zero, zero,": "Here's the AMC 8-style question. Triangle A B C has corner A at (0, 0),",
+  "corner B at twelve, zero, and corner C at three, nine.": "corner B at (12, 0), and corner C at (3, 9).",
+  "Put D on side A B, at four, zero. Triangle D C A has base four and height nine.": "Put D on side A B, at (4, 0). Triangle D C A has base 4 and height 9.",
+  "From D, go up three and right one. We land at five, three. That's point P!": "From D, go up 3 and right 1. We land at (5, 3). That's point P!",
+  "Side A C goes right three and up nine. That's three up for every one right.": "Side A C goes right 3 and up 9. That's 3 up for every 1 right.",
+  "Here's a faster way. Let M be the middle of side A B, at six, zero. Join it to corner C.": "Here's a faster way. Let M be the middle of side A B, at (6, 0). Join it to corner C.",
+  "From M to C is three left and nine up. One third of that is one left and three up: five, three again!": "From M to C is 3 left and 9 up. One third of that is 1 left and 3 up: (5, 3) again!",
+  "Choice A, six, is what you'd get if you stopped at M: six plus zero. But M isn't inside.": "Choice A, 6, is what you'd get if you stopped at M: 6 plus 0. But M isn't inside.",
+  "Your turn! A new triangle has corners at zero, zero, then fifteen, zero, and six, twelve.": "Your turn! A new triangle has corners at (0, 0), then (15, 0), and (6, 12).",
+  "So point P is at seven, four. The sum is…": "So point P is at (7, 4). The sum is…",
+  "Zero plus twelve plus three, over three, is five. Zero plus zero plus nine, over three, is three.": "0 plus 12 plus 3, over 3, is 5. 0 plus 0 plus 9, over 3, is 3.",
+  "Choice D, sixteen, can't happen. Corners B and C each add to twelve, and corner A adds to zero.": "Choice D, 16, can't happen. Corners B and C each add to 12, and corner A adds to 0.",
+  "Average the corners. For x: zero plus fifteen plus six is twenty-one. Over three, that's seven.": "Average the corners. For x: 0 plus 15 plus 6 is 21. Over 3, that's 7.",
+  "For y: zero plus zero plus twelve is twelve. Over three, that's four.": "For y: 0 plus 0 plus 12 is 12. Over 3, that's 4."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One point cuts this triangle into three equal slices. Where is it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Triangle A B C has corner A at zero, zero,",
+    "corner B at twelve, zero, and corner C at three, nine.",
+    "Point P inside it makes triangles P A B, P B C and P C A all have the same area.",
+    "What is the sum of the coordinates of P?",
+    "Choice A is six, B is eight, C is twelve, D is sixteen, and E is twenty-four."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The three small triangles fill the whole triangle. So each one has one third of the area.",
+    "We need to find point P, then add its x and its y."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-height",
+   "chapter": "Solution 1: find the height, then slide",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! First, the whole area. Side A B is flat and twelve long. Corner C is nine above it.",
+    "Half of twelve times nine is fifty-four. One third of that is eighteen.",
+    "Triangle P A B also has base twelve. Half of twelve is six, so six times its height is eighteen.",
+    "Its height is three. So point P is three above side A B, and its y is three."
+   ]
+  },
+  {
+   "id": "sol1-slide",
+   "hold": 2.0,
+   "lines": [
+    "Now its x. Triangle P C A has area eighteen too. Let's find an easy point with that same area.",
+    "Put D on side A B, at four, zero. Triangle D C A has base four and height nine.",
+    "Half of four times nine is eighteen. A match!",
+    "Both triangles share side A C, so D and P are equally far from it. Line D P is parallel to it.",
+    "Side A C goes right three and up nine. That's three up for every one right.",
+    "From D, go up three and right one. We land at five, three. That's point P!",
+    "Add its coordinates, and you get…",
+    "Eight. It's choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: average the corners",
+   "hold": 1.5,
+   "lines": [
+    "Here's a faster way. Let M be the middle of side A B, at six, zero. Join it to corner C.",
+    "That line cuts the big triangle in half: two equal bases of six, and the same height.",
+    "Put a point P on that line. Triangles P A M and P M B match too, for the same reason.",
+    "Take those away, and what's left matches: P C A and P B C are equal.",
+    "Go one third of the way up from M, to height three. P A B is eighteen, so the others get eighteen each.",
+    "From M to C is three left and nine up. One third of that is one left and three up: five, three again!",
+    "Point M averages A and B. A third of the way to C, all three corners count equally. Average them!",
+    "Zero plus twelve plus three, over three, is five. Zero plus zero plus nine, over three, is three."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, twenty-four, adds up all three corners, but forgets to divide by three.",
+    "Choice C, twelve, takes the top corner as point P: three plus nine.",
+    "Choice A, six, is what you'd get if you stopped at M: six plus zero. But M isn't inside.",
+    "Choice D, sixteen, can't happen. Corners B and C each add to twelve, and corner A adds to zero.",
+    "Inside the triangle, x plus y stays below twelve. So twelve, sixteen and twenty-four are all too big!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A new triangle has corners at zero, zero, then fifteen, zero, and six, twelve.",
+    "Point P inside it makes three equal slices again. What is the sum of the coordinates of P?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "Average the corners. For x: zero plus fifteen plus six is twenty-one. Over three, that's seven.",
+    "For y: zero plus zero plus twelve is twelve. Over three, that's four.",
+    "Check: the whole area is ninety. The bottom slice is half of fifteen times four. That's thirty, a third!",
+    "So point P is at seven, four. The sum is…",
+    "Eleven. That's three fair slices!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "Three equal slices from one point? That point is the average of the three corners.",
+    "Cut a triangle out of cardboard, and it balances right there. Try it, and see you soon!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "title": "Multiples of Five With a Repeated Digit | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two, two, one, five: a number with twins inside!": "2215: a number with twins inside!",
+  "So five two three five counts. Three seven two zero doesn't.": "So 5235 counts. 3720 doesn't.",
+  "At least two the same means twins, triplets, or all four. Twins don't have to be neighbors.": "At least two the same means twins, triplets, or all four. Twins don't have to be neighbors."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two, two, one, five: a number with twins inside!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many four-digit multiples of five have at least two digits that are the same?",
+    "Is it five hundred four, seven hundred ninety-two, or eight hundred forty-eight?",
+    "Or is it nine hundred fifty-two, or one thousand two hundred ninety-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A multiple of five ends in zero or five.",
+    "At least two the same means twins, triplets, or all four. Twins don't have to be neighbors.",
+    "So five two three five counts. Three seven two zero doesn't."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "opposite",
+   "chapter": "Solution 1: count the opposite",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Twins, triplets, all four the same: that's a lot of cases.",
+    "The opposite is just one case: all different digits. Count those, then subtract from the total.",
+    "First, the total: nine choices for the first digit, ten for each middle digit, and two for the last.",
+    "Nine times ten times ten times two is one thousand eight hundred."
+   ]
+  },
+  {
+   "id": "ends-zero",
+   "hold": 0.5,
+   "lines": [
+    "Now make all the digits different. The last digit has the strictest rule, so split by it.",
+    "Ending in zero: that leaves nine choices for the first digit, then eight, then seven.",
+    "Nine times eight times seven is five hundred four."
+   ]
+  },
+  {
+   "id": "ends-five",
+   "hold": 0.5,
+   "lines": [
+    "Ending in five: the first digit can't be five, and it can't be zero. Eight choices.",
+    "The second digit can't be five or the first digit. But zero is allowed now! Eight choices again.",
+    "The third digit must avoid the three digits already used. Seven choices.",
+    "Eight times eight times seven is four hundred forty-eight."
+   ]
+  },
+  {
+   "id": "total",
+   "hold": 0.8,
+   "lines": [
+    "Five hundred four plus four hundred forty-eight is nine hundred fifty-two numbers with no repeats.",
+    "Now take them away from one thousand eight hundred. That leaves <short pause>",
+    "Eight hundred forty-eight numbers! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the twins directly",
+   "hold": 0.6,
+   "lines": [
+    "We can also count the twins directly. Look at the first and last digits.",
+    "If both are five, we already have twins. The middle two can be anything: ten times ten, one hundred numbers.",
+    "If not, a zero ending allows nine first digits, and a five ending allows eight. That's seventeen pairs.",
+    "Now the second digit. If it copies either end, the third digit is free: two times ten, twenty ways.",
+    "If it's one of the eight other digits, the third must copy one of three digits: eight times three, twenty-four ways.",
+    "That's forty-four ways for each pair. Seventeen times forty-four is seven hundred forty-eight.",
+    "Add the one hundred, and we get eight hundred forty-eight again!",
+    "When would you count the opposite? When you see at least, and the opposite is just one case."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice D, nine hundred fifty-two, counts the numbers with all digits different. That's the opposite!",
+    "Choice A, five hundred four, counts only the all-different numbers that end in zero.",
+    "Choice E, one thousand two hundred ninety-six, is what you'd get if you took away only those five hundred four.",
+    "Choice B, seven hundred ninety-two, is what you'd get if you took away five hundred four for each ending.",
+    "But ending in five gives fewer, because zero is still banned from the front."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three-digit even numbers",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many three-digit even numbers have at least two digits that are the same?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three-digit even numbers: the answer",
+   "hold": 0.8,
+   "lines": [
+    "In total, nine times ten times five is four hundred fifty even numbers.",
+    "All different, ending in zero: nine times eight is seventy-two.",
+    "Ending in two, four, six or eight: eight times eight for each one. Four times sixty-four is two hundred fifty-six.",
+    "Take both groups away from four hundred fifty, and you get <short pause>",
+    "One hundred twenty-two numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: to count repeats, count the numbers with all digits different, and subtract.",
+    "Split by the last digit, because ending in zero frees up the first digit.",
+    "Check the next price tag you see for twins. Catch you next time!"
+   ]
+  }
+ ]
+}

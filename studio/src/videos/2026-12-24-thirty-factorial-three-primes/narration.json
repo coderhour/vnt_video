@@ -1,0 +1,160 @@
+{
+ "title": "30! = 2ᵃ × 3ᵇ × 5ᶜ × m: a + b + c? | AMC 8 Factorials",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Thirty factorial is packed with twos, threes and fives. How many altogether?": "30! is packed with 2s, 3s and 5s. How many altogether?",
+  "Here's an AMC 8-style puzzle. Thirty factorial is one times two times three, all the way up to thirty.": "Here's an AMC 8-style puzzle. 30! is 1 × 2 × 3 × ⋯ × 30.",
+  "Write it as two to the a, times three to the b, times five to the c, times m.": "Write it as 2ᵃ × 3ᵇ × 5ᶜ × m.",
+  "Here m is not divisible by two, three or five. What is a plus b plus c?": "Here m is not divisible by 2, 3 or 5. What is a + b + c?",
+  "The exponent a tells us how many twos are hiding in thirty factorial. b counts the threes, and c counts the fives.": "The exponent a tells us how many 2s hide in 30!. b counts the 3s, and c counts the 5s.",
+  "Welcome back! Twos first. Every even number brings one, and there are fifteen even numbers up to thirty.": "Welcome back! 2s first. Every even number brings one, and there are 15 even numbers up to 30.",
+  "But four is two times two. So each multiple of four brings a second two, and there are seven of those.": "But 4 = 2 × 2. So each multiple of 4 brings a second 2, and there are 7 of those.",
+  "Multiples of eight bring a third: eight, sixteen, twenty-four. That's three more.": "Multiples of 8 bring a third: 8, 16, 24. That's 3 more.",
+  "Sixteen brings a fourth. The next layer would start at thirty-two, past thirty, so we stop.": "16 brings a fourth. The next layer would start at 32, past 30, so we stop.",
+  "Fifteen plus seven plus three plus one is twenty-six. So a is twenty-six.": "15 + 7 + 3 + 1 = 26. So a = 26.",
+  "Now threes. Ten multiples of three, three multiples of nine, and twenty-seven brings one more. That's fourteen.": "Now 3s. 10 multiples of 3, 3 multiples of 9, and 27 brings one more. That's 14.",
+  "And fives. Six multiples of five, and twenty-five brings an extra one. That's seven.": "And 5s. 6 multiples of 5, and 25 brings an extra one. That's 7.",
+  "The next layers, eighty-one and one hundred twenty-five, are past thirty too.": "The next layers, 81 and 125, are past 30 too.",
+  "Add them up. Twenty-six plus fourteen plus seven is…": "Add them up. 26 + 14 + 7 is…",
+  "Twos: thirty, fifteen, seven, three, one. Add everything after the thirty, and you get twenty-six.": "2s: 30, 15, 7, 3, 1. Add everything after the 30, and you get 26.",
+  "Threes: thirty, ten, three, one. That gives fourteen. Fives: thirty, six, one. That gives seven.": "3s: 30, 10, 3, 1. That gives 14. 5s: 30, 6, 1. That gives 7.",
+  "Why does it work? Take a two out of each even number up to thirty. The halves are one to fifteen.": "Why does it work? Take a 2 out of each even number up to 30. The halves are 1 to 15.",
+  "So we're counting twos in a smaller list, the same way again.": "So we're counting 2s in a smaller list, the same way again.",
+  "Choice A, forty, is what you get if you leave out the fives. Twenty-six plus fourteen is forty.": "Choice A, 40, is what you get if you leave out the 5s. 26 + 14 = 40.",
+  "Choice E, forty-eight, is what you get if you count the extra five in twenty-five twice.": "Choice E, 48, is what you get if you count the extra 5 in 25 twice.",
+  "Choice B, forty-three, is what you'd get if you stopped the twos after the multiples of four.": "Choice B, 43, is what you'd get if you stopped the 2s after the multiples of 4.",
+  "Then you miss three from the eights layer, and one more from sixteen. That's four short.": "Then you miss 3 from the 8s layer, and 1 more from 16. That's 4 short.",
+  "Choice C, forty-five, is what you'd get if you missed the third three in twenty-seven and the second five in twenty-five.": "Choice C, 45, is what you'd get if you missed the third 3 in 27 and the second 5 in 25.",
+  "Your turn! Split twenty-eight factorial the same way, into twos, threes, fives, and a leftover m.": "Your turn! Split 28! the same way: 28! = 2ᵃ × 3ᵇ × 5ᶜ × m.",
+  "What is a plus b plus c now?": "What is a + b + c now?",
+  "Twos: twenty-eight, fourteen, seven, three, one. After the twenty-eight, that adds to twenty-five.": "2s: 28, 14, 7, 3, 1. After the 28, that adds to 25.",
+  "Threes: twenty-eight, nine, three, one. That gives thirteen.": "3s: 28, 9, 3, 1. That gives 13.",
+  "Fives: twenty-eight, five, one. That gives six.": "5s: 28, 5, 1. That gives 6.",
+  "Twenty-five plus thirteen plus six is…": "25 + 13 + 6 is…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Thirty factorial is packed with twos, threes and fives. How many altogether?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Thirty factorial is one times two times three, all the way up to thirty.",
+    "Write it as two to the a, times three to the b, times five to the c, times m.",
+    "Here m is not divisible by two, three or five. What is a plus b plus c?",
+    "Is it forty, forty-three, forty-five, forty-seven, or forty-eight?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The exponent a tells us how many twos are hiding in thirty factorial. b counts the threes, and c counts the fives.",
+    "None of them can be left inside m, so we have to find every single one."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-twos",
+   "chapter": "Solution 1: count in layers",
+   "lines": [
+    "Welcome back! Twos first. Every even number brings one, and there are fifteen even numbers up to thirty.",
+    "But four is two times two. So each multiple of four brings a second two, and there are seven of those.",
+    "Multiples of eight bring a third: eight, sixteen, twenty-four. That's three more.",
+    "Sixteen brings a fourth. The next layer would start at thirty-two, past thirty, so we stop.",
+    "Fifteen plus seven plus three plus one is twenty-six. So a is twenty-six."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-rest",
+   "lines": [
+    "Now threes. Ten multiples of three, three multiples of nine, and twenty-seven brings one more. That's fourteen.",
+    "And fives. Six multiples of five, and twenty-five brings an extra one. That's seven.",
+    "The next layers, eighty-one and one hundred twenty-five, are past thirty too.",
+    "Add them up. Twenty-six plus fourteen plus seven is…",
+    "Forty-seven. Choice D!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: keep dividing",
+   "lines": [
+    "Here's a quicker way. Divide by the prime, round down, and repeat. Stop before you hit zero.",
+    "Twos: thirty, fifteen, seven, three, one. Add everything after the thirty, and you get twenty-six.",
+    "Threes: thirty, ten, three, one. That gives fourteen. Fives: thirty, six, one. That gives seven.",
+    "Why does it work? Take a two out of each even number up to thirty. The halves are one to fifteen.",
+    "So we're counting twos in a smaller list, the same way again.",
+    "When would you pick this one? When the factorial is big, and listing multiples gets slow."
+   ],
+   "hold": 0.7
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, forty, is what you get if you leave out the fives. Twenty-six plus fourteen is forty.",
+    "Choice E, forty-eight, is what you get if you count the extra five in twenty-five twice.",
+    "Choice B, forty-three, is what you'd get if you stopped the twos after the multiples of four.",
+    "Then you miss three from the eights layer, and one more from sixteen. That's four short.",
+    "Choice C, forty-five, is what you'd get if you missed the third three in twenty-seven and the second five in twenty-five."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a smaller factorial",
+   "lines": [
+    "Your turn! Split twenty-eight factorial the same way, into twos, threes, fives, and a leftover m.",
+    "What is a plus b plus c now?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A smaller factorial: the answer",
+   "lines": [
+    "Twos: twenty-eight, fourteen, seven, three, one. After the twenty-eight, that adds to twenty-five.",
+    "Threes: twenty-eight, nine, three, one. That gives thirteen.",
+    "Fives: twenty-eight, five, one. That gives six.",
+    "Twenty-five plus thirteen plus six is…",
+    "Forty-four. Nice counting!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: count each prime in layers, because some numbers bring more than one copy.",
+    "Do one prime at a time, then add the counts.",
+    "Now pick a factorial of your own to take apart, and I'll see you next time!"
+   ],
+   "hold": 1
+  }
+ ]
+}

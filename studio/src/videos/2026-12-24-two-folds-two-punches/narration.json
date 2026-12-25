@@ -1,0 +1,161 @@
+{
+ "title": "Fold Twice, Punch Twice, Unfold",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's today's AMC 8-style puzzle. A ten by ten sheet lies on a grid, with one corner at zero, zero.": "Here's today's AMC 8-style puzzle. A 10 by 10 sheet lies on a grid, with one corner at (0, 0).",
+  "The part to the right of x equals seven is folded over onto the sheet.": "The part to the right of x = 7 is folded over onto the sheet.",
+  "Then the part above y equals six is folded down onto the sheet.": "Then the part above y = 6 is folded down onto the sheet.",
+  "Holes are punched through all the layers, at two, three and at five, five.": "Holes are punched through all the layers, at (2, 3) and at (5, 5).",
+  "Start with two holes: one at two, three, and one at five, five.": "Start with 2 holes: one at (2, 3), and one at (5, 5).",
+  "Open the top part, along y equals six. Each hole gets a mirror copy above the line.": "Open the top part, along y = 6. Each hole gets a mirror copy above the line.",
+  "The hole at two, three is three below the line. So its copy is three above, at two, nine.": "The hole at (2, 3) is 3 below the line. So its copy is 3 above, at (2, 9).",
+  "The hole at five, five is one below the line. So its copy is one above, at five, seven.": "The hole at (5, 5) is 1 below the line. So its copy is 1 above, at (5, 7).",
+  "Next, open the right part, along x equals seven. The holes at x equals five are two left of the line.": "Next, open the right part, along x = 7. The holes at x = 5 are 2 left of the line.",
+  "So their copies are two right of it: nine, five and nine, seven.": "So their copies are 2 right of it: (9, 5) and (9, 7).",
+  "The right flap is three wide, so it covers from x equals four to seven.": "The right flap is 3 wide, so it covers from x = 4 to 7.",
+  "The top flap is four tall, so it covers from y equals two to six.": "The top flap is 4 tall, so it covers from y = 2 to 6.",
+  "At two, three, only the top flap covers the spot. That's two layers.": "At (2, 3), only the top flap covers the spot. That's 2 layers.",
+  "At five, five, both flaps cover it. The first fold makes two layers, and the second fold doubles them: four.": "At (5, 5), both flaps cover it. The first fold makes 2 layers, and the second doubles them: 4.",
+  "Your turn! A twelve by twelve sheet. Fold the part right of x equals eight over onto the sheet.": "Your turn! A 12 by 12 sheet. Fold the part right of x = 8 over onto the sheet.",
+  "Then fold the part above y equals nine down onto the sheet.": "Then fold the part above y = 9 down onto the sheet.",
+  "Punch through all the layers at three spots: six, eight; then six, two; then three, four.": "Punch through all the layers at 3 spots: (6, 8), (6, 2), and (3, 4).",
+  "At six, eight, both flaps cover the spot: four layers. At six, two, only the right flap does: two layers.": "At (6, 8), both flaps cover the spot: 4 layers. At (6, 2), only the right flap does: 2 layers.",
+  "At three, four, no flap reaches. That's just one layer. Four plus two plus one makes...": "At (3, 4), no flap reaches. That's just 1 layer. 4 + 2 + 1 makes...",
+  "The holes at x equals two are five left. Copies would land at twelve, but the paper stops at ten.": "The holes at x = 2 are 5 left. Copies would land at 12, but the paper stops at 10."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two uneven folds, two punches. What will the open sheet look like?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. A ten by ten sheet lies on a grid, with one corner at zero, zero.",
+    "The part to the right of x equals seven is folded over onto the sheet.",
+    "Then the part above y equals six is folded down onto the sheet.",
+    "Holes are punched through all the layers, at two, three and at five, five.",
+    "After unfolding, how many holes are in the sheet? Two, three, four, five, or six?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So each punch goes through every layer of paper at that spot.",
+    "Our goal: count all the holes once the sheet is flat again."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-back",
+   "chapter": "Solution 1: unfold and mirror",
+   "lines": [
+    "Welcome back! Let's undo the folds, last one first. Each fold line works like a mirror.",
+    "Start with two holes: one at two, three, and one at five, five."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-up",
+   "lines": [
+    "Open the top part, along y equals six. Each hole gets a mirror copy above the line.",
+    "The hole at two, three is three below the line. So its copy is three above, at two, nine.",
+    "The hole at five, five is one below the line. So its copy is one above, at five, seven.",
+    "Both copies land on the paper, so now we have four holes."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-right",
+   "lines": [
+    "Next, open the right part, along x equals seven. The holes at x equals five are two left of the line.",
+    "So their copies are two right of it: nine, five and nine, seven.",
+    "The holes at x equals two are five left. Copies would land at twelve, but the paper stops at ten.",
+    "So nothing is copied there. Four holes, plus two more, makes...",
+    "Six holes!",
+    "That's choice E."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the layers",
+   "lines": [
+    "Here's a faster way. Each punch makes one hole for every layer it goes through. So count layers!",
+    "The right flap is three wide, so it covers from x equals four to seven.",
+    "The top flap is four tall, so it covers from y equals two to six.",
+    "At two, three, only the top flap covers the spot. That's two layers.",
+    "At five, five, both flaps cover it. The first fold makes two layers, and the second fold doubles them: four.",
+    "Two plus four is six again! Use this one when you only need the number of holes."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, two, counts the punches and forgets to unfold.",
+    "Choice B, three, unfolds the first hole into two, but counts the second hole only once.",
+    "Choice C, four, counts only the copies from the second hole, and forgets the first one.",
+    "Choice D, five, has all four copies of the second hole, but counts the first hole just once.",
+    "And don't double every hole at every fold. A flap only makes copies where it lands."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three punches",
+   "lines": [
+    "Your turn! A twelve by twelve sheet. Fold the part right of x equals eight over onto the sheet.",
+    "Then fold the part above y equals nine down onto the sheet.",
+    "Punch through all the layers at three spots: six, eight; then six, two; then three, four.",
+    "After unfolding, how many holes are there?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three punches: the answer",
+   "lines": [
+    "The right flap covers x from four to eight. The top flap covers y from six to nine.",
+    "At six, eight, both flaps cover the spot: four layers. At six, two, only the right flap does: two layers.",
+    "At three, four, no flap reaches. That's just one layer. Four plus two plus one makes...",
+    "Seven holes!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: each fold line is a mirror, but only where the flap covers the paper.",
+    "So count the layers under each punch, and add them up.",
+    "Grab some scrap paper and a hole punch, and test it. Have fun unfolding!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "title": "k² + 60 Is a Perfect Square | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Try k equals one: one plus sixty is sixty-one. That's not a perfect square, so one is out.": "Try k = 1: 1 + 60 = 61. That's not a perfect square, so 1 is out.",
+  "That's two k plus one, always odd. But sixty is even. So growing by one can't work.": "That's 2k + 1, always odd. But 60 is even. So growing by 1 can't work.",
+  "Now grow by two. Each strip has two k tiles, and the corner has four. Four k plus four is sixty.": "Now grow by 2. Each strip has 2k tiles, and the corner has 4. 4k + 4 = 60.",
+  "So four k is fifty-six, and k is fourteen.": "So 4k = 56, and k = 14.",
+  "Check it: fourteen squared is one hundred ninety-six. Add sixty: two hundred fifty-six, which is sixteen squared!": "Check it: 14² is 196. Add 60: 256, which is 16².",
+  "Grow by four: eight k plus sixteen is sixty. Then eight k is forty-four, but eight doesn't go into forty-four.": "Grow by 4: 8k + 16 = 60. Then 8k = 44, but 8 doesn't go into 44.",
+  "Grow by six: twelve k plus thirty-six is sixty. Then twelve k is twenty-four, and k equals two.": "Grow by 6: 12k + 36 = 60. Then 12k = 24, and k = 2.",
+  "Check: four plus sixty is sixty-four, and that's eight squared.": "Check: 4 + 60 = 64, and that's 8².",
+  "Here's a faster way. Call the bigger square m squared. Then m squared minus k squared is sixty.": "Here's a faster way. Call the bigger square m². Then m² − k² = 60.",
+  "A difference of squares factors: m minus k, times m plus k, is sixty.": "A difference of squares factors: (m − k) × (m + k) = 60.",
+  "So list the pairs: one and sixty, two and thirty, three and twenty, four and fifteen, five and twelve, six and ten.": "So list the pairs: 1 & 60, 2 & 30, 3 & 20, 4 & 15, 5 & 12, 6 & 10.",
+  "From m minus k up to m plus k is a jump of two k. That's even, so both factors are even, or both are odd.": "From m − k up to m + k is a jump of 2k. That's even, so both factors are even, or both are odd.",
+  "Only two and thirty, and six and ten, pass that test.": "Only 2 & 30, and 6 & 10, pass that test.",
+  "Half the jump is k. From two to thirty is twenty-eight, so k is fourteen. From six to ten is four, so k is two.": "Half the jump is k. From 2 to 30 is 28, so k = 14. From 6 to 10 is 4, so k = 2.",
+  "But take one and sixty. The jump is fifty-nine, and half of that isn't a whole number.": "But take 1 and 60. The jump is 59, and half of that isn't a whole number.",
+  "Your turn! For how many positive whole numbers k is k squared plus forty-five a perfect square?": "Your turn! For how many positive whole numbers k is k² + 45 a perfect square?",
+  "The factor pairs of forty-five are one and forty-five, three and fifteen, and five and nine.": "The factor pairs of 45 are 1 & 45, 3 & 15, and 5 & 9.",
+  "Half of each jump gives k: twenty-two, six, and two.": "Half of each jump gives k: 22, 6, and 2.",
+  "Check the last one: four plus forty-five is forty-nine, which is seven squared. So the count is…": "Check the last one: 4 + 45 = 49, which is 7². So the count is…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Take a square, and add sixty. Could it be a square again?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Pick a positive whole number k. Square it, and add sixty.",
+    "For how many values of k is the result a perfect square?",
+    "Is it one, two, three, four, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A perfect square is a whole number times itself, like twenty-five or forty-nine.",
+    "Try k equals one: one plus sixty is sixty-one. That's not a perfect square, so one is out.",
+    "So we're hunting for a pair of squares, exactly sixty apart."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "chapter": "Solution 1: grow the square",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Picture a square of tiles, k by k. We add sixty tiles, and want a bigger square.",
+    "Say each side grows by one. We need a strip of k tiles, another strip of k, and one corner tile.",
+    "That's two k plus one, always odd. But sixty is even. So growing by one can't work.",
+    "The same goes for three, five, and seven: two equal strips make an even number, and the corner is odd."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.5,
+   "lines": [
+    "Now grow by two. Each strip has two k tiles, and the corner has four. Four k plus four is sixty.",
+    "So four k is fifty-six, and k is fourteen.",
+    "Check it: fourteen squared is one hundred ninety-six. Add sixty: two hundred fifty-six, which is sixteen squared!"
+   ]
+  },
+  {
+   "id": "sol1-more",
+   "hold": 1.0,
+   "lines": [
+    "Grow by four: eight k plus sixteen is sixty. Then eight k is forty-four, but eight doesn't go into forty-four.",
+    "Grow by six: twelve k plus thirty-six is sixty. Then twelve k is twenty-four, and k equals two.",
+    "Check: four plus sixty is sixty-four, and that's eight squared.",
+    "Grow by eight, and the corner alone needs sixty-four tiles. We only have sixty, so we can stop.",
+    "So the number of values that work is…",
+    "Two values of k! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: factor pairs",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Call the bigger square m squared. Then m squared minus k squared is sixty.",
+    "A difference of squares factors: m minus k, times m plus k, is sixty.",
+    "So list the pairs: one and sixty, two and thirty, three and twenty, four and fifteen, five and twelve, six and ten.",
+    "From m minus k up to m plus k is a jump of two k. That's even, so both factors are even, or both are odd.",
+    "Only two and thirty, and six and ten, pass that test.",
+    "Half the jump is k. From two to thirty is twenty-eight, so k is fourteen. From six to ten is four, so k is two.",
+    "The same two values! Pick this way when the number you add has a short list of factor pairs."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, six, counts all six factor pairs of sixty.",
+    "But take one and sixty. The jump is fifty-nine, and half of that isn't a whole number.",
+    "Choice A, one, is what you'd get if you found the smaller k and stopped looking.",
+    "Choice D, four, is what you'd get if you let in negative two and negative fourteen. But k is positive.",
+    "And choice C, three, would need one more pair of matching factors. The full list has no more."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: add forty-five",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! For how many positive whole numbers k is k squared plus forty-five a perfect square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Add forty-five: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The factor pairs of forty-five are one and forty-five, three and fifteen, and five and nine.",
+    "All of those numbers are odd, so every pair passes the test this time.",
+    "Half of each jump gives k: twenty-two, six, and two.",
+    "Check the last one: four plus forty-five is forty-nine, which is seven squared. So the count is…",
+    "Three values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: a difference of two squares is a product of two factors.",
+    "List the factor pairs, and keep the ones that are both even or both odd.",
+    "Try your own number instead of sixty, and see how many squares you catch. Have fun!"
+   ]
+  }
+ ]
+}

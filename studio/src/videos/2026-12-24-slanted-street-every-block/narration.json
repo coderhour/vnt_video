@@ -1,0 +1,138 @@
+{
+ "title": "6 Blocks, 6 Diagonals: Count the Routes | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Right, up, or slanted: how many ways to cross these six blocks?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "This grid of streets is three blocks wide and two blocks tall. Every block has a diagonal street.",
+    "You can move only right, up, or diagonally up and to the right.",
+    "How many different routes go from A to B?",
+    "Is it ten, sixteen, twenty-two, twenty-five, or twenty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "At a corner, you may have three streets to choose from: right, up, or diagonal.",
+    "A diagonal takes you one right and one up in a single step. So some routes have fewer steps."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: add three neighbors",
+   "hold": 1.0,
+   "lines": [
+    "Welcome back! Let's write a number on every corner: the number of ways to reach it.",
+    "The bottom street can only be walked right, and the left street only up. So those are all ones.",
+    "Now take the corner one right and one up from A. How could your last step get there?",
+    "From the left, from below, or along the diagonal. That's three corners you could come from.",
+    "Each of those has a one. So add all three: one plus one plus one is three.",
+    "The next corner has three on its left, one below, and one down the diagonal. That makes five.",
+    "Then, at the end of this row, five plus one plus one is seven.",
+    "Now the top row. It starts with one, and then one plus three plus one is five.",
+    "Next: five on the left, five below, three on the diagonal. That's thirteen.",
+    "And at B: thirteen on the left, seven below, five on the diagonal. Altogether that's…",
+    "Twenty-five routes! That's Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the diagonals",
+   "hold": 0.8,
+   "lines": [
+    "Let's check it another way. Sort the routes by how many diagonals they use.",
+    "With no diagonals, you need three rights and two ups. Pick which two of the five steps go up.",
+    "Five times four is twenty, but that counts each pair twice. So there are ten routes.",
+    "One diagonal replaces a right and an up. That leaves two rights, one up, and the diagonal.",
+    "Four steps: four places for the diagonal, then three for the up. Four times three is twelve.",
+    "Two diagonals leave just one right. It can come first, second, or third: three routes.",
+    "Three diagonals would climb three blocks, and the grid is only two tall. So we can stop.",
+    "Ten plus twelve plus three is twenty-five again.",
+    "Adding neighbors is the safer way, since you can't forget a case."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, ten, counts only the routes with no diagonals at all.",
+    "Twenty-two is ten plus twelve. That's what you'd get if you missed the routes with two diagonals.",
+    "Sixteen is what you'd get if you added just one new route for each of the six diagonals.",
+    "But the first diagonal, the one from A, is already part of five routes.",
+    "Twenty-six is one too many. The three groups are complete, and they add up to one less."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one more row",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the grid is three blocks wide and three blocks tall.",
+    "Every block still has a diagonal street. With the same moves, how many routes go from A to B?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One more row: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Keep the corner numbers we have, and add one more row on top.",
+    "It starts with one. Then one plus five plus one is seven.",
+    "Next: seven on the left, thirteen below, five on the diagonal. That's twenty-five.",
+    "And at B: twenty-five on the left, twenty-five below, thirteen on the diagonal. Altogether that's…",
+    "Sixty-three routes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: add up the numbers on every corner you could have just come from.",
+    "Two ways in, add two numbers. Three ways in, add three. Keep on adding, and see you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "A diagonal takes you one right and one up in a single step. So some routes have fewer steps.": "A diagonal takes you 1 right and 1 up in a single step. So some routes have fewer steps.",
+  "Now take the corner one right and one up from A. How could your last step get there?": "Now take the corner 1 right and 1 up from A. How could your last step get there?",
+  "Each of those has a one. So add all three: one plus one plus one is three.": "Each of those has a 1. So add all 3: 1 plus 1 plus 1 is 3.",
+  "The next corner has three on its left, one below, and one down the diagonal. That makes five.": "The next corner has 3 on its left, 1 below, and 1 down the diagonal. That makes 5.",
+  "Then, at the end of this row, five plus one plus one is seven.": "Then, at the end of this row, 5 plus 1 plus 1 is 7.",
+  "Now the top row. It starts with one, and then one plus three plus one is five.": "Now the top row. It starts with 1, and then 1 plus 3 plus 1 is 5.",
+  "One diagonal replaces a right and an up. That leaves two rights, one up, and the diagonal.": "1 diagonal replaces a right and an up. That leaves 2 rights, 1 up, and the diagonal.",
+  "Two diagonals leave just one right. It can come first, second, or third: three routes.": "2 diagonals leave just 1 right. It can come first, second, or third: 3 routes.",
+  "Twenty-six is one too many. The three groups are complete, and they add up to one less.": "26 is 1 too many. The 3 groups are complete, and they add up to 1 less.",
+  "It starts with one. Then one plus five plus one is seven.": "It starts with 1. Then 1 plus 5 plus 1 is 7."
+ }
+}

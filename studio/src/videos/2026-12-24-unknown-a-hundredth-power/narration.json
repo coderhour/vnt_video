@@ -1,0 +1,146 @@
+{
+ "title": "A Mystery Number to the 100th Power | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "What is the remainder when a to the one hundredth is divided by seven?": "What is the remainder when a to the 100th is divided by 7?",
+  "Remember, a to the one hundredth means one hundred copies of a, multiplied together.": "Remember, a to the 100th means 100 copies of a, multiplied together.",
+  "Four! That's choice D.": "Four! That's choice D.",
+  "What is the remainder when b to the fiftieth is divided by nine?": "What is the remainder when b to the 50th is divided by 9?",
+  "Seven!": "Seven!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This number is a secret. Can we still find a remainder?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle about a mystery whole number, called a.",
+    "When a is divided by seven, the remainder is three.",
+    "What is the remainder when a to the one hundredth is divided by seven?",
+    "Is it one, two, three, four, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Remember, a to the one hundredth means one hundred copies of a, multiplied together.",
+    "We only want the leftover after dividing by seven. That's a whole number from zero to six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-swap",
+   "chapter": "Solution 1: a strip of remainders",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, a could be three, or ten, or seventeen. It's always some sevens, plus three.",
+    "When you multiply, every piece that has a seven in it leaves nothing. Only the threes matter.",
+    "Test it with ten. Ten times ten is one hundred, which is ninety-eight plus two. It leaves two.",
+    "And three times three is nine, which leaves two as well. So we can use three in place of a!"
+   ]
+  },
+  {
+   "id": "sol1-strip",
+   "hold": 0.6,
+   "lines": [
+    "Now build a strip of remainders, one for each power. Start with three.",
+    "For each next power, multiply the last remainder by three, then take out the sevens.",
+    "Three times three is nine, which leaves two. Two times three is six.",
+    "Six times three is eighteen, which leaves four. Four times three is twelve, which leaves five.",
+    "Five times three is fifteen, which leaves one. So the sixth power leaves one!",
+    "After a one, the next step is three again. So the strip repeats every six steps."
+   ]
+  },
+  {
+   "id": "sol1-laps",
+   "hold": 1.2,
+   "lines": [
+    "So split one hundred into laps of six. Sixteen laps make ninety-six, with four steps left.",
+    "Each full lap multiplies by one, which changes nothing. So go to the fourth spot on the strip.",
+    "Three, two, six, and then <short pause>",
+    "Four! That's choice D.",
+    "Careful: four steps left and remainder four match by luck. The strip gives the answer."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: make pairs first",
+   "hold": 0.8,
+   "lines": [
+    "Here's a shorter way. Pair up the copies of a. One hundred copies make fifty pairs.",
+    "Each pair leaves two, because three times three is nine. So now we have fifty twos to multiply.",
+    "Multiply three twos and you get eight, which leaves one. So every group of three twos disappears.",
+    "Fifty twos is sixteen groups of three, with two twos left over.",
+    "Two times two is four. Same answer!",
+    "When would you pick this one? When squaring gives you a smaller, friendlier remainder."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one, is what you'd get if one hundred were full laps of six. But four steps are left over.",
+    "Choice C, three, is the remainder of a by itself. It ignores the power.",
+    "Choice B, two, is what you'd get if you made laps of seven: one hundred leaves two, and spot two is two.",
+    "But seven is what we divide by. The strip repeats every six steps.",
+    "Choice E, six, is spot three on the strip. That's one step too early."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: divide by nine",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Another mystery whole number, b, leaves a remainder of four when it's divided by nine.",
+    "What is the remainder when b to the fiftieth is divided by nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Divide by nine: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Use four in place of b. Four times four is sixteen, which leaves seven.",
+    "Seven times four is twenty-eight, which leaves one. So this strip repeats every three steps.",
+    "Fifty is sixteen laps of three, plus two steps. So the remainder is in spot two: <short pause>",
+    "Seven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: before you multiply, you can swap each number for its own remainder.",
+    "Then look for the power that leaves one. The strip starts over from there.",
+    "Even a mystery number can't hide its remainder. Keep on sleuthing!"
+   ]
+  }
+ ]
+}

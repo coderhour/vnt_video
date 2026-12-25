@@ -1,0 +1,187 @@
+{
+ "title": "Color a Hexagon's 6 Triangles | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Red, blue or green: color this hexagon so that neighbors never match."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. Lines from the center cut a hexagon into six triangles.",
+    "Each triangle is red, blue or green. Regions that share a border must be different colors.",
+    "Regions that meet at only one point may be the same color. And not every color has to be used.",
+    "How many colorings are there? Forty-eight, sixty-four, sixty-six, ninety-six, or one hundred ninety-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's number the triangles one to six, going around. Each one shares a border with two others.",
+    "And triangle six sits right next to triangle one, too.",
+    "The hexagon stays still, so colorings that only match after a turn count separately."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: odd triangles first",
+   "hold": 0.5,
+   "lines": [
+    "Let's color triangles one, three and five first. They only meet at the center point, so they may match.",
+    "Then triangle two sits between one and three, four between three and five, and six between five and one."
+   ]
+  },
+  {
+   "id": "sol1-same",
+   "hold": 0.5,
+   "lines": [
+    "Case one: all three odd triangles are the same color. That's three ways.",
+    "Then each even triangle sits between two matching colors, so it has two colors to pick from.",
+    "Three times two times two times two makes twenty-four."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.5,
+   "lines": [
+    "Case two: the odd triangles use exactly two colors.",
+    "Repeated color: three ways. Other color: two. Which odd triangle gets it: three. That's eighteen.",
+    "Now one even triangle sits between matching colors: two choices. The other two have just one each.",
+    "Eighteen times two is thirty-six."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.5,
+   "lines": [
+    "Case three: all three odd triangles differ. That's three times two times one, six ways.",
+    "Every even triangle is stuck between two different colors, so it has one choice. Still six."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Add up the cases: twenty-four plus thirty-six plus six. That gives…",
+    "Sixty-six! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2-row",
+   "chapter": "Solution 2: cut the hexagon open",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Cut between triangles six and one, and unroll the hexagon into a row.",
+    "Triangle one has three choices, and each next one has two choices. Three times two to the fifth is ninety-six rows."
+   ]
+  },
+  {
+   "id": "sol2-glue",
+   "hold": 0.8,
+   "lines": [
+    "But in some rows, triangles six and one match. In the hexagon, they share a border. Not allowed!",
+    "How many? Glue the two matching triangles into one. That leaves a ring of five triangles!",
+    "So a ring of six equals a row of six, minus a ring of five."
+   ]
+  },
+  {
+   "id": "sol2-chain",
+   "hold": 1.2,
+   "lines": [
+    "Start small. Three triangles in a ring all touch, so three times two times one, six ways.",
+    "Ring of four: a row of four is three times two cubed, twenty-four. Minus six, that's eighteen.",
+    "Ring of five: a row of five is three times two to the fourth, forty-eight. Minus eighteen, that's thirty.",
+    "Ring of six: ninety-six minus thirty is…",
+    "Sixty-six again!"
+   ]
+  },
+  {
+   "id": "sol2-when",
+   "hold": 0.5,
+   "lines": [
+    "When would you pick this one? For more triangles, or an odd number, where cases get messy."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice D, ninety-six, treats the ring as a row, so triangle six could match triangle one.",
+    "Choice E, one hundred ninety-two, is what you'd get if you doubled once too often: three times two to the sixth.",
+    "Choice B, sixty-four: that's what you'd get if every triangle had two choices, even triangle one.",
+    "Choice A, forty-eight: that's what you'd get if the last triangle always had only one choice.",
+    "But triangle six has two choices whenever triangles one and five match."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: seven triangles",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now a shape with seven sides is cut into seven triangles, all meeting at its center.",
+    "Same three colors, same border rule. How many colorings are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Seven triangles: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Seven is odd, so triangles seven and one are both odd, and they touch. Odds first gets messy.",
+    "So cut it open. A row of seven is three times two to the sixth, one hundred ninety-two.",
+    "Rows with matching ends glue into a ring of six. We just counted those: sixty-six.",
+    "One hundred ninety-two minus sixty-six is…",
+    "One hundred twenty-six colorings!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Big idea: a ring is a row whose ends touch. Count the rows, then drop those with matching ends.",
+    "Now draw a hexagon and try a coloring yourself. May your neighbors never clash!"
+   ]
+  }
+ ],
+ "captions": {
+  "Sixty-six! That's choice C.": "66 colorings! That's choice C.",
+  "Let's number the triangles one to six, going around. Each one shares a border with two others.": "Let's number the triangles 1 to 6, going around. Each one shares a border with 2 others.",
+  "And triangle six sits right next to triangle one, too.": "And triangle 6 sits right next to triangle 1, too.",
+  "Then triangle two sits between one and three, four between three and five, and six between five and one.": "Then triangle 2 sits between 1 and 3, 4 between 3 and 5, and 6 between 5 and 1.",
+  "Case one: all three odd triangles are the same color. That's three ways.": "Case 1: all 3 odd triangles are the same color. That's 3 ways.",
+  "Here's another way. Cut between triangles six and one, and unroll the hexagon into a row.": "Here's another way. Cut between triangles 6 and 1, and unroll the hexagon into a row.",
+  "Triangle one has three choices, and each next one has two choices. Three times two to the fifth is ninety-six rows.": "Triangle 1 has 3 choices, and each next one has 2 choices. 3 times 2 to the fifth is 96 rows.",
+  "But in some rows, triangles six and one match. In the hexagon, they share a border. Not allowed!": "But in some rows, triangles 6 and 1 match. In the hexagon, they share a border. Not allowed!",
+  "Now the traps. Choice D, ninety-six, treats the ring as a row, so triangle six could match triangle one.": "Now the traps. Choice D, 96, treats the ring as a row, so triangle 6 could match triangle 1.",
+  "Choice B, sixty-four: that's what you'd get if every triangle had two choices, even triangle one.": "Choice B, 64: that's what you'd get if every triangle had 2 choices, even triangle 1.",
+  "But triangle six has two choices whenever triangles one and five match.": "But triangle 6 has 2 choices whenever triangles 1 and 5 match.",
+  "Seven is odd, so triangles seven and one are both odd, and they touch. Odds first gets messy.": "7 is odd, so triangles 7 and 1 are both odd, and they touch. Odds first gets messy."
+ }
+}

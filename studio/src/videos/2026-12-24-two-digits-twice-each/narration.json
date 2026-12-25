@@ -1,0 +1,151 @@
+{
+ "title": "3553, 8228, 6611: How Many Like These? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Look at three five five three. It uses two different digits, each exactly twice.": "Look at 3553. It uses two different digits, each exactly twice.",
+  "The order can change. Three three five five and five three three five count too.": "The order can change. 3355 and 5335 count too.",
+  "But three three three five is out. It has three threes and only one five.": "But 3335 is out. It has three 3s and only one 5.",
+  "Case one: no zero. Pick two digits from one to nine. Nine choices, then eight, makes seventy-two.": "Case 1: no zero. Pick two digits from 1 to 9. 9 choices, then 8, makes 72.",
+  "Now take one pair, say threes and fives. Where can the two threes go?": "Now take one pair, say 3s and 5s. Where can the two 3s go?",
+  "One three has four places, and the other has three left. That's twelve.": "One 3 has 4 places, and the other has 3 left. That's 12.",
+  "But the two threes look alike, so halve again: six orders. The fives fill the other places.": "But the two 3s look alike, so halve again: 6 orders. The 5s fill the other places.",
+  "Case two: with a zero. The other digit can be one through nine, so nine choices.": "Case 2: with a zero. The other digit can be 1 through 9, so 9 choices.",
+  "With fives, that's five five zero zero, five zero five zero, and five zero zero five. Three orders!": "With 5s, that's 5500, 5050, and 5005. Three orders!",
+  "Choice A, two hundred sixteen, leaves out every number with a zero, like five zero zero five.": "Choice A, 216, leaves out every number with a zero, like 5005.",
+  "But half of those start with zero. Zero five five zero is really just five hundred fifty.": "But half of those start with 0. 0550 is really just 550.",
+  "How many four-digit numbers use two different even digits, each exactly twice, like two eight eight two?": "How many four-digit numbers use two different even digits, each exactly twice, like 2882?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two pairs of digits, one four-digit number. How many can you build?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Look at three five five three. It uses two different digits, each exactly twice.",
+    "How many four-digit numbers use two different digits, each exactly twice?",
+    "Is it two hundred sixteen, two hundred forty-three, two hundred seventy, three hundred twenty-four, or three hundred seventy-eight?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The order can change. Three three five five and five three three five count too.",
+    "But three three three five is out. It has three threes and only one five."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-pairs",
+   "chapter": "Solution 1: zero or no zero",
+   "lines": [
+    "Welcome back! Zero is the tricky digit, because a number can't start with it.",
+    "So let's split into two cases: no zero, and with a zero.",
+    "Case one: no zero. Pick two digits from one to nine. Nine choices, then eight, makes seventy-two.",
+    "But three and five is the same pair as five and three. So cut that in half: thirty-six pairs."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-orders",
+   "lines": [
+    "Now take one pair, say threes and fives. Where can the two threes go?",
+    "One three has four places, and the other has three left. That's twelve.",
+    "But the two threes look alike, so halve again: six orders. The fives fill the other places.",
+    "Thirty-six pairs times six orders is two hundred sixteen numbers."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-zero",
+   "lines": [
+    "Case two: with a zero. The other digit can be one through nine, so nine choices.",
+    "Zero can't go first, so the other digit goes there. Its twin gets one of the last three places.",
+    "With fives, that's five five zero zero, five zero five zero, and five zero zero five. Three orders!",
+    "Nine times three is twenty-seven. So two hundred sixteen plus twenty-seven makes…",
+    "Two hundred forty-three numbers! Choice B."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: fill the first place",
+   "lines": [
+    "Here's a way with no cases. Start with the first digit. It can't be zero, so nine choices.",
+    "That digit needs a twin. The twin goes in one of the other three places.",
+    "The two places left get the other digit. It can be anything but the first digit, even zero.",
+    "Ten digits minus one is nine choices again.",
+    "Nine times three times nine is two hundred forty-three again!",
+    "When would you pick this one? When only the first place has a special rule."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, two hundred sixteen, leaves out every number with a zero, like five zero zero five.",
+    "Choice C, two hundred seventy, gives the zero pairs all six orders.",
+    "But half of those start with zero. Zero five five zero is really just five hundred fifty.",
+    "Choice D, three hundred twenty-four, is what you'd get if you gave the twin four places.",
+    "But the first digit already took one, so only three are left.",
+    "Choice E, three hundred seventy-eight, is too big. Even with every fake zero start, we only reach two hundred seventy."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: even digits only",
+   "lines": [
+    "Your turn! This time, both digits must be even. Remember, zero is even too.",
+    "How many four-digit numbers use two different even digits, each exactly twice, like two eight eight two?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Even digits only: the answer",
+   "lines": [
+    "There are five even digits: zero, two, four, six and eight.",
+    "The first digit can't be zero, so it has four choices. Its twin has three places.",
+    "The other digit can be any of the four even digits left, even zero. Four times three times four is…",
+    "Forty-eight numbers!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: when zero is one of the digits, check the first place on its own.",
+    "Split into cases, or fill that first place before the others.",
+    "Go match some socks, and I'll see you next time!"
+   ],
+   "hold": 1.0
+  }
+ ]
+}

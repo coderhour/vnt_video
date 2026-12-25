@@ -1,0 +1,133 @@
+{
+ "title": "Red, Blue, Red, Red… How Many Reds? | AMC 8 Patterns",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One red, one blue. Two red, two blue. This string keeps growing!": "1 red, 1 blue. 2 red, 2 blue. This string keeps growing!",
+  "One red, one blue, two red, two blue, three red, three blue, and so on.": "1 red, 1 blue, 2 red, 2 blue, 3 red, 3 blue, and so on.",
+  "Round one uses two beads, round two uses four, and round three uses six.": "Round 1 uses 2 beads, round 2 uses 4, and round 3 uses 6.",
+  "Add them up as you go: two, six, twelve. That's one times two, two times three, three times four.": "Add them up as you go: 2, 6, 12. That's 1 times 2, 2 times 3, 3 times 4."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One red, one blue. Two red, two blue. This string keeps growing!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Beads go on a string in this order.",
+    "One red, one blue, two red, two blue, three red, three blue, and so on.",
+    "Each color group is one bead longer than the last group of that color.",
+    "How many of the first two thousand twenty-six beads are red?",
+    "Is it nine hundred ninety, one thousand thirteen, one thousand thirty-five, one thousand thirty-six, or one thousand eighty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "We stop right at bead two thousand twenty-six, even if that's in the middle of a group.",
+    "So we need to find out where in the pattern the string stops."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-rounds",
+   "chapter": "Solution 1: full rounds first",
+   "lines": [
+    "Welcome back! Let's call a red group and the blue group after it one round.",
+    "Round one uses two beads, round two uses four, and round three uses six.",
+    "Add them up as you go: two, six, twelve. That's one times two, two times three, three times four.",
+    "Why? Stack the first three red groups like stairs: one, two, three. The blue groups make the same stairs.",
+    "Turn one upside down, and they fit together into a rectangle, three by four.",
+    "Each round makes it one bigger each way. So multiply the number of rounds by the next number."
+   ]
+  },
+  {
+   "id": "sol1-find",
+   "lines": [
+    "Now, how many full rounds fit in two thousand twenty-six beads?",
+    "Forty-five times forty-five is two thousand twenty-five, so let's try numbers near forty-five.",
+    "Forty-five times forty-six is two thousand seventy. Too many!",
+    "Forty-four times forty-five is one thousand nine hundred eighty. That fits, so forty-four rounds are full."
+   ]
+  },
+  {
+   "id": "sol1-left",
+   "lines": [
+    "In a full round, half the beads are red. Half of one thousand nine hundred eighty is nine hundred ninety.",
+    "Two thousand twenty-six minus one thousand nine hundred eighty leaves forty-six beads. They start round forty-five.",
+    "Round forty-five begins with forty-five reds. So the last bead is blue.",
+    "Nine hundred ninety plus forty-five is…",
+    "One thousand thirty-five reds! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: follow the lead",
+   "lines": [
+    "Here's a second way. Let's watch how far red is ahead of blue.",
+    "After forty-four full rounds, it's a tie.",
+    "Then come forty-five reds, so red is ahead by forty-five. One blue bead cuts that to forty-four.",
+    "Set those forty-four extra reds aside. The rest is half red and half blue.",
+    "Two thousand twenty-six minus forty-four is one thousand nine hundred eighty-two. Half is nine hundred ninety-one.",
+    "Put the forty-four back: nine hundred ninety-one plus forty-four is one thousand thirty-five again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, nine hundred ninety, counts only the full rounds. It leaves out the reds after them.",
+    "Choice B, one thousand thirteen, is half of all the beads. But red is ahead when the string stops.",
+    "Choice D, one thousand thirty-six, counts all forty-six leftover beads as red. The last one is blue.",
+    "Choice E, one thousand eighty-one, adds one more red group, with forty-six beads. We stop before that group."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! It's the same string, but now look at just the first one hundred beads.",
+    "How many of them are red?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Welcome back! Ten times eleven is one hundred ten. Too many!",
+    "Nine times ten is ninety, so nine rounds are full. Half of ninety is forty-five reds.",
+    "Ten beads are left. Round ten begins with ten reds, so all ten are red.",
+    "Forty-five plus ten is…",
+    "Fifty-five reds!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: find the last full round, count that part, then look closely at the leftovers.",
+    "Keep spotting patterns, and I'll see you next time!"
+   ]
+  }
+ ]
+}

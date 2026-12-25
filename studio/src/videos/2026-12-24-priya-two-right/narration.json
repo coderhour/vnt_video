@@ -1,0 +1,135 @@
+{
+ "title": "5 Guesses, At Least 2 Right: How Many Ways? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two hundred seventy plus ninety plus fifteen plus one is three hundred seventy-six again!": "270 plus 90 plus 15 plus 1 is 376 again!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "How many ways can one short quiz be filled in?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "An AMC 8-style puzzle: a quiz has five questions. Each has four choices, and exactly one is right.",
+    "Priya picks one choice for every question.",
+    "In how many ways can she answer so that at least two answers are right?",
+    "Is it two hundred forty-three, three hundred seventy-six, four hundred five, seven hundred, or seven hundred eighty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "One way means one full answer sheet, with five picks. Change any pick, and it's a new way.",
+    "At least two right means two, three, four or five right."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: take away the rest",
+   "lines": [
+    "Welcome back! First, count every answer sheet, good or bad.",
+    "Each of the five questions has four choices.",
+    "Four times four times four times four times four is one thousand twenty-four sheets.",
+    "At least two right covers four cases. The opposite covers only two: none right, or exactly one right.",
+    "So let's count those two, and take them away."
+   ]
+  },
+  {
+   "id": "sol1-none",
+   "lines": [
+    "None right: every question gets one of its three wrong choices.",
+    "Three times three times three times three times three is two hundred forty-three sheets."
+   ]
+  },
+  {
+   "id": "sol1-one",
+   "lines": [
+    "Exactly one right: which question is it? Five ways to pick it.",
+    "That question has one right choice. The other four are wrong, with three ways each.",
+    "Five times three times three times three times three is four hundred five sheets."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "Two hundred forty-three plus four hundred five is six hundred forty-eight sheets that don't count.",
+    "One thousand twenty-four minus six hundred forty-eight leaves…",
+    "Three hundred seventy-six ways! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the good sheets",
+   "lines": [
+    "Here's a second way: count the good sheets directly.",
+    "Exactly two right: pick the two questions. Five times four, halved, since order doesn't matter: ten.",
+    "The other three are wrong, three ways each. That's twenty-seven. Ten times twenty-seven is two hundred seventy.",
+    "Exactly three right: now pick the two WRONG ones. Ten pairs again, times three times three, is ninety.",
+    "Exactly four right: five places for the wrong one, times three wrong choices. Fifteen.",
+    "All five right: just one sheet. Now add up all four cases.",
+    "Two hundred seventy plus ninety plus fifteen plus one is three hundred seventy-six again!",
+    "Which way is better? Usually, counting the side with fewer cases."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice A, two hundred forty-three, counts only the sheets with no right answers.",
+    "Choice C, four hundred five, counts only the sheets with exactly one right answer.",
+    "Choice E, seven hundred eighty-one, removes the sheets with none right, but keeps the ones with one right.",
+    "Choice D, seven hundred, would mean only three hundred twenty-four sheets don't count.",
+    "But exactly one right already gives four hundred five of those. So seven hundred is too big."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now a quiz has four questions, each with three choices and exactly one right choice.",
+    "You pick one choice for every question. In how many ways can at least two answers be right?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Welcome back! All the sheets: three times three times three times three is eighty-one.",
+    "None right: two wrong choices each. Two times two times two times two is sixteen.",
+    "Exactly one right: four ways to pick it, times two times two times two. That's thirty-two.",
+    "Eighty-one minus sixteen minus thirty-two leaves…",
+    "Thirty-three ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: for at least two, remove the sheets with none right AND the sheets with one right.",
+    "Good luck on your next quiz. Bye for now!"
+   ]
+  }
+ ]
+}

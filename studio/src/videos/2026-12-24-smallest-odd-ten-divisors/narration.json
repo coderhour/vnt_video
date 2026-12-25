@@ -1,0 +1,145 @@
+{
+ "title": "The Smallest Odd Number With 10 Divisors | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Fifteen is odd, and it has four divisors. Let's find one with ten."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle.",
+    "What is the smallest odd positive integer with exactly ten positive divisors?",
+    "Choice A is two hundred forty-three, B is four hundred five, C is six hundred seventy-five,",
+    "Choice D is one thousand eight hundred seventy-five, and E is nineteen thousand six hundred eighty-three."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes into a number evenly. Six has four of them: one, two, three and six.",
+    "But six is even. Our number must be odd, so two can't go into it."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-recipe",
+   "chapter": "Solution 1: build it from primes",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Checking numbers one by one takes forever, so let's build one.",
+    "First, a recipe, using twenty-four.",
+    "Its divisors are one, two, three, four, six, eight, twelve and twenty-four. Eight in all!",
+    "In primes, twenty-four is two times two times two, times three.",
+    "A divisor uses zero, one, two or three of the twos: four options. The three is in or out: two options.",
+    "Four times two is eight! The recipe: add one to how many times each prime appears, then multiply."
+   ]
+  },
+  {
+   "id": "sol1-shapes",
+   "hold": 0.5,
+   "lines": [
+    "So each prime we use gives one of those plus-one numbers. Together, they must multiply to ten.",
+    "List every way, using numbers two or bigger: ten alone, or five times two. Just two shapes!",
+    "Ten alone means one prime used nine times. Five times two: one prime four times, another prime once."
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 1,
+   "lines": [
+    "Our number is odd, so the prime two is out. The smallest primes we can use are three and five.",
+    "Ten alone: even three to the ninth is nineteen thousand six hundred eighty-three. A giant!",
+    "Five times two: which prime gets the fourth power? Five to the fourth is already six hundred twenty-five.",
+    "Three to the fourth is only eighty-one. The other prime is at least five, so take eighty-one times five.",
+    "It's four hundred five. Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: test the choices in order",
+   "hold": 0.8,
+   "lines": [
+    "On test day, test the choices, smallest first. Divisors come in pairs, so list the pairs.",
+    "Two hundred forty-three is all threes: one, three, nine, twenty-seven, eighty-one and itself. Only six.",
+    "Four hundred five: one and four hundred five, three and one hundred thirty-five, five and eighty-one.",
+    "Then nine and forty-five, fifteen and twenty-seven. No other odd number up to nineteen goes in.",
+    "Twenty-one times twenty-one is already past four hundred five, so we can stop. Five pairs: ten divisors!",
+    "The choices go up in order, so the first one that works is the answer."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, two hundred forty-three, is three to the fifth. Five plus one is six divisors, not ten.",
+    "Choice C, six hundred seventy-five, is three cubed times five squared. Four times three is twelve divisors, not ten.",
+    "Choice D, one thousand eight hundred seventy-five, DOES have ten divisors. It's five to the fourth, times three.",
+    "But the big power went to the five. Give it to the three instead, and the number gets smaller.",
+    "Choice E is three to the ninth. It has ten divisors too, but it uses just one prime. Far too big."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: nine divisors",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the smallest odd positive integer with exactly NINE positive divisors?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine divisors: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Shapes for nine: nine alone, or three times three.",
+    "Nine alone means one prime used eight times. Three to the eighth is six thousand five hundred sixty-one.",
+    "Three times three means two different primes, each used twice. The smallest odd primes are three and five.",
+    "So that's three squared times five squared: nine times twenty-five.",
+    "The smaller one is...",
+    "It's two hundred twenty-five."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: write the divisor count as a product, with one plus-one number for each prime.",
+    "For an odd number, skip the two. Give big powers to small odd primes, then compare every shape.",
+    "Now find the smallest odd number with six divisors, all on your own. Happy hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "So that's three squared times five squared: nine times twenty-five.": "So that's 3 squared times 5 squared: 9 times 25.",
+  "Four times two is eight! The recipe: add one to how many times each prime appears, then multiply.": "4 times 2 is eight! The recipe: add one to how many times each prime appears, then multiply.",
+  "Your turn! What is the smallest odd positive integer with exactly NINE positive divisors?": "Your turn! What is the smallest odd positive integer with exactly 9 positive divisors?",
+  "Choice C, six hundred seventy-five, is three cubed times five squared. Four times three is twelve divisors, not ten.": "Choice C, 675, is 3 cubed times 5 squared. 4 times 3 is 12 divisors, not 10."
+ }
+}

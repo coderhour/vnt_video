@@ -1,0 +1,151 @@
+{
+ "title": "ABA + BAB = 1221: Which Digits Fit? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two mirror numbers trade digits, and their sum is a mirror, too."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The three-digit number A B A, plus the three-digit number B A B, equals one thousand two hundred twenty-one.",
+    "Each letter is a digit, different letters are different digits, and no number starts with zero.",
+    "How many values can A B A have? Six, seven, eight, nine, or ten?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "So the first number is A, B, A, and the second one is B, A, B. The same two digits build both.",
+    "We're counting how many different numbers A B A can be."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-columns",
+   "chapter": "Solution 1: column by column",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's add the way you do on paper, starting with the ones: A plus B.",
+    "The sum ends in one. Two digits add to eighteen at most, so A plus B is one or eleven.",
+    "Could it be one? Then one letter is zero. But both letters start a number, so neither can be zero.",
+    "So A plus B is eleven. Write one, carry one.",
+    "The tens: eleven again, plus the carried one, is twelve. Write two, carry one.",
+    "The hundreds: twelve again. That makes one thousand two hundred twenty-one, so it all fits!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.8,
+   "lines": [
+    "Now list the pairs that add to eleven. If A is one, B would be ten, and that's not a digit.",
+    "So start at two and nine. Then three and eight, four and seven, five and six.",
+    "Then the same pairs flipped: six and five, seven and four, eight and three, nine and two.",
+    "Eleven is odd, so A and B are never equal. Every pair follows the rules.",
+    "Each A gives its own number. So the number of values is <short pause>",
+    "Eight values!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: place value",
+   "hold": 0.8,
+   "lines": [
+    "Another way: use place value. A B A is one hundred one A's, plus ten B's.",
+    "And B A B is one hundred one B's, plus ten A's.",
+    "Put them together: one hundred eleven A's, and one hundred eleven B's.",
+    "So one hundred eleven, times the sum of the two digits, is one thousand two hundred twenty-one.",
+    "One hundred eleven times eleven is exactly that. So A plus B is eleven, in one step!",
+    "Then A goes from two to nine, and that's eight values again.",
+    "When would you pick this one? When the same letters show up in several places."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Nine is what you'd get if you counted A from one to nine. But when A is one, B would be ten.",
+    "Ten is what you'd get if you started A at zero. Then B would be eleven, and A B A would start with zero.",
+    "Seven is what you'd get if you did nine minus two. But two to nine, counting both ends, is eight numbers.",
+    "Six is what you'd get if you left out both ends, two and nine.",
+    "But the ends work: two hundred ninety-two plus nine hundred twenty-nine is one thousand two hundred twenty-one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new sum",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules, but now A B A plus B A B equals one thousand five hundred fifty-four.",
+    "How many values can A B A have now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A new sum: the answer",
+   "hold": 0.8,
+   "lines": [
+    "One thousand five hundred fifty-four is one hundred eleven times fourteen. So A plus B is fourteen.",
+    "The most B can be is nine, so A is at least five. That gives five, six, seven, eight or nine.",
+    "Careful! If A is seven, B is seven too. Different letters need different digits, so seven is out.",
+    "That leaves five, six, eight and nine. The number of values is <short pause>",
+    "Four values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: A B A plus B A B is one hundred eleven times the sum of the two digits.",
+    "Find that sum, then keep only the pairs that follow every rule.",
+    "Now go build a mirror sum of your own. Happy adding!"
+   ]
+  }
+ ],
+ "captions": {
+  "The three-digit number A B A, plus the three-digit number B A B, equals one thousand two hundred twenty-one.": "The three-digit number ABA, plus the three-digit number BAB, equals 1221.",
+  "Each letter is a digit, different letters are different digits, and no number starts with zero.": "Each letter is a digit, different letters are different digits, and no number starts with 0.",
+  "How many values can A B A have? Six, seven, eight, nine, or ten?": "How many values can ABA have? 6, 7, 8, 9, or 10?",
+  "We're counting how many different numbers A B A can be.": "We're counting how many different numbers ABA can be.",
+  "The sum ends in one. Two digits add to eighteen at most, so A plus B is one or eleven.": "The sum ends in 1. 2 digits add to 18 at most, so A plus B is 1 or 11.",
+  "Could it be one? Then one letter is zero. But both letters start a number, so neither can be zero.": "Could it be 1? Then one letter is 0. But both letters start a number, so neither can be 0.",
+  "So A plus B is eleven. Write one, carry one.": "So A plus B is 11. Write 1, carry 1.",
+  "The tens: eleven again, plus the carried one, is twelve. Write two, carry one.": "The tens: 11 again, plus the carried 1, is 12. Write 2, carry 1.",
+  "Now list the pairs that add to eleven. If A is one, B would be ten, and that's not a digit.": "Now list the pairs that add to 11. If A is 1, B would be 10, and that's not a digit.",
+  "Each A gives its own number. So the number of values is <short pause>": "Each A gives its own number. So the number of values is…",
+  "Another way: use place value. A B A is one hundred one A's, plus ten B's.": "Another way: use place value. ABA is 101 A's, plus 10 B's.",
+  "And B A B is one hundred one B's, plus ten A's.": "And BAB is 101 B's, plus 10 A's.",
+  "Nine is what you'd get if you counted A from one to nine. But when A is one, B would be ten.": "9 is what you'd get if you counted A from 1 to 9. But when A is 1, B would be 10.",
+  "Ten is what you'd get if you started A at zero. Then B would be eleven, and A B A would start with zero.": "10 is what you'd get if you started A at 0. Then B would be 11, and ABA would start with 0.",
+  "Your turn! Same rules, but now A B A plus B A B equals one thousand five hundred fifty-four.": "Your turn! Same rules, but now ABA plus BAB equals 1554.",
+  "How many values can A B A have now?": "How many values can ABA have now?",
+  "That leaves five, six, eight and nine. The number of values is <short pause>": "That leaves 5, 6, 8 and 9. The number of values is…",
+  "The big idea: A B A plus B A B is one hundred eleven times the sum of the two digits.": "The big idea: ABA plus BAB is 111 times the sum of the 2 digits."
+ }
+}

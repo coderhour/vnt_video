@@ -1,0 +1,152 @@
+{
+ "title": "3 Different Primes, Sum 50: How Many Sets?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Take away that two. The other two primes are odd, and they add to forty-eight.": "Take away that 2. The other two primes are odd, and they add to 48.",
+  "Thirty-six is even, so one prime is two. The other two add to thirty-four.": "36 is even, so one prime is 2. The other two add to 34.",
+  "A prime has exactly two factors, one and itself: two, three, five, seven, eleven, and so on.": "A prime has exactly 2 factors, 1 and itself: 2, 3, 5, 7, 11, and so on.",
+  "Five needs forty-three. Prime! Seven needs forty-one. Prime! Eleven needs thirty-seven. Prime!": "5 needs 43. Prime! 7 needs 41. Prime! 11 needs 37. Prime!",
+  "Odd numbers that add to forty-eight: one and forty-seven, three and forty-five, up to twenty-three and twenty-five.": "Odd numbers that add to 48: 1 and 47, 3 and 45, up to 23 and 25.",
+  "One isn't a prime, because it has only one factor. So one and forty-seven go too.": "1 isn't a prime, because it has only one factor. So 1 and 47 go too.",
+  "Choice E, ten, counts each pair in both orders. But two, five, forty-three and two, forty-three, five are the same set.": "Choice E, 10, counts each pair in both orders. But {2, 5, 43} and {2, 43, 5} are the same set.",
+  "Choice D, six, is what you'd get if you let one be a prime: one, two and forty-seven do add to fifty.": "Choice D, 6, is what you'd get if you let 1 be a prime: 1, 2 and 47 do add to 50.",
+  "The number two is the odd one out, because it's even! See you soon!": "The number 2 is the odd one out, because it's even! See you soon!",
+  "But fifty is even! So the three primes can't all be odd. One of them must be two.": "But 50 is even! So the 3 primes can't all be odd. One of them must be 2.",
+  "Eight minus two minus one is five again! Pick this way when testing primes one by one feels slow.": "8 minus 2 minus 1 is 5 again! Pick this way when testing primes one by one feels slow.",
+  "The big idea: three odd numbers add to an odd number. So for an even total, one prime must be two.": "The big idea: three odd numbers add to an odd number. So for an even total, one prime must be 2.",
+  "Why stop at fives? With no factor of three or five, the first odd number that splits is seven times seven. Forty-nine, too big!": "Why stop at 5s? With no 3 or 5 in it, the first odd number that splits is 7 × 7 = 49, too big."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three different primes add up to fifty. Can you catch every trio?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question: how many sets of three different prime numbers add up to fifty?",
+    "Is it three, four, five, six, or ten?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A prime has exactly two factors, one and itself: two, three, five, seven, eleven, and so on.",
+    "And a set has no order. Shuffle the same three primes, and it's still one set."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-odd",
+   "chapter": "Solution 1: odd or even?",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Testing every trio would take ages. So first, let's think odd and even.",
+    "Every prime except two is odd. An even number past two can be split by two, so it's not prime.",
+    "Now, what do three odd numbers make? Odd plus odd is even, and one more odd makes it odd.",
+    "But fifty is even! So the three primes can't all be odd. One of them must be two."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 0.6,
+   "lines": [
+    "Take away that two. The other two primes are odd, and they add to forty-eight.",
+    "Let's go through the smaller prime in order. It has to stay below twenty-four, half of forty-eight.",
+    "Three needs forty-five. That's five times nine, not prime.",
+    "Five needs forty-three. Prime! Seven needs forty-one. Prime! Eleven needs thirty-seven. Prime!",
+    "Thirteen needs thirty-five, five times seven. No good.",
+    "Seventeen needs thirty-one, and nineteen needs twenty-nine. Both work!",
+    "Twenty-three needs twenty-five, five times five. No. And that's the last prime below twenty-four."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Every pair that worked, together with two, makes one set. So the count is <short pause>",
+    "Five sets! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: cross out what fails",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way to find the pairs: write them all, then cross out.",
+    "Odd numbers that add to forty-eight: one and forty-seven, three and forty-five, up to twenty-three and twenty-five.",
+    "That's twelve pairs. Now cross out multiples of three.",
+    "Three divides forty-eight. So if three divides one partner, it divides the other one too.",
+    "Three is prime, but forty-five isn't. So three, nine, fifteen and twenty-one go. Eight pairs are left.",
+    "Next, multiples of five past five itself. Thirty-five knocks out thirteen, and twenty-five knocks out twenty-three.",
+    "One isn't a prime, because it has only one factor. So one and forty-seven go too.",
+    "Why stop at fives? With no factor of three or five, the first odd number that splits is seven times seven. Forty-nine, too big!",
+    "Eight minus two minus one is five again! Pick this way when testing primes one by one feels slow."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, ten, counts each pair in both orders. But two, five, forty-three and two, forty-three, five are the same set.",
+    "Choice D, six, is what you'd get if you let one be a prime: one, two and forty-seven do add to fifty.",
+    "Choice A, three, is what you'd get if you gave up when thirteen failed. Keep going!",
+    "Choice B, four, is what you'd get if you stopped at seventeen, and missed nineteen and twenty-nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: thirty-six",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many sets of three different prime numbers add up to thirty-six?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Thirty-six: the answer",
+   "hold": 1,
+   "lines": [
+    "Thirty-six is even, so one prime is two. The other two add to thirty-four.",
+    "Three and thirty-one work. So do five and twenty-nine, and eleven and twenty-three.",
+    "Seven needs twenty-seven, and thirteen needs twenty-one. Those aren't prime.",
+    "Seventeen needs another seventeen. But the primes must be different! So that leaves <short pause>",
+    "Three sets!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: three odd numbers add to an odd number. So for an even total, one prime must be two.",
+    "Then pair up the rest in order, and stop at the halfway point.",
+    "The number two is the odd one out, because it's even! See you soon!"
+   ]
+  }
+ ]
+}

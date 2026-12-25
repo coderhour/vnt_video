@@ -1,0 +1,161 @@
+{
+ "title": "3⁵ Fits Into How Many Factorials? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here, n factorial means one times two times three, all the way up to n.": "Here, n! means 1 × 2 × 3 × … × n.",
+  "For how many positive integers n from one to thirty": "For how many positive integers n from 1 to 30",
+  "Your turn! For how many positive integers n from one to forty": "Your turn! For how many positive integers n from 1 to 40",
+  "is n factorial divisible by three to the fifth?": "is n! divisible by 3⁵?",
+  "Three to the fifth means five threes, multiplied together.": "3⁵ means five 3s, multiplied together: 3 × 3 × 3 × 3 × 3.",
+  "So n factorial needs at least five threes inside it. Having more than five is fine.": "So n! needs at least five 3s inside it. Having more than five is fine.",
+  "Welcome back! Let's grow n factorial one number at a time, and watch for threes.": "Welcome back! Let's grow n! one number at a time, and watch for 3s.",
+  "Three brings the first three. Six is two times three, so it brings the second.": "3 brings the first 3. 6 = 2 × 3, so it brings the second.",
+  "Nine is three times three, so it brings TWO threes at once. Now we have four.": "9 = 3 × 3, so it brings TWO 3s at once. Now we have four.",
+  "Ten and eleven bring none. So eleven factorial still has only four threes.": "10 and 11 bring none. So 11! still has only four 3s.",
+  "Then twelve is four times three. That's the fifth three!": "Then 12 = 4 × 3. That's the fifth 3.",
+  "Can a three ever leave? No. Each step only multiplies by one more number.": "Can a 3 ever leave? No. Each step only multiplies by one more number.",
+  "Count both ends: thirty minus twelve, plus one, gives…": "Count both ends: 30 − 12 + 1 gives…",
+  "To count threes quickly, divide n by three and round down. That counts the multiples of three.": "To count 3s quickly, divide n by 3 and round down. That counts the multiples of 3.",
+  "Then divide n by nine and round down, because each multiple of nine brings a second three.": "Then divide n by 9 and round down, because each multiple of 9 brings a second 3.",
+  "For eleven, that's three plus one. Four threes, not enough.": "For 11, that's 3 + 1. Four 3s, not enough.",
+  "For twelve, it's four plus one. Five threes, just enough!": "For 12, it's 4 + 1. Five 3s, just enough!",
+  "Smaller factorials can't have more threes, so one through eleven all fail. That's eleven values.": "Smaller factorials can't have more 3s, so 1 through 11 all fail. That's 11 values.",
+  "Then the fifth three seems to come at fifteen, and thirty minus fifteen is fifteen. But nine brings two!": "Then the fifth 3 seems to come at 15, and 30 − 15 = 15. But 9 brings two!",
+  "Choice D, twenty, starts at eleven. But eleven factorial has only four threes.": "Choice D, 20, starts at 11. But 11! has only four 3s.",
+  "But five factorial is one hundred twenty, and it has just a single three inside.": "But 5! is 120, and it has just a single 3 inside.",
+  "is n factorial divisible by two to the eighth?": "is n! divisible by 2⁸?",
+  "Nine brings none. Then ten brings one more, and that's the eighth two!": "9 brings none. Then 10 brings one more, and that's the eighth 2.",
+  "So n runs from ten to forty. Forty minus ten, plus one, gives…": "So n runs from 10 to 40. 40 − 10 + 1 gives…",
+  "Choice A, fifteen, is what you'd get if you gave nine just one three, and forgot the plus one.": "Choice A, 15, is what you'd get if you gave 9 just one 3, and forgot the plus one.",
+  "Count the twos: the number two brings one, four brings two, and six brings one. Four so far.": "Count the 2s: the number 2 brings one, 4 brings two, and 6 brings one. Four so far.",
+  "Eight is two times two times two, so it brings three more. Now we have seven.": "8 = 2 × 2 × 2, so it brings three more. Now we have seven."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Thirty factorials line up for one test. How many pass?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here, n factorial means one times two times three, all the way up to n.",
+    "For how many positive integers n from one to thirty",
+    "is n factorial divisible by three to the fifth?",
+    "Is it fifteen, eighteen, nineteen, twenty, or twenty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Three to the fifth means five threes, multiplied together.",
+    "So n factorial needs at least five threes inside it. Having more than five is fine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "chapter": "Solution 1: Collect the threes",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's grow n factorial one number at a time, and watch for threes.",
+    "Three brings the first three. Six is two times three, so it brings the second.",
+    "Nine is three times three, so it brings TWO threes at once. Now we have four.",
+    "Ten and eleven bring none. So eleven factorial still has only four threes.",
+    "Then twelve is four times three. That's the fifth three!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Can a three ever leave? No. Each step only multiplies by one more number.",
+    "So twelve factorial passes, and so does every factorial after it, up to thirty.",
+    "Count both ends: thirty minus twelve, plus one, gives…",
+    "Nineteen values! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Count the ones that fail",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: count the values of n that fail, and take them away.",
+    "To count threes quickly, divide n by three and round down. That counts the multiples of three.",
+    "Then divide n by nine and round down, because each multiple of nine brings a second three.",
+    "For numbers below twenty-seven, that catches every three.",
+    "For eleven, that's three plus one. Four threes, not enough.",
+    "For twelve, it's four plus one. Five threes, just enough!",
+    "Smaller factorials can't have more threes, so one through eleven all fail. That's eleven values.",
+    "Thirty minus eleven is nineteen. Same answer!",
+    "When would you pick this one? When fewer values fail than pass."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, fifteen, is what you'd get if you gave nine just one three, and forgot the plus one.",
+    "Then the fifth three seems to come at fifteen, and thirty minus fifteen is fifteen. But nine brings two!",
+    "Choice B, eighteen, stops counting at twenty-nine. But thirty is in the range too.",
+    "Choice D, twenty, starts at eleven. But eleven factorial has only four threes.",
+    "Choice E, twenty-six, is what you'd get if you counted from five to thirty.",
+    "But five factorial is one hundred twenty, and it has just a single three inside."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: count the twos",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many positive integers n from one to forty",
+    "is n factorial divisible by two to the eighth?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Count the twos: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Count the twos: the number two brings one, four brings two, and six brings one. Four so far.",
+    "Eight is two times two times two, so it brings three more. Now we have seven.",
+    "Nine brings none. Then ten brings one more, and that's the eighth two!",
+    "So n runs from ten to forty. Forty minus ten, plus one, gives…",
+    "Thirty-one values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: find the first factorial with enough copies of the prime.",
+    "Every bigger one passes too, so count from there to the end, and include both ends.",
+    "Happy factoring, and see you next time!"
+   ]
+  }
+ ]
+}

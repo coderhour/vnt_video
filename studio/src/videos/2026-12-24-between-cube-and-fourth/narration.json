@@ -1,0 +1,164 @@
+{
+ "title": "n³ < 2ⁿ < n⁴: Which n Fit? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A cube, a power of two, a fourth power: who's in front?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question about three growing numbers.",
+    "For how many positive whole numbers n is n cubed less than two to the n, and two to the n less than n to the fourth?",
+    "Five, six, seven, eight, or nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So two to the n must land strictly between n cubed and n to the fourth. A tie doesn't count.",
+    "Try n equals three. Three cubed is twenty-seven, but two to the third is only eight. So three fails."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cube",
+   "chapter": "Solution 1: make a table",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, when does two to the n pass n cubed? Let's make a table.",
+    "At n equals one, two to the n is two. But one to the fourth is only one. So one fails.",
+    "From two to nine, the cube is ahead. At five, it's one hundred twenty-five against thirty-two.",
+    "At nine, it's seven hundred twenty-nine against five hundred twelve. The power of two is catching up.",
+    "At ten, the cube is one thousand, and two to the tenth is one thousand twenty-four. The power of two is in front!",
+    "It stays in front. Each step doubles the power of two, but the cube now grows by less than a third."
+   ]
+  },
+  {
+   "id": "sol1-fourth",
+   "hold": 1,
+   "lines": [
+    "Next, when does two to the n catch n to the fourth? At ten, the fourth power is ten thousand, far ahead.",
+    "Eleven, twelve, thirteen, and fourteen work too. The table shows the fourth power still ahead.",
+    "At fifteen, it's fifty thousand six hundred twenty-five against thirty-two thousand seven hundred sixty-eight. Still ahead.",
+    "At sixteen, both are sixty-five thousand five hundred thirty-six. An exact tie, so sixteen fails!",
+    "After that, two to the n doubles, but the fourth power grows by less than a third. So none fit again.",
+    "So n is ten, eleven, twelve, thirteen, fourteen, or fifteen. That makes…",
+    "Six numbers! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: step back from the tie",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Sixteen is two to the fourth.",
+    "So sixteen to the fourth is four of those multiplied together. That's sixteen twos, or two to the sixteenth.",
+    "So sixteen is an exact tie, with no big multiplying. Now step back, one number at a time.",
+    "Each step back cuts the power of two in half. But down to ten, the fourth power loses less than a third each time.",
+    "So the fourth power is ahead from fifteen down to ten. Above sixteen, the doubling wins, as before.",
+    "At ten, the power of two just beats the cube, one thousand twenty-four to one thousand. After that, it stays in front.",
+    "Step back to nine, and the power of two halves, but the cube loses less than a third. So the cube takes the lead.",
+    "One to eight are small enough to check by hand, and they all fail. So the list is ten to fifteen again.",
+    "When would you pick this one? When a number like sixteen is itself a power of two."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice C, seven, counts sixteen too. But sixteen is a tie, and a tie isn't less than.",
+    "Choice A, five, is what you'd get if you did fifteen minus ten. That misses one end: ten and fifteen both count.",
+    "Choice D, eight, is what you'd get if you counted two to nine, where two to the n is below n cubed. Wrong side!",
+    "Choice E, nine, is what you'd get if you counted one to nine, all the numbers before the list starts. Those all fail."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: square and cube",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many positive whole numbers n is n squared less than two to the n, and two to the n less than n cubed?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Square and cube: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Our table says two to the n is below n cubed only from two to nine. So only those can work.",
+    "Now compare with n squared. At two, both are four, a tie. At three, nine beats eight.",
+    "At four, both are sixteen. Another tie! At five, thirty-two beats twenty-five.",
+    "From five on, two to the n doubles, but the square grows by less than half. So it stays behind.",
+    "So n can be five, six, seven, eight, or nine.",
+    "Five numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: find where one growing number passes the other, and watch for exact ties.",
+    "Then count the list, with both ends.",
+    "Keep doubling, and see how far you get!"
+   ]
+  }
+ ],
+ "captions": {
+  "It stays in front. Each step doubles the power of two, but the cube now grows by less than a third.": "It stays in front. Each step doubles the power of 2, but the cube now grows by less than 1/3.",
+  "After that, two to the n doubles, but the fourth power grows by less than a third. So none fit again.": "After that, 2ⁿ doubles, but the fourth power grows by less than 1/3. So none fit again.",
+  "Each step back cuts the power of two in half. But down to ten, the fourth power loses less than a third each time.": "Each step back halves the power of 2. But down to 10, the fourth power loses less than 1/3.",
+  "Step back to nine, and the power of two halves, but the cube loses less than a third. So the cube takes the lead.": "Step back to 9: the power of 2 halves, but the cube loses less than 1/3. So the cube leads.",
+  "One to eight are small enough to check by hand, and they all fail. So the list is ten to fifteen again.": "1 to 8 are small enough to check by hand, and they all fail. So the list is 10 to 15 again.",
+  "Choice A, five, is what you'd get if you did fifteen minus ten. That misses one end: ten and fifteen both count.": "Choice A, 5, is what you'd get from 15 − 10. That misses one end: 10 and 15 both count.",
+  "Choice E, nine, is what you'd get if you counted one to nine, all the numbers before the list starts. Those all fail.": "Choice E, 9, is what you'd get if you counted 1 to 9, before the list starts. Those all fail.",
+  "At four, both are sixteen. Another tie! At five, thirty-two beats twenty-five.": "At 4, both are 16. Another tie! At 5, 32 beats 25.",
+  "From five on, two to the n doubles, but the square grows by less than half. So it stays behind.": "From 5 on, 2ⁿ doubles, but the square grows by less than half. So it stays behind.",
+  "Here's an AMC 8-style question about three growing numbers.": "Here's an AMC 8-style question about three growing numbers.",
+  "For how many positive whole numbers n is n cubed less than two to the n, and two to the n less than n to the fourth?": "For how many positive whole numbers n is n³ < 2ⁿ < n⁴?",
+  "So two to the n must land strictly between n cubed and n to the fourth. A tie doesn't count.": "So 2ⁿ must land strictly between n³ and n⁴. A tie doesn't count.",
+  "Try n equals three. Three cubed is twenty-seven, but two to the third is only eight. So three fails.": "Try n = 3. 3³ = 27, but 2³ is only 8. So 3 fails.",
+  "Welcome back! First, when does two to the n pass n cubed? Let's make a table.": "Welcome back! First, when does 2ⁿ pass n³? Let's make a table.",
+  "At n equals one, two to the n is two. But one to the fourth is only one. So one fails.": "At n = 1, 2ⁿ is 2. But 1⁴ is only 1. So 1 fails.",
+  "From two to nine, the cube is ahead. At five, it's one hundred twenty-five against thirty-two.": "From 2 to 9, the cube is ahead. At 5, it's 125 against 32.",
+  "At ten, the cube is one thousand, and two to the tenth is one thousand twenty-four. The power of two is in front!": "At 10, the cube is 1000, and 2¹⁰ = 1024. The power of 2 is in front!",
+  "Next, when does two to the n catch n to the fourth? At ten, the fourth power is ten thousand, far ahead.": "Next, when does 2ⁿ catch n⁴? At 10, the fourth power is 10,000, far ahead.",
+  "Eleven, twelve, thirteen, and fourteen work too. The table shows the fourth power still ahead.": "11, 12, 13, and 14 work too. The table shows the fourth power still ahead.",
+  "At fifteen, it's fifty thousand six hundred twenty-five against thirty-two thousand seven hundred sixty-eight. Still ahead.": "At 15, it's 50,625 against 32,768. Still ahead.",
+  "At sixteen, both are sixty-five thousand five hundred thirty-six. An exact tie, so sixteen fails!": "At 16, both are 65,536. An exact tie, so 16 fails!",
+  "Here's a faster way. Sixteen is two to the fourth.": "Here's a faster way. 16 = 2⁴.",
+  "So sixteen to the fourth is four of those multiplied together. That's sixteen twos, or two to the sixteenth.": "So 16⁴ is four of those multiplied together. That's sixteen 2s, or 2¹⁶.",
+  "When would you pick this one? When a number like sixteen is itself a power of two.": "When would you pick this one? When a number like 16 is itself a power of 2.",
+  "Choice D, eight, is what you'd get if you counted two to nine, where two to the n is below n cubed. Wrong side!": "Choice D, 8, is what you'd get if you counted 2 to 9, where 2ⁿ is below n³. Wrong side!",
+  "Your turn! For how many positive whole numbers n is n squared less than two to the n, and two to the n less than n cubed?": "Your turn! For how many positive whole numbers n is n² < 2ⁿ < n³?",
+  "Our table says two to the n is below n cubed only from two to nine. So only those can work.": "Our table says 2ⁿ is below n³ only from 2 to 9. So only those can work.",
+  "Now compare with n squared. At two, both are four, a tie. At three, nine beats eight.": "Now compare with n². At 2, both are 4, a tie. At 3, 9 beats 8.",
+  "At ten, the power of two just beats the cube, one thousand twenty-four to one thousand. After that, it stays in front.": "At 10, the power of 2 just beats the cube, 1024 to 1000. After that, it stays in front."
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "title": "9 Flips, 3 Heads, None Touching? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "What is the probability of getting exactly three heads, with no two heads next to each other?": "What is the probability of getting exactly 3 heads, with no two heads next to each other?",
+  "Our job: count the lists with exactly three heads, where no two heads touch.": "Our job: count the lists with exactly 3 heads, where no two heads touch.",
+  "But the heads look alike. The same three gaps can be picked in three times two times one, six orders.": "But the heads look alike. The same 3 gaps can be picked in 3 × 2 × 1, 6 orders.",
+  "Say it's flip three. The first head must be flip one. The last head can be flips five to nine.": "Say it's flip 3. The first head must be flip 1. The last head can be flips 5 to 9.",
+  "On flip five: three times three, nine. On flip six: four times two, eight. On seven: five times one, five.": "On flip 5: 3 × 3 = 9. On flip 6: 4 × 2 = 8. On 7: 5 × 1 = 5.",
+  "Five plus eight plus nine plus eight plus five is thirty-five. It matches!": "5 + 8 + 9 + 8 + 5 = 35. It matches!",
+  "Choice D, one over eight, is what you'd get if you looked at three flips only, and wanted all heads.": "Choice D, 1 over 8, is what you'd get if you looked at 3 flips only, and wanted all heads.",
+  "What is the probability of getting exactly four heads, with no two heads next to each other?": "What is the probability of getting exactly 4 heads, with no two heads next to each other?"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine coin flips. What's the chance of exactly three heads, none touching?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 1,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A fair coin is flipped nine times.",
+    "What is the probability of getting exactly three heads, with no two heads next to each other?",
+    "Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Nine flips, two results each: two to the ninth is five hundred twelve lists, all equally likely.",
+    "Our job: count the lists with exactly three heads, where no two heads touch."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-gaps",
+   "chapter": "Solution 1: tails first",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Three heads means six tails. Let's lay the six tails down first.",
+    "Now drop in the heads. They can go between two tails, or at either end of the row.",
+    "Six tails have five gaps between them. Add the two ends, and that's seven gaps.",
+    "Each gap holds one head at most, because two heads in the same gap would touch."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "So we pick three of the seven gaps. Seven choices, then six, then five: two hundred ten.",
+    "But the heads look alike. The same three gaps can be picked in three times two times one, six orders.",
+    "So divide two hundred ten by six, and we get…",
+    "Thirty-five good lists!",
+    "The probability is thirty-five over five hundred twelve. That's choice B.",
+    "Can we simplify? No. Thirty-five is odd, and five hundred twelve is made of twos only."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the middle head",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Make a list, sorted by where the middle head lands.",
+    "Say it's flip three. The first head must be flip one. The last head can be flips five to nine.",
+    "One choice times five choices: five lists.",
+    "Middle head on flip four: two choices before it, four choices after it. That's eight lists.",
+    "On flip five: three times three, nine. On flip six: four times two, eight. On seven: five times one, five.",
+    "Flip two is too early for a middle head, and flip eight is too late.",
+    "Five plus eight plus nine plus eight plus five is thirty-five. It matches!",
+    "When would you pick this one? With exactly three heads. For more heads, use the gaps."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, twenty-one over one hundred twenty-eight, picks any three of the nine flips.",
+    "That's eighty-four lists, but in many of them two heads touch.",
+    "Choice A, five over one hundred twenty-eight, uses six gaps, not seven. That gives just twenty lists.",
+    "Choice C, seven over sixty-four, uses eight gaps. That gives fifty-six lists.",
+    "So count with care: five gaps between the tails, plus two ends.",
+    "Choice D, one over eight, is what you'd get if you looked at three flips only, and wanted all heads.",
+    "But here we have nine flips, and the three heads can land in many places."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Flip a fair coin eight times.",
+    "What is the probability of getting exactly four heads, with no two heads next to each other?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Eight flips make two to the eighth, two hundred fifty-six lists.",
+    "Four heads means four tails. Four tails make five gaps: three between them, plus two ends.",
+    "Four heads fill four of the gaps, so one gap stays empty. It can be any of the five.",
+    "That's one good list for each empty gap, so the probability is…",
+    "Five over two hundred fifty-six. That's rare!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: lay the tails down first, then drop each head into its own gap.",
+    "Grab a coin, flip it nine times, and see what you get. Until next time!"
+   ]
+  }
+ ]
+}

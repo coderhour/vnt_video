@@ -1,0 +1,166 @@
+{
+ "title": "Five Fence Posts, Matching Ends | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Four times three times one times three is thirty-six ways.": "4 × 3 × 1 × 3 = 36 ways.",
+  "Four times three times two times two is forty-eight ways.": "4 × 3 × 2 × 2 = 48 ways.",
+  "Posts next to each other must be different colors. But the first and last must be the same color.": "Posts next to each other must be different colors. The first and last must be the same color.",
+  "How many ways can the posts be painted? Thirty-six, forty-eight, seventy-two, eighty-one, or eighty-four?": "How many ways can the posts be painted? 36, 48, 72, 81, or 84?",
+  "Second case: the third post is new, like red, blue, green. It can't match the first two, so two choices.": "Second case: the third post is new, like red, blue, green. Not the first two, so 2 choices.",
+  "A fence can't be in both cases, so we add: thirty-six plus forty-eight. That makes <short pause>": "A fence can't be in both cases, so we add: 36 + 48. That makes…",
+  "Four choices, then three, three and three. Four times three times three times three is one hundred eight.": "4 choices, then 3, 3 and 3: 4 × 3 × 3 × 3 = 108.",
+  "One hundred eight minus twenty-four is eighty-four. It matches!": "108 − 24 = 84. It matches!",
+  "Seventy-two is what you'd get if you gave the fourth post two choices every time: four times three times three times two.": "72 is what you'd get if you gave the fourth post 2 choices every time: 4 × 3 × 3 × 2.",
+  "Eighty-one is what you'd get if you gave each of the first four posts three choices: three times three times three times three.": "81 is what you'd get if you gave each of the first 4 posts 3 choices: 3 × 3 × 3 × 3.",
+  "First case: the third post matches the first. Six times five times one times five is one hundred fifty.": "First case: the third post matches the first. 6 × 5 × 1 × 5 = 150.",
+  "Second case: the third post is new. Six times five times four times four is four hundred eighty.": "Second case: the third post is new. 6 × 5 × 4 × 4 = 480.",
+  "One hundred fifty plus four hundred eighty makes <short pause>": "150 + 480 makes…",
+  "Or take away: six times five times five times five is seven hundred fifty. Minus six times five times four, one hundred twenty. Same total!": "Or take away: 6 × 5 × 5 × 5 = 750. Minus 6 × 5 × 4 = 120. Same total!",
+  "So the first three posts are all different, and the fourth copies the first. Four times three times two is twenty-four bad ones.": "The first 3 posts are all different; the 4th copies the first. 4 × 3 × 2 = 24 bad ones."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Five posts, four paints, and both ends match. How many ways?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Five fence posts stand in a row, each painted one of four colors.",
+    "Posts next to each other must be different colors. But the first and last must be the same color.",
+    "How many ways can the posts be painted? Thirty-six, forty-eight, seventy-two, eighty-one, or eighty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Colors can repeat, just never side by side. So red, blue, red, green, red is allowed.",
+    "But red, blue, red, blue, green is not. The first and last posts don't match.",
+    "And you don't have to use all four colors."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: split into two cases",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! The last post copies the first. So once four posts are painted, the fifth is set.",
+    "It's like bending the row into a ring of four, with the two ends as one post.",
+    "Let's paint from left to right. The first post has four choices.",
+    "The second post only has to differ from the first. That's three choices.",
+    "Skip ahead to the fourth post. It touches the third, and the fifth, which copies the first.",
+    "So it must differ from the third and the first. Are those two the same color? It depends!"
+   ]
+  },
+  {
+   "id": "sol1-case1",
+   "hold": 0.5,
+   "lines": [
+    "First case: the third post matches the first, like red, blue, red.",
+    "Then the third post has one choice. The fourth only dodges one color, so it gets three.",
+    "Four times three times one times three is thirty-six ways."
+   ]
+  },
+  {
+   "id": "sol1-case2",
+   "hold": 0.5,
+   "lines": [
+    "Second case: the third post is new, like red, blue, green. It can't match the first two, so two choices.",
+    "Now the fourth must dodge two different colors, red and green here. That leaves two choices.",
+    "Four times three times two times two is forty-eight ways."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "A fence can't be in both cases, so we add: thirty-six plus forty-eight. That makes <short pause>",
+    "Eighty-four ways! Choice E."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count, then take away",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. First, paint just four posts, and forget about the fifth.",
+    "Four choices, then three, three and three. Four times three times three times three is one hundred eight.",
+    "Now add the fifth post, a copy of the first. When does that break a rule?",
+    "Only when the fourth post matches the first. Then posts four and five match, side by side.",
+    "In those, the third post sits next to the fourth. So the third can't match the first either.",
+    "So the first three posts are all different, and the fourth copies the first. Four times three times two is twenty-four bad ones.",
+    "One hundred eight minus twenty-four is eighty-four. It matches!",
+    "When would you pick this? When one extra rule spoils an easy count. Count, then take away."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Thirty-six counts only the first case, where the third post matches the first.",
+    "Forty-eight counts only the second case, where the third post is new. You need both!",
+    "Seventy-two is what you'd get if you gave the fourth post two choices every time: four times three times three times two.",
+    "But when the third post matches the first, the fourth post has three choices, not two.",
+    "Eighty-one is what you'd get if you gave each of the first four posts three choices: three times three times three times three.",
+    "But the first post has nothing to dodge yet, so it gets all four."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: six colors",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Again, five posts stand in a row, but now there are six colors to pick from.",
+    "Same rules: neighbors differ, and the first and last posts match. How many ways are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six colors: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The fifth post copies the first again. So split on the third post.",
+    "First case: the third post matches the first. Six times five times one times five is one hundred fifty.",
+    "Second case: the third post is new. Six times five times four times four is four hundred eighty.",
+    "One hundred fifty plus four hundred eighty makes <short pause>",
+    "Six hundred thirty ways!",
+    "Or take away: six times five times five times five is seven hundred fifty. Minus six times five times four, one hundred twenty. Same total!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when the two ends must match, treat them as one post. The row becomes a ring.",
+    "Then split into two cases: does the third post match the first, or not?",
+    "Next time you pass a painted fence, check its two ends. See you at the next puzzle!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "title": "Squash a Giant Power | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Then one plus four is five. One digit left, so we stop.": "Then 1 plus 4 is 5. One digit left, so we stop.",
+  "Seven squared is forty-nine. Four plus nine is thirteen, and one plus three is four.": "7² is 49. 4 plus 9 is 13, and 1 plus 3 is 4.",
+  "Seven cubed is three hundred forty-three. Three plus four plus three is ten, and that squashes to one.": "7 cubed is 343. 3 plus 4 plus 3 is 10, and that squashes to 1.",
+  "Will seven, four, one keep repeating? Here's why it does. Ten is nine plus one. One hundred is ninety-nine plus one.": "Will 7, 4, 1 keep repeating? Here's why it does. 10 is 9 plus 1. 100 is 99 plus 1.",
+  "So take out nines, and each ten, hundred or thousand leaves just one. What's left is the digit sum.": "So take out nines, and each 10, 100 or 1000 leaves just 1. What's left is the digit sum.",
+  "The loop has three steps. Two thousand twenty-six is three times six hundred seventy-five, plus one.": "The loop has 3 steps. 2026 is 3 times 675, plus 1.",
+  "Seven!": "7.",
+  "Here's a shorter way, straight to remainders. Seven cubed, three hundred forty-three, is nine times thirty-eight, plus one.": "Here's a shorter way, straight to remainders. 7 cubed, 343, is 9 times 38, plus 1.",
+  "So a block of three sevens leaves remainder one.": "So a block of 3 sevens leaves remainder 1.",
+  "Multiply ones together, and you still have one. Then times the extra seven leaves remainder seven.": "Multiply ones together, and you still have 1. Then times the extra 7 leaves remainder 7.",
+  "The last digit standing has that same remainder, and from one to nine, only seven does. Seven again!": "The last digit standing has that same remainder, and from 1 to 9, only 7 does. 7 again!",
+  "Pick this way when some small power leaves remainder one.": "Pick this way when some small power leaves remainder 1.",
+  "One is what you'd get if you forgot the extra seven, and stopped after the full blocks.": "1 is what you'd get if you forgot the extra 7, and stopped after the full blocks.",
+  "Eight never shows up. The loop only has seven, four and one.": "8 never shows up. The loop only has 7, 4 and 1.",
+  "Squash the small powers: two, four, eight. Sixteen gives seven, thirty-two gives five, and sixty-four gives one.": "Squash the small powers: 2, 4, 8. 16 gives 7, 32 gives 5, and 64 gives 1.",
+  "Eight!": "8."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "This number has over one thousand seven hundred digits. Let's squash it!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Start with seven to the power two thousand twenty-six.",
+    "Add up its digits. Then add up the digits of that sum.",
+    "Keep going until one digit is left. What is that digit?",
+    "Is it one, four, seven, eight, or nine?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's try the rule on a small number, like eighty-six. Eight plus six is fourteen.",
+    "Then one plus four is five. One digit left, so we stop."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-play",
+   "chapter": "Solution 1: play it small",
+   "lines": [
+    "Welcome back! The giant number is too long to write out, so let's squash small powers of seven.",
+    "Seven to the first is just seven. It's already one digit.",
+    "Seven squared is forty-nine. Four plus nine is thirteen, and one plus three is four.",
+    "Seven cubed is three hundred forty-three. Three plus four plus three is ten, and that squashes to one.",
+    "The next power is two thousand four hundred one. Its digits add to seven. We're back at the start!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-why",
+   "lines": [
+    "Will seven, four, one keep repeating? Here's why it does. Ten is nine plus one. One hundred is ninety-nine plus one.",
+    "So take out nines, and each ten, hundred or thousand leaves just one. What's left is the digit sum.",
+    "That means squashing never changes the remainder when you divide by nine.",
+    "And each new remainder comes from the last one, times seven. Once seven comes back, the loop repeats."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "The loop has three steps. Two thousand twenty-six is three times six hundred seventy-five, plus one.",
+    "So after six hundred seventy-five full loops, we take one more step. That's the first digit in the loop…",
+    "Seven!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: blocks of three sevens",
+   "lines": [
+    "Here's a shorter way, straight to remainders. Seven cubed, three hundred forty-three, is nine times thirty-eight, plus one.",
+    "So a block of three sevens leaves remainder one.",
+    "Our power has six hundred seventy-five of those blocks, with one extra seven.",
+    "Multiply ones together, and you still have one. Then times the extra seven leaves remainder seven.",
+    "The last digit standing has that same remainder, and from one to nine, only seven does. Seven again!",
+    "Pick this way when some small power leaves remainder one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "One is what you'd get if you forgot the extra seven, and stopped after the full blocks.",
+    "Four is what you'd get if you used seven squared, the second step in the loop, not the first.",
+    "Nine is the ones digit of the giant number. But the ones digit isn't what's left after squashing.",
+    "And nine can't be left here: it needs a multiple of nine, and multiplying sevens never makes one.",
+    "Eight never shows up. The loop only has seven, four and one."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: powers of two",
+   "lines": [
+    "Your turn! Start with two to the power seventy-five.",
+    "Add the digits again and again until one digit is left. What is it?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and go for it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Squash the small powers: two, four, eight. Sixteen gives seven, thirty-two gives five, and sixty-four gives one.",
+    "Next, one hundred twenty-eight gives two, so the loop has six steps.",
+    "Seventy-five is six times twelve, plus three. So take the third step in the loop…",
+    "Eight!"
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: adding digits keeps the remainder when you divide by nine.",
+    "So find the loop of remainders, and see where the power lands.",
+    "Try squashing your phone number tonight. Until next time!"
+   ],
+   "hold": 1.0
+  }
+ ]
+}

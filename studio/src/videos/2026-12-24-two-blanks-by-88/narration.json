@@ -1,0 +1,154 @@
+{
+ "title": "Two Missing Digits, Divisible by 88 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's today's AMC 8-style puzzle. A five-digit number reads six, blank, three, blank, eight.": "Here's today's AMC 8-style puzzle. A five-digit number reads 6 _ 3 _ 8.",
+  "The first blank is the digit A, and the second blank is the digit B.": "The first blank is the digit a, and the second blank is the digit b.",
+  "Is it zero, one, two, three, or four?": "Is it 0, 1, 2, 3, or 4?",
+  "Here they read three, blank, eight. Three hundred twenty is a multiple of eight, so three hundred twenty-eight is too.": "Here they read 3 _ 8. 320 is a multiple of 8, so 328 is too.",
+  "Six, minus the first blank, plus three, minus the second blank, plus eight. That's seventeen minus both blanks.": "6 − a + 3 − b + 8. That's 17 minus both blanks.",
+  "Seventeen minus six is eleven, and seventeen minus seventeen is zero. Two digits can't pass eighteen, so the blanks add to six or seventeen.": "17 − 6 = 11, and 17 − 17 = 0. Two digits can't pass 18, so the blanks add to 6 or 17.",
+  "For six: zero and six, one and five, and so on, up to six and zero. That's seven pairs.": "For 6: 0 and 6, 1 and 5, and so on, up to 6 and 0. That's 7 pairs.",
+  "The test for eight keeps only a two or a six in the second blank. That leaves four and two, and zero and six.": "The test for 8 keeps only a 2 or a 6 in the second blank. That leaves 4 and 2, and 0 and 6.",
+  "The numbers are sixty-four thousand three hundred twenty-eight, and sixty thousand three hundred sixty-eight.": "The numbers are 64,328 and 60,368.",
+  "Eighty-eight times seven hundred thirty-one makes the first. Eighty-eight times six hundred eighty-six makes the second.": "88 × 731 makes the first. 88 × 686 makes the second.",
+  "Your turn! A five-digit number reads nine, blank, two, blank, two.": "Your turn! A five-digit number reads 9 _ 2 _ 2.",
+  "Test for eleven: nine plus two plus two is thirteen. So the blanks add to thirteen or to two.": "Test for 11: 9 + 2 + 2 = 13. So the blanks add to 13 or to 2."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two digits of this number got smudged. What could they be?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. A five-digit number reads six, blank, three, blank, eight.",
+    "The first blank is the digit A, and the second blank is the digit B.",
+    "For how many pairs of digits is the number divisible by eighty-eight?",
+    "Is it zero, one, two, three, or four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A digit is anything from zero to nine, and the two blanks may match.",
+    "We're counting pairs: one digit for each blank, so that eighty-eight divides the number evenly."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: the eight test first",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Eighty-eight is eight times eleven, and those two share no factor bigger than one.",
+    "So a number is divisible by eighty-eight exactly when it passes two tests: one for eight, and one for eleven."
+   ]
+  },
+  {
+   "id": "sol1-eight",
+   "hold": 0.6,
+   "lines": [
+    "Start with eight. One thousand is eight times one hundred twenty-five, so only the last three digits matter.",
+    "Here they read three, blank, eight. Three hundred twenty is a multiple of eight, so three hundred twenty-eight is too.",
+    "Multiples of eight end in eight once every forty. So the next is three hundred sixty-eight.",
+    "The one after is four hundred eight, too high. The one before was two hundred eighty-eight, too low.",
+    "So the second blank is two or six."
+   ]
+  },
+  {
+   "id": "sol1-eleven",
+   "hold": 1.2,
+   "lines": [
+    "Now eleven. Take turns: add a digit, subtract the next. We need zero or a multiple of eleven.",
+    "Six, minus the first blank, plus three, minus the second blank, plus eight. That's seventeen minus both blanks.",
+    "Seventeen minus six is eleven, and seventeen minus seventeen is zero. Two digits can't pass eighteen, so the blanks add to six or seventeen.",
+    "If the second blank is two, the first is four. Fifteen would be too big for a digit.",
+    "If the second blank is six, the first is zero. Eleven would be too big for a digit.",
+    "So how many pairs work?",
+    "Two pairs! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the eleven test first",
+   "hold": 0.8,
+   "lines": [
+    "Let's flip the order, and check. The blanks add to six or seventeen, so we can list the pairs.",
+    "For six: zero and six, one and five, and so on, up to six and zero. That's seven pairs.",
+    "For seventeen: eight and nine, or nine and eight. So there are nine pairs in all.",
+    "The test for eight keeps only a two or a six in the second blank. That leaves four and two, and zero and six.",
+    "The numbers are sixty-four thousand three hundred twenty-eight, and sixty thousand three hundred sixty-eight.",
+    "Eighty-eight times seven hundred thirty-one makes the first. Eighty-eight times six hundred eighty-six makes the second.",
+    "When would you pick this one? To double-check. For speed, use the stricter test first."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice B, one, is what you'd get if you found the two for the second blank, and missed the six.",
+    "Choice A, zero, is what you'd get if the test for eleven had to give exactly zero. Eleven is fine too!",
+    "Choice E, four, is what you'd get if you kept all four first blanks we tried, even fifteen and eleven.",
+    "But one blank holds one digit, so nothing past nine fits.",
+    "Choice D, three, can't happen. The second blank has two options, and each allows just one first blank."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: two new blanks",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A five-digit number reads nine, blank, two, blank, two.",
+    "For how many pairs of digits is it divisible by eighty-eight?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two new blanks: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Test for eight: only two hundred thirty-two and two hundred seventy-two work. So the second blank is three or seven.",
+    "Test for eleven: nine plus two plus two is thirteen. So the blanks add to thirteen or to two.",
+    "With a three, the first blank would be ten, or less than zero. No digit works!",
+    "With a seven, the first blank is six. So in the end, we get <short pause>",
+    "Just one pair!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split eighty-eight into eight and eleven, and use one test at a time.",
+    "The test for eight narrows one blank. Then the test for eleven finds the other.",
+    "Next time a price tag is smudged, you know which tests to try. Happy detecting!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "title": "Which 2-Digit Numbers Tie Their Double? | AMC 8 Digits",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Double a number, then compare digit sums. When is it a tie?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question. S of n means the sum of the digits of n.",
+    "For how many two-digit numbers n is S of n equal to S of two n?",
+    "Is it one, nine, ten, eleven, or eighteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's test twenty-three. Two plus three is five.",
+    "Its double is forty-six, and four plus six is ten. Five and ten: no tie."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-digit",
+   "chapter": "Solution 1: count the carries",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! A small digit, zero to four, doubles to a single digit. Four becomes eight.",
+    "A big digit, five to nine, doubles to two digits. Seven becomes fourteen.",
+    "The ten in fourteen carries over as a one. Ten became one, so the digit sum drops by nine.",
+    "A carry never starts another one: each place shows at most eight, and eight plus one is nine."
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "hold": 0.6,
+   "lines": [
+    "So the digit sum of two n is twice the digit sum of n, minus nine for each big digit.",
+    "Test it on thirty-eight. Its digit sum is eleven, with one big digit. Twenty-two minus nine is thirteen.",
+    "And thirty-eight doubles to seventy-six. Seven plus six is thirteen. It works!",
+    "For a tie, twice the digit sum, minus the nines, must equal the digit sum itself.",
+    "Take one digit sum away from each side. The digit sum must be nine times the number of big digits."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Zero big digits would need a digit sum of zero. Impossible! So n has one or two big digits.",
+    "One big digit: the digits add to nine. Eighteen, twenty-seven, and so on, up to ninety: nine numbers.",
+    "Do they all have just one big digit? Yes: two small ones reach only eight, and two big ones at least ten.",
+    "Two big digits: they must add to eighteen. Only ninety-nine does that. Nine plus one more makes <short pause>",
+    "Ten numbers! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: remainders by nine",
+   "hold": 0.8,
+   "lines": [
+    "Another way starts from nine. A number and its digit sum leave the same remainder when divided by nine.",
+    "That's because ten and one hundred are each a multiple of nine, plus one.",
+    "So if n and two n tie, they leave the same remainder. Their difference, n itself, is a multiple of nine!",
+    "The two-digit ones run from two nines, eighteen, to eleven nines, ninety-nine. That's ten numbers to check.",
+    "Eighteen, up to ninety, all have digit sum nine. Their doubles, thirty-six up to one hundred eighty, do too.",
+    "And ninety-nine doubles to one hundred ninety-eight: eighteen and eighteen. All ten work!",
+    "When would you pick this one? When a question compares digit sums, think nine first."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, nine, is what you'd get if you left out ninety-nine. Its digit sum is eighteen, but it still ties.",
+    "Choice D, eleven, is what you'd get if you counted nine as well. It ties with eighteen, but it has only one digit.",
+    "Choice E, eighteen, is the smallest number that ties. But the question asks how many there are.",
+    "Choice A, one, is too few. Eighteen ties, and so does twenty-seven."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three less",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many two-digit numbers n",
+    "is the digit sum of two n exactly three LESS than the digit sum of n?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three less: the answer",
+   "hold": 1,
+   "lines": [
+    "Use the rule. Twice the digit sum, minus the nines, must equal the digit sum minus three.",
+    "So the digit sum is nine times the number of big digits, minus three. For one or two, that's six or fifteen.",
+    "One big digit, adding to six: fifteen, fifty-one and sixty. The others, like thirty-three, are all small.",
+    "Two big digits, adding to fifteen: sixty-nine, seventy-eight, eighty-seven and ninety-six.",
+    "Three numbers plus four numbers makes <short pause>",
+    "Seven numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Big idea: each carry costs the digit sum nine. So a digit-sum puzzle becomes a count of big digits.",
+    "Keep doubling, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style question. S of n means the sum of the digits of n.": "Today's AMC 8-style question. S(n) means the sum of the digits of n.",
+  "For how many two-digit numbers n is S of n equal to S of two n?": "For how many two-digit numbers n is S(n) = S(2n)?",
+  "Is it one, nine, ten, eleven, or eighteen?": "Is it 1, 9, 10, 11, or 18?",
+  "Its double is forty-six, and four plus six is ten. Five and ten: no tie.": "Its double is 46, and 4 + 6 = 10. Five and ten: no tie.",
+  "Welcome back! A small digit, zero to four, doubles to a single digit. Four becomes eight.": "Welcome back! A small digit, 0 to 4, doubles to a single digit. 4 becomes 8.",
+  "The ten in fourteen carries over as a one. Ten became one, so the digit sum drops by nine.": "The 10 in 14 carries over as a 1. Ten became one, so the digit sum drops by 9.",
+  "A carry never starts another one: each place shows at most eight, and eight plus one is nine.": "A carry never starts another one: each place shows at most 8, and 8 + 1 = 9.",
+  "So the digit sum of two n is twice the digit sum of n, minus nine for each big digit.": "So the digit sum of 2n is twice the digit sum of n, minus 9 for each big digit.",
+  "Test it on thirty-eight. Its digit sum is eleven, with one big digit. Twenty-two minus nine is thirteen.": "Test it on 38. Its digit sum is 11, with one big digit. 22 − 9 = 13.",
+  "Take one digit sum away from each side. The digit sum must be nine times the number of big digits.": "Take one digit sum away from each side. The digit sum must be 9 × the number of big digits.",
+  "Zero big digits would need a digit sum of zero. Impossible! So n has one or two big digits.": "Zero big digits would need a digit sum of 0. Impossible! So n has one or two big digits.",
+  "One big digit: the digits add to nine. Eighteen, twenty-seven, and so on, up to ninety: nine numbers.": "One big digit: the digits add to 9. That's 18, 27, and so on, up to 90: nine numbers.",
+  "Do they all have just one big digit? Yes: two small ones reach only eight, and two big ones at least ten.": "All with just one big digit? Yes: two small ones reach only 8, two big ones at least 10.",
+  "Two big digits: they must add to eighteen. Only ninety-nine does that. Nine plus one more makes <short pause>": "Two big digits: they must add to 18. Only 99 does that. Nine plus one more makes…",
+  "Another way starts from nine. A number and its digit sum leave the same remainder when divided by nine.": "Now start from 9. A number and its digit sum leave the same remainder when divided by 9.",
+  "That's because ten and one hundred are each a multiple of nine, plus one.": "That's because 10 and 100 are each a multiple of 9, plus 1.",
+  "So if n and two n tie, they leave the same remainder. Their difference, n itself, is a multiple of nine!": "So if n and 2n tie, their remainders match. Their difference, n itself, is a multiple of 9.",
+  "The two-digit ones run from two nines, eighteen, to eleven nines, ninety-nine. That's ten numbers to check.": "The two-digit ones run from 2 × 9 = 18 to 11 × 9 = 99. That's 10 numbers to check.",
+  "Eighteen, up to ninety, all have digit sum nine. Their doubles, thirty-six up to one hundred eighty, do too.": "18, 27, … up to 90 all have digit sum 9. Their doubles, 36, 54, … up to 180, do too.",
+  "Choice D, eleven, is what you'd get if you counted nine as well. It ties with eighteen, but it has only one digit.": "Choice D, 11, is what you'd get if you counted 9 too. It ties with 18, but has only one digit.",
+  "Choice A, one, is too few. Eighteen ties, and so does twenty-seven.": "Choice A, 1, is too few. 18 ties, and so does 27.",
+  "is the digit sum of two n exactly three LESS than the digit sum of n?": "is the digit sum of 2n exactly 3 LESS than the digit sum of n?",
+  "One big digit, adding to six: fifteen, fifty-one and sixty. The others, like thirty-three, are all small.": "One big digit, adding to 6: 15, 51 and 60. The others, like 33, are all small.",
+  "Two big digits, adding to fifteen: sixty-nine, seventy-eight, eighty-seven and ninety-six.": "Two big digits, adding to 15: 69, 78, 87 and 96.",
+  "Three numbers plus four numbers makes <short pause>": "Three numbers plus four numbers makes…",
+  "Big idea: each carry costs the digit sum nine. So a digit-sum puzzle becomes a count of big digits.": "Big idea: each carry costs the digit sum 9. So the puzzle becomes a count of big digits.",
+  "So the digit sum is nine times the number of big digits, minus three. For one or two, that's six or fifteen.": "So the digit sum is 9 × the number of big digits, minus 3. For one or two, that's 6 or 15."
+ }
+}

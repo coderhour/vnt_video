@@ -1,0 +1,159 @@
+{
+ "title": "1,000 Raffle Tickets: How Many Win? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Raffle tickets are numbered from one to one thousand.": "Raffle tickets are numbered from 1 to 1000.",
+  "A ticket wins if its number leaves a remainder of one when divided by twelve,": "A ticket wins if its number leaves a remainder of 1 when divided by 12,",
+  "Try ticket thirteen. It's twelve plus one, and neither five nor seven divides it. It wins!": "Try ticket 13. It's 12 plus 1, and neither 5 nor 7 divides it. It wins!",
+  "Ticket twenty-five is two twelves plus one, but five divides it. No prize.": "Ticket 25 is 2 twelves plus 1, but 5 divides it. No prize.",
+  "Thirty-five, minus seven, minus five, plus one: twenty-four winners in each block.": "35, minus 7, minus 5, plus 1: 24 winners in each block.",
+  "Your turn! Tickets go from one to three hundred. A winner leaves a remainder of two when divided by nine,": "Your turn! Tickets go from 1 to 300. A winner leaves a remainder of 2 when divided by 9,",
+  "Welcome back! First, list the tickets that pass the twelve test. Ticket one does: zero twelves, remainder one.": "Welcome back! First, list the tickets that pass the 12 test. Ticket 1 does: 0 twelves, remainder 1.",
+  "To keep both rules, the jump must be a multiple of twelve and a multiple of five. The smallest is sixty.": "To keep both rules, the jump must be a multiple of 12 and a multiple of 5. The smallest is 60.",
+  "Second way. A jump of sixty is five steps along our list. A jump of eighty-four is seven steps.": "Second way. A jump of 60 is 5 steps along our list. A jump of 84 is 7 steps.",
+  "So five divides every fifth ticket on the list, and seven divides every seventh.": "So 5 divides every fifth ticket on the list, and 7 divides every seventh.",
+  "The pattern repeats every thirty-five tickets: seven multiples of five, five multiples of seven, one in both.": "The pattern repeats every 35 tickets: 7 multiples of 5, 5 multiples of 7, 1 in both.",
+  "The last fourteen start the pattern again. Multiples of five sit in places three, eight and thirteen.": "The last 14 start the pattern again. Multiples of 5 sit in places 3, 8 and 13.",
+  "Multiples of seven sit in places five and twelve. Fourteen, minus three, minus two: nine win.": "Multiples of 7 sit in places 5 and 12. 14, minus 3, minus 2: 9 win."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One thousand raffle tickets, three rules. Is yours a winner?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Raffle tickets are numbered from one to one thousand.",
+    "A ticket wins if its number leaves a remainder of one when divided by twelve,",
+    "is not a multiple of five, and is not a multiple of seven. How many tickets win?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Try ticket thirteen. It's twelve plus one, and neither five nor seven divides it. It wins!",
+    "Ticket twenty-five is two twelves plus one, but five divides it. No prize."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: remove, then repair",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, list the tickets that pass the twelve test. Ticket one does: zero twelves, remainder one.",
+    "Then keep adding twelve: one, thirteen, twenty-five, thirty-seven, and so on.",
+    "Eighty-three jumps of twelve land on nine hundred ninety-seven. One more jump goes past one thousand.",
+    "Eighty-three jumps, plus the starting ticket: eighty-four tickets on our list."
+   ]
+  },
+  {
+   "id": "sol1-remove",
+   "hold": 0.5,
+   "lines": [
+    "Now remove the multiples of five. The first one on our list is twenty-five.",
+    "To keep both rules, the jump must be a multiple of twelve and a multiple of five. The smallest is sixty.",
+    "Twenty-five, eighty-five, up to nine hundred eighty-five. Sixteen jumps, so seventeen tickets.",
+    "Same idea for seven. The first is forty-nine, and the jump is twelve times seven, eighty-four.",
+    "Forty-nine, one hundred thirty-three, up to nine hundred seventy-three. Eleven jumps, so twelve tickets."
+   ]
+  },
+  {
+   "id": "sol1-repair",
+   "hold": 1,
+   "lines": [
+    "But if five AND seven both divide a ticket, we removed it twice. We have to put it back once.",
+    "Scan the fives for the first one that seven divides: three hundred eighty-five.",
+    "The next is twelve times five times seven later, four hundred twenty more: eight hundred five. Another jump is too far.",
+    "Eighty-four, minus seventeen, minus twelve, plus two, is…",
+    "Fifty-seven winning tickets! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2-block",
+   "chapter": "Solution 2: blocks of 35",
+   "hold": 0.5,
+   "lines": [
+    "Second way. A jump of sixty is five steps along our list. A jump of eighty-four is seven steps.",
+    "So five divides every fifth ticket on the list, and seven divides every seventh.",
+    "The pattern repeats every thirty-five tickets: seven multiples of five, five multiples of seven, one in both.",
+    "Thirty-five, minus seven, minus five, plus one: twenty-four winners in each block."
+   ]
+  },
+  {
+   "id": "sol2-rest",
+   "hold": 0.5,
+   "lines": [
+    "Eighty-four tickets make two blocks, with fourteen left over. Two blocks give forty-eight winners.",
+    "The last fourteen start the pattern again. Multiples of five sit in places three, eight and thirteen.",
+    "Multiples of seven sit in places five and twelve. Fourteen, minus three, minus two: nine win.",
+    "Forty-eight plus nine is fifty-seven again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, fifty-five, forgets to put back the two tickets that were removed twice.",
+    "Choice C, sixty-seven, removes only the multiples of five and skips the sevens.",
+    "Choice D, seventy-two, is what you'd get if you removed only the multiples of seven.",
+    "Choice E, eighty-four, stops after the twelve test and forgets the other two rules."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Tickets go from one to three hundred. A winner leaves a remainder of two when divided by nine,",
+    "is not a multiple of four, and is not a multiple of five. How many tickets win?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1,
+   "lines": [
+    "The list goes two, eleven, twenty, up to two hundred ninety-nine. Thirty-three jumps, so thirty-four tickets.",
+    "Twenty is the first multiple of four. Those jump by thirty-six, up to two hundred seventy-two: eight tickets.",
+    "Twenty is the first multiple of five too. Those jump by forty-five, up to two hundred ninety: seven tickets.",
+    "In both groups: twenty, then one hundred eighty more, two hundred. So put two tickets back.",
+    "Thirty-four, minus eight, minus seven, plus two, is…",
+    "Twenty-one winning tickets! Well done!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "Remember: list what passes, remove each bad group, then put back what you removed twice.",
+    "Good luck with your next raffle, and see you next time!"
+   ]
+  }
+ ]
+}

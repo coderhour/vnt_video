@@ -1,0 +1,145 @@
+{
+ "title": "Paint a 2×4 Grid, No Black Neighbors | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {},
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Eight squares to paint, and no black neighbors. How many ways?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. A two by four grid has eight unit squares.",
+    "Each square is painted black or white, and no two black squares may share a side.",
+    "How many ways can the grid be painted?",
+    "Is it thirty-four, forty, forty-one, forty-nine, or eighty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two black squares may not be side by side, or one right above the other.",
+    "Touching at just a corner is fine. And painting everything white is allowed too."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-column",
+   "chapter": "Solution 1: one column at a time",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's build the grid one column at a time, from left to right.",
+    "One column can be all white, black on top, or black on the bottom. Both black breaks the rule.",
+    "So one column has three ways."
+   ]
+  },
+  {
+   "id": "sol1-next",
+   "hold": 0.6,
+   "lines": [
+    "Now, what can come next? After an all-white column, anything works: three choices.",
+    "After a black on top, the next column can't be black on top. That leaves two choices.",
+    "After a black on the bottom, it's two choices again."
+   ]
+  },
+  {
+   "id": "sol1-grow",
+   "hold": 0.8,
+   "lines": [
+    "Two columns: start white for three ways, or start with a black, two times two ways. That's seven.",
+    "Split those seven by how they end. White can follow any first column, so three end in white.",
+    "The other four end with a black square.",
+    "Third column: three times three is nine. Four times two is eight. Nine plus eight is seventeen.",
+    "Split again. Seven end in white, one for each two-column painting. The other ten end with a black."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Fourth column: seven times three is twenty-one. Ten times two is twenty. Add them, and you get…",
+    "Forty-one ways! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: cut the grid in half",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Cut the grid down the middle, into two blocks of two columns.",
+    "Each block has seven ways, as we saw. So seven times seven is forty-nine pairs of blocks.",
+    "But some pairs clash at the cut, where two black squares meet side by side.",
+    "Say a block has black at the top, by the cut. Its other column: white, or black on the bottom.",
+    "That's two on each side. Two times two is four clashes in the top row, and four more in the bottom.",
+    "No pair clashes in both rows, because a column never has two black squares.",
+    "Forty-nine minus eight is forty-one again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice E, eighty-one, checks the rule only inside each column. Three to the fourth.",
+    "Choice D, forty-nine, is what you'd get if you cut the grid in half and forgot to check the cut.",
+    "Choice B, forty, is what you'd get if you left out the all-white grid.",
+    "Choice A, thirty-four, is what you'd get if the last column always had two choices. Seventeen times two.",
+    "But after a white column, it has three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five columns",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Add one more column, so the grid is two by five. Same rule.",
+    "How many ways can it be painted?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five columns: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Split the forty-one by how they end. Seventeen end in white, one for each three-column painting.",
+    "The other twenty-four end with a black square.",
+    "Seventeen times three is fifty-one. Twenty-four times two is forty-eight.",
+    "Fifty-one plus forty-eight makes…",
+    "Ninety-nine ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Build the grid one column at a time, and keep track of how each painting ends.",
+    "The ending tells you how many choices come next. Happy painting, and see you at the next grid!"
+   ]
+  }
+ ]
+}

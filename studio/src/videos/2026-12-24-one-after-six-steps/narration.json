@@ -1,0 +1,181 @@
+{
+ "title": "Halve or Triple Plus 1: Land on 1 After 6 Steps | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six steps later, the number is one. Where did it start?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Start with a positive whole number.",
+    "At each step, if the number is even, halve it. If it's odd, multiply it by three and add one.",
+    "How many starting numbers give exactly one after the sixth step?",
+    "Choice A: one. Choice B: two. Choice C: three. Choice D: four. Choice E: five."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's test seven: twenty-two, eleven, thirty-four, seventeen, fifty-two, twenty-six. That's six steps, and it isn't one.",
+    "So seven doesn't count. We want every start that sits on one right after step six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-undo",
+   "chapter": "Solution 1: work backward",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! We know the end, so let's work backward from one.",
+    "What can come right before a number? Its double always works, since halving gives it back.",
+    "There's a second way back: undo triple and add one. Subtract one, then divide by three.",
+    "That branch only counts if you get an odd, positive whole number."
+   ]
+  },
+  {
+   "id": "sol1-early",
+   "hold": 0.5,
+   "lines": [
+    "Before one comes two. The second way gives zero, and zero isn't positive.",
+    "Before two comes four. Two minus one is one, and three doesn't divide it.",
+    "Before four comes eight, and one as well. One is odd, and one tripled plus one is four.",
+    "So one loops: one, four, two, one. Keep that branch. That's three steps back."
+   ]
+  },
+  {
+   "id": "sol1-late",
+   "hold": 0.5,
+   "lines": [
+    "Step four back: eight comes only from sixteen, and one comes from two again.",
+    "Step five back: sixteen comes from thirty-two, or from five, since five tripled plus one is sixteen. Two comes from four.",
+    "Step six back: thirty-two comes from sixty-four, and five comes from ten. Four comes from eight, or from one."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 0.8,
+   "lines": [
+    "So the starts are sixty-four, ten, eight and one. Count them up…",
+    "Four starting numbers! That's choice D.",
+    "Check one: four, two, one, four, two, one. Six steps, and it ends on one."
+   ]
+  },
+  {
+   "id": "sol2-first",
+   "chapter": "Solution 2: when do you first hit 1?",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way. Ask when each start FIRST sits on one.",
+    "From one, the loop takes three steps to come back. So the first visit is at step zero, three or six.",
+    "Step zero is the start: that's the number one itself. Step three: only eight, going eight, four, two, one.",
+    "At step six, the trip passes through eight too. Going back: sixteen, then thirty-two or five, then sixty-four or ten.",
+    "One, plus one, plus two is four again!",
+    "Pick this way when a rule runs in a loop."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice A, one, is what you'd get if you only ever doubled, all the way to sixty-four.",
+    "Choice B, two, is what you'd get if you missed the loop. You'd find just sixty-four and ten.",
+    "Choice C, three, forgets that one itself is a start.",
+    "Choice E, five, needs one more start. We checked both ways back at every step, and found no more."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Same rule: halve an even number, or multiply an odd number by three and add one.",
+    "How many starting numbers give exactly ten after the fourth step?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Let's check. Before ten comes twenty, or three, since three tripled plus one is ten.",
+    "Two steps back: twenty comes from forty, and three comes from six.",
+    "Three steps back: forty comes from eighty, or from thirteen. And six comes from twelve.",
+    "Last step: eighty comes from one hundred sixty, thirteen from twenty-six, and twelve from twenty-four.",
+    "Careful! Thirteen minus one is twelve, and a third of that is four. But four is even, so it would be halved.",
+    "So the count is…",
+    "Three starting numbers! Great work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: when you know the end, work backward. List every number that could come before.",
+    "And watch for loops. A number can come back and count again!",
+    "Pick any number tonight, and see how long it takes to reach one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Six steps later, the number is one. Where did it start?": "Six steps later, the number is 1. Where did it start?",
+  "At each step, if the number is even, halve it. If it's odd, multiply it by three and add one.": "At each step, if the number is even, halve it. If it's odd, multiply it by 3 and add 1.",
+  "How many starting numbers give exactly one after the sixth step?": "How many starting numbers give exactly 1 after the 6th step?",
+  "Choice A: one. Choice B: two. Choice C: three. Choice D: four. Choice E: five.": "Choice A: 1. Choice B: 2. Choice C: 3. Choice D: 4. Choice E: 5.",
+  "Let's test seven: twenty-two, eleven, thirty-four, seventeen, fifty-two, twenty-six. That's six steps, and it isn't one.": "Let's test 7: 22, 11, 34, 17, 52, 26. That's six steps, and it isn't 1.",
+  "So seven doesn't count. We want every start that sits on one right after step six.": "So 7 doesn't count. We want every start that sits on 1 right after step 6.",
+  "Welcome back! We know the end, so let's work backward from one.": "Welcome back! We know the end, so let's work backward from 1.",
+  "There's a second way back: undo triple and add one. Subtract one, then divide by three.": "There's a second way back: undo triple and add 1. Subtract 1, then divide by 3.",
+  "Before one comes two. The second way gives zero, and zero isn't positive.": "Before 1 comes 2. The second way gives 0, and 0 isn't positive.",
+  "Before two comes four. Two minus one is one, and three doesn't divide it.": "Before 2 comes 4. 2 minus 1 is 1, and 3 doesn't divide it.",
+  "Before four comes eight, and one as well. One is odd, and one tripled plus one is four.": "Before 4 comes 8, and 1 as well. 1 is odd, and 1 tripled plus 1 is 4.",
+  "So one loops: one, four, two, one. Keep that branch. That's three steps back.": "So 1 loops: 1, 4, 2, 1. Keep that branch. That's 3 steps back.",
+  "Step four back: eight comes only from sixteen, and one comes from two again.": "Step 4 back: 8 comes only from 16, and 1 comes from 2 again.",
+  "Step five back: sixteen comes from thirty-two, or from five, since five tripled plus one is sixteen. Two comes from four.": "Step 5 back: 16 comes from 32, or from 5, since 5 tripled plus 1 is 16. 2 comes from 4.",
+  "Step six back: thirty-two comes from sixty-four, and five comes from ten. Four comes from eight, or from one.": "Step 6 back: 32 comes from 64, and 5 comes from 10. 4 comes from 8, or from 1.",
+  "So the starts are sixty-four, ten, eight and one. Count them up…": "So the starts are 64, 10, 8 and 1. Count them up…",
+  "Check one: four, two, one, four, two, one. Six steps, and it ends on one.": "Check 1: 4, 2, 1, 4, 2, 1. Six steps, and it ends on 1.",
+  "Here's another way. Ask when each start FIRST sits on one.": "Here's another way. Ask when each start FIRST sits on 1.",
+  "From one, the loop takes three steps to come back. So the first visit is at step zero, three or six.": "From 1, the loop takes 3 steps to come back. So the first visit is at step 0, 3 or 6.",
+  "Step zero is the start: that's the number one itself. Step three: only eight, going eight, four, two, one.": "Step 0 is the start: that's the number 1 itself. Step 3: only 8, going 8, 4, 2, 1.",
+  "One, plus one, plus two is four again!": "1, plus 1, plus 2 is 4 again!",
+  "Now the traps. Choice A, one, is what you'd get if you only ever doubled, all the way to sixty-four.": "Now the traps. Choice A, 1, is what you'd get if you only ever doubled, all the way to 64.",
+  "Choice B, two, is what you'd get if you missed the loop. You'd find just sixty-four and ten.": "Choice B, 2, is what you'd get if you missed the loop. You'd find just 64 and 10.",
+  "Choice C, three, forgets that one itself is a start.": "Choice C, 3, forgets that 1 itself is a start.",
+  "Choice E, five, needs one more start. We checked both ways back at every step, and found no more.": "Choice E, 5, needs 1 more start. We checked both ways back at every step, and found no more.",
+  "Your turn! Same rule: halve an even number, or multiply an odd number by three and add one.": "Your turn! Same rule: halve an even number, or multiply an odd number by 3 and add 1.",
+  "How many starting numbers give exactly ten after the fourth step?": "How many starting numbers give exactly 10 after the 4th step?",
+  "Let's check. Before ten comes twenty, or three, since three tripled plus one is ten.": "Let's check. Before 10 comes 20, or 3, since 3 tripled plus 1 is 10.",
+  "Two steps back: twenty comes from forty, and three comes from six.": "2 steps back: 20 comes from 40, and 3 comes from 6.",
+  "Three steps back: forty comes from eighty, or from thirteen. And six comes from twelve.": "3 steps back: 40 comes from 80, or from 13. And 6 comes from 12.",
+  "Last step: eighty comes from one hundred sixty, thirteen from twenty-six, and twelve from twenty-four.": "Last step: 80 comes from 160, 13 from 26, and 12 from 24.",
+  "Careful! Thirteen minus one is twelve, and a third of that is four. But four is even, so it would be halved.": "Careful! 13 minus 1 is 12, and a third of that is 4. But 4 is even, so it would be halved.",
+  "Pick any number tonight, and see how long it takes to reach one!": "Pick any number tonight, and see how long it takes to reach 1.",
+  "At step six, the trip passes through eight too. Going back: sixteen, then thirty-two or five, then sixty-four or ten.": "At step 6, the trip passes through 8 too. Going back: 16, then 32 or 5, then 64 or 10."
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "title": "One Line From the Left, Two From the Right: How Many Triangles? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Ivy draws three lines inside a triangle. How many triangles can you spot?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Let's name the corners. A is on top, B is bottom left, and C is bottom right.",
+    "In this AMC 8-style puzzle, one segment goes from corner B to side A C.",
+    "Two more go from corner C to side A B. How many triangles are in the figure?",
+    "Eight, eleven, twelve, fifteen, or eighteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Any size counts, as long as every side of the triangle is a line we drew.",
+    "The big triangle A B C counts too, and triangles are allowed to overlap."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-lines",
+   "chapter": "Solution 1: sort by lines",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Each side of a triangle here lies along one of the drawn lines. So let's count lines.",
+    "Corner B sends out three lines: side B A, side B C, and its one new segment.",
+    "Corner C sends out four lines: side C A, side C B, and its two new segments.",
+    "Side B C belongs to both corners. So the picture has three plus four minus one: six lines.",
+    "Pick three lines that all pass through B. They meet at one point, so there's no triangle!",
+    "A line from B and a different line from C always cross somewhere in the picture.",
+    "So any three lines that are NOT all through one corner make a triangle."
+   ]
+  },
+  {
+   "id": "sol1-cases",
+   "hold": 0.6,
+   "lines": [
+    "Now let's sort those triangles into cases. Case one: the triangle uses side B C.",
+    "It needs one more line from B, two choices, and one more from C, three choices. Two times three is six.",
+    "Case two: no side B C. Two lines come from B, and one from C.",
+    "We need both of the other lines from B. Then any of the three other lines from C. That's three.",
+    "Case three: no side B C again, but two lines come from C, and one from B.",
+    "Leave out one of the other three lines at C: three ways. Times two other lines from B, that's six.",
+    "Six plus three plus six. The figure has <short pause>",
+    "Fifteen triangles!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the misses",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Pick ANY three of the six lines, then throw out the picks that fail.",
+    "Six choices for the first line, five for the second, four for the third: one hundred twenty.",
+    "Each group of three got counted in six orders. One hundred twenty over six is twenty picks.",
+    "A pick fails only when all three lines pass through the same corner.",
+    "Corner B has just three lines: one bad pick. Corner C has four, so leave one out: four bad picks.",
+    "Twenty minus five leaves fifteen, the same answer!",
+    "When would you pick this one? When almost every pick works, so the misses are quicker to count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Twelve is what you'd get if you forgot case two, the two lines from B. That's six plus six.",
+    "Eleven is what you'd get if you never paired up side C A in case three. That's six plus three plus two.",
+    "Eight is what you'd get if you made both of those slips. Six plus two.",
+    "Eighteen is what you'd get if you picked two of the four lines at C, and one of the three lines at B.",
+    "Six pairs times three. But with side B C as the line from B, all three go through C, or one repeats.",
+    "So six of those picks are fakes. And all of case two is missing: the triangles with two lines from B."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three from C",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now corner C sends THREE segments, and corner B still sends one. How many triangles?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three from C: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Corner B has three lines, corner C now has five, and side B C is shared. That's seven lines.",
+    "Case one, with side B C: two other lines from B times four from C. That's eight.",
+    "Case two, both other lines from B, and any of the four from C. That's four.",
+    "Case three, two lines from C: four lines make six pairs, times two lines from B. That's twelve.",
+    "Eight plus four plus twelve. This figure has <short pause>",
+    "Twenty-four triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: every triangle here is three lines. Sort them by the corner each line comes from.",
+    "Now draw your own lines from two corners and count again. Have fun with it!"
+   ]
+  }
+ ],
+ "captions": {
+  "Let's name the corners. A is on top, B is bottom left, and C is bottom right.": "Let's name the corners. A is on top, B is bottom left, and C is bottom right.",
+  "In this AMC 8-style puzzle, one segment goes from corner B to side A C.": "In this AMC 8-style puzzle, 1 segment goes from corner B to side AC.",
+  "Two more go from corner C to side A B. How many triangles are in the figure?": "2 more go from corner C to side AB. How many triangles are in the figure?",
+  "The big triangle A B C counts too, and triangles are allowed to overlap.": "The big triangle ABC counts too, and triangles are allowed to overlap.",
+  "Corner B sends out three lines: side B A, side B C, and its one new segment.": "Corner B sends out 3 lines: side BA, side BC, and its 1 new segment.",
+  "Corner C sends out four lines: side C A, side C B, and its two new segments.": "Corner C sends out 4 lines: side CA, side CB, and its 2 new segments.",
+  "Side B C belongs to both corners. So the picture has three plus four minus one: six lines.": "Side BC belongs to both corners. So the picture has 3 plus 4 minus 1: 6 lines.",
+  "Now let's sort those triangles into cases. Case one: the triangle uses side B C.": "Now let's sort those triangles into cases. Case 1: the triangle uses side BC.",
+  "It needs one more line from B, two choices, and one more from C, three choices. Two times three is six.": "It needs 1 more line from B, 2 choices, and 1 more from C, 3 choices. 2 times 3 is 6.",
+  "Case two: no side B C. Two lines come from B, and one from C.": "Case 2: no side BC. 2 lines come from B, and one from C.",
+  "Case three: no side B C again, but two lines come from C, and one from B.": "Case 3: no side BC again, but 2 lines come from C, and one from B.",
+  "Twelve is what you'd get if you forgot case two, the two lines from B. That's six plus six.": "12 is what you'd get if you forgot case 2, the 2 lines from B. That's 6 plus 6.",
+  "Eleven is what you'd get if you never paired up side C A in case three. That's six plus three plus two.": "11 is what you'd get if you never paired up side CA in case 3. That's 6 plus 3 plus 2.",
+  "Six pairs times three. But with side B C as the line from B, all three go through C, or one repeats.": "6 pairs × 3. But with side BC as the line from B, all 3 go through C, or one repeats.",
+  "Corner B has three lines, corner C now has five, and side B C is shared. That's seven lines.": "Corner B has 3 lines, corner C now has 5, and side BC is shared. That's 7 lines.",
+  "Case one, with side B C: two other lines from B times four from C. That's eight.": "Case 1, with side BC: 2 other lines from B times 4 from C. That's 8.",
+  "Case two, both other lines from B, and any of the four from C. That's four.": "Case 2, both other lines from B, and any of the 4 from C. That's 4.",
+  "Case three, two lines from C: four lines make six pairs, times two lines from B. That's twelve.": "Case 3, 2 lines from C: 4 lines make 6 pairs, times 2 lines from B. That's 12."
+ }
+}

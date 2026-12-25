@@ -1,0 +1,141 @@
+{
+ "title": "Turn the Frosted Cake",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {},
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Four slices, three frostings, one turning plate. How many different cakes?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. A round cake top is cut into four equal parts.",
+    "Each part is frosted red, blue or green. Parts that share a border must be different colors.",
+    "Parts that meet at only one point may match. And not every color has to be used.",
+    "If one cake can be turned to look like another, they count as the same.",
+    "How many different cakes are there? Three, four, six, nine, or eighteen?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Each part borders the two parts beside it. It meets the part across from it only at a point.",
+    "And we're counting cakes, not pictures. Two pictures of the same cake, turned, count once."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-two",
+   "chapter": "Solution 1: how many colors?",
+   "lines": [
+    "Welcome back! Let's sort the cakes by how many colors they use.",
+    "One color can't work, because neighbors must be different. So it's two colors, or all three.",
+    "Two colors must take turns around the cake. So matching parts sit across from each other.",
+    "Which two colors? Red and blue, red and green, or blue and green.",
+    "If red and blue trade places, that's only a quarter turn: the same cake. So that's three cakes."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-three",
+   "lines": [
+    "Now all three colors. There are four parts, so one color appears twice.",
+    "Those two parts can't share a border, so they sit across from each other.",
+    "Which color appears twice? Red, blue or green: three choices. Say it's red.",
+    "Blue and green fill the other two parts. If they trade places, that's only a half turn.",
+    "So each choice makes just one cake. That's three cakes too."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Three plus three is…",
+    "Six cakes! That's choice C."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: group the turns",
+   "lines": [
+    "Here's another way. Count the colorings of a cake that can't turn, then group the turns.",
+    "If top and bottom match: three colors for them, then two choices each for left and right. Twelve.",
+    "If they differ: three times two, and left and right must both be the third color. That's six.",
+    "Twelve plus six is eighteen colorings.",
+    "Six of them use two colors: three ways to pick the two colors, and two ways to place them.",
+    "A quarter turn joins those two ways, so that's three cakes.",
+    "The other twelve use all three colors. Each cake has four looks, so that's three more cakes.",
+    "Three plus three is six again!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice A, three, counts only the cakes where both opposite pairs match.",
+    "Choice E, eighteen, counts every coloring, as if a turned cake were a new cake.",
+    "Choice D, nine, is half of eighteen: what you'd get if every cake were counted twice.",
+    "But a cake with three colors is counted four times, once for each turn.",
+    "Choice B, four, is what you'd get if you divided eighteen by four and dropped the leftover.",
+    "But a cake with two colors has only two looks, not four."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a fourth frosting",
+   "lines": [
+    "Your turn! Now there's a fourth frosting: yellow. All the other rules stay the same.",
+    "How many different cakes can you make with up to four colors?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A fourth frosting: the answer",
+   "lines": [
+    "Two colors: each pair of colors makes one cake. Four colors make six pairs, so that's six cakes.",
+    "Three colors: four ways to pick the color that appears twice, times three pairs for the rest. That's twelve.",
+    "All four colors: turn the cake so red is the top part. The other three fill the rest in six orders.",
+    "That's six more cakes. So six plus twelve plus six is…",
+    "Twenty-four cakes!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Big idea: when turned pictures count as the same, group them, and count each group once.",
+    "But check each group's size, because some cakes have fewer looks. Enjoy your cake!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

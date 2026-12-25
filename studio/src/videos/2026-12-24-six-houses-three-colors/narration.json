@@ -1,0 +1,170 @@
+{
+ "title": "Six Houses, Three Paint Colors | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three colors, at most two houses each: that's just enough for six. So each color is used EXACTLY twice.": "3 colors, at most 2 houses each: that's just enough for 6. So each color is used EXACTLY twice.",
+  "House one can be any of three colors. Each house after it has two, since it can't match the one before.": "House 1 can be any of 3 colors. Each house after it has 2, since it can't match the one before.",
+  "Three, times two, five times over, is ninety-six rows.": "3, times 2, five times over, is 96 rows.",
+  "Which of those have too much red? Pair up the houses: one and two, three and four, five and six.": "Which of those have too much red? Pair up the houses: 1 and 2, 3 and 4, 5 and 6.",
+  "Neighbors can't both be red, so each pair has at most one. Three reds means one red in every pair.": "Neighbors can't both be red, so each pair has at most 1. 3 reds means 1 red in every pair.",
+  "So there are only four ways to place the reds: one, three, five. One, three, six. One, four, six. Two, four, six.": "So there are only 4 ways to place the reds: 1-3-5, 1-3-6, 1-4-6 and 2-4-6.",
+  "Reds at one, three, five: the other three houses are apart. Blue or green for each: eight ways.": "Reds at 1, 3, 5: the other 3 houses are apart. Blue or green for each: 8 ways.",
+  "Reds at one, three, six: houses four and five touch, so they must differ. Two ways for them, two for house two: four.": "Reds at 1, 3, 6: houses 4 and 5 touch, so they must differ. 2 ways for them, 2 for house 2: 4.",
+  "Glue two pairs: four pieces, one loose pair. Twenty-four over two is twelve. Three ways to pick them: thirty-six.": "Glue 2 pairs: 4 pieces, 1 loose pair. 24 over 2 is 12. Three ways to pick them: 36.",
+  "Too much red? Three reds in five houses must sit at one, three and five, or two of them would touch.": "Too much red? 3 reds in 5 houses must sit at 1, 3 and 5, or 2 of them would touch.",
+  "Six different houses: six times five times four times three times two times one, seven hundred twenty orders. Pairs can swap, so divide by two, three times: ninety.": "6 different houses: 6 × 5 × 4 × 3 × 2 × 1 = 720 orders. Pairs can swap, so ÷ 2 three times: 90.",
+  "Five times four times three times two times one is one hundred twenty. Over four, that's thirty rows where the reds touch.": "5 × 4 × 3 × 2 × 1 is 120. Over 4, that's 30 rows where the reds touch.",
+  "So take them away once more. Three glued pairs make three times two times one, six rows. Thirty-six minus six is thirty again!": "So take them away once more. 3 glued pairs make 3 × 2 × 1 = 6 rows. 36 minus 6 is 30 again!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.4,
+   "lines": [
+    "Paint this street, but never give two neighbors the same color!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle: six houses stand in a row. Each house is red, blue or green.",
+    "Houses next to each other must be different colors, and no color is used more than twice.",
+    "How many ways can the houses be painted?",
+    "Choice A, eighteen. Choice B, twenty-four. Choice C, thirty. Choice D, thirty-six. Or choice E, ninety."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "So there are two rules. Neighbors can't match, and three houses of one color is too many.",
+    "Three colors, at most two houses each: that's just enough for six. So each color is used EXACTLY twice."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5.0,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-free",
+   "chapter": "Solution 1: paint first, remove later",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Start with only the neighbor rule, then take away rows that overuse a color.",
+    "House one can be any of three colors. Each house after it has two, since it can't match the one before.",
+    "Three, times two, five times over, is ninety-six rows."
+   ]
+  },
+  {
+   "id": "sol1-where",
+   "hold": 0.5,
+   "lines": [
+    "Which of those have too much red? Pair up the houses: one and two, three and four, five and six.",
+    "Neighbors can't both be red, so each pair has at most one. Three reds means one red in every pair.",
+    "If one pair's red is on the right, the next red must be on the right too, or the reds touch.",
+    "So there are only four ways to place the reds: one, three, five. One, three, six. One, four, six. Two, four, six."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.6,
+   "lines": [
+    "Reds at one, three, five: the other three houses are apart. Blue or green for each: eight ways.",
+    "Reds at one, three, six: houses four and five touch, so they must differ. Two ways for them, two for house two: four.",
+    "The other two are mirror images: four and eight. That's twenty-four rows with three reds.",
+    "Three blues or three greens work the same way. Three times twenty-four is seventy-two."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "But red, blue, red, blue, red, blue has three reds AND three blues. We counted it twice!",
+    "Rows like that alternate two colors: three choices for the first, two for the second. That's six rows.",
+    "So the rows to remove are seventy-two minus six: sixty-six.",
+    "Ninety-six minus sixty-six leaves…",
+    "Thirty ways! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-glue",
+   "chapter": "Solution 2: glue the matching houses",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way. Each color is used exactly twice, so line up two reds, two blues, two greens.",
+    "Six different houses: six times five times four times three times two times one, seven hundred twenty orders. Pairs can swap, so divide by two, three times: ninety.",
+    "Now say the two reds touch. Glue them together. That leaves five pieces, with two loose pairs.",
+    "Five times four times three times two times one is one hundred twenty. Over four, that's thirty rows where the reds touch.",
+    "The blues and the greens work the same way. But ninety minus three times thirty is zero! Too much."
+   ]
+  },
+  {
+   "id": "sol2-fix",
+   "hold": 1.0,
+   "lines": [
+    "Here's the catch: a row where the reds AND the blues touch was taken away twice. Add it back.",
+    "Glue two pairs: four pieces, one loose pair. Twenty-four over two is twelve. Three ways to pick them: thirty-six.",
+    "Rows with all three pairs touching were taken away three times, then added back three times.",
+    "So take them away once more. Three glued pairs make three times two times one, six rows. Thirty-six minus six is thirty again!",
+    "When would you pick this one? When you know exactly how many times each color is used."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, ninety, uses each color twice, but forgets that neighbors can't match.",
+    "Choice D, thirty-six, adds back the double touches, then stops. It never takes away the last six rows.",
+    "Choice B, twenty-four, is what you'd get if you took those six rows away twice.",
+    "Choice A, eighteen, is what you'd get if you took them away three times, once for each color."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now five houses stand in a row, and there are four colors: red, blue, green and yellow.",
+    "Same two rules: neighbors must differ, and no color is used more than twice. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5.0,
+   "lines": [
+    "Comment your answer, then pause and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-ans",
+   "hold": 1.0,
+   "lines": [
+    "Neighbor rule first: four choices, then three for each of the next four houses. Three hundred twenty-four rows.",
+    "Too much red? Three reds in five houses must sit at one, three and five, or two of them would touch.",
+    "Houses two and four each get any of the other three colors: nine ways. Four colors, so remove thirty-six.",
+    "Two colors can't both be used three times, since that takes six houses. So there's nothing to fix.",
+    "Three hundred twenty-four minus thirty-six is…",
+    "Two hundred eighty-eight ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "With two rules, start with the easier one. Then take away every row that breaks the other.",
+    "And always check: did I take any row away twice? Happy painting!"
+   ]
+  }
+ ]
+}

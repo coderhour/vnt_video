@@ -1,0 +1,151 @@
+{
+ "title": "Triangles on Nine Points | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 8-style puzzle: nine points form a three by three grid, with neighbors one unit apart.": "Today's AMC 8-style puzzle: 9 points form a 3 by 3 grid, with neighbors 1 unit apart.",
+  "But each group shows up in three times two times one, six orders. Divide by six: eighty-four.": "But each group shows up in 3 times 2 times 1 = 6 orders. Divide by 6: 84.",
+  "Step one across and one down: one line slants right, and one slants left. Those are the two diagonals.": "Step 1 across and 1 down: one line slants right, one slants left. The 2 diagonals.",
+  "Minus three columns and two diagonals leaves twenty-two. Add fifty-four: seventy-six!": "Minus 3 columns and 2 diagonals leaves 22. Add 54: 76."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine little points. How many triangles are hiding between them?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: nine points form a three by three grid, with neighbors one unit apart.",
+    "How many triangles have all three corners among these points?",
+    "Is it seventy-two, seventy-six, seventy-eight, eighty, or eighty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we pick three dots and join them up. Each set of three dots gives one shape.",
+    "But a triangle needs real corners. Its three dots can't all sit on one straight line."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: all groups minus flat ones",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First count all the groups of three, then remove the ones that lie flat.",
+    "Nine choices for the first dot, eight for the second, seven for the third.",
+    "Multiply those: nine times eight times seven is five hundred four.",
+    "But each group shows up in three times two times one, six orders. Divide by six: eighty-four."
+   ]
+  },
+  {
+   "id": "sol1-rows",
+   "hold": 0.6,
+   "lines": [
+    "Now the flat groups. A row has just three dots, so it makes one flat group. Three rows, three groups.",
+    "The three columns work the same way. That's three more."
+   ]
+  },
+  {
+   "id": "sol1-slant",
+   "hold": 0.8,
+   "lines": [
+    "Now the sneaky ones. A slanted line crosses each row once, so it uses one dot per row.",
+    "And the middle dot must sit exactly halfway between the other two.",
+    "Step one across and one down: one line slants right, and one slants left. Those are the two diagonals.",
+    "A step of two across would need five columns. We only have three."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1,
+   "lines": [
+    "Three plus three plus two: eight flat groups.",
+    "Eighty-four groups, minus eight flat ones, leaves…",
+    "Seventy-six triangles. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by rows",
+   "hold": 0.8,
+   "lines": [
+    "Let's check another way: sort the triangles by which rows their corners use.",
+    "Three dots in one row are always flat. Two in one row and one in another never are.",
+    "A line through two dots of one row is that row, so the third dot is off it.",
+    "Pick a row: three ways. Two of its dots: three ways. A lone dot from the other rows: six ways.",
+    "Three times three times six is fifty-four.",
+    "One dot from each row: three times three times three, twenty-seven groups.",
+    "Minus three columns and two diagonals leaves twenty-two. Add fifty-four: seventy-six!",
+    "Use this way when the dots sit in just a few rows."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice E, eighty-four, keeps every group, even the flat ones.",
+    "Choice C, seventy-eight, takes away the rows and columns, but forgets the two diagonals.",
+    "Choice D, eighty, is what you'd get if you took away only the four flat lines through the middle dot.",
+    "Choice A, seventy-two, is what you'd get if you took away the eight flat groups, and four short slants.",
+    "But a short slant joins the middles of two sides. It has only two dots, so it's not a group of three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: no middle dot",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take away the middle dot, so only the eight dots around the outside are left.",
+    "How many triangles have all three corners at these dots?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it your best shot!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "No middle dot: the answer",
+   "hold": 1,
+   "lines": [
+    "Groups of three: eight times seven times six, over six. That's fifty-six.",
+    "Now the flat ones. The top and bottom rows are still full. So are the left and right columns.",
+    "That's four flat groups. The other four lines lost their middle dot, so they have only two dots each.",
+    "Fifty-six minus four leaves…",
+    "Fifty-two triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "Remember: all groups of three, minus every group sitting on one line.",
+    "On a three by three grid, that means the rows, the columns and the two diagonals.",
+    "Draw nine dots on a napkin and quiz someone at dinner. See you next time!"
+   ]
+  }
+ ]
+}

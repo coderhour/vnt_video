@@ -1,0 +1,154 @@
+{
+ "title": "Odd, Over 5000, No Repeats: How Many? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Odd, big, and no repeated digits. How many numbers pass all three?": "Odd, big, and no repeated digits. How many numbers pass all three?",
+  "So it lets in numbers like five thousand one hundred twenty-five, with two fives.": "So it lets in numbers like 5125, with two 5s.",
+  "Case one: the first digit is five, seven or nine. Three options. That leaves four odd digits for the end.": "Case 1: the first digit is 5, 7 or 9. Three options. That leaves 4 odd digits for the end.",
+  "Case two: the first digit is six or eight. Two options, and all five odd digits are left for the end.": "Case 2: the first digit is 6 or 8. Two options, and all 5 odd digits are left for the end.",
+  "But six thousand one hundred sixty-three is out, because it uses six twice.": "But 6163 is out, because it uses 6 twice.",
+  "Why eight? There are ten digits, zero to nine, and two are already used.": "Why 8? There are ten digits, 0 to 9, and two are already used.",
+  "But they share five, seven and nine. An odd first digit uses up one odd option. The count changes!": "But they share 5, 7 and 9. An odd first digit uses up one odd option. The count changes!",
+  "Twenty-one pairs make one thousand one hundred seventy-six, and one more pair jumps right past one thousand two hundred.": "21 pairs make 1176, and one more pair jumps right past 1200.",
+  "The middle two can be any digits not used yet: eight options, then seven.": "The middle two can be any digits not used yet: 8 options, then 7.",
+  "That's twenty-four times fifty-six. But five, seven and nine can each match, so three pairs must go.": "That's 24 times 56. But 5, 7 and 9 can each match, so three pairs must go.",
+  "Four times five is twenty pairs. Only seven and nine can match, so cross out two. Eighteen pairs are left.": "4 times 5 is 20 pairs. Only 7 and 9 can match, so cross out two. 18 pairs are left.",
+  "The big idea: when two slots share digits, filling one can change the count for the other.": "The big idea: when two slots share digits, filling one can change the count for the other."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Odd, big, and no repeated digits. How many numbers pass all three?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many odd four-digit numbers greater than five thousand have four different digits?",
+    "It's an AMC 8-style puzzle, and here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Seven thousand forty-three works: it's odd, it's over five thousand, and all four digits are different.",
+    "But six thousand one hundred sixty-three is out, because it uses six twice."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "slots",
+   "chapter": "Solution 1: split into cases",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Picture four slots, one for each digit. Let's fill the pickiest slots first.",
+    "The first digit must be five, six, seven, eight or nine.",
+    "Is five safe? Yes! Five thousand itself is even, so any odd four-digit number that starts with five is bigger.",
+    "The last digit must be odd: one, three, five, seven or nine.",
+    "But they share five, seven and nine. An odd first digit uses up one odd option. The count changes!",
+    "So let's split into two cases: the first digit is odd, or the first digit is even."
+   ]
+  },
+  {
+   "id": "case-odd",
+   "hold": 0.6,
+   "lines": [
+    "Case one: the first digit is five, seven or nine. Three options. That leaves four odd digits for the end.",
+    "The middle two can be any digits not used yet: eight options, then seven.",
+    "Why eight? There are ten digits, zero to nine, and two are already used.",
+    "Three times four is twelve. Times eight, ninety-six. Times seven: six hundred seventy-two."
+   ]
+  },
+  {
+   "id": "case-even",
+   "hold": 1.0,
+   "lines": [
+    "Case two: the first digit is six or eight. Two options, and all five odd digits are left for the end.",
+    "Two times five is ten. Times eight, eighty. Times seven: five hundred sixty.",
+    "Every number is in exactly one case, so we add: six hundred seventy-two plus five hundred sixty.",
+    "That's <short pause> one thousand two hundred thirty-two numbers! Choice C."
+   ]
+  },
+  {
+   "id": "grid",
+   "chapter": "Solution 2: a grid of pairs",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way. Look at just the first and last digits, as a pair.",
+    "Draw a grid: five rows for the first digit, five columns for the last digit. That's twenty-five pairs.",
+    "Cross out the pairs that match: five with five, seven with seven, nine with nine.",
+    "Twenty-five minus three leaves twenty-two good pairs.",
+    "Each pair leaves eight times seven, or fifty-six, ways to fill the middle.",
+    "Twenty-two times fifty is one thousand one hundred. Twenty-two times six is one hundred thirty-two.",
+    "Together that's one thousand two hundred thirty-two again!",
+    "When would you pick this one? When only a few pairs clash, so crossing out is quick."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one thousand one hundred twenty, is what you'd get with four odd endings every time.",
+    "But after a six or an eight, all five odd endings are still free.",
+    "Choice E, one thousand four hundred, uses five odd endings every time. That's all twenty-five pairs, times fifty-six.",
+    "So it lets in numbers like five thousand one hundred twenty-five, with two fives.",
+    "Choice D, one thousand three hundred forty-four, is what you'd get if you crossed out just one matching pair.",
+    "That's twenty-four times fifty-six. But five, seven and nine can each match, so three pairs must go.",
+    "And choice B, one thousand two hundred? Each pair gives fifty-six numbers, so the total is a multiple of fifty-six.",
+    "Twenty-one pairs make one thousand one hundred seventy-six, and one more pair jumps right past one thousand two hundred."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: over six hundred",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many odd three-digit numbers greater than six hundred have three different digits?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Over six hundred: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The first digit is six, seven, eight or nine. The last digit is one of the five odd digits.",
+    "Four times five is twenty pairs. Only seven and nine can match, so cross out two. Eighteen pairs are left.",
+    "The middle digit can be any of the eight digits not used yet. So it's eighteen times eight.",
+    "One hundred forty-four numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: when two slots share digits, filling one can change the count for the other.",
+    "So split into cases, or count the good pairs. Then multiply by the choices for the middle.",
+    "Keep filling those slots, and see you at the next one!"
+   ]
+  }
+ ]
+}

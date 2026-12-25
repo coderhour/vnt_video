@@ -1,0 +1,172 @@
+{
+ "title": "Add Up Every 4-Digit Palindrome? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Calculators down! Let's add up every four-digit palindrome there is."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style question.",
+    "A palindrome reads the same forward and backward, like three, five, five, three.",
+    "What is the sum of all four-digit palindromes?",
+    "Here are the five choices, all of them near half a million."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So the list starts with one thousand one, then one, one, one, one.",
+    "It goes all the way up to nine, nine, nine, nine. We want the total."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: add by place value",
+   "lines": [
+    "Welcome back! Every four-digit palindrome looks like a, b, b, a.",
+    "The a sits in the thousands and the ones. So it's worth one thousand one times a.",
+    "The b sits in the hundreds and the tens. So it's worth one hundred ten times b.",
+    "Check it: three, five, five, three is three thousand three, plus five hundred fifty."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-outer",
+   "lines": [
+    "Add the a parts first. Each first digit appears once for every b, zero to nine. That's ten times.",
+    "One plus two plus three, all the way up to nine, makes forty-five. Ten of those make four hundred fifty.",
+    "Times one thousand one, that's four hundred fifty thousand, four hundred fifty."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-inner",
+   "chapter": "Solution 1: the inner digits",
+   "lines": [
+    "Now the b parts. Each b appears once for every first digit, one to nine. That's nine times.",
+    "Zero up to nine makes forty-five again. Nine of those make four hundred five.",
+    "Times one hundred ten, that's forty-four thousand, five hundred fifty.",
+    "Put the two parts together, and the total is…",
+    "Four hundred ninety-five thousand! Choice C."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pair them up",
+   "lines": [
+    "Here's a slicker way. Pair the smallest with the largest. They add to eleven thousand.",
+    "Move in one from each end: one, one, one, one and nine, eight, eight, nine. Eleven thousand again!",
+    "To find any partner, swap a for ten minus a, and swap b for nine minus b.",
+    "Then the a's add to ten, worth ten thousand ten. The b's add to nine, worth nine hundred ninety.",
+    "Together that's always eleven thousand. And b never equals nine minus b, so no palindrome is its own partner.",
+    "Nine first digits, times ten for b, is ninety palindromes. That's forty-five pairs.",
+    "Forty-five times eleven thousand is four hundred ninety-five thousand. Same answer!",
+    "Pick this way when every number has a partner, and all the pairs share one total."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice B, four hundred fifty thousand, four hundred fifty, adds the a parts and forgets the b parts.",
+    "Choice D is what you'd get if you took ninety times five thousand, five hundred fifty-five.",
+    "That says a and b both average five. But b starts at zero, so it averages four and a half.",
+    "Choice A is what you'd get if each of the forty-five pairs added to nine thousand, nine hundred ninety-nine.",
+    "But partners' first digits add to ten, not nine, because the first digit can't be zero.",
+    "Choice E is what you'd get if you took ninety-nine palindromes, with an average of five thousand five hundred.",
+    "But the first half runs from ten to ninety-nine. That's ninety, not ninety-nine."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: only the even ones",
+   "lines": [
+    "Your turn! What is the sum of all the even four-digit palindromes?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and give it a try!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Even palindromes: the answer",
+   "lines": [
+    "The last digit is even, and it matches the first digit. So a is two, four, six or eight.",
+    "Each one goes with ten choices for b. That's forty palindromes.",
+    "Pair them as before. Ten minus an even digit is even, so every partner is on the list too.",
+    "Forty palindromes make twenty pairs, and each pair adds to eleven thousand. The sum is…",
+    "Two hundred twenty thousand in all!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: don't add one number at a time. Count how often each digit lands in each place.",
+    "Or look for partners, so that every pair has the same total.",
+    "Next time a list looks too long to add, go partner hunting. Talk soon!"
+   ],
+   "hold": 1.5
+  }
+ ],
+ "captions": {
+  "A palindrome reads the same forward and backward, like three, five, five, three.": "A palindrome reads the same forward and backward, like 3553.",
+  "So the list starts with one thousand one, then one, one, one, one.": "So the list starts with 1001, then 1111.",
+  "It goes all the way up to nine, nine, nine, nine. We want the total.": "It goes all the way up to 9999. We want the total.",
+  "Welcome back! Every four-digit palindrome looks like a, b, b, a.": "Welcome back! Every 4-digit palindrome looks like a b b a.",
+  "The a sits in the thousands and the ones. So it's worth one thousand one times a.": "The a sits in the thousands and the ones. So it's worth 1001 × a.",
+  "The b sits in the hundreds and the tens. So it's worth one hundred ten times b.": "The b sits in the hundreds and the tens. So it's worth 110 × b.",
+  "Check it: three, five, five, three is three thousand three, plus five hundred fifty.": "Check it: 3553 is 3003 + 550.",
+  "Add the a parts first. Each first digit appears once for every b, zero to nine. That's ten times.": "Add the a parts first. Each first digit appears once for every b, 0 to 9. That's 10 times.",
+  "One plus two plus three, all the way up to nine, makes forty-five. Ten of those make four hundred fifty.": "1 + 2 + 3, all the way up to 9, makes 45. Ten of those make 450.",
+  "Times one thousand one, that's four hundred fifty thousand, four hundred fifty.": "Times 1001, that's 450,450.",
+  "Now the b parts. Each b appears once for every first digit, one to nine. That's nine times.": "Now the b parts. Each b appears once for every first digit, 1 to 9. That's 9 times.",
+  "Zero up to nine makes forty-five again. Nine of those make four hundred five.": "0 up to 9 makes 45 again. Nine of those make 405.",
+  "Times one hundred ten, that's forty-four thousand, five hundred fifty.": "Times 110, that's 44,550.",
+  "Put the two parts together, and the total is…": "Put the two parts together, and the total is…",
+  "Four hundred ninety-five thousand! Choice C.": "495,000. Choice C!",
+  "Here's a slicker way. Pair the smallest with the largest. They add to eleven thousand.": "Here's a slicker way. Pair the smallest with the largest. They add to 11,000.",
+  "Move in one from each end: one, one, one, one and nine, eight, eight, nine. Eleven thousand again!": "Move in one from each end: 1111 and 9889. 11,000 again!",
+  "Then the a's add to ten, worth ten thousand ten. The b's add to nine, worth nine hundred ninety.": "Then the a's add to 10, worth 10,010. The b's add to 9, worth 990.",
+  "Together that's always eleven thousand. And b never equals nine minus b, so no palindrome is its own partner.": "Together that's always 11,000. And b never equals 9 − b, so no palindrome is its own partner.",
+  "Nine first digits, times ten for b, is ninety palindromes. That's forty-five pairs.": "9 first digits, times 10 for b, is 90 palindromes. That's 45 pairs.",
+  "Forty-five times eleven thousand is four hundred ninety-five thousand. Same answer!": "45 × 11,000 is 495,000. Same answer!",
+  "Choice B, four hundred fifty thousand, four hundred fifty, adds the a parts and forgets the b parts.": "Choice B, 450,450, adds the a parts and forgets the b parts.",
+  "Choice D is what you'd get if you took ninety times five thousand, five hundred fifty-five.": "Choice D, 499,950, is what you'd get if you took 90 × 5555.",
+  "That says a and b both average five. But b starts at zero, so it averages four and a half.": "That says a and b both average 5. But b starts at 0, so it averages 4 and a half.",
+  "Choice A is what you'd get if each of the forty-five pairs added to nine thousand, nine hundred ninety-nine.": "Choice A, 449,955, is what you'd get if each of the 45 pairs added to 9999.",
+  "Choice E is what you'd get if you took ninety-nine palindromes, with an average of five thousand five hundred.": "Choice E, 544,500, is what you'd get if you took 99 palindromes, averaging 5500.",
+  "Pair them as before. Ten minus an even digit is even, so every partner is on the list too.": "Pair them as before. 10 minus an even digit is even, so every partner is on the list too.",
+  "Forty palindromes make twenty pairs, and each pair adds to eleven thousand. The sum is…": "40 palindromes make 20 pairs, and each pair adds to 11,000. The sum is…",
+  "Two hundred twenty thousand in all!": "220,000 in all!"
+ }
+}

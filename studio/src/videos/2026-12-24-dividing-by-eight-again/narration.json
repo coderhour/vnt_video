@@ -1,0 +1,166 @@
+{
+ "title": "Divide 25! by 8, Again and Again | AMC 8 Factorials",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 8-style puzzle: n factorial means one times two times three, all the way up to n.": "Today's AMC 8-style puzzle: n! means 1 × 2 × 3, all the way up to n.",
+  "What is the largest whole number k such that eight to the k divides twenty-five factorial?": "What is the largest whole number k such that 8ᵏ divides 25 factorial?",
+  "Twenty-five factorial is every whole number from one to twenty-five, all multiplied together.": "25! is every whole number from 1 to 25, all multiplied together.",
+  "Eight to the k means k eights, multiplied. So how many eights can we divide out, with nothing left over?": "8ᵏ means k 8s, multiplied. So how many 8s can we divide out, with nothing left over?",
+  "But two times four makes an eight too! So eights can hide across different numbers.": "But 2 × 4 makes an 8 too! So 8s can hide across different numbers.",
+  "Let's break it down: eight is two times two times two. Each eight costs three twos.": "Let's break it down: 8 is 2 × 2 × 2. Each 8 costs three 2s.",
+  "Multiples of four bring a second two: four, eight, twelve, sixteen, twenty, twenty-four. Six more.": "Multiples of 4 bring a second 2: 4, 8, 12, 16, 20, 24. Six more.",
+  "Multiples of eight bring a third: eight, sixteen, twenty-four. Three more.": "Multiples of 8 bring a third: 8, 16, 24. Three more.",
+  "Twelve plus six plus three plus one is twenty-two twos.": "12 + 6 + 3 + 1 is twenty-two 2s.",
+  "Now pack the twos in groups of three, because each eight costs three.": "Now pack the 2s in groups of three, because each 8 costs three.",
+  "Seven full groups, so k is seven. Choice B!": "Seven full groups, so k is 7. Choice B!",
+  "Here's another way to count the twos: peel them off. Odd numbers have none, so forget those.": "Here's another way to count the 2s: peel them off. Odd numbers have none, so forget those.",
+  "Do it again. Six of those are even. Pull out six twos, and you're left with one to six.": "Do it again. Six of those are even. Pull out six 2s, and you're left with 1 to 6.",
+  "Three of those are even. Pull out three twos, and you're left with one, two, three.": "Three of those are even. Pull out three 2s, and you're left with 1, 2, 3.",
+  "Twelve, six, three, one. That's twenty-two twos again!": "12, 6, 3, 1. That's twenty-two 2s again!",
+  "Seven eights cost twenty-one twos. Eight eights would cost twenty-four, and we don't have that many.": "Seven 8s cost twenty-one 2s. Eight 8s would cost twenty-four, and we don't have that many.",
+  "Choice A, six, is what you'd get if you stopped at the multiples of four. Eighteen twos make six eights.": "Choice A, 6, is what you'd get if you stopped at the multiples of 4. Eighteen 2s make six 8s.",
+  "Choice D, eleven, divides by two instead of three. But two twos only make a four.": "Choice D, 11, divides by 2 instead of 3. But two 2s only make a 4.",
+  "Choice E, twenty-two, is the number of twos. It forgets that each eight costs three of them.": "Choice E, 22, is the number of 2s. It forgets that each 8 costs three of them.",
+  "such that twenty-seven to the k divides thirty factorial?": "such that 27ᵏ divides 30 factorial?",
+  "Twenty-seven is three times three times three. So each one costs three threes.": "27 is 3 × 3 × 3. So each one costs three 3s.",
+  "Count the threes up to thirty: ten multiples of three, three multiples of nine, and one multiple of twenty-seven.": "Count the 3s up to 30: ten multiples of 3, three multiples of 9, and one multiple of 27.",
+  "Ten plus three plus one is fourteen threes. Pack them in groups of three, and that makes…": "10 + 3 + 1 is fourteen 3s. Pack them in groups of three, and that makes…",
+  "Four twenty-sevens, with two threes left over.": "Four 27s, with two 3s left over.",
+  "There's a single two left over. It can't make an eight alone, so we round down.": "There's a single 2 left over. It can't make an 8 alone, so we round down.",
+  "The big idea: eight is made of just twos, so count the twos in the factorial.": "The big idea: 8 is made of just 2s, so count the 2s in the factorial.",
+  "Then divide by three, because each eight costs three twos, and round down.": "Then divide by 3, because each 8 costs three 2s, and round down."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "Twenty-five factorial is huge. How many times can you divide it by eight?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: n factorial means one times two times three, all the way up to n.",
+    "What is the largest whole number k such that eight to the k divides twenty-five factorial?",
+    "The choices are six, seven, eight, eleven, and twenty-two."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Twenty-five factorial is every whole number from one to twenty-five, all multiplied together.",
+    "Eight to the k means k eights, multiplied. So how many eights can we divide out, with nothing left over?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: count the twos",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! You might look just at the multiples of eight: eight, sixteen, and twenty-four.",
+    "But two times four makes an eight too! So eights can hide across different numbers.",
+    "Let's break it down: eight is two times two times two. Each eight costs three twos.",
+    "So let's count every two inside twenty-five factorial."
+   ]
+  },
+  {
+   "id": "sol1-layers",
+   "hold": 0.5,
+   "lines": [
+    "Every even number brings a two. From two to twenty-four, that's twelve of them.",
+    "Multiples of four bring a second two: four, eight, twelve, sixteen, twenty, twenty-four. Six more.",
+    "Multiples of eight bring a third: eight, sixteen, twenty-four. Three more.",
+    "Sixteen brings a fourth. One more. Thirty-two is past twenty-five, so we can stop.",
+    "Twelve plus six plus three plus one is twenty-two twos."
+   ]
+  },
+  {
+   "id": "sol1-share",
+   "hold": 1,
+   "lines": [
+    "Now pack the twos in groups of three, because each eight costs three.",
+    "Twenty-two divided by three gives…",
+    "Seven full groups, so k is seven. Choice B!",
+    "There's a single two left over. It can't make an eight alone, so we round down."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: peel off the twos",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way to count the twos: peel them off. Odd numbers have none, so forget those.",
+    "Pull a two out of each even number, twelve in all. Two, four, up to twenty-four becomes one, two, up to twelve.",
+    "Do it again. Six of those are even. Pull out six twos, and you're left with one to six.",
+    "Three of those are even. Pull out three twos, and you're left with one, two, three.",
+    "Now one number is even, the two. Pull out one last two, and we're done.",
+    "Twelve, six, three, one. That's twenty-two twos again!",
+    "Seven eights cost twenty-one twos. Eight eights would cost twenty-four, and we don't have that many.",
+    "When would you pick this one? When you like halving: twenty-five, twelve, six, three, one, rounding down."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, six, is what you'd get if you stopped at the multiples of four. Eighteen twos make six eights.",
+    "Choice C, eight, rounds up instead of down. But a part of an eight doesn't count.",
+    "Choice D, eleven, divides by two instead of three. But two twos only make a four.",
+    "Choice E, twenty-two, is the number of twos. It forgets that each eight costs three of them."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the largest whole number k",
+    "such that twenty-seven to the k divides thirty factorial?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Drop your answer in the comments, then pause and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "Twenty-seven is three times three times three. So each one costs three threes.",
+    "Count the threes up to thirty: ten multiples of three, three multiples of nine, and one multiple of twenty-seven.",
+    "The next layer is eighty-one, and that's past thirty, so we stop.",
+    "Ten plus three plus one is fourteen threes. Pack them in groups of three, and that makes…",
+    "Four twenty-sevens, with two threes left over."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "The big idea: eight is made of just twos, so count the twos in the factorial.",
+    "Then divide by three, because each eight costs three twos, and round down.",
+    "Happy factoring, and I'll see you next time!"
+   ]
+  }
+ ]
+}

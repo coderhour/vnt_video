@@ -1,0 +1,156 @@
+{
+ "title": "Sum 373: Which Odd Number Did Sam Miss? | AMC 8 Patterns",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Sam added the odd numbers one, three, five, seven, and so on.": "Here's an AMC 8-style question. Sam added the odd numbers 1, 3, 5, 7, and so on.",
+  "One plus three is four. Add five, and it's nine. Add seven, and it's sixteen.": "1 + 3 = 4. Add 5, and it's 9. Add 7, and it's 16.",
+  "Start with one dot. Three more dots wrap around it and make a two by two square.": "Start with 1 dot. 3 more dots wrap around it and make a 2 by 2 square.",
+  "So the first n odd numbers, starting at one, add up to n times n.": "So the first n odd numbers, starting at 1, add up to n times n.",
+  "Nineteen times nineteen is three hundred sixty-one. Too small.": "19 × 19 = 361. Too small.",
+  "Twenty times twenty is four hundred. That's above it.": "20 × 20 = 400. That's above it.",
+  "Could the list be longer? Twenty-one times twenty-one is four hundred forty-one, a gap of sixty-eight.": "Could the list be longer? 21 × 21 = 441, a gap of 68.",
+  "Eighteen numbers give eighteen times eighteen, three hundred twenty-four. Too small.": "18 numbers give 18 × 18 = 324. Too small.",
+  "Twenty-two numbers give four hundred eighty-four. That's one hundred eleven too many, and the list stops at forty-three.": "22 numbers give 484. That's 111 too many, and the list stops at 43.",
+  "Your turn! Zoe adds the odd numbers from one up, and she leaves out exactly one of them.": "Your turn! Zoe adds the odd numbers from 1 up, and she leaves out exactly one of them.",
+  "Twelve times twelve is one hundred forty-four. Too small.": "12 × 12 = 144. Too small.",
+  "Thirteen times thirteen is one hundred sixty-nine. Take away one hundred fifty, and the missing number is…": "13 × 13 = 169. Take away 150, and the missing number is…",
+  "Longer lists fail. Fourteen times fourteen is one hundred ninety-six, a gap of forty-six, past its last number, twenty-seven.": "Longer lists fail. 14 × 14 = 196, a gap of 46, past its last number, 27.",
+  "And odd numbers added in order from one always build a square.": "And odd numbers added in order from 1 always build a square."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Sam adds odd numbers, but one of them never makes it in."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Sam added the odd numbers one, three, five, seven, and so on.",
+    "He went up to some odd number, but he left out one of them by mistake.",
+    "His sum was three hundred seventy-three. Which number did he leave out?",
+    "Is it twenty-one, twenty-three, twenty-five, twenty-seven, or twenty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "We aren't told where Sam's list stopped. We only know his sum, and that one number is missing."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-squares",
+   "chapter": "Solution 1: odd numbers build squares",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, what do we get when nothing is left out?",
+    "One plus three is four. Add five, and it's nine. Add seven, and it's sixteen.",
+    "Four, nine, sixteen: those are square numbers! Here's why.",
+    "Start with one dot. Three more dots wrap around it and make a two by two square.",
+    "Five more make a three by three. Seven more make a four by four. Each wrap needs two more dots than the last.",
+    "So the first n odd numbers, starting at one, add up to n times n."
+   ]
+  },
+  {
+   "id": "sol1-find",
+   "hold": 1.2,
+   "lines": [
+    "Sam's sum is missing a number, so the full sum is a square above three hundred seventy-three.",
+    "Nineteen times nineteen is three hundred sixty-one. Too small.",
+    "Twenty times twenty is four hundred. That's above it.",
+    "Now take Sam's sum away from four hundred. The number he left out is…",
+    "Twenty-seven. Choice D!"
+   ]
+  },
+  {
+   "id": "sol1-check",
+   "hold": 0.8,
+   "lines": [
+    "Is it in the list? The twentieth odd number is twice twenty, minus one: thirty-nine. So yes, it is.",
+    "Could the list be longer? Twenty-one times twenty-one is four hundred forty-one, a gap of sixty-eight.",
+    "But that list stops at forty-one, so sixty-eight isn't in it.",
+    "Each longer list grows the gap by over forty, but its last number by just two. So we can stop."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: odd or even?",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way to find the list. Odd numbers pair up to make even sums.",
+    "Sam's sum is odd, so he must have added an odd count of numbers, with one unpaired.",
+    "Put the missing one back, and the full list has an even count.",
+    "Eighteen numbers give eighteen times eighteen, three hundred twenty-four. Too small.",
+    "Twenty-two numbers give four hundred eighty-four. That's one hundred eleven too many, and the list stops at forty-three.",
+    "So it's twenty numbers. Four hundred minus three hundred seventy-three is twenty-seven. It matches!",
+    "When would you pick this one? When you want fewer lists to test."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Let's test the other choices. Put each one back, and see if we land on a square.",
+    "Choice A, twenty-one, gives three hundred ninety-four. Choice B, twenty-three, gives three hundred ninety-six.",
+    "Choice C, twenty-five, gives three hundred ninety-eight. Choice E, twenty-nine, gives four hundred two.",
+    "The squares near here are three hundred sixty-one, four hundred and four hundred forty-one. None of the four sums is there.",
+    "Choices C and E miss by just two, so one small subtraction slip could land you there."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: Zoe's sum",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Zoe adds the odd numbers from one up, and she leaves out exactly one of them.",
+    "Her sum is one hundred fifty. Which number did she leave out?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Zoe's sum: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Twelve times twelve is one hundred forty-four. Too small.",
+    "Thirteen times thirteen is one hundred sixty-nine. Take away one hundred fifty, and the missing number is…",
+    "Nineteen.",
+    "It's in the list, because the thirteenth odd number is twenty-five.",
+    "Longer lists fail. Fourteen times fourteen is one hundred ninety-six, a gap of forty-six, past its last number, twenty-seven."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: work out the total with nothing left out, then subtract the total you were given.",
+    "And odd numbers added in order from one always build a square.",
+    "Stay curious, and a little odd. See you next time!"
+   ]
+  }
+ ]
+}

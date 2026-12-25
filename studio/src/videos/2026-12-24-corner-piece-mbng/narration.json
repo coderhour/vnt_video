@@ -1,0 +1,158 @@
+{
+ "title": "Two Lines Cross in a Triangle | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Triangle A B C has area seventy-two. Point M is the midpoint of A B, and N is the midpoint of B C.": "Triangle ABC has area 72. Point M is the midpoint of AB, and N is the midpoint of BC.",
+  "Segments A N and C M meet at G. What is the area of the shaded region M B N G?": "Segments AN and CM meet at G. What is the area of the shaded region MBNG?",
+  "Look at triangle B N G and its neighbor, triangle C N G. Their bases, B N and N C, are equal.": "Look at triangle BNG and its neighbor, triangle CNG. Their bases, BN and NC, are equal.",
+  "The same thing happens on side A B. Triangles B M G and A M G are equal, so color both orange.": "The same thing happens on side AB. Triangles BMG and AMG are equal, so color both orange.",
+  "Now look at triangle A B N. Its base B N is half of B C, so its area is half of seventy-two: thirty-six.": "Now look at triangle ABN. Its base BN is half of BC, so its area is half of 72: 36.",
+  "Triangle C B M is half of the whole too, so it's also thirty-six.": "Triangle CBM is half of the whole too, so it's also 36.",
+  "Twenty-four!": "24.",
+  "Two medians always cross two thirds of the way from each corner. So G N is one third of A N.": "2 medians always cross 2/3 of the way from each corner. So GN is 1/3 of AN.",
+  "Triangles B N G and A B N share corner B, and their bases, G N and A N, lie on one line.": "Triangles BNG and ABN share corner B, and their bases, GN and AN, lie on one line.",
+  "Thirty-six is all of triangle A B N, half of the whole. But the top piece, A M G, isn't shaded.": "36 is all of triangle ABN, half of the whole. But the top piece, AMG, isn't shaded.",
+  "Eighteen? That's what you'd get if you cut straight from M to N. Triangle M B N is one fourth of seventy-two.": "18? That's what you'd get if you cut straight from M to N. Triangle MBN is 1/4 of 72.",
+  "Your turn! A new triangle A B C has area eighty-four. M and N are midpoints of A B and B C again.": "Your turn! A new triangle ABC has area 84. M and N are midpoints of AB and BC again.",
+  "Segments A N and C M meet at G. This time, what is the area of triangle A G C?": "Segments AN and CM meet at G. This time, what is the area of triangle AGC?",
+  "Welcome back! Triangle A B N is half of eighty-four: forty-two. Three equal pieces fill it, so each piece is fourteen.": "Welcome back! Triangle ABN is half of 84: 42. 3 equal pieces fill it, so each piece is 14.",
+  "Triangle A G C is what's left. Eighty-four minus fifty-six is <short pause>": "Triangle AGC is what's left. 84 minus 56 is",
+  "Twenty-eight!": "28.",
+  "Everything outside triangle A G C is four of those pieces. Four times fourteen is fifty-six.": "Everything outside triangle AGC is 4 of those pieces. 4 times 14 is 56.",
+  "The big idea: a line from a corner to the middle of the opposite side cuts a triangle in half.": "The big idea: a line from a corner to the middle of the opposite side cuts a triangle in half.",
+  "So they're equally tall, and triangle B N G is one third of thirty-six, which is twelve.": "So they're equally tall, and triangle BNG is 1/3 of 36, which is 12.",
+  "Along the other median, G M is one third of C M. So triangle B M G is one third of thirty-six: twelve again.": "Along the other median, GM is 1/3 of CM. So triangle BMG is 1/3 of 36: 12 again."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two lines cross inside a triangle. How big is the corner piece?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Triangle A B C has area seventy-two. Point M is the midpoint of A B, and N is the midpoint of B C.",
+    "Segments A N and C M meet at G. What is the area of the shaded region M B N G?",
+    "Is it twelve, eighteen, twenty-four, thirty, or thirty-six?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So the whole triangle is seventy-two, and M and N each cut a side into two equal parts.",
+    "The shaded piece has four corners, so there's no quick formula for it. We need a plan."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: split it at G",
+   "lines": [
+    "Welcome back! Let's draw one more line, from B to G. Now the shaded piece is two triangles.",
+    "Look at triangle B N G and its neighbor, triangle C N G. Their bases, B N and N C, are equal.",
+    "They share the tip G, so their heights match too. That means equal areas! Color both purple.",
+    "The same thing happens on side A B. Triangles B M G and A M G are equal, so color both orange."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-equal",
+   "lines": [
+    "Now look at triangle A B N. Its base B N is half of B C, so its area is half of seventy-two: thirty-six.",
+    "It holds one purple piece and two orange pieces.",
+    "Triangle C B M is half of the whole too, so it's also thirty-six.",
+    "But it holds two purple pieces and one orange piece.",
+    "Both make thirty-six. Take one of each color from both. That leaves one orange here, one purple there.",
+    "So orange equals purple! Three equal pieces make thirty-six, so each piece is twelve."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "The shaded region is one orange piece and one purple piece. Twelve plus twelve makes <short pause>",
+    "Twenty-four!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the two-to-one rule",
+   "lines": [
+    "A faster way: a line from a corner to the middle of the opposite side is called a median.",
+    "Two medians always cross two thirds of the way from each corner. So G N is one third of A N.",
+    "Triangles B N G and A B N share corner B, and their bases, G N and A N, lie on one line.",
+    "So they're equally tall, and triangle B N G is one third of thirty-six, which is twelve.",
+    "Along the other median, G M is one third of C M. So triangle B M G is one third of thirty-six: twelve again.",
+    "Twelve plus twelve is twenty-four. Same answer!",
+    "When would you pick this one? When you spot two medians crossing."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Twelve is just one small piece. The shaded region has two of them.",
+    "Thirty-six is all of triangle A B N, half of the whole. But the top piece, A M G, isn't shaded.",
+    "Eighteen? That's what you'd get if you cut straight from M to N. Triangle M B N is one fourth of seventy-two.",
+    "That misses the little triangle between M, N and G.",
+    "Thirty would make our two equal pieces fifteen each. But three of them must fill thirty-six, and three fifteens are forty-five."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "lines": [
+    "Your turn! A new triangle A B C has area eighty-four. M and N are midpoints of A B and B C again.",
+    "Segments A N and C M meet at G. This time, what is the area of triangle A G C?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Your turn: the answer",
+   "lines": [
+    "Welcome back! Triangle A B N is half of eighty-four: forty-two. Three equal pieces fill it, so each piece is fourteen.",
+    "Everything outside triangle A G C is four of those pieces. Four times fourteen is fifty-six.",
+    "Triangle A G C is what's left. Eighty-four minus fifty-six is <short pause>",
+    "Twenty-eight!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: a line from a corner to the middle of the opposite side cuts a triangle in half.",
+    "So when two of those lines cross, split the figure into small triangles and compare them.",
+    "Draw a triangle, find two midpoints, and see where your lines cross. Keep exploring!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

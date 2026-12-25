@@ -1,0 +1,158 @@
+{
+ "title": "n ÷ 3 or n ÷ 4, Rounded Down | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Bags of three or boxes of four: when do they tie?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Take the whole numbers n from one to one hundred.",
+    "For how many is n divided by three, rounded down, equal to n divided by four, rounded down?",
+    "Two, three, four, five, or twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Say you have n cookies. Dividing by three and rounding down counts the full bags of three.",
+    "Dividing by four and rounding down counts the full boxes of four. Leftover cookies don't count.",
+    "So we pack the same cookies both ways, and look for equal numbers of full packs."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-sort",
+   "chapter": "Solution 1: sort by full packs",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's sort the numbers by how many packs get filled.",
+    "Zero full packs. No full bag means fewer than three cookies. That can't fill a box either.",
+    "Our numbers start at one, so that gives one and two.",
+    "One full pack. One bag: three, four, or five cookies. One box: four to seven. Both have four and five.",
+    "Two full packs. Two bags: six, seven, or eight. Two boxes: eight to eleven. Only eight is on both."
+   ]
+  },
+  {
+   "id": "sol1-stop",
+   "hold": 1,
+   "lines": [
+    "Three full packs. Three bags: nine, ten, or eleven. But three boxes need at least twelve. No overlap!",
+    "For each extra pack, the bags move up three, but the boxes move up four. So the gap only grows.",
+    "After two full packs, the lists never meet again. Now count: two numbers, plus two, plus one.",
+    "Five numbers! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one cookie from each box",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Start with the boxes of four, and take one cookie out of each box.",
+    "Now every box holds three, just like a bag. The cookies you took out join the leftovers.",
+    "The bags tie the boxes when that loose pile is too small to fill one more bag.",
+    "So the loose pile has at most two cookies: one from each box, plus the leftovers.",
+    "No boxes: there can be one or two leftovers. So n is one or two.",
+    "One box: that's one loose cookie already, so zero or one leftover. So n is four or five.",
+    "Two boxes: that's two loose cookies already, so no leftovers. So n is eight.",
+    "Three or more boxes make a loose pile of at least three, and that fills another bag.",
+    "So we stop there, with the same five numbers.",
+    "When would you pick this one? When the range is huge. The top number, one hundred, never mattered!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice A, two, counts only one and two, where both round down to zero. Bigger numbers can tie too.",
+    "Choice C, four, leaves out eight. Eight divided by three rounds down to two, and eight divided by four is two.",
+    "Choice B, three, is what you'd get if you counted the tied values, zero, one, and two, not the numbers n.",
+    "Choice E, twelve, is three times four. But twelve cookies fill four bags and only three boxes. No tie there."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: fours and fives",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take the whole numbers n from one to two hundred.",
+    "For how many is n divided by four, rounded down, equal to n divided by five, rounded down?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Fours and fives: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Zero full packs: fewer than four. That's one, two, and three.",
+    "One full pack: four to seven, and five to nine. Both lists have five, six, and seven.",
+    "Two full packs: eight to eleven, and ten to fourteen. Both lists have ten and eleven.",
+    "Three full packs: twelve to fifteen, and fifteen to nineteen. Just fifteen.",
+    "Four full packs: sixteen to nineteen, but the other list starts at twenty. No more ties.",
+    "Three plus three plus two plus one makes…",
+    "Nine numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Each rounded-down value covers a short range of numbers. Ties happen only where ranges overlap.",
+    "So line up the ranges, count the overlap, and stop when they drift apart.",
+    "Keep packing, and save me a cookie!"
+   ]
+  }
+ ],
+ "captions": {
+  "Our numbers start at one, so that gives one and two.": "Our numbers start at 1, so that gives 1 and 2.",
+  "Two full packs. Two bags: six, seven, or eight. Two boxes: eight to eleven. Only eight is on both.": "Two full packs. Two bags: 6, 7, or 8. Two boxes: 8 to 11. Only 8 is on both.",
+  "Three full packs. Three bags: nine, ten, or eleven. But three boxes need at least twelve. No overlap!": "Three full packs. Three bags: 9, 10, or 11. But three boxes need at least 12. No overlap!",
+  "One full pack. One bag: three, four, or five cookies. One box: four to seven. Both have four and five.": "One full pack. One bag: 3, 4, or 5 cookies. One box: 4 to 7. Both have 4 and 5.",
+  "For each extra pack, the bags move up three, but the boxes move up four. So the gap only grows.": "For each extra pack, the bags move up 3, but the boxes move up 4. So the gap only grows.",
+  "No boxes: there can be one or two leftovers. So n is one or two.": "No boxes: there can be 1 or 2 leftovers. So n is 1 or 2.",
+  "One box: that's one loose cookie already, so zero or one leftover. So n is four or five.": "One box: that's 1 loose cookie already, so 0 or 1 leftover. So n is 4 or 5.",
+  "Two boxes: that's two loose cookies already, so no leftovers. So n is eight.": "Two boxes: that's 2 loose cookies already, so no leftovers. So n is 8.",
+  "Choice A, two, counts only one and two, where both round down to zero. Bigger numbers can tie too.": "Choice A, 2, counts only 1 and 2, where both round down to 0. Bigger numbers can tie too.",
+  "Choice C, four, leaves out eight. Eight divided by three rounds down to two, and eight divided by four is two.": "Choice C, 4, leaves out 8. 8 ÷ 3 rounds down to 2, and 8 ÷ 4 = 2.",
+  "Choice B, three, is what you'd get if you counted the tied values, zero, one, and two, not the numbers n.": "Choice B, 3, is what you'd get if you counted the tied values, 0, 1, and 2, not the numbers n.",
+  "Choice E, twelve, is three times four. But twelve cookies fill four bags and only three boxes. No tie there.": "Choice E, 12, is 3 × 4. But 12 cookies fill 4 bags and only 3 boxes. No tie there.",
+  "Your turn! Take the whole numbers n from one to two hundred.": "Your turn! Take the whole numbers n from 1 to 200.",
+  "Three plus three plus two plus one makes…": "3 + 3 + 2 + 1 makes…",
+  "Zero full packs: fewer than four. That's one, two, and three.": "Zero full packs: fewer than 4. That's 1, 2, and 3.",
+  "Each rounded-down value covers a short range of numbers. Ties happen only where ranges overlap.": "Each rounded-down value covers a short range of numbers. Ties happen only where ranges overlap.",
+  "Here's an AMC 8-style question. Take the whole numbers n from one to one hundred.": "Here's an AMC 8-style question. Take the whole numbers n from 1 to 100.",
+  "For how many is n divided by three, rounded down, equal to n divided by four, rounded down?": "For how many is n ÷ 3, rounded down, equal to n ÷ 4, rounded down?",
+  "After two full packs, the lists never meet again. Now count: two numbers, plus two, plus one.": "After two full packs, the lists never meet again. Now count: 2 numbers, plus 2, plus 1.",
+  "For how many is n divided by four, rounded down, equal to n divided by five, rounded down?": "For how many is n ÷ 4, rounded down, equal to n ÷ 5, rounded down?",
+  "Two full packs: eight to eleven, and ten to fourteen. Both lists have ten and eleven.": "Two full packs: 8 to 11, and 10 to 14. Both lists have 10 and 11.",
+  "Three full packs: twelve to fifteen, and fifteen to nineteen. Just fifteen.": "Three full packs: 12 to 15, and 15 to 19. Just 15.",
+  "Four full packs: sixteen to nineteen, but the other list starts at twenty. No more ties.": "Four full packs: 16 to 19, but the other list starts at 20. No more ties."
+ }
+}

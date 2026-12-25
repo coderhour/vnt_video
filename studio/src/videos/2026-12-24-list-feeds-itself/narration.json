@@ -1,0 +1,153 @@
+{
+ "title": "Add Your Own Ones Digit, 100th Number | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two more steps. Add two, and we get four hundred eighty-four. Then add four…": "Two more steps. Add 2, and we get 484. Then add 4…",
+  "Choice A, four hundred eighty, is only what the twenty-four loops add. It forgets the starting two, and the last two steps.": "Choice A, 480, is only what the 24 loops add. It forgets the starting 2, and the last two steps.",
+  "This list feeds itself. How big is its hundredth number?": "This list feeds itself. How big is its 100th number?",
+  "Here's an AMC 8-style question. A list starts with one.": "Here's an AMC 8-style question. A list starts with 1.",
+  "What is the hundredth number in the list?": "What is the 100th number in the list?",
+  "Getting to the hundredth number takes ninety-nine steps. Is there a faster way?": "Getting to the 100th number takes 99 steps. Is there a faster way?",
+  "One full loop adds two plus four plus eight plus six. That's twenty.": "One full loop adds 2 + 4 + 8 + 6. That's 20.",
+  "Only the first number, one, sits outside the loop. So let's start counting from the second number.": "Only the first number, 1, sits outside the loop. So let's start counting from the 2nd number.",
+  "Now look at just the ones digits, from the second number on: two, four, eight, six, then two, four, eight, six.": "Now look at just the ones digits, from the 2nd number on: 2, 4, 8, 6, then 2, 4, 8, 6.",
+  "From the second number to the hundredth is ninety-eight steps.": "From the 2nd number to the 100th is 98 steps.",
+  "Here's a second way. One hundred is a multiple of four, so look at every fourth number.": "Here's a second way. 100 is a multiple of 4, so look at every 4th number.",
+  "The fourth number is eight. The eighth is twenty-eight. The twelfth is forty-eight.": "The 4th number is 8. The 8th is 28. The 12th is 48.",
+  "One hundred is twenty-five fours. So from the fourth number to the hundredth is twenty-four jumps.": "100 is 25 fours. So from the 4th number to the 100th is 24 jumps.",
+  "Choice B, four hundred eighty-four, is the ninety-ninth number. One step short!": "Choice B, 484, is the 99th number. One step short!",
+  "But no number here ends in zero. After the one, the last digit is always two, four, eight or six.": "But no number here ends in 0. After the 1, the last digit is always 2, 4, 8 or 6.",
+  "What is the fiftieth number in this list?": "What is the 50th number in this list?",
+  "Eighteen is the second number. From there to the fiftieth is forty-eight steps, exactly twelve loops.": "18 is the 2nd number. From there to the 50th is 48 steps, exactly 12 loops.",
+  "But the steps aren't equal. After four hundred eighty-eight comes four hundred ninety-six. The list jumps right over choice D.": "But the steps aren't equal. After 488 comes 496. The list jumps right over choice D."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This list feeds itself. How big is its hundredth number?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A list starts with one.",
+    "Each next number is the number before it, plus its own ones digit.",
+    "So the list goes one, two, four, eight, sixteen, twenty-two, and so on.",
+    "What is the hundredth number in the list?",
+    "Is it four hundred eighty, four hundred eighty-four, four hundred eighty-eight, four hundred ninety-two, or five hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The ones digit is the last digit. Sixteen ends in six, so we add six and get twenty-two.",
+    "It looks like doubling at first. But after sixteen comes twenty-two, not thirty-two.",
+    "Getting to the hundredth number takes ninety-nine steps. Is there a faster way?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "loop",
+   "chapter": "Solution 1: jump by loops",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's write a few more: twenty-two, twenty-four, twenty-eight, thirty-six, forty-two.",
+    "Now look at just the ones digits, from the second number on: two, four, eight, six, then two, four, eight, six.",
+    "It has to repeat! Each ones digit alone decides the next ones digit.",
+    "One full loop adds two plus four plus eight plus six. That's twenty.",
+    "So every four steps, the list grows by exactly twenty: two, twenty-two, forty-two.",
+    "Only the first number, one, sits outside the loop. So let's start counting from the second number."
+   ]
+  },
+  {
+   "id": "jump",
+   "hold": 1.2,
+   "lines": [
+    "From the second number to the hundredth is ninety-eight steps.",
+    "Ninety-eight steps make twenty-four loops of four, with two steps left over.",
+    "Twenty-four loops of twenty add four hundred eighty. Two plus that is four hundred eighty-two.",
+    "Two more steps. Add two, and we get four hundred eighty-four. Then add four…",
+    "Four hundred eighty-eight. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: every fourth number",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. One hundred is a multiple of four, so look at every fourth number.",
+    "The fourth number is eight. The eighth is twenty-eight. The twelfth is forty-eight.",
+    "Each one is a full loop after the one before, so they go up by twenty.",
+    "One hundred is twenty-five fours. So from the fourth number to the hundredth is twenty-four jumps.",
+    "Eight plus twenty-four jumps of twenty is four hundred eighty-eight again!",
+    "When would you pick this one? When the place you want is a multiple of the loop length."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, four hundred eighty-four, is the ninety-ninth number. One step short!",
+    "Choice A, four hundred eighty, is only what the twenty-four loops add. It forgets the starting two, and the last two steps.",
+    "Choice D, four hundred ninety-two, is what you'd get if you started at two and added five, the average step, ninety-eight times.",
+    "But the steps aren't equal. After four hundred eighty-eight comes four hundred ninety-six. The list jumps right over choice D.",
+    "Choice E, five hundred, is what you'd get if you counted twenty-five full loops of twenty.",
+    "But no number here ends in zero. After the one, the last digit is always two, four, eight or six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: start with nine",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rule, but now the list starts with nine.",
+    "What is the fiftieth number in this list?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Start with nine: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Nine, eighteen, twenty-six, thirty-two, thirty-four, thirty-eight. The ones digits loop again: eight, six, two, four.",
+    "It's the same loop, so every four steps still add twenty.",
+    "Eighteen is the second number. From there to the fiftieth is forty-eight steps, exactly twelve loops.",
+    "Twelve loops add two hundred forty. Now add the eighteen…",
+    "Two hundred fifty-eight. You did it!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find the loop, see what one loop adds, then jump by whole loops.",
+    "Count your steps from where the loop begins, and don't forget the few left over.",
+    "Now feed a list of your own, and I'll see you next time!"
+   ]
+  }
+ ]
+}

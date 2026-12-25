@@ -1,0 +1,151 @@
+{
+ "title": "0, 0, 2, 2, 2, 5, 5: Make Multiples of 5 | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The cards show zero, zero, two, two, two, five and five.": "The cards show 0, 0, 2, 2, 2, 5 and 5.",
+  "Careful: if you swap the two fives, you still have the same number.": "Careful: if you swap the two 5s, you still have the same number.",
+  "Case one: the last card is zero. Six places are left, for zero, two, two, two, five and five.": "Case 1: the last card is 0. 6 places are left, for 0, 2, 2, 2, 5 and 5.",
+  "Now five places are open, and the fives need two of them. Five choices, then four, makes twenty.": "Now 5 places are open, and the 5s need two of them. 5 choices, then 4, makes 20.",
+  "The fives look alike, so halve it: ten ways. The twos fill the rest.": "The 5s look alike, so halve it: 10 ways. The 2s fill the rest.",
+  "Case two: the last card is five. Now zero, zero, two, two, two and five are left.": "Case 2: the last card is 5. Now 0, 0, 2, 2, 2 and 5 are left.",
+  "Then the other five goes in any of the four open places. It's even allowed to go first.": "Then the other 5 goes in any of the 4 open places. It's even allowed to go first.",
+  "Ending in zero: the other zero has six places, and the fives have ten ways. That's sixty.": "Ending in 0: the other 0 has 6 places, and the 5s have 10 ways. That's 60.",
+  "Ending in five: the other five has six places, and the zeros have ten ways. Sixty again.": "Ending in 5: the other 5 has 6 places, and the 0s have 10 ways. 60 again.",
+  "Now take out the fakes. Zero first and zero last leaves two fives and three twos in between.": "Now take out the fakes. 0 first and 0 last leaves two 5s and three 2s in between.",
+  "The fives take two of those five places, so that's ten fakes.": "The 5s take two of those 5 places, so that's 10 fakes.",
+  "Zero first and five last leaves one zero, one five and three twos.": "0 first and 5 last leaves one 0, one 5 and three 2s.",
+  "Five places for the zero, then four for the five: twenty fakes.": "5 places for the 0, then 4 for the 5: 20 fakes.",
+  "Your turn! Now there are six cards: zero, zero, three, three, five and five.": "Your turn! Now there are 6 cards: 0, 0, 3, 3, 5 and 5.",
+  "The fives take two of the four places left: four times three, cut in half, is six.": "The 5s take two of the 4 places left: 4 times 3, cut in half, is 6.",
+  "Then the other five has three places. Six times three is eighteen. Add both cases, and you get…": "Then the other 5 has 3 places. 6 times 3 is 18. Add both cases, and you get…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Seven cards on the table. How many multiples of five can you make?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The cards show zero, zero, two, two, two, five and five.",
+    "Use each card once to make a seven-digit number that's divisible by five.",
+    "It can't start with zero. How many different numbers can you make?",
+    "Is it fifty, sixty, ninety, one hundred, or one hundred twenty?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Careful: if you swap the two fives, you still have the same number.",
+    "So we're counting different numbers, not different shuffles."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-zero",
+   "chapter": "Solution 1: pick the last card",
+   "lines": [
+    "Welcome back! A number is divisible by five when it ends in zero or five. So we get two cases.",
+    "Case one: the last card is zero. Six places are left, for zero, two, two, two, five and five.",
+    "That other zero can't go first. So it has five places to choose from.",
+    "Now five places are open, and the fives need two of them. Five choices, then four, makes twenty.",
+    "The fives look alike, so halve it: ten ways. The twos fill the rest.",
+    "Five times ten is fifty numbers."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-five",
+   "lines": [
+    "Case two: the last card is five. Now zero, zero, two, two, two and five are left.",
+    "Both zeros must skip the first place. That leaves five places for the two zeros: ten ways again.",
+    "Then the other five goes in any of the four open places. It's even allowed to go first.",
+    "Ten times four is forty numbers. Fifty plus forty is…",
+    "Ninety numbers! Choice C."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count extra, then remove",
+   "lines": [
+    "Let's check it another way. Let zero go first for now, and take those out later.",
+    "Ending in zero: the other zero has six places, and the fives have ten ways. That's sixty.",
+    "Ending in five: the other five has six places, and the zeros have ten ways. Sixty again.",
+    "Now take out the fakes. Zero first and zero last leaves two fives and three twos in between.",
+    "The fives take two of those five places, so that's ten fakes.",
+    "Zero first and five last leaves one zero, one five and three twos.",
+    "Five places for the zero, then four for the five: twenty fakes.",
+    "That's one hundred twenty in all. Take out the thirty fakes, and it's ninety again!",
+    "When would you pick this one? When the fakes are quick to count."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, fifty, stops after the numbers that end in zero. Ending in five works too.",
+    "Choice B, sixty, counts only the orders that end in zero, even the ten that start with zero.",
+    "Choice D, one hundred, doubles the fifty, as if both endings gave the same count.",
+    "But ending in five leaves two zeros to keep out of first place. That's harder, so only forty work.",
+    "Choice E, one hundred twenty, forgets that a number can't start with zero."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: six cards",
+   "lines": [
+    "Your turn! Now there are six cards: zero, zero, three, three, five and five.",
+    "Use each card once, and don't start with zero. How many different numbers are divisible by five?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six cards: the answer",
+   "lines": [
+    "Last card zero: the other zero can't go first, so it has four places.",
+    "The fives take two of the four places left: four times three, cut in half, is six.",
+    "Four times six is twenty-four numbers.",
+    "Last card five: the zeros take two of the four places after the first. Six ways.",
+    "Then the other five has three places. Six times three is eighteen. Add both cases, and you get…",
+    "Forty-two numbers!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: split by the last digit. Then place the zeros, and keep them out of first place.",
+    "Shuffle up, deal again, and I'll see you next time!"
+   ],
+   "hold": 1.0
+  }
+ ]
+}

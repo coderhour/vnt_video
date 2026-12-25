@@ -1,0 +1,163 @@
+{
+ "title": "6 Flips: A Prime Number of Heads? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A: one over two. Choice B: thirty-five over sixty-four. Choice C: forty-one over sixty-four.": "Choice A: 1/2. Choice B: 35/64. Choice C: 41/64.",
+  "Choice D: forty-seven over sixty-four. Choice E: three over four.": "Choice D: 47/64. Choice E: 3/4.",
+  "Each flip is heads or tails. Six flips: two to the sixth, sixty-four lists, all equally likely.": "Each flip is heads or tails. 6 flips: 2⁶ = 64 lists, all equally likely.",
+  "But each pair came up twice, once in each order. Thirty divided by two is fifteen lists.": "But each pair came up twice, once in each order. 30 ÷ 2 is 15 lists.",
+  "Three heads: six times five times four is one hundred twenty.": "3 heads: 6 × 5 × 4 is 120.",
+  "The same three flips can come in six orders. One hundred twenty divided by six is twenty lists.": "The same 3 flips can come in 6 orders. 120 ÷ 6 is 20 lists.",
+  "Add them up: fifteen plus twenty plus six, out of sixty-four. The probability is…": "Add them up: 15 + 20 + 6, out of 64. The probability is…",
+  "Forty-one over sixty-four! That's choice C.": "41/64. That's choice C.",
+  "One plus six plus fifteen plus one is twenty-three lists that fail.": "1 + 6 + 15 + 1 = 23 lists that fail.",
+  "Sixty-four minus twenty-three is forty-one. Same answer!": "64 − 23 = 41. Same answer!",
+  "Now the traps. Choice B is fifteen plus twenty. It forgets five heads, but five is prime.": "Now the traps. Choice B is 15 + 20. It forgets 5 heads, but 5 is prime.",
+  "Choice D counts one as a prime. That lets in six extra lists, and forty-one plus six is forty-seven.": "Choice D counts one as a prime. That lets in 6 extra lists, and 41 + 6 is 47.",
+  "Choice A, one over two, is what you'd get if you saw three primes among the numbers one to six.": "Choice A, 1/2, is what you'd get if you saw 3 primes among the numbers 1 to 6.",
+  "Choice E, three over four, is forty-eight lists. That's seven more than we found.": "Choice E, 3/4, is 48 lists. That's 7 more than we found.",
+  "Five flips: two to the fifth, thirty-two lists. The primes are two, three and five again.": "5 flips: 2⁵ = 32 lists. The primes are 2, 3 and 5 again.",
+  "Two heads: five times four, divided by two, is ten lists.": "2 heads: 5 × 4, divided by 2, is 10 lists.",
+  "Ten plus ten plus one, out of thirty-two. The probability is…": "10 + 10 + 1, out of 32. The probability is…",
+  "Twenty-one over thirty-two!": "21/32."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Six coin flips. Will the number of heads be prime?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A fair coin is flipped six times.",
+    "What is the probability that the number of heads is a prime number?",
+    "Choice A: one over two. Choice B: thirty-five over sixty-four. Choice C: forty-one over sixty-four.",
+    "Choice D: forty-seven over sixty-four. Choice E: three over four."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "A prime number has exactly two divisors: one and itself.",
+    "Each flip is heads or tails. Six flips: two to the sixth, sixty-four lists, all equally likely."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: sort by heads",
+   "lines": [
+    "Welcome back! Six flips can give anywhere from zero to six heads. Which of those numbers are prime?",
+    "Two, three and five. Four and six are even and bigger than two, so they're out.",
+    "Zero and one are out too. One has only one divisor, and zero has far too many."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-two",
+   "lines": [
+    "Now count the lists. Two heads: choose which two flips are heads. Six choices, then five. That's thirty.",
+    "But each pair came up twice, once in each order. Thirty divided by two is fifteen lists."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-more",
+   "lines": [
+    "Three heads: six times five times four is one hundred twenty.",
+    "The same three flips can come in six orders. One hundred twenty divided by six is twenty lists.",
+    "Five heads means just one tail. It can be any of the six flips, so that's six lists."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "Add them up: fifteen plus twenty plus six, out of sixty-four. The probability is…",
+    "Forty-one over sixty-four! That's choice C."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count what fails",
+   "lines": [
+    "Here's a second way: count the lists that FAIL, then subtract.",
+    "The numbers that aren't prime are zero, one, four and six.",
+    "Zero heads is one list, all tails. Six heads is one list, all heads.",
+    "One head can be on any of the six flips. That's six lists.",
+    "Four heads means two tails. Choosing two tails is just like choosing two heads: fifteen lists.",
+    "One plus six plus fifteen plus one is twenty-three lists that fail.",
+    "Sixty-four minus twenty-three is forty-one. Same answer!",
+    "When would you pick this one? When you want a check. The two piles together must fill all sixty-four."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice B is fifteen plus twenty. It forgets five heads, but five is prime.",
+    "Choice D counts one as a prime. That lets in six extra lists, and forty-one plus six is forty-seven.",
+    "Choice A, one over two, is what you'd get if you saw three primes among the numbers one to six.",
+    "But they aren't equally likely. Three heads has twenty lists, and six heads has just one.",
+    "Choice E, three over four, is forty-eight lists. That's seven more than we found.",
+    "But every other list has zero, one, four or six heads, and none of those is prime."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five flips",
+   "lines": [
+    "Your turn! This time, flip the coin five times.",
+    "What is the probability that the number of heads is prime?"
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Five flips: two to the fifth, thirty-two lists. The primes are two, three and five again.",
+    "Two heads: five times four, divided by two, is ten lists.",
+    "Three heads means two tails, so that's ten more. Five heads is just one list.",
+    "Ten plus ten plus one, out of thirty-two. The probability is…",
+    "Twenty-one over thirty-two!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: sort the lists by how many heads they have, and add the piles you want.",
+    "And remember: one is not a prime number, but two is.",
+    "Go flip a coin six times and see if you get a prime. Bye for now!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

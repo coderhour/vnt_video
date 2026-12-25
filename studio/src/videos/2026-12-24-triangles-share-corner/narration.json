@@ -1,0 +1,158 @@
+{
+ "title": "Two Triangles, One Overlap | AMC 8 Coordinate Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One triangle has corners zero, zero; six, zero; and zero, six.": "One triangle has corners (0, 0), (6, 0) and (0, 6).",
+  "Another has corners zero, zero; six, two; and two, six.": "Another has corners (0, 0), (6, 2) and (2, 6).",
+  "Welcome back! Look at the slanted side of the first triangle, from six, zero to zero, six.": "Welcome back! Look at the slanted side of the first triangle, from (6, 0) to (0, 6).",
+  "Now the lower side of the second triangle. From zero, zero, it goes six across and two up.": "Now the lower side of the second triangle. From (0, 0), it goes 6 across and 2 up.",
+  "That's three across for every one up. So where they cross, across is three parts and up is one part.": "That's 3 across for every 1 up. So where they cross, across is 3 parts and up is 1 part.",
+  "Four parts make six, so each part is one and a half. They cross at four and a half, one and a half.": "4 parts make 6, so each part is 1½. They cross at (4½, 1½).",
+  "So its crossing is swapped too: one and a half, four and a half.": "So its crossing is swapped too: (1½, 4½).",
+  "The bottom piece has base six and height one and a half. Half the base is three.": "The bottom piece has base 6 and height 1½. Half the base is 3.",
+  "Three times one and a half is four and a half. The left piece is its mirror image: the same area.": "3 times 1½ is 4½. The left piece is its mirror image: the same area.",
+  "So start with eighteen, and take away four and a half, twice. That leaves…": "So start with 18, and take away 4½, twice. That leaves…",
+  "Here's a faster way. The first triangle and the shaded one share the tip at zero, zero.": "Here's a faster way. The first triangle and the shaded one share the tip at (0, 0).",
+  "Along the slanted side, across runs from zero to six. The shaded part covers one and a half to four and a half.": "Along the slanted side, across runs from 0 to 6. The shaded part covers 1½ to 4½.",
+  "Twelve is what you'd get if you moved the crossings to the dots at five, one and one, five.": "12 is what you'd get if you moved the crossings to the dots at (5, 1) and (1, 5).",
+  "Your turn! One triangle has corners zero, zero; ten, zero; and zero, ten.": "Your turn! One triangle has corners (0, 0), (10, 0) and (0, 10).",
+  "Another has corners zero, zero; twelve, three; and three, twelve.": "Another has corners (0, 0), (12, 3) and (3, 12).",
+  "Welcome back! The lower side goes four across for every one up. Five parts make ten, so each part is two.": "Welcome back! The lower side goes 4 across for every 1 up. 5 parts make 10, so each part is 2.",
+  "It crosses at eight, two. The other crossing is swapped: two, eight.": "It crosses at (8, 2). The other crossing is swapped: (2, 8).",
+  "Two triangles start at the same dot. How much area do they share?": "Two triangles start at the same dot. How much area do they share?",
+  "The first triangle is half of six times six: eighteen. Two white pieces of it aren't shaded.": "The first triangle is half of 6 times 6: 18. Two white pieces of it aren't shaded.",
+  "Nine! That's choice B.": "Nine! That's choice B.",
+  "From two to eight is six out of ten. So the overlap is six tenths of the first triangle.": "From 2 to 8 is 6 out of 10. So the overlap is 6/10 of the first triangle.",
+  "The first triangle is half of ten times ten: fifty. Six tenths of fifty is…": "The first triangle is half of 10 times 10: 50. 6/10 of 50 is…",
+  "Thirty!": "Thirty!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two triangles start at the same dot. How much area do they share?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. The dots are one unit apart.",
+    "One triangle has corners zero, zero; six, zero; and zero, six.",
+    "Another has corners zero, zero; six, two; and two, six.",
+    "What is the area of the shaded region inside both? Eight, nine, twelve, sixteen, or eighteen?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "We want the part that's inside both triangles. The catch: the sides cross between the dots."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-cross",
+   "chapter": "Solution 1: find the crossings",
+   "lines": [
+    "Welcome back! Look at the slanted side of the first triangle, from six, zero to zero, six.",
+    "Moving along it, every step left is a step up. So across plus up is always six.",
+    "Now the lower side of the second triangle. From zero, zero, it goes six across and two up.",
+    "That's three across for every one up. So where they cross, across is three parts and up is one part.",
+    "Four parts make six, so each part is one and a half. They cross at four and a half, one and a half.",
+    "The upper side goes two across and six up: the same numbers, swapped.",
+    "So its crossing is swapped too: one and a half, four and a half."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-cut",
+   "lines": [
+    "The second triangle's far side is farther out, so the shading ends at the slanted side.",
+    "The first triangle is half of six times six: eighteen. Two white pieces of it aren't shaded.",
+    "The bottom piece has base six and height one and a half. Half the base is three.",
+    "Three times one and a half is four and a half. The left piece is its mirror image: the same area.",
+    "So start with eighteen, and take away four and a half, twice. That leaves…",
+    "Nine! That's choice B."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: compare the bases",
+   "lines": [
+    "Here's a faster way. The first triangle and the shaded one share the tip at zero, zero.",
+    "And their bases lie along the same slanted line. So they have the same height!",
+    "Along the slanted side, across runs from zero to six. The shaded part covers one and a half to four and a half.",
+    "That's three out of six. Half the base, with the same height, is half the area.",
+    "Half of eighteen is nine again.",
+    "When would you pick this one? When two triangles share a tip, and their bases share a line."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Eighteen is the whole first triangle.",
+    "It's also what you'd get if you used the shoelace formula and forgot to take half.",
+    "Sixteen is the whole second triangle. But part of it pokes past the slanted side.",
+    "Eight is what you'd get if you took half of the second triangle. We need half of the first one.",
+    "Twelve is what you'd get if you moved the crossings to the dots at five, one and one, five.",
+    "But the second triangle's sides miss those dots."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: bigger triangles",
+   "lines": [
+    "Your turn! One triangle has corners zero, zero; ten, zero; and zero, ten.",
+    "Another has corners zero, zero; twelve, three; and three, twelve.",
+    "What is the area of the region inside both triangles?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Bigger triangles: the answer",
+   "lines": [
+    "Welcome back! The lower side goes four across for every one up. Five parts make ten, so each part is two.",
+    "It crosses at eight, two. The other crossing is swapped: two, eight.",
+    "From two to eight is six out of ten. So the overlap is six tenths of the first triangle.",
+    "The first triangle is half of ten times ten: fifty. Six tenths of fifty is…",
+    "Thirty!"
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "So remember: find where the outlines cross. Those crossings are corners of the overlap.",
+    "Then cut off the white pieces, or compare the bases.",
+    "Draw two triangles from one dot, and see what they share. See you at the next puzzle!"
+   ],
+   "hold": 1.2
+  }
+ ]
+}

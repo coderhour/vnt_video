@@ -1,0 +1,145 @@
+{
+ "title": "Touching B's | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Jada mixes five A's and three B's. How often do B's touch?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Jada writes a string of five A's and three B's.",
+    "How many such strings have at least two B's next to each other?",
+    "Is it twenty, twenty-eight, thirty-six, forty, or fifty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A string is just letters in a row. Jada uses all eight letters every time.",
+    "Here's one: A, B, B, A, A, B, A, A. Two B's touch, so it counts.",
+    "Three B's in a row count too. At least two means two or more."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: take away the safe ones",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! B's can touch in different ways, so let's count the opposite: no B's touching.",
+    "Call those the safe strings. Our answer is all the strings, minus the safe ones.",
+    "How many are there in all? There are eight spots, and we pick three of them for the B's.",
+    "Pick one at a time: eight times seven times six is three hundred thirty-six.",
+    "But the B's look alike. The same three spots can be picked in three times two times one, six orders.",
+    "So divide by six. That's fifty-six strings in all."
+   ]
+  },
+  {
+   "id": "sol1-safe",
+   "hold": 0.6,
+   "lines": [
+    "Now the safe strings. Put down the five A's with some space between them.",
+    "That makes six gaps: one before the first A, four in between, and one after the last A.",
+    "Each gap can hold at most one B. Two B's in the same gap would touch.",
+    "So pick three of the six gaps. Six times five times four is one hundred twenty.",
+    "Divide by six orders again: twenty safe strings."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Fifty-six strings in all, minus twenty safe ones, leaves…",
+    "Thirty-six strings!",
+    "That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: two cases",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: count the touching strings head on, with the same six gaps.",
+    "Case one: all three B's sit together. That block goes in any of the six gaps. Six strings.",
+    "Case two: exactly two B's touch. Put that pair in any of the six gaps.",
+    "The last B needs a different gap, so five are left. Six times five is thirty.",
+    "Six plus thirty is thirty-six again!",
+    "Pick this way when there are only a few B's, so there are only a few cases."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twenty, counts the safe strings, where no B's touch. That's the part we take away.",
+    "Choice E, fifty-six, counts every string and forgets the touching rule.",
+    "Choice B, twenty-eight, is what you'd get if you placed only two B's: eight times seven, over two.",
+    "But Jada has three B's, and the third one needs a spot too.",
+    "Choice D, forty, can't be right. It would leave just sixteen safe strings, and we found twenty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one more A",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now the string has six A's and three B's.",
+    "How many of these strings have at least two B's next to each other?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Nine spots, pick three. Nine times eight times seven, over six, is eighty-four strings in all.",
+    "Six A's make seven gaps. Pick three gaps, so no B's touch.",
+    "Seven times six times five, over six, is thirty-five safe strings.",
+    "Eighty-four minus thirty-five leaves…",
+    "Forty-nine strings!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: count every string, then take away the ones where no B's touch.",
+    "To keep letters apart, drop them into gaps, at most one per gap.",
+    "Now write a string of your own, and count its gaps. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's one: A, B, B, A, A, B, A, A. Two B's touch, so it counts.": "Here's one: A, B, B, A, A, B, A, A. Two B's touch, so it counts.",
+  "Three B's in a row count too. At least two means two or more.": "3 B's in a row count too. At least two means two or more.",
+  "But the B's look alike. The same three spots can be picked in three times two times one, six orders.": "But the B's look alike. The same 3 spots can be picked in 3 times 2 times 1: 6 orders.",
+  "Each gap can hold at most one B. Two B's in the same gap would touch.": "Each gap can hold at most one B. Two B's in the same gap would touch.",
+  "Case one: all three B's sit together. That block goes in any of the six gaps. Six strings.": "Case 1: all 3 B's sit together. That block goes in any of the 6 gaps. 6 strings."
+ }
+}

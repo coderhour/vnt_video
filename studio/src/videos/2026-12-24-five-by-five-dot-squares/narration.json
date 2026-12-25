@@ -1,0 +1,158 @@
+{
+ "title": "5×5 Dots: Can You Find Every Square? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Take the points with x and y each from zero to four, whole numbers only: a five by five array of dots.": "Take the points with x and y each from 0 to 4, whole numbers only: a 5 by 5 array of dots.",
+  "The smallest are one by one. The grid is four squares across, and four down.": "The smallest are 1 by 1. The grid is 4 squares across, and 4 down.",
+  "So that's four times four. Sixteen!": "So that's 4 times 4. 16.",
+  "Sixteen, plus nine, plus four, plus one. That's thirty upright squares.": "16, plus 9, plus 4, plus 1. That's 30 upright squares.",
+  "Thirty! Are we done? <short pause> Not yet. Remember the tilted squares?": "30. Are we done? Not yet. Remember the tilted squares?",
+  "Here's the smallest tilted square. This side goes one across, and one down.": "Here's the smallest tilted square. This side goes 1 across, and 1 down.",
+  "The side next to it goes one across too. One plus one is two: a snug two by two box.": "The side next to it goes 1 across too. 1 plus 1 is 2: a snug 2 by 2 box.",
+  "We already found nine two by two boxes. Each one holds one of these. So, nine more!": "We already found nine 2 by 2 boxes. Each one holds one of these. So, 9 more!",
+  "Now a bigger tilted square. This side goes two across, and one down.": "Now a bigger tilted square. This side goes 2 across, and 1 down.",
+  "Four three by three boxes, with two tilted squares each. That's eight more.": "Four 3 by 3 boxes, with 2 tilted squares each. That's 8 more.",
+  "In the four by four box, tilted sides go one and three, two and two, or three and one. Three more.": "In the 4 by 4 box, tilted sides go 1 and 3, 2 and 2, or 3 and 1. Three more.",
+  "Zero steps. One step. Two steps. With three steps, we are back to the box! So, three squares in one box.": "0 steps. 1 step. 2 steps. With 3 steps, we are back to the box! So, 3 squares in one box.",
+  "Sixteen one by one boxes, times one, is sixteen.": "Sixteen 1 by 1 boxes, times 1, is 16.",
+  "Nine two by two boxes, times two, is eighteen.": "Nine 2 by 2 boxes, times 2, is 18.",
+  "Four three by three boxes, times three, is twelve. The one big box holds four.": "Four 3 by 3 boxes, times 3, is 12. The one big box holds 4.",
+  "Choice C, forty-four, is what you'd get with one tilted square in every box bigger than one by one.": "Choice C, 44, is what you'd get with one tilted square in every box bigger than 1 by 1.",
+  "Choice E, fifty-four, is what you'd get if you gave each three by three box four squares, not three.": "Choice E, 54, is what you'd get if you gave each 3 by 3 box four squares, not three.",
+  "Let's check. One by one boxes: five across, four down. That's twenty squares.": "Let's check. 1 by 1 boxes: 5 across, 4 down. That's 20 squares.",
+  "Four by four boxes: two across, one down. Two boxes, four squares each: eight.": "4 by 4 boxes: 2 across, 1 down. 2 boxes, 4 squares each: 8."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twenty-five dots. Guess first: how many squares can they make?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Take the points with x and y each from zero to four, whole numbers only: a five by five array of dots.",
+    "How many squares, including tilted ones, have all four corners at these dots?",
+    "Is it thirty, forty, forty-four, fifty, or fifty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.3,
+   "lines": [
+    "Pick any four dots. If they make a perfect square, it counts.",
+    "Our job is to count them ALL, without missing any, and without counting any twice."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "upright",
+   "chapter": "Solution 1: sort by size",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's sort by size, upright squares first. They sit straight, like floor tiles.",
+    "The smallest are one by one. The grid is four squares across, and four down.",
+    "So that's four times four. Sixteen!",
+    "Two by two squares fit in three spots across, and three spots down. That's nine.",
+    "Three by three squares: two across, two down, so four. And the whole grid makes one more.",
+    "Sixteen, plus nine, plus four, plus one. That's thirty upright squares."
+   ]
+  },
+  {
+   "id": "tilted",
+   "hold": 1.5,
+   "lines": [
+    "Thirty! Are we done? <short pause> Not yet. Remember the tilted squares?",
+    "Here's the smallest tilted square. This side goes one across, and one down.",
+    "The side next to it goes one across too. One plus one is two: a snug two by two box.",
+    "We already found nine two by two boxes. Each one holds one of these. So, nine more!",
+    "Now a bigger tilted square. This side goes two across, and one down.",
+    "It fits inside a three by three box. And look, it has a mirror twin!",
+    "Four three by three boxes, with two tilted squares each. That's eight more.",
+    "In the four by four box, tilted sides go one and three, two and two, or three and one. Three more.",
+    "No bigger box fits. So thirty, plus nine, plus eight, plus three makes…",
+    "Fifty, choice D!"
+   ]
+  },
+  {
+   "id": "boxtrick",
+   "chapter": "Solution 2: the box trick",
+   "hold": 0.8,
+   "lines": [
+    "Now here's a faster way, great for big grids. I call it the box trick.",
+    "Every square, upright or tilted, has one snug upright box, with its corners on the sides.",
+    "Look at this two by two box. It holds the box itself, plus one tilted square. That's two squares.",
+    "Now a three by three box. Let a square's corners step along its sides, from dot to dot.",
+    "Zero steps. One step. Two steps. With three steps, we are back to the box! So, three squares in one box.",
+    "See the pattern? A four by four box holds four. So count the boxes, and multiply by their size.",
+    "Sixteen one by one boxes, times one, is sixteen.",
+    "Nine two by two boxes, times two, is eighteen.",
+    "Four three by three boxes, times three, is twelve. The one big box holds four.",
+    "Sixteen, plus eighteen, plus twelve, plus four. Fifty again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, thirty, counts only the upright squares. It forgets every tilted one.",
+    "Choice B, forty, is what you'd get if your only tilted squares were diamonds: nine small, one big.",
+    "Choice C, forty-four, is what you'd get with one tilted square in every box bigger than one by one.",
+    "Choice E, fifty-four, is what you'd get if you gave each three by three box four squares, not three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Now there are thirty dots, in five rows of six.",
+    "How many squares have all four corners on dots? Tilted ones count too."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "Let's check. One by one boxes: five across, four down. That's twenty squares.",
+    "Two by two boxes: four across, three down. Twelve boxes, two squares each: twenty-four.",
+    "Three by three boxes: three across, two down. Six boxes, three squares each: eighteen.",
+    "Four by four boxes: two across, one down. Two boxes, four squares each: eight.",
+    "Twenty, plus twenty-four, plus eighteen, plus eight makes…",
+    "Seventy squares!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Sort squares by the box they fit in snugly. A three by three box holds three snug squares.",
+    "And never forget the tilted ones!",
+    "Keep those corners on the dots, and I'll see you at the next one!"
+   ]
+  }
+ ]
+}

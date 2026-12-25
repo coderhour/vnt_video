@@ -1,0 +1,163 @@
+{
+ "title": "Climbing Digits, Sum of 10: Find Them All | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One, two, seven. The digits climb, and they add to ten."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. How many positive whole numbers",
+    "have digits that strictly increase from left to right and add up to ten?",
+    "Is it four, eight, nine, ten, or twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Strictly increase means every digit is bigger than the one before it.",
+    "So one hundred twenty-seven works. One hundred eighteen adds to ten too, but the one repeats, so it's out.",
+    "And it can have as many digits as you like."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-short",
+   "chapter": "Solution 1: sort by how many digits",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's make a list, sorted by how many digits the number has.",
+    "Zero is out. As the smallest digit, it would go first, and numbers don't start with zero.",
+    "One digit: the biggest is nine, so none of them reach ten.",
+    "Two digits: nineteen, twenty-eight, thirty-seven, forty-six.",
+    "Next would be fifty-five, but that doesn't climb. So there are four."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.6,
+   "lines": [
+    "Three digits, starting with one: the other two add to nine, and both are bigger than one.",
+    "Two and seven, three and six, four and five. That's three numbers.",
+    "Starting with two: the other two add to eight, and both are bigger than two. Only three and five.",
+    "Starting with three or more: even three, four, five adds to twelve. Too big! So four of these."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 1.2,
+   "lines": [
+    "Four digits: the smallest choice is one, two, three, four. That's exactly ten, so it's the only one.",
+    "Five digits: even one, two, three, four, five adds to fifteen. So the list stops here.",
+    "Four plus four plus one is <short pause>",
+    "Nine numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by the first digit",
+   "hold": 0.8,
+   "lines": [
+    "Let's check with a different sort: by the first digit.",
+    "First digit one leaves nine to share: nineteen, one twenty-seven, one thirty-six, one forty-five, and twelve thirty-four. That's five.",
+    "First digit two leaves eight: twenty-eight, and two hundred thirty-five. Two more.",
+    "First digit three leaves seven: just thirty-seven. First digit four leaves six: just forty-six.",
+    "First digit five leaves five, but the next digit must be six or more. So we stop.",
+    "Five plus two plus one plus one is nine again!",
+    "When would you use two sorts? Any time you make a list. Matching totals are a good sign."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, four, counts only the two-digit numbers. The question allows any length.",
+    "Choice B, eight, leaves out one, two, three, four. It's easy to stop at three digits.",
+    "Choice D, ten, is what you'd get if you let fifty-five in. But equal digits don't climb.",
+    "Choice E, twelve, would need three more numbers. Both sorts say there aren't any."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: digits that add to eleven",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many positive whole numbers have strictly increasing digits that add up to eleven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Digits that add to eleven: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Two digits: twenty-nine, thirty-eight, forty-seven, fifty-six. That's four.",
+    "Three digits, starting with one: one twenty-eight, one thirty-seven, one forty-six.",
+    "Starting with two: two thirty-six and two forty-five. Starting with three is too big. So five.",
+    "Four digits: one, two, three, four is one short. Only the last digit can grow: one, two, three, five.",
+    "Five digits add to fifteen or more, so the list stops here.",
+    "Four plus five plus one is <short pause>",
+    "Ten numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: sort by how many digits, and try the smallest digits first to see where to stop.",
+    "Does your house number climb? Go and check. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "One, two, seven. The digits climb, and they add to ten.": "1, 2, 7. The digits climb, and they add to 10.",
+  "So one hundred twenty-seven works. One hundred eighteen adds to ten too, but the one repeats, so it's out.": "So 127 works. 118 adds to 10 too, but the 1 repeats, so it's out.",
+  "Zero is out. As the smallest digit, it would go first, and numbers don't start with zero.": "0 is out. As the smallest digit, it would go first, and numbers don't start with 0.",
+  "Two digits: nineteen, twenty-eight, thirty-seven, forty-six.": "Two digits: 19, 28, 37, 46.",
+  "Next would be fifty-five, but that doesn't climb. So there are four.": "Next would be 55, but that doesn't climb. So there are 4.",
+  "Three digits, starting with one: the other two add to nine, and both are bigger than one.": "Three digits, starting with 1: the other two add to 9, and both are bigger than 1.",
+  "Two and seven, three and six, four and five. That's three numbers.": "2 and 7, 3 and 6, 4 and 5. That's 3 numbers.",
+  "Starting with two: the other two add to eight, and both are bigger than two. Only three and five.": "Starting with 2: the other two add to 8, and both are bigger than 2. Only 3 and 5.",
+  "Starting with three or more: even three, four, five adds to twelve. Too big! So four of these.": "Starting with 3 or more: even 3, 4, 5 adds to 12. Too big! So 4 of these.",
+  "Four digits: the smallest choice is one, two, three, four. That's exactly ten, so it's the only one.": "Four digits: the smallest choice is 1, 2, 3, 4. That's exactly 10, so it's the only one.",
+  "Five digits: even one, two, three, four, five adds to fifteen. So the list stops here.": "Five digits: even 1, 2, 3, 4, 5 adds to 15. So the list stops here.",
+  "Four plus four plus one is <short pause>": "4 plus 4 plus 1 is",
+  "First digit one leaves nine to share: nineteen, one twenty-seven, one thirty-six, one forty-five, and twelve thirty-four. That's five.": "First digit 1 leaves 9 to share: 19, 127, 136, 145 and 1234. That's 5.",
+  "First digit two leaves eight: twenty-eight, and two hundred thirty-five. Two more.": "First digit 2 leaves 8: 28 and 235. 2 more.",
+  "First digit three leaves seven: just thirty-seven. First digit four leaves six: just forty-six.": "First digit 3 leaves 7: just 37. First digit 4 leaves 6: just 46.",
+  "First digit five leaves five, but the next digit must be six or more. So we stop.": "First digit 5 leaves 5, but the next digit must be 6 or more. So we stop.",
+  "Five plus two plus one plus one is nine again!": "5 plus 2 plus 1 plus 1 is 9 again!",
+  "Choice B, eight, leaves out one, two, three, four. It's easy to stop at three digits.": "Choice B, 8, leaves out 1234. It's easy to stop at three digits.",
+  "Two digits: twenty-nine, thirty-eight, forty-seven, fifty-six. That's four.": "Two digits: 29, 38, 47, 56. That's 4.",
+  "Three digits, starting with one: one twenty-eight, one thirty-seven, one forty-six.": "Three digits, starting with 1: 128, 137, 146.",
+  "Starting with two: two thirty-six and two forty-five. Starting with three is too big. So five.": "Starting with 2: 236 and 245. Starting with 3 is too big. So 5.",
+  "Four digits: one, two, three, four is one short. Only the last digit can grow: one, two, three, five.": "Four digits: 1, 2, 3, 4 is one short. Only the last digit can grow: 1, 2, 3, 5.",
+  "Four plus five plus one is <short pause>": "4 plus 5 plus 1 is"
+ }
+}

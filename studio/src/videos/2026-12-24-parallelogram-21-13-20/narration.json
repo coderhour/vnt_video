@@ -1,0 +1,170 @@
+{
+ "title": "Parallelogram 21, 13, 20: Find the Area | AMC 8 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In parallelogram A B C D, side A B is twenty-one, and side A D is thirteen.": "In parallelogram ABCD, AB = 21 and AD = 13.",
+  "Diagonal B D is twenty. What is the area of A B C D?": "Diagonal BD = 20. What is the area of ABCD?",
+  "The area of a parallelogram is base times height. Let's use A B as the base: twenty-one.": "The area of a parallelogram is base times height. Let's use AB as the base: 21.",
+  "Welcome back! Drop a line straight down from D to side A B, and call the landing spot H. D H is our height.": "Welcome back! Drop a line straight down from D to side AB. It lands at H. DH is our height.",
+  "It makes two right triangles that share that height: A H D on the left, and B H D on the right.": "It makes 2 right triangles that share that height: AHD on the left, and BHD on the right.",
+  "We don't know where H is, so call A H x. The rest, H B, is twenty-one minus x.": "We don't know where H is, so call AH x. The rest: HB = 21 − x.",
+  "Pythagoras on the left: the height squared is thirteen squared minus x squared.": "Pythagoras on the left: height² = 13² − x².",
+  "On the right, it's twenty squared, minus the square of twenty-one minus x.": "On the right: height² = 20² − (21 − x)².",
+  "Thirteen squared is one hundred sixty-nine, and twenty squared is four hundred.": "13² = 169, and 20² = 400.",
+  "The square of twenty-one minus x is four hundred forty-one, minus forty-two x, plus x squared.": "(21 − x)² = 441 − 42x + x².",
+  "So forty-two x is two hundred ten, and x is five.": "So 42x = 210, and x = 5.",
+  "The height squared is one hundred sixty-nine minus twenty-five, one hundred forty-four. So the height is twelve.": "height² = 169 − 25 = 144. So the height is 12.",
+  "Area: twenty-one times twelve. That's…": "Area: 21 × 12 = …",
+  "One is five, twelve, thirteen. The other is three, four, five times four: twelve, sixteen, twenty.": "One is 5-12-13. The other is 3-4-5 times 4: 12-16-20.",
+  "The bottom is five plus sixteen, twenty-one. That's exactly side A B!": "The bottom is 5 + 16 = 21. That's exactly side AB!",
+  "Three side lengths fix a triangle, so this must be triangle A B D, with height twelve. Twenty-one times twelve again!": "3 side lengths fix a triangle, so this must be triangle ABD, with height 12. 21 × 12 again!",
+  "Now the traps. Two hundred seventy-three is twenty-one times thirteen. But side A D leans, so thirteen isn't the height.": "Now the traps. 273 is 21 × 13. But side AD leans, so 13 isn't the height.",
+  "Four hundred twenty is twenty-one times twenty. The diagonal leans too, so it isn't the height either.": "420 is 21 × 20. The diagonal leans too, so it isn't the height either.",
+  "And one hundred twenty-six is only triangle A B D. The diagonal cuts the parallelogram into two of those.": "And 126 is only triangle ABD. The diagonal cuts the parallelogram into 2 of those.",
+  "Your turn! In a new parallelogram A B C D, side A B is seventeen, and side A D is twenty-five.": "Your turn! In a new parallelogram ABCD, AB = 17 and AD = 25.",
+  "Diagonal B D is twenty-six. What is the area?": "Diagonal BD = 26. What is the area?",
+  "That square is two hundred eighty-nine, minus thirty-four x, plus x squared. So the x squared parts cancel again.": "(17 − x)² = 289 − 34x + x². So the x² parts cancel again.",
+  "The height squared is six hundred twenty-five minus forty-nine, five hundred seventy-six. So the height is twenty-four.": "height² = 625 − 49 = 576. So the height is 24.",
+  "Area: seventeen times twenty-four. That's…": "Area: 17 × 24 = …",
+  "Four hundred minus all of that is minus forty-one, plus forty-two x, minus x squared.": "400 − (441 − 42x + x²) = −41 + 42x − x²",
+  "Both describe the same height, so set them equal. The x squared parts cancel, leaving one hundred sixty-nine equals forty-two x minus forty-one.": "Same height, so set them equal. The x² parts cancel, leaving 169 = 42x − 41.",
+  "Welcome back! Drop the height from D again, and call A H x.": "Welcome back! Drop the height from D again, and call AH x.",
+  "Twenty-five squared is six hundred twenty-five, and twenty-six squared is six hundred seventy-six.": "25² = 625, and 26² = 676.",
+  "Same height both ways: six hundred twenty-five minus x squared equals six hundred seventy-six, minus the square of seventeen minus x.": "Same height both ways: 625 − x² = 676 − (17 − x)²",
+  "That leaves six hundred twenty-five equals three hundred eighty-seven plus thirty-four x. So thirty-four x is two hundred thirty-eight, and x is seven.": "That leaves 625 = 387 + 34x. So 34x = 238, and x = 7."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Three lengths and one leaning shape. Can you find its area?"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In parallelogram A B C D, side A B is twenty-one, and side A D is thirteen.",
+    "Diagonal B D is twenty. What is the area of A B C D?",
+    "Is it one hundred twenty-six, two hundred ten, two hundred fifty-two, two hundred seventy-three, or four hundred twenty?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The area of a parallelogram is base times height. Let's use A B as the base: twenty-one.",
+    "But nobody gave us the height, so let's find it. Careful: the picture isn't drawn to scale."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-drop",
+   "chapter": "Solution 1: Drop a Height",
+   "lines": [
+    "Welcome back! Drop a line straight down from D to side A B, and call the landing spot H. D H is our height.",
+    "It makes two right triangles that share that height: A H D on the left, and B H D on the right.",
+    "We don't know where H is, so call A H x. The rest, H B, is twenty-one minus x."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-solve",
+   "lines": [
+    "Pythagoras on the left: the height squared is thirteen squared minus x squared.",
+    "On the right, it's twenty squared, minus the square of twenty-one minus x.",
+    "Thirteen squared is one hundred sixty-nine, and twenty squared is four hundred.",
+    "The square of twenty-one minus x is four hundred forty-one, minus forty-two x, plus x squared.",
+    "Four hundred minus all of that is minus forty-one, plus forty-two x, minus x squared.",
+    "Both describe the same height, so set them equal. The x squared parts cancel, leaving one hundred sixty-nine equals forty-two x minus forty-one.",
+    "So forty-two x is two hundred ten, and x is five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-area",
+   "lines": [
+    "The height squared is one hundred sixty-nine minus twenty-five, one hundred forty-four. So the height is twelve.",
+    "Area: twenty-one times twelve. That's…",
+    "Two hundred fifty-two. That's choice C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Two Famous Triangles",
+   "lines": [
+    "Here's a faster way. Thirteen and twenty are the longest sides of two famous right triangles.",
+    "One is five, twelve, thirteen. The other is three, four, five times four: twelve, sixteen, twenty.",
+    "Both have a twelve in them! Stand them back to back along that side.",
+    "The bottom is five plus sixteen, twenty-one. That's exactly side A B!",
+    "Three side lengths fix a triangle, so this must be triangle A B D, with height twelve. Twenty-one times twelve again!",
+    "When would you pick this one? When two lengths come from right triangles you know by heart."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Two hundred seventy-three is twenty-one times thirteen. But side A D leans, so thirteen isn't the height.",
+    "Four hundred twenty is twenty-one times twenty. The diagonal leans too, so it isn't the height either.",
+    "Two hundred ten is half of that. It's still using the leaning diagonal as the height.",
+    "And one hundred twenty-six is only triangle A B D. The diagonal cuts the parallelogram into two of those."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! In a new parallelogram A B C D, side A B is seventeen, and side A D is twenty-five.",
+    "Diagonal B D is twenty-six. What is the area?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Welcome back! Drop the height from D again, and call A H x.",
+    "Twenty-five squared is six hundred twenty-five, and twenty-six squared is six hundred seventy-six.",
+    "Same height both ways: six hundred twenty-five minus x squared equals six hundred seventy-six, minus the square of seventeen minus x.",
+    "That square is two hundred eighty-nine, minus thirty-four x, plus x squared. So the x squared parts cancel again.",
+    "That leaves six hundred twenty-five equals three hundred eighty-seven plus thirty-four x. So thirty-four x is two hundred thirty-eight, and x is seven.",
+    "The height squared is six hundred twenty-five minus forty-nine, five hundred seventy-six. So the height is twenty-four.",
+    "Area: seventeen times twenty-four. That's…",
+    "Four hundred eight square units."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Here's the big idea: a leaning side is not the height of a parallelogram.",
+    "Drop a height yourself, and let the two right triangles tell you how long it is.",
+    "One height, two triangles, one equation. Go find some leaning shapes, and see you next time!"
+   ],
+   "hold": 1
+  }
+ ]
+}

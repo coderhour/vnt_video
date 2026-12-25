@@ -1,0 +1,167 @@
+{
+ "title": "No Two Big Steps in a Row: How Many Climbs? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Seven stairs, and Theo never takes two big steps in a row."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Here's an AMC 8-style puzzle. Theo climbs seven steps. Each move, he goes up one step or two steps.",
+    "He never makes a two-step move right after another two-step move.",
+    "In how many ways can he reach the top? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Let's call a one-step move a single, and a two-step move a double.",
+    "Double, single, double is fine. Double, double is not. And order matters."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-few",
+   "chapter": "Solution 1: sort by doubles",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the climbs by how many doubles they use.",
+    "No doubles: seven singles in a row. That's one way.",
+    "With one double, two steps are covered. Five singles cover the rest.",
+    "The double can go before all five singles, after them, or in one of the four places between.",
+    "That's six spots, so six ways."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.6,
+   "lines": [
+    "Two doubles cover four steps, so three singles cover the rest.",
+    "Put the three singles in a row. They make four gaps: two at the ends, and two in between.",
+    "Put at most one double in each gap. Then a single always keeps the doubles apart.",
+    "So pick two of the four gaps. Gap one pairs with three others, gap two with two more, and gap three with one more.",
+    "Three plus two plus one is six ways."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.0,
+   "lines": [
+    "What about three doubles? That's six steps, so there's just one single left.",
+    "One single makes only two gaps, so three doubles can't stay apart. And four doubles go past the top.",
+    "Now add the groups: one plus six plus six is...",
+    "Thirteen ways! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count step by step",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. On each step, write how many ways reach it.",
+    "If his last move is a single, he came from one step below.",
+    "Past step two, a last double has a single just before it. So he came from three steps below.",
+    "That means: add the count one step below and the count three steps below.",
+    "The ground gets a one. Step one has one way. Step two has two ways: two singles, or one double.",
+    "Step three: two plus one is three. Step four: three plus one is four. Step five: four plus two is six.",
+    "Step six: six plus three is nine. Step seven: nine plus four is thirteen. Same answer!",
+    "When would you pick this one? When the stairs are tall. Each new step is just one addition."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, twenty-one, forgets the rule. It counts every climb of seven steps.",
+    "Choice C, twelve, leaves out the climb with no doubles. Seven singles follow the rule too!",
+    "Choice A, eight, is what you'd get if you counted the climbs with two doubles as just one way.",
+    "Choice B, ten, is what you'd get if you put exactly one single between the two doubles.",
+    "That finds only three of those six climbs. Two or three singles can sit between them too."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three-step moves",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now Theo climbs nine steps, and each move goes up one step or THREE steps.",
+    "He never makes a three-step move right after another three-step move. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine steps: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Let's call a three-step move a triple. No triples: nine singles in a row, one way.",
+    "One triple covers three steps, so six singles cover the rest. That's seven spots, so seven ways.",
+    "Two triples and three singles: pick two of the four gaps, just like before. Six ways.",
+    "Three triples leave no singles to keep them apart. So one plus seven plus six is...",
+    "Fourteen ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: sort the climbs by how many doubles they use.",
+    "Then drop the doubles into different gaps between the singles, so they never touch.",
+    "Mix up your steps, and I'll see you at the top!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style puzzle. Theo climbs seven steps. Each move, he goes up one step or two steps.": "Here's an AMC 8-style puzzle. Theo climbs 7 steps. Each move, he goes up 1 step or 2 steps.",
+  "He never makes a two-step move right after another two-step move.": "He never makes a 2-step move right after another 2-step move.",
+  "Let's call a one-step move a single, and a two-step move a double.": "Let's call a 1-step move a single, and a 2-step move a double.",
+  "No doubles: seven singles in a row. That's one way.": "No doubles: 7 singles in a row. That's 1 way.",
+  "With one double, two steps are covered. Five singles cover the rest.": "With 1 double, 2 steps are covered. 5 singles cover the rest.",
+  "The double can go before all five singles, after them, or in one of the four places between.": "The double can go before all 5 singles, after them, or in 1 of the 4 places between.",
+  "Put at most one double in each gap. Then a single always keeps the doubles apart.": "Put at most 1 double in each gap. Then a single always keeps the doubles apart.",
+  "So pick two of the four gaps. Gap one pairs with three others, gap two with two more, and gap three with one more.": "So pick 2 of the 4 gaps. Gap 1 pairs with 3 others, gap 2 with 2 more, and gap 3 with 1 more.",
+  "Three plus two plus one is six ways.": "3 plus 2 plus 1 is 6 ways.",
+  "What about three doubles? That's six steps, so there's just one single left.": "What about 3 doubles? That's 6 steps, so there's just 1 single left.",
+  "One single makes only two gaps, so three doubles can't stay apart. And four doubles go past the top.": "1 single makes only 2 gaps, so 3 doubles can't stay apart. And 4 doubles go past the top.",
+  "Now add the groups: one plus six plus six is...": "Now add the groups: 1 plus 6 plus 6 is...",
+  "If his last move is a single, he came from one step below.": "If his last move is a single, he came from 1 step below.",
+  "That means: add the count one step below and the count three steps below.": "That means: add the count 1 step below and the count 3 steps below.",
+  "The ground gets a one. Step one has one way. Step two has two ways: two singles, or one double.": "The ground gets a 1. Step 1 has 1 way. Step 2 has 2 ways: 2 singles, or 1 double.",
+  "Step three: two plus one is three. Step four: three plus one is four. Step five: four plus two is six.": "Step 3: 2 plus 1 is 3. Step 4: 3 plus 1 is 4. Step 5: 4 plus 2 is 6.",
+  "When would you pick this one? When the stairs are tall. Each new step is just one addition.": "When would you pick this one? When the stairs are tall. Each new step is just 1 addition.",
+  "Choice A, eight, is what you'd get if you counted the climbs with two doubles as just one way.": "Choice A, 8, is what you'd get if you counted the climbs with 2 doubles as just 1 way.",
+  "Choice B, ten, is what you'd get if you put exactly one single between the two doubles.": "Choice B, 10, is what you'd get if you put exactly 1 single between the 2 doubles.",
+  "Your turn! Now Theo climbs nine steps, and each move goes up one step or THREE steps.": "Your turn! Now Theo climbs 9 steps, and each move goes up 1 step or 3 steps.",
+  "He never makes a three-step move right after another three-step move. How many ways?": "He never makes a 3-step move right after another 3-step move. How many ways?",
+  "Let's call a three-step move a triple. No triples: nine singles in a row, one way.": "Let's call a 3-step move a triple. No triples: 9 singles in a row, 1 way.",
+  "One triple covers three steps, so six singles cover the rest. That's seven spots, so seven ways.": "1 triple covers 3 steps, so 6 singles cover the rest. That's 7 spots, so 7 ways.",
+  "Two triples and three singles: pick two of the four gaps, just like before. Six ways.": "2 triples and 3 singles: pick 2 of the 4 gaps, just like before. 6 ways.",
+  "Three triples leave no singles to keep them apart. So one plus seven plus six is...": "3 triples leave no singles to keep them apart. So 1 plus 7 plus 6 is..."
+ }
+}

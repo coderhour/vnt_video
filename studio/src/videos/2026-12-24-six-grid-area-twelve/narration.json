@@ -1,0 +1,169 @@
+{
+ "title": "6 by 6 Grid: How Many Boxes of Area 12? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 8-style puzzle has a six by six grid made of unit squares.": "Today's AMC 8-style puzzle has a 6 by 6 grid made of unit squares.",
+  "The number pairs are one times twelve, two times six, and three times four.": "The number pairs are 1 × 12, 2 × 6, and 3 × 4.",
+  "That's four kinds: six wide, two tall. Two wide, six tall. Four wide, three tall. Three wide, four tall.": "That's 4 kinds: 6 wide, 2 tall. 2 wide, 6 tall. 4 wide, 3 tall. 3 wide, 4 tall.",
+  "Now count the spots, one kind at a time. Start with six wide, two tall.": "Now count the spots, one kind at a time. Start with 6 wide, 2 tall.",
+  "Next, four wide, three tall. Its left edge can start at zero, one or two: three spots across.": "Next, 4 wide, 3 tall. Its left edge can start at 0, 1 or 2: 3 spots across.",
+  "Its bottom edge can sit at zero, one, two or three: four spots up and down.": "Its bottom edge can sit at 0, 1, 2 or 3: 4 spots up and down.",
+  "Every spot across goes with every spot up and down. Three times four is twelve.": "Every spot across goes with every spot up and down. 3 × 4 = 12",
+  "Now the tall ones. Two wide, six tall slides only left and right: five spots again.": "Now the tall ones. 2 wide, 6 tall slides only left and right: 5 spots again.",
+  "Three wide, four tall has four spots across and three up and down: twelve again.": "3 wide, 4 tall has 4 spots across and 3 up and down: 12 again.",
+  "Add them all: five, plus twelve, plus five, plus twelve. That makes…": "Add them all: 5 + 12 + 5 + 12. That makes…",
+  "So count only the wide ones, five plus twelve: seventeen. Then double it: thirty-four. It matches!": "So count only the wide ones: 5 + 12 = 17. Then double it: 34. It matches!",
+  "Choice B, seventeen, counts each shape in one direction only. Turn them too!": "Choice B, 17, counts each shape in one direction only. Turn them too!",
+  "Choice A, ten, counts only the two by six strips, both ways.": "Choice A, 10, counts only the 2 by 6 strips, both ways.",
+  "Choice C, twenty-four, counts only the three by four shapes, both ways.": "Choice C, 24, counts only the 3 by 4 shapes, both ways.",
+  "Choice E, thirty-six, is what you'd get if you added a one by twelve, flat and tall. Neither one fits!": "Choice E, 36, is what you'd get if you added a 1 by 12, flat and tall. Neither one fits!",
+  "Your turn! Now the grid is seven by seven.": "Your turn! Now the grid is 7 by 7.",
+  "How many rectangles on its lines have an area of exactly four? Squares count too!": "How many rectangles on its lines have an area of exactly 4? Squares count too!",
+  "The pairs for four are one times four, and two times two.": "The pairs for 4 are 1 × 4, and 2 × 2.",
+  "Four wide, one tall: four spots across, seven up and down. That's twenty-eight.": "4 wide, 1 tall: 4 spots across, 7 up and down. That's 28.",
+  "One wide, four tall is the same count: twenty-eight more.": "1 wide, 4 tall is the same count: 28 more.",
+  "Two by two is a square. Turning it changes nothing, so count it once: six times six, thirty-six.": "2 by 2 is a square. Turning it changes nothing, so count it once: 6 × 6 = 36.",
+  "Twenty-eight, plus twenty-eight, plus thirty-six makes…": "28 + 28 + 36 makes…",
+  "Now draw a grid and hunt for area six. Have fun counting!": "Now draw a grid and hunt for area 6. Have fun counting!",
+  "Next would be four times three, but that's the last pair turned around. So the list is done.": "Next would be 4 × 3, but that's the last pair turned around. So the list is done.",
+  "One by twelve is too long. This grid is only six squares each way.": "1 by 12 is too long. This grid is only 6 squares each way.",
+  "Its bottom edge can sit at height zero, one, two, three or four. Five spots.": "Its bottom edge can sit at height 0, 1, 2, 3 or 4. That's 5 spots.",
+  "At height four, its top edge touches the top of the grid, so it stops there.": "At height 4, its top edge touches the top of the grid, so it stops there."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Each of these rectangles covers twelve little squares. Can you find them all?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle has a six by six grid made of unit squares.",
+    "How many rectangles drawn along the grid lines have an area of exactly twelve?",
+    "Is it ten, seventeen, twenty-four, thirty-four, or thirty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Area twelve means twelve unit squares inside.",
+    "Two rectangles in different spots count as different, even when their shapes match."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-shapes",
+   "chapter": "Solution 1: shapes, then spots",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, which shapes have area twelve? Width times height must be twelve.",
+    "The number pairs are one times twelve, two times six, and three times four.",
+    "Next would be four times three, but that's the last pair turned around. So the list is done.",
+    "One by twelve is too long. This grid is only six squares each way.",
+    "Two shapes are left. Each can lie flat or stand up tall, and those are different rectangles.",
+    "That's four kinds: six wide, two tall. Two wide, six tall. Four wide, three tall. Three wide, four tall."
+   ]
+  },
+  {
+   "id": "sol1-spots",
+   "hold": 0.8,
+   "lines": [
+    "Now count the spots, one kind at a time. Start with six wide, two tall.",
+    "It fills the whole width, so it can only slide up and down.",
+    "Its bottom edge can sit at height zero, one, two, three or four. Five spots.",
+    "At height four, its top edge touches the top of the grid, so it stops there.",
+    "Next, four wide, three tall. Its left edge can start at zero, one or two: three spots across.",
+    "Its bottom edge can sit at zero, one, two or three: four spots up and down.",
+    "Every spot across goes with every spot up and down. Three times four is twelve."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.0,
+   "lines": [
+    "Now the tall ones. Two wide, six tall slides only left and right: five spots again.",
+    "Three wide, four tall has four spots across and three up and down: twelve again.",
+    "Add them all: five, plus twelve, plus five, plus twelve. That makes…",
+    "Thirty-four rectangles! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: flip the grid",
+   "hold": 0.8,
+   "lines": [
+    "Here's a shortcut. Flip the whole grid over its diagonal.",
+    "The grid looks the same, but wide rectangles turn into tall ones, and tall ones into wide ones.",
+    "A square would stay a square. But no whole number times itself is twelve, so we have none.",
+    "So count only the wide ones, five plus twelve: seventeen. Then double it: thirty-four. It matches!",
+    "Use this trick when the grid itself is a square."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, seventeen, counts each shape in one direction only. Turn them too!",
+    "Choice A, ten, counts only the two by six strips, both ways.",
+    "Choice C, twenty-four, counts only the three by four shapes, both ways.",
+    "Choice E, thirty-six, is what you'd get if you added a one by twelve, flat and tall. Neither one fits!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the grid is seven by seven.",
+    "How many rectangles on its lines have an area of exactly four? Squares count too!"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The pairs for four are one times four, and two times two.",
+    "Four wide, one tall: four spots across, seven up and down. That's twenty-eight.",
+    "One wide, four tall is the same count: twenty-eight more.",
+    "Two by two is a square. Turning it changes nothing, so count it once: six times six, thirty-six.",
+    "Twenty-eight, plus twenty-eight, plus thirty-six makes…",
+    "Ninety-two rectangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: list the shapes first, then count the spots for each one.",
+    "And if a shape isn't a square, turn it and count again.",
+    "Now draw a grid and hunt for area six. Have fun counting!"
+   ]
+  }
+ ]
+}

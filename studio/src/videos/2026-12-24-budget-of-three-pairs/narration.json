@@ -1,0 +1,155 @@
+{
+ "title": "|x−1| + |y+2| ≤ 3: How Many Pairs? | AMC 8 Algebra",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "That's seven, five, three, and one. But y can go down too, and the rows below hold nine more.": "That's 7, 5, 3 and 1. But y can go down too, and the rows below hold 9 more.",
+  "Three steps: straight gives four. Two sideways and one up or down gives four.": "3 steps: straight gives 4. 2 sideways and 1 up or down gives 4.",
+  "One sideways and two up or down gives another four. That's twelve.": "1 sideways and 2 up or down gives another 4. That's 12.",
+  "The absolute value of x minus one, plus the absolute value of y plus two, is at most three.": "|x − 1| + |y + 2| ≤ 3",
+  "How many pairs of integers, x and y, make this true?": "How many pairs of integers (x, y) make this true?",
+  "Let's test x equals two, y equals zero. Two minus one is one. Zero plus two is two.": "Let's test x = 2, y = 0. 2 − 1 is 1. 0 + 2 is 2.",
+  "One plus two is three, so this pair fits. At most three means exactly three is fine.": "1 + 2 = 3, so this pair fits. At most 3 means exactly 3 is fine.",
+  "The absolute value of x minus one tells how many steps x is from one.": "|x − 1| tells how many steps x is from 1.",
+  "The absolute value of y plus two tells how many steps y is from negative two.": "|y + 2| tells how many steps y is from −2.",
+  "So mark the dot where x is one and y is negative two. That's our center.": "So mark the dot where x is 1 and y is −2. That's our center.",
+  "Two steps: straight in one direction gives four pairs. One sideways and one up or down gives four more. Eight!": "2 steps: straight gives 4. 1 sideways and 1 up or down gives 4 more. That's 8.",
+  "If x is one, y can use all three steps: up to three up, up to three down, or stay. Seven pairs.": "If x is 1, y can use all 3 steps: up to 3 up, up to 3 down, or stay. 7 pairs.",
+  "One plus four plus eight plus twelve gives…": "1 + 4 + 8 + 12 gives…",
+  "Seven plus ten plus six plus two is twenty-five again!": "7 + 10 + 6 + 2 = 25 again!",
+  "Choice D, twenty-eight, is too many. Our rings hold every dot within three steps, and the next ring is four away.": "Choice D, 28, is too many. Our rings hold every dot within 3 steps. The next ring is 4 away.",
+  "Your turn! The absolute value of x plus five, plus the absolute value of y minus two, is at most four.": "Your turn! |x + 5| + |y − 2| ≤ 4",
+  "How many pairs of integers, x and y, fit this time?": "How many pairs of integers (x, y) fit this time?",
+  "The center moves to x equals negative five, y equals two. The rings around it look just the same.": "The center moves to x = −5, y = 2. The rings around it look just the same.",
+  "Straight gives four. Splitting the steps three and one, two and two, or one and three gives four each. Sixteen!": "Straight gives 4. Splitting 3 and 1, 2 and 2, or 1 and 3 gives 4 each. That's 16.",
+  "One plus four plus eight plus twelve plus sixteen gives…": "1 + 4 + 8 + 12 + 16 gives…",
+  "If x is three steps away, y has to stay. One pair in each of two columns: two.": "If x is 3 steps away, y has to stay. 1 pair in each of 2 columns: 2."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two absolute values share a budget of three. How many pairs fit?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many pairs of integers, x and y, make this true?",
+    "The absolute value of x minus one, plus the absolute value of y plus two, is at most three.",
+    "Is it sixteen, twenty-four, twenty-five, twenty-eight, or forty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Integers can be positive, negative, or zero.",
+    "Let's test x equals two, y equals zero. Two minus one is one. Zero plus two is two.",
+    "One plus two is three, so this pair fits. At most three means exactly three is fine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-steps",
+   "chapter": "Solution 1: Count the steps",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's read each absolute value as a distance.",
+    "The absolute value of x minus one tells how many steps x is from one.",
+    "The absolute value of y plus two tells how many steps y is from negative two.",
+    "So mark the dot where x is one and y is negative two. That's our center.",
+    "Every pair is a dot, and the sum counts the steps to reach it. We want three steps or fewer."
+   ]
+  },
+  {
+   "id": "sol1-rings",
+   "hold": 1.2,
+   "lines": [
+    "Zero steps: just the center. That's one pair.",
+    "One step: left, right, up, or down. Four pairs.",
+    "Two steps: straight in one direction gives four pairs. One sideways and one up or down gives four more. Eight!",
+    "Three steps: straight gives four. Two sideways and one up or down gives four.",
+    "One sideways and two up or down gives another four. That's twelve.",
+    "One plus four plus eight plus twelve gives…",
+    "Twenty-five pairs! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Column by column",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: pick x first, then see how many steps are left for y.",
+    "If x is one, y can use all three steps: up to three up, up to three down, or stay. Seven pairs.",
+    "If x is one step away, y has two steps left. Five pairs in each of two columns: ten.",
+    "If x is two steps away, y has one step left. Three pairs in each of two columns: six.",
+    "If x is three steps away, y has to stay. One pair in each of two columns: two.",
+    "Seven plus ten plus six plus two is twenty-five again!",
+    "When would you pick this one? When you like one short list for each x."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, sixteen, is what you'd get if you added only the middle row and the rows above it.",
+    "That's seven, five, three, and one. But y can go down too, and the rows below hold nine more.",
+    "Choice B, twenty-four, leaves out the center. But zero steps is within the budget, so the center counts.",
+    "Choice D, twenty-eight, is too many. Our rings hold every dot within three steps, and the next ring is four away.",
+    "Choice E, forty-nine, counts the whole square, seven by seven.",
+    "But at a corner of that square, x and y are both three steps away. That's six steps in all!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger budget",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The absolute value of x plus five, plus the absolute value of y minus two, is at most four.",
+    "How many pairs of integers, x and y, fit this time?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A bigger budget: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The center moves to x equals negative five, y equals two. The rings around it look just the same.",
+    "So we start with one, four, eight, and twelve. Now add the ring that's four steps away.",
+    "Straight gives four. Splitting the steps three and one, two and two, or one and three gives four each. Sixteen!",
+    "One plus four plus eight plus twelve plus sixteen gives…",
+    "Forty-one pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: absolute value is distance. Find the center first, then count ring by ring.",
+    "Watch your step, and I'll see you next time!"
+   ]
+  }
+ ]
+}

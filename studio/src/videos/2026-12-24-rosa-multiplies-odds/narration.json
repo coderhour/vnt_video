@@ -1,0 +1,143 @@
+{
+ "title": "Only Odd Numbers: How Many 3s Hide? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. Rosa multiplies all the odd numbers from one to forty-nine.": "Here's an AMC 8-style question. Rosa multiplies all the odd numbers from 1 to 49.",
+  "What is the largest whole number k such that three to the k divides her product?": "What is the largest whole number k such that 3^k divides her product?",
+  "Three to the k means three times three times three, with k threes.": "3^k means 3 times 3 times 3…, with k threes.",
+  "Welcome back! A number that isn't a multiple of three adds no threes. So only multiples of three matter.": "Welcome back! A number that isn't a multiple of 3 adds no 3s. So only multiples of 3 matter.",
+  "Eight plus three plus one makes…": "8 + 3 + 1 makes…",
+  "Here's another way: count the threes in ALL the numbers from one to forty-nine, then take away the evens.": "Here's another way: count the 3s in ALL the numbers from 1 to 49, then take away the evens.",
+  "One to forty-nine has sixteen multiples of three, five multiples of nine, and one multiple of twenty-seven.": "1 to 49 has 16 multiples of 3, 5 multiples of 9, and 1 multiple of 27.",
+  "Now the evens. Each is two times something: two times one, two times two, up to two times twenty-four.": "Now the evens. Each is 2 times something: 2 × 1, 2 × 2, up to 2 × 24.",
+  "Twos hide no threes, so just count in one to twenty-four: eight multiples of three, and two of nine. That makes ten threes.": "2s hide no 3s, so just count in 1 to 24: 8 multiples of 3, and 2 of 9. That makes 10.",
+  "Choice A, eight, counts just one three per number. It misses the extras in nine, twenty-seven and forty-five.": "Choice A, 8, counts just one 3 per number. It misses the extras in 9, 27 and 45.",
+  "Choice D, sixteen, is what you'd get if you kept the even multiples of three too, with just one three each.": "Choice D, 16, is what you'd get if you kept the even multiples of 3 too, with just one 3 each.",
+  "Choice E, twenty-two, is what you'd get if you multiplied every number from one to forty-nine, evens included.": "Choice E, 22, is what you'd get if you multiplied every number from 1 to 49, evens included.",
+  "Your turn! Now multiply all the odd numbers from one to seventy-nine.": "Your turn! Now multiply all the odd numbers from 1 to 79.",
+  "To hide a third five, a number must be at least one hundred twenty-five. Too big! Eight plus two makes…": "To hide a third 5, a number must be at least 125. Too big! 8 + 2 makes…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Rosa's product is huge, and we're going hunting inside it."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Rosa multiplies all the odd numbers from one to forty-nine.",
+    "What is the largest whole number k such that three to the k divides her product?",
+    "The choices are eight, eleven, twelve, sixteen, and twenty-two."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Three to the k means three times three times three, with k threes.",
+    "So k is how many factors of three hide inside the product, counting repeats.",
+    "Like eighteen: it's two times three times three. That's two threes."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-first",
+   "chapter": "Solution 1: count in layers",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! A number that isn't a multiple of three adds no threes. So only multiples of three matter.",
+    "Rosa has only the odd ones: three, nine, fifteen, twenty-one, twenty-seven, thirty-three, thirty-nine, forty-five.",
+    "The next one is fifty-one, past forty-nine. So that's eight numbers, and each hides a three."
+   ]
+  },
+  {
+   "id": "sol1-more",
+   "hold": 1.2,
+   "lines": [
+    "But nine is three times three. It hides a second three, and so does every multiple of nine.",
+    "Rosa's multiples of nine are nine, twenty-seven and forty-five. That's three extra threes.",
+    "And twenty-seven is three times three times three. It hides a third three, so that's one more.",
+    "To hide four threes, a number must be at least eighty-one. That's past forty-nine, so we can stop.",
+    "Eight plus three plus one makes…",
+    "Twelve threes. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: take away the evens",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way: count the threes in ALL the numbers from one to forty-nine, then take away the evens.",
+    "One to forty-nine has sixteen multiples of three, five multiples of nine, and one multiple of twenty-seven.",
+    "Add those layers, and that's twenty-two threes.",
+    "Now the evens. Each is two times something: two times one, two times two, up to two times twenty-four.",
+    "Twos hide no threes, so just count in one to twenty-four: eight multiples of three, and two of nine. That makes ten threes.",
+    "Twenty-two minus ten is twelve. Same answer!",
+    "When would you pick this one? When the whole list and the unwanted part are quick to count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, eight, counts just one three per number. It misses the extras in nine, twenty-seven and forty-five.",
+    "Choice B, eleven, counts twenty-seven as two threes. But it hides three of them.",
+    "Choice D, sixteen, is what you'd get if you kept the even multiples of three too, with just one three each.",
+    "Choice E, twenty-two, is what you'd get if you multiplied every number from one to forty-nine, evens included."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: hunt for fives",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now multiply all the odd numbers from one to seventy-nine.",
+    "This time, how many factors of FIVE hide in the product, counting repeats?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Hunt for fives: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The odd multiples of five are five, fifteen, twenty-five, and so on, up to seventy-five. That's eight numbers.",
+    "Twenty-five is five times five. So its odd multiples, twenty-five and seventy-five, each hide a second five.",
+    "To hide a third five, a number must be at least one hundred twenty-five. Too big! Eight plus two makes…",
+    "Ten fives."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: count the multiples of three, then count again for nine, and again for twenty-seven.",
+    "That way, every hidden three gets counted.",
+    "Happy hunting, and see you at the next one!"
+   ]
+  }
+ ]
+}

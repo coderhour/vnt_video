@@ -1,0 +1,140 @@
+{
+ "title": "Ten Zeros From Twenty-Five Factorial | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The number twenty-five factorial is one times two times three, all the way up to twenty-five.": "The number 25 factorial is 1 times 2 times 3, all the way up to 25.",
+  "Now the twos. There are twelve even numbers up to twenty-four, and each one brings at least one two.": "Now the twos. There are 12 even numbers up to 24, and each one brings at least one 2.",
+  "Choice B, one hundred twenty-five, stops one five short. That makes only nine zeros.": "Choice B, 125, stops one 5 short. That makes only 9 zeros.",
+  "Your turn! Thirty factorial is one times two times three, all the way up to thirty.": "Your turn! 30 factorial is 1 times 2 times 3, all the way up to 30.",
+  "Five, ten, fifteen, twenty, and thirty bring one five each. Twenty-five brings two. That's seven fives.": "5, 10, 15, 20, and 30 bring one 5 each. 25 brings 2. That's 7 fives."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twenty-five factorial is huge. But it's still short of ten zeros."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "The number twenty-five factorial is one times two times three, all the way up to twenty-five.",
+    "This AMC 8-style question asks: what is the smallest positive integer m",
+    "such that m times twenty-five factorial ends in exactly ten zeros?",
+    "Is it sixteen, one hundred twenty-five, four hundred, six hundred twenty-five, or ten thousand?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "We only count the zeros at the very end, after the last digit that isn't zero.",
+    "Our goal is the smallest m that brings that count to exactly ten."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-fives",
+   "chapter": "Solution 1: find what's missing",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Where does a zero at the end come from? From a ten, and ten is two times five.",
+    "First, the fives. Five, ten, fifteen, and twenty bring one each. That's four.",
+    "Twenty-five is five times five, so it brings TWO fives. Four plus two is six fives.",
+    "Now the twos. There are twelve even numbers up to twenty-four, and each one brings at least one two.",
+    "So we have at least twelve twos. That's enough to pair up all six fives.",
+    "Six pairs make six tens, so twenty-five factorial ends in six zeros."
+   ]
+  },
+  {
+   "id": "sol1-need",
+   "hold": 1.2,
+   "lines": [
+    "Ten zeros need ten fives and ten twos. We already have at least twelve twos.",
+    "But we have only six fives. So m must bring at least four more.",
+    "The smallest number with four fives in it is five times five times five times five.",
+    "Five times five is twenty-five. So that's twenty-five times twenty-five, and the smallest m is…",
+    "Six hundred twenty-five. Choice D!",
+    "Check: now there are ten fives and at least twelve twos. So we get exactly ten pairs, and ten zeros."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: test the choices",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Ask how many fives each choice brings. We need exactly four.",
+    "Sixteen is two times two times two times two. No fives at all.",
+    "One hundred twenty-five is five times five times five. Three fives.",
+    "Four hundred is sixteen times twenty-five. Just two fives.",
+    "Six hundred twenty-five brings four fives, and so does ten thousand. The smaller one wins!",
+    "When would you pick this way? When the choices are easy to break into fives."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, sixteen, comes from multiplying by four twos instead of four fives.",
+    "But the extra twos have no fives to pair with. We'd still have six zeros.",
+    "Choice B, one hundred twenty-five, stops one five short. That makes only nine zeros.",
+    "Choice C, four hundred, brings only two fives. That makes eight zeros.",
+    "Choice E, ten thousand, uses a ten for each of the four missing zeros.",
+    "It does reach exactly ten zeros. But its four extra twos are wasted, so it isn't the smallest.",
+    "And watch out for twenty-five: it has two fives inside, not one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: thirty factorial",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Thirty factorial is one times two times three, all the way up to thirty.",
+    "Find the smallest positive integer m such that m times thirty factorial ends in exactly twelve zeros."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Thirty factorial: the answer",
+   "hold": 1,
+   "lines": [
+    "Five, ten, fifteen, twenty, and thirty bring one five each. Twenty-five brings two. That's seven fives.",
+    "The fifteen even numbers up to thirty bring at least fifteen twos. That's plenty.",
+    "Twelve zeros need twelve fives. We have seven, so we're five fives short.",
+    "Five times five times five times five times five, so the smallest m is…",
+    "Three thousand one hundred twenty-five."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1,
+   "lines": [
+    "The big idea: count the fives you have, and find how many are missing.",
+    "If there are already enough twos, multiply by fives alone.",
+    "Keep hunting for hidden fives!"
+   ]
+  }
+ ]
+}

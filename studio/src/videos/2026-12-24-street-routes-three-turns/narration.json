@@ -1,0 +1,145 @@
+{
+ "title": "Street Routes With Exactly Three Turns | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Is it six, eight, twelve, eighteen, or twenty-four?": "Is it 6, 8, 12, 18, or 24?",
+  "One then three, two and two, or three then one. Every run gets at least one step.": "1 then 3, 2 and 2, or 3 then 1. Every run gets at least one step.",
+  "The three up steps have just two gaps, so two ways: one then two, or two then one.": "The 3 up steps have just 2 gaps, so 2 ways: 1 then 2, or 2 then 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Corner to corner, with exactly three turns. How many routes are there?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's an AMC 8-style puzzle. The streets make a grid, four blocks wide and three blocks tall.",
+    "You go from corner A to corner B, moving only right or up.",
+    "A turn is a change from moving right to moving up, or from up to right.",
+    "How many routes make exactly three turns?",
+    "Is it six, eight, twelve, eighteen, or twenty-four?",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Every route is a path of seven steps: four to the right, and three up.",
+    "Here's one: right, then up, then right, then up. That's three turns.",
+    "Our job: count every path with exactly three turns."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-runs",
+   "chapter": "Solution 1: runs and cuts",
+   "lines": [
+    "Welcome back! Let's think in runs. A run is a straight stretch with no turn.",
+    "Three turns cut the path into four runs. They switch back and forth:",
+    "Right, up, right, up. Or up, right, up, right.",
+    "Let's start with a right step. Then there are two right runs and two up runs."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-cuts",
+   "lines": [
+    "Line up the four right steps. There are three gaps between them.",
+    "One cut in one gap splits them into two runs. Three gaps, so three ways.",
+    "One then three, two and two, or three then one. Every run gets at least one step.",
+    "The three up steps have just two gaps, so two ways: one then two, or two then one.",
+    "Any right split goes with any up split. Three times two is six paths."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-flip",
+   "lines": [
+    "Now start with an up step: up, right, up, right. That's still two up runs and two right runs.",
+    "So the steps split in the same ways. That's six more paths.",
+    "Six that start right, six that start up. So the number of paths is… <short pause>",
+    "Twelve paths! That's choice C."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: one corner, two paths",
+   "lines": [
+    "Here's another way. Look at the middle corner, the second of the three turns.",
+    "Starting right, it's where the path stops going up and turns right.",
+    "Every run needs at least one step, so that corner can never sit on the edge.",
+    "That leaves the street corners inside the grid. Mark them: three across, two up, six dots.",
+    "And each inside dot makes one path: right, then up to the dot, then right, then up.",
+    "Starting up works the same way. Two paths per dot, six dots: twelve again!",
+    "When would you pick this one? When counting dots is easier than splitting steps."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, six, counts only the paths that start with a right step. Paths can start up, too.",
+    "Choice B, eight, is too small. Six paths start right, so only two would be left to start up. But six do.",
+    "Choice D, eighteen, is what you'd get if you cut the up steps three ways, too. But they have just two gaps.",
+    "Choice E, twenty-four, is what you'd get if you multiplied four steps by three steps, then doubled.",
+    "But the cuts go in the gaps, and there's always one gap fewer than steps."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a bigger grid",
+   "lines": [
+    "Your turn! Same rules, but six blocks wide and four tall. How many paths have exactly three turns?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The bigger grid: the answer",
+   "lines": [
+    "Start right. Six right steps have five gaps: five ways.",
+    "Four up steps have three gaps: three ways.",
+    "Five times three is fifteen. Starting up, the steps split the same way: fifteen more.",
+    "So the number of paths is… <short pause>",
+    "Thirty paths!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: each turn starts a new run. Split each direction's steps with cuts in the gaps.",
+    "Then multiply, and count both starting directions.",
+    "On your next walk, plan a route with exactly three turns. Bye for now!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

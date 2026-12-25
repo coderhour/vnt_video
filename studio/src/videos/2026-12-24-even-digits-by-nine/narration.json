@@ -1,0 +1,160 @@
+{
+ "title": "Only Even Digits, Divisible by 9 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Four, six, eight are all different: three times two times one is six numbers.": "4, 6, 8 are all different: 3 times 2 times 1 is 6 numbers.",
+  "The even digits are zero, two, four, six and eight. Zero can't go first.": "The even digits are 0, 2, 4, 6 and 8. Zero can't go first.",
+  "Six, six, six makes just one number.": "6, 6, 6 makes just 1 number.",
+  "No set has a zero, so none of these starts with zero. Three plus six plus one is…": "No set has a 0, so none of these starts with 0. 3 plus 6 plus 1 is…",
+  "First digit two: the other two must add to sixteen. Only eight and eight. One number.": "First digit 2: the other two must add to 16. Only 8 and 8. One number.",
+  "One plus two plus three plus four is ten again. What a neat staircase!": "1 plus 2 plus 3 plus 4 is 10 again. What a neat staircase!",
+  "Choice E, fifteen, is too big. The three sets give three, six and one, and no other set reaches eighteen.": "Choice E, 15, is too big. The 3 sets give 3, 6 and 1, and no other set reaches 18.",
+  "Twenty-seven needs nine, nine, nine. That's one number.": "27 needs 9, 9, 9. That's 1 number.",
+  "For a sum of nine, go by the largest digit. A nine would leave only zeros, and zero isn't odd.": "For a sum of 9, go by the largest digit. A 9 would leave only zeros, and 0 isn't odd.",
+  "Seven goes with one and one. Five goes with three and one. Three goes with three and three.": "7 goes with 1 and 1; 5 goes with 3 and 1; 3 goes with 3 and 3.",
+  "Those sets make three numbers, six numbers, and one number. Add nine, nine, nine, and we have…": "Those sets make 3 numbers, 6 numbers, and 1 number. Add 9, 9, 9, and we have…",
+  "Largest digit one? One plus one plus one is only three, so we stop.": "Largest digit 1? 1 plus 1 plus 1 is only 3, so we stop.",
+  "So the sum could be nine or eighteen. Twenty-seven is already too big.": "So the sum could be 9 or 18. Twenty-seven is already too big.",
+  "Largest digit eight: the other two add to ten. That's eight and two, or six and four.": "Largest digit 8: the other two add to 10. That's 8 and 2, or 6 and 4.",
+  "Largest digit six: the other two add to twelve. Only six and six.": "Largest digit 6: the other two add to 12. Only 6 and 6.",
+  "Now put each set in order. In two, eight, eight, the two can sit in three places. Three numbers.": "Now put each set in order. In 2, 8, 8, the 2 can sit in three places. Three numbers.",
+  "First digit four: they add to fourteen. Six and eight, or eight and six. Two numbers.": "First digit 4: they add to 14: 6 and 8, or 8 and 6. Two numbers.",
+  "First digit six: they add to twelve. Four and eight, six and six, or eight and four. Three numbers.": "First digit 6: they add to 12: 4 and 8, 6 and 6, or 8 and 4. Three numbers.",
+  "First digit eight: they add to ten. Two and eight, four and six, six and four, or eight and two. Four numbers.": "First digit 8: they add to 10: 2 and 8, 4 and 6, 6 and 4, or 8 and 2. Four numbers.",
+  "Choice D, twelve, is what you'd get if you counted six, six, six three times. It's just one number.": "Choice D, 12, is what you'd get if you counted 6, 6, 6 three times. It's just one number."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Only even digits, and nine must divide the number. Who makes the cut?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many three-digit whole numbers are divisible by nine and have only even digits?",
+    "In this AMC 8-style puzzle, is it eight, nine, ten, twelve, or fifteen?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The even digits are zero, two, four, six and eight. Zero can't go first.",
+    "Digits may repeat. Two hundred twenty-eight has only even digits, but it isn't a multiple of nine."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-sum",
+   "chapter": "Solution 1: use the digit sum",
+   "lines": [
+    "Welcome back! The test for nine: the digits must add up to a multiple of nine.",
+    "How big can the sum be? Eight plus eight plus eight is twenty-four.",
+    "So the sum could be nine or eighteen. Twenty-seven is already too big.",
+    "But even digits always add up to an even number. So nine is out, and the sum is eighteen."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-sets",
+   "lines": [
+    "Now find three even digits that add up to eighteen. Go by the largest digit.",
+    "Largest digit eight: the other two add to ten. That's eight and two, or six and four.",
+    "Largest digit six: the other two add to twelve. Only six and six.",
+    "Largest digit four: four plus four plus four is just twelve. Too small, so we stop.",
+    "So we have three digit sets: two, eight, eight, then four, six, eight, and six, six, six."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-count",
+   "lines": [
+    "Now put each set in order. In two, eight, eight, the two can sit in three places. Three numbers.",
+    "Four, six, eight are all different: three times two times one is six numbers.",
+    "Six, six, six makes just one number.",
+    "No set has a zero, so none of these starts with zero. Three plus six plus one is…",
+    "Ten numbers!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: go by the first digit",
+   "lines": [
+    "That's choice C. Here's another way: fix the first digit, and see what's left of eighteen.",
+    "First digit two: the other two must add to sixteen. Only eight and eight. One number.",
+    "First digit four: they add to fourteen. Six and eight, or eight and six. Two numbers.",
+    "First digit six: they add to twelve. Four and eight, six and six, or eight and four. Three numbers.",
+    "First digit eight: they add to ten. Two and eight, four and six, six and four, or eight and two. Four numbers.",
+    "One plus two plus three plus four is ten again. What a neat staircase!",
+    "When would you pick this one? When you'd rather list numbers than count orders."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice B, nine, is what you'd get if you forgot six, six, six. Digits may repeat!",
+    "Choice D, twelve, is what you'd get if you counted six, six, six three times. It's just one number.",
+    "Choice A, eight, is too small. The first two digit sets already give nine numbers.",
+    "Choice E, fifteen, is too big. The three sets give three, six and one, and no other set reaches eighteen."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: only odd digits",
+   "lines": [
+    "Your turn! How many three-digit numbers are divisible by nine and have only odd digits?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Only odd digits: the answer",
+   "lines": [
+    "Three odd digits add up to an odd number, at most twenty-seven. So the sum is nine or twenty-seven.",
+    "Twenty-seven needs nine, nine, nine. That's one number.",
+    "For a sum of nine, go by the largest digit. A nine would leave only zeros, and zero isn't odd.",
+    "Seven goes with one and one. Five goes with three and one. Three goes with three and three.",
+    "Largest digit one? One plus one plus one is only three, so we stop.",
+    "Those sets make three numbers, six numbers, and one number. Add nine, nine, nine, and we have…",
+    "Eleven numbers!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: find the possible digit sums first. Then find the digit sets, and count their orders.",
+    "And check odd or even. It can cross out a whole case!",
+    "Look for a multiple of nine on your way home. See you at the next one!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

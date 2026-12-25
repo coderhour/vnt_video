@@ -1,0 +1,142 @@
+{
+ "title": "Six Pair Sums: Find the Largest Number | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four secret numbers left six clues behind. Can you crack them?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the AMC 8-style question. Four different positive whole numbers are added in pairs.",
+    "The six sums are ten, eleven, fourteen, fifteen, eighteen and nineteen.",
+    "What is the largest of the four numbers?",
+    "Nine, ten, eleven, twelve, or thirteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Four numbers make six pairs, and every pair gives one sum.",
+    "But nobody tells us which sum belongs to which pair. That's the puzzle!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-sort",
+   "chapter": "Solution 1: sort, then odd or even",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Line the numbers up from smallest to largest: first, second, third, fourth.",
+    "The smallest sum must be the two smallest numbers. So first plus second is ten.",
+    "For the next smallest sum, trade the second for the third. So first plus third is eleven.",
+    "Every other pair adds to more: it's second plus third, or it has the fourth number.",
+    "Now from the top. Third plus fourth is nineteen, and second plus fourth is eighteen.",
+    "That leaves fourteen and fifteen for first plus fourth, and second plus third. But which is which?"
+   ]
+  },
+  {
+   "id": "sol1-odd",
+   "hold": 1,
+   "lines": [
+    "Look at ten and eleven. Both use the first number, so the third is one more than the second.",
+    "So they're neighbors, like four and five. And two neighbors always add to an odd number.",
+    "So second plus third is fifteen, not fourteen. The neighbors are seven and eight.",
+    "Third plus fourth is nineteen. Take away eight, and the fourth number is…",
+    "Eleven. That's choice C!",
+    "Ten minus seven makes the first number three. And three plus eleven is fourteen. All six sums fit!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: use the total",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way: use the total. All six sums add to eighty-seven.",
+    "Each number is in three pairs, one with each of the others. So eighty-seven counts every number three times.",
+    "Divide by three: the four numbers add to twenty-nine.",
+    "Now add the three sums without the fourth number: ten, eleven, and second plus third.",
+    "That counts each of the three smaller numbers twice, so the result must be even.",
+    "With fourteen it's thirty-five, odd. With fifteen it's thirty-six, even! Half of that is eighteen.",
+    "So the three smaller numbers add to eighteen, and twenty-nine minus eighteen is eleven again.",
+    "When would you pick this one? When you'd like a check that doesn't need the neighbors."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Let's test the others. Third plus fourth is nineteen, and the second is one below the third.",
+    "Choice A, nine, makes the third number ten. Then nine isn't the largest!",
+    "Choice B, ten: the third is nine, the second eight, the first two. But two plus ten is twelve, not one of our sums.",
+    "Choice D, twelve: the third is seven, the second six, the first four. But four plus twelve is sixteen, not one either.",
+    "Choice E, thirteen: the third is six, the second five. Then the first is five too, and that's a repeat."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Four new numbers, all different positive whole numbers, are added in pairs.",
+    "The sums are nine, twelve, sixteen, seventeen, twenty-one and twenty-four. What is the largest number?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 0.8,
+   "lines": [
+    "First plus second is nine, and first plus third is twelve. So the third is three more than the second.",
+    "Two whole numbers three apart add to an odd number. So second plus third is seventeen, not sixteen.",
+    "Seven and ten fit: they're three apart, and they add to seventeen.",
+    "Third plus fourth is twenty-four. Take away ten, and the largest number is…",
+    "Fourteen. You cracked it!",
+    "Nine minus seven makes the first number two. And two plus fourteen is sixteen. It fits!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: sort the numbers first. The two smallest and the two largest sums tell you their pairs.",
+    "For the two sums in the middle, check odd or even.",
+    "Now trade secret sums with a friend. See you at the next puzzle!"
+   ]
+  }
+ ],
+ "captions": {
+  "Choice E, thirteen: the third is six, the second five. Then the first is five too, and that's a repeat.": "Choice E, 13: the third is 6, the second 5. Then the first is 5 too, and that's a repeat.",
+  "Each number is in three pairs, one with each of the others. So eighty-seven counts every number three times.": "Each number is in 3 pairs, one with each of the others. So 87 counts every number 3 times.",
+  "Two whole numbers three apart add to an odd number. So second plus third is seventeen, not sixteen.": "Two whole numbers 3 apart add to an odd number. So second plus third is 17, not 16.",
+  "First plus second is nine, and first plus third is twelve. So the third is three more than the second.": "First plus second is 9, and first plus third is 12. So the third is 3 more than the second.",
+  "Choice B, ten: the third is nine, the second eight, the first two. But two plus ten is twelve, not one of our sums.": "Choice B, 10: the third is 9, the second 8, the first 2. But 2 + 10 is 12, not one of our sums.",
+  "Choice D, twelve: the third is seven, the second six, the first four. But four plus twelve is sixteen, not one either.": "Choice D, 12: the third is 7, the second 6, the first 4. But 4 + 12 is 16, not one either."
+ }
+}

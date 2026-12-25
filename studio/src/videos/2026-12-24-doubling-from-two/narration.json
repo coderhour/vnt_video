@@ -1,0 +1,151 @@
+{
+ "title": "2 + 4 + 8 + … + 2¹⁰⁰: Remainder by 7? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two, four, eight: one hundred powers in a row. What remains?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Add two, plus four, plus eight, plus sixteen, and keep doubling.",
+    "The last number is one hundred twos multiplied together.",
+    "What is the remainder when this sum is divided by seven?",
+    "Is it zero, one, two, four, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The remainder is what's left over after taking out all the sevens.",
+    "The sum goes from two to the power one, up to two to the power one hundred. That's one hundred terms.",
+    "The total is far too big to work out. We need a pattern."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "cycle",
+   "chapter": "Solution 1: find the cycle",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Our strategy: look for a pattern in the remainders.",
+    "Two and four are smaller than seven, so they leave two and four.",
+    "Eight is seven plus one. So eight leaves one!",
+    "Sixteen is fourteen plus two. It leaves two.",
+    "See the cycle? Two, four, one, and then back to two.",
+    "Here's why. Each power is double the last, so its remainder doubles too.",
+    "When it gets too big, we take out a seven. Double four is eight, and eight leaves one.",
+    "Now add one cycle. Two plus four plus one is seven. Nothing left over!"
+   ]
+  },
+  {
+   "id": "groups",
+   "hold": 1.2,
+   "lines": [
+    "So let's split our hundred terms into groups of three.",
+    "Ninety-nine terms make thirty-three groups. Together, they leave nothing.",
+    "One term is left on its own: the last one, power one hundred.",
+    "It comes right after a full group, so it starts a new cycle, just like the first term did.",
+    "So the remainder is <short pause>",
+    "Two, choice C!"
+   ]
+  },
+  {
+   "id": "doubling",
+   "chapter": "Solution 2: the doubling trick",
+   "hold": 0.8,
+   "lines": [
+    "Here's a clever second way. Let's add one extra two to our sum.",
+    "Two plus two is four. Four plus four is eight. Eight plus eight is sixteen.",
+    "It keeps snowballing, all the way to the end.",
+    "The total becomes one hundred one twos multiplied together. So our sum is that big number, minus two.",
+    "Now, eight leaves one. So when we only care about sevens, times eight acts like times one!",
+    "Ninety-nine twos make thirty-three eights. So that part leaves one.",
+    "Two more twos make it four. Take away the extra two, and two is left. Same answer!",
+    "When would you pick this way? When every term doubles, this trick turns the sum into one power."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice A, zero, is what you get if you drop the last term after the full groups.",
+    "Choice D, four, is what the big power in solution two leaves, before you take away the extra two.",
+    "Choice B, one, is what you'd get if you started at one instead of two, and still added one hundred terms.",
+    "Choice E, six, is two plus four. That's what you'd get if you kept two leftover terms instead of one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: divide by fifteen",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Start at two and keep doubling again, but stop at two to the power forty-two.",
+    "This time, divide the sum by fifteen. What is the remainder?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Divide by fifteen: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Two, four and eight are smaller than fifteen, so they stay. Sixteen leaves one. Then we're back to two.",
+    "This cycle is four long. Two plus four plus eight plus one is fifteen. Nothing left over!",
+    "Forty-two terms make ten groups of four, with two terms left at the end.",
+    "They start a new cycle, so they leave two and four. The remainder is <short pause>",
+    "Six. Amazing work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find the cycle, set aside the full groups, and keep only what's left at the end.",
+    "Now go double something! See you next time."
+   ]
+  }
+ ],
+ "captions": {
+  "Two, four, eight: one hundred powers in a row. What remains?": "2, 4, 8, … 100 powers in a row. What remains?",
+  "Is it zero, one, two, four, or six?": "Is it 0, 1, 2, 4, or 6?",
+  "Eight is seven plus one. So eight leaves one!": "8 is 7 plus 1. So 8 leaves 1.",
+  "When it gets too big, we take out a seven. Double four is eight, and eight leaves one.": "When it gets too big, we take out a 7. Double 4 is 8, and 8 leaves 1.",
+  "Now add one cycle. Two plus four plus one is seven. Nothing left over!": "Now add one cycle. 2 plus 4 plus 1 is 7. Nothing left over!",
+  "Here's a clever second way. Let's add one extra two to our sum.": "Here's a clever second way. Let's add an extra 2 to our sum.",
+  "Now, eight leaves one. So when we only care about sevens, times eight acts like times one!": "Now, 8 leaves 1. So when we only care about sevens, times 8 acts like times 1.",
+  "Ninety-nine twos make thirty-three eights. So that part leaves one.": "99 twos make 33 eights. So that part leaves 1.",
+  "Now the traps. Choice A, zero, is what you get if you drop the last term after the full groups.": "Now the traps. Choice A, 0, is what you get if you drop the last term after the full groups.",
+  "Choice B, one, is what you'd get if you started at one instead of two, and still added one hundred terms.": "Choice B, 1, is what you'd get if you started at 1 instead of 2, and still added 100 terms.",
+  "Two, four and eight are smaller than fifteen, so they stay. Sixteen leaves one. Then we're back to two.": "2, 4 and 8 are smaller than 15, so they stay. 16 leaves 1. Then we're back to 2.",
+  "This cycle is four long. Two plus four plus eight plus one is fifteen. Nothing left over!": "This cycle is 4 long. 2 plus 4 plus 8 plus 1 is 15. Nothing left over!",
+  "The sum goes from two to the power one, up to two to the power one hundred. That's one hundred terms.": "The sum goes from 2 to the power 1, up to 2 to the power 100. That's 100 terms.",
+  "Choice E, six, is two plus four. That's what you'd get if you kept two leftover terms instead of one.": "Choice E, 6, is 2 plus 4. That's what you'd get if you kept two leftover terms instead of one.",
+  "Your turn! Start at two and keep doubling again, but stop at two to the power forty-two.": "Your turn! Start at 2 and keep doubling again, but stop at 2 to the power 42."
+ }
+}

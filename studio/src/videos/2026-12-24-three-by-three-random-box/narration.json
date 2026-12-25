@@ -1,0 +1,153 @@
+{
+ "title": "3×3 Grid: Is a Random Rectangle a Square? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Pick a rectangle with your eyes closed. Will it be a square?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: here's a three by three grid of unit squares.",
+    "A rectangle is chosen at random from all the rectangles of any size in the grid.",
+    "What's the probability that it's a square? Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Any size works, from one small square to the whole grid. And squares count as rectangles.",
+    "We want the fraction of all those rectangles that are squares."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-widths",
+   "chapter": "Solution 1: count both kinds",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, where can a rectangle's width go?",
+    "A rectangle's left and right sides sit on two of the four upright grid lines.",
+    "A width of three fits one way. A width of two, two ways. A width of one, three ways.",
+    "One plus two plus three: six places for the width.",
+    "Heights work the same way, and any width goes with any height.",
+    "Six times six: thirty-six rectangles."
+   ]
+  },
+  {
+   "id": "sol1-squares",
+   "hold": 0.6,
+   "lines": [
+    "Now the squares. One by one: three spots across, three down. Nine.",
+    "A two by two square fits two spots across and two down. Four.",
+    "And the whole grid is one more square. Nine plus four plus one: fourteen squares."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "So the probability is fourteen over thirty-six.",
+    "Two divides both numbers. Simplify, and the answer is <short pause>",
+    "Seven over eighteen. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: match the height",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: pick the width first, then ask if the height matches.",
+    "Of the six places for the width, three are one square wide. That's a chance of three over six.",
+    "For a square, the height must be one too: three over six again. Multiply: nine over thirty-six.",
+    "Width two has two places: two over six, times itself. That's four over thirty-six.",
+    "Width three has one place: one over six, times itself. That's one over thirty-six.",
+    "Add the tops: nine plus four plus one. Fourteen over thirty-six again!",
+    "When would you pick this one? When two random picks have to match, take one value at a time."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one over four, is what you'd get if you only counted the one by one squares.",
+    "That's nine over thirty-six. But bigger squares count too!",
+    "Choice B, one over three, is what you'd get if all three widths and all three heights were equally likely.",
+    "But a width of one fits in three places, and a width of three fits in only one.",
+    "Choice E, one over two, is what you'd get if you said: it's a square or it isn't, so half.",
+    "But those two aren't equally likely. Fourteen are squares, and twenty-two aren't.",
+    "Choice D, five over twelve, is fifteen over thirty-six. But there are only fourteen squares."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a 4 by 2 grid",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This grid isn't square: four small squares across, and two down.",
+    "One rectangle on the grid lines is picked at random. What's the probability that it's a square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "4 by 2 grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Widths: one plus two plus three plus four, ten places. Heights: one plus two, three.",
+    "Ten times three is thirty rectangles.",
+    "One by one squares: four across, two down, eight. Two by two: three across, one down, three.",
+    "Three by three won't fit, because the grid is only two tall.",
+    "So add eight and three, put that over thirty, and the answer is <short pause>",
+    "Eleven over thirty. Nothing cancels!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: count the squares, count all the rectangles, then divide.",
+    "Rectangles come from pairs of lines. Squares go size by size, losing one spot each way.",
+    "Next time you see a window with lots of panes, count its hidden squares. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "A width of three fits one way. A width of two, two ways. A width of one, three ways.": "A width of 3 fits one way. A width of 2, two ways. A width of 1, three ways.",
+  "One plus two plus three: six places for the width.": "1 plus 2 plus 3: 6 places for the width.",
+  "Now the squares. One by one: three spots across, three down. Nine.": "Now the squares. 1 by 1: 3 spots across, 3 down. 9.",
+  "And the whole grid is one more square. Nine plus four plus one: fourteen squares.": "And the whole grid is one more square. 9 plus 4 plus 1: 14 squares.",
+  "Width three has one place: one over six, times itself. That's one over thirty-six.": "Width 3 has one place: 1 over 6, times itself. That's 1 over 36.",
+  "Add the tops: nine plus four plus one. Fourteen over thirty-six again!": "Add the tops: 9 plus 4 plus 1. 14 over 36 again!",
+  "Choice A, one over four, is what you'd get if you only counted the one by one squares.": "Choice A, 1 over 4, is what you'd get if you only counted the 1 by 1 squares.",
+  "Choice B, one over three, is what you'd get if all three widths and all three heights were equally likely.": "Choice B, 1 over 3, is what you'd get if all 3 widths and all 3 heights were equally likely.",
+  "Choice E, one over two, is what you'd get if you said: it's a square or it isn't, so half.": "Choice E, 1 over 2, is what you'd get if you said: it's a square or it isn't, so half.",
+  "Widths: one plus two plus three plus four, ten places. Heights: one plus two, three.": "Widths: 1 plus 2 plus 3 plus 4, 10 places. Heights: 1 plus 2, 3.",
+  "One by one squares: four across, two down, eight. Two by two: three across, one down, three.": "1 by 1 squares: 4 across, 2 down, 8. 2 by 2: 3 across, one down, 3."
+ }
+}

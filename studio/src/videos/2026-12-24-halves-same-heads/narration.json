@@ -1,0 +1,157 @@
+{
+  "title": "6 Coin Flips: Do the Halves Match? | AMC 8 Probability",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "One over eight, one over four, five over sixteen, three over eight, or one over two?": "1/8, 1/4, 5/16, 3/8, or 1/2?",
+    "Each half has just one head, so this row counts. The order inside a half doesn't matter.": "Each half has just 1 head, so this row counts. The order inside a half doesn't matter.",
+    "Sort them by heads. No heads: one way. One head: three ways, because it can be any of the three flips.": "Sort them by heads. No heads: 1 way. 1 head: 3 ways, because it can be any of the 3 flips.",
+    "Two heads means one tail, so three ways again. Three heads: one way. That's all eight.": "2 heads means one tail, so 3 ways again. 3 heads: 1 way. That's all 8.",
+    "Now match the halves. Both have no heads: one way times one way is one.": "Now match the halves. Both have no heads: 1 way times 1 way is 1.",
+    "Both have one head: each of the three first halves goes with any of three second halves. That's nine.": "Both have 1 head: each of the 3 first halves goes with any of 3 second halves. That's 9.",
+    "Both have two heads: three times three again, so nine more. Both have three heads: just one.": "Both have 2 heads: 3 × 3 again, so 9 more. Both have 3 heads: just one.",
+    "One plus nine plus nine plus one is twenty matching outcomes.": "1 + 9 + 9 + 1 = 20 matching outcomes.",
+    "Five over sixteen. Choice C!": "5/16. Choice C!",
+    "Say both halves had two heads. Now the last three show just one. Two plus one is three.": "Say both halves had 2 heads. Now the last 3 show just one. 2 + 1 = 3.",
+    "Six times five times four is one hundred twenty ways to pick three coins in order.": "6 × 5 × 4 = 120 ways to pick 3 coins in order.",
+    "But each group of three gets picked in three times two, or six, orders. Divide by six: twenty again!": "But each group of 3 gets picked in 3 × 2, or 6, orders. Divide by 6: 20 again!",
+    "Now the traps. Choice B, one over four, is what you'd get if zero to three heads were equally likely.": "Now the traps. Choice B, 1/4, is what you'd get if 0 to 3 heads were equally likely.",
+    "But one head happens in three ways, and no heads in only one way.": "But 1 head happens in 3 ways, and no heads in only 1 way.",
+    "Choice A, one over eight, is what you'd get if the second half had to copy the first half exactly.": "Choice A, 1/8, is what you'd get if the second half had to copy the first half exactly.",
+    "But our first row wasn't a copy, and it still had one head in each half.": "But our first row wasn't a copy, and it still had 1 head in each half.",
+    "Choice E, one over two, is what you'd get if you thought a match is as likely as no match.": "Choice E, 1/2, is what you'd get if you thought a match is as likely as no match.",
+    "Five flips show no heads in one way, and one head in five ways.": "5 flips show no heads in 1 way, and 1 head in 5 ways.",
+    "Two heads in five flips: five times four, halved, since order doesn't matter. Ten ways.": "2 heads in 5 flips: 5 × 4, halved, since order doesn't matter. 10 ways.",
+    "Multiply the matches: one times one is one, two times five is ten, and one times ten is ten.": "Multiply the matches: 1 × 1 = 1, 2 × 5 = 10, and 1 × 10 = 10.",
+    "Twenty-one over one hundred twenty-eight. That's the answer!": "21/128. That's the answer!",
+    "Choice D, three over eight, is the chance that the first half alone has exactly one head. Wrong question!": "Choice D, 3/8, is the chance that the first half alone has exactly 1 head. Wrong question!",
+    "Two flips show zero, one or two heads in one, two and one ways. So matches stop at two heads each.": "2 flips show 0, 1 or 2 heads in 1, 2 and 1 ways. So matches stop at 2 heads each."
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Six coin flips, split down the middle. Will the two halves match?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.5,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Today's AMC 8-style puzzle: a fair coin is flipped six times.",
+        "What is the probability that the first three flips and the last three have the same number of heads?",
+        "One over eight, one over four, five over sixteen, three over eight, or one over two?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Take this row: heads, tails, tails, and then tails, tails, heads.",
+        "Each half has just one head, so this row counts. The order inside a half doesn't matter.",
+        "Each flip doubles the outcomes, so six flips give sixty-four outcomes, all equally likely."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-half",
+      "chapter": "Solution 1: match the halves",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Let's look at just one half first. Three flips have eight outcomes.",
+        "Sort them by heads. No heads: one way. One head: three ways, because it can be any of the three flips.",
+        "Two heads means one tail, so three ways again. Three heads: one way. That's all eight."
+      ]
+    },
+    {
+      "id": "sol1-match",
+      "hold": 1.2,
+      "lines": [
+        "Now match the halves. Both have no heads: one way times one way is one.",
+        "Both have one head: each of the three first halves goes with any of three second halves. That's nine.",
+        "Both have two heads: three times three again, so nine more. Both have three heads: just one.",
+        "One plus nine plus nine plus one is twenty matching outcomes.",
+        "That's twenty out of sixty-four. Divide both by four, and the probability is…",
+        "Five over sixteen. Choice C!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: turn three coins over",
+      "hold": 0.8,
+      "lines": [
+        "Here's another way. Lay the flips out as six coins, and turn the last three coins over.",
+        "There, every head becomes a tail, and every tail a head. Turn them back, and you get the old row.",
+        "Say both halves had two heads. Now the last three show just one. Two plus one is three.",
+        "Any match works like that. The second half now shows three minus its old heads, so the total is three.",
+        "And if the halves don't match, the total isn't three. So count the rows with exactly three heads.",
+        "Six times five times four is one hundred twenty ways to pick three coins in order.",
+        "But each group of three gets picked in three times two, or six, orders. Divide by six: twenty again!",
+        "When would you pick this one? With longer halves, because one count finds every match."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.8,
+      "lines": [
+        "Now the traps. Choice B, one over four, is what you'd get if zero to three heads were equally likely.",
+        "But one head happens in three ways, and no heads in only one way.",
+        "Choice A, one over eight, is what you'd get if the second half had to copy the first half exactly.",
+        "But our first row wasn't a copy, and it still had one head in each half.",
+        "Choice D, three over eight, is the chance that the first half alone has exactly one head. Wrong question!",
+        "Choice E, one over two, is what you'd get if you thought a match is as likely as no match.",
+        "But twenty outcomes match, and forty-four don't. That's far from half."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: two flips against five",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Flip a fair coin seven times.",
+        "What is the probability that the first two flips and the last five have the same number of heads?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Two against five: the answer",
+      "hold": 1.2,
+      "lines": [
+        "Two flips show zero, one or two heads in one, two and one ways. So matches stop at two heads each.",
+        "Five flips show no heads in one way, and one head in five ways.",
+        "Two heads in five flips: five times four, halved, since order doesn't matter. Ten ways.",
+        "Multiply the matches: one times one is one, two times five is ten, and one times ten is ten.",
+        "That's twenty-one matches. Seven flips give one hundred twenty-eight outcomes, so it's…",
+        "Twenty-one over one hundred twenty-eight. That's the answer!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.2,
+      "lines": [
+        "The big idea: sort each half by its heads, multiply the ways that match, then add.",
+        "Grab six coins, split them in half, and see if they match. See you next time!"
+      ]
+    }
+  ]
+}

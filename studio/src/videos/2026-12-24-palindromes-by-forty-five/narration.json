@@ -1,0 +1,167 @@
+{
+ "title": "5-Digit Palindromes and the 45 Test",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Five plus five plus one is eleven again! Pick this way when only a few totals are possible.": "5 + 5 + 1 is 11 again! Pick this way when only a few totals are possible.",
+  "Five first. The last digit must be zero or five. But the first digit matches it!": "5 first. The last digit must be 0 or 5. But the first digit matches it!",
+  "If the second digit is one, we have twelve, so the middle is six. Two gives four, and three gives two.": "If the second digit is 1, we have 12, so the middle is 6. 2 gives 4, and 3 gives 2.",
+  "Now try four. Ten plus two fours is eighteen, already a multiple of nine!": "Now try 4. 10 plus two 4s is 18, already a multiple of 9.",
+  "So the middle can be zero. Or it can be nine, for twenty-seven. Both work!": "So the middle can be 0. Or it can be 9, for 27. Both work!",
+  "Five: twenty so far, so the middle is seven. Six gives five, seven gives three, and eight gives one.": "5: 20 so far, so the middle is 7. 6 gives 5, 7 gives 3, and 8 gives 1.",
+  "Two middles must be nine apart, so they're zero and nine. Only the four lets zero work.": "Two middles must be 9 apart, so they're 0 and 9. Only the 4 lets 0 work.",
+  "Choice B, ten, gives every second digit just one middle. It misses that four has two.": "Choice B, 10, gives every second digit just one middle. It misses that 4 has two.",
+  "Choice D, twenty, gives every second digit two middles. But only four gets two.": "Choice D, 20, gives every second digit two middles. But only 4 gets two.",
+  "So a multiple of forty-five passes two tests: the five test and the nine test.": "So a multiple of 45 passes two tests: the 5 test and the 9 test.",
+  "And when zero works, check nine too.": "And when 0 works, check 9 too.",
+  "A palindrome reads the same both ways, like one, two, three, two, one.": "A palindrome reads the same both ways, like 12321.",
+  "The two fives make ten. The second digit shows up twice, so it adds double. Then add the middle.": "The two 5s make 10. The second digit shows up twice, so it adds double. Then add the middle.",
+  "Say the second digit is zero. Then we have ten, and the middle must be eight, to reach eighteen.": "Say the second digit is 0. Then we have 10, and the middle must be 8, to reach 18.",
+  "Ten second digits, one middle each, and one extra for the four. That makes <short pause>": "10 second digits, 1 middle each, and 1 extra for the 4. That makes",
+  "Here's another way: start from the total. The two fives give ten, and the other three digits add at most twenty-seven.": "Here's another way: start from the total. The two 5s give 10. The other digits add at most 27.",
+  "For twenty-seven, we need seventeen more. Now the middle must be odd: one, three, five, seven, or nine. Five ways.": "For 27, we need 17 more. Now the middle must be odd: 1, 3, 5, 7, or 9. 5 ways.",
+  "For thirty-six, we need twenty-six more. Two nines and an eight do it, and a smaller pair falls short. One way.": "For 36, we need 26 more. Two 9s and an 8 do it, and a smaller pair falls short. 1 way.",
+  "With the other seven second digits, we're off by one or two. Then three middles work, like two, five and eight.": "With the other 7 second digits, we're off by 1 or 2. Then three middles work, like 2, 5 and 8."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Forwards or backwards, it's the same number. Does forty-five divide it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style question: how many five-digit palindromes are multiples of forty-five?",
+    "Is it nine, ten, eleven, twenty, or twenty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A palindrome reads the same both ways, like one, two, three, two, one.",
+    "So the first digit matches the last, and the second matches the fourth. The middle is free."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: the five test, then the nine test",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Forty-five is five times nine, and five and nine share no factors.",
+    "So a multiple of forty-five passes two tests: the five test and the nine test.",
+    "Five first. The last digit must be zero or five. But the first digit matches it!",
+    "A number can't start with zero. So our palindrome starts and ends with five."
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "hold": 0.6,
+   "lines": [
+    "Now the nine test: the digits must add to a multiple of nine.",
+    "The two fives make ten. The second digit shows up twice, so it adds double. Then add the middle.",
+    "Say the second digit is zero. Then we have ten, and the middle must be eight, to reach eighteen.",
+    "If the second digit is one, we have twelve, so the middle is six. Two gives four, and three gives two."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.8,
+   "lines": [
+    "Now try four. Ten plus two fours is eighteen, already a multiple of nine!",
+    "So the middle can be zero. Or it can be nine, for twenty-seven. Both work!",
+    "Five: twenty so far, so the middle is seven. Six gives five, seven gives three, and eight gives one.",
+    "Nine: twenty-eight so far, so the middle is eight, for thirty-six.",
+    "Two middles must be nine apart, so they're zero and nine. Only the four lets zero work."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Ten second digits, one middle each, and one extra for the four. That makes <short pause>",
+    "Eleven palindromes! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pick the target sum",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: start from the total. The two fives give ten, and the other three digits add at most twenty-seven.",
+    "So the total is between ten and thirty-seven. It must be eighteen, twenty-seven, or thirty-six.",
+    "For eighteen, we need eight more: the second digit doubled, plus the middle.",
+    "Doubling makes an even number, so the middle must be even: zero, two, four, six, or eight.",
+    "Each of those middles leaves just one second digit. So that's five ways.",
+    "For twenty-seven, we need seventeen more. Now the middle must be odd: one, three, five, seven, or nine. Five ways.",
+    "For thirty-six, we need twenty-six more. Two nines and an eight do it, and a smaller pair falls short. One way.",
+    "Five plus five plus one is eleven again! Pick this way when only a few totals are possible."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, ten, gives every second digit just one middle. It misses that four has two.",
+    "Choice A, nine, leaves out both palindromes with a four in second place.",
+    "Choice D, twenty, gives every second digit two middles. But only four gets two.",
+    "Choice E, twenty-two, is what you'd get if you counted each one twice, forwards and backwards.",
+    "But backwards, a palindrome is the same number."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: fifteen",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many five-digit palindromes are multiples of fifteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Fifteen: the answer",
+   "hold": 1,
+   "lines": [
+    "Fifteen is five times three. So it starts and ends with five again, and the digits add to a multiple of three.",
+    "If the second digit is one, four or seven, we already have twelve, eighteen or twenty-four.",
+    "Those are multiples of three, so the middle can be zero, three, six or nine. Three times four is twelve.",
+    "With the other seven second digits, we're off by one or two. Then three middles work, like two, five and eight.",
+    "Seven times three is twenty-one. Twelve plus twenty-one is <short pause>",
+    "Thirty-three palindromes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: let the five test lock the outside digits, then let the nine test pick the inside.",
+    "And when zero works, check nine too.",
+    "Spot a palindrome on a clock today, and test it! Catch you later!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "title": "7-Digit Palindromes: Is the Sum Even? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Read this number backwards: three, four, zero, five, zero, four, three."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style question.",
+    "A palindrome reads the same forwards and backwards, like three, four, zero, five, zero, four, three.",
+    "How many seven-digit palindromes have an even digit sum?",
+    "Choice A is four hundred fifty, B is nine hundred, C is two thousand two hundred fifty, D is four thousand five hundred, and E is nine thousand."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The digit sum is what you get when you add all seven digits.",
+    "Here, three plus four plus zero plus five plus zero plus four plus three is nineteen.",
+    "Nineteen is odd, so this palindrome doesn't count."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-pairs",
+   "chapter": "Solution 1: look at the pairs",
+   "lines": [
+    "Welcome back! A seven-digit palindrome looks like a, b, c, d, c, b, a.",
+    "So we choose only four digits: a, b, c and d. The last three copy the first three.",
+    "Now add the digits. That's two a's, two b's, two c's, and one single d.",
+    "Two of the same digit make an even number. So all the pairs together add to something even.",
+    "Then add the middle digit. An even d keeps the total even, and an odd d makes it odd.",
+    "So the digit sum is even exactly when d is even."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "Solution 1: count the choices",
+   "lines": [
+    "The first digit, a, can't be zero, or the number would be shorter. So a has nine choices.",
+    "Digits b and c can be anything from zero to nine. That's ten choices each.",
+    "And d must be zero, two, four, six or eight. That's five choices.",
+    "Any choices go together, so we multiply. Nine times ten times ten is nine hundred.",
+    "Now times five, for the middle digit. The count is…",
+    "Four thousand five hundred palindromes! Choice D."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: find a partner",
+   "lines": [
+    "Here's another way. First count every seven-digit palindrome, whatever its digit sum.",
+    "That's nine times ten times ten times ten, or nine thousand.",
+    "Now give each one a partner: keep the outside digits, and change only the middle one.",
+    "Swap zero with one, two with three, four with five, six with seven, and eight with nine.",
+    "The digit sum moves by one, so one partner has an even sum, and the other has an odd sum.",
+    "So exactly half have an even sum. Half of nine thousand is four thousand five hundred. Same answer!",
+    "Pick this way when a small change always flips even to odd."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, nine thousand, counts every seven-digit palindrome, and never checks the digit sum.",
+    "Choice B, nine hundred, leaves out the middle digit. It's just nine times ten times ten.",
+    "Choice C, two thousand two hundred fifty, is what you'd get if you made c even as well.",
+    "But c shows up twice, and two c's are always even together. So c is free.",
+    "Choice A, four hundred fifty, is what you'd get if you forgot about c: nine times ten times five.",
+    "That counts five-digit palindromes with an even sum. Ours have seven digits."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: nine digits",
+   "lines": [
+    "Your turn! How many nine-digit palindromes have an odd digit sum?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and give it a try!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine digits: the answer",
+   "lines": [
+    "Nine digits make four matching pairs, plus one middle digit.",
+    "The pairs add to something even, so this time the middle digit must be odd.",
+    "That's one, three, five, seven or nine. Five choices.",
+    "The first digit has nine choices, and the next three have ten each. That's nine thousand.",
+    "Now nine thousand times five is…",
+    "Forty-five thousand palindromes!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: in a palindrome, matching digits pair up, and each pair adds to an even number.",
+    "So when there's a middle digit, it alone decides if the digit sum is even or odd.",
+    "Keep an eye out for palindromes on the clock today. Bye for now!"
+   ],
+   "hold": 1.5
+  }
+ ],
+ "captions": {
+  "Read this number backwards: three, four, zero, five, zero, four, three.": "Read this number backwards: 3405043.",
+  "A palindrome reads the same forwards and backwards, like three, four, zero, five, zero, four, three.": "A palindrome reads the same forwards and backwards, like 3405043.",
+  "How many seven-digit palindromes have an even digit sum?": "How many 7-digit palindromes have an even digit sum?",
+  "Here, three plus four plus zero plus five plus zero plus four plus three is nineteen.": "Here, 3 + 4 + 0 + 5 + 0 + 4 + 3 is 19.",
+  "Welcome back! A seven-digit palindrome looks like a, b, c, d, c, b, a.": "Welcome back! A 7-digit palindrome looks like a b c d c b a.",
+  "Now add the digits. That's two a's, two b's, two c's, and one single d.": "Now add the digits. That's two a's, two b's, two c's, and one single d.",
+  "Two of the same digit make an even number. So all the pairs together add to something even.": "Two of the same digit make an even number. So all the pairs together add to something even.",
+  "Digits b and c can be anything from zero to nine. That's ten choices each.": "Digits b and c can be anything from 0 to 9. That's 10 choices each.",
+  "Swap zero with one, two with three, four with five, six with seven, and eight with nine.": "Swap 0 with 1, 2 with 3, 4 with 5, 6 with 7, and 8 with 9.",
+  "But c shows up twice, and two c's are always even together. So c is free.": "But c shows up twice, and two c's are always even together. So c is free.",
+  "That counts five-digit palindromes with an even sum. Ours have seven digits.": "That counts 5-digit palindromes with an even sum. Ours have 7 digits.",
+  "Nine digits make four matching pairs, plus one middle digit.": "9 digits make 4 matching pairs, plus a middle digit.",
+  "That's one, three, five, seven or nine. Five choices.": "That's 1, 3, 5, 7 or 9: five choices."
+ }
+}

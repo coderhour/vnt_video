@@ -1,0 +1,151 @@
+{
+ "title": "Build It From 1s, 2s and 3s: How Many? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One, two, three. Those are all the digits you're allowed today."
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style question.",
+    "How many six-digit numbers use only the digits one, two and three, and have an even digit sum?",
+    "Choice A is two hundred forty-three, B is three hundred sixty-four, C is three hundred sixty-five, D is four hundred eighty-six, and E is seven hundred twenty-nine."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Take one, one, two, three, three, two. Its digits add to twelve. That's even, so it counts.",
+    "Digits can repeat, and you don't have to use all three of them."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: one digit at a time",
+   "lines": [
+    "Welcome back! Let's build it digit by digit, and sort by the sum so far: evens and odds.",
+    "One and three are odd, so adding either flips the sum between even and odd. A two keeps it the same.",
+    "So from an even sum, only the two gets us to an even sum. That's one way.",
+    "From an odd sum, the one or the three gets us to an even sum. That's two ways.",
+    "So the new evens are the old evens, plus two times the old odds.",
+    "In the same way, the new odds are the old odds, plus two times the old evens."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-table",
+   "chapter": "Solution 1: fill in the table",
+   "lines": [
+    "With one digit, the two is even, and the one and the three are odd. So one even, two odds.",
+    "Two digits: one plus two times two is five evens. Two plus two times one is four odds.",
+    "Three digits: five plus two times four is thirteen evens. Four plus two times five is fourteen odds.",
+    "Four digits: thirteen plus twenty-eight is forty-one evens. Fourteen plus twenty-six is forty odds.",
+    "Five digits: forty-one plus eighty is one hundred twenty-one evens. Forty plus eighty-two is one hundred twenty-two odds.",
+    "For the last digit we need only the evens: one hundred twenty-one, plus two times one hundred twenty-two. That's…",
+    "Three hundred sixty-five numbers! Choice C."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: swap partners",
+   "lines": [
+    "Here's a slicker way. Three choices in each of six places gives seven hundred twenty-nine numbers in all.",
+    "Give each one a partner: find the first digit that isn't a three, and switch it between one and two.",
+    "So three, one, two, two, three, one pairs up with three, two, two, two, three, one.",
+    "The sum changes by one, so one partner has an even sum, and the other has an odd sum.",
+    "Only one number has nothing to swap: all threes. Its digits add to eighteen, which is even.",
+    "The other seven hundred twenty-eight make three hundred sixty-four pairs, with one even sum in each.",
+    "Then add the all threes number, and that's three hundred sixty-five. Same answer!",
+    "Pick this way when a small swap flips even to odd. Then see who's left over."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, two hundred forty-three, counts only the first five digits, and forgets the last one.",
+    "Choice E, seven hundred twenty-nine, counts every number, and never checks the sum.",
+    "Choice D, four hundred eighty-six, gives the last digit two choices every time: two times two hundred forty-three.",
+    "But when the first five digits have an even sum, only the two works.",
+    "Choice B, three hundred sixty-four, mixes up the rule: two endings after an even sum, and one after an odd sum.",
+    "That counts the numbers with an odd digit sum instead."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four digits to use",
+   "lines": [
+    "Your turn! This time you may use the digits one, two, three and five.",
+    "How many three-digit numbers use only those digits, and have an even digit sum?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and give it a try!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Your turn: the answer",
+   "lines": [
+    "One, three and five flip the sum. Only the two keeps it. So with one digit: one even, three odds.",
+    "Two digits: one plus three times three is ten evens. Three plus three times one is six odds.",
+    "For the last digit, each even has one good ending, and each odd has three.",
+    "So that's ten, plus three times six, which is…",
+    "Twenty-eight numbers!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: leave the last digit for the end. Its choices depend on the sum before it.",
+    "Even so far, or odd so far? Count each group on its own.",
+    "Now try it with a longer number, and grow the table yourself. Keep exploring!"
+   ],
+   "hold": 1.5
+  }
+ ],
+ "captions": {
+  "Take one, one, two, three, three, two. Its digits add to twelve. That's even, so it counts.": "Take 112332. Its digits add to 12. That's even, so it counts.",
+  "One and three are odd, so adding either flips the sum between even and odd. A two keeps it the same.": "1 and 3 are odd, so adding either flips the sum between even and odd. A 2 keeps it the same.",
+  "From an odd sum, the one or the three gets us to an even sum. That's two ways.": "From an odd sum, the 1 or the 3 gets us to an even sum. That's two ways.",
+  "With one digit, the two is even, and the one and the three are odd. So one even, two odds.": "With 1 digit, the 2 is even, and the 1 and the 3 are odd. So 1 even, 2 odds.",
+  "Two digits: one plus two times two is five evens. Two plus two times one is four odds.": "2 digits: 1 + 2 × 2 is 5 evens. 2 + 2 × 1 is 4 odds.",
+  "Three digits: five plus two times four is thirteen evens. Four plus two times five is fourteen odds.": "3 digits: 5 + 2 × 4 is 13 evens. 4 + 2 × 5 is 14 odds.",
+  "Four digits: thirteen plus twenty-eight is forty-one evens. Fourteen plus twenty-six is forty odds.": "4 digits: 13 + 28 is 41 evens. 14 + 26 is 40 odds.",
+  "Five digits: forty-one plus eighty is one hundred twenty-one evens. Forty plus eighty-two is one hundred twenty-two odds.": "5 digits: 41 + 80 is 121 evens. 40 + 82 is 122 odds.",
+  "Give each one a partner: find the first digit that isn't a three, and switch it between one and two.": "Give each one a partner: find the first digit that isn't a 3, and switch it between 1 and 2.",
+  "So three, one, two, two, three, one pairs up with three, two, two, two, three, one.": "So 312231 pairs up with 322231.",
+  "One, three and five flip the sum. Only the two keeps it. So with one digit: one even, three odds.": "1, 3 and 5 flip the sum. Only the 2 keeps it. So with 1 digit: 1 even, 3 odds.",
+  "Two digits: one plus three times three is ten evens. Three plus three times one is six odds.": "2 digits: 1 + 3 × 3 is 10 evens. 3 + 3 × 1 is 6 odds.",
+  "For the last digit, each even has one good ending, and each odd has three.": "For the last digit, each even has 1 good ending, and each odd has 3.",
+  "So that's ten, plus three times six, which is…": "So that's 10, plus 3 × 6, which is…"
+ }
+}

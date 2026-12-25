@@ -1,0 +1,133 @@
+{
+ "title": "At Least 2, at Most 6: Share 12 Coins | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Now hand them out. Six, four, two is all different: three times two times one. Six orders.": "Now hand them out. 6, 4, 2 is all different: 3 times 2 times 1. 6 orders.",
+  "Four, four, four has just one order. Now add: six plus three plus three plus six plus one is…": "4, 4, 4 has just one order. Now add: 6 plus 3 plus 3 plus 6 plus 1 is…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Too few coins? Not allowed. Too many? Not allowed either!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Three kids share twelve identical coins.",
+    "Each kid gets at least two and at most six coins. In how many ways can the coins be shared?",
+    "Is it ten, nineteen, twenty-two, twenty-eight, or ninety-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Identical coins means only HOW MANY each kid gets matters, not which ones.",
+    "But the kids are different. Six for the first kid, two for the second is not the same as two and six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: make a list",
+   "lines": [
+    "Welcome back! Let's make a list. First, forget who gets what. List the shares, biggest first.",
+    "Biggest share six: six coins are left, at least two each. That's four and two, or three and three.",
+    "Biggest share five: the rest share seven, each at most five. That's five and two, or four and three.",
+    "Biggest share four: every kid gets four. A biggest share of three is too small. Three threes make only nine."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "lines": [
+    "Now hand them out. Six, four, two is all different: three times two times one. Six orders.",
+    "Six, three, three has a pair: any of the three kids can get the six. Three orders.",
+    "In the same way, five, five, two has three orders, and five, four, three has six.",
+    "Four, four, four has just one order. Now add: six plus three plus three plus six plus one is…",
+    "Nineteen ways! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2-dividers",
+   "chapter": "Solution 2: coins and dividers",
+   "lines": [
+    "Here's a faster way. First, hand every kid two coins. That uses six, so six extras are left.",
+    "Each kid can take at most four more, since two plus four is six.",
+    "Forget that limit for a moment. Line up the six extra coins with two dividers.",
+    "The dividers cut the row into three piles, one per kid. A pile can be empty: no extras.",
+    "Six coins plus two dividers make eight spots in the row. Choose two spots for the dividers.",
+    "Eight times seven, halved because the dividers look alike, is twenty-eight, with no limit."
+   ]
+  },
+  {
+   "id": "sol2-remove",
+   "lines": [
+    "Now take away the bad ones. Say the first kid gets five or more extras. That's seven coins or more.",
+    "Hand that kid five extras right away. One coin is left, and any kid can get it. That's three bad ways.",
+    "Any of the three kids could be the one who goes over. Three times three is nine.",
+    "Could two kids both go over? That needs five plus five, ten extras. We only have six.",
+    "Twenty-eight minus nine is nineteen again!",
+    "When would you pick this one? When the list would be long, with more kids or more coins."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, twenty-eight, forgets the limit. It even counts one kid taking all six extras: eight coins!",
+    "Choice E, ninety-one, forgets both rules. It even lets one kid take all twelve coins.",
+    "Choice C, twenty-two, is what you'd get if you took away the bad ways for only two of the three kids.",
+    "Choice A, ten, is what you'd get if every kid had to get at least THREE coins.",
+    "So here's a great habit: after you hand out the minimum, rewrite the limit for what's left."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn. Now three kids share ELEVEN identical coins.",
+    "Each kid gets at least one and at most FIVE. In how many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and go for it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Hand out one each. Eleven minus three leaves eight, and each kid takes at most four more.",
+    "Eight coins plus two dividers make ten spots. Ten times nine, halved, is forty-five.",
+    "A kid goes over with five extras or more. Hand out five: three coins are left, with two dividers. Five spots.",
+    "Five times four, halved, is ten bad ways for each kid. Three kids make thirty.",
+    "Two kids over would need ten extras, but we only have eight. So it's forty-five minus thirty…",
+    "Fifteen ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: hand out the minimum first, then count with dividers and no limit.",
+    "Then take away the ways where a kid goes over, once for each kid.",
+    "Check that two kids can't go over at once. If they can, you need one more step.",
+    "Spend your coins wisely, and I'll see you next time!"
+   ]
+  }
+ ]
+}

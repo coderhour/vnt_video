@@ -1,0 +1,169 @@
+{
+ "title": "Square, Two Cuts, Shaded Piece | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Square A B C D has side length twelve. Point M is the midpoint of side B C.": "Square ABCD has side length 12. Point M is the midpoint of side BC.",
+  "Segments A M and B D cross at point P. What is the area of the shaded shape P M C D?": "Segments AM and BD cross at point P. What is the area of the shaded shape PMCD?",
+  "So every side is twelve, and M cuts side B C into two equal halves.": "So every side is 12, and M cuts side BC into 2 equal halves.",
+  "Diagonal B D cuts it into two equal triangles. So triangle B C D is half: seventy-two.": "Diagonal BD cuts it into 2 equal triangles. So triangle BCD is half: 72.",
+  "The shaded piece is triangle B C D with one small corner cut off: triangle P B M.": "The shaded piece is triangle BCD with one small corner cut off: triangle PBM.",
+  "To size that corner, look at the two triangles that make an X at P: P B M and P D A.": "To size that corner, look at the 2 triangles that make an X at P: PBM and PDA.",
+  "Lines B C and A D are parallel, so their angles match. One is a mini copy of the other.": "Lines BC and AD are parallel, so their angles match. One is a mini copy of the other.",
+  "How do their lengths compare? B M is half of B C, and B C equals A D. So B M is half of A D.": "How do their lengths compare? BM is half of BC, and BC equals AD. So BM is half of AD.",
+  "So every side of the small triangle is half its partner. B P is half of P D.": "So every side of the small triangle is half its partner. BP is half of PD.",
+  "So the diagonal splits one to two: B P is one third of B D, and P D is two thirds.": "So the diagonal splits 1 to 2: BP is 1/3 of BD, and PD is 2/3.",
+  "Now triangle D B M. Its base B M is half of B C, and it shares corner D with triangle B C D.": "Now triangle DBM. Its base BM is half of BC, and it shares corner D with triangle BCD.",
+  "Triangle P B M sits inside it. Their bases, B P and B D, lie on one line, and both share corner M.": "Triangle PBM sits inside it. Their bases, BP and BD, lie on one line, and both share corner M.",
+  "Since B P is one third of B D, triangle P B M is one third of thirty-six: twelve.": "Since BP is 1/3 of BD, triangle PBM is 1/3 of 36: 12.",
+  "Two triangles are left over: A B M along the bottom, and A P D on the left.": "2 triangles are left over: ABM along the bottom, and APD on the left.",
+  "Triangle A B M has legs twelve and six. Twelve times six is seventy-two, and half is thirty-six.": "Triangle ABM has legs 12 and 6. 12 times 6 is 72, and half is 36.",
+  "Triangle A P D is two thirds of triangle A B D, since P D is two thirds of B D. Two thirds of seventy-two is forty-eight.": "Triangle APD is 2/3 of triangle ABD, since PD is 2/3 of BD. 2/3 of 72 is 48.",
+  "Now the traps. Seventy-two is all of triangle B C D, half the square.": "Now the traps. 72 is all of triangle BCD, half the square.",
+  "But the shaded piece leaves out the small corner P B M, which is twelve.": "But the shaded piece leaves out the small corner PBM, which is 12.",
+  "Fifty-four? That's what you'd get if you put P at the middle of B D, where the diagonals cross.": "54? That's what you'd get if you put P at the middle of BD, where the diagonals cross.",
+  "Then the corner is half of thirty-six, eighteen. Seventy-two minus eighteen is fifty-four. But B P is just a third.": "Then the corner is half of 36, 18. 72 minus 18 is 54. But BP is just a third.",
+  "Forty-eight? That's what you'd get if you flipped the split, so B P is two thirds of B D.": "48? That's what you'd get if you flipped the split, so BP is 2/3 of BD.",
+  "Then the corner is two thirds of thirty-six, twenty-four. Seventy-two minus twenty-four is forty-eight.": "Then the corner is 2/3 of 36, 24. 72 minus 24 is 48.",
+  "Your turn! A new square has side length twenty, and point M is on side B C, five up from B.": "Your turn! A new square has side length 20, and point M is on side BC, 5 up from B.",
+  "Segment A M crosses diagonal B D at P. What is the area of shape P M C D?": "Segment AM crosses diagonal BD at P. What is the area of shape PMCD?",
+  "Welcome back! Twenty times twenty is four hundred, so triangle B C D is half: two hundred.": "Welcome back! 20 times 20 is 400, so triangle BCD is half: 200.",
+  "Now B M is five and A D is twenty. That's one to four, so B P is one fifth of B D.": "Now BM is 5 and AD is 20. That's 1 to 4, so BP is 1/5 of BD.",
+  "Triangle D B M has base five and height twenty, so its area is fifty. One fifth of that is ten.": "Triangle DBM has base 5 and height 20, so its area is 50. 1/5 of that is 10."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two straight cuts cross inside a square. Guess the shaded area!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Square A B C D has side length twelve. Point M is the midpoint of side B C.",
+    "Segments A M and B D cross at point P. What is the area of the shaded shape P M C D?",
+    "Is it forty-eight, fifty-four, sixty, sixty-six, or seventy-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So every side is twelve, and M cuts side B C into two equal halves.",
+    "The shaded piece has four corners: P, M, C and D. It isn't a triangle, so we need a plan."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-half",
+   "chapter": "Solution 1: half, minus a corner",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! The whole square is twelve times twelve: one hundred forty-four.",
+    "Diagonal B D cuts it into two equal triangles. So triangle B C D is half: seventy-two.",
+    "The shaded piece is triangle B C D with one small corner cut off: triangle P B M."
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "hold": 0.6,
+   "lines": [
+    "To size that corner, look at the two triangles that make an X at P: P B M and P D A.",
+    "Lines B C and A D are parallel, so their angles match. One is a mini copy of the other.",
+    "How do their lengths compare? B M is half of B C, and B C equals A D. So B M is half of A D.",
+    "So every side of the small triangle is half its partner. B P is half of P D.",
+    "So the diagonal splits one to two: B P is one third of B D, and P D is two thirds."
+   ]
+  },
+  {
+   "id": "sol1-corner",
+   "hold": 1.2,
+   "lines": [
+    "Now triangle D B M. Its base B M is half of B C, and it shares corner D with triangle B C D.",
+    "Same height, half the base, so half the area. Half of seventy-two is thirty-six.",
+    "Triangle P B M sits inside it. Their bases, B P and B D, lie on one line, and both share corner M.",
+    "Since B P is one third of B D, triangle P B M is one third of thirty-six: twelve.",
+    "So the shaded piece is seventy-two minus twelve. Its area is <short pause>",
+    "Sixty square units!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: cut away the rest",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: start with the whole square, and cut away what isn't shaded.",
+    "Two triangles are left over: A B M along the bottom, and A P D on the left.",
+    "Triangle A B M has legs twelve and six. Twelve times six is seventy-two, and half is thirty-six.",
+    "Triangle A P D is two thirds of triangle A B D, since P D is two thirds of B D. Two thirds of seventy-two is forty-eight.",
+    "One hundred forty-four minus thirty-six minus forty-eight leaves sixty. Same answer!",
+    "When would you pick this one? When the pieces left outside are plain triangles."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now the traps. Seventy-two is all of triangle B C D, half the square.",
+    "But the shaded piece leaves out the small corner P B M, which is twelve.",
+    "Fifty-four? That's what you'd get if you put P at the middle of B D, where the diagonals cross.",
+    "Then the corner is half of thirty-six, eighteen. Seventy-two minus eighteen is fifty-four. But B P is just a third.",
+    "Forty-eight? That's what you'd get if you flipped the split, so B P is two thirds of B D.",
+    "Then the corner is two thirds of thirty-six, twenty-four. Seventy-two minus twenty-four is forty-eight.",
+    "Sixty-six? That's what you'd get if you halved the corner once too often, and took only six from seventy-two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: move point M",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A new square has side length twenty, and point M is on side B C, five up from B.",
+    "Segment A M crosses diagonal B D at P. What is the area of shape P M C D?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New point M: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Twenty times twenty is four hundred, so triangle B C D is half: two hundred.",
+    "Now B M is five and A D is twenty. That's one to four, so B P is one fifth of B D.",
+    "Triangle D B M has base five and height twenty, so its area is fifty. One fifth of that is ten.",
+    "So the shaded piece is two hundred minus ten. That's <short pause>",
+    "One hundred ninety square units!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the X at P tells you how the diagonal splits.",
+    "Then split the shape into triangles along that diagonal, and compare bases that share a height.",
+    "Draw a square, make two cuts, and see what you can measure. Keep exploring!"
+   ]
+  }
+ ]
+}

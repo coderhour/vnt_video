@@ -1,0 +1,146 @@
+{
+ "title": "Paint the Target",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {},
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Five regions on a target, four paints. How many ways?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. A small circle sits inside a ring cut into four parts.",
+    "Each of the five regions is one of four colors. Regions that share a border must be different colors.",
+    "Regions that meet at only one point may match. And not every color has to be used.",
+    "How many colorings? Seventy-two, eighty-four, ninety-six, one hundred eight, or one hundred forty-four?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The center shares a border with all four ring parts.",
+    "Each ring part also borders the parts on both sides of it. Opposite parts never touch."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-center",
+   "chapter": "Solution 1: center first",
+   "lines": [
+    "Welcome back! The center touches every other region, so let's color it first. Four choices.",
+    "Now no ring part can use that color. The ring gets only the other three.",
+    "In the ring, left and right both touch the top and the bottom. So ask: do top and bottom match?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-same",
+   "lines": [
+    "If they match, pick their color: three choices.",
+    "Left avoids just that color, so it has two choices. So does right.",
+    "Three times two times two is twelve."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-diff",
+   "lines": [
+    "If they're different, the top has three choices, and the bottom has two.",
+    "That uses up two of the three colors, so left and right must both be the third color.",
+    "Three times two is six."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Twelve plus six is eighteen ways to color the ring.",
+    "And each one goes with four center colors. Four times eighteen is…",
+    "Seventy-two colorings! That's choice A."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: how many ring colors?",
+   "lines": [
+    "Let's check the ring another way. Neighbors differ, so it uses two colors, or all three.",
+    "Two colors must take turns. Three choices for top and bottom, two for left and right. That's six ways.",
+    "Three colors on four parts: one color appears twice. Those two can't touch, so they're opposite.",
+    "Which opposite pair? Two ways. Which color? Three ways.",
+    "The other two colors fill the last two parts in two orders. Two times three times two is twelve.",
+    "Six plus twelve is eighteen again. Times four for the center, that's…",
+    "Seventy-two again!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice C, ninety-six, treats the ring like a row: four times three times two times two times two.",
+    "But a ring closes up. The last part touches the first, so those two can't match.",
+    "Choice B, eighty-four, is what you'd get if you colored a ring with all four colors and forgot the center.",
+    "Choice E, one hundred forty-four, is what you'd get if left and right always had two choices each.",
+    "But when top and bottom are different, left and right have only one choice.",
+    "Choice D, one hundred eight, needs twenty-seven ways for the ring. Even a row of four has only twenty-four."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: five colors",
+   "lines": [
+    "Your turn! Same target, same border rule, but now you have five colors.",
+    "Not every color has to be used. How many colorings are there?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five colors: the answer",
+   "lines": [
+    "The center has five choices, so the ring gets the other four colors.",
+    "If top and bottom match: four times three times three is thirty-six.",
+    "If they're different: four times three, then two choices each for left and right. That's forty-eight.",
+    "Thirty-six plus forty-eight is eighty-four ways for the ring.",
+    "Five times eighty-four is…",
+    "Four hundred twenty colorings!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Big idea: color the center first, then count the ring with only the colors left.",
+    "And remember, a ring closes up: its last part touches its first. Happy painting!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

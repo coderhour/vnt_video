@@ -1,0 +1,167 @@
+{
+ "title": "Which Numbers Have Digits That Multiply to 12?",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Product means multiply. For one hundred twenty-three, that's one times two times three: just six.": "Product means multiply. For 123, that's 1 × 2 × 3: just 6.",
+  "Nine, eight and seven don't divide twelve, so skip them. Biggest digit six: the other two make two.": "9, 8 and 7 don't divide 12, so skip them. Biggest digit 6: the other two make 2.",
+  "That's one and two.": "That's 1 and 2.",
+  "Five doesn't divide twelve either. Biggest digit four: the other two make three. One and three!": "5 doesn't divide 12 either. Biggest digit 4: the other two make 3. That's 1 and 3.",
+  "Biggest digit three: the other two make four, each three or less. Only two and two works.": "Biggest digit 3: the other two make 4, each 3 or less. Only 2 and 2 works.",
+  "And with every digit two or less, the most you can make is two times two times two: just eight.": "And with every digit 2 or less, the most you can make is 2 × 2 × 2: just 8.",
+  "So we have three digit sets: one, two, six. One, three, four. And two, two, three.": "So we have three digit sets: {1, 2, 6}, {1, 3, 4} and {2, 2, 3}.",
+  "Three different digits can be ordered six ways: three choices for the first spot, two for the next, then one.": "3 different digits can be ordered 6 ways: 3 choices for the first spot, 2 for the next, then 1.",
+  "But two, two, three has two twos. Swapping them changes nothing, so the three can go in just three spots.": "But {2, 2, 3} has two 2s. Swapping them changes nothing, so the 3 can go in just 3 spots.",
+  "Three-digit total: six plus six plus three. Then add the four two-digit numbers, and that makes <short pause>": "Three-digit total: 6 + 6 + 3. Then add the 4 two-digit numbers, and that makes",
+  "Two digits: which two digits multiply to twelve? Two times six, and three times four.": "Two digits: which two digits multiply to 12? 2 times 6, and 3 times 4.",
+  "An empty box is a one. First, the three picks a box: three choices.": "An empty box is a 1. First, the 3 picks a box: 3 choices.",
+  "That box can take at most one two, since three times four is twelve, too big.": "That box can take at most one 2, since 3 × 4 is 12, too big.",
+  "If the three stays alone, the other boxes split two twos: two-zero, one-one, zero-two. Three ways.": "If the 3 stays alone, the other boxes split two 2s: 2-0, 1-1, 0-2. 3 ways.",
+  "If the three takes a two, it becomes a six. The last two picks one of the other boxes. Two ways.": "If the 3 takes a 2, it becomes a 6. The last 2 picks one of the other boxes. 2 ways.",
+  "With two boxes: two spots for the three, and two ways to finish each. That's four more, so nineteen again!": "With two boxes: 2 spots for the 3, and 2 ways to finish each. That's 4 more, so 19 again!",
+  "Choice C, sixteen, leaves out the set two, two, three. Four plus six plus six.": "Choice C, 16, leaves out the set {2, 2, 3}: 4 + 6 + 6.",
+  "Choice E, twenty-one, is what you'd get if you kept one times twelve as a third pair. That adds two extra.": "Choice E, 21, is what you'd get if you kept 1 × 12 as a third pair. That adds 2 extra.",
+  "Twenty is two times two times five. No other digit brings in a five, so one digit is a five.": "20 is 2 × 2 × 5. No other digit brings in a 5, so one digit is a 5.",
+  "Three digits: the other two multiply to four. One, four, five has six orders.": "Three digits: the other two multiply to 4. {1, 4, 5} has 6 orders.",
+  "Two, two, five has a repeat, so it has three. Two plus six plus three is <short pause>": "{2, 2, 5} has a repeat, so it has 3. 2 + 6 + 3 is",
+  "Then count orders: six when three digits are all different, three when exactly two match.": "Then count orders: 6 when three digits are all different, 3 when exactly two match.",
+  "Three ways plus two ways is five, for each of three boxes. That's fifteen three-digit numbers!": "3 ways plus 2 ways is 5, for each of 3 boxes. That's 15 three-digit numbers!",
+  "One digit can't be twenty. Two digits: the other one is four. Forty-five and fifty-four, so two numbers.": "One digit can't be 20. Two digits: the other one is 4. 45 and 54, so 2 numbers."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A raffle ticket's digits multiply to twelve. Which tickets could it be?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many positive integers less than one thousand have digits whose product is twelve?",
+    "Is it four, fifteen, sixteen, nineteen, or twenty-one?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Product means multiply. For one hundred twenty-three, that's one times two times three: just six.",
+    "And a zero digit makes the whole product zero, so no zeros allowed."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "chapter": "Solution 1: list the digit sets",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the numbers by how many digits they have: one, two or three.",
+    "One digit: the product is just the digit itself. No digit is twelve, so there are none.",
+    "Two digits: which two digits multiply to twelve? Two times six, and three times four.",
+    "Each pair gives two numbers: twenty-six and sixty-two, thirty-four and forty-three. That's four."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.6,
+   "lines": [
+    "Now three digits. Let's list them neatly, starting with the biggest digit.",
+    "Nine, eight and seven don't divide twelve, so skip them. Biggest digit six: the other two make two.",
+    "That's one and two.",
+    "Five doesn't divide twelve either. Biggest digit four: the other two make three. One and three!",
+    "Biggest digit three: the other two make four, each three or less. Only two and two works.",
+    "And with every digit two or less, the most you can make is two times two times two: just eight."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 1.2,
+   "lines": [
+    "So we have three digit sets: one, two, six. One, three, four. And two, two, three.",
+    "Three different digits can be ordered six ways: three choices for the first spot, two for the next, then one.",
+    "But two, two, three has two twos. Swapping them changes nothing, so the three can go in just three spots.",
+    "Two hundred twenty-three, two hundred thirty-two, and three hundred twenty-two.",
+    "Three-digit total: six plus six plus three. Then add the four two-digit numbers, and that makes <short pause>",
+    "Nineteen numbers! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: share the factors",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: build the digits from the pieces of twelve.",
+    "Twelve is two times two times three. Let's share these pieces among three digit boxes.",
+    "An empty box is a one. First, the three picks a box: three choices.",
+    "That box can take at most one two, since three times four is twelve, too big.",
+    "If the three stays alone, the other boxes split two twos: two-zero, one-one, zero-two. Three ways.",
+    "If the three takes a two, it becomes a six. The last two picks one of the other boxes. Two ways.",
+    "Three ways plus two ways is five, for each of three boxes. That's fifteen three-digit numbers!",
+    "With two boxes: two spots for the three, and two ways to finish each. That's four more, so nineteen again!",
+    "When would you pick this one? When the list of digit sets gets long and one is easy to miss."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, fifteen, counts only the three-digit numbers. It forgets the four two-digit ones, like twenty-six.",
+    "Choice A, four, is what you'd get if you counted only the two-digit numbers.",
+    "Choice C, sixteen, leaves out the set two, two, three. Four plus six plus six.",
+    "Choice E, twenty-one, is what you'd get if you kept one times twelve as a third pair. That adds two extra.",
+    "But twelve isn't a digit, so that pair was never allowed."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: product twenty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many positive integers less than one thousand have digits whose product is twenty?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Product twenty: the answer",
+   "hold": 1,
+   "lines": [
+    "Twenty is two times two times five. No other digit brings in a five, so one digit is a five.",
+    "One digit can't be twenty. Two digits: the other one is four. Forty-five and fifty-four, so two numbers.",
+    "Three digits: the other two multiply to four. One, four, five has six orders.",
+    "Two, two, five has a repeat, so it has three. Two plus six plus three is <short pause>",
+    "Eleven numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: split by how many digits, then list each digit set from the biggest digit down.",
+    "Then count orders: six when three digits are all different, three when exactly two match.",
+    "Check the digits on your next ticket. Good luck!"
+   ]
+  }
+ ]
+}

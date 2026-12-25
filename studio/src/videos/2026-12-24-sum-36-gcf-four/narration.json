@@ -1,0 +1,139 @@
+{
+ "title": "Sum 36, GCF 4: How Many LCMs? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two numbers add up to thirty-six. What could their LCM be?": "Two numbers add up to 36. What could their LCM be?",
+  "Nine is one plus eight, two plus seven, three plus six, or four plus five. Then the splits flip.": "9 is 1 plus 8, 2 plus 7, 3 plus 6, or 4 plus 5. Then the splits flip.",
+  "One and eight: the numbers are four and thirty-two. Four times one times eight is thirty-two.": "1 and 8: the numbers are 4 and 32. 4 times 1 times 8 is 32.",
+  "That leaves one and fourteen, two and thirteen, four and eleven, seven and eight.": "That leaves 1 and 14, 2 and 13, 4 and 11, 7 and 8."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two numbers add up to thirty-six. What could their LCM be?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Two positive whole numbers add up to thirty-six.",
+    "Their greatest common factor is four.",
+    "How many different values can their least common multiple have? Two, three, four, five, or eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The greatest common factor, or GCF, is the biggest number that goes into both numbers.",
+    "The least common multiple, or LCM, is the smallest positive number that both numbers go into.",
+    "So we find every pair that fits, then count the different LCMs."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: split the nine",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Four goes into both numbers. So call them four times x, and four times y.",
+    "Together, that's four times the sum of x and y. Thirty-six over four is nine, so x plus y is nine.",
+    "Also, x and y share no factor bigger than one, or four wouldn't be the greatest.",
+    "The least common multiple needs four, x and y once each. That's four times x times y."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 1.0,
+   "lines": [
+    "Nine is one plus eight, two plus seven, three plus six, or four plus five. Then the splits flip.",
+    "Three and six share a three. That split is out!",
+    "One and eight: the numbers are four and thirty-two. Four times one times eight is thirty-two.",
+    "Two and seven: the numbers are eight and twenty-eight. Four times two times seven is fifty-six.",
+    "Four and five: the numbers are sixteen and twenty. Four times four times five is eighty.",
+    "Thirty-two, fifty-six, eighty, and no repeats. So the number of values is…",
+    "Three values! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: list the real numbers",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: list the real numbers. Both are multiples of four, and they add to thirty-six.",
+    "Four and thirty-two, eight and twenty-eight, twelve and twenty-four, sixteen and twenty. Then they flip.",
+    "Check each pair. Twelve goes into both twelve and twenty-four, so their GCF is twelve. Out!",
+    "The other pairs have GCF four. For each LCM, multiply the two numbers, then divide by the GCF.",
+    "Sixteen times twenty is three hundred twenty. Divide by four, and the LCM is eighty.",
+    "The other two give thirty-two and fifty-six. Three values again!",
+    "Pick this way when the sum is small, so the list is short."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice C, four, counts every split of nine, even three and six.",
+    "But three and six give twelve and twenty-four. Their greatest common factor is twelve, not four.",
+    "Choice E, eight, is what you'd get if you counted all four splits in both orders.",
+    "But swapping the numbers doesn't change their LCM.",
+    "Choice D, five, is what you'd get if you also counted zero plus nine. But zero isn't positive.",
+    "Choice A, two, is what you'd get if you threw out four and thirty-two.",
+    "But four goes into thirty-two, so their greatest common factor is four. That pair counts!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: sum 45, GCF 3",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Two positive whole numbers add up to forty-five, and their greatest common factor is three.",
+    "How many different values can their least common multiple have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Forty-five over three is fifteen, so x plus y is fifteen.",
+    "Three and twelve share a three. So do six and nine. Five and ten share a five. All out!",
+    "That leaves one and fourteen, two and thirteen, four and eleven, seven and eight.",
+    "The LCM is three times x times y: forty-two, seventy-eight, one hundred thirty-two, one hundred sixty-eight.",
+    "No repeats, so the count is…",
+    "Four values!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: write both numbers as the greatest common factor times x and y.",
+    "Then x and y add to a fixed total. List the splits, and drop any that share a prime.",
+    "Pick a sum, pick a GCF, and see how many LCMs you find. See you soon!"
+   ]
+  }
+ ]
+}

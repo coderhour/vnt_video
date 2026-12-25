@@ -1,0 +1,147 @@
+{
+ "title": "The Lost Corner of a Parallelogram | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style puzzle. Three corners of a parallelogram are one, two; five, three; and three, seven.": "Here's an AMC 8-style puzzle. Three corners of a parallelogram are (1, 2), (5, 3) and (3, 7).",
+  "Two right and five up from Q lands on seven, eight. We found a hiding place!": "2 right and 5 up from Q lands on (7, 8). We found a hiding place!",
+  "Say Q is across. Start at R, copy the step from Q to P: four left, one down. Negative one, six.": "Say Q is across. Start at R, copy the step from Q to P: 4 left, 1 down. (−1, 6).",
+  "Say R is across. Start at Q, copy the step from R to P: two left, five down. Three, negative two.": "Say R is across. Start at Q, copy the step from R to P: 2 left, 5 down. (3, −2).",
+  "Now add the x-coordinates: seven, plus negative one, plus three.": "Now add the x-coordinates: 7 + (−1) + 3.",
+  "They share a middle point. So the x's at the two ends of one diagonal add to the same total as the other two x's.": "They share a middle point. The x's at 1 diagonal's ends add to the same as the other 2 x's.",
+  "Seven is the x of just one place: seven, eight. There are two more to add.": "7 is the x of just one place: (7, 8). There are 2 more to add.",
+  "Three is also the x of just one place: three, negative two.": "3 is also the x of just one place: (3, −2).",
+  "Your turn! Three corners of a new parallelogram are two, one; eight, three; and five, nine.": "Your turn! Three corners of a new parallelogram are (2, 1), (8, 3) and (5, 9).",
+  "Let's check the three places: eleven, eleven; negative one, seven; and five, negative five.": "Let's check the 3 places: (11, 11), (−1, 7) and (5, −5).",
+  "From P to Q, the step is four right and one up. From P to R, it's two right and five up.": "From P to Q, the step is 4 right and 1 up. From P to R, it's 2 right and 5 up.",
+  "Seven minus one is six. Then three more makes…": "7 minus 1 is 6. Then 3 more makes…",
+  "With P across, that's five plus three, minus one. Seven, just like before!": "With P across, that's 5 plus 3, minus 1. 7, just like before!",
+  "One plus five plus three is nine. Same answer, and we never had to find the three places.": "1 plus 5 plus 3 is 9. Same answer, and we never had to find the 3 places.",
+  "So we need one plus three plus nine, which makes…": "So we need 1 plus 3 plus 9, which makes…"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A parallelogram lost one corner. It could be hiding in three places."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. Three corners of a parallelogram are one, two; five, three; and three, seven.",
+    "There are three different places the fourth corner could be.",
+    "What is the sum of their x-coordinates?",
+    "Is it three, seven, nine, twelve, or eighteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's call them P, Q and R. The x-coordinate is the first number: how far right a point sits.",
+    "We don't know which corner is across from the missing one. That's why there are three places."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-steps",
+   "chapter": "Solution 1: walk the steps",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Opposite sides of a parallelogram are parallel and equal. They're the same step.",
+    "From P to Q, the step is four right and one up. From P to R, it's two right and five up.",
+    "Say P is across from the missing corner. Then start at Q, and copy the step from P to R.",
+    "Two right and five up from Q lands on seven, eight. We found a hiding place!",
+    "Say Q is across. Start at R, copy the step from Q to P: four left, one down. Negative one, six.",
+    "Say R is across. Start at Q, copy the step from R to P: two left, five down. Three, negative two."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1,
+   "lines": [
+    "Is that all of them? Yes. The corner across is P, Q or R, and we tried each one.",
+    "Now add the x-coordinates: seven, plus negative one, plus three.",
+    "Seven minus one is six. Then three more makes…",
+    "Nine. That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: add, add, subtract",
+   "hold": 0.8,
+   "lines": [
+    "Here's a shortcut. The two diagonals of a parallelogram cut each other in half.",
+    "They share a middle point. So the x's at the two ends of one diagonal add to the same total as the other two x's.",
+    "So to get a missing x, add its two neighbors' x's, then subtract the x of the corner across.",
+    "With P across, that's five plus three, minus one. Seven, just like before!",
+    "Now think about all three places. Each known corner is a neighbor twice, and across once.",
+    "So its x gets added twice and subtracted once. One copy of each x is left!",
+    "One plus five plus three is nine. Same answer, and we never had to find the three places.",
+    "Pick this way when a question asks only for the total."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Seven is the x of just one place: seven, eight. There are two more to add.",
+    "Three is also the x of just one place: three, negative two.",
+    "Twelve is what you'd get if you added the y's, the second numbers: eight plus six, minus two.",
+    "Eighteen is what you'd get if you added the neighbors, but forgot to subtract the corner across."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Three corners of a new parallelogram are two, one; eight, three; and five, nine.",
+    "This time, add up the y-coordinates of the three possible fourth corners. What's the sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1,
+   "lines": [
+    "It works for y too. Each y is added twice and subtracted once, so one copy of each is left.",
+    "So we need one plus three plus nine, which makes…",
+    "Thirteen. Great job if you got it!",
+    "Let's check the three places: eleven, eleven; negative one, seven; and five, negative five.",
+    "Eleven plus seven, minus five, is thirteen. It works!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: any of the three corners can be across, so the fourth corner has three possible places.",
+    "And the x's of those three places add up to the same total as the x's you started with.",
+    "Grab some graph paper, and go find some lost corners. Have fun!"
+   ]
+  }
+ ]
+}

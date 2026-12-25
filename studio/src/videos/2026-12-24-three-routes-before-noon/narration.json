@@ -1,0 +1,157 @@
+{
+ "title": "Three Routes at One Corner Before Noon | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "And the ends are out: six o'clock doesn't count, and neither does noon.": "And the ends are out: 6:00 doesn't count, and neither does noon.",
+  "Choice D, seventeen, just adds the three lists. Nine o'clock is still counted three times.": "Choice D, 17, just adds the three lists. 9:00 is still counted 3 times.",
+  "Choice C, sixteen, takes nine o'clock away only once, so it's still counted twice.": "Choice C, 16, takes 9:00 away only once, so it's still counted twice.",
+  "After six, and before noon, how many times do at least two of the buses stop there together?": "After 6:00, and before noon, how many times do at least two of the buses stop there together?",
+  "Today's AMC 8-style puzzle: buses on routes three, seven and nine all stop at the same corner.": "Today's AMC 8-style puzzle: buses on routes 3, 7 and 9 all stop at the same corner.",
+  "Is it thirteen, fifteen, sixteen, seventeen, or eighteen?": "Is it 13, 15, 16, 17, or 18?",
+  "All three stop there at six o'clock in the morning.": "All three stop there at 6:00 in the morning.",
+  "So all three meet at six, at nine, and at noon. That cuts the morning into two equal blocks.": "So all three meet at 6:00, at 9:00, and at noon. That cuts the morning into two equal blocks.",
+  "At nine o'clock the pattern starts over, so the second block has seven more.": "At 9:00 the pattern starts over, so the second block has 7 more.",
+  "Seven plus seven, plus nine o'clock itself, when all three are there. That makes <short pause>": "7 plus 7, plus 9:00 itself, when all three are there. That makes",
+  "Nine plus five plus three is seventeen. But nine o'clock, minute one hundred eighty, is in all three lists!": "9 plus 5 plus 3 is 17. But 9:00, minute 180, is in all three lists!",
+  "Your turn! Buses stop every ten, fifteen and twenty minutes. All three meet at seven in the morning.": "Your turn! Buses stop every 10, 15 and 20 minutes. All three meet at 7:00 in the morning.",
+  "After seven, and before ten, how many times do at least two stop together?": "After 7:00, and before 10:00, how many times do at least two stop together?",
+  "The window is three hours, one hundred eighty minutes. All three meet every sixty: at eight and at nine.": "The window is 3 hours, 180 minutes. All three meet every 60: at 8:00 and at 9:00.",
+  "Five plus eight plus two is fifteen. But eight and nine o'clock each sit in all three lists.": "5 plus 8 plus 2 is 15. But 8:00 and 9:00 each sit in all three lists."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Three bus routes, one corner, one morning. How often do buses overlap?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: buses on routes three, seven and nine all stop at the same corner.",
+    "Route three stops every twelve minutes, route seven every eighteen, and route nine every thirty.",
+    "All three stop there at six o'clock in the morning.",
+    "After six, and before noon, how many times do at least two of the buses stop there together?",
+    "Is it thirteen, fifteen, sixteen, seventeen, or eighteen?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "At least two means two buses, or all three. Each of those moments counts once.",
+    "And the ends are out: six o'clock doesn't count, and neither does noon."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-lcm",
+   "chapter": "Solution 1: one three-hour block",
+   "lines": [
+    "Welcome back! When do all three meet again? Find a time that twelve, eighteen and thirty all divide.",
+    "Break them into primes. Twelve is two times two times three. Eighteen is two times three times three.",
+    "Thirty is two times three times five. For each prime, keep the most copies any one number has.",
+    "Two times two times three times three times five is one hundred eighty minutes. That's three hours!",
+    "So all three meet at six, at nine, and at noon. That cuts the morning into two equal blocks."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-block",
+   "lines": [
+    "In one block, routes three and seven meet at minutes that twelve and eighteen both divide: every thirty-six minutes.",
+    "Inside the block, that's minute thirty-six, seventy-two, one hundred eight, and one hundred forty-four. Four times.",
+    "Routes three and nine meet every sixty minutes: minute sixty and minute one hundred twenty. Two times.",
+    "Routes seven and nine meet every ninety minutes: just minute ninety. One time.",
+    "All three meet only at the block's ends, so no moment repeats. Four plus two plus one, seven moments."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "At nine o'clock the pattern starts over, so the second block has seven more.",
+    "Seven plus seven, plus nine o'clock itself, when all three are there. That makes <short pause>",
+    "Fifteen times! Choice B."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count every pair, then fix",
+   "lines": [
+    "Now the whole morning at once. Noon is minute three hundred sixty, so we stop just before it.",
+    "Every thirty-six minutes: nine times, ending at minute three hundred twenty-four. The next one is noon.",
+    "Every sixty minutes: five times. Every ninety minutes: three times.",
+    "Nine plus five plus three is seventeen. But nine o'clock, minute one hundred eighty, is in all three lists!",
+    "It got counted three times, and it should count once. So take away two extras.",
+    "Seventeen minus two is fifteen, the same answer.",
+    "When would you pick this one? When the time window stops partway through a block."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, seventeen, just adds the three lists. Nine o'clock is still counted three times.",
+    "Choice C, sixteen, takes nine o'clock away only once, so it's still counted twice.",
+    "Choice E, eighteen, is what you'd get if noon went into all three lists: seventeen plus three, minus two.",
+    "Choice A, thirteen, is what you'd get if you took two away for noon, too. But noon was never in."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three new routes",
+   "lines": [
+    "Your turn! Buses stop every ten, fifteen and twenty minutes. All three meet at seven in the morning.",
+    "After seven, and before ten, how many times do at least two stop together?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three new routes: the answer",
+   "lines": [
+    "The window is three hours, one hundred eighty minutes. All three meet every sixty: at eight and at nine.",
+    "Now the pairs. Ten and fifteen meet every thirty minutes: five times before minute one hundred eighty.",
+    "Ten and twenty, every twenty minutes: eight times. Fifteen and twenty, every sixty: two times.",
+    "Five plus eight plus two is fifteen. But eight and nine o'clock each sit in all three lists.",
+    "Take away two extras for each. Fifteen minus four is <short pause>",
+    "Eleven times!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: add up the pair lists, then fix the moments you counted more than once.",
+    "For at least two, each all-together moment should count exactly once.",
+    "Next time you're at a bus stop, guess which two routes arrive together. Safe travels!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

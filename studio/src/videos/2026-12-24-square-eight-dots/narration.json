@@ -1,0 +1,146 @@
+{
+ "title": "8 Dots on a Square: How Many Triangles? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Eight dots, one square. Pick any three: what shape appears?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. There's a dot at each of the four corners of a square.",
+    "There's also a dot at the midpoint of each of its four sides. That's eight dots.",
+    "How many triangles have all three corners on these dots?",
+    "Is it forty-four, forty-eight, fifty-two, fifty-four, or fifty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A triangle needs three dots that are NOT on one straight line, like these three.",
+    "Different dots make different triangles, even when the shapes match. Let's count them all."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pick",
+   "chapter": "Solution 1: count all, cross out",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Our plan: count every way to pick three dots, then cross out the non-triangles.",
+    "Pick a first dot: eight choices. A second dot: seven are left. A third dot: six are left.",
+    "Eight times seven times six is three hundred thirty-six.",
+    "But that counts each group in every order: three times two times one, or six orders.",
+    "Three hundred thirty-six, over six, is fifty-six groups of three dots."
+   ]
+  },
+  {
+   "id": "sol1-flat",
+   "hold": 0.8,
+   "lines": [
+    "Now, which groups are NOT triangles? The ones where all three dots sit on one straight line.",
+    "Look at this side. Its two corners and its midpoint lie on a straight line. That's flat, not a triangle!",
+    "Every side does this. Four sides, so four flat groups.",
+    "Are there any others? Notice that all eight dots sit on the square's edge.",
+    "A straight line can cross the edge only twice, unless it runs right along a side.",
+    "So three dots in a row must share one side. Just the four we found!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Fifty-six groups, minus four flat ones, leaves…",
+    "Fifty-two triangles! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by dot type",
+   "hold": 0.8,
+   "lines": [
+    "Let's check it another way. Sort the groups by how many corners and how many midpoints they use.",
+    "Three corners: leave out one of the four. That's four triangles. Three midpoints: four more, the same way.",
+    "Two corners and one midpoint. Pairs of corners: four times three, over two orders. That's six pairs.",
+    "Six pairs, times four midpoints, is twenty-four. But four are flat: a side's two corners with its own midpoint.",
+    "Twenty-four minus four is twenty.",
+    "One corner and two midpoints. Four corners, times six pairs of midpoints, is twenty-four.",
+    "Two midpoints are never on the same side, so none of these twenty-four are flat.",
+    "Four, plus four, plus twenty, plus twenty-four. Fifty-two again!",
+    "When would you pick this one? When you want to see exactly where the flat groups hide."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the wrong answers. Choice E, fifty-six, is what you get if you forget the flat groups.",
+    "Choice D, fifty-four, crosses out the flat groups on only two of the four sides.",
+    "Choice B, forty-eight, is what you'd get if you crossed out two flat groups for each corner: eight in all.",
+    "But each side has two corners, so every side got crossed out twice. Only four groups are flat.",
+    "Choice A, forty-four, is what you'd get if you subtracted twelve: three dots on each of the four sides.",
+    "But three dots in a row are just ONE flat group, not three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: two dots per side",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Take a new square. Put a dot at each corner, and two more dots between them on each side.",
+    "Now there are twelve dots. How many triangles have all three corners on these dots?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it your best shot!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two dots per side: the answer",
+   "hold": 1.0,
+   "lines": [
+    "First, every group of three. Twelve times eleven times ten, over six orders, is two hundred twenty.",
+    "Just like before, three dots in a row must share a side. But now each side has four dots.",
+    "Pick three of those four by leaving one out: four flat groups. Four sides, times four, is sixteen.",
+    "Two hundred twenty minus sixteen leaves…",
+    "Two hundred four triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: count every group of three dots, then subtract the ones on one straight line.",
+    "Now go spot the straight lines hiding in your next dot puzzle. See you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "But that counts each group in every order: three times two times one, or six orders.": "But that counts each group in every order: 3 times 2 times 1, or 6 orders.",
+  "Look at this side. Its two corners and its midpoint lie on a straight line. That's flat, not a triangle!": "Look at this side. 2 corners and a midpoint on a straight line. That's flat, not a triangle!",
+  "Three corners: leave out one of the four. That's four triangles. Three midpoints: four more, the same way.": "3 corners: leave out one of the 4. That's 4 triangles. 3 midpoints: 4 more, the same way."
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "title": "King on a 4 by 4 Board: How Many Ways Across? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A chess king heads for the far corner. How many different trips?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A king starts in the bottom-left square of a four by four board.",
+    "Each move takes it one square right, one square up, or diagonally one up and one right.",
+    "In how many ways can it reach the top-right square?",
+    "Twenty, twenty-seven, forty-eight, sixty-three, or sixty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A trip is a list of moves, in order. Change the list, and it's a different trip."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-edges",
+   "chapter": "Solution 1: fill in the board",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! In each square, let's write how many ways the king can get there.",
+    "The start gets a one. The king is already there, so there's one way: don't move.",
+    "To reach a square in the bottom row, the king can only go right. So each one there gets a one.",
+    "To reach a square on the left side, it can only go up. All ones again."
+   ]
+  },
+  {
+   "id": "sol1-fill",
+   "hold": 1.2,
+   "lines": [
+    "For any other square, the last move came from the left, from below, or from the diagonal.",
+    "Those are three separate groups of trips. So we add the three numbers.",
+    "Second row: one plus one plus one is three. Then three plus one plus one is five. The last is seven.",
+    "Third row: one plus three plus one is five. Then five plus five plus three is thirteen.",
+    "Next to it, thirteen plus seven plus five is twenty-five.",
+    "The board is a mirror image across the long diagonal. So the top row starts one, seven, twenty-five.",
+    "For the last square, we add twenty-five, twenty-five and thirteen. The king has <short pause>",
+    "Sixty-three ways!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by diagonal moves",
+   "hold": 0.8,
+   "lines": [
+    "Let's check it another way. Sort the trips by how many diagonal moves they use.",
+    "The king must go three right and three up. With no diagonals, that's six moves.",
+    "Pick three of the six spots for the rights: six times five times four, over six orders. That's twenty.",
+    "One diagonal replaces one right and one up. That leaves one diagonal, two rights and two ups.",
+    "Two rights and two ups have six orders: pick two of four spots for the rights, four times three over two.",
+    "The diagonal can go before, between, or after those four: five spots. Five times six is thirty.",
+    "With two diagonals, there's one right and one up. Four spots for the right, then three for the up: twelve.",
+    "With three diagonals, there's just one trip, straight to the corner.",
+    "Twenty plus thirty plus twelve plus one is sixty-three. Same answer!",
+    "When would you pick this one? When there are just a few cases, and each one is quick to count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Twenty is what you get with only right and up moves. It forgets the diagonal.",
+    "Twenty-seven is what you'd get if you took three choices, three times: three times three times three.",
+    "But a trip can take anywhere from three to six moves. And at the edge, some choices are gone.",
+    "Sixty-four is what you'd get if you multiplied four times four times four. But no step here has four choices.",
+    "Forty-eight has a quick test. The ones are odd, and three odd numbers always add up to an odd number.",
+    "So every number on this board is odd. That rules out forty-eight, and sixty-four as well."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a wider board",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same king, same moves, but now the board is five squares wide and three squares tall.",
+    "In how many ways can it get from the bottom-left square to the top-right square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Wider board: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Ones along the bottom, and ones up the left side. Then add three neighbors each time.",
+    "The second row goes one, three, five, seven, nine.",
+    "Third row: one plus three plus one is five. Then five plus five plus three is thirteen.",
+    "Then thirteen plus seven plus five is twenty-five.",
+    "For the last square, we add twenty-five, nine and seven. That's <short pause>",
+    "Forty-one ways!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: ask where the last move came from, and add up the ways to reach those squares.",
+    "Try it with a real king on a real chessboard. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "The start gets a one. The king is already there, so there's one way: don't move.": "The start gets a 1. The king is already there, so there's 1 way: don't move.",
+  "To reach a square in the bottom row, the king can only go right. So each one there gets a one.": "To reach a square in the bottom row, the king can only go right. So each one there gets a 1.",
+  "To reach a square on the left side, it can only go up. All ones again.": "To reach a square on the left side, it can only go up. All 1s again.",
+  "Second row: one plus one plus one is three. Then three plus one plus one is five. The last is seven.": "Second row: 1 + 1 + 1 = 3. Then 3 + 1 + 1 = 5. The last is 7.",
+  "Third row: one plus three plus one is five. Then five plus five plus three is thirteen.": "Third row: 1 + 3 + 1 = 5. Then 5 + 5 + 3 = 13.",
+  "Twenty plus thirty plus twelve plus one is sixty-three. Same answer!": "20 + 30 + 12 + 1 = 63. Same answer!",
+  "Forty-eight has a quick test. The ones are odd, and three odd numbers always add up to an odd number.": "48 has a quick test. The 1s are odd, and 3 odd numbers always add up to an odd number.",
+  "Ones along the bottom, and ones up the left side. Then add three neighbors each time.": "1s along the bottom, and 1s up the left side. Then add 3 neighbors each time."
+ }
+}

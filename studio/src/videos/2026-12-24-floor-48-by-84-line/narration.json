@@ -1,0 +1,151 @@
+{
+ "title": "Corner to Corner on a Tiled Floor | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Slice a tiled floor from corner to corner. How many tiles get cut?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle: a floor is forty-eight feet by eighty-four feet.",
+    "It's covered exactly by the largest possible identical square tiles with whole-number sides.",
+    "A straight line is drawn from one corner of the floor to the opposite corner.",
+    "Through the inside of how many tiles does it pass? Seven, ten, eleven, twelve, or twenty-eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 1,
+   "lines": [
+    "That's two jobs: first find the tile, then follow the line.",
+    "A tile counts only if the line goes through its inside. Just touching a corner doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-tile",
+   "chapter": "Solution 1: count the crossings",
+   "hold": 1.2,
+   "lines": [
+    "Welcome back! The tiles fit exactly, so the tile's side must divide both forty-eight and eighty-four.",
+    "The largest number that does is their greatest common factor. Let's find it.",
+    "Divide both by two: twenty-four and forty-two. By two again: twelve and twenty-one. By three: four and seven.",
+    "Four and seven share no factor bigger than one, so we stop. Two times two times three is twelve.",
+    "So each tile is twelve feet wide, and the floor is four tiles by seven tiles."
+   ]
+  },
+  {
+   "id": "sol1-walk",
+   "hold": 1.2,
+   "lines": [
+    "Now ride along the line. It starts inside the first tile. That's one.",
+    "Each time it crosses an edge between tiles, it enters a new tile.",
+    "Seven columns have six lines between them, and four rows have three. Our line crosses every one.",
+    "But could it cross two at once, at a point where four tiles meet? Then it enters just one new tile.",
+    "That needs a smaller whole-tile rectangle with the same slope. Four over seven is in lowest terms, so no."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.5,
+   "lines": [
+    "So we count one, plus six, plus three.",
+    "The line passes through…",
+    "Ten tiles in all."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: column by column",
+   "hold": 1.2,
+   "lines": [
+    "Here's another way: go one column at a time.",
+    "In each column the line stays in one tile, unless it climbs into the next row. Then it's in two.",
+    "It climbs four rows in seven columns. So it climbs one row every seven over four columns. That's one and three quarters.",
+    "The first new row starts after one and three quarters. That's inside column two.",
+    "The next ones start at three and a half, in column four, and at five and a quarter, in column six.",
+    "So the columns have one, two, one, two, one, two and one. That's ten again.",
+    "This is great for checking a small grid. For a big one, count the crossings."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.2,
+   "lines": [
+    "Eleven is four rows plus seven columns. But that counts the starting tile twice.",
+    "Seven is what you'd get if you counted one tile per column. But three of the columns have two.",
+    "Twelve is the side of a tile in feet, not the number of tiles on the line.",
+    "Twenty-eight is four times seven. That's every tile on the floor, and the line misses most of them."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new floor",
+   "hold": 1,
+   "lines": [
+    "Your turn! A floor is forty feet by seventy-two feet, with the largest whole-number square tiles again.",
+    "How many tiles does the line from corner to corner pass through?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The new floor: the answer",
+   "hold": 1.3,
+   "lines": [
+    "The greatest common factor of forty and seventy-two is eight. So the tiles are eight feet wide.",
+    "That makes five tiles by nine tiles, and five and nine share no factor bigger than one.",
+    "Start with one tile. Add eight lines between the columns, and four between the rows.",
+    "One plus eight plus four is…",
+    "Thirteen tiles this time."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: start with one tile, then add one for every line you cross.",
+    "With the largest tiles, the line never hits a point where four tiles meet. No double crossings!",
+    "Next time you're on a tiled floor, walk corner to corner and count. See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Now ride along the line. It starts inside the first tile. That's one.": "Now ride along the line. It starts inside the first tile. That's 1.",
+  "Divide both by two: twenty-four and forty-two. By two again: twelve and twenty-one. By three: four and seven.": "Divide both by 2: 24 and 42. By 2 again: 12 and 21. By 3: 4 and 7.",
+  "Four and seven share no factor bigger than one, so we stop. Two times two times three is twelve.": "4 and 7 share no factor bigger than 1, so we stop. 2 times 2 times 3 is 12.",
+  "So we count one, plus six, plus three.": "So we count 1, plus 6, plus 3.",
+  "One plus eight plus four is…": "1 plus 8 plus 4 is…",
+  "It climbs four rows in seven columns. So it climbs one row every seven over four columns. That's one and three quarters.": "It climbs 4 rows in 7 columns. So it climbs 1 row every 7/4 columns. That's 1¾.",
+  "The first new row starts after one and three quarters. That's inside column two.": "The first new row starts after 1¾. That's inside column 2.",
+  "The next ones start at three and a half, in column four, and at five and a quarter, in column six.": "The next ones start at 3½, in column 4, and at 5¼, in column 6.",
+  "So the columns have one, two, one, two, one, two and one. That's ten again.": "So the columns have 1, 2, 1, 2, 1, 2 and 1. That's 10 again.",
+  "That makes five tiles by nine tiles, and five and nine share no factor bigger than one.": "That makes 5 tiles by 9 tiles, and 5 and 9 share no factor bigger than 1.",
+  "That needs a smaller whole-tile rectangle with the same slope. Four over seven is in lowest terms, so no.": "That needs a smaller whole-tile rectangle with the same slope. 4/7 is in lowest terms, so no."
+ }
+}

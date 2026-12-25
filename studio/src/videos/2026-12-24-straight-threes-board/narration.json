@@ -1,0 +1,140 @@
+{
+ "title": "Covering a 3×6 Board With 1×3 Tiles | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One plus four plus one makes…": "1 plus 4 plus 1 makes…",
+  "One plus five plus one makes…": "1 plus 5 plus 1 makes…",
+  "Four wide: two plus one is three. Five wide: three plus one is four.": "4 wide: 2 plus 1 is 3. 5 wide: 3 plus 1 is 4.",
+  "Eight is what you'd get if you kept adding the last two counts: one, one, two, three, five, eight.": "8 is what you'd get if you kept adding the last two counts: 1, 1, 2, 3, 5, 8.",
+  "Cover it with one by three tiles, with no gaps or overlaps. How many ways are there?": "Cover it with 1 by 3 tiles, with no gaps or overlaps. How many ways are there?",
+  "Your turn! Now the board has four rows and eight columns, and the tiles are one by four.": "Your turn! Now the board has 4 rows and 8 columns, and the tiles are 1 by 4."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Long tiles, three squares each. How many ways to fill this board?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle about a board with three rows and six columns.",
+    "Cover it with one by three tiles, with no gaps or overlaps. How many ways are there?",
+    "Is it four, five, six, eight, or nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each tile covers three squares in a straight line. It can lie flat, or it can stand up.",
+    "The board is three squares tall, so a standing tile fills one whole column."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-block",
+   "chapter": "Solution 1: columns and blocks",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's start at the top left corner. What can cover it?",
+    "Maybe a standing tile. It fills the first column, top to bottom.",
+    "Or a lying tile, along the top row. Now look at the square right under its left end.",
+    "A standing tile needs three squares of height, and only two are left. So a lying tile goes there too.",
+    "The same goes for the bottom row. Three lying tiles make a three by three block!",
+    "After a standing tile or a block, the same choice comes again, all the way across."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Let's sort by the number of blocks. No blocks: every tile stands. One way.",
+    "One block uses three columns, so three standing tiles fill the rest.",
+    "That's four pieces in a line. The block can be first, second, third or fourth: four ways.",
+    "Two blocks fill the whole board. One way. A third block would never fit.",
+    "One plus four plus one makes…",
+    "Six coverings! That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: grow the board",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: start with small boards, and grow them.",
+    "One or two columns wide: a block can't fit, so there's just one way each.",
+    "Three columns wide: all standing, or one block. Two ways.",
+    "For a wider board, look at the left end. A standing tile leaves a board one column shorter.",
+    "A block leaves a board three columns shorter. So add those two counts.",
+    "Four wide: two plus one is three. Five wide: three plus one is four.",
+    "Six wide: four plus two. Six again!",
+    "When would you pick this way? When the board is long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Four is what you'd get if you stopped one column early, at the three by five board.",
+    "Five is what you'd get if you missed one covering, like the one where every tile stands.",
+    "Eight is what you'd get if you kept adding the last two counts: one, one, two, three, five, eight.",
+    "But a block here is three columns wide, so the second count comes from three columns back.",
+    "Nine is what you'd get for a board one column longer: six plus three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: longer tiles",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Now the board has four rows and eight columns, and the tiles are one by four.",
+    "How many ways can you cover it?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Longer tiles: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Now a lying tile on top forces three more under it. That's a block four columns wide.",
+    "No blocks: every tile stands. One way.",
+    "One block leaves four standing tiles. That's five pieces, so the block has five places to go.",
+    "Two blocks fill the whole board. One way.",
+    "One plus five plus one makes…",
+    "Seven coverings!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "One lying tile forces a whole block. Line up the pieces, then count the orders.",
+    "Stay curious, and I'll see you at the next board!"
+   ]
+  }
+ ]
+}

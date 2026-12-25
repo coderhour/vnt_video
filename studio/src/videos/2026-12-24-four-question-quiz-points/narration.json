@@ -1,0 +1,162 @@
+{
+ "title": "Four Questions, Ten Points | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four quiz questions, ten points. How many ways can a teacher split them?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. A quiz has four questions worth ten points in total.",
+    "Each question is worth a whole number of points, from one to four.",
+    "In how many ways can the points be set?",
+    "Twenty, forty, forty-four, sixty-eight, or eighty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The questions are different, so order matters. Four, three, two, one is a different quiz from one, two, three, four.",
+    "No question is worth zero, and none is worth five or more."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: list the patterns",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Forget the order for now. Which four numbers from one to four add up to ten?",
+    "Let's sort by how many fours there are. Three fours already make twelve. Too many!",
+    "Two fours make eight. The other two questions share two points: one and one.",
+    "With just one four, the other three numbers are at most three, and they add to six. That's three, two, one, or two, two, two.",
+    "With no fours, four threes would make twelve, so we take off two points.",
+    "Take both from the same three, and we get three, three, three, one. Take them from two different threes: three, three, two, two."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 0.8,
+   "lines": [
+    "That's five patterns. Now put the orders back.",
+    "Four, four, one, one: pick two of the four questions for the fours. Four times three, over two, is six ways.",
+    "We halve because picking question one then two is the same as picking two then one.",
+    "Three, three, two, two works the same way. Six more.",
+    "Two patterns have one number that stands alone: four, two, two, two, and three, three, three, one. It can go in four places, so four ways each.",
+    "Four, three, two, one are all different. Four times three times two times one is twenty-four ways.",
+    "Six, plus six, plus four, plus four, plus twenty-four. That makes…",
+    "Forty-four ways, choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: share, then remove",
+   "hold": 0.8,
+   "lines": [
+    "Second way: give every question one point first. Six points are left, and each question can take at most three more.",
+    "Ignore that limit for a moment. Put six points and three dividers in a line. The dividers cut the points into four shares.",
+    "That's nine spots, and we pick three for the dividers. Nine times eight times seven is five hundred four.",
+    "The dividers look alike, so their six orders all give the same quiz. Five hundred four over six is eighty-four.",
+    "Now remove the cases where a question goes over. Give it four extra points, and only two are left to share.",
+    "Two points and three dividers: five spots, pick three. That's ten ways, for each of the four questions. Remove forty.",
+    "Two questions can't both go over, since that takes eight extra points. So eighty-four minus forty is forty-four. Same answer!",
+    "When would you pick this one? When the list of patterns gets too long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice E, eighty-four, forgets the top limit. It lets a question be worth five points or more.",
+    "Choice D, sixty-eight, is what you'd get if you removed only four cases per question, keeping the last two points together.",
+    "Choice B, forty, is what you'd get if you missed a pattern with four orders, like four, two, two, two.",
+    "Choice A, twenty, is what you'd get if you missed four, three, two, one. It has twenty-four orders all by itself!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three questions",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A shorter quiz has three questions worth eight points in total.",
+    "Each question is still worth one to four points. In how many ways can the points be set?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three questions: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Two fours already make eight, and the third question would get nothing. So at most one four.",
+    "With one four, the other two add to four: three and one, or two and two.",
+    "With no fours, three threes make nine, one too many. Take one off: three, three, two.",
+    "Four, three, one has six orders. The other two patterns have a pair in them, so three orders each. Add them up…",
+    "Twelve ways."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: list the patterns in a careful order, then count the orders of each one.",
+    "Or share the points freely, and remove the cases that go over the limit.",
+    "Full points for sticking with it. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "The questions are different, so order matters. Four, three, two, one is a different quiz from one, two, three, four.": "The questions are different, so order matters. 4, 3, 2, 1 is a different quiz from 1, 2, 3, 4.",
+  "Welcome back! Forget the order for now. Which four numbers from one to four add up to ten?": "Welcome back! Forget the order for now. Which four numbers from 1 to 4 add up to 10?",
+  "Each question is worth a whole number of points, from one to four.": "Each question is worth a whole number of points, from 1 to 4.",
+  "Let's sort by how many fours there are. Three fours already make twelve. Too many!": "Let's sort by how many 4s there are. Three 4s already make 12. Too many!",
+  "Two fours make eight. The other two questions share two points: one and one.": "Two 4s make 8. The other two questions share 2 points: 1 and 1.",
+  "With just one four, the other three numbers are at most three, and they add to six. That's three, two, one, or two, two, two.": "With just one 4, the others are at most 3 and add to 6. That's 3, 2, 1, or 2, 2, 2.",
+  "With no fours, four threes would make twelve, so we take off two points.": "With no 4s, four 3s would make 12, so we take off 2 points.",
+  "Take both from the same three, and we get three, three, three, one. Take them from two different threes: three, three, two, two.": "Both from the same 3: we get 3, 3, 3, 1. From two different 3s: 3, 3, 2, 2.",
+  "Four, four, one, one: pick two of the four questions for the fours. Four times three, over two, is six ways.": "4, 4, 1, 1: pick two of the four questions for the 4s. 4 times 3, over 2, is 6 ways.",
+  "We halve because picking question one then two is the same as picking two then one.": "We halve because picking question 1 then 2 is the same as picking 2 then 1.",
+  "Two patterns have one number that stands alone: four, two, two, two, and three, three, three, one. It can go in four places, so four ways each.": "In 4, 2, 2, 2 and in 3, 3, 3, 1, one number stands alone. It has 4 places, so 4 ways each.",
+  "Four, three, two, one are all different. Four times three times two times one is twenty-four ways.": "4, 3, 2, 1 are all different. 4 times 3 times 2 times 1 is 24 ways.",
+  "Second way: give every question one point first. Six points are left, and each question can take at most three more.": "Second way: every question gets 1 point first. 6 are left, and each can take at most 3 more.",
+  "Ignore that limit for a moment. Put six points and three dividers in a line. The dividers cut the points into four shares.": "Ignore that limit for now. 6 points and 3 dividers in a line: that cuts them into 4 shares.",
+  "That's nine spots, and we pick three for the dividers. Nine times eight times seven is five hundred four.": "That's 9 spots, and we pick 3 for the dividers. 9 times 8 times 7 is 504.",
+  "Now remove the cases where a question goes over. Give it four extra points, and only two are left to share.": "Now remove the cases where a question goes over. It takes 4 extra points, so 2 are left.",
+  "Two points and three dividers: five spots, pick three. That's ten ways, for each of the four questions. Remove forty.": "2 points, 3 dividers: 5 spots, pick 3. That's 10 ways, for each of 4 questions. Remove 40.",
+  "Two questions can't both go over, since that takes eight extra points. So eighty-four minus forty is forty-four. Same answer!": "Two questions can't both go over: that takes 8 extra points. So 84 minus 40 is 44. Same answer!",
+  "Choice D, sixty-eight, is what you'd get if you removed only four cases per question, keeping the last two points together.": "Choice D, 68, is what you'd get if you kept the last 2 points together: 4 cases per question.",
+  "Choice B, forty, is what you'd get if you missed a pattern with four orders, like four, two, two, two.": "Choice B, 40, is what you'd get if you missed a pattern with 4 orders, like 4, 2, 2, 2.",
+  "Choice A, twenty, is what you'd get if you missed four, three, two, one. It has twenty-four orders all by itself!": "Choice A, 20, is what you'd get if you missed 4, 3, 2, 1. It has 24 orders all by itself!",
+  "Each question is still worth one to four points. In how many ways can the points be set?": "Each question is still worth 1 to 4 points. In how many ways can the points be set?",
+  "Two fours already make eight, and the third question would get nothing. So at most one four.": "Two 4s already make 8, and the third question would get nothing. So at most one 4.",
+  "With one four, the other two add to four: three and one, or two and two.": "With one 4, the other two add to 4: 3 and 1, or 2 and 2.",
+  "With no fours, three threes make nine, one too many. Take one off: three, three, two.": "With no 4s, three 3s make 9, one too many. Take one off: 3, 3, 2.",
+  "Four, three, one has six orders. The other two patterns have a pair in them, so three orders each. Add them up…": "4, 3, 1 has 6 orders. The other two patterns have a pair, so 3 orders each. Add them up…"
+ }
+}

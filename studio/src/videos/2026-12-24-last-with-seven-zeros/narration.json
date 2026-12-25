@@ -1,0 +1,136 @@
+{
+ "title": "The Last Factorial With Seven Zeros | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "For example, five factorial is one hundred twenty. It ends in one zero.": "For example, 5 factorial is 120. It ends in one zero.",
+  "Five, ten, fifteen and twenty bring one five each. That's four fives.": "5, 10, 15 and 20 bring one 5 each. That's four 5s.",
+  "Twenty-five is five times five, so it brings TWO. Now we have six.": "25 is 5 times 5, so it brings TWO. Now we have six 5s.",
+  "Here, n factorial means one times two times three, all the way up to n.": "Here, n factorial means 1 times 2 times 3, all the way up to n."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Factorials keep growing. How long can one stay at seven zeros?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here, n factorial means one times two times three, all the way up to n.",
+    "This AMC 8-style question asks for the largest positive integer n",
+    "such that n factorial ends in exactly seven zeros.",
+    "Is it thirty, thirty-one, thirty-four, thirty-five, or thirty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "For example, five factorial is one hundred twenty. It ends in one zero.",
+    "We need exactly seven zeros, not eight. And we want the LAST n where that happens."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-fives",
+   "chapter": "Solution 1: walk up the fives",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Every zero at the end comes from a ten, and a ten is two times five.",
+    "Every even number brings a two, so there are plenty of twos. The fives run out first.",
+    "So the number of zeros is the number of fives. Let's walk up and count them.",
+    "Five, ten, fifteen and twenty bring one five each. That's four fives.",
+    "Twenty-five is five times five, so it brings TWO. Now we have six.",
+    "Thirty brings one more. So thirty factorial is the first one with seven zeros."
+   ]
+  },
+  {
+   "id": "sol1-last",
+   "hold": 1.2,
+   "lines": [
+    "But we want the last one. When does the count change again?",
+    "Only a multiple of five brings a new five. After thirty, the next one is thirty-five.",
+    "That makes eight zeros. And the count never drops: a bigger factorial keeps every earlier five.",
+    "So we have to stop right before thirty-five. The largest n is…",
+    "Thirty-four. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: test the choices",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way when you have choices. Start with the largest one, and count its fives.",
+    "Up to thirty-nine, there are seven multiples of five. Twenty-five gives an extra five. That's eight zeros, too many.",
+    "Up to thirty-five, it's the same seven multiples, plus the extra. Eight again.",
+    "Up to thirty-four, only six multiples fit. Six plus the extra one is seven zeros. Yes!",
+    "We started from the largest, so we can stop here. Same answer!",
+    "When would you pick this one? When the choices are close together, like these five."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, thirty, is the FIRST n with seven zeros. The question wants the last.",
+    "Choice B, thirty-one, also ends in seven zeros. But so do thirty-two, thirty-three and thirty-four.",
+    "Choice D, thirty-five, is where the count jumps to eight. We need the number just before the jump.",
+    "Choice E, thirty-nine, is what you'd get if you forgot the extra five in twenty-five.",
+    "Then thirty-five would look like the seventh five, and you'd stop just before forty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: thirteen zeros",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the largest positive integer n",
+    "such that n factorial ends in exactly thirteen zeros?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Thirteen zeros: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Up to fifty, there are ten multiples of five. Twenty-five and fifty each bring an extra five. That's twelve zeros.",
+    "Fifty-five brings one more. Now we have thirteen.",
+    "The next multiple of five is sixty, and it makes fourteen. So stop right before it. The largest n is…",
+    "Fifty-nine."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the zeros at the end of a factorial come from its fives.",
+    "The count only changes at a multiple of five. So find where it jumps too high, and step back one.",
+    "And remember, twenty-five brings two fives.",
+    "Keep counting, and I'll see you soon!"
+   ]
+  }
+ ]
+}

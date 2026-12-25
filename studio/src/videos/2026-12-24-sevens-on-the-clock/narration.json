@@ -1,0 +1,153 @@
+{
+ "title": "Sevens on the Clock",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's an AMC 8-style question. A digital clock shows the time from midnight to twenty-three fifty-nine.": "Here's an AMC 8-style question. A digital clock shows the time from 00:00 to 23:59.",
+  "Which hours show a seven? Hours stop at twenty-three, so only two do: zero seven and seventeen.": "Which hours show a 7? Hours stop at 23, so only 2 do: 07 and 17.",
+  "But hours zero seven and seventeen were already full. That counts twelve minutes twice.": "But hours 07 and 17 were already full. That counts 12 minutes twice.",
+  "Seven minutes past seven shows two sevens, but it's still just one minute.": "07:07 shows two 7s, but it's still just 1 minute.",
+  "Hours stop at twenty-three, so two show a four: zero four and fourteen. That's one hundred twenty minutes.": "Hours stop at 23, so 2 show a 4: 04 and 14. That's 120 minutes.",
+  "That's what you'd get if you left out times with a seven on both sides, like seventeen thirty-seven.": "That's what you'd get if you left out times with a 7 on both sides, like 17:37.",
+  "That's seven, seventeen, twenty-seven, thirty-seven, forty-seven and fifty-seven. Six minutes in each hour.": "That's 07, 17, 27, 37, 47 and 57. 6 minutes in each hour.",
+  "And four, fourteen, twenty-four, thirty-four and fifty-four add five more. Fifteen in each hour.": "And 04, 14, 24, 34 and 54 add 5 more. 15 in each hour.",
+  "A second way: count the times with NO seven, then subtract.": "A second way: count the times with NO 7, then subtract.",
+  "The clock has two digits for the hour, and two for the minutes. At least one seven means one or more.": "The clock has 2 digits for the hour, and 2 for the minutes. At least one 7 means one or more.",
+  "Twenty-two hours have no seven. In each one, sixty minus six leaves fifty-four minutes without a seven.": "22 hours have no 7. In each one, 60 minus 6 leaves 54 minutes without a 7.",
+  "There are two times six, so twelve of those. They show at least one seven, so they count!": "There are 2 times 6, so 12 of those. They show at least one 7, so they count!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Somebody's favorite digit is seven. How often does a clock show it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. A digital clock shows the time from midnight to twenty-three fifty-nine.",
+    "For how many minutes in one day does the clock show at least one digit seven?",
+    "Is it two hundred sixteen, two hundred forty, two hundred fifty-two, two hundred sixty-four, or three hundred twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The clock has two digits for the hour, and two for the minutes. At least one seven means one or more.",
+    "Seven minutes past seven shows two sevens, but it's still just one minute."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-hours",
+   "chapter": "Solution 1: sort by the hour",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's sort the times by their hour.",
+    "Which hours show a seven? Hours stop at twenty-three, so only two do: zero seven and seventeen.",
+    "During those hours, the seven never leaves the screen. All sixty minutes count.",
+    "Two hours times sixty minutes is one hundred twenty minutes."
+   ]
+  },
+  {
+   "id": "sol1-minutes",
+   "hold": 0.6,
+   "lines": [
+    "That leaves twenty-two of the twenty-four hours. There, the seven has to come from the minutes.",
+    "Minutes stop at fifty-nine, so their first digit is never a seven. Only the last digit can be.",
+    "That's seven, seventeen, twenty-seven, thirty-seven, forty-seven and fifty-seven. Six minutes in each hour.",
+    "Twenty-two hours times six minutes is one hundred thirty-two minutes."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.0,
+   "lines": [
+    "Every hour is in just one group, so nothing is counted twice.",
+    "One hundred twenty plus one hundred thirty-two makes…",
+    "Two hundred fifty-two minutes!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the times without a seven",
+   "hold": 0.8,
+   "lines": [
+    "A second way: count the times with NO seven, then subtract.",
+    "Twenty-two hours have no seven. In each one, sixty minus six leaves fifty-four minutes without a seven.",
+    "Twenty-two times fifty-four is one thousand one hundred eighty-eight.",
+    "A whole day has twenty-four times sixty minutes. That's one thousand four hundred forty.",
+    "Take away one thousand one hundred eighty-eight, and two hundred fifty-two are left. Same answer!",
+    "When would you pick this one? If a question says at least one, try counting the none cases."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice D, two hundred sixty-four: that's what you'd get if you added six minutes for all twenty-four hours.",
+    "But hours zero seven and seventeen were already full. That counts twelve minutes twice.",
+    "Choice B is two hundred forty.",
+    "That's what you'd get if you left out times with a seven on both sides, like seventeen thirty-seven.",
+    "There are two times six, so twelve of those. They show at least one seven, so they count!",
+    "Choice E, three hundred twelve: that's what you'd get if you gave sixty minutes to hour twenty-seven too.",
+    "But no clock shows hour twenty-seven.",
+    "Choice A, two hundred sixteen, is too small. Take away the one hundred twenty we started with, and ninety-six are left.",
+    "But the other twenty-two hours need six minutes each. That's one hundred thirty-two, not ninety-six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: the digit four",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same clock, new digit.",
+    "For how many minutes in one day does the clock show at least one digit four?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The digit four: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Hours stop at twenty-three, so two show a four: zero four and fourteen. That's one hundred twenty minutes.",
+    "In the other hours, look at the minutes. Forty to forty-nine all show a four. That's ten.",
+    "And four, fourteen, twenty-four, thirty-four and fifty-four add five more. Fifteen in each hour.",
+    "Twenty-two hours times fifteen is three hundred thirty. Add the one hundred twenty, and you get…",
+    "Four hundred fifty minutes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: sort by the hour. If the hour already shows the digit, all sixty minutes count.",
+    "In every other hour, count only the minutes that show it.",
+    "Next time you pass a digital clock, look for a seven. See you around!"
+   ]
+  }
+ ]
+}

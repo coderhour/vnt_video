@@ -1,0 +1,136 @@
+{
+ "title": "Hexagon Triangles With One Shared Side | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A triangle borrows one side of a hexagon. How many ways?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question about a convex hexagon: six corners, and none dents inward.",
+    "Pick three of the six corners to make a triangle.",
+    "How many of these triangles share exactly one side with the hexagon?",
+    "Is it six, eight, twelve, eighteen, or twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A triangle shares a side when two of its corners are neighbors on the hexagon.",
+    "Exactly one means one and no more. So a triangle with two shared sides doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-side",
+   "chapter": "Solution 1: pick the shared side",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Let's pick the shared side first, then look for the third corner.",
+    "Number the corners one to six, going around. Say the shared side joins corners one and two.",
+    "The third corner could be three, four, five, or six. Let's test them.",
+    "Corner three is right next to corner two. That makes a second shared side, so it's out.",
+    "Corner six is right next to corner one. That's a second shared side too, so it's out.",
+    "Corners four and five touch neither end of our side. Both of them work!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Every side works the same way: the neighbor past each end is out, and two corners are left.",
+    "Each triangle here has just one shared side, so nothing gets counted twice.",
+    "Six sides, with two triangles each, gives us…",
+    "Twelve triangles! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count all, sort the rest",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Count every triangle, then take away the ones we don't want.",
+    "Pick three corners: six times five times four is one hundred twenty.",
+    "Each group got counted in six orders: three times two times one. Over six, that's twenty triangles.",
+    "Two shared sides means three corners in a row. Any of the six can be the middle one: six triangles.",
+    "No shared side means skipping a corner every time: one, three, five, or two, four, six. That's two triangles.",
+    "Three shared sides would need three corners that are all neighbors. That can't happen on a hexagon!",
+    "Twenty, minus six, minus two, is twelve again!",
+    "When would you pick this way? When the bad cases sort into neat groups you can count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice A, the number six, counts only one triangle for each side. But there are two.",
+    "Choice D, eighteen, lets the third corner sit next to one end of the side. That's three choices per side.",
+    "But a corner next to either end always makes a second shared side.",
+    "Choice E, twenty, counts every triangle, no matter how many sides it shares.",
+    "Choice B, eight, is what you'd get if you counted the ones we don't want: six plus two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: nine corners",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now take a convex polygon with nine corners, and make triangles from its corners.",
+    "How many of them share exactly one side with the polygon?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine corners: the answer",
+   "hold": 1.0,
+   "lines": [
+    "There are nine sides to pick. The side uses two corners, so seven are left.",
+    "The neighbor past each end is out. That leaves five choices for the third corner.",
+    "Nine sides times five gives…",
+    "Forty-five triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: fix the shared side, then keep the third corner away from both of its ends.",
+    "And when a question says exactly one, make sure a second one can't sneak in.",
+    "Draw a hexagon, and color in every triangle you found. Happy coloring!"
+   ]
+  }
+ ],
+ "captions": {
+  "No shared side means skipping a corner every time: one, three, five, or two, four, six. That's two triangles.": "No shared side means skipping a corner every time: 1, 3, 5, or 2, 4, 6. That's 2 triangles.",
+  "Number the corners one to six, going around. Say the shared side joins corners one and two.": "Number the corners 1 to 6, going around. Say the shared side joins corners 1 and 2.",
+  "Corner six is right next to corner one. That's a second shared side too, so it's out.": "Corner 6 is right next to corner 1. That's a second shared side too, so it's out.",
+  "Each group got counted in six orders: three times two times one. Over six, that's twenty triangles.": "Each group got counted in 6 orders: 3 times 2 times 1. Over 6, that's 20 triangles."
+ }
+}

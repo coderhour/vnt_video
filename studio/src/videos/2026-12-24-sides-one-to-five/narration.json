@@ -1,0 +1,172 @@
+{
+ "title": "Sides From 1 to 5: How Many Triangles? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In this AMC 8-style question, every side of a triangle is a whole number from one to five.": "In this AMC 8-style question, every side of a triangle is a whole number from 1 to 5.",
+  "If they only tie, the sides lie flat. One, one and two do that.": "If they only tie, the sides lie flat. 1, 1 and 2 do that.",
+  "Longest side one: just one, one, one. That's one triangle.": "Longest side 1: just 1, 1, 1. That's one triangle.",
+  "Longest side two: the others must add to more than two. One and two, or two and two. That's two triangles.": "Longest side 2: the others must add to more than 2. 1 and 2, or 2 and 2. That's two triangles.",
+  "Longest side three: if another side is three, the last one can be one, two or three.": "Longest side 3: if another side is 3, the last one can be 1, 2 or 3.",
+  "Without a second three, only two and two add to more than three. That's four triangles.": "Without a second 3, only 2 and 2 add to more than 3. That's four triangles.",
+  "Longest side five: with a second five, the last side can be anything from one to five. Five triangles.": "Longest side 5: with a second 5, the last side can be anything from 1 to 5. Five triangles.",
+  "Middle side two reaches four at best, so we stop. Five plus three plus one is nine triangles.": "Middle side 2 reaches 4 at best, so we stop. 5 plus 3 plus 1 is 9 triangles.",
+  "Now add the rows: one plus two plus four plus six plus nine. That makes…": "Now add the rows: 1 + 2 + 4 + 6 + 9. That makes…",
+  "All three the same: five sets. A pair plus a different one: five times four, twenty sets.": "All 3 the same: 5 sets. A pair plus a different one: 5 times 4, 20 sets.",
+  "A pair of ones fails with two, three, four or five. A pair of twos fails with four or five. That's six.": "A pair of 1s fails with 2, 3, 4 or 5. A pair of 2s fails with 4 or 5. That's six.",
+  "Of the ten sets with three different sides, only three work: two, three, four; two, four, five; and three, four, five.": "Of the 10 sets with 3 different sides, only three work: 2, 3, 4; 2, 4, 5; and 3, 4, 5.",
+  "Choice C, twenty-five, is what you'd get if you saw one, two, four and guessed seven, then eleven.": "Choice C, 25, is what you'd get if you saw 1, 2, 4 and guessed 7, then 11.",
+  "Your turn! Now every side is a whole number from one to six.": "Your turn! Now every side is a whole number from 1 to 6.",
+  "With a second six, the last side can be anything from one to six. That's six.": "With a second 6, the last side can be anything from 1 to 6. That's six.",
+  "Without a second four, the middle side is three at most. Three and two works, and so does three and three.": "Without a second 4, the middle side is 3 at most. 3 and 2 works, and so does 3 and 3.",
+  "Three and one ties, two and two ties, and smaller pairs fall short. Four plus two is six triangles.": "3 and 1 ties, 2 and 2 ties, and smaller pairs fall short. 4 plus 2 is six triangles.",
+  "All different: leave out two. Five times four, halved since order doesn't matter: ten. That's thirty-five sets.": "All different: leave out two. 5 times 4, halved since order doesn't matter: 10. That's 35 sets."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "A box of sticks, five different lengths. Which three close into a triangle?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 8-style question, every side of a triangle is a whole number from one to five.",
+    "How many different triangles are possible? The same three side lengths count as one.",
+    "Eighteen, twenty-two, twenty-five, thirty-five, or one hundred twenty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "You can use the same length twice, or even three times.",
+    "And order doesn't matter: three, four, five and five, four, three are the same triangle."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: fix the longest side",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! The triangle rule: the two shorter sides must add up to more than the longest side.",
+    "If they only tie, the sides lie flat. One, one and two do that.",
+    "So let's fix the longest side, then list the other two. Neither one can be longer than it."
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "hold": 0.5,
+   "lines": [
+    "Longest side one: just one, one, one. That's one triangle.",
+    "Longest side two: the others must add to more than two. One and two, or two and two. That's two triangles.",
+    "Longest side three: if another side is three, the last one can be one, two or three.",
+    "Without a second three, only two and two add to more than three. That's four triangles."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.5,
+   "lines": [
+    "Longest side four: with a second four, the last side can be one, two, three or four.",
+    "Without a second four, the middle side is three at most. Three and two works, and so does three and three.",
+    "Three and one ties, two and two ties, and smaller pairs fall short. Four plus two is six triangles."
+   ]
+  },
+  {
+   "id": "sol1-five",
+   "hold": 0.5,
+   "lines": [
+    "Longest side five: with a second five, the last side can be anything from one to five. Five triangles.",
+    "Middle side four: the last side is two, three or four. Middle side three: only three works.",
+    "Middle side two reaches four at best, so we stop. Five plus three plus one is nine triangles."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 0.8,
+   "lines": [
+    "Now add the rows: one plus two plus four plus six plus nine. That makes…",
+    "Twenty-two triangles! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: take away the failures",
+   "hold": 0.5,
+   "lines": [
+    "Here's another way: count every set of three lengths, then take away the ones that fail.",
+    "All three the same: five sets. A pair plus a different one: five times four, twenty sets.",
+    "All different: leave out two. Five times four, halved since order doesn't matter: ten. That's thirty-five sets.",
+    "Three equal sides always work. A pair fails if its two sides together don't beat the third.",
+    "A pair of ones fails with two, three, four or five. A pair of twos fails with four or five. That's six.",
+    "Of the ten sets with three different sides, only three work: two, three, four; two, four, five; and three, four, five.",
+    "So seven more fail. Six plus seven is thirteen, and thirty-five minus thirteen is twenty-two again!",
+    "Pick this one when it's quicker to list the failures."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice D, thirty-five, counts every set of three lengths. It skips the triangle check.",
+    "Choice E, one hundred twenty-five, is five times five times five. It counts every order, even sides that can't close.",
+    "Choice C, twenty-five, is what you'd get if you saw one, two, four and guessed seven, then eleven.",
+    "But the real rows are six and nine. A pattern from three numbers is only a guess, so list them!",
+    "Choice A, eighteen, is what you'd get if you missed the four triangles with longest side three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: sides up to six",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now every side is a whole number from one to six.",
+    "How many different triangles are possible now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Sides up to six: the answer",
+   "hold": 0.8,
+   "lines": [
+    "We already have every triangle with sides up to five. So we only need longest side six.",
+    "With a second six, the last side can be anything from one to six. That's six.",
+    "Middle side five: two, three, four or five. Middle side four: three or four. Middle side three ties at best.",
+    "Six plus four plus two is twelve new ones. Add the twenty-two from before, and that makes…",
+    "Thirty-four triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.5,
+   "lines": [
+    "The big idea: fix the longest side, then list the pairs that add to more than it.",
+    "Cut some straws in five different lengths, and see which ones close up. Happy building!"
+   ]
+  }
+ ]
+}

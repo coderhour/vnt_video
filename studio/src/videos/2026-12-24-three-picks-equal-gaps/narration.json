@@ -1,0 +1,155 @@
+{
+ "title": "Pick 3 From 1 to 9: Equal Steps? | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Pick three numbers from one to nine. Will their gaps match?": "Pick 3 numbers from 1 to 9. Will their gaps match?",
+  "Today's AMC 8-style question: three different numbers are picked at random from one to nine.": "Today's AMC 8-style question: 3 different numbers are picked at random from 1 to 9.",
+  "One over seven, one over six, four over twenty-one, two over nine, or eight over twenty-one?": "1/7, 1/6, 4/21, 2/9, or 8/21?",
+  "But one, two, four doesn't: up one, then up two.": "But 1, 2, 4 doesn't: up 1, then up 2.",
+  "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets.": "But each set comes out in 6 orders: 3 times 2 times 1. 504/6 is 84 sets.",
+  "Steps of one: from one, two, three up to seven, eight, nine. The start can be one to seven: seven sets.": "Steps of 1: from 1, 2, 3 up to 7, 8, 9. The start can be 1 to 7: 7 sets.",
+  "Steps of two: from one, three, five up to five, seven, nine. The start can be one to five: five sets.": "Steps of 2: from 1, 3, 5 up to 5, 7, 9. The start can be 1 to 5: 5 sets.",
+  "Steps of five or more are too big. Even from one, a step of five gives one, six, eleven.": "Steps of 5 or more are too big. Even from 1, a step of 5 gives 1, 6, 11.",
+  "Seven plus five plus three plus one is sixteen good sets.": "7 plus 5 plus 3 plus 1 is 16 good sets.",
+  "Sixteen over eighty-four. Divide both by four, and the probability is…": "16/84. Divide both by 4, and the probability is…",
+  "Four over twenty-one.": "4/21.",
+  "But halfway has to be a whole number. Two and eight give five. Two and seven give four and a half: no good.": "But halfway has to be a whole number. 2 and 8 give 5. 2 and 7 give 4½: no good.",
+  "Choice A, one over seven, is twelve out of eighty-four.": "Choice A, 1/7, is 12 out of 84.",
+  "Choice E, eight over twenty-one, is thirty-two out of eighty-four. It counts every pair of ends twice.": "Choice E, 8/21, is 32 out of 84. It counts every pair of ends twice.",
+  "Choice B, one over six, means fourteen good sets. But both solutions found sixteen.": "Choice B, 1/6, means 14 good sets. But both solutions found 16.",
+  "Choice D, two over nine, can't happen: two ninths of eighty-four isn't a whole number of sets.": "Choice D, 2/9, can't happen: 2/9 of 84 isn't a whole number of sets.",
+  "Your turn! Now three different numbers are picked at random from one to eleven.": "Your turn! Now 3 different numbers are picked at random from 1 to 11.",
+  "That's what you'd get if you stopped after steps of one and two. But steps of three and four fit too.": "That's what you'd get if you stopped after steps of 1 and 2. But steps of 3 and 4 fit too.",
+  "Five over thirty-three.": "5/33."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Pick three numbers from one to nine. Will their gaps match?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question: three different numbers are picked at random from one to nine.",
+    "What is the probability that, from smallest to largest, they form an arithmetic sequence?",
+    "One over seven, one over six, four over twenty-one, two over nine, or eight over twenty-one?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "An arithmetic sequence has equal steps. Two, five, eight works: up three, then up three again.",
+    "But one, two, four doesn't: up one, then up two."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: one step size at a time",
+   "lines": [
+    "Welcome back! First, how many sets of three numbers are there?",
+    "In order: nine choices, then eight, then seven. Nine times eight times seven is five hundred four.",
+    "But each set comes out in six orders: three times two times one. Five hundred four over six is eighty-four sets."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-steps",
+   "lines": [
+    "Now count the good sets, one step size at a time.",
+    "Steps of one: from one, two, three up to seven, eight, nine. The start can be one to seven: seven sets.",
+    "Steps of two: from one, three, five up to five, seven, nine. The start can be one to five: five sets.",
+    "Steps of three: one, four, seven. Two, five, eight. Three, six, nine. That's three sets.",
+    "Steps of four: just one, five, nine. One set.",
+    "Steps of five or more are too big. Even from one, a step of five gives one, six, eleven.",
+    "Seven plus five plus three plus one is sixteen good sets.",
+    "Sixteen over eighty-four. Divide both by four, and the probability is…",
+    "Four over twenty-one.",
+    "That's choice C."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pick the two ends",
+   "lines": [
+    "Here's a faster way. Pick only the smallest and the largest number.",
+    "The middle one must sit exactly halfway between them. So the two ends decide the whole set!",
+    "But halfway has to be a whole number. Two and eight give five. Two and seven give four and a half: no good.",
+    "It works exactly when the ends are both odd or both even. Then the distance between them is even.",
+    "Five odd numbers: five times four, then halved, is ten pairs. We halve because each pair counts twice.",
+    "Four even numbers: four times three, then halved, is six pairs.",
+    "Ten plus six is sixteen sets again. Same answer!",
+    "When would you pick this one? When the list is long, and there are lots of step sizes to check."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, one over seven, is twelve out of eighty-four.",
+    "That's what you'd get if you stopped after steps of one and two. But steps of three and four fit too.",
+    "Choice E, eight over twenty-one, is thirty-two out of eighty-four. It counts every pair of ends twice.",
+    "Two and eight, or eight and two: same ends, same set.",
+    "Choice B, one over six, means fourteen good sets. But both solutions found sixteen.",
+    "Choice D, two over nine, can't happen: two ninths of eighty-four isn't a whole number of sets."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to eleven",
+   "lines": [
+    "Your turn! Now three different numbers are picked at random from one to eleven.",
+    "What is the probability that, from smallest to largest, the three form an arithmetic sequence?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to eleven: the answer",
+   "lines": [
+    "Eleven times ten times nine is nine hundred ninety. Divide by six orders: one hundred sixty-five sets.",
+    "Six odd numbers: six times five, then halved, is fifteen pairs of ends.",
+    "Five even numbers: five times four, then halved, is ten pairs.",
+    "That's twenty-five good sets. Divide twenty-five and one hundred sixty-five by five, and you get…",
+    "Five over thirty-three."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: pick the two ends, and the middle number is set for you.",
+    "It's a whole number only when the ends are both odd, or both even.",
+    "Check three house numbers on your street for equal steps. Bye for now!"
+   ],
+   "hold": 0.8
+  }
+ ]
+}

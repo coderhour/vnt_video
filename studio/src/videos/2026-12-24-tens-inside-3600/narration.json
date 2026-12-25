@@ -1,0 +1,153 @@
+{
+ "title": "Divisors of 3600 in the Ten Times Table | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "How many divisors of three thousand six hundred end in zero?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question about divisors.",
+    "How many positive divisors of three thousand six hundred are multiples of ten?",
+    "Is it twelve, eighteen, twenty-four, thirty-six, or forty-five?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes in evenly. Twenty works: three thousand six hundred over twenty is one hundred eighty.",
+    "And twenty is two tens, so it's a multiple of ten. It passes both tests.",
+    "Nine divides three thousand six hundred too, but it isn't a multiple of ten. It doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: choose the primes",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's break the number into primes. It's thirty-six times one hundred.",
+    "Thirty-six is two times two times three times three. One hundred is two times two times five times five.",
+    "Together, that's four twos, two threes and two fives.",
+    "Every divisor is built from some of those primes. So what does a multiple of ten need?",
+    "Ten is two times five. So it needs at least one two, and at least one five."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "Twos first. We can use one, two, three or four of them, but not zero. That's four choices.",
+    "Threes are free. We can use zero, one or two of them. That's three choices.",
+    "Fives: we can use one or two, but not zero. That's two choices.",
+    "Each choice goes with all the others, so we multiply. Four times three times two gives…",
+    "Twenty-four divisors!",
+    "That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: set a ten aside",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Every divisor we want is ten times some whole number. Call that number k.",
+    "Three thousand six hundred is ten times three hundred sixty. So k can be any number that goes into three hundred sixty.",
+    "So let's count the divisors of three hundred sixty, in pairs that multiply to it.",
+    "One and three hundred sixty, two and one hundred eighty, three and one hundred twenty, four and ninety.",
+    "Five and seventy-two, six and sixty, eight and forty-five, nine and forty.",
+    "Ten and thirty-six, twelve and thirty, fifteen and twenty-four, eighteen and twenty.",
+    "Skipped numbers, like seven and sixteen, don't divide it. After eighteen comes twenty, already in a pair. So we're done.",
+    "Twelve pairs, with two numbers in each. That's twenty-four again!",
+    "When would you pick this one? When the number left over is small enough to list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, forty-five, counts every divisor: five times three times three. Even nine gets in.",
+    "Choice D, thirty-six, lets a divisor use zero fives. Then twelve gets in, and it's not a multiple of ten.",
+    "Choice B, eighteen, gives the twos only three choices. But we have four twos, not three.",
+    "Choice A, twelve, allows only one five. That misses fifty, which is two times five times five."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: multiples of 15",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many positive divisors of six hundred are multiples of fifteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Six hundred is six times one hundred. That makes three twos, one three and two fives.",
+    "Fifteen is three times five. So we must use the three, and at least one five.",
+    "Zero to three twos is four choices. The three has one choice, and the fives have two.",
+    "Four times one times two gives…",
+    "Eight divisors!",
+    "They are fifteen, thirty, sixty and one hundred twenty, then seventy-five, one hundred fifty, three hundred and six hundred."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: break the number into primes, then count the choices for each prime.",
+    "If the divisor must be a multiple of something, lock in the primes of that something first.",
+    "Now try it with the multiples of twelve. Happy dividing!"
+   ]
+  }
+ ],
+ "captions": {
+  "One and three hundred sixty, two and one hundred eighty, three and one hundred twenty, four and ninety.": "1 and 360, 2 and 180, 3 and 120, 4 and 90.",
+  "Thirty-six is two times two times three times three. One hundred is two times two times five times five.": "36 is 2 × 2 × 3 × 3. 100 is 2 × 2 × 5 × 5.",
+  "Together, that's four twos, two threes and two fives.": "Together, that's four 2s, two 3s and two 5s.",
+  "Ten is two times five. So it needs at least one two, and at least one five.": "10 is 2 × 5. So it needs at least one 2, and at least one 5.",
+  "Twos first. We can use one, two, three or four of them, but not zero. That's four choices.": "2s first. We can use 1, 2, 3 or 4 of them, but not 0. That's 4 choices.",
+  "Threes are free. We can use zero, one or two of them. That's three choices.": "3s are free. We can use 0, 1 or 2 of them. That's 3 choices.",
+  "Fives: we can use one or two, but not zero. That's two choices.": "5s: we can use 1 or 2, but not 0. That's 2 choices.",
+  "Each choice goes with all the others, so we multiply. Four times three times two gives…": "Each choice goes with all the others, so we multiply. 4 × 3 × 2 gives…",
+  "Twelve pairs, with two numbers in each. That's twenty-four again!": "12 pairs, with 2 numbers in each. That's 24 again!",
+  "Choice E, forty-five, counts every divisor: five times three times three. Even nine gets in.": "Choice E, 45, counts every divisor: 5 × 3 × 3. Even 9 gets in.",
+  "Choice D, thirty-six, lets a divisor use zero fives. Then twelve gets in, and it's not a multiple of ten.": "Choice D, 36, lets a divisor use zero 5s. Then 12 gets in, and it's not a multiple of 10.",
+  "Choice B, eighteen, gives the twos only three choices. But we have four twos, not three.": "Choice B, 18, gives the 2s only 3 choices. But we have four 2s, not three.",
+  "Choice A, twelve, allows only one five. That misses fifty, which is two times five times five.": "Choice A, 12, allows only one 5. That misses 50, which is 2 × 5 × 5.",
+  "Six hundred is six times one hundred. That makes three twos, one three and two fives.": "600 is 6 × 100. That makes three 2s, one 3 and two 5s.",
+  "Fifteen is three times five. So we must use the three, and at least one five.": "15 is 3 × 5. So we must use the 3, and at least one 5.",
+  "Zero to three twos is four choices. The three has one choice, and the fives have two.": "Zero to three 2s is 4 choices. The 3 has 1 choice, and the 5s have 2.",
+  "Four times one times two gives…": "4 × 1 × 2 gives…",
+  "They are fifteen, thirty, sixty and one hundred twenty, then seventy-five, one hundred fifty, three hundred and six hundred.": "They are 15, 30, 60 and 120, then 75, 150, 300 and 600.",
+  "Three thousand six hundred is ten times three hundred sixty. So k can be any number that goes into three hundred sixty.": "3600 is 10 × 360. So k can be any number that goes into 360.",
+  "Skipped numbers, like seven and sixteen, don't divide it. After eighteen comes twenty, already in a pair. So we're done.": "Skipped numbers, like 7 and 16, don't divide it. After 18 comes 20, already in a pair. We're done."
+ }
+}

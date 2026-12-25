@@ -1,0 +1,150 @@
+{
+ "title": "1, 3, 4, 7, 11: How Many Multiples of 3? | AMC 8 Sequences",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This list grows fast. How many multiples of three are hiding inside?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style list starts with one, then three.",
+    "Each number after that is the sum of the two before it: four, seven, eleven, eighteen, and so on.",
+    "How many of the first sixty numbers are multiples of three?",
+    "Is it twelve, fourteen, fifteen, sixteen, or twenty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A multiple of three splits into groups of three, with nothing left over.",
+    "And the sixtieth number has thirteen digits! So we don't want to write out the whole list."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rem",
+   "chapter": "Solution 1: track the remainders",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's keep just the remainders when we divide by three. Multiples of three leave zero.",
+    "The number one leaves remainder one. Three leaves zero. Four leaves one, and seven leaves one.",
+    "To get the next remainder, add the last two. If you reach three or more, take away three.",
+    "One plus one, two. One plus two is three, so zero. Two plus zero, two. Zero plus two, two.",
+    "Two plus two is four, so one. Two plus one is three, so zero.",
+    "One, then zero: that's how it began! Each remainder comes from the two before it, so it all repeats."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "The repeating block is one, zero, one, one, two, zero, two, two. That's eight places, with two zeros.",
+    "Seven blocks of eight cover fifty-six places. That leaves four more places to reach sixty.",
+    "Seven blocks with two zeros each make fourteen zeros.",
+    "The last four places start a new block: one, zero, one, one. That's one more zero, so the count is <short pause>",
+    "Fifteen multiples!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: every fourth place",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. The zeros sit at places two, six, and ten. They're four apart. Let's see why.",
+    "Say one remainder is r, and the next is zero. Now keep adding the last two.",
+    "You get r, then r again, then two r, then three r. And three r is a multiple of three.",
+    "Here r is one or two, so r and two r are not multiples of three. No zeros hide in between.",
+    "So the list splits into groups of four places, with one multiple in each, in the second spot.",
+    "Sixty over four is fifteen groups. Fifteen again!",
+    "When would you pick this one? When you want to know why a pattern keeps going."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Choice B, fourteen, is the big trap. It counts the seven full blocks and misses the last four places.",
+    "But the number at place fifty-eight is a multiple of three too.",
+    "Choice D, sixteen, counts eight full blocks. But eight blocks need sixty-four places, and we only have sixty.",
+    "Choice E, twenty, is sixty over three. When you count one, two, three, every third number is a multiple.",
+    "This list grows by a different rule, so its multiples are spaced differently.",
+    "Choice A, twelve, is what you'd get if you put the multiples five places apart. Sixty over five is twelve.",
+    "Three, four, seven, eleven, eighteen: that's five numbers, but only four steps from three to eighteen."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: multiples of four",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same list: one, three, four, seven, eleven, eighteen, and so on.",
+    "How many of its first forty-five numbers are multiples of four?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Multiples of four: the answer",
+   "hold": 1,
+   "lines": [
+    "Divide by four this time. The remainders go one, three, zero, three, three, two. Then one, three, and it repeats.",
+    "So each block has six places, with one zero, in the third spot.",
+    "Seven blocks cover forty-two places. The last three places are one, three, zero: one more multiple.",
+    "Seven plus one makes <short pause>",
+    "Eight multiples!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: to find multiples in a list like this, track the remainders until they repeat.",
+    "Count the full blocks, and don't forget the leftover places.",
+    "Keep hunting for patterns. Catch you soon!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style list starts with one, then three.": "Today's AMC 8-style list starts with 1, then 3.",
+  "Each number after that is the sum of the two before it: four, seven, eleven, eighteen, and so on.": "Each number after that is the sum of the two before it: 4, 7, 11, 18, and so on.",
+  "To get the next remainder, add the last two. If you reach three or more, take away three.": "To get the next remainder, add the last two. If you reach 3 or more, take away 3.",
+  "The number one leaves remainder one. Three leaves zero. Four leaves one, and seven leaves one.": "The number 1 leaves remainder 1. 3 leaves 0. 4 leaves 1, and 7 leaves 1.",
+  "One plus one, two. One plus two is three, so zero. Two plus zero, two. Zero plus two, two.": "1 + 1 = 2. 1 + 2 = 3, so 0. 2 + 0 = 2. 0 + 2 = 2.",
+  "Two plus two is four, so one. Two plus one is three, so zero.": "2 + 2 = 4, so 1. 2 + 1 = 3, so 0.",
+  "One, then zero: that's how it began! Each remainder comes from the two before it, so it all repeats.": "1, then 0: that's how it began! Each remainder comes from the two before it, so it all repeats.",
+  "The repeating block is one, zero, one, one, two, zero, two, two. That's eight places, with two zeros.": "The repeating block is 1, 0, 1, 1, 2, 0, 2, 2. That's 8 places, with two zeros.",
+  "Seven blocks with two zeros each make fourteen zeros.": "7 blocks with two zeros each make 14 zeros.",
+  "The last four places start a new block: one, zero, one, one. That's one more zero, so the count is <short pause>": "The last 4 places start a new block: 1, 0, 1, 1. That's one more zero, so the count is…",
+  "Say one remainder is r, and the next is zero. Now keep adding the last two.": "Say one remainder is r, and the next is 0. Now keep adding the last two.",
+  "You get r, then r again, then two r, then three r. And three r is a multiple of three.": "You get r, then r again, then 2r, then 3r. And 3r is a multiple of 3.",
+  "Here r is one or two, so r and two r are not multiples of three. No zeros hide in between.": "Here r is 1 or 2, so r and 2r are not multiples of 3. No zeros hide in between.",
+  "So each block has six places, with one zero, in the third spot.": "So each block has 6 places, with one zero, in the third spot.",
+  "Seven plus one makes <short pause>": "7 + 1 makes…"
+ }
+}

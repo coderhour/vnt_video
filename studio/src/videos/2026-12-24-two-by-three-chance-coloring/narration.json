@@ -1,0 +1,165 @@
+{
+ "title": "Random 2×3 Grid: No Neighbors Match? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Color six squares at random. What's the chance that no neighbors match?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle. We have a two by three grid: two rows, three columns.",
+    "Each square is colored red, blue or green at random, each equally likely.",
+    "What is the probability that no two squares that share a side are the same color?",
+    "One over twenty-seven, two over twenty-seven, one over nine, four over twenty-seven, or two over nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So side by side neighbors never match, and neither do squares stacked one above the other.",
+    "Squares that only touch at a corner may match. And we don't have to use all three colors."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: good colorings over all colorings",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, all the colorings. Six squares, three colors each: three to the sixth.",
+    "That's seven hundred twenty-nine, and they're all equally likely. So we just need to count the good ones."
+   ]
+  },
+  {
+   "id": "sol1-first",
+   "hold": 0.4,
+   "lines": [
+    "Let's build a good grid one column at a time, from left to right.",
+    "The first column has two squares. The top one can be any of the three colors.",
+    "The bottom one just has to differ from it, so two choices. Three times two is six ways."
+   ]
+  },
+  {
+   "id": "sol1-next",
+   "hold": 0.6,
+   "lines": [
+    "Now the big question: how many ways can the next column fit?",
+    "Say the first column is red on top, with blue below.",
+    "The new top square sits next to red, so it's blue or green.",
+    "The new bottom square sits next to blue, so it's red or green.",
+    "That's two times two, four pairs. But green over green breaks the rule inside the column!",
+    "So only three pairs fit: blue over red, blue over green, and green over red."
+   ]
+  },
+  {
+   "id": "sol1-always",
+   "hold": 0.4,
+   "lines": [
+    "Start from any other column, and only the color names change. It's always exactly three.",
+    "And the third column fits the second one the same way. Three more choices."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.0,
+   "lines": [
+    "So that's six times three times three, fifty-four good colorings out of seven hundred twenty-nine.",
+    "Divide the top and the bottom by twenty-seven. The probability is…",
+    "Two over twenty-seven! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: chances, column by column",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Follow the chances, and skip the big numbers.",
+    "One random column has three times three, nine equally likely color pairs.",
+    "In the first column, six of those nine have two different colors. That's a chance of two over three.",
+    "Now the second column. Next to any good first column, just three of the nine pairs fit: one over three.",
+    "The third column is the same: one over three again.",
+    "So multiply: two over three, times one over three, times one over three.",
+    "Two over twenty-seven again!",
+    "When would you pick this way? When every new step has the same chance, whatever came before."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice E, two over nine, is what you'd get if you stopped after two columns.",
+    "Choice C, one over nine, is what you'd get if you skipped the first column: one over three, times one over three.",
+    "But the first column's two squares can match each other, so it needs its own chance.",
+    "Choice A, one over twenty-seven, is what you'd get if you gave the first column one over three as well.",
+    "But nothing stands to its left yet, so six pairs work there, not three.",
+    "Choice D, four over twenty-seven, is what you'd get if the last column only had to be fine inside.",
+    "Then six pairs would work there. But it has to fit the column beside it, too, so only three do."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a two by five grid",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Same three colors, same rule, but now the grid is two by five.",
+    "What's the probability that no two squares that share a side match?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Two by five grid: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The first column is fine with a chance of two over three. Then each of the four new columns: one over three.",
+    "On the bottom, that's five threes multiplied: two hundred forty-three. So the answer is…",
+    "Two over two hundred forty-three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: count the good colorings one column at a time, then divide by all the colorings.",
+    "Try it at home: let a die pick your colors, and see if any neighbors match. Good luck!"
+   ]
+  }
+ ],
+ "captions": {
+  "Two over twenty-seven! That's choice B.": "2 over 27. That's choice B.",
+  "Two over two hundred forty-three!": "2 over 243.",
+  "One over twenty-seven, two over twenty-seven, one over nine, four over twenty-seven, or two over nine?": "1 over 27, 2 over 27, 1 over 9, 4 over 27, or 2 over 9?",
+  "Now the second column. Next to any good first column, just three of the nine pairs fit: one over three.": "Now the second column. Next to any good first column, just 3 of the 9 pairs fit: 1 over 3.",
+  "The third column is the same: one over three again.": "The third column is the same: 1 over 3 again.",
+  "So multiply: two over three, times one over three, times one over three.": "So multiply: 2 over 3, times 1 over 3, times 1 over 3.",
+  "Choice C, one over nine, is what you'd get if you skipped the first column: one over three, times one over three.": "Choice C, 1 over 9, is what you'd get if you skipped the first column: 1 over 3, times 1 over 3.",
+  "Choice A, one over twenty-seven, is what you'd get if you gave the first column one over three as well.": "Choice A, 1 over 27, is what you'd get if you gave the first column 1 over 3 as well.",
+  "The first column is fine with a chance of two over three. Then each of the four new columns: one over three.": "The first column is fine with a chance of 2 over 3. Then each of the 4 new columns: 1 over 3."
+ }
+}

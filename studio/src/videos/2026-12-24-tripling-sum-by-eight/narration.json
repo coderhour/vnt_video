@@ -1,0 +1,151 @@
+{
+ "title": "1 + 3 + 9 + 27 + … Divided by 8 | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Start at one and keep tripling. Can we tame the giant sum?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style question. Add one, plus three, plus nine, plus twenty-seven, and keep tripling.",
+    "The last number is ninety-nine threes multiplied together.",
+    "What is the remainder when this sum is divided by eight?",
+    "Is it zero, one, two, four, or six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The remainder is what's left over after taking out all the eights.",
+    "Now let's count the numbers. The first is one, before any tripling.",
+    "Then come ninety-nine more, one for each time we triple. So one hundred numbers, not ninety-nine.",
+    "The total is far too big to work out. We need a pattern."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cycle",
+   "chapter": "Solution 1: find the cycle",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! Our strategy: look for a pattern in the remainders.",
+    "One and three are smaller than eight. They leave one and three.",
+    "Nine is eight plus one. It leaves one. Twenty-seven is twenty-four plus three. It leaves three.",
+    "See the cycle? One, three, one, three. It never stops, and here's why.",
+    "Each number is triple the last, so its remainder triples too. Then we take out any eights.",
+    "Triple one is three. Triple three is nine, and nine leaves one. We're back at the start!"
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 1.2,
+   "lines": [
+    "Full eights never change what's left. So we can add the remainders, not the giant numbers.",
+    "One hundred numbers make fifty pairs. Each pair leaves one plus three. That's four.",
+    "Fifty fours make two hundred. And two hundred is exactly twenty-five eights.",
+    "So the remainder is <short pause>",
+    "Zero, choice A!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: groups of four",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Add the real numbers, four at a time.",
+    "One plus three plus nine plus twenty-seven is forty. That's five eights!",
+    "Tripling four times is the same as times eighty-one. So the next group is the first group, times eighty-one.",
+    "That means the next group adds up to eighty-one forties. Still full eights!",
+    "It's the same for every group. Each one is a whole number of forties.",
+    "One hundred numbers make twenty-five groups, with nobody left out. So the remainder is zero again.",
+    "When would you pick this one? When the first few numbers add up to a multiple of the divisor."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice D, four, is what you'd get if you added one pair and stopped there.",
+    "Choice C, two, is what you'd get if you divided fifty pairs by eight, forgetting each pair is worth four.",
+    "Choice B, one, is what you'd get if you used only the next power, one hundred threes multiplied together.",
+    "Choice E, six, can't happen here. As we add, the running total leaves one, four, five, zero, then repeats."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: powers of five",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Start at one again, but multiply by five each time.",
+    "The last number is five to the power twenty. Divide the sum by eight. What's the remainder?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Powers of five: the answer",
+   "hold": 0.8,
+   "lines": [
+    "One leaves one, and five leaves five. Twenty-five is twenty-four plus one, so it leaves one again.",
+    "The cycle is one, five, one, five. Each pair leaves six.",
+    "One, plus twenty more, is twenty-one numbers. That's ten pairs, and one number left on its own.",
+    "Ten sixes make sixty, and sixty leaves four. The last number starts a new pair, so it leaves one.",
+    "Put those together, and the remainder is <short pause>",
+    "Five. Great work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: find the cycle of remainders, add up one cycle, then count the cycles.",
+    "And always check for a number left on its own.",
+    "Giant sums can have tiny secrets. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style question. Add one, plus three, plus nine, plus twenty-seven, and keep tripling.": "Here's an AMC 8-style question. Add 1, plus 3, plus 9, plus 27, and keep tripling.",
+  "Is it zero, one, two, four, or six?": "Is it 0, 1, 2, 4, or 6?",
+  "Now let's count the numbers. The first is one, before any tripling.": "Now let's count the numbers. The first is 1, before any tripling.",
+  "One and three are smaller than eight. They leave one and three.": "1 and 3 are smaller than 8. They leave 1 and 3.",
+  "Nine is eight plus one. It leaves one. Twenty-seven is twenty-four plus three. It leaves three.": "9 is 8 plus 1. It leaves 1. 27 is 24 plus 3. It leaves 3.",
+  "Triple one is three. Triple three is nine, and nine leaves one. We're back at the start!": "Triple 1 is 3. Triple 3 is 9, and 9 leaves 1. We're back at the start!",
+  "One hundred numbers make fifty pairs. Each pair leaves one plus three. That's four.": "100 numbers make 50 pairs. Each pair leaves 1 plus 3. That's 4.",
+  "Zero, choice A!": "0, choice A!",
+  "One plus three plus nine plus twenty-seven is forty. That's five eights!": "1 plus 3 plus 9 plus 27 is 40. That's 5 eights!",
+  "One hundred numbers make twenty-five groups, with nobody left out. So the remainder is zero again.": "100 numbers make 25 groups, with nobody left out. So the remainder is 0 again.",
+  "Choice B, one, is what you'd get if you used only the next power, one hundred threes multiplied together.": "Choice B, 1, is what you'd get if you used only the next power, 100 threes multiplied together.",
+  "One leaves one, and five leaves five. Twenty-five is twenty-four plus one, so it leaves one again.": "1 leaves 1, and 5 leaves 5. 25 is 24 plus 1, so it leaves 1 again.",
+  "One, plus twenty more, is twenty-one numbers. That's ten pairs, and one number left on its own.": "1, plus 20 more, is 21 numbers. That's 10 pairs, and one number left on its own.",
+  "Ten sixes make sixty, and sixty leaves four. The last number starts a new pair, so it leaves one.": "10 sixes make 60, and 60 leaves 4. The last number starts a new pair, so it leaves 1.",
+  "Tripling four times is the same as times eighty-one. So the next group is the first group, times eighty-one.": "Tripling 4 times is the same as times 81. So the next group is the first group, times 81.",
+  "The last number is five to the power twenty. Divide the sum by eight. What's the remainder?": "The last number is 5 to the power 20. Divide the sum by 8. What's the remainder?"
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "title": "1350: Multiply or Divide Into a Cube | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "One number, two roads to a perfect cube: multiply, or divide.": "One number, two roads to a perfect cube: multiply, or divide.",
+  "Twenty-seven is three threes multiplied. Fifty is two times five times five.": "27 is 3 × 3 × 3. 50 is 2 × 5 × 5.",
+  "So we have one two, three threes, and two fives.": "So we have one 2, three 3s, and two 5s.",
+  "The threes are full already. The two needs two more twos, and the fives need one more five.": "The 3s are full already. The 2 needs two more 2s, and the 5s need one more 5.",
+  "Check: one thousand three hundred fifty times twenty is twenty-seven thousand, and that's thirty cubed.": "Check: 1350 times 20 is 27,000, and that's 30 cubed.",
+  "Job two: divide. Now we can only take primes out.": "Job two: divide. Now we can only take primes out.",
+  "The full group of threes can stay. The two and the fives can't fill a group, so they all go.": "The full group of 3s can stay. The 2 and the 5s can't fill a group, so they all go.",
+  "The smallest is thirty cubed, twenty-seven thousand. That's twenty times our number, so n is twenty.": "The smallest is 30 cubed, 27,000. That's 20 times our number, so n is 20.",
+  "Choice E, one hundred, uses fifty for both jobs. But multiply by fifty, and you have two twos and four fives.": "Choice E, 100, uses 50 for both jobs. But multiply by 50, and you have two 2s and four 5s.",
+  "Forty-eight is sixteen times three. That's four twos and one three.": "48 is 16 times 3. That's four 2s and one 3.",
+  "To multiply, fill up to six twos and three threes. We need two more twos and two more threes.": "To multiply, fill up to six 2s and three 3s. We need two more 2s and two more 3s.",
+  "To divide, keep three twos. Take out the extra two and the three, so m is six. Eight is left: two cubed.": "To divide, keep three 2s. Take out the extra 2 and the 3, so m is 6. 8 is left: 2³.",
+  "Choice B, fifty-two, multiplies by just one two, so n is two. But two twos and two fives aren't full groups.": "Choice B, 52, multiplies by just one 2, so n is 2. But two 2s and two 5s aren't full groups.",
+  "Choice A, thirty, takes out the two, but only one five, so m is ten. The other five is still stuck there.": "Choice A, 30, takes out the 2, but only one 5, so m is 10. The other 5 is still stuck there."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One number, two roads to a perfect cube: multiply, or divide."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's a two-part AMC 8-style puzzle about the number one thousand three hundred fifty.",
+    "Let n be the smallest positive integer such that one thousand three hundred fifty times n is a perfect cube.",
+    "Let m be the smallest positive integer such that one thousand three hundred fifty divided by m is a perfect cube.",
+    "What is n plus m? Thirty, fifty-two, seventy, eighty, or one hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A perfect cube is a whole number times itself, times itself again. Like sixty-four: four times four times four.",
+    "So we have two jobs: multiply up to a cube, and divide down to a cube. Then we add the two answers."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: groups of three",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's split one thousand three hundred fifty into primes. It's twenty-seven times fifty.",
+    "Twenty-seven is three threes multiplied. Fifty is two times five times five.",
+    "So we have one two, three threes, and two fives.",
+    "Cubing uses the same number three times. So in a perfect cube, every prime comes in groups of three."
+   ]
+  },
+  {
+   "id": "sol1-multiply",
+   "hold": 0.8,
+   "lines": [
+    "Job one: multiply. We can only put primes in, and every group must be full.",
+    "The threes are full already. The two needs two more twos, and the fives need one more five.",
+    "Two times two times five is twenty. So n is twenty.",
+    "Check: one thousand three hundred fifty times twenty is twenty-seven thousand, and that's thirty cubed."
+   ]
+  },
+  {
+   "id": "sol1-divide",
+   "hold": 1.2,
+   "lines": [
+    "Job two: divide. Now we can only take primes out.",
+    "The full group of threes can stay. The two and the fives can't fill a group, so they all go.",
+    "Two times five times five is fifty. So m is fifty, and twenty-seven is left: three cubed.",
+    "Now add. Twenty plus fifty is…",
+    "Seventy. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: hunt for the cubes",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: hunt for the cubes. One thousand three hundred fifty times n can be divided by two, three and five.",
+    "A prime that divides a cube also divides the number being cubed. So that number is a multiple of thirty.",
+    "The smallest is thirty cubed, twenty-seven thousand. That's twenty times our number, so n is twenty.",
+    "The small cube must divide one thousand three hundred fifty evenly. For the smallest m, we want the biggest one.",
+    "Twelve cubed is already too big. So start at eleven cubed, and test each cube on the way down.",
+    "The first one that divides evenly is three cubed, twenty-seven. That goes in fifty times. Same answer!",
+    "When would you pick this one? When you know your cubes by heart, it's a great double check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice B, fifty-two, multiplies by just one two, so n is two. But two twos and two fives aren't full groups.",
+    "Choice A, thirty, takes out the two, but only one five, so m is ten. The other five is still stuck there.",
+    "Choice E, one hundred, uses fifty for both jobs. But multiply by fifty, and you have two twos and four fives.",
+    "Choice D, eighty, is what you'd get if you used thirty, the number being cubed, in place of n.",
+    "So keep the two jobs apart. To multiply, fill the groups. To divide, take out the leftovers."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: forty-eight",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now n is the smallest positive integer that makes forty-eight times n a perfect cube,",
+    "and m is the smallest positive integer that makes forty-eight divided by m a cube. What is n plus m?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Forty-eight: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Forty-eight is sixteen times three. That's four twos and one three.",
+    "To multiply, fill up to six twos and three threes. We need two more twos and two more threes.",
+    "Four times nine is thirty-six, so n is thirty-six.",
+    "To divide, keep three twos. Take out the extra two and the three, so m is six. Eight is left: two cubed.",
+    "Thirty-six plus six is…",
+    "Forty-two."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: in a perfect cube, every prime factor comes in groups of three.",
+    "To multiply, fill every group. To divide, take out whatever doesn't fit in a full group.",
+    "Try both jobs on your house number, and see how big n gets. Until next time!"
+   ]
+  }
+ ]
+}

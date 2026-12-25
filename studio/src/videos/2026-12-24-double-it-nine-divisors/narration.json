@@ -1,0 +1,164 @@
+{
+ "title": "Six Divisors, Nine After Doubling: Find n | AMC 8-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One mystery number, two divisor counts: six now, nine after doubling."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle has a positive integer, n. It's a multiple of six.",
+    "This number n has exactly six positive divisors. And two n has exactly nine positive divisors.",
+    "What is n? Is it twelve, eighteen, twenty-four, thirty-six, or seventy-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes into a number with nothing left over. Six has four of them: one, two, three and six.",
+    "Our n must pass three tests: a multiple of six, six divisors, and nine divisors after doubling."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: list, then test",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, a quick way to count divisors. Take twenty-eight: two squared times seven.",
+    "A divisor of it can use no twos, one two, or both twos: three choices. It uses the seven or skips it: two choices.",
+    "Three times two is six divisors. So here's the rule: add one to each exponent, then multiply."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.6,
+   "lines": [
+    "Now, n is a multiple of six, so it has the primes two and three inside.",
+    "Could it have a third prime? Each prime gives at least two choices, so that's at least eight divisors. Too many!",
+    "So it's just twos and threes. And with two primes, a count of six must be three times two.",
+    "That means one prime is squared, and the other is there just once. Only two candidates!",
+    "Two squared times three. Or two times three squared."
+   ]
+  },
+  {
+   "id": "sol1-test",
+   "hold": 1.2,
+   "lines": [
+    "Now double each one. Doubling puts in one more two.",
+    "The first becomes two cubed times three. Four times two is eight divisors. Not nine!",
+    "The second becomes two squared times three squared. Three times three is nine divisors. Yes!",
+    "So n is two times three squared. That's two times nine, which is <short pause>",
+    "Eighteen, choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: work backwards",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. Let's start from the bigger number, two n, and its nine divisors.",
+    "Two n has at least two primes, two and three. So nine must split into at least two factors bigger than one.",
+    "There's just one way: three times three. So two n has two primes, and each one is squared.",
+    "Two squared times three squared is thirty-six. Cut that in half, and n is eighteen again.",
+    "Check it: one, two, three, six, nine and eighteen. Six divisors!",
+    "When would you pick this one? When the bigger count can split in only one way."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twelve, is our other candidate. It does have six divisors, so it's tempting to stop there.",
+    "But double it. Twenty-four has eight divisors, not nine. Always run the last test!",
+    "Choice C, twenty-four, is twelve doubled. It has eight divisors, so it can't be n.",
+    "Choice D, thirty-six, is two n. It has the nine divisors, but the question asks for n.",
+    "Choice E, seventy-two, has twelve divisors. We need a number with six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: times five",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! This time, n is a multiple of ten, and it has exactly six positive divisors.",
+    "And five n has exactly nine positive divisors. What is n?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Times five: the answer",
+   "hold": 0.8,
+   "lines": [
+    "A multiple of ten has the primes two and five. Six divisors means one of them is squared.",
+    "So the candidates are two times five squared, and two squared times five.",
+    "Multiply by five. The first becomes two times five cubed. Two times four is eight divisors. No!",
+    "The second becomes two squared times five squared. Three times three is nine. Yes!",
+    "So n is two squared times five, which is <short pause>",
+    "Twenty is our number!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: list every number that passes the first tests, then try each one on the last test.",
+    "And to count divisors, add one to each exponent, then multiply.",
+    "Double your age, and see what happens to its divisors. Happy number hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "One mystery number, two divisor counts: six now, nine after doubling.": "One mystery number, two divisor counts: 6 now, 9 after doubling.",
+  "This number n has exactly six positive divisors. And two n has exactly nine positive divisors.": "This number n has exactly 6 positive divisors. And 2n has exactly 9 positive divisors.",
+  "A divisor goes into a number with nothing left over. Six has four of them: one, two, three and six.": "A divisor goes into a number with nothing left over. 6 has four of them: 1, 2, 3 and 6.",
+  "Welcome back! First, a quick way to count divisors. Take twenty-eight: two squared times seven.": "Welcome back! First, a quick way to count divisors. Take 28: 2² × 7.",
+  "A divisor of it can use no twos, one two, or both twos: three choices. It uses the seven or skips it: two choices.": "A divisor of it can use no 2s, one 2, or both 2s: 3 choices. It uses the 7 or skips it: 2 choices.",
+  "Three times two is six divisors. So here's the rule: add one to each exponent, then multiply.": "3 × 2 is 6 divisors. So here's the rule: add one to each exponent, then multiply.",
+  "So it's just twos and threes. And with two primes, a count of six must be three times two.": "So it's just twos and threes. And with 2 primes, a count of 6 must be 3 × 2.",
+  "That means one prime is squared, and the other is there just once. Only two candidates!": "That means one prime is squared, and the other is there just once. Only two candidates!",
+  "Two squared times three. Or two times three squared.": "2² × 3. Or 2 × 3².",
+  "The first becomes two cubed times three. Four times two is eight divisors. Not nine!": "The first becomes 2³ × 3. 4 × 2 = 8 divisors. Not nine!",
+  "The second becomes two squared times three squared. Three times three is nine divisors. Yes!": "The second becomes 2² × 3². 3 × 3 = 9 divisors. Yes!",
+  "So n is two times three squared. That's two times nine, which is <short pause>": "So n is 2 × 3². That's 2 × 9, which is",
+  "Two n has at least two primes, two and three. So nine must split into at least two factors bigger than one.": "2n has at least two primes, 2 and 3. So 9 must split into at least two factors bigger than 1.",
+  "There's just one way: three times three. So two n has two primes, and each one is squared.": "There's just one way: 3 × 3. So 2n has two primes, and each one is squared.",
+  "Two squared times three squared is thirty-six. Cut that in half, and n is eighteen again.": "2² × 3² is 36. Cut that in half, and n is 18 again.",
+  "And five n has exactly nine positive divisors. What is n?": "And 5n has exactly 9 positive divisors. What is n?",
+  "So the candidates are two times five squared, and two squared times five.": "So the candidates are 2 × 5², and 2² × 5.",
+  "Multiply by five. The first becomes two times five cubed. Two times four is eight divisors. No!": "Multiply by 5. The first becomes 2 × 5³. 2 × 4 = 8 divisors. No!",
+  "The second becomes two squared times five squared. Three times three is nine. Yes!": "The second becomes 2² × 5². 3 × 3 = 9. Yes!",
+  "So n is two squared times five, which is <short pause>": "So n is 2² × 5, which is",
+  "A multiple of ten has the primes two and five. Six divisors means one of them is squared.": "A multiple of 10 has the primes 2 and 5. Six divisors means one of them is squared.",
+  "Check it: one, two, three, six, nine and eighteen. Six divisors!": "Check it: 1, 2, 3, 6, 9 and 18. Six divisors!",
+  "Our n must pass three tests: a multiple of six, six divisors, and nine divisors after doubling.": "Our n must pass three tests: a multiple of 6, 6 divisors, and 9 divisors after doubling.",
+  "Could it have a third prime? Each prime gives at least two choices, so that's at least eight divisors. Too many!": "A third prime? Each prime gives at least 2 choices, so at least 8 divisors. Too many!"
+ }
+}

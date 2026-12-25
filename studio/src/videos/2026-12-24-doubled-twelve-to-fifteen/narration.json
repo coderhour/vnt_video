@@ -1,0 +1,145 @@
+{
+ "title": "n Has 12 Divisors, 2n Has 15: Find n | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A divisor of twenty can take no two, one two, or both twos: three choices. It takes the five or skips it: two choices.": "A divisor of 20 takes no 2, one 2, or both: 3 choices. It takes the 5 or skips it: 2 choices.",
+  "Three columns: take no three, one three, or two threes. So n has two threes.": "3 columns: take no 3, one 3, or 2 threes. So n has 2 threes.",
+  "Choice A, forty-eight, is four twos and one three. Five times two is ten divisors, not twelve.": "Choice A, 48, is 4 twos and one 3. 5 times 2 is 10 divisors, not 12.",
+  "Choice C, ninety-six, is five twos and one three. Six times two is twelve divisors. So far, so good.": "Choice C, 96, is 5 twos and one 3. 6 times 2 is 12 divisors. So far, so good.",
+  "This time, n has ten positive divisors, and THREE n has twelve. What is n?": "This time, n has 10 positive divisors, and 3n has 12. What is n?",
+  "Ten to twelve is two more divisors, so there are two rows: no two, or one two. So n has one two.": "10 to 12 is 2 more divisors, so there are 2 rows: no 2, or one 2. So n has one 2."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Double this mystery number, and exactly three new divisors appear!"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. The number n has only two and three as prime factors.",
+    "It has twelve positive divisors, and two n has fifteen positive divisors. What is n?",
+    "Is it forty-eight, seventy-two, ninety-six, one hundred eight, or one hundred forty-four?"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "So n is some twos and some threes, multiplied together. We need to find how many of each."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: draw the divisor grid",
+   "lines": [
+    "Welcome back! First, a tool: count divisors with prime factors. Take twenty: two squared times five.",
+    "A divisor of twenty can take no two, one two, or both twos: three choices. It takes the five or skips it: two choices.",
+    "Three times two is six divisors. The rule: add one to each power, then multiply."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-grid",
+   "lines": [
+    "Now draw the divisors of n as a grid. Each row is a choice of how many twos to take.",
+    "Each column is a choice of how many threes. So rows times columns is twelve.",
+    "Next, double n. That gives it one more two, so the grid gets one new row. The columns don't change.",
+    "The count went from twelve to fifteen, so the new row holds three divisors. That means three columns!"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-find",
+   "lines": [
+    "Three columns: take no three, one three, or two threes. So n has two threes.",
+    "Twelve divisors in rows of three makes four rows. That's zero, one, two or three twos, so n has three twos.",
+    "Multiply: two cubed is eight, and three squared is nine. Eight times nine. So n is...",
+    "Seventy-two, choice B!",
+    "Check two n: one hundred forty-four has four twos and two threes. Five times three is fifteen. It works!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: what do the counts share?",
+   "lines": [
+    "Here's a second way, using the rule. Call the power of three, plus one, the threes part.",
+    "Doubling only adds a two, so both counts have the same threes part. It goes into twelve and into fifteen.",
+    "Only one and three go into both. One would mean no threes at all, but three IS a prime factor of n.",
+    "So the threes part is three, which means two threes.",
+    "Then the twos part, its power plus one, is twelve divided by three. That's four, so three twos. Seventy-two again!",
+    "When would you pick this one? When two counts share a part that stays the same."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, forty-eight, is four twos and one three. Five times two is ten divisors, not twelve.",
+    "Choice C, ninety-six, is five twos and one three. Six times two is twelve divisors. So far, so good.",
+    "But double it, and there are six twos. Seven times two is fourteen divisors, not fifteen.",
+    "Choice D, one hundred eight, swaps the powers: two squared times three cubed. It has twelve divisors too.",
+    "But its double has three twos and three threes. Four times four is sixteen divisors, not fifteen.",
+    "Choice E, one hundred forty-four, is two n, not n. It's the one with fifteen divisors.",
+    "So remember: check BOTH clues, and check which number the question wants."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: triple it",
+   "lines": [
+    "Your turn! Again, n has only two and three as prime factors.",
+    "This time, n has ten positive divisors, and THREE n has twelve. What is n?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Triple it: the answer",
+   "lines": [
+    "Tripling adds one more three, so this time the grid gets one new column. The rows don't change.",
+    "Ten to twelve is two more divisors, so there are two rows: no two, or one two. So n has one two.",
+    "Ten divisors in two rows makes five columns, so n has four threes.",
+    "Three to the fourth is eighty-one. Two times eighty-one. So n is...",
+    "One hundred sixty-two, and that's the answer!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: multiply by one prime, and only that prime's part of the divisor count changes.",
+    "The jump in the count tells you the size of the part that stayed the same.",
+    "Now double a number of your own, and see how many new divisors appear. See you next time!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}
