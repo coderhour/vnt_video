@@ -2,13 +2,21 @@
 
 Answer: **18 km/h**. Trap: **24** (averaging 12 and 36, when the slow climb takes 3 times as long).
 
-**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+**Answer video on vantee.ai** (no login; one link per platform, so visits are counted apart):
+
+Facebook:
 > https://vantee.ai/fb/36-hill-average-speed
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+YouTube:
+> https://vantee.ai/yt/36-hill-average-speed
+
+TikTok:
+> https://vantee.ai/tt/36-hill-average-speed
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 36`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 6th-grade math question most adults get wrong 🤔
@@ -23,6 +31,16 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 6th-grade math, and most adults get it wrong: Jo bikes up a 3 km hill at 12 km/h, then back down the same hill at 10 meters per second. What is her average speed for the whole round trip, in km/h? 🚴 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**YouTube first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/yt/36-hill-average-speed
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 6th-grade math, and most adults get it wrong 🤔 Jo bikes up a 3 km hill at 12 km/h, then back down the same hill at 10 meters per second. What is her average speed for the whole round trip, in km/h? 🚴 Comment your answer, then try it on your kids. Answer video: link in bio 👆
+> #math #puzzle #parenting #homeschool
+
+**TikTok bio link** (Edit profile → Website; replace the previous post's link):
+> https://vantee.ai/tt/36-hill-average-speed
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 上坡12千米/时，下坡10米/秒，平均多快？
@@ -41,7 +59,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook**: nothing (the first comment already links the answer video).
 
-**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 18 km/h, not 24! First, 10 m/s = 36 km/h. Averaging 12 and 36 gives 24, but she spends much longer going up: 3 km at 12 km/h is 15 minutes, down at 36 km/h is 5 minutes. 6 km in 20 minutes (⅓ hour) = 18 km/h.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -56,6 +74,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

@@ -2,13 +2,21 @@
 
 Answer: **16 liters**. Trap: **14** (splitting the 28 L of juice lost in half, when the second drain takes out watered-down juice).
 
-**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+**Answer video on vantee.ai** (no login; one link per platform, so visits are counted apart):
+
+Facebook:
 > https://vantee.ai/fb/38-tank-drain-twice
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+YouTube:
+> https://vantee.ai/yt/38-tank-drain-twice
+
+TikTok:
+> https://vantee.ai/tt/38-tank-drain-twice
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 38`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 7th-grade math question most adults get wrong 🤔
@@ -23,6 +31,16 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 7th-grade math, and most adults get it wrong: A tank holds 64 liters of pure juice. Some is drained, the tank is topped up with water and stirred. Then the same number of liters is drained again and topped up with water. Now the tank has 36 liters of juice in it. How many liters were drained each time? 🧃 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**YouTube first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/yt/38-tank-drain-twice
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 7th-grade math, and most adults get it wrong 🤔 A tank holds 64 liters of pure juice. Some is drained, the tank is topped up with water and stirred. Then the same number of liters is drained again and topped up with water. Now the tank has 36 liters of juice in it. How many liters were drained each time? 🧃 Comment your answer, then try it on your kids. Answer video: link in bio 👆
+> #math #puzzle #parenting #homeschool
+
+**TikTok bio link** (Edit profile → Website; replace the previous post's link):
+> https://vantee.ai/tt/38-tank-drain-twice
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 果汁倒掉两次再加水，每次倒了几升？
@@ -41,7 +59,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook**: nothing (the first comment already links the answer video).
 
-**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 16 liters, not 14! 64 − 36 = 28 liters of juice are gone, but not 14 + 14: the second drain pours out watered-down juice, so it takes less juice. Each drain keeps the same fraction, and 36/64 = ¾ × ¾. So each drain keeps ¾ of the tank and pours out ¼ of 64 = 16 liters (juice lost: 16, then 12).
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -56,6 +74,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

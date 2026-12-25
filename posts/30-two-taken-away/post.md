@@ -2,10 +2,10 @@
 
 Answer: **21**. Trap: **18** (guessing the 2 must be 3 above the average, when the drop is shared by 4 numbers).
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 30`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 6th-grade math question most adults get wrong 🤔
@@ -17,6 +17,10 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 6th-grade math, and most adults get it wrong: 6 numbers have an average of 15. Two of them are taken away, and the 4 left have an average of 12. What is the average of the 2 taken away? ➗ Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 6th-grade math, and most adults get it wrong 🤔 6 numbers have an average of 15. Two of them are taken away, and the 4 left have an average of 12. What is the average of the 2 taken away? ➗ Comment your answer, then try it on your kids. Answer tomorrow 👇
+> #math #puzzle #parenting #homeschool
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 拿走两个数，平均数从15变成12，拿走的是多少？
@@ -33,7 +37,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook / YouTube / TikTok**: comment the answer on your own post (on Facebook and YouTube with `answer-en.png`):
 > Answer: 21, not 18! Use totals. The 6 numbers add to 6 × 15 = 90. The 4 left add to 4 × 12 = 48. So the 2 taken away add to 90 − 48 = 42, and their average is 42 ÷ 2 = 21.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -51,6 +55,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

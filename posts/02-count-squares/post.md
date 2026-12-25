@@ -2,10 +2,10 @@
 
 Answer: **14**. Trap: **9** (counting only the small squares).
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 02`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 3rd-grade math question most adults get wrong 🤔
@@ -17,6 +17,10 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 3rd-grade math, and most adults get it wrong: How many squares are in this picture? Count every size. 🟩 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 3rd-grade math, and most adults get it wrong 🤔 How many squares are in this picture? Count every size. 🟩 Comment your answer, then try it on your kids. Answer tomorrow 👇
+> #math #puzzle #parenting #homeschool
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 一个井字格，有几个正方形？
@@ -33,7 +37,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook / YouTube / TikTok**: comment the answer on your own post (on Facebook and YouTube with `answer-en.png`):
 > Answer: 14, not 9! There are 9 small squares, 4 medium 2×2 squares and 1 big 3×3 square: 9 + 4 + 1 = 14.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -51,6 +55,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

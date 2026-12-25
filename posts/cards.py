@@ -1,4 +1,4 @@
-"""Image posts ("x = ?" cards for the Facebook Page, YouTube Posts and Xiaohongshu; posted by hand).
+"""Image posts ("x = ?" cards for the Facebook Page, YouTube Posts, TikTok and Xiaohongshu; posted by hand).
 
 Each post is one question that looks like a 5-second answer but has a well-known trap and exactly one right answer
 (the figure is drawn to scale, never ambiguous on purpose). POSTS below holds every post: card texts (EN + zh), the
@@ -6,8 +6,9 @@ platform post texts, and a figure function; `check` recomputes the answer.
 
     python3 posts/cards.py            # every post
     python3 posts/cards.py 03         # posts whose folder starts with 03
+    python3 posts/cards.py --text     # only post.md + index.html, no card rendering (add a number to limit it)
 
-Writes posts/<NN-slug>/: question-en.png / answer-en.png (1080×1350, 4:5: Facebook + YouTube Posts),
+Writes posts/<NN-slug>/: question-en.png / answer-en.png (1080×1350, 4:5: Facebook + YouTube Posts + TikTok),
 question-zh.png / answer-zh.png (1080×1440, 3:4: Xiaohongshu), post.md and index.html (the site's page:
 cards + every post text with a Copy button; the list is /posts, `posts_page` in tools/serve.py).
 """
@@ -1816,15 +1817,15 @@ def utm(post):
     return "utm_source=facebook&utm_medium=social&utm_campaign=" + post["slug"]
 
 
-def video_url(post):
-    """The post's explainer as vnt's short Facebook link `/fb/<NN>-<video name>` (redirects to `/v/<slug>` with the
-    utm parameters; vnt change `video-short-link`), or None (`video=` = a videos/ slug exported to vnt). The name is the
+def video_url(post, site="fb"):
+    """The post's explainer as vnt's short link `/<site>/<NN>-<video name>`, site = fb | yt | tt (redirects to `/v/<slug>`
+    with that platform's utm parameters; vnt changes `video-short-link`, `video-short-link-platforms`), or None (`video=` = a videos/ slug exported to vnt). The name is the
     slug without its date; vnt resolves it to the NEWEST video of that name, so an older one keeps its full slug."""
     if v := post.get("video"):
         assert (HERE.parent / "videos" / v / "meta.json").exists(), f"{post['slug']}: no video {v}"
         name = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", v)
         newer = [p.name for p in (HERE.parent / "videos").glob(f"????-??-??-{name}") if p.name > v]
-        return f"https://vantee.ai/fb/{post['slug'].split('-')[0]}-{v if newer else name}"
+        return f"https://vantee.ai/{site}/{post['slug'].split('-')[0]}-{v if newer else name}"
 
 
 def fb_link(post):
@@ -1832,17 +1833,25 @@ def fb_link(post):
     return "Did your grandkid get it? Give them a math coach → https://vantee.ai/gift?" + utm(post)
 
 
-def fb_video_comment(post, url):
-    """Day-1 Facebook first comment (pinned) when the post has an answer video: the link and no answer, so the answer
+def video_comment(url):
+    """Day-1 first comment (Facebook, YouTube) (pinned) when the post has an answer video: the link and no answer, so the answer
     is a reason to click. "A shortcut": every explainer's Solution 2 is one (box trick, corner trick, ...); reword if a
     linked video has no shortcut solution."""
     return f"Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 {url}"
 
 
+def first_comment(post, name, site):
+    url = video_url(post, site)
+    return f"\n**{name} first comment**: post it right after the question, then pin it (text only, no answer):\n{quote(video_comment(url))}\n" if url else ""
 
-def first_comment(post):
-    url = video_url(post)
-    return f"\n**Facebook first comment**: post it right after the question, then pin it (text only, no answer):\n{quote(fb_video_comment(post, url))}\n" if url else ""
+
+def tiktok(post):
+    """TikTok photo post: the caption points to the bio link (a link in a caption or comment is plain text there)."""
+    url, g = video_url(post, "tt"), ordinal(post["grade"])
+    more = "Answer video: link in bio 👆" if url else "Answer tomorrow 👇"
+    cap = f"{g}-grade math, and most adults get it wrong 🤔 {post['ask_en']} Comment your answer, then try it on your kids. {more}\n#math #puzzle #parenting #homeschool"
+    bio = f"\n**TikTok bio link** (Edit profile → Website; replace the previous post's link):\n{quote(url)}\n" if url else ""
+    return f"\n**TikTok** (photo post, `question-en.png`), caption:\n{quote(cap)}\n{bio}"
 
 
 def quote(s):
@@ -1850,17 +1859,19 @@ def quote(s):
 
 
 def video_block(post):
-    url = video_url(post)
-    return f"\n**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):\n{quote(url)}\n" if url else ""
+    if not video_url(post):
+        return ""
+    links = "".join(f"\n{name}:\n{quote(video_url(post, site))}\n" for name, site in (("Facebook", "fb"), ("YouTube", "yt"), ("TikTok", "tt")))
+    return f"\n**Answer video on vantee.ai** (no login; one link per platform, so visits are counted apart):\n{links}"
 
 
 def day2_en(post, x):
     if video_url(post):
         return f"""**Facebook**: nothing (the first comment already links the answer video).
 
-**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 {quote(x['ans_en'])}"""
-    return f"""**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+    return f"""**Facebook / YouTube / TikTok**: comment the answer on your own post (on Facebook and YouTube with `answer-en.png`):
 {quote(x['ans_en'])}
 
 **Facebook only**: add this line at the end of the answer:
@@ -1877,17 +1888,17 @@ def post_md(post, num):
 
 Answer: **{post['answer']}**. Trap: **{post['trap']}** ({post['why']}).
 {video_block(post)}
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu.{gif_note} Re-render: `python3 posts/cards.py {post['slug'][:2]}`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer{"; links only in the first comments and the TikTok bio" if video_url(post) else ""})
 
 **Facebook Page** (photo post, `question-en.png`):
 {quote(x['fb'])}
-{first_comment(post)}
+{first_comment(post, "Facebook", "fb")}
 **YouTube Posts** (image post, `question-en.png`):
 {quote(x['yt'])}
-
+{first_comment(post, "YouTube", "yt")}{tiktok(post)}
 **Xiaohongshu** (image note, `question-zh.png`), title:
 {quote(post['xhs_title'])}
 
@@ -1909,6 +1920,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
@@ -1962,7 +1974,7 @@ def index_html(post, md, prev, nxt):
             f'<p>{nav}</p><div class="row">{imgs}</div><p>Click a card to download it.</p>{md_html(md)}')
 
 
-def main(want=None):
+def main(want=None, text=False):
     slugs = [p["slug"] for p in POSTS]
     for i, post in enumerate(POSTS):
         assert post["check"](), post["slug"]
@@ -1970,7 +1982,7 @@ def main(want=None):
             continue
         d = HERE / post["slug"]
         d.mkdir(exist_ok=True)
-        for lang in ("en", "zh"):
+        for lang in () if text else ("en", "zh"):
             for kind in ("question", "answer"):
                 card(post, lang, kind, d / f"{kind}-{lang}.png")
             if post.get("flash"):
@@ -1982,4 +1994,5 @@ def main(want=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    args = [a for a in sys.argv[1:] if a != "--text"]
+    main(args[0] if args else None, "--text" in sys.argv)

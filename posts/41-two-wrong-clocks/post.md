@@ -2,13 +2,21 @@
 
 Answer: **144 days**. Trap: **720** (subtracting the rates (3 − 2 = 1 minute a day), when the clocks drift in opposite directions).
 
-**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+**Answer video on vantee.ai** (no login; one link per platform, so visits are counted apart):
+
+Facebook:
 > https://vantee.ai/fb/41-gaining-losing-clocks
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+YouTube:
+> https://vantee.ai/yt/41-gaining-losing-clocks
+
+TikTok:
+> https://vantee.ai/tt/41-gaining-losing-clocks
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 41`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 5th-grade math question most adults get wrong 🤔
@@ -23,6 +31,16 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 5th-grade math, and most adults get it wrong: Two ordinary 12-hour clocks are both set to the right time today. One gains 2 minutes a day, and the other loses 3 minutes a day. In how many days will they next show exactly the same time? ⏰ Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**YouTube first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/yt/41-gaining-losing-clocks
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 5th-grade math, and most adults get it wrong 🤔 Two ordinary 12-hour clocks are both set to the right time today. One gains 2 minutes a day, and the other loses 3 minutes a day. In how many days will they next show exactly the same time? ⏰ Comment your answer, then try it on your kids. Answer video: link in bio 👆
+> #math #puzzle #parenting #homeschool
+
+**TikTok bio link** (Edit profile → Website; replace the previous post's link):
+> https://vantee.ai/tt/41-gaining-losing-clocks
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 一个钟每天快2分，一个慢3分，几天后又一样？
@@ -41,7 +59,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook**: nothing (the first comment already links the answer video).
 
-**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 144 days, not 720! They drift in opposite directions, so the gap grows by 2 + 3 = 5 minutes a day, not 3 − 2 = 1. And they don't need to be a whole day apart: on a 12-hour face, 12 hours apart looks the same. 12 hours = 720 minutes, and 720 ÷ 5 = 144. On day 144 one is 4 h 48 min fast, the other 7 h 12 min slow, and both show the same time.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -56,6 +74,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

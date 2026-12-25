@@ -2,10 +2,10 @@
 
 Answer: **96**. Trap: **120** (using the slanted side 10 as the height).
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 23`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 7th-grade math question most adults get wrong 🤔
@@ -17,6 +17,10 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 7th-grade math, and most adults get it wrong: This trapezoid has two right angles. Its parallel sides are 9 and 15, and the slanted side is 10. What is its area? 📐 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 7th-grade math, and most adults get it wrong 🤔 This trapezoid has two right angles. Its parallel sides are 9 and 15, and the slanted side is 10. What is its area? 📐 Comment your answer, then try it on your kids. Answer tomorrow 👇
+> #math #puzzle #parenting #homeschool
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 这个梯形的面积，很多人算成120
@@ -33,7 +37,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook / YouTube / TikTok**: comment the answer on your own post (on Facebook and YouTube with `answer-en.png`):
 > Answer: 96, not 120! The slanted side 10 is not the height. Drop the height from the top corner: it leaves 15 − 9 = 6 at the bottom, and a right triangle with sides 6 and 10 has height 8 (6-8-10). Area = (9 + 15) ÷ 2 × 8 = 96.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -51,6 +55,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

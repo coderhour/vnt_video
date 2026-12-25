@@ -2,10 +2,10 @@
 
 Answer: **1089**. Trap: **it depends** (it looks like the answer must depend on the number you pick).
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 13`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 3rd-grade math question most adults get wrong 🤔
@@ -17,6 +17,10 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 3rd-grade math, and most adults get it wrong: Pick a 3-digit number whose first and last digits differ by at least 2 (like 721). Reverse it and subtract the smaller from the bigger. Reverse the answer and ADD. What do you get? 🔢 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 3rd-grade math, and most adults get it wrong 🤔 Pick a 3-digit number whose first and last digits differ by at least 2 (like 721). Reverse it and subtract the smaller from the bigger. Reverse the answer and ADD. What do you get? 🔢 Comment your answer, then try it on your kids. Answer tomorrow 👇
+> #math #puzzle #parenting #homeschool
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 随便选个三位数，最后都会变成同一个数？
@@ -33,7 +37,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook / YouTube / TikTok**: comment the answer on your own post (on Facebook and YouTube with `answer-en.png`):
 > Answer: 1089, every time! 721 − 127 = 594, 594 + 495 = 1089. The difference of a number and its reverse is always 99 × (first digit − last digit): 198, 297, … 891. Each has a 9 in the middle and outer digits adding to 9, so adding its reverse always gives 1089.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -51,6 +55,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

@@ -59,11 +59,12 @@ This is the video generation project for Vantee. The Vantee code repo is located
   is designed before the script. Episode list: `episodes.md`.
 - `tools/app_batch/`: build scripted, unbuilt videos in batches for the Vantee app (no mp4): `README.md` = the steps, `batch.py todo|voice|check`,
   `BUILD.md` / `REVIEW.md` = the briefs for one agent per video. "Generate AMC 8 level 4 videos" means this: every level 4 and 5 question already has a script.
-- `posts/<NN-slug>/` — image posts ("x = ?" question cards for the Facebook Page, YouTube Posts, Xiaohongshu; posted by hand,
+- `posts/<NN-slug>/` — image posts ("x = ?" question cards for the Facebook Page, YouTube Posts, TikTok, Xiaohongshu; posted by hand,
   question on day 1, answer card on day 2): one question that looks like a 5-second answer but has a well-known trap and ONE right
   answer (figures to scale, never ambiguous on purpose). Facebook's puzzle audience is mostly 55+, so cards and texts aim at parents
   and grandparents: a grade chip ("4th-grade math · most adults miss it", US grade for EN, Chinese grade for zh) and "try it on your kids". All posts are data in `posts/cards.py` (texts EN + zh, figure, `check`
   recomputing the answer); `python3 posts/cards.py [NN]` renders the 4 cards, `post.md` and `index.html` (Copy buttons).
+  Posts with an answer video get one short vantee.ai link per platform (`/fb/`, `/yt/`, `/tt/<NN>-<name>`, vnt `VideoShortLinkController`); TikTok's goes in the bio. `cards.py --text [NN]` rewrites only the texts.
   The site's "Image posts →" link = `/posts` (`posts_page` in `tools/serve.py`).
 - `site/index.html` — preview page (single file, no build).
 - `./start.sh [port]` — starts `tools/serve.py`, listening on all interfaces (default port 8000).

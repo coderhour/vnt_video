@@ -2,10 +2,10 @@
 
 Answer: **42**. Trap: **12** (scaling the area like a length (6 is 1.5 × 4, so 1.5 × 8)).
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 31`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer)
 
 **Facebook Page** (photo post, `question-en.png`):
 > An 8th-grade math question most adults get wrong 🤔
@@ -17,6 +17,10 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 8th-grade math, and most adults get it wrong: In triangle ABC, AD = 4, DB = 6, and DE is parallel to BC. The small triangle ADE has area 8. What is the area of the rest (DBCE)? 🔺 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 8th-grade math, and most adults get it wrong 🤔 In triangle ABC, AD = 4, DB = 6, and DE is parallel to BC. The small triangle ADE has area 8. What is the area of the rest (DBCE)? 🔺 Comment your answer, then try it on your kids. Answer tomorrow 👇
+> #math #puzzle #parenting #homeschool
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 小三角形面积是8，剩下的梯形面积是多少？
@@ -33,7 +37,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 ## Day 2: the answer
 
-**Facebook / YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**Facebook / YouTube / TikTok**: comment the answer on your own post (on Facebook and YouTube with `answer-en.png`):
 > Answer: 42, not 12! AB = 4 + 6 = 10, so the big triangle is the small one scaled by 10 ÷ 4 = 2.5. Area grows in both directions: 8 × 2.5 × 2.5 = 50. The rest is 50 − 8 = 42.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -51,6 +55,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

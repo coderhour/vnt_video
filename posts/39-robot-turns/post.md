@@ -2,13 +2,21 @@
 
 Answer: **15 turns**. Trap: **30** (360 ÷ 12, as if every turn were 12°; the turns grow).
 
-**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+**Answer video on vantee.ai** (no login; one link per platform, so visits are counted apart):
+
+Facebook:
 > https://vantee.ai/fb/39-robot-turns-north
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+YouTube:
+> https://vantee.ai/yt/39-robot-turns-north
+
+TikTok:
+> https://vantee.ai/tt/39-robot-turns-north
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 39`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 6th-grade math question most adults get wrong 🤔
@@ -23,6 +31,16 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 6th-grade math, and most adults get it wrong: A robot faces north. It turns right 12°, then 24°, then 36°, and so on: each turn is 12° more than the one before. After how many turns is it facing north again for the first time? 🤖 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**YouTube first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/yt/39-robot-turns-north
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 6th-grade math, and most adults get it wrong 🤔 A robot faces north. It turns right 12°, then 24°, then 36°, and so on: each turn is 12° more than the one before. After how many turns is it facing north again for the first time? 🤖 Comment your answer, then try it on your kids. Answer video: link in bio 👆
+> #math #puzzle #parenting #homeschool
+
+**TikTok bio link** (Edit profile → Website; replace the previous post's link):
+> https://vantee.ai/tt/39-robot-turns-north
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 机器人每次多转12°，第几次又朝北？
@@ -41,7 +59,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook**: nothing (the first comment already links the answer video).
 
-**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 15 turns, not 30! 360 ÷ 12 = 30 would be right if every turn were 12°, but the turns grow. After n turns the robot has turned 12 × (1 + 2 + … + n) degrees. After 5 turns that's 180°: it faces south. After 15 turns it's 12 × 120 = 1440°, exactly 4 full turns, and no smaller number works.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -56,6 +74,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

@@ -2,13 +2,21 @@
 
 Answer: **50**. Trap: **10** (counting only the exact ties 0.45, 1.45, … 9.45; 2.46 to 2.49 split them too).
 
-**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+**Answer video on vantee.ai** (no login; one link per platform, so visits are counted apart):
+
+Facebook:
 > https://vantee.ai/fb/43-rounding-twice
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+YouTube:
+> https://vantee.ai/yt/43-rounding-twice
+
+TikTok:
+> https://vantee.ai/tt/43-rounding-twice
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 43`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 5th-grade math question most adults get wrong 🤔
@@ -23,6 +31,16 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 5th-grade math, and most adults get it wrong: Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? 🔢 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**YouTube first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/yt/43-rounding-twice
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 5th-grade math, and most adults get it wrong 🤔 Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? 🔢 Comment your answer, then try it on your kids. Answer video: link in bio 👆
+> #math #puzzle #parenting #homeschool
+
+**TikTok bio link** (Edit profile → Website; replace the previous post's link):
+> https://vantee.ai/tt/43-rounding-twice
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 四舍五入两次和一次，结果会不一样吗？
@@ -41,7 +59,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook**: nothing (the first comment already links the answer video).
 
-**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 50, not 10! It isn't just the ties like 2.45. Take 2.46: Jan rounds it to 2.5, then up to 3. Tim rounds 2.46 straight down to 2. The same happens for 2.45, 2.46, 2.47, 2.48 and 2.49: 5 numbers in every whole-number block, from 0.45 to 9.49. 10 blocks × 5 = 50.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -56,6 +74,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).

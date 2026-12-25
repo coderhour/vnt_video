@@ -2,13 +2,21 @@
 
 Answer: **24**. Trap: **36** (adding the three corner triangles, which is everything outside the middle one).
 
-**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+**Answer video on vantee.ai** (no login; one link per platform, so visits are counted apart):
+
+Facebook:
 > https://vantee.ai/fb/42-rectangle-three-triangles
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+YouTube:
+> https://vantee.ai/yt/42-rectangle-three-triangles
+
+TikTok:
+> https://vantee.ai/tt/42-rectangle-three-triangles
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 42`.
 
-## Day 1: post the question (no answer; the only link is the Facebook first comment)
+## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
 
 **Facebook Page** (photo post, `question-en.png`):
 > An 8th-grade math question most adults get wrong 🤔
@@ -23,6 +31,16 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 
 **YouTube Posts** (image post, `question-en.png`):
 > 8th-grade math, and most adults get it wrong: E is on side BC and F is on side DC of rectangle ABCD. Triangle ABE has area 15, triangle ECF has area 9 and triangle ADF has area 12. What is the area of the middle triangle AEF? 📐 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**YouTube first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/yt/42-rectangle-three-triangles
+
+**TikTok** (photo post, `question-en.png`), caption:
+> 8th-grade math, and most adults get it wrong 🤔 E is on side BC and F is on side DC of rectangle ABCD. Triangle ABE has area 15, triangle ECF has area 9 and triangle ADF has area 12. What is the area of the middle triangle AEF? 📐 Comment your answer, then try it on your kids. Answer video: link in bio 👆
+> #math #puzzle #parenting #homeschool
+
+**TikTok bio link** (Edit profile → Website; replace the previous post's link):
+> https://vantee.ai/tt/42-rectangle-three-triangles
 
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 长方形三个角的三角形是15、9、12，中间多大？
@@ -41,7 +59,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 **Facebook**: nothing (the first comment already links the answer video).
 
-**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+**YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 24, not 36! 15 + 9 + 12 = 36 is everything OUTSIDE the middle triangle. Call the rectangle w by h with area S. From 15 and 12, BE = 30/w and DF = 24/h, and triangle ECF gives (h − BE)(w − DF) = 18. Multiply out: S − 54 + 720/S = 18, so S = 60 (or 12, too small to hold 36). A 10 × 6 rectangle works: 15, 9 and 12 check. Middle: 60 − 36 = 24.
 > Try it on your kids or grandkids tonight. Did they get it?
 > More "looks easy, isn't" math every week: follow the page / subscribe.
@@ -56,6 +74,7 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 |---|---|---|---|---|---|
 | Facebook | | | | | |
 | YouTube Posts | | | | | |
+| TikTok | | | | | |
 | Xiaohongshu | | | | | |
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
