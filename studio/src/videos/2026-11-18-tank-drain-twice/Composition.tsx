@@ -582,7 +582,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => 
 export const Thumb: React.FC = () => (
   <ThumbFrame
     chip="AMC 8 Practice"
-    lines={[<span key="a">Which</span>, <span key="b">Drain</span>, <span key="c">Takes</span>, <span key="d" style={{ color: ERR }}>More?</span>]}
+    lines={[<span key="a">How much</span>, <span key="b">each</span>, <span key="d" style={{ color: ERR }}>time?</span>]}
   >
     <svg viewBox="0 0 680 600" style={{ width: '100%', height: '100%' }}>
       <defs>

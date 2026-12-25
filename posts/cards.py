@@ -860,6 +860,264 @@ def fig_hill(ans, zh):
     return svg("".join(s))
 
 
+def diag_cells(w, h):
+    """Unit cells whose inside the diagonal (0, 0)–(w, h) of a w × h grid passes through."""
+    return [(i, j) for i in range(w) for j in range(h) if h * i < (j + 1) * w and h * (i + 1) > j * w]
+
+def fig_diagonal(ans, zh):
+    """A 30 × 18 grid and its diagonal (unit 26 px). Answer: 1 + 29 + 17 = 47 line crossings, minus the 5 grid
+    points it goes through: 42 = 30 + 18 − 6 (six 5 × 3 blocks, 7 squares each)."""
+    u, x0, yb = 26, 80, 520
+    X = lambda a: x0 + a * u
+    Y = lambda b: yb - b * u
+    s = []
+    if ans:
+        s += [R(X(i), Y(j + 1), u, u, GSOFT, "none", 0) for i, j in diag_cells(30, 18)]
+    s += [L(X(i), Y(0), X(i), Y(18), "#c3c9d6", 2, cap="butt") for i in range(31)]
+    s += [L(X(0), Y(j), X(30), Y(j), "#c3c9d6", 2, cap="butt") for j in range(19)]
+    s += [R(X(0), Y(18), 30 * u, 18 * u, "none", INK, 5), L(X(0), Y(0), X(30), Y(18), RED if ans else BLUE, 6)]
+    s += [T(X(15), yb + 52, "30", 44, INK), T(X(0) - 16, Y(9) + 15, "18", 44, INK, anchor="end")]
+    if ans:
+        s += [f'<circle cx="{X(5 * k)}" cy="{Y(3 * k)}" r="10" fill="{RED}"/>' for k in range(1, 6)]
+        s.append(T(450, 640, "斜线穿过 5 个格点：47 − 5 = 42" if zh else "it hits 5 grid points: 47 − 5 = 42", 40, GREEN, weight=900))
+    else:
+        s.append(T(450, 640, "斜线穿过几个小方格？" if zh else "how many squares does it cross?", 44, RED, weight=900))
+    return svg("".join(s))
+
+
+def tank(x, y, w, h, juice, water, col_label, zh):
+    """A tank (top-left x, y), filled from the bottom: `juice` then `water`, as fractions of full."""
+    jh, wh = h * juice, h * water
+    return (R(x, y + h - jh - wh, w, wh, "rgba(60,131,246,0.18)", "none", 0) + R(x, y + h - jh, w, jh, "rgba(245,159,10,0.45)", "none", 0)
+            + f'<path d="M{x},{y} V{y + h} H{x + w} V{y}" fill="none" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+            + T(x + w / 2, y + h + 50, col_label, 38, INK))
+
+def fig_drain(ans, zh):
+    """64 L of juice; drain x, refill with water, twice; 36 L of juice left. Answer: each drain keeps ¾: 64 → 48 → 36, x = 16."""
+    w, h, y = 160, 300, 140
+    xs = (60, 370, 680)
+    lj = (lambda v: f"果汁 {v} 升") if zh else (lambda v: f"{v} L juice")
+    s = [tank(xs[0], y, w, h, 1, 0, lj(64), zh), tank(xs[2], y, w, h, 36 / 64, 28 / 64, lj(36), zh)]
+    s.append(tank(xs[1], y, w, h, 48 / 64, 16 / 64, lj(48), zh) if ans else tank(xs[1], y, w, h, 0, 1, lj("?"), zh))
+    for x, lab in ((xs[0] + w, "倒掉" if zh else "drain"), (xs[1] + w, "再倒" if zh else "again")):
+        s += [arrow(x + 35, y + h / 2, x + 115, y + h / 2, MUTED, 7), T(x + 75, y + h / 2 - 30, lab, 30, MUTED), T(x + 75, y + h / 2 + 50, "加水" if zh else "+ water", 30, MUTED)]
+        if ans:
+            s.append(T(x + 75, 100, "× ¾", 48, GREEN, weight=900))
+    if ans:
+        s += [
+              T(450, 630, "每次倒掉 ¼ 桶 = 16 升" if zh else "each drain takes ¼ of the tank: 16 L", 42, GREEN, weight=900)]
+    else:
+        s.append(T(450, 630, "每次倒掉几升？" if zh else "how many liters each time?", 44, RED, weight=900))
+    return svg("".join(s))
+
+
+def fig_robot(ans, zh):
+    """A robot facing north turns right 12°, 24°, 36°, … Answer: after n turns it has turned 12 × (1 + … + n);
+    n = 5 gives 180° (south), n = 15 gives 1440° = 4 full turns."""
+    cx, cy, r = 250, 340, 180
+    s = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke="#c3c9d6" stroke-width="6"/>']
+    for a, lab in ((90, "北" if zh else "N"), (0, "东" if zh else "E"), (270, "南" if zh else "S"), (180, "西" if zh else "W")):
+        x, y = polar(cx, cy, r + 40, a)
+        s.append(T(x, y + 16, lab, 44, RED if lab in ("N", "北") else MUTED, weight=900))
+    for k, a in enumerate((12, 36, 72)):  # heading after turns 1, 2, 3 (clockwise from north)
+        x, y = polar(cx, cy, r - 30, 90 - a)
+        s.append(L(cx, cy, x, y, "#c3c9d6", 5, "10 8"))
+        tx, ty = polar(cx, cy, r - 8, 90 - a + 2)
+        s.append(T(tx + 12, ty, ("1", "2", "3")[k], 30, MUTED, anchor="start"))
+    s.append(arrow(cx, cy + 60, cx, cy - 150, BLUE, 14))
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="16" fill="{INK}"/>')
+    x0 = 510
+    rows = [("第1次 右转 12°" if zh else "turn 1: 12°", INK), ("第2次 右转 24°" if zh else "turn 2: 24°", INK),
+            ("第3次 右转 36°" if zh else "turn 3: 36°", INK), ("……每次多 12°" if zh else "… 12° more each time", MUTED)]
+    if ans:
+        rows = [("5 次：180° → 朝南" if zh else "5 turns: 180°, south", RED), ("15 次：12 × 120" if zh else "15 turns: 12 × 120", GREEN),
+                ("= 1440°" if zh else "= 1440°", GREEN), ("= 4 整圈 ✓" if zh else "= 4 full turns ✓", GREEN)]
+    for i, (t, c) in enumerate(rows):
+        s.append(T(x0, 200 + i * 80, t, 36, c, anchor="start", weight=900 if ans else 800))
+    if not ans:
+        s.append(T(x0, 560, "第几次后又朝北？" if zh else "north again when?", 38, RED, anchor="start", weight=900))
+    return svg("".join(s))
+
+
+SQ = [(1, 0), (4, 1), (3, 4), (0, 3)]  # 40-nine-dots-inside: the tilted square, on a 0..4 dot grid
+
+def lattice_inside(poly):
+    """Dots strictly inside a convex polygon (counter-clockwise corners)."""
+    xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+    return [(x, y) for x in range(min(xs), max(xs) + 1) for y in range(min(ys), max(ys) + 1)
+            if all((bx - ax) * (y - ay) - (by - ay) * (x - ax) > 0 for (ax, ay), (bx, by) in zip(poly, poly[1:] + poly[:1]))]
+
+def fig_dot_square(ans, zh):
+    """Square (1,0) (4,1) (3,4) (0,3) on dot paper (unit 120 px): 9 dots inside, only the corners on its sides.
+    Answer: the 4 × 4 box minus four 1-by-3 corner triangles: 16 − 6 = 10."""
+    u, x0, yb = 120, 210, 580
+    X = lambda a: x0 + a * u
+    Y = lambda b: yb - b * u
+    pts = [(X(a), Y(b)) for a, b in SQ]
+    s = []
+    if ans:
+        s.append(R(X(0), Y(4), 4 * u, 4 * u, "none", MUTED, 5, dash="14 10"))
+        for (ax, ay), (bx, by) in zip(SQ, SQ[1:] + SQ[:1]):  # corner triangle under each side
+            cx, cy = (bx, ay) if (bx - ax) * (by - ay) > 0 else (ax, by)
+            s.append(P([(X(ax), Y(ay)), (X(bx), Y(by)), (X(cx), Y(cy))], RSOFT, RED, 4))
+    s.append(P(pts, GSOFT if ans else "rgba(60,131,246,0.12)", BLUE, 8))
+    inside = lattice_inside(SQ)
+    for a in range(5):
+        for b in range(5):
+            big = (a, b) in inside and not ans
+            s.append(f'<circle cx="{X(a)}" cy="{Y(b)}" r="{13 if big else 9}" fill="{VIOLET if big else "#9aa1b0"}"/>')
+    if ans:
+        s.append(T(X(2.5), Y(2.5) + 20, "10", 56, GREEN, weight=900))
+        s.append(T(450, 650, "16 − 4 × 1.5 = 10", 40, GREEN, weight=900))
+    else:
+        s.append(T(450, 650, "里面有 9 个点" if zh else "9 dots inside", 40, VIOLET, weight=900))
+    return svg("".join(s))
+
+
+def clock_face(cx, cy, r, h, m, col):
+    s = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke="{col}" stroke-width="10"/>']
+    for k in range(12):
+        a = math.radians(k * 30)
+        s.append(L(cx + (r - 26) * math.sin(a), cy - (r - 26) * math.cos(a), cx + (r - 10) * math.sin(a), cy - (r - 10) * math.cos(a), INK, 6 if k % 3 == 0 else 3))
+    ha, ma = math.radians((h % 12 + m / 60) * 30), math.radians(m * 6)
+    s += [L(cx, cy, cx + r * 0.5 * math.sin(ha), cy - r * 0.5 * math.cos(ha), INK, 14),
+          L(cx, cy, cx + r * 0.75 * math.sin(ma), cy - r * 0.75 * math.cos(ma), INK, 8), f'<circle cx="{cx}" cy="{cy}" r="10" fill="{INK}"/>']
+    return "".join(s)
+
+def fig_clocks(ans, zh):
+    """Both set right at 12:00; one gains 2 min a day, the other loses 3. Answer: the gap grows 5 min a day, and a
+    12-hour gap (720 min) looks like none: day 144, both show 4:48 (+4 h 48 min and −7 h 12 min)."""
+    h, m = (4, 48) if ans else (12, 0)
+    s = [clock_face(235, 300, 175, h, m, BLUE), clock_face(665, 300, 175, h, m, RED),
+         T(235, 540, "每天快 2 分钟" if zh else "+2 min a day", 42, BLUE, weight=900), T(665, 540, "每天慢 3 分钟" if zh else "−3 min a day", 42, RED, weight=900)]
+    if ans:
+        s += [T(235, 92, "快 4 时 48 分" if zh else "4 h 48 min fast", 36, BLUE), T(665, 92, "慢 7 时 12 分" if zh else "7 h 12 min slow", 36, RED),
+              T(450, 630, "第 144 天：相差 12 小时，看起来一样" if zh else "day 144: 12 hours apart = same face", 40, GREEN, weight=900)]
+    else:
+        s.append(T(450, 630, "今天都对准 12:00" if zh else "both right at 12:00 today", 40, MUTED))
+    return svg("".join(s))
+
+
+def fig_three_tri(ans, zh):
+    """Rectangle ABCD 10 × 6 (unit 56 px, A bottom left), E on BC 3 up, F on DC 4 from D: ABE = 15, ECF = 9,
+    ADF = 12, AEF = 60 − 36 = 24. Only the areas are shown; the side lengths are never labelled."""
+    u, x0, yb = 56, 170, 530
+    X = lambda a: x0 + a * u
+    Y = lambda b: yb - b * u
+    A, B, C, D, E, F = (X(0), Y(0)), (X(10), Y(0)), (X(10), Y(6)), (X(0), Y(6)), (X(10), Y(3)), (X(4), Y(6))
+    s = [P([A, B, E], "rgba(60,131,246,0.16)", BLUE, 5), P([E, C, F], "rgba(245,159,10,0.2)", AMBER, 5), P([A, D, F], "rgba(123,97,255,0.16)", VIOLET, 5),
+         P([A, E, F], GSOFT if ans else "#fff", GREEN if ans else INK, 6), R(X(0), Y(6), 10 * u, 6 * u, "none", INK, 7)]
+    s += [T(X(7), Y(1) + 16, "15", 48, BLUE, weight=900), T(X(8.6), Y(4.95) + 16, "9", 48, AMBER, weight=900), T(X(1.3), Y(3.9) + 16, "12", 48, VIOLET, weight=900),
+          T(X(5.2), Y(3.15) + 20, "24" if ans else "?", 64, GREEN if ans else RED, weight=900)]
+    for lab, (x, y), dx, dy in (("A", A, -22, 40), ("B", B, 22, 40), ("C", C, 22, -8), ("D", D, -22, -8), ("E", E, 26, 14), ("F", F, 0, -22)):
+        s.append(T(x + dx, y + dy, lab, 38, MUTED))
+    if ans:
+        s.append(T(450, 640, "长方形 = 60，60 − 36 = 24" if zh else "rectangle = 60, and 60 − 36 = 24", 40, GREEN, weight=900))
+    return svg("".join(s))
+
+
+def fig_round(ans, zh):
+    """Jan rounds to tenths, then to a whole number; Tim rounds once. Answer: x.45 to x.49 split them (2.46 → 2.5 → 3 vs 2):
+    5 in each of the 10 blocks 0.xx … 9.xx, 50."""
+    n = "2.46" if ans else "?.??"
+    jan, tim = ("小简" if zh else "Jan"), ("小提" if zh else "Tim")
+    def chip(x, y, t, col, w=170):
+        return R(x - w / 2, y - 48, w, 80, "#fff", col, 6, 18) + T(x, y + 8, t, 46, col, weight=900)
+    s = [T(110, 196, jan, 46, BLUE, weight=900), chip(290, 190, n, INK), arrow(385, 190, 465, 190, BLUE), chip(560, 190, "2.5" if ans else "?.?", BLUE),
+         arrow(655, 190, 735, 190, BLUE), chip(800, 190, "3" if ans else "?", BLUE, 110),
+         T(110, 396, tim, 46, RED, weight=900), chip(290, 390, n, INK), arrow(385, 390, 735, 390, RED), chip(800, 390, "2" if ans else "?", RED, 110),
+         T(425, 160, "到 0.1" if zh else "to 0.1", 28, MUTED), T(695, 160, "到整数" if zh else "to 1", 28, MUTED), T(560, 360, "直接到整数" if zh else "to 1", 28, MUTED)]
+    if ans:
+        s.append(T(450, 560, "x.45, x.46, x.47, x.48, x.49 都会不同" if zh else "x.45 to x.49 always split them", 40, INK))
+        s.append(T(450, 630, "每个整数段 5 个 × 10 段 = 50" if zh else "5 in each block × 10 blocks = 50", 42, GREEN, weight=900))
+    else:
+        s.append(T(450, 580, "0.00 到 9.99，几个数结果不同？" if zh else "0.00 to 9.99: how many come out different?", 40, RED, weight=900))
+    return svg("".join(s))
+
+
+def swim_meets():
+    """(time s, 'head'|'behind') of every meeting of Ana (west end, 3 m/s) and Ben (east end, 5 m/s) in a 75 m
+    pool, turning at each wall, in the first 120 s (exact: one linear solve per stretch between turns)."""
+    from fractions import Fraction as Fr
+    def at(v, start, t):
+        d = (v * t + start) % 150
+        return (d if d <= 75 else 150 - d), (v if d < 75 else -v)
+    br = sorted({Fr(25 * k) for k in range(6)} | {Fr(15 * k) for k in range(9)})
+    out = {}
+    for a, b in zip(br, br[1:]):
+        (pa, va), (pb, vb) = at(3, 0, (a + b) / 2), at(5, 75, (a + b) / 2)
+        t = (a + b) / 2 + (pb - pa) / (va - vb) if va != vb else None
+        if t is not None and a <= t <= b and 0 < t <= 120:
+            out[t] = "head" if va * vb < 0 else "behind"
+    return sorted(out.items())
+
+def fig_pool(ans, zh):
+    """75 m pool, Ana 3 m/s from the west end, Ben 5 m/s from the east end, 2 minutes. Answer: 6 head-on passes + 2
+    times Ben catches Ana from behind (at 37.5 s and 112.5 s) = 8. Answer figure: the meetings on a 0–120 s timeline."""
+    x0, x1 = 100, 800
+    s = [R(x0, 110, x1 - x0, 190, "rgba(60,131,246,0.14)", BLUE, 7, 10), L(x0, 205, x1, 205, "#fff", 5, "22 14"),
+         T(450, 355, "75 米" if zh else "75 m", 40, INK), L(x0, 330, x1, 330, MUTED, 4), L(x0, 316, x0, 344, MUTED, 4), L(x1, 316, x1, 344, MUTED, 4),
+         f'<circle cx="{x0 + 40}" cy="160" r="22" fill="{GREEN}"/>', arrow(x0 + 70, 160, x0 + 190, 160, GREEN, 7), T(x0 + 210, 172, ("小安 3 米/秒" if zh else "Ana 3 m/s"), 36, GREEN, anchor="start", weight=900),
+         f'<circle cx="{x1 - 40}" cy="250" r="22" fill="{VIOLET}"/>', arrow(x1 - 70, 250, x1 - 190, 250, VIOLET, 7), T(x1 - 210, 262, ("小本 5 米/秒" if zh else "Ben 5 m/s"), 36, VIOLET, anchor="end", weight=900)]
+    if ans:
+        y, k = 470, (x1 - x0) / 120
+        s += [L(x0, y, x1, y, INK, 5), T(x0, y + 50, "0", 32, MUTED), T(x1, y + 50, "120 秒" if zh else "120 s", 32, MUTED)]
+        for t, kind in swim_meets():
+            s.append(f'<circle cx="{x0 + float(t) * k:.1f}" cy="{y}" r="{16 if kind == "behind" else 12}" fill="{RED if kind == "behind" else BLUE}"/>')
+        s += [T(450, 420, "迎面 6 次" if zh else "6 head-on", 36, BLUE, anchor="end", weight=900), T(470, 420, "+ 从后面追上 2 次" if zh else "+ 2 from behind", 36, RED, anchor="start", weight=900),
+              T(450, 630, "6 + 2 = 8", 52, GREEN, weight=900)]
+    else:
+        s.append(T(450, 470, "各自碰到池壁马上折返" if zh else "each turns at every wall", 40, MUTED))
+        s.append(T(450, 590, "前 2 分钟，相遇几次？" if zh else "how many meetings in 2 minutes?", 44, RED, weight=900))
+    return svg("".join(s))
+
+
+def digits_upto(n):
+    return sum(len(str(k)) for k in range(1, n + 1))
+
+def fig_pages(ans, zh):
+    """Book pages 1, 2, 3, …; digits printed = 2 × pages. Answer: 1–9 are 9 short, 10–99 even, each 3-digit page
+    1 over: 100–108. 9 + 180 + 27 = 216 = 2 × 108."""
+    s = [P([(450, 150), (120, 110), (120, 380), (450, 420)], "#fff", INK, 7), P([(450, 150), (780, 110), (780, 380), (450, 420)], "#fff", INK, 7),
+         T(170, 360, "7", 44, MUTED, anchor="start"), T(730, 360, "8", 44, MUTED, anchor="end")]
+    for i in range(4):
+        s += [L(170, 170 + i * 40, 410, 180 + i * 40, "#d6dae3", 8), L(490, 180 + i * 40, 730, 170 + i * 40, "#d6dae3", 8)]
+    if ans:
+        rows = [("1–9：9 页，9 个数字（少 9）" if zh else "1–9: 9 pages, 9 digits (9 short)", RED),
+                ("10–99：90 页，180 个（刚好）" if zh else "10–99: 90 pages, 180 digits (even)", INK),
+                ("100–108：9 页，27 个（多 9）" if zh else "100–108: 9 pages, 27 digits (9 over)", GREEN)]
+        for i, (t, c) in enumerate(rows):
+            s.append(T(450, 500 + i * 60, t, 38, c, weight=900))
+    else:
+        s += [T(450, 500, "页码 1, 2, 3, …" if zh else "pages 1, 2, 3, …", 42, INK),
+              T(450, 590, "数字个数 = 页数的 2 倍" if zh else "digits printed = 2 × pages", 44, RED, weight=900)]
+    return svg("".join(s))
+
+
+def fig_circle25(ans, zh):
+    """Circle x² + y² = 625 (unit 11 px). Answer: its 20 whole-number points: 4 on the axes, 8 from 15-20-25,
+    8 from 7-24-25."""
+    u, cx, cy = 11, 450, 325
+    s = [L(cx - 300, cy, cx + 300, cy, "#c3c9d6", 4), L(cx, cy - 300, cx, cy + 300, "#c3c9d6", 4),
+         f'<circle cx="{cx}" cy="{cy}" r="{25 * u}" fill="none" stroke="{INK}" stroke-width="6"/>']
+    for k in range(-25, 26, 5):
+        if k:
+            s += [L(cx + k * u, cy - 8, cx + k * u, cy + 8, "#c3c9d6", 3), L(cx - 8, cy - k * u, cx + 8, cy - k * u, "#c3c9d6", 3)]
+    if ans:
+        for x in range(-25, 26):
+            for y in range(-25, 26):
+                if x * x + y * y == 625:
+                    col = BLUE if 0 in (x, y) else (VIOLET if {abs(x), abs(y)} == {15, 20} else GREEN)
+                    s.append(f'<circle cx="{cx + x * u}" cy="{cy - y * u}" r="12" fill="{col}"/>')
+        s += [T(cx + 7 * u + 18, cy - 24 * u + 10, "(7, 24)", 34, GREEN, anchor="start", weight=900),
+              T(cx + 15 * u + 20, cy - 20 * u + 4, "(15, 20)", 34, VIOLET, anchor="start", weight=900),
+              T(cx, cy + 12, "4 + 8 + 8 = 20", 40, INK, weight=900).replace('y="', 'dy="-50" y="')]
+    else:
+        s += [f'<circle cx="{cx + 25 * u}" cy="{cy}" r="12" fill="{BLUE}"/>', T(cx + 25 * u - 14, cy - 22, "(25, 0)", 34, BLUE, anchor="end", weight=900),
+              T(cx - 25 * u * 0.72, cy - 25 * u * 0.72 - 20, "r = 25", 38, INK, anchor="end", weight=900)]
+    return svg("".join(s))
+
+
 POSTS = [
     dict(slug="01-clock-angle", fig=fig_clock, answer="75°", trap="90°",
          check=lambda: abs(180 - 3.5 * 30) == 75,
@@ -1331,6 +1589,139 @@ POSTS = [
          tags_zh="#数学思维 #小学数学 #行程问题 #一起来烧脑 #亲子数学",
          ans_en="Answer: 18 km/h, not 24! First, 10 m/s = 36 km/h. Averaging 12 and 36 gives 24, but she spends much longer going up: 3 km at 12 km/h is 15 minutes, down at 36 km/h is 5 minutes. 6 km in 20 minutes (⅓ hour) = 18 km/h.",
          ans_zh="答案：18千米/时，不是24！先换单位：10米/秒 = 36千米/时。12和36平均是24，但上坡用的时间长得多：3千米、12千米/时是15分钟；下坡36千米/时只要5分钟。20分钟（⅓小时）骑6千米 = 18千米/时。"),
+    dict(slug="37-diagonal-squares", fig=fig_diagonal, video="2026-11-19-diagonal-30-by-18", answer="42", trap="48", trap_zh="48",
+         title="A diagonal across a 30 × 18 grid: how many squares does it pass through?",
+         check=lambda: len(diag_cells(30, 18)) == 42 == 30 + 18 - math.gcd(30, 18) and 30 + 18 == 48,
+         why="adding 30 and 18, when 6 times the line slips through a grid corner and enters only one new square",
+         en=dict(q_top="Draw the <b>diagonal</b>.", q_sub="A 30 by 18 grid of little squares.<br>How many squares does it pass through?", q_box="? squares",
+                 a_top="<g>42</g>, not 48", a_sub="Each grid line it crosses starts a new square,<br><b>but 5 times it goes through a corner</b>.", a_box="30 + 18 − 6 = 42"),
+         zh=dict(q_top="画一条<b>对角线</b>", q_sub="一个 30 × 18 的方格长方形。<br>对角线穿过了几个小方格？", q_box="? 个",
+                 a_top="<g>42</g> 个，不是 48", a_sub="每穿过一条格线就进一个新方格，<br><b>穿过格点时只进一个</b>：路上有 5 个格点。", a_box="30 + 18 − 6 = 42"),
+         xhs_title="30×18的方格，对角线穿过几个格子？",
+         grade=6, grade_zh="六年级", ask_en="A 30 by 18 rectangle is drawn on grid paper. A diagonal goes from one corner to the opposite corner. How many of the little squares does it pass through (not just touch at a corner)? 📐", ask_zh="在方格纸上画一个30×18的长方形，从一个角到对角画一条对角线。对角线穿过了几个小方格？（只碰到格点的不算）",
+         tags_zh="#数学思维 #小学数学 #找规律 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 42, not 48! Every time the diagonal crosses a grid line it enters a new square: 1 + 29 + 17 = 47. But 5 times it goes right through a grid corner, crossing two lines at once and entering just one new square. 47 − 5 = 42. Shortcut: 30 + 18 − 6, where 6 is the biggest number that divides both 30 and 18.",
+         ans_zh="答案：42个，不是48！对角线每穿过一条格线，就进入一个新方格：1 + 29 + 17 = 47。但它有5次正好穿过格点，一次跨两条线，只进一个新方格。47 − 5 = 42。速算：30 + 18 − 6，6是30和18的最大公因数。"),
+    dict(slug="38-drain-twice", fig=fig_drain, video="2026-11-18-tank-drain-twice", answer="16 liters", trap="14", trap_zh="14升",
+         title="Drain some juice, top up with water, twice: 64 L became 36 L. How much each time?",
+         check=lambda: [x for x in range(1, 64) if 64 * (1 - x / 64) ** 2 == 36] == [16] and (64 - 36) / 2 == 14,
+         why="splitting the 28 L of juice lost in half, when the second drain takes out watered-down juice",
+         en=dict(q_top="Drain it <b>twice</b>.", q_sub="64 L of juice. Drain some, top up with water, stir.<br>Drain the same again, top up. 36 L of juice left.", q_box="? L each time",
+                 a_top="<g>16</g> L, not 14", a_sub="Each drain keeps the same <b>fraction</b> of the juice:<br>64 → 48 → 36, ¾ each time.", a_box="64 × ¾ × ¾ = 36"),
+         zh=dict(q_top="倒掉<b>两次</b>", q_sub="桶里有 64 升纯果汁。倒掉一些，加满水，搅匀。<br>再倒掉同样多，再加满水。还剩 36 升果汁。", q_box="每次 ? 升",
+                 a_top="<g>16</g> 升，不是 14", a_sub="每次留下果汁的<b>同一个比例</b>：<br>64 → 48 → 36，每次留 ¾。", a_box="64 × ¾ × ¾ = 36"),
+         xhs_title="果汁倒掉两次再加水，每次倒了几升？",
+         grade=7, grade_zh="七年级", ask_en="A tank holds 64 liters of pure juice. Some is drained, the tank is topped up with water and stirred. Then the same number of liters is drained again and topped up with water. Now the tank has 36 liters of juice in it. How many liters were drained each time? 🧃", ask_zh="一个桶装满64升纯果汁。倒掉一些，再加满水，搅匀；然后再倒掉同样多的升数，再加满水。现在桶里还有36升果汁。每次倒掉了几升？",
+         tags_zh="#数学思维 #初中数学 #浓度问题 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 16 liters, not 14! 64 − 36 = 28 liters of juice are gone, but not 14 + 14: the second drain pours out watered-down juice, so it takes less juice. Each drain keeps the same fraction, and 36/64 = ¾ × ¾. So each drain keeps ¾ of the tank and pours out ¼ of 64 = 16 liters (juice lost: 16, then 12).",
+         ans_zh="答案：16升，不是14！果汁一共少了 64 − 36 = 28 升，但不是 14 + 14：第二次倒掉的是兑了水的果汁，倒出的果汁更少。每次留下的比例一样，36/64 = ¾ × ¾，所以每次留 ¾，倒掉 64 的 ¼ = 16 升（倒掉的果汁：16升，然后12升）。"),
+    dict(slug="39-robot-turns", fig=fig_robot, video="2026-11-18-robot-turns-north", answer="15 turns", trap="30", trap_zh="30次",
+         title="A robot turns right 12°, then 24°, then 36°… after how many turns does it face north again?",
+         check=lambda: next(n for n in range(1, 100) if 6 * n * (n + 1) % 360 == 0) == 15 and 360 // 12 == 30 and 6 * 5 * 6 == 180,
+         why="360 ÷ 12, as if every turn were 12°; the turns grow",
+         en=dict(q_top="Facing <b>north</b> again?", q_sub="A robot facing north turns right 12°, then 24°,<br>then 36°… each turn 12° more than the last.", q_box="after ? turns",
+                 a_top="<g>15</g> turns, not 30", a_sub="The turns <b>grow</b>. After n turns: 12 × (1 + … + n).<br>After 15: 1440°, exactly 4 full turns.", a_box="12 × 120 = 4 × 360"),
+         zh=dict(q_top="什么时候又<b>朝北</b>？", q_sub="机器人朝北，先右转 12°，再右转 24°，<br>再右转 36°……每次多转 12°。第几次后又朝北？", q_box="第 ? 次",
+                 a_top="<g>15</g> 次，不是 30", a_sub="每次转得<b>越来越多</b>：n 次共转 12 × (1 + … + n)。<br>15 次：1440°，正好 4 圈。", a_box="12 × 120 = 4 × 360"),
+         xhs_title="机器人每次多转12°，第几次又朝北？",
+         grade=6, grade_zh="六年级", ask_en="A robot faces north. It turns right 12°, then 24°, then 36°, and so on: each turn is 12° more than the one before. After how many turns is it facing north again for the first time? 🤖", ask_zh="一个机器人面朝北。它先向右转12°，再向右转24°，再向右转36°……每次比上一次多转12°。转完第几次后，它第一次重新面朝北？",
+         tags_zh="#数学思维 #小学数学 #角度 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 15 turns, not 30! 360 ÷ 12 = 30 would be right if every turn were 12°, but the turns grow. After n turns the robot has turned 12 × (1 + 2 + … + n) degrees. After 5 turns that's 180°: it faces south. After 15 turns it's 12 × 120 = 1440°, exactly 4 full turns, and no smaller number works.",
+         ans_zh="答案：15次，不是30！360 ÷ 12 = 30 只在每次都转12°时才对，可是每次转得越来越多。转n次一共转了 12 × (1 + 2 + … + n) 度。转5次是180°：面朝南。转15次是 12 × 120 = 1440°，正好4整圈，更少的次数都不行。"),
+    dict(slug="40-nine-dots-inside", fig=fig_dot_square, video="2026-11-18-tilted-square-9-dots", answer="10", trap="9", trap_zh="9",
+         title="A tilted square on dot paper with 9 dots inside: what's its area?",
+         check=lambda: (abs(sum(ax * by - bx * ay for (ax, ay), (bx, by) in zip(SQ, SQ[1:] + SQ[:1]))) / 2 == 10 and len(lattice_inside(SQ)) == 9
+                        and all(math.gcd(bx - ax, by - ay) == 1 for (ax, ay), (bx, by) in zip(SQ, SQ[1:] + SQ[:1]))),
+         why="one square unit per dot inside, which forgets the dots on the corners",
+         en=dict(q_top="Find the <b>area</b>.", q_sub="The dots are 1 apart. Its corners are on dots,<br>and 9 dots are inside it.", q_box="area = ?",
+                 a_top="<g>10</g>, not 9", a_sub="Draw the 4 × 4 box around it and <b>cut off<br>the 4 corner triangles</b> (1 by 3 each).", a_box="16 − 4 × 1.5 = 10"),
+         zh=dict(q_top="求正方形的<b>面积</b>", q_sub="相邻两点相距 1。正方形的四个角都在点上，<br>里面有 9 个点。", q_box="面积 = ?",
+                 a_top="<g>10</g>，不是 9", a_sub="在外面画一个 4 × 4 的大正方形，<br><b>减去四个角上的三角形</b>（每个 1 × 3）。", a_box="16 − 4 × 1.5 = 10"),
+         xhs_title="斜着的正方形里有9个点，面积是多少？",
+         grade=6, grade_zh="六年级", ask_en="The dots are 1 unit apart. A tilted square has its corners on four of the dots, and exactly 9 dots are inside it. What is its area? 🔲", ask_zh="点阵中相邻两点相距1。一个斜着的正方形四个角都在点上，里面正好有9个点。这个正方形的面积是多少？",
+         tags_zh="#数学思维 #小学数学 #面积 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 10, not 9! Nine dots inside doesn't mean 9 square units. Draw the 4 × 4 box around the tilted square: area 16. Cut off the 4 corner triangles, each 1 by 3, so 1.5 each: 16 − 6 = 10. (Pick's rule agrees: 9 inside, plus half of the 4 corner dots, minus 1 = 10.)",
+         ans_zh="答案：10，不是9！里面有9个点，不等于面积是9。在斜正方形外面画一个4 × 4的大正方形，面积16；减去四个角上的三角形，每个是1 × 3的一半，1.5：16 − 6 = 10。（皮克定理也一样：里面9个点 + 4个角上的点的一半 − 1 = 10。）"),
+    dict(slug="41-two-wrong-clocks", fig=fig_clocks, video="2026-11-15-gaining-losing-clocks", answer="144 days", trap="720", trap_zh="720天",
+         title="One clock gains 2 minutes a day, one loses 3: when do they show the same time again?",
+         check=lambda: next(d for d in range(1, 1000) if 5 * d % 720 == 0) == 144 and 720 // (3 - 2) == 720 and (12 * 60 + 2 * 144) % 720 == (12 * 60 - 3 * 144) % 720 == 288,
+         why="subtracting the rates (3 − 2 = 1 minute a day), when the clocks drift in opposite directions",
+         en=dict(q_top="Two <b>wrong</b> clocks.", q_sub="Both are right today. One gains 2 min a day,<br>one loses 3. When do they next match?", q_box="in ? days",
+                 a_top="<g>144</g> days, not 720", a_sub="They drift <b>apart</b>: the gap grows 5 min a day.<br>On a clock face, 12 hours apart looks like no gap.", a_box="720 min ÷ 5 = 144"),
+         zh=dict(q_top="两个<b>不准</b>的钟", q_sub="今天都对准了。一个每天快 2 分钟，<br>一个每天慢 3 分钟。几天后两个钟又显示同一时间？", q_box="? 天后",
+                 a_top="<g>144</g> 天，不是 720", a_sub="它们往<b>两边</b>走：每天差距多 2 + 3 = 5 分钟。<br>钟面上差 12 小时，看起来就一样。", a_box="720 分 ÷ 5 = 144"),
+         xhs_title="一个钟每天快2分，一个慢3分，几天后又一样？",
+         grade=5, grade_zh="五年级", ask_en="Two ordinary 12-hour clocks are both set to the right time today. One gains 2 minutes a day, and the other loses 3 minutes a day. In how many days will they next show exactly the same time? ⏰", ask_zh="两个普通的12小时钟今天都对准了时间。一个每天快2分钟，另一个每天慢3分钟。几天后两个钟会再次显示完全相同的时间？",
+         tags_zh="#数学思维 #小学数学 #时钟问题 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 144 days, not 720! They drift in opposite directions, so the gap grows by 2 + 3 = 5 minutes a day, not 3 − 2 = 1. And they don't need to be a whole day apart: on a 12-hour face, 12 hours apart looks the same. 12 hours = 720 minutes, and 720 ÷ 5 = 144. On day 144 one is 4 h 48 min fast, the other 7 h 12 min slow, and both show the same time.",
+         ans_zh="答案：144天，不是720！两个钟往相反方向走，差距每天增加 2 + 3 = 5 分钟，不是 3 − 2 = 1。而且不用差一整天：12小时的钟面上，差12小时看起来一模一样。12小时 = 720分钟，720 ÷ 5 = 144。第144天，一个快4小时48分，一个慢7小时12分，显示的时间相同。"),
+    dict(slug="42-three-triangles", fig=fig_three_tri, video="2026-11-19-rectangle-three-triangles", answer="24", trap="36", trap_zh="36",
+         title="Three corner triangles of a rectangle are 15, 9 and 12: what's the middle triangle?",
+         check=lambda: [S for S in range(37, 200) if S * (72 - S) == 720] == [60] and 10 * 3 / 2 == 15 and 3 * 6 / 2 == 9 and 6 * 4 / 2 == 12 and 15 + 9 + 12 == 36,
+         why="adding the three corner triangles, which is everything outside the middle one",
+         en=dict(q_top="Find the <b>middle</b> triangle.", q_sub="In rectangle ABCD, E is on BC and F is on DC.<br>The three corner triangles are 15, 9 and 12.", q_box="area AEF = ?",
+                 a_top="<g>24</g>, not 36", a_sub="36 is everything <b>outside</b> it. The three corners<br>force the rectangle to be 60.", a_box="60 − 36 = 24"),
+         zh=dict(q_top="求<b>中间</b>三角形的面积", q_sub="E 在 BC 上，F 在 DC 上。<br>三个角上的三角形面积是 15、9、12。", q_box="AEF = ?",
+                 a_top="<g>24</g>，不是 36", a_sub="36 是它<b>外面</b>三块的和。<br>三个角的面积决定了长方形是 60。", a_box="60 − 36 = 24"),
+         xhs_title="长方形三个角的三角形是15、9、12，中间多大？",
+         grade=8, grade_zh="八年级", ask_en="E is on side BC and F is on side DC of rectangle ABCD. Triangle ABE has area 15, triangle ECF has area 9 and triangle ADF has area 12. What is the area of the middle triangle AEF? 📐", ask_zh="长方形ABCD中，E在BC边上，F在DC边上。三角形ABE面积15，三角形ECF面积9，三角形ADF面积12。中间的三角形AEF面积是多少？",
+         tags_zh="#数学思维 #初中数学 #面积 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 24, not 36! 15 + 9 + 12 = 36 is everything OUTSIDE the middle triangle. Call the rectangle w by h with area S. From 15 and 12, BE = 30/w and DF = 24/h, and triangle ECF gives (h − BE)(w − DF) = 18. Multiply out: S − 54 + 720/S = 18, so S = 60 (or 12, too small to hold 36). A 10 × 6 rectangle works: 15, 9 and 12 check. Middle: 60 − 36 = 24.",
+         ans_zh="答案：24，不是36！15 + 9 + 12 = 36 是中间三角形外面三块的和。设长方形长w、宽h，面积S。由15和12得 BE = 30/w，DF = 24/h；三角形ECF给出 (h − BE)(w − DF) = 18。展开：S − 54 + 720/S = 18，所以 S = 60（另一个解12太小，装不下36）。10 × 6 的长方形正好：15、9、12都对。中间：60 − 36 = 24。"),
+    dict(slug="43-round-twice", fig=fig_round, video="2026-11-19-rounding-twice", answer="50", trap="10", trap_zh="10",
+         title="Round to the nearest tenth, then to a whole number, or round once: how often do they differ?",
+         check=lambda: (lambda D, H: sum(1 for k in range(1000) if (D(k) / 100).quantize(D("0.1"), H).quantize(D("1"), H) != (D(k) / 100).quantize(D("1"), H)))(
+             __import__("decimal").Decimal, __import__("decimal").ROUND_HALF_UP) == 50 and len(range(45, 1000, 100)) == 10,
+         why="counting only the exact ties 0.45, 1.45, … 9.45; 2.46 to 2.49 split them too",
+         en=dict(q_top="Round <b>twice</b>, or once?", q_sub="Same number, from 0.00 to 9.99.<br>Jan: nearest tenth, then nearest whole number.<br>Tim: straight to the nearest whole number.", q_box="? differ",
+                 a_top="<g>50</g>, not 10", a_sub="2.46 → 2.5 → <b>3</b> for Jan, but 2.46 → <b>2</b> for Tim.<br>x.45 to x.49 split them: 5 numbers × 10 blocks.", a_box="5 × 10 = 50"),
+         zh=dict(q_top="四舍五入<b>两次</b>，还是一次？", q_sub="同一个数，从 0.00 到 9.99。<br>小简：先到 0.1，再到整数；小提：直接到整数。", q_box="? 个",
+                 a_top="<g>50</g> 个，不是 10", a_sub="小简：2.46 → 2.5 → <b>3</b>；小提：2.46 → <b>2</b>。<br>x.45 到 x.49 都会不同：每段 5 个 × 10 段。", a_box="5 × 10 = 50"),
+         xhs_title="四舍五入两次和一次，结果会不一样吗？",
+         grade=5, grade_zh="五年级", ask_en="Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? 🔢", ask_zh="小简和小提从 0.00、0.01、0.02……9.99 中取同一个数。小简先把它四舍五入到十分位，再四舍五入到整数；小提直接四舍五入到整数。这1000个数里，有几个数两人的结果不同？",
+         tags_zh="#数学思维 #小学数学 #四舍五入 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 50, not 10! It isn't just the ties like 2.45. Take 2.46: Jan rounds it to 2.5, then up to 3. Tim rounds 2.46 straight down to 2. The same happens for 2.45, 2.46, 2.47, 2.48 and 2.49: 5 numbers in every whole-number block, from 0.45 to 9.49. 10 blocks × 5 = 50.",
+         ans_zh="答案：50个，不是10！不只是2.45这样的数。比如2.46：小简先得2.5，再得3；小提直接得2。2.45、2.46、2.47、2.48、2.49都这样：每个整数段有5个，从0.45到9.49。10段 × 5 = 50。"),
+    dict(slug="44-two-swimmers", fig=fig_pool, video="2026-11-18-pool-swimmers-meet", answer="8 times", trap="6", trap_zh="6次",
+         title="Two swimmers go back and forth in a 75 m pool for 2 minutes: how many times do they meet?",
+         check=lambda: len(swim_meets()) == 8 and sum(k == "head" for _, k in swim_meets()) == 6,
+         why="counting only the head-on passes; twice Ben catches up with Ana from behind",
+         en=dict(q_top="How often do they <b>meet</b>?", q_sub="75 m pool, opposite ends: Ana 3 m/s, Ben 5 m/s.<br>Both turn at every wall. Meetings in 2 minutes?", q_box="? times",
+                 a_top="<g>8</g> times, not 6", a_sub="6 head-on passes, <b>plus 2 times Ben catches<br>Ana from behind</b>.", a_box="6 + 2 = 8"),
+         zh=dict(q_top="两人<b>相遇</b>几次？", q_sub="75 米的泳池，小安（3 米/秒）和小本（5 米/秒）<br>从两头同时出发，碰壁就折返。2 分钟内相遇几次？", q_box="? 次",
+                 a_top="<g>8</g> 次，不是 6", a_sub="迎面相遇 6 次，<br><b>还有 2 次是小本从后面追上小安</b>。", a_box="6 + 2 = 8"),
+         xhs_title="75米泳池来回游2分钟，两人相遇几次？",
+         grade=6, grade_zh="六年级", ask_en="Ana and Ben start at opposite ends of a 75 m pool at the same moment. Ana swims 3 meters per second and Ben 5 meters per second, and each turns around at once at every wall. In the first 2 minutes, how many times are they at the same spot? (Passing in either direction counts.) 🏊", ask_zh="小安和小本同时从75米泳池的两头出发。小安每秒游3米，小本每秒游5米，碰到池壁马上折返。前2分钟里，两人有几次在同一位置？（迎面和追上都算）",
+         tags_zh="#数学思维 #小学数学 #行程问题 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 8, not 6! Head-on, they meet every time they've swum another 150 m between them (75 m the first time): 6 times in 2 minutes. But twice Ben, the faster one, catches Ana from behind going the same way: at 37.5 s and at 112.5 s, both times 37.5 m from Ana's end. 6 + 2 = 8.",
+         ans_zh="答案：8次，不是6！迎面相遇：两人合起来每多游150米就迎面一次（第一次是75米），2分钟里6次。但还有两次是游得快的小本从后面追上小安：在37.5秒和112.5秒，都在离小安出发端37.5米处。6 + 2 = 8。"),
+    dict(slug="45-page-digits", fig=fig_pages, video="2026-10-30-page-digits", answer="108 pages", trap="99", trap_zh="99页",
+         title="Numbering a book's pages took twice as many digits as pages: how many pages?",
+         check=lambda: next(n for n in range(1, 1000) if digits_upto(n) == 2 * n) == 108 and digits_upto(99) == 189,
+         why="assuming every page has 2 digits; pages 1 to 9 have only one, and each 3-digit page makes up one",
+         en=dict(q_top="Count the <b>digits</b>.", q_sub="A book's pages are numbered 1, 2, 3, …<br>That takes exactly twice as many digits as pages.", q_box="? pages",
+                 a_top="<g>108</g> pages, not 99", a_sub="Pages 1–9 are <b>9 digits short</b>. Each 3-digit page<br>makes up 1, so 9 of them: pages 100 to 108.", a_box="9 + 180 + 27 = 2 × 108"),
+         zh=dict(q_top="数一数<b>数字</b>", q_sub="一本书的页码是 1, 2, 3, …<br>印页码用的数字个数正好是页数的 2 倍。", q_box="? 页",
+                 a_top="<g>108</g> 页，不是 99", a_sub="1–9 页<b>少 9 个数字</b>。每个三位数页码多 1 个，<br>要 9 个：第 100 到 108 页。", a_box="9 + 180 + 27 = 2 × 108"),
+         xhs_title="页码用的数字是页数的2倍，书有几页？",
+         grade=4, grade_zh="四年级", ask_en="The pages of a book are numbered 1, 2, 3, and so on. Printing all the page numbers takes exactly twice as many digits as there are pages. How many pages does the book have? 📖", ask_zh="一本书的页码从1开始编：1、2、3……印完所有页码用的数字个数，正好是页数的2倍。这本书有几页？",
+         tags_zh="#数学思维 #小学数学 #页码问题 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 108, not 99! Pages 1 to 9 use 1 digit each, so they're 9 digits short of 2 per page. Pages 10 to 99 use exactly 2 each. Every 3-digit page uses 1 extra, so it takes 9 of them to make up the gap: pages 100 to 108. Check: 9 + 180 + 27 = 216 = 2 × 108.",
+         ans_zh="答案：108页，不是99！1到9页每页1个数字，比每页2个少了9个。10到99页正好每页2个。每个三位数页码多用1个，要9个才能补上：第100到108页。验算：9 + 180 + 27 = 216 = 2 × 108。"),
+    dict(slug="46-points-25-away", fig=fig_circle25, video="2026-11-18-points-25-from-origin", answer="20", trap="12", trap_zh="12",
+         title="A circle of radius 25 around (0, 0): how many whole-number points are on it?",
+         check=lambda: sum(1 for x in range(-25, 26) for y in range(-25, 26) if x * x + y * y == 625) == 20
+                        and sum(1 for x in range(-25, 26) for y in range(-25, 26) if x * x + y * y == 625 and 7 not in (abs(x), abs(y))) == 12,
+         why="the 4 points on the axes plus the 8 from 15-20-25, missing 7-24-25",
+         en=dict(q_top="Points on the <b>circle</b>.", q_sub="Radius 25, centered at (0, 0). How many points<br>with whole-number x and y are exactly on it?", q_box="? points",
+                 a_top="<g>20</g>, not 12", a_sub="Not just 15-20-25 (3-4-5 times 5):<br><b>7-24-25</b> works too. 4 + 8 + 8.", a_box="4 + 8 + 8 = 20"),
+         zh=dict(q_top="圆上的<b>整数点</b>", q_sub="以 (0, 0) 为圆心、半径 25 画圆。<br>横、纵坐标都是整数的点，有几个正好在圆上？", q_box="? 个",
+                 a_top="<g>20</g> 个，不是 12", a_sub="不只是 15-20-25（3-4-5 放大 5 倍），<br><b>7-24-25</b> 也行。4 + 8 + 8。", a_box="4 + 8 + 8 = 20"),
+         xhs_title="半径25的圆上，有几个整数点？",
+         grade=8, grade_zh="八年级", ask_en="On graph paper, draw a circle of radius 25 centered at (0, 0). How many points with whole-number coordinates, like (25, 0), lie exactly on the circle? ⭕", ask_zh="在坐标纸上以 (0, 0) 为圆心画一个半径25的圆。横、纵坐标都是整数的点（比如 (25, 0)），有几个正好在圆上？",
+         tags_zh="#数学思维 #初中数学 #勾股定理 #一起来烧脑 #亲子数学",
+         ans_en="Answer: 20, not 12! There are 4 on the axes, like (25, 0). Then 15² + 20² = 25² (the 3-4-5 triangle, times 5) gives 8 more: (±15, ±20) and (±20, ±15). Most people stop there, but 7² + 24² = 625 too: 8 more, like (7, 24). 4 + 8 + 8 = 20.",
+         ans_zh="答案：20个，不是12！坐标轴上4个，比如 (25, 0)。15² + 20² = 25²（3-4-5 放大5倍）再给8个：(±15, ±20) 和 (±20, ±15)。很多人到这里就停了，但 7² + 24² = 625 也成立：再8个，比如 (7, 24)。4 + 8 + 8 = 20。"),
 ]
 
 
@@ -1407,8 +1798,9 @@ def texts(post):
     the grade + "try it on your kids" turns them into sharers to the families Vantee is for)."""
     g = ordinal(post["grade"])
     a = "An" if g[0] in "8" or g.startswith("11") else "A"
+    first = ". Answer video in the first comment" if video_url(post) else ""
     return dict(
-        fb=f"{a} {g}-grade math question most adults get wrong 🤔\n\n{post['ask_en']}\n\nComment your answer, then try it on your kids or grandkids 👇\n#math #puzzle #parenting #homeschool",
+        fb=f"{a} {g}-grade math question most adults get wrong 🤔\n\n{post['ask_en']}\n\nComment your answer, then try it on your kids or grandkids{first} 👇\n#math #puzzle #parenting #homeschool",
         yt=f"{g}-grade math, and most adults get it wrong: {post['ask_en']} Comment your answer, then try it on your kids. Solution tomorrow 👇",
         xhs=f"{post['grade_zh']}的数学题，很多大人都答错。\n{post['ask_zh']}\n先别看评论，把答案写下来 👇\n再拿去考考家里的孩子，看谁先答对。\n明天公布答案。\n{post['tags_zh']}",
         ans_en=post["ans_en"] + "\nTry it on your kids or grandkids tonight. Did they get it?\nMore \"looks easy, isn't\" math every week: follow the page / subscribe.",
@@ -1441,12 +1833,16 @@ def fb_link(post):
 
 
 def fb_video_comment(post, url):
-    """Day-2 Facebook comment when the post has an answer video: the link FIRST and no answer, so the answer is a
-    reason to click (with the answer in the comment, readers get it and leave). "A shortcut": every explainer's
-    Solution 2 is one (box trick, corner trick, ...); reword if a linked video has no shortcut solution."""
-    return (f"🎬 Watch the answer, plus a shortcut most people never see (no sign-up needed) 👉 {url}\n\n"
-            f"Most people say {post['trap']}. It's not {post['trap']}! Did you get it? 🤔")
+    """Day-1 Facebook first comment (pinned) when the post has an answer video: the link and no answer, so the answer
+    is a reason to click. "A shortcut": every explainer's Solution 2 is one (box trick, corner trick, ...); reword if a
+    linked video has no shortcut solution."""
+    return f"Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 {url}"
 
+
+
+def first_comment(post):
+    url = video_url(post)
+    return f"\n**Facebook first comment**: post it right after the question, then pin it (text only, no answer):\n{quote(fb_video_comment(post, url))}\n" if url else ""
 
 
 def quote(s):
@@ -1459,9 +1855,8 @@ def video_block(post):
 
 
 def day2_en(post, x):
-    if url := video_url(post):
-        return f"""**Facebook**: comment on your own post (text only, no answer card: the video gives the answer):
-{quote(fb_video_comment(post, url))}
+    if video_url(post):
+        return f"""**Facebook**: nothing (the first comment already links the answer video).
 
 **YouTube**: reply to your own post (or edit it) with `answer-en.png`:
 {quote(x['ans_en'])}"""
@@ -1485,11 +1880,11 @@ Answer: **{post['answer']}**. Trap: **{post['trap']}** ({post['why']}).
 Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu.{gif_note} Re-render: `python3 posts/cards.py {post['slug'][:2]}`.
 
-## Day 1: post the question (no answer, no link)
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
 
 **Facebook Page** (photo post, `question-en.png`):
 {quote(x['fb'])}
-
+{first_comment(post)}
 **YouTube Posts** (image post, `question-en.png`):
 {quote(x['yt'])}
 

@@ -592,7 +592,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => 
 
 // ================================================================= thumbnail: the pool, two swimmers, no answer
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={[<span key="a">Only <span style={{ color: ERR }}>6</span></span>, <span key="b">meetings?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={[<span key="a">How many</span>, <span key="b" style={{ color: ERR }}>meetings?</span>]}>
     <svg viewBox="0 0 680 600" style={{ width: '100%', height: '100%' }}>
       <rect x={30} y={230} width={620} height={150} rx={8} fill={WATER} stroke={WATER_EDGE} strokeWidth={6} />
       <rect x={14} y={222} width={16} height={166} rx={4} fill="#4a5060" />

@@ -833,7 +833,7 @@ export const Thumb: React.FC = () => {
   const cy = 340;
   const r = 175;
   return (
-    <ThumbFrame chip="AMC 8 Practice" lines={['Stop at', <span key="x" style={{ color: RED }}>5?</span>]}>
+    <ThumbFrame chip="AMC 8 Practice" lines={['North', <span key="x" style={{ color: RED }}>again?</span>]}>
       <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
         <circle cx={cx} cy={cy} r={r} fill={C.card} stroke={C.line} strokeWidth={10} />
         <Arc cx={cx} cy={cy} r={r * 0.62} a0={0} a1={180} color={VIO} w={14} o={0.55} />

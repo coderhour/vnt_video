@@ -783,7 +783,7 @@ export const Thumb: React.FC = () => (
       <PathRow name="Tim" cy={380} xs={[100, 560]} texts={['?.??', '?']} a={[undefined, undefined]} arr={[undefined]} chipX={-999} masks={[true, true]} w={150} h={100} size={52} />
       <NChip cx={100} cy={55} name="Jan" />
       <NChip cx={100} cy={285} name="Tim" />
-      <Txt x={330} y={265} size={90} weight={900}>≠ <span style={{ color: RED }}>?</span></Txt>
+      <Txt x={330} y={265} size={90} weight={900}><span style={{ color: RED }}>=</span> ?</Txt>
     </div>
   </ThumbFrame>
 );

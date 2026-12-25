@@ -580,9 +580,9 @@ const SCENES: Record<string, SceneComponent> = {
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8-style · Level 4" /> : null;
 
-// YouTube thumbnail (`<slug>-thumb`, render.sh → poster.jpg): the trap + page tiles 1, 2, 3, 4, … ? and the digits rule, no answer.
+// YouTube thumbnail (`<slug>-thumb`, render.sh → poster.jpg): the question + page tiles 1, 2, 3, 4, … ? and the digits rule, no answer.
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={["Think it's", <span style={{ color: C.red }}>99?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={['How many', <span key="p" style={{ color: C.red }}>pages?</span>]}>
     <svg viewBox="0 0 680 640" style={{ width: '100%', height: '100%' }}>
       {[1, 2, 3, 4].map((p, i) => (
         <Page key={p} p={p} x={95 + i * 163} y={110} s={2} />

@@ -969,7 +969,7 @@ export const Thumb: React.FC = () => {
   const g: Geo = { A: [X(160), Y(563)], B: [X(732), Y(563)], C: [X(732), Y(220)], D: [X(160), Y(220)], E: [X(732), Y(340)], F: [X(475), Y(220)] };
   const lab = (p: Pt, t: string, c: string, size = 64) => <text x={X(p[0])} y={Y(p[1])} fontSize={size} fontWeight={900} fill={c} textAnchor="middle" dominantBaseline="central" fontFamily="Nunito, sans-serif">{t}</text>;
   return (
-    <ThumbFrame chip="AMC 8 Practice" lines={[<span key="n" style={{ color: RED }}>NOT</span>, '15+12+9']}>
+    <ThumbFrame chip="AMC 8 Practice" lines={['Middle', <span key="n" style={{ color: RED }}>triangle?</span>]}>
       <svg width={W + 40} height={H + 40} viewBox={`0 0 ${W + 40} ${H + 40}`}>
         <polygon points={ps([g.A, g.B, g.C, g.D])} fill="#fff" />
         <polygon points={ps(triOf(g, 'aef'))} fill={GREY} />

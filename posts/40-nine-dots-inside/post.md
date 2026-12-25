@@ -1,0 +1,62 @@
+# #40 · A tilted square on dot paper with 9 dots inside: what's its area?
+
+Answer: **10**. Trap: **9** (one square unit per dot inside, which forgets the dots on the corners).
+
+**Answer video on vantee.ai** (no login; tracked as this post's Facebook link):
+> https://vantee.ai/fb/40-tilted-square-9-dots
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts;
+`question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 40`.
+
+## Day 1: post the question (no answer; the only link is the Facebook first comment)
+
+**Facebook Page** (photo post, `question-en.png`):
+> A 6th-grade math question most adults get wrong 🤔
+>
+> The dots are 1 unit apart. A tilted square has its corners on four of the dots, and exactly 9 dots are inside it. What is its area? 🔲
+>
+> Comment your answer, then try it on your kids or grandkids. Answer video in the first comment 👇
+> #math #puzzle #parenting #homeschool
+
+**Facebook first comment**: post it right after the question, then pin it (text only, no answer):
+> Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/40-tilted-square-9-dots
+
+**YouTube Posts** (image post, `question-en.png`):
+> 6th-grade math, and most adults get it wrong: The dots are 1 unit apart. A tilted square has its corners on four of the dots, and exactly 9 dots are inside it. What is its area? 🔲 Comment your answer, then try it on your kids. Solution tomorrow 👇
+
+**Xiaohongshu** (image note, `question-zh.png`), title:
+> 斜着的正方形里有9个点，面积是多少？
+
+Text:
+> 六年级的数学题，很多大人都答错。
+> 点阵中相邻两点相距1。一个斜着的正方形四个角都在点上，里面正好有9个点。这个正方形的面积是多少？
+> 先别看评论，把答案写下来 👇
+> 再拿去考考家里的孩子，看谁先答对。
+> 明天公布答案。
+> #数学思维 #小学数学 #面积 #一起来烧脑 #亲子数学
+
+Don't reply "wrong" to anyone on day 1: the argument in the comments is what spreads the post.
+
+## Day 2: the answer
+
+**Facebook**: nothing (the first comment already links the answer video).
+
+**YouTube**: reply to your own post (or edit it) with `answer-en.png`:
+> Answer: 10, not 9! Nine dots inside doesn't mean 9 square units. Draw the 4 × 4 box around the tilted square: area 16. Cut off the 4 corner triangles, each 1 by 3, so 1.5 each: 16 − 6 = 10. (Pick's rule agrees: 9 inside, plus half of the 4 corner dots, minus 1 = 10.)
+> Try it on your kids or grandkids tonight. Did they get it?
+> More "looks easy, isn't" math every week: follow the page / subscribe.
+
+**Xiaohongshu**: add a comment with `answer-zh.png` and pin it:
+> 答案：10，不是9！里面有9个点，不等于面积是9。在斜正方形外面画一个4 × 4的大正方形，面积16；减去四个角上的三角形，每个是1 × 3的一半，1.5：16 − 6 = 10。（皮克定理也一样：里面9个点 + 4个角上的点的一半 − 1 = 10。）
+> 今晚考考家里的孩子，看看他们能不能答对！
+
+## What to note after 48 hours
+
+| Platform | Views | Likes | Comments | Comments ÷ likes | Share of comments saying 9 |
+|---|---|---|---|---|---|
+| Facebook | | | | | |
+| YouTube Posts | | | | | |
+| Xiaohongshu | | | | | |
+
+Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
+Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.
