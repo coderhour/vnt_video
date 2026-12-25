@@ -1,0 +1,200 @@
+{
+ "title": "Same Number, 12 Zeros or 47? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the question. n factorial means one times two times three, all the way up to n.": "Here's the question. n! means 1 × 2 × 3, all the way up to n.",
+  "What is the smallest base b, from two up, for which fifty factorial,": "What is the smallest base b, from 2 up, for which 50!,",
+  "Choice A: seven. B: twenty-five. C: twenty-seven. D: fifty-four. E: sixty-four.": "Choice A: 7. B: 25. C: 27. D: 54. E: 64.",
+  "Our giant number is fifty factorial. Base ten gives it twelve zeros, and base two gives it forty-seven.": "Our giant number is 50!. Base 10 gives it 12 zeros, and base 2 gives it 47.",
+  "Welcome back! Six hundred is six times ten times ten. Two tens come out, so it ends in two zeros.": "Welcome back! 600 = 6 × 10 × 10. Two tens come out, so it ends in two zeros.",
+  "Test it: twelve is three times two times two. In base two, that's one, one, zero, zero. Two zeros!": "Test it: 12 = 3 × 2 × 2. In base 2, that's 1100. Two zeros!",
+  "So we want a b that comes out of fifty factorial exactly seven times.": "So we want a b that comes out of 50! exactly 7 times.",
+  "Every base is built from primes. So let's count the primes inside fifty factorial.": "Every base is built from primes. So let's count the primes inside 50!.",
+  "Ten multiples of five give one five each. Twenty-five and fifty give a second one. That's twelve fives.": "Ten multiples of 5 give one 5 each. 25 and 50 give a second one. That's twelve 5s.",
+  "Threes work the same way: sixteen, plus five from multiples of nine, plus one from twenty-seven. Twenty-two threes.": "3s work the same way: 16, plus 5 from multiples of 9, plus 1 from 27. Twenty‑two 3s.",
+  "For the twos, keep halving fifty and rounding down: twenty-five, twelve, six, three, one. Forty-seven twos.": "For the 2s, keep halving 50 and rounding down: 25, 12, 6, 3, 1. Forty-seven 2s.",
+  "Seven multiples of seven give one seven each, and forty-nine gives an extra. Eight sevens!": "Seven multiples of 7 give one 7 each, and 49 gives an extra. Eight 7s!",
+  "The prime eleven shows up four times, and bigger primes three times at most.": "The prime 11 shows up 4 times, and bigger primes 3 times at most.",
+  "Walk up from base two. A prime of eleven or more in the base means four zeros at most. Cross those out!": "Walk up from base 2. A prime of 11 or more in the base means 4 zeros at most. Cross those out!",
+  "Bases seven, fourteen and twenty-one use one seven per zero. The sevens run out first: eight zeros.": "Bases 7, 14 and 21 use one 7 per zero. The 7s run out first: 8 zeros.",
+  "Bases five, ten, fifteen and twenty use one five per zero. That's twelve zeros.": "Bases 5, 10, 15 and 20 use one 5 per zero. That's 12 zeros.",
+  "Twenty-five uses TWO fives per zero. Twelve fives make only six pairs. Six zeros, too few!": "25 uses TWO 5s per zero. Twelve 5s make only 6 pairs. 6 zeros, too few!",
+  "Base eighteen needs two threes per zero. Twenty-two threes make eleven pairs, so eleven zeros.": "Base 18 needs two 3s per zero. Twenty‑two 3s make 11 pairs, so 11 zeros.",
+  "Next is base twenty-seven. That's three times three times three, so it uses three threes per zero.": "Next is base 27. That's 3 × 3 × 3, so it uses three 3s per zero.",
+  "Twenty-two threes make seven full groups, with one three left over.": "Twenty‑two 3s make 7 full groups, with one 3 left over.",
+  "There are plenty of twos. But the threes make only seven groups, so fifty-four gets seven zeros.": "There are plenty of 2s. But the 3s make only 7 groups, so 54 gets 7 zeros.",
+  "Now ask each prime: which group size makes exactly seven groups?": "Now ask each prime: which group size makes exactly 7 groups?",
+  "Forty-seven twos in groups of five make nine. In groups of six, they make seven. That's base sixty-four.": "Forty-seven 2s in groups of 5 make 9. In groups of 6, they make 7. That's base 64.",
+  "Twenty-two threes in groups of three make seven. That's base twenty-seven.": "Twenty‑two 3s in groups of 3 make 7. That's base 27.",
+  "Fives make twelve groups, then six. Sevens make eight, then four. They both skip seven!": "5s make 12 groups, then 6. 7s make 8, then 4. They both skip 7!",
+  "Choice A: seven. There are seven multiples of seven, but forty-nine hides an extra seven. That's eight zeros.": "Choice A: 7. There are 7 multiples of 7, but 49 hides an extra 7. That's 8 zeros.",
+  "Choice B: twenty-five. Seven zeros would need fourteen fives. We only have twelve.": "Choice B: 25. Seven zeros would need fourteen 5s. We only have 12.",
+  "Choice E: sixty-four. It gets seven zeros too, but it only looks at twos. The threes do better!": "Choice E: 64. It gets 7 zeros too, but it only looks at 2s. The 3s do better!",
+  "Your turn! This time, the number is thirty factorial.": "Your turn! This time, the number is 30!.",
+  "Thirty factorial holds twenty-six twos, fourteen threes, seven fives and four sevens.": "30! holds twenty-six 2s, fourteen 3s, seven 5s and four 7s.",
+  "For three groups, take the twos seven at a time. That's base one hundred twenty-eight.": "For 3 groups, take the 2s seven at a time. That's base 128.",
+  "Take the threes four at a time. That's base eighty-one.": "Take the 3s four at a time. That's base 81.",
+  "Sevens make four groups, or two. Bigger primes make two at most. No help there.": "7s make 4 groups, or 2. Bigger primes make 2 at most. No help there.",
+  "Take the fives two at a time: three pairs, and one five left over.": "Take the 5s two at a time: 3 pairs, and one 5 left over.",
+  "People use base ten. Computers use base two.": "People use base 10. Computers use base 2.",
+  "One giant number: twelve zeros, or forty-seven!": "One giant number: 12 zeros, or 47!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "People use base ten. Computers use base two.",
+    "One giant number: twelve zeros, or forty-seven!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.4,
+   "lines": [
+    "Here's the question. n factorial means one times two times three, all the way up to n.",
+    "What is the smallest base b, from two up, for which fifty factorial,",
+    "written in base b, ends in exactly seven zeros?",
+    "Choice A: seven. B: twenty-five. C: twenty-seven. D: fifty-four. E: sixty-four.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Our giant number is fifty factorial. Base ten gives it twelve zeros, and base two gives it forty-seven.",
+    "We want a base that gives exactly seven. Not six, not eight.",
+    "And if several bases do that, we want the smallest one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-idea",
+   "chapter": "Solution 1: walk up the bases",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Six hundred is six times ten times ten. Two tens come out, so it ends in two zeros.",
+    "Any base b works the same way. Each b you can pull out puts one more zero at the end.",
+    "Test it: twelve is three times two times two. In base two, that's one, one, zero, zero. Two zeros!",
+    "So we want a b that comes out of fifty factorial exactly seven times."
+   ]
+  },
+  {
+   "id": "sol1-supply",
+   "hold": 0.6,
+   "lines": [
+    "Every base is built from primes. So let's count the primes inside fifty factorial.",
+    "Ten multiples of five give one five each. Twenty-five and fifty give a second one. That's twelve fives.",
+    "Threes work the same way: sixteen, plus five from multiples of nine, plus one from twenty-seven. Twenty-two threes.",
+    "For the twos, keep halving fifty and rounding down: twenty-five, twelve, six, three, one. Forty-seven twos.",
+    "Seven multiples of seven give one seven each, and forty-nine gives an extra. Eight sevens!",
+    "The prime eleven shows up four times, and bigger primes three times at most."
+   ]
+  },
+  {
+   "id": "sol1-walk",
+   "hold": 0.6,
+   "lines": [
+    "Walk up from base two. A prime of eleven or more in the base means four zeros at most. Cross those out!",
+    "Bases seven, fourteen and twenty-one use one seven per zero. The sevens run out first: eight zeros.",
+    "Bases five, ten, fifteen and twenty use one five per zero. That's twelve zeros.",
+    "Twenty-five uses TWO fives per zero. Twelve fives make only six pairs. Six zeros, too few!",
+    "The other ten bases use only twos and threes. How few zeros can they get?",
+    "Base eighteen needs two threes per zero. Twenty-two threes make eleven pairs, so eleven zeros.",
+    "Check the rest the same way, and none goes below eleven. All too many!"
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1,
+   "lines": [
+    "Next is base twenty-seven. That's three times three times three, so it uses three threes per zero.",
+    "Twenty-two threes make seven full groups, with one three left over.",
+    "Exactly seven zeros! The smallest base is <short pause> twenty-seven. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2-idea",
+   "chapter": "Solution 2: keep the scarce piece",
+   "hold": 0.6,
+   "lines": [
+    "Can we skip all that crossing out? Look at base fifty-four. It's two times twenty-seven.",
+    "There are plenty of twos. But the threes make only seven groups, so fifty-four gets seven zeros.",
+    "The two never mattered! Drop it, and base twenty-seven still gets seven zeros.",
+    "That works for any base. Keep only the prime piece that runs out first.",
+    "You get the same zeros, and the base never gets bigger.",
+    "So the smallest base must be ONE prime, multiplied by itself some number of times."
+   ]
+  },
+  {
+   "id": "sol2-list",
+   "hold": 0.8,
+   "lines": [
+    "Now ask each prime: which group size makes exactly seven groups?",
+    "Forty-seven twos in groups of five make nine. In groups of six, they make seven. That's base sixty-four.",
+    "Twenty-two threes in groups of three make seven. That's base twenty-seven.",
+    "Fives make twelve groups, then six. Sevens make eight, then four. They both skip seven!",
+    "Sixty-four or twenty-seven? The smaller one wins: twenty-seven again!",
+    "Walk up one base at a time when the list is short. Use the scarce piece when it gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A: seven. There are seven multiples of seven, but forty-nine hides an extra seven. That's eight zeros.",
+    "Choice B: twenty-five. Seven zeros would need fourteen fives. We only have twelve.",
+    "Choice D: fifty-four. It does end in seven zeros, but it's twice as big as it needs to be.",
+    "Choice E: sixty-four. It gets seven zeros too, but it only looks at twos. The threes do better!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! This time, the number is thirty factorial.",
+    "What is the smallest base in which it ends in exactly three zeros?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and count your primes first!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.2,
+   "lines": [
+    "Thirty factorial holds twenty-six twos, fourteen threes, seven fives and four sevens.",
+    "For three groups, take the twos seven at a time. That's base one hundred twenty-eight.",
+    "Take the threes four at a time. That's base eighty-one.",
+    "Sevens make four groups, or two. Bigger primes make two at most. No help there.",
+    "Take the fives two at a time: three pairs, and one five left over.",
+    "So the smallest base is <short pause> twenty-five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Zeros at the end count how many times the base comes out.",
+    "Split the base into primes. The one that runs out first decides.",
+    "Keep that pencil moving!"
+   ]
+  }
+ ]
+}

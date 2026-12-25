@@ -1,0 +1,218 @@
+{
+ "title": "The Decimal Tape | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "A printer prints a decimal, one digit at a time.",
+    "Will the paper stop, or will it roll forever?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "The printer gets one over n, plus one over n plus two.",
+    "Here n is a whole number from one to one thousand.",
+    "For how many of those numbers is the sum a terminating decimal? That means its digits stop.",
+    "The choices are one, two, three, four and five.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's test n equals three. One over three plus one over five is eight over fifteen.",
+    "That's zero point five three three three, and so on. The paper never stops, so three doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-stop",
+   "chapter": "Solution 1: Friendly numbers",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, when does a decimal stop?",
+    "Stopping means we can write it over ten, or one hundred, or one thousand, and so on.",
+    "Those numbers are built from twos and fives only.",
+    "So simplify the fraction first. If its bottom has only twos and fives, the decimal stops.",
+    "Any other prime left in the bottom, like three or seven, makes it run forever."
+   ]
+  },
+  {
+   "id": "sol1-surprise",
+   "hold": 0.6,
+   "lines": [
+    "Now a surprise. One over three runs forever, and so does one over six.",
+    "But add them, and you get exactly one over two. The three disappears!",
+    "Could a bad prime disappear in our sum too? Let's check."
+   ]
+  },
+  {
+   "id": "sol1-stuck",
+   "hold": 0.6,
+   "lines": [
+    "Our sum has n plus n plus two on top, and n times n plus two on the bottom.",
+    "Say three divides one of the two numbers, n or n plus two.",
+    "Multiples of three are three apart. Ours are only two apart, so three can't divide both.",
+    "The top adds one multiple of three and one number that isn't. So three doesn't divide the top.",
+    "Nothing on top can cancel that three. It's stuck, and the paper rolls forever.",
+    "Seven, eleven and every bigger prime are stuck for the same reason."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.8,
+   "lines": [
+    "So n and n plus two must both be friendly: built from only twos and fives.",
+    "Let's make a list. Start with one, and keep doubling: two, four, eight, sixteen, and on.",
+    "Do the same from five, from twenty-five, from one hundred twenty-five, and from six hundred twenty-five.",
+    "Now put them in order, and look for two that are exactly two apart.",
+    "Two and four work. Eight and ten work.",
+    "After ten, every gap is three or more. Even one hundred twenty-five and one hundred twenty-eight just miss."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Check n equals two: one over two plus one over four is zero point seven five.",
+    "Check n equals eight: one over eight plus one over ten is zero point two two five.",
+    "Two numbers work, so the answer is choice B!"
+   ]
+  },
+  {
+   "id": "sol2-odd",
+   "chapter": "Solution 2: Odd or even",
+   "hold": 0.6,
+   "lines": [
+    "Can we skip the long list? Yes! Let's split into odd and even.",
+    "If n is odd, then n plus two is odd as well. So neither one has any twos.",
+    "Both must be one, five, twenty-five, one hundred twenty-five, or six hundred twenty-five.",
+    "No two of those are two apart. So odd numbers give nothing."
+   ]
+  },
+  {
+   "id": "sol2-even",
+   "hold": 1.0,
+   "lines": [
+    "If n is even, cut both numbers in half. Now they're next-door neighbors!",
+    "One neighbor is odd, so it must be one, five, twenty-five, or one hundred twenty-five.",
+    "Six hundred twenty-five is too big, because our halves stop at five hundred one.",
+    "Next to one is two. That pair works. Next to five is four, and that works. But six has a three.",
+    "Next to twenty-five are twenty-four and twenty-six. They hide a three and a thirteen.",
+    "Next to one hundred twenty-five are one hundred twenty-four and one hundred twenty-six. They hide a thirty-one and a seven.",
+    "Double the two good pairs: two and four, eight and ten. Same answer, choice B.",
+    "Pick the list when it's short. Pick odd or even when the numbers get huge."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, one, is what you'd get if you found n equals two and stopped looking.",
+    "Choice C, three, is what you'd get if you also let in n equals one. But one over three never stops.",
+    "Choice D, four, also counts the pairs one and two, and four and five. Those are only one apart.",
+    "Choice E, five, counts the friendly one-digit numbers: one, two, four, five and eight. It forgets to check n plus two."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the printer gets one over n, plus one over n plus four.",
+    "Again, n goes from one to one thousand. For how many n does the paper stop?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause here, and hunt for friendly pairs that are four apart!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Bad primes are still stuck: only a two can divide both numbers. So we need friendly pairs, four apart.",
+    "For odd numbers, one and five are four apart. That works!",
+    "For even numbers, cut in half. We get friendly pairs two apart, and we already know those!",
+    "Double them: four and eight, sixteen and twenty. So the answer is three!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "Will a decimal stop? Simplify, then look for primes other than two and five in the bottom.",
+    "And before you trust a prime to stay there, check whether the top can cancel it.",
+    "Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "The printer gets one over n, plus one over n plus two.": "The printer gets 1/n + 1/(n + 2).",
+  "Here n is a whole number from one to one thousand.": "Here n is a whole number from 1 to 1000.",
+  "The choices are one, two, three, four and five.": "The choices are 1, 2, 3, 4 and 5.",
+  "Let's test n equals three. One over three plus one over five is eight over fifteen.": "Let's test n = 3. 1/3 + 1/5 = 8/15.",
+  "That's zero point five three three three, and so on. The paper never stops, so three doesn't count.": "That's 0.5333… The paper never stops, so n = 3 doesn't count.",
+  "Stopping means we can write it over ten, or one hundred, or one thousand, and so on.": "Stopping means we can write it over 10, or 100, or 1000, and so on.",
+  "Any other prime left in the bottom, like three or seven, makes it run forever.": "Any other prime left in the bottom, like 3 or 7, makes it run forever.",
+  "Now a surprise. One over three runs forever, and so does one over six.": "Now a surprise. 1/3 runs forever, and so does 1/6.",
+  "But add them, and you get exactly one over two. The three disappears!": "But add them, and you get exactly 1/2. The 3 disappears!",
+  "Our sum has n plus n plus two on top, and n times n plus two on the bottom.": "Our sum has n + (n + 2) on top, and n × (n + 2) on the bottom.",
+  "Say three divides one of the two numbers, n or n plus two.": "Say 3 divides one of the two numbers, n or n + 2.",
+  "Multiples of three are three apart. Ours are only two apart, so three can't divide both.": "Multiples of 3 are 3 apart. Ours are only 2 apart, so 3 can't divide both.",
+  "The top adds one multiple of three and one number that isn't. So three doesn't divide the top.": "The top adds one multiple of 3 and one number that isn't. So 3 doesn't divide the top.",
+  "Nothing on top can cancel that three. It's stuck, and the paper rolls forever.": "Nothing on top can cancel that 3. It's stuck, and the paper rolls forever.",
+  "Seven, eleven and every bigger prime are stuck for the same reason.": "7, 11 and every bigger prime are stuck for the same reason.",
+  "So n and n plus two must both be friendly: built from only twos and fives.": "So n and n + 2 must both be friendly: built from only 2s and 5s.",
+  "Let's make a list. Start with one, and keep doubling: two, four, eight, sixteen, and on.": "Let's make a list. Start with 1, and keep doubling: 2, 4, 8, 16, and on.",
+  "Do the same from five, from twenty-five, from one hundred twenty-five, and from six hundred twenty-five.": "Do the same from 5, from 25, from 125, and from 625.",
+  "Now put them in order, and look for two that are exactly two apart.": "Now put them in order, and look for two that are exactly 2 apart.",
+  "Two and four work. Eight and ten work.": "2 and 4 work. 8 and 10 work.",
+  "After ten, every gap is three or more. Even one hundred twenty-five and one hundred twenty-eight just miss.": "After 10, every gap is 3 or more. Even 125 and 128 just miss.",
+  "Check n equals two: one over two plus one over four is zero point seven five.": "Check n = 2: 1/2 + 1/4 = 0.75.",
+  "Check n equals eight: one over eight plus one over ten is zero point two two five.": "Check n = 8: 1/8 + 1/10 = 0.225.",
+  "Two numbers work, so the answer is choice B!": "2 numbers work, so the answer is choice B!",
+  "If n is odd, then n plus two is odd as well. So neither one has any twos.": "If n is odd, then n + 2 is odd as well. So neither one has any 2s.",
+  "Both must be one, five, twenty-five, one hundred twenty-five, or six hundred twenty-five.": "Both must be 1, 5, 25, 125 or 625.",
+  "No two of those are two apart. So odd numbers give nothing.": "No two of those are 2 apart. So odd numbers give nothing.",
+  "One neighbor is odd, so it must be one, five, twenty-five, or one hundred twenty-five.": "One neighbor is odd, so it must be 1, 5, 25 or 125.",
+  "Six hundred twenty-five is too big, because our halves stop at five hundred one.": "625 is too big, because our halves stop at 501.",
+  "Next to one is two. That pair works. Next to five is four, and that works. But six has a three.": "Next to 1 is 2. That pair works. Next to 5 is 4, and that works. But 6 has a 3.",
+  "Next to twenty-five are twenty-four and twenty-six. They hide a three and a thirteen.": "Next to 25 are 24 and 26. They hide a 3 and a 13.",
+  "Next to one hundred twenty-five are one hundred twenty-four and one hundred twenty-six. They hide a thirty-one and a seven.": "Next to 125 are 124 and 126. They hide a 31 and a 7.",
+  "Double the two good pairs: two and four, eight and ten. Same answer, choice B.": "Double the two good pairs: 2 and 4, 8 and 10. Same answer, choice B.",
+  "Choice A, one, is what you'd get if you found n equals two and stopped looking.": "Choice A, 1, is what you'd get if you found n = 2 and stopped looking.",
+  "Choice C, three, is what you'd get if you also let in n equals one. But one over three never stops.": "Choice C, 3, is what you'd get if you also let in n = 1. But 1/3 never stops.",
+  "Choice D, four, also counts the pairs one and two, and four and five. Those are only one apart.": "Choice D, 4, also counts the pairs (1, 2) and (4, 5). Those are only 1 apart.",
+  "Choice E, five, counts the friendly one-digit numbers: one, two, four, five and eight. It forgets to check n plus two.": "Choice E, 5, counts the friendly one-digit numbers: 1, 2, 4, 5, 8. It forgets to check n + 2.",
+  "Your turn! Now the printer gets one over n, plus one over n plus four.": "Your turn! Now the printer gets 1/n + 1/(n + 4).",
+  "Again, n goes from one to one thousand. For how many n does the paper stop?": "Again, n goes from 1 to 1000. For how many n does the paper stop?",
+  "Pause here, and hunt for friendly pairs that are four apart!": "Pause here, and hunt for friendly pairs that are 4 apart!",
+  "Bad primes are still stuck: only a two can divide both numbers. So we need friendly pairs, four apart.": "Bad primes are still stuck: 2 is the only prime that can divide both. So we need friendly pairs, 4 apart.",
+  "For odd numbers, one and five are four apart. That works!": "For odd numbers, 1 and 5 are 4 apart. That works!",
+  "For even numbers, cut in half. We get friendly pairs two apart, and we already know those!": "For even numbers, cut in half. We get friendly pairs 2 apart, and we already know those!",
+  "Double them: four and eight, sixteen and twenty. So the answer is three!": "Double them: 4 and 8, 16 and 20. So the answer is 3!",
+  "Will a decimal stop? Simplify, then look for primes other than two and five in the bottom.": "Will a decimal stop? Simplify, then look for primes other than 2 and 5 in the bottom."
+ }
+}

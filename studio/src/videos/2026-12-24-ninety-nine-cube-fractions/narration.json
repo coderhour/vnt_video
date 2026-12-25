@@ -1,0 +1,216 @@
+{
+ "title": "Ninety-Nine Cube Fractions | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "Multiply ninety-nine fractions, every one less than one.",
+    "Is the product above or below one half? Guess first!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Each fraction is k cubed minus one, over k cubed plus one.",
+    "k runs from two to one hundred, and we multiply them all. What is the product?",
+    "Choice A is two over three. The other four choices all sit over five thousand fifty.",
+    "Their tops all start with thirty-three, and end in sixty-seven, seventy-one, seventy-three or seventy-seven.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "That big symbol is a capital pi. It means multiply, for every k from two to one hundred.",
+    "When k is two, we get seven over nine. When k is three, twenty-six over twenty-eight. And so on!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-factor",
+   "chapter": "Solution 1: Two chains",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Multiplying ninety-nine fractions by hand takes ages. Our strategy: factor, then cancel.",
+    "k cubed minus one is k minus one, times k squared plus k plus one.",
+    "Check it by multiplying. The k squared terms cancel, and so do the k terms.",
+    "In the same way, k cubed plus one is k plus one, times k squared minus k plus one.",
+    "Let's test k equals four. Sixty-three is three times twenty-one. Sixty-five is five times thirteen."
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "hold": 0.6,
+   "lines": [
+    "So each fraction splits into two parts. The first part is k minus one, over k plus one.",
+    "The second part is k squared plus k plus one, over k squared minus k plus one.",
+    "Order doesn't change a product. So let's multiply all the first parts, then all the second parts."
+   ]
+  },
+  {
+   "id": "sol1-chain1",
+   "hold": 0.8,
+   "lines": [
+    "Here's the first chain: one over three, two over four, three over five, up to ninety-nine over one hundred one.",
+    "Three is on the bottom, and on top again two fractions later. Cancel! Four does the same.",
+    "On top, only one and two have no partner. On the bottom, only one hundred and one hundred one.",
+    "That leaves two over ten thousand one hundred, which is one over five thousand fifty."
+   ]
+  },
+  {
+   "id": "sol1-chain2",
+   "hold": 0.8,
+   "lines": [
+    "Now the second chain. Let's put in k equals two, three, four and five.",
+    "We get seven over three, thirteen over seven, twenty-one over thirteen, and thirty-one over twenty-one.",
+    "Look! Each top is the next bottom. But does that keep going?",
+    "The next bottom uses k plus one. Square it, subtract k plus one, then add one.",
+    "That's k squared plus two k plus one, then minus k, minus one, plus one.",
+    "It tidies up to k squared plus k plus one. Exactly this fraction's top! So the pattern never breaks.",
+    "Only the first bottom, three, and the last top survive.",
+    "The final top number is one hundred squared, plus one hundred, plus one. That's ten thousand one hundred one.",
+    "Divide by three, and this chain is three thousand three hundred sixty-seven."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Now multiply the two chains: one over five thousand fifty, times three thousand three hundred sixty-seven.",
+    "The product is three thousand three hundred sixty-seven over five thousand fifty. That's choice B!",
+    "It's about two-thirds, so it's above one half. Did you guess right?"
+   ]
+  },
+  {
+   "id": "sol2-small",
+   "chapter": "Solution 2: Start small",
+   "hold": 0.8,
+   "lines": [
+    "Another strategy: start small. Multiply just a few fractions, and watch the answers.",
+    "After k equals two, the product is seven over nine. After three, it's thirteen over eighteen.",
+    "After four, it's seven over ten. After five, it's thirty-one over forty-five.",
+    "They keep shrinking, and they stay above two-thirds. So let's pull two-thirds out of each one.",
+    "What's left is seven over six, thirteen over twelve, twenty-one over twenty, and thirty-one over thirty."
+   ]
+  },
+  {
+   "id": "sol2-finish",
+   "hold": 1.0,
+   "lines": [
+    "Each top is one more than its bottom. And six is two times three, twelve is three times four.",
+    "So for k equals one hundred, the bottom should be one hundred times one hundred one: ten thousand one hundred.",
+    "Two-thirds times ten thousand one hundred one, over ten thousand one hundred. That's choice B again!",
+    "A pattern alone isn't a proof, but our two chains are. Pick small cases when you want a quick check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, two over three, is very close. But our pattern says two-thirds, times a number just above one.",
+    "The product keeps getting closer to two-thirds, and it never lands on it.",
+    "Choices C, D and E have the right bottom, but the wrong top.",
+    "Undo the division by three. The top, times three, should be ten thousand one hundred one.",
+    "Choice C gives ten thousand one hundred thirteen. D and E are even bigger. A small slip in the final top number does that!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same fractions, but now k goes from three to nine.",
+    "Careful: the chains start and stop in new places. What's the product?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause here and see who survives in each chain!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The first chain runs from two over four to eight over ten.",
+    "Two and three survive on top, nine and ten on the bottom. Six over ninety is one over fifteen.",
+    "In the second chain, the first bottom is seven. The last top is eighty-one plus nine plus one, ninety-one.",
+    "Ninety-one over seven is thirteen. So the product is thirteen over fifteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "Cubes plus or minus one? Factor them, and look for two chains that cancel.",
+    "Then check who survives at each end.",
+    "Keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Is the product above or below one half? Guess first!": "Is the product above or below 1/2? Guess first!",
+  "Each fraction is k cubed minus one, over k cubed plus one.": "Each fraction is (k³ − 1)/(k³ + 1).",
+  "k runs from two to one hundred, and we multiply them all. What is the product?": "k runs from 2 to 100, and we multiply them all. What is the product?",
+  "Choice A is two over three. The other four choices all sit over five thousand fifty.": "Choice A is 2/3. The other four choices all sit over 5050.",
+  "Their tops all start with thirty-three, and end in sixty-seven, seventy-one, seventy-three or seventy-seven.": "Their tops all start with 33, and end in 67, 71, 73 or 77.",
+  "That big symbol is a capital pi. It means multiply, for every k from two to one hundred.": "That big symbol, ∏, is a capital pi. It means multiply, for every k from 2 to 100.",
+  "When k is two, we get seven over nine. When k is three, twenty-six over twenty-eight. And so on!": "When k = 2, we get 7/9. When k = 3, 26/28. And so on!",
+  "k cubed minus one is k minus one, times k squared plus k plus one.": "k³ − 1 = (k − 1)(k² + k + 1).",
+  "Check it by multiplying. The k squared terms cancel, and so do the k terms.": "Check it by multiplying. The k² terms cancel, and so do the k terms.",
+  "In the same way, k cubed plus one is k plus one, times k squared minus k plus one.": "In the same way, k³ + 1 = (k + 1)(k² − k + 1).",
+  "Let's test k equals four. Sixty-three is three times twenty-one. Sixty-five is five times thirteen.": "Let's test k = 4. 63 = 3 × 21. 65 = 5 × 13.",
+  "So each fraction splits into two parts. The first part is k minus one, over k plus one.": "So each fraction splits into two parts. The first part is (k − 1)/(k + 1).",
+  "The second part is k squared plus k plus one, over k squared minus k plus one.": "The second part is (k² + k + 1)/(k² − k + 1).",
+  "Here's the first chain: one over three, two over four, three over five, up to ninety-nine over one hundred one.": "Here's the first chain: 1/3, 2/4, 3/5, up to 99/101.",
+  "Three is on the bottom, and on top again two fractions later. Cancel! Four does the same.": "3 is on the bottom, and on top again two fractions later. Cancel! 4 does the same.",
+  "On top, only one and two have no partner. On the bottom, only one hundred and one hundred one.": "On top, only 1 and 2 have no partner. On the bottom, only 100 and 101.",
+  "That leaves two over ten thousand one hundred, which is one over five thousand fifty.": "That leaves 2/10100, which is 1/5050.",
+  "Now the second chain. Let's put in k equals two, three, four and five.": "Now the second chain. Let's put in k = 2, 3, 4 and 5.",
+  "We get seven over three, thirteen over seven, twenty-one over thirteen, and thirty-one over twenty-one.": "We get 7/3, 13/7, 21/13 and 31/21.",
+  "The next bottom uses k plus one. Square it, subtract k plus one, then add one.": "The next bottom uses k + 1. Square it, subtract k + 1, then add 1.",
+  "That's k squared plus two k plus one, then minus k, minus one, plus one.": "That's k² + 2k + 1, then − k − 1 + 1.",
+  "It tidies up to k squared plus k plus one. Exactly this fraction's top! So the pattern never breaks.": "It tidies up to k² + k + 1. Exactly this fraction's top! So the pattern never breaks.",
+  "Only the first bottom, three, and the last top survive.": "Only the first bottom, 3, and the last top survive.",
+  "The final top number is one hundred squared, plus one hundred, plus one. That's ten thousand one hundred one.": "The final top number is 100² + 100 + 1 = 10101.",
+  "Divide by three, and this chain is three thousand three hundred sixty-seven.": "Divide by 3, and this chain is 3367.",
+  "Now multiply the two chains: one over five thousand fifty, times three thousand three hundred sixty-seven.": "Now multiply the two chains: 1/5050 × 3367.",
+  "The product is three thousand three hundred sixty-seven over five thousand fifty. That's choice B!": "The product is 3367/5050. That's choice B!",
+  "It's about two-thirds, so it's above one half. Did you guess right?": "It's about 2/3, so it's above 1/2. Did you guess right?",
+  "After k equals two, the product is seven over nine. After three, it's thirteen over eighteen.": "After k = 2, the product is 7/9. After 3, it's 13/18.",
+  "After four, it's seven over ten. After five, it's thirty-one over forty-five.": "After 4, it's 7/10. After 5, it's 31/45.",
+  "They keep shrinking, and they stay above two-thirds. So let's pull two-thirds out of each one.": "They keep shrinking, and they stay above 2/3. So let's pull 2/3 out of each one.",
+  "What's left is seven over six, thirteen over twelve, twenty-one over twenty, and thirty-one over thirty.": "What's left is 7/6, 13/12, 21/20 and 31/30.",
+  "Each top is one more than its bottom. And six is two times three, twelve is three times four.": "Each top is 1 more than its bottom. And 6 = 2 × 3, 12 = 3 × 4.",
+  "So for k equals one hundred, the bottom should be one hundred times one hundred one: ten thousand one hundred.": "So for k = 100, the bottom should be 100 × 101 = 10100.",
+  "Two-thirds times ten thousand one hundred one, over ten thousand one hundred. That's choice B again!": "2/3 × 10101/10100. That's choice B again!",
+  "Choice A, two over three, is very close. But our pattern says two-thirds, times a number just above one.": "Choice A, 2/3, is very close. But our pattern says 2/3 × a number just above 1.",
+  "The product keeps getting closer to two-thirds, and it never lands on it.": "The product keeps getting closer to 2/3, and it never lands on it.",
+  "Undo the division by three. The top, times three, should be ten thousand one hundred one.": "Undo the division by 3. The top × 3 should be 10101.",
+  "Choice C gives ten thousand one hundred thirteen. D and E are even bigger. A small slip in the final top number does that!": "Choice C gives 10113. D and E are even bigger. A small slip in the final top number does that!",
+  "Your turn! Same fractions, but now k goes from three to nine.": "Your turn! Same fractions, but now k goes from 3 to 9.",
+  "The first chain runs from two over four to eight over ten.": "The first chain runs from 2/4 to 8/10.",
+  "Two and three survive on top, nine and ten on the bottom. Six over ninety is one over fifteen.": "2 and 3 survive on top, 9 and 10 on the bottom. 6/90 = 1/15.",
+  "In the second chain, the first bottom is seven. The last top is eighty-one plus nine plus one, ninety-one.": "In the second chain, the first bottom is 7. The last top is 81 + 9 + 1 = 91.",
+  "Ninety-one over seven is thirteen. So the product is thirteen over fifteen!": "91/7 = 13. So the product is 13/15!"
+ }
+}

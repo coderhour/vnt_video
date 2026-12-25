@@ -1,0 +1,193 @@
+{
+ "title": "4–4, and Both Teams Led: How? | AMC 10 Grid Paths",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "A soccer game ends four to four, and each team was ahead at some point.",
+    "How many scoring orders fit that story?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the AMC 10-style version. A path goes from zero, zero to four, four.",
+    "Each step moves one unit right or one unit up.",
+    "How many such paths have at least one point above the line y equals x,",
+    "and at least one point below it?",
+    "Is it fourteen, twenty-eight, forty-two, fifty-six, or seventy?"
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "A right step is a goal for Green. An up step is a goal for Purple.",
+    "Below the line, Green is ahead. Above it, Purple is ahead. On the line, it's a tie.",
+    "Both teams led, so our path must visit both sides."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-all",
+   "chapter": "Solution 1: Subtract the misses",
+   "lines": [
+    "Welcome back! Counting the good paths directly gets messy. So let's count the opposite.",
+    "First, count every path. There are eight steps, and we pick which four go up.",
+    "That's eight times seven times six times five, over four times three times two times one.",
+    "We divide because the order of our picks doesn't matter. That's seventy paths in all."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-miss",
+   "lines": [
+    "Now, which paths miss a side? Some never go above the line. Others never go below it.",
+    "Could one path miss both sides? It would have to stay on the line the whole way.",
+    "But the very first step leaves the line. So no path is in both groups."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-table",
+   "lines": [
+    "Let's count the paths that never go above. On each dot, write how many ways reach it.",
+    "A path arrives from the left or from below, so add those two. Dots above the line are blocked.",
+    "The bottom row is all ones. The next row goes one, two, three, four.",
+    "The row after that goes two, five, nine. Then we get five and fourteen.",
+    "The finish copies the fourteen below it. So fourteen paths never go above the line."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "Now flip the picture over the line. Rights become ups, and ups become rights.",
+    "So fourteen paths never go below the line, either.",
+    "Fourteen plus fourteen is twenty-eight paths that miss a side.",
+    "Seventy minus twenty-eight is <short pause> forty-two! The answer is C."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-half",
+   "chapter": "Solution 2: Stop at halftime",
+   "lines": [
+    "Here's a second way. Let's stop every path at halftime, after four steps.",
+    "Four goals are in, so the path is on one of these five dots.",
+    "At four, zero, all the ups come last. That path never goes above, so it's not a good one.",
+    "Its mirror at zero, four fails too. So these two corners give zero good paths."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-side",
+   "lines": [
+    "Next, the dot at three, one. The one up step has four spots, so there are four ways in.",
+    "By symmetry, there are four ways out. Four times four is sixteen paths.",
+    "This dot is below the line already. So a path only misses if it never goes above.",
+    "Three of the ways in never go above, and three of the ways out never go above.",
+    "Three times three is nine misses. Sixteen minus nine leaves seven good paths.",
+    "The mirror dot, one across and three up, gives seven more."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-middle",
+   "lines": [
+    "Last, the dot at two, two. There are six ways in and six ways out. That's thirty-six paths.",
+    "Two ways in never go above, and two ways out never go above. That's four misses.",
+    "Four more never go below. Thirty-six minus eight leaves twenty-eight.",
+    "Seven plus twenty-eight plus seven is forty-two again!",
+    "Subtracting from seventy is faster. Halftime is a great way to check."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Choice A: fourteen counts only the paths that never go above the line.",
+    "Choice B: twenty-eight counts the paths that miss a side. Those are the ones to throw out!",
+    "Choice D: fifty-six is seventy minus fourteen. It throws out only one of the two groups.",
+    "Choice E: seventy counts every path, with no rule at all."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the path ends at four, three. So Green wins, four to three.",
+    "How many paths have a point above the line and a point below it?",
+    "Be careful: check both kinds of misses before you subtract."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and find your answer!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "There are seven steps, and three of them go up. That's thirty-five paths in all.",
+    "The finish is below the line. So every path visits below, and no path misses that side.",
+    "How many never go above? Look at our table. The dot four across and three up says fourteen.",
+    "Thirty-five minus fourteen is twenty-one paths. This time, we subtract only once!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When a path must visit both sides, count all the paths, then subtract the ones that miss.",
+    "And always ask: can one path miss both ways at once? Here, none could.",
+    "See you at the next one!"
+   ],
+   "hold": 1.5
+  }
+ ],
+ "captions": {
+  "A soccer game ends four to four, and each team was ahead at some point.": "A soccer game ends 4–4, and each team was ahead at some point.",
+  "Here's the AMC 10-style version. A path goes from zero, zero to four, four.": "Here's the AMC 10-style version. A path goes from (0, 0) to (4, 4).",
+  "Each step moves one unit right or one unit up.": "Each step moves 1 unit right or 1 unit up.",
+  "How many such paths have at least one point above the line y equals x,": "How many such paths have at least one point above the line y = x,",
+  "and at least one point below it?": "and at least one point below it?",
+  "Both teams led, so our path must visit both sides.": "Both teams led, so our path must visit both sides.",
+  "That's eight times seven times six times five, over four times three times two times one.": "That's (8 × 7 × 6 × 5) ÷ (4 × 3 × 2 × 1).",
+  "Could one path miss both sides? It would have to stay on the line the whole way.": "Could one path miss both sides? It would have to stay on the line the whole way.",
+  "The bottom row is all ones. The next row goes one, two, three, four.": "The bottom row is all 1s. The next row goes 1, 2, 3, 4.",
+  "Fourteen plus fourteen is twenty-eight paths that miss a side.": "14 + 14 = 28 paths that miss a side.",
+  "Seventy minus twenty-eight is <short pause> forty-two! The answer is C.": "70 − 28 = 42! The answer is C.",
+  "Four goals are in, so the path is on one of these five dots.": "Four goals are in, so the path is on one of these 5 dots.",
+  "At four, zero, all the ups come last. That path never goes above, so it's not a good one.": "At (4, 0), all the ups come last. That path never goes above, so it's not a good one.",
+  "Its mirror at zero, four fails too. So these two corners give zero good paths.": "Its mirror at (0, 4) fails too. So these two corners give 0 good paths.",
+  "Next, the dot at three, one. The one up step has four spots, so there are four ways in.": "Next, the dot at (3, 1). The one up step has 4 spots, so there are 4 ways in.",
+  "By symmetry, there are four ways out. Four times four is sixteen paths.": "By symmetry, there are 4 ways out. 4 × 4 = 16 paths.",
+  "Three times three is nine misses. Sixteen minus nine leaves seven good paths.": "3 × 3 = 9 misses. 16 − 9 leaves 7 good paths.",
+  "The mirror dot, one across and three up, gives seven more.": "The mirror dot at (1, 3) gives 7 more.",
+  "Last, the dot at two, two. There are six ways in and six ways out. That's thirty-six paths.": "Last, the dot at (2, 2). There are 6 ways in and 6 ways out. That's 36 paths.",
+  "Four more never go below. Thirty-six minus eight leaves twenty-eight.": "4 more never go below. 36 − 8 leaves 28.",
+  "Seven plus twenty-eight plus seven is forty-two again!": "7 + 28 + 7 = 42 again!",
+  "Choice D: fifty-six is seventy minus fourteen. It throws out only one of the two groups.": "Choice D: 56 is 70 − 14. It throws out only one of the two groups.",
+  "Your turn! Now the path ends at four, three. So Green wins, four to three.": "Your turn! Now the path ends at (4, 3). So Green wins, 4 to 3.",
+  "How many never go above? Look at our table. The dot four across and three up says fourteen.": "How many never go above? Look at our table. The dot at (4, 3) says 14.",
+  "Thirty-five minus fourteen is twenty-one paths. This time, we subtract only once!": "35 − 14 = 21 paths. This time, we subtract only once!",
+  "And always ask: can one path miss both ways at once? Here, none could.": "And always ask: can one path miss both ways at once? Here, none could."
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "title": "Add 524,287 Subset Products? No Way! | AMC 10 Algebra",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Forty over twenty-one looks right. It's wrong!": "40/21 looks right. It's wrong!",
+  "Each number k in it becomes a fraction: one over k squared minus one.": "Each number k in it becomes a fraction: 1/(k² − 1).",
+  "Choice A: ten over twenty-one. Choice B: nineteen over twenty-one. Choice C: nineteen over twenty.": "Choice A: 10/21. Choice B: 19/21. Choice C: 19/20.",
+  "Choice D: twenty over twenty-one. Choice E: forty over twenty-one.": "Choice D: 20/21. Choice E: 40/21.",
+  "Say our subset is two and three. Two squared is four, minus one is three. So two gives one over three.": "Say our subset is 2 and 3. 2² is 4, minus one is 3. So 2 gives 1/3.",
+  "Three gives one over eight. Multiply them, and this subset's product is one over twenty-four.": "3 gives 1/8. Multiply them, and this subset's product is 1/24.",
+  "With just the number two, there's only one subset. The total is one over three.": "With just the number 2, there's only one subset. The total is 1/3.",
+  "One over three, plus one over eight, plus one over twenty-four. That's eight plus three plus one, over twenty-four.": "1/3 + 1/8 + 1/24. That's (8 + 3 + 1)/24.",
+  "Twelve over twenty-four is one over two.": "12/24 is 1/2.",
+  "Next, four joins. Its fraction is one over fifteen. The old subsets still add up to one over two.": "Next, 4 joins. Its fraction is 1/15. The old subsets still add up to 1/2.",
+  "Four alone adds one over fifteen. And four can also join every old subset.": "4 alone adds 1/15. And 4 can also join every old subset.",
+  "That multiplies their whole total by one over fifteen. One over two becomes one over thirty.": "That multiplies their whole total by 1/15. 1/2 becomes 1/30.",
+  "So we add one over two, one over fifteen, and one over thirty. That's fifteen plus two plus one, over thirty.": "So we add 1/2, 1/15 and 1/30. That's (15 + 2 + 1)/30.",
+  "Eighteen over thirty is three over five.": "18/30 is 3/5.",
+  "Look at the total so far. Let's write one over two as two over four.": "Look at the total so far. Let's write 1/2 as 2/4.",
+  "One over three, two over four, three over five. The top and the bottom each go up by one!": "1/3, 2/4, 3/5. The top and the bottom each go up by one!",
+  "So when the list ends at twenty, the pattern says nineteen over twenty-one. That's choice B!": "So when the list ends at 20, the pattern says 19/21. That's choice B!",
+  "Back to two and three. Multiply two brackets: one plus one over three, and one plus one over eight.": "Back to 2 and 3. Multiply two brackets: 1 + 1/3, and 1 + 1/8.",
+  "Multiply out, and you get one over three, one over eight, and one over twenty-four. Every subset's product!": "Multiply out, and you get 1/3, 1/8, and 1/24. Every subset's product!",
+  "Plus one extra: one times one. That's the empty set, and it isn't allowed.": "Plus one extra: 1 × 1. That's the empty set, and it isn't allowed.",
+  "One plus one over three is four over three. The next brackets give nine over eight, then sixteen over fifteen.": "1 + 1/3 is 4/3. The next brackets give 9/8, then 16/15.",
+  "Each top is a square: two times two, three times three, four times four.": "Each top is a square: 2 × 2, 3 × 3, 4 × 4.",
+  "Each bottom is k minus one times k plus one, the two neighbors: one times three, two times four, three times five.": "Each bottom is (k − 1)(k + 1), the two neighbors: 1 × 3, 2 × 4, 3 × 5.",
+  "So split each fraction in two. Nine over eight is three over two, times three over four.": "So split each fraction in two. 9/8 is 3/2, times 3/4.",
+  "Line up the first parts: two over one, three over two, up to twenty over nineteen. Only twenty survives.": "Line up the first parts: 2/1, 3/2, up to 20/19. Only 20 survives.",
+  "The second parts are two over three, three over four, up to twenty over twenty-one. That leaves two over twenty-one.": "The second parts are 2/3, 3/4, up to 20/21. That leaves 2/21.",
+  "Twenty times two over twenty-one is forty over twenty-one. Careful, we're not done!": "20 × 2/21 is 40/21. Careful, we're not done!",
+  "Subtract one, which is twenty-one over twenty-one. The answer is nineteen over twenty-one!": "Subtract one, which is 21/21. The answer is 19/21!",
+  "Choice E: forty over twenty-one. That's the full product, with the empty set still inside.": "Choice E: 40/21. That's the full product, with the empty set still inside.",
+  "Choice C puts the last number itself on the bottom. That gives one over two, but the total is one over three.": "Choice C puts the last number itself on the bottom. That gives 1/2, but the total is 1/3.",
+  "Choice D puts the last number itself on top. That gives two over three. Wrong again!": "Choice D puts the last number itself on top. That gives 2/3. Wrong again!",
+  "Choice A: ten over twenty-one. That's less than one over two.": "Choice A: 10/21. That's less than 1/2.",
+  "But two and three already gave us one over two, and every new product adds more. So A is too small.": "But 2 and 3 already gave us 1/2, and every new product adds more. So A is too small.",
+  "Your turn! Now the list is two through nine, and each number k becomes just one over k.": "Your turn! Now the list is 2 through 9, and each number k becomes just 1/k.",
+  "Use one bracket per number: one plus one over two, one plus one over three, up to one plus one over nine.": "Use one bracket per number: 1 + 1/2, 1 + 1/3, up to 1 + 1/9.",
+  "That's three over two, times four over three, all the way up to ten over nine.": "That's 3/2, times 4/3, all the way up to 10/9.",
+  "Everything cancels except ten over two, which is five.": "Everything cancels except 10/2, which is 5."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Forty over twenty-one looks right. It's wrong!",
+    "And there are over half a million products to add."
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Take the whole numbers from two to twenty. Pick any nonempty subset.",
+    "Each number k in it becomes a fraction: one over k squared minus one.",
+    "Multiply the fractions in your subset. That's its product.",
+    "Now do that for every nonempty subset. What do all the products add up to?",
+    "Hi, I'm Vantee.",
+    "Choice A: ten over twenty-one. Choice B: nineteen over twenty-one. Choice C: nineteen over twenty.",
+    "Choice D: twenty over twenty-one. Choice E: forty over twenty-one."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Say our subset is two and three. Two squared is four, minus one is three. So two gives one over three.",
+    "Three gives one over eight. Multiply them, and this subset's product is one over twenty-four."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: start tiny",
+   "lines": [
+    "Welcome back! Half a million products is too many, so let's start with a tiny list.",
+    "With just the number two, there's only one subset. The total is one over three.",
+    "Now let three join. The subsets are: just two, just three, and both together.",
+    "One over three, plus one over eight, plus one over twenty-four. That's eight plus three plus one, over twenty-four.",
+    "Twelve over twenty-four is one over two."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-grow",
+   "lines": [
+    "Next, four joins. Its fraction is one over fifteen. The old subsets still add up to one over two.",
+    "Four alone adds one over fifteen. And four can also join every old subset.",
+    "That multiplies their whole total by one over fifteen. One over two becomes one over thirty.",
+    "So we add one over two, one over fifteen, and one over thirty. That's fifteen plus two plus one, over thirty.",
+    "Eighteen over thirty is three over five."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-pattern",
+   "lines": [
+    "Look at the total so far. Let's write one over two as two over four.",
+    "One over three, two over four, three over five. The top and the bottom each go up by one!",
+    "When the list ends at four, the top is one below four, and the bottom is one above.",
+    "So when the list ends at twenty, the pattern says nineteen over twenty-one. That's choice B!",
+    "But does the pattern really last all the way to twenty? Solution two proves it."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol2-brackets",
+   "chapter": "Solution 2: multiply brackets",
+   "lines": [
+    "Back to two and three. Multiply two brackets: one plus one over three, and one plus one over eight.",
+    "From each bracket, you pick one piece: the one, or the fraction.",
+    "Picking the fraction puts that number in your subset. Picking the one leaves it out.",
+    "Multiply out, and you get one over three, one over eight, and one over twenty-four. Every subset's product!",
+    "Plus one extra: one times one. That's the empty set, and it isn't allowed."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-chain",
+   "lines": [
+    "So use one bracket for each number from two to twenty. Multiply them, then subtract one.",
+    "One plus one over three is four over three. The next brackets give nine over eight, then sixteen over fifteen.",
+    "Each top is a square: two times two, three times three, four times four.",
+    "Each bottom is k minus one times k plus one, the two neighbors: one times three, two times four, three times five.",
+    "So split each fraction in two. Nine over eight is three over two, times three over four.",
+    "Line up the first parts: two over one, three over two, up to twenty over nineteen. Only twenty survives.",
+    "The second parts are two over three, three over four, up to twenty over twenty-one. That leaves two over twenty-one.",
+    "Twenty times two over twenty-one is forty over twenty-one. Careful, we're not done!",
+    "Subtract one, which is twenty-one over twenty-one. The answer is nineteen over twenty-one!",
+    "Tiny lists help you spot a pattern. Pick brackets when you want to be sure it lasts."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E: forty over twenty-one. That's the full product, with the empty set still inside.",
+    "You could get choice C or choice D by misreading the pattern. Test them on the list with only two.",
+    "Choice C puts the last number itself on the bottom. That gives one over two, but the total is one over three.",
+    "Choice D puts the last number itself on top. That gives two over three. Wrong again!",
+    "Choice A: ten over twenty-one. That's less than one over two.",
+    "But two and three already gave us one over two, and every new product adds more. So A is too small."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the list is two through nine, and each number k becomes just one over k.",
+    "Multiply inside each nonempty subset, then add all the products. What's the total?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and see what you get!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "Use one bracket per number: one plus one over two, one plus one over three, up to one plus one over nine.",
+    "That's three over two, times four over three, all the way up to ten over nine.",
+    "Everything cancels except ten over two, which is five.",
+    "Take away one for the empty set, and the total is four!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To add products over every subset, build one bracket per number, and multiply the brackets.",
+    "Then subtract one, because the empty set sneaks in.",
+    "Keep exploring!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "title": "Shade 4 of 9 Squares: It's Not 126! | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "A tile shop paints four squares on every three by three tile.",
+    "Turn a tile, and it's still the same tile. So how many designs are there?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the full question. Four of the nine squares in a three by three grid are shaded.",
+    "Two shadings count as the same if one can be turned to match the other.",
+    "Flipping over is not allowed. How many different shadings are there?",
+    "Choice A: twenty-three. Choice B: thirty-one. Choice C: thirty-three.",
+    "Choice D: thirty-four. Choice E: one hundred twenty-six.",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's use two words. A look is what you see right now. A design is a look with all its turns.",
+    "These four looks are one design. We want the number of designs."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-looks",
+   "chapter": "Solution 1: sort into families",
+   "lines": [
+    "Welcome back! First, let's glue the tile down and count every look.",
+    "Pick four squares in order: nine times eight times seven times six.",
+    "Order doesn't matter, so divide by the twenty-four orders. That's one hundred twenty-six looks."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-family",
+   "lines": [
+    "Now unglue it. Turn this tile a quarter turn, again, and again. One more, and it's back home.",
+    "So this family has four looks. Can we divide one hundred twenty-six by four?",
+    "That's thirty-one and a half. Half a design? So some families must be smaller!",
+    "Let's hunt for looks that a turn doesn't change."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-quarter",
+   "lines": [
+    "Start with a quarter turn. Each corner moves to the next corner.",
+    "Each edge square moves to the next edge square. Only the center stays put.",
+    "To look the same, the corners must be all shaded or all blank. The same goes for the edges.",
+    "With exactly four shaded, it's all four corners, or all four edges.",
+    "Each of these is a family all by itself. That's two designs."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-half",
+   "lines": [
+    "Next, a half turn. Every outer square swaps with the one straight across. That makes four pairs.",
+    "Partners must match, so shaded squares come in twos.",
+    "The center would make the total odd, so it's blank.",
+    "We shade two of the four pairs. That's six looks.",
+    "But all corners and all edges are already counted. Four looks are left.",
+    "A quarter turn matches them up, two and two. That's two more designs."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol1-finish",
+   "lines": [
+    "Now take away those six looks. One hundred twenty are left.",
+    "A half turn changes each of them. So a quarter turn must too, since two quarters make a half.",
+    "So these all come in full families of four. That makes thirty designs.",
+    "Thirty, plus two, plus two, is thirty-four.",
+    "The answer is D!"
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol2-ticks",
+   "chapter": "Solution 2: count the ticks",
+   "lines": [
+    "Here's a shortcut that skips the sorting. Give each look a row, and each turn a column.",
+    "The four turns are: stay put, quarter, half, and three quarters.",
+    "Put a tick wherever the turn leaves the look unchanged."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-four",
+   "lines": [
+    "In a family of four, each look gets one tick, for staying put. Four ticks in all.",
+    "In a family of two, each look gets two ticks. Four again!",
+    "A look all by itself gets all four. So every design earns exactly four ticks!"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "Now add the ticks column by column. Staying put gives one hundred twenty-six.",
+    "The quarter turn gives two, and the half turn gives six.",
+    "Three quarters is a quarter turn the other way, so it gives two.",
+    "That's one hundred thirty-six ticks. Divide by four, and we get thirty-four designs!",
+    "Use this way when sorting the families gets messy."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice E, one hundred twenty-six, counts looks. It forgets that the tile can turn.",
+    "Choice B, thirty-one, is what you'd get by dividing by four and dropping the half.",
+    "Choice C, thirty-three, is what you'd get by missing the ticks for the two quarter turns.",
+    "Choice A, twenty-three, is what you'd get if flips were allowed too.",
+    "But no turn makes this tile match its mirror twin. They stay two designs."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now only THREE of the nine squares are shaded.",
+    "Turns count as the same, and flips are not allowed. How many different shadings are there?"
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and count the ticks for each turn!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Three squares out of nine: that's eighty-four looks, so eighty-four ticks for staying put.",
+    "Quarter turns need all or none of the corners, and of the edges. That can't make three, so zero ticks.",
+    "For a half turn, shade the center plus one pair. Four pairs give four ticks.",
+    "That's eighty-eight ticks. Divide by four, and we get twenty-two!"
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "For each turn, count the looks it leaves unchanged. Add them up, then divide by the number of turns.",
+    "Remember, staying put counts as a turn too.",
+    "See you at the next one!"
+   ],
+   "hold": 2.0
+  }
+ ],
+ "captions": {
+  "Two shadings count as the same if one can be turned to match the other.": "Two shadings count as the same if one can be turned to match the other.",
+  "Let's use two words. A look is what you see right now. A design is a look with all its turns.": "Let's use two words. A look is what you see right now. A design is a look with all its turns.",
+  "Pick four squares in order: nine times eight times seven times six.": "Pick 4 squares in order: 9 × 8 × 7 × 6.",
+  "That's thirty-one and a half. Half a design? So some families must be smaller!": "That's 31½. Half a design? So some families must be smaller!",
+  "A half turn changes each of them. So a quarter turn must too, since two quarters make a half.": "A half turn changes each of them. So a quarter turn must too, since two quarters make a half.",
+  "Thirty, plus two, plus two, is thirty-four.": "30 + 2 + 2 = 34.",
+  "The four turns are: stay put, quarter, half, and three quarters.": "The 4 turns are: stay put, quarter, half, and three quarters.",
+  "In a family of two, each look gets two ticks. Four again!": "In a family of 2, each look gets 2 ticks. Four again!",
+  "Three quarters is a quarter turn the other way, so it gives two.": "Three quarters is a quarter turn the other way, so it gives 2.",
+  "Your turn! Now only THREE of the nine squares are shaded.": "Your turn! Now only THREE of the 9 squares are shaded."
+ }
+}

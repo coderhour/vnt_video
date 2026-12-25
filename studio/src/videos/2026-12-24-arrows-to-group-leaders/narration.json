@@ -1,0 +1,121 @@
+{
+ "title": "2 Rules, 5 Numbers: How Many Functions? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How many functions f, from the set one to five to itself, obey both of these rules?": "How many functions f, from the set 1 to 5 to itself, obey both of these rules?",
+  "Rule one: f of x is at most x. Rule two: f of f of x equals f of x.": "Rule 1: f of x is at most x. Rule 2: f of f of x equals f of x.",
+  "A function gives each number one output. Here, inputs and outputs are all from one to five.": "A function gives each number one output. Here, inputs and outputs are all from 1 to 5.",
+  "Rule one says the output is never bigger than the input.": "Rule 1 says the output is never bigger than the input.",
+  "By rule one, every arrow goes left, or loops back to its own number.": "By rule 1, every arrow goes left, or loops back to its own number.",
+  "Let's make a list by group sizes. All five together: one way.": "Let's make a list by group sizes. All 5 together: 1 way.",
+  "Four and one: pick the number that's alone. That gives five ways.": "4 and 1: pick the number that's alone. That gives 5 ways.",
+  "Three, one and one: pick the two that stay alone. Ten ways again.": "3, 1 and 1: pick the 2 that stay alone. 10 ways again.",
+  "Two, two and one: five ways to pick who's alone.": "2, 2 and 1: 5 ways to pick who's alone.",
+  "One pair and three alone: ten ways to pick the pair. Everyone alone: one way.": "1 pair and 3 alone: 10 ways to pick the pair. Everyone alone: 1 way.",
+  "Add them up: one plus five plus ten plus ten plus fifteen plus ten plus one.": "Add them up: 1 + 5 + 10 + 10 + 15 + 10 + 1.",
+  "Here's another way. Let's place the numbers in order, from one up to five.": "Here's another way. Let's place the numbers in order, from 1 up to 5.",
+  "Number one must lead. Number two can follow it, or lead too.": "Number 1 must lead. Number 2 can follow it, or lead too.",
+  "One times two, seven times three, six times four, and one times five.": "1 times 2, 7 times 3, 6 times 4, and 1 times 5.",
+  "Two plus twenty-one plus twenty-four plus five is fifty-two again!": "2 + 21 + 24 + 5 is 52 again!",
+  "Choice D, one hundred twenty, multiplies one, two, three, four and five choices. It only uses rule one.": "Choice D, 120, multiplies 1, 2, 3, 4 and 5 choices. It only uses rule 1.",
+  "But send three to two, and two to one. Doing f twice takes three to one, not two!": "But send 3 to 2, and 2 to 1. Doing f twice takes 3 to 1, not 2!",
+  "Choice E, one hundred ninety-six, forgets rule one. Then any member of a group could lead.": "Choice E, 196, forgets rule 1. Then any member of a group could lead.",
+  "But number one has only one choice, and later numbers can have more than two.": "But number 1 has only 1 choice, and later numbers can have more than 2.",
+  "Your turn! Same two rules, but now f goes from the set one to six, to itself.": "Your turn! Same 2 rules, but now f goes from the set 1 to 6, to itself."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "lines": [
+    "The tempting answer is one hundred twenty.",
+    "It's wrong, because it forgets a rule."
+  ], "hold": 0.3},
+  {"id": "question", "lines": [
+    "How many functions f, from the set one to five to itself, obey both of these rules?",
+    "Rule one: f of x is at most x. Rule two: f of f of x equals f of x.",
+    "Choice A: thirty-two. Choice B: forty-two. Choice C: fifty-two.",
+    "Choice D: one hundred twenty. Choice E: one hundred ninety-six.",
+    "Hi, I'm Vantee."
+  ], "hold": 0.5},
+  {"id": "asked", "lines": [
+    "A function gives each number one output. Here, inputs and outputs are all from one to five.",
+    "Rule one says the output is never bigger than the input.",
+    "Rule two says doing f twice gives the same result as doing it once."
+  ], "hold": 0.5},
+  {"id": "try1", "kind": "pause", "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ], "hold": 5},
+  {"id": "sol1-arrows", "chapter": "Solution 1: Make groups", "lines": [
+    "Let's draw f as arrows. Each number sends one arrow to its output.",
+    "By rule one, every arrow goes left, or loops back to its own number."
+  ], "hold": 0.5},
+  {"id": "sol1-key", "lines": [
+    "Now rule two. Say f sends four to two.",
+    "Do f again, and we get f of two. Rule two says that must still be two.",
+    "So two points to itself! Let's call a number like that a leader.",
+    "This works for any number. So every arrow lands on a leader."
+  ], "hold": 0.8},
+  {"id": "sol1-groups", "lines": [
+    "Now put each leader in a group with everyone who points to it.",
+    "Arrows never go right, so each leader is the smallest number in its group.",
+    "Let's go backward. Start with any way to split the numbers into groups.",
+    "The smallest in each group must lead, so all the arrows are decided!",
+    "One split makes exactly one function. So let's just count the splits."
+  ], "hold": 1},
+  {"id": "sol1-list", "lines": [
+    "Let's make a list by group sizes. All five together: one way.",
+    "Four and one: pick the number that's alone. That gives five ways.",
+    "Three and two: pick the pair. Five choices, then four, but order doesn't matter. Ten ways.",
+    "Three, one and one: pick the two that stay alone. Ten ways again.",
+    "Two, two and one: five ways to pick who's alone.",
+    "The other four can pair up in three ways. Five times three is fifteen.",
+    "One pair and three alone: ten ways to pick the pair. Everyone alone: one way.",
+    "Add them up: one plus five plus ten plus ten plus fifteen plus ten plus one.",
+    "That makes fifty-two. The answer is C!"
+  ], "hold": 1.5},
+  {"id": "sol2-idea", "chapter": "Solution 2: One number at a time", "lines": [
+    "Here's another way. Let's place the numbers in order, from one up to five.",
+    "Each new number can follow any leader already there, or become a new leader.",
+    "So with two leaders, the next number has three choices. That's always one more than the leaders."
+  ], "hold": 0.5},
+  {"id": "sol2-table", "lines": [
+    "Let's keep score in a table. Each column is how many leaders we have so far.",
+    "Number one must lead. Number two can follow it, or lead too.",
+    "To fill a box, multiply the box above by its leaders. Those are the followers.",
+    "Then add the box up and to the left. That's when the new number leads.",
+    "Row three is one, three, one. Row four is one, seven, six, one."
+  ], "hold": 0.8},
+  {"id": "sol2-last", "lines": [
+    "Number five is last, so just multiply each box by its number of choices.",
+    "One times two, seven times three, six times four, and one times five.",
+    "Two plus twenty-one plus twenty-four plus five is fifty-two again!",
+    "The list is great for small sets. Pick the table when the set gets bigger."
+  ], "hold": 1},
+  {"id": "traps", "chapter": "Common traps", "lines": [
+    "Choice D, one hundred twenty, multiplies one, two, three, four and five choices. It only uses rule one.",
+    "But send three to two, and two to one. Doing f twice takes three to one, not two!",
+    "Choice E, one hundred ninety-six, forgets rule one. Then any member of a group could lead.",
+    "Choice B, forty-two, comes from a different famous pattern, the Catalan numbers.",
+    "On a circle, it counts only groups that don't cross. It misses ten of our splits.",
+    "Choice A, thirty-two, is what you'd get with two choices for each of the five numbers.",
+    "But number one has only one choice, and later numbers can have more than two."
+  ], "hold": 0.8},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! Same two rules, but now f goes from the set one to six, to itself.",
+    "Here's a hint: finish row five of the table first."
+  ], "hold": 0.3},
+  {"id": "try2", "kind": "pause", "lines": [
+    "Pause and work it out, then comment what you got!"
+  ], "hold": 5},
+  {"id": "variant-ans", "lines": [
+    "Row five is one, fifteen, twenty-five, ten, one. It adds up to fifty-two, so we're on track.",
+    "Now number six: multiply by two, three, four, five and six choices.",
+    "That gives two, forty-five, one hundred, fifty and six.",
+    "Add them up, and we get two hundred three!"
+  ], "hold": 1.5},
+  {"id": "recap", "chapter": "Recap", "lines": [
+    "Remember: if doing f twice changes nothing, every arrow lands on a leader.",
+    "And if the leader must be the smallest, just count the ways to make groups.",
+    "You have got this!"
+  ], "hold": 2}
+ ]
+}

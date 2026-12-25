@@ -1,0 +1,223 @@
+{
+ "title": "Two Spy Primes: Find Every Pair | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The badges are primes p and q, and p is smaller than q.": "The badges are primes p and q, with p < q.",
+  "p divides six q minus one, and q divides six p minus one.": "p divides 6q − 1, and q divides 6p − 1.",
+  "What is the sum of p plus q over all such pairs?": "What is the sum of p + q over all such pairs?",
+  "Choice A, twenty-four. Choice B, forty-eight. Choice C, sixty.": "Choice A, 24. Choice B, 48. Choice C, 60.",
+  "Choice D, seventy-two. Choice E, eighty-four.": "Choice D, 72. Choice E, 84.",
+  "Let's start with the second test: q goes into six p minus one. How many times?": "Start with the second test: q goes into 6p − 1. How many times?",
+  "Call that number k. So six p minus one equals k times q.": "Call that number k. So 6p − 1 = k × q.",
+  "p is smaller than q, so six p minus one is less than six times q.": "p < q, so 6p − 1 is less than 6 × q.",
+  "So k is less than six. Only five numbers to check!": "So k < 6. Only 5 numbers to check!",
+  "Now, six p minus one is one below a multiple of six.": "Now, 6p − 1 is one below a multiple of 6.",
+  "That knocks out two, three and four. Only k equals one and k equals five are left.": "That knocks out 2, 3 and 4. Only k = 1 and k = 5 are left.",
+  "Say k equals one. Then q equals six p minus one.": "Say k = 1. Then q = 6p − 1.",
+  "Put that into the first test. Six q minus one becomes thirty-six p minus seven.": "Put that into the first test: 6q − 1 becomes 36p − 7.",
+  "p divides thirty-six p, and it divides thirty-six p minus seven. So p divides the gap, seven.": "p divides 36p, and p divides 36p − 7. So p divides the gap, 7.",
+  "So p is seven, and q is forty-one, a prime.": "So p = 7, and q = 6 × 7 − 1 = 41, a prime.",
+  "Check the first test: six times forty-one, minus one, is seven times thirty-five. It works!": "Check the first test: 6 × 41 − 1 = 245 = 7 × 35. It works!",
+  "Now say k equals five. Then five q equals six p minus one.": "Now say k = 5. Then 5q = 6p − 1.",
+  "We know five q, so multiply six q minus one by five. That's six times five q, minus five.": "We know 5q, so multiply 6q − 1 by 5. That's 6 × 5q − 5.",
+  "Swap in six p minus one for five q, and we get thirty-six p minus eleven.": "Swap in 6p − 1 for 5q: 6(6p − 1) − 5 = 36p − 11.",
+  "Same trick! p divides the gap, so p is eleven.": "Same trick! p divides the gap, 11, so p = 11.",
+  "Then five q is sixty-five, so q is thirteen, also a prime.": "Then 5q = 6 × 11 − 1 = 65, so q = 13, also a prime.",
+  "Check the first test: six times thirteen, minus one, is seventy-seven. Eleven goes in seven times!": "Check the first test: 6 × 13 − 1 = 77 = 11 × 7. It works!",
+  "Two pairs passed. Seven plus forty-one is forty-eight, and eleven plus thirteen is twenty-four.": "Two pairs passed. 7 + 41 = 48, and 11 + 13 = 24.",
+  "Add them together: the answer is seventy-two, choice D!": "Add them together: the answer is 72, choice D!",
+  "Let's roll both tests into one number: six p plus six q, minus one.": "Let's roll both tests into one number: 6p + 6q − 1.",
+  "p divides six p, and it divides six q minus one. So p divides the whole thing.": "p divides 6p, and p divides 6q − 1. So p divides the whole thing.",
+  "The same goes for q: it divides six q, and it divides six p minus one.": "The same goes for q: q divides 6q, and q divides 6p − 1.",
+  "p and q are different primes, so p times q divides it too.": "p and q are different primes, so p × q divides it too.",
+  "So p times q can't be bigger than our number, and our number is less than twelve q.": "So p × q can't be bigger than our number, and 6p + 6q − 1 < 12q.",
+  "So p is less than twelve. That's a short list of primes!": "So p < 12. That's a short list of primes!",
+  "Two and three can't divide six q minus one. That leaves five, seven and eleven.": "2 and 3 can't divide 6q − 1. That leaves p = 5, 7 and 11.",
+  "If p is five, q divides twenty-nine, so q is twenty-nine.": "If p = 5, q divides 6 × 5 − 1 = 29, so q = 29.",
+  "But six times twenty-nine, minus one, is one hundred seventy-three. Five doesn't go in.": "But 6 × 29 − 1 = 173. 5 doesn't go in.",
+  "If p is seven, q is forty-one. If p is eleven, q divides sixty-five, so q is thirteen.": "If p = 7, q = 41. If p = 11, q divides 65 = 5 × 13, and q > 11, so q = 13.",
+  "The same two pairs, and seventy-two again!": "The same two pairs, and 48 + 24 = 72 again!",
+  "Choice A, twenty-four, is only the pair eleven and thirteen.": "Choice A, 24, is only the pair 11 and 13.",
+  "Choice B, forty-eight, is only the pair seven and forty-one. Finding one pair doesn't mean you're done!": "Choice B, 48, is only the pair 7 and 41. Finding one pair doesn't mean you're done!",
+  "Choice C, sixty, is what you'd get by adding five and seven to forty-eight. Choice E, eighty-four, adds them to both pairs.": "Choice C, 60, is what you'd get by adding 5 and 7 to 48. Choice E, 84, adds them to both pairs.",
+  "But six times seven, minus one, is forty-one, and five doesn't divide that.": "But 6 × 7 − 1 = 41, and 5 doesn't divide 41.",
+  "Now p divides four q minus one, and q divides four p minus one. p is still smaller.": "Now p divides 4q − 1, and q divides 4p − 1. Still primes, still p < q.",
+  "Four p minus one is k times q, with k less than four. It's odd, so k is one or three.": "4p − 1 = k × q, with k < 4. It's odd, so k = 1 or k = 3.",
+  "If k is one, four q minus one is sixteen p minus five. So p is five, and q is nineteen.": "If k = 1, then 4q − 1 = 16p − 5. So p = 5, and q = 4 × 5 − 1 = 19.",
+  "Check: four times nineteen, minus one, is seventy-five. Five goes in!": "Check: 4 × 19 − 1 = 75 = 5 × 15. It works!",
+  "If k is three, the gap is seven, so p is seven. Then q is nine, which is not a prime.": "If k = 3, the gap is 7, so p = 7. Then 3q = 27, so q = 9, not a prime.",
+  "So the only pair is five and nineteen!": "So the only pair is 5 and 19!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Two spies wear prime-number badges.",
+    "Each spy checks the badge of the other spy."
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "The badges are primes p and q, and p is smaller than q.",
+    "p divides six q minus one, and q divides six p minus one.",
+    "What is the sum of p plus q over all such pairs?",
+    "Hi, I'm Vantee.",
+    "Choice A, twenty-four. Choice B, forty-eight. Choice C, sixty.",
+    "Choice D, seventy-two. Choice E, eighty-four."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Divides means it goes in evenly, with nothing left over.",
+    "So we find every pair that passes both tests, then add up all the badges."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-bound",
+   "chapter": "Solution 1: Count the Fits",
+   "lines": [
+    "Let's start with the second test: q goes into six p minus one. How many times?",
+    "Call that number k. So six p minus one equals k times q.",
+    "p is smaller than q, so six p minus one is less than six times q.",
+    "So k is less than six. Only five numbers to check!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-cut",
+   "lines": [
+    "Now, six p minus one is one below a multiple of six.",
+    "So it's odd, and it isn't a multiple of three.",
+    "That knocks out two, three and four. Only k equals one and k equals five are left."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-k1",
+   "lines": [
+    "Say k equals one. Then q equals six p minus one.",
+    "Put that into the first test. Six q minus one becomes thirty-six p minus seven.",
+    "p divides thirty-six p, and it divides thirty-six p minus seven. So p divides the gap, seven.",
+    "So p is seven, and q is forty-one, a prime.",
+    "Check the first test: six times forty-one, minus one, is seven times thirty-five. It works!"
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol1-k5",
+   "lines": [
+    "Now say k equals five. Then five q equals six p minus one.",
+    "We know five q, so multiply six q minus one by five. That's six times five q, minus five.",
+    "Swap in six p minus one for five q, and we get thirty-six p minus eleven.",
+    "Same trick! p divides the gap, so p is eleven.",
+    "Then five q is sixty-five, so q is thirteen, also a prime.",
+    "Check the first test: six times thirteen, minus one, is seventy-seven. Eleven goes in seven times!"
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Two pairs passed. Seven plus forty-one is forty-eight, and eleven plus thirteen is twenty-four.",
+    "Add them together: the answer is seventy-two, choice D!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-combine",
+   "chapter": "Solution 2: One Big Number",
+   "lines": [
+    "Let's roll both tests into one number: six p plus six q, minus one.",
+    "p divides six p, and it divides six q minus one. So p divides the whole thing.",
+    "The same goes for q: it divides six q, and it divides six p minus one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-bound",
+   "lines": [
+    "p and q are different primes, so p times q divides it too.",
+    "So p times q can't be bigger than our number, and our number is less than twelve q.",
+    "So p is less than twelve. That's a short list of primes!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-list",
+   "lines": [
+    "Two and three can't divide six q minus one. That leaves five, seven and eleven.",
+    "If p is five, q divides twenty-nine, so q is twenty-nine.",
+    "But six times twenty-nine, minus one, is one hundred seventy-three. Five doesn't go in.",
+    "If p is seven, q is forty-one. If p is eleven, q divides sixty-five, so q is thirteen.",
+    "The same two pairs, and seventy-two again!",
+    "Pick this way when you'd rather test a short list than do algebra."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common Traps",
+   "lines": [
+    "Choice A, twenty-four, is only the pair eleven and thirteen.",
+    "Choice B, forty-eight, is only the pair seven and forty-one. Finding one pair doesn't mean you're done!",
+    "Choice C, sixty, is what you'd get by adding five and seven to forty-eight. Choice E, eighty-four, adds them to both pairs.",
+    "But six times seven, minus one, is forty-one, and five doesn't divide that."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your Turn: A Variant",
+   "lines": [
+    "Your turn! The spies change their rule from six to four.",
+    "Now p divides four q minus one, and q divides four p minus one. p is still smaller.",
+    "Exactly one pair of primes works. Which one?"
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and see if you can catch them!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "var-sol",
+   "lines": [
+    "Four p minus one is k times q, with k less than four. It's odd, so k is one or three.",
+    "If k is one, four q minus one is sixteen p minus five. So p is five, and q is nineteen.",
+    "Check: four times nineteen, minus one, is seventy-five. Five goes in!",
+    "If k is three, the gap is seven, so p is seven. Then q is nine, which is not a prime.",
+    "So the only pair is five and nineteen!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "When a number divides something only a little bigger, it fits just a few times.",
+    "So try each possible fit, and check every pair you find.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

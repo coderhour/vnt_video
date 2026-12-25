@@ -1,0 +1,204 @@
+{
+ "title": "P(1) = 2026, P(2026) = 1: Where's 0? | AMC 10 Polynomials",
+ "fps": 30,
+ "captions": {
+  "Many integer-coefficient polynomials swap one and two thousand twenty-six.": "Many integer-coefficient polynomials swap 1 and 2026.",
+  "P of one is two thousand twenty-six, and P of two thousand twenty-six is one.": "P(1) = 2026, and P(2026) = 1.",
+  "Choice A: zero. Choice B: one. Choice C: two. Choice D: three. Choice E: four.": "Choice A: 0. Choice B: 1. Choice C: 2. Choice D: 3. Choice E: 4.",
+  "Think of P as a machine. A root is an input that makes the machine give zero.": "Think of P as a machine. A root is an input that makes the machine give 0.",
+  "Welcome back! Let's test a small machine: x squared plus three x.": "Welcome back! Let's test a small machine: x² + 3x.",
+  "Put in two, and out comes ten. Put in five, and out comes forty.": "Put in 2, and out comes 10. Put in 5, and out comes 40.",
+  "The inputs are three apart. The outputs are thirty apart, and three divides thirty. Is that luck?": "The inputs are 3 apart. The outputs are 30 apart, and 3 divides 30. Is that luck?",
+  "No! Five squared minus two squared is five minus two, times five plus two.": "No! 5² − 2² = (5 − 2)(5 + 2).",
+  "And three times five, minus three times two, is three times the same five minus two.": "And 3 × 5 − 3 × 2 = 3 × the same (5 − 2).",
+  "Higher powers work the same way: a minus b is always a factor. And plain numbers cancel.": "Higher powers work the same way: a − b is always a factor. And plain numbers cancel.",
+  "So with integer coefficients, a minus b always divides P of a minus P of b.": "So with integer coefficients, a − b always divides P(a) − P(b).",
+  "Now let r be a root. That means P of r is zero.": "Now let r be a root. That means P(r) = 0.",
+  "Compare r with two thousand twenty-six. The outputs are zero and one, just one apart.": "Compare r with 2026. The outputs are 0 and 1, just 1 apart.",
+  "So r minus two thousand twenty-six divides one. It has to be one or negative one.": "So r − 2026 divides 1. It has to be 1 or −1.",
+  "That leaves two suspects: two thousand twenty-five and two thousand twenty-seven.": "That leaves two suspects: 2025 and 2027.",
+  "Use the other clue. Compare r with the input one. The outputs are two thousand twenty-six apart.": "Use the other clue. Compare r with the input 1. The outputs are 2026 apart.",
+  "So r minus one must divide two thousand twenty-six.": "So r − 1 must divide 2026.",
+  "Test two thousand twenty-five. Subtract one to get two thousand twenty-four.": "Test 2025. Subtract 1 to get 2024.",
+  "That fits into two thousand twenty-six once, with two left over. So this suspect is out!": "That fits into 2026 once, with 2 left over. So this suspect is out!",
+  "Test two thousand twenty-seven. Subtract one to get two thousand twenty-six, and that divides itself. It survives!": "Test 2027. Subtract 1 to get 2026, and that divides itself. It survives!",
+  "The two outputs just swap the two inputs. Each pair adds up to two thousand twenty-seven.": "The two outputs just swap the two inputs. Each pair adds up to 2027.",
+  "So use two thousand twenty-seven minus x. It turns one into two thousand twenty-six, and two thousand twenty-six into one.": "So use 2027 − x. It turns 1 into 2026, and 2026 into 1.",
+  "Put in two thousand twenty-seven, and out comes zero. It really is a root!": "Put in 2027, and out comes 0. It really is a root!",
+  "Just one integer can be a root. The answer is choice B: one!": "Just one integer can be a root. The answer is choice B: 1!",
+  "Here's another way. If r is a root, then P of x is x minus r, times Q of x.": "Here's another way. If r is a root, then P(x) = (x − r) · Q(x).",
+  "Dividing by x minus r never makes fractions. So Q has integer coefficients too.": "Dividing by x − r never makes fractions. So Q has integer coefficients too.",
+  "Put in two thousand twenty-six. Now two thousand twenty-six minus r, times an integer, makes one.": "Put in 2026. Now (2026 − r) times an integer makes 1.",
+  "So two thousand twenty-six minus r is one or negative one. The same two suspects!": "So 2026 − r is 1 or −1. The same two suspects!",
+  "Next, put in one. If r is two thousand twenty-five, one minus r is negative two thousand twenty-four.": "Next, put in 1. If r = 2025, then 1 − r = −2024.",
+  "Times an integer, that never makes two thousand twenty-six. Out!": "Times an integer, that never makes 2026. Out!",
+  "If r is two thousand twenty-seven, one minus r is negative two thousand twenty-six. So Q of one is negative one.": "If r = 2027, then 1 − r = −2026. So Q(1) = −1.",
+  "Let Q be negative one all the time. Then P of x is two thousand twenty-seven minus x. There's our machine!": "Let Q be −1 all the time. Then P(x) = 2027 − x. There's our machine!",
+  "Choice C, two, stops at the first clue. But P of one knocks out two thousand twenty-five.": "Choice C, 2, stops at the first clue. But P(1) = 2026 knocks out 2025.",
+  "Choice A, zero, is what you'd get if you tried two thousand twenty-five and forgot two thousand twenty-seven.": "Choice A, 0, is what you'd get if you tried 2025 and forgot 2027.",
+  "Choice D, three, is what you'd get by also counting two thousand twenty-six. But P gives one there, not zero.": "Choice D, 3, is what you'd get by also counting 2026. But P gives 1 there, not 0.",
+  "Choice E, four, is how many positive divisors two thousand twenty-six has. That uses only the clue P of one.": "Choice E, 4, is how many positive divisors 2026 has. That uses only the clue P(1).",
+  "Your turn! P has integer coefficients again. P of zero is six, and P of four is two.": "Your turn! P has integer coefficients again. P(0) = 6, and P(4) = 2.",
+  "P of four is two. So r minus four divides two. It's one, two, negative one, or negative two.": "P(4) = 2, so r − 4 divides 2. It's 1, 2, −1, or −2.",
+  "That gives four suspects: two, three, five and six.": "That gives four suspects: 2, 3, 5 and 6.",
+  "P of zero is six, so r divides six. That knocks out five.": "P(0) = 6, so r divides 6. That knocks out 5.",
+  "Now build. Six minus x gives six at zero, two at four, and zero at six. So six works.": "Now build. 6 − x gives 6 at 0, 2 at 4, and 0 at 6. So 6 works.",
+  "Next, x minus two, times x minus three. It gives six at zero, and two at four.": "Next, (x − 2)(x − 3). It gives 6 at 0, and 2 at 4.",
+  "Its roots are two and three. With six, that makes three possible roots!": "Its roots are 2 and 3. With 6, that makes 3 possible roots!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Many integer-coefficient polynomials swap one and two thousand twenty-six.",
+    "Yet all their integer roots fit on one hand!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the AMC 10-style question. A polynomial P of x has integer coefficients.",
+    "P of one is two thousand twenty-six, and P of two thousand twenty-six is one.",
+    "How many different integers r can be a root of such a polynomial?",
+    "Choice A: zero. Choice B: one. Choice C: two. Choice D: three. Choice E: four.",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Think of P as a machine. A root is an input that makes the machine give zero.",
+    "Many machines fit the two clues. We collect every integer that is a root of at least one of them."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: compare the gaps",
+   "lines": [
+    "Welcome back! Let's test a small machine: x squared plus three x.",
+    "Put in two, and out comes ten. Put in five, and out comes forty.",
+    "The inputs are three apart. The outputs are thirty apart, and three divides thirty. Is that luck?",
+    "No! Five squared minus two squared is five minus two, times five plus two.",
+    "And three times five, minus three times two, is three times the same five minus two.",
+    "Higher powers work the same way: a minus b is always a factor. And plain numbers cancel.",
+    "So with integer coefficients, a minus b always divides P of a minus P of b."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-suspects",
+   "lines": [
+    "Now let r be a root. That means P of r is zero.",
+    "Compare r with two thousand twenty-six. The outputs are zero and one, just one apart.",
+    "So r minus two thousand twenty-six divides one. It has to be one or negative one.",
+    "That leaves two suspects: two thousand twenty-five and two thousand twenty-seven."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-test",
+   "lines": [
+    "Use the other clue. Compare r with the input one. The outputs are two thousand twenty-six apart.",
+    "So r minus one must divide two thousand twenty-six.",
+    "Test two thousand twenty-five. Subtract one to get two thousand twenty-four.",
+    "That fits into two thousand twenty-six once, with two left over. So this suspect is out!",
+    "Test two thousand twenty-seven. Subtract one to get two thousand twenty-six, and that divides itself. It survives!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-build",
+   "lines": [
+    "But surviving isn't proof. We still need a real polynomial with that root.",
+    "The two outputs just swap the two inputs. Each pair adds up to two thousand twenty-seven.",
+    "So use two thousand twenty-seven minus x. It turns one into two thousand twenty-six, and two thousand twenty-six into one.",
+    "Put in two thousand twenty-seven, and out comes zero. It really is a root!",
+    "Just one integer can be a root. The answer is choice B: one!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-factor",
+   "chapter": "Solution 2: pull out the root",
+   "lines": [
+    "Here's another way. If r is a root, then P of x is x minus r, times Q of x.",
+    "Dividing by x minus r never makes fractions. So Q has integer coefficients too.",
+    "Put in two thousand twenty-six. Now two thousand twenty-six minus r, times an integer, makes one.",
+    "So two thousand twenty-six minus r is one or negative one. The same two suspects!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-finish",
+   "lines": [
+    "Next, put in one. If r is two thousand twenty-five, one minus r is negative two thousand twenty-four.",
+    "Times an integer, that never makes two thousand twenty-six. Out!",
+    "If r is two thousand twenty-seven, one minus r is negative two thousand twenty-six. So Q of one is negative one.",
+    "Let Q be negative one all the time. Then P of x is two thousand twenty-seven minus x. There's our machine!",
+    "Pick this way to build the polynomial. Pick the gap rule to cut the list fast."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice C, two, stops at the first clue. But P of one knocks out two thousand twenty-five.",
+    "Choice A, zero, is what you'd get if you tried two thousand twenty-five and forgot two thousand twenty-seven.",
+    "Choice D, three, is what you'd get by also counting two thousand twenty-six. But P gives one there, not zero.",
+    "Choice E, four, is how many positive divisors two thousand twenty-six has. That uses only the clue P of one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! P has integer coefficients again. P of zero is six, and P of four is two.",
+    "How many different integers can be a root of such a polynomial?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause here, and find your suspects first!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-a",
+   "lines": [
+    "P of four is two. So r minus four divides two. It's one, two, negative one, or negative two.",
+    "That gives four suspects: two, three, five and six.",
+    "P of zero is six, so r divides six. That knocks out five.",
+    "Now build. Six minus x gives six at zero, two at four, and zero at six. So six works.",
+    "Next, x minus two, times x minus three. It gives six at zero, and two at four.",
+    "Its roots are two and three. With six, that makes three possible roots!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "With integer coefficients, the gap between two inputs always divides the gap between their outputs.",
+    "Use it to cut the list. Then build a polynomial for each survivor.",
+    "Happy solving!"
+   ],
+   "hold": 2
+  }
+ ]
+}
