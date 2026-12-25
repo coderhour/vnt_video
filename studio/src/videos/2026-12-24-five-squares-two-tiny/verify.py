@@ -37,7 +37,7 @@ said('sol1',f'1 plus 1, so {c} tall'); said('sol1',f'{c} plus 1 is {d}'); said('
 ar=sorted(s*s for *_,s in sq); assert ar==[1,1,4,9,25] and sum(ar)==A
 said('sol2',f'25 plus 9 is {25+9}. Plus 4 is {25+9+4}. Plus 1, plus 1: {A}')
 assert CH[0]==25+9 and CH[1]==A-1; said('traps',f'choice a, {CH[0]}'); said('traps',f'choice b, {CH[1]}')
-W9=e+c+1+1; assert W9*H==CH[3]; said('traps',f'choice d, {CH[3]}'); said('traps',f'{W9} wide: 5 plus 2 plus 1 plus 1')
+W9=e+c+1+1; assert W9*H==CH[3]; said('traps',f'choice d, {CH[3]}'); said('traps',f'the width {W9}: 5 plus 2 plus 1 plus 1')
 assert W*6==CH[4] and 1+1+d==H; said('traps',f'choice e, {CH[4]}'); said('traps',f'6 tall: {W} times 6'); said('traps',f"1 plus 1 plus {d}. That's {H}")
 top=[s for x,y,s in sq if y+s==H]; assert sorted(top)==[1,c,e]     # only one 1 on the top edge
 # variant: whole width 16

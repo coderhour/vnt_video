@@ -102,7 +102,7 @@ y = solve(25, BENDS, 35)
 assert y == KEY == 50
 left = [y] * 3; right = [25, 45, 45, 35]
 assert sum(left) == sum(right) == 150 and len(BENDS) + 1 == 6
-said("In order, the bends are " + ", ".join(b if b == "y" else W(b) for b in BENDS[:-1]) + ", and y")
+said("In order, the bends are " + ", ".join("angle y" if b == "y" else W(b) for b in BENDS[:-1]) + ", and angle y")
 said("What is y? " + ", ".join(W(c) for c in CHOICES[:-1]) + f", or {W(CHOICES[-1])}?")
 said(f"has {W(6)} segments"); said("Opening right: " + ", plus ".join(W(r) for r in right))
 said(f"three times y is {W(sum(right))}, and y is… {W(y)} degrees!")
@@ -124,10 +124,10 @@ assert "open" not in SC["asked"]                        # left/right is the meth
 # solution 2: the pieces, in order
 p = down(25, [y, 45, y, 45, y])
 assert p == [(25, 25), (25, 20), (20, 30), (30, 15), (15, 35)]
-said(f"The first y starts with {W(p[0][0])} on top. That leaves {W(p[0][1])} below.")
+said(f"The first angle y starts with {W(p[0][0])} on top. That leaves {W(p[0][1])} below.")
 said(f"{W(p[1][0])} is on top, so below it is {W(45)} minus {W(p[1][0])}: {W(p[1][1])}.")
 said(f"The next y is {W(p[2][0])} and {W(p[2][1])}. The next forty-five is {W(p[3][0])} and {W(p[3][1])}.")
-said(f"The last y is {W(p[4][0])} and {W(p[4][1])}.")
+said(f"The last angle y is {W(p[4][0])}, then {W(p[4][1])}.")
 
 # traps
 said(f"three times forty-five is {W(3 * 45)}, and we need {W(150)}")

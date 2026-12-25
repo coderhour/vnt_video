@@ -47,7 +47,7 @@ said('sol1c','6 plus 9 plus 15 is 30'); said('sol1c','8 plus 12 plus 20 is 40. 1
 said('sol2',f'2 plus 3 plus 5, {W}. The height is 3 plus 4 plus 6, {H}'); said('sol2',f'{W} times {H} is {A}')
 known=sum(K.values()); assert known==77 and A-known==53==15+8+12+18
 assert (2+3+4)*H==CH[1] and (2+3+3)*H==CH[0]; said('traps',f'choice b, {CH[1]}, is 9 times 13'); said('traps',f'choice a, {CH[0]}'); said('traps','8 times 13'); said('traps',f'add up to {known}')
-said('traps',f'Choice C would need blanks of {CH[2]-known}, and Choice E, {CH[4]-known}. Ours add up to {A-known}')
+said('traps',f'Choice C would need empty boxes totaling {CH[2]-known}, and Choice E, {CH[4]-known}. Ours add up to {A-known}')
 # variant
 K2={(0,0):8,(1,0):20,(1,1):15,(2,1):9,(2,2):6}
 for top in (1,2,5,F(3,7)): x,y=solve(K2,top); assert sum(x)*sum(y)==90

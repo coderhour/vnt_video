@@ -32,4 +32,4 @@ Caps tinted (sol1-caps L1), 36 except as choice C (sol1-answer L2), "crescents =
 - A 9 (L1): one crescent. B 18 (L2; bank note): the square cut in half. E 72 (L3; bank note): the square twice, and "6² + 6²". D 54 (L4; no known slip): 1½ squares beside the 1 square it must be.
 
 ## Thumb
-Hook "How Much Moon?" + Figure M with violet crescents. No 36, no pi, no caps.
+Hook "How Much Purple?" + Figure M with violet crescents. No 36, no pi, no caps.

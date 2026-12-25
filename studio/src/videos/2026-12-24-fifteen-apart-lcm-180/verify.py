@@ -25,6 +25,7 @@ for g in fac(15):
         inv = {v: s for s, v in gaps.items()}
         assert (prod, gap, inv[lo], lo, inv[hi], hi) == {5: (36, 3, (6, 6), 0, (4, 9), 5), 3: (60, 5, (6, 10), 4, (5, 12), 7),
                                                        1: (180, 15, (9, 20), 11, (6, 30), 24)}[g]
+        if g == 1: assert (12, 15) in gaps and gaps[(12, 15)] == 3 and gaps[(10, 18)] == 8
 assert hits == [(15, (3, 4))] and 15 * 3 == 45 and 15 * 4 == 60 and 180 // 15 == 12
 # traps
 assert 30 + 45 == CHOICES[0] and lcm(30, 45) == 90

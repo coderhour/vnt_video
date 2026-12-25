@@ -56,7 +56,7 @@ c = F(1, 27)
 v = digits(a + c, 600)
 vb = str(int(A) + int(digits(c, 6))).zfill(6)
 assert digits(c, 600) == '037' * 200 and vb == '127946' and v == vb * 100
-assert say(digits(c, 6)) in TEXT and say(vb) in TEXT
+assert say('037') + ' twice' in TEXT and say(vb) in TEXT   # reworded for TTS: 'zero nine three times, plus zero three seven twice'
 assert divmod(35, 6) == (5, 5) and 5 * 6 == 30 and v[34] == '4' == vb[4]
 p35 = [int(digits(x, 40)[34]) for x in (a, c)]; p36 = [int(digits(x, 40)[35]) for x in (a, c)]
 assert p35 == [0, 3] and p36 == [9, 7] and 10 <= sum(p36) < 20 and sum(p35) + 1 == 4

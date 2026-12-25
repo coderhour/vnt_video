@@ -52,5 +52,5 @@ assert isq(100) and not icb(200) and not isq(500)
 for c, l in zip(CH, 'ABCDE'):  # every wrong choice is explained under its own letter
     if c != n: assert say('Choice ' + l + ',', c).lower() in SC['traps'].lower(), (l, c)
 v = next(n for n in range(1, 10**5) if isq(3*n) and icb(5*n)); assert v == 675 == 27*25 and 3*v == 2025 == 45**2 and 5*v == 15**3
-said('variant-answer', 'three times it is', 3*v, ',', 45, 'squared'); not_before(v, 'variant-answer', 4)
+said('variant-answer', 'three times n is', 3*v, ',', 45, 'squared'); not_before(v, 'variant-answer', 4)
 print('ok', n, v)

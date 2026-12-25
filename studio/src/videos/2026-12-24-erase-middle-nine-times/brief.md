@@ -27,7 +27,7 @@ None in the bank. Running visual: three digit tiles; the middle one is rubbed ou
 225, 315, 405 before sol1-first L5–L6; "last digit 5" before sol1-last L6; 4 as the COUNT before sol1-first L9 (choice row excepted); `b = a + c` before variant-answer L3; 45 as a count before variant-answer L6 (45 as the short number is fine).
 
 ## Traps
-A 1: stopped at 135. B 3: no zero allowed in the middle, drops 405 (bank note). D 5: let in 495. E 9: checked only the last digit (15 to 95).
+A 1: stopped at 135. B 3: no zero allowed in the middle, drops 405 (bank note). D 5: let in 495. E 9: counted every two-digit number ending in 5 (15 to 95).
 
 ## Thumb
 Hook "Rub Out The 3". Tiles 1 3 5 with an eraser over the 3 and "15" below. None of the other solutions, no count.

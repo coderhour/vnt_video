@@ -51,7 +51,7 @@ one=w+Ht+c-Ht; say('sol2',f"The cut is {c} and the bottom is {w}. That's {one}."
 A=w+Ht+c; assert A==CH[0]==P[1][1]; say('traps',f'Choice A, {A}, is {w} plus {Ht} plus {c}')
 B=2*(w+Ht); assert B==CH[1]; say('traps',f'Choice B, {B}, goes around the folded {w} by {Ht}')
 D=2*c+2*Ht; assert D==CH[3]; say('traps',f'Choice D, {D}, '); say('traps',f'two {Ht}s make a base of {2*Ht}, with 2 sides of {c}')
-E=2*A; assert E==CH[4]==P[0][1]+2*Ht; say('traps',f'Choice E, {E}, '); say('traps',f"big piece's 2 triangles, {A} each")
+E=2*A; assert E==CH[4]==P[0][1]+2*Ht; say('traps',f'Choice E, {E}, '); say('traps',f"the 2 triangles of the big piece, {A} each")
 # variant
 W2,H2=24,5; w2=W2//2; c2=isqrt(w2*w2+H2*H2); assert c2*c2==w2*w2+H2*H2
 V=pieces(w2,H2)[0][1]; assert V==50 and len(flood(w2,H2,4))==3

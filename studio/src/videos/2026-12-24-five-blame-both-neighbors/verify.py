@@ -15,7 +15,7 @@ def bad(s):
     n=len(s); return [i for i in range(n) if (s[i-1]==0 and s[(i+1)%n]==0)!=(s[i]==1)]
 def sols(n): return [s for s in product((0,1),repeat=n) if not bad(s)]
 A=sols(5); assert A and {sum(s) for s in A}=={2}=={C[I]}
-has('sol1-answer','2 knights!'); has('sol1-answer','knight, liar, knight, liar, liar'); assert (1,0,1,0,0) in A
+has('sol1-answer','2 of the 5 are knights!'); has('sol1-answer','knight, liar, knight, liar, liar'); assert (1,0,1,0,0) in A
 # rules, in every valid seating of 3 to 12 seats
 for n in range(3,13):
     for s in sols(n):
