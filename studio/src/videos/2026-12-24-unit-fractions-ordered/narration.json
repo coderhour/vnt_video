@@ -1,0 +1,174 @@
+{
+ "title": "Ordered Pairs with 1/x + 1/y = 1/6 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two hoses fill a pool in six hours together. How long alone?": "Two hoses fill a pool in 6 hours together. How long alone?",
+  "make one over x, plus one over y, equal one over six?": "make 1/x + 1/y = 1/6?",
+  "In one hour, hose A fills one over x of the pool, and hose B fills one over y.": "In 1 hour, hose A fills 1/x of the pool, and hose B fills 1/y.",
+  "Together they fill one over six each hour. That's our equation!": "Together they fill 1/6 each hour. That's our equation!",
+  "Welcome back! First, let's find the pairs where x is at most y. We'll swap them later.": "Welcome back! First, let's find the pairs where x ≤ y. We'll swap them later.",
+  "Since x is at most y, hose A is the faster hose, or they tie. So it does at least half the filling.": "Since x ≤ y, hose A is the faster hose, or they tie. So it does at least half the filling.",
+  "Half of one over six is one over twelve. So x is at most twelve hours.": "Half of 1/6 is 1/12. So x is at most 12 hours.",
+  "For each x, the fraction for y is one over six, minus one over x.": "For each x, the fraction for y is 1/6 − 1/x.",
+  "If x is seven: seven over forty-two, minus six over forty-two. That's one over forty-two, so y is forty-two!": "If x = 7, then 7/42 − 6/42 = 1/42, so y = 42.",
+  "If x is eight: four over twenty-four, minus three over twenty-four. One over twenty-four, so y is twenty-four.": "If x = 8, then 4/24 − 3/24 = 1/24, so y = 24.",
+  "If x is nine: three over eighteen, minus two over eighteen. One over eighteen, so y is eighteen.": "If x = 9, then 3/18 − 2/18 = 1/18, so y = 18.",
+  "If x is ten: five over thirty, minus three over thirty. Two over thirty is one over fifteen, so y is fifteen.": "If x = 10, then 5/30 − 3/30 = 2/30 = 1/15, so y = 15.",
+  "If x is eleven: eleven over sixty-six, minus six over sixty-six. Five over sixty-six. Not one over a whole number!": "If x = 11, then 11/66 − 6/66 = 5/66. Not 1 over a whole number!",
+  "If x is twelve: two over twelve, minus one over twelve. One over twelve, so y is twelve too!": "If x = 12, then 2/12 − 1/12 = 1/12, so y = 12 too!",
+  "Five plus four.": "5 + 4",
+  "Here's a slicker way. Multiply every term by six times x times y. The fractions disappear.": "Here's a slicker way. Multiply every term by 6 × x × y. The fractions disappear.",
+  "One over x becomes six y. One over y becomes six x. One over six becomes x times y.": "1/x becomes 6y. 1/y becomes 6x. 1/6 becomes x × y.",
+  "So six x plus six y equals x times y.": "So 6x + 6y = x × y.",
+  "Its area is x times y. Shade a strip along the bottom, x wide and six tall. Its area is six x.": "Its area is x × y. Shade a strip along the bottom, x wide and 6 tall. Its area is 6x.",
+  "The strips overlap in a six by six corner. So together they cover six x plus six y, minus thirty-six.": "The strips overlap in a 6 × 6 corner. So together they cover 6x + 6y − 36.",
+  "But six x plus six y is the WHOLE area. So the unshaded corner is thirty-six.": "But 6x + 6y is the WHOLE area. So the unshaded corner is 36.",
+  "That's x minus six wide and y minus six tall. So x minus six, times y minus six, equals thirty-six!": "That's x − 6 wide and y − 6 tall. So (x − 6) × (y − 6) = 36.",
+  "So x minus six can be any number that divides thirty-six, and y minus six is its partner.": "So x − 6 can be any number that divides 36, and y − 6 is its partner.",
+  "Your turn! Two hoses fill a tank together in eight hours. How many ordered pairs of whole numbers": "Your turn! Two hoses fill a tank together in 8 hours. How many ordered pairs of whole numbers",
+  "make one over x, plus one over y, equal one over eight?": "make 1/x + 1/y = 1/8?",
+  "Same trick, with an eight by eight corner. So x minus eight, times y minus eight, equals sixty-four.": "Same trick, with an 8 × 8 corner. So (x − 8) × (y − 8) = 64.",
+  "Check four times sixteen. Add eight to each: twelve and twenty-four. Two over twenty-four, plus one over twenty-four, is three over twenty-four. That's one over eight.": "Check 4 × 16. Add 8 to each: 12 and 24. Then 2/24 + 1/24 = 3/24 = 1/8.",
+  "One, two, three, four, six, nine, twelve, eighteen and thirty-six. Nine numbers, so nine pairs again!": "1, 2, 3, 4, 6, 9, 12, 18 and 36. Nine numbers, so nine pairs again!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two hoses fill a pool in six hours together. How long alone?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. How many ordered pairs of positive whole numbers, x and y,",
+    "make one over x, plus one over y, equal one over six?",
+    "Is it five, eight, nine, ten, or eighteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Back to the pool. Say hose A alone takes x hours, and hose B alone takes y hours.",
+    "In one hour, hose A fills one over x of the pool, and hose B fills one over y.",
+    "Together they fill one over six each hour. That's our equation!",
+    "Ordered means the order matters. If x and y are different, swapping them makes a new pair."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-squeeze",
+   "chapter": "Solution 1: squeeze, test, swap",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, let's find the pairs where x is at most y. We'll swap them later.",
+    "Alone, hose A is slower than both hoses together. So x is more than six hours.",
+    "Since x is at most y, hose A is the faster hose, or they tie. So it does at least half the filling.",
+    "Half of one over six is one over twelve. So x is at most twelve hours.",
+    "So x is seven, eight, nine, ten, eleven, or twelve. Only six numbers to test!"
+   ]
+  },
+  {
+   "id": "sol1-test",
+   "hold": 1.2,
+   "lines": [
+    "For each x, the fraction for y is one over six, minus one over x.",
+    "If x is seven: seven over forty-two, minus six over forty-two. That's one over forty-two, so y is forty-two!",
+    "If x is eight: four over twenty-four, minus three over twenty-four. One over twenty-four, so y is twenty-four.",
+    "If x is nine: three over eighteen, minus two over eighteen. One over eighteen, so y is eighteen.",
+    "If x is ten: five over thirty, minus three over thirty. Two over thirty is one over fifteen, so y is fifteen.",
+    "If x is eleven: eleven over sixty-six, minus six over sixty-six. Five over sixty-six. Not one over a whole number!",
+    "If x is twelve: two over twelve, minus one over twelve. One over twelve, so y is twelve too!",
+    "That's five pairs. Now swap! Twelve and twelve stays the same, but the other four each make a new pair.",
+    "Five plus four.",
+    "Nine pairs! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-clear",
+   "chapter": "Solution 2: the rectangle trick",
+   "hold": 0.5,
+   "lines": [
+    "Here's a slicker way. Multiply every term by six times x times y. The fractions disappear.",
+    "One over x becomes six y. One over y becomes six x. One over six becomes x times y.",
+    "So six x plus six y equals x times y."
+   ]
+  },
+  {
+   "id": "sol2-rect",
+   "hold": 1.2,
+   "lines": [
+    "Remember, each hose alone takes more than six hours. Picture a rectangle, x wide and y tall.",
+    "Its area is x times y. Shade a strip along the bottom, x wide and six tall. Its area is six x.",
+    "Shade a strip along the left side, six wide and y tall. Its area is six y.",
+    "The strips overlap in a six by six corner. So together they cover six x plus six y, minus thirty-six.",
+    "But six x plus six y is the WHOLE area. So the unshaded corner is thirty-six.",
+    "That's x minus six wide and y minus six tall. So x minus six, times y minus six, equals thirty-six!",
+    "So x minus six can be any number that divides thirty-six, and y minus six is its partner.",
+    "One, two, three, four, six, nine, twelve, eighteen and thirty-six. Nine numbers, so nine pairs again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, five, is what you'd get if you never swapped. But here, the order matters.",
+    "Choice B, eight, is what you'd get if you swapped the four unequal pairs, but forgot twelve and twelve.",
+    "Choice D, ten, is what you'd get if you doubled all five pairs. But twelve and twelve has no new swap!",
+    "Choice E, eighteen, is what you'd get if you doubled nine. But those nine already include every swap."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: an eight-hour tank",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Two hoses fill a tank together in eight hours. How many ordered pairs of whole numbers",
+    "make one over x, plus one over y, equal one over eight?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eight-hour tank: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Same trick, with an eight by eight corner. So x minus eight, times y minus eight, equals sixty-four.",
+    "Which numbers divide sixty-four? One, two, four, eight, sixteen, thirty-two and sixty-four.",
+    "Seven pairs!",
+    "Check four times sixteen. Add eight to each: twelve and twenty-four. Two over twenty-four, plus one over twenty-four, is three over twenty-four. That's one over eight."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: clear the fractions, then find the corner rectangle. Its area is a fixed number.",
+    "Each number that divides that area gives one ordered pair.",
+    "Happy factoring, and see you at the next one!"
+   ]
+  }
+ ]
+}

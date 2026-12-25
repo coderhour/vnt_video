@@ -1,0 +1,167 @@
+{
+ "title": "Climbing Digits, Even Ending: How Many? | AMC 8 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How many four-digit even numbers have digits that increase from left to right, like one two four six?": "How many four-digit even numbers have digits that increase from left to right, like 1246?",
+  "Only one order rises: one two six eight. So each set of digits makes exactly one number. We just count sets!": "Only one order rises: 1268. So each set of digits makes exactly one number. We just count sets!",
+  "So that's a single number: one two three four.": "So that's a single number: 1234.",
+  "Ending in six: pick three digits from one to five. That's the same as picking two to leave out.": "Ending in 6: pick 3 digits from 1 to 5. That's the same as picking 2 to leave out.",
+  "Four plus three plus two plus one: ten numbers end in six.": "4 plus 3 plus 2 plus 1: 10 numbers end in 6.",
+  "Ending in eight: pick three digits from one to seven. Too many to list, so let's multiply.": "Ending in 8: pick 3 digits from 1 to 7. Too many to list, so let's multiply.",
+  "Now add the endings: one plus ten plus thirty-five.": "Now add the endings: 1 plus 10 plus 35.",
+  "Third digit three: one pair below, one and two. It can end in four, six or eight. Three numbers.": "Third digit 3: one pair below, 1 and 2. It can end in 4, 6 or 8. Three numbers.",
+  "Third digit four: three pairs from one, two, three. It can end in six or eight. Three times two is six.": "Third digit 4: three pairs from 1, 2, 3. It can end in 6 or 8. 3 times 2 is 6.",
+  "Third digit five: pairs from one to four. Three plus two plus one is six pairs. Two endings: twelve.": "Third digit 5: pairs from 1 to 4. 3 plus 2 plus 1 is 6 pairs. Two endings: 12.",
+  "Third digit six: pairs from one to five. That's ten pairs, and the only ending is eight. Ten numbers.": "Third digit 6: pairs from 1 to 5. That's 10 pairs, and the only ending is 8. 10 numbers.",
+  "Choice B, forty-five, is what you'd get if you forgot one two three four, the only one that ends in four.": "Choice B, 45, is what you'd get if you forgot 1234, the only one that ends in 4.",
+  "Choice D, fifty-six, is what you'd get if the last digit were nine: pick three digits from one to eight.": "Choice D, 56, is what you'd get if the last digit were 9: pick 3 digits from 1 to 8.",
+  "Your turn! How many three-digit odd numbers have digits that rise from left to right, like two five nine?": "Your turn! How many three-digit odd numbers have digits that rise from left to right, like 259?",
+  "Ending in three: only one and two fit below. That's one number, one two three.": "Ending in 3: only 1 and 2 fit below. That's one number, 123.",
+  "Ending in five: pairs from one to four, six of them. Ending in seven: pairs from one to six, fifteen.": "Ending in 5: pairs from 1 to 4, 6 of them. Ending in 7: pairs from 1 to 6, 15.",
+  "Ending in nine: pairs from one to eight. Eight times seven, over two, is twenty-eight.": "Ending in 9: pairs from 1 to 8. 8 times 7, over 2, is 28.",
+  "One plus six plus fifteen plus twenty-eight makes…": "1 plus 6 plus 15 plus 28 makes…",
+  "Third digit seven: pairs from one to six. The six adds five new pairs, so fifteen. Again only eight fits: fifteen numbers.": "Third digit 7: pairs from 1 to 6. The 6 adds 5 new pairs, so 15. Again only 8 fits: 15 numbers.",
+  "An eight there leaves only nine, which is odd. So three plus six plus twelve plus ten plus fifteen: forty-six again!": "An 8 there leaves only 9, which is odd. So 3 plus 6 plus 12 plus 10 plus 15: 46 again!",
+  "Leave out one and a bigger digit: four ways. Then two and a bigger one: three ways.": "Leave out 1 and a bigger digit: 4 ways. Then 2 and a bigger one: 3 ways.",
+  "But each set of three can be picked in six different orders: three times two times one.": "But each set of 3 can be picked in 6 different orders: 3 times 2 times 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Digits that climb, with an even ending: how many numbers fit?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many four-digit even numbers have digits that increase from left to right, like one two four six?",
+    "In this AMC 8-style puzzle, is it thirty-five, forty-five, forty-six, fifty-six, or sixty-three?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Rising digits means no repeats. And no zero, because a zero could only sit in front.",
+    "And even means the last digit must be an even digit."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sets",
+   "chapter": "Solution 1: start at the end",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Here's the key. Pick any four different digits, like six, one, eight, two.",
+    "Only one order rises: one two six eight. So each set of digits makes exactly one number. We just count sets!",
+    "The last digit is the biggest, so three smaller digits must fit below it.",
+    "That rules out ending in two. The last digit is four, six, or eight."
+   ]
+  },
+  {
+   "id": "small-ends",
+   "hold": 0.6,
+   "lines": [
+    "Ending in four: below it are just one, two and three. We need all three.",
+    "So that's a single number: one two three four.",
+    "Ending in six: pick three digits from one to five. That's the same as picking two to leave out.",
+    "Leave out one and a bigger digit: four ways. Then two and a bigger one: three ways.",
+    "Then three and a bigger one: two ways. And four with five: one way.",
+    "Four plus three plus two plus one: ten numbers end in six."
+   ]
+  },
+  {
+   "id": "end-eight",
+   "hold": 1.2,
+   "lines": [
+    "Ending in eight: pick three digits from one to seven. Too many to list, so let's multiply.",
+    "Pick them one at a time: seven choices, then six, then five. That's two hundred ten ways.",
+    "But each set of three can be picked in six different orders: three times two times one.",
+    "So we counted each set six times. Two hundred ten over six is thirty-five numbers.",
+    "Now add the endings: one plus ten plus thirty-five.",
+    "That's <short pause> forty-six numbers! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: fix the third digit",
+   "hold": 0.8,
+   "lines": [
+    "Second way: fix the third digit. Count pairs that fit below it, and even endings above it.",
+    "Third digit three: one pair below, one and two. It can end in four, six or eight. Three numbers.",
+    "Third digit four: three pairs from one, two, three. It can end in six or eight. Three times two is six.",
+    "Third digit five: pairs from one to four. Three plus two plus one is six pairs. Two endings: twelve.",
+    "Third digit six: pairs from one to five. That's ten pairs, and the only ending is eight. Ten numbers.",
+    "Third digit seven: pairs from one to six. The six adds five new pairs, so fifteen. Again only eight fits: fifteen numbers.",
+    "An eight there leaves only nine, which is odd. So three plus six plus twelve plus ten plus fifteen: forty-six again!",
+    "When would you pick this one? When you'd rather count small pairs than big groups."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, thirty-five, counts only the numbers that end in eight. Endings four and six are even too!",
+    "Choice B, forty-five, is what you'd get if you forgot one two three four, the only one that ends in four.",
+    "Choice D, fifty-six, is what you'd get if the last digit were nine: pick three digits from one to eight.",
+    "Eight times seven times six, over six, is fifty-six. But nine is odd!",
+    "Choice E, sixty-three, is what you'd get if you took half of all the rising four-digit numbers.",
+    "Nine times eight times seven times six, over twenty-four orders, gives one hundred twenty-six of those.",
+    "But it's not half and half. Fifty-six of them end in nine, and that already beats all our even ones."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: odd endings",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many three-digit odd numbers have digits that rise from left to right, like two five nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Odd endings: the answer",
+   "hold": 1.0,
+   "lines": [
+    "The last digit is the biggest again, and now two digits must fit below it.",
+    "Ending in three: only one and two fit below. That's one number, one two three.",
+    "Ending in five: pairs from one to four, six of them. Ending in seven: pairs from one to six, fifteen.",
+    "Ending in nine: pairs from one to eight. Eight times seven, over two, is twenty-eight.",
+    "One plus six plus fifteen plus twenty-eight makes…",
+    "Fifty numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when digits must rise, each set makes exactly one number. Count the sets.",
+    "And when the ending has a rule, fix the last digit first. Then pick the rest from below it.",
+    "Happy counting, and see you soon!"
+   ]
+  }
+ ]
+}

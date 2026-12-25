@@ -1,0 +1,157 @@
+{
+ "title": "Six Squares, One Rectangle: All the Way Around | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "A rectangle is made of six squares. The two smallest squares have side one.": "A rectangle is made of 6 squares. The 2 smallest squares have side 1.",
+  "The two little squares sit side by side. Together, they are one plus one, so two wide.": "The 2 little squares sit side by side. Together, they are 1 + 1, so 2 wide.",
+  "One plus two is three. So its side is three.": "1 + 2 is 3. So its side is 3.",
+  "Look at the list: one, one, two, three, five, eight. From two on, each number is the two before it, added.": "Look at the list: 1, 1, 2, 3, 5, 8. From 2 on, each number is the two before it, added.",
+  "Check the bottom edge: one, plus one, plus three, plus eight. Thirteen too! It fits.": "Check the bottom edge: 1 + 1 + 3 + 8. That's 13 too! It fits.",
+  "Now walk around the edge: thirteen, plus eight, plus thirteen, plus eight.": "Now walk around the edge: 13 + 8 + 13 + 8.",
+  "But three sides of the new square are on the outside. Lose one, gain three: that's two extra sides.": "But 3 sides of the new square are on the outside. Lose 1, gain 3: that's 2 extra sides.",
+  "Choice A, twenty-six, is what you'd get if you doubled only the width. Two times thirteen. The height is missing!": "Choice A, 26, is what you'd get if you doubled only the width: 2 × 13. The height is missing!",
+  "Choice B, thirty-four, is what you'd get if you added just three sides: thirteen, plus eight, plus thirteen.": "Choice B, 34, is what you'd get if you added just 3 sides: 13 + 8 + 13.",
+  "Choice D, fifty-two, is what you'd get if you used thirteen for the height too. Four times thirteen.": "Choice D, 52, is what you'd get if you used 13 for the height too: 4 × 13.",
+  "Choice E, sixty-eight, is what you'd get if you built one square too many, with side five plus eight, thirteen.": "Choice E, 68, is what you'd get if you built one square too many, with side 5 + 8 = 13.",
+  "The width is fifteen plus twenty-four, thirty-nine. The height is the big square, twenty-four.": "The width is 15 + 24 = 39. The height is the big square, 24.",
+  "Forty-two! Choice C.": "42. Choice C.",
+  "One hundred twenty-six!": "126."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six squares, one rectangle. How far is it all the way around?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "A rectangle is made of six squares. The two smallest squares have side one.",
+    "What is the perimeter of the rectangle?",
+    "The choices are twenty-six, thirty-four, forty-two, fifty-two, and sixty-eight.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "We only know the two little squares. Every other square is a mystery.",
+    "The perimeter is the distance all the way around. So we need the width and the height."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1",
+   "chapter": "Solution 1: build outward",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Our strategy: start with the smallest squares, and build the others from them.",
+    "The two little squares sit side by side. Together, they are one plus one, so two wide.",
+    "The square on top of them is exactly that wide. So its side is two.",
+    "Now the square to their right. Its left side touches a little square and the square of side two.",
+    "One plus two is three. So its side is three."
+   ]
+  },
+  {
+   "id": "sol1b",
+   "hold": 0.8,
+   "lines": [
+    "Next, the top-left square. Its bottom edge sits on the squares of side two and side three.",
+    "Two plus three is five. So its side is five.",
+    "Last, the big square on the right. Its left side touches the squares of side three and side five.",
+    "Three plus five is eight. So its side is eight.",
+    "Look at the list: one, one, two, three, five, eight. From two on, each number is the two before it, added."
+   ]
+  },
+  {
+   "id": "sol1c",
+   "hold": 1.2,
+   "lines": [
+    "Now the whole rectangle. The top edge is five plus eight. That's thirteen wide.",
+    "Check the bottom edge: one, plus one, plus three, plus eight. Thirteen too! It fits.",
+    "The big square reaches from the bottom all the way to the top. So the height is eight.",
+    "Now walk around the edge: thirteen, plus eight, plus thirteen, plus eight.",
+    "Forty-two! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: watch it grow",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way: add one square at a time, and watch the perimeter grow.",
+    "Start with one little square. Its perimeter is four.",
+    "Each new square covers one full side of the shape. That side is hidden now, so we lose it.",
+    "But three sides of the new square are on the outside. Lose one, gain three: that's two extra sides.",
+    "The five new squares have sides one, two, three, five, and eight. Added up, that's nineteen.",
+    "Two times nineteen is thirty-eight. Plus the four we started with: forty-two again!",
+    "Pick this one when a shape grows square by square, and each new square covers a whole side."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, twenty-six, is what you'd get if you doubled only the width. Two times thirteen. The height is missing!",
+    "Choice B, thirty-four, is what you'd get if you added just three sides: thirteen, plus eight, plus thirteen.",
+    "Choice D, fifty-two, is what you'd get if you used thirteen for the height too. Four times thirteen.",
+    "But the height is only eight. This rectangle is not a square.",
+    "Choice E, sixty-eight, is what you'd get if you built one square too many, with side five plus eight, thirteen.",
+    "That rectangle would be twenty-one by thirteen. But our picture stops at six squares."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same six squares, same picture. But now the two smallest squares have side three.",
+    "What is the perimeter of the rectangle now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment what you get, then pause and work it out!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1.2,
+   "lines": [
+    "Build outward again. Three plus three is six. Three plus six is nine.",
+    "Six plus nine is fifteen. And nine plus fifteen is twenty-four.",
+    "The width is fifteen plus twenty-four, thirty-nine. The height is the big square, twenty-four.",
+    "Thirty-nine plus twenty-four is sixty-three. Now double it.",
+    "One hundred twenty-six!",
+    "Check: every length is three times as long as before, and three times forty-two is one hundred twenty-six."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.1,
+   "lines": [
+    "Here's the big idea. Start small, and build each new side from the sides it touches.",
+    "Then, for the perimeter, use only the outside edges of the whole rectangle.",
+    "Grab some graph paper and build your own square puzzle. See you at the next one!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "title": "One Hundred Factorials: How Many Zero Counts? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Line up one hundred factorials. How many different zero counts appear?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here, n factorial means one times two times three, all the way up to n.",
+    "Let n go from one to one hundred, and look at the zeros at the end of n factorial.",
+    "How many different numbers of zeros can appear there?",
+    "Is it twenty, twenty-one, twenty-four, twenty-five, or one hundred?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So for every n, count the zeros at the end of n factorial, and collect all those counts.",
+    "Different counts means each number is collected just once. How many do we collect?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-fives",
+   "chapter": "Solution 1: watch the jumps",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! A zero at the end comes from a ten, and every ten needs a two times a five.",
+    "Twos are everywhere, so the fives decide. Count the fives, and you've counted the zeros.",
+    "Five factorial ends in one zero, ten factorial in two, twenty factorial in four. Each multiple of five adds a five.",
+    "In between, no new five comes in, so the count stays the same."
+   ]
+  },
+  {
+   "id": "sol1-jump",
+   "hold": 0.6,
+   "lines": [
+    "Now twenty-five. It's five times five, so it brings TWO fives at once.",
+    "Twenty-four factorial ends in four zeros, twenty-five factorial in six. The count jumps right over five!",
+    "Every multiple of twenty-five does this. Fifty takes the count from ten to twelve, skipping eleven.",
+    "Seventy-five skips seventeen, and one hundred skips twenty-three."
+   ]
+  },
+  {
+   "id": "sol1-range",
+   "hold": 0.6,
+   "lines": [
+    "Where do the counts start? One factorial is just one, with no zeros. So they start at zero.",
+    "Where do they end? One hundred factorial has twenty multiples of five, and four multiples of twenty-five.",
+    "Those four bring one extra five each, so that's twenty plus four: twenty-four zeros."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "From zero to twenty-four, there are twenty-five whole numbers.",
+    "The jumps skipped four of them: five, eleven, seventeen and twenty-three. All the other changes add just one.",
+    "Twenty-five minus four leaves…",
+    "Twenty-one different counts!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the changes",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way: count how many times the count changes.",
+    "The count only changes at multiples of five, and it always goes UP. Each one makes a brand new count.",
+    "From five to one hundred, that's one hundred over five: twenty multiples of five. Twenty new counts.",
+    "Then add one more for the count zero, which was there before the first change. Twenty-one again!",
+    "And the jumps? A jump skips a number, but it still lands on just one new count.",
+    "When would you pick this one? When the range is big, and listing every skip would take forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Twenty is the trap of leaving out the count zero.",
+    "But one, two, three and four factorial end in no zeros at all. Zero shows up!",
+    "Twenty-five counts every number from zero to twenty-four. But the jumps skip four of them.",
+    "Twenty-four is what you'd get if you stopped at the zeros of one hundred factorial.",
+    "But that's the biggest count, not how many different counts there are.",
+    "One hundred gives every factorial its own count.",
+    "But counts repeat: five, six, seven, eight and nine factorial all end in exactly one zero."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: up to one hundred fifty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same question, bigger range.",
+    "Now n goes from one to one hundred fifty. How many different numbers of zeros can n factorial end in?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Up to one hundred fifty: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Count the changes. One hundred fifty over five is thirty multiples of five, so thirty new counts.",
+    "Don't forget the count zero. Thirty plus one makes…",
+    "Thirty-one different counts!",
+    "Check by the jumps: one hundred fifty factorial has thirty plus six plus one fives. That's thirty-seven zeros.",
+    "One hundred twenty-five brings THREE fives, so it skips two counts. The other five multiples of twenty-five skip one each.",
+    "From zero to thirty-seven there are thirty-eight numbers. Take away seven skips: thirty-one. It checks!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the zero count only changes at multiples of five. Each change makes one new count.",
+    "So count the multiples of five, then add one for the count zero.",
+    "Next time you meet a factorial, go looking for its fives. Catch you later!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here, n factorial means one times two times three, all the way up to n.": "Here, n factorial means 1 times 2 times 3, all the way up to n.",
+  "Let n go from one to one hundred, and look at the zeros at the end of n factorial.": "Let n go from 1 to 100, and look at the zeros at the end of n factorial.",
+  "Five factorial ends in one zero, ten factorial in two, twenty factorial in four. Each multiple of five adds a five.": "5 factorial ends in one zero, 10 factorial in 2, 20 factorial in 4. Each multiple of 5 adds a 5.",
+  "Twenty-four factorial ends in four zeros, twenty-five factorial in six. The count jumps right over five!": "24 factorial ends in 4 zeros, 25 factorial in 6. The count jumps right over 5.",
+  "Where do the counts start? One factorial is just one, with no zeros. So they start at zero.": "Where do the counts start? 1 factorial is just 1, with no zeros. So they start at 0.",
+  "Then add one more for the count zero, which was there before the first change. Twenty-one again!": "Then add 1 more for the count 0, which was there before the first change. 21 again!",
+  "But one, two, three and four factorial end in no zeros at all. Zero shows up!": "But 1, 2, 3 and 4 factorial end in no zeros at all. 0 shows up!",
+  "But counts repeat: five, six, seven, eight and nine factorial all end in exactly one zero.": "But counts repeat: 5, 6, 7, 8 and 9 factorial all end in exactly 1 zero.",
+  "Now n goes from one to one hundred fifty. How many different numbers of zeros can n factorial end in?": "Now n goes from 1 to 150. How many different numbers of zeros can n factorial end in?",
+  "Don't forget the count zero. Thirty plus one makes…": "Don't forget the count 0. 30 plus 1 makes…",
+  "Check by the jumps: one hundred fifty factorial has thirty plus six plus one fives. That's thirty-seven zeros.": "Check by the jumps: 150 factorial has 30 plus 6 plus 1 fives. That's 37 zeros.",
+  "From five to one hundred, that's one hundred over five: twenty multiples of five. Twenty new counts.": "From 5 to 100, that's 100 over 5: 20 multiples of 5. Twenty new counts."
+ }
+}

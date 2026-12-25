@@ -1,0 +1,165 @@
+{
+ "title": "The Middle Is Empty: Color the Grid | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The middle is empty. How many ways can you color the rest?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this three by three grid, the shaded center square is left blank.",
+    "Each of the other eight squares is colored red, blue or green.",
+    "Squares that share a side must be different colors. Not every color has to be used.",
+    "How many colorings are there?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Trace the eight squares with your finger. Each one shares a side with just two others.",
+    "And the grid doesn't turn. A turned copy counts as its own coloring."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cut",
+   "chapter": "Solution 1: cut the ring",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The eight squares make a ring, and the last one touches the first.",
+    "Let's cut the ring between those two. Now it's just a row of eight squares.",
+    "The first square has three colors. Each square after it has two: anything but its neighbor's color.",
+    "So start with three and double it seven times. That's three hundred eighty-four rows."
+   ]
+  },
+  {
+   "id": "sol1-glue",
+   "hold": 0.6,
+   "lines": [
+    "But some rows can't bend back into a ring: their two end squares match.",
+    "How many are bad? Take a bad row, and glue its matching ends into one square.",
+    "Now it's a ring of seven! And every ring of seven splits back into one bad row.",
+    "So to count a ring: count its rows, then take away the count for a ring one square smaller."
+   ]
+  },
+  {
+   "id": "sol1-climb",
+   "hold": 0.6,
+   "lines": [
+    "To reach seven, start small. In a ring of three, all three squares touch: three times two times one is six.",
+    "Ring of four: three times two times two times two is twenty-four rows. Take away six: eighteen.",
+    "Ring of five: the rows double to forty-eight. Take away eighteen: thirty.",
+    "Ring of six: ninety-six minus thirty is sixty-six.",
+    "Ring of seven: one hundred ninety-two minus sixty-six is one hundred twenty-six."
+   ]
+  },
+  {
+   "id": "sol1-reveal",
+   "hold": 1.6,
+   "lines": [
+    "Now our ring of eight: three hundred eighty-four minus one hundred twenty-six is…",
+    "Two hundred fifty-eight! That's choice E."
+   ]
+  },
+  {
+   "id": "sol2-match",
+   "chapter": "Solution 2: split it in two",
+   "hold": 0.6,
+   "lines": [
+    "Second way: color the left middle and right middle first. That leaves a top and a bottom row.",
+    "Say both are red. If the top middle is red too, each top corner has two colors: four ways.",
+    "If the top middle is blue, both corners must be green. Or swap blue and green. Six ways in all.",
+    "The bottom works the same way. Three matching colors, times six, times six, is one hundred eight."
+   ]
+  },
+  {
+   "id": "sol2-differ",
+   "hold": 0.8,
+   "lines": [
+    "Now left red, right blue. A red top middle leaves two colors on the left, one on the right.",
+    "A blue top middle flips that: two ways again. A green one forces both corners. Five ways in all.",
+    "Left and right can differ in three times two, six ways. Six times five times five is one hundred fifty.",
+    "One hundred eight plus one hundred fifty is two hundred fifty-eight again!",
+    "When would you pick this one? When two squares split the shape into separate halves."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice A, one hundred twenty-six, counts the bad rows, the ones we throw away.",
+    "Choice C, one hundred ninety-two, leaves out a square. It's a row of only seven.",
+    "Choice B, one hundred twenty-eight, is what you'd get if you forgot the first square's three colors.",
+    "That's only the seven doublings.",
+    "Choice D, two hundred fifty-six, is what you'd get if you gave all eight squares two choices.",
+    "But the first square has three, and the last one has to fit both sides."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a ring of five",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Five stones make a ring around a pond, and each gets one of four colors.",
+    "Stones next to each other must be different, and you can skip colors. How many ways?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "A ring of five: the answer",
+   "hold": 1.6,
+   "lines": [
+    "Cut the ring. Four colors for the first stone, then three for each of the next four.",
+    "Four times three times three times three times three is three hundred twenty-four rows.",
+    "Ring of three: four times three times two is twenty-four.",
+    "Ring of four: four times three times three times three is one hundred eight rows. Take away twenty-four: eighty-four.",
+    "So our ring of five is three hundred twenty-four minus eighty-four, which is…",
+    "Two hundred forty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "Big idea: cut the ring into a row. Then take away the rows whose two ends match.",
+    "Make a paper ring tonight and color it your own way. Happy coloring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Now left red, right blue. A red top middle leaves two colors on the left, one on the right.": "Now left red, right blue. A red top middle leaves 2 colors on the left, 1 on the right.",
+  "Your turn! Five stones make a ring around a pond, and each gets one of four colors.": "Your turn! Five stones make a ring around a pond, and each gets one of four colors.",
+  "Two hundred fifty-eight! That's choice E.": "258. That's choice E.",
+  "Two hundred forty!": "240.",
+  "To reach seven, start small. In a ring of three, all three squares touch: three times two times one is six.": "To reach 7, start small. In a ring of 3, all 3 squares touch: 3 times 2 times 1 is 6.",
+  "Ring of four: four times three times three times three is one hundred eight rows. Take away twenty-four: eighty-four.": "Ring of 4: 4 times 3 times 3 times 3 is 108 rows. Take away 24: 84.",
+  "Now it's a ring of seven! And every ring of seven splits back into one bad row.": "Now it's a ring of 7. And every ring of 7 splits back into one bad row."
+ }
+}

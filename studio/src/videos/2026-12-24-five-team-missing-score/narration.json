@@ -1,0 +1,168 @@
+{
+ "title": "Five Teams, One Missing Score | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Five teams played, and one score is missing. Can we find it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "In this AMC 8-style soccer tournament, five teams each play every other team once.",
+    "A win gives three points, a loss gives zero, and a tie gives each team one point.",
+    "Team A has ten points, team B has seven, team C has five, and team D has four.",
+    "How many points did team E get? Zero, one, two, three, or four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each team plays the other four, so every team plays exactly four games."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-records",
+   "chapter": "Solution 1: read each record",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's start with team A: ten points from four games.",
+    "With only two wins, the best it can do is three plus three plus one plus one, eight. Not enough.",
+    "So team A won three games. That's nine points, and the last point means a tie.",
+    "Team B, seven points: one win tops out at six, and three wins make nine. So two wins, one tie, one loss.",
+    "Team C, five points: no wins tops out at four, and two wins make six. So one win, two ties, one loss.",
+    "Team D, four points, could go two ways: one win, one tie and two losses, or a tie in all four games."
+   ]
+  },
+  {
+   "id": "sol1-pool",
+   "hold": 0.6,
+   "lines": [
+    "Now the whole league. Five teams times four games is twenty, but each game has two teams: ten games.",
+    "Any game with a winner hands out three points. A tied game hands out one plus one, just two.",
+    "So ten games give at most ten times three, thirty points. Every tie takes one point away.",
+    "Teams A to D already have ten plus seven plus five plus four: twenty-six points. So there are at most four ties."
+   ]
+  },
+  {
+   "id": "sol1-teamd",
+   "hold": 0.6,
+   "lines": [
+    "Could team D tie all four games? Then team E tied at least once too, with team D.",
+    "Count the tie spots: one, plus one, plus two, plus four, plus at least one for team E. At least nine.",
+    "Each tied game fills two spots, one for each team. Nine spots need five tied games. Too many!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "So team D has one win and one tie. Tie spots so far: one plus one plus two plus one, five.",
+    "Five is odd, but tied games fill spots in pairs. So team E tied at least once.",
+    "That's at least three tied games, so the total is at most thirty minus three, twenty-seven.",
+    "Teams A to D hold twenty-six of those. Team E gets at most what's left, and at least its tie. That's…",
+    "One point!"
+   ]
+  },
+  {
+   "id": "sol1-check",
+   "hold": 0.8,
+   "lines": [
+    "Here's a full set of results that fits. Team A ties team B, and team C ties teams D and E.",
+    "Team A beats C, D and E. Team B beats D and E. Team C beats B, and team D beats E."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: wins and losses",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Every game with a winner also has a loser.",
+    "So across the whole league, the number of wins equals the number of losses.",
+    "Say team D won once. Then teams A to D have three plus two plus one plus one, seven wins, but only four losses.",
+    "Team E must make up the gap: three more losses than wins, in four games. Three losses and a tie: one point!",
+    "And if team D tied all four? That's six wins and two losses, so team E lost all four. But it tied team D!",
+    "When would you pick this one? When you know the wins and losses of every team but one."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Four is what you'd get if you forgot that ties shrink the total: thirty minus twenty-six.",
+    "Three is what you'd get if you took away just one tie. But team C alone tied twice.",
+    "Two is what you'd get if you stopped at two tied games, enough for A, B and C. But team D tied too.",
+    "Zero is what you'd get from four tied games, all of them team D's. But then team E tied D: a point!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: nine, eight, seven, zero",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules, five new teams. Four of them finish with nine, eight, seven and zero points.",
+    "How many points does the fifth team have?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine, eight, seven, zero: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Nine is three wins and a loss. Eight is two wins and two ties. Seven is two wins, a tie and a loss.",
+    "The zero team lost all four games. So the fifth team beat it: at least three points.",
+    "Tie spots: two plus one, three. That's odd, so the fifth team also tied at least once.",
+    "At least two tied games means at most twenty-eight points in all. The four scores add up to twenty-four.",
+    "The fifth team has at most twenty-eight minus twenty-four. A win and a tie give that many! So it has…",
+    "Four points!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: every game hands out three points, or just two for a tie.",
+    "So read each team's record, count the tied games, and the total tells you what's left.",
+    "Next time you check a league table, add up the points first. See you next season!"
+   ]
+  }
+ ],
+ "captions": {
+  "How many points did team E get? Zero, one, two, three, or four?": "How many points did team E get? 0, 1, 2, 3, or 4?",
+  "With only two wins, the best it can do is three plus three plus one plus one, eight. Not enough.": "With only 2 wins, the best it can do is 3 plus 3 plus 1 plus 1, 8. Not enough.",
+  "So team D has one win and one tie. Tie spots so far: one plus one plus two plus one, five.": "So team D has 1 win and 1 tie. Tie spots so far: 1 plus 1 plus 2 plus 1, 5.",
+  "Say team D won once. Then teams A to D have three plus two plus one plus one, seven wins, but only four losses.": "Say team D won once. Then teams A to D have 3 plus 2 plus 1 plus 1, 7 wins, but only 4 losses.",
+  "Team E must make up the gap: three more losses than wins, in four games. Three losses and a tie: one point!": "Team E must make up the gap: 3 more losses than wins, in 4 games. 3 losses and a tie: 1 point!",
+  "And if team D tied all four? That's six wins and two losses, so team E lost all four. But it tied team D!": "And if team D tied all 4? That's 6 wins and 2 losses, so team E lost all 4. But it tied team D!",
+  "Your turn! Same rules, five new teams. Four of them finish with nine, eight, seven and zero points.": "Your turn! Same rules, 5 new teams. 4 of them finish with 9, 8, 7 and 0 points.",
+  "Tie spots: two plus one, three. That's odd, so the fifth team also tied at least once.": "Tie spots: 2 plus 1, 3. That's odd, so the fifth team also tied at least once.",
+  "Count the tie spots: one, plus one, plus two, plus four, plus at least one for team E. At least nine.": "Count the tie spots: 1, plus 1, plus 2, plus 4, plus at least 1 for team E. At least 9.",
+  "Zero is what you'd get from four tied games, all of them team D's. But then team E tied D: a point!": "0 is what you'd get from 4 tied games, all of them team D's. But then team E tied D: a point!"
+ }
+}

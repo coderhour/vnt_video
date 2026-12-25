@@ -1,0 +1,180 @@
+{
+ "title": "Dots Caught in a Tilted Triangle: How Many? | AMC 8 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "How many grid dots hide inside one tilted triangle?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style triangle has corners at zero, zero; twelve, five; and three, nine.",
+    "How many points with whole-number coordinates lie strictly inside it?",
+    "Forty-three, forty-four, forty-five, forty-six, or forty-seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Whole-number points are grid dots, like three, four.",
+    "Strictly inside means a dot sitting right on an edge doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: count row by row",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's put the shape on a dot grid and count one row at a time.",
+    "Inside dots sit in the rows at heights one to eight. Find where each row crosses the edges."
+   ]
+  },
+  {
+   "id": "sol1-lower",
+   "hold": 0.5,
+   "lines": [
+    "The left edge goes one across for every three up. That's one third across per row.",
+    "The bottom edge goes twelve across for five up. That's two and two over five across per row.",
+    "Height one runs from one third to two and two over five. Two dots, at one and two.",
+    "Height two runs from two thirds to four and four over five. Four dots, from one to four.",
+    "At height three, the left edge lands right on the dot at one. So that dot doesn't count.",
+    "That row ends at seven and one over five, so two to seven count. Six dots.",
+    "Height four, two to nine: eight dots. Height five, two to eleven: ten dots. Twelve is a corner."
+   ]
+  },
+  {
+   "id": "sol1-upper",
+   "hold": 1.0,
+   "lines": [
+    "Above the corner, the right edge heads back nine for four up. That's two and one over four per row.",
+    "Height six ends at nine and three over four. Two is on the left edge, so count three to nine: seven dots.",
+    "Height seven, three to seven: five dots. Height eight, three to five: three dots.",
+    "Two, four, six, eight and ten make thirty. Then seven, five and three make fifteen. In all…",
+    "Forty-five dots!"
+   ]
+  },
+  {
+   "id": "sol2-area",
+   "chapter": "Solution 2: Pick's rule",
+   "hold": 0.5,
+   "lines": [
+    "On bigger shapes, a rule saves time. First, the area: a twelve by nine box holds one hundred eight squares.",
+    "Cut off three corner triangles. Below the shape, half of twelve by five is thirty.",
+    "At the top right, half of nine by four is eighteen. On the left, half of three by nine is twenty-seven over two.",
+    "One hundred eight minus thirty minus eighteen is sixty. Minus twenty-seven over two: ninety-three over two."
+   ]
+  },
+  {
+   "id": "sol2-edge",
+   "hold": 0.5,
+   "lines": [
+    "Next, the edge dots. From zero, zero to three, nine, the side goes one across, three up, three times.",
+    "Twelve and five share no factor above one, so that side is one single step. Nine and four: one step too.",
+    "Each step ends on a new dot. Three plus one plus one: five edge dots."
+   ]
+  },
+  {
+   "id": "sol2-pick",
+   "hold": 0.8,
+   "lines": [
+    "Now Pick's rule, for any straight-sided shape, with no holes, whose corners sit on grid dots.",
+    "Area equals the inside dots, plus half the edge dots, minus one.",
+    "Turn it around: inside dots equal the area, minus half the edge dots, plus one.",
+    "Ninety-three over two, minus five over two, is eighty-eight over two: forty-four. Plus one, forty-five again!",
+    "When would you pick this one? When the shape is big, and counting rows takes forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Forty-four is what you'd get if you forgot the plus one at the end.",
+    "Forty-three is what you'd get if you took one away there instead of adding it.",
+    "Forty-six is what you'd get if you counted only the three corners as edge dots.",
+    "Ninety-three over two, minus three over two, plus one. But the left side has two more dots on it.",
+    "Forty-seven is what you'd get if you counted those two dots as inside. They're on the edge!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new triangle",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A triangle has corners at zero, zero; eight, three; and two, six.",
+    "How many whole-number points lie strictly inside it?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New triangle: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Area first: the shape fits in an eight by six box, forty-eight squares.",
+    "The three corner triangles are twelve, nine and six: twenty-seven. That leaves an area of twenty-one.",
+    "Eight across, three up: one step. Six back, three up: three steps. Two across, six up: two steps.",
+    "That makes six edge dots. Twenty-one, minus half of six, plus one. The inside dots come to…",
+    "Nineteen dots!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: inside dots equal the area, minus half the edge dots, plus one.",
+    "Find the area with a box, and count edge dots by the steps along each side.",
+    "Draw a slanted shape on graph paper, and let the rule count for you. See you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 8-style triangle has corners at zero, zero; twelve, five; and three, nine.": "Today's AMC 8-style triangle has corners at (0, 0), (12, 5) and (3, 9).",
+  "Whole-number points are grid dots, like three, four.": "Whole-number points are grid dots, like (3, 4).",
+  "Inside dots sit in the rows at heights one to eight. Find where each row crosses the edges.": "Inside dots sit in the rows at heights 1 to 8. Find where each row crosses the edges.",
+  "The left edge goes one across for every three up. That's one third across per row.": "The left edge goes 1 across for every 3 up. That's 1/3 across per row.",
+  "The bottom edge goes twelve across for five up. That's two and two over five across per row.": "The bottom edge goes 12 across for 5 up. That's 2 and 2/5 across per row.",
+  "Height one runs from one third to two and two over five. Two dots, at one and two.": "Height 1 runs from 1/3 to 2 and 2/5. 2 dots, at 1 and 2.",
+  "Height two runs from two thirds to four and four over five. Four dots, from one to four.": "Height 2 runs from 2/3 to 4 and 4/5. 4 dots, from 1 to 4.",
+  "At height three, the left edge lands right on the dot at one. So that dot doesn't count.": "At height 3, the left edge lands right on the dot at 1. So that dot doesn't count.",
+  "That row ends at seven and one over five, so two to seven count. Six dots.": "That row ends at 7 and 1/5, so 2 to 7 count. 6 dots.",
+  "Above the corner, the right edge heads back nine for four up. That's two and one over four per row.": "Above the corner, the right edge heads back 9 for 4 up. That's 2 and 1/4 per row.",
+  "Height six ends at nine and three over four. Two is on the left edge, so count three to nine: seven dots.": "Height 6 ends at 9 and 3/4. 2 is on the left edge, so count 3 to 9: 7 dots.",
+  "At the top right, half of nine by four is eighteen. On the left, half of three by nine is twenty-seven over two.": "At the top right, half of 9 by 4 is 18. On the left, half of 3 by 9 is 27/2.",
+  "One hundred eight minus thirty minus eighteen is sixty. Minus twenty-seven over two: ninety-three over two.": "108 minus 30 minus 18 is 60. Minus 27/2: 93/2.",
+  "Next, the edge dots. From zero, zero to three, nine, the side goes one across, three up, three times.": "Next, the edge dots. From (0, 0) to (3, 9), the side goes 1 across, 3 up, 3 times.",
+  "Each step ends on a new dot. Three plus one plus one: five edge dots.": "Each step ends on a new dot. 3 plus 1 plus 1: 5 edge dots.",
+  "Ninety-three over two, minus five over two, is eighty-eight over two: forty-four. Plus one, forty-five again!": "93/2, minus 5/2, is 88/2: 44. Plus 1, 45 again!",
+  "Now the traps. Forty-four is what you'd get if you forgot the plus one at the end.": "Now the traps. 44 is what you'd get if you forgot the plus 1 at the end.",
+  "Forty-three is what you'd get if you took one away there instead of adding it.": "43 is what you'd get if you took 1 away there instead of adding it.",
+  "Ninety-three over two, minus three over two, plus one. But the left side has two more dots on it.": "93/2, minus 3/2, plus 1. But the left side has 2 more dots on it.",
+  "Your turn! A triangle has corners at zero, zero; eight, three; and two, six.": "Your turn! A triangle has corners at (0, 0), (8, 3) and (2, 6).",
+  "Eight across, three up: one step. Six back, three up: three steps. Two across, six up: two steps.": "8 across, 3 up: 1 step. 6 back, 3 up: 3 steps. 2 across, 6 up: 2 steps.",
+  "That makes six edge dots. Twenty-one, minus half of six, plus one. The inside dots come to…": "That makes 6 edge dots. 21, minus half of 6, plus 1. The inside dots come to…"
+ }
+}

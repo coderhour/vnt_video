@@ -1,0 +1,181 @@
+{
+ "title": "Digit Sum 11, Multiple of 11 | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Eleven divides it, and its digits add to eleven. How many numbers?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style question: how many four-digit multiples of eleven have digits that add up to eleven?",
+    "Is it seven, eight, nine, ten, or sixteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Four digits means the first digit can't be zero."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: the eleven rule",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, the test for eleven. Number the places one to four, from the left.",
+    "Add the digits in the odd places, one and three. Then add the digits in the even places, two and four.",
+    "The number divides by eleven exactly when those two sums differ by zero, eleven, twenty-two, and so on.",
+    "It works because ten is eleven minus one, a hundred is ninety-nine plus one, and so on.",
+    "Try four thousand seven hundred nineteen. Four plus one is five, seven plus nine is sixteen. They differ by eleven, so it works."
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "hold": 0.8,
+   "lines": [
+    "Now, in our puzzle, the odd sum and the even sum together make eleven.",
+    "Eleven is odd, so the two sums can't be equal. Their difference can't be zero.",
+    "And the difference can't reach twenty-two, since it's at most eleven. So it must be eleven.",
+    "Two numbers that add to eleven and differ by eleven: eleven and zero.",
+    "So one pair of places adds to eleven, and the other pair adds to zero. Two cases!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Case one: the even places add to zero. So the second and fourth digits are both zero.",
+    "Then the first and third digits add to eleven. No digit is more than nine, so neither one can be below two.",
+    "Two and nine, three and eight, four and seven, five and six. Then the same pairs, swapped.",
+    "Case two: the odd places add to zero. Then the first digit is zero, and that's not allowed!",
+    "So only case one counts: four pairs, two orders each. That makes…",
+    "Eight numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: cut it in half",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Cut the number into two halves. Five thousand sixty becomes fifty and sixty.",
+    "A hundred is ninety-nine plus one. So the number is ninety-nine times the front half, plus front plus back.",
+    "Ninety-nine is a multiple of eleven. So front plus back must be a multiple of eleven too.",
+    "If every digit counted ones, front plus back would be just the digit sum: eleven.",
+    "But the first and third digits count tens, and each ten is nine more than a one.",
+    "So front plus back is eleven, plus nine more for every ten.",
+    "Test it on thirty-two and fifteen, digits adding to eleven. Four tens: eleven plus thirty-six is forty-seven. Yes!",
+    "The eleven is already a multiple of eleven. So the nines must add up to a multiple of eleven too.",
+    "There's at least one ten, and at most eleven. So the nines make nine, eighteen, twenty-seven, up to ninety-nine.",
+    "Only ninety-nine is a multiple of eleven, and that takes eleven tens.",
+    "So the first and third digits add to eleven, and the other two are zero. The same eight numbers!",
+    "When would you pick this one? When you forget the eleven rule. Ninety-nine helps you rebuild it."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, seven, leaves out a first digit of nine. But nine thousand twenty works: nine plus two is eleven.",
+    "Choice C, nine, lets the first digit be one. But then the third digit would have to be ten.",
+    "Choice D, ten, is what you'd get if you used ten at both ends: one plus ten, and ten plus one.",
+    "Choice E, sixteen, is what you'd get if you doubled eight, to count case two as well.",
+    "But case two starts with zero. Zero, two, zero, nine is really two hundred nine: only three digits."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: digits that add to 15",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many four-digit multiples of eleven have digits that add up to fifteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Digit sum 15: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Fifteen is odd, so the two sums differ by eleven again: thirteen and two.",
+    "Odd places thirteen: four and nine, up to nine and four. That's six ways.",
+    "Even places two: zero and two, one and one, or two and zero. Three ways. Six times three is eighteen.",
+    "Now flip it. Odd places two, and the first digit can't be zero: one and one, or two and zero. Two ways.",
+    "The even places add to thirteen in six ways. Two times six is twelve.",
+    "Eighteen plus twelve makes…",
+    "Thirty numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the eleven rule decides how the digit total splits between odd and even places.",
+    "Then count each split, and keep the first digit away from zero.",
+    "Now go try the digit sum fifteen puzzle again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "It works because ten is eleven minus one, a hundred is ninety-nine plus one, and so on.": "It works because 10 is 11 minus 1, 100 is 99 plus 1, and so on.",
+  "Four digits means the first digit can't be zero.": "Four digits means the first digit can't be 0.",
+  "The number divides by eleven exactly when those two sums differ by zero, eleven, twenty-two, and so on.": "The number divides by 11 exactly when those two sums differ by 0, 11, 22, and so on.",
+  "Today's AMC 8-style question: how many four-digit multiples of eleven have digits that add up to eleven?": "Today's AMC 8-style question: how many four-digit multiples of 11 have digits that add up to 11?",
+  "Welcome back! First, the test for eleven. Number the places one to four, from the left.": "Welcome back! First, the test for 11. Number the places 1 to 4, from the left.",
+  "Add the digits in the odd places, one and three. Then add the digits in the even places, two and four.": "Add the digits in the odd places, 1 and 3. Then add the digits in the even places, 2 and 4.",
+  "Try four thousand seven hundred nineteen. Four plus one is five, seven plus nine is sixteen. They differ by eleven, so it works.": "Try 4719. 4 + 1 = 5, and 7 + 9 = 16. They differ by 11, so it works.",
+  "Eleven is odd, so the two sums can't be equal. Their difference can't be zero.": "11 is odd, so the two sums can't be equal. Their difference can't be 0.",
+  "Two numbers that add to eleven and differ by eleven: eleven and zero.": "Two numbers that add to 11 and differ by 11: 11 and 0.",
+  "So one pair of places adds to eleven, and the other pair adds to zero. Two cases!": "So one pair of places adds to 11, and the other pair adds to 0. Two cases!",
+  "Case one: the even places add to zero. So the second and fourth digits are both zero.": "Case 1: the even places add to 0. So the second and fourth digits are both 0.",
+  "Case two: the odd places add to zero. Then the first digit is zero, and that's not allowed!": "Case 2: the odd places add to 0. Then the first digit is 0, and that's not allowed!",
+  "So only case one counts: four pairs, two orders each. That makes…": "So only case 1 counts: 4 pairs, 2 orders each. That makes…",
+  "Then the first and third digits add to eleven. No digit is more than nine, so neither one can be below two.": "Then the first and third digits add to 11. No digit is more than 9, so neither can be below 2.",
+  "Here's another way. Cut the number into two halves. Five thousand sixty becomes fifty and sixty.": "Here's another way. Cut the number into two halves. 5060 becomes 50 and 60.",
+  "A hundred is ninety-nine plus one. So the number is ninety-nine times the front half, plus front plus back.": "100 is 99 + 1. So the number is 99 × front, plus front plus back.",
+  "Choice A, seven, leaves out a first digit of nine. But nine thousand twenty works: nine plus two is eleven.": "Choice A, 7, leaves out a first digit of 9. But 9020 works: 9 plus 2 is 11.",
+  "Choice C, nine, lets the first digit be one. But then the third digit would have to be ten.": "Choice C, 9, lets the first digit be 1. But then the third digit would have to be 10.",
+  "Choice D, ten, is what you'd get if you used ten at both ends: one plus ten, and ten plus one.": "Choice D, 10, is what you'd get if you used 10 at both ends: 1 plus 10, and 10 plus 1.",
+  "Choice E, sixteen, is what you'd get if you doubled eight, to count case two as well.": "Choice E, 16, is what you'd get if you doubled 8, to count case 2 as well.",
+  "But case two starts with zero. Zero, two, zero, nine is really two hundred nine: only three digits.": "But case 2 starts with 0. 0209 is really 209: only three digits.",
+  "Your turn! How many four-digit multiples of eleven have digits that add up to fifteen?": "Your turn! How many four-digit multiples of 11 have digits that add up to 15?",
+  "Fifteen is odd, so the two sums differ by eleven again: thirteen and two.": "15 is odd, so the two sums differ by 11 again: 13 and 2.",
+  "Even places two: zero and two, one and one, or two and zero. Three ways. Six times three is eighteen.": "Even places 2: 0 and 2, 1 and 1, or 2 and 0. 3 ways. 6 times 3 is 18.",
+  "Now flip it. Odd places two, and the first digit can't be zero: one and one, or two and zero. Two ways.": "Now flip it. Odd places 2, and the first digit can't be 0: 1 and 1, or 2 and 0. 2 ways.",
+  "The even places add to thirteen in six ways. Two times six is twelve.": "The even places add to 13 in 6 ways. 2 times 6 is 12.",
+  "If every digit counted ones, front plus back would be just the digit sum: eleven.": "If every digit counted ones, front plus back would be just the digit sum: 11.",
+  "But the first and third digits count tens, and each ten is nine more than a one.": "But the first and third digits count tens, and each ten is 9 more than a one.",
+  "The eleven is already a multiple of eleven. So the nines must add up to a multiple of eleven too.": "The 11 is already a multiple of 11. So the nines must add up to a multiple of 11 too.",
+  "There's at least one ten, and at most eleven. So the nines make nine, eighteen, twenty-seven, up to ninety-nine.": "There's at least 1 ten, and at most 11. So the nines make 9, 18, 27, up to 99.",
+  "Only ninety-nine is a multiple of eleven, and that takes eleven tens.": "Only 99 is a multiple of 11, and that takes 11 tens.",
+  "So the first and third digits add to eleven, and the other two are zero. The same eight numbers!": "So the first and third digits add to 11, and the other two are 0. The same 8 numbers!",
+  "So front plus back is eleven, plus nine more for every ten.": "So front plus back is 11, plus 9 more for every ten.",
+  "Test it on thirty-two and fifteen, digits adding to eleven. Four tens: eleven plus thirty-six is forty-seven. Yes!": "Test it on 32 and 15, digits adding to 11. 4 tens: 11 plus 36 is 47. Yes!"
+ }
+}

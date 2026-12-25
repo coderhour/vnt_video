@@ -1,0 +1,170 @@
+{
+ "title": "Divisors of 30^4 With Exactly 20 Divisors | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice C, eight, is what you'd get if you counted every way to write twenty as a product, order and all.": "Choice C, 8, is what you'd get if you counted every way to write 20 as a product, order and all.",
+  "Twenty alone: one way. Ten and two: two ways. Five and four: two more. Five, two and two: three.": "20 alone: 1 way. 10 and 2: 2 ways. 5 and 4: 2 more. 5, 2 and 2: 3.",
+  "But twenty and ten don't fit in a slot. And five, four, one has six orders, since the one needs a slot too.": "But 20 and 10 don't fit in a slot. And 5, 4, 1 has 6 orders, since the 1 needs a slot too.",
+  "Each divisor of twelve uses zero, one or two of the twos: three options. The three is in or out: two options.": "Each divisor of 12 uses 0, 1 or 2 of the twos: 3 options. The 3 is in or out: 2 options.",
+  "Now thirty to the fourth. Thirty is two times three times five, so four thirties bring four of each prime.": "Now 30 to the fourth. 30 is 2 times 3 times 5, so four 30s bring four of each prime.",
+  "A prime appears zero to four times. So every slot holds a number from one to five.": "A prime appears zero to four times. So every slot holds a number from 1 to 5.",
+  "Five, four, one: the five can go to any of three primes. Then the four goes to either prime that's left.": "5, 4, 1: the 5 can go to any of 3 primes. Then the 4 goes to either prime that's left.",
+  "Five, two, two: pick which prime gets the five. The other two primes both get a two. Three ways.": "5, 2, 2: pick which prime gets the 5. The other two primes both get a 2. Three ways.",
+  "One of those is four twos, one three and one five. That's two hundred forty, from the start!": "One of those is four 2s, one 3 and one 5. That's 240, from the start!",
+  "Slots only go up to five, so that slot is exactly five. The other two must multiply to four.": "Slots only go up to 5, so that slot is exactly 5. The other two must multiply to 4.",
+  "The other two slots are one and four, two and two, or four and one. Three choices again.": "The other two slots are 1 and 4, 2 and 2, or 4 and 1. Three choices again.",
+  "Choice B, six, counts only the orders of five, four, one. You need both kinds!": "Choice B, 6, counts only the orders of 5, 4, 1. You need both kinds!",
+  "But swapping a two with a two changes nothing. It's still the same divisor.": "But swapping a 2 with a 2 changes nothing. It's still the same divisor.",
+  "Four, two, one: three places for the four, then two places for the two. That's six ways.": "4, 2, 1: 3 places for the 4, then 2 places for the 2. That's 6 ways.",
+  "Two, two, two: just one way. That's two times three times seven, forty-two itself!": "2, 2, 2: just one way. That's 2 times 3 times 7, 42 itself!",
+  "Six ways, plus one way.": "6 ways, plus 1 way.",
+  "That leaves five times four, with a one in the slot that's left. Or five times two times two.": "That leaves 5 times 4, with a 1 in the slot that's left. Or 5 times 2 times 2.",
+  "A good habit: before you count orders, check if two of the numbers match.": "A good habit: before you count orders, check if two of the numbers match.",
+  "Twelve's divisors are one, two, three, four, six and twelve. Exactly six!": "12's divisors are 1, 2, 3, 4, 6 and 12. Exactly 6."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two hundred forty has exactly twenty divisors. What other numbers do?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 8-style puzzle.",
+    "How many positive divisors of thirty to the fourth have exactly twenty positive divisors?",
+    "Choice A is three, B is six, C is eight, D is nine, and E is twelve."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Thirty to the fourth means four thirties multiplied together.",
+    "Our job: count the divisors of that number that have exactly twenty divisors of their own."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-recipe",
+   "chapter": "Solution 1: fill three slots",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! What decides how many divisors a number has? Let's peek at twelve.",
+    "Twelve's divisors are one, two, three, four, six and twelve. Exactly six!",
+    "In primes, twelve is two times two times three.",
+    "Each divisor of twelve uses zero, one or two of the twos: three options. The three is in or out: two options.",
+    "Three times two is six. The recipe: add one to how many times each prime appears, then multiply."
+   ]
+  },
+  {
+   "id": "sol1-slots",
+   "hold": 0.5,
+   "lines": [
+    "Now thirty to the fourth. Thirty is two times three times five, so four thirties bring four of each prime.",
+    "Give each prime a slot: how many times it appears, plus one.",
+    "A prime appears zero to four times. So every slot holds a number from one to five."
+   ]
+  },
+  {
+   "id": "sol1-shapes",
+   "hold": 0.5,
+   "lines": [
+    "The three slots must multiply to twenty.",
+    "Twenty on its own? Ten times two? Those are too big, since slots stop at five.",
+    "That leaves five times four, with a one in the slot that's left. Or five times two times two."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.0,
+   "lines": [
+    "Five, four, one: the five can go to any of three primes. Then the four goes to either prime that's left.",
+    "Three times two is six ways.",
+    "Five, two, two: pick which prime gets the five. The other two primes both get a two. Three ways.",
+    "One of those is four twos, one three and one five. That's two hundred forty, from the start!",
+    "Now put them together: six ways plus three ways.",
+    "Nine divisors! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: place the five first",
+   "hold": 0.8,
+   "lines": [
+    "Here's a quicker way. Twenty is a multiple of five, so some slot must be a multiple of five.",
+    "Slots only go up to five, so that slot is exactly five. The other two must multiply to four.",
+    "Which prime gets the slot of five? Three choices.",
+    "The other two slots are one and four, two and two, or four and one. Three choices again.",
+    "Three times three. Nine again!",
+    "Pick this way when one slot is forced. Place it first, then fill in the rest."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, three, counts only the orders of five, two, two.",
+    "Choice B, six, counts only the orders of five, four, one. You need both kinds!",
+    "Choice C, eight, is what you'd get if you counted every way to write twenty as a product, order and all.",
+    "Twenty alone: one way. Ten and two: two ways. Five and four: two more. Five, two and two: three.",
+    "But twenty and ten don't fit in a slot. And five, four, one has six orders, since the one needs a slot too.",
+    "Choice E, twelve, is what you'd get if you counted six orders for five, two, two as well.",
+    "But swapping a two with a two changes nothing. It's still the same divisor.",
+    "A good habit: before you count orders, check if two of the numbers match."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: forty-two cubed",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many positive divisors of forty-two cubed have exactly eight positive divisors?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Forty-two is two times three times seven. Cubed, it has three of each prime. So slots stop at four.",
+    "Now make eight. Eight on its own is too big. Four times two works, and so does two times two times two.",
+    "Four, two, one: three places for the four, then two places for the two. That's six ways.",
+    "Two, two, two: just one way. That's two times three times seven, forty-two itself!",
+    "Six ways, plus one way.",
+    "Seven divisors!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: turn the divisor count into slots, one slot for each prime.",
+    "Find the numbers that fit the slots, then count their orders with care.",
+    "Happy counting, and see you at the next puzzle!"
+   ]
+  }
+ ]
+}

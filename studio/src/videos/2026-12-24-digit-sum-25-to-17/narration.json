@@ -1,0 +1,186 @@
+{
+ "title": "Digit Sum Twenty-Five to Seventeen | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Add just one, and a digit sum falls from twenty-five to seventeen!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Let S of n be the sum of the digits of n.",
+    "How many four-digit numbers n have S of n equal to twenty-five, and S of n plus one equal to seventeen?",
+    "Is it fifty-two, fifty-nine, sixty-two, sixty-six, or sixty-nine?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So n has four digits that add up to twenty-five. Add one, and the new digits add up to seventeen."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-explore",
+   "chapter": "Solution 1: watch the carry",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's try a few numbers and watch what happens.",
+    "Twenty-three plus one is twenty-four. The digit sum goes from five to six. Up by one.",
+    "That's the usual story. Now try twenty-nine plus one. That makes thirty.",
+    "The digit sum goes from eleven to three. Down by eight!",
+    "Why? The nine turns into a zero. That's nine lost.",
+    "But the carry adds one to the tens digit. Lose nine, gain one: down by eight."
+   ]
+  },
+  {
+   "id": "sol1-more",
+   "hold": 0.8,
+   "lines": [
+    "What about ninety-nine plus one? That's one hundred.",
+    "The digit sum goes from eighteen to one. Down by seventeen!",
+    "Two nines roll over. Lose nine twice, gain one. Eighteen minus one is seventeen.",
+    "Twenty-five down to seventeen is a drop of eight. So n ends in one nine, but not in two nines."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Take away that last nine. Twenty-five minus nine is sixteen, so the first three digits add up to sixteen.",
+    "The first digit can't be zero. And the third digit can't be nine, or we'd end in two nines.",
+    "Let's go by the first digit. If it's one, the next two digits add up to fifteen.",
+    "Nine and six, eight and seven, or seven and eight. Six and nine is out. That's three numbers.",
+    "If it's two, the next two add up to fourteen. The third digit can be five to eight: four numbers.",
+    "Each step up lets in one more pair. So first digits one to seven give three, four, five, up to nine.",
+    "If it's eight, the third digit can be zero to eight: nine numbers. If it's nine, zero to seven: eight.",
+    "Three, four, five, up to nine add up to forty-two. Now add the nine and the eight.",
+    "Fifty-nine numbers! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count, then remove",
+   "hold": 1,
+   "lines": [
+    "Here's another way: count too many, then take some away.",
+    "First, let the third digit be anything, even a nine. The first three digits still add up to sixteen.",
+    "First digits one to seven now give four, five, six, up to ten. That's forty-nine.",
+    "First digits eight and nine still give nine and eight. The total is sixty-six.",
+    "But some of those end in two nines. They drop by seventeen or more, not eight.",
+    "There, the first two digits add up to sixteen minus nine: seven. The first can be one to seven: seven numbers.",
+    "Sixty-six minus seven is fifty-nine. Same answer!",
+    "When would you pick this one? When the numbers you don't want are easy to count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice D, sixty-six, comes from forgetting to rule out a second nine right before the last one.",
+    "Try one thousand six hundred ninety-nine. Add one, and its digit sum falls from twenty-five to eight.",
+    "Choice E, sixty-nine, is what you'd get if you kept those, and let the first digit be zero too.",
+    "Eight and eight, seven and nine, nine and seven. But zero eight eight nine isn't a four-digit number!",
+    "Choice C, sixty-two, is what you'd get if you removed the seven with two nines, but left those three in.",
+    "Choice A, fifty-two, is what you'd get if you removed those seven numbers twice."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many three-digit numbers have digit sum nineteen, but digit sum eleven after you add one?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a try!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Nineteen down to eleven is a drop of eight. So n ends in one nine, but not in two nines.",
+    "Nineteen minus nine is ten, so the first two digits add up to ten.",
+    "The first digit can be anything from one to nine. That's nine numbers so far.",
+    "But one and nine makes one hundred ninety-nine. It ends in two nines, so take it out.",
+    "Eight numbers are left!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "When you add one, every nine at the end of a number rolls over to zero.",
+    "Each of those nines loses nine, and the carry adds just one back. So count the nines at the end!",
+    "Next time you add one, watch out for the nines!"
+   ]
+  }
+ ],
+ "captions": {
+  "How many four-digit numbers n have S of n equal to twenty-five, and S of n plus one equal to seventeen?": "How many four-digit numbers n have S(n) = 25 and S(n + 1) = 17?",
+  "Eight and eight, seven and nine, nine and seven. But zero eight eight nine isn't a four-digit number!": "8 and 8, 7 and 9, 9 and 7. But 0889 isn't a four-digit number!",
+  "Add just one, and a digit sum falls from twenty-five to seventeen!": "Add just 1, and a digit sum falls from 25 to 17.",
+  "So n has four digits that add up to twenty-five. Add one, and the new digits add up to seventeen.": "So n has four digits that add up to 25. Add 1, and the new digits add up to 17.",
+  "Let S of n be the sum of the digits of n.": "Let S(n) be the sum of the digits of n.",
+  "Twenty-three plus one is twenty-four. The digit sum goes from five to six. Up by one.": "23 + 1 = 24. The digit sum goes from 5 to 6. Up by 1.",
+  "That's the usual story. Now try twenty-nine plus one. That makes thirty.": "That's the usual story. Now try 29 + 1. That makes 30.",
+  "The digit sum goes from eleven to three. Down by eight!": "The digit sum goes from 11 to 3. Down by 8.",
+  "Why? The nine turns into a zero. That's nine lost.": "Why? The 9 turns into a 0. That's 9 lost.",
+  "But the carry adds one to the tens digit. Lose nine, gain one: down by eight.": "But the carry adds 1 to the tens digit. Lose 9, gain 1: down by 8.",
+  "What about ninety-nine plus one? That's one hundred.": "What about 99 + 1? That's 100.",
+  "The digit sum goes from eighteen to one. Down by seventeen!": "The digit sum goes from 18 to 1. Down by 17.",
+  "Two nines roll over. Lose nine twice, gain one. Eighteen minus one is seventeen.": "Two 9s roll over. Lose 9 twice, gain 1: 18 − 1 = 17.",
+  "Twenty-five down to seventeen is a drop of eight. So n ends in one nine, but not in two nines.": "25 down to 17 is a drop of 8. So n ends in one 9, but not in two 9s.",
+  "Take away that last nine. Twenty-five minus nine is sixteen, so the first three digits add up to sixteen.": "Take away that last 9: 25 − 9 = 16, so the first three digits add up to 16.",
+  "The first digit can't be zero. And the third digit can't be nine, or we'd end in two nines.": "The first digit can't be 0. And the third digit can't be 9, or we'd end in two 9s.",
+  "Let's go by the first digit. If it's one, the next two digits add up to fifteen.": "Let's go by the first digit. If it's 1, the next two digits add up to 15.",
+  "Nine and six, eight and seven, or seven and eight. Six and nine is out. That's three numbers.": "9 and 6, 8 and 7, or 7 and 8. But 6 and 9 is out. That's three numbers.",
+  "If it's two, the next two add up to fourteen. The third digit can be five to eight: four numbers.": "If it's 2, the next two add up to 14. The third digit can be 5 to 8: four numbers.",
+  "Each step up lets in one more pair. So first digits one to seven give three, four, five, up to nine.": "Each step up lets in one more pair. So first digits 1 to 7 give 3, 4, 5, up to 9.",
+  "If it's eight, the third digit can be zero to eight: nine numbers. If it's nine, zero to seven: eight.": "If it's 8, the third digit can be 0 to 8: nine numbers. If it's 9, 0 to 7: eight numbers.",
+  "First, let the third digit be anything, even a nine. The first three digits still add up to sixteen.": "First, let the third digit be anything, even a 9. The first three digits still add up to 16.",
+  "First digits one to seven now give four, five, six, up to ten. That's forty-nine.": "First digits 1 to 7 now give 4, 5, 6, up to 10. That's 49.",
+  "But some of those end in two nines. They drop by seventeen or more, not eight.": "But some of those end in two 9s. They drop by 17 or more, not 8.",
+  "Choice D, sixty-six, comes from forgetting to rule out a second nine right before the last one.": "Choice D, 66, comes from forgetting to rule out a second 9 right before the last one.",
+  "Try one thousand six hundred ninety-nine. Add one, and its digit sum falls from twenty-five to eight.": "Try 1699. Add 1, and its digit sum falls from 25 to 8.",
+  "Choice E, sixty-nine, is what you'd get if you kept those, and let the first digit be zero too.": "Choice E, 69, is what you'd get if you kept those, and let the first digit be 0 too.",
+  "Your turn! How many three-digit numbers have digit sum nineteen, but digit sum eleven after you add one?": "Your turn! How many three-digit numbers have digit sum 19, but digit sum 11 after you add 1?",
+  "Nineteen down to eleven is a drop of eight. So n ends in one nine, but not in two nines.": "19 down to 11 is a drop of 8. So n ends in one 9, but not in two 9s.",
+  "Nineteen minus nine is ten, so the first two digits add up to ten.": "19 − 9 = 10, so the first two digits add up to 10.",
+  "The first digit can be anything from one to nine. That's nine numbers so far.": "The first digit can be anything from 1 to 9. That's nine numbers so far.",
+  "But one and nine makes one hundred ninety-nine. It ends in two nines, so take it out.": "But 1 and 9 makes 199. It ends in two 9s, so take it out.",
+  "When you add one, every nine at the end of a number rolls over to zero.": "When you add 1, every 9 at the end of a number rolls over to 0.",
+  "Each of those nines loses nine, and the carry adds just one back. So count the nines at the end!": "Each of those 9s loses 9, and the carry adds just 1 back. So count the 9s at the end!",
+  "Next time you add one, watch out for the nines!": "Next time you add 1, watch out for the 9s!",
+  "Three, four, five, up to nine add up to forty-two. Now add the nine and the eight.": "3, 4, 5, up to 9 add up to 42. Now add the 9 and the 8.",
+  "Choice C, sixty-two, is what you'd get if you removed the seven with two nines, but left those three in.": "Choice C, 62, is what you'd get if you removed the seven with two 9s, but left those three in.",
+  "Choice A, fifty-two, is what you'd get if you removed those seven numbers twice.": "Choice A, 52, is what you'd get if you removed those seven numbers twice.",
+  "First digits eight and nine still give nine and eight. The total is sixty-six.": "First digits 8 and 9 still give 9 and 8. The total is 66.",
+  "There, the first two digits add up to sixteen minus nine: seven. The first can be one to seven: seven numbers.": "There, the first two digits add up to 16 − 9 = 7. The first can be 1 to 7: seven numbers."
+ }
+}

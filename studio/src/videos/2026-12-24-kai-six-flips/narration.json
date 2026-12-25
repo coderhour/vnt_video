@@ -1,0 +1,166 @@
+{
+ "title": "Kai's 6 Flips: Heads Back to Back? | AMC 8 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six flips for Kai. Will heads ever land back to back?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Kai flips a fair coin six times.",
+    "What is the probability that he never gets heads on two flips in a row? Here are the choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.4,
+   "lines": [
+    "Each flip is heads or tails. Six flips: two to the sixth, sixty-four lists, all equally likely.",
+    "Our job: count the lists where no two heads sit side by side."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "chapter": "Solution 1: start small",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Six flips is a lot, so let's start small. One flip: heads or tails, two good lists.",
+    "Two flips make four lists, but heads, heads breaks the rule. That leaves three.",
+    "Three flips make eight lists. Three of them have two heads together, so five are left."
+   ]
+  },
+  {
+   "id": "sol1-ends",
+   "hold": 0.5,
+   "lines": [
+    "Two, three, five. Is there a pattern? Let's look at how each good list ends.",
+    "A good list can end in tails. Then any good list can come before that tail.",
+    "Or it ends in heads. The flip before MUST be tails, and any good list can come before those two.",
+    "For three flips: the three good two-flip lists plus tails, and the two one-flip lists plus tails, heads.",
+    "Three plus two is five, just like our list! So each new count is the sum of the two counts before it."
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 1.2,
+   "lines": [
+    "Four flips: three plus five is eight. Five flips: five plus eight is thirteen.",
+    "One more step for six flips: eight plus thirteen.",
+    "Twenty-one good lists!",
+    "That's out of sixty-four lists in all, so the probability is",
+    "Twenty-one over sixty-four! Choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: tails first",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: sort all the lists by how many heads each one has.",
+    "Lay the tails down first. Each head goes in a gap between or beside them, one head per gap at most.",
+    "Zero heads: just one list, all tails. One head: five tails make six gaps, so six lists.",
+    "Two heads: four tails, five gaps. Pick two: five times four, halved, since order doesn't matter. Ten.",
+    "Three heads: three tails, four gaps. Just one gap stays empty, so there are four ways to pick it.",
+    "Four or more heads never fit. Four heads leave two tails, with only three gaps, and it only gets worse.",
+    "One plus six plus ten plus four is twenty-one. Same answer!",
+    "When would you pick this one? When a problem asks about an exact number of heads."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, thirteen over sixty-four, is what you'd get if you stopped one step early.",
+    "Thirteen counts the good lists for FIVE flips. But sixty-four counts all the lists for SIX.",
+    "Choice B, seventeen over sixty-four, is thirty-four over one hundred twenty-eight.",
+    "That's what you'd get for SEVEN flips: thirteen plus twenty-one good lists, out of one hundred twenty-eight.",
+    "Choice C, five over sixteen, is twenty over sixty-four. That's what you'd get if you missed one list.",
+    "Watch out for all tails! It has no heads at all, so it never breaks the rule. It counts.",
+    "Choice E, seventeen over thirty-two, is thirty-four over two to the sixth, sixty-four.",
+    "That's what you'd get if you mixed the good lists for seven flips with the total for six.",
+    "So here's a great habit: test your rule on tiny cases you can list by hand."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three in a row",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! Flip a coin five times.",
+    "What is the probability that heads never comes up THREE times in a row?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Five flips: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Now a good list can end in tails, in tails, heads, or in tails, heads, heads.",
+    "So each new count is the sum of the THREE counts before it.",
+    "One flip: two lists. Two flips: all four. Three flips: eight, minus heads, heads, heads. That's seven.",
+    "Four flips: two plus four plus seven is thirteen. Five flips: four plus seven plus thirteen is twenty-four.",
+    "Five flips make two to the fifth, thirty-two lists. So the probability is twenty-four over thirty-two.",
+    "That's three over four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: count the good lists by how they end.",
+    "With no two heads in a row, each new count is the sum of the two counts before it.",
+    "Grab a real coin, test a few short lists, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "One flip: two lists. Two flips: all four. Three flips: eight, minus heads, heads, heads. That's seven.": "1 flip: 2 lists. 2 flips: all 4. 3 flips: 8, minus heads, heads, heads. That's 7.",
+  "For three flips: the three good two-flip lists plus tails, and the two one-flip lists plus tails, heads.": "For 3 flips: the 3 good two-flip lists plus tails, and the 2 one-flip lists plus tails, heads.",
+  "Choice E, seventeen over thirty-two, is thirty-four over two to the sixth, sixty-four.": "Choice E, 17/32, is 34 over 2⁶ = 64.",
+  "Or it ends in heads. The flip before MUST be tails, and any good list can come before those two.": "Or it ends in heads. The flip before MUST be tails, and any good list can come before those 2.",
+  "Each flip is heads or tails. Six flips: two to the sixth, sixty-four lists, all equally likely.": "Each flip is heads or tails. Six flips: 2⁶ = 64 lists, all equally likely.",
+  "Welcome back! Six flips is a lot, so let's start small. One flip: heads or tails, two good lists.": "Welcome back! 6 flips is a lot, so let's start small. 1 flip: heads or tails, 2 good lists.",
+  "One more step for six flips: eight plus thirteen.": "One more step for 6 flips: 8 + 13.",
+  "Twenty-one over sixty-four! Choice D.": "21/64. Choice D.",
+  "Zero heads: just one list, all tails. One head: five tails make six gaps, so six lists.": "0 heads: just 1 list, all tails. 1 head: 5 tails make 6 gaps, so 6 lists.",
+  "Two heads: four tails, five gaps. Pick two: five times four, halved, since order doesn't matter. Ten.": "2 heads: 4 tails, 5 gaps. Pick 2: 5 × 4, halved, since order doesn't matter. 10.",
+  "Three heads: three tails, four gaps. Just one gap stays empty, so there are four ways to pick it.": "3 heads: 3 tails, 4 gaps. Just one gap stays empty, so there are 4 ways to pick it.",
+  "Four or more heads never fit. Four heads leave two tails, with only three gaps, and it only gets worse.": "4 or more heads never fit. 4 heads leave 2 tails, with only 3 gaps, and it only gets worse.",
+  "One plus six plus ten plus four is twenty-one. Same answer!": "1 + 6 + 10 + 4 = 21. Same answer!",
+  "Five flips make two to the fifth, thirty-two lists. So the probability is twenty-four over thirty-two.": "Five flips make 2⁵ = 32 lists. So the probability is 24/32.",
+  "That's three over four!": "That's 3/4.",
+  "Choice A, thirteen over sixty-four, is what you'd get if you stopped one step early.": "Choice A, 13/64, is what you'd get if you stopped one step early.",
+  "Choice C, five over sixteen, is twenty over sixty-four. That's what you'd get if you missed one list.": "Choice C, 5/16, is 20/64. That's what you'd get if you missed one list.",
+  "Choice B, seventeen over sixty-four, is thirty-four over one hundred twenty-eight.": "Choice B, 17/64, is 34/128.",
+  "That's what you'd get for SEVEN flips: thirteen plus twenty-one good lists, out of one hundred twenty-eight.": "That's what you'd get for SEVEN flips: 13 + 21 good lists, out of 128.",
+  "Lay the tails down first. Each head goes in a gap between or beside them, one head per gap at most.": "Lay the tails down first. Each head goes in a gap between or beside them, at most one per gap.",
+  "Thirteen counts the good lists for FIVE flips. But sixty-four counts all the lists for SIX.": "13 counts the good lists for FIVE flips. But 64 counts all the lists for SIX."
+ }
+}

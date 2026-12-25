@@ -1,0 +1,161 @@
+{
+ "title": "Every Angle Different: How Many Sides? | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Every angle whole, every angle different. How many sides can you fit?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: a convex polygon's interior angles are all whole numbers of degrees.",
+    "No two angles are equal. What is the greatest number of sides it can have?",
+    "Twenty, twenty-five, twenty-six, twenty-seven, or thirty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Convex means no dents: every interior angle is less than one hundred eighty degrees."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "chapter": "Solution 1: add up the angles",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's start with a fact we know: the interior angle sum.",
+    "From one corner, a polygon with n sides splits into n minus two triangles.",
+    "So its angles add up to n minus two, times one hundred eighty degrees.",
+    "Now, what's the BIGGEST total our angles could have? Let's use the biggest angles allowed.",
+    "Under one hundred eighty and all different: one hundred seventy-nine, one hundred seventy-eight, and so on down."
+   ]
+  },
+  {
+   "id": "sol1-27",
+   "hold": 0.6,
+   "lines": [
+    "Test twenty-seven sides. The angles must add to twenty-five times one hundred eighty: four thousand five hundred.",
+    "The biggest twenty-seven angles run from one hundred seventy-nine down to one hundred fifty-three.",
+    "Their average is one hundred sixty-six. Times twenty-seven, that's four thousand four hundred eighty-two.",
+    "Even the biggest angles fall eighteen degrees short. Twenty-seven sides can't work!",
+    "More sides is even worse. Each extra side adds one hundred eighty to the target,",
+    "but the extra angle is under one hundred eighty. The gap only grows."
+   ]
+  },
+  {
+   "id": "sol1-26",
+   "hold": 1.0,
+   "lines": [
+    "Now drop one side. The target is twenty-four times one hundred eighty: four thousand three hundred twenty.",
+    "The biggest angles now run from one hundred seventy-nine down to one hundred fifty-four.",
+    "Pair them up: one hundred seventy-nine plus one hundred fifty-four is three hundred thirty-three.",
+    "Thirteen pairs make four thousand three hundred twenty-nine. That's nine degrees too MUCH. Good news!",
+    "Too much is easy to fix. Shrink the smallest angle by nine, from one hundred fifty-four to one hundred forty-five.",
+    "Still whole, still all different, still under one hundred eighty. And now the total is exactly right.",
+    "So the greatest number of sides is…",
+    "Twenty-six sides!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: walk and turn",
+   "hold": 1.0,
+   "lines": [
+    "Here's a faster way. Walk around the polygon, and watch how much you turn at each corner.",
+    "That turn is the exterior angle: one hundred eighty minus the interior angle.",
+    "One full lap turns you all the way around once. So the turns add up to three hundred sixty degrees.",
+    "The turns are whole numbers too, and all different. So the smallest we could use are one, two, three, and so on.",
+    "Twenty-seven turns, from one up to twenty-seven, average fourteen. That's three hundred seventy-eight. Too much!",
+    "Twenty-six turns, from one up to twenty-six: thirteen pairs of twenty-seven make three hundred fifty-one.",
+    "That's nine short of three hundred sixty. So give the biggest turn nine more: thirty-five.",
+    "With the right side lengths, these turns close up into a real convex polygon with twenty-six sides.",
+    "When would you pick this one? When you're counting sides. The turns always add to just three hundred sixty."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, twenty, can be done. But the smallest twenty turns add to only two hundred ten, so more sides fit.",
+    "Choice B, twenty-five, is what you'd get if you started the turns at two. But a turn of one is allowed.",
+    "Choice D, twenty-seven, is the count that went past three hundred sixty. You have to step back one.",
+    "Choice E, thirty-six, is what you'd get if every turn were ten degrees. But then all the angles are equal!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: angles under 160",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules, but now every interior angle is less than one hundred sixty degrees.",
+    "All whole, all different, and the polygon is convex. What's the largest possible number of sides?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Under 160: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Interior under one hundred sixty means each turn is more than twenty. So each turn is at least twenty-one.",
+    "Fourteen turns, from twenty-one up to thirty-four: seven pairs of fifty-five make three hundred eighty-five. Too much!",
+    "Drop the thirty-four. From twenty-one up to thirty-three, that leaves three hundred fifty-one.",
+    "Nine to spare again! Make the biggest turn forty-two instead of thirty-three. The most sides is…",
+    "Thirteen sides!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: walking around a convex polygon, the turns always add up to three hundred sixty degrees.",
+    "Find the smallest each turn can be. Then add the smallest different turns, and see how many fit.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "From one corner, a polygon with n sides splits into n minus two triangles.": "From one corner, a polygon with n sides splits into n − 2 triangles.",
+  "So its angles add up to n minus two, times one hundred eighty degrees.": "So its angles add up to (n − 2) × 180 degrees.",
+  "That turn is the exterior angle: one hundred eighty minus the interior angle.": "That turn is the exterior angle: 180 − the interior angle.",
+  "No two angles are equal. What is the greatest number of sides it can have?": "No two angles are equal. What is the greatest number of sides it can have?",
+  "Under one hundred eighty and all different: one hundred seventy-nine, one hundred seventy-eight, and so on down.": "Under 180 and all different: 179, 178, and so on down.",
+  "Test twenty-seven sides. The angles must add to twenty-five times one hundred eighty: four thousand five hundred.": "Test 27 sides. The angles must add to 25 × 180: 4500.",
+  "Their average is one hundred sixty-six. Times twenty-seven, that's four thousand four hundred eighty-two.": "Their average is 166. Times 27, that's 4482.",
+  "Now drop one side. The target is twenty-four times one hundred eighty: four thousand three hundred twenty.": "Now drop one side. The target is 24 × 180: 4320.",
+  "Thirteen pairs make four thousand three hundred twenty-nine. That's nine degrees too MUCH. Good news!": "13 pairs make 4329. That's 9 degrees too MUCH. Good news!",
+  "The turns are whole numbers too, and all different. So the smallest we could use are one, two, three, and so on.": "The turns are whole numbers too, and all different. So the smallest are 1, 2, 3, and so on.",
+  "Twenty-seven turns, from one up to twenty-seven, average fourteen. That's three hundred seventy-eight. Too much!": "27 turns, from 1 up to 27, average 14. That's 378. Too much!",
+  "Twenty-six turns, from one up to twenty-six: thirteen pairs of twenty-seven make three hundred fifty-one.": "26 turns, from 1 up to 26: 13 pairs of 27 make 351.",
+  "Choice B, twenty-five, is what you'd get if you started the turns at two. But a turn of one is allowed.": "Choice B, 25, is what you'd get if you started the turns at 2. But a turn of 1 is allowed.",
+  "Choice D, twenty-seven, is the count that went past three hundred sixty. You have to step back one.": "Choice D, 27, is the count that went past 360. You have to step back one.",
+  "Convex means no dents: every interior angle is less than one hundred eighty degrees.": "Convex means no dents: every interior angle is less than 180 degrees."
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "title": "Isosceles Triangles on a Regular Octagon | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+    "How many isosceles triangles can you draw on a stop sign's corners?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle uses the eight corners of a regular octagon.",
+    "How many isosceles triangles have all three corners among those eight?",
+    "Is it eight, sixteen, twenty-four, thirty-two, or fifty-six?"
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "Regular means every side has the same length, and every corner sits on one circle.",
+    "Isosceles means at least two equal sides. Equilateral, with all three sides equal, counts too."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-apex", "chapter": "Solution 1: count from the top corner", "hold": 0.6, "lines": [
+    "Welcome back! Every isosceles triangle has a top corner, where its two equal sides meet.",
+    "Let's pick one corner as the top, and look at the other seven.",
+    "Draw a line from the top through the center. The corner straight across is alone on it.",
+    "The other six pair up like mirror images, on the two sides of that line.",
+    "A mirror pair sits the same distance from the top, so each pair makes an isosceles triangle.",
+    "Also, two corners at the same distance are always a mirror pair. So there are no others.",
+    "One step away on each side, two steps, three steps. That's three pairs.",
+    "So each top corner gives three triangles, and there are eight corners to be the top."
+  ]},
+  {"id": "sol1-repeats", "hold": 1.2, "lines": [
+    "Any repeats? A triangle with exactly two equal sides has just one top corner. It's counted once.",
+    "An equilateral triangle has three equal sides, so ANY of its corners can be the top.",
+    "It would count three times! To fit here, three equal jumps must go around all eight edges exactly once.",
+    "Jumps of two only make six, too short. Jumps of three make nine, too far. So none fits here!",
+    "Nothing got counted twice. So the number of isosceles triangles is eight times three, which is <short pause>",
+    "Twenty-four triangles! That's choice C."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: sort by shape", "hold": 0.8, "lines": [
+    "Here's another way. Going around, the three corners cut the eight edges into three gaps.",
+    "The gaps always add up to eight. And two sides are equal exactly when two gaps are equal.",
+    "So we need two equal gaps, plus a third gap that makes eight.",
+    "Gaps of one, one, six. Two, two, four. And three, three, two.",
+    "Two gaps of four would leave nothing for the third gap, so the list stops there.",
+    "Spin the one, one, six shape around, one corner at a time. It lands in eight different spots.",
+    "So do the other two shapes. Three shapes times eight spots makes twenty-four again!",
+    "When would you pick this one? When you want a list you can check shape by shape."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+    "Sixteen counts only two of the three step sizes for each top corner. Eight times two.",
+    "Eight is what you'd get if you stopped at one triangle per top, the one with its two neighbors.",
+    "Thirty-two is what you'd get if you gave each top corner four pairs. Eight times four.",
+    "But the corner straight across has no partner. Seven corners can't make four pairs!",
+    "Fifty-six counts every triangle on the eight corners, isosceles or not.",
+    "Eight times seven times six picks three corners in order. Each triangle has six orders, so divide by six.",
+    "But a triangle with gaps of one, two, and five has three different sides. It doesn't belong!"
+  ]},
+  {"id": "variant", "chapter": "Your turn: six corners", "hold": 0.5, "lines": [
+    "Your turn! Same question, but on a regular hexagon, with six corners.",
+    "How many isosceles triangles have all three corners among those six? Equilateral ones count too."
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "Six corners: the answer", "hold": 0.8, "lines": [
+    "Pick a top corner. Five corners are left, and one of them sits straight across.",
+    "The corner straight across has no mirror partner. The other four make two pairs.",
+    "So each top gives two triangles. Six times two is twelve.",
+    "But here, three jumps of two go exactly around. That's an equilateral triangle!",
+    "Slide it once for a second one. Each is counted three times: two extra counts each, four in all.",
+    "So this time there IS something to fix. Twelve minus four leaves <short pause>",
+    "Eight triangles!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+    "The big idea: count each isosceles triangle from its top corner.",
+    "Next, check for shapes with more than one top. An equilateral triangle has three!",
+    "Next time you see a stop sign, look for a triangle hiding on its corners. Stay curious!"
+  ]}
+ ],
+ "captions": {
+   "Next, check for shapes with more than one top. An equilateral triangle has three!": "Next, check for shapes with more than one top. An equilateral triangle has three!",
+   "Gaps of one, one, six. Two, two, four. And three, three, two.": "Gaps of 1, 1, 6. 2, 2, 4. And 3, 3, 2.",
+   "Spin the one, one, six shape around, one corner at a time. It lands in eight different spots.": "Spin the 1, 1, 6 shape around, one corner at a time. It lands in 8 different spots.",
+   "One step away on each side, two steps, three steps. That's three pairs.": "1 step away on each side, 2 steps, 3 steps. That's 3 pairs.",
+   "Eight is what you'd get if you stopped at one triangle per top, the one with its two neighbors.": "8 is what you'd get if you stopped at 1 triangle per top, the one with its 2 neighbors."
+ }
+}

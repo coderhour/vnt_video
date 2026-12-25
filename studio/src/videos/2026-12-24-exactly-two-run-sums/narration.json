@@ -1,0 +1,179 @@
+{
+ "title": "Consecutive Sums, Exactly Two Ways | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "How many ways can numbers in a row add up to fifteen?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. How many numbers from one to fifty can be written",
+    "as the sum of two or more consecutive positive integers in exactly two ways?",
+    "Is it three, four, five, six, or seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Consecutive means in a row, like seven plus eight for fifteen. Let's call that a run.",
+    "Fifteen all alone doesn't count: a run needs at least two numbers. We want exactly two runs."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: staircases",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's make a list of every run for fifteen.",
+    "Seven plus eight. Four plus five plus six. And one plus two plus three plus four plus five.",
+    "That's three runs, so fifteen is out. But why three? Let's find a rule."
+   ]
+  },
+  {
+   "id": "sol1-stair",
+   "hold": 0.8,
+   "lines": [
+    "Draw four plus five plus six as a staircase of blocks.",
+    "Copy it, turn the copy upside down, and fit them together.",
+    "Together they make a rectangle: three rows of ten blocks.",
+    "That's three terms, and ten is the first plus the last. So two times fifteen equals three times ten."
+   ]
+  },
+  {
+   "id": "sol1-parity",
+   "hold": 0.5,
+   "lines": [
+    "For every run, the row length is two times the first number, plus the rows minus one.",
+    "So rows plus row length is an even number minus one. That's odd!",
+    "One side is odd and the other is even, every time.",
+    "The row length is the rows plus two times first minus one, so the rows are the short side."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 0.8,
+   "lines": [
+    "Now go backwards. Thirty is one by thirty, two by fifteen, three by ten, five by six.",
+    "Each pair is odd times even, so each one builds a staircase. One by thirty is fifteen alone, so skip it!",
+    "The odd side of each pair is an odd divisor of our number, and each odd divisor makes one pair.",
+    "So count a number's odd divisors, then take away one. That's how many runs it has."
+   ]
+  },
+  {
+   "id": "sol1-shape",
+   "hold": 0.5,
+   "lines": [
+    "We want exactly two runs, so exactly three odd divisors.",
+    "Divide out every two. Eighteen becomes nine. Call what's left the odd part. It holds all the odd divisors.",
+    "Only a prime squared has exactly three divisors, like nine: one, three and nine.",
+    "So the odd part is nine, twenty-five, or forty-nine."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Start at nine and keep doubling: nine, eighteen, thirty-six. Seventy-two is too big.",
+    "From twenty-five: twenty-five and fifty. From forty-nine: just forty-nine. All together, that's…",
+    "Six numbers!",
+    "That's choice D."
+   ]
+  },
+  {
+   "id": "sol2-middle",
+   "chapter": "Solution 2: middle number",
+   "hold": 0.8,
+   "lines": [
+    "Second way: a middle number. Four plus five plus six is three times its middle, five.",
+    "So pick an odd divisor of fifteen, like three. Put down three fives, then spread them out.",
+    "Now try the divisor fifteen. Fifteen ones, spread around one, run from negative six to eight.",
+    "Negative six up through six cancel to zero. What's left is seven plus eight!",
+    "Every run fits. If there's no middle number, like in seven plus eight, stretch it down through zero.",
+    "So runs match the odd divisors bigger than one. For two runs, those are a prime and its square.",
+    "That's our same list: six numbers again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, three, counts only nine, eighteen and thirty-six, and forgets the other odd parts.",
+    "Choice B, four, is what you'd get if you kept only perfect squares: nine, twenty-five, thirty-six, forty-nine.",
+    "But doubling keeps the odd part, so eighteen and fifty belong too.",
+    "Choice C, five, leaves out forty-nine, the square of seven.",
+    "Choice E, seven, lets in twenty-seven. It has four odd divisors, so it has three runs."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! How many numbers from one to forty-five have exactly three runs?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Three runs, so four odd divisors: the odd part is two different primes multiplied, or a prime cubed.",
+    "Fifteen, twenty-one, thirty-three, thirty-five and thirty-nine, plus three cubed, twenty-seven.",
+    "Now the doubles: thirty and forty-two. Forty-five has six odd divisors, so it's out. That makes…",
+    "Eight numbers! Did you get it?"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "Here's the big idea: count the odd divisors, take away one, and you know the number of runs.",
+    "Pick your house number and hunt for its runs. Happy adding!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's the question. How many numbers from one to fifty can be written": "Here's the question. How many numbers from 1 to 50 can be written",
+  "Seven plus eight. Four plus five plus six. And one plus two plus three plus four plus five.": "7 + 8. 4 + 5 + 6. And 1 + 2 + 3 + 4 + 5.",
+  "For every run, the row length is two times the first number, plus the rows minus one.": "For every run, the row length is 2 times the first number, plus the rows minus 1.",
+  "So rows plus row length is an even number minus one. That's odd!": "So rows plus row length is an even number minus 1. That's odd!",
+  "The row length is the rows plus two times first minus one, so the rows are the short side.": "The row length is the rows plus 2 times first minus 1, so the rows are the short side.",
+  "Now go backwards. Thirty is one by thirty, two by fifteen, three by ten, five by six.": "Now go backwards. 30 is 1 by 30, 2 by 15, 3 by 10, 5 by 6.",
+  "Each pair is odd times even, so each one builds a staircase. One by thirty is fifteen alone, so skip it!": "Each pair is odd times even, so each one builds a staircase. 1 by 30 is 15 alone, so skip it!",
+  "So count a number's odd divisors, then take away one. That's how many runs it has.": "So count a number's odd divisors, then take away 1. That's how many runs it has.",
+  "Only a prime squared has exactly three divisors, like nine: one, three and nine.": "Only a prime squared has exactly 3 divisors, like 9: 1, 3 and 9.",
+  "Now try the divisor fifteen. Fifteen ones, spread around one, run from negative six to eight.": "Now try the divisor 15. 15 ones, spread around 1, run from negative 6 to 8.",
+  "Negative six up through six cancel to zero. What's left is seven plus eight!": "Negative 6 up through 6 cancel to zero. What's left is 7 plus 8.",
+  "Every run fits. If there's no middle number, like in seven plus eight, stretch it down through zero.": "Every run fits. If there's no middle number, like in 7 plus 8, stretch it down through zero.",
+  "So runs match the odd divisors bigger than one. For two runs, those are a prime and its square.": "So runs match the odd divisors bigger than 1. For 2 runs, those are a prime and its square.",
+  "Your turn! How many numbers from one to forty-five have exactly three runs?": "Your turn! How many numbers from 1 to 45 have exactly 3 runs?",
+  "Here's the big idea: count the odd divisors, take away one, and you know the number of runs.": "Here's the big idea: count the odd divisors, take away 1, and you know the number of runs."
+ }
+}

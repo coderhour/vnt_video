@@ -1,0 +1,165 @@
+{
+ "title": "Number + Its Reverse = a Square? | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Flip a number, add it, and land on a perfect square!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: take a three-digit number whose ones digit is not zero.",
+    "Then add the number you get by reversing its digits. The sum has to be a perfect square.",
+    "How many such numbers are there? Seven, eight, eleven, fifteen, or sixteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's test one hundred twenty-five. Reversed, it's five hundred twenty-one.",
+    "They add to six hundred forty-six. That's not a perfect square, so this number doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-form",
+   "chapter": "Solution 1: place value and remainders",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! The first digit counts one hundred times in the number, and once more in the reverse.",
+    "The last digit does the same. So the outer digits give one hundred one times their total.",
+    "The middle digit counts ten times in both numbers. That's twenty times the middle digit."
+   ]
+  },
+  {
+   "id": "sol1-twenty",
+   "hold": 0.6,
+   "lines": [
+    "Now divide by twenty. One hundred one is five twenties and one more.",
+    "So the sum leaves the same remainder as the outer total.",
+    "What remainders do squares leave? One, four, nine, sixteen, five, then back down to zero.",
+    "Add ten to a number, and its square grows by a multiple of twenty. So the pattern repeats!",
+    "The outer total goes from two to eighteen. So it must be four, five, nine, or sixteen."
+   ]
+  },
+  {
+   "id": "sol1-test",
+   "hold": 0.8,
+   "lines": [
+    "Test each one. The middle digit can add anywhere from zero to one hundred eighty.",
+    "First, a total of four starts at four hundred four. The only square in reach with remainder four is four hundred eighty-four.",
+    "Next, a total of five starts at five hundred five. This time, six hundred twenty-five fits.",
+    "Then a total of nine starts at nine hundred nine. One thousand eighty-nine just makes it!",
+    "Last, a total of sixteen reaches two squares, but they leave remainders one and four. No match!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Now count the outer pairs, with no zeros. Total four: one and three, two and two, three and one.",
+    "That's three pairs. Total five has four pairs, and total nine has eight pairs.",
+    "Each total has just one middle digit that works. So we add three plus four plus eight, and get…",
+    "Fifteen! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: last digits",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Twenty times anything ends in zero, so the outer total gives the square's last digit.",
+    "Squares only end in zero, one, four, five, six, or nine. That leaves nine totals to test.",
+    "Ten, eleven, fifteen, and sixteen have no square in reach with the right last digit.",
+    "Six reaches six hundred seventy-six, but that needs seventy more. Seventy isn't a multiple of twenty.",
+    "Fourteen needs thirty more, so it fails too. Four, five, and nine are left: fifteen numbers again!",
+    "When would you pick this one? When you'd rather make a list than work with remainders."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Seven is what you'd get if you missed one thousand eighty-nine: three plus four.",
+    "But the sum can have four digits: one hundred ninety-eight plus eight hundred ninety-one is one thousand eighty-nine.",
+    "Eight comes from counting only the one thousand eighty-nine case, and missing the other two.",
+    "Eleven comes from leaving out six hundred twenty-five. But one hundred sixty-four plus four hundred sixty-one gets there.",
+    "Sixteen is what you'd get if you gave outer total nine a ninth pair: nine and zero.",
+    "But nine hundred ninety ends in zero, and the question bans that. So it's eight pairs, not nine."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: perfect cubes",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules: a three-digit number, ones digit not zero, plus its reverse.",
+    "This time the sum must be a perfect cube, like five times five times five. How many numbers work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Perfect cubes: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The sum is more than two hundred and less than two thousand. That leaves seven cubes to test.",
+    "Three hundred forty-three ends in three, so the outer total is three. Thirteen would be too big.",
+    "Take away one hundred one times three, three hundred three. Forty is left, a multiple of twenty. It works!",
+    "The other six cubes all miss. Each one is too small, or needs more than one hundred eighty extra.",
+    "So we just need outer pairs that add to three, with no zeros. How many numbers is that?",
+    "Just two numbers!",
+    "One hundred twenty-two plus two hundred twenty-one is three hundred forty-three."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: write the sum with place value, and only a few squares can fit.",
+    "Count the outer pairs for each square that works. Then add up the cases.",
+    "Now go flip a few numbers of your own. Keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's another way. Twenty times anything ends in zero, so the outer total gives the square's last digit.": "Here's another way. 20 times anything ends in 0, so the outer total gives the square's last digit.",
+  "Fifteen! That's choice D.": "15. That's choice D.",
+  "Three hundred forty-three ends in three, so the outer total is three. Thirteen would be too big.": "343 ends in 3, so the outer total is 3. Thirteen would be too big.",
+  "Take away one hundred one times three, three hundred three. Forty is left, a multiple of twenty. It works!": "Take away 101 times 3 (303). Forty is left, a multiple of 20. It works!",
+  "Now divide by twenty. One hundred one is five twenties and one more.": "Now divide by 20. 101 is five 20s and 1 more.",
+  "What remainders do squares leave? One, four, nine, sixteen, five, then back down to zero.": "What remainders do squares leave? 1, 4, 9, 16, 5, then back down to 0.",
+  "Last, a total of sixteen reaches two squares, but they leave remainders one and four. No match!": "Last, a total of 16 reaches two squares, but they leave remainders 1 and 4. No match!",
+  "Now count the outer pairs, with no zeros. Total four: one and three, two and two, three and one.": "Now count the outer pairs, with no zeros. Total 4: 1 and 3, 2 and 2, 3 and 1.",
+  "Squares only end in zero, one, four, five, six, or nine. That leaves nine totals to test.": "Squares only end in 0, 1, 4, 5, 6, or 9. That leaves 9 totals to test.",
+  "Test each one. The middle digit can add anywhere from zero to one hundred eighty.": "Test each one. The middle digit can add anywhere from 0 to 180.",
+  "Sixteen is what you'd get if you gave outer total nine a ninth pair: nine and zero.": "16 is what you'd get if you gave outer total 9 a ninth pair: 9 and 0.",
+  "But nine hundred ninety ends in zero, and the question bans that. So it's eight pairs, not nine.": "But 990 ends in 0, and the question bans that. So it's 8 pairs, not 9.",
+  "Eight comes from counting only the one thousand eighty-nine case, and missing the other two.": "8 comes from counting only the 1089 case, and missing the other two."
+ }
+}

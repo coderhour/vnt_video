@@ -1,0 +1,173 @@
+{
+ "title": "The Smallest Number With 30 Divisors | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "Six has four divisors. Which number is first to have thirty?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 8-style puzzle. What is the smallest positive integer with exactly thirty positive divisors?",
+    "Choice A is four hundred eighty, B is seven hundred twenty, C is one thousand two hundred,",
+    "Choice D is two thousand five hundred ninety-two, and E is five thousand seven hundred sixty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A divisor goes into a number evenly. Six has four of them: one, two, three and six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-recipe",
+   "chapter": "Solution 1: build it from primes",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Checking numbers one by one takes forever, so let's build one. First, a recipe, using twenty-four.",
+    "Its divisors are one, two, three, four, six, eight, twelve and twenty-four. Eight in all!",
+    "In primes, twenty-four is two times two times two, times three.",
+    "A divisor uses zero, one, two or three of the twos: four options. The three is in or out: two options.",
+    "Four times two is eight! The recipe: add one to how many times each prime appears, then multiply."
+   ]
+  },
+  {
+   "id": "sol1-shapes",
+   "hold": 0.5,
+   "lines": [
+    "So each prime we use gives one of those plus-one numbers. Together, they must multiply to thirty.",
+    "List every way, using numbers two or bigger: thirty alone, fifteen times two, and ten times three.",
+    "Then six times five, and five times three times two. That's five shapes!"
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 0.5,
+   "lines": [
+    "Each shape number is one more than the power. So thirty alone is a prime to the twenty-ninth power.",
+    "Even with the smallest prime, two, that's over five hundred million. A giant!",
+    "Fifteen times two: two to the fourteenth, times three. That's over forty-nine thousand.",
+    "Give big powers to small primes. Three to the fourteenth, times two, would be over nine million!",
+    "Ten times three: two to the ninth, times three squared. That's four thousand six hundred eight.",
+    "Six times five: two to the fifth, times three to the fourth. That's two thousand five hundred ninety-two.",
+    "Five times three times two: two to the fourth, times three squared, times five. That's sixteen times nine times five."
+   ]
+  },
+  {
+   "id": "sol1-compare",
+   "hold": 1.0,
+   "lines": [
+    "Every number with thirty divisors fits one of these five shapes. So line up the five smallest.",
+    "The smallest is...",
+    "Seven hundred twenty! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: test the choices in order",
+   "hold": 0.8,
+   "lines": [
+    "On test day, you can test the choices, smallest first. Four hundred eighty is forty-eight times ten.",
+    "In primes, forty-eight is four twos and a three. Ten is a two and a five. So that's five twos, one three, one five.",
+    "Use the recipe: six times two times two is twenty-four divisors. Not thirty, so move on.",
+    "Seven hundred twenty is seventy-two times ten. Seventy-two is three twos and two threes.",
+    "With the ten, that's four twos, two threes, one five. Five times three times two: thirty divisors!",
+    "The choices go up in order, so the first one that works is the answer."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, four hundred eighty, is smaller, but it has only twenty-four divisors.",
+    "Choice C, one thousand two hundred, DOES have thirty divisors. But it squares the five, not the three, so it's too big.",
+    "Choice D, two thousand five hundred ninety-two, uses only two primes. It's the smallest of shape six times five. Too big.",
+    "Choice E, five thousand seven hundred sixty, has eight times three times two divisors. That's forty-eight, not thirty.",
+    "Remember this: having thirty divisors isn't enough. The answer must beat every other shape."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: eighteen divisors",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the smallest positive integer with exactly EIGHTEEN positive divisors?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Eighteen divisors: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Shapes for eighteen: eighteen alone, nine times two, six times three, and three times three times two.",
+    "Eighteen alone is two to the seventeenth: over one hundred thousand.",
+    "Next, nine times two: two to the eighth, times three. That's two hundred fifty-six times three, seven hundred sixty-eight.",
+    "Six times three: two to the fifth, times three squared. Thirty-two times nine is two hundred eighty-eight.",
+    "Three times three times two: two squared, times three squared, times five. That's four times nine times five.",
+    "The smallest is...",
+    "One hundred eighty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: write the divisor count as a product, with one plus-one number for each prime.",
+    "To keep the number small, give the biggest powers to the smallest primes. Then compare every shape.",
+    "Now find the smallest number with twelve divisors, all on your own. Happy hunting!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here's an AMC 8-style puzzle. What is the smallest positive integer with exactly thirty positive divisors?": "An AMC 8-style puzzle: what is the smallest positive integer with exactly 30 positive divisors?",
+  "A divisor goes into a number evenly. Six has four of them: one, two, three and six.": "A divisor goes into a number evenly. 6 has 4 of them: 1, 2, 3 and 6.",
+  "Welcome back! Checking numbers one by one takes forever, so let's build one. First, a recipe, using twenty-four.": "Checking numbers one by one takes forever, so let's build one. First, a recipe, using 24.",
+  "Its divisors are one, two, three, four, six, eight, twelve and twenty-four. Eight in all!": "Its divisors are 1, 2, 3, 4, 6, 8, 12 and 24. 8 in all!",
+  "In primes, twenty-four is two times two times two, times three.": "In primes, 24 is 2 times 2 times 2, times 3.",
+  "A divisor uses zero, one, two or three of the twos: four options. The three is in or out: two options.": "A divisor uses 0, 1, 2 or 3 of the twos: 4 options. The 3 is in or out: 2 options.",
+  "Four times two is eight! The recipe: add one to how many times each prime appears, then multiply.": "4 times 2 is 8. The recipe: add one to how many times each prime appears, then multiply.",
+  "So each prime we use gives one of those plus-one numbers. Together, they must multiply to thirty.": "Each prime gives one of those plus‑one numbers. Together, they must multiply to 30.",
+  "Fifteen times two: two to the fourteenth, times three. That's over forty-nine thousand.": "15 times 2: 2 to the fourteenth, times 3. That's over 49,000.",
+  "Seven hundred twenty! Choice B.": "720. Choice B!",
+  "With the ten, that's four twos, two threes, one five. Five times three times two: thirty divisors!": "With the 10, that's four 2s, two 3s, one 5. 5 times 3 times 2: 30 divisors!",
+  "Your turn! What is the smallest positive integer with exactly EIGHTEEN positive divisors?": "Your turn! What is the smallest positive integer with exactly 18 positive divisors?",
+  "Shapes for eighteen: eighteen alone, nine times two, six times three, and three times three times two.": "Shapes for 18: 18 alone, 9 times 2, 6 times 3, and 3 times 3 times 2.",
+  "Eighteen alone is two to the seventeenth: over one hundred thousand.": "18 alone is 2 to the seventeenth: over 100,000.",
+  "Next, nine times two: two to the eighth, times three. That's two hundred fifty-six times three, seven hundred sixty-eight.": "Next, 9 times 2: 2 to the eighth, times 3. That's 256 times 3, 768.",
+  "Six times three: two to the fifth, times three squared. Thirty-two times nine is two hundred eighty-eight.": "6 times 3: 2 to the fifth, times 3². 32 times 9 is 288.",
+  "Three times three times two: two squared, times three squared, times five. That's four times nine times five.": "3 times 3 times 2: 2², times 3², times 5. That's 4 times 9 times 5.",
+  "One hundred eighty!": "180.",
+  "The big idea: write the divisor count as a product, with one plus-one number for each prime.": "The big idea: write the divisor count as a product, with one plus‑one number for each prime.",
+  "To keep the number small, give the biggest powers to the smallest primes. Then compare every shape.": "To keep it small, give the biggest powers to the smallest primes. Then compare every shape.",
+  "Now find the smallest number with twelve divisors, all on your own. Happy hunting!": "Now find the smallest number with 12 divisors, all on your own. Happy hunting!",
+  "In primes, forty-eight is four twos and a three. Ten is a two and a five. So that's five twos, one three, one five.": "In primes, 48 is four 2s and a 3. 10 is a 2 and a 5. So that's five 2s, one 3, one 5.",
+  "Seven hundred twenty is seventy-two times ten. Seventy-two is three twos and two threes.": "720 is 72 times 10. 72 is three 2s and two 3s."
+ }
+}

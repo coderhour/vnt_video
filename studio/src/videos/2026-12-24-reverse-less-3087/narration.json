@@ -1,0 +1,165 @@
+{
+ "title": "A Number 3087 More Than Its Reverse | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Which numbers beat their own reverse by exactly three thousand eighty-seven?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 8-style puzzle: take a four-digit number whose ones digit is not zero.",
+    "It's exactly three thousand eighty-seven more than the number you get by reversing its digits.",
+    "How many such numbers are there? Forty-eight, fifty-four, sixty, sixty-three, or seventy?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Reversing means reading the digits backward: one, two, three, four becomes four, three, two, one.",
+    "So the number minus its reverse must be three thousand eighty-seven."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-outer",
+   "chapter": "Solution 1: subtract column by column",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Let's stack the number on top of its reverse and subtract, column by column.",
+    "Call the first and last digits the outer pair. The middle two digits are the inner pair.",
+    "The number is thousands bigger than its reverse, so its first digit must beat its last digit.",
+    "In the ones column, the last digit sits on top of the first. Small minus big, so we borrow ten.",
+    "Ten plus the last digit, minus the first, leaves seven. So the first digit is three more than the last."
+   ]
+  },
+  {
+   "id": "sol1-inner",
+   "hold": 0.6,
+   "lines": [
+    "In the tens column: third digit minus second, minus the one we borrowed. We need eight.",
+    "If the second digit is one more than the third, we borrow ten: ten minus one, minus one, is eight.",
+    "Or the third digit could be nine more: nine minus zero, minus one, is eight. But then the second digit is zero.",
+    "So the hundreds column is zero minus nine. Borrow ten, and one is left. We need zero there. That's out!",
+    "So the second digit is one more than the third.",
+    "Then the hundreds column is one minus the borrowed one, zero. The thousands give three. It works!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "Now let's count. The first digit is three more than the last, and the last digit can't be zero.",
+    "Four and one, five and two, all the way to nine and six. That's six outer pairs.",
+    "The second digit is one more than the third. Zero is fine there: one and zero, up to nine and eight. Nine pairs.",
+    "Any outer pair goes with any inner pair. So we multiply six times nine, and get…",
+    "Fifty-four numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: place value",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. The first digit counts a thousand in the number, but just one in the reverse.",
+    "Call first minus last the outer gap. Each step of it is worth one thousand minus one: nine hundred ninety-nine.",
+    "Second minus third is the inner gap. Each step of it is worth one hundred minus ten: ninety.",
+    "Three outer steps make two thousand nine hundred ninety-seven. Add one inner step, ninety, and that's three thousand eighty-seven exactly.",
+    "Two outer steps are too few: even nine inner steps only reach two thousand eight hundred eight.",
+    "Four are too many: even taking nine inner steps away leaves three thousand one hundred eighty-six.",
+    "So the gaps are three and one, just like before. Six times nine is fifty-four again.",
+    "When would you pick this one? Any time a number meets its own reverse."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Sixty-three comes from letting the last digit be zero. Then three and zero is one more outer pair.",
+    "Seven outer pairs times nine inner pairs is sixty-three. But the question bans zero in the ones place.",
+    "Forty-eight is what you'd get if you missed the inner pair one and zero: six times eight.",
+    "But a middle zero is fine: four thousand one hundred one minus one thousand fourteen works.",
+    "Sixty is what you'd get if you gave the inner pair ten options: six times ten.",
+    "But the third digit can't be nine. The second digit would have to be ten, and ten is not a digit.",
+    "Seventy is what you'd get if you made both slips: seven outer pairs times ten inner pairs."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new gap",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same rules: a four-digit number, ones digit not zero.",
+    "This time it's five thousand one hundred seventy-five more than its reverse. How many numbers work?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New gap: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Five outer steps of nine hundred ninety-nine make four thousand nine hundred ninety-five.",
+    "One hundred eighty is left. That's two inner steps of ninety.",
+    "The outer gap is five, with no zeros: six and one, up to nine and four. Four pairs.",
+    "The inner gap is two: two and zero, up to nine and seven. Eight pairs.",
+    "Four outer pairs times eight inner pairs makes…",
+    "Thirty-two numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when a number meets its reverse, the digits team up in pairs.",
+    "When you subtract, each pair has a fixed gap. Count the pairs for each gap, then multiply.",
+    "Read your house number backward, and see which one is bigger. Happy reversing!"
+   ]
+  }
+ ],
+ "captions": {
+  "Reversing means reading the digits backward: one, two, three, four becomes four, three, two, one.": "Reversing means reading the digits backward: 1234 becomes 4321.",
+  "If the second digit is one more than the third, we borrow ten: ten minus one, minus one, is eight.": "If the second digit is 1 more than the third, we borrow 10: 10 minus 1, minus 1, is 8.",
+  "Or the third digit could be nine more: nine minus zero, minus one, is eight. But then the second digit is zero.": "Or the third digit could be 9 more: 9 minus 0, minus 1, is 8. But then the second digit is 0.",
+  "So the hundreds column is zero minus nine. Borrow ten, and one is left. We need zero there. That's out!": "So the hundreds column is 0 minus 9. Borrow 10, and 1 is left. We need 0 there. That's out!",
+  "Then the hundreds column is one minus the borrowed one, zero. The thousands give three. It works!": "Then the hundreds column is 1 minus the borrowed 1, 0. The thousands give 3. It works!",
+  "Four and one, five and two, all the way to nine and six. That's six outer pairs.": "4 and 1, 5 and 2, all the way to 9 and 6. That's 6 outer pairs.",
+  "The second digit is one more than the third. Zero is fine there: one and zero, up to nine and eight. Nine pairs.": "The second digit is 1 more than the third. 0 is fine there: 1 and 0, up to 9 and 8. Nine pairs.",
+  "Here's a faster way. The first digit counts a thousand in the number, but just one in the reverse.": "Here's a faster way. The first digit counts 1000 in the number, but just 1 in the reverse.",
+  "Call first minus last the outer gap. Each step of it is worth one thousand minus one: nine hundred ninety-nine.": "Call first minus last the outer gap. Each step of it is worth 1000 minus 1: 999.",
+  "Three outer steps make two thousand nine hundred ninety-seven. Add one inner step, ninety, and that's three thousand eighty-seven exactly.": "3 outer steps make 2997. Add 1 inner step, 90, and that's 3087 exactly.",
+  "Two outer steps are too few: even nine inner steps only reach two thousand eight hundred eight.": "2 outer steps are too few: even 9 inner steps only reach 2808.",
+  "Four are too many: even taking nine inner steps away leaves three thousand one hundred eighty-six.": "4 are too many: even taking 9 inner steps away leaves 3186.",
+  "Sixty-three comes from letting the last digit be zero. Then three and zero is one more outer pair.": "63 comes from letting the last digit be 0. Then 3 and 0 is one more outer pair.",
+  "Forty-eight is what you'd get if you missed the inner pair one and zero: six times eight.": "48 is what you'd get if you missed the inner pair 1 and 0: 6 times 8.",
+  "The outer gap is five, with no zeros: six and one, up to nine and four. Four pairs.": "The outer gap is 5, with no zeros: 6 and 1, up to 9 and 4. Four pairs.",
+  "The inner gap is two: two and zero, up to nine and seven. Eight pairs.": "The inner gap is 2: 2 and 0, up to 9 and 7. Eight pairs.",
+  "So the gaps are three and one, just like before. Six times nine is fifty-four again.": "So the gaps are 3 and 1, just like before. 6 times 9 is 54 again.",
+  "But the third digit can't be nine. The second digit would have to be ten, and ten is not a digit.": "But the third digit can't be 9. The second digit would have to be 10, and 10 is not a digit."
+ }
+}

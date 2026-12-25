@@ -1,0 +1,163 @@
+{
+ "title": "Five Rising Digits That Add to 20 | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "So we need five different digits from one to nine, with a sum of twenty.": "So we need 5 different digits from 1 to 9, with a sum of 20.",
+  "Only one order rises: one two four six nine. So each set makes exactly one number. We just count sets!": "Only one order rises: 12469. So each set makes exactly one number. We just count sets!",
+  "Biggest digit nine: the other four add to eleven. One, two, three, four is ten, so we need one more.": "Biggest digit 9: the other 4 add to 11. 1, 2, 3, 4 is 10, so we need 1 more.",
+  "Biggest digit eight: the others add to twelve. One, two, three, six. Or one, two, four, five. Two sets.": "Biggest digit 8: the others add to 12. 1, 2, 3, 6. Or 1, 2, 4, 5. Two sets.",
+  "Biggest digit seven: the others add to thirteen. One, two, four, six. Or one, three, four, five. Two sets.": "Biggest digit 7: the others add to 13. 1, 2, 4, 6. Or 1, 3, 4, 5. Two sets.",
+  "Biggest digit six: the others add to fourteen, using one to five. Only two, three, four, five. One set.": "Biggest digit 6: the others add to 14, using 1 to 5. Only 2, 3, 4, 5. One set.",
+  "One plus two plus two plus one. The answer is…": "1 plus 2 plus 2 plus 1. The answer is…",
+  "Splits of five: five by itself, four one, three two, three one one, two two one, two one one one, and five ones.": "Splits of 5: 5 by itself, 4+1, 3+2, 3+1+1, 2+2+1, 2+1+1+1, and 1+1+1+1+1.",
+  "Four one makes one two three five nine. Three two makes one two three six eight.": "4+1 makes 12359. 3+2 makes 12368.",
+  "Three one one makes one two four five eight. Two two one makes one two four six seven.": "3+1+1 makes 12458. 2+2+1 makes 12467.",
+  "Two one one one makes one three four five seven. Five ones make two three four five six.": "2+1+1+1 makes 13457. 1+1+1+1+1 makes 23456.",
+  "Choice A, five, leaves out one two three five nine, the only one with a nine.": "Choice A, 5, leaves out 12359, the only one with a 9.",
+  "Choice D, eight, is what you'd get if you let in one two five six six and one three four six six.": "Choice D, 8, is what you'd get if you let in 12566 and 13466.",
+  "Start from the bottom: one two three four. Its sum is ten, so we hand out six extra steps.": "Start from the bottom: 1234. Its sum is 10, so we hand out 6 extra steps.",
+  "Biggest part five: five one. Biggest part four: four two, and four one one.": "Biggest part 5: 5+1. Biggest part 4: 4+2, and 4+1+1.",
+  "Biggest part three: three three, three two one, and three one one one.": "Biggest part 3: 3+3, 3+2+1, and 3+1+1+1.",
+  "Biggest part two: two two two, and two two one one. All ones would need six digits.": "Biggest part 2: 2+2+2, and 2+2+1+1. All ones would need 6 digits.",
+  "One plus two plus three plus two makes…": "1 plus 2 plus 3 plus 2 makes…",
+  "Second way: start from the bottom. The smallest rising five-digit number is one two three four five. Its sum is fifteen.": "Second way: start from the bottom. The smallest rising five-digit number is 12345. Its sum is 15."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Five digits, each one bigger than the last, adding to exactly twenty."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "This AMC 8-style question is about five-digit numbers.",
+    "How many of them have digits that get larger from left to right and add up to twenty?",
+    "Is it five, six, seven, eight, or twelve?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Rising digits means no repeats. And no zero, because a zero could only sit in front.",
+    "So we need five different digits from one to nine, with a sum of twenty."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sets",
+   "chapter": "Solution 1: list the digit sets",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Here's the key. Pick any five different digits, like six, one, nine, two, four.",
+    "Only one order rises: one two four six nine. So each set makes exactly one number. We just count sets!",
+    "Which sets add to twenty? Let's make an organized list, by the biggest digit."
+   ]
+  },
+  {
+   "id": "list20",
+   "hold": 1.2,
+   "lines": [
+    "Biggest digit nine: the other four add to eleven. One, two, three, four is ten, so we need one more.",
+    "Only the four can grow without a repeat: one, two, three, five. That's one set.",
+    "Biggest digit eight: the others add to twelve. One, two, three, six. Or one, two, four, five. Two sets.",
+    "Biggest digit seven: the others add to thirteen. One, two, four, six. Or one, three, four, five. Two sets.",
+    "Biggest digit six: the others add to fourteen, using one to five. Only two, three, four, five. One set.",
+    "Biggest digit five? One, two, three, four, five add to only fifteen. Too small!",
+    "One plus two plus two plus one. The answer is…",
+    "Six numbers! Choice B."
+   ]
+  },
+  {
+   "id": "bottom",
+   "chapter": "Solution 2: climb the staircase",
+   "hold": 0.6,
+   "lines": [
+    "Second way: start from the bottom. The smallest rising five-digit number is one two three four five. Its sum is fifteen.",
+    "We need twenty, so we hand out five extra steps.",
+    "Each digit must beat the one before, so a digit never gets fewer extras than the digit to its left.",
+    "So put the biggest parts on the right. Then each way to split five gives just one number.",
+    "Splits of five: five by itself, four one, three two, three one one, two two one, two one one one, and five ones."
+   ]
+  },
+  {
+   "id": "bottom-check",
+   "hold": 0.8,
+   "lines": [
+    "That's seven splits. But five by itself turns the last digit into ten. Ten isn't a digit!",
+    "Four one makes one two three five nine. Three two makes one two three six eight.",
+    "Three one one makes one two four five eight. Two two one makes one two four six seven.",
+    "Two one one one makes one three four five seven. Five ones make two three four five six.",
+    "Seven splits, minus the bad one, is six again. The very same sets!",
+    "When would you pick this? When the sum is near the smallest or the biggest."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, five, leaves out one two three five nine, the only one with a nine.",
+    "Choice C, seven, is what you'd get if you kept the split that needs a ten. No digit goes past nine.",
+    "Choice D, eight, is what you'd get if you let in one two five six six and one three four six six.",
+    "Both add to twenty, but a repeated six doesn't rise!",
+    "Choice E, twelve, is what you'd get if you counted each number backward too. But those digits fall!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: four digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many four-digit numbers have rising digits that add up to sixteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Four digits: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Start from the bottom: one two three four. Its sum is ten, so we hand out six extra steps.",
+    "Four digits, so a split has at most four parts.",
+    "And four plus five is nine, so no digit gets more than five extras.",
+    "Biggest part five: five one. Biggest part four: four two, and four one one.",
+    "Biggest part three: three three, three two one, and three one one one.",
+    "Biggest part two: two two two, and two two one one. All ones would need six digits.",
+    "One plus two plus three plus two makes…",
+    "Eight numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: when digits must rise, each set makes exactly one number. Count the sets.",
+    "And for a fixed sum, start with the smallest number and hand out the extra steps.",
+    "Keep climbing, and see you next time!"
+   ]
+  }
+ ]
+}

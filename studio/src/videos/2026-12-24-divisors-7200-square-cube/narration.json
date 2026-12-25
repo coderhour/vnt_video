@@ -1,0 +1,174 @@
+{
+ "title": "7200's Hidden Squares and Cubes | AMC 8 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "How many squares and cubes are hiding inside seven thousand two hundred?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many positive divisors of seven thousand two hundred are perfect squares, perfect cubes, or both?",
+    "Choice A is eleven, B is twelve, C is thirteen, D is fourteen, and E is fifteen."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Divisor is another word for factor: a whole number that divides evenly.",
+    "A perfect square is a whole number times itself, like three times three, nine.",
+    "A perfect cube is a whole number used three times, like two times two times two, eight.",
+    "We count the factors that are squares, cubes, or both. Each factor counts once."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-primes",
+   "chapter": "Solution 1: count the primes",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's break seven thousand two hundred into primes. It's seventy-two times one hundred.",
+    "Seventy-two is eight times nine: three twos and two threes.",
+    "One hundred is four times twenty-five: two more twos, and two fives.",
+    "In all: five twos, two threes and two fives. Every factor uses some of these, or none."
+   ]
+  },
+  {
+   "id": "sol1-squares",
+   "hold": 0.5,
+   "lines": [
+    "Which factors are squares? A square is a number times itself, so each prime comes in pairs.",
+    "So we need an even number of twos: zero, two or four. That's three options.",
+    "Threes: zero or two. Two options. Fives: zero or two. Two options.",
+    "Three times two times two is twelve square factors."
+   ]
+  },
+  {
+   "id": "sol1-cubes",
+   "hold": 0.5,
+   "lines": [
+    "A cube is a number used three times, so each prime comes in groups of three.",
+    "Twos: zero or three. We have only two threes and two fives, too few for a group. So a cube uses neither.",
+    "That leaves two cube factors: one, which uses no primes, and eight, which is three twos."
+   ]
+  },
+  {
+   "id": "sol1-both",
+   "hold": 1.0,
+   "lines": [
+    "Careful! One is a square AND a cube. We just counted it twice.",
+    "What about eight? Three twos can't be split into pairs, so eight isn't a square.",
+    "So twelve squares plus two cubes, minus the one counted twice.",
+    "That's thirteen factors. Choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: list the roots",
+   "hold": 0.8,
+   "lines": [
+    "Second way: every square factor is a whole number times itself. Call that number the root.",
+    "Squaring doubles the count of each prime. So the root has at most two twos, one three and one five.",
+    "Two times two times three times five is sixty. So the root is a factor of sixty.",
+    "Its factors are one, two, three, four, five, six, ten, twelve, fifteen, twenty, thirty, sixty. Twelve roots!",
+    "Twelve roots make twelve squares, from one up to sixty times sixty.",
+    "For cubes, the root is used three times. So it has at most one two, no threes and no fives.",
+    "The root is one or two, so the cubes are one and eight. One is already on our list. Eight is new!",
+    "Twelve plus one new cube is thirteen again. Pick this way when the roots make a short list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, eleven, is what you'd get if you took away the overlap, but never added the two cubes.",
+    "Choice B, twelve, is what you'd get if you counted only the square factors. That misses eight.",
+    "Choice D, fourteen, is twelve plus two, with nothing taken away.",
+    "But the number one sits in both lists, so it got counted twice.",
+    "Choice E, fifteen, is what you'd get if you added the overlap instead: fourteen plus one.",
+    "A good habit: when two lists can overlap, add them, then take away the overlap once."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new number",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many factors of one thousand six hundred are squares, cubes, or both?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The new number: the answer",
+   "hold": 1.2,
+   "lines": [
+    "It's sixteen times one hundred. Sixteen is four twos. One hundred adds two twos and two fives.",
+    "So we have six twos and two fives. Squares: zero, two, four or six twos, and zero or two fives.",
+    "Four options times two options is eight squares.",
+    "Cubes: zero, three or six twos, and no fives. That's one, eight and sixty-four: three cubes.",
+    "Sixty-four is eight times eight, so it's a square too, just like one. Two numbers got counted twice.",
+    "Eight plus three, minus the two counted twice.",
+    "That's nine factors!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: break the number into primes, then count how many of each prime a factor uses.",
+    "Squares need even counts, cubes need multiples of three. Add them, then subtract the overlap.",
+    "Next time you meet a big number, peek at the primes inside. Bye for now!"
+   ]
+  }
+ ],
+ "captions": {
+  "A perfect square is a whole number times itself, like three times three, nine.": "A perfect square is a whole number times itself, like 3 times 3, 9.",
+  "A perfect cube is a whole number used three times, like two times two times two, eight.": "A perfect cube is a whole number used 3 times, like 2 times 2 times 2, 8.",
+  "A good habit: when two lists can overlap, add them, then take away the overlap once.": "A good habit: when 2 lists can overlap, add them, then take away the overlap once.",
+  "Welcome back! Let's break seven thousand two hundred into primes. It's seventy-two times one hundred.": "Welcome back! Let's break 7200 into primes. It's 72 times 100.",
+  "Squaring doubles the count of each prime. So the root has at most two twos, one three and one five.": "Squaring doubles the count of each prime. So the root has at most two 2s, one 3 and one 5.",
+  "Twelve roots make twelve squares, from one up to sixty times sixty.": "12 roots make 12 squares, from 1 up to 60 × 60.",
+  "For cubes, the root is used three times. So it has at most one two, no threes and no fives.": "For cubes, the root is used 3 times. So it has at most one 2, no 3s and no 5s.",
+  "The root is one or two, so the cubes are one and eight. One is already on our list. Eight is new!": "The root is 1 or 2, so the cubes are 1 and 8. 1 is already on our list. 8 is new!",
+  "Careful! One is a square AND a cube. We just counted it twice.": "Careful! 1 is a square AND a cube. We just counted it twice.",
+  "What about eight? Three twos can't be split into pairs, so eight isn't a square.": "What about 8? Three 2s can't be split into pairs, so 8 isn't a square.",
+  "That leaves two cube factors: one, which uses no primes, and eight, which is three twos.": "That leaves 2 cube factors: 1, which uses no primes, and 8, which is three 2s.",
+  "Threes: zero or two. Two options. Fives: zero or two. Two options.": "Threes: 0 or 2. Two options. Fives: 0 or 2. Two options.",
+  "Seventy-two is eight times nine: three twos and two threes.": "72 is 8 times 9: three 2s and two 3s.",
+  "One hundred is four times twenty-five: two more twos, and two fives.": "100 is 4 times 25: two more 2s, and two 5s.",
+  "In all: five twos, two threes and two fives. Every factor uses some of these, or none.": "In all: five 2s, two 3s and two 5s. Every factor uses some of these, or none.",
+  "Twos: zero or three. We have only two threes and two fives, too few for a group. So a cube uses neither.": "Twos: 0 or 3. We have only two 3s and two 5s, too few for a group. So a cube uses neither.",
+  "But the number one sits in both lists, so it got counted twice.": "But the number 1 sits in both lists, so it got counted twice.",
+  "Choice E, fifteen, is what you'd get if you added the overlap instead: fourteen plus one.": "Choice E, 15, is what you'd get if you added the overlap instead: 14 plus 1.",
+  "It's sixteen times one hundred. Sixteen is four twos. One hundred adds two twos and two fives.": "It's 16 times 100. 16 is four 2s. 100 adds two 2s and two 5s.",
+  "So we have six twos and two fives. Squares: zero, two, four or six twos, and zero or two fives.": "So we have six 2s and two 5s. Squares: 0, 2, 4 or 6 twos, and 0 or 2 fives.",
+  "Sixty-four is eight times eight, so it's a square too, just like one. Two numbers got counted twice.": "64 is 8 times 8, so it's a square too, just like 1. Two numbers got counted twice.",
+  "So twelve squares plus two cubes, minus the one counted twice.": "So 12 squares plus 2 cubes, minus the 1 counted twice."
+ }
+}

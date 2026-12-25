@@ -1,0 +1,166 @@
+{
+ "title": "Four Odd Digits, Digit Sum Twelve | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Four odd digits that add up to twelve. How many numbers?": "Four odd digits that add up to 12. How many numbers?",
+  "Order matters: nine one one one and one nine one one are different numbers.": "Order matters: 9111 and 1911 are different numbers.",
+  "Biggest digit nine: the other three digits add to three. That's one, one, one.": "Biggest digit 9: the other 3 digits add to 3. That's 1, 1, 1.",
+  "Biggest digit seven: the other three add to five. Only three, one, one works.": "Biggest digit 7: the other 3 add to 5. Only 3, 1, 1 works.",
+  "Biggest digit five: the others add to seven. Five, one, one. Or three, three, one.": "Biggest digit 5: the others add to 7. 5, 1, 1. Or 3, 3, 1.",
+  "Nine, one, one, one: the nine picks one of four spots. Four orders.": "9, 1, 1, 1: the 9 picks 1 of 4 spots. 4 orders.",
+  "Seven, three, one, one: the seven has four spots, then the three has three left. Four times three, twelve orders.": "7, 3, 1, 1: the 7 has 4 spots, then the 3 has 3 left. 4 × 3 = 12 orders.",
+  "Five, three, three, one works the same way: place the five, then the one. Twelve more.": "5, 3, 3, 1 works the same way: place the 5, then the 1. 12 more.",
+  "Five, five, one, one: place the two fives. Four times three is twelve again.": "5, 5, 1, 1: place the two 5s. 4 × 3 is 12 again.",
+  "But the fives look the same, so we counted each number twice. Half of twelve is six.": "But the 5s look the same, so we counted each number twice. Half of 12 is 6.",
+  "And three, three, three, three has just one order.": "And 3, 3, 3, 3 has just 1 order.",
+  "Now add: four, plus twelve, plus twelve, plus six, plus one.": "Now add: 4 + 12 + 12 + 6 + 1.",
+  "Here's a clever way to count them. Every odd digit is one plus an even number.": "Here's a clever way to count them. Every odd digit is 1 plus an even number.",
+  "Take the one off each of the four digits. Twelve minus four leaves eight.": "Take the 1 off each of the 4 digits. 12 minus 4 leaves 8.",
+  "Can a kid get too many? All four candies make one plus two times four, nine. Still a digit!": "Can a kid get too many? All 4 candies make 1 + 2 × 4 = 9. Still a digit!",
+  "Say the groups are two, one, none, and one. That's the number five three one three.": "Say the groups are 2, 1, none, and 1. That's the number 5313.",
+  "Choose three of seven spots for dividers: seven times six times five, over three times two times one.": "Choose 3 of 7 spots for dividers: 7 × 6 × 5, over 3 × 2 × 1.",
+  "Take the four ones off first! Only eight is left to cut in half.": "Take the four 1s off first! Only 8 is left to cut in half.",
+  "Take the one off each of the three digits. Eleven minus three leaves eight, and half of eight is four.": "Take the 1 off each of the 3 digits. 11 minus 3 leaves 8, and half of 8 is 4.",
+  "The big idea: write each odd digit as one plus two times a small number.": "The big idea: write each odd digit as 1 plus 2 times a small number.",
+  "All ones make only four. So that's five groups. Now let's count the orders.": "All 1s make only 4. So that's 5 groups. Now let's count the orders.",
+  "Choose two of six: six times five, over two times one. That's thirty over two.": "Choose 2 of 6: 6 × 5, over 2 × 1. That's 30 over 2."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Four odd digits that add up to twelve. How many numbers?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.3,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many four-digit numbers have only odd digits and a digit sum of twelve?",
+    "Is it twenty, thirty-five, fifty-six, seventy, or eighty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Only odd digits: one, three, five, seven, or nine.",
+    "The four digits must add up to exactly twelve, and digits can repeat.",
+    "Order matters: nine one one one and one nine one one are different numbers."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "list",
+   "chapter": "Solution 1: make a list",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's make an organized list, biggest digit first.",
+    "Biggest digit nine: the other three digits add to three. That's one, one, one.",
+    "Biggest digit seven: the other three add to five. Only three, one, one works.",
+    "Biggest digit five: the others add to seven. Five, one, one. Or three, three, one.",
+    "Biggest digit three: only three, three, three, three gets all the way to twelve.",
+    "All ones make only four. So that's five groups. Now let's count the orders."
+   ]
+  },
+  {
+   "id": "orders",
+   "hold": 0.8,
+   "lines": [
+    "Nine, one, one, one: the nine picks one of four spots. Four orders.",
+    "Seven, three, one, one: the seven has four spots, then the three has three left. Four times three, twelve orders.",
+    "Five, three, three, one works the same way: place the five, then the one. Twelve more.",
+    "Five, five, one, one: place the two fives. Four times three is twelve again.",
+    "But the fives look the same, so we counted each number twice. Half of twelve is six.",
+    "And three, three, three, three has just one order.",
+    "Now add: four, plus twelve, plus twelve, plus six, plus one.",
+    "The total is <short pause> thirty-five. Choice B!"
+   ]
+  },
+  {
+   "id": "shift",
+   "chapter": "Solution 2: the shift trick",
+   "hold": 0.5,
+   "lines": [
+    "Here's a clever way to count them. Every odd digit is one plus an even number.",
+    "Take the one off each of the four digits. Twelve minus four leaves eight.",
+    "Every digit's leftover is even, so cut them all in half. Eight becomes four.",
+    "So it's like sharing four candies among four kids, and a kid may get none.",
+    "Can a kid get too many? All four candies make one plus two times four, nine. Still a digit!"
+   ]
+  },
+  {
+   "id": "dividers",
+   "hold": 0.5,
+   "lines": [
+    "Line up four candies and three dividers. That's seven spots, and the dividers make four groups.",
+    "Say the groups are two, one, none, and one. That's the number five three one three.",
+    "Choose three of seven spots for dividers: seven times six times five, over three times two times one.",
+    "Why divide? The three dividers look alike, and they can swap places in six ways.",
+    "So it's two hundred ten over six. Thirty-five again!",
+    "When would you pick this one? When the list gets long, like with five or six digits."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice E, eighty-four, is what you'd get if you halved twelve right away and shared six candies.",
+    "Take the four ones off first! Only eight is left to cut in half.",
+    "Choice D, seventy, is what you'd get with four dividers. But three dividers already make four groups.",
+    "Choice C, fifty-six, is what you'd get if you chose three of eight spots. But there are only seven.",
+    "Choice A, twenty, is what you'd get if you lost a candy, and chose three of six spots."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: three digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many three-digit numbers have only odd digits and a digit sum of eleven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Three digits: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Take the one off each of the three digits. Eleven minus three leaves eight, and half of eight is four.",
+    "So share four candies among three kids. At most four each, so every digit is nine or less.",
+    "Three kids need two dividers. Four candies and two dividers make six spots.",
+    "Choose two of six: six times five, over two times one. That's thirty over two.",
+    "That makes <short pause> fifteen numbers. Well done!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.6,
+   "lines": [
+    "The big idea: write each odd digit as one plus two times a small number.",
+    "Then the digit sum becomes candies to share.",
+    "Share some real candies today, and I'll see you at the next one!"
+   ]
+  }
+ ]
+}

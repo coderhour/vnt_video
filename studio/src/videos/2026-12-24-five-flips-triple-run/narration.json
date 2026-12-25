@@ -1,0 +1,150 @@
+{
+ "title": "Five Flips, Three in a Row | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Guess first! Five coin flips. How likely is a streak of three?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "A fair coin is flipped five times.",
+    "What is the probability that the same side comes up at least three times in a row somewhere?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 1,
+   "lines": [
+    "Let's break it down. Each flip is heads or tails.",
+    "Each flip doubles the choices, so five flips give thirty-two outcomes.",
+    "This outcome counts. It has three heads in a row. Three tails in a row is just as good.",
+    "Longer streaks count too: four in a row, or all five.",
+    "Every outcome is equally likely, so count the ones we want and divide by thirty-two."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "streaks",
+   "chapter": "Solution 1: count the opposite",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's count the opposite: outcomes where no streak is longer than two.",
+    "A streak is a run of the same side, like these two heads.",
+    "Let's cut this outcome into its streaks: a double, a single, and a double.",
+    "Write the lengths as blocks. Together they cover all five coin flips.",
+    "Now go backwards. Pick the blocks, and pick the first side.",
+    "The sides must take turns, so the whole outcome is fixed!",
+    "So we count the block patterns, then double it, for heads or tails first."
+   ]
+  },
+  {
+   "id": "blocks",
+   "hold": 1.2,
+   "lines": [
+    "Let's sort the patterns by how many doubles they have.",
+    "No doubles means five single blocks. That's just one pattern.",
+    "One double makes four blocks. The double can go in any of the four places.",
+    "Two doubles and a single make three blocks. The single can go in any of the three places.",
+    "One plus four plus three is eight patterns. Double it for the first side: sixteen outcomes.",
+    "We don't want those. Take sixteen from thirty-two, and sixteen out of thirty-two are left.",
+    "One half! Choice D."
+   ]
+  },
+  {
+   "id": "starts",
+   "chapter": "Solution 2: where does it start?",
+   "hold": 1.2,
+   "lines": [
+    "Here's a second way. Count the outcomes we want, by where the long streak starts.",
+    "Two long streaks would need six flips, so there's only one. Nothing gets counted twice.",
+    "Start at flip one: two choices each for the side, flip four, and flip five. That's eight outcomes.",
+    "Start at flip two: flip one must be the other side, or the streak would start sooner.",
+    "Two choices for the side, and two for flip five. That's four outcomes.",
+    "Start at flip three: flip two must be the other side, and flip one is free. Four more.",
+    "Eight plus four plus four is sixteen. Sixteen out of thirty-two again!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1,
+   "lines": [
+    "Now the traps. Choice A, one over four, is the chance that the first three flips all match.",
+    "It misses the streaks that start later.",
+    "Choice B, three over eight, is what you'd get if you missed the streaks that start at flip three.",
+    "Choice C, seven over sixteen, is what you'd get if you forgot all heads and all tails.",
+    "Choice E, five over eight, is the chance that one side comes up exactly three times, in any order.",
+    "But heads, tails, heads, tails, heads has three heads, and never even two in a row!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: six flips",
+   "hold": 0.5,
+   "lines": [
+    "Ready for a challenge? This time, flip the coin six times.",
+    "What is the probability that the same side comes up at least three times in a row somewhere?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six flips: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Let's check. Count the opposite again, with blocks that add up to six.",
+    "No doubles: one pattern. One double makes five blocks, so five patterns.",
+    "Two doubles and two singles make four blocks. Pick the two doubles: four times three, halved, is six patterns.",
+    "Three doubles: just one more. That's thirteen patterns, and doubling gives twenty-six.",
+    "Six flips give sixty-four outcomes. Sixty-four minus twenty-six is thirty-eight.",
+    "So it's thirty-eight over sixty-four. Now divide both numbers by two.",
+    "Nineteen over thirty-two. That's the answer!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: when the outcomes you want are hard to count, count the opposite and subtract.",
+    "Cut each outcome into streaks, and count the patterns of streak lengths.",
+    "Keep flipping, and I'll see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "No doubles means five single blocks. That's just one pattern.": "No doubles means 5 single blocks. That's just 1 pattern.",
+  "One double makes four blocks. The double can go in any of the four places.": "1 double makes 4 blocks. The double can go in any of the 4 places.",
+  "One plus four plus three is eight patterns. Double it for the first side: sixteen outcomes.": "1 plus 4 plus 3 is 8 patterns. Double it for the first side: 16 outcomes.",
+  "Two long streaks would need six flips, so there's only one. Nothing gets counted twice.": "2 long streaks would need 6 flips, so there's only 1. Nothing gets counted twice.",
+  "Start at flip one: two choices each for the side, flip four, and flip five. That's eight outcomes.": "Start at flip 1: 2 choices each for the side, flip 4, and flip 5. That's 8 outcomes.",
+  "Start at flip two: flip one must be the other side, or the streak would start sooner.": "Start at flip 2: flip 1 must be the other side, or the streak would start sooner.",
+  "Start at flip three: flip two must be the other side, and flip one is free. Four more.": "Start at flip 3: flip 2 must be the other side, and flip 1 is free. 4 more.",
+  "Now the traps. Choice A, one over four, is the chance that the first three flips all match.": "Now the traps. Choice A, 1 over 4, is the chance that the first 3 flips all match.",
+  "No doubles: one pattern. One double makes five blocks, so five patterns.": "No doubles: 1 pattern. 1 double makes 5 blocks, so 5 patterns.",
+  "Three doubles: just one more. That's thirteen patterns, and doubling gives twenty-six.": "3 doubles: just 1 more. That's 13 patterns, and doubling gives 26."
+ }
+}

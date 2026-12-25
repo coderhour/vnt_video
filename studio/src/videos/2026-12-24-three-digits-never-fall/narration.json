@@ -1,0 +1,172 @@
+{
+ "title": "Three Digits That Never Fall | AMC 8-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Starting with two: eight ways. Then seven, six, down to one. Nine plus eight, down to one, is forty-five.": "Starting with 2: 8 ways. Then 7, 6, down to 1. 9 plus 8, down to 1, is 45.",
+  "Then comes a pair that starts with seven, eight or nine. The two-digit row says three, two, one. Six!": "Then comes a pair that starts with 7, 8 or 9. The two-digit row says 3, 2, 1. Six!",
+  "Running totals from the right: one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six, forty-five.": "Running totals from the right: 1, 3, 6, 10, 15, 21, 28, 36, 45.",
+  "Add that row. One, three, six and ten make twenty. Fifteen and twenty-one more make fifty-six.": "Add that row. 1, 3, 6 and 10 make 20. 15 and 21 more make 56.",
+  "One hundred thirteen has two dots in box one, and one dot in box three.": "113 has 2 dots in box 1, and 1 dot in box 3.",
+  "But each set of three spots shows up in three times two times one orders. That's six.": "But each set of 3 spots shows up in 3 times 2 times 1 orders. That's 6.",
+  "But it counts zero one three. That's just thirteen, not a three-digit number!": "But it counts 0 1 3. That's just 13, not a three-digit number!",
+  "Choose four dot spots: nine times eight times seven times six, over four times three times two times one.": "Choose 4 dot spots: 9 times 8 times 7 times 6, over 4 times 3 times 2 times 1.",
+  "With one digit, all nine digits one through nine work. That's nine numbers, one in each column.": "With one digit, all nine digits 1 through 9 work. That's 9 numbers, one in each column.",
+  "Two digits starting with one: the second digit can be one through nine. Nine ways.": "Two digits starting with 1: the second digit can be 1 through 9. Nine ways.",
+  "Here's a slicker way. Pick any three digits from one to nine. Repeats are fine.": "Here's a slicker way. Pick any three digits from 1 to 9. Repeats are fine.",
+  "Picture nine boxes, for the digits one to nine. Drop three dots into them.": "Picture nine boxes, for the digits 1 to 9. Drop three dots into them.",
+  "A good habit: before you count, ask two questions. Can digits repeat? Can zero show up?": "A good habit: before you count, ask two questions. Can digits repeat? Can zero show up?",
+  "Your turn! A code has four digits, and each digit is from one to six.": "Your turn! A code has four digits, and each digit is from 1 to 6.",
+  "The code has four digits, so four dots. The digits one to six give us six boxes.": "The code has four digits, so 4 dots. The digits 1 to 6 give us 6 boxes.",
+  "One hundred sixty-five! Choice C.": "165. Choice C."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "One hundred thirteen: its digits stay level, then climb. They never fall."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many three-digit numbers have digits that never decrease from left to right?",
+    "Like one hundred thirteen, or two hundred fifty-nine. Here are the choices."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Never decrease means each digit is the same as the one before it, or bigger.",
+    "But one hundred thirty-two is out: its two is smaller than the three before it."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "zero",
+   "chapter": "Solution 1: build a table",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, can a zero ever show up?",
+    "The first digit can't be zero, and no digit after it can be smaller. So no zeros at all!"
+   ]
+  },
+  {
+   "id": "table-short",
+   "hold": 0.5,
+   "lines": [
+    "Let's build a table. Each row is a length, and each column is the first digit.",
+    "With one digit, all nine digits one through nine work. That's nine numbers, one in each column.",
+    "Two digits starting with one: the second digit can be one through nine. Nine ways.",
+    "Starting with two: eight ways. Then seven, six, down to one. Nine plus eight, down to one, is forty-five."
+   ]
+  },
+  {
+   "id": "table-trick",
+   "hold": 0.6,
+   "lines": [
+    "Here's the trick for longer numbers. Take three digits that start with seven.",
+    "Then comes a pair that starts with seven, eight or nine. The two-digit row says three, two, one. Six!",
+    "So each entry adds up the row above, from its own column to the right.",
+    "Running totals from the right: one, three, six, ten, fifteen, twenty-one, twenty-eight, thirty-six, forty-five."
+   ]
+  },
+  {
+   "id": "table-add",
+   "hold": 1.0,
+   "lines": [
+    "Add that row. One, three, six and ten make twenty. Fifteen and twenty-one more make fifty-six.",
+    "Twenty-eight, thirty-six and forty-five make one hundred nine. Add the fifty-six.",
+    "One hundred sixty-five! Choice C."
+   ]
+  },
+  {
+   "id": "forced",
+   "chapter": "Solution 2: dots and dividers",
+   "hold": 0.5,
+   "lines": [
+    "Here's a slicker way. Pick any three digits from one to nine. Repeats are fine.",
+    "Say nine, two and five. Only one order never goes down: two hundred fifty-nine.",
+    "Now the order is forced. All that matters is how many of each digit we use."
+   ]
+  },
+  {
+   "id": "dots",
+   "hold": 0.6,
+   "lines": [
+    "Picture nine boxes, for the digits one to nine. Drop three dots into them.",
+    "One hundred thirteen has two dots in box one, and one dot in box three.",
+    "Write the dots in a row, with eight dividers between the nine boxes. That's eleven spots.",
+    "Each row like that matches exactly one of our numbers. So let's count the rows.",
+    "Choose the three dot spots one at a time: eleven, then ten, then nine choices.",
+    "But each set of three spots shows up in three times two times one orders. That's six.",
+    "Eleven times ten times nine is nine hundred ninety. Divide by six: one hundred sixty-five again!",
+    "When would you pick this one? For longer numbers: there's no table to build.",
+    "It's called stars and bars."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, eighty-four, is what you'd get if digits couldn't repeat: nine times eight times seven, over six.",
+    "Choice B, one hundred twenty, bans repeats too, but lets zero in: ten times nine times eight, over six.",
+    "Choice D, two hundred twenty, allows repeats and zero. That's one more divider: twelve times eleven times ten, over six.",
+    "But it counts zero one three. That's just thirteen, not a three-digit number!",
+    "Choice E, seven hundred twenty-nine, is nine times nine times nine. It lets the digits come in any order.",
+    "A good habit: before you count, ask two questions. Can digits repeat? Can zero show up?"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a four-digit code",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A code has four digits, and each digit is from one to six.",
+    "The digits never decrease from left to right. How many codes are there?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "The code has four digits, so four dots. The digits one to six give us six boxes.",
+    "Six boxes have five dividers between them. Four dots and five dividers make nine spots.",
+    "Choose four dot spots: nine times eight times seven times six, over four times three times two times one.",
+    "Eight cancels four times two, and six over three is two. That leaves nine times seven times two.",
+    "One hundred twenty-six codes!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "The big idea: a never-decreasing number is decided by how many of each digit it uses.",
+    "So make one box for each digit you're allowed, then count dots and dividers.",
+    "Sort your digits, stack your dots, and see you at the next puzzle!"
+   ]
+  }
+ ]
+}
