@@ -271,7 +271,7 @@ def export(vnt, explicit=(), dry_run=False, only=False):
         brief = brief_f.read_text() if brief_f.exists() else None
         (priv / slug).mkdir(parents=True, exist_ok=True)
         doc = formula_json(slug, meta, timeline, q, links, brief) if links is not None else explainer_json(slug, meta, timeline, q, brief)
-        if links is None and stage_poster(slug, tmp):
+        if stage_poster(slug, tmp):
             doc["poster"] = True  # vnt change public-video-page: og:image of /v/<slug>
         (priv / slug / "explainer.json").write_text(dump(doc))
         staged = stage(slug, timeline, tmp)
