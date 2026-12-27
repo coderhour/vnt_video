@@ -853,9 +853,9 @@ export const Thumb: React.FC = () => (
       <ZoomCtx.Provider value={0.9}>
         <FigBody uid="thumb" labels={false} qEnd={0} />
         <Txt x={460} y={776} anchor="middle" color={AMB} size={60} start={-10}>8</Txt>
-        <circle cx={700} cy={230} r={118} fill="#fff" stroke={RED} strokeWidth={14} />
-        <line x1={784} y1={314} x2={836} y2={366} stroke={RED} strokeWidth={22} strokeLinecap="round" />
-        <text x={700} y={282} fontSize={150} fontWeight={900} fill={RED} textAnchor="middle">?</text>
+        <circle cx={700} cy={275} r={118} fill="#fff" stroke={RED} strokeWidth={14} />
+        <line x1={784} y1={359} x2={836} y2={411} stroke={RED} strokeWidth={22} strokeLinecap="round" />
+        <text x={700} y={327} fontSize={150} fontWeight={900} fill={RED} textAnchor="middle">?</text>
       </ZoomCtx.Provider>
     </svg>
   </ThumbFrame>

@@ -740,7 +740,6 @@ export const Thumb: React.FC = () => (
     <svg viewBox="0 0 640 640" style={{ width: '100%', height: '100%' }}>
       <BoxFig x={60} y={330} w={380} h={170} dx={140} dy={140} l4="4" lb="?" lc="?" size={72} paper={0.9} cells={[8, 4, 4]} />
       <CubeIcon x={190} y={196} s={46} />
-      <CubeIcon x={300} y={176} s={46} />
       <CubeIcon x={410} y={196} s={46} />
     </svg>
   </ThumbFrame>

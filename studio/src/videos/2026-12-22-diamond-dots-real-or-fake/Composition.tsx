@@ -467,9 +467,9 @@ export const Thumb: React.FC = () => {
   return (
     <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Some Are</span>, <span key="b" style={{ color: C.red }}>Fake!</span>]}>
       <div style={{ position: 'relative', width: 600, height: 650 }}>
-        <div style={{ position: 'absolute', left: 0, top: 0, width: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', whiteSpace: 'nowrap', lineHeight: 1.15 }}><Tex tex={r`|x-2y|+`} size={64} /><Tex tex={r`|2x-y|\le 6`} size={64} /></div>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', whiteSpace: 'nowrap', lineHeight: 1.15 }}><Tex tex={r`|x-2y|+`} size={56} /><Tex tex={r`|2x-y|\le 6`} size={56} /></div>
         <svg style={{ position: 'absolute', left: 0, top: 150 }} width={600} height={500} viewBox="0 0 600 500">
-          <g transform="translate(0 -20)">
+          <g transform="translate(0 8)">
             <polygon points={poly(g, [[6, 0], [0, 6], [-6, 0], [0, -6]])} fill={`${PURPLE}14`} stroke={PURPLE} strokeWidth={5} strokeLinejoin="round" />
             {diamondDots().map(([u, v]) => <circle key={`${u},${v}`} cx={P(g, u, v)[0]} cy={P(g, u, v)[1]} r={9} fill={NEUTRAL} />)}
             {marks.map(([u, v, ok]) => <SvgMkStatic key={`${u},${v}`} cx={P(g, u, v)[0]} cy={P(g, u, v)[1]} ok={ok} />)}

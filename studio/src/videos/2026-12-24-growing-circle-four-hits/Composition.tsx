@@ -39,7 +39,7 @@ export const Thumb: React.FC = () => (
     <div style={{ position: 'relative', width: 660, height: 640, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', left: -1260, top: -170 }}>
         <div style={{ position: 'absolute', width: 1920, height: 1080 }}>
-          <Fig id="th" cx={1590} cy={455} s={70} ymin={-5} ymax={4} xl={4.6} axes={false} sw={14} circles={[{ r: 3 }]}>
+          <Fig id="th" cx={1590} cy={366} s={44} ymin={-9.6} ymax={4} xl={4.6} axes={false} sw={14} circles={[{ r: 3 }]}>
             {(m) => (
               <>
                 <circle cx={m.X(3)} cy={m.Y(-0.5)} r={50} fill="none" stroke={C.red} strokeWidth={11} />

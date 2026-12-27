@@ -295,7 +295,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def end_headers(self):
-        if self.path.startswith("/site/"):  # the page changes often: always revalidate (304 when unchanged)
+        if self.path.startswith(("/site/", "/posts/")):  # the page and the cards change often: always revalidate (304 when unchanged)
             self.send_header("Cache-Control", "no-cache")
         if name := download_name(posixpath.normpath(urllib.parse.unquote(self.path.split("?")[0]))):  # player "Download" saves as the title
             ascii_name = name.encode("ascii", "ignore").decode() or "video.mp4"

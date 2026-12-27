@@ -844,7 +844,9 @@ export const Thumb: React.FC = () => {
   return (
     <ThumbFrame chip="AMC 10 Practice" lines={["Think It's", <span style={{ color: RED }}>7?</span>]}>
       <svg viewBox="165 40 880 830" style={{ width: '100%', height: '100%' }}>
-        <Fig g={g} ls={68} dashMF rm={30}>
+        <Fig g={g} ls={68} dashMF rm={30} bcUp={78}>
+          {/* the 14 spans all of BC, not just FC */}
+          <path d={`M ${g.B[0]} ${g.B[1] - 44} v 24 M ${g.B[0]} ${g.B[1] - 32} H ${g.C[0]} M ${g.C[0]} ${g.C[1] - 44} v 24`} stroke={VIO} strokeWidth={6} fill="none" />
           <Seg a={g.F} b={g.C} color={K.ink} w={20} />
           <Lbl p={[683, 300]} text="?" color={RED} size={120} />
         </Fig>

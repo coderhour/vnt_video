@@ -32,7 +32,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 /** Thumb: the ring 2, 0, 2, 0, 2, 0, 2, 0 and a dashed "?" on disc 9. No totals, no choices. */
 export const Thumb: React.FC = () => {
-  const discs: D[] = [...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (i % 2 === 0 ? two : zero)), { k: 'q', t: '?' }];
+  const discs: D[] = [two, zero, ...Array.from({ length: 7 }, (): D => ({ k: 'q', t: '?' }))];
   return (
     <ThumbFrame chip="AMC 10 Practice" lines={[<span key="a" style={{ whiteSpace: 'nowrap' }}>Highest</span>, <span key="b" style={{ color: '#ef4343', whiteSpace: 'nowrap' }}>Total?</span>]}>
       <svg width={640} height={640} viewBox="130 120 700 700">

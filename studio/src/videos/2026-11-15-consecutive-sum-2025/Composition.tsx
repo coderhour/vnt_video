@@ -876,7 +876,7 @@ export const Thumb: React.FC = () => {
   return (
     <ThumbFrame chip="AMC 8 Practice" lines={['How low', 'can it go?']}>
       <svg viewBox="0 0 660 600" style={{ width: '100%', height: '100%' }}>
-        <Stairs id="th" x0={x0} base={base} bw={bw} bh={bh} n={n} greyTo={10} />
+        <Stairs id="th" x0={x0} base={base} bw={bw} bh={bh} n={n} greyTo={16} />
         <circle cx={x0 + n * bw - 6} cy={base - n * bh - 52} r={50} fill={VIO} />
         <text x={x0 + n * bw - 6} y={base - n * bh - 50} fill="#fff" fontFamily={NUNITO} fontWeight={900} fontSize={76} textAnchor="middle" dominantBaseline="central">?</text>
         <text x={40} y={100} fill={C.ink} fontFamily={NUNITO} fontWeight={900} fontSize={96}>= 2025</text>

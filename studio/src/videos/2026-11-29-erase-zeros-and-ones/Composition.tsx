@@ -762,8 +762,8 @@ export const Thumb: React.FC = () => {
       <div style={{ position: 'relative', width: 640, height: 560, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22 }}>
         <div style={{ fontSize: 100, fontWeight: 900, color: C.muted, lineHeight: 0.6 }}>…</div>
         {row('99', {})}
-        {row('100', { 0: ['o', 0, 0], 1: ['z', 0], 2: ['z', 0] })}
-        {row('101', { 0: ['o', 0], 1: ['z', 0, 0], 2: ['o', 0] })}
+        {row('100', { 0: ['o', 0, 0], 1: ['z', 0, 0], 2: ['z', 0, 0] })}
+        {row('102', { 0: ['o', 0, 0], 1: ['z', 0, 0] })}
         <div style={{ fontSize: 100, fontWeight: 900, color: C.muted, lineHeight: 0.6 }}>…</div>
         <div style={{ position: 'absolute', right: -10, top: 250, width: 190, height: 110, borderRadius: 24, background: 'linear-gradient(90deg, #f7a8c0 0 62%, #5b6ee8 62%)', boxShadow: '0 10px 24px rgba(30,40,80,0.3)', transform: 'rotate(-12deg)' }} />
       </div>

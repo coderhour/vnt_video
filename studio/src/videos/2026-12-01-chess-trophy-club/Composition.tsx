@@ -717,7 +717,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 export const Thumb: React.FC = () => {
   const cx = 330, cy = 280, r = 210, sz = 96;
   const pts = RP(10, cx, cy, r);
-  const win = [0, 3, 6];
+  const win = [0, 2, 5, 7];
   return (
     <ThumbFrame chip="AMC 8 Practice" lines={['Who Gets', <span key="u" style={{ color: VIO }}>a Trophy?</span>]}>
       <div style={{ position: 'relative', width: 660, height: 600 }}>

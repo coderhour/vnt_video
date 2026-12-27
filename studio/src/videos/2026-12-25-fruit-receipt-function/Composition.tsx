@@ -729,7 +729,7 @@ export const Thumb: React.FC = () => (
     <div style={{ position: 'relative', width: 660, height: 600 }}>
       <Receipt x={20} y={60} apples={1} bananas={2} total="$5" />
       <div style={{ position: 'absolute', left: 330, top: 420, transform: 'translateX(-50%)', whiteSpace: 'nowrap', background: C.card, borderRadius: 22, padding: '4px 22px', boxShadow: SHADOW }}>
-        <Tex tex={RULE} size={56} />
+        <Tex tex={RULE} size={46} />
       </div>
     </div>
   </ThumbFrame>

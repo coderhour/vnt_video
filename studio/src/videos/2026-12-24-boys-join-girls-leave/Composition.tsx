@@ -608,8 +608,7 @@ export const Thumb: React.FC = () => (
     <svg viewBox="0 0 700 600" style={{ width: '100%', height: '100%' }}>
       <rect x={250} y={110} width={200} height={400} rx={14} fill="#fff" stroke={GREY} strokeWidth={12} />
       <path d="M 250 110 L 195 135 L 195 535 L 250 510 Z" fill={GREY} opacity={0.55} />
-      <Kid x={60} y={400} s={1.2} />
-      <Kid x={150} y={450} s={1.2} />
+      <Kid x={100} y={430} s={1.2} />
       <Arrow x1={20} y1={540} x2={170} y2={540} start={-30} color={BOY} />
       <Kid x={520} y={400} s={1.2} girl />
       <Kid x={620} y={450} s={1.2} girl />

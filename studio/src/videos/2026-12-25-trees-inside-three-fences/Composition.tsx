@@ -724,7 +724,7 @@ export const Thumb: React.FC = () => {
     <ThumbFrame chip="AMC 10 Practice" lines={['Plant them', <span key="a" style={{ color: RED }}>all?</span>]}>
       <svg width={600} height={560} viewBox="0 0 600 560">
         <path d={`M ${P.map((p) => p.join(' ')).join(' L ')} Z`} fill={PARK} fillOpacity={0.18} stroke={FENCE} strokeWidth={14} strokeLinejoin="round" />
-        {INS.map(([x, y], i) => <circle key={i} cx={g(x, y)[0]} cy={g(x, y)[1]} r={5} fill={PARK} />)}
+        {INS.filter(([x, y]) => x % 2 === 0 && y % 2 === 0).map(([x, y], i) => /* every 4th tree: all of them would be the answer */ <circle key={i} cx={g(x, y)[0]} cy={g(x, y)[1]} r={8} fill={PARK} />)}
       </svg>
     </ThumbFrame>
   );

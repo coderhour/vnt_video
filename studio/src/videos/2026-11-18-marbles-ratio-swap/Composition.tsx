@@ -700,7 +700,7 @@ export const Thumb: React.FC = () => (
   <ThumbFrame chip="AMC 8 Practice" lines={['Red to Blue:', 'How Many?']}>
     <svg viewBox="0 0 700 600" style={{ width: '100%', height: '100%' }}>
       <MarbleBox x={0} y={190} w={300} h={290} cols={4} items={mk([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [10, 11, 12, 13, 14, 15])} r={28} />
-      <MarbleBox x={400} y={190} w={300} h={290} cols={4} items={mk([0, 1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11, 12, 13, 14, 15])} r={28} />
+      <MarbleBox x={400} y={190} w={300} h={290} cols={4} items={[]} r={28} />
       <Arrow x1={315} y1={340} x2={385} y2={340} start={-30} />
       <text x={150} y={160} textAnchor="middle" fontFamily={NUNITO} fontWeight={900} fontSize={72} fill={C.ink}>
         5 : 3
@@ -708,8 +708,11 @@ export const Thumb: React.FC = () => (
       <text x={550} y={160} textAnchor="middle" fontFamily={NUNITO} fontWeight={900} fontSize={72} fill={C.ink}>
         3 : 5
       </text>
-      <text x={350} y={560} textAnchor="middle" fontFamily={NUNITO} fontWeight={800} fontSize={44} fill={VIO}>
-        1 red out, 2 blue in
+      <text x={350} y={560} textAnchor="middle" fontFamily={NUNITO} fontWeight={800} fontSize={38} fill={VIO}>
+        1 red out, 2 blue in, again and again
+      </text>
+      <text x={550} y={410} textAnchor="middle" fontFamily={NUNITO} fontWeight={900} fontSize={200} fill={VIO}>
+        ?
       </text>
     </svg>
   </ThumbFrame>

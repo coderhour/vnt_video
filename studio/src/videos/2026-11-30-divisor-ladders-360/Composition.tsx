@@ -680,7 +680,7 @@ export const Thumb: React.FC = () => {
       <svg viewBox="0 0 660 560" style={{ width: '100%', height: '100%' }}>
         <GridView
           g={g}
-          cell={(c, r) => ((c === 0 || c === 1) && r === 2 ? { fill: RED_SOFT, stroke: C.red, sw: 5 } : {})}
+          cell={(c, r) => ((c === 0 || c === 1) && r === 2 ? { fill: RED_SOFT, stroke: C.red, sw: 5 } : { ink: C.ink })}
         />
         <Arr a={[x4 + 24, y4]} b={[x12 - 34, y4]} color={C.red} w={11} head={22} />
         <Xx x={x12 + 50} y={y4 + 42} s={46} />

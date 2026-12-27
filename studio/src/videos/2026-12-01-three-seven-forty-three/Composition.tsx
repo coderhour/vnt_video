@@ -709,7 +709,8 @@ export const Thumb: React.FC = () => {
   const gx1 = 570;
   const base = 580;
   const u = 520; // px per unit
-  const h = [u / 3, u / 7, u / 43];
+  const lq = 720; // liquid off-scale on purpose: at scale it stops at half the glass = the answer
+  const h = [lq / 3, lq / 7, lq / 43];
   const t1 = base - h[0];
   const t2 = t1 - h[1];
   const t3 = t2 - h[2];
@@ -719,7 +720,7 @@ export const Thumb: React.FC = () => {
   return (
     <ThumbFrame chip="AMC 10 Practice" lines={['Does It', 'Ever', <span key="x" style={{ color: VIO }}>Fill?</span>]}>
       <div style={{ position: 'relative', width: 640, height: 640 }}>
-        <svg style={{ position: 'absolute', left: 0, top: 0 }} width={640} height={640} viewBox="0 0 640 640">
+        <svg style={{ position: 'absolute', left: 0, top: 0, overflow: 'visible' }} width={640} height={640} viewBox="0 0 640 640">
           <defs><clipPath id="tg"><rect x={gx0} y={base - u} width={gx1 - gx0} height={u} /></clipPath></defs>
           <rect x={gx0} y={base - u} width={gx1 - gx0} height={u} fill="#fff" />
           <g clipPath="url(#tg)">

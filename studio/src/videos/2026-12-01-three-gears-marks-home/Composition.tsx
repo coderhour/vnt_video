@@ -611,7 +611,7 @@ export const Thumb: React.FC = () => {
   void ph;
   return (
     <ThumbFrame chip="AMC 8 Practice" lines={['All Marks', <span key="u" style={{ color: RED }}>Home?</span>]}>
-      <svg width={860} height={440} viewBox="240 180 1120 570">
+      <svg width={790} height={404} viewBox="240 180 1120 570">
         <GearBodies gs={MAIN} a={0.875} f={0} markW={1.9} />
         {MAIN.map((g) => (
           <g key={g.L}>

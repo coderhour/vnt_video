@@ -11,6 +11,17 @@ platform post texts, and a figure function; `check` recomputes the answer.
 Writes posts/<NN-slug>/: question-en.png / answer-en.png (1080×1350, 4:5: Facebook + YouTube Posts + TikTok),
 question-zh.png / answer-zh.png (1080×1440, 3:4: Xiaohongshu), post.md and index.html (the site's page:
 cards + every post text with a Copy button; the list is /posts, `posts_page` in tools/serve.py).
+
+Reading check (required for every new or changed post): open the rendered PNGs, question cards first, EN and zh, and read
+each as a stranger scrolling past who sees only the picture, not the post text. Fix, re-render and look again until all pass:
+1. The headline asks the question ("How many liters each time?", not "Drain it twice.").
+2. One read is enough: full short sentences, one step per line, nothing clipped ("the same number of liters", not "the same again").
+3. Every fact needed for the ONE right answer is on the card (full tank, pure juice, first time, ...); it matches `ask_en` / `ask_zh`.
+4. The figure agrees with the words and can't be misread (a juice-water mix drawn all blue reads as pure water).
+5. Each "?" sits on the thing being asked for, and nothing gives away the answer or calls out the trap.
+6. Layout: no word alone on a line, no overlap, nothing cut off, small labels readable on a phone.
+7. The zh card sounds natural, not translated.
+Then check that the answer cards are right and match the question.
 """
 import glob, html, math, os, pathlib, re, shutil, subprocess, sys, tempfile
 from PIL import Image
@@ -898,17 +909,22 @@ def fig_drain(ans, zh):
     w, h, y = 160, 300, 140
     xs = (60, 370, 680)
     lj = (lambda v: f"果汁 {v} 升") if zh else (lambda v: f"{v} L juice")
-    s = [tank(xs[0], y, w, h, 1, 0, lj(64), zh), tank(xs[2], y, w, h, 36 / 64, 28 / 64, lj(36), zh)]
-    s.append(tank(xs[1], y, w, h, 48 / 64, 16 / 64, lj(48), zh) if ans else tank(xs[1], y, w, h, 0, 1, lj("?"), zh))
+    s = [tank(xs[0], y, w, h, 1, 0, lj(64), zh)]
+    if ans:  # juice and water drawn apart, to show the fraction
+        s += [tank(xs[1], y, w, h, 48 / 64, 16 / 64, lj(48), zh), tank(xs[2], y, w, h, 36 / 64, 28 / 64, lj(36), zh)]
+    else:  # stirred: one color, paler each time (never all blue: that reads as pure water)
+        for x, mix, lab in ((xs[1], "#f8dfb4", "果汁 + 水" if zh else "juice + water"), (xs[2], "#fbebcf", lj(36))):
+            s += [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{mix}"/>', tank(x, y, w, h, 0, 0, lab, zh)]
+        s.append(T(xs[2] + w / 2, y + h + 98, "+ 水 28 升" if zh else "+ 28 L water", 36, MUTED))
     for x, lab in ((xs[0] + w, "倒掉" if zh else "drain"), (xs[1] + w, "再倒" if zh else "again")):
-        s += [arrow(x + 35, y + h / 2, x + 115, y + h / 2, MUTED, 7), T(x + 75, y + h / 2 - 30, lab, 30, MUTED), T(x + 75, y + h / 2 + 50, "加水" if zh else "+ water", 30, MUTED)]
+        s += [arrow(x + 35, y + h / 2, x + 115, y + h / 2, MUTED, 7), T(x + 75, y + h / 2 - 30, lab if ans else "倒掉 ? 升" if zh else "drain ? L", 30, MUTED if ans else RED), T(x + 75, y + h / 2 + 50, "加水" if zh else "+ water", 30, MUTED)]
         if ans:
             s.append(T(x + 75, 100, "× ¾", 48, GREEN, weight=900))
     if ans:
         s += [
               T(450, 630, "每次倒掉 ¼ 桶 = 16 升" if zh else "each drain takes ¼ of the tank: 16 L", 42, GREEN, weight=900)]
-    else:
-        s.append(T(450, 630, "每次倒掉几升？" if zh else "how many liters each time?", 44, RED, weight=900))
+    if not ans:  # no "× ¾" row above or line below: trim to the tanks
+        return f'<svg width="900" height="440" viewBox="0 120 900 440">{"".join(s)}</svg>'
     return svg("".join(s))
 
 
@@ -1607,9 +1623,9 @@ POSTS = [
          title="Drain some juice, top up with water, twice: 64 L became 36 L. How much each time?",
          check=lambda: [x for x in range(1, 64) if 64 * (1 - x / 64) ** 2 == 36] == [16] and (64 - 36) / 2 == 14,
          why="splitting the 28 L of juice lost in half, when the second drain takes out watered-down juice",
-         en=dict(q_top="Drain it <b>twice</b>.", q_sub="64 L of juice. Drain some, top up with water, stir.<br>Drain the same again, top up. 36 L of juice left.", q_box="? L each time",
+         en=dict(q_top="How many liters were<br>drained <b>each time</b>?", q_sub="A tank is full: 64 L of pure juice.<br>Drain some, refill with water, stir.<br>Drain the <b>same number of liters</b>, refill again.<br>Now only 36 L of juice is left.", q_box="? L each time",
                  a_top="<g>16</g> L, not 14", a_sub="Each drain keeps the same <b>fraction</b> of the juice:<br>64 → 48 → 36, ¾ each time.", a_box="64 × ¾ × ¾ = 36"),
-         zh=dict(q_top="倒掉<b>两次</b>", q_sub="桶里有 64 升纯果汁。倒掉一些，加满水，搅匀。<br>再倒掉同样多，再加满水。还剩 36 升果汁。", q_box="每次 ? 升",
+         zh=dict(q_top="<b>每次</b>倒掉几升？", q_sub="满满一桶 64 升纯果汁。倒掉一些，加满水，搅匀。<br>再倒掉<b>同样的升数</b>，再加满水。<br>现在桶里只剩 36 升果汁。", q_box="每次 ? 升",
                  a_top="<g>16</g> 升，不是 14", a_sub="每次留下果汁的<b>同一个比例</b>：<br>64 → 48 → 36，每次留 ¾。", a_box="64 × ¾ × ¾ = 36"),
          xhs_title="果汁倒掉两次再加水，每次倒了几升？",
          grade=7, grade_zh="七年级", ask_en="A tank holds 64 liters of pure juice. Some is drained, the tank is topped up with water and stirred. Then the same number of liters is drained again and topped up with water. Now the tank has 36 liters of juice in it. How many liters were drained each time? 🧃", ask_zh="一个桶装满64升纯果汁。倒掉一些，再加满水，搅匀；然后再倒掉同样多的升数，再加满水。现在桶里还有36升果汁。每次倒掉了几升？",

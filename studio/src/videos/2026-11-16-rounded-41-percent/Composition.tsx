@@ -501,10 +501,14 @@ export const Thumb: React.FC = () => (
           rounded!
         </text>
       </g>
-      {Array.from({ length: 17 }, (_, i) => {
+      {/* never 17 people here: 17 is the answer. Two rows that fade out = "some class", not a count */}
+      {Array.from({ length: 12 }, (_, i) => {
         const c = i % 6;
-        const r = Math.floor(i / 6);
-        return <Person key={i} x={90 + c * 76} y={405 + r * 90} s={0.8} color={[1, 4, 6, 9, 11, 14, 16].includes(i) ? GRN : GREY} />;
+        return (
+          <g key={i} opacity={[1, 1, 1, 0.7, 0.4, 0.15][c]}>
+            <Person x={90 + c * 76} y={435 + Math.floor(i / 6) * 100} s={0.8} color={[1, 3, 6, 8, 11].includes(i) ? GRN : GREY} />
+          </g>
+        );
       })}
       <circle cx={590} cy={480} r={68} fill={VIO} />
       <text x={590} y={510} textAnchor="middle" fontSize={96} fontWeight={900} fill="#fff" fontFamily="Nunito, sans-serif">

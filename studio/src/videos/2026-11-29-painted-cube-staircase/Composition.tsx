@@ -818,7 +818,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 export const Thumb: React.FC = () => (
   <ThumbFrame chip="AMC 8 Practice" lines={['Pull It', <span key="u" style={{ color: VIO }}>Apart?</span>]}>
     <div style={{ position: 'relative', width: 620, height: 620 }}>
-      <Stair u={96} x0={180} y0={600} style={(x, y, z) => ({ c: 'paint', o: x === 1 && z === 1 ? 0 : 1 })} rim={{ color: VIO, o: 1 }} />
+      <Stair u={96} x0={180} y0={600} style={() => ({ c: 'paint' })} rim={{ color: VIO, o: 1 }} />
       <CubeIcon u={110} x={110} y={270} top="#9a89ff" front="#d9d9d9" left="#9a89ff" ring="#333333" />
       <div style={{ position: 'absolute', left: 110, top: 175, width: 110, textAlign: 'center', fontSize: 84, fontWeight: 900, color: C.ink, lineHeight: 1 }}>?</div>
     </div>

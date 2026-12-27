@@ -807,28 +807,14 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 10-style · Level 5" /> : null;
 
 // YouTube thumbnail (`<slug>-thumb`): hook "Where Does It Land?", the series on top, three rows of the cancel stack with one "two apart" arrow. No answer.
-export const Thumb: React.FC = () => {
-  const tx = (j: number) => 70 + 135 * j;
-  const ty = (r: number) => 260 + 130 * (r - 1);
-  const pcs: Pc[] = [];
-  for (let k = 1; k <= 3; k++) pcs.push({ row: k, col: k - 1, sign: '+', start: -50 }, { row: k, col: k + 1, sign: '-', start: -50 });
-  const ax = tx(2);
-  return (
-    <ThumbFrame chip="AMC 10 Practice" lines={['Where', 'Does It', <span style={{ color: C.red }}>Land?</span>]}>
-      <div style={{ position: 'relative', width: 680, height: 640 }}>
-        <div style={{ position: 'absolute', left: 0, top: 10, width: 680, textAlign: 'center' }}>
-          <Tex tex={T`\dfrac{1}{2!}+\dfrac{5}{3!}+\dfrac{11}{4!}+\cdots`} size={62} />
-        </div>
-        <Stack pieces={pcs} cx={tx} cy={ty} size={54} />
-        <svg width={680} height={640} style={{ position: 'absolute', left: 0, top: 0 }}>
-          <line x1={ax} y1={ty(1) + 80} x2={ax} y2={ty(3) - 104} stroke={C.violet} strokeWidth={14} strokeLinecap="round" />
-          <polygon points={`${ax - 28},${ty(3) - 106} ${ax + 28},${ty(3) - 106} ${ax},${ty(3) - 72}`} fill={C.violet} />
-        </svg>
-        <div style={{ position: 'absolute', left: tx(3) - 50, top: ty(1) - 30, fontSize: 54, fontWeight: 900, color: C.violet, whiteSpace: 'nowrap' }}>two apart</div>
-      </div>
-    </ThumbFrame>
-  );
-};
+export const Thumb: React.FC = () => (
+  <ThumbFrame chip="AMC 10 Practice" lines={['Where', 'Does It', <span style={{ color: C.red }}>Land?</span>]}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 50 }}>
+      <Tex tex={T`\dfrac{1}{2!}+\dfrac{5}{3!}+\dfrac{11}{4!}+\cdots`} size={60} />
+      <div style={{ fontSize: 190, fontWeight: 900, color: C.violet, lineHeight: 1 }}>= ?</div>
+    </div>
+  </ThumbFrame>
+);
 
 export type { Scene };
 void clamp;

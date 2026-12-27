@@ -30,7 +30,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 
 /** Thumb: tiles 2 0 2 6, a yellow "?" tile above them, a "÷ 11" badge. No arrow at a slot, never the answer. */
 export const Thumb: React.FC = () => (
-  <ThumbFrame chip="AMC 8 Practice" lines={[<span key="a">Which</span>, <span key="b">slots</span>, <span key="c" style={{ color: C.red }}>works?</span>]}>
+  <ThumbFrame chip="AMC 8 Practice" lines={[<span key="a">Which</span>, <span key="b">slots</span>, <span key="c" style={{ color: C.red }}>work?</span>]}>
     <div style={{ position: 'relative', width: 660, height: 560 }}>
       <Strip x={20} y={250} s={0.78} cells={baseCells('2026')} />
       <Strip x={265} y={60} s={0.9} cells={[{ t: '?', y: true }]} />

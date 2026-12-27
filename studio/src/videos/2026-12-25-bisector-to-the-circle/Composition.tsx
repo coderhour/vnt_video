@@ -906,7 +906,9 @@ export const Thumb: React.FC = () => {
         <Arc v={A} a={add(A, unit(A, D), 100)} b={add(A, unit(A, Cc), 100)} r={78} color={GREEN} width={10} opacity={1} tick />
         <Lbl p={add(mid(A, B), [-44, -6])} text="6" size={60} />
         <Lbl p={add(mid(A, Cc), [48, -6])} text="8" size={60} />
-        <Lbl p={add([(B[0] + Cc[0]) / 2, B[1]], [150, 40])} text="7" size={60} />
+        {/* the 7 spans all of BC, not just DC */}
+        <path d={`M ${B[0] + 26} ${B[1] - 38} v 24 M ${B[0] + 26} ${B[1] - 26} H ${Cc[0] - 46} M ${Cc[0] - 46} ${B[1] - 38} v 24`} stroke={C.ink} strokeWidth={5} fill="none" />
+        <Lbl p={add([(B[0] + Cc[0]) / 2, B[1]], [62, -68])} text="7" size={60} />
         <Lbl p={add(mid(D, E), [-58, 0])} text="?" color={ORANGE} size={130} />
       </svg>
     </ThumbFrame>

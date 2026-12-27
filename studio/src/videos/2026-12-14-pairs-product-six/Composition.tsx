@@ -689,12 +689,12 @@ export const Thumb: React.FC = () => {
   return (
     <ThumbFrame chip="AMC 8 Practice" lines={['Zane Says', <span key="u" style={{ color: RED }}>1/5?</span>]}>
       <div style={{ position: 'relative', width: 660, height: 560 }}>
-        <div style={{ position: 'absolute', left: 10, top: 120, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div style={{ position: 'absolute', left: 10, top: 60, display: 'flex', flexDirection: 'column', gap: 84 }}>
           <div style={{ display: 'flex', gap: 10 }}>{[1, 2, 3, 4, 5].map((n) => tile(n, n === 3))}</div>
           <div style={{ display: 'flex', gap: 10 }}>{[6, 7, 8, 9, 10].map((n) => tile(n, n === 8))}</div>
         </div>
-        <div style={{ position: 'absolute', left: 296, top: 168, width: 74, height: 74, borderRadius: '50%', background: AMB, color: '#fff', fontSize: 56, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 16px rgba(30,40,80,0.25)' }}>×</div>
-        <div style={{ position: 'absolute', left: 330, top: 420, transform: 'translateX(-50%) rotate(-3deg)', background: VIO, color: '#fff', borderRadius: 999, padding: '4px 44px', fontSize: 96, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(30,40,80,0.25)' }}>6 | ?</div>
+        <div style={{ position: 'absolute', left: 288, top: 167, width: 74, height: 74, borderRadius: '50%', background: AMB, color: '#fff', fontSize: 56, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 16px rgba(30,40,80,0.25)' }}>×</div>
+        <div style={{ position: 'absolute', left: 330, top: 430, transform: 'translateX(-50%) rotate(-3deg)', background: VIO, color: '#fff', borderRadius: 999, padding: '4px 44px', fontSize: 96, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(30,40,80,0.25)' }}>6 | ?</div>
       </div>
     </ThumbFrame>
   );

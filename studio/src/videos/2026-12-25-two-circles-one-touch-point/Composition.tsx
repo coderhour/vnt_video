@@ -917,7 +917,7 @@ export const Thumb: React.FC = () => {
         <div>How much</div>
         <div style={{ color: RED }}>wider?</div>
       </div>
-      <div style={{ position: 'absolute', right: 50, bottom: 8 }}><BrandMark size={52} /></div>
+      <div style={{ position: 'absolute', left: 60, bottom: 6 }}><BrandMark size={38} /></div>
     </AbsoluteFill>
   );
 };

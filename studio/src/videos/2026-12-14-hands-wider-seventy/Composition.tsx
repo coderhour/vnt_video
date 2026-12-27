@@ -815,7 +815,7 @@ export const Thumb: React.FC = () => (
   <ThumbFrame chip="AMC 8 Practice" lines={['Wide', 'Open', <span key="u" style={{ color: RED }}>Minutes?</span>]}>
     <div style={{ position: 'relative', width: 660, height: 600 }}>
       <Clock cx={330} cy={300} r={265} m={20} arc={1} arcLong={false} />
-      <div style={{ position: 'absolute', left: 330 + 0.45 * 265 * Math.sin(rad(70)), top: 300 - 0.45 * 265 * Math.cos(rad(70)), transform: 'translate(-50%, -50%) rotate(-4deg)', background: HR_C, color: '#fff', borderRadius: 999, padding: '4px 26px', fontSize: 60, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(30,40,80,0.25)' }}>&gt; 70°</div>
+      <div style={{ position: 'absolute', left: 300, top: 395, transform: 'translate(-50%, -50%) rotate(-4deg)', background: HR_C, color: '#fff', borderRadius: 999, padding: '4px 26px', fontSize: 60, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(30,40,80,0.25)' }}>&gt; 70°</div>
     </div>
   </ThumbFrame>
 );

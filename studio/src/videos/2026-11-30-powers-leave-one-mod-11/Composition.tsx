@@ -794,7 +794,7 @@ export const Thumb: React.FC = () => {
           </filter>
         </defs>
         {T11.map((row, i) => row.map((v, j) => {
-          const one = v === 1;
+          const one = v === 1 && i < 3; // a taste, never every solution
           const x = 10 + j * cs;
           const y = 10 + i * cs;
           return (

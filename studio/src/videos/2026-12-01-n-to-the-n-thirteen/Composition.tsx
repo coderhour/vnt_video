@@ -782,7 +782,7 @@ export const Thumb: React.FC = () => {
             return (
               <g key={`${i}-${j}`} opacity={t ? 1 : 0.5}>
                 <rect x={8 + j * cs} y={170 + i * 38} width={cs - 4} height={34} rx={7} fill={t ? t : C.card} fillOpacity={t ? 0.9 : 1} stroke={C.line} strokeWidth={2} />
-                <text x={8 + j * cs + (cs - 4) / 2} y={170 + i * 38 + 18} fontSize={24} fontWeight={800} fill={t ? '#fff' : C.muted} textAnchor="middle" dominantBaseline="central">{v}</text>
+                <text x={8 + j * cs + (cs - 4) / 2} y={170 + i * 38 + 18} fontSize={24} fontWeight={800} fill={t ? '#fff' : C.muted} textAnchor="middle" dominantBaseline="central">{t ? v : '?'}</text>
               </g>
             );
           }))}

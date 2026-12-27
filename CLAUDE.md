@@ -40,6 +40,8 @@ This is the video generation project for Vantee. The Vantee code repo is located
 - `studio/` — shared Remotion project (created on first video): `src/videos/<slug>/`, generated `public/<slug>/`.
   `VNT_ONLY=<slug>` (env) bundles only that video (`remotion.config.ts`, `studio/vnt-only.mjs`): use it for every still; `render.sh` sets it.
   Many stills / contact sheets: `node studio/stills.mjs <slug> --out DIR --lines --sheets` (one bundle, public/ symlinked, always cleaned up).
+  Covers of many videos at once (`Thumb` stills): `node studio/thumbs.mjs --out DIR <slug> …` (~20 slugs per call, one bundle); look at every one
+  (a leaked answer can be a count in the figure), then copy to `videos/<slug>/poster.jpg`.
   App Store previews: a Composition.tsx `APP` export (`appTimeline` in `2026-12-11-vantee-learn-intro/products.tsx`: no voice, fixed
   scene lengths) → `tools/app_preview.sh <slug> [ipad|iphone|wide]` → `videos/<slug>/appstore-<size>.mp4` (Apple: 15–30 s, 30 fps, iPad 1600×1200, iPhone 886×1920).
   Never `bundle()` / `npx remotion bundle` by hand (deep-copies the 3.9 GB public/ per call); give `npx remotion` `< /dev/null` (an unknown id prompts forever).
@@ -65,6 +67,8 @@ This is the video generation project for Vantee. The Vantee code repo is located
   and grandparents: a grade chip ("4th-grade math · most adults miss it", US grade for EN, Chinese grade for zh) and "try it on your kids". All posts are data in `posts/cards.py` (texts EN + zh, figure, `check`
   recomputing the answer); `python3 posts/cards.py [NN]` renders the 4 cards, `post.md` and `index.html` (Copy buttons).
   Posts with an answer video get one short vantee.ai link per platform (`/fb/`, `/yt/`, `/tt/<NN>-<name>`, vnt `VideoShortLinkController`); TikTok's goes in the bio. `cards.py --text [NN]` rewrites only the texts.
+  **After rendering a new or changed post, always open every card image (Read `question-en.png`, `question-zh.png`, then the answers) and do the
+  "Reading check" in the `posts/cards.py` docstring**: a stranger must understand the question from the picture alone, in one read. Fix, re-render and look again until it passes.
   The site's "Image posts →" link = `/posts` (`posts_page` in `tools/serve.py`).
 - `site/index.html` — preview page (single file, no build).
 - `./start.sh [port]` — starts `tools/serve.py`, listening on all interfaces (default port 8000).
