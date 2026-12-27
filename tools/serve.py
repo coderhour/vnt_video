@@ -280,7 +280,14 @@ def posts_page(root=None):
     from html import escape
     out = ['<!doctype html><meta charset="utf-8"><title>Image posts</title><style>body{font-family:sans-serif;margin:24px;background:#f6f7fb}'
            'li{margin:10px 0;display:flex;gap:12px;align-items:center}li img{height:120px;border-radius:8px}</style>'
-           '<p><a href="/">← Vantee Videos</a></p><h1>Image posts</h1><ul style="list-style:none;padding:0">']
+           '<p><a href="/">← Vantee Videos</a></p><h1>Image posts</h1>'
+           '<details><summary><b>Pinterest: one-time setup</b></summary><ol style="display:block">'
+           '<li style="display:list-item">Make a free business account at <a href="https://www.pinterest.com/business/create/" target="_blank">pinterest.com/business/create</a>'
+           ' (or convert yours in Settings → Account management): it shows the link clicks.</li>'
+           '<li style="display:list-item">Settings → Claimed accounts: claim vantee.ai (add the HTML tag, file or DNS record Pinterest gives you).</li>'
+           '<li style="display:list-item">Make a board: “Math Puzzles for Kids (with Answers)”.</li></ol>'
+           '<p>Then each post with an answer video has its pin steps and texts on its own page.</p></details>'
+           '<ul style="list-style:none;padding:0">']
     for d in sorted(p for p in (root or ROOT / "posts").glob("*/") if p.is_dir()):  # 3.10 globs files for "*/" too
         md = d / "post.md"
         name = md.read_text().splitlines()[0].lstrip("# ") if md.exists() else d.name

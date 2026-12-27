@@ -13,10 +13,13 @@ YouTube:
 TikTok:
 > https://vantee.ai/tt/37-diagonal-30-by-18
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
+Pinterest:
+> https://vantee.ai/pin/37-diagonal-30-by-18
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok + Pinterest;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 37`.
 
-## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
+## Day 1: post the question (no answer; links only in the first comments, the TikTok bio and the Pinterest pin)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 6th-grade math question most adults get wrong 🤔
@@ -42,6 +45,27 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 **TikTok bio link** (Edit profile → Website; replace the previous post's link):
 > https://vantee.ai/tt/37-diagonal-30-by-18
 
+**Pinterest** (a pin, `question-en.png`; first time: do the setup at the top of the Image posts page):
+
+1. On pinterest.com click Create → Pin and upload `question-en.png` (never the answer card).
+2. Paste the title, description, link and alt text below, and pick the math puzzles board.
+3. Tagged topics: math puzzles, brain teasers, middle school math, homeschool math.
+4. Publish (or schedule it), then open the pin and click it once: it must land on the answer video. One pin a day is enough.
+
+**Pinterest title**:
+> 6th Grade Math Puzzle with Answer: A Diagonal Across the Grid
+
+**Pinterest description**:
+> A 30 by 18 rectangle is drawn on grid paper. A diagonal goes from one corner to the opposite corner. How many of the little squares does it pass through (not just touch at a corner)? Most adults get it wrong. Try it with your kids, then tap through for the video answer, step by step. No sign-up needed. A middle school math brain teaser for home, homeschool or class.
+
+**Pinterest link**:
+> https://vantee.ai/pin/37-diagonal-30-by-18
+
+**Pinterest alt text**:
+> Math puzzle card with a picture and the question: A 30 by 18 rectangle is drawn on grid paper. A diagonal goes from one corner to the opposite corner. How many of the little squares does it pass through (not just touch at a corner)?
+
+If Pinterest refuses the link: open it in a browser and paste the full address it lands on instead (the visit still counts as Pinterest).
+
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 30×18的方格，对角线穿过几个格子？
 
@@ -58,6 +82,8 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 ## Day 2: the answer
 
 **Facebook**: nothing (the first comment already links the answer video).
+
+**Pinterest**: nothing (the pin already links the answer video).
 
 **YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 42, not 48! Every time the diagonal crosses a grid line it enters a new square: 1 + 29 + 17 = 47. But 5 times it goes right through a grid corner, crossing two lines at once and entering just one new square. 47 − 5 = 42. Shortcut: 30 + 18 − 6, where 6 is the biggest number that divides both 30 and 18.
@@ -79,3 +105,4 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
 Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.
+Pinterest is slow: after 30 days, note the pin's impressions, saves and outbound clicks instead.

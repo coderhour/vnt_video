@@ -13,10 +13,13 @@ YouTube:
 TikTok:
 > https://vantee.ai/tt/43-rounding-twice
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
+Pinterest:
+> https://vantee.ai/pin/43-rounding-twice
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok + Pinterest;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 43`.
 
-## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
+## Day 1: post the question (no answer; links only in the first comments, the TikTok bio and the Pinterest pin)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 5th-grade math question most adults get wrong 🤔
@@ -42,6 +45,27 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 **TikTok bio link** (Edit profile → Website; replace the previous post's link):
 > https://vantee.ai/tt/43-rounding-twice
 
+**Pinterest** (a pin, `question-en.png`; first time: do the setup at the top of the Image posts page):
+
+1. On pinterest.com click Create → Pin and upload `question-en.png` (never the answer card).
+2. Paste the title, description, link and alt text below, and pick the math puzzles board.
+3. Tagged topics: math puzzles, brain teasers, elementary math, homeschool math.
+4. Publish (or schedule it), then open the pin and click it once: it must land on the answer video. One pin a day is enough.
+
+**Pinterest title**:
+> 5th Grade Math Puzzle with Answer: Round Twice or Round Once?
+
+**Pinterest description**:
+> Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? Most adults get it wrong. Try it with your kids, then tap through for the video answer, step by step. No sign-up needed. An elementary math brain teaser for home, homeschool or class.
+
+**Pinterest link**:
+> https://vantee.ai/pin/43-rounding-twice
+
+**Pinterest alt text**:
+> Math puzzle card with a picture and the question: Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers?
+
+If Pinterest refuses the link: open it in a browser and paste the full address it lands on instead (the visit still counts as Pinterest).
+
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 四舍五入两次和一次，结果会不一样吗？
 
@@ -58,6 +82,8 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 ## Day 2: the answer
 
 **Facebook**: nothing (the first comment already links the answer video).
+
+**Pinterest**: nothing (the pin already links the answer video).
 
 **YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 50, not 10! It isn't just the ties like 2.45. Take 2.46: Jan rounds it to 2.5, then up to 3. Tim rounds 2.46 straight down to 2. The same happens for 2.45, 2.46, 2.47, 2.48 and 2.49: 5 numbers in every whole-number block, from 0.45 to 9.49. 10 blocks × 5 = 50.
@@ -79,3 +105,4 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
 Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.
+Pinterest is slow: after 30 days, note the pin's impressions, saves and outbound clicks instead.

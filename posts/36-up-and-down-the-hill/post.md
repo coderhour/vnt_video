@@ -13,10 +13,13 @@ YouTube:
 TikTok:
 > https://vantee.ai/tt/36-hill-average-speed
 
-Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok;
+Pinterest:
+> https://vantee.ai/pin/36-hill-average-speed
+
+Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + YouTube Posts + TikTok + Pinterest;
 `question-zh.png` / `answer-zh.png` 1080×1440 (3:4): Xiaohongshu. Re-render: `python3 posts/cards.py 36`.
 
-## Day 1: post the question (no answer; links only in the first comments and the TikTok bio)
+## Day 1: post the question (no answer; links only in the first comments, the TikTok bio and the Pinterest pin)
 
 **Facebook Page** (photo post, `question-en.png`):
 > A 6th-grade math question most adults get wrong 🤔
@@ -42,6 +45,27 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 **TikTok bio link** (Edit profile → Website; replace the previous post's link):
 > https://vantee.ai/tt/36-hill-average-speed
 
+**Pinterest** (a pin, `question-en.png`; first time: do the setup at the top of the Image posts page):
+
+1. On pinterest.com click Create → Pin and upload `question-en.png` (never the answer card).
+2. Paste the title, description, link and alt text below, and pick the math puzzles board.
+3. Tagged topics: math puzzles, brain teasers, middle school math, homeschool math.
+4. Publish (or schedule it), then open the pin and click it once: it must land on the answer video. One pin a day is enough.
+
+**Pinterest title**:
+> 6th Grade Math Puzzle with Answer: Average Speed Up and Down a Hill
+
+**Pinterest description**:
+> Jo bikes up a 3 km hill at 12 km/h, then back down the same hill at 10 meters per second. What is her average speed for the whole round trip, in km/h? Most adults get it wrong. Try it with your kids, then tap through for the video answer, step by step. No sign-up needed. A middle school math brain teaser for home, homeschool or class.
+
+**Pinterest link**:
+> https://vantee.ai/pin/36-hill-average-speed
+
+**Pinterest alt text**:
+> Math puzzle card with a picture and the question: Jo bikes up a 3 km hill at 12 km/h, then back down the same hill at 10 meters per second. What is her average speed for the whole round trip, in km/h?
+
+If Pinterest refuses the link: open it in a browser and paste the full address it lands on instead (the visit still counts as Pinterest).
+
 **Xiaohongshu** (image note, `question-zh.png`), title:
 > 上坡12千米/时，下坡10米/秒，平均多快？
 
@@ -58,6 +82,8 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 ## Day 2: the answer
 
 **Facebook**: nothing (the first comment already links the answer video).
+
+**Pinterest**: nothing (the pin already links the answer video).
 
 **YouTube / TikTok**: comment the answer on your own post (on YouTube with `answer-en.png`):
 > Answer: 18 km/h, not 24! First, 10 m/s = 36 km/h. Averaging 12 and 36 gives 24, but she spends much longer going up: 3 km at 12 km/h is 15 minutes, down at 36 km/h is 5 minutes. 6 km in 20 minutes (⅓ hour) = 18 km/h.
@@ -79,3 +105,4 @@ Don't reply "wrong" to anyone on day 1: the argument in the comments is what spr
 
 Comments ÷ likes above 1 means the trap worked (the triangle post that inspired these: 2.4).
 Also note Facebook's "Who viewed your content" share aged 25–54 (the parents): the first batch was about 23%.
+Pinterest is slow: after 30 days, note the pin's impressions, saves and outbound clicks instead.
