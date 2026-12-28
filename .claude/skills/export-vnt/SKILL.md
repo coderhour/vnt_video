@@ -56,7 +56,7 @@ filled the production disks (8.5 GB releases).
    `VideoExplainers.dropped/0` must be empty. A dropped slug means its question text changed: re-export that video.
 6. **Commit in vnt** (straight to main): `priv/static/video_explainers/` and `priv/video_explainers/` only, with a
    message such as `feat(video-explainers): <n> new explainers`. Don't push unless the user asks.
-7. **Upload audio** from vnt with the public-bucket key (`B2_PUBLIC_ACCESS_KEY_ID` / `B2_PUBLIC_SECRET_ACCESS_KEY`):
+7. **Upload audio** (the vnt repo's `upload-video` skill covers this step in full) from vnt with the public-bucket key (`B2_PUBLIC_ACCESS_KEY_ID` / `B2_PUBLIC_SECRET_ACCESS_KEY`):
    `mix vnt.video_explainers.upload`. It skips objects already uploaded with the same size. Audio must be up before
    the deploy, or the new videos play silent.
 
