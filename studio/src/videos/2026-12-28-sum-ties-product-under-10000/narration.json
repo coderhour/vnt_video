@@ -1,0 +1,213 @@
+{
+  "title": "Digit Sum = Digit Product: How Many? | AMC 10 Number Theory",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Two times two is four. Two plus two is four. Which other numbers can do that?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.6,
+      "lines": [
+        "How many positive integers less than ten thousand have the sum of their digits equal to the product of their digits?",
+        "Here are the choices: sixteen, nineteen, twenty-eight, forty, or forty-six.",
+        "Hi, I'm Vantee."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.4,
+      "lines": [
+        "Take the number one, two, three, one. Multiply its digits: six. Add them: seven. So close, but no!",
+        "Our job: count every positive number under ten thousand where the two answers match."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-one",
+      "chapter": "Solution 1: one length at a time",
+      "hold": 0.5,
+      "lines": [
+        "Welcome back! First, no digit can be zero: the product would be zero, but the sum would not.",
+        "Less than ten thousand means one, two, three or four digits. Let's take one length at a time.",
+        "With one digit, the sum is the digit itself, and so is the product. One to nine all work: nine numbers!"
+      ]
+    },
+    {
+      "id": "sol1-two",
+      "hold": 0.5,
+      "lines": [
+        "Now line up the digits from smallest to biggest, and call the biggest one d.",
+        "With two digits, the sum is at most two times d. The product is d times the smaller digit.",
+        "They match, so the smaller digit is one or two. If it's one, d equals d plus one. Never!",
+        "If it's two, two d equals d plus two, so d is two. That's just one number: twenty-two."
+      ]
+    },
+    {
+      "id": "sol1-three",
+      "hold": 0.5,
+      "lines": [
+        "With three digits, the sum is at most three times d, so the other two multiply to three or less.",
+        "One, one: d equals d plus two. Never! One, two: two d equals d plus three, so d is three.",
+        "One, three: three d equals d plus four, so d is two. But the biggest must be at least three. That fails!",
+        "So the digits are one, two, three. Three choices, then two, then one: six numbers."
+      ]
+    },
+    {
+      "id": "sol1-four",
+      "hold": 1.4,
+      "lines": [
+        "Now four digits. The sum is at most four times d, so the other three digits multiply to four or less!",
+        "Three digits that multiply to four or less: one, one, one, or one, one, two, or one, one, three.",
+        "Or one, one, four, or one, two, two. Let's test each with d.",
+        "One, one, one: the product is d, but the sum is d plus three. Never equal!",
+        "One, one, two: two d equals d plus four. So d is four!",
+        "One, one, three: three d equals d plus five. Then d is two and a half. Not a digit!",
+        "One, one, four: four d equals d plus six. Then d is two, but it must be at least four!",
+        "Last, one, two, two: four d equals d plus five. Not a whole number either!",
+        "So only one set works: one, one, two, four. Product eight, sum eight!"
+      ]
+    },
+    {
+      "id": "sol1-count",
+      "hold": 0.8,
+      "lines": [
+        "Now count its orders. Place the four first. It has four spots to choose from.",
+        "Then the two picks one of the three spots left. The matching ones fill the rest, in just one way.",
+        "Four times three is twelve numbers. Now add: nine plus one plus six plus twelve is...",
+        "Twenty-eight! Choice C."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: fill in the ones",
+      "hold": 0.6,
+      "lines": [
+        "Here's another way. Adding a digit one raises the sum by one, but the product stays the same.",
+        "So start with big digits, meaning two or more, and fill the gap with ones.",
+        "A single digit has no gap: nine numbers. Two and two has no gap either: twenty-two.",
+        "Two and three: product six, sum five. One extra one closes the gap: one, two, three.",
+        "Two and four: product eight, sum six. Use two ones: one, one, two, four.",
+        "Two and five, or three and three, each leave a gap of three. That makes five digits, too long!",
+        "Bigger pairs, or three big digits, make at least five digits too.",
+        "So it's nine, plus one, plus six, plus twelve. Twenty-eight again!",
+        "When would you pick this one? When the numbers get longer."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.2,
+      "lines": [
+        "Choice B, nineteen, is what you'd get if you left out the one-digit numbers. But all nine count!",
+        "Choice A, sixteen, is what you'd get if you missed the twelve four-digit numbers.",
+        "Choice D, forty, is what you'd get if you counted twenty-four orders of one, one, two, four.",
+        "But swapping the two ones changes nothing. Twenty-four over two is twelve: every number got counted twice.",
+        "Choice E, forty-six, is that same slip, plus the six orders of one, one, three, three.",
+        "But its product is nine, and its sum is only eight!"
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: one more",
+      "hold": 0.4,
+      "lines": [
+        "Your turn! How many positive integers less than one thousand have a digit product exactly one MORE than their digit sum?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "One more: the answer",
+      "hold": 1.2,
+      "lines": [
+        "Fill in the ones again. Now the product must beat the sum by exactly one.",
+        "One digit alone ties, and so do two and two. Extra ones only raise the sum. Both are out!",
+        "Two and three: six is already one more than five. That's twenty-three and thirty-two.",
+        "Two and four: product eight, sum six. Put in a single one, and the sum is seven. That works!",
+        "Any other group of big digits needs at least four digits. Too long!",
+        "One, two, four has six orders again. And two plus six is...",
+        "Eight!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: bigger digits make products outgrow sums, so few digit sets can tie.",
+        "You have got this!"
+      ]
+    }
+  ],
+  "captions": {
+    "Three digits that multiply to four or less: one, one, one, or one, one, two, or one, one, three.": "3 digits that multiply to 4 or less: 1, 1, 1, or 1, 1, 2, or 1, 1, 3.",
+    "Or one, one, four, or one, two, two. Let's test each with d.": "Or 1, 1, 4, or 1, 2, 2. Let's test each with d.",
+    "One, one, one: the product is d, but the sum is d plus three. Never equal!": "1, 1, 1: the product is d, but the sum is d + 3. Never equal!",
+    "One, one, two: two d equals d plus four. So d is four!": "1, 1, 2: 2d = d + 4. So d is 4!",
+    "One, one, three: three d equals d plus five. Then d is two and a half. Not a digit!": "1, 1, 3: 3d = d + 5. Then d is 2 and a half. Not a digit!",
+    "Then the two picks one of the three spots left. The matching ones fill the rest, in just one way.": "Then the 2 picks one of the 3 spots left. The matching 1s fill the rest, in just one way.",
+    "Two times two is four. Two plus two is four. Which other numbers can do that?": "2 times 2 is 4. 2 plus 2 is 4. Which other numbers can do that?",
+    "How many positive integers less than ten thousand have the sum of their digits equal to the product of their digits?": "How many positive integers less than 10,000 have digit sum equal to digit product?",
+    "Take the number one, two, three, one. Multiply its digits: six. Add them: seven. So close, but no!": "Take 1231. Multiply its digits: 6. Add them: 7. So close, but no!",
+    "Less than ten thousand means one, two, three or four digits. Let's take one length at a time.": "Less than 10,000 means 1, 2, 3 or 4 digits. Let's take one length at a time.",
+    "With one digit, the sum is the digit itself, and so is the product. One to nine all work: nine numbers!": "With 1 digit, the sum is the digit, and so is the product. 1 to 9 all work: 9 numbers!",
+    "With two digits, the sum is at most two times d. The product is d times the smaller digit.": "With 2 digits, the sum is at most 2 times d. The product is d times the smaller digit.",
+    "They match, so the smaller digit is one or two. If it's one, d equals d plus one. Never!": "They match, so the smaller digit is 1 or 2. If it's 1, d = d + 1. Never!",
+    "If it's two, two d equals d plus two, so d is two. That's just one number: twenty-two.": "If it's 2, 2d = d + 2, so d is 2. That's just one number: 22.",
+    "With three digits, the sum is at most three times d, so the other two multiply to three or less.": "With 3 digits, the sum is at most 3 times d, so the other two multiply to 3 or less.",
+    "One, one: d equals d plus two. Never! One, two: two d equals d plus three, so d is three.": "1, 1: d = d + 2. Never! 1, 2: 2d = d + 3, so d is 3.",
+    "One, three: three d equals d plus four, so d is two. But the biggest must be at least three. That fails!": "1, 3: 3d = d + 4, so d is 2. But the biggest must be at least 3. That fails!",
+    "So the digits are one, two, three. Three choices, then two, then one: six numbers.": "So the digits are 1, 2, 3. 3 choices, then 2, then 1: 6 numbers.",
+    "Now four digits. The sum is at most four times d, so the other three digits multiply to four or less!": "Now 4 digits. The sum is at most 4 times d, so the other 3 digits multiply to 4 or less!",
+    "Now count its orders. Place the four first. It has four spots to choose from.": "Now count its orders. Place the 4 first. It has 4 spots to choose from.",
+    "Here's another way. Adding a digit one raises the sum by one, but the product stays the same.": "Here's another way. Adding a digit 1 raises the sum by 1, but the product stays the same.",
+    "So start with big digits, meaning two or more, and fill the gap with ones.": "So start with big digits, meaning 2 or more, and fill the gap with 1s.",
+    "A single digit has no gap: nine numbers. Two and two has no gap either: twenty-two.": "A single digit has no gap: 9 numbers. 2 and 2 has no gap either: 22.",
+    "Two and three: product six, sum five. One extra one closes the gap: one, two, three.": "2 and 3: product 6, sum 5. One extra 1 closes the gap: 1, 2, 3.",
+    "Two and four: product eight, sum six. Use two ones: one, one, two, four.": "2 and 4: product 8, sum 6. Use two 1s: 1, 1, 2, 4.",
+    "Two and five, or three and three, each leave a gap of three. That makes five digits, too long!": "2 and 5, or 3 and 3, each leave a gap of 3. That makes 5 digits, too long!",
+    "Choice D, forty, is what you'd get if you counted twenty-four orders of one, one, two, four.": "Choice D, 40, is what you'd get if you counted 24 orders of 1, 1, 2, 4.",
+    "Your turn! How many positive integers less than one thousand have a digit product exactly one MORE than their digit sum?": "Your turn! How many positive integers below 1,000 have digit product = digit sum + 1?",
+    "Two and three: six is already one more than five. That's twenty-three and thirty-two.": "2 and 3: 6 is already 1 more than 5. That's 23 and 32.",
+    "Two and four: product eight, sum six. Put in a single one, and the sum is seven. That works!": "2 and 4: product 8, sum 6. Put in a single 1, and the sum is 7. That works!",
+    "Any other group of big digits needs at least four digits. Too long!": "Any other group of big digits needs at least 4 digits. Too long!",
+    "Our job: count every positive number under ten thousand where the two answers match.": "Our job: count every positive number under 10,000 where the two answers match.",
+    "Welcome back! First, no digit can be zero: the product would be zero, but the sum would not.": "First, no digit can be 0: the product would be 0, but the sum would not.",
+    "So only one set works: one, one, two, four. Product eight, sum eight!": "So only one set works: 1, 1, 2, 4. Product 8, sum 8!",
+    "Bigger pairs, or three big digits, make at least five digits too.": "Bigger pairs, or 3 big digits, make at least 5 digits too.",
+    "So it's nine, plus one, plus six, plus twelve. Twenty-eight again!": "So it's 9, plus 1, plus 6, plus 12. 28 again!",
+    "Choice B, nineteen, is what you'd get if you left out the one-digit numbers. But all nine count!": "Choice B, 19, is what you'd get if you left out the one-digit numbers. But all 9 count!",
+    "Choice A, sixteen, is what you'd get if you missed the twelve four-digit numbers.": "Choice A, 16, is what you'd get if you missed the 12 four-digit numbers.",
+    "But swapping the two ones changes nothing. Twenty-four over two is twelve: every number got counted twice.": "But swapping the two 1s changes nothing. 24 over 2 is 12: every number got counted twice.",
+    "Choice E, forty-six, is that same slip, plus the six orders of one, one, three, three.": "Choice E, 46, is that same slip, plus the 6 orders of 1, 1, 3, 3.",
+    "But its product is nine, and its sum is only eight!": "But its product is 9, and its sum is only 8!",
+    "Fill in the ones again. Now the product must beat the sum by exactly one.": "Fill in the 1s again. Now the product must beat the sum by exactly 1.",
+    "One, two, four has six orders again. And two plus six is...": "1, 2, 4 has 6 orders again. And 2 plus 6 is...",
+    "One, one, four: four d equals d plus six. Then d is two, but it must be at least four!": "1, 1, 4: 4d = d + 6. Then d is 2, but it must be at least 4!",
+    "Last, one, two, two: four d equals d plus five. Not a whole number either!": "Last, 1, 2, 2: 4d = d + 5. Not a whole number either!",
+    "Four times three is twelve numbers. Now add: nine plus one plus six plus twelve is...": "4 times 3 is 12 numbers. Now add: 9 + 1 + 6 + 12 is...",
+    "One digit alone ties, and so do two and two. Extra ones only raise the sum. Both are out!": "One digit alone ties, and so do 2 and 2. Extra 1s only raise the sum. Both are out!",
+    "The big idea: bigger digits make products outgrow sums, so few digit sets can tie.": "The big idea: bigger digits make products outgrow sums, so few digit sets can tie."
+  }
+}

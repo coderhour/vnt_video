@@ -1,0 +1,184 @@
+{
+ "title": "6 × 24 Is a Square. How Often? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six and twenty-four aren't perfect squares. Multiply them: one hundred forty-four, twelve times twelve!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question uses two integers, a and b.",
+    "Each one is chosen at random from one to thirty, independently.",
+    "What is the probability that a times b is a perfect square?",
+    "Choice A: one over thirty. Choice B: two over forty-five. Choice C: seven over one hundred fifty.",
+    "Choice D: seventeen over two hundred twenty-five. Choice E: one over twelve."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A perfect square is a whole number times itself, like thirty-six, which is six times six.",
+    "Independently means the second pick ignores the first. So a and b can be the same number.",
+    "And order counts: six then twenty-four is a different result from twenty-four then six."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: sort by leftovers",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, all the results. There are thirty choices for a, and thirty for b.",
+    "Thirty times thirty is nine hundred results, all equally likely."
+   ]
+  },
+  {
+   "id": "sol1-leftover",
+   "hold": 0.9,
+   "lines": [
+    "Now a tool. Pull the biggest square out of each number, and keep what's left.",
+    "Eighteen is nine times two. Nine is a square, so the leftover is two.",
+    "Twelve is four times three: leftover three. A perfect square like sixteen has leftover one."
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "hold": 0.8,
+   "lines": [
+    "Multiply two numbers, and their square parts make a square. Only the leftovers matter.",
+    "A leftover has no repeated prime, so two leftovers make a square only when they're equal.",
+    "That's the secret of six and twenty-four. Twenty-four is four times six, so both have leftover six."
+   ]
+  },
+  {
+   "id": "sol1-groups",
+   "hold": 0.6,
+   "lines": [
+    "Let's sort one to thirty by leftover. Leftover one: one, four, nine, sixteen and twenty-five.",
+    "Leftover two: two, eight and eighteen.",
+    "Leftover three: three, twelve and twenty-seven.",
+    "Next, groups of two: five and twenty, six and twenty-four, seven and twenty-eight.",
+    "That's seventeen numbers so far. The other thirteen, like ten, each sit alone in a group."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.5,
+   "lines": [
+    "Now a and b must come from the same group. With leftover one, that's five times five: twenty-five results.",
+    "A group of three gives three times three, nine results. Two of those groups make eighteen.",
+    "A group of two gives two times two, four results. Three of those groups make twelve.",
+    "And a loner can match itself! Ten times ten is a square. So thirteen loners give thirteen results.",
+    "Twenty-five plus eighteen plus twelve plus thirteen: sixty-eight good results."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "So it's sixty-eight over nine hundred. Divide the top and bottom by four, and you get <short pause>",
+    "Seventeen over two hundred twenty-five!",
+    "That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: scale up square pairs",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way. Start with the same number twice, like ten and ten. That's thirty good results.",
+    "Now two different numbers. Divide out everything they share: six and twenty-four become one and four.",
+    "The product is still a square, and no prime is in both. So each one must be a square by itself.",
+    "So every good pair is two squares with no shared factor, scaled up.",
+    "From one and four, scale up to two and eight, and on to seven and twenty-eight. Seven pairs in all.",
+    "One and nine gives three pairs, up to three and twenty-seven. Four and nine: three more, up to twelve and twenty-seven.",
+    "Sixteen goes with one or nine: two pairs. Four and sixteen is just one and four, scaled up.",
+    "Twenty-five goes with one, four, nine or sixteen: four pairs.",
+    "Seven plus three plus three plus two plus four is nineteen pairs. Two orders each: thirty-eight.",
+    "Thirty plus thirty-eight is sixty-eight again!",
+    "When would you pick this one? When you want to double-check your groups."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, one over thirty, is thirty over nine hundred. It counts only the same number twice.",
+    "Choice B is forty over nine hundred. You'd get thirty plus ten by pairing different squares in one order only.",
+    "Choice C is forty-two over nine hundred. You'd get thirty plus twelve if only the groups of three could mix.",
+    "Choice E is seventy-five over nine hundred. That's seven results too many."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Roll two fair twelve-sided dice, each numbered one to twelve.",
+    "What's the probability that the product of the two rolls is a perfect square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Twelve times twelve is one hundred forty-four results.",
+    "Leftover one: one, four and nine. Three times three gives nine good results.",
+    "Two and eight give four results. Three and twelve give four more.",
+    "Five, six, seven, ten and eleven are alone. That's five more.",
+    "Nine plus four plus four plus five is twenty-two. Over one hundred forty-four, that simplifies to <short pause>",
+    "Eleven over seventy-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Pull out the biggest square. Two numbers multiply to a square exactly when their leftovers match.",
+    "And if a number can be picked twice, remember that it always matches itself. Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each one is chosen at random from one to thirty, independently.": "Each one is chosen at random from 1 to 30, independently.",
+  "Choice A: one over thirty. Choice B: two over forty-five. Choice C: seven over one hundred fifty.": "Choice A: 1 over 30. Choice B: 2 over 45. Choice C: 7 over 150.",
+  "Choice D: seventeen over two hundred twenty-five. Choice E: one over twelve.": "Choice D: 17 over 225. Choice E: 1 over 12.",
+  "Twelve is four times three: leftover three. A perfect square like sixteen has leftover one.": "12 is 4 times 3: leftover 3. A perfect square like 16 has leftover 1.",
+  "Let's sort one to thirty by leftover. Leftover one: one, four, nine, sixteen and twenty-five.": "Let's sort 1 to 30 by leftover. Leftover 1: 1, 4, 9, 16 and 25.",
+  "Now a and b must come from the same group. With leftover one, that's five times five: twenty-five results.": "Now a and b must come from the same group. With leftover 1, that's 5 times 5: 25 results.",
+  "Now two different numbers. Divide out everything they share: six and twenty-four become one and four.": "Now 2 different numbers. Divide out everything they share: 6 and 24 become 1 and 4.",
+  "From one and four, scale up to two and eight, and on to seven and twenty-eight. Seven pairs in all.": "From 1 and 4, scale up to 2 and 8, and on to 7 and 28. 7 pairs in all.",
+  "One and nine gives three pairs, up to three and twenty-seven. Four and nine: three more, up to twelve and twenty-seven.": "1 and 9 gives 3 pairs, up to 3 and 27. 4 and 9: 3 more, up to 12 and 27.",
+  "Sixteen goes with one or nine: two pairs. Four and sixteen is just one and four, scaled up.": "16 goes with 1 or 9: 2 pairs. 4 and 16 is just 1 and 4, scaled up.",
+  "Choice A, one over thirty, is thirty over nine hundred. It counts only the same number twice.": "Choice A, 1 over 30, is 30 over 900. It counts only the same number twice.",
+  "Your turn! Roll two fair twelve-sided dice, each numbered one to twelve.": "Your turn! Roll 2 fair twelve-sided dice, each numbered 1 to 12.",
+  "Leftover one: one, four and nine. Three times three gives nine good results.": "Leftover 1: 1, 4 and 9. 3 times 3 gives 9 good results."
+ }
+}

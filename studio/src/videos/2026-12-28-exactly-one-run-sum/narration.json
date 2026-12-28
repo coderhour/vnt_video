@@ -1,0 +1,190 @@
+{
+ "title": "Consecutive Sums, Exactly One Way | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three plus four plus five makes twelve. Can any other counting numbers in a row do it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. For how many integers n from one to fifty is there exactly one way",
+    "to write n as the sum of two or more consecutive positive integers?",
+    "Is it twenty-three, twenty-five, twenty-eight, twenty-nine, or thirty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Consecutive means in a row, like seven plus eight for fifteen. Let's call that a run.",
+    "Fifteen all alone doesn't count: a run needs at least two numbers. We want exactly one run."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: staircases",
+   "hold": 0.4,
+   "lines": [
+    "Welcome back! Let's make a list of every run for fifteen.",
+    "Seven plus eight. Four plus five plus six. And one plus two plus three plus four plus five.",
+    "That's three runs, so fifteen is out. But why three? Let's find a rule."
+   ]
+  },
+  {
+   "id": "sol1-stair",
+   "hold": 0.8,
+   "lines": [
+    "Draw four plus five plus six as a staircase of blocks.",
+    "Copy it, turn the copy upside down, and fit them together.",
+    "Together they make a rectangle: three rows of ten blocks.",
+    "That's three terms, and ten is the first plus the last. So two times fifteen equals three times ten."
+   ]
+  },
+  {
+   "id": "sol1-parity",
+   "hold": 0.5,
+   "lines": [
+    "For every run, the row length is two times the first number, plus the rows minus one.",
+    "So rows plus row length is an even number minus one. That's odd!",
+    "One side is odd and the other is even, every time.",
+    "The row length is the rows plus two times first minus one, so the rows are the short side."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 0.8,
+   "lines": [
+    "Now go backwards. Thirty is one by thirty, two by fifteen, three by ten, five by six.",
+    "Each pair is odd times even, so each one builds a staircase. One by thirty is fifteen alone, so skip it!",
+    "The odd side of each pair is an odd divisor of our number, and each odd divisor makes one pair.",
+    "So count a number's odd divisors, then take away one. That's how many runs it has."
+   ]
+  },
+  {
+   "id": "sol1-shape",
+   "hold": 0.5,
+   "lines": [
+    "We want exactly one run, so exactly two odd divisors.",
+    "Divide out every two. Twelve becomes three. Call what's left the odd part. It holds all the odd divisors.",
+    "Only a prime has exactly two divisors, one and itself. So the odd part must be an odd prime."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Start at three and keep doubling: three, six, twelve, twenty-four, forty-eight. That makes five.",
+    "From five: five, ten, twenty, forty. That makes four.",
+    "From seven: seven, fourteen, twenty-eight. From eleven: eleven, twenty-two, forty-four. Three each.",
+    "Thirteen, seventeen, nineteen and twenty-three can double only once. Two each makes eight.",
+    "Doubling twenty-nine is already too big. So these last primes count once each.",
+    "Twenty-nine, thirty-one, thirty-seven, forty-one, forty-three, forty-seven. That makes six.",
+    "Five plus four plus three plus three plus eight plus six makes…",
+    "Twenty-nine numbers!",
+    "That's choice D."
+   ]
+  },
+  {
+   "id": "sol2-middle",
+   "chapter": "Solution 2: middle number",
+   "hold": 0.8,
+   "lines": [
+    "Second way: a middle number. Four plus five plus six is three times its middle, five.",
+    "So pick an odd divisor of fifteen, like three. Put down three fives, then spread them out.",
+    "Now try the divisor fifteen. Fifteen ones, spread around one, run from negative six to eight.",
+    "Negative six up through six cancel to zero. What's left is seven plus eight!",
+    "Every run fits. If there's no middle number, like in seven plus eight, stretch it down through zero.",
+    "So runs match the odd divisors bigger than one. For one run, the odd part has to be prime.",
+    "This time, count by doublings. There are fourteen odd primes up to fifty.",
+    "Double them all: eight stay in range. Double again: four stay. Then two, and then one.",
+    "Fourteen plus eight plus four plus two plus one. Twenty-nine again! It's a great way to check a long list."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, twenty-three, stops at the prime twenty-three and forgets the six primes from twenty-nine to forty-seven.",
+    "Choice B, twenty-five, is what you'd get if you counted every odd number.",
+    "But fifteen is odd and has three runs. And six is even with one run: one plus two plus three.",
+    "Choice C, twenty-eight, is what you'd get if you left out the last prime, forty-seven.",
+    "Choice E, thirty, counts the number one. But one has just one odd divisor, so it has zero runs."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! How many numbers from fifty-one to seventy have exactly one run?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "One run, so the odd part is prime. First, the odd primes: fifty-three, fifty-nine, sixty-one, sixty-seven.",
+    "Now divide the twos out of each even number. Fifty-two leaves thirteen, and fifty-six leaves seven.",
+    "Fifty-eight leaves twenty-nine, sixty-two leaves thirty-one, and sixty-eight leaves seventeen.",
+    "Sixty-four leaves one: zero runs. The other evens leave a number that isn't prime. That makes…",
+    "Nine numbers! Did you get it?"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "Here's the big idea: count the odd divisors, take away one, and you know the number of runs.",
+    "One run means an odd prime, doubled as often as you like. Keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Seven plus eight. Four plus five plus six. And one plus two plus three plus four plus five.": "7 + 8. 4 + 5 + 6. And 1 + 2 + 3 + 4 + 5.",
+  "For every run, the row length is two times the first number, plus the rows minus one.": "For every run, the row length is 2 times the first number, plus the rows minus 1.",
+  "So rows plus row length is an even number minus one. That's odd!": "So rows plus row length is an even number minus 1. That's odd!",
+  "The row length is the rows plus two times first minus one, so the rows are the short side.": "The row length is the rows plus 2 times first minus 1, so the rows are the short side.",
+  "Now go backwards. Thirty is one by thirty, two by fifteen, three by ten, five by six.": "Now go backwards. 30 is 1 by 30, 2 by 15, 3 by 10, 5 by 6.",
+  "Each pair is odd times even, so each one builds a staircase. One by thirty is fifteen alone, so skip it!": "Each pair is odd times even, so each one builds a staircase. 1 by 30 is 15 alone, so skip it!",
+  "So count a number's odd divisors, then take away one. That's how many runs it has.": "So count a number's odd divisors, then take away 1. That's how many runs it has.",
+  "Now try the divisor fifteen. Fifteen ones, spread around one, run from negative six to eight.": "Now try the divisor 15. 15 ones, spread around 1, run from negative 6 to 8.",
+  "Negative six up through six cancel to zero. What's left is seven plus eight!": "Negative 6 up through 6 cancel to zero. What's left is 7 + 8!",
+  "Every run fits. If there's no middle number, like in seven plus eight, stretch it down through zero.": "Every run fits. If there's no middle number, like in 7 plus 8, stretch it down through zero.",
+  "Here's the big idea: count the odd divisors, take away one, and you know the number of runs.": "Here's the big idea: count the odd divisors, take away 1, and you know the number of runs.",
+  "Three plus four plus five makes twelve. Can any other counting numbers in a row do it?": "3 + 4 + 5 = 12. Can any other counting numbers in a row do it?",
+  "Here's the question. For how many integers n from one to fifty is there exactly one way": "Here's the question. For how many integers n from 1 to 50 is there exactly one way",
+  "Five plus four plus three plus three plus eight plus six makes…": "5 + 4 + 3 + 3 + 8 + 6 makes…",
+  "So runs match the odd divisors bigger than one. For one run, the odd part has to be prime.": "So runs match the odd divisors bigger than 1. For one run, the odd part has to be prime.",
+  "Fourteen plus eight plus four plus two plus one. Twenty-nine again! It's a great way to check a long list.": "14 + 8 + 4 + 2 + 1. 29 again! It's a great way to check a long list.",
+  "But fifteen is odd and has three runs. And six is even with one run: one plus two plus three.": "But 15 is odd and has 3 runs. And 6 is even with one run: 1 + 2 + 3.",
+  "Choice E, thirty, counts the number one. But one has just one odd divisor, so it has zero runs.": "Choice E, 30, counts the number 1. But 1 has just one odd divisor, so it has zero runs.",
+  "Sixty-four leaves one: zero runs. The other evens leave a number that isn't prime. That makes…": "64 leaves 1: zero runs. The other evens leave a number that isn't prime. That makes…"
+ }
+}

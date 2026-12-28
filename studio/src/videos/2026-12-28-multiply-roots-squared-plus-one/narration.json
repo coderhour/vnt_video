@@ -1,0 +1,198 @@
+{
+ "title": "Multiply (r²+1) for All 3 Hidden Roots | AMC 10 Polynomials",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three numbers are locked inside one equation.": "3 numbers are locked inside one equation.",
+  "Let r one, r two and r three be the three roots of this polynomial.": "Let r₁, r₂ and r₃ be the three roots of this polynomial.",
+  "x cubed, minus two x squared, plus three x, minus five.": "P(x) = x³ − 2x² + 3x − 5",
+  "What is r one squared plus one, times r two squared plus one, times r three squared plus one?": "What is (r₁² + 1)(r₂² + 1)(r₃² + 1)?",
+  "Is it thirteen, seventeen, eighteen, twenty-five, or twenty-nine?": "Is it 13, 17, 18, 25, or 29?",
+  "Square each root and add one. Then multiply all three results.": "Square each root and add 1. Then multiply all three results.",
+  "Vieta's formulas: a plus b plus c is two, the opposite of minus two.": "Vieta's formulas: a + b + c = 2, the opposite of −2.",
+  "The pair products, a b plus b c plus c a, add to three.": "The pair products: ab + bc + ca = 3.",
+  "And the product a b c is five, the opposite of minus five.": "And the product abc = 5, the opposite of −5.",
+  "But our brackets use squares. So let's find the same three facts for a squared, b squared and c squared.": "But our brackets use squares. So let's find the same three facts for a², b² and c².",
+  "Square the sum. a plus b plus c, squared, is the sum of squares plus two times the pair products.": "Square the sum: (a + b + c)² = (a² + b² + c²) + 2(ab + bc + ca).",
+  "So four equals the sum of squares plus six. The sum of squares is minus two!": "So 4 = (sum of squares) + 6. The sum of squares is −2!",
+  "Now square the pair products. Each cross term, like a b times b c, is a b c times one root.": "Now square the pair products. Each cross term, like ab × bc, is abc × one root.",
+  "So nine equals the squared pairs plus two times five times two, which is twenty.": "So 9 = (squared pairs) + 2 × 5 × 2, which is 20.",
+  "Nine minus twenty is minus eleven. That's what the squared pairs add to.": "9 − 20 = −11. That's what the squared pairs add to.",
+  "Last, a squared b squared c squared is a b c, squared. That's twenty-five.": "Last, a²b²c² = (abc)². That's 25.",
+  "Now multiply out the three brackets. From each one, take its square or its one.": "Now multiply out the three brackets. From each one, take its square or its 1.",
+  "Taking all three squares gives a squared b squared c squared, which is twenty-five.": "Taking all three squares gives a²b²c², which is 25.",
+  "Taking two squares and a one gives the squared pairs, minus eleven.": "Taking two squares and a 1 gives the squared pairs, −11.",
+  "One square and two ones give the squares, minus two. Three ones give one.": "One square and two 1s give the squares, −2. Three 1s give 1.",
+  "Twenty-five, minus eleven, minus two, plus one is thirteen. That's choice A!": "25 − 11 − 2 + 1 = 13. That's choice A!",
+  "Second way: use the number i, where i squared is minus one.": "Second way: use the number i, where i² = −1.",
+  "Multiply a minus i by a plus i. You get a squared minus i squared, which is a squared plus one!": "(a − i)(a + i) = a² − i², which is a² + 1!",
+  "So our product is really six brackets: three minus brackets and three plus brackets.": "So our product is really 6 brackets: 3 minus brackets and 3 plus brackets.",
+  "The cubic, P of x, factors as x minus a, times x minus b, times x minus c.": "The cubic factors: P(x) = (x − a)(x − b)(x − c).",
+  "Plug in x equals i. Each bracket, like i minus a, is the negative of a minus i.": "Plug in x = i. Each bracket, like (i − a), is −(a − i).",
+  "Three minus signs multiply to a minus. So the minus brackets multiply to the negative of P of i.": "Three minus signs multiply to a minus. So the minus brackets multiply to −P(i).",
+  "The same way, the plus brackets multiply to the negative of P of minus i.": "The same way, the plus brackets multiply to −P(−i).",
+  "Those two minus signs cancel. So our product is P of i, times P of minus i.": "Those two minus signs cancel. So our product is P(i) × P(−i).",
+  "Now plug in. i cubed is i squared times i, so it's minus i.": "Now plug in. i³ = i² × i, so it's −i.",
+  "P of i is minus i, plus two, plus three i, minus five. That's minus three plus two i.": "P(i) = −i + 2 + 3i − 5. That's −3 + 2i.",
+  "For minus i, only the odd powers flip sign. So we get minus three MINUS two i.": "For −i, only the odd powers flip sign. So P(−i) = −3 − 2i.",
+  "Minus three, squared, minus two i, squared, is nine plus four. Thirteen again!": "(−3)² − (2i)² = 9 + 4. 13 again!",
+  "When would you pick this? When every bracket is a square plus one, and you know the number i.": "When would you pick this? When every bracket is a square plus 1, and you know i.",
+  "Choice B, seventeen, is what you'd get if the squares added to plus two instead of minus two.": "Choice B, 17, is what you'd get if the squares added to +2 instead of −2.",
+  "Choice C, eighteen, is what you'd get by forgetting the x cubed term: nine plus nine.": "Choice C, 18, is what you'd get by forgetting the x³ term: 9 + 9.",
+  "Choice D, twenty-five, is what you'd get by taking i cubed to be positive i. Then it's nine plus sixteen.": "Choice D, 25, is what you'd get if i³ were +i: 9 + 16.",
+  "Choice E, twenty-nine, forgets the minus two x squared term: twenty-five plus four.": "Choice E, 29, forgets the −2x² term: 25 + 4.",
+  "Your turn! The cubic x cubed, minus x squared, plus two x, minus three, has roots a, b and c.": "Your turn! The cubic x³ − x² + 2x − 3 has roots a, b and c.",
+  "Find a squared plus one, times b squared plus one, times c squared plus one.": "Find (a² + 1)(b² + 1)(c² + 1).",
+  "Vieta: the sum is one, the pair products add to two, and the product is three.": "Vieta: the sum is 1, the pair products add to 2, and the product is 3.",
+  "Sum of squares: one minus four is minus three. Squared pairs: four minus six is minus two.": "Sum of squares: 1 − 4 = −3. Squared pairs: 4 − 6 = −2.",
+  "Last, a b c, squared, is three squared, which is nine.": "And a²b²c² = 3², which is 9.",
+  "Nine, minus two, minus three, plus one. The answer is five!": "9 − 2 − 3 + 1. The answer is 5!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Three numbers are locked inside one equation.",
+    "Can you still multiply three brackets built from them?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Let r one, r two and r three be the three roots of this polynomial.",
+    "x cubed, minus two x squared, plus three x, minus five.",
+    "What is r one squared plus one, times r two squared plus one, times r three squared plus one?",
+    "Is it thirteen, seventeen, eighteen, twenty-five, or twenty-nine?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Let's call the three roots a, b and c. It's less to write.",
+    "Square each root and add one. Then multiply all three results.",
+    "One root is a messy decimal, and the other two are complex. So we won't hunt for them.",
+    "We'll get the product from the numbers in the equation alone."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-vieta",
+   "chapter": "Solution 1: Vieta for the squares",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's collect what the equation tells us for free.",
+    "Vieta's formulas: a plus b plus c is two, the opposite of minus two.",
+    "The pair products, a b plus b c plus c a, add to three.",
+    "And the product a b c is five, the opposite of minus five."
+   ]
+  },
+  {
+   "id": "sol1-squares",
+   "hold": 0.6,
+   "lines": [
+    "But our brackets use squares. So let's find the same three facts for a squared, b squared and c squared.",
+    "Square the sum. a plus b plus c, squared, is the sum of squares plus two times the pair products.",
+    "So four equals the sum of squares plus six. The sum of squares is minus two!",
+    "Negative? That's fine. Complex numbers can square to negatives.",
+    "Now square the pair products. Each cross term, like a b times b c, is a b c times one root.",
+    "So nine equals the squared pairs plus two times five times two, which is twenty.",
+    "Nine minus twenty is minus eleven. That's what the squared pairs add to.",
+    "Last, a squared b squared c squared is a b c, squared. That's twenty-five."
+   ]
+  },
+  {
+   "id": "sol1-combine",
+   "hold": 1.0,
+   "lines": [
+    "Now multiply out the three brackets. From each one, take its square or its one.",
+    "Taking all three squares gives a squared b squared c squared, which is twenty-five.",
+    "Taking two squares and a one gives the squared pairs, minus eleven.",
+    "One square and two ones give the squares, minus two. Three ones give one.",
+    "Twenty-five, minus eleven, minus two, plus one is thirteen. That's choice A!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: plug in i",
+   "hold": 1.0,
+   "lines": [
+    "Second way: use the number i, where i squared is minus one.",
+    "Multiply a minus i by a plus i. You get a squared minus i squared, which is a squared plus one!",
+    "So our product is really six brackets: three minus brackets and three plus brackets.",
+    "The cubic, P of x, factors as x minus a, times x minus b, times x minus c.",
+    "Plug in x equals i. Each bracket, like i minus a, is the negative of a minus i.",
+    "Three minus signs multiply to a minus. So the minus brackets multiply to the negative of P of i.",
+    "The same way, the plus brackets multiply to the negative of P of minus i.",
+    "Those two minus signs cancel. So our product is P of i, times P of minus i.",
+    "Now plug in. i cubed is i squared times i, so it's minus i.",
+    "P of i is minus i, plus two, plus three i, minus five. That's minus three plus two i.",
+    "For minus i, only the odd powers flip sign. So we get minus three MINUS two i.",
+    "Minus three, squared, minus two i, squared, is nine plus four. Thirteen again!",
+    "When would you pick this? When every bracket is a square plus one, and you know the number i."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice B, seventeen, is what you'd get if the squares added to plus two instead of minus two.",
+    "The other three choices come from slips while plugging in the number i.",
+    "Choice C, eighteen, is what you'd get by forgetting the x cubed term: nine plus nine.",
+    "Choice D, twenty-five, is what you'd get by taking i cubed to be positive i. Then it's nine plus sixteen.",
+    "Choice E, twenty-nine, forgets the minus two x squared term: twenty-five plus four.",
+    "So write all four terms of P first, and then plug in."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a new cubic",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The cubic x cubed, minus x squared, plus two x, minus three, has roots a, b and c.",
+    "Find a squared plus one, times b squared plus one, times c squared plus one."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "New cubic: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Vieta: the sum is one, the pair products add to two, and the product is three.",
+    "Sum of squares: one minus four is minus three. Squared pairs: four minus six is minus two.",
+    "Last, a b c, squared, is three squared, which is nine.",
+    "Nine, minus two, minus three, plus one. The answer is five!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: multiply out, and only the three numbers Vieta gave us are left.",
+    "So you never need the roots themselves, even complex ones.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

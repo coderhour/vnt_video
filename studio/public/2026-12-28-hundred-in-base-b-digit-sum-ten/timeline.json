@@ -1,0 +1,529 @@
+{
+ "fps": 30,
+ "durationInFrames": 12569,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 209,
+   "lines": [
+    {
+     "text": "In base sixteen, the digits of one hundred add to ten.",
+     "caption": "In base 16, the digits of 100 add to 10.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/db9b4d3a91b00dd3.wav",
+     "from": 0,
+     "frames": 116
+    },
+    {
+     "text": "Which other bases do that?",
+     "caption": "Which other bases do that?",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/beb5b0bd23464ff8.wav",
+     "from": 126,
+     "frames": 51
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 209,
+   "frames": 804,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 10-style puzzle: for how many integers b, from two to one hundred,",
+     "caption": "Today's AMC 10-style puzzle: for how many integers b, from 2 to 100,",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/d181bf0962ff8a25.wav",
+     "from": 75,
+     "frames": 180
+    },
+    {
+     "text": "do the digits of one hundred, written in base b, add up to ten?",
+     "caption": "do the digits of 100, written in base b, add up to 10?",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0e8e1fb8d40a4575.wav",
+     "from": 264,
+     "frames": 131
+    },
+    {
+     "text": "Choice A: six. Choice B: seven. Choice C: eight. Choice D: ten. Choice E: twelve.",
+     "caption": "Choice A: 6. Choice B: 7. Choice C: 8. Choice D: 10. Choice E: 12.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/d82866ff90f02e27.wav",
+     "from": 405,
+     "frames": 351
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1013,
+   "frames": 695,
+   "lines": [
+    {
+     "text": "In base b, each place is worth b times the place to its right. Every digit is less than b.",
+     "caption": "In base b, each place is worth b times the place to its right. Every digit is less than b.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/c6ec4269064e5dcf.wav",
+     "from": 0,
+     "frames": 210
+    },
+    {
+     "text": "A digit can be big. In base twenty, fifteen is one single digit. We draw it in a box.",
+     "caption": "A digit can be big. In base 20, 15 is one single digit. We draw it in a box.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/4556089ff25a3f62.wav",
+     "from": 221,
+     "frames": 210
+    },
+    {
+     "text": "Our goal: count every base, from two to one hundred, where the digits of one hundred add up to ten.",
+     "caption": "Our goal: count every base, from 2 to 100, where the digits of 100 add up to 10.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/9a5fc6d95071c819.wav",
+     "from": 441,
+     "frames": 216
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1708,
+   "frames": 279,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 105
+    }
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "kind": "scene",
+   "chapter": "Solution 1: sort by digit count",
+   "from": 1987,
+   "frames": 974,
+   "lines": [
+    {
+     "text": "Welcome back! Let's sort the bases by how many digits one hundred gets.",
+     "caption": "Welcome back! Let's sort the bases by how many digits 100 gets.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/335de2c21c362f98.wav",
+     "from": 0,
+     "frames": 147
+    },
+    {
+     "text": "Ten squared is one hundred. So from base eleven to base one hundred, there are exactly two digits.",
+     "caption": "10\u00b2 = 100. So from base 11 to base 100, there are exactly 2 digits.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/15cb05de351b05f8.wav",
+     "from": 156,
+     "frames": 222
+    },
+    {
+     "text": "Call them a and c. Then one hundred is a times b, plus c.",
+     "caption": "Call them a and c. Then 100 is a \u00d7 b + c.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/34f1921d813fba33.wav",
+     "from": 388,
+     "frames": 165
+    },
+    {
+     "text": "Now subtract the digit sum, a plus c, which should be ten.",
+     "caption": "Now subtract the digit sum, a + c, which should be 10.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/8301dadfdca65563.wav",
+     "from": 563,
+     "frames": 132
+    },
+    {
+     "text": "The c cancels out. So ninety is a times b, minus a. That's a times b minus one.",
+     "caption": "The c cancels out. So 90 is a \u00d7 b \u2212 a. That's a \u00d7 (b \u2212 1).",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/31a193372696dfec.wav",
+     "from": 705,
+     "frames": 231
+    }
+   ]
+  },
+  {
+   "id": "sol1-divisors",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2961,
+   "frames": 1836,
+   "lines": [
+    {
+     "text": "So b minus one divides ninety, which is two times three times three times five.",
+     "caption": "So b \u2212 1 divides 90, which is 2 \u00d7 3 \u00d7 3 \u00d7 5.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/93453c55172d529e.wav",
+     "from": 0,
+     "frames": 183
+    },
+    {
+     "text": "Its divisors: one, two, three, five, six, nine, ten, fifteen, eighteen, thirty, forty-five and ninety.",
+     "caption": "Its divisors: 1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45 and 90.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/1e89fca704ae29bf.wav",
+     "from": 193,
+     "frames": 438
+    },
+    {
+     "text": "Here b is at least eleven, so b minus one is at least ten. That leaves six divisors.",
+     "caption": "Here b is at least 11, so b \u2212 1 is at least 10. That leaves 6 divisors.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/87e5e295a9338398.wav",
+     "from": 641,
+     "frames": 216
+    },
+    {
+     "text": "For each one, a is ninety divided by b minus one. Then c is ten minus a.",
+     "caption": "For each one, a is 90 \u00f7 (b \u2212 1). Then c is 10 \u2212 a.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/63d2fe8c39ce53f5.wav",
+     "from": 866,
+     "frames": 220
+    },
+    {
+     "text": "Base eleven gives nine and one. Base sixteen gives six and four. Base nineteen gives five and five.",
+     "caption": "Base 11 gives 9 and 1. Base 16 gives 6 and 4. Base 19 gives 5 and 5.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/726af8ffcd2c18e0.wav",
+     "from": 1097,
+     "frames": 273
+    },
+    {
+     "text": "Base thirty-one gives three and seven. Base forty-six gives two and eight. Base ninety-one gives one and nine.",
+     "caption": "Base 31 gives 3 and 7. Base 46 gives 2 and 8. Base 91 gives 1 and 9.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/6fda98aa8bff2126.wav",
+     "from": 1379,
+     "frames": 252
+    },
+    {
+     "text": "Every digit is less than its base. That's six bases so far!",
+     "caption": "Every digit is less than its base. That's 6 bases so far!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/4867cb185b07a7bf.wav",
+     "from": 1641,
+     "frames": 147
+    }
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4797,
+   "frames": 3028,
+   "lines": [
+    {
+     "text": "Now the small bases, ten and below. Here one hundred has three digits or more.",
+     "caption": "Now the small bases, 10 and below. Here 100 has 3 digits or more.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/b54c83be8694480b.wav",
+     "from": 0,
+     "frames": 204
+    },
+    {
+     "text": "Here's the trick. A bundle of b is a group of b minus one, plus one extra.",
+     "caption": "Here's the trick. A bundle of b is a group of b \u2212 1, plus 1 extra.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/41034fcb4b3f23b8.wav",
+     "from": 214,
+     "frames": 170
+    },
+    {
+     "text": "Bigger places work too. b squared minus one is b minus one, times b plus one.",
+     "caption": "Bigger places work too. b\u00b2 \u2212 1 is (b \u2212 1) \u00d7 (b + 1).",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/d98e1acb663fd50f.wav",
+     "from": 394,
+     "frames": 231
+    },
+    {
+     "text": "Multiply by b again, and that one extra becomes b. So there's one extra once more.",
+     "caption": "Multiply by b again, and that 1 extra becomes b. So there's 1 extra once more.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/03581eb2755756bf.wav",
+     "from": 635,
+     "frames": 206
+    },
+    {
+     "text": "So every place is worth a multiple of b minus one, plus one.",
+     "caption": "So every place is worth a multiple of b \u2212 1, plus 1.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/971eff7524146f98.wav",
+     "from": 851,
+     "frames": 132
+    },
+    {
+     "text": "A digit three in a place means three copies, so three extra ones.",
+     "caption": "A digit 3 in a place means 3 copies, so 3 extra ones.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/7c98914c7e17540a.wav",
+     "from": 994,
+     "frames": 142
+    },
+    {
+     "text": "So one hundred is a multiple of b minus one, plus the digit sum. Again, b minus one must divide ninety.",
+     "caption": "So 100 is a multiple of b \u2212 1, plus the digit sum. Again, b \u2212 1 must divide 90.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/3cc72acbbdbfb355.wav",
+     "from": 1145,
+     "frames": 249
+    },
+    {
+     "text": "Now b minus one is at most nine. That gives bases two, three, four, six, seven and ten.",
+     "caption": "Now b \u2212 1 is at most 9. That gives bases 2, 3, 4, 6, 7 and 10.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0b374a1f8534e897.wav",
+     "from": 1405,
+     "frames": 270
+    },
+    {
+     "text": "Base two: one, one, zero, zero, one, zero, zero. The sum is three. No.",
+     "caption": "Base 2: 1, 1, 0, 0, 1, 0, 0. The sum is 3. No.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/d24b94fc6d1c32fd.wav",
+     "from": 1685,
+     "frames": 248
+    },
+    {
+     "text": "Base three: one, zero, two, zero, one. Base four: one, two, one, zero. Both sums are four. No.",
+     "caption": "Base 3: 1, 0, 2, 0, 1. Base 4: 1, 2, 1, 0. Both sums are 4. No.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/45c49d24f93ae6ba.wav",
+     "from": 1943,
+     "frames": 300
+    },
+    {
+     "text": "Base six: two, four, four. That's ten. Yes!",
+     "caption": "Base 6: 2, 4, 4. That's 10. Yes!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0d1f7b391b630f4d.wav",
+     "from": 2253,
+     "frames": 185
+    },
+    {
+     "text": "Base seven: two, zero, two. That's four. Base ten: one, zero, zero. That's one. No.",
+     "caption": "Base 7: 2, 0, 2. That's 4. Base 10: 1, 0, 0. That's 1. No.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/b261e30adb3797ac.wav",
+     "from": 2448,
+     "frames": 316
+    },
+    {
+     "text": "One small one plus six big ones. The answer is <short pause> seven! That's choice B.",
+     "caption": "1 small one plus 6 big ones. The answer is 7! That's choice B.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/3ff65340cafde544.wav",
+     "from": 2774,
+     "frames": 207
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: the remainder rule",
+   "from": 7825,
+   "frames": 1377,
+   "lines": [
+    {
+     "text": "Here's a faster way. In base ten, you may know the trick called casting out nines.",
+     "caption": "Here's a faster way. In base 10, you may know the trick called casting out nines.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/917c1bc77d3e97ee.wav",
+     "from": 0,
+     "frames": 172
+    },
+    {
+     "text": "Take two hundred forty-eight. Its digit sum is fourteen. Divide each by nine, and both leave five.",
+     "caption": "Take 248. Its digit sum is 14. Divide each by 9, and both leave 5.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/63cea21402a3106d.wav",
+     "from": 182,
+     "frames": 213
+    },
+    {
+     "text": "It works because ten, a hundred and a thousand are each a multiple of nine, plus one.",
+     "caption": "It works because 10, 100 and 1000 are each a multiple of 9, plus 1.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0b56e191430ee202.wav",
+     "from": 405,
+     "frames": 184
+    },
+    {
+     "text": "In base b, use b minus one instead. It divides ninety, so all twelve candidates come in one list.",
+     "caption": "In base b, use b \u2212 1 instead. It divides 90, so all 12 candidates come in one list.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/d8cde28e45d034b5.wav",
+     "from": 599,
+     "frames": 205
+    },
+    {
+     "text": "But the rule is needed, not enough. Base ten gives one, zero, zero. That's only one!",
+     "caption": "But the rule is needed, not enough. Base 10 gives 1, 0, 0. That's only 1!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/21885811dcf89c5d.wav",
+     "from": 814,
+     "frames": 190
+    },
+    {
+     "text": "Check all twelve, and exactly seven pass. Seven again!",
+     "caption": "Check all 12, and exactly 7 pass. 7 again!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0d9251c2f2980f2a.wav",
+     "from": 1014,
+     "frames": 139
+    },
+    {
+     "text": "When would you pick this way? When the base is unknown, but the digit sum is given.",
+     "caption": "When would you pick this way? When the base is unknown, but the digit sum is given.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/4d19bcc90fc80a46.wav",
+     "from": 1163,
+     "frames": 166
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 9202,
+   "frames": 952,
+   "lines": [
+    {
+     "text": "Choice A, six, is what you'd get if you only checked the two-digit bases. That misses base six!",
+     "caption": "Choice A, 6, is what you'd get if you only checked the two-digit bases. That misses base 6!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0ade26b9c2c3ef4d.wav",
+     "from": 0,
+     "frames": 223
+    },
+    {
+     "text": "Choice C, eight, is what you'd get if you also counted base ten, with digits ten and zero.",
+     "caption": "Choice C, 8, is what you'd get if you also counted base 10, with digits 10 and 0.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/e39f2c4feb3c19ec.wav",
+     "from": 232,
+     "frames": 191
+    },
+    {
+     "text": "But ten isn't a digit in base ten. The digits there stop at nine!",
+     "caption": "But 10 isn't a digit in base 10. The digits there stop at 9!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/808d6269c7a7d7f7.wav",
+     "from": 433,
+     "frames": 149
+    },
+    {
+     "text": "Choice D, ten, is the digit sum itself, not the number of bases.",
+     "caption": "Choice D, 10, is the digit sum itself, not the number of bases.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/06efbc824da6ccaf.wav",
+     "from": 592,
+     "frames": 153
+    },
+    {
+     "text": "Choice E, twelve, counts every base on the list without checking the digit sums.",
+     "caption": "Choice E, 12, counts every base on the list without checking the digit sums.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/5821de58e387aa3b.wav",
+     "from": 756,
+     "frames": 149
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: 50",
+   "from": 10154,
+   "frames": 439,
+   "lines": [
+    {
+     "text": "Your turn! For how many bases b, from two to fifty, is the digit sum of fifty equal to six?",
+     "caption": "Your turn! For how many bases b, from 2 to 50, is the digit sum of 50 equal to 6?",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/b7557873f3e7d59e.wav",
+     "from": 0,
+     "frames": 232
+    },
+    {
+     "text": "Hint: fifty minus six is forty-four, which is four times eleven.",
+     "caption": "Hint: 50 \u2212 6 is 44, which is 4 \u00d7 11.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/bf528fe95d9b1b99.wav",
+     "from": 242,
+     "frames": 158
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 10593,
+   "frames": 229,
+   "lines": [
+    {
+     "text": "Pause the video and give it a go!",
+     "caption": "Pause the video and give it a go!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/aeb44623cef87e42.wav",
+     "from": 0,
+     "frames": 55
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "50: the answer",
+   "from": 10822,
+   "frames": 1296,
+   "lines": [
+    {
+     "text": "Forty-four has divisors one, two, four, eleven, twenty-two and forty-four. So test bases two, three, five, twelve, twenty-three and forty-five.",
+     "caption": "44 has divisors 1, 2, 4, 11, 22 and 44. So test bases 2, 3, 5, 12, 23 and 45.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0c51ffd87307a524.wav",
+     "from": 0,
+     "frames": 412
+    },
+    {
+     "text": "Base two: one, one, zero, zero, one, zero. That's three. Base five: two, zero, zero. That's two. No.",
+     "caption": "Base 2: 1, 1, 0, 0, 1, 0. That's 3. Base 5: 2, 0, 0. That's 2. No.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/4325040a1bb44f4f.wav",
+     "from": 422,
+     "frames": 281
+    },
+    {
+     "text": "Base three: one, two, one, two. That's six. Yes!",
+     "caption": "Base 3: 1, 2, 1, 2. That's 6. Yes!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/0be9d840c809ff62.wav",
+     "from": 713,
+     "frames": 165
+    },
+    {
+     "text": "Base twelve: four, two. Base twenty-three: two, four. Base forty-five: one, five. All make six!",
+     "caption": "Base 12: 4, 2. Base 23: 2, 4. Base 45: 1, 5. All make 6!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/e626fe3b7e4941be.wav",
+     "from": 888,
+     "frames": 258
+    },
+    {
+     "text": "So the answer is <short pause> four!",
+     "caption": "So the answer is 4!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/f93f8c13164e65be.wav",
+     "from": 1156,
+     "frames": 80
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 12118,
+   "frames": 451,
+   "lines": [
+    {
+     "text": "A number and its base-b digit sum leave the same remainder when divided by b minus one.",
+     "caption": "A number and its base-b digit sum leave the same remainder when divided by b \u2212 1.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/1ce20f846687edf1.wav",
+     "from": 0,
+     "frames": 196
+    },
+    {
+     "text": "That gives a short list. Then check each base on it.",
+     "caption": "That gives a short list. Then check each base on it.",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/9baea51226579914.wav",
+     "from": 205,
+     "frames": 92
+    },
+    {
+     "text": "Keep exploring, and see you soon!",
+     "caption": "Keep exploring, and see you soon!",
+     "file": "2026-12-28-hundred-in-base-b-digit-sum-ten/audio/c3a7ca28465e3b68.wav",
+     "from": 307,
+     "frames": 61
+    }
+   ]
+  }
+ ]
+}

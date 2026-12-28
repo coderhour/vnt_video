@@ -1,0 +1,195 @@
+{
+ "title": "Count the Pairs: 77 Divides x² − y²",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Nine squared minus two squared is exactly seventy-seven. Remember that pair!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's today's AMC 10-style question.",
+    "Pick whole numbers x and y, each from zero to seventy-six.",
+    "For how many ordered pairs is x squared minus y squared divisible by seventy-seven?",
+    "Choice A: one hundred fifty-four. B: two hundred thirty-one. C: two hundred seventy-three.",
+    "Choice D: two hundred ninety-nine. E: four hundred sixty-two."
+   ]
+  },
+  {
+   "id": "name",
+   "lines": [
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Ordered means x is nine, y is two is a different pair from x is two, y is nine.",
+    "Zero and negative multiples count too, so x and y may be equal, and y may be bigger.",
+    "Seventy-seven times seventy-seven makes five thousand nine hundred twenty-nine pairs to sort."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: split 77",
+   "lines": [
+    "Check every pair by hand? No thanks. Seventy-seven is seven times eleven, and they share no factor.",
+    "So a number is divisible by seventy-seven exactly when it's divisible by seven AND by eleven.",
+    "Next, only remainders matter. Add seven to x, and x squared grows by a multiple of seven."
+   ]
+  },
+  {
+   "id": "sol1-seven",
+   "lines": [
+    "Start with seven. Notice that x squared minus y squared is x minus y, times x plus y.",
+    "Seven is prime. If it divides a product, it must divide at least one of the two factors.",
+    "If seven divides x minus y, the remainders are the same: seven cells on our remainder grid.",
+    "If seven divides x plus y, the remainders are opposites: they add up to seven, or both are zero.",
+    "One goes with six, two with five, and so on: six new cells. We already have zero with zero.",
+    "Seven plus six: thirteen good cells out of forty-nine."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-eleven",
+   "lines": [
+    "Now eleven. It's prime too, so the same idea works.",
+    "Same remainder: eleven cells. Opposite remainders, like one and ten: ten new cells.",
+    "Eleven plus ten: twenty-one good cells out of one hundred twenty-one."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-glue",
+   "lines": [
+    "Now glue them together. Each number has a remainder by seven and a remainder by eleven.",
+    "From zero to seventy-six, every combination of those two remainders appears exactly once.",
+    "Why? Numbers sharing both would differ by a multiple of seventy-seven. They're too close for that!",
+    "So any good seven-cell can team up with any good eleven-cell. Each team makes exactly one pair.",
+    "Thirteen times twenty-one is <short pause> two hundred seventy-three. The answer is C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-mix",
+   "chapter": "Solution 2: find the partners",
+   "lines": [
+    "Here's a second way: fix x, and hunt for its partners y.",
+    "Take x equals two. By seven, y has the same remainder, two, or the opposite, five.",
+    "By eleven, y has the same remainder, two, or the opposite, nine.",
+    "Two choices times two choices makes four mixes. Each mix is exactly one y.",
+    "Same and same gives y equals two. Opposite and opposite gives seventy-five.",
+    "But the mixed ones work as well: nine and sixty-eight!",
+    "Nine and two! That's our pair from the start: same by seven, opposite by eleven."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "lines": [
+    "Now sort all seventy-seven values of x. First, x equals zero pairs only with zero: one pair.",
+    "Ten values are multiples of seven only. By seven, zero is its own opposite.",
+    "So those ten have just two partners each: twenty pairs.",
+    "Six values are multiples of eleven only. Same reason, two partners each: twelve pairs.",
+    "That leaves sixty values with four partners each: two hundred forty pairs.",
+    "Two hundred forty, plus twenty, plus twelve, plus one: two hundred seventy-three again!",
+    "When would you pick this way? When you want to see the actual pairs, or double-check."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, one hundred fifty-four, is what you'd get with two partners for every x: itself and its opposite.",
+    "That misses the mixed partners, like nine and two.",
+    "Choice B, two hundred thirty-one, is what you'd get with three partners for every x. No x has exactly three.",
+    "Choice D, two hundred ninety-nine, is thirteen times twenty-three. Where would twenty-three come from? One, plus eleven times two.",
+    "But by eleven, only ten remainders aren't zero. One, plus ten times two, is twenty-one.",
+    "Choice E, four hundred sixty-two, is what you'd get with six partners for every x. Four is the most."
+   ],
+   "hold": 0.5
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now x and y each go from zero to fourteen.",
+    "How many ordered pairs make x squared minus y squared divisible by fifteen?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-sol",
+   "lines": [
+    "Fifteen is three times five, and both are prime.",
+    "By three: three same, plus two opposite. That's five good cells.",
+    "By five: five same, plus four opposite. That's nine good cells.",
+    "Five times nine: forty-five pairs!"
+   ],
+   "hold": 1
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Big divisor? Split it into parts with no common factor. Count good remainders, then multiply.",
+    "And remember nine and two: a pair can match by seven and be opposite by eleven.",
+    "Keep exploring, and I'll see you next time!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "Nine squared minus two squared is exactly seventy-seven. Remember that pair!": "9² − 2² is exactly 77. Remember that pair!",
+  "Pick whole numbers x and y, each from zero to seventy-six.": "Pick whole numbers x and y, each from 0 to 76.",
+  "For how many ordered pairs is x squared minus y squared divisible by seventy-seven?": "For how many ordered pairs is x² − y² divisible by 77?",
+  "Ordered means x is nine, y is two is a different pair from x is two, y is nine.": "Ordered means (9, 2) is a different pair from (2, 9).",
+  "Zero and negative multiples count too, so x and y may be equal, and y may be bigger.": "0 and negative multiples count too, so x and y may be equal, and y may be bigger.",
+  "Start with seven. Notice that x squared minus y squared is x minus y, times x plus y.": "Start with 7. Notice that x² − y² is (x − y)(x + y).",
+  "If seven divides x minus y, the remainders are the same: seven cells on our remainder grid.": "If 7 divides x − y, the remainders are the same: 7 cells on our remainder grid.",
+  "If seven divides x plus y, the remainders are opposites: they add up to seven, or both are zero.": "If 7 divides x + y, the remainders are opposites: they add up to 7, or both are 0.",
+  "One goes with six, two with five, and so on: six new cells. We already have zero with zero.": "1 goes with 6, 2 with 5, and so on: 6 new cells. We already have 0 with 0.",
+  "Seven plus six: thirteen good cells out of forty-nine.": "7 + 6: 13 good cells out of 49.",
+  "Same remainder: eleven cells. Opposite remainders, like one and ten: ten new cells.": "Same remainder: 11 cells. Opposite remainders, like 1 and 10: 10 new cells.",
+  "Eleven plus ten: twenty-one good cells out of one hundred twenty-one.": "11 + 10: 21 good cells out of 121.",
+  "From zero to seventy-six, every combination of those two remainders appears exactly once.": "From 0 to 76, every combination of those 2 remainders appears exactly once.",
+  "Thirteen times twenty-one is <short pause> two hundred seventy-three. The answer is C!": "13 × 21 is 273. The answer is C!",
+  "Take x equals two. By seven, y has the same remainder, two, or the opposite, five.": "Take x = 2. By 7, y has the same remainder, 2, or the opposite, 5.",
+  "Two choices times two choices makes four mixes. Each mix is exactly one y.": "2 choices × 2 choices makes 4 mixes. Each mix is exactly one y.",
+  "Same and same gives y equals two. Opposite and opposite gives seventy-five.": "Same and same gives y = 2. Opposite and opposite gives 75.",
+  "Now sort all seventy-seven values of x. First, x equals zero pairs only with zero: one pair.": "Now sort all 77 values of x. First, x = 0 pairs only with 0: 1 pair.",
+  "Ten values are multiples of seven only. By seven, zero is its own opposite.": "10 values are multiples of 7 only. By 7, 0 is its own opposite.",
+  "Two hundred forty, plus twenty, plus twelve, plus one: two hundred seventy-three again!": "240 + 20 + 12 + 1: 273 again!",
+  "Choice A, one hundred fifty-four, is what you'd get with two partners for every x: itself and its opposite.": "Choice A, 154, is what you'd get with 2 partners for every x: itself and its opposite.",
+  "Choice D, two hundred ninety-nine, is thirteen times twenty-three. Where would twenty-three come from? One, plus eleven times two.": "Choice D, 299, is 13 × 23. Where would 23 come from? 1 + 11 × 2.",
+  "Seventy-seven times seventy-seven makes five thousand nine hundred twenty-nine pairs to sort.": "77 × 77 makes 5,929 pairs to sort.",
+  "But by eleven, only ten remainders aren't zero. One, plus ten times two, is twenty-one.": "But by 11, only 10 remainders aren't 0. 1 + 10 × 2 is 21.",
+  "Your turn! Now x and y each go from zero to fourteen.": "Your turn! Now x and y each go from 0 to 14.",
+  "How many ordered pairs make x squared minus y squared divisible by fifteen?": "How many ordered pairs make x² − y² divisible by 15?",
+  "Fifteen is three times five, and both are prime.": "15 is 3 × 5, and both are prime.",
+  "By three: three same, plus two opposite. That's five good cells.": "By 3: 3 same, plus 2 opposite. That's 5 good cells.",
+  "By five: five same, plus four opposite. That's nine good cells.": "By 5: 5 same, plus 4 opposite. That's 9 good cells.",
+  "Five times nine: forty-five pairs!": "5 × 9: 45 pairs!"
+ }
+}

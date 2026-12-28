@@ -1,0 +1,119 @@
+{
+ "title": "LCM and GCD, 45 Apart: Count the Pairs | AMC 10 GCD & LCM",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Two numbers have an LCM and a GCD exactly forty-five apart. How many pairs do that?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's the AMC 10-style question. Take two positive whole numbers, a and b, with a less than b.",
+   "For how many pairs is their least common multiple minus their greatest common divisor forty-five?",
+   "Choice A is six, B is eight, C is nine, D is ten, and E is eighteen."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "GCD is another name for the GCF: the biggest number that goes into both a and b.",
+   "The LCM is the smallest number that both a and b go into.",
+   "Test ten and fifteen: the GCF is five, the LCM is thirty. Thirty minus five is twenty-five. Not a match."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-split", "chapter": "Solution 1: pull out the GCF", "hold": 0.5, "lines": [
+   "Welcome back! Call the GCF G. Then a is G times some number x, and b is G times some number y.",
+   "The leftovers, x and y, share no factor bigger than one, or the GCF would be bigger than G.",
+   "Look at ten and fifteen again. G is five, and the leftovers are two and three.",
+   "The leftovers share nothing, so the LCM needs both: G times x times y. Five times two times three is thirty."
+  ]},
+  {"id": "sol1-equation", "hold": 0.6, "lines": [
+   "So our LCM minus our GCF is G times x times y, take away one G. That has to be forty-five.",
+   "Pull out the G: it's G times a number that's one less than x times y. That makes forty-five.",
+   "So G goes into forty-five. It can only be one, three, five, nine, fifteen or forty-five."
+  ]},
+  {"id": "sol1-cases", "hold": 0.6, "lines": [
+   "If G is one, then x times y is one more than forty-five: forty-six.",
+   "Split it so nothing is shared: one and forty-six, or two and twenty-three. Those are our first pairs.",
+   "If G is three, forty-five over three is fifteen. One more makes sixteen, so x times y is sixteen.",
+   "Two and eight share a two, and four and four share a four. So only one and sixteen works.",
+   "Times three: three and forty-eight.",
+   "If G is five, forty-five over five is nine. One more makes ten: one and ten, or two and five.",
+   "Times five: five and fifty, or ten and twenty-five.",
+   "If G is nine, forty-five over nine is five. One more makes six: one and six, or two and three.",
+   "Times nine: nine and fifty-four, or eighteen and twenty-seven.",
+   "If G is fifteen, x times y is three plus one, four. Two and two share a two, so it's one and four.",
+   "Times fifteen: fifteen and sixty.",
+   "If G is forty-five, x times y is one plus one, two. So one and two: forty-five and ninety."
+  ]},
+  {"id": "sol1-reveal", "hold": 1.0, "lines": [
+   "Two pairs, plus one, plus two, plus two, plus one, plus one. That makes…",
+   "Nine pairs! That's choice C."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: count prime blocks", "hold": 0.8, "lines": [
+   "Here's a second way to count the splits: prime blocks. Forty-six is two times twenty-three: two blocks.",
+   "Sixteen is two times two times two times two. All the twos stick together, so that's a single block.",
+   "Each block goes whole to x or whole to y. Break it up, and x and y would share that prime.",
+   "Two blocks with two homes each: four ways to place them.",
+   "But x is the smaller one, so swapping homes is the same pair. Four over two is two pairs.",
+   "Forty-six, ten and six each have two blocks, so two pairs each. That's six pairs.",
+   "Sixteen, four and two each have a single block, so one pair each. Six plus three makes nine again.",
+   "When would you pick this one? When the products have lots of factors to split."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice A, six, is what you'd get if you found one pair for each G. But forty-six, ten and six give two.",
+   "Choice B, eight, is what you'd get if you stopped at one and forty-six, and missed two and twenty-three.",
+   "Choice D, ten, is what you'd get if you let sixteen split into two and eight.",
+   "Times three, that's six and twenty-four. But their GCF is six, and twenty-four minus six is only eighteen.",
+   "Choice E, eighteen, is what you'd get if you counted every pair in both orders.",
+   "But the question says a is less than b, so each pair counts once."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a difference of 27", "hold": 0.5, "lines": [
+   "Your turn! Now the LCM minus the GCF is twenty-seven.",
+   "How many pairs of positive whole numbers work, with a less than b?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "A difference of 27: the answer", "hold": 0.8, "lines": [
+   "Now G goes into twenty-seven: one, three, nine or twenty-seven. So x times y is twenty-eight, ten, four or two.",
+   "Twenty-eight is four times seven, two blocks. So one and twenty-eight, or four and seven.",
+   "Ten splits as one and ten, or two and five. Times three: three and thirty, or six and fifteen.",
+   "Four is one block of twos: one and four. Times nine: nine and thirty-six.",
+   "Two gives twenty-seven and fifty-four. Two pairs, plus two, plus one, plus one makes…",
+   "Six pairs!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+   "The big idea: write both numbers as the GCF times leftovers that share nothing.",
+   "Then LCM minus GCF turns into a product, so you can try each factor.",
+   "Keep that pencil moving!"
+  ]}
+ ],
+ "captions": {
+  "Two numbers have an LCM and a GCD exactly forty-five apart. How many pairs do that?": "Two numbers have an LCM and a GCD exactly 45 apart. How many pairs do that?",
+  "The leftovers, x and y, share no factor bigger than one, or the GCF would be bigger than G.": "The leftovers, x and y, share no factor bigger than 1, or the GCF would be bigger than G.",
+  "The leftovers share nothing, so the LCM needs both: G times x times y. Five times two times three is thirty.": "The leftovers share nothing, so the LCM needs both: G times x times y. 5 × 2 × 3 = 30.",
+  "So our LCM minus our GCF is G times x times y, take away one G. That has to be forty-five.": "So our LCM minus our GCF is G times x times y, take away 1 G. That has to be 45.",
+  "Pull out the G: it's G times a number that's one less than x times y. That makes forty-five.": "Pull out the G: it's G times a number that's 1 less than x times y. That makes 45.",
+  "If G is one, then x times y is one more than forty-five: forty-six.": "If G is 1, then x times y is 1 more than 45: 46.",
+  "Split it so nothing is shared: one and forty-six, or two and twenty-three. Those are our first pairs.": "Split it so nothing is shared: 1 and 46, or 2 and 23. Those are our first pairs.",
+  "If G is three, forty-five over three is fifteen. One more makes sixteen, so x times y is sixteen.": "If G is 3, 45 over 3 is 15. One more makes 16, so x times y is 16.",
+  "Two and eight share a two, and four and four share a four. So only one and sixteen works.": "2 and 8 share a 2, and 4 and 4 share a 4. So only 1 and 16 works.",
+  "If G is five, forty-five over five is nine. One more makes ten: one and ten, or two and five.": "If G is 5, 45 over 5 is 9. One more makes 10: 1 and 10, or 2 and 5.",
+  "If G is nine, forty-five over nine is five. One more makes six: one and six, or two and three.": "If G is 9, 45 over 9 is 5. One more makes 6: 1 and 6, or 2 and 3.",
+  "If G is fifteen, x times y is three plus one, four. Two and two share a two, so it's one and four.": "If G is 15, x times y is 3 + 1 = 4. 2 and 2 share a 2, so it's 1 and 4.",
+  "If G is forty-five, x times y is one plus one, two. So one and two: forty-five and ninety.": "If G is 45, x times y is 1 + 1 = 2. So 1 and 2: 45 and 90.",
+  "Two pairs, plus one, plus two, plus two, plus one, plus one. That makes…": "2 pairs, plus 1, plus 2, plus 2, plus 1, plus 1. That makes…",
+  "Here's a second way to count the splits: prime blocks. Forty-six is two times twenty-three: two blocks.": "Here's a second way to count the splits: prime blocks. 46 is 2 × 23: two blocks.",
+  "Sixteen is two times two times two times two. All the twos stick together, so that's a single block.": "16 is 2 × 2 × 2 × 2. All the twos stick together, so that's a single block.",
+  "Two blocks with two homes each: four ways to place them.": "Two blocks with two homes each: 4 ways to place them.",
+  "Forty-six, ten and six each have two blocks, so two pairs each. That's six pairs.": "46, 10 and 6 each have two blocks, so 2 pairs each. That's 6 pairs.",
+  "Sixteen, four and two each have a single block, so one pair each. Six plus three makes nine again.": "16, 4 and 2 each have a single block, so 1 pair each. 6 plus 3 makes 9 again.",
+  "Choice A, six, is what you'd get if you found one pair for each G. But forty-six, ten and six give two.": "Choice A, 6, is what you'd get if you found one pair for each G. But 46, 10 and 6 give two.",
+  "Choice B, eight, is what you'd get if you stopped at one and forty-six, and missed two and twenty-three.": "Choice B, 8, is what you'd get if you stopped at 1 and 46, and missed 2 and 23.",
+  "Now G goes into twenty-seven: one, three, nine or twenty-seven. So x times y is twenty-eight, ten, four or two.": "Now G goes into 27: 1, 3, 9 or 27. So x times y is 28, 10, 4 or 2.",
+  "Twenty-eight is four times seven, two blocks. So one and twenty-eight, or four and seven.": "28 is 4 times 7, two blocks. So 1 and 28, or 4 and 7.",
+  "Ten splits as one and ten, or two and five. Times three: three and thirty, or six and fifteen.": "10 splits as 1 and 10, or 2 and 5. Times 3: 3 and 30, or 6 and 15.",
+  "Four is one block of twos: one and four. Times nine: nine and thirty-six.": "4 is one block of twos: 1 and 4. Times 9: 9 and 36.",
+  "Two gives twenty-seven and fifty-four. Two pairs, plus two, plus one, plus one makes…": "2 gives 27 and 54. 2 pairs, plus 2, plus 1, plus 1 makes…"
+ }
+}

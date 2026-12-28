@@ -1,0 +1,215 @@
+{
+  "title": "AMC 10 Practice: 2310 as a Product a × b × c, With 1 Allowed",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Two thousand three hundred ten as three different factors: more ways with a one, or without?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Two thousand three hundred ten is A times B times C. All three are positive integers.",
+        "And they go up: A is less than B, and B is less than C.",
+        "In how many ways? Forty, forty-one, eighty-one, one hundred twenty, or two hundred forty-three?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Positive integers start at one. So this time, a factor of one is allowed.",
+        "The less-than signs mean three different numbers, lined up from smallest to biggest.",
+        "And shuffling the same three numbers doesn't make a new way. We count sets of three."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-primes",
+      "chapter": "Solution 1: with or without a 1",
+      "hold": 0.5,
+      "lines": [
+        "Welcome back! Let's break two thousand three hundred ten into primes, its building blocks.",
+        "It ends in zero, so divide by ten, which is two times five. That gives two hundred thirty-one.",
+        "Two hundred thirty-one is three times seventy-seven, and seventy-seven is seven times eleven.",
+        "So it's two times three times five times seven times eleven. Five different primes!"
+      ]
+    },
+    {
+      "id": "sol1-groups",
+      "hold": 0.5,
+      "lines": [
+        "Here's the key. Each prime must go into exactly one of the three factors.",
+        "Take two times three times three hundred eighty-five. There, five, seven and eleven team up.",
+        "A factor with no primes is just one. That can happen only once, since the factors are different.",
+        "So there are two cases: exactly one factor is one, or no factor is one."
+      ]
+    },
+    {
+      "id": "sol1-with-one",
+      "hold": 1.6,
+      "lines": [
+        "Start with a one. Then B and C split up all five primes, and the smaller product is B.",
+        "Follow the prime two. Each of the other four primes joins its group, or goes to the other group.",
+        "Two choices, four times over: two times two times two times two is sixteen.",
+        "But if all four join, the other group is empty, a second one. Sixteen minus one is fifteen ways."
+      ]
+    },
+    {
+      "id": "sol1-shapes",
+      "hold": 0.5,
+      "lines": [
+        "Now the ways without a one. Five primes, three groups, at least one prime each.",
+        "That leaves just two shapes: three, one, one, or two, two, one.",
+        "A group of four or five would leave too few primes for the other groups."
+      ]
+    },
+    {
+      "id": "sol1-count",
+      "hold": 1.4,
+      "lines": [
+        "Shape three, one, one: two primes stand alone, and the other three team up.",
+        "Pick the two loners. Five times four is twenty. Divide by two, since order doesn't matter. Ten ways!",
+        "Next, shape two, two, one. First pick the loner: five choices.",
+        "Four primes are left. The smallest one picks its partner: three choices. The last two pair up.",
+        "Five times three is fifteen ways.",
+        "Ten plus fifteen is twenty-five ways without a one. So without a one wins our opening guess!",
+        "Now add the fifteen ways with a one. The answer is <short pause> forty! Choice A."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: primes pick boxes",
+      "hold": 0.8,
+      "lines": [
+        "Here's another way. Picture three boxes in a row: the first, second and third factor.",
+        "Each prime picks a box: three choices, five times over. That's two hundred forty-three.",
+        "An empty box means that factor is one. One empty box is fine, but two would make two equal ones.",
+        "That happens when all five primes pick the same box: three ways. Throw those out, and two hundred forty are left.",
+        "In each of those, the factors all differ. Two factors share no prime, so only ones could match.",
+        "So each set shows up in three times two times one, six orders. Only one of them goes up.",
+        "Two hundred forty divided by six is <short pause> forty again!",
+        "When would you pick this way? When there are lots of shapes. Boxes count them all at once."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice B, forty-one, is what you'd get if you also counted one, one, two thousand three hundred ten.",
+        "But one is not less than one, so that way is out.",
+        "Choice C, eighty-one, is what you'd get if you divided two hundred forty-three by the three boxes.",
+        "Choice D, one hundred twenty, is what you'd get if you divided two hundred forty by two, not by six.",
+        "Choice E, two hundred forty-three, is what you'd get if you stopped right after filling the boxes.",
+        "So here's a great habit: throw out the repeats first, then divide by the orders.",
+        "Why first? With two ones, there are only three orders, not six."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: 210",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Now use two hundred ten, which is two times three times five times seven.",
+        "In how many ways is it A times B times C, with the same rules as before?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "210: the answer",
+      "hold": 1.2,
+      "lines": [
+        "Four primes pick boxes: three times three times three times three is eighty-one.",
+        "Throw out the three ways with all four primes in one box. That leaves seventy-eight.",
+        "Now divide by the six orders. Seventy-eight over six is <short pause> thirteen!",
+        "Let's check. With a one: two times two times two is eight, minus one is seven ways.",
+        "Without a one, two primes stand alone and two team up. Four times three, over two, is six.",
+        "Seven plus six is thirteen. It matches!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: each prime goes into exactly one factor.",
+        "When all the primes differ, let them pick boxes. Throw out repeats, then divide by the orders.",
+        "Now go split some primes on your own. You have got this!"
+      ]
+    }
+  ],
+  "captions": {
+    "And shuffling the same three numbers doesn't make a new way. We count sets of three.": "And shuffling the same 3 numbers doesn't make a new way. We count sets of 3.",
+    "Welcome back! Let's break two thousand three hundred ten into primes, its building blocks.": "Welcome back! Let's break 2310 into primes, its building blocks.",
+    "It ends in zero, so divide by ten, which is two times five. That gives two hundred thirty-one.": "It ends in zero, so divide by 10, which is 2 times 5. That gives 231.",
+    "Two hundred thirty-one is three times seventy-seven, and seventy-seven is seven times eleven.": "231 is 3 times 77, and 77 is 7 times 11.",
+    "So it's two times three times five times seven times eleven. Five different primes!": "So it's 2 times 3 times 5 times 7 times 11. 5 different primes!",
+    "Here's the key. Each prime must go into exactly one of the three factors.": "Here's the key. Each prime must go into exactly one of the 3 factors.",
+    "That leaves just two shapes: three, one, one, or two, two, one.": "That leaves just 2 shapes: 3-1-1, or 2-2-1.",
+    "A group of four or five would leave too few primes for the other groups.": "A group of 4 or 5 would leave too few primes for the other groups.",
+    "Shape three, one, one: two primes stand alone, and the other three team up.": "Shape 3-1-1: 2 primes stand alone, and the other 3 team up.",
+    "Pick the two loners. Five times four is twenty. Divide by two, since order doesn't matter. Ten ways!": "Pick the 2 loners. 5 times 4 is 20. Divide by 2, since order doesn't matter. 10 ways!",
+    "Next, shape two, two, one. First pick the loner: five choices.": "Next, shape 2-2-1. First pick the loner: 5 choices.",
+    "Four primes are left. The smallest one picks its partner: three choices. The last two pair up.": "4 primes are left. The smallest one picks its partner: 3 choices. The last 2 pair up.",
+    "Five times three is fifteen ways.": "5 times 3 is 15 ways.",
+    "Here's another way. Picture three boxes in a row: the first, second and third factor.": "Here's another way. Picture 3 boxes in a row: the first, second and third factor.",
+    "Each prime picks a box: three choices, five times over. That's two hundred forty-three.": "Each prime picks a box: 3 choices, 5 times over. That's 243.",
+    "Two thousand three hundred ten as three different factors: more ways with a one, or without?": "2310 as 3 different factors: more ways with a 1, or without?",
+    "Two thousand three hundred ten is A times B times C. All three are positive integers.": "2310 = a × b × c. All three are positive integers.",
+    "And they go up: A is less than B, and B is less than C.": "And they go up: a < b, and b < c.",
+    "In how many ways? Forty, forty-one, eighty-one, one hundred twenty, or two hundred forty-three?": "In how many ways? 40, 41, 81, 120, or 243?",
+    "Positive integers start at one. So this time, a factor of one is allowed.": "Positive integers start at 1. So this time, a factor of 1 is allowed.",
+    "Take two times three times three hundred eighty-five. There, five, seven and eleven team up.": "Take 2 × 3 × 385. There, 5, 7 and 11 team up.",
+    "A factor with no primes is just one. That can happen only once, since the factors are different.": "A factor with no primes is just 1. That can happen only once, since the factors are different.",
+    "So there are two cases: exactly one factor is one, or no factor is one.": "So there are 2 cases: exactly one factor is 1, or no factor is 1.",
+    "Follow the prime two. Each of the other four primes joins its group, or goes to the other group.": "Follow the prime 2. Each of the other 4 primes joins its group, or goes to the other group.",
+    "Two choices, four times over: two times two times two times two is sixteen.": "2 choices, 4 times over: 2 × 2 × 2 × 2 = 16.",
+    "But if all four join, the other group is empty, a second one. Sixteen minus one is fifteen ways.": "But if all 4 join, the other group is empty, a second 1. 16 − 1 = 15 ways.",
+    "Now the ways without a one. Five primes, three groups, at least one prime each.": "Now the ways without a 1. 5 primes, 3 groups, at least one prime each.",
+    "Ten plus fifteen is twenty-five ways without a one. So without a one wins our opening guess!": "10 + 15 = 25 ways without a 1. So \"without a 1\" wins our opening guess!",
+    "Now add the fifteen ways with a one. The answer is <short pause> forty! Choice A.": "Now add the 15 ways with a 1. The answer is 40! Choice A.",
+    "An empty box means that factor is one. One empty box is fine, but two would make two equal ones.": "An empty box means that factor is 1. One empty box is fine, but two would make two equal 1s.",
+    "In each of those, the factors all differ. Two factors share no prime, so only ones could match.": "In each of those, the factors all differ. Two factors share no prime, so only 1s could match.",
+    "So each set shows up in three times two times one, six orders. Only one of them goes up.": "So each set shows up in 3 × 2 × 1 = 6 orders. Only one of them goes up.",
+    "Two hundred forty divided by six is <short pause> forty again!": "240 ÷ 6 = 40 again!",
+    "Choice B, forty-one, is what you'd get if you also counted one, one, two thousand three hundred ten.": "Choice B, 41, is what you'd get if you also counted 1, 1, 2310.",
+    "But one is not less than one, so that way is out.": "But 1 is not less than 1, so that way is out.",
+    "Choice C, eighty-one, is what you'd get if you divided two hundred forty-three by the three boxes.": "Choice C, 81, is what you'd get if you divided 243 by the 3 boxes.",
+    "Choice D, one hundred twenty, is what you'd get if you divided two hundred forty by two, not by six.": "Choice D, 120, is what you'd get if you divided 240 by 2, not by 6.",
+    "Choice E, two hundred forty-three, is what you'd get if you stopped right after filling the boxes.": "Choice E, 243, is what you'd get if you stopped right after filling the boxes.",
+    "Why first? With two ones, there are only three orders, not six.": "Why first? With two 1s, there are only 3 orders, not 6.",
+    "Your turn! Now use two hundred ten, which is two times three times five times seven.": "Your turn! Now use 210, which is 2 × 3 × 5 × 7.",
+    "In how many ways is it A times B times C, with the same rules as before?": "In how many ways is it a × b × c, with the same rules as before?",
+    "Four primes pick boxes: three times three times three times three is eighty-one.": "4 primes pick boxes: 3 × 3 × 3 × 3 = 81.",
+    "Throw out the three ways with all four primes in one box. That leaves seventy-eight.": "Throw out the 3 ways with all 4 primes in one box. That leaves 78.",
+    "Now divide by the six orders. Seventy-eight over six is <short pause> thirteen!": "Now divide by the 6 orders. 78 ÷ 6 = 13!",
+    "Let's check. With a one: two times two times two is eight, minus one is seven ways.": "Let's check. With a 1: 2 × 2 × 2 = 8, minus 1 is 7 ways.",
+    "Without a one, two primes stand alone and two team up. Four times three, over two, is six.": "Without a 1, 2 primes stand alone and 2 team up. 4 × 3 ÷ 2 = 6.",
+    "Seven plus six is thirteen. It matches!": "7 + 6 = 13. It matches!",
+    "That happens when all five primes pick the same box: three ways. Throw those out, and two hundred forty are left.": "That happens when all 5 primes pick the same box: 3 ways. Throw those out, and 240 are left.",
+    "Start with a one. Then B and C split up all five primes, and the smaller product is B.": "Start with a 1. Then b and c split up all 5 primes, and the smaller product is b."
+  }
+}

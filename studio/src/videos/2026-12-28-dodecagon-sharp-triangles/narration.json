@@ -1,0 +1,173 @@
+{
+ "title": "How Many Acute Triangles in a 12-Gon? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Join any three of these dots. Will every corner of your triangle be sharp?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style question. Pick three corners of a regular twelve-sided polygon.",
+    "How many of these triangles are acute?",
+    "Choice A: forty. Choice B: sixty. Choice C: one hundred.",
+    "Choice D: one hundred twenty. Choice E: one hundred sixty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "All three angles under ninety degrees means an acute triangle: every corner is sharp.",
+    "Every triangle is one of three kinds: acute, right, or obtuse, with one angle wider than ninety.",
+    "And regular means all twelve corners sit evenly around one circle."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: count what's not acute",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's count the triangles that are NOT acute, then subtract. First, all the triangles.",
+    "Twelve ways to pick a first corner, eleven for the second, ten for the third.",
+    "Twelve times eleven times ten is one thousand three hundred twenty.",
+    "But each triangle shows up in six orders. Divide by six: two hundred twenty triangles."
+   ]
+  },
+  {
+   "id": "sol1-angle",
+   "hold": 0.6,
+   "lines": [
+    "Key fact: each corner looks across an arc, the far stretch of circle between the other two corners.",
+    "The inscribed angle rule says that corner's angle is half the arc's center angle.",
+    "Twelve equal steps make three hundred sixty degrees. So each step is thirty degrees at the center.",
+    "Half of that is fifteen. Each step a corner looks across adds fifteen degrees to its angle.",
+    "Six steps is half the circle. Six times fifteen is ninety: a right angle!"
+   ]
+  },
+  {
+   "id": "sol1-right",
+   "hold": 0.6,
+   "lines": [
+    "So a triangle is right exactly when one side is a diameter, six steps across.",
+    "Twelve corners make six diameters. Each one can take any of the other ten corners as its third.",
+    "Six times ten is sixty right triangles. No triangle has two diameter sides, so none counts twice."
+   ]
+  },
+  {
+   "id": "sol1-obtuse",
+   "hold": 0.6,
+   "lines": [
+    "Now obtuse. A corner that looks across seven steps or more gets one hundred five degrees or more.",
+    "Walk around the circle: the three gaps between the corners add up to twelve steps.",
+    "If one gap is seven or more, the other two add to five or less.",
+    "So all three corners of the triangle fit among six corners in a row.",
+    "Going clockwise, call the first corner after the big gap the start. There are twelve choices.",
+    "The other two come from the next five corners: five times four over two, ten ways.",
+    "Twelve times ten is one hundred twenty obtuse triangles.",
+    "Only one gap can be seven or more, so each triangle has just one start."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Acute is everything else: two hundred twenty, minus sixty right, minus one hundred twenty obtuse, leaves…",
+    "Forty! Choice A."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count the gaps",
+   "hold": 0.8,
+   "lines": [
+    "Here's a direct way, with the gaps. Acute means no corner looks across six steps or more.",
+    "So every gap is five or less. Three gaps of five would make fifteen, but we need twelve.",
+    "So we must shave off three steps: five, five, two, or five, four, three, or four, four, four.",
+    "In five, five, two, the short gap can start at any of twelve corners. That's twelve triangles.",
+    "In five, four, three, the short gap has twelve starts. Then four and five go in either order: twenty-four.",
+    "Four, four, four has twelve starting corners too, but each triangle is counted three times. That leaves four.",
+    "Twelve plus twenty-four plus four is forty, again!",
+    "When would you pick this one? When the points are evenly spaced and only a few gap patterns work."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Sixty counts only the triangles with a diameter side. Those all have a right angle, so none is acute.",
+    "One hundred twenty counts only the obtuse triangles, the ones that fit among six corners in a row.",
+    "One hundred sixty is two hundred twenty minus sixty. It removes the right triangles but forgets the obtuse ones.",
+    "One hundred is two hundred twenty minus one hundred twenty. It forgets to remove the right triangles.",
+    "Acute means less than ninety degrees, so a right triangle doesn't count."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: nine sides",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now pick three corners of a regular nine-sided polygon.",
+    "How many of these triangles are acute?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Post your answer in the comments, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Nine sides: the answer",
+   "hold": 1.0,
+   "lines": [
+    "All triangles: nine times eight times seven, over six. That's eighty-four.",
+    "Half the circle is four and a half steps, so no side is a diameter. No right triangles at all!",
+    "Obtuse means one gap of five or more, so all three corners fit among five corners in a row.",
+    "There are nine starts. Then two of the next four corners: four times three over two, six ways.",
+    "Nine times six is fifty-four obtuse triangles. Eighty-four minus fifty-four leaves…",
+    "Thirty acute triangles!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Remember: on a circle, a diameter side means a right angle.",
+    "All three corners inside less than half the circle means obtuse. Count those two, and acute is the rest.",
+    "Keep that pencil moving, and see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "Welcome back! Let's count the triangles that are NOT acute, then subtract. First, all the triangles.": "Let's count the triangles that are NOT acute, then subtract. First, all the triangles.",
+  "Twelve equal steps make three hundred sixty degrees. So each step is thirty degrees at the center.": "12 equal steps make 360°. So each step is 30° at the center.",
+  "Now obtuse. A corner that looks across seven steps or more gets one hundred five degrees or more.": "Now obtuse. A corner that looks across 7 steps or more gets 105° or more.",
+  "So we must shave off three steps: five, five, two, or five, four, three, or four, four, four.": "So we must shave off 3 steps: 5, 5, 2, or 5, 4, 3, or 4, 4, 4.",
+  "In five, five, two, the short gap can start at any of twelve corners. That's twelve triangles.": "In 5, 5, 2, the short gap can start at any of 12 corners. That's 12 triangles.",
+  "In five, four, three, the short gap has twelve starts. Then four and five go in either order: twenty-four.": "In 5, 4, 3, the short gap has 12 starts. Then 4 and 5 go in either order: 24.",
+  "Four, four, four has twelve starting corners too, but each triangle is counted three times. That leaves four.": "4, 4, 4 has 12 starting corners too, but each triangle is counted 3 times. That leaves 4.",
+  "Half the circle is four and a half steps, so no side is a diameter. No right triangles at all!": "Half the circle is 4½ steps, so no side is a diameter. No right triangles at all!"
+ }
+}

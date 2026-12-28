@@ -1,0 +1,241 @@
+{
+ "title": "When Does n² − n End in Three Zeros? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Twenty-five squared minus twenty-five is six hundred. Two zeros at the end!": "25² − 25 is 600. Two zeros at the end!",
+  "Which numbers give us THREE zeros?": "Which numbers give us THREE zeros?",
+  "Here's an AMC 10-style puzzle. Let n be an integer from two to nine hundred ninety-nine.": "Here's an AMC 10-style puzzle. Let n be an integer from 2 to 999.",
+  "What is the sum of all n for which n squared minus n is divisible by one thousand?": "What is the sum of all n for which n² − n is divisible by 1000?",
+  "Hi, I'm Vantee.": "Hi, I'm Vantee.",
+  "Choice A: six hundred twenty-five. Choice B: one thousand. Choice C: one thousand one.": "Choice A: 625. Choice B: 1000. Choice C: 1001.",
+  "Choice D: one thousand three hundred seventy-six. Choice E: two thousand one.": "Choice D: 1376. Choice E: 2001.",
+  "Let's test ten. Ten squared minus ten is ninety. That's not a multiple of one thousand. No good!": "Let's test 10. 10² − 10 is 90. That's not a multiple of 1000. No good!",
+  "We need at least three zeros at the end. Let's find EVERY n that works, then add them all up.": "We need at least three zeros at the end. Let's find EVERY n that works, then add them all up.",
+  "Comment your answer, then pause the video and give it a go!": "Comment your answer, then pause the video and give it a go!",
+  "Testing all nine hundred ninety-eight numbers takes too long. Let's look for a pattern instead.": "Testing all 998 numbers takes too long. Let's look for a pattern instead.",
+  "Notice that n squared minus n is n times the number just before it. Two neighbors, multiplied!": "Notice that n² − n is n times the number just before it. Two neighbors, multiplied!",
+  "Look: twenty-five times twenty-four is six hundred. That's the example we started with.": "Look: 25 × 24 is 600. That's the example we started with.",
+  "We need a multiple of one thousand. And one thousand is eight times one hundred twenty-five.": "We need a multiple of 1000. And 1000 is 8 × 125.",
+  "Neighbors are only one apart, so they can't share a two, and they can't share a five.": "Neighbors are only 1 apart, so they can't share a 2, and they can't share a 5.",
+  "So one neighbor holds the whole eight, and one holds the whole one hundred twenty-five.": "So one neighbor holds the whole 8, and one holds the whole 125.",
+  "One neighbor can't hold both. From one to nine hundred ninety-nine, there's no multiple of one thousand!": "One neighbor can't hold both. From 1 to 999, there's no multiple of 1000!",
+  "So list the multiples of one hundred twenty-five. The even ones are out, because their neighbors are odd.": "So list the multiples of 125. The even ones are out, because their neighbors are odd.",
+  "Four are left. Check both neighbors of each one. Which neighbors are multiples of eight?": "Four are left. Check both neighbors of each one. Which neighbors are multiples of 8?",
+  "Only three hundred seventy-six and six hundred twenty-four! And n is the bigger one in each pair.": "Only 376 and 624! And n is the bigger one in each pair.",
+  "That makes n three hundred seventy-six or six hundred twenty-five. Both products end in three zeros!": "That makes n 376 or 625. Both products end in three zeros!",
+  "Three hundred seventy-six plus six hundred twenty-five is one thousand one. The answer is choice C!": "376 + 625 is 1001. The answer is choice C!",
+  "Here's another way. If n squared minus n ends in three zeros, n squared and n share their last three digits.": "Here's another way. If n² − n ends in three zeros, n² and n share their last three digits.",
+  "So let's build n from the right, one digit at a time.": "So let's build n from the right, one digit at a time.",
+  "The last digit of a square depends only on the last digit of the number.": "The last digit of a square depends only on the last digit of the number.",
+  "So let's square all ten digits. Only zero, one, five and six end in themselves.": "So let's square all ten digits. Only 0, 1, 5 and 6 end in themselves.",
+  "Now two digits. The last digit still has to work, so we have four choices.": "Now two digits. The last digit still has to work, so we have four choices.",
+  "Start with five. Call the tens digit d, and square the number piece by piece.": "Start with 5. Call the tens digit d, and square the number piece by piece.",
+  "The first two pieces are whole hundreds, so the square ALWAYS ends in twenty-five. So d must be two!": "The first two pieces are whole hundreds, so the square ALWAYS ends in 25. So d must be 2!",
+  "Next, ending in six. Skip the whole hundreds, and look at the other two pieces.": "Next, ending in 6. Skip the whole hundreds, and look at the other two pieces.",
+  "That is the digit d times twelve tens, plus three more tens. But the digit d times ten of those tens are whole hundreds too.": "The digit d times 12 tens, plus 3 tens. But d times 10 of those tens are whole hundreds.",
+  "So the new tens digit is the last digit of two d plus three.": "So the new tens digit is the last digit of 2d + 3.",
+  "We want that digit to be d again. So the extra part, d plus three, must end in zero.": "We want that digit to be d again. So the extra part, d + 3, must end in 0.",
+  "That makes d seven. Check it: seventy-six squared is five thousand seven hundred seventy-six. Yes!": "That makes d = 7. Check it: 76² is 5776. Yes!",
+  "Ending in one, the new tens digit comes from two d. To be d again, d has to be zero.": "Ending in 1, the new tens digit comes from 2d. To be d again, d has to be 0.",
+  "Ending in zero, the square ends in two zeros. So d is zero there too.": "Ending in 0, the square ends in two zeros. So d is 0 there too.",
+  "So only four two-digit endings survive: zero zero, zero one, twenty-five and seventy-six.": "So only four two-digit endings survive: 00, 01, 25 and 76.",
+  "Three digits, same idea! The last two must be a surviving ending. Call the hundreds digit h.": "Three digits, same idea! The last two must be a surviving ending. Call the hundreds digit h.",
+  "Ending in twenty-five, the square is thousands, plus six hundred twenty-five. So h must be six.": "Ending in 25, the square is thousands, plus 625. So h must be 6.",
+  "Ending in seventy-six, the new hundreds digit comes from two h plus seven.": "Ending in 76, the new hundreds digit comes from 2h + 7.",
+  "So h plus seven must end in zero. That makes h three: three hundred seventy-six!": "So h + 7 must end in 0. That makes h = 3: 376!",
+  "The two endings with a zero in front only allow h equals zero. That's just zero and one, both too small!": "The two endings with a 0 in front only allow h = 0. That's just 0 and 1, both too small!",
+  "The same two numbers, so the same total: one thousand one!": "The same two numbers, so the same total: 1001!",
+  "Going digit by digit needs no tricks. Checking neighbors needs less algebra.": "Going digit by digit needs no tricks. Checking neighbors needs less algebra.",
+  "Choice A, six hundred twenty-five, is what you'd get if you found one number and stopped too soon.": "Choice A, 625, is what you'd get if you found one number and stopped too soon.",
+  "Choice B, one thousand, is what you'd get if you added three hundred seventy-five, the SMALLER neighbor, to six hundred twenty-five.": "Choice B, 1000, is what you'd get if you added 375, the SMALLER neighbor, to 625.",
+  "Choice D, one thousand three hundred seventy-six, is three hundred seventy-six plus one thousand. But n can't be one thousand!": "Choice D, 1376, is 376 + 1000. But n can't be 1000!",
+  "Choice E, two thousand one, is what you'd get if you counted one thousand as a third n. But n stops at nine hundred ninety-nine!": "Choice E, 2001, is what you'd get if you counted 1000 as a third n. But n stops at 999!",
+  "Your turn! Now it's n squared PLUS n, and it must be divisible by two hundred.": "Your turn! Now it's n² PLUS n, and it must be divisible by 200.",
+  "What is the sum of all such n from one to one hundred ninety-eight? Here's a hint: find the new neighbor.": "What is the sum of all such n from 1 to 198? Here's a hint: find the new neighbor.",
+  "Pause the video, and find every n that works!": "Pause the video, and find every n that works!",
+  "This time, n squared plus n is n times the number just AFTER it. So n is the smaller neighbor!": "This time, n² + n is n times the number just AFTER it. So n is the smaller neighbor!",
+  "Two hundred is eight times twenty-five. One neighbor holds the eight, and the other holds the twenty-five.": "200 is 8 × 25. One neighbor holds the 8, and the other holds the 25.",
+  "Check beside twenty-five, seventy-five, one hundred twenty-five and one hundred seventy-five. Only twenty-four and one hundred seventy-six are multiples of eight.": "Check beside 25, 75, 125 and 175. Only 24 and 176 are multiples of 8.",
+  "So n is twenty-four or one hundred seventy-five. The sum is one hundred ninety-nine!": "So n is 24 or 175. The sum is 199!",
+  "Two neighbors can't share a two or a five. So the eight sits in one, and the one hundred twenty-five in the other.": "Two neighbors can't share a 2 or a 5. So the 8 sits in one, and the 125 in the other.",
+  "Check each case, pick the right neighbor, and add up every n that fits.": "Check each case, pick the right neighbor, and add up every n that fits.",
+  "Keep that pencil moving!": "Keep that pencil moving!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Twenty-five squared minus twenty-five is six hundred. Two zeros at the end!",
+    "Which numbers give us THREE zeros?"
+   ],
+   "hold": 0
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's an AMC 10-style puzzle. Let n be an integer from two to nine hundred ninety-nine.",
+    "What is the sum of all n for which n squared minus n is divisible by one thousand?",
+    "Hi, I'm Vantee.",
+    "Choice A: six hundred twenty-five. Choice B: one thousand. Choice C: one thousand one.",
+    "Choice D: one thousand three hundred seventy-six. Choice E: two thousand one."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Let's test ten. Ten squared minus ten is ninety. That's not a multiple of one thousand. No good!",
+    "We need at least three zeros at the end. Let's find EVERY n that works, then add them all up."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-idea",
+   "chapter": "Solution 1: Check the Neighbors",
+   "lines": [
+    "Testing all nine hundred ninety-eight numbers takes too long. Let's look for a pattern instead.",
+    "Notice that n squared minus n is n times the number just before it. Two neighbors, multiplied!",
+    "Look: twenty-five times twenty-four is six hundred. That's the example we started with.",
+    "We need a multiple of one thousand. And one thousand is eight times one hundred twenty-five."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-split",
+   "lines": [
+    "Neighbors are only one apart, so they can't share a two, and they can't share a five.",
+    "So one neighbor holds the whole eight, and one holds the whole one hundred twenty-five.",
+    "One neighbor can't hold both. From one to nine hundred ninety-nine, there's no multiple of one thousand!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-check",
+   "lines": [
+    "So list the multiples of one hundred twenty-five. The even ones are out, because their neighbors are odd.",
+    "Four are left. Check both neighbors of each one. Which neighbors are multiples of eight?",
+    "Only three hundred seventy-six and six hundred twenty-four! And n is the bigger one in each pair.",
+    "That makes n three hundred seventy-six or six hundred twenty-five. Both products end in three zeros!",
+    "Three hundred seventy-six plus six hundred twenty-five is one thousand one. The answer is choice C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-ones",
+   "chapter": "Solution 2: Digit by Digit",
+   "lines": [
+    "Here's another way. If n squared minus n ends in three zeros, n squared and n share their last three digits.",
+    "So let's build n from the right, one digit at a time.",
+    "The last digit of a square depends only on the last digit of the number.",
+    "So let's square all ten digits. Only zero, one, five and six end in themselves."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-five",
+   "lines": [
+    "Now two digits. The last digit still has to work, so we have four choices.",
+    "Start with five. Call the tens digit d, and square the number piece by piece.",
+    "The first two pieces are whole hundreds, so the square ALWAYS ends in twenty-five. So d must be two!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-six",
+   "lines": [
+    "Next, ending in six. Skip the whole hundreds, and look at the other two pieces.",
+    "That is the digit d times twelve tens, plus three more tens. But the digit d times ten of those tens are whole hundreds too.",
+    "So the new tens digit is the last digit of two d plus three.",
+    "We want that digit to be d again. So the extra part, d plus three, must end in zero.",
+    "That makes d seven. Check it: seventy-six squared is five thousand seven hundred seventy-six. Yes!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-two-left",
+   "lines": [
+    "Ending in one, the new tens digit comes from two d. To be d again, d has to be zero.",
+    "Ending in zero, the square ends in two zeros. So d is zero there too.",
+    "So only four two-digit endings survive: zero zero, zero one, twenty-five and seventy-six."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-three",
+   "lines": [
+    "Three digits, same idea! The last two must be a surviving ending. Call the hundreds digit h.",
+    "Ending in twenty-five, the square is thousands, plus six hundred twenty-five. So h must be six.",
+    "Ending in seventy-six, the new hundreds digit comes from two h plus seven.",
+    "So h plus seven must end in zero. That makes h three: three hundred seventy-six!",
+    "The two endings with a zero in front only allow h equals zero. That's just zero and one, both too small!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-sum",
+   "lines": [
+    "The same two numbers, so the same total: one thousand one!",
+    "Going digit by digit needs no tricks. Checking neighbors needs less algebra."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, six hundred twenty-five, is what you'd get if you found one number and stopped too soon.",
+    "Choice B, one thousand, is what you'd get if you added three hundred seventy-five, the SMALLER neighbor, to six hundred twenty-five.",
+    "Choice D, one thousand three hundred seventy-six, is three hundred seventy-six plus one thousand. But n can't be one thousand!",
+    "Choice E, two thousand one, is what you'd get if you counted one thousand as a third n. But n stops at nine hundred ninety-nine!"
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now it's n squared PLUS n, and it must be divisible by two hundred.",
+    "What is the sum of all such n from one to one hundred ninety-eight? Here's a hint: find the new neighbor."
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video, and find every n that works!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "This time, n squared plus n is n times the number just AFTER it. So n is the smaller neighbor!",
+    "Two hundred is eight times twenty-five. One neighbor holds the eight, and the other holds the twenty-five.",
+    "Check beside twenty-five, seventy-five, one hundred twenty-five and one hundred seventy-five. Only twenty-four and one hundred seventy-six are multiples of eight.",
+    "So n is twenty-four or one hundred seventy-five. The sum is one hundred ninety-nine!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Two neighbors can't share a two or a five. So the eight sits in one, and the one hundred twenty-five in the other.",
+    "Check each case, pick the right neighbor, and add up every n that fits.",
+    "Keep that pencil moving!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

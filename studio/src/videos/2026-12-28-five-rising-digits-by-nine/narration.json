@@ -1,0 +1,190 @@
+{
+ "title": "Five Climbing Digits, Divisible by 9 | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "One two three four eight climbs. Nine divides it. How many do that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.3,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many five-digit numbers have digits in strictly increasing order and are divisible by nine?",
+    "Is it three, eleven, fourteen, twenty-two, or twenty-eight?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Rising digits means no repeats. And no zero, because a zero could only sit in front.",
+    "A number is a multiple of nine when its digits add up to a multiple of nine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sets",
+   "chapter": "Solution 1: the digits left out",
+   "hold": 1.2,
+   "lines": [
+    "Welcome back! Pick any five different digits, like six, three, nine, one, eight.",
+    "Only one order rises: one three six eight nine. So each set of digits makes one number.",
+    "Look at the four digits left out: two, four, five, seven. That's a shorter list!",
+    "All nine digits add to forty-five. So our five add to forty-five minus the four left out.",
+    "Forty-five is a multiple of nine. So the four left out must add to a multiple of nine too.",
+    "The smallest sum is one plus two plus three plus four, ten. The biggest is six plus seven plus eight plus nine, thirty.",
+    "Multiples of nine from ten to thirty: just eighteen and twenty-seven."
+   ]
+  },
+  {
+   "id": "list18",
+   "hold": 0.5,
+   "lines": [
+    "Sum eighteen first. Let's make an organized list, by the biggest digit.",
+    "Biggest digit nine: the other three add to nine. One, two, six. One, three, five. Two, three, four.",
+    "Biggest digit eight: the others add to ten. One, two, seven. One, three, six. One, four, five. Two, three, five.",
+    "Biggest digit seven: the others add to eleven. One, four, six. Two, three, six. Two, four, five.",
+    "Biggest digit six: the others add to twelve, using one to five. Only three, four, five.",
+    "Biggest digit five? Five plus four plus three plus two is only fourteen. Too small!",
+    "Three plus four plus three plus one: eleven sets with sum eighteen."
+   ]
+  },
+  {
+   "id": "list27",
+   "hold": 1.0,
+   "lines": [
+    "Now twenty-seven. Without a nine, the best is only twenty-six. Too small!",
+    "So nine is in, and the other three add to eighteen. Eight, seven, three. Eight, six, four. Seven, six, five.",
+    "Three sets: three seven eight nine, four six eight nine, and five six seven nine.",
+    "Eleven plus three left-out sets. The answer is <short pause> fourteen! Choice C."
+   ]
+  },
+  {
+   "id": "bottom",
+   "chapter": "Solution 2: climb the staircase",
+   "hold": 1.2,
+   "lines": [
+    "Second way: build the numbers directly. The smallest is one two three four five, with sum fifteen.",
+    "The biggest is five six seven eight nine, with sum thirty-five. So the sum is eighteen or twenty-seven.",
+    "For eighteen, start from the smallest and add three extra steps.",
+    "Each digit must beat the one before, so it never gets fewer extras than the one on its left.",
+    "Three on the five: one two three four eight. Two and one: one two three five seven. One, one, one: one two four five six."
+   ]
+  },
+  {
+   "id": "top",
+   "hold": 0.5,
+   "lines": [
+    "For twenty-seven, start from the biggest. Thirty-five minus twenty-seven is eight, so take away eight steps.",
+    "To keep rising, no digit loses more than the one on its left.",
+    "And the five can only drop to one, so no digit loses more than four.",
+    "Four, two, two turns five six seven eight nine into one four five eight nine.",
+    "Splits of eight: four four, four three one, four two two, three three two.",
+    "Four parts: four two one one, three three one one, three two two one, two two two two.",
+    "Five parts: four one one one one, three two one one one, two two two one one.",
+    "Four plus four plus three is eleven numbers. Add the three with sum eighteen: fourteen again!",
+    "When would you pick this? When the sum is near the smallest or the biggest."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.2,
+   "lines": [
+    "Choice A, three: you only counted left-out sets with sum twenty-seven. Eighteen works too!",
+    "Choice B, eleven, is the opposite: only eighteen, and no twenty-seven.",
+    "Choice D, twenty-two, is eleven plus eleven: what you'd get if both sums had eleven sets. But twenty-seven has three.",
+    "Choice E, twenty-eight, is what you'd get if you let zero go in front, like zero one two six nine.",
+    "That's only four digits! Fourteen fakes like that, plus our fourteen, make twenty-eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: six digits",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many six-digit multiples of nine have rising digits, like one two three four eight nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six digits: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Six digits used, three left out. Those three must add to a multiple of nine.",
+    "The smallest sum is one plus two plus three, six. The biggest is seven plus eight plus nine, twenty-four.",
+    "So it's nine or eighteen. For nine: one two six, one three five, two three four. Three sets.",
+    "Eighteen: one eight nine, two seven nine, and so on, up to five six seven. Seven sets.",
+    "Three plus seven. The answer is <short pause> ten!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.6,
+   "lines": [
+    "The big idea: when digits must rise, each set makes exactly one number. Count the sets.",
+    "And when the total is fixed, try counting the digits left out. The list can be shorter!",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "One two three four eight climbs. Nine divides it. How many do that?": "12348 climbs. 9 divides it. How many do that?",
+  "How many five-digit numbers have digits in strictly increasing order and are divisible by nine?": "How many five-digit numbers have digits in strictly increasing order and are divisible by 9?",
+  "Welcome back! Pick any five different digits, like six, three, nine, one, eight.": "Welcome back! Pick any 5 different digits, like 6, 3, 9, 1, 8.",
+  "Only one order rises: one three six eight nine. So each set of digits makes one number.": "Only one order rises: 13689. So each set of digits makes one number.",
+  "Look at the four digits left out: two, four, five, seven. That's a shorter list!": "Look at the 4 digits left out: 2, 4, 5, 7. That's a shorter list!",
+  "All nine digits add to forty-five. So our five add to forty-five minus the four left out.": "All 9 digits add to 45. So our 5 add to 45 minus the 4 left out.",
+  "Forty-five is a multiple of nine. So the four left out must add to a multiple of nine too.": "45 is a multiple of 9. So the 4 left out must add to a multiple of 9 too.",
+  "The smallest sum is one plus two plus three plus four, ten. The biggest is six plus seven plus eight plus nine, thirty.": "The smallest sum is 1 + 2 + 3 + 4 = 10. The biggest is 6 + 7 + 8 + 9 = 30.",
+  "Biggest digit nine: the other three add to nine. One, two, six. One, three, five. Two, three, four.": "Biggest digit 9: the other 3 add to 9. 1, 2, 6. 1, 3, 5. 2, 3, 4.",
+  "Biggest digit eight: the others add to ten. One, two, seven. One, three, six. One, four, five. Two, three, five.": "Biggest digit 8: the others add to 10. 1, 2, 7. 1, 3, 6. 1, 4, 5. 2, 3, 5.",
+  "Biggest digit seven: the others add to eleven. One, four, six. Two, three, six. Two, four, five.": "Biggest digit 7: the others add to 11. 1, 4, 6. 2, 3, 6. 2, 4, 5.",
+  "Biggest digit six: the others add to twelve, using one to five. Only three, four, five.": "Biggest digit 6: the others add to 12, using 1 to 5. Only 3, 4, 5.",
+  "Three plus four plus three plus one: eleven sets with sum eighteen.": "3 + 4 + 3 + 1: 11 sets with sum 18.",
+  "Now twenty-seven. Without a nine, the best is only twenty-six. Too small!": "Now 27. Without a 9, the best is only 26. Too small!",
+  "Three sets: three seven eight nine, four six eight nine, and five six seven nine.": "Three sets: 3, 7, 8, 9. 4, 6, 8, 9. And 5, 6, 7, 9.",
+  "Second way: build the numbers directly. The smallest is one two three four five, with sum fifteen.": "Second way: build the numbers directly. The smallest is 12345, with sum 15.",
+  "The biggest is five six seven eight nine, with sum thirty-five. So the sum is eighteen or twenty-seven.": "The biggest is 56789, with sum 35. So the sum is 18 or 27.",
+  "Three on the five: one two three four eight. Two and one: one two three five seven. One, one, one: one two four five six.": "3 on the 5: 12348. 2 and 1: 12357. 1, 1, 1: 12456.",
+  "For twenty-seven, start from the biggest. Thirty-five minus twenty-seven is eight, so take away eight steps.": "For 27, start from the biggest. 35 − 27 = 8, so take away 8 steps.",
+  "Four, two, two turns five six seven eight nine into one four five eight nine.": "4, 2, 2 turns 56789 into 14589.",
+  "Splits of eight: four four, four three one, four two two, three three two.": "Splits of 8: 4+4, 4+3+1, 4+2+2, 3+3+2.",
+  "Four parts: four two one one, three three one one, three two two one, two two two two.": "4 parts: 4+2+1+1, 3+3+1+1, 3+2+2+1, 2+2+2+2.",
+  "Five parts: four one one one one, three two one one one, two two two one one.": "5 parts: 4+1+1+1+1, 3+2+1+1+1, 2+2+2+1+1.",
+  "Four plus four plus three is eleven numbers. Add the three with sum eighteen: fourteen again!": "4 + 4 + 3 = 11 numbers. Add the 3 with sum 18: 14 again!",
+  "Choice A, three: you only counted left-out sets with sum twenty-seven. Eighteen works too!": "Choice A, 3: you only counted left-out sets with sum 27. 18 works too!",
+  "Choice B, eleven, is the opposite: only eighteen, and no twenty-seven.": "Choice B, 11, is the opposite: only 18, and no 27.",
+  "Choice D, twenty-two, is eleven plus eleven: what you'd get if both sums had eleven sets. But twenty-seven has three.": "Choice D, 22, is 11 + 11: what you'd get if both sums had 11 sets. But 27 has 3.",
+  "Choice E, twenty-eight, is what you'd get if you let zero go in front, like zero one two six nine.": "Choice E, 28, is what you'd get if you let 0 go in front, like 01269.",
+  "That's only four digits! Fourteen fakes like that, plus our fourteen, make twenty-eight.": "That's only 4 digits! 14 fakes like that, plus our 14, make 28.",
+  "Your turn! How many six-digit multiples of nine have rising digits, like one two three four eight nine?": "Your turn! How many six-digit multiples of 9 have rising digits, like 123489?",
+  "The smallest sum is one plus two plus three, six. The biggest is seven plus eight plus nine, twenty-four.": "The smallest sum is 1 + 2 + 3 = 6. The biggest is 7 + 8 + 9 = 24.",
+  "So it's nine or eighteen. For nine: one two six, one three five, two three four. Three sets.": "So it's 9 or 18. For 9: 1, 2, 6. 1, 3, 5. 2, 3, 4. 3 sets.",
+  "Eighteen: one eight nine, two seven nine, and so on, up to five six seven. Seven sets.": "18: 1, 8, 9. 2, 7, 9, and so on, up to 5, 6, 7. 7 sets.",
+  "So nine is in, and the other three add to eighteen. Eight, seven, three. Eight, six, four. Seven, six, five.": "So 9 is in, and the other 3 add to 18. 8, 7, 3. 8, 6, 4. 7, 6, 5.",
+  "And the five can only drop to one, so no digit loses more than four.": "And the 5 can only drop to 1, so no digit loses more than 4."
+ }
+}

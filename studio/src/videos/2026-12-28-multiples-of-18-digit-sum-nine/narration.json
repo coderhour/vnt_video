@@ -1,0 +1,188 @@
+{
+ "title": "Below a Million: Digit Sum 9, Divisible by 18 | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Eighteen works. So does one hundred eight. How many numbers like these hide below a million?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question: look at the positive integers less than one million.",
+    "How many have digit sum nine and are divisible by eighteen?",
+    "Is it seven hundred fifteen, one thousand one, one thousand one hundred seventy-six, one thousand two hundred six, or one thousand two hundred eleven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Digit sum nine means the digits add up to nine. In one hundred eight, one plus zero plus eight is nine.",
+    "Divisible by eighteen means nothing is left over. One hundred eight is exactly six eighteens."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: fix the last digit",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Eighteen is two times nine, and two and nine share no factor bigger than one.",
+    "So a number is divisible by eighteen exactly when it's divisible by both two and nine.",
+    "A digit sum of nine already makes a number divisible by nine. That test is free!",
+    "So only the last digit is left to check. It must be even: zero, two, four, six or eight."
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "hold": 0.6,
+   "lines": [
+    "Let's use six boxes, one for each digit, and fill any empty front boxes with zeros.",
+    "So eighteen becomes zero, zero, zero, zero, one, eight. Every number below a million fits.",
+    "If the last digit is zero, the other five digits add to nine. If it's two, they add to seven.",
+    "A last digit of four leaves five, six leaves three, and eight leaves just one."
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 0.8,
+   "lines": [
+    "How many ways can five digits add to nine? Let's build a table, one digit at a time.",
+    "With one digit, every total has one way. A total of three is just the digit three.",
+    "With two digits, let's make a total of three. The new digit can be zero, one, two or three.",
+    "That leaves three, two, one or zero for the old digit, one way each. So four ways.",
+    "So every new entry is a running total: add the row above, from the left end up to that column.",
+    "That makes the two-digit row one, two, three, and so on, up to ten.",
+    "Running totals again! The three-digit row goes one, three, six, ten, up to fifty-five.",
+    "Two more rows, the same way. Four digits end at two hundred twenty, and five digits at seven hundred fifteen."
+   ]
+  },
+  {
+   "id": "sol1-read",
+   "hold": 0.6,
+   "lines": [
+    "Now read the five-digit row. Nine gives seven hundred fifteen, and seven gives three hundred thirty.",
+    "Five gives one hundred twenty-six, three gives thirty-five, and one gives five."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Now add all five cases: seven hundred fifteen, three hundred thirty, one hundred twenty-six, thirty-five and five.",
+    "So the count of these numbers below a million is <short pause>",
+    "One thousand two hundred eleven!"
+   ]
+  },
+  {
+   "id": "sol2-dots",
+   "chapter": "Solution 2: dots and dividers",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way to count each case. For a last digit of zero, picture nine dots in a row.",
+    "Drop in four dividers. They cut the dots into five groups, and those are the five digits.",
+    "Two dividers side by side leave an empty group. That digit is zero.",
+    "Nine dots plus four dividers make thirteen spots. Four of those spots hold the dividers."
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 0.8,
+   "lines": [
+    "Pick the spots one by one: thirteen choices, then twelve, then eleven, then ten.",
+    "But the dividers look alike. Four of them can be picked in twenty-four orders, so divide by twenty-four.",
+    "That gives seven hundred fifteen again! The other cases have eleven spots, nine, seven and five.",
+    "They give three hundred thirty, one hundred twenty-six, thirty-five and five. The same counts!",
+    "It's safe here: with at most nine dots, no digit can go past nine.",
+    "When would you pick this one? When there are lots of digits and the table gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Seven hundred fifteen is the zero case alone. But two, four, six and eight work as last digits too.",
+    "One thousand one hundred seventy-six is what you'd get without last digit six. That skips thirty-five numbers.",
+    "One thousand two hundred six is what you'd get without last digit eight. That skips five numbers, and eighteen is one of them.",
+    "What about one thousand one? Run the table for a sixth digit: the total of nine has two thousand two ways.",
+    "That's every number below a million with digit sum nine, even or odd. Half of it is one thousand one.",
+    "But a smaller last digit leaves more to share, and zero, the smallest of all, is even.",
+    "So the evens win: one thousand two hundred eleven even, and only seven hundred ninety-one odd."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: divisible by forty-five",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Look at the positive integers less than one hundred thousand.",
+    "How many have digit sum nine and are divisible by forty-five?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Divisible by forty-five: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Forty-five is five times nine, and they share no factor bigger than one. Digit sum nine covers the nine.",
+    "To be divisible by five, the last digit must be zero or five.",
+    "Below one hundred thousand there are five boxes. So use the four-digit row for the rest.",
+    "Last digit zero leaves nine: two hundred twenty ways. Last digit five leaves four: thirty-five ways.",
+    "Two hundred twenty plus thirty-five makes <short pause>",
+    "Two hundred fifty-five numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: digit sum nine takes care of dividing by nine, so only the last digit is left to check.",
+    "Then count how the other digits share what's left, with running totals or dots and dividers.",
+    "Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "Is it seven hundred fifteen, one thousand one, one thousand one hundred seventy-six, one thousand two hundred six, or one thousand two hundred eleven?": "Is it 715, 1001, 1176, 1206, or 1211?",
+  "Digit sum nine means the digits add up to nine. In one hundred eight, one plus zero plus eight is nine.": "Digit sum 9 means the digits add up to 9. In 108, 1 plus 0 plus 8 is 9.",
+  "So only the last digit is left to check. It must be even: zero, two, four, six or eight.": "So only the last digit is left to check. It must be even: 0, 2, 4, 6 or 8.",
+  "So eighteen becomes zero, zero, zero, zero, one, eight. Every number below a million fits.": "So 18 becomes 000018. Every number below a million fits.",
+  "If the last digit is zero, the other five digits add to nine. If it's two, they add to seven.": "If the last digit is 0, the other 5 digits add to 9. If it's 2, they add to 7.",
+  "A last digit of four leaves five, six leaves three, and eight leaves just one.": "A last digit of 4 leaves 5, 6 leaves 3, and 8 leaves just 1.",
+  "With two digits, let's make a total of three. The new digit can be zero, one, two or three.": "With 2 digits, let's make a total of 3. The new digit can be 0, 1, 2 or 3.",
+  "That leaves three, two, one or zero for the old digit, one way each. So four ways.": "That leaves 3, 2, 1 or 0 for the old digit, 1 way each. So 4 ways.",
+  "Five gives one hundred twenty-six, three gives thirty-five, and one gives five.": "5 gives 126, 3 gives 35, and 1 gives 5.",
+  "But the dividers look alike. Four of them can be picked in twenty-four orders, so divide by twenty-four.": "But the dividers look alike. 4 of them can be picked in 24 orders, so divide by 24.",
+  "They give three hundred thirty, one hundred twenty-six, thirty-five and five. The same counts!": "They give 330, 126, 35 and 5. The same counts!",
+  "Seven hundred fifteen is the zero case alone. But two, four, six and eight work as last digits too.": "715 is the 0 case alone. But 2, 4, 6 and 8 work as last digits too.",
+  "Your turn! Look at the positive integers less than one hundred thousand.": "Your turn! Look at the positive integers less than 100,000.",
+  "To be divisible by five, the last digit must be zero or five.": "To be divisible by 5, the last digit must be 0 or 5.",
+  "Below one hundred thousand there are five boxes. So use the four-digit row for the rest.": "Below 100,000 there are 5 boxes. So use the four-digit row for the rest.",
+  "Last digit zero leaves nine: two hundred twenty ways. Last digit five leaves four: thirty-five ways.": "Last digit 0 leaves 9: 220 ways. Last digit 5 leaves 4: 35 ways."
+ }
+}

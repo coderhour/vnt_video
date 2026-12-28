@@ -1,0 +1,203 @@
+{
+  "title": "Clock Hands Under Thirty Degrees | AMC 10-Style Level 4",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Calvin reads his kitchen clock at the start of every minute, from noon on."
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "In this AMC 10-style puzzle, the clock is read once a minute, from twelve o'clock to eleven fifty-nine.",
+        "At how many of these times is the smaller angle between the hands less than thirty degrees?",
+        "Is it sixty, one hundred nineteen, one hundred twenty, one hundred twenty-one, or two hundred forty?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Twelve hours of sixty minutes each: that's seven hundred twenty readings.",
+        "Less than thirty degrees means closer than two neighboring numbers on the dial. Exactly thirty does not count."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-speeds",
+      "chapter": "Solution 1: find the meetings",
+      "hold": 1.0,
+      "lines": [
+        "Welcome back! The minute hand turns six degrees a minute. The hour hand turns just half a degree.",
+        "So every minute, the minute hand gains five and a half degrees on the hour hand.",
+        "A small angle only happens around a meeting, so let's find when the hands meet."
+      ]
+    },
+    {
+      "id": "sol1-meet",
+      "hold": 0.4,
+      "lines": [
+        "From one meeting to the next, the minute hand gains a full lap: three hundred sixty degrees.",
+        "That takes sixty-five and five elevenths minutes, a little over an hour.",
+        "So they meet once each hour, except the eleven o'clock hour: eleven times in all."
+      ]
+    },
+    {
+      "id": "sol1-window",
+      "hold": 0.4,
+      "lines": [
+        "Near a meeting, the gap grows five and a half degrees a minute.",
+        "So thirty degrees takes five and five elevenths minutes. A reading must be closer than that to a meeting."
+      ]
+    },
+    {
+      "id": "sol1-noon",
+      "hold": 0.5,
+      "lines": [
+        "At twelve o'clock, the hands meet right on the minute. Five readings before it and five after it fit.",
+        "The five before are the last ones on our list: eleven fifty-five to eleven fifty-nine.",
+        "With twelve o'clock itself, that's eleven readings."
+      ]
+    },
+    {
+      "id": "sol1-test",
+      "hold": 0.5,
+      "lines": [
+        "Let's test five o'clock. The minute hand must catch up one hundred fifty degrees.",
+        "At five and a half a minute, that takes twenty-seven and three elevenths minutes.",
+        "Five twenty-two is five and three elevenths minutes before. Just inside! So six fit, up to five twenty-seven.",
+        "Five thirty-three is five and eight elevenths minutes after. Too far! So only five fit. Eleven again.",
+        "At one o'clock, it's thirty degrees to catch up: five and five elevenths minutes.",
+        "So one o'clock itself is right on the edge: exactly thirty degrees, NOT less than thirty.",
+        "That leaves five readings before the meeting and five after. Only ten!"
+      ]
+    },
+    {
+      "id": "sol1-all",
+      "hold": 1.2,
+      "lines": [
+        "Let's call the fraction part the leftover.",
+        "Meetings are sixty-five and five elevenths minutes apart, so it grows by five, rolling over past eleven.",
+        "The leftovers are zero, five, ten, four, nine, three, eight, two, seven, one and six.",
+        "Leftovers one to four work like five o'clock: six readings before the meeting, five after.",
+        "Seven to ten are the mirror image: five before, six after. Eleven every time!",
+        "Five is one o'clock, and six is its mirror image: only five on each side. Ten each.",
+        "With twelve o'clock, nine meetings give eleven readings: ninety-nine. Two give ten: twenty more. That's <short pause>",
+        "One hundred nineteen!"
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: count half degrees",
+      "hold": 0.5,
+      "lines": [
+        "Here's a faster way. Let's measure in half degrees: a full turn is seven hundred twenty of them.",
+        "Five and a half degrees is eleven half degrees. So the minute hand's lead grows by eleven every minute.",
+        "After a full lap, the lead starts over. So it's always a whole number from zero to seven hundred nineteen.",
+        "If two readings had the same lead, eleven times the minutes between them is a multiple of seven hundred twenty.",
+        "Eleven shares no factor with seven hundred twenty, so those minutes would be a multiple of it too.",
+        "But our readings are less than seven hundred twenty minutes apart. So no lead repeats!",
+        "Seven hundred twenty readings, seven hundred twenty possible leads: each one comes up exactly once.",
+        "Thirty degrees is sixty half degrees. Minute hand level or ahead means a lead of zero up to fifty-nine. That makes sixty readings.",
+        "Minute hand behind: one to fifty-nine half degrees. That's fifty-nine more.",
+        "Sixty plus fifty-nine: one hundred nineteen again! Pick this way when no gap can repeat."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.5,
+      "lines": [
+        "Sixty is what you'd get if you counted only one side: the minute hand level with the hour hand or ahead.",
+        "One hundred twenty is what you'd get if you doubled that sixty. But then twelve o'clock counts twice.",
+        "One hundred twenty-one is what you'd get if you let exactly thirty count. That adds one o'clock and eleven o'clock.",
+        "Two hundred forty is a third of the readings. But thirty degrees on each side is only a sixth of the circle."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: under forty-five degrees",
+      "hold": 0.4,
+      "lines": [
+        "Your turn! Same clock, same seven hundred twenty readings.",
+        "At how many of them is the smaller angle less than forty-five degrees?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Under forty-five degrees: the answer",
+      "hold": 0.6,
+      "lines": [
+        "Forty-five degrees is ninety half degrees.",
+        "Minute hand level or ahead: leads zero to eighty-nine. That's ninety readings.",
+        "Minute hand behind: one to eighty-nine half degrees. That's eighty-nine more.",
+        "Ninety plus eighty-nine makes <short pause>",
+        "One hundred seventy-nine!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 2.5,
+      "lines": [
+        "The big idea: every half-degree lead comes up exactly once. So count the leads, on both sides!",
+        "Now go try the variant again without me!"
+      ]
+    }
+  ],
+  "captions": {
+    "In this AMC 10-style puzzle, the clock is read once a minute, from twelve o'clock to eleven fifty-nine.": "In this AMC 10-style puzzle, the clock is read once a minute, from 12 o'clock to 11:59.",
+    "Less than thirty degrees means closer than two neighboring numbers on the dial. Exactly thirty does not count.": "Less than 30° means closer than two neighboring numbers on the dial. Exactly 30° does not count.",
+    "Welcome back! The minute hand turns six degrees a minute. The hour hand turns just half a degree.": "Welcome back! The minute hand turns 6 degrees a minute. The hour hand turns just ½ a degree.",
+    "So every minute, the minute hand gains five and a half degrees on the hour hand.": "So every minute, the minute hand gains 5½ degrees on the hour hand.",
+    "That takes sixty-five and five elevenths minutes, a little over an hour.": "That takes 65 5/11 minutes, a little over an hour.",
+    "So they meet once each hour, except the eleven o'clock hour: eleven times in all.": "So they meet once each hour, except the 11 o'clock hour: 11 times in all.",
+    "Near a meeting, the gap grows five and a half degrees a minute.": "Near a meeting, the gap grows 5½ degrees a minute.",
+    "So thirty degrees takes five and five elevenths minutes. A reading must be closer than that to a meeting.": "So 30 degrees takes 5 5/11 minutes. A reading must be closer than that to a meeting.",
+    "At twelve o'clock, the hands meet right on the minute. Five readings before it and five after it fit.": "At 12 o'clock, the hands meet right on the minute. 5 readings before it and 5 after it fit.",
+    "The five before are the last ones on our list: eleven fifty-five to eleven fifty-nine.": "The 5 before are the last ones on our list: 11:55 to 11:59.",
+    "With twelve o'clock itself, that's eleven readings.": "With 12 o'clock itself, that's 11 readings.",
+    "Let's test five o'clock. The minute hand must catch up one hundred fifty degrees.": "Let's test 5 o'clock. The minute hand must catch up 150 degrees.",
+    "At five and a half a minute, that takes twenty-seven and three elevenths minutes.": "At 5½ a minute, that takes 27 3/11 minutes.",
+    "Five twenty-two is five and three elevenths minutes before. Just inside! So six fit, up to five twenty-seven.": "5:22 is 5 3/11 minutes before. Just inside! So 6 fit, up to 5:27.",
+    "Five thirty-three is five and eight elevenths minutes after. Too far! So only five fit. Eleven again.": "5:33 is 5 8/11 minutes after. Too far! So only 5 fit. 11 again.",
+    "At one o'clock, it's thirty degrees to catch up: five and five elevenths minutes.": "At 1 o'clock, it's 30 degrees to catch up: 5 5/11 minutes.",
+    "So one o'clock itself is right on the edge: exactly thirty degrees, NOT less than thirty.": "So 1 o'clock itself is right on the edge: exactly 30 degrees, NOT less than 30.",
+    "Meetings are sixty-five and five elevenths minutes apart, so it grows by five, rolling over past eleven.": "Meetings are 65 5/11 minutes apart, so it grows by 5, rolling over past 11.",
+    "Leftovers one to four work like five o'clock: six readings before the meeting, five after.": "Leftovers 1 to 4 work like 5 o'clock: 6 readings before the meeting, 5 after.",
+    "Five is one o'clock, and six is its mirror image: only five on each side. Ten each.": "5 is 1 o'clock, and 6 is its mirror image: only 5 on each side. 10 each.",
+    "With twelve o'clock, nine meetings give eleven readings: ninety-nine. Two give ten: twenty more. That's <short pause>": "With 12 o'clock, 9 meetings give 11 readings: 99. Two give 10: 20 more. That's",
+    "Five and a half degrees is eleven half degrees. So the minute hand's lead grows by eleven every minute.": "5½ degrees is 11 half degrees. So the minute hand's lead grows by 11 every minute.",
+    "After a full lap, the lead starts over. So it's always a whole number from zero to seven hundred nineteen.": "After a full lap, the lead starts over. So it's always a whole number from 0 to 719.",
+    "If two readings had the same lead, eleven times the minutes between them is a multiple of seven hundred twenty.": "If two readings had the same lead, 11 times the minutes between them is a multiple of 720.",
+    "Thirty degrees is sixty half degrees. Minute hand level or ahead means a lead of zero up to fifty-nine. That makes sixty readings.": "30 degrees is 60 half degrees. Minute hand level or ahead means a lead of 0 up to 59. That makes 60 readings.",
+    "Minute hand behind: one to fifty-nine half degrees. That's fifty-nine more.": "Minute hand behind: 1 to 59 half degrees. That's 59 more.",
+    "Sixty is what you'd get if you counted only one side: the minute hand level with the hour hand or ahead.": "60 is what you'd get if you counted only one side: the minute hand level or ahead.",
+    "One hundred twenty is what you'd get if you doubled that sixty. But then twelve o'clock counts twice.": "120 is what you'd get if you doubled that 60. But then 12 o'clock counts twice.",
+    "One hundred twenty-one is what you'd get if you let exactly thirty count. That adds one o'clock and eleven o'clock.": "121 is what you'd get if you let exactly 30 count. That adds 1 o'clock and 11 o'clock.",
+    "Minute hand level or ahead: leads zero to eighty-nine. That's ninety readings.": "Minute hand level or ahead: leads 0 to 89. That's 90 readings.",
+    "Minute hand behind: one to eighty-nine half degrees. That's eighty-nine more.": "Minute hand behind: 1 to 89 half degrees. That's 89 more."
+  }
+}

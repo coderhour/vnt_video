@@ -1,0 +1,211 @@
+{
+ "title": "Roll 4 Dice: High Minus Low Equals 3? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "How often is the gap exactly three?": "How often is the gap exactly 3?",
+  "What is the probability that the largest number minus the smallest number is exactly three?": "What is the probability that the largest number minus the smallest number is exactly 3?",
+  "Choice A, forty-seven over two hundred sixteen. Choice B, fifty-five over two hundred sixteen.": "Choice A: 47/216. Choice B: 55/216.",
+  "Choice C, one hundred one over two hundred sixteen.": "Choice C: 101/216.",
+  "Choice D, sixteen over twenty-seven. Choice E, eighty-five over one hundred eight.": "Choice D: 16/27. Choice E: 85/108.",
+  "The dice two, five, three, five work, because five minus two is three.": "The dice 2, 5, 3, 5 work, because 5 − 2 = 3.",
+  "But three, five, four, five doesn't work. Five minus three is only two.": "But 3, 5, 4, 5 doesn't work. 5 − 3 is only 2.",
+  "Put the dice in a row. Each has six choices: six to the fourth is one thousand two hundred ninety-six equally likely outcomes.": "Put the dice in a row. Each has 6 choices: 6⁴ = 1296 equally likely outcomes.",
+  "Let's sort by the smallest number. If it's one, the largest must be four.": "Let's sort by the smallest number. If it's 1, the largest must be 4.",
+  "Two goes with five, and three goes with six. A smallest number of four would need a seven!": "2 goes with 5, and 3 goes with 6. A smallest number of 4 would need a 7!",
+  "So there are three windows: one to four, two to five, and three to six.": "So there are 3 windows: 1 to 4, 2 to 5, and 3 to 6.",
+  "Each window is four numbers in a row, so each gives the same count. Let's count two to five.": "Each window is 4 numbers in a row, so each gives the same count. Let's count 2 to 5.",
+  "Every die must be two, three, four, or five. Four to the fourth is two hundred fifty-six outcomes.": "Every die must be 2, 3, 4, or 5. 4⁴ = 256 outcomes.",
+  "But a five must show up, and a two must show up. Let's take out the misses.": "But a 5 must show up, and a 2 must show up. Let's take out the misses.",
+  "With no five, each die is two, three, or four. Three to the fourth is eighty-one outcomes.": "With no 5, each die is 2, 3, or 4. 3⁴ = 81 outcomes.",
+  "With no two, each die is three, four, or five. That's eighty-one outcomes again.": "With no 2, each die is 3, 4, or 5. That's 81 outcomes again.",
+  "But look at three, four, four, three. It has no five AND no two, so it's in both groups.": "But look at 3, 4, 4, 3. It has no 5 AND no 2, so it's in both groups.",
+  "If each die is three or four, there are two to the fourth, sixteen outcomes like that.": "If each die is 3 or 4, there are 2⁴ = 16 outcomes like that.",
+  "We removed those sixteen twice, so we add them back once.": "We removed those 16 twice, so we add them back once.",
+  "Two hundred fifty-six minus eighty-one, minus eighty-one, plus sixteen is one hundred ten.": "256 − 81 − 81 + 16 = 110.",
+  "Each outcome has just one smallest number, so the three windows never overlap.": "Each outcome has just one smallest number, so the 3 windows never overlap.",
+  "Three times one hundred ten is three hundred thirty outcomes.": "3 × 110 = 330 outcomes.",
+  "The probability is three hundred thirty over one thousand two hundred ninety-six. Divide the top and bottom by six.": "The probability is 330/1296. Divide the top and bottom by 6.",
+  "The answer is fifty-five over two hundred sixteen, choice B!": "The answer is 55/216, choice B!",
+  "Here's another way to count the window two to five. Call three and four the middle numbers.": "Here's another way to count the window 2 to 5. Call 3 and 4 the middle numbers.",
+  "At most two dice can show middle numbers, because we need a two and a five.": "At most 2 dice can show middle numbers, because we need a 2 and a 5.",
+  "Case one: zero middle numbers. Every die is a two or a five: two to the fourth, sixteen outcomes.": "Case 1: zero middle numbers. Every die is a 2 or a 5: 2⁴ = 16 outcomes.",
+  "But all twos and all fives don't work. Sixteen minus two leaves fourteen.": "But all 2s and all 5s don't work. 16 − 2 = 14.",
+  "Case two: one middle number. It has four places to sit, and it can be a three or a four.": "Case 2: one middle number. It has 4 places to sit, and it can be a 3 or a 4.",
+  "The other three dice use twos and fives, but not all the same. That's eight minus two, six ways.": "The other 3 dice use 2s and 5s, but not all the same. That's 8 − 2 = 6 ways.",
+  "Four times two times six is forty-eight.": "4 × 2 × 6 = 48.",
+  "Case three: two middle numbers. There are six ways to pick their two places.": "Case 3: two middle numbers. There are 6 ways to pick their 2 places.",
+  "Each one is a three or a four, so two times two, four ways to fill them.": "Each one is a 3 or a 4, so 2 × 2 = 4 ways to fill them.",
+  "The last two dice are a two and a five, in either order: two ways.": "The last 2 dice are a 2 and a 5, in either order: 2 ways.",
+  "Six times four times two is forty-eight again.": "6 × 4 × 2 = 48 again.",
+  "Fourteen plus forty-eight plus forty-eight is one hundred ten. Both ways agree!": "14 + 48 + 48 = 110. Both ways agree!",
+  "Choice D, sixteen over twenty-seven, is what you'd get from three times two hundred fifty-six.": "Choice D, 16/27, is what you'd get from 3 × 256.",
+  "Choice A, forty-seven over two hundred sixteen, is what you'd get if you never added back the sixteens.": "Choice A, 47/216, is what you'd get if you never added back the 16s.",
+  "Choice C, one hundred one over two hundred sixteen, is what you'd get for a gap of three OR LESS.": "Choice C, 101/216, is what you'd get for a gap of 3 OR LESS.",
+  "Choice E, eighty-five over one hundred eight, is what you'd get for a gap of three OR MORE.": "Choice E, 85/108, is what you'd get for a gap of 3 OR MORE.",
+  "Your turn! Now roll only THREE fair dice.": "Your turn! Now roll only 3 fair dice.",
+  "What is the probability that the largest number minus the smallest number is exactly two?": "What is the probability that the largest number minus the smallest number is exactly 2?",
+  "There are six cubed, two hundred sixteen outcomes. The smallest can be one, two, three, or four.": "There are 6³ = 216 outcomes. The smallest can be 1, 2, 3, or 4.",
+  "That makes four windows. Take two to four: three cubed is twenty-seven.": "That makes 4 windows. Take 2 to 4: 3³ = 27.",
+  "No four leaves two choices: two cubed is eight. No two is eight as well.": "No 4 leaves 2 choices: 2³ = 8. No 2 is 8 as well.",
+  "Neither one leaves only three, three, three. That's one outcome.": "Neither one leaves only 3, 3, 3. That's 1 outcome.",
+  "Twenty-seven minus eight, minus eight, plus one is twelve. Four windows make forty-eight.": "27 − 8 − 8 + 1 = 12. 4 windows make 4 × 12 = 48.",
+  "Forty-eight over two hundred sixteen is <short pause> two over nine!": "48/216 = 2/9!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Roll four dice. Subtract the lowest number from the highest.",
+    "How often is the gap exactly three?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Four fair six-sided dice are rolled.",
+    "What is the probability that the largest number minus the smallest number is exactly three?",
+    "Hi, I'm Vantee.",
+    "Choice A, forty-seven over two hundred sixteen. Choice B, fifty-five over two hundred sixteen.",
+    "Choice C, one hundred one over two hundred sixteen.",
+    "Choice D, sixteen over twenty-seven. Choice E, eighty-five over one hundred eight."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The dice two, five, three, five work, because five minus two is three.",
+    "But three, five, four, five doesn't work. Five minus three is only two.",
+    "Put the dice in a row. Each has six choices: six to the fourth is one thousand two hundred ninety-six equally likely outcomes."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-windows",
+   "chapter": "Solution 1: Three Windows",
+   "lines": [
+    "Let's sort by the smallest number. If it's one, the largest must be four.",
+    "Two goes with five, and three goes with six. A smallest number of four would need a seven!",
+    "So there are three windows: one to four, two to five, and three to six.",
+    "Each window is four numbers in a row, so each gives the same count. Let's count two to five."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol1-misses",
+   "lines": [
+    "Every die must be two, three, four, or five. Four to the fourth is two hundred fifty-six outcomes.",
+    "But a five must show up, and a two must show up. Let's take out the misses.",
+    "With no five, each die is two, three, or four. Three to the fourth is eighty-one outcomes.",
+    "With no two, each die is three, four, or five. That's eighty-one outcomes again.",
+    "But look at three, four, four, three. It has no five AND no two, so it's in both groups.",
+    "If each die is three or four, there are two to the fourth, sixteen outcomes like that.",
+    "We removed those sixteen twice, so we add them back once.",
+    "Two hundred fifty-six minus eighty-one, minus eighty-one, plus sixteen is one hundred ten."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-total",
+   "lines": [
+    "Each outcome has just one smallest number, so the three windows never overlap.",
+    "Three times one hundred ten is three hundred thirty outcomes.",
+    "The probability is three hundred thirty over one thousand two hundred ninety-six. Divide the top and bottom by six.",
+    "The answer is fifty-five over two hundred sixteen, choice B!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-sort",
+   "chapter": "Solution 2: Sort by the Middle",
+   "lines": [
+    "Here's another way to count the window two to five. Call three and four the middle numbers.",
+    "At most two dice can show middle numbers, because we need a two and a five."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "sol2-cases",
+   "lines": [
+    "Case one: zero middle numbers. Every die is a two or a five: two to the fourth, sixteen outcomes.",
+    "But all twos and all fives don't work. Sixteen minus two leaves fourteen.",
+    "Case two: one middle number. It has four places to sit, and it can be a three or a four.",
+    "The other three dice use twos and fives, but not all the same. That's eight minus two, six ways.",
+    "Four times two times six is forty-eight.",
+    "Case three: two middle numbers. There are six ways to pick their two places.",
+    "Each one is a three or a four, so two times two, four ways to fill them.",
+    "The last two dice are a two and a five, in either order: two ways.",
+    "Six times four times two is forty-eight again."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-total",
+   "lines": [
+    "Fourteen plus forty-eight plus forty-eight is one hundred ten. Both ways agree!",
+    "When would you pick this one? When there are only a few dice, so the cases stay short."
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, sixteen over twenty-seven, is what you'd get from three times two hundred fifty-six.",
+    "It forgets that both ends of the window must really appear.",
+    "Choice A, forty-seven over two hundred sixteen, is what you'd get if you never added back the sixteens.",
+    "Choice C, one hundred one over two hundred sixteen, is what you'd get for a gap of three OR LESS.",
+    "Choice E, eighty-five over one hundred eight, is what you'd get for a gap of three OR MORE."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now roll only THREE fair dice.",
+    "What is the probability that the largest number minus the smallest number is exactly two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "There are six cubed, two hundred sixteen outcomes. The smallest can be one, two, three, or four.",
+    "That makes four windows. Take two to four: three cubed is twenty-seven.",
+    "No four leaves two choices: two cubed is eight. No two is eight as well.",
+    "Neither one leaves only three, three, three. That's one outcome.",
+    "Twenty-seven minus eight, minus eight, plus one is twelve. Four windows make forty-eight.",
+    "Forty-eight over two hundred sixteen is <short pause> two over nine!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "For an exact gap, slide a window: each smallest number fixes the largest one.",
+    "In each window, remove outcomes that miss an end, and add back the ones you removed twice.",
+    "See you at the next one!"
+   ],
+   "hold": 1.5
+  }
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "title": "Can All 3 Friends Meet in the Park? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "At a random time between one o'clock and two o'clock, Ann, Ben and Cy each arrive at a park.": "At a random time between 1:00 and 2:00, Ann, Ben and Cy each arrive at a park.",
+  "The choices are one over twenty-seven, seven over twenty-seven, one over three, five over nine and twenty over twenty-seven.": "The choices are 1/27, 7/27, 1/3, 5/9 and 20/27.",
+  "Let's measure time in twenty-minute units. The hour from one to two is three units long.": "Let's measure time in 20-minute units. The hour from 1:00 to 2:00 is 3 units long.",
+  "So the last arrival must come within one unit of the first arrival.": "So the last arrival must come within 1 unit of the first arrival.",
+  "Say Ann arrives first, at time t. Ben and Cy must both arrive between t and t plus one.": "Say Ann arrives first, at time t. Ben and Cy must both arrive between t and t + 1.",
+  "For any t below two, the whole square fits. Stack those squares: a slanted stick, two units across.": "For any t below 2, the whole square fits. Stack those squares: a slanted stick, 2 units across.",
+  "A pushed deck of cards keeps its volume. So the stick is still two times one times one: two.": "A pushed deck of cards keeps its volume. So the stick is still 2 × 1 × 1 = 2.",
+  "Any pyramid is one over three of its box, even a leaning one. So this tip has volume one over three.": "Any pyramid is 1/3 of its box, even a leaning one. So this tip has volume 1/3.",
+  "With Ann first, we get two plus one over three. That's seven over three.": "With Ann first, we get 2 + 1/3. That's 7/3.",
+  "Total good volume: three times seven over three. That's seven.": "Total good volume: 3 × 7/3. That's 7.",
+  "Good volume over the whole box is <short pause> seven over twenty-seven. Choice B!": "Good volume over the whole box is 7/27. Choice B!",
+  "Here's a faster way. First, ignore two o'clock and pretend every window fits.": "Here's a faster way. First, ignore 2:00 and pretend every window fits.",
+  "For any time Ann picks, Ben and Cy each land in her next twenty minutes with chance one over three.": "For any time Ann picks, Ben and Cy each land in her next 20 minutes with chance 1/3.",
+  "Both: one over nine. Any of the three could be first, so the rough answer is three over nine.": "Both: 1/9. Any of the 3 could be first, so the rough answer is 3/9.",
+  "Now fix the edge. If Ann comes after one forty, her window gets cut off.": "Now fix the edge. If Ann comes after 1:40, her window gets cut off.",
+  "That happens one over three of the time. The window shrinks to nothing, like the pyramid tip.": "That happens 1/3 of the time. The window shrinks to nothing, like the pyramid tip.",
+  "By the pyramid rule, both then fit only one over three as often: one over twenty-seven, not one over nine.": "By the pyramid rule, both then fit only 1/3 as often: 1/27, not 1/9.",
+  "Each person's overcount is one over three, times one over nine minus one over twenty-seven.": "Each person's overcount is 1/3 × (1/9 − 1/27).",
+  "That's one over three times two over twenty-seven: two over eighty-one for each person.": "That's 1/3 × 2/27 = 2/81 for each person.",
+  "Three people make two over twenty-seven too much. Our rough three over nine is nine over twenty-seven.": "3 people make 2/27 too much. Our rough 3/9 is 9/27.",
+  "Nine over twenty-seven minus two over twenty-seven is seven over twenty-seven!": "9/27 − 2/27 = 7/27!",
+  "Choice C, one over three, is that rough three over nine. It forgets that two o'clock cuts the late windows short.": "Choice C, 1/3, is that rough 3/9. It forgets that 2:00 cuts the late windows short.",
+  "Choice D, five over nine, is the chance that two friends you name, like Ben and Cy, meet.": "Choice D, 5/9, is the chance that two friends you name, like Ben and Cy, meet.",
+  "Together they make a two by two square, four of the nine parts. That leaves five over nine.": "Together they make a 2 by 2 square, 4 of the 9 parts. That leaves 5/9.",
+  "Choice E, twenty over twenty-seven, is what's left of the box: the chance all three are NEVER together.": "Choice E, 20/27, is what's left of the box: the chance all three are NEVER together.",
+  "Choice A, one over twenty-seven, is one over three, cubed: all three in one set third of the hour, like one to one twenty.": "Choice A, 1/27, is (1/3)³: all three in one set third of the hour, like 1:00 to 1:20.",
+  "Say Ann arrives first, and we get a stick one unit across, volume one, plus a pyramid tip of one over three.": "Say Ann arrives first, and we get a stick 1 unit across, volume 1, plus a pyramid tip of 1/3.",
+  "That's four over three. Times three people: four. The chance is <short pause> four over eight, or one over two!": "That's 4/3. Times 3 people: 4. The chance is 4/8, or 1/2!",
+  "Check with the fast way: three over four, minus one over four for the edge. Also one over two!": "Check with the fast way: 3/4, minus 1/4 for the edge. Also 1/2!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Three friends, one park, twenty minutes each. Will all three ever be there together?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "At a random time between one o'clock and two o'clock, Ann, Ben and Cy each arrive at a park.",
+    "They arrive independently. Each one stays exactly twenty minutes, then leaves.",
+    "What is the probability that at some moment, all three are there together?",
+    "The choices are one over twenty-seven, seven over twenty-seven, one over three, five over nine and twenty over twenty-seven.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Draw each visit as a bar on a timeline, twenty minutes long.",
+    "We want a moment where all three bars overlap. How likely is that?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-key",
+   "chapter": "Solution 1: a box of times",
+   "hold": 0.6,
+   "lines": [
+    "Let's measure time in twenty-minute units. The hour from one to two is three units long.",
+    "Each visit is a bar one unit long, starting when that friend arrives.",
+    "Look at whoever arrives first. Their bar ends one unit later.",
+    "All three are together exactly when the last friend arrives before the first one leaves.",
+    "So the last arrival must come within one unit of the first arrival."
+   ]
+  },
+  {
+   "id": "sol1-box",
+   "hold": 0.6,
+   "lines": [
+    "Now picture a box. Ann's arrival goes across, Ben's goes back, and Cy's goes up.",
+    "Each edge is three units long, so the box has volume twenty-seven.",
+    "Every point in the box is one way the hour can go, and all are equally likely.",
+    "So the chance we want is the good volume, over twenty-seven."
+   ]
+  },
+  {
+   "id": "sol1-stick",
+   "hold": 0.8,
+   "lines": [
+    "Say Ann arrives first, at time t. Ben and Cy must both arrive between t and t plus one.",
+    "That's a one by one square of choices for Ben and Cy.",
+    "For any t below two, the whole square fits. Stack those squares: a slanted stick, two units across.",
+    "A pushed deck of cards keeps its volume. So the stick is still two times one times one: two.",
+    "After time two, the hour ends first. The square shrinks down to a point at three.",
+    "Those shrinking squares stack into a leaning pyramid, with a one by one base and height one.",
+    "Any pyramid is one over three of its box, even a leaning one. So this tip has volume one over three."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.0,
+   "lines": [
+    "With Ann first, we get two plus one over three. That's seven over three.",
+    "Ben first or Cy first gives the same shape, turned. That's three shapes in all.",
+    "Total good volume: three times seven over three. That's seven.",
+    "Good volume over the whole box is <short pause> seven over twenty-seven. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: rough, then fix the edge",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster way. First, ignore two o'clock and pretend every window fits.",
+    "For any time Ann picks, Ben and Cy each land in her next twenty minutes with chance one over three.",
+    "Both: one over nine. Any of the three could be first, so the rough answer is three over nine."
+   ]
+  },
+  {
+   "id": "sol2-fix",
+   "hold": 1.0,
+   "lines": [
+    "Now fix the edge. If Ann comes after one forty, her window gets cut off.",
+    "That happens one over three of the time. The window shrinks to nothing, like the pyramid tip.",
+    "By the pyramid rule, both then fit only one over three as often: one over twenty-seven, not one over nine.",
+    "Each person's overcount is one over three, times one over nine minus one over twenty-seven.",
+    "That's one over three times two over twenty-seven: two over eighty-one for each person.",
+    "Three people make two over twenty-seven too much. Our rough three over nine is nine over twenty-seven.",
+    "Nine over twenty-seven minus two over twenty-seven is seven over twenty-seven!",
+    "Pick this way when the stay length changes. Rough guess first, then trim the edge."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice C, one over three, is that rough three over nine. It forgets that two o'clock cuts the late windows short.",
+    "Choice D, five over nine, is the chance that two friends you name, like Ben and Cy, meet.",
+    "They miss when their arrivals are over twenty minutes apart: the two red corners.",
+    "Together they make a two by two square, four of the nine parts. That leaves five over nine.",
+    "The third friend has to fit in too, so the real answer must be smaller.",
+    "Choice E, twenty over twenty-seven, is what's left of the box: the chance all three are NEVER together.",
+    "Choice A, one over twenty-seven, is one over three, cubed: all three in one set third of the hour, like one to one twenty.",
+    "But they can meet at any time in the hour, so that's far too small."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: thirty-minute stays",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same park, same hour, but now each friend stays thirty minutes.",
+    "What is the chance that all three are there together at some moment?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Thirty minutes: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Now use thirty-minute units. The hour is two units long, so the box has volume eight.",
+    "Say Ann arrives first, and we get a stick one unit across, volume one, plus a pyramid tip of one over three.",
+    "That's four over three. Times three people: four. The chance is <short pause> four over eight, or one over two!",
+    "Check with the fast way: three over four, minus one over four for the edge. Also one over two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "Everyone overlaps exactly when the last arrival comes before the first one leaves.",
+    "Put the arrival times in a box. The good part is a stick plus a pyramid, three times over.",
+    "You have got this!"
+   ]
+  }
+ ]
+}

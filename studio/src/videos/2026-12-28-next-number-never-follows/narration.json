@@ -1,0 +1,175 @@
+{
+ "title": "Order 1 to 6 So k+1 Never Follows k | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "No number may be followed by the next one up. How many lineups of one through six work?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style question. Put one, two, three, four, five, six in any order.",
+    "In how many orderings is no number k followed right away by k plus one?",
+    "For example, three followed right away by four is not allowed.",
+    "Is it one hundred twenty, three hundred, three hundred nine, three hundred ten, or three hundred sixty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The forbidden links are one then two, two then three, and so on, up to five then six.",
+    "That's five links to avoid. Going down, like four then three, is fine."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-glue",
+   "chapter": "Solution 1: glue and correct",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Start with all orderings: six factorial is seven hundred twenty. Then subtract the bad ones.",
+    "Force the link three then four: glue them into one tile.",
+    "That leaves five tiles to arrange: five factorial, one hundred twenty orderings.",
+    "Every link works the same way. Five links times one hundred twenty is six hundred."
+   ]
+  },
+  {
+   "id": "sol1-overlap",
+   "hold": 0.5,
+   "lines": [
+    "But a row with three, four, five has two links. We subtracted it twice.",
+    "So add back every pair of links. There are ten ways to choose two of the five.",
+    "Each glued link removes one tile, even when two links share a number. That leaves four tiles.",
+    "Four factorial is twenty-four. Ten times twenty-four: add back two hundred forty."
+   ]
+  },
+  {
+   "id": "sol1-more",
+   "hold": 0.5,
+   "lines": [
+    "Take a row with three links: subtracted three times, added back three times. It's still in the count.",
+    "The pattern keeps going. Three links: ten choices, three tiles, six orders each. Subtract sixty.",
+    "Glue four links: five choices, two tiles, two orders each. Add ten.",
+    "All five links glue everything into one tile, just one row. Subtract one."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Seven hundred twenty, minus six hundred, plus two hundred forty, minus sixty, plus ten, minus one.",
+    "So the number of good orderings is…",
+    "Three hundred nine! Choice C."
+   ]
+  },
+  {
+   "id": "sol2-erase",
+   "chapter": "Solution 2: erase the six",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way: build up from smaller lineups. Take any good ordering of one through six.",
+    "Erase the six. Its two neighbors meet, so at most one banned link can appear.",
+    "Case one: nothing breaks. The six could go in any of six spots, except right after five.",
+    "So each good ordering of one through five gives five good orderings of six.",
+    "Case two: exactly one banned link appears, and the six was splitting it.",
+    "Glue that pair into a tile: a good ordering of four tiles. And there are four pairs to choose."
+   ]
+  },
+  {
+   "id": "sol2-build",
+   "hold": 1.2,
+   "lines": [
+    "So good of six is five times good of five, plus four times good of four.",
+    "The same rule works at every size. Two numbers have one good ordering, and three numbers have three.",
+    "Four numbers: three spots times three, plus two pairs times one, gives eleven.",
+    "Five numbers: four spots times eleven, plus three pairs times three, gives fifty-three.",
+    "Six numbers: five times fifty-three, plus four times eleven. That's two hundred sixty-five plus forty-four.",
+    "Three hundred nine again!",
+    "Pick this way when the numbers grow: each new size takes one quick step."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Every wrong choice comes from stopping the adding and subtracting too soon.",
+    "Choice A, one hundred twenty, is seven hundred twenty minus six hundred, with overlaps never fixed.",
+    "Choice E, three hundred sixty, stops after adding back two hundred forty for the pairs.",
+    "Choice B, three hundred, takes away sixty for the three-link sets, then stops.",
+    "Choice D, three hundred ten, adds ten for the four-link sets, but skips the last step.",
+    "That step takes away one row with all five links: one, two, three, four, five, six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: jumps of three",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now ban a number followed right away by the number three higher.",
+    "So one then four, two then five, and three then six are banned. How many orderings avoid all three?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause, give it a try, and comment your answer!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Jumps of three: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Only three links this time. Gluing still works, and each link removes one tile.",
+    "Force one link: three choices, one hundred twenty orders each. Subtract three hundred sixty.",
+    "Force two links: three choices, twenty-four orders each. Add back seventy-two.",
+    "Force all three links: three tiles, so six orders. Subtract six.",
+    "Seven hundred twenty, minus three hundred sixty, plus seventy-two, minus six, leaves…",
+    "Four hundred twenty-six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "Big idea: to ban neighbors, glue each banned pair into a tile, then subtract and add back.",
+    "And keep going until every overlap is fixed. You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Four numbers: three spots times three, plus two pairs times one, gives eleven.": "4 numbers: 3 spots times 3, plus 2 pairs times 1, gives 11.",
+  "Case two: exactly one banned link appears, and the six was splitting it.": "Case two: exactly one banned link appears, and the 6 was splitting it.",
+  "Here's a second way: build up from smaller lineups. Take any good ordering of one through six.": "Here's a second way: build up from smaller lineups. Take any good ordering of 1 through 6.",
+  "So each good ordering of one through five gives five good orderings of six.": "So each good ordering of 1 through 5 gives 5 good orderings of 6.",
+  "Seven hundred twenty, minus six hundred, plus two hundred forty, minus sixty, plus ten, minus one.": "720, minus 600, plus 240, minus 60, plus 10, minus 1.",
+  "All five links glue everything into one tile, just one row. Subtract one.": "All 5 links glue everything into one tile, just one row. Subtract 1.",
+  "The forbidden links are one then two, two then three, and so on, up to five then six.": "The forbidden links are 1 then 2, 2 then 3, and so on, up to 5 then 6.",
+  "Glue four links: five choices, two tiles, two orders each. Add ten.": "Glue 4 links: 5 choices, 2 tiles, 2 orders each. Add 10.",
+  "No number may be followed by the next one up. How many lineups of one through six work?": "No number may be followed by the next one up. How many lineups of 1 through 6 work?",
+  "In how many orderings is no number k followed right away by k plus one?": "In how many orderings is no number k followed right away by k + 1?",
+  "So one then four, two then five, and three then six are banned. How many orderings avoid all three?": "So 1 then 4, 2 then 5, and 3 then 6 are banned. How many orderings avoid all 3?",
+  "Force one link: three choices, one hundred twenty orders each. Subtract three hundred sixty.": "Force 1 link: 3 choices, 120 orders each. Subtract 360.",
+  "That step takes away one row with all five links: one, two, three, four, five, six.": "That step takes away 1 row with all 5 links: 1, 2, 3, 4, 5, 6."
+ }
+}

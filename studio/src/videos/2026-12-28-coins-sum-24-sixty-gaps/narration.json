@@ -1,0 +1,189 @@
+{
+ "title": "Two Coins Add to 24. What Can't They Pay? | AMC 10 Coins",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "In general, the last column opens at a minus one copies of b. One row up, take away a.": "In general, the last column opens at (a − 1) copies of b. One row up, take away a.",
+  "Sixty gaps, so a minus one, times b minus one, all divided by two, is sixty.": "60 gaps, so (a − 1)(b − 1)/2 is 60.",
+  "Double it: a minus one, times b minus one, is one hundred twenty.": "Double it: (a − 1)(b − 1) is 120.",
+  "And a minus one, plus b minus one, is twenty-four minus two: twenty-two.": "And (a − 1) + (b − 1) is 24 minus 2: 22.",
+  "A single seven lands in the column of two. Seven, and everything below it, turns green.": "A single 7 lands in the column of 2. Seven, and everything below it, turns green.",
+  "If you forget to take away one, you get one hundred twenty. That's choice D. Choice E, one hundred forty-three, is just a times b.": "If you forget to take away 1, you get 120. That's choice D. Choice E, 143, is just a × b.",
+  "Two numbers that add to twenty-two and multiply to one hundred twenty? Half of twenty-two is eleven. Try near it: ten and twelve!": "Two numbers that add to 22 and multiply to 120? Half of 22 is 11. Try near it: 10 and 12!",
+  "Two mystery coins. Sixty amounts they can never make. Which one is the biggest?": "Two mystery coins. 60 amounts they can never make. Which one is the biggest?",
+  "Two coin sizes add up to twenty-four. The smaller is a, and the larger is b.": "Two coin sizes add up to 24. The smaller is a, and the larger is b.",
+  "Two sevens, fourteen, open the column of four. Three sevens, twenty-one, open the column of one.": "Two sevens, 14, open the column of 4. Three sevens, 21, open the column of 1.",
+  "Four sevens, twenty-eight, open the last column: the column of three.": "Four sevens, 28, open the last column: the column of 3.",
+  "Five and seven share no factor, so the four sevens land in four different columns. Every column opens!": "5 and 7 share no factor, so the four sevens land in four different columns. Every column opens!",
+  "Take the gap eleven. It's three sevens, minus two fives.": "Take the gap 11. It's three sevens, minus two fives.",
+  "Its partner, twelve, is one seven plus one five. Yes, twelve can be made!": "Its partner, 12, is one 7 plus one 5. Yes, 12 can be made!",
+  "Fifty-nine CAN be made: two thirteens and three elevens. So can one hundred seven: four thirteens and five elevens.": "59 CAN be made: two 13s and three 11s. So can 107: four 13s and five 11s.",
+  "The largest amount that can't be made is ninety-five. What are the two sizes?": "The largest amount that can't be made is 95. What are the two sizes?",
+  "Test it on five and seven. Twelve gaps, so twenty-four amounts, and the last is twenty-three. It works!": "Test it on 5 and 7. There are 12 gaps, so 24 amounts, and the last is 23. It works!",
+  "Two numbers that add to twenty-two and multiply to one hundred seventeen? Nine and thirteen!": "Two numbers that add to 22 and multiply to 117? 9 and 13!",
+  "They share no factor bigger than one. Exactly sixty positive amounts can't be made with them.": "They share no factor bigger than 1. Exactly 60 positive amounts can't be made with them.",
+  "So the last gap is a times b, minus b, minus a.": "So the last gap is ab − b − a.",
+  "In general, zero to the last gap holds a times b, minus a, minus b, plus one amounts.": "In general, 0 to the last gap holds ab − a − b + 1 amounts.",
+  "That's the same as a minus one, times b minus one. Half of that is the number of gaps.": "That's the same as (a − 1)(b − 1). Half of that is the number of gaps.",
+  "The pairs work for any two coins that share no factor bigger than one.": "The pairs work for any two coins that share no factor bigger than 1.",
+  "Now the traps. Choice A, fifty-nine, is what you'd get if you forgot to double sixty before taking away one.": "Now the traps. Choice A, 59, is what you'd get if you forgot to double 60 before taking away 1.",
+  "Your turn! Two coin sizes add up to twenty-two. They share no factor bigger than one.": "Your turn! Two coin sizes add up to 22. They share no factor bigger than 1.",
+  "The last gap is a times b, minus both sizes. Together, the sizes are twenty-two.": "The last gap is ab, minus both sizes. Together, the sizes are 22.",
+  "So a times b, minus twenty-two, is ninety-five. Add it back: a times b is one hundred seventeen.": "So ab − 22 is 95. Add it back: ab is 117.",
+  "Know the sum and the number of gaps? Look at one less than each size, and find the coins.": "Know the sum and the number of gaps? Look at 1 less than each size, and find the coins.",
+  "Or double the number of gaps, and take away one. Both need sizes with no common factor above one.": "Or double the number of gaps, and take away 1. Both need sizes with no common factor above 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Two mystery coins. Sixty amounts they can never make. Which one is the biggest?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Two coin sizes add up to twenty-four. The smaller is a, and the larger is b.",
+    "They share no factor bigger than one. Exactly sixty positive amounts can't be made with them.",
+    "What is the largest amount that can't be made?",
+    "Choices: fifty-nine, one hundred seven, one hundred nineteen, one hundred twenty, or one hundred forty-three."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "You can use as many of each coin as you like, even none of one kind.",
+    "Let's call an amount we can't make a gap. There are sixty gaps, and we want the last one."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-columns",
+   "chapter": "Solution 1: Where the gaps end",
+   "hold": 0.6,
+   "lines": [
+    "Let's test a small pair first: five and seven. Write the amounts in rows of five, from zero.",
+    "Each column holds one remainder. Going down one row adds five: one more five-cent coin.",
+    "So once an amount can be made, every amount below it in its column can be made too.",
+    "Zero can be made, with no coins at all. So the whole first column turns green.",
+    "Fives never change the column. To reach a new column, you need sevens.",
+    "A single seven lands in the column of two. Seven, and everything below it, turns green.",
+    "Two sevens, fourteen, open the column of four. Three sevens, twenty-one, open the column of one.",
+    "Four sevens, twenty-eight, open the last column: the column of three."
+   ]
+  },
+  {
+   "id": "sol1-last",
+   "hold": 1,
+   "lines": [
+    "Five and seven share no factor, so the four sevens land in four different columns. Every column opens!",
+    "Fewer sevens land in other columns. So above each column's first green, it's all gaps.",
+    "The last gap is twenty-eight minus five: twenty-three!",
+    "In general, the last column opens at a minus one copies of b. One row up, take away a.",
+    "So the last gap is a times b, minus b, minus a."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "How many gaps?",
+   "hold": 1,
+   "lines": [
+    "Now the count. Pair each amount with twenty-three minus it: zero with twenty-three, one with twenty-two.",
+    "Can both amounts in a pair be made? Then together they'd make twenty-three. Impossible!",
+    "So each pair has at most one green. Can a pair have none?",
+    "Take the gap eleven. It's three sevens, minus two fives.",
+    "Its partner, twelve, is one seven plus one five. Yes, twelve can be made!",
+    "Every gap's partner works the same way. So each pair has exactly one green.",
+    "Zero to twenty-three is twenty-four amounts. Half of them are gaps: twelve!",
+    "In general, zero to the last gap holds a times b, minus a, minus b, plus one amounts.",
+    "That's the same as a minus one, times b minus one. Half of that is the number of gaps."
+   ]
+  },
+  {
+   "id": "sol1-solve",
+   "chapter": "Finding the coins",
+   "hold": 1.2,
+   "lines": [
+    "Sixty gaps, so a minus one, times b minus one, all divided by two, is sixty.",
+    "Double it: a minus one, times b minus one, is one hundred twenty.",
+    "And a minus one, plus b minus one, is twenty-four minus two: twenty-two.",
+    "Two numbers that add to twenty-two and multiply to one hundred twenty? Half of twenty-two is eleven. Try near it: ten and twelve!",
+    "So a is eleven and b is thirteen. They share no factor. Good!",
+    "Eleven times thirteen is one hundred forty-three. Minus eleven, minus thirteen: one hundred nineteen!",
+    "That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: Skip the coins",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second way. It never even finds the coins!",
+    "The pairs work for any two coins that share no factor bigger than one.",
+    "So from zero up to the last gap, exactly half of the amounts are gaps.",
+    "Sixty gaps means sixty amounts that CAN be made, too. That's one hundred twenty amounts in all.",
+    "Start counting at zero, and the last one is one hundred nineteen. Choice C again!",
+    "Test it on five and seven. Twelve gaps, so twenty-four amounts, and the last is twenty-three. It works!",
+    "When would you pick this one? When you know how many gaps there are, but not the coins."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Now the traps. Choice A, fifty-nine, is what you'd get if you forgot to double sixty before taking away one.",
+    "Fifty-nine CAN be made: two thirteens and three elevens. So can one hundred seven: four thirteens and five elevens.",
+    "If you forget to take away one, you get one hundred twenty. That's choice D. Choice E, one hundred forty-three, is just a times b."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Two coin sizes add up to twenty-two. They share no factor bigger than one.",
+    "The largest amount that can't be made is ninety-five. What are the two sizes?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it. Comment your answer!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.5,
+   "lines": [
+    "The last gap is a times b, minus both sizes. Together, the sizes are twenty-two.",
+    "So a times b, minus twenty-two, is ninety-five. Add it back: a times b is one hundred seventeen.",
+    "Two numbers that add to twenty-two and multiply to one hundred seventeen? Nine and thirteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "Know the sum and the number of gaps? Look at one less than each size, and find the coins.",
+    "Or double the number of gaps, and take away one. Both need sizes with no common factor above one.",
+    "See you at the next one!"
+   ]
+  }
+ ]
+}

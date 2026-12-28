@@ -1,6 +1,7 @@
 # App-only explainers in batches (no mp4)
 Turns finished scripts (`narration.json`, `verify.py`, `brief.md`, written and checked) into videos for the Vantee app.
-`videos.json` = the 1,173 AMC 8 scripts of 2026-12-24: question id, the older "parent" video each is adapted from.
+`videos.json` = the 1,173 AMC 8 scripts of 2026-12-24 and the AMC 10 repeats of 2026-12-28: question id, the older "parent" video each is adapted from.
+New scripts: claim the slug with `add.py <slug> <question id> <parent or ->` (safe with many agents at once).
 
 **Setup once per machine:** `npm install` in `studio/`; ffmpeg; `GOOGLE_API_KEY`; the vnt repo at `/home/brad/code/vnt` (question banks); and the word aligner:
 `python3 -m venv studio/out/app_batch/venv && studio/out/app_batch/venv/bin/pip install faster-whisper`
@@ -15,4 +16,4 @@ Turns finished scripts (`narration.json`, `verify.py`, `brief.md`, written and c
    every video's audio on this machine and deletes vnt's folders of videos it didn't export.
 6. In vnt: `mix test test/vnt/quiz_bank/video_explainers_test.exs`. The audio upload (`mix vnt.video_explainers.upload`) is the user's step.
 
-Videos with `"folder": "AMC 8 App Only (repeats)"` repeat a published one: never put them on YouTube.
+Videos with `"folder": "AMC 8 App Only (repeats)"` or `"AMC 10 App Only (repeats)"` repeat a published one: never put them on YouTube.

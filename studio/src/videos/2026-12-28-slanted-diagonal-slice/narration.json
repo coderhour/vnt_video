@@ -1,0 +1,193 @@
+{
+ "title": "Two Lines Cut a Parallelogram's Diagonal | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Slant this parallelogram however you like: the shaded triangle keeps the same share of it."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: parallelogram A B C D has area one hundred twenty.",
+    "Point E is the midpoint of side A B. Point F is on side B C, and B F to F C is one to two.",
+    "Segments D E and D F meet diagonal A C at points P and Q.",
+    "What is the area of triangle D P Q? Twelve, fifteen, sixteen, twenty, or twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Side B C has three equal parts: B F is one part, and F C is two.",
+    "We want the shaded triangle. The hard part: where exactly do P and Q land on the diagonal?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-p",
+   "chapter": "Solution 1: two bowties",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Start with point P. Look at the two triangles that meet there: P A E and P C D.",
+    "Side A E lies along A B, which is parallel to C D. So the two triangles have the same angles.",
+    "That makes one a shrunken copy of the other. They form a bowtie.",
+    "How much smaller? Side A E is half of A B, and A B equals C D. So A E is half of C D.",
+    "Every side shrinks by that same half. So A P is half of P C.",
+    "Split A C into three equal parts. A P takes one part, and P C takes two. So A P is one third of A C."
+   ]
+  },
+  {
+   "id": "sol1-q",
+   "hold": 0.6,
+   "lines": [
+    "Same trick for Q. Triangles Q A D and Q C F make another bowtie.",
+    "Side A D equals B C, so it's three parts long. F C is two of those parts. The sides go three to two.",
+    "So A Q to Q C is three to two as well. That makes five parts, and A Q is three fifths of A C."
+   ]
+  },
+  {
+   "id": "sol1-area",
+   "hold": 1.2,
+   "lines": [
+    "Now put both cuts together. Thirds and fifths both fit if we cut A C into fifteen equal pieces.",
+    "One third is five pieces, so A P is five. Three fifths is nine pieces, so A Q is nine.",
+    "P Q is the gap between the cuts: nine minus five, four pieces.",
+    "Triangle D A C is half the parallelogram: one hundred twenty over two, sixty.",
+    "Join D to every cut. We get fifteen thin triangles with equal bases and the same height from D.",
+    "So each thin triangle is sixty over fifteen: four. Ours is made of four of them. Four times four is <short pause>",
+    "Sixteen!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: trim a bigger triangle",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way: find the bigger triangle D E F, then trim it down to D P Q.",
+    "Around D E F sit three corner triangles. Let's find each one, using half the parallelogram: sixty.",
+    "Triangle D A E is half of triangle D A B, because E is halfway along A B. That's thirty.",
+    "Triangle D C F is two thirds of triangle D C B, because F C is two of the three parts. That's forty.",
+    "Triangle A B F is one third of triangle A B C: twenty. Triangle E B F is half of that: ten.",
+    "Thirty plus forty plus ten is eighty. So triangle D E F is one hundred twenty minus eighty: forty.",
+    "Now trim. The bowtie at Q also says D Q to Q F is three to two. So D Q is three fifths of D F.",
+    "Slide corner F back to Q, and three fifths of the area stays: three fifths of forty, twenty-four.",
+    "The bowtie at P says D P is twice P E. So D P is two thirds of D E.",
+    "Slide corner E back to P, and two thirds stays. Two thirds of twenty-four is sixteen, again!",
+    "Pick this when your triangle shares a corner with a bigger one you can find."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Twenty is what you'd get if F were the midpoint of B C, like E is on A B.",
+    "Then P Q would be a third of A C. But F is closer to B, and that pulls Q closer to P.",
+    "Twenty-four? That's what you'd get if you used Q C, two fifths of A C. That's triangle D Q C instead.",
+    "Twelve? That's what you'd get if you multiplied one third by three fifths: one fifth of sixty.",
+    "But P Q is the gap between two cuts, so we subtract.",
+    "Fifteen? That's what you'd get if you took P Q as a quarter of A C: sixty over four.",
+    "It's really four pieces out of fifteen, a little more than a quarter."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: move point E",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! A new parallelogram A B C D has area eighty. B F to F C is still one to two.",
+    "But now point E is closer to A: A E is one third of A B.",
+    "Segments D E and D F meet A C at P and Q. What is the area of triangle D P Q?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Moving E: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! F didn't move, so Q works the same way: A Q is still three fifths of A C.",
+    "For P, the bowtie compares A E with C D: one to three. So A P is one part of four, one fourth of A C.",
+    "Cut A C into twenty equal pieces. A Q is twelve and A P is five, so P Q is seven pieces.",
+    "Triangle D A C is half of eighty, forty. So each thin triangle is forty over twenty: two.",
+    "Ours is made of seven of them. Seven times two is <short pause>",
+    "Fourteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: each bowtie tells you where a line cuts the diagonal.",
+    "Subtract the cuts to get P Q. The triangle on P Q takes that same fraction of triangle D A C.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 10-style puzzle: parallelogram A B C D has area one hundred twenty.": "Today's AMC 10-style puzzle: parallelogram ABCD has area 120.",
+  "Point E is the midpoint of side A B. Point F is on side B C, and B F to F C is one to two.": "Point E is the midpoint of side AB. Point F is on side BC, and BF to FC is 1 to 2.",
+  "Segments D E and D F meet diagonal A C at points P and Q.": "Segments DE and DF meet diagonal AC at points P and Q.",
+  "What is the area of triangle D P Q? Twelve, fifteen, sixteen, twenty, or twenty-four?": "What is the area of triangle DPQ? 12, 15, 16, 20, or 24?",
+  "Side B C has three equal parts: B F is one part, and F C is two.": "Side BC has 3 equal parts: BF is 1 part, and FC is 2.",
+  "Welcome back! Start with point P. Look at the two triangles that meet there: P A E and P C D.": "Welcome back! Start with point P. Look at the 2 triangles that meet there: PAE and PCD.",
+  "Side A E lies along A B, which is parallel to C D. So the two triangles have the same angles.": "Side AE lies along AB, which is parallel to CD. So the 2 triangles have the same angles.",
+  "How much smaller? Side A E is half of A B, and A B equals C D. So A E is half of C D.": "How much smaller? Side AE is half of AB, and AB equals CD. So AE is half of CD.",
+  "Every side shrinks by that same half. So A P is half of P C.": "Every side shrinks by that same half. So AP is half of PC.",
+  "Split A C into three equal parts. A P takes one part, and P C takes two. So A P is one third of A C.": "Split AC into 3 equal parts. AP takes 1 part, and PC takes 2. So AP is 1/3 of AC.",
+  "Same trick for Q. Triangles Q A D and Q C F make another bowtie.": "Same trick for Q. Triangles QAD and QCF make another bowtie.",
+  "Side A D equals B C, so it's three parts long. F C is two of those parts. The sides go three to two.": "Side AD equals BC, so it's 3 parts long. FC is 2 of those parts. The sides go 3 to 2.",
+  "So A Q to Q C is three to two as well. That makes five parts, and A Q is three fifths of A C.": "So AQ to QC is 3 to 2 as well. That makes 5 parts, and AQ is 3/5 of AC.",
+  "Now put both cuts together. Thirds and fifths both fit if we cut A C into fifteen equal pieces.": "Now put both cuts together. Thirds and fifths both fit if we cut AC into 15 equal pieces.",
+  "One third is five pieces, so A P is five. Three fifths is nine pieces, so A Q is nine.": "1/3 is 5 pieces, so AP is 5. 3/5 is 9 pieces, so AQ is 9.",
+  "P Q is the gap between the cuts: nine minus five, four pieces.": "PQ is the gap between the cuts: 9 minus 5, 4 pieces.",
+  "Triangle D A C is half the parallelogram: one hundred twenty over two, sixty.": "Triangle DAC is half the parallelogram: 120 over 2, 60.",
+  "Here's another way: find the bigger triangle D E F, then trim it down to D P Q.": "Here's another way: find the bigger triangle DEF, then trim it down to DPQ.",
+  "Around D E F sit three corner triangles. Let's find each one, using half the parallelogram: sixty.": "Around DEF sit 3 corner triangles. Let's find each one, using half the parallelogram: 60.",
+  "Triangle D A E is half of triangle D A B, because E is halfway along A B. That's thirty.": "Triangle DAE is half of triangle DAB, because E is halfway along AB. That's 30.",
+  "Triangle D C F is two thirds of triangle D C B, because F C is two of the three parts. That's forty.": "Triangle DCF is 2/3 of triangle DCB, because FC is 2 of the 3 parts. That's 40.",
+  "Triangle A B F is one third of triangle A B C: twenty. Triangle E B F is half of that: ten.": "Triangle ABF is 1/3 of triangle ABC: 20. Triangle EBF is half of that: 10.",
+  "Thirty plus forty plus ten is eighty. So triangle D E F is one hundred twenty minus eighty: forty.": "30 plus 40 plus 10 is 80. So triangle DEF is 120 minus 80: 40.",
+  "Now trim. The bowtie at Q also says D Q to Q F is three to two. So D Q is three fifths of D F.": "Now trim. The bowtie at Q also says DQ to QF is 3 to 2. So DQ is 3/5 of DF.",
+  "Slide corner F back to Q, and three fifths of the area stays: three fifths of forty, twenty-four.": "Slide corner F back to Q, and 3/5 of the area stays: 3/5 of 40, 24.",
+  "The bowtie at P says D P is twice P E. So D P is two thirds of D E.": "The bowtie at P says DP is twice PE. So DP is 2/3 of DE.",
+  "Slide corner E back to P, and two thirds stays. Two thirds of twenty-four is sixteen, again!": "Slide corner E back to P, and 2/3 stays. 2/3 of 24 is 16, again!",
+  "Now the traps. Twenty is what you'd get if F were the midpoint of B C, like E is on A B.": "Now the traps. 20 is what you'd get if F were the midpoint of BC, like E is on AB.",
+  "Then P Q would be a third of A C. But F is closer to B, and that pulls Q closer to P.": "Then PQ would be a third of AC. But F is closer to B, and that pulls Q closer to P.",
+  "Twenty-four? That's what you'd get if you used Q C, two fifths of A C. That's triangle D Q C instead.": "24? That's what you'd get if you used QC, 2/5 of AC. That's triangle DQC instead.",
+  "Twelve? That's what you'd get if you multiplied one third by three fifths: one fifth of sixty.": "12? That's what you'd get if you multiplied 1/3 by 3/5: 1/5 of 60.",
+  "But P Q is the gap between two cuts, so we subtract.": "But PQ is the gap between 2 cuts, so we subtract.",
+  "Fifteen? That's what you'd get if you took P Q as a quarter of A C: sixty over four.": "15? That's what you'd get if you took PQ as a quarter of AC: 60 over 4.",
+  "Your turn! A new parallelogram A B C D has area eighty. B F to F C is still one to two.": "Your turn! A new parallelogram ABCD has area 80. BF to FC is still 1 to 2.",
+  "But now point E is closer to A: A E is one third of A B.": "But now point E is closer to A: AE is 1/3 of AB.",
+  "Segments D E and D F meet A C at P and Q. What is the area of triangle D P Q?": "Segments DE and DF meet AC at P and Q. What is the area of triangle DPQ?",
+  "Welcome back! F didn't move, so Q works the same way: A Q is still three fifths of A C.": "Welcome back! F didn't move, so Q works the same way: AQ is still 3/5 of AC.",
+  "For P, the bowtie compares A E with C D: one to three. So A P is one part of four, one fourth of A C.": "For P, the bowtie compares AE with CD: 1 to 3. So AP is 1 part of 4, 1/4 of AC.",
+  "Cut A C into twenty equal pieces. A Q is twelve and A P is five, so P Q is seven pieces.": "Cut AC into 20 equal pieces. AQ is 12 and AP is 5, so PQ is 7 pieces.",
+  "Triangle D A C is half of eighty, forty. So each thin triangle is forty over twenty: two.": "Triangle DAC is half of 80, 40. So each thin triangle is 40 over 20: 2.",
+  "Subtract the cuts to get P Q. The triangle on P Q takes that same fraction of triangle D A C.": "Subtract the cuts to get PQ. The triangle on PQ takes that same fraction of triangle DAC."
+ }
+}

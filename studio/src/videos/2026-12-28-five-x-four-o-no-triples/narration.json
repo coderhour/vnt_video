@@ -1,0 +1,182 @@
+{
+ "title": "5 X's and 4 O's, No Triples: How Many? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Nine letters, and never three alike in a row. Guess how many strings!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's an AMC 10-style puzzle. Use the letter X five times and the letter O four times.",
+    "How many strings have no three identical letters in a row?",
+    "Twenty-six, forty-four, forty-five, sixty-four, or one hundred twenty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two of the same letter side by side are fine. Three side by side are not.",
+    "A string is just letters in a line. Every X looks the same, and so does every O."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-cuts",
+   "chapter": "Solution 1: cut into blocks",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Look at any good string. It splits into blocks of one letter.",
+    "Each block is one or two letters long, never three. And the blocks take turns: X, O, X, O.",
+    "Start with the letter X. Two blocks hold four at most, so use at least three: two, two, and one.",
+    "The one can go first, in the middle, or last. Three ways.",
+    "Four blocks: a two and three ones. The two can sit in any of four spots. Four ways.",
+    "Five blocks: all ones. One way.",
+    "Now cut the four O letters. Two blocks: two plus two. That's one way.",
+    "Three blocks: one, one, two. One, two, one. Or two, one, one. Three ways.",
+    "Four blocks: one, one, one, one. One way. One block of four isn't allowed."
+   ]
+  },
+  {
+   "id": "sol1-equal",
+   "hold": 0.6,
+   "lines": [
+    "The blocks take turns, so the X and O block counts are equal, or differ by just one.",
+    "Equal counts first. Three X blocks and three O blocks: three ways times three ways, nine.",
+    "Four and four: four ways times one way, four.",
+    "Two each? X can't do it. Five each? There are only four O letters.",
+    "Either letter can go first, so double it. Nine plus four is thirteen, times two, twenty-six."
+   ]
+  },
+  {
+   "id": "sol1-unequal",
+   "hold": 1.2,
+   "lines": [
+    "Now counts that differ by one. The letter with more blocks must start and end the string.",
+    "So there's no doubling. Three X blocks, two O blocks: three times one, three.",
+    "Four X blocks, three O blocks: four times three, twelve. Five X, four O: one times one, one.",
+    "What if O has the extra block? Three X blocks, four O blocks: three times one, three more.",
+    "Three plus twelve plus one plus three is nineteen. Twenty-six plus nineteen makes…",
+    "Forty-five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: O first, X in the gaps",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Line up the four O letters. That leaves five gaps, counting both ends.",
+    "Drop the five X letters into the gaps. Each gap can hold zero, one, or two.",
+    "Case one: one X in every gap. That's one way.",
+    "Case two: one gap gets two, so one gap stays empty. Five choices times four is twenty.",
+    "Case three: two gaps get two each, one gap gets one, and two gaps stay empty.",
+    "Five choices for the gap with one. From the other four, pick the two empty gaps: six ways.",
+    "Five times six is thirty. Three gaps with two each would need six X letters. Too many!",
+    "One plus twenty plus thirty is fifty-one. But some of those break the rule for O!",
+    "If two INSIDE gaps next to each other are empty, three O letters touch. Two pairs can do that.",
+    "For each pair, the gap with one X is any of the other three. Two times three is six bad strings.",
+    "Fifty-one minus six. Forty-five again!",
+    "When would you pick this one? When it's easier to fix one letter and fit the other around it."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "One hundred twenty-six counts every way to pick four of the nine spots for O. No rule at all!",
+    "Twenty-six counts only strings where both letters have the same number of blocks. That misses nineteen.",
+    "Forty-four is what you'd get if you forgot five blocks of X. That's the one zigzag string.",
+    "Sixty-four is what you'd get if you doubled EVERY case: thirty-two times two.",
+    "But only equal block counts get doubled. With an extra block, that letter has to go first."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: six X, three O",
+   "hold": 0.8,
+   "lines": [
+    "Your turn! Use the letter X six times and the letter O three times. Same rule. How many strings?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Six X, three O: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Six X letters need at least three blocks: two, two, two. That's one way.",
+    "Four blocks: two twos and two ones. Pick two of the four spots for the twos: six ways.",
+    "Three O letters: two blocks, two ways, or three blocks, one way. So five X blocks are too many.",
+    "Three X blocks, two O blocks: one times two, two. Three and three: one times one, doubled, two.",
+    "Four X blocks, three O blocks: six times one, six. Two plus two plus six. That's…",
+    "Ten strings!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: cut each letter into blocks that are allowed, then let the blocks take turns.",
+    "Equal block counts? Double it. Off by one? The letter with more blocks goes on both ends.",
+    "Next time you see no three in a row, think in blocks. You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each block is one or two letters long, never three. And the blocks take turns: X, O, X, O.": "Each block is 1 or 2 letters long, never 3. And the blocks take turns: X, O, X, O.",
+  "Start with the letter X. Two blocks hold four at most, so use at least three: two, two, and one.": "Start with the letter X. 2 blocks hold 4 at most, so use at least 3: 2, 2, and 1.",
+  "The one can go first, in the middle, or last. Three ways.": "The 1 can go first, in the middle, or last. 3 ways.",
+  "Four blocks: a two and three ones. The two can sit in any of four spots. Four ways.": "4 blocks: a 2 and three 1s. The 2 can sit in any of 4 spots. 4 ways.",
+  "Five blocks: all ones. One way.": "5 blocks: all 1s. 1 way.",
+  "Now cut the four O letters. Two blocks: two plus two. That's one way.": "Now cut the 4 O letters. 2 blocks: 2 + 2. That's 1 way.",
+  "Three blocks: one, one, two. One, two, one. Or two, one, one. Three ways.": "3 blocks: 1, 1, 2. 1, 2, 1. Or 2, 1, 1. 3 ways.",
+  "Four blocks: one, one, one, one. One way. One block of four isn't allowed.": "4 blocks: 1, 1, 1, 1. 1 way. 1 block of 4 isn't allowed.",
+  "The blocks take turns, so the X and O block counts are equal, or differ by just one.": "The blocks take turns, so the X and O block counts are equal, or differ by just 1.",
+  "Four and four: four ways times one way, four.": "4 and 4: 4 ways times 1 way, 4.",
+  "Two each? X can't do it. Five each? There are only four O letters.": "2 each? X can't do it. 5 each? There are only 4 O letters.",
+  "Either letter can go first, so double it. Nine plus four is thirteen, times two, twenty-six.": "Either letter can go first, so double it. 9 + 4 is 13, times 2, 26.",
+  "So there's no doubling. Three X blocks, two O blocks: three times one, three.": "So there's no doubling. 3 X blocks, 2 O blocks: 3 × 1, 3.",
+  "Four X blocks, three O blocks: four times three, twelve. Five X, four O: one times one, one.": "4 X blocks, 3 O blocks: 4 × 3, 12. 5 X, 4 O: 1 × 1, 1.",
+  "What if O has the extra block? Three X blocks, four O blocks: three times one, three more.": "What if O has the extra block? 3 X blocks, 4 O blocks: 3 × 1, 3 more.",
+  "Three plus twelve plus one plus three is nineteen. Twenty-six plus nineteen makes…": "3 + 12 + 1 + 3 is 19. 26 + 19 makes…",
+  "Drop the five X letters into the gaps. Each gap can hold zero, one, or two.": "Drop the 5 X letters into the gaps. Each gap can hold 0, 1, or 2.",
+  "Case one: one X in every gap. That's one way.": "Case 1: one X in every gap. That's 1 way.",
+  "Case two: one gap gets two, so one gap stays empty. Five choices times four is twenty.": "Case 2: one gap gets 2, so one gap stays empty. 5 choices times 4 is 20.",
+  "Case three: two gaps get two each, one gap gets one, and two gaps stay empty.": "Case 3: two gaps get 2 each, one gap gets 1, and two gaps stay empty.",
+  "Five choices for the gap with one. From the other four, pick the two empty gaps: six ways.": "5 choices for the gap with 1. From the other 4, pick the 2 empty gaps: 6 ways.",
+  "One plus twenty plus thirty is fifty-one. But some of those break the rule for O!": "1 + 20 + 30 is 51. But some of those break the rule for O!",
+  "For each pair, the gap with one X is any of the other three. Two times three is six bad strings.": "For each pair, the gap with one X is any of the other 3. 2 × 3 is 6 bad strings.",
+  "Forty-four is what you'd get if you forgot five blocks of X. That's the one zigzag string.": "44 is what you'd get if you forgot 5 blocks of X. That's the one zigzag string.",
+  "Six X letters need at least three blocks: two, two, two. That's one way.": "6 X letters need at least 3 blocks: 2, 2, 2. That's 1 way.",
+  "Four blocks: two twos and two ones. Pick two of the four spots for the twos: six ways.": "4 blocks: two 2s and two 1s. Pick 2 of the 4 spots for the 2s: 6 ways.",
+  "Three O letters: two blocks, two ways, or three blocks, one way. So five X blocks are too many.": "3 O letters: 2 blocks, 2 ways, or 3 blocks, 1 way. So 5 X blocks are too many.",
+  "Three X blocks, two O blocks: one times two, two. Three and three: one times one, doubled, two.": "3 X blocks, 2 O blocks: 1 × 2, 2. 3 and 3: 1 × 1, doubled, 2.",
+  "Four X blocks, three O blocks: six times one, six. Two plus two plus six. That's…": "4 X blocks, 3 O blocks: 6 × 1, 6. 2 + 2 + 6. That's…",
+  "Equal block counts? Double it. Off by one? The letter with more blocks goes on both ends.": "Equal block counts? Double it. Off by 1? The letter with more blocks goes on both ends."
+ }
+}

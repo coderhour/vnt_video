@@ -1,0 +1,209 @@
+{
+ "title": "Dots Inside Mirror Lines",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "The fences are the lines y equals two x, y equals x over two, and x plus y equals thirty.": "The fences are the lines y = 2x, y = x/2, and x + y = 30.",
+  "Points with integer coordinates are grid dots, like five, six.": "Points with integer coordinates are grid dots, like (5, 6).",
+  "Two fences climb right from zero, zero, with the park between them. So x and y are at least one.": "Two fences climb right from (0, 0), with the park between them. So x and y are at least 1.",
+  "The third fence keeps x plus y below thirty. So the sum is at most twenty-nine.": "The third fence keeps x + y below 30. So the sum is at most 29.",
+  "Column one holds twenty-eight dots, column two has twenty-seven, all the way down to one dot.": "Column 1 holds 28 dots, column 2 has 27, all the way down to 1 dot.",
+  "Add one up to twenty-eight: twenty-eight times twenty-nine, over two. That's four hundred six dots.": "Add 1 up to 28: 28 × 29, over 2. That's 406 dots.",
+  "Now slice off what's outside the park. First, the dots on or above the line y equals two x.": "Now slice off what's outside the park. First, the dots on or above the line y = 2x.",
+  "In column one, y runs from two to twenty-eight: twenty-seven dots. In column two, from four to twenty-seven: twenty-four dots.": "In column 1, y runs from 2 to 28: 27 dots. In column 2, from 4 to 27: 24 dots.",
+  "Each new column starts two higher and ends one lower. So it loses three dots every time.": "Each new column starts 2 higher and ends 1 lower. So it loses 3 dots every time.",
+  "Twenty-seven, twenty-four, twenty-one, down to three dots in column nine. Column ten has none.": "27, 24, 21, down to 3 dots in column 9. Column 10 has none.",
+  "These are all multiples of three. One up to nine adds to forty-five. Times three is one hundred thirty-five.": "These are all multiples of 3. 1 up to 9 adds to 45. Times 3 is 135.",
+  "Next, the dots on or below the line y equals x over two. Double both sides: x equals two y.": "Next, the dots on or below the line y = x/2. Double both sides: x = 2y.",
+  "That's just y equals two x, with x and y swapped! And swapping doesn't change x plus y equals thirty.": "That's just y = 2x, with x and y swapped! And swapping doesn't change x + y = 30.",
+  "Check row one: x runs from two to twenty-eight. That's twenty-seven dots, just like column one.": "Check row 1: x runs from 2 to 28. That's 27 dots, just like column 1.",
+  "Four hundred six, minus one hundred thirty-five, minus one hundred thirty-five again. The park holds…": "406, minus 135, minus 135 again. The park holds…",
+  "Put y equals two x into x plus y equals thirty. Three x is thirty, so x is ten and y is twenty.": "Put y = 2x into x + y = 30. 3x is 30, so x is 10 and y is 20.",
+  "Swap x and y to get the twin corner. There, x is twenty and y is ten.": "Swap x and y to get the twin corner. There, x is 20 and y is 10.",
+  "The other corner is zero, zero. All three sit on grid dots, and Pick's theorem needs that.": "The other corner is (0, 0). All three sit on grid dots, and Pick's theorem needs that.",
+  "Now the area. The big triangle has two legs of thirty. Its area is four hundred fifty.": "Now the area. The big triangle has two legs of 30. Its area is 450.",
+  "The left slice has base thirty on the y-axis and height ten. Its area is one hundred fifty.": "The left slice has base 30 on the y‑axis and height 10. Its area is 150.",
+  "Next, the edge dots. Up the left fence, hop one across, two up. That's ten hops.": "Next, the edge dots. Up the left fence, hop 1 across, 2 up. That's 10 hops.",
+  "Down the next fence, hop one across, one down. Ten hops.": "Down the next fence, hop 1 across, 1 down. 10 hops.",
+  "Back along the bottom fence, hop two left, one down. Ten hops again.": "Back along the bottom fence, hop 2 left, 1 down. 10 hops again.",
+  "Each hop ends on a new dot. Ten plus ten plus ten is thirty edge dots.": "Each hop ends on a new dot. 10 plus 10 plus 10 is 30 edge dots.",
+  "One hundred fifty minus fifteen is one hundred thirty-five. Plus one: one hundred thirty-six again!": "150 minus 15 is 135. Plus 1: 136 again!",
+  "Choice B: one hundred thirty is what you'd get if you took away ten dots for only two fences, then stopped.": "Choice B: 130 is what you'd get if you took away 10 dots for only two fences, then stopped.",
+  "Your turn! The new fences are y equals three x, y equals x over three, and x plus y equals sixteen.": "Your turn! The new fences are y = 3x, y = x/3, and x + y = 16.",
+  "This time, x plus y is at most fifteen. Fourteen plus thirteen, all the way down to one, is one hundred five dots.": "This time, x + y is at most 15. 14 plus 13, all the way down to 1, is 105 dots.",
+  "On or above y equals three x: columns of twelve, eight and four dots. That's twenty-four dots.": "On or above y = 3x: columns of 12, 8 and 4 dots. That's 24 dots.",
+  "The slice on or below y equals x over three is its twin. That's another twenty-four dots.": "The slice on or below y = x/3 is its twin. That's another 24 dots.",
+  "Pick's theorem agrees: area sixty-four, minus half of the sixteen edge dots, plus one.": "Pick's theorem agrees: area 64, minus half of the 16 edge dots, plus 1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": -0.2,
+   "lines": [
+    "Three straight fences close off a park.",
+    "A tree stands on every grid dot inside. How many trees?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "The fences are the lines y equals two x, y equals x over two, and x plus y equals thirty.",
+    "This AMC 10-style question asks: how many points with integer coordinates lie strictly inside?",
+    "One hundred twenty-one, one hundred thirty, one hundred thirty-six, one hundred fifty, or one hundred sixty-six?",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Points with integer coordinates are grid dots, like five, six.",
+    "Strictly inside means a dot right on a fence doesn't count."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-big",
+   "chapter": "Solution 1: slice off the extras",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! This triangle is messy to count. So let's start with a bigger, friendlier one.",
+    "Two fences climb right from zero, zero, with the park between them. So x and y are at least one.",
+    "The third fence keeps x plus y below thirty. So the sum is at most twenty-nine.",
+    "Column one holds twenty-eight dots, column two has twenty-seven, all the way down to one dot.",
+    "Add one up to twenty-eight: twenty-eight times twenty-nine, over two. That's four hundred six dots."
+   ]
+  },
+  {
+   "id": "sol1-left",
+   "hold": 0.5,
+   "lines": [
+    "Now slice off what's outside the park. First, the dots on or above the line y equals two x.",
+    "In column one, y runs from two to twenty-eight: twenty-seven dots. In column two, from four to twenty-seven: twenty-four dots.",
+    "Each new column starts two higher and ends one lower. So it loses three dots every time.",
+    "Twenty-seven, twenty-four, twenty-one, down to three dots in column nine. Column ten has none.",
+    "These are all multiples of three. One up to nine adds to forty-five. Times three is one hundred thirty-five."
+   ]
+  },
+  {
+   "id": "sol1-twin",
+   "hold": 0.5,
+   "lines": [
+    "Next, the dots on or below the line y equals x over two. Double both sides: x equals two y.",
+    "That's just y equals two x, with x and y swapped! And swapping doesn't change x plus y equals thirty.",
+    "So this slice is the mirror twin of the first one. Every column there is a row here.",
+    "Check row one: x runs from two to twenty-eight. That's twenty-seven dots, just like column one.",
+    "So there's no new counting to do. The twin slice has one hundred thirty-five dots too."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "No dot got sliced twice: the first slice has y bigger than x, the second has x bigger than y.",
+    "Four hundred six, minus one hundred thirty-five, minus one hundred thirty-five again. The park holds…",
+    "One hundred thirty-six trees!"
+   ]
+  },
+  {
+   "id": "sol2-corners",
+   "chapter": "Solution 2: Pick's theorem",
+   "hold": 0.5,
+   "lines": [
+    "There's a faster way: Pick's theorem. It needs the corners, so let's see where the lines meet.",
+    "Put y equals two x into x plus y equals thirty. Three x is thirty, so x is ten and y is twenty.",
+    "Swap x and y to get the twin corner. There, x is twenty and y is ten.",
+    "The other corner is zero, zero. All three sit on grid dots, and Pick's theorem needs that."
+   ]
+  },
+  {
+   "id": "sol2-area",
+   "hold": 0.5,
+   "lines": [
+    "Now the area. The big triangle has two legs of thirty. Its area is four hundred fifty.",
+    "The left slice has base thirty on the y-axis and height ten. Its area is one hundred fifty.",
+    "The bottom slice is its twin. So its area is one hundred fifty too.",
+    "Take both slices away, and the park has an area of one hundred fifty. Three equal areas!"
+   ]
+  },
+  {
+   "id": "sol2-edge",
+   "hold": 0.5,
+   "lines": [
+    "Next, the edge dots. Up the left fence, hop one across, two up. That's ten hops.",
+    "Down the next fence, hop one across, one down. Ten hops.",
+    "Back along the bottom fence, hop two left, one down. Ten hops again.",
+    "Each hop ends on a new dot. Ten plus ten plus ten is thirty edge dots."
+   ]
+  },
+  {
+   "id": "sol2-pick",
+   "hold": 0.8,
+   "lines": [
+    "Pick's theorem says: inside dots equal the area, minus half the edge dots, plus one.",
+    "One hundred fifty minus fifteen is one hundred thirty-five. Plus one: one hundred thirty-six again!",
+    "Pick this one when every corner sits on a grid dot. If a corner misses the dots, slice and count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice D: one hundred fifty is the park's area. But area counts squares, not dots.",
+    "Choice E: one hundred sixty-six is what you'd get if you added half the edge dots instead of taking them away.",
+    "Choice A: one hundred twenty-one is what you'd get if you took away all thirty edge dots, not half.",
+    "Choice B: one hundred thirty is what you'd get if you took away ten dots for only two fences, then stopped."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a smaller park",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! The new fences are y equals three x, y equals x over three, and x plus y equals sixteen.",
+    "How many grid dots lie strictly inside this triangle?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "chapter": "Smaller park: the answer",
+   "hold": 0.8,
+   "lines": [
+    "This time, x plus y is at most fifteen. Fourteen plus thirteen, all the way down to one, is one hundred five dots.",
+    "On or above y equals three x: columns of twelve, eight and four dots. That's twenty-four dots.",
+    "The slice on or below y equals x over three is its twin. That's another twenty-four dots.",
+    "One hundred five, minus twenty-four, minus twenty-four, leaves…",
+    "Fifty-seven dots!",
+    "Pick's theorem agrees: area sixty-four, minus half of the sixteen edge dots, plus one."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "If a shape is awkward to count, start with a friendlier one, and slice off the extras.",
+    "And if the corners sit on dots: inside dots equal the area, minus half the edge dots, plus one.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

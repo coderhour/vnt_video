@@ -1,0 +1,114 @@
+{
+ "title": "How Many Right Triangles Hide in 325? | AMC 10 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+    "How many whole-number right triangles have a longest side of three hundred twenty-five? Guess now!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style question, about right triangles with whole-number sides.",
+    "How many of them have a hypotenuse of three hundred twenty-five?",
+    "Congruent triangles count only once. Three, four, five, six, or seven?"
+  ]},
+  {"id": "asked", "hold": 1.0, "lines": [
+    "The longest side is the hypotenuse, across from the right angle.",
+    "So the two legs, a and b, need a squared plus b squared to equal three hundred twenty-five squared."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-share", "chapter": "Solution 1: Shrink by a shared factor", "hold": 0.8, "lines": [
+    "Welcome back! Let's sort the triangles by the biggest factor both legs share.",
+    "If both legs are multiples of a number, then three hundred twenty-five must be a multiple of it too.",
+    "Three hundred twenty-five is five times five times thirteen.",
+    "So the shared factor can be one, five, thirteen, twenty-five, sixty-five, or three hundred twenty-five.",
+    "That last one is too big: then each leg would be at least as long as the hypotenuse.",
+    "Each triangle has just one biggest shared factor, so no triangle gets counted twice."
+  ]},
+  {"id": "sol1-sixtyfive", "hold": 0.8, "lines": [
+    "Shared factor sixty-five: divide every side by sixty-five, and the hypotenuse is five.",
+    "Try short legs one, two and three. Only three works: three, four, five!",
+    "Times sixty-five: legs one hundred ninety-five and two hundred sixty. First triangle!"
+  ]},
+  {"id": "sol1-twentyfive", "hold": 0.8, "lines": [
+    "Shared factor twenty-five: divide by twenty-five, and the hypotenuse is thirteen.",
+    "Try short legs one to nine. Only five works: five, twelve, thirteen!",
+    "Times twenty-five: legs one hundred twenty-five and three hundred. Second triangle!"
+  ]},
+  {"id": "sol1-recipe", "hold": 0.8, "lines": [
+    "For bigger ones, a famous recipe builds every right triangle whose legs share no factor.",
+    "Pick whole numbers m and k, m bigger, no shared factor, one odd and one even.",
+    "Legs: m squared minus k squared, and two times m times k. Hypotenuse: m squared plus k squared."
+  ]},
+  {"id": "sol1-thirteen", "hold": 0.8, "lines": [
+    "Shared factor thirteen: divide by thirteen, and the hypotenuse is twenty-five.",
+    "Only sixteen plus nine works, so m is four and k is three. The legs are seven and twenty-four.",
+    "Times thirteen: legs ninety-one and three hundred twelve. Third triangle!"
+  ]},
+  {"id": "sol1-five", "hold": 0.8, "lines": [
+    "Shared factor five: divide by five, and the hypotenuse is sixty-five.",
+    "We need m squared plus k squared to be sixty-five. Take away k squared, for k from one to five.",
+    "That leaves sixty-four, sixty-one, fifty-six, forty-nine, forty. Only sixty-four and forty-nine are squares.",
+    "Eight and one give legs sixty-three and sixteen. Seven and four give thirty-three and fifty-six.",
+    "Times five: legs three hundred fifteen and eighty, then one hundred sixty-five and two hundred eighty."
+  ]},
+  {"id": "sol1-one", "hold": 1.0, "lines": [
+    "Shared factor one: nothing to shrink. Now m squared plus k squared is three hundred twenty-five.",
+    "Take away k squared, for k from one to twelve. Which leftovers are squares?",
+    "Only three: three hundred twenty-four, two hundred eighty-nine, and two hundred twenty-five.",
+    "So m and k are eighteen and one, seventeen and six, or fifteen and ten. That last pair shares a five, so it's out.",
+    "Eighteen and one give legs three hundred twenty-three and thirty-six. Seventeen and six give two hundred fifty-three and two hundred four."
+  ]},
+  {"id": "sol1-answer", "hold": 1.5, "lines": [
+    "Five scaled triangles, plus two brand-new ones, makes…",
+    "Seven triangles! Choice E."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: Count with exponents", "hold": 0.8, "lines": [
+    "Here's a second way: a known rule that counts the triangles without building them.",
+    "It works here because five and thirteen each leave remainder one when you divide by four.",
+    "Three hundred twenty-five is five to the second, times thirteen to the first.",
+    "Double each exponent and add one: five and three. Multiply them to get fifteen.",
+    "Fifteen counts each triangle twice, once per leg order, plus one flat case with a leg of zero.",
+    "Take away the flat one: fourteen. Half of fourteen is seven. Same answer!",
+    "When would you pick this one? When the question asks how many, not which ones."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+    "Choice A, three, is what you'd get if you only scale up the hypotenuses five, thirteen, and twenty-five.",
+    "Choice B, four, is what you'd get if you only take the hypotenuse sixty-five triangles, times five.",
+    "Choice C, five, is what you'd get if you only scale small triangles and miss the brand-new ones.",
+    "Choice D, six, is what you'd get if your last list stopped at k equals five. It misses seventeen and six."
+  ]},
+  {"id": "variant", "chapter": "Your turn: hypotenuse 85", "hold": 0.6, "lines": [
+    "Your turn! How many right triangles with whole-number sides have a hypotenuse of eighty-five?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause and give it a go!"
+  ]},
+  {"id": "variant-answer", "chapter": "Hypotenuse 85: the answer", "hold": 1.0, "lines": [
+    "Eighty-five is five times seventeen. So the shared factor is one, five or seventeen.",
+    "Shared factor seventeen: hypotenuse five. Legs three and four grow to fifty-one and sixty-eight.",
+    "Shared factor five: hypotenuse seventeen. Legs eight and fifteen grow to forty and seventy-five.",
+    "Shared factor one: nine and two give seventy-seven and thirty-six. Seven and six give thirteen and eighty-four.",
+    "Four triangles!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2, "lines": [
+    "Shrink by the shared factor, then let the recipe find the brand-new triangles.",
+    "Now pick a hypotenuse of your own and hunt for its triangles. Happy solving!"
+  ]}
+ ],
+ "captions": {
+  "Eight and one give legs sixty-three and sixteen. Seven and four give thirty-three and fifty-six.": "8 and 1 give legs 63 and 16. 7 and 4 give 33 and 56.",
+  "Try short legs one to nine. Only five works: five, twelve, thirteen!": "Try short legs 1 to 9. Only 5 works: 5, 12, 13!",
+  "We need m squared plus k squared to be sixty-five. Take away k squared, for k from one to five.": "We need m² plus k² to be 65. Take away k², for k from 1 to 5.",
+  "Take away k squared, for k from one to twelve. Which leftovers are squares?": "Take away k², for k from 1 to 12. Which leftovers are squares?",
+  "So m and k are eighteen and one, seventeen and six, or fifteen and ten. That last pair shares a five, so it's out.": "So m and k are 18 and 1, 17 and 6, or 15 and 10. That last pair shares a 5, so it's out.",
+  "Eighteen and one give legs three hundred twenty-three and thirty-six. Seventeen and six give two hundred fifty-three and two hundred four.": "18 and 1 give legs 323 and 36. 17 and 6 give 253 and 204.",
+  "Shared factor one: nothing to shrink. Now m squared plus k squared is three hundred twenty-five.": "Shared factor 1: nothing to shrink. Now m² plus k² is 325.",
+  "Shared factor one: nine and two give seventy-seven and thirty-six. Seven and six give thirteen and eighty-four.": "Shared factor 1: 9 and 2 give 77 and 36. 7 and 6 give 13 and 84.",
+  "Three hundred twenty-five is five to the second, times thirteen to the first.": "325 is 5 to the 2nd, times 13 to the 1st.",
+  "Double each exponent and add one: five and three. Multiply them to get fifteen.": "Double each exponent and add 1: 5 and 3. Multiply them to get 15.",
+  "It works here because five and thirteen each leave remainder one when you divide by four.": "It works here because 5 and 13 each leave remainder 1 when you divide by 4."
+ }
+}

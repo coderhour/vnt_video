@@ -1,0 +1,181 @@
+{
+ "title": "Stick of 6, Two Random Cuts: Triangle? | AMC 10 Probability",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Length-six stick, two random cuts.",
+    "What's likelier: a triangle, no tiny piece, or a tie?"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the question. A stick of length six is cut at two random points, chosen independently.",
+    "What's the chance that every piece is longer than one, AND the three pieces make a triangle?",
+    "Here are the five choices.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Three sides make a triangle when each one is shorter than the other two together.",
+    "The other two pieces add up to six minus this piece. So every piece must be less than three.",
+    "So every piece needs two things: longer than one, and shorter than three."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: shrink, then cut corners",
+   "lines": [
+    "Welcome back! Let's turn the cuts into a picture. Call the two cut points x and y.",
+    "Each pair x, y is one dot in a six by six square. Random cuts give a random dot.",
+    "The bottom half mirrors the top. So let's keep just the top, where x is left of y.",
+    "Now the three pieces are x, y minus x, and six minus y. Every chance is a share of this triangle's area."
+   ]
+  },
+  {
+   "id": "sol1-shrink",
+   "lines": [
+    "Rule one: every piece longer than one.",
+    "The left piece needs x to be more than one. That puts up a wall here.",
+    "The right piece needs six minus y to be more than one. So y is less than five.",
+    "The middle piece needs y minus x to be more than one. That's a slanted wall.",
+    "Each wall runs parallel to a side of the big triangle. So what's left is a smaller copy!",
+    "Its side runs from one to four. That's three long, and the big triangle's side is six.",
+    "Half the side means one over two, squared, of the area. That's one over four."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-cut",
+   "lines": [
+    "Rule two: every piece less than three. When is the left piece too long?",
+    "When x is at least three. That cuts off this corner.",
+    "Its side runs from three to four. That's one long, out of six.",
+    "So its share is one over six, squared: one over thirty-six.",
+    "The middle piece and the right piece each cut off a corner just like it.",
+    "Can two pieces be too long at once? No! Two halves would already use the whole stick.",
+    "So the three corners never overlap. One over four is nine over thirty-six. Take away three, and six are left.",
+    "That's six over thirty-six, which is <short pause> one over six! Choice C."
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: start from 1/4",
+   "lines": [
+    "Here's another way. Start with the triangle rule alone.",
+    "Every piece less than three: x below three, and y above three.",
+    "And y minus x below three. What's left is the middle triangle, joining the midpoints.",
+    "Its sides are half as long, so its share is one over two, squared. That's one over four.",
+    "That's the famous answer for a plain broken stick. Now trim away pieces of length one or less.",
+    "At this corner the left piece is tiny. Taking x up to one cuts off a tiny triangle.",
+    "Its side is one out of six, so its share is one over thirty-six. The other two corners match it.",
+    "Two tiny pieces at once would make the third piece four or more. So no overlaps.",
+    "Nine over thirty-six, minus three over thirty-six, is six over thirty-six. One over six again!",
+    "And our opening guess? It's a tie! Each rule alone has a chance of one over four.",
+    "When would you pick this way? When you already know the one over four answer."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, one over four, uses only one of the two rules. Either rule alone gives one over four.",
+    "Choice A, one over twelve, is what you'd get by keeping only the three corners we cut off.",
+    "That's three over thirty-six. Those are the dots to throw out, not the ones to keep.",
+    "Choice E, one over three, is what you'd get by adding the corners: twelve over thirty-six.",
+    "Choice B, one over nine, is what you'd get from the gap between one and three: two over six, squared.",
+    "That's a triangle with side two: four over thirty-six. But our shape is a hexagon, with six over thirty-six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: length 8",
+   "lines": [
+    "Your turn! Now the stick has length eight, and every piece must still be longer than one.",
+    "What's the chance the pieces make a triangle AND pass the length rule?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Length 8: the answer",
+   "lines": [
+    "The big triangle has side eight now. The small copy runs from one to six, so its side is five.",
+    "So its share is five over eight, squared. That's twenty-five over sixty-four.",
+    "Too long now means four or more. That corner runs from four to six, so its side is two.",
+    "Two over eight, squared, is four over sixty-four. Three corners take away twelve.",
+    "Twenty-five minus twelve is thirteen. Thirteen over sixty-four!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "The big idea: two random cuts make a random dot in a triangle.",
+    "A minimum length shrinks it to a smaller copy. Each too-long piece cuts off a corner copy.",
+    "A copy's area shrinks by its side fraction, squared.",
+    "Now go try the variant again without me!"
+   ],
+   "hold": 2
+  }
+ ],
+ "captions": {
+  "What's the chance that every piece is longer than one, AND the three pieces make a triangle?": "What's the chance that every piece is longer than 1, AND the 3 pieces make a triangle?",
+  "So every piece needs two things: longer than one, and shorter than three.": "So every piece needs 2 things: longer than 1, and shorter than 3.",
+  "Each pair x, y is one dot in a six by six square. Random cuts give a random dot.": "Each pair (x, y) is one dot in a 6 by 6 square. Random cuts give a random dot.",
+  "Now the three pieces are x, y minus x, and six minus y. Every chance is a share of this triangle's area.": "Now the 3 pieces are x, y − x, and 6 − y. Every chance is a share of this triangle's area.",
+  "Rule one: every piece longer than one.": "Rule 1: every piece longer than 1.",
+  "The left piece needs x to be more than one. That puts up a wall here.": "The left piece needs x to be more than 1. That puts up a wall here.",
+  "The right piece needs six minus y to be more than one. So y is less than five.": "The right piece needs 6 − y to be more than 1. So y is less than 5.",
+  "The middle piece needs y minus x to be more than one. That's a slanted wall.": "The middle piece needs y − x to be more than 1. That's a slanted wall.",
+  "Its side runs from one to four. That's three long, and the big triangle's side is six.": "Its side runs from 1 to 4. That's 3 long, and the big triangle's side is 6.",
+  "Half the side means one over two, squared, of the area. That's one over four.": "Half the side means (1/2)² of the area. That's 1/4.",
+  "Its side runs from three to four. That's one long, out of six.": "Its side runs from 3 to 4. That's 1 long, out of 6.",
+  "So its share is one over six, squared: one over thirty-six.": "So its share is (1/6)²: 1/36.",
+  "So the three corners never overlap. One over four is nine over thirty-six. Take away three, and six are left.": "So the 3 corners never overlap. 1/4 is 9/36. Take away 3, and 6 are left.",
+  "That's six over thirty-six, which is <short pause> one over six! Choice C.": "That's 6/36, which is 1/6! Choice C.",
+  "And y minus x below three. What's left is the middle triangle, joining the midpoints.": "And y − x below 3. What's left is the middle triangle, joining the midpoints.",
+  "Its sides are half as long, so its share is one over two, squared. That's one over four.": "Its sides are half as long, so its share is (1/2)². That's 1/4.",
+  "That's the famous answer for a plain broken stick. Now trim away pieces of length one or less.": "That's the famous answer for a plain broken stick. Now trim away pieces of length 1 or less.",
+  "At this corner the left piece is tiny. Taking x up to one cuts off a tiny triangle.": "At this corner the left piece is tiny. Taking x up to 1 cuts off a tiny triangle.",
+  "Its side is one out of six, so its share is one over thirty-six. The other two corners match it.": "Its side is 1 out of 6, so its share is 1/36. The other 2 corners match it.",
+  "Nine over thirty-six, minus three over thirty-six, is six over thirty-six. One over six again!": "9/36 − 3/36 = 6/36. 1/6 again!",
+  "And our opening guess? It's a tie! Each rule alone has a chance of one over four.": "And our opening guess? It's a tie! Each rule alone has a chance of 1/4.",
+  "When would you pick this way? When you already know the one over four answer.": "When would you pick this way? When you already know the 1/4 answer.",
+  "Choice D, one over four, uses only one of the two rules. Either rule alone gives one over four.": "Choice D, 1/4, uses only one of the 2 rules. Either rule alone gives 1/4.",
+  "Choice A, one over twelve, is what you'd get by keeping only the three corners we cut off.": "Choice A, 1/12, is what you'd get by keeping only the 3 corners we cut off.",
+  "That's three over thirty-six. Those are the dots to throw out, not the ones to keep.": "That's 3/36. Those are the dots to throw out, not the ones to keep.",
+  "Choice E, one over three, is what you'd get by adding the corners: twelve over thirty-six.": "Choice E, 1/3, is what you'd get by adding the corners: 12/36.",
+  "Choice B, one over nine, is what you'd get from the gap between one and three: two over six, squared.": "Choice B, 1/9, is what you'd get from the gap between 1 and 3: (2/6)².",
+  "That's a triangle with side two: four over thirty-six. But our shape is a hexagon, with six over thirty-six.": "That's a triangle with side 2: 4/36. But our shape is a hexagon, with 6/36.",
+  "Your turn! Now the stick has length eight, and every piece must still be longer than one.": "Your turn! Now the stick has length 8, and every piece must still be longer than 1.",
+  "The big triangle has side eight now. The small copy runs from one to six, so its side is five.": "The big triangle has side 8 now. The small copy runs from 1 to 6, so its side is 5.",
+  "So its share is five over eight, squared. That's twenty-five over sixty-four.": "So its share is (5/8)². That's 25/64.",
+  "Two over eight, squared, is four over sixty-four. Three corners take away twelve.": "(2/8)² is 4/64. 3 corners take away 12.",
+  "Twenty-five minus twelve is thirteen. Thirteen over sixty-four!": "25 − 12 = 13. 13/64!"
+ }
+}

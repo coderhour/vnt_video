@@ -1,0 +1,217 @@
+{
+ "title": "1/a+1/b+1/c = 1/2: How Many Triples? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Three fractions, each one over a whole number, add up to one half.": "Three fractions, each 1 over a whole number, add up to 1/2.",
+  "One over a, plus one over b, plus one over c, equals one half. How many ordered triples work?": "1/a + 1/b + 1/c = 1/2. How many ordered triples (a, b, c) work?",
+  "The choices are ten, thirty-six, forty-five, forty-six and sixty.": "The choices are 10, 36, 45, 46 and 60.",
+  "Take four, eight, eight. One over four, plus one over eight, plus one over eight, is one half.": "Take (4, 8, 8). 1/4 + 1/8 + 1/8 = 1/2.",
+  "Ordered means the order matters. So eight, four, eight counts as a different triple.": "Ordered means the order matters. So (8, 4, 8) counts as a different triple.",
+  "For now, a is at most b, and b is at most c. Ties are allowed.": "For now, a ≤ b ≤ c. Ties are allowed.",
+  "Now a is the smallest number, so one over a is the biggest share.": "Now a is the smallest number, so 1/a is the biggest share.",
+  "If a were seven or more, the total would be at most three over seven. That's less than one half.": "If a were 7 or more, the total would be at most 3/7. That's less than 1/2.",
+  "One over two alone uses up the whole half, so a is more than two. That leaves three, four, five or six.": "1/2 alone uses up the whole half, so a is more than 2. That leaves 3, 4, 5 or 6.",
+  "Let a be three. One half minus one over three leaves one over six for b and c.": "Let a be 3. 1/2 − 1/3 leaves 1/6 for b and c.",
+  "One over b is less than one over six, but at least half of it. So b goes from seven to twelve.": "1/b is less than 1/6, but at least half of it. So b goes from 7 to 12.",
+  "If b is seven, what's left is one over forty-two. So c is forty-two!": "If b is 7, what's left is 1/42. So c is 42!",
+  "In the same way, eight goes with twenty-four, nine with eighteen, and ten with fifteen.": "In the same way, 8 goes with 24, 9 with 18, and 10 with 15.",
+  "But eleven leaves five over sixty-six. That's not one over a whole number, so it fails.": "But 11 leaves 5/66. That's not 1 over a whole number, so it fails.",
+  "Twelve goes with twelve. So a equals three gives five sorted triples.": "12 goes with 12. So a = 3 gives 5 sorted triples.",
+  "Let a be four. Now one over four is left, so b goes from five to eight.": "Let a be 4. Now 1/4 is left, so b goes from 5 to 8.",
+  "Five goes with twenty, six with twelve, and eight with eight.": "5 goes with 20, 6 with 12, and 8 with 8.",
+  "Seven leaves three over twenty-eight, so it fails. That's three more sorted triples.": "7 leaves 3/28, so it fails. That's 3 more sorted triples.",
+  "Let a be five. Three over ten is left. If b were seven or more, two over seven would be too small.": "Let a be 5. 3/10 is left. If b were 7 or more, 2/7 would be too small.",
+  "So b is five or six. Five leaves one over ten, so c is ten. Six leaves two over fifteen, so it fails.": "So b is 5 or 6. 5 leaves 1/10, so c is 10. 6 leaves 2/15, so it fails.",
+  "Let a be six. Then b and c are at least six, and only six, six, six reaches one half.": "Let a be 6. Then b and c are at least 6, and only (6, 6, 6) reaches 1/2.",
+  "Five plus three plus one plus one is ten sorted triples. But we're not done yet!": "5 + 3 + 1 + 1 = 10 sorted triples. But we're not done yet!",
+  "Now let's shuffle. In three, seven, forty-two, all three numbers are different.": "Now let's shuffle. In (3, 7, 42), all three numbers are different.",
+  "There are three choices for first place, then two, then one. That makes six orders.": "There are 3 choices for first place, then 2, then 1. That makes 6 orders.",
+  "Six of our sorted triples have three different numbers. Six times six is thirty-six.": "6 of our sorted triples have three different numbers. 6 × 6 = 36.",
+  "Three sorted triples have a matching pair, like four, eight, eight.": "3 sorted triples have a matching pair, like (4, 8, 8).",
+  "The single number can go first, second or third. That's three orders each, so nine more.": "The single number can go first, second or third. That's 3 orders each, so 9 more.",
+  "And six, six, six looks the same however you shuffle it. That's just one.": "And (6, 6, 6) looks the same however you shuffle it. That's just 1.",
+  "Thirty-six plus nine plus one is <short pause> forty-six. The answer is choice D!": "36 + 9 + 1 = 46. The answer is choice D!",
+  "Here's a faster way to fill the long lists. When a is three, one over b plus one over c is one over six.": "Here's a faster way to fill the long lists. When a is 3, 1/b + 1/c = 1/6.",
+  "Multiply everything by six times b times c. We get six c plus six b equals b times c.": "Multiply everything by 6 × b × c. We get 6c + 6b = bc.",
+  "Bring it all to one side, and add thirty-six to both sides. Now b minus six, times c minus six, is thirty-six!": "Bring it all to one side, and add 36 to both sides. Now (b − 6)(c − 6) = 36!",
+  "When a is four, the same steps give b minus four, times c minus four, equals sixteen.": "When a is 4, the same steps give (b − 4)(c − 4) = 16.",
+  "Shuffle those ten the same way, and you get forty-six again.": "Shuffle those 10 the same way, and you get 46 again.",
+  "Choice A is ten. That's what you'd get if you stopped at the sorted triples.": "Choice A is 10. That's what you'd get if you stopped at the sorted triples.",
+  "Choice B: thirty-six. You'd get that by counting only the triples with three different numbers.": "Choice B: 36. You'd get that by counting only the triples with three different numbers.",
+  "Choice C: forty-five. That's what you'd get if you forgot six, six, six.": "Choice C: 45. That's what you'd get if you forgot (6, 6, 6).",
+  "Choice E: sixty. That's what you'd get if you gave all ten sorted triples six orders each.": "Choice E: 60. That's what you'd get if you gave all 10 sorted triples 6 orders each.",
+  "But if you swap the two matching eights, the triple stays the same. So sixty is too many.": "But if you swap the two matching 8s, the triple stays the same. So 60 is too many.",
+  "Your turn! Now one over a, plus one over b, plus one over c, equals ONE.": "Your turn! Now 1/a + 1/b + 1/c = 1.",
+  "Sort first. If a were four or more, the total would be at most three over four. Too small!": "Sort first. If a were 4 or more, the total would be at most 3/4. Too small!",
+  "And if a were one, nothing would be left for b and c. So a is two or three.": "And if a were 1, nothing would be left for b and c. So a is 2 or 3.",
+  "If a is two, one half is left. So b is three, with c six, or b is four, with c four.": "If a is 2, 1/2 is left. So b is 3, with c = 6, or b is 4, with c = 4.",
+  "If a is three, every share is at most one third. So only three, three, three works.": "If a is 3, every share is at most 1/3. So only (3, 3, 3) works.",
+  "Now shuffle: six orders, plus three orders, plus one, is <short pause> ten ordered triples!": "Now shuffle: 6 + 3 + 1 = 10 ordered triples!",
+  "Then shuffle: six orders if all three differ, three with one matching pair, one if all match.": "Then shuffle: 6 orders if all three differ, 3 with one matching pair, 1 if all match."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.1,
+   "lines": [
+    "Three fractions, each one over a whole number, add up to one half.",
+    "Order counts. More than twenty ways, or fewer? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "Here's today's AMC 10-style question. The letters a, b and c are positive whole numbers.",
+    "One over a, plus one over b, plus one over c, equals one half. How many ordered triples work?",
+    "The choices are ten, thirty-six, forty-five, forty-six and sixty.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Take four, eight, eight. One over four, plus one over eight, plus one over eight, is one half.",
+    "Ordered means the order matters. So eight, four, eight counts as a different triple."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-limit",
+   "chapter": "Solution 1: Sort, then shuffle",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Counting every order at once gets messy. So let's sort first, and shuffle later.",
+    "For now, a is at most b, and b is at most c. Ties are allowed.",
+    "Now a is the smallest number, so one over a is the biggest share.",
+    "If a were seven or more, the total would be at most three over seven. That's less than one half.",
+    "One over two alone uses up the whole half, so a is more than two. That leaves three, four, five or six."
+   ]
+  },
+  {
+   "id": "sol1-three",
+   "hold": 0.6,
+   "lines": [
+    "Let a be three. One half minus one over three leaves one over six for b and c.",
+    "One over b is less than one over six, but at least half of it. So b goes from seven to twelve.",
+    "If b is seven, what's left is one over forty-two. So c is forty-two!",
+    "In the same way, eight goes with twenty-four, nine with eighteen, and ten with fifteen.",
+    "But eleven leaves five over sixty-six. That's not one over a whole number, so it fails.",
+    "Twelve goes with twelve. So a equals three gives five sorted triples."
+   ]
+  },
+  {
+   "id": "sol1-four",
+   "hold": 0.6,
+   "lines": [
+    "Let a be four. Now one over four is left, so b goes from five to eight.",
+    "Five goes with twenty, six with twelve, and eight with eight.",
+    "Seven leaves three over twenty-eight, so it fails. That's three more sorted triples."
+   ]
+  },
+  {
+   "id": "sol1-rest",
+   "hold": 0.8,
+   "lines": [
+    "Let a be five. Three over ten is left. If b were seven or more, two over seven would be too small.",
+    "So b is five or six. Five leaves one over ten, so c is ten. Six leaves two over fifteen, so it fails.",
+    "Let a be six. Then b and c are at least six, and only six, six, six reaches one half.",
+    "Five plus three plus one plus one is ten sorted triples. But we're not done yet!"
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 1.2,
+   "lines": [
+    "Now let's shuffle. In three, seven, forty-two, all three numbers are different.",
+    "There are three choices for first place, then two, then one. That makes six orders.",
+    "Six of our sorted triples have three different numbers. Six times six is thirty-six.",
+    "Three sorted triples have a matching pair, like four, eight, eight.",
+    "The single number can go first, second or third. That's three orders each, so nine more.",
+    "And six, six, six looks the same however you shuffle it. That's just one.",
+    "Thirty-six plus nine plus one is <short pause> forty-six. The answer is choice D!"
+   ]
+  },
+  {
+   "id": "sol2-product",
+   "chapter": "Solution 2: Factor pairs",
+   "hold": 0.6,
+   "lines": [
+    "Here's a faster way to fill the long lists. When a is three, one over b plus one over c is one over six.",
+    "Multiply everything by six times b times c. We get six c plus six b equals b times c.",
+    "Bring it all to one side, and add thirty-six to both sides. Now b minus six, times c minus six, is thirty-six!",
+    "Thirty-six has five factor pairs. Add six back to each number, and there are our five triples!"
+   ]
+  },
+  {
+   "id": "sol2-finish",
+   "hold": 1,
+   "lines": [
+    "When a is four, the same steps give b minus four, times c minus four, equals sixteen.",
+    "Sixteen has three factor pairs, so three triples. Five and six still give one each. Ten again!",
+    "Shuffle those ten the same way, and you get forty-six again.",
+    "Pick the list when it's short. Pick factor pairs when the list gets long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A is ten. That's what you'd get if you stopped at the sorted triples.",
+    "Choice B: thirty-six. You'd get that by counting only the triples with three different numbers.",
+    "Choice C: forty-five. That's what you'd get if you forgot six, six, six.",
+    "Choice E: sixty. That's what you'd get if you gave all ten sorted triples six orders each.",
+    "But if you swap the two matching eights, the triple stays the same. So sixty is too many."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: make one whole",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now one over a, plus one over b, plus one over c, equals ONE.",
+    "How many ordered triples of positive whole numbers work this time?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and start with the smallest number!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1,
+   "lines": [
+    "Sort first. If a were four or more, the total would be at most three over four. Too small!",
+    "And if a were one, nothing would be left for b and c. So a is two or three.",
+    "If a is two, one half is left. So b is three, with c six, or b is four, with c four.",
+    "If a is three, every share is at most one third. So only three, three, three works.",
+    "Now shuffle: six orders, plus three orders, plus one, is <short pause> ten ordered triples!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Sort first. Then the smallest number has the biggest share, so it can't go far.",
+    "Then shuffle: six orders if all three differ, three with one matching pair, one if all match.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ]
+}

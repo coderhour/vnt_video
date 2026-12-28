@@ -1,0 +1,210 @@
+{
+ "title": "Cut 2025 in Two, Digits by 27 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Both pairs make two thousand twenty-five. Whose digits add up to more?",
+    "Guess now, before we start!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question: take a whole number n from one to two thousand twenty-four.",
+    "Add its digit sum to the digit sum of two thousand twenty-five minus n.",
+    "For how many n is that total divisible by twenty-seven?",
+    "Is it six hundred ninety-four, eight hundred forty, nine hundred eighty-four, one thousand one hundred four, or one thousand six hundred twenty-four?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Split two thousand twenty-five into n and its partner. All their digits must add to a multiple of twenty-seven.",
+    "Thirty and one thousand nine hundred ninety-five work: three plus twenty-four is twenty-seven."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-carry",
+   "chapter": "Solution 1: count the carries",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! One thousand plus one thousand twenty-five: the digits add up to nine.",
+    "Nine hundred ninety-nine plus one thousand twenty-six: the digits add up to thirty-six!",
+    "Same total, so why the jump? Add in columns. Nine plus six is fifteen: write five, carry one.",
+    "A ten became a one, so the digit total dropped by nine. Every carry costs exactly nine.",
+    "This pair has three carries. Nine plus three nines makes thirty-six."
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "hold": 0.6,
+   "lines": [
+    "So for every split, the two digit sums add to nine, plus nine for each carry.",
+    "Only three columns can carry. A carry out of the thousands would make a fifth digit.",
+    "Zero to three carries give totals of nine, eighteen, twenty-seven and thirty-six.",
+    "Only twenty-seven is a multiple of twenty-seven. So we need exactly two carries!"
+   ]
+  },
+  {
+   "id": "sol1-columns",
+   "hold": 0.6,
+   "lines": [
+    "Each column must end in the matching digit of two thousand twenty-five.",
+    "Ones make five or fifteen. Tens make two or twelve, counting a carry in.",
+    "Hundreds make zero or ten. Thousands make exactly two."
+   ]
+  },
+  {
+   "id": "sol1-case1",
+   "hold": 0.6,
+   "lines": [
+    "There are three ways to pick two columns. Case one: carries out of the ones and the tens only.",
+    "But the carry from the tens lands in the hundreds, so the hundreds can't make zero.",
+    "They must make ten, and that's a third carry. Impossible!"
+   ]
+  },
+  {
+   "id": "sol1-case2",
+   "hold": 0.6,
+   "lines": [
+    "Case two: carries out of the tens and the hundreds only.",
+    "From the ones up, the digit pairs add to five, twelve, nine and one.",
+    "Ones add to five, so n's ones digit is zero to five: six ways. Its partner's digit is then fixed.",
+    "Tens add to twelve, so n's tens digit is three to nine: seven ways.",
+    "Hundreds add to nine, and the carry makes ten. Any digit from zero to nine works: ten ways.",
+    "Thousands add to one: two ways. Six times seven times ten times two is eight hundred forty."
+   ]
+  },
+  {
+   "id": "sol1-case3",
+   "hold": 0.6,
+   "lines": [
+    "Case three: carries out of the ones and the hundreds only. The pairs add to fifteen, one, ten and one.",
+    "Ones add to fifteen, so six to nine: four ways. Tens add to one, so zero or one: two ways.",
+    "Hundreds add to ten, so one to nine: nine ways. Thousands add to one: two ways.",
+    "Four times two times nine times two is one hundred forty-four."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Eight hundred forty plus one hundred forty-four is nine hundred eighty-four. The answer is C!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: take away the rest",
+   "hold": 0.8,
+   "lines": [
+    "Here's a second view: count the splits we don't want, then take them away.",
+    "Let n go from zero to two thousand twenty-five. That's two thousand twenty-six splits.",
+    "No carries: six times three times one times three, fifty-four. That includes n zero and n two thousand twenty-five.",
+    "One carry, out of the ones: four times two times one times three, twenty-four.",
+    "One carry, out of the hundreds: six times three times nine times two, three hundred twenty-four.",
+    "A carry out of the tens only is impossible: the hundreds would have to carry too.",
+    "Three carries: four times eight times ten times two, six hundred forty.",
+    "Take them all away, and nine hundred eighty-four are left. Use this to double-check a case count."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice A, six hundred ninety-four, is what you'd get if you forget the nine you start with.",
+    "Then zero or three carries look right: fifty-four plus six hundred forty.",
+    "Choice B, eight hundred forty, is case two alone. It misses the one hundred forty-four from case three.",
+    "Choice D, one thousand one hundred four, is what you'd get if you split two thousand two hundred five by mistake.",
+    "Choice E, one thousand six hundred twenty-four, lets thirty-six in too. But thirty-six isn't a multiple of twenty-seven!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Same question with three hundred twenty-four, and n from one to three hundred twenty-three."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, then find the carries!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.2,
+   "lines": [
+    "Welcome back! Three plus two plus four is nine, so once again we need exactly two carries.",
+    "Only the ones and the tens can carry, so both must. The pairs add to fourteen, eleven and two.",
+    "Ones add to fourteen: five ways. Tens add to eleven: eight ways. Hundreds add to two: three ways.",
+    "Five times eight times three is one hundred twenty."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2,
+   "lines": [
+    "Remember: every carry costs nine from the digit total.",
+    "So a digit sum puzzle became a carry puzzle. Then we counted digit pairs, column by column.",
+    "Keep that pencil moving!"
+   ]
+  }
+ ],
+ "captions": {
+  "A ten became a one, so the digit total dropped by nine. Every carry costs exactly nine.": "A 10 became a 1, so the digit total dropped by 9. Every carry costs exactly 9.",
+  "This pair has three carries. Nine plus three nines makes thirty-six.": "This pair has 3 carries. 9 plus three 9s makes 36.",
+  "Hundreds make zero or ten. Thousands make exactly two.": "Hundreds make 0 or 10. Thousands make exactly 2.",
+  "Today's AMC 10-style question: take a whole number n from one to two thousand twenty-four.": "Today's AMC 10-style question: take a whole number n from 1 to 2024.",
+  "Is it six hundred ninety-four, eight hundred forty, nine hundred eighty-four, one thousand one hundred four, or one thousand six hundred twenty-four?": "Is it 694, 840, 984, 1104, or 1624?",
+  "Thirty and one thousand nine hundred ninety-five work: three plus twenty-four is twenty-seven.": "30 and 1995 work: 3 plus 24 is 27.",
+  "Zero to three carries give totals of nine, eighteen, twenty-seven and thirty-six.": "0 to 3 carries give totals of 9, 18, 27 and 36.",
+  "There are three ways to pick two columns. Case one: carries out of the ones and the tens only.": "There are 3 ways to pick 2 columns. Case 1: carries out of the ones and the tens only.",
+  "They must make ten, and that's a third carry. Impossible!": "They must make 10, and that's a third carry. Impossible!",
+  "Case two: carries out of the tens and the hundreds only.": "Case 2: carries out of the tens and the hundreds only.",
+  "From the ones up, the digit pairs add to five, twelve, nine and one.": "From the ones up, the digit pairs add to 5, 12, 9 and 1.",
+  "Ones add to five, so n's ones digit is zero to five: six ways. Its partner's digit is then fixed.": "Ones add to 5, so n's ones digit is 0 to 5: 6 ways. Its partner's digit is then fixed.",
+  "Tens add to twelve, so n's tens digit is three to nine: seven ways.": "Tens add to 12, so n's tens digit is 3 to 9: 7 ways.",
+  "Hundreds add to nine, and the carry makes ten. Any digit from zero to nine works: ten ways.": "Hundreds add to 9, and the carry makes 10. Any digit from 0 to 9 works: 10 ways.",
+  "Thousands add to one: two ways. Six times seven times ten times two is eight hundred forty.": "Thousands add to 1: 2 ways. 6 × 7 × 10 × 2 is 840.",
+  "Case three: carries out of the ones and the hundreds only. The pairs add to fifteen, one, ten and one.": "Case 3: carries out of the ones and the hundreds only. The pairs add to 15, 1, 10 and 1.",
+  "Ones add to fifteen, so six to nine: four ways. Tens add to one, so zero or one: two ways.": "Ones add to 15, so 6 to 9: 4 ways. Tens add to 1, so 0 or 1: 2 ways.",
+  "Hundreds add to ten, so one to nine: nine ways. Thousands add to one: two ways.": "Hundreds add to 10, so 1 to 9: 9 ways. Thousands add to 1: 2 ways.",
+  "Four times two times nine times two is one hundred forty-four.": "4 × 2 × 9 × 2 is 144.",
+  "Let n go from zero to two thousand twenty-five. That's two thousand twenty-six splits.": "Let n go from 0 to 2025. That's 2026 splits.",
+  "No carries: six times three times one times three, fifty-four. That includes n zero and n two thousand twenty-five.": "No carries: 6 × 3 × 1 × 3, 54. That includes n = 0 and n = 2025.",
+  "But the carry from the tens lands in the hundreds, so the hundreds can't make zero.": "But the carry from the tens lands in the hundreds, so the hundreds can't make 0.",
+  "Your turn! Same question with three hundred twenty-four, and n from one to three hundred twenty-three.": "Your turn! Same question with 324, and n from 1 to 323.",
+  "One carry, out of the ones: four times two times one times three, twenty-four.": "1 carry, out of the ones: 4 × 2 × 1 × 3, 24.",
+  "One carry, out of the hundreds: six times three times nine times two, three hundred twenty-four.": "1 carry, out of the hundreds: 6 × 3 × 9 × 2, 324.",
+  "Three carries: four times eight times ten times two, six hundred forty.": "3 carries: 4 × 8 × 10 × 2, 640.",
+  "Choice A, six hundred ninety-four, is what you'd get if you forget the nine you start with.": "Choice A, 694, is what you'd get if you forget the 9 you start with.",
+  "Then zero or three carries look right: fifty-four plus six hundred forty.": "Then 0 or 3 carries look right: 54 plus 640.",
+  "Choice B, eight hundred forty, is case two alone. It misses the one hundred forty-four from case three.": "Choice B, 840, is case 2 alone. It misses the 144 from case 3.",
+  "Welcome back! Three plus two plus four is nine, so once again we need exactly two carries.": "Welcome back! 3 plus 2 plus 4 is 9, so once again we need exactly 2 carries.",
+  "Only the ones and the tens can carry, so both must. The pairs add to fourteen, eleven and two.": "Only the ones and the tens can carry, so both must. The pairs add to 14, 11 and 2.",
+  "Ones add to fourteen: five ways. Tens add to eleven: eight ways. Hundreds add to two: three ways.": "Ones add to 14: 5 ways. Tens add to 11: 8 ways. Hundreds add to 2: 3 ways.",
+  "Five times eight times three is one hundred twenty.": "5 × 8 × 3 is 120."
+ }
+}

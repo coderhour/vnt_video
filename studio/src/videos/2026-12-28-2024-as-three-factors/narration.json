@@ -1,0 +1,121 @@
+{
+ "title": "How Many a × b × c Make 2024? | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "We have only one eleven and one twenty-three, so x can't use those.": "We have only one 11 and one 23, so x can't use those.",
+  "Smallest factor one gives eight. Two gives five, four gives two, and eight gives one.": "Smallest factor 1 gives 8. 2 gives 5, 4 gives 2, and 8 gives 1.",
+  "Nothing else fits. Eight plus five plus two plus one is sixteen again!": "Nothing else fits. 8 + 5 + 2 + 1 is 16 again!",
+  "Ten times three times three gives ninety ordered products.": "10 × 3 × 3 gives 90 ordered products.",
+  "Two factors equal: x has at most two threes and one five. Three times two, six products.": "Two factors equal: x has at most two 3s and one 5. 3 × 2, 6 products.",
+  "How many ways can two thousand twenty-four be written as a product, a times b times c?": "How many ways can 2024 be written as a product, a × b × c?",
+  "That means two times four times two hundred fifty-three counts once, in any order.": "That means 2 × 4 × 253 counts once, in any order.",
+  "Equal factors are fine too, like one times one times two thousand twenty-four.": "Equal factors are fine too, like 1 × 1 × 2024.",
+  "It's two times two times two times eleven times twenty-three.": "It's 2 × 2 × 2 × 11 × 23.",
+  "If the first factor takes zero twos, the other two split three twos. That's four ways.": "If the first factor takes 0 twos, the other two split 3 twos. That's 4 ways.",
+  "If it takes one two, there are three ways. Then two ways, then one. That makes ten!": "If it takes 1 two, there are 3 ways. Then 2 ways, then 1. That makes 10!",
+  "With three twos, x gets zero twos or one two. So x is one or two.": "With 3 twos, x gets 0 twos or 1 two. So x is 1 or 2.",
+  "One times one times two thousand twenty-four, and two times two times five hundred six.": "1 × 1 × 2024, and 2 × 2 × 506.",
+  "That's fourteen plus four. But two, two, five hundred six is one product, not two.": "That's 14 + 4. But 2, 2, 506 is one product, not two.",
+  "Your turn! In how many ways can two thousand twenty-five be written as a product of three positive whole numbers?": "Your turn! In how many ways can 2025 be written as a product of 3 positive whole numbers?",
+  "Two thousand twenty-five is four threes times two fives.": "2025 is 4 threes times 2 fives.",
+  "Sharing four threes: five plus four plus three plus two plus one, fifteen ways.": "Sharing 4 threes: 5 + 4 + 3 + 2 + 1, 15 ways.",
+  "Sharing two fives: three plus two plus one, six ways. Fifteen times six is ninety ordered products.": "Sharing 2 fives: 3 + 2 + 1, 6 ways. 15 × 6 is 90 ordered products.",
+  "All three equal? Two thousand twenty-four isn't a perfect cube, so there are none.": "All 3 equal? 2024 isn't a perfect cube, so there are none.",
+  "All three equal? Two thousand twenty-five isn't a perfect cube, so there are none!": "All 3 equal? 2025 isn't a perfect cube, so there are none!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0, "lines": [
+   "There are ninety ordered ways to make this product.",
+   "Divide by six, get fifteen? It's a trap!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's the AMC 10-style puzzle.",
+   "How many ways can two thousand twenty-four be written as a product, a times b times c?",
+   "The factors are positive integers, with a at most b, and b at most c.",
+   "Choice A: fourteen. B: fifteen. C: sixteen.",
+   "Choice D: eighteen. Choice E: ninety."
+  ]},
+  {"id": "asked", "hold": 0.6, "lines": [
+   "So we pick three numbers that multiply to two thousand twenty-four, smallest to largest.",
+   "That means two times four times two hundred fifty-three counts once, in any order.",
+   "Equal factors are fine too, like one times one times two thousand twenty-four."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-primes", "chapter": "Solution 1: count in order, then fix", "hold": 0.5, "lines": [
+   "Welcome back! First, let's break two thousand twenty-four into primes.",
+   "It's two times two times two times eleven times twenty-three.",
+   "Each factor takes some of these primes, or none at all."
+  ]},
+  {"id": "sol1-twos", "hold": 0.8, "lines": [
+   "Let's share the three twos among three factors, in order.",
+   "If the first factor takes zero twos, the other two split three twos. That's four ways.",
+   "If it takes one two, there are three ways. Then two ways, then one. That makes ten!"
+  ]},
+  {"id": "sol1-ordered", "hold": 0.8, "lines": [
+   "The eleven goes to one of the three factors: three ways. The twenty-three has three ways too.",
+   "Ten times three times three gives ninety ordered products."
+  ]},
+  {"id": "sol1-why6", "hold": 0.6, "lines": [
+   "Three different numbers can be lined up in six orders.",
+   "If every product had six orders, we could divide ninety by six. But not every product does!",
+   "Products with equal factors have fewer orders. Let's sort them by type."
+  ]},
+  {"id": "sol1-equal", "hold": 0.8, "lines": [
+   "All three equal? Two thousand twenty-four isn't a perfect cube, so there are none.",
+   "Next, exactly two factors equal: x times x times y. Every prime in x gets used twice.",
+   "We have only one eleven and one twenty-three, so x can't use those.",
+   "With three twos, x gets zero twos or one two. So x is one or two.",
+   "One times one times two thousand twenty-four, and two times two times five hundred six.",
+   "Each of these two has three orders, because y can sit in any of three spots."
+  ]},
+  {"id": "sol1-distinct", "hold": 1.0, "lines": [
+   "Two products times three orders is six. Ninety minus six leaves eighty-four.",
+   "Eighty-four over six is fourteen products with all different factors.",
+   "Now put back the two products with equal factors. Fourteen plus two makes…",
+   "Sixteen! Choice C."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: top up to six", "hold": 0.8, "lines": [
+   "Here's a slicker way. What if every product showed up exactly six times?",
+   "Then we could just divide by six.",
+   "Each two-equal product shows up three times. Add three more copies of each: six extra.",
+   "Ninety plus six is ninety-six. Ninety-six over six is sixteen. Same answer!",
+   "When would you pick this one? When you know the ordered count, and the special cases are few."
+  ]},
+  {"id": "check", "hold": 1.0, "lines": [
+   "Let's double-check with a full list, sorted by the smallest factor.",
+   "Smallest factor one gives eight. Two gives five, four gives two, and eight gives one.",
+   "Nothing else fits. Eight plus five plus two plus one is sixteen again!"
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice B, fifteen, is ninety over six. It treats every product as if it had six orders.",
+   "Choice A, fourteen, counts only the products with three different factors.",
+   "Choice D, eighteen, is what you'd get if you counted each two-equal product twice.",
+   "That's fourteen plus four. But two, two, five hundred six is one product, not two.",
+   "Choice E, ninety, counts every order separately. But order doesn't matter here."
+  ]},
+  {"id": "variant", "chapter": "Your turn: the next year", "hold": 0.5, "lines": [
+   "Your turn! In how many ways can two thousand twenty-five be written as a product of three positive whole numbers?",
+   "Same rules: order doesn't matter, and equal factors and ones are allowed."
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "The next year: the answer", "hold": 1.0, "lines": [
+   "Two thousand twenty-five is four threes times two fives.",
+   "Sharing four threes: five plus four plus three plus two plus one, fifteen ways.",
+   "Sharing two fives: three plus two plus one, six ways. Fifteen times six is ninety ordered products.",
+   "Two factors equal: x has at most two threes and one five. Three times two, six products.",
+   "All three equal? Two thousand twenty-five isn't a perfect cube, so there are none!",
+   "Top up each of the six with three more copies: eighteen extra.",
+   "Ninety plus eighteen is one hundred eight. Over six, that's eighteen!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2.0, "lines": [
+   "To undo the order, sort by how many factors match. Each type has its own number of orders.",
+   "You have got this!"
+  ]}
+ ]
+}

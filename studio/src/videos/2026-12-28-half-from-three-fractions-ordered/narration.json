@@ -1,0 +1,225 @@
+{
+  "title": "1/a + 1/b + 1/c = 1/2: Count Them All | AMC 10 Number Theory",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "One over three, plus one over seven, plus one over forty-two makes exactly one half!": "1/3 + 1/7 + 1/42 makes exactly 1/2!",
+    "make one over a, plus one over b, plus one over c, equal one half?": "make 1/a + 1/b + 1/c = 1/2?",
+    "Picture three friends sharing half a pizza. Their slices are one over a, one over b, and one over c.": "Picture three friends sharing half a pizza. Their slices are 1/a, 1/b and 1/c.",
+    "Now a is the smallest number, so one over a is the biggest share.": "Now a is the smallest number, so 1/a is the biggest share.",
+    "If a were seven or more, the total would be at most three over seven. That's less than one half.": "If a were 7 or more, the total would be at most 3/7. That's less than 1/2.",
+    "And one over two already uses up the whole half, so a is at least three. That's three, four, five, or six.": "And 1/2 already uses up the whole half, so a is at least 3. That's 3, 4, 5, or 6.",
+    "Let a be three. One half minus one over three leaves one over six for b and c.": "Let a be 3. 1/2 − 1/3 leaves 1/6 for b and c.",
+    "One over b is less than one over six, but at least half of it. So b goes from seven to twelve.": "1/b is less than 1/6, but at least half of it. So b goes from 7 to 12.",
+    "If b is seven, what's left is one over forty-two. So c is forty-two!": "If b is 7, what's left is 1/42. So c is 42!",
+    "In the same way, eight goes with twenty-four, nine with eighteen, and ten with fifteen.": "In the same way, 8 goes with 24, 9 with 18, and 10 with 15.",
+    "But eleven leaves five over sixty-six. That's not one over a whole number, so it fails.": "But 11 leaves 5/66. That's not 1 over a whole number, so it fails.",
+    "Twelve goes with twelve. So a equals three gives five triples.": "12 goes with 12. So a = 3 gives 5 triples.",
+    "Let a be four. Now one over four is left, so b goes from five to eight.": "Let a be 4. Now 1/4 is left, so b goes from 5 to 8.",
+    "Five goes with twenty, six with twelve, and eight with eight.": "5 goes with 20, 6 with 12, and 8 with 8.",
+    "Seven leaves three over twenty-eight, so it fails. That's three more triples.": "7 leaves 3/28, so it fails. That's 3 more triples.",
+    "Let a be five. Three over ten is left. If b were seven or more, two over seven would be too small.": "Let a be 5. 3/10 is left. If b were 7 or more, 2/7 would be too small.",
+    "So b is five or six. Five leaves one over ten, so c is ten. Six leaves two over fifteen, so it fails.": "So b is 5 or 6. 5 leaves 1/10, so c is 10. 6 leaves 2/15, so it fails.",
+    "Let a be six. One over three is left. But b and c are at least six, so both must be exactly six.": "Let a be 6. 1/3 is left. But b and c are at least 6, so both must be exactly 6.",
+    "Five plus three plus one plus one makes ten sorted triples. But we're not done yet!": "5 + 3 + 1 + 1 = 10 sorted triples. But we're not done yet!",
+    "Now, the orders. In three, seven, forty-two, all three numbers are different.": "Now, the orders. In (3, 7, 42), all three numbers are different.",
+    "There are three choices for the first spot, two for the second, and one for the last. That's six orders.": "3 choices for the first spot, 2 for the second, and 1 for the last. That's 6 orders.",
+    "In three, twelve, twelve, only the spot of the three matters. It has three spots, so three orders.": "In (3, 12, 12), only the spot of the 3 matters. It has 3 spots, so 3 orders.",
+    "And six, six, six looks the same every way. That's just one order.": "And (6, 6, 6) looks the same every way. That's just 1 order.",
+    "Six of our ten triples have three different numbers. Six times six is thirty-six orders.": "Six of our ten triples have three different numbers. 6 × 6 = 36 orders.",
+    "Three have a matching pair: two twelves, two eights, or two fives. Three times three is nine orders.": "Three have a matching pair: two 12s, two 8s, or two 5s. 3 × 3 = 9 orders.",
+    "And one is all sixes. Thirty-six plus nine plus one is <short pause> forty-six. The answer is choice E!": "And one is all 6s. 36 + 9 + 1 = 46. The answer is choice E!",
+    "Here's a faster way to fill the long lists. When a is three, one over b plus one over c is one over six.": "Here's a faster way to fill the long lists. When a is 3, 1/b + 1/c = 1/6.",
+    "Multiply everything by six times b times c. We get six c plus six b equals b times c.": "Multiply everything by 6 × b × c. We get 6c + 6b = bc.",
+    "Bring it all to one side, and add thirty-six to both sides. Now b minus six, times c minus six, is thirty-six!": "Bring it all to one side, and add 36 to both sides. Now (b − 6)(c − 6) = 36!",
+    "Both brackets are positive, since one over b and one over c are each less than one over six.": "Both brackets are positive, since 1/b and 1/c are each less than 1/6.",
+    "When a is four, the same steps give b minus four, times c minus four, equals sixteen.": "When a is 4, the same steps give (b − 4)(c − 4) = 16.",
+    "Equal factors, like six times six, make b equal c. So those triples get three orders, not six.": "Equal factors, like 6 × 6, make b equal c. So those triples get 3 orders, not 6.",
+    "Choice B, thirty, is three orders for every triple. But three different numbers have six orders.": "Choice B, 30, is 3 orders for every triple. But three different numbers have 6 orders.",
+    "Your turn! Three friends share a WHOLE pizza, so the fractions add to one. How many ordered triples work?": "Your turn! Three friends share a WHOLE pizza: 1/a + 1/b + 1/c = 1. How many ordered triples?",
+    "Sort first. If the smallest number were four or more, we'd get at most three over four. Too small!": "Sort first. If the smallest number were 4 or more, we'd get at most 3/4. Too small!",
+    "And one over one is the whole pizza already. So the smallest is two or three.": "And 1/1 is the whole pizza already. So the smallest is 2 or 3.",
+    "Two leaves one half. The next number is three or four: three goes with six, and four goes with four.": "2 leaves 1/2. The next number is 3 or 4: 3 goes with 6, and 4 goes with 4.",
+    "Three leaves two over three. No slice can beat one over three now, so both others are three.": "3 leaves 2/3. No slice can beat 1/3 now, so both others are 3.",
+    "Now the orders: six for two, three, six. Three for two, four, four. One for three, three, three.": "Now the orders: 6 for (2, 3, 6). 3 for (2, 4, 4). 1 for (3, 3, 3).",
+    "Six plus three plus one is <short pause> ten ordered triples!": "6 + 3 + 1 = 10 ordered triples!",
+    "Then count the orders: six if all different, three with a matching pair, one if all the same.": "Then count the orders: 6 if all different, 3 with a matching pair, 1 if all the same.",
+    "Choice C, forty-three, leaves out the triple three, twelve, twelve.": "Choice C, 43, leaves out the triple (3, 12, 12).",
+    "Choice D, forty-five, misses six, six, six. All three CAN be equal!": "Choice D, 45, misses (6, 6, 6). All three CAN be equal!"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.1,
+      "lines": [
+        "One over three, plus one over seven, plus one over forty-two makes exactly one half!"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.5,
+      "lines": [
+        "Here's an AMC 10-style question. How many ordered triples of positive integers, a, b and c,",
+        "make one over a, plus one over b, plus one over c, equal one half?",
+        "Is it ten, thirty, forty-three, forty-five, or forty-six?",
+        "Hi, I'm Vantee."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "Picture three friends sharing half a pizza. Their slices are one over a, one over b, and one over c.",
+        "Ordered means it matters who gets which slice. Swap two different slices: that's a new triple."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-sort",
+      "chapter": "Solution 1: sort, list, then order",
+      "hold": 0.6,
+      "lines": [
+        "Welcome back! Chasing every order at once gets messy. So first, let's sort each triple.",
+        "Say a is at most b, and b is at most c. We'll count the orders at the end."
+      ]
+    },
+    {
+      "id": "sol1-limit",
+      "hold": 0.6,
+      "lines": [
+        "Now a is the smallest number, so one over a is the biggest share.",
+        "If a were seven or more, the total would be at most three over seven. That's less than one half.",
+        "And one over two already uses up the whole half, so a is at least three. That's three, four, five, or six."
+      ]
+    },
+    {
+      "id": "sol1-three",
+      "hold": 0.6,
+      "lines": [
+        "Let a be three. One half minus one over three leaves one over six for b and c.",
+        "One over b is less than one over six, but at least half of it. So b goes from seven to twelve.",
+        "If b is seven, what's left is one over forty-two. So c is forty-two!",
+        "In the same way, eight goes with twenty-four, nine with eighteen, and ten with fifteen.",
+        "But eleven leaves five over sixty-six. That's not one over a whole number, so it fails.",
+        "Twelve goes with twelve. So a equals three gives five triples."
+      ]
+    },
+    {
+      "id": "sol1-four",
+      "hold": 0.6,
+      "lines": [
+        "Let a be four. Now one over four is left, so b goes from five to eight.",
+        "Five goes with twenty, six with twelve, and eight with eight.",
+        "Seven leaves three over twenty-eight, so it fails. That's three more triples."
+      ]
+    },
+    {
+      "id": "sol1-rest",
+      "hold": 0.8,
+      "lines": [
+        "Let a be five. Three over ten is left. If b were seven or more, two over seven would be too small.",
+        "So b is five or six. Five leaves one over ten, so c is ten. Six leaves two over fifteen, so it fails.",
+        "Let a be six. One over three is left. But b and c are at least six, so both must be exactly six.",
+        "Five plus three plus one plus one makes ten sorted triples. But we're not done yet!"
+      ]
+    },
+    {
+      "id": "sol1-orders",
+      "hold": 0.6,
+      "lines": [
+        "Now, the orders. In three, seven, forty-two, all three numbers are different.",
+        "There are three choices for the first spot, two for the second, and one for the last. That's six orders.",
+        "In three, twelve, twelve, only the spot of the three matters. It has three spots, so three orders.",
+        "And six, six, six looks the same every way. That's just one order."
+      ]
+    },
+    {
+      "id": "sol1-total",
+      "hold": 1.2,
+      "lines": [
+        "Six of our ten triples have three different numbers. Six times six is thirty-six orders.",
+        "Three have a matching pair: two twelves, two eights, or two fives. Three times three is nine orders.",
+        "And one is all sixes. Thirty-six plus nine plus one is <short pause> forty-six. The answer is choice E!"
+      ]
+    },
+    {
+      "id": "sol2-product",
+      "chapter": "Solution 2: Factor pairs",
+      "hold": 0.6,
+      "lines": [
+        "Here's a faster way to fill the long lists. When a is three, one over b plus one over c is one over six.",
+        "Multiply everything by six times b times c. We get six c plus six b equals b times c.",
+        "Bring it all to one side, and add thirty-six to both sides. Now b minus six, times c minus six, is thirty-six!",
+        "Both brackets are positive, since one over b and one over c are each less than one over six.",
+        "Thirty-six has five factor pairs. Add six back to each number, and there are our five triples!"
+      ]
+    },
+    {
+      "id": "sol2-finish",
+      "hold": 1,
+      "lines": [
+        "When a is four, the same steps give b minus four, times c minus four, equals sixteen.",
+        "Sixteen has three factor pairs, so three triples. Five and six still give one each. Ten again!",
+        "Equal factors, like six times six, make b equal c. So those triples get three orders, not six.",
+        "Pick the list when it's short. Pick factor pairs when the list gets long."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 0.6,
+      "lines": [
+        "Choice A, ten, stops at the sorted list. But here, order matters.",
+        "Choice B, thirty, is three orders for every triple. But three different numbers have six orders.",
+        "Choice C, forty-three, leaves out the triple three, twelve, twelve.",
+        "Choice D, forty-five, misses six, six, six. All three CAN be equal!"
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a whole pizza",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Three friends share a WHOLE pizza, so the fractions add to one. How many ordered triples work?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "hold": 1.2,
+      "lines": [
+        "Sort first. If the smallest number were four or more, we'd get at most three over four. Too small!",
+        "And one over one is the whole pizza already. So the smallest is two or three.",
+        "Two leaves one half. The next number is three or four: three goes with six, and four goes with four.",
+        "Three leaves two over three. No slice can beat one over three now, so both others are three.",
+        "Now the orders: six for two, three, six. Three for two, four, four. One for three, three, three.",
+        "Six plus three plus one is <short pause> ten ordered triples!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: sort first. The smallest number makes the biggest slice, so it can't go far.",
+        "Then count the orders: six if all different, three with a matching pair, one if all the same.",
+        "Happy solving!"
+      ]
+    }
+  ]
+}

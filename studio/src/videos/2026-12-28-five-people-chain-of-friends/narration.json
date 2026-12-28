@@ -1,0 +1,197 @@
+{
+ "title": "Five People, Ten Coin Flips: Is the Party Connected? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.5,
+   "lines": [
+    "Six friendships, five people, and someone can still be left out!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: five people are at a party.",
+    "Each of the ten pairs is friends with chance one over two, each pair on its own.",
+    "The party is connected if any two people are joined by a chain of friends.",
+    "What is the probability that the party is connected?",
+    "Choice A: forty-five over sixty-four. Choice B: ninety-one over one hundred twenty-eight. Choice C: twenty-three over thirty-two.",
+    "Choice D: three over four. Choice E: fifty-five over sixty-four."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's draw the people as dots, with a green line for every pair of friends.",
+    "Connected, or linked, means green paths reach from anyone to anyone, even in several steps."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "count",
+   "chapter": "The big idea: one person's group",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Ten pairs, each friends or not: two to the tenth, or one thousand twenty-four patterns.",
+    "Each pattern is equally likely. Let's count the ones where the friends split.",
+    "Split means not linked: someone can't be reached. So linked is the total minus split.",
+    "Our strategy: look at Ava's group, everyone she can reach along green lines.",
+    "If the friends split, her group leaves someone out. No green line goes from it to the outside.",
+    "So we choose her group, link it inside with green, and let the pairs outside be anything.",
+    "That needs the linked counts for smaller groups. Let's build a table, starting small."
+   ]
+  },
+  {
+   "id": "table",
+   "chapter": "Build a table from small parties",
+   "hold": 0.8,
+   "lines": [
+    "One person or two people: one linked pattern each, since two people must be friends.",
+    "Three people, eight patterns. Ava alone: the last pair is free, two ways. Ava plus one friend: two ways.",
+    "That's four split, so four are linked: all three green lines, or any two of them.",
+    "Four people have six pairs, so sixty-four patterns. Ava alone: three free pairs outside, eight ways.",
+    "Ava plus one: three choices, and one free pair outside, two ways. Six patterns.",
+    "Ava plus two: three choices, times four linked. Twelve patterns.",
+    "Eight, six and twelve make twenty-six split, so thirty-eight are linked."
+   ]
+  },
+  {
+   "id": "five",
+   "chapter": "Solution 1: all five people",
+   "hold": 1.2,
+   "lines": [
+    "Now all five. Ava alone: the other four make six free pairs. Two to the sixth: sixty-four.",
+    "Ava plus one: four choices, and three free pairs outside, eight ways. Thirty-two.",
+    "Ava plus two of the other four: six choices, times four linked, times two outside. Forty-eight.",
+    "Ava plus three: four choices for who is left out, times thirty-eight linked. One hundred fifty-two.",
+    "Add them up: two hundred ninety-six patterns where the friends split.",
+    "Take them from one thousand twenty-four: seven hundred twenty-eight are linked. The probability is <short pause>",
+    "ninety-one over one hundred twenty-eight! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by group sizes",
+   "hold": 1.0,
+   "lines": [
+    "Another way: treat everyone the same, and sort the split patterns by their group sizes.",
+    "Groups of four and one: five choices for who is alone, times thirty-eight linked. One hundred ninety.",
+    "Groups of three and two: ten ways to pick the pair, times four linked. Forty.",
+    "Groups of three, one and one: ten ways to pick the three, times four linked. Forty again.",
+    "Groups of two, two and one: five choices for who is alone, then three ways to pair up the rest. Fifteen.",
+    "Just one pair of friends: ten ways. No friends at all: one way.",
+    "They add to two hundred ninety-six again! So the answer is the same.",
+    "When would you pick this way? For a small party, or to check the first way."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice E, fifty-five over sixty-four, is what you'd get if you forgot Ava plus three.",
+    "You'd count only one hundred forty-four split. But one left-out person still breaks the party!",
+    "Choice A, forty-five over sixty-four, is what you'd get with forty linked patterns for four people.",
+    "Choice C, twenty-three over thirty-two, is what you'd get with thirty-six. The right count is thirty-eight.",
+    "A slip there gets multiplied by four, so check the small rows of the table first.",
+    "Choice D, three over four, is a nice round guess. It needs seven hundred sixty-eight linked patterns, not seven hundred twenty-eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Four people: Ava, Ben, Cal and Dot. Ava and Ben are definitely NOT friends.",
+    "The other five pairs are friends with chance one over two. What's the chance the party is connected?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: worked answer",
+   "hold": 1.0,
+   "lines": [
+    "Five free pairs make thirty-two patterns. Ava alone: three free pairs outside, eight ways.",
+    "Ava plus one: Cal or Dot, two choices, and one free pair outside, two ways. Four patterns.",
+    "Ava, Ben and one more: only a chain through the third links them. Cal or Dot: two patterns.",
+    "Ava, Cal and Dot, with Ben left out: four linked patterns, straight from our table.",
+    "That's eighteen split, so fourteen are linked. Fourteen over thirty-two is <short pause>",
+    "seven over sixteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: to count linked patterns, take away the split ones, sorted by one person's group.",
+    "Each group is linked inside and cut off outside, so small parties build up to big ones.",
+    "See you at the next one!"
+   ]
+  }
+ ],
+ "captions": {
+  "Six friendships, five people, and someone can still be left out!": "6 friendships, 5 people, and someone can still be left out!",
+  "Today's AMC 10-style puzzle: five people are at a party.": "Today's AMC 10-style puzzle: five people are at a party.",
+  "Each of the ten pairs is friends with chance one over two, each pair on its own.": "Each of the 10 pairs is friends with chance 1/2, each pair on its own.",
+  "The party is connected if any two people are joined by a chain of friends.": "The party is connected if any two people are joined by a chain of friends.",
+  "Choice A: forty-five over sixty-four. Choice B: ninety-one over one hundred twenty-eight. Choice C: twenty-three over thirty-two.": "Choice A: 45/64. Choice B: 91/128. Choice C: 23/32.",
+  "Choice D: three over four. Choice E: fifty-five over sixty-four.": "Choice D: 3/4. Choice E: 55/64.",
+  "Welcome back! Ten pairs, each friends or not: two to the tenth, or one thousand twenty-four patterns.": "Welcome back! 10 pairs, each friends or not: 2¹⁰ = 1024 patterns.",
+  "One person or two people: one linked pattern each, since two people must be friends.": "One person or two people: one linked pattern each, since two people must be friends.",
+  "Three people, eight patterns. Ava alone: the last pair is free, two ways. Ava plus one friend: two ways.": "3 people, 8 patterns. Ava alone: the last pair is free, 2 ways. Ava + 1 friend: 2 ways.",
+  "That's four split, so four are linked: all three green lines, or any two of them.": "That's 4 split, so 4 are linked: all 3 green lines, or any 2 of them.",
+  "Four people have six pairs, so sixty-four patterns. Ava alone: three free pairs outside, eight ways.": "4 people have 6 pairs, so 64 patterns. Ava alone: 3 free pairs outside, 8 ways.",
+  "Ava plus one: three choices, and one free pair outside, two ways. Six patterns.": "Ava + 1: 3 choices, and 1 free pair outside, 2 ways. 6 patterns.",
+  "Ava plus two: three choices, times four linked. Twelve patterns.": "Ava + 2: 3 choices, × 4 linked. 12 patterns.",
+  "Eight, six and twelve make twenty-six split, so thirty-eight are linked.": "8, 6 and 12 make 26 split, so 38 are linked.",
+  "Now all five. Ava alone: the other four make six free pairs. Two to the sixth: sixty-four.": "Now all 5. Ava alone: the other 4 make 6 free pairs. 2⁶ = 64.",
+  "Ava plus one: four choices, and three free pairs outside, eight ways. Thirty-two.": "Ava + 1: 4 choices, and 3 free pairs outside, 8 ways. 32.",
+  "Ava plus two of the other four: six choices, times four linked, times two outside. Forty-eight.": "Ava + 2 of the other 4: 6 choices, × 4 linked, × 2 outside. 48.",
+  "Ava plus three: four choices for who is left out, times thirty-eight linked. One hundred fifty-two.": "Ava + 3: 4 choices for who is left out, × 38 linked. 152.",
+  "Add them up: two hundred ninety-six patterns where the friends split.": "Add them up: 296 patterns where the friends split.",
+  "Take them from one thousand twenty-four: seven hundred twenty-eight are linked. The probability is <short pause>": "Take them from 1024: 728 are linked. The probability is…",
+  "ninety-one over one hundred twenty-eight! Choice B.": "91/128! Choice B.",
+  "Groups of four and one: five choices for who is alone, times thirty-eight linked. One hundred ninety.": "Groups of 4 and 1: 5 choices for who is alone, × 38 linked. 190.",
+  "Groups of three and two: ten ways to pick the pair, times four linked. Forty.": "Groups of 3 and 2: 10 ways to pick the pair, × 4 linked. 40.",
+  "Groups of three, one and one: ten ways to pick the three, times four linked. Forty again.": "Groups of 3, 1 and 1: 10 ways to pick the three, × 4 linked. 40 again.",
+  "Groups of two, two and one: five choices for who is alone, then three ways to pair up the rest. Fifteen.": "Groups of 2, 2 and 1: 5 choices for who is alone, then 3 ways to pair up the rest. 15.",
+  "Just one pair of friends: ten ways. No friends at all: one way.": "Just one pair of friends: 10 ways. No friends at all: 1 way.",
+  "They add to two hundred ninety-six again! So the answer is the same.": "They add to 296 again! So the answer is the same.",
+  "Now the traps. Choice E, fifty-five over sixty-four, is what you'd get if you forgot Ava plus three.": "Now the traps. Choice E, 55/64, is what you'd get if you forgot Ava + 3.",
+  "You'd count only one hundred forty-four split. But one left-out person still breaks the party!": "You'd count only 144 split. But one left-out person still breaks the party!",
+  "Choice A, forty-five over sixty-four, is what you'd get with forty linked patterns for four people.": "Choice A, 45/64, is what you'd get with 40 linked patterns for 4 people.",
+  "Choice C, twenty-three over thirty-two, is what you'd get with thirty-six. The right count is thirty-eight.": "Choice C, 23/32, is what you'd get with 36. The right count is 38.",
+  "A slip there gets multiplied by four, so check the small rows of the table first.": "A slip there gets multiplied by 4, so check the small rows of the table first.",
+  "Choice D, three over four, is a nice round guess. It needs seven hundred sixty-eight linked patterns, not seven hundred twenty-eight.": "Choice D, 3/4, is a nice round guess. It needs 768 linked patterns, not 728.",
+  "Your turn! Four people: Ava, Ben, Cal and Dot. Ava and Ben are definitely NOT friends.": "Your turn! 4 people: Ava, Ben, Cal and Dot. Ava and Ben are definitely NOT friends.",
+  "The other five pairs are friends with chance one over two. What's the chance the party is connected?": "The other 5 pairs are friends with chance 1/2. What's the chance the party is connected?",
+  "Five free pairs make thirty-two patterns. Ava alone: three free pairs outside, eight ways.": "5 free pairs make 32 patterns. Ava alone: 3 free pairs outside, 8 ways.",
+  "Ava plus one: Cal or Dot, two choices, and one free pair outside, two ways. Four patterns.": "Ava + 1: Cal or Dot, 2 choices, and 1 free pair outside, 2 ways. 4 patterns.",
+  "Ava, Ben and one more: only a chain through the third links them. Cal or Dot: two patterns.": "Ava, Ben and one more: only a chain through the third links them. Cal or Dot: 2 patterns.",
+  "Ava, Cal and Dot, with Ben left out: four linked patterns, straight from our table.": "Ava, Cal and Dot, with Ben left out: 4 linked patterns, straight from our table.",
+  "That's eighteen split, so fourteen are linked. Fourteen over thirty-two is <short pause>": "That's 18 split, so 14 are linked. 14/32 is…",
+  "seven over sixteen!": "7/16!"
+ }
+}

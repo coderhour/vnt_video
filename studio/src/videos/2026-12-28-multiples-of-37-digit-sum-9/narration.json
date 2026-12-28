@@ -1,0 +1,188 @@
+{
+ "title": "Multiples of 37 With Digit Sum 9 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.0,
+   "lines": [
+    "Under a million, how many multiples of thirty-seven have digits that add to nine? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style question. How many positive integers less than one million",
+    "are divisible by thirty-seven and have digits that add up to nine?",
+    "Choice A: forty-eight. Choice B: fifty-six. Choice C: sixty-three.",
+    "Choice D: sixty-four. Choice E: seventy-two."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Every number below one million fits in six digit spots. Short ones get zeros in front."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-nine",
+   "chapter": "Solution 1: two blocks",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Start with the nine. When digits add to nine, the number is a multiple of nine.",
+    "It's a multiple of thirty-seven too. Nine and thirty-seven share no factor except one.",
+    "So it's a multiple of nine times thirty-seven, which is three hundred thirty-three."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 0.4,
+   "lines": [
+    "Now cut the six digits into two blocks of three: left and right.",
+    "One thousand is nine hundred ninety-nine plus one, and nine hundred ninety-nine is three times three hundred thirty-three.",
+    "So one thousand leaves remainder one when you divide by three hundred thirty-three.",
+    "The number is left times a thousand, plus right. So it has the same remainder as left plus right.",
+    "That means left plus right must be a multiple of three hundred thirty-three."
+   ]
+  },
+  {
+   "id": "sol1-carries",
+   "hold": 0.5,
+   "lines": [
+    "Now the digit sum. Add the blocks column by column, and the digits just pile up. Until a carry!",
+    "Look: eight plus six is fourteen. The digits had sum fourteen, but fourteen has digit sum five.",
+    "A carry swaps ten in one column for a one next door. That's nine gone, every time.",
+    "Our digits only add to nine. One carry would leave a digit sum of zero!",
+    "But the block sum is positive, so its digit sum can't be zero. That means no carries at all."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 0.5,
+   "lines": [
+    "With no carries, the block sum has at most three digits, and those digits still add to nine.",
+    "The possible sums are three hundred thirty-three, six hundred sixty-six and nine hundred ninety-nine.",
+    "Their digit sums are nine, eighteen and twenty-seven. So the blocks add to exactly three hundred thirty-three."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.5,
+   "lines": [
+    "So each column's two digits add to three. Like these: one and two, two and one, zero and three.",
+    "That's one hundred twenty and two hundred thirteen, so the number is one hundred twenty thousand, two hundred thirteen.",
+    "How many ways can two digits add to three? Top digit zero, one, two or three. That's four ways."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 0.8,
+   "lines": [
+    "Each column picks its digits on its own, so we multiply: four times four times four gives…",
+    "Sixty-four! That's choice D."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: build the left block",
+   "hold": 0.6,
+   "lines": [
+    "Here's another way to count. Build the number from its left block.",
+    "The blocks add to three hundred thirty-three, so once you pick the left block, the right block is forced.",
+    "Pick left digits from zero to three. Left one hundred two forces right two hundred thirty-one.",
+    "Each right digit is three minus the digit above it, so all six digits always add to nine.",
+    "What about a bigger left digit? One hundred forty forces one hundred ninety-three. Those digits add to eighteen!",
+    "Any left digit above three forces a borrow, and each borrow adds nine to the digit sum. Too big!",
+    "So each of the three left digits has four choices. Four times four times four is sixty-four again!",
+    "Pick this way when you want to write out the actual numbers."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Now the traps. Choice A counts only six-digit numbers.",
+    "Then the first digit can't be zero, so it's three times four times four. But ten thousand, three hundred twenty-three works too!",
+    "Choice C leaves out one number: three hundred thirty-three itself. Its left block is all zeros, and it counts.",
+    "Now look at numbers made only of zeros and threes, like three hundred three thousand, thirty.",
+    "Each column has two ways to do that, zero over three or three over zero. Two times two times two is eight.",
+    "Choice B is what you'd get if you left out those eight.",
+    "Choice E is what you'd get if you counted those eight twice."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.4,
+   "lines": [
+    "Your turn! How many positive integers less than one million are divisible by thirty-seven",
+    "and have digits that add up to six?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your count, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.6,
+   "lines": [
+    "Let's check. Digits that add to six make a multiple of three. Three times thirty-seven is one hundred eleven.",
+    "Nine hundred ninety-nine is nine times one hundred eleven. So the two blocks add to a multiple of one hundred eleven.",
+    "A carry would take away nine, and we only have six. So no carries again.",
+    "The block sum has digit sum six, so it must be two hundred twenty-two.",
+    "Each column adds to two, in three ways. Three times three times three gives…",
+    "Twenty-seven! Great work!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.2,
+   "lines": [
+    "Here's the big idea. When one thousand leaves remainder one, cut the number into blocks of three and add them.",
+    "When you add the blocks, each carry drops the digit sum by nine.",
+    "So a digit sum of nine or less means no carries, and you can count column by column.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "The number is left times a thousand, plus right. So it has the same remainder as left plus right.": "The number is left times 1000, plus right. So it has the same remainder as left plus right.",
+  "It's a multiple of thirty-seven too. Nine and thirty-seven share no factor except one.": "It's a multiple of 37 too. 9 and 37 share no factor except 1.",
+  "But the block sum is positive, so its digit sum can't be zero. That means no carries at all.": "But the block sum is positive, so its digit sum can't be 0. That means no carries at all.",
+  "So each column's two digits add to three. Like these: one and two, two and one, zero and three.": "So each column's 2 digits add to 3. Like these: 1 and 2, 2 and 1, 0 and 3.",
+  "How many ways can two digits add to three? Top digit zero, one, two or three. That's four ways.": "How many ways can 2 digits add to 3? Top digit 0, 1, 2 or 3. That's 4 ways.",
+  "One thousand is nine hundred ninety-nine plus one, and nine hundred ninety-nine is three times three hundred thirty-three.": "1000 is 999 plus 1, and 999 is 3 times 333.",
+  "So one thousand leaves remainder one when you divide by three hundred thirty-three.": "So 1000 leaves remainder 1 when you divide by 333.",
+  "Here's today's AMC 10-style question. How many positive integers less than one million": "Here's today's AMC 10-style question. How many positive integers less than 1,000,000",
+  "Every number below one million fits in six digit spots. Short ones get zeros in front.": "Every number below 1,000,000 fits in 6 digit spots. Short ones get zeros in front.",
+  "That's one hundred twenty and two hundred thirteen, so the number is one hundred twenty thousand, two hundred thirteen.": "That's 120 and 213, so the number is 120,213.",
+  "Then the first digit can't be zero, so it's three times four times four. But ten thousand, three hundred twenty-three works too!": "Then the first digit can't be 0, so it's 3 times 4 times 4. But 10,323 works too!",
+  "Now look at numbers made only of zeros and threes, like three hundred three thousand, thirty.": "Now look at numbers made only of 0s and 3s, like 303,030.",
+  "Each column has two ways to do that, zero over three or three over zero. Two times two times two is eight.": "Each column has 2 ways to do that, 0 over 3 or 3 over 0. 2 times 2 times 2 is 8.",
+  "Your turn! How many positive integers less than one million are divisible by thirty-seven": "Your turn! How many positive integers less than 1,000,000 are divisible by 37",
+  "Our digits only add to nine. One carry would leave a digit sum of zero!": "Our digits only add to 9. One carry would leave a digit sum of 0!",
+  "What about a bigger left digit? One hundred forty forces one hundred ninety-three. Those digits add to eighteen!": "What about a bigger left digit? 140 forces 193. Those digits add to 18!",
+  "Pick left digits from zero to three. Left one hundred two forces right two hundred thirty-one.": "Pick left digits from 0 to 3. Left 102 forces right 231.",
+  "Here's the big idea. When one thousand leaves remainder one, cut the number into blocks of three and add them.": "Here's the big idea. When 1000 leaves remainder 1, cut into blocks of 3 and add them."
+ }
+}

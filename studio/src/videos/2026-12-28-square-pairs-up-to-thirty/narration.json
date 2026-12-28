@@ -1,0 +1,173 @@
+{
+ "title": "Pairs Up to 30 with a Square Product | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Twelve is four times three: leftover three. A perfect square like sixteen has leftover one.": "12 is 4 times 3: leftover 3. A perfect square like 16 has leftover 1.",
+  "So let's sort one to thirty by leftover. Leftover one: one, four, nine, sixteen and twenty-five.": "So let's sort 1 to 30 by leftover. Leftover 1: 1, 4, 9, 16 and 25.",
+  "So check only one to seven, and skip four. It's a square, so its leftover is one.": "So check only 1 to 7, and skip 4. It's a square, so its leftover is 1.",
+  "Leftover one makes ten pairs. Two and three make three each. Five, six and seven make one each.": "Leftover 1 makes 10 pairs. 2 and 3 make 3 each. 5, 6 and 7 make 1 each.",
+  "When would you pick this one? When the list is long, like one to one hundred.": "When would you pick this one? When the list is long, like 1 to 100.",
+  "Your turn! Same question, but now the numbers go from one to forty.": "Your turn! Same question, but now the numbers go from 1 to 40.",
+  "Leftover one gains thirty-six. Six numbers make six times five over two: fifteen pairs.": "Leftover 1 gains 36. Six numbers make 6 times 5 over 2: 15 pairs.",
+  "Leftover two gains thirty-two. Four numbers make four times three over two: six pairs.": "Leftover 2 gains 32. Four numbers make 4 times 3 over 2: 6 pairs.",
+  "Ten, plus three plus three, plus one plus one plus one, makes <short pause>": "10, plus 3 plus 3, plus 1 plus 1 plus 1, makes",
+  "Fifteen, plus six, plus three, plus three, plus one, makes <short pause>": "15, plus 6, plus 3, plus 3, plus 1, makes"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six times twenty-four is a perfect square. Up to thirty, how many pairs do that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question is about pairs of positive integers, a and b.",
+    "In each pair, a is less than b, and b is at most thirty.",
+    "How many of these pairs have a times b equal to a perfect square?",
+    "Choice A: fifteen. Choice B: sixteen. Choice C: nineteen. Choice D: twenty-four. Choice E: thirty."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "A perfect square is a whole number times itself, like thirty-six, which is six times six.",
+    "The smaller number goes first. So two and eight is a pair, but eight and two isn't."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-leftover",
+   "chapter": "Solution 1: sort by leftovers",
+   "hold": 0.9,
+   "lines": [
+    "Welcome back! Testing every pair would take ages, so let's find a shortcut.",
+    "Now a tool. Pull the biggest square out of each number, and keep what's left.",
+    "Eighteen is nine times two. Nine is a square, so the leftover is two.",
+    "Twelve is four times three: leftover three. A perfect square like sixteen has leftover one."
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "hold": 0.8,
+   "lines": [
+    "Multiply two numbers, and their square parts make a square. Only the leftovers matter.",
+    "In a perfect square, every prime can be paired up. Thirty-six is two, two, three, three.",
+    "A leftover has no repeated prime, so two leftovers make a square only when they're equal.",
+    "Six and twenty-four match: both have leftover six. That's why their product is a square!"
+   ]
+  },
+  {
+   "id": "sol1-groups",
+   "hold": 0.6,
+   "lines": [
+    "So let's sort one to thirty by leftover. Leftover one: one, four, nine, sixteen and twenty-five.",
+    "Leftover two: two, eight and eighteen.",
+    "Leftover three: three, twelve and twenty-seven.",
+    "Leftover five: five and twenty. Leftover six: six and twenty-four.",
+    "Leftover seven: seven and twenty-eight.",
+    "Every other number, like ten, sits alone in its group, with no partner."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.5,
+   "lines": [
+    "Now count pairs inside each group. Five numbers, and each has four possible partners: twenty.",
+    "But that counts every pair twice, once from each side. So it's ten pairs.",
+    "Three numbers make three pairs, and we have two groups of three.",
+    "Two numbers make just one pair, and we have three groups of two."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "Ten, plus three plus three, plus one plus one plus one, makes <short pause>",
+    "Nineteen pairs!",
+    "That's choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: build the groups",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way. Don't sort thirty numbers. Build each group from its leftover.",
+    "Multiply the leftover by one, four, nine, sixteen and so on, and stop when you pass thirty.",
+    "Leftover three gives three, twelve and twenty-seven. Next is forty-eight, too big.",
+    "To make a pair, a group needs a second number: four times its leftover.",
+    "Four times seven is twenty-eight, and that fits. Four times eight is thirty-two, too big.",
+    "So check only one to seven, and skip four. It's a square, so its leftover is one.",
+    "Leftover one makes ten pairs. Two and three make three each. Five, six and seven make one each.",
+    "That's nineteen pairs again!",
+    "When would you pick this one? When the list is long, like one to one hundred."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.6,
+   "lines": [
+    "Choice B, sixteen, is what you'd get if you missed three, twelve and twenty-seven.",
+    "Choice A, fifteen, is what you'd get counting only one pair in every group after the first.",
+    "But two, eight and eighteen make three pairs, not one. So do three, twelve and twenty-seven.",
+    "Choice D, twenty-four, is what you'd get if each perfect square also paired with itself.",
+    "That adds five pairs, like four and four. But a has to be less than b.",
+    "Choice E, thirty, is what you'd get if you paired each number with itself, and did nothing else."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same question, but now the numbers go from one to forty.",
+    "How many pairs, smaller number first, multiply to a perfect square?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 1.0,
+   "lines": [
+    "Leftover one gains thirty-six. Six numbers make six times five over two: fifteen pairs.",
+    "Leftover two gains thirty-two. Four numbers make four times three over two: six pairs.",
+    "Leftover three still makes three pairs. Leftovers five, six and seven still make one each.",
+    "And ten finally gets a partner: forty! That's one more pair.",
+    "Fifteen, plus six, plus three, plus three, plus one, makes <short pause>",
+    "Twenty-eight pairs!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "Pull out the biggest square. Two numbers multiply to a square exactly when their leftovers match.",
+    "Then count the pairs inside each group. Keep exploring!"
+   ]
+  }
+ ]
+}

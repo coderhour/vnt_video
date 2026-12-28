@@ -1,0 +1,177 @@
+{
+  "title": "AMC 10 Practice: Product of All Divisors Equals n to the Tenth",
+  "fps": 30,
+  "caption_digits": true,
+  "captions": {
+    "Here's the question. Take a whole number n that is bigger than one.": "Here's the question. Take a whole number n that is bigger than 1.",
+    "Multiply them: one times two times five times ten is one hundred. That's ten squared, not ten to the tenth.": "Multiply them: 1 times 2 times 5 times 10 is 100. That's 10², not 10 to the tenth.",
+    "Why bigger than one? The only divisor of one is one, and one to the tenth is one. Too easy!": "Why bigger than 1? The only divisor of 1 is 1, and 1 to the tenth is 1. Too easy!",
+    "Pair the smallest with the largest. One times twelve is twelve.": "Pair the smallest with the largest. 1 times 12 is 12.",
+    "That's no accident. Twelve divided by any divisor gives its partner, and the two multiply back to twelve.": "That's no accident. 12 ÷ any divisor gives its partner, and the two multiply back to 12.",
+    "One, two, three, four, six, eight and nine each have a bigger partner. That's seven pairs.": "1, 2, 3, 4, 6, 8 and 9 each have a bigger partner. That's 7 pairs.",
+    "For one hundred eighty: one, two, three, four, five, six, nine, ten and twelve have bigger partners. Nine pairs. So close!": "For 180: 1, 2, 3, 4, 5, 6, 9, 10 and 12 have bigger partners. 9 pairs. So close!",
+    "Now the next choice: one, two, three, four, five, six, eight, ten, twelve and fifteen all have bigger partners.": "Now the next choice: 1, 2, 3, 4, 5, 6, 8, 10, 12 and 15 all have bigger partners.",
+    "Let's count divisors without listing them. Two hundred forty is two to the fourth, times three, times five.": "Let's count divisors without listing them. 240 is 2⁴ times 3 times 5.",
+    "How many twos can a divisor use? None, one, two, three or four. That's five ways.": "How many 2s can a divisor use? None, 1, 2, 3 or 4. That's 5 ways.",
+    "How many threes? None or one: two ways. And for fives, two ways too.": "How many 3s? None or one: 2 ways. And for 5s, 2 ways too.",
+    "Why give two the biggest power? Swap the powers in four hundred thirty-two.": "Why give 2 the biggest power? Swap the powers in 432.",
+    "Your turn! What's the smallest n bigger than one whose divisors multiply to n to the eighth?": "Your turn! What's the smallest n bigger than 1 whose divisors multiply to n to the eighth?",
+    "Twenty alone: one prime that appears nineteen times. Two to the nineteenth is more than five hundred thousand. Huge!": "20 alone: one prime that appears 19 times. 2¹⁹ is more than 500,000. Huge!",
+    "Ten times two: two appears nine times, three appears once. That's one thousand five hundred thirty-six.": "10 × 2: the 2 appears nine times, the 3 appears once. That's 1536.",
+    "Five times four: two appears four times, three appears three times. Sixteen times twenty-seven is four hundred thirty-two.": "5 × 4: the 2 appears four times, the 3 appears three times. 16 times 27 is 432.",
+    "Five times two times two: two appears four times, then three and five once each. That's two hundred forty!": "5 × 2 × 2: the 2 appears four times, then 3 and 5 once each. That's 240!",
+    "Sixteen alone gives two to the fifteenth. That's more than thirty thousand. Huge!": "16 alone gives 2¹⁵. That's more than 30,000. Huge!",
+    "Eight times two gives two to the seventh, times three: three hundred eighty-four.": "8 × 2 gives 2⁷ times 3: 384.",
+    "Four times four gives two cubed times three cubed: two hundred sixteen.": "4 × 4 gives 2³ times 3³: 216.",
+    "Last, four times two times two gives two cubed, times three, times five. That's <short pause> one hundred twenty!": "Last, 4 × 2 × 2 gives 2³ times 3 times 5. That's 120!",
+    "All twos means four primes: two times three times five times seven is two hundred ten.": "All 2s means four primes: 2 times 3 times 5 times 7 is 210.",
+    "It comes from five times four. You'd have missed five times two times two.": "It comes from 5 × 4. You'd have missed 5 × 2 × 2."
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Three of these five choices pass the test. But only ONE is right!"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's the question. Take a whole number n that is bigger than one.",
+        "Multiply ALL of its positive divisors together.",
+        "What's the smallest n where that product equals n to the tenth power?",
+        "Is it one hundred forty-four, one hundred eighty, two hundred forty, three hundred thirty-six, or four hundred thirty-two?"
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.5,
+      "lines": [
+        "A divisor of n divides it with no remainder. Take ten. Its divisors are one, two, five and ten.",
+        "Multiply them: one times two times five times ten is one hundred. That's ten squared, not ten to the tenth.",
+        "Why bigger than one? The only divisor of one is one, and one to the tenth is one. Too easy!"
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-pairs",
+      "chapter": "Solution 1: pair up the divisors",
+      "hold": 0.5,
+      "lines": [
+        "Welcome back! Let's pair the divisors up.",
+        "Take twelve. Its divisors are one, two, three, four, six and twelve.",
+        "Pair the smallest with the largest. One times twelve is twelve.",
+        "Then two times six is twelve. And three times four is twelve too!",
+        "That's no accident. Twelve divided by any divisor gives its partner, and the two multiply back to twelve.",
+        "Six divisors make three pairs. So the product is twelve, three times: twelve cubed.",
+        "Each pair gives one n. So for n to the tenth, we need ten pairs. That's twenty divisors!",
+        "A square has one middle divisor left over. That puts its product between two powers of n."
+      ]
+    },
+    {
+      "id": "sol1-check",
+      "hold": 1.0,
+      "lines": [
+        "Let's test the choices, smallest first. One hundred forty-four is twelve times twelve, a square.",
+        "One, two, three, four, six, eight and nine each have a bigger partner. That's seven pairs.",
+        "Twelve is left alone in the middle. So one hundred forty-four doesn't work.",
+        "For one hundred eighty: one, two, three, four, five, six, nine, ten and twelve have bigger partners. Nine pairs. So close!",
+        "Now the next choice: one, two, three, four, five, six, eight, ten, twelve and fifteen all have bigger partners.",
+        "That's ten pairs! The smallest choice that works is <short pause> two hundred forty. Choice C!",
+        "But could a smaller number, not in the choices, work? Solution two will show that none can."
+      ]
+    },
+    {
+      "id": "sol2-recipe",
+      "chapter": "Solution 2: build the smallest",
+      "hold": 0.5,
+      "lines": [
+        "Let's count divisors without listing them. Two hundred forty is two to the fourth, times three, times five.",
+        "How many twos can a divisor use? None, one, two, three or four. That's five ways.",
+        "How many threes? None or one: two ways. And for fives, two ways too.",
+        "Five times two times two is twenty divisors. That matches our ten pairs!",
+        "The rule: for each prime, take how many times it appears, plus one. Multiply those together."
+      ]
+    },
+    {
+      "id": "sol2-shapes",
+      "hold": 1.0,
+      "lines": [
+        "So we need numbers that multiply to twenty. There are four ways to split twenty.",
+        "Twenty alone: one prime that appears nineteen times. Two to the nineteenth is more than five hundred thousand. Huge!",
+        "Ten times two: two appears nine times, three appears once. That's one thousand five hundred thirty-six.",
+        "Five times four: two appears four times, three appears three times. Sixteen times twenty-seven is four hundred thirty-two.",
+        "Five times two times two: two appears four times, then three and five once each. That's two hundred forty!",
+        "Why give two the biggest power? Swap the powers in four hundred thirty-two.",
+        "Three to the fourth, times two cubed, is six hundred forty-eight. Bigger!",
+        "Smallest of all four: two hundred forty. Choice C again!",
+        "Pick this way when the answer could be too big to list."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice D, three hundred thirty-six, has twenty divisors. So it really passes the test.",
+        "It's sixteen times three times seven. That's what you'd get if you skipped the prime five.",
+        "Choice E, four hundred thirty-two, passes too. But it's even bigger.",
+        "It comes from five times four. You'd have missed five times two times two.",
+        "Choice B, one hundred eighty, has eighteen divisors. That's nine pairs, one pair short!",
+        "Choice A, one hundred forty-four, has fifteen divisors: seven pairs, and twelve left alone.",
+        "Great habit: for a smallest question, one number that works isn't enough. Try every split!"
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: a variant",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! What's the smallest n bigger than one whose divisors multiply to n to the eighth?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "Variant: the answer",
+      "hold": 1.2,
+      "lines": [
+        "For n to the eighth, we need eight pairs, so sixteen divisors. Sixteen splits five ways.",
+        "Sixteen alone gives two to the fifteenth. That's more than thirty thousand. Huge!",
+        "Eight times two gives two to the seventh, times three: three hundred eighty-four.",
+        "Four times four gives two cubed times three cubed: two hundred sixteen.",
+        "All twos means four primes: two times three times five times seven is two hundred ten.",
+        "Last, four times two times two gives two cubed, times three, times five. That's <short pause> one hundred twenty!",
+        "That's the smallest of all five. This time, using four primes did NOT win."
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: divisors pair up, and each pair multiplies to the number itself.",
+        "So n to the tenth needs ten pairs, or twenty divisors. Then try every split, and keep the smallest.",
+        "Now go try the variant again without me!"
+      ]
+    }
+  ]
+}

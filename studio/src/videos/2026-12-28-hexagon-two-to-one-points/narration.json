@@ -1,0 +1,199 @@
+{
+ "title": "Hexagon and Two-to-One Points | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This tiny hexagon hides a trap. Read one ratio backwards, and you land on a wrong choice."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: a regular hexagon A B C D E F, with one point on each side.",
+    "P is on side C D, and C P to P D is two to one. The other five points split their sides the same way.",
+    "Join A to P, B to Q, and so on around, ending with F to U.",
+    "The six segments enclose a small hexagon. What fraction of the big hexagon's area is it?",
+    "Choice A, one over fifty-seven. Choice B, one over thirty-one. Choice C, one over thirteen.",
+    "Choice D, one over seven. Or choice E, nine over forty-nine."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Two to one means C P to P D, in that order. Then D Q to Q E, and so on around."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-setup",
+   "chapter": "Solution 1: find the small side",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, turn the picture sixty degrees. Each segment lands on the next one.",
+    "So the small hexagon has six equal sides and six equal angles. It's regular, just like the big one.",
+    "Let's give the big hexagon side three, so thirds come out nicely. Its center is at the origin.",
+    "A is at three, zero. C is at minus three over two, three root three over two. D is at minus three, zero.",
+    "C P is twice as long as P D. So P is only one third of the way from D to C.",
+    "That puts P at minus five over two, root three over two."
+   ]
+  },
+  {
+   "id": "sol1-am",
+   "hold": 0.5,
+   "lines": [
+    "From A to P, we go eleven over two across and root three over two up.",
+    "Pythagoras: one hundred twenty-one over four plus three over four is thirty-one. So A P is root thirty-one."
+   ]
+  },
+  {
+   "id": "sol1-cross",
+   "hold": 0.8,
+   "lines": [
+    "Two neighbors cut across A P: F to U, and B to Q.",
+    "Walk a fraction t of the way from A to P. Then x is three minus eleven t over two.",
+    "And the height is a fraction t of root three over two. That's root three, times t over two.",
+    "F's line: height equals root three, times three, times one minus two x, all over four.",
+    "It's minus three root three over two at F, and three root three over two at U.",
+    "Put in our x and match the heights: two t equals thirty-three t minus fifteen. So t is fifteen over thirty-one.",
+    "B's line: height equals root three, times five x plus three, over seven.",
+    "Match the heights again: seven t equals thirty-six minus fifty-five t. So t is eighteen over thirty-one."
+   ]
+  },
+  {
+   "id": "sol1-ratio",
+   "hold": 1.0,
+   "lines": [
+    "The small side is the piece between those crossings: three over thirty-one of A P.",
+    "Times root thirty-one, that's three over root thirty-one. The big side is three, so the ratio is one over root thirty-one.",
+    "Shrink every length by a factor, and the area shrinks by that factor squared.",
+    "One over root thirty-one, squared, is one over thirty-one. Choice B!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: a parallel strip",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. Look at A's segment and D's segment.",
+    "Spin the picture half a turn about the center. A's segment lands on D's, so they're parallel.",
+    "Two opposite sides of the small hexagon lie on them. So the gap is its flat-to-flat height.",
+    "The big hexagon's height, from B C down to E F, is two triangle heights: three root three.",
+    "Now take the parallelogram A, P, D, S.",
+    "Cut it along A D, which is six long. P sits root three over two above A D.",
+    "Each half is one over two, times six, times root three over two. Together, three root three: the big height!",
+    "Its area is also base A P times the gap. So root thirty-one times the gap is three root three.",
+    "The gap is the big height divided by root thirty-one. Square it: one over thirty-one. Same answer!",
+    "When would you pick this one? When opposite lines are parallel, measure the gap, not the side."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice D, one over seven, is what you'd get with the ratio backwards: P closer to C.",
+    "But C P is the longer piece, so P belongs closer to D.",
+    "Choice C, one over thirteen, is what you'd get if every point were a midpoint.",
+    "Choice A, one over fifty-seven, is what you'd get from three to one. That cuts each side in fourths.",
+    "Choice E, nine over forty-nine, is what you'd get from one to three. That's fourths AND backwards."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: aim at the next side",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same six points. Now join each corner to the point on the NEXT side.",
+    "A goes to U, B goes to P, and so on. What fraction of the big hexagon is the inner one now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The next side: the answer",
+   "hold": 0.8,
+   "lines": [
+    "Use the strip. The segments from A and from D are parallel again.",
+    "From A to U, we go seven over two across and three root three over two up.",
+    "Forty-nine over four plus twenty-seven over four is nineteen. So A U is root nineteen.",
+    "Each half of the parallelogram is one over two, times six, times three root three over two.",
+    "Together, nine root three. That's three times the big height, three root three.",
+    "So the gap is three over root nineteen of the big height. Square it: nine over nineteen!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: symmetry makes the inner hexagon regular, so one length is enough.",
+    "Find a side, or the gap between parallel lines. Compare with the big hexagon, then square.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Today's AMC 10-style puzzle: a regular hexagon A B C D E F, with one point on each side.": "Today's AMC 10-style puzzle: a regular hexagon ABCDEF, with one point on each side.",
+  "P is on side C D, and C P to P D is two to one. The other five points split their sides the same way.": "P is on side CD, and CP : PD = 2 : 1. The other 5 points split their sides the same way.",
+  "Choice A, one over fifty-seven. Choice B, one over thirty-one. Choice C, one over thirteen.": "Choice A, 1/57. Choice B, 1/31. Choice C, 1/13.",
+  "Choice D, one over seven. Or choice E, nine over forty-nine.": "Choice D, 1/7. Or choice E, 9/49.",
+  "Two to one means C P to P D, in that order. Then D Q to Q E, and so on around.": "2 to 1 means CP to PD, in that order. Then DQ to QE, and so on around.",
+  "Welcome back! First, turn the picture sixty degrees. Each segment lands on the next one.": "Welcome back! First, turn the picture 60°. Each segment lands on the next one.",
+  "So the small hexagon has six equal sides and six equal angles. It's regular, just like the big one.": "So the small hexagon has 6 equal sides and 6 equal angles. It's regular, just like the big one.",
+  "Let's give the big hexagon side three, so thirds come out nicely. Its center is at the origin.": "Let's give the big hexagon side 3, so thirds come out nicely. Its center is at the origin.",
+  "A is at three, zero. C is at minus three over two, three root three over two. D is at minus three, zero.": "A is at (3, 0). C is at (−3/2, 3√3/2). D is at (−3, 0).",
+  "C P is twice as long as P D. So P is only one third of the way from D to C.": "CP is twice as long as PD. So P is only 1/3 of the way from D to C.",
+  "That puts P at minus five over two, root three over two.": "That puts P at (−5/2, √3/2).",
+  "From A to P, we go eleven over two across and root three over two up.": "From A to P, we go 11/2 across and √3/2 up.",
+  "Pythagoras: one hundred twenty-one over four plus three over four is thirty-one. So A P is root thirty-one.": "Pythagoras: 121/4 + 3/4 = 31. So AP is √31.",
+  "Walk a fraction t of the way from A to P. Then x is three minus eleven t over two.": "Walk a fraction t of the way from A to P. Then x = 3 − 11t/2.",
+  "And the height is a fraction t of root three over two. That's root three, times t over two.": "And the height is a fraction t of √3/2. That's √3 · t/2.",
+  "F's line: height equals root three, times three, times one minus two x, all over four.": "F's line: height = √3 · 3(1 − 2x)/4.",
+  "It's minus three root three over two at F, and three root three over two at U.": "It's −3√3/2 at F, and 3√3/2 at U.",
+  "Put in our x and match the heights: two t equals thirty-three t minus fifteen. So t is fifteen over thirty-one.": "Put in our x and match the heights: 2t = 33t − 15. So t = 15/31.",
+  "Match the heights again: seven t equals thirty-six minus fifty-five t. So t is eighteen over thirty-one.": "Match the heights again: 7t = 36 − 55t. So t = 18/31.",
+  "The small side is the piece between those crossings: three over thirty-one of A P.": "The small side is the piece between those crossings: 3/31 of AP.",
+  "Times root thirty-one, that's three over root thirty-one. The big side is three, so the ratio is one over root thirty-one.": "3/31 × √31 = 3/√31. The big side is 3, so the ratio is 1/√31.",
+  "One over root thirty-one, squared, is one over thirty-one. Choice B!": "(1/√31)² = 1/31. Choice B!",
+  "The big hexagon's height, from B C down to E F, is two triangle heights: three root three.": "The big hexagon's height, BC down to EF, is two triangle heights: 3√3.",
+  "Cut it along A D, which is six long. P sits root three over two above A D.": "Cut it along AD, which is 6 long. P sits √3/2 above AD.",
+  "Each half is one over two, times six, times root three over two. Together, three root three: the big height!": "Each half: ½ × 6 × √3/2. Together, 3√3: the big height!",
+  "Its area is also base A P times the gap. So root thirty-one times the gap is three root three.": "Its area is also base AP × gap. So √31 × gap = 3√3.",
+  "The gap is the big height divided by root thirty-one. Square it: one over thirty-one. Same answer!": "The gap is the big height ÷ √31. Square it: 1/31. Same answer!",
+  "Choice D, one over seven, is what you'd get with the ratio backwards: P closer to C.": "Choice D, 1/7, is what you'd get with the ratio backwards: P closer to C.",
+  "Choice C, one over thirteen, is what you'd get if every point were a midpoint.": "Choice C, 1/13, is what you'd get if every point were a midpoint.",
+  "Choice A, one over fifty-seven, is what you'd get from three to one. That cuts each side in fourths.": "Choice A, 1/57, is what you'd get from 3 to 1. That cuts each side in fourths.",
+  "Choice E, nine over forty-nine, is what you'd get from one to three. That's fourths AND backwards.": "Choice E, 9/49, is what you'd get from 1 to 3. That's fourths AND backwards.",
+  "From A to U, we go seven over two across and three root three over two up.": "From A to U, we go 7/2 across and 3√3/2 up.",
+  "Forty-nine over four plus twenty-seven over four is nineteen. So A U is root nineteen.": "49/4 + 27/4 = 19. So AU is √19.",
+  "Each half of the parallelogram is one over two, times six, times three root three over two.": "Each half of the parallelogram: ½ × 6 × 3√3/2.",
+  "Together, nine root three. That's three times the big height, three root three.": "Together, 9√3. That's 3 times the big height, 3√3.",
+  "So the gap is three over root nineteen of the big height. Square it: nine over nineteen!": "So the gap is 3/√19 of the big height. Square it: 9/19!",
+  "Two neighbors cut across A P: F to U, and B to Q.": "Two neighbors cut across AP: F to U, and B to Q.",
+  "B's line: height equals root three, times five x plus three, over seven.": "B's line: height = √3 · (5x + 3)/7.",
+  "Now take the parallelogram A, P, D, S.": "Now take the parallelogram APDS.",
+  "But C P is the longer piece, so P belongs closer to D.": "But CP is the longer piece, so P belongs closer to D."
+ }
+}

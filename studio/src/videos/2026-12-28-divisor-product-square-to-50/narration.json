@@ -1,0 +1,108 @@
+{
+ "title": "Divisor Product a Perfect Square, n up to 50 | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+   "Here's an AMC 10-style question. Take a whole number n, from one to fifty.": "Here's an AMC 10-style question. Take a whole number n, from 1 to 50.",
+   "Welcome back! First, pair up the divisors. Take twelve: one and twelve, two and six, three and four.": "Welcome back! First, pair up the divisors. Take 12: 1 and 12, 2 and 6, 3 and 4.",
+   "A perfect square has a lonely middle divisor. Sixteen: one and sixteen, two and eight, and four alone.": "A perfect square has a lonely middle divisor. 16: 1 and 16, 2 and 8, and 4 alone.",
+   "One prime: one times two is two. A prime squared: two times three is six. Both fail.": "One prime: 1 times 2 is 2. A prime squared: 2 times 3 is 6. Both fail.",
+   "Two different primes, like six: d is four, and one times four is four. They work!": "Two different primes, like 6: d is 4, and 1 times 4 is 4. They work!",
+   "Now the fails. Twelve is two squared times three: d is six, and one times six is six.": "Now the fails. 12 is 2² times 3: d is 6, and 1 times 6 is 6.",
+   "Forty-eight is sneaky: the two is fine, but the three gives one times ten. It fails.": "48 is sneaky: the 2 is fine, but the 3 gives 1 times 10. It fails.",
+   "Last, n equals one has no primes. Its only divisor is one, and one is one times one. It counts!": "Last, n = 1 has no primes. Its only divisor is 1, and 1 is 1 times 1. It counts!",
+   "Thirteen, two, two and two make nineteen. Then one and sixteen are two more numbers.": "13, 2, 2 and 2 make 19. Then 1 and 16 are two more numbers.",
+   "An odd power is a square only if that root is a square too. So n is a fourth power: one or sixteen.": "An odd power is a square only if that root is a square too. So n is a fourth power: 1 or 16.",
+   "Choice B, nineteen, counts only the numbers whose d is a multiple of four. It misses one and sixteen.": "Choice B, 19, counts only the numbers whose d is a multiple of 4. It misses 1 and 16.",
+   "So watch for the sneaky ones: one, and the fourth powers.": "So watch for the sneaky ones: 1, and the fourth powers."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Multiply the divisors of four: eight, not a square. But for six: thirty-six, a square!"
+  ]},
+  {"id": "question", "hold": 0.6, "lines": [
+   "Here's an AMC 10-style question. Take a whole number n, from one to fifty.",
+   "Multiply ALL of its positive divisors. When is that product a perfect square?",
+   "How many such numbers n are there?",
+   "Choice A: seventeen. B: nineteen. C: twenty-one. D: twenty-three. E: twenty-five."
+  ]},
+  {"id": "asked", "hold": 0.4, "lines": [
+   "Hi, I'm Vantee.",
+   "A perfect square is a whole number times itself, like thirty-six: six times six.",
+   "It's the PRODUCT that must be a square, not n. We count every n that works."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-pair", "chapter": "Solution 1: Follow the prime exponents", "hold": 0.5, "lines": [
+   "Welcome back! First, pair up the divisors. Take twelve: one and twelve, two and six, three and four.",
+   "Every pair multiplies to twelve. Three pairs, so the product is twelve cubed.",
+   "If n has d divisors, that's d over two pairs. The product is n to the d over two.",
+   "A perfect square has a lonely middle divisor. Sixteen: one and sixteen, two and eight, and four alone.",
+   "Four is the square root of sixteen, so it's half a pair. The rule still works!",
+   "The product is one thousand twenty-four. That's thirty-two times thirty-two, so sixteen counts!"
+  ]},
+  {"id": "sol1-rule", "hold": 0.5, "lines": [
+   "Now look at one prime p. Say it appears e times in n.",
+   "In the product, the exponent of p is e times d over two.",
+   "In a square, every exponent is even. So e times d must be a multiple of four.",
+   "Check sixteen: it's two to the fourth, so e is four and d is five. Four times five is twenty."
+  ]},
+  {"id": "sol1-shapes", "hold": 0.5, "lines": [
+   "Let's sort the numbers by their prime shape. For d, add one to each exponent, then multiply.",
+   "One prime: one times two is two. A prime squared: two times three is six. Both fail.",
+   "Two different primes, like six: d is four, and one times four is four. They work!",
+   "Eight of them are even: six, ten, fourteen, twenty-two, twenty-six, thirty-four, thirty-eight, forty-six.",
+   "Five are odd: fifteen, twenty-one, thirty-three, thirty-five, thirty-nine. That's thirteen.",
+   "A prime cubed: three times four is twelve. Eight and twenty-seven work.",
+   "A prime cubed times another prime: d is eight, so it works. Twenty-four and forty.",
+   "Three different primes: d is eight again. Thirty and forty-two work."
+  ]},
+  {"id": "sol1-rest", "hold": 0.5, "lines": [
+   "A prime to the fourth is just sixteen, and we saw that it works.",
+   "Now the fails. Twelve is two squared times three: d is six, and one times six is six.",
+   "Thirty-two: five times six is thirty. Thirty-six: two times nine is eighteen. Both fail.",
+   "Forty-eight is sneaky: the two is fine, but the three gives one times ten. It fails.",
+   "Last, n equals one has no primes. Its only divisor is one, and one is one times one. It counts!"
+  ]},
+  {"id": "answer", "hold": 1.2, "lines": [
+   "Thirteen, two, two and two make nineteen. Then one and sixteen are two more numbers.",
+   "That makes twenty-one numbers. Choice C!"
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: The multiple-of-four shortcut", "hold": 0.6, "lines": [
+   "Strategy two, a shortcut. If d is a multiple of four, then d over two is even.",
+   "Then n to the d over two is a square automatically, whatever n is.",
+   "Up to fifty, fifteen numbers have four divisors, and four numbers have eight. That's nineteen.",
+   "If d is even but NOT a multiple of four, d over two is odd. Then n itself must be a square.",
+   "But a square has an odd number of divisors, so that never happens.",
+   "If d is odd, n is a square, and the product is its square root to the d.",
+   "An odd power is a square only if that root is a square too. So n is a fourth power: one or sixteen.",
+   "Nineteen plus two is twenty-one. Pick this when you can count divisors fast."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.6, "lines": [
+   "Choice B, nineteen, counts only the numbers whose d is a multiple of four. It misses one and sixteen.",
+   "Choice A, seventeen, is what you'd get if you skipped the four numbers with eight divisors.",
+   "Choice D, twenty-three, is what you'd get if you also let in thirty-two and forty-eight.",
+   "Choice E, twenty-five, is what you'd get if you also let in four, nine, twenty-five and forty-nine."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "hold": 0.3, "lines": [
+   "Your turn! Now n is at most thirty, and the product must be a perfect cube.",
+   "How many such numbers n are there?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Pause the video and give it a go!"
+  ]},
+  {"id": "variant-sol", "hold": 1.2, "lines": [
+   "Now e times d over two must be a multiple of three. So e times d must be a multiple of three too.",
+   "If d is a multiple of three, n works: four, nine, twelve, eighteen, twenty, twenty-five, twenty-eight.",
+   "If not, every exponent must be a multiple of three. Those are cubes: one, eight and twenty-seven.",
+   "Seven plus three is ten."
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.5, "lines": [
+   "The big idea: the product of the divisors of n is n to the d over two.",
+   "It's a square when every prime exponent times d is a multiple of four.",
+   "So watch for the sneaky ones: one, and the fourth powers.",
+   "Keep exploring!"
+  ]}
+ ]
+}

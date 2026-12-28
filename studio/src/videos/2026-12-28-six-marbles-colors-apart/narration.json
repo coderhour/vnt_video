@@ -1,0 +1,189 @@
+{
+ "title": "Six Marbles, No Color Match in a Row? | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A, eight over forty-five. Choice B, four over fifteen. Choice C, three over ten.": "Choice A, 8/45. Choice B, 4/15. Choice C, 3/10.",
+  "Choice D, one over three. Or choice E, two over five.": "Choice D, 1/3. Or choice E, 2/5.",
+  "Thirty out of ninety is one third. That's choice D!": "30 out of 90 is 1/3. That's choice D!",
+  "Five marbles are left, and four of them aren't red. So the second is safe with chance four fifths.": "5 marbles are left, and 4 of them aren't red. So the second is safe with chance 4/5.",
+  "So the path splits: green, with chance two fourths, or red again, with chance one fourth.": "So the path splits: green, with chance 2/4, or red again, with chance 1/4.",
+  "The fourth marble can't be green. That's safe with chance two thirds.": "The fourth marble can't be green. That's safe with chance 2/3.",
+  "Four fifths, times two fourths, times two thirds: that's four fifteenths.": "4/5 times 2/4 times 2/3: that's 4/15.",
+  "Only green, blue, green keeps the greens apart. That's one of three equal chances: one third.": "Only green, blue, green keeps the greens apart. That's 1 of 3 equal chances: 1/3.",
+  "Four fifths, times one fourth, times one third: that's one fifteenth.": "4/5 times 1/4 times 1/3: that's 1/15.",
+  "Add the two paths: four fifteenths plus one fifteenth is five fifteenths. One third again!": "Add the two paths: 4/15 plus 1/15 is 5/15. 1/3 again!",
+  "Choice E, two fifths, is thirty-six over ninety. It forgets to take away the last six.": "Choice E, 2/5, is 36/90. It forgets to take away the last 6.",
+  "Choice B, four fifteenths, is the green path alone. It forgets the path where red comes back.": "Choice B, 4/15, is the green path alone. It forgets the path where red comes back.",
+  "Choice A, eight over forty-five, is what you'd get if you multiply the green path by two thirds again.": "Choice A, 8/45, is what you'd get if you multiply the green path by 2/3 again.",
+  "Choice C, three tenths, is half of three fifths, the chance that the first three draws are safe.": "Choice C, 3/10, is half of 3/5, the chance that the first 3 draws are safe.",
+  "But it isn't half: the green path finishes safely two thirds of the time, the red path one third.": "But it isn't half: the green path finishes safely 2/3 of the time, the red path 1/3.",
+  "Your turn! Six marbles again: two red, two blue, one green and one yellow.": "Your turn! 6 marbles again: 2 red, 2 blue, 1 green and 1 yellow.",
+  "One hundred eighty, minus one hundred twenty, plus twenty-four: that leaves eighty-four good ones.": "180, minus 120, plus 24: that leaves 84 good ones.",
+  "Eighty-four out of one hundred eighty is seven fifteenths!": "84 out of 180 is 7/15!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.6,
+   "lines": [
+    "Ninety, minus three times thirty, is zero.",
+    "So why can these marbles still come out with no match?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: a bag has two red, two blue and two green marbles.",
+    "All six are drawn one at a time, at random, and none go back in.",
+    "What's the probability that no two marbles drawn one right after the other are the same color?",
+    "Choice A, eight over forty-five. Choice B, four over fifteen. Choice C, three over ten.",
+    "Choice D, one over three. Or choice E, two over five."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.6,
+   "lines": [
+    "Line the marbles up in the order they come out. That makes a row of six.",
+    "Marbles of the same color are twins. Twins must never touch."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "chapter": "Solution 1: glue the twins",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Our strategy: count every row, then take away the bad ones.",
+    "If all six marbles were different, there'd be six factorial orders: seven hundred twenty.",
+    "But each pair of twins can swap without changing the row. So divide by two, three times.",
+    "Seven hundred twenty over eight is ninety color rows.",
+    "Every color row covers eight of those orders, so all ninety are equally likely."
+   ]
+  },
+  {
+   "id": "sol1-glue",
+   "hold": 0.5,
+   "lines": [
+    "Now the bad rows. Say the two reds touch. Glue them into one wide piece.",
+    "That leaves five pieces: the glued reds, then blue, blue, green, green.",
+    "Five factorial is one hundred twenty. Two loose pairs, so divide by four: thirty bad rows.",
+    "The blues and the greens work the same way: thirty each."
+   ]
+  },
+  {
+   "id": "sol1-fix",
+   "hold": 0.5,
+   "lines": [
+    "Take away three times thirty, and we get zero. That's our surprise!",
+    "Here's the catch: a row where the reds AND the blues touch was taken away twice.",
+    "So add those rows back. Glue two pairs: four pieces, with one loose pair.",
+    "Four factorial over two is twelve. Three ways to pick the two pairs makes thirty-six.",
+    "A row with three touching pairs was taken away three times, then added back three times.",
+    "So take it away once more. Glue all three pairs: three factorial, six rows."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "hold": 1.2,
+   "lines": [
+    "Ninety, minus ninety, plus thirty-six, minus six. That leaves thirty good ones.",
+    "Thirty out of ninety is one third. That's choice D!"
+   ]
+  },
+  {
+   "id": "sol2-start",
+   "chapter": "Solution 2: draw by draw",
+   "hold": 0.5,
+   "lines": [
+    "Here's a second way: go draw by draw. The first marble can be any color. Say it's red.",
+    "Five marbles are left, and four of them aren't red. So the second is safe with chance four fifths.",
+    "Say it's blue. Now one red, one blue and two greens are left. The third can't be blue.",
+    "So the path splits: green, with chance two fourths, or red again, with chance one fourth."
+   ]
+  },
+  {
+   "id": "sol2-green",
+   "hold": 0.5,
+   "lines": [
+    "Take the green path. One red, one blue and one green are left.",
+    "The fourth marble can't be green. That's safe with chance two thirds.",
+    "The last two differ from it, and from each other, so nothing can match.",
+    "Four fifths, times two fourths, times two thirds: that's four fifteenths."
+   ]
+  },
+  {
+   "id": "sol2-red",
+   "hold": 1.2,
+   "lines": [
+    "Now the red path. One blue and two greens are left.",
+    "Only green, blue, green keeps the greens apart. That's one of three equal chances: one third.",
+    "Four fifths, times one fourth, times one third: that's one fifteenth.",
+    "Add the two paths: four fifteenths plus one fifteenth is five fifteenths. One third again!",
+    "When would you pick this one? When there are only a few marbles, so the paths stay short."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice E, two fifths, is thirty-six over ninety. It forgets to take away the last six.",
+    "Choice B, four fifteenths, is the green path alone. It forgets the path where red comes back.",
+    "Choice A, eight over forty-five, is what you'd get if you multiply the green path by two thirds again.",
+    "But after a safe fourth marble, the last two can't go wrong.",
+    "Choice C, three tenths, is half of three fifths, the chance that the first three draws are safe.",
+    "But it isn't half: the green path finishes safely two thirds of the time, the red path one third."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Six marbles again: two red, two blue, one green and one yellow.",
+    "All six are drawn one at a time. What's the probability that no two in a row match?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-ans",
+   "hold": 1.0,
+   "lines": [
+    "All rows: six factorial over two, over two again, is one hundred eighty.",
+    "Glue the reds: five factorial over two, sixty rows. Glue the blues: sixty more.",
+    "Glue both pairs: four factorial, twenty-four.",
+    "One hundred eighty, minus one hundred twenty, plus twenty-four: that leaves eighty-four good ones.",
+    "Eighty-four out of one hundred eighty is seven fifteenths!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "To keep twins apart, glue the twins that touch, and count those rows.",
+    "Then take away, add back, take away: the signs flip with every extra glued pair.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ]
+}

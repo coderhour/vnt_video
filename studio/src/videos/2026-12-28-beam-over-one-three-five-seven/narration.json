@@ -1,0 +1,200 @@
+{
+  "title": "Beam Over One, Three, Five, Seven | AMC 10-Style Level 5",
+  "fps": 30,
+  "caption_digits": true,
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "The question",
+      "hold": 0.3,
+      "lines": [
+        "Slide a level beam across this roller coaster. When does it hit the track four times?"
+      ]
+    },
+    {
+      "id": "question",
+      "hold": 0.8,
+      "lines": [
+        "Hi, I'm Vantee.",
+        "Here's the question. For how many integers k does this equation have exactly four different real solutions?",
+        "x minus one, times x minus three, times x minus five, times x minus seven, equals k.",
+        "Choice A: nine. B: sixteen. C: twenty-three. D: twenty-four. E: twenty-five."
+      ]
+    },
+    {
+      "id": "asked",
+      "hold": 0.6,
+      "lines": [
+        "So k is a whole number, and it can be negative too.",
+        "We count the k values that give four DIFFERENT x values. Not three, not two."
+      ]
+    },
+    {
+      "id": "try1",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause the video and give it a go!"
+      ]
+    },
+    {
+      "id": "sol1-pair",
+      "chapter": "Solution 1: pair the factors",
+      "hold": 0.8,
+      "lines": [
+        "Welcome back! Multiplying out all four brackets is a mess. Let's pair them up cleverly.",
+        "Pair the outer two: x minus one, times x minus seven, is x squared minus eight x plus seven.",
+        "Pair the inner two: x minus three, times x minus five, is x squared minus eight x plus fifteen.",
+        "Look! Both start with x squared minus eight x. Only the last number changes.",
+        "Halfway between seven and fifteen is eleven. So let u be x squared minus eight x plus eleven.",
+        "Then the first pair is u minus four, and the second pair is u plus four."
+      ]
+    },
+    {
+      "id": "sol1-u",
+      "hold": 0.8,
+      "lines": [
+        "Multiply them: u squared, plus four u, minus four u, minus sixteen. The middle terms cancel.",
+        "So the equation is just u squared minus sixteen equals k.",
+        "Now, how many x values does one u give?",
+        "x squared minus eight x plus sixteen is x minus four, squared. So u is x minus four, squared, minus five.",
+        "A square is never negative. So u is never smaller than minus five.",
+        "If u is bigger than minus five, x minus four, squared, is positive. That gives two x values.",
+        "If u equals minus five, we get just one x: four. Below minus five, none."
+      ]
+    },
+    {
+      "id": "sol1-count",
+      "hold": 1.0,
+      "lines": [
+        "So we need two different u values, both above minus five.",
+        "u squared equals k plus sixteen. So u is plus or minus the square root of k plus sixteen.",
+        "For two different u values, k plus sixteen must be positive. So k is bigger than minus sixteen.",
+        "The positive u is always fine. But the negative u must stay above minus five.",
+        "So the square root of k plus sixteen is less than five, and k plus sixteen is less than twenty-five.",
+        "So k is less than nine. Together, k goes from minus fifteen up to eight.",
+        "Fifteen negative values, zero, and eight positive values. That's twenty-four!",
+        "The answer is twenty-four, choice D."
+      ]
+    },
+    {
+      "id": "sol2",
+      "chapter": "Solution 2: the coaster picture",
+      "hold": 0.8,
+      "lines": [
+        "Now let's look at the roller coaster. It meets the ground at one, three, five and seven.",
+        "Those are evenly spaced around four. So the track is a mirror image there. Let t be x minus four.",
+        "The product becomes t plus three, times t plus one, times t minus one, times t minus three.",
+        "Pair them: t squared minus one, times t squared minus nine.",
+        "In the middle, t is zero: minus one times minus nine is nine. That's the hump."
+      ]
+    },
+    {
+      "id": "sol2-beam",
+      "hold": 1.0,
+      "lines": [
+        "Our brackets are always eight apart. So their smallest product is minus four times four: minus sixteen.",
+        "That happens when t squared is five. So both dips reach down to minus sixteen.",
+        "Now slide the level beam. Above nine, it misses the hump: only two crossings.",
+        "Exactly at nine, it touches the hump top: three solutions.",
+        "Between minus sixteen and nine, it crosses four times!",
+        "At minus sixteen it just touches the two dips, and below that, nothing.",
+        "So k goes from minus fifteen to eight again: twenty-four integers. Same answer!",
+        "Pick this one when the factors are evenly spaced. Then the graph is a mirror image."
+      ]
+    },
+    {
+      "id": "traps",
+      "chapter": "Common traps",
+      "hold": 1.0,
+      "lines": [
+        "Choice A, nine, counts only zero up to eight. But negative k values work too!",
+        "Choice B, sixteen, stops at zero: minus fifteen up to zero. But one to eight work too!",
+        "Choice C, twenty-three, comes from eight minus minus fifteen. Counting both ends needs one more.",
+        "Choice E, twenty-five, also counts k equals nine.",
+        "At nine, two solutions merge into one at the hump, so there are only three."
+      ]
+    },
+    {
+      "id": "variant",
+      "chapter": "Your turn: new gaps",
+      "hold": 0.5,
+      "lines": [
+        "Your turn! Now it's x, times x minus four, times x minus six, times x minus ten, equals k.",
+        "For how many integers k are there four different real solutions?"
+      ]
+    },
+    {
+      "id": "try2",
+      "kind": "pause",
+      "hold": 5,
+      "lines": [
+        "Comment your answer, then pause and try it!"
+      ]
+    },
+    {
+      "id": "variant-answer",
+      "chapter": "New gaps: the answer",
+      "hold": 1.0,
+      "lines": [
+        "Pair outer and inner: x squared minus ten x, and x squared minus ten x plus twenty-four.",
+        "Halfway is twelve. So let u be x squared minus ten x plus twelve.",
+        "Now u squared minus one hundred forty-four equals k. And u is x minus five, squared, minus thirteen.",
+        "The negative u must stay above minus thirteen, so k plus one hundred forty-four is less than one hundred sixty-nine.",
+        "So k goes from minus one hundred forty-three up to twenty-four. That's one hundred sixty-eight!"
+      ]
+    },
+    {
+      "id": "recap",
+      "chapter": "Recap",
+      "hold": 1.5,
+      "lines": [
+        "The big idea: pair the factors so both pairs share one quadratic.",
+        "Then one new letter turns a four-factor mess into a simple square.",
+        "Keep that pencil moving!"
+      ]
+    }
+  ],
+  "captions": {
+    "Here's the question. For how many integers k does this equation have exactly four different real solutions?": "For how many integers k does this equation have exactly 4 different real solutions?",
+    "x minus one, times x minus three, times x minus five, times x minus seven, equals k.": "(x − 1)(x − 3)(x − 5)(x − 7) = k",
+    "Pair the outer two: x minus one, times x minus seven, is x squared minus eight x plus seven.": "Outer pair: (x − 1)(x − 7) = x² − 8x + 7",
+    "Pair the inner two: x minus three, times x minus five, is x squared minus eight x plus fifteen.": "Inner pair: (x − 3)(x − 5) = x² − 8x + 15",
+    "Look! Both start with x squared minus eight x. Only the last number changes.": "Look! Both start with x² − 8x. Only the last number changes.",
+    "Halfway between seven and fifteen is eleven. So let u be x squared minus eight x plus eleven.": "Halfway between 7 and 15 is 11. So let u = x² − 8x + 11.",
+    "Then the first pair is u minus four, and the second pair is u plus four.": "Then the first pair is u − 4, and the second pair is u + 4.",
+    "Multiply them: u squared, plus four u, minus four u, minus sixteen. The middle terms cancel.": "Multiply: u² + 4u − 4u − 16. The middle terms cancel.",
+    "So the equation is just u squared minus sixteen equals k.": "So the equation is just u² − 16 = k.",
+    "x squared minus eight x plus sixteen is x minus four, squared. So u is x minus four, squared, minus five.": "x² − 8x + 16 = (x − 4)². So u = (x − 4)² − 5.",
+    "A square is never negative. So u is never smaller than minus five.": "A square is never negative. So u is never smaller than −5.",
+    "If u is bigger than minus five, x minus four, squared, is positive. That gives two x values.": "If u > −5, then (x − 4)² is positive. That gives two x values.",
+    "If u equals minus five, we get just one x: four. Below minus five, none.": "If u = −5, we get just one x: 4. Below −5, none.",
+    "u squared equals k plus sixteen. So u is plus or minus the square root of k plus sixteen.": "u² = k + 16. So u = ±√(k + 16).",
+    "For two different u values, k plus sixteen must be positive. So k is bigger than minus sixteen.": "For two different u values, k + 16 > 0. So k > −16.",
+    "The positive u is always fine. But the negative u must stay above minus five.": "The positive u is always fine. But the negative u must stay above −5.",
+    "So the square root of k plus sixteen is less than five, and k plus sixteen is less than twenty-five.": "So √(k + 16) < 5, and k + 16 < 25.",
+    "So k is less than nine. Together, k goes from minus fifteen up to eight.": "So k < 9. Together, k goes from −15 up to 8.",
+    "Now let's look at the roller coaster. It meets the ground at one, three, five and seven.": "Now the roller coaster. It meets the ground at 1, 3, 5 and 7.",
+    "Those are evenly spaced around four. So the track is a mirror image there. Let t be x minus four.": "Evenly spaced around 4, so the track is a mirror image there. Let t = x − 4.",
+    "The product becomes t plus three, times t plus one, times t minus one, times t minus three.": "The product becomes (t + 3)(t + 1)(t − 1)(t − 3).",
+    "Pair them: t squared minus one, times t squared minus nine.": "Pair them: (t² − 1)(t² − 9).",
+    "In the middle, t is zero: minus one times minus nine is nine. That's the hump.": "In the middle, t = 0: (−1)(−9) = 9. That's the hump.",
+    "Our brackets are always eight apart. So their smallest product is minus four times four: minus sixteen.": "Our brackets are always 8 apart. So their smallest product is (−4)(4) = −16.",
+    "That happens when t squared is five. So both dips reach down to minus sixteen.": "That happens when t² = 5. So both dips reach down to −16.",
+    "Between minus sixteen and nine, it crosses four times!": "Between −16 and 9, it crosses 4 times!",
+    "At minus sixteen it just touches the two dips, and below that, nothing.": "At −16 it just touches the two dips, and below that, nothing.",
+    "So k goes from minus fifteen to eight again: twenty-four integers. Same answer!": "So k goes from −15 to 8 again: 24 integers. Same answer!",
+    "Your turn! Now it's x, times x minus four, times x minus six, times x minus ten, equals k.": "Your turn! x(x − 4)(x − 6)(x − 10) = k",
+    "Pair outer and inner: x squared minus ten x, and x squared minus ten x plus twenty-four.": "Outer and inner pairs: x² − 10x and x² − 10x + 24.",
+    "Halfway is twelve. So let u be x squared minus ten x plus twelve.": "Halfway is 12. So let u = x² − 10x + 12.",
+    "Now u squared minus one hundred forty-four equals k. And u is x minus five, squared, minus thirteen.": "Now u² − 144 = k. And u = (x − 5)² − 13.",
+    "The negative u must stay above minus thirteen, so k plus one hundred forty-four is less than one hundred sixty-nine.": "The negative u must stay above −13, so k + 144 < 169.",
+    "So k goes from minus one hundred forty-three up to twenty-four. That's one hundred sixty-eight!": "So k goes from −143 up to 24. That's 168!",
+    "So we need two different u values, both above minus five.": "So we need two different u values, both above −5.",
+    "Choice A, nine, counts only zero up to eight. But negative k values work too!": "Choice A, 9, counts only 0 up to 8. But negative k values work too!",
+    "Choice B, sixteen, stops at zero: minus fifteen up to zero. But one to eight work too!": "Choice B, 16, stops at zero: −15 up to 0. But 1 to 8 work too!",
+    "Choice C, twenty-three, comes from eight minus minus fifteen. Counting both ends needs one more.": "Choice C, 23, comes from 8 − (−15). Counting both ends needs one more.",
+    "Choice E, twenty-five, also counts k equals nine.": "Choice E, 25, also counts k = 9.",
+    "At nine, two solutions merge into one at the hump, so there are only three.": "At 9, two solutions merge into one at the hump, so there are only 3."
+  }
+}

@@ -1,0 +1,111 @@
+{
+ "title": "A Chain of Ten, Starting From Three | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Keep stepping down to the first term. Every term on the way comes out squared.": "Keep stepping down to the first term. Every term on the way comes out squared.",
+  "So the eleventh term squared, minus four, equals all ten terms multiplied, then squared…": "So the eleventh term squared, minus four, equals all ten terms multiplied, then squared…",
+  "Each next term is the term squared, minus two.": "Each next term is the term squared, minus two.",
+  "Choice A: one over five. B: one over three. C: root five over five.": "Choice A: 1/5. B: 1/3. C: √5/5.",
+  "Choice D: root five over three. E: root five over two.": "Choice D: √5/3. E: √5/2.",
+  "So c is three over three root five. The threes cancel, and that leaves one over root five.": "So c is 3 over 3√5. The threes cancel, and that leaves 1/√5.",
+  "Twenty-one over twenty-one root five. That's one over root five again!": "21 over 21√5. That's 1/√5 again!",
+  "Root five over five!": "√5/5!",
+  "To get back to the product, divide by root five. So c is one over root five.": "To get back to the product, divide by √5. So c is 1/√5.",
+  "Root five over five! Proven, and that's why the small cases matched.": "√5/5! Proven, and that's why the small cases matched.",
+  "Choice A, one over five, is c squared. It forgets to take the square root.": "Choice A, 1/5, is c². It forgets to take the square root.",
+  "Choice B, one over three, divides by the first term instead of by root five.": "Choice B, 1/3, divides by the first term instead of by √5.",
+  "Choice D, root five over three, is what you'd get with the first term on the bottom, not five.": "Choice D, √5/3, is what you'd get with the first term on the bottom, not 5.",
+  "Choice E, root five over two, is what you'd get with the two from the rule on the bottom.": "Choice E, √5/2, is what you'd get with the 2 from the rule on the bottom.",
+  "Now test D and E with one term. We need three, but D gives five and E gives seven and a half.": "Now test D and E with one term. We need 3, but D gives 5 and E gives 7½.",
+  "So c is one over root twenty-one. Tidy it up, and the answer is…": "So c is 1/√21. Tidy it up, and the answer is…",
+  "Root twenty-one over twenty-one!": "√21/21!",
+  "One-term check: the second term is twenty-three. Five over five root twenty-one. It matches!": "One-term check: the second term is 23. 5 over 5√21. It matches!"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0, "lines": [
+   "Square it, then subtract two.",
+   "Ten presses from three: over four hundred digits!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's the question. A sequence starts with three.",
+   "Each next term is the term squared, minus two.",
+   "Multiply the first ten terms together.",
+   "That product equals c times the square root of: the eleventh term squared, minus four.",
+   "What is the positive number c?",
+   "Choice A: one over five. B: one over three. C: root five over five.",
+   "Choice D: root five over three. E: root five over two."
+  ]},
+  {"id": "asked", "hold": 0.6, "lines": [
+   "Press the button: three squared is nine, minus two is seven. Then forty-nine minus two is forty-seven.",
+   "We don't need the giant terms. We only want c, the number in front of the root."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-one", "chapter": "Solution 1: shrink the problem", "hold": 0.6, "lines": [
+   "Welcome back! Big problem? Let's try a smaller version first.",
+   "Use just ONE term. Three equals c times the root of: the second term squared, minus four.",
+   "The second term is seven, and its square is forty-nine. Take away four: forty-five.",
+   "Forty-five is nine times five, so its root is three root five.",
+   "So c is three over three root five. The threes cancel, and that leaves one over root five."
+  ]},
+  {"id": "sol1-two", "hold": 1.0, "lines": [
+   "Now try TWO terms. Three times seven is twenty-one.",
+   "The third term is forty-seven. Its square is two thousand two hundred nine.",
+   "Take away four: two thousand two hundred five. That's four hundred forty-one times five.",
+   "Twenty-one squared is four hundred forty-one. So the root is twenty-one root five.",
+   "Twenty-one over twenty-one root five. That's one over root five again!",
+   "Tidy it up: top and bottom times root five. So for ten terms, our best guess is…",
+   "Root five over five!",
+   "But a pattern isn't a proof. Let's see WHY it never changes."
+  ]},
+  {"id": "sol2-factor", "chapter": "Solution 2: factor and chain", "hold": 0.6, "lines": [
+   "Here's the key move. A number squared, minus four, is a difference of squares.",
+   "Any number squared, minus four, equals the number minus two, times the number plus two.",
+   "Take any term, and call it a. The next term is a squared minus two.",
+   "So the next term minus two is a squared minus four.",
+   "And the next term plus two is just a squared.",
+   "Multiply them. The next term squared, minus four, equals a squared, times a squared minus four."
+  ]},
+  {"id": "sol2-chain", "hold": 1.0, "lines": [
+   "It's a chain! Each step down hands back the previous term, squared.",
+   "Start at the eleventh term. Step down: the tenth term squared pops out. Then the ninth…",
+   "Keep stepping down to the first term. Every term on the way comes out squared.",
+   "So the eleventh term squared, minus four, equals all ten terms multiplied, then squared…",
+   "Times the first term squared, minus four. That last piece is nine minus four, just five.",
+   "Every term is positive. So the big root is the whole product, times root five.",
+   "To get back to the product, divide by root five. So c is one over root five.",
+   "Tidy it up like before, and the answer is…",
+   "Root five over five! Proven, and that's why the small cases matched.",
+   "When would you pick this one? When the rule lets an expression factor into the step before."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice A, one over five, is c squared. It forgets to take the square root.",
+   "Choice B, one over three, divides by the first term instead of by root five.",
+   "Choice D, root five over three, is what you'd get with the first term on the bottom, not five.",
+   "Choice E, root five over two, is what you'd get with the two from the rule on the bottom.",
+   "Now test D and E with one term. We need three, but D gives five and E gives seven and a half."
+  ]},
+  {"id": "variant", "chapter": "Your turn: start at five", "hold": 0.5, "lines": [
+   "Your turn! Same button, square and subtract two. But now start at five.",
+   "Multiply the first eight terms. That's c times the root of: the ninth term squared, minus four."
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "What is c now? Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "Start at five: the answer", "hold": 0.8, "lines": [
+   "The chain still works, so c is one over the root of: the first term squared, minus four.",
+   "Five squared is twenty-five. Take away four, and that's twenty-one.",
+   "So c is one over root twenty-one. Tidy it up, and the answer is…",
+   "Root twenty-one over twenty-one!",
+   "One-term check: the second term is twenty-three. Five over five root twenty-one. It matches!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.2, "lines": [
+   "The big idea: factor the next term's expression, and it hands back the old one.",
+   "Then a long product collapses, all the way down to the first term.",
+   "Keep exploring!"
+  ]}
+ ]
+}

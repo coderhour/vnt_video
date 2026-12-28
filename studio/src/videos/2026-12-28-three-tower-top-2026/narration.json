@@ -1,0 +1,182 @@
+{
+ "title": "3^(3^2026) ÷ 100: What's Left Over? | AMC 10 Remainders",
+ "fps": 30,
+ "line_gap": 0.2,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The exponent in this number has nine hundred sixty-seven digits. Can we still find how it ends?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "What is the remainder when three, raised to the power three to the two thousand twenty-sixth, is divided by one hundred?",
+    "Is it twenty-seven, twenty-nine, forty-three, eighty-three, or eighty-seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The bottom three is raised to a giant power. Let's call that power N.",
+    "Here, N is three to the two thousand twenty-sixth. That's the one with nine hundred sixty-seven digits!",
+    "But when you divide by one hundred, the remainder is just the last two digits."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "keep",
+   "chapter": "Solution 1: two cycles",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's list the powers of three, but keep only the last two digits.",
+    "Three, nine, twenty-seven, eighty-one. Next, eighty-one times three is two hundred forty-three.",
+    "Keep just the forty-three. Can we really drop the two hundred?",
+    "Yes! Two hundred times three is six hundred. Whole hundreds times any whole number stay whole hundreds.",
+    "So forty-three times three is one hundred twenty-nine. Keep twenty-nine."
+   ]
+  },
+  {
+   "id": "list",
+   "hold": 0.8,
+   "lines": [
+    "Keep going: eighty-seven, sixty-one, eighty-three, forty-nine. That's three to the tenth.",
+    "Next, forty-seven, forty-one, twenty-three, sixty-nine, zero seven, twenty-one.",
+    "Then sixty-three, eighty-nine, sixty-seven, and <short pause> zero one! That's three to the twentieth.",
+    "Zero one times three is zero three. That's how we started, with three!",
+    "So the endings repeat every twenty powers, like a clock with twenty spots."
+   ]
+  },
+  {
+   "id": "cycle20",
+   "hold": 1.0,
+   "lines": [
+    "So we need N's remainder when we divide it by twenty. Let's use the same trick, one floor up.",
+    "Three leaves three. Nine leaves nine. Twenty-seven is twenty plus seven, so it leaves seven.",
+    "Now we can just triple the seven: full twenties stay full twenties. That's twenty-one, which leaves one.",
+    "One times three is three, and we're back at the start. Three, nine, seven, one: a cycle of four!",
+    "Our top power is two thousand twenty-six: five hundred six groups of four, with two steps left over.",
+    "Two steps: three, nine. So N leaves nine when divided by twenty.",
+    "Back to the clock. Nine steps: three, nine, twenty-seven, eighty-one, forty-three, twenty-nine, eighty-seven, sixty-one, and <short pause>",
+    "Eighty-three! Choice D."
+   ]
+  },
+  {
+   "id": "check",
+   "hold": 0.8,
+   "lines": [
+    "Let's test a smaller tower. Three, to the power three squared, is three to the ninth.",
+    "Nine leaves nine when divided by twenty, just like N. So we'd predict eighty-three.",
+    "Written out, it's nineteen thousand six hundred eighty-three. It ends in eighty-three. It works!"
+   ]
+  },
+  {
+   "id": "square",
+   "chapter": "Solution 2: square to jump ahead",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way, with no long list. Let's jump ahead by squaring.",
+    "Three to the fifth is five threes multiplied together: two hundred forty-three.",
+    "Five threes times five threes is ten threes, three to the tenth. For the ending, just square the forty-three.",
+    "Forty-three times forty-three is one thousand eight hundred forty-nine. So three to the tenth ends in forty-nine.",
+    "Square again for three to the twentieth. Forty-nine times forty-nine is two thousand four hundred one."
+   ]
+  },
+  {
+   "id": "jump",
+   "hold": 1.0,
+   "lines": [
+    "It ends in zero one. Multiply numbers that end in zero one, and the answer still ends in zero one.",
+    "So twenty more threes never change the ending. We can take full twenties away from N.",
+    "Three to the fourth is eighty-one, four twenties plus one. So times eighty-one keeps the leftover the same.",
+    "The big power N is two thousand twenty-six threes: five hundred six groups of four, and two more.",
+    "So only those last two count. They make nine. So N leaves nine again!",
+    "Three to the ninth is three to the fifth times three to the fourth. For the ending, forty-three times eighty-one is three thousand four hundred eighty-three. Eighty-three again!",
+    "When would you pick this one? When the list would be long, squaring jumps ahead fast."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice B, twenty-nine, is what you'd get if you divided two thousand twenty-six by twenty. That leaves six.",
+    "Step six is twenty-nine. But the bottom three is raised to N, not to two thousand twenty-six.",
+    "Choice A, twenty-seven, is what you'd get if you stopped at three cubed and forgot the top power.",
+    "Choice E, eighty-seven, is step seven on the clock. You'd land there with three small-cycle steps, not two.",
+    "Choice C, forty-three, is step five. But N can't leave five: it's made only of threes, so five can't divide it."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the remainder when eleven, raised to the power three to the two thousand twenty-sixth, is divided by one hundred?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Same plan: keep the last two digits. Eleven times eleven is one hundred twenty-one. Keep twenty-one.",
+    "Times eleven adds ten more copies. Ten copies of a number ending in one end in ten.",
+    "So each step adds one ten: eleven, twenty-one, thirty-one, up to ninety-one, then zero one.",
+    "That's a loop of ten. So divide N by ten: we just need N's last digit.",
+    "Powers of three end in three, nine, seven, one. With two steps left over again, N ends in nine.",
+    "So N leaves nine. On the new loop, nine steps land on <short pause>",
+    "Ninety-one!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: remainders of powers repeat in a cycle. Find the cycle length first.",
+    "Then only the exponent's remainder matters. If the exponent is a power too, find its cycle too.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "Next, forty-seven, forty-one, twenty-three, sixty-nine, zero seven, twenty-one.": "Next, 47, 41, 23, 69, 07, 21.",
+  "Then sixty-three, eighty-nine, sixty-seven, and <short pause> zero one! That's three to the twentieth.": "Then 63, 89, 67, and 01! That's 3 to the twentieth.",
+  "Zero one times three is zero three. That's how we started, with three!": "01 times 3 is 03. That's how we started, with 3!",
+  "It ends in zero one. Multiply numbers that end in zero one, and the answer still ends in zero one.": "It ends in 01. Multiply numbers that end in 01, and the answer still ends in 01.",
+  "Three to the fourth is eighty-one, four twenties plus one. So times eighty-one keeps the leftover the same.": "3⁴ is 81, 4 twenties plus 1. So times 81 keeps the leftover the same.",
+  "Now we can just triple the seven: full twenties stay full twenties. That's twenty-one, which leaves one.": "Now we can just triple the 7: full twenties stay full twenties. That's 21, which leaves 1.",
+  "One times three is three, and we're back at the start. Three, nine, seven, one: a cycle of four!": "1 times 3 is 3, and we're back at the start. 3, 9, 7, 1: a cycle of 4!",
+  "What is the remainder when three, raised to the power three to the two thousand twenty-sixth, is divided by one hundred?": "What is the remainder when 3 to the power (3 to the 2026th) is divided by 100?",
+  "Here, N is three to the two thousand twenty-sixth. That's the one with nine hundred sixty-seven digits!": "Here, N is 3 to the 2026th. That's the one with 967 digits!",
+  "Let's test a smaller tower. Three, to the power three squared, is three to the ninth.": "Let's test a smaller tower. 3 to the power 3² is 3⁹.",
+  "Written out, it's nineteen thousand six hundred eighty-three. It ends in eighty-three. It works!": "Written out, it's 19,683. It ends in 83. It works!",
+  "Three to the ninth is three to the fifth times three to the fourth. For the ending, forty-three times eighty-one is three thousand four hundred eighty-three. Eighty-three again!": "3⁹ is 3⁵ times 3⁴. For the ending, 43 times 81 is 3483. 83 again!",
+  "Choice A, twenty-seven, is what you'd get if you stopped at three cubed and forgot the top power.": "Choice A, 27, is what you'd get if you stopped at 3³ and forgot the top power.",
+  "Your turn! What is the remainder when eleven, raised to the power three to the two thousand twenty-sixth, is divided by one hundred?": "Your turn! What is the remainder when 11 to the power (3 to the 2026th) is divided by 100?",
+  "So each step adds one ten: eleven, twenty-one, thirty-one, up to ninety-one, then zero one.": "So each step adds one ten: 11, 21, 31, up to 91, then 01."
+ }
+}

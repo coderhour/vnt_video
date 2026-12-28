@@ -1,0 +1,189 @@
+{
+ "title": "Can You Divide 13^(13^13) by 100? | AMC 10 Remainders",
+ "fps": 30,
+ "line_gap": 0.3,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "This number has more than three hundred trillion digits. Can we still find how it ends?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "What is the remainder when thirteen, raised to the power thirteen to the thirteenth, is divided by one hundred?",
+    "Is it thirteen, thirty-seven, fifty-three, seventy-three, or ninety-seven?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "The bottom thirteen is raised to a giant power. Let's call that power N.",
+    "Here, N is thirteen to the thirteenth: over three hundred trillion!",
+    "But when you divide by one hundred, the remainder is just the last two digits."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "keep",
+   "chapter": "Solution 1: two cycles",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's list the powers of thirteen, but keep only the last two digits.",
+    "Thirteen times thirteen is one hundred sixty-nine. Keep sixty-nine. Can we really drop the one hundred?",
+    "Yes! One hundred times thirteen is thirteen hundreds. Whole hundreds times any whole number stay whole hundreds.",
+    "So sixty-nine times thirteen is eight hundred ninety-seven. Keep ninety-seven."
+   ]
+  },
+  {
+   "id": "list",
+   "hold": 0.8,
+   "lines": [
+    "Keep going: sixty-one, ninety-three, zero nine, seventeen, twenty-one, seventy-three, forty-nine.",
+    "That's ten steps. Next, thirty-seven, eighty-one, fifty-three, eighty-nine, fifty-seven.",
+    "Then forty-one, thirty-three, twenty-nine, seventy-seven, and <short pause> zero one! That's thirteen to the twentieth.",
+    "Zero one times thirteen is thirteen. That's how we started!",
+    "So the endings repeat every twenty powers, like a clock with twenty spots."
+   ]
+  },
+  {
+   "id": "cycle20",
+   "hold": 1.0,
+   "lines": [
+    "So we need N's remainder when we divide it by twenty. Let's use the same trick, one floor up.",
+    "Thirteen leaves thirteen. Times thirteen is one hundred sixty-nine: eight twenties plus nine. It leaves nine.",
+    "Now just multiply the nine by thirteen: full twenties stay full twenties. One hundred seventeen leaves seventeen.",
+    "Seventeen times thirteen is two hundred twenty-one: eleven twenties plus one. It leaves one.",
+    "One times thirteen is thirteen, and we're back at the start. Thirteen, nine, seventeen, one: a cycle of four!",
+    "Our top power is thirteen: three groups of four, and one step left over. One step is thirteen, so N leaves thirteen.",
+    "Back to the clock. Thirteen steps: thirteen, sixty-nine, ninety-seven, sixty-one, ninety-three, zero nine.",
+    "Then seventeen, twenty-one, seventy-three, forty-nine, thirty-seven, eighty-one, and <short pause>",
+    "Fifty-three! Choice C."
+   ]
+  },
+  {
+   "id": "square",
+   "chapter": "Solution 2: square to jump ahead",
+   "hold": 0.5,
+   "lines": [
+    "Here's a faster way, with no long list. Let's jump ahead by squaring.",
+    "Thirteen squared is one hundred sixty-nine. For the ending, keep sixty-nine.",
+    "Square again for thirteen to the fourth. Sixty-nine times sixty-nine is four thousand seven hundred sixty-one.",
+    "Keep sixty-one, and square it for thirteen to the eighth: three thousand seven hundred twenty-one.",
+    "Keep twenty-one, and square it for thirteen to the sixteenth: four hundred forty-one.",
+    "Sixteen plus four is twenty, so multiply those endings. Forty-one times sixty-one is two thousand five hundred one."
+   ]
+  },
+  {
+   "id": "jump",
+   "hold": 1.0,
+   "lines": [
+    "It ends in zero one. Multiply numbers that end in zero one, and the answer still ends in zero one.",
+    "So multiplying by twenty more thirteens keeps the ending. We can take full twenties away from N.",
+    "Divide by twenty: thirteen squared leaves nine. Nine squared is eighty-one, so thirteen to the fourth leaves one.",
+    "N multiplies thirteen thirteens: three groups of four, each leaving one, and one more. So N leaves thirteen again!",
+    "Thirteen is eight plus four plus one. Twenty-one times sixty-one is one thousand two hundred eighty-one.",
+    "Keep eighty-one. Eighty-one times thirteen is one thousand fifty-three. Fifty-three again!",
+    "When would you pick this one? When the list would be long, squaring jumps ahead fast."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, thirteen, is what you'd get if you divided N by four. That leaves one, and one step is thirteen.",
+    "A cycle of four is right for the last digit alone. For the last two digits, the cycle is twenty.",
+    "Choice E, ninety-seven, is step three. That's if you divided N by ten. But ten steps is only half a lap.",
+    "Choice D, seventy-three, is what you'd get by climbing from the bottom: N, to the power thirteen.",
+    "That makes thirteen to the one hundred sixty-ninth: eight laps, then nine steps. But the top power comes first.",
+    "Choice B, thirty-seven, is step eleven. But N can only leave thirteen, nine, seventeen, or one. Never eleven!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! What is the remainder when nine, raised to the power nine to the ninth, is divided by one hundred?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Same plan: nine, then nine times nine is eighty-one. Times nine is seven hundred twenty-nine. Keep twenty-nine.",
+    "Keep going: sixty-one, forty-nine, forty-one, sixty-nine, twenty-one, eighty-nine, zero one. A loop of ten!",
+    "So divide nine to the ninth by ten. Odd powers of nine end in nine, so it leaves nine.",
+    "So take nine steps on the new loop. That's one step before zero one: <short pause>",
+    "Eighty-nine!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "The big idea: remainders of powers repeat in a cycle. Find the cycle length first.",
+    "Then only the exponent's remainder matters. If the exponent is a power too, find its cycle too.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "What is the remainder when thirteen, raised to the power thirteen to the thirteenth, is divided by one hundred?": "What is the remainder when 13 to the power 13¹³ is divided by 100?",
+  "Here, N is thirteen to the thirteenth: over three hundred trillion!": "Here, N is 13¹³: over 300 trillion!",
+  "Yes! One hundred times thirteen is thirteen hundreds. Whole hundreds times any whole number stay whole hundreds.": "Yes! 100 times 13 is 13 hundreds. Whole hundreds times any whole number stay whole hundreds.",
+  "Keep going: sixty-one, ninety-three, zero nine, seventeen, twenty-one, seventy-three, forty-nine.": "Keep going: 61, 93, 09, 17, 21, 73, 49.",
+  "That's ten steps. Next, thirty-seven, eighty-one, fifty-three, eighty-nine, fifty-seven.": "That's 10 steps. Next, 37, 81, 53, 89, 57.",
+  "Then forty-one, thirty-three, twenty-nine, seventy-seven, and <short pause> zero one! That's thirteen to the twentieth.": "Then 41, 33, 29, 77, and 01! That's 13²⁰.",
+  "Zero one times thirteen is thirteen. That's how we started!": "01 times 13 is 13. That's how we started!",
+  "Thirteen leaves thirteen. Times thirteen is one hundred sixty-nine: eight twenties plus nine. It leaves nine.": "13 leaves 13. Times 13 is 169: 8 twenties plus 9. It leaves 9.",
+  "Now just multiply the nine by thirteen: full twenties stay full twenties. One hundred seventeen leaves seventeen.": "Now just multiply the 9 by 13: full twenties stay full twenties. 117 leaves 17.",
+  "Seventeen times thirteen is two hundred twenty-one: eleven twenties plus one. It leaves one.": "17 times 13 is 221: 11 twenties plus 1. It leaves 1.",
+  "One times thirteen is thirteen, and we're back at the start. Thirteen, nine, seventeen, one: a cycle of four!": "1 times 13 is 13, and we're back at the start. 13, 9, 17, 1: a cycle of 4!",
+  "Our top power is thirteen: three groups of four, and one step left over. One step is thirteen, so N leaves thirteen.": "Our top power is 13: 3 groups of 4, and 1 step left over. 1 step is 13, so N leaves 13.",
+  "Back to the clock. Thirteen steps: thirteen, sixty-nine, ninety-seven, sixty-one, ninety-three, zero nine.": "Back to the clock. 13 steps: 13, 69, 97, 61, 93, 09.",
+  "Then seventeen, twenty-one, seventy-three, forty-nine, thirty-seven, eighty-one, and <short pause>": "Then 17, 21, 73, 49, 37, 81, and",
+  "Thirteen squared is one hundred sixty-nine. For the ending, keep sixty-nine.": "13² is 169. For the ending, keep 69.",
+  "Square again for thirteen to the fourth. Sixty-nine times sixty-nine is four thousand seven hundred sixty-one.": "Square again for 13⁴. 69 times 69 is 4761.",
+  "Keep sixty-one, and square it for thirteen to the eighth: three thousand seven hundred twenty-one.": "Keep 61, and square it for 13⁸: 3721.",
+  "Keep twenty-one, and square it for thirteen to the sixteenth: four hundred forty-one.": "Keep 21, and square it for 13¹⁶: 441.",
+  "Sixteen plus four is twenty, so multiply those endings. Forty-one times sixty-one is two thousand five hundred one.": "16 plus 4 is 20, so multiply those endings. 41 times 61 is 2501.",
+  "It ends in zero one. Multiply numbers that end in zero one, and the answer still ends in zero one.": "It ends in 01. Multiply numbers that end in 01, and the answer still ends in 01.",
+  "Divide by twenty: thirteen squared leaves nine. Nine squared is eighty-one, so thirteen to the fourth leaves one.": "Divide by 20: 13² leaves 9. 9² is 81, so 13⁴ leaves 1.",
+  "N multiplies thirteen thirteens: three groups of four, each leaving one, and one more. So N leaves thirteen again!": "N multiplies 13 thirteens: 3 groups of 4, each leaving 1, and one more. So N leaves 13 again!",
+  "Thirteen is eight plus four plus one. Twenty-one times sixty-one is one thousand two hundred eighty-one.": "13 is 8 plus 4 plus 1. 21 times 61 is 1281.",
+  "Keep eighty-one. Eighty-one times thirteen is one thousand fifty-three. Fifty-three again!": "Keep 81. 81 times 13 is 1053. 53 again!",
+  "Choice D, seventy-three, is what you'd get by climbing from the bottom: N, to the power thirteen.": "Choice D, 73, is what you'd get by climbing from the bottom: N, to the power 13.",
+  "That makes thirteen to the one hundred sixty-ninth: eight laps, then nine steps. But the top power comes first.": "That makes 13¹⁶⁹: 8 laps, then 9 steps. But the top power comes first.",
+  "Choice B, thirty-seven, is step eleven. But N can only leave thirteen, nine, seventeen, or one. Never eleven!": "Choice B, 37, is step 11. But N can only leave 13, 9, 17, or 1. Never 11!",
+  "Your turn! What is the remainder when nine, raised to the power nine to the ninth, is divided by one hundred?": "Your turn! What is the remainder when 9 to the power 9⁹ is divided by 100?",
+  "Keep going: sixty-one, forty-nine, forty-one, sixty-nine, twenty-one, eighty-nine, zero one. A loop of ten!": "Keep going: 61, 49, 41, 69, 21, 89, 01. A loop of 10!",
+  "So divide nine to the ninth by ten. Odd powers of nine end in nine, so it leaves nine.": "So divide 9⁹ by 10. Odd powers of 9 end in 9, so it leaves 9.",
+  "So take nine steps on the new loop. That's one step before zero one: <short pause>": "So take 9 steps on the new loop. That's 1 step before 01:"
+ }
+}

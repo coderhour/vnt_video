@@ -1,0 +1,208 @@
+{
+ "title": "Twenty Fractions Near One Half | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.2,
+   "lines": [
+    "Your calculator just died, and you still have twenty fractions to add.",
+    "Can you finish without it?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle is a sum of twenty fractions.",
+    "Each one is k, over k to the fourth plus k squared plus one, for k from one to twenty.",
+    "The first is one over three. The last is twenty over one hundred sixty thousand, four hundred one.",
+    "Choice A, twenty over forty-one. Choice B, four hundred nineteen over eight hundred forty.",
+    "Choice C, two hundred ten over four hundred twenty-one. Choice D, one over two.",
+    "Or choice E, two hundred eleven over four hundred twenty-one."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "All five choices are close to one over two. So a rough guess won't do. We need the exact sum.",
+    "Adding these by hand would take forever. Let's hunt for a shortcut."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "chapter": "Solution 1: make a list",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Our strategy: add the first few terms, and look for a pattern.",
+    "When k is one, it's one, over one plus one plus one. That's one over three.",
+    "When k is two, it's two, over sixteen plus four plus one. That's two over twenty-one.",
+    "One over three is seven over twenty-one. Add two more on top: nine over twenty-one, or three over seven.",
+    "When k is three, it's three, over eighty-one plus nine plus one. That's three over ninety-one.",
+    "Three over seven is thirty-nine over ninety-one. Add three more on top: forty-two over ninety-one, or six over thirteen!"
+   ]
+  },
+  {
+   "id": "sol1-pattern",
+   "hold": 0.6,
+   "lines": [
+    "Look at the tops of our totals: one, three, six. Triangle numbers! One, then one plus two, then one plus two plus three.",
+    "Now the bottoms: three, seven, thirteen. Each one is double its top, plus one.",
+    "Let's test the guess at k equals four. The next triangle number is ten, so we expect ten over twenty-one.",
+    "The fourth term is four over two hundred seventy-three. Add it, and we really get ten over twenty-one!"
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.0,
+   "lines": [
+    "For twenty terms, add one plus two, up to twenty. That's ten pairs of twenty-one: two hundred ten.",
+    "Double two hundred ten is four hundred twenty. Add one for the bottom: four hundred twenty-one.",
+    "So the sum is two hundred ten over four hundred twenty-one. That's choice C!"
+   ]
+  },
+  {
+   "id": "sol2-factor",
+   "chapter": "Solution 2: split and cancel",
+   "hold": 0.6,
+   "lines": [
+    "A pattern isn't a proof, though. Let's see WHY it works, starting with the bottom.",
+    "The bottom is almost a perfect square. Let's try k squared plus one, all squared.",
+    "That's k to the fourth, plus two k squared, plus one. It has one k squared too many!",
+    "So add one k squared to make the square, then take it away: k squared plus one, all squared, minus k squared.",
+    "That's a difference of two squares: p squared minus q squared is p minus q, times p plus q.",
+    "So the bottom is k squared minus k plus one, times k squared plus k plus one.",
+    "Check with k equals two: the factors are three and seven. Three times seven is twenty-one. It works!"
+   ]
+  },
+  {
+   "id": "sol2-split",
+   "hold": 0.6,
+   "lines": [
+    "Call the small factor A, and the big factor B. Their gap is two k, double our top.",
+    "One over A minus one over B is B minus A, over A times B. That's two k over the bottom.",
+    "We only want k on top. So each term is HALF of that difference.",
+    "When k is one, that's half of one over one minus one over three. We get one over three.",
+    "When k is two, it's half of one over three minus one over seven. We get two over twenty-one."
+   ]
+  },
+  {
+   "id": "sol2-chain",
+   "hold": 1.0,
+   "lines": [
+    "Keep the half out front. See the dominoes? Minus one third meets plus one third.",
+    "Here's why: put k plus one into k squared minus k plus one, and you get k squared plus k plus one.",
+    "So the middle all cancels. Only the first piece, one over one, and the very last piece survive.",
+    "The last B is four hundred, plus twenty, plus one. That's four hundred twenty-one.",
+    "Inside, one minus one over four hundred twenty-one leaves four hundred twenty over four hundred twenty-one. Half is two hundred ten over four hundred twenty-one!",
+    "When would you pick this one? When the bottom factors, and the gap is a multiple of the top."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice B, four hundred nineteen over eight hundred forty, uses twenty squared plus twenty as the last bottom. It forgets the plus one.",
+    "Choice D, one over two, is what the sum would creep toward if it never stopped. Ours stops at twenty.",
+    "Choice E is what you'd get by adding the last piece. But that piece has a minus sign.",
+    "Choice A is what you'd get by using twenty as the top. But the top is one plus two, up to twenty."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Add two k, over k to the fourth plus k squared plus one, for k from one to ten.",
+    "Same kind of bottoms, but every top is doubled. What's the sum?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The gap between A and B is two k. This time, that's exactly our top!",
+    "So each term is one over A, minus one over B. No half needed.",
+    "The dominoes fall the same way. We get one, minus one over the last B.",
+    "The last B is one hundred, plus ten, plus one. That's one hundred eleven.",
+    "So the answer is one hundred ten over one hundred eleven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "A scary fourth power on the bottom? Add and subtract a square to factor it.",
+    "Split each term. When each B is the next A, the pieces cancel like dominoes.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Each one is k, over k to the fourth plus k squared plus one, for k from one to twenty.": "Each one is k / (k⁴ + k² + 1), for k from 1 to 20.",
+  "The first is one over three. The last is twenty over one hundred sixty thousand, four hundred one.": "The first is 1/3. The last is 20/160,401.",
+  "Choice A, twenty over forty-one. Choice B, four hundred nineteen over eight hundred forty.": "Choice A, 20/41. Choice B, 419/840.",
+  "Choice C, two hundred ten over four hundred twenty-one. Choice D, one over two.": "Choice C, 210/421. Choice D, 1/2.",
+  "Or choice E, two hundred eleven over four hundred twenty-one.": "Or choice E, 211/421.",
+  "All five choices are close to one over two. So a rough guess won't do. We need the exact sum.": "All five choices are close to 1/2. So a rough guess won't do. We need the exact sum.",
+  "When k is one, it's one, over one plus one plus one. That's one over three.": "When k is 1, it's 1 / (1 + 1 + 1). That's 1/3.",
+  "When k is two, it's two, over sixteen plus four plus one. That's two over twenty-one.": "When k is 2, it's 2 / (16 + 4 + 1). That's 2/21.",
+  "One over three is seven over twenty-one. Add two more on top: nine over twenty-one, or three over seven.": "1/3 is 7/21. Add 2 more on top: 9/21, or 3/7.",
+  "When k is three, it's three, over eighty-one plus nine plus one. That's three over ninety-one.": "When k is 3, it's 3 / (81 + 9 + 1). That's 3/91.",
+  "Three over seven is thirty-nine over ninety-one. Add three more on top: forty-two over ninety-one, or six over thirteen!": "3/7 is 39/91. Add 3 more on top: 42/91, or 6/13!",
+  "Look at the tops of our totals: one, three, six. Triangle numbers! One, then one plus two, then one plus two plus three.": "Look at the tops of our totals: 1, 3, 6. Triangle numbers! 1, then 1 + 2, then 1 + 2 + 3.",
+  "Now the bottoms: three, seven, thirteen. Each one is double its top, plus one.": "Now the bottoms: 3, 7, 13. Each one is double its top, plus 1.",
+  "Let's test the guess at k equals four. The next triangle number is ten, so we expect ten over twenty-one.": "Test k = 4. The next triangle number is 10, so we expect 10/21.",
+  "The fourth term is four over two hundred seventy-three. Add it, and we really get ten over twenty-one!": "The 4th term is 4/273. Add it, and we really get 10/21!",
+  "For twenty terms, add one plus two, up to twenty. That's ten pairs of twenty-one: two hundred ten.": "For 20 terms, add 1 + 2 + … + 20. That's 10 pairs of 21: 210.",
+  "Double two hundred ten is four hundred twenty. Add one for the bottom: four hundred twenty-one.": "Double 210 is 420. Add 1 for the bottom: 421.",
+  "So the sum is two hundred ten over four hundred twenty-one. That's choice C!": "So the sum is 210/421. That's choice C!",
+  "The bottom is almost a perfect square. Let's try k squared plus one, all squared.": "The bottom is almost a perfect square. Let's try (k² + 1)².",
+  "That's k to the fourth, plus two k squared, plus one. It has one k squared too many!": "That's k⁴ + 2k² + 1. It has one k² too many!",
+  "So add one k squared to make the square, then take it away: k squared plus one, all squared, minus k squared.": "So add one k² to make the square, then take it away: (k² + 1)² − k².",
+  "That's a difference of two squares: p squared minus q squared is p minus q, times p plus q.": "That's a difference of two squares: p² − q² is (p − q)(p + q).",
+  "So the bottom is k squared minus k plus one, times k squared plus k plus one.": "So the bottom is (k² − k + 1)(k² + k + 1).",
+  "Check with k equals two: the factors are three and seven. Three times seven is twenty-one. It works!": "Check with k = 2: the factors are 3 and 7. 3 × 7 is 21. It works!",
+  "Call the small factor A, and the big factor B. Their gap is two k, double our top.": "Call the small factor A, and the big factor B. Their gap is 2k, double our top.",
+  "One over A minus one over B is B minus A, over A times B. That's two k over the bottom.": "1/A − 1/B is (B − A)/(A × B). That's 2k over the bottom.",
+  "When k is one, that's half of one over one minus one over three. We get one over three.": "When k is 1, that's ½ × (1/1 − 1/3). We get 1/3.",
+  "When k is two, it's half of one over three minus one over seven. We get two over twenty-one.": "When k is 2, it's ½ × (1/3 − 1/7). We get 2/21.",
+  "Keep the half out front. See the dominoes? Minus one third meets plus one third.": "Keep the ½ out front. See the dominoes? −1/3 meets +1/3.",
+  "Here's why: put k plus one into k squared minus k plus one, and you get k squared plus k plus one.": "Here's why: put k + 1 into k² − k + 1, and you get k² + k + 1.",
+  "So the middle all cancels. Only the first piece, one over one, and the very last piece survive.": "So the middle all cancels. Only the first piece, 1/1, and the very last piece survive.",
+  "The last B is four hundred, plus twenty, plus one. That's four hundred twenty-one.": "The last B is 400 + 20 + 1. That's 421.",
+  "Inside, one minus one over four hundred twenty-one leaves four hundred twenty over four hundred twenty-one. Half is two hundred ten over four hundred twenty-one!": "Inside, 1 − 1/421 leaves 420/421. Half is 210/421!",
+  "Choice B, four hundred nineteen over eight hundred forty, uses twenty squared plus twenty as the last bottom. It forgets the plus one.": "Choice B, 419/840, uses 20² + 20 as the last bottom. It forgets the + 1.",
+  "Choice D, one over two, is what the sum would creep toward if it never stopped. Ours stops at twenty.": "Choice D, 1/2, is what the sum would creep toward if it never stopped. Ours stops at 20.",
+  "Choice A is what you'd get by using twenty as the top. But the top is one plus two, up to twenty.": "Choice A is what you'd get by using 20 as the top. But the top is 1 + 2 + … + 20.",
+  "Your turn! Add two k, over k to the fourth plus k squared plus one, for k from one to ten.": "Your turn! Add 2k / (k⁴ + k² + 1), for k from 1 to 10.",
+  "The gap between A and B is two k. This time, that's exactly our top!": "The gap between A and B is 2k. This time, that's exactly our top!",
+  "So each term is one over A, minus one over B. No half needed.": "So each term is 1/A − 1/B. No half needed.",
+  "The dominoes fall the same way. We get one, minus one over the last B.": "The dominoes fall the same way. We get 1 − 1/(last B).",
+  "The last B is one hundred, plus ten, plus one. That's one hundred eleven.": "The last B is 100 + 10 + 1. That's 111.",
+  "So the answer is one hundred ten over one hundred eleven!": "So the answer is 110/111!"
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "title": "LCMs 24, 36, 72: How Many Triples? | AMC 10 Number Theory",
+ "fps": 30,
+ "captions": {
+  "Three hidden numbers, and three L C M clues.": "Three hidden numbers, and three LCM clues.",
+  "One of them MUST be a multiple of eight. Guess which one!": "One of them MUST be a multiple of 8. Guess which one!",
+  "The L C M of a and b is twenty-four. The L C M of b and c is thirty-six.": "The LCM of a and b is 24. The LCM of b and c is 36.",
+  "And the L C M of a and c is seventy-two.": "And the LCM of a and c is 72.",
+  "Choice A: fifteen. Choice B: sixteen. Choice C: eighteen. Choice D: twenty. Choice E: twenty-four.": "Choice A: 15. Choice B: 16. Choice C: 18. Choice D: 20. Choice E: 24.",
+  "The L C M is the least common multiple: the smallest number that both numbers divide.": "The LCM is the least common multiple: the smallest number that both numbers divide.",
+  "Twenty-four has three twos and one three. Thirty-six has two twos and two threes.": "24 has three 2s and one 3. 36 has two 2s and two 3s.",
+  "Seventy-two has three twos and two threes. So twos and threes are the only primes we need.": "72 has three 2s and two 3s. So 2s and 3s are the only primes we need.",
+  "For each prime, the L C M keeps the bigger count. So we can count one prime at a time.": "For each prime, the LCM keeps the bigger count. So we can count one prime at a time.",
+  "Twos first. Which clue is the pickiest? Thirty-six! It has just two twos.": "2s first. Which clue is the pickiest? 36! It has just two 2s.",
+  "So b and c can each have at most two twos. Any more, and their L C M has too many twos.": "So b and c can each have at most two 2s. Any more, and their LCM has too many 2s.",
+  "But the twenty-four clue needs three twos in a or in b. It can't be b, so a must have them. a is locked!": "But the 24 clue needs three 2s in a or in b. It can't be b, so a must have them. a is locked!",
+  "Three twos make eight. So the multiple of eight is a. Did you guess it?": "2 × 2 × 2 = 8. So the multiple of 8 is a. Did you guess it?",
+  "That also takes care of the twos in seventy-two.": "That also takes care of the 2s in 72.",
+  "Thirty-six still needs two twos inside b, or inside c. One in each is not enough!": "36 still needs two 2s inside b, or inside c. One in each is not enough!",
+  "If b has two of them, then c can have zero, one or two. That's three ways.": "If b has two of them, then c can have 0, 1 or 2. That's 3 ways.",
+  "If b has only zero or one, then c must have two. Two more ways, so that's five in all.": "If b has only 0 or 1, then c must have two. 2 more ways, so that's 5 in all.",
+  "Now the threes. Twenty-four is the picky one, with just one three. So a and b have at most one each.": "Now the 3s. 24 is the picky one, with just one 3. So a and b have at most one each.",
+  "Thirty-six needs two threes, and b can't have them. So c must have them. This time, c is locked!": "36 needs two 3s, and b can't have them. So c must have them. This time, c is locked!",
+  "Twenty-four still needs its one three: from a, from b, or from both. That's three ways.": "24 still needs its one 3: from a, from b, or from both. That's 3 ways.",
+  "Any choice for the twos goes with any choice for the threes. So we multiply.": "Any choice for the 2s goes with any choice for the 3s. So we multiply.",
+  "Five times three is fifteen. The answer is choice A: fifteen!": "5 × 3 = 15. The answer is choice A: 15!",
+  "Here's one of them: a is eight, b is twelve and c is nine. All three clues are true!": "Here's one of them: a is 8, b is 12 and c is 9. All three clues are true!",
+  "We know a divides twenty-four, and it's a multiple of eight. So a is eight or twenty-four.": "We know a divides 24, and it's a multiple of 8. So a is 8 or 24.",
+  "And c divides thirty-six, with two threes, so it's a multiple of nine. That's nine, eighteen or thirty-six.": "And c divides 36, with two 3s, so it's a multiple of 9. That's 9, 18 or 36.",
+  "Last, b divides both twenty-four and thirty-six. So it divides twelve, and twelve has six divisors.": "Last, b divides both 24 and 36. So it divides 12, and 12 has 6 divisors.",
+  "Every a here has three twos, and every c has two threes. So the seventy-two clue is always true.": "Every a here has three 2s, and every c has two 3s. So the 72 clue is always true.",
+  "Take a equals twenty-four and c equals thirty-six. Nothing is missing, so all six values of b work.": "Take a = 24 and c = 36. Nothing is missing, so all 6 values of b work.",
+  "Now change a to eight. It has no three, so b must bring one: three, six or twelve. That's three values.": "Now change a to 8. It has no 3, so b must bring one: 3, 6 or 12. That's 3 values.",
+  "Back to a equals twenty-four. If c is nine or eighteen, b must bring two twos: four or twelve. Two values each.": "Back to a = 24. If c is 9 or 18, b must bring two 2s: 4 or 12. That's 2 values each.",
+  "With a equals eight and c nine or eighteen, b must bring two twos AND a three. Only twelve works.": "With a = 8 and c = 9 or 18, b must bring two 2s AND a 3. Only 12 works.",
+  "The rows add up to five and ten. In total, fifteen again!": "The rows add up to 5 and 10. In total, 15 again!",
+  "Choice C, eighteen, is what you'd get if you counted six ways for the twos, then three for the threes.": "Choice C, 18, is what you'd get if you counted 6 ways for the 2s, then 3 for the 3s.",
+  "Pick b or c to have two twos, then let the other be anything. That counts the tie, two and two, twice.": "Pick b or c to have two 2s, then let the other be anything. That counts the (2, 2) tie twice.",
+  "Choice E, twenty-four, is what you'd get if you counted the tie twice for BOTH primes. Six times four.": "Choice E, 24, is what you'd get if you counted the tie twice for BOTH primes. 6 × 4 = 24.",
+  "Choice D, twenty, is five times four. It lets a and b BOTH have no three. But then their L C M has no three.": "Choice D, 20, is 5 × 4. It lets a and b BOTH have no 3. But then their LCM has no 3.",
+  "Choice B, sixteen, is what you'd get from two slips: no tie for the twos, and that same empty case for the threes.": "Choice B, 16 = 4 × 4, is two slips: no tie for the 2s, and that same empty case for the 3s.",
+  "Your turn! The L C M of a and b is one hundred eight. The L C M of b and c is seventy-two.": "Your turn! The LCM of a and b is 108. The LCM of b and c is 72.",
+  "The L C M of a and c is two hundred sixteen. How many ordered triples are there now?": "The LCM of a and c is 216. How many ordered triples are there now?",
+  "One hundred eight has two twos and three threes. Seventy-two has three twos and two threes.": "108 has two 2s and three 3s. 72 has three 2s and two 3s.",
+  "Two hundred sixteen has three twos and three threes.": "216 has three 2s and three 3s.",
+  "For the twos, one hundred eight is the picky clue. So a and b have at most two each, and c is locked with three.": "For the 2s, 108 is the picky one. So a and b have at most two each, and c is locked with three.",
+  "One hundred eight still needs two twos inside a, or inside b. That's the same five ways as before.": "108 still needs two 2s inside a, or inside b. That's the same 5 ways as before.",
+  "For the threes, seventy-two is the picky clue. So b and c have at most two each, and a is locked with three.": "For the 3s, 72 is the picky clue. So b and c have at most two each, and a is locked with three.",
+  "Seventy-two still needs two threes inside b, or inside c. Five ways again.": "72 still needs two 3s inside b, or inside c. 5 ways again.",
+  "Five times five is twenty-five!": "5 × 5 = 25!"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Three hidden numbers, and three L C M clues.",
+    "One of them MUST be a multiple of eight. Guess which one!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Here's the AMC 10-style question. How many ordered triples of positive integers fit these clues?",
+    "The L C M of a and b is twenty-four. The L C M of b and c is thirty-six.",
+    "And the L C M of a and c is seventy-two.",
+    "Choice A: fifteen. Choice B: sixteen. Choice C: eighteen. Choice D: twenty. Choice E: twenty-four.",
+    "Hi, I'm Vantee."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "The L C M is the least common multiple: the smallest number that both numbers divide.",
+    "We want every choice of a, b and c that makes all three clues true at once."
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: prime by prime",
+   "lines": [
+    "Welcome back! Let's break each clue into primes.",
+    "Twenty-four has three twos and one three. Thirty-six has two twos and two threes.",
+    "Seventy-two has three twos and two threes. So twos and threes are the only primes we need.",
+    "For each prime, the L C M keeps the bigger count. So we can count one prime at a time."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-twos",
+   "lines": [
+    "Twos first. Which clue is the pickiest? Thirty-six! It has just two twos.",
+    "So b and c can each have at most two twos. Any more, and their L C M has too many twos.",
+    "But the twenty-four clue needs three twos in a or in b. It can't be b, so a must have them. a is locked!",
+    "Three twos make eight. So the multiple of eight is a. Did you guess it?",
+    "That also takes care of the twos in seventy-two.",
+    "Thirty-six still needs two twos inside b, or inside c. One in each is not enough!",
+    "If b has two of them, then c can have zero, one or two. That's three ways.",
+    "If b has only zero or one, then c must have two. Two more ways, so that's five in all."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-threes",
+   "lines": [
+    "Now the threes. Twenty-four is the picky one, with just one three. So a and b have at most one each.",
+    "Thirty-six needs two threes, and b can't have them. So c must have them. This time, c is locked!",
+    "Twenty-four still needs its one three: from a, from b, or from both. That's three ways."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol1-answer",
+   "lines": [
+    "Any choice for the twos goes with any choice for the threes. So we multiply.",
+    "Five times three is fifteen. The answer is choice A: fifteen!",
+    "Here's one of them: a is eight, b is twelve and c is nine. All three clues are true!"
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "sol2-lists",
+   "chapter": "Solution 2: a grid of numbers",
+   "lines": [
+    "Here's another way. Let's list the numbers themselves.",
+    "We know a divides twenty-four, and it's a multiple of eight. So a is eight or twenty-four.",
+    "And c divides thirty-six, with two threes, so it's a multiple of nine. That's nine, eighteen or thirty-six.",
+    "Last, b divides both twenty-four and thirty-six. So it divides twelve, and twelve has six divisors."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "sol2-grid",
+   "lines": [
+    "Let's make a grid. In each box, we count the values of b that work.",
+    "Every a here has three twos, and every c has two threes. So the seventy-two clue is always true.",
+    "Take a equals twenty-four and c equals thirty-six. Nothing is missing, so all six values of b work.",
+    "Now change a to eight. It has no three, so b must bring one: three, six or twelve. That's three values.",
+    "Back to a equals twenty-four. If c is nine or eighteen, b must bring two twos: four or twelve. Two values each.",
+    "With a equals eight and c nine or eighteen, b must bring two twos AND a three. Only twelve works.",
+    "The rows add up to five and ten. In total, fifteen again!",
+    "Pick the grid when the lists are short. When they get long, go prime by prime."
+   ],
+   "hold": 1.2
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice C, eighteen, is what you'd get if you counted six ways for the twos, then three for the threes.",
+    "Pick b or c to have two twos, then let the other be anything. That counts the tie, two and two, twice.",
+    "Choice E, twenty-four, is what you'd get if you counted the tie twice for BOTH primes. Six times four.",
+    "Choice D, twenty, is five times four. It lets a and b BOTH have no three. But then their L C M has no three.",
+    "Choice B, sixteen, is what you'd get from two slips: no tie for the twos, and that same empty case for the threes."
+   ],
+   "hold": 0.8
+  },
+  {
+   "id": "variant-q",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! The L C M of a and b is one hundred eight. The L C M of b and c is seventy-two.",
+    "The L C M of a and c is two hundred sixteen. How many ordered triples are there now?"
+   ],
+   "hold": 0.6
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Pause here, and find out who is locked!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-a",
+   "lines": [
+    "One hundred eight has two twos and three threes. Seventy-two has three twos and two threes.",
+    "Two hundred sixteen has three twos and three threes.",
+    "For the twos, one hundred eight is the picky clue. So a and b have at most two each, and c is locked with three.",
+    "One hundred eight still needs two twos inside a, or inside b. That's the same five ways as before.",
+    "For the threes, seventy-two is the picky clue. So b and c have at most two each, and a is locked with three.",
+    "Seventy-two still needs two threes inside b, or inside c. Five ways again.",
+    "Five times five is twenty-five!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "Go prime by prime. If one clue has fewer of a prime, the number OUTSIDE that clue is locked.",
+    "Next, count the ways the other two can reach their clue, with the tie just once. Then multiply!",
+    "Keep that pencil moving!"
+   ],
+   "hold": 2
+  }
+ ]
+}

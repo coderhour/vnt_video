@@ -1,0 +1,183 @@
+{
+ "title": "How Many Squares Hide in 27 Dots? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "How many squares hide in this cube of dots? Make a quick guess.",
+    "Careful: some of them stand on a corner."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Twenty-seven dots sit at the points x, y, z, where each coordinate is zero, one or two.",
+    "How many squares have all four corners on these dots?",
+    "The sides don't have to be parallel to an axis.",
+    "Choice A, thirty-six. Choice B, forty-five. Choice C, fifty-four.",
+    "Choice D, sixty-three. Or choice E, seventy-two.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we have a three by three by three block of dots.",
+    "Any four dots that form a square count, even tilted ones."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "layer",
+   "chapter": "Look at one flat layer",
+   "hold": 0.8,
+   "lines": [
+    "Welcome back! A whole cube is a lot to look at, so let's start with a single flat layer.",
+    "Small squares first, with side one. Slide one around: it fits in four spots.",
+    "Then there's one big square, with side two.",
+    "Now the sneaky one. Join the middle dots of the four edges.",
+    "Each side is the diagonal of a small square, so all four sides match.",
+    "Each corner is forty-five plus forty-five degrees, a right angle. So it's a real square!",
+    "Any other tilt needs at least three steps of room, and we only have two.",
+    "Four small, one big and one tilted: that's six squares in a layer."
+   ]
+  },
+  {
+   "id": "layers",
+   "chapter": "Count the layers",
+   "hold": 0.8,
+   "lines": [
+    "Now let's count the layers in the whole cube.",
+    "The layers can face three ways, and there are three layers each way.",
+    "That's nine layers. No square is counted twice, because each one lies in a single flat layer."
+   ]
+  },
+  {
+   "id": "outside",
+   "chapter": "Any squares outside the layers?",
+   "hold": 0.8,
+   "lines": [
+    "But wait. Could a square sit on a slant, outside every layer? Let's check.",
+    "Take two sides that meet at a corner. Each one moves left or right, front or back, up or down.",
+    "In each direction the two sides add up to at most two steps, because the block is only two wide.",
+    "So if both sides move in a direction, each moves exactly one step there. Let's call it shared."
+   ]
+  },
+  {
+   "id": "shared",
+   "hold": 0.8,
+   "lines": [
+    "Pythagoras says the diagonal squared equals the two sides squared, added together.",
+    "A direction that only one side uses adds the same amount to both, so it balances.",
+    "In a shared direction, the sides give one plus one, which is two.",
+    "But the diagonal moves two steps or zero there, so it gives four or zero.",
+    "To balance, each four needs a zero. So the shared directions come in pairs: two of them, or none.",
+    "If two are shared, the sides already match there. In the last direction, only one could move.",
+    "But the sides are equally long, so neither moves. That square is flat, in a layer!"
+   ]
+  },
+  {
+   "id": "none",
+   "hold": 0.8,
+   "lines": [
+    "If none are shared, two sides split three directions. So one side is straight, with length one or two.",
+    "A side using two directions has length root two, root five or root eight. None of those match.",
+    "So both sides are straight, and that square is in a layer too. Nothing hides outside!"
+   ]
+  },
+  {
+   "id": "total",
+   "hold": 1.2,
+   "lines": [
+    "Nine layers times six squares is fifty-four. The answer is C!"
+   ]
+  },
+  {
+   "id": "sizes",
+   "chapter": "Another way: sort by size",
+   "hold": 0.8,
+   "lines": [
+    "Let's double-check by sorting the squares by size.",
+    "Each layer has four small squares, so nine layers have thirty-six.",
+    "Each layer has one big square and one tilted square. That's nine big and nine tilted.",
+    "Thirty-six plus nine plus nine is fifty-four again. This way shows which kind you missed."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, thirty-six, counts only the small squares.",
+    "Choice B, forty-five, adds the nine big ones but forgets the tilted ones.",
+    "Choice D, sixty-three, is what you'd get by counting every tilted square twice.",
+    "Choice E, seventy-two, is what you'd get with eight squares per layer. There are only six."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: no center dot",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! Take away the dot at the very center of the cube. Twenty-six dots are left.",
+    "How many squares have all four corners on the dots now?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Variant: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The six outside layers still have all their dots. Six times six is thirty-six.",
+    "The other three layers cross at the center of the cube, so each one lost its middle dot.",
+    "All four small squares there used that dot as a corner, so they're gone.",
+    "The big one and the tilted one only go around that dot, so they stay.",
+    "Three layers with two squares each make six.",
+    "Thirty-six plus six is forty-two!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "Count the squares in one layer, count the layers, then check that nothing hides outside them.",
+    "And in every layer, look for the tilted one.",
+    "You have got this!"
+   ]
+  }
+ ],
+ "captions": {
+  "Pythagoras says the diagonal squared equals the two sides squared, added together.": "Pythagoras says: diagonal² = side² + side².",
+  "Twenty-seven dots sit at the points x, y, z, where each coordinate is zero, one or two.": "27 dots sit at the points x, y, z, where each coordinate is 0, 1 or 2.",
+  "Small squares first, with side one. Slide one around: it fits in four spots.": "Small squares first, with side 1. Slide one around: it fits in 4 spots.",
+  "Four small, one big and one tilted: that's six squares in a layer.": "4 small, 1 big and 1 tilted: that's 6 squares in a layer.",
+  "Each corner is forty-five plus forty-five degrees, a right angle. So it's a real square!": "Each corner is 45° + 45°, a right angle. So it's a real square!",
+  "In a shared direction, the sides give one plus one, which is two.": "In a shared direction, the sides give 1 + 1, which is 2.",
+  "But the diagonal moves two steps or zero there, so it gives four or zero.": "But the diagonal moves 2 steps or 0 there, so it gives 4 or 0.",
+  "To balance, each four needs a zero. So the shared directions come in pairs: two of them, or none.": "To balance, each 4 needs a 0. So shared directions come in pairs: 2 of them, or none.",
+  "If none are shared, two sides split three directions. So one side is straight, with length one or two.": "If none are shared, 2 sides split 3 directions. So one side is straight, with length 1 or 2.",
+  "A side using two directions has length root two, root five or root eight. None of those match.": "A side using 2 directions has length √2, √5 or √8. None of those match."
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "title": "1/88: Which Digits Loop? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+    "One over eighty-eight starts out messy. Then it repeats thirty-six, thirty-six, forever!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "How many fractions fall into a two-digit loop? Here's today's AMC 10-style puzzle.",
+    "For how many positive whole numbers n, under one hundred,",
+    "does one over n have a shortest repeating block of exactly two digits?",
+    "For example, one over twenty-two counts. It's zero point zero, and then four five repeats.",
+    "Choice A, three. Choice B, five. Choice C, six.",
+    "Choice D, eight. Or choice E, nine.",
+    "Hi, I'm Vantee."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "Shortest block matters. One third is zero point three three three, forever.",
+    "Its block is just the single digit three, even though three three also repeats.",
+    "So one third does NOT count. We need a smallest block of exactly two digits."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-strip", "chapter": "Solution 1: the nines test", "hold": 0.6, "lines": [
+    "Welcome back! Warm-up: one over eleven is zero point zero nine, zero nine, repeating.",
+    "Its block has two digits, so n equals eleven counts.",
+    "Now one over twenty-two. Multiply top and bottom by five: it's five over one hundred ten.",
+    "That's five elevenths, zero point four five repeating, slid over one place. Still two digits!",
+    "Factors of two and five only delay the start. They never change the block length.",
+    "So strip every two and five out of n. What's left, call it the core, decides everything."
+  ]},
+  {"id": "sol1-nines", "hold": 0.6, "lines": [
+    "Now the nines rule. A two-digit block repeating is that block over ninety-nine.",
+    "Here's why. Multiply by one hundred, and the decimal slides over two places.",
+    "Subtract the original. The tails cancel, so ninety-nine copies equal the block.",
+    "So one over the core equals the block over ninety-nine.",
+    "Flip it around: the core number times the block equals ninety-nine. So the core number divides it!",
+    "It works backwards too: one over thirty-three is three over ninety-nine, so zero three repeats."
+  ]},
+  {"id": "sol1-list", "hold": 0.6, "lines": [
+    "Two digits means the core divides ninety-nine, which is nine times eleven.",
+    "Its divisors are one, three, nine, eleven, thirty-three and ninety-nine.",
+    "But three and nine divide nine, so their block is just ONE digit. Cross them out.",
+    "Core one means only twos and fives, like one half. Those decimals stop. Cross it out too.",
+    "Three cores survive: eleven, thirty-three and ninety-nine."
+  ]},
+  {"id": "sol1-back", "hold": 1.0, "lines": [
+    "Now put the twos and fives back, staying under one hundred.",
+    "Eleven gives eleven, twenty-two, forty-four, eighty-eight and fifty-five.",
+    "That's five numbers. One hundred ten would be too big.",
+    "Thirty-three gives thirty-three and sixty-six. Ninety-nine gives just ninety-nine.",
+    "Five plus two plus one is eight. The answer is eight, choice D!"
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: multiples of eleven", "hold": 1.0, "lines": [
+    "Here's a faster way. The core divides ninety-nine, but not nine. So it needs the eleven!",
+    "That makes n a multiple of eleven: eleven times one, up to eleven times nine.",
+    "Strip that multiplier too. What's left of it has to divide nine.",
+    "One, two, four, five and eight all strip down to one. Good!",
+    "Three and six strip down to three. Nine stays nine. Good again!",
+    "But seven stays seven, and seven doesn't divide nine. So seventy-seven is out.",
+    "Nine multiples minus one leaves eight. Same answer!",
+    "When would you pick this one? When every core that works shares one prime, like eleven."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+    "Choice E, nine, counts every multiple of eleven under one hundred.",
+    "But one over seventy-seven repeats zero one two nine eight seven. That's six digits!",
+    "Choice A, three, counts only the three cores. It forgets to put the twos and fives back.",
+    "Choice B, five, is what you'd get stopping after the core eleven. The other two cores are missing.",
+    "Choice C, six, is what you'd get counting all six divisors of ninety-nine."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a three-digit block", "hold": 0.5, "lines": [
+    "Your turn! For how many n under one hundred is the shortest block of one over n exactly three digits?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "hold": 1.0, "lines": [
+    "Three digits means the core divides nine hundred ninety-nine.",
+    "Nine hundred ninety-nine is twenty-seven times thirty-seven.",
+    "Under one hundred, its divisors are one, three, nine, twenty-seven and thirty-seven.",
+    "One, three and nine go out, just like before. The other two don't divide nine or ninety-nine.",
+    "Twenty-seven gives twenty-seven and fifty-four. Thirty-seven gives thirty-seven and seventy-four.",
+    "Two plus two makes four numbers!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.0, "lines": [
+    "First, strip the twos and fives from n. They only delay the start.",
+    "Then the block length is the fewest nines the core number divides.",
+    "See you at the next one!"
+  ]}
+ ],
+ "captions": {
+  "One over eighty-eight starts out messy. Then it repeats thirty-six, thirty-six, forever!": "1/88 starts out messy. Then it repeats 36, 36, forever!",
+  "does one over n have a shortest repeating block of exactly two digits?": "does 1/n have a shortest repeating block of exactly 2 digits?",
+  "For example, one over twenty-two counts. It's zero point zero, and then four five repeats.": "For example, 1/22 counts. It's 0.0, and then 45 repeats.",
+  "Shortest block matters. One third is zero point three three three, forever.": "Shortest block matters. 1/3 is 0.333, forever.",
+  "Its block is just the single digit three, even though three three also repeats.": "Its block is just the single digit 3, even though 33 also repeats.",
+  "So one third does NOT count. We need a smallest block of exactly two digits.": "So 1/3 does NOT count. We need a smallest block of exactly 2 digits.",
+  "Welcome back! Warm-up: one over eleven is zero point zero nine, zero nine, repeating.": "Welcome back! Warm-up: 1/11 is 0.0909…, repeating.",
+  "Now one over twenty-two. Multiply top and bottom by five: it's five over one hundred ten.": "Now 1/22. Multiply top and bottom by 5: it's 5/110.",
+  "That's five elevenths, zero point four five repeating, slid over one place. Still two digits!": "That's 5/11, 0.4545… repeating, slid over one place. Still 2 digits!",
+  "So one over the core equals the block over ninety-nine.": "So 1/core equals the block over 99.",
+  "It works backwards too: one over thirty-three is three over ninety-nine, so zero three repeats.": "It works backwards too: 1/33 is 3/99, so 03 repeats.",
+  "Core one means only twos and fives, like one half. Those decimals stop. Cross it out too.": "Core 1 means only 2s and 5s, like 1/2. Those decimals stop. Cross it out too.",
+  "Five plus two plus one is eight. The answer is eight, choice D!": "5 plus 2 plus 1 is 8. The answer is 8, choice D!",
+  "That makes n a multiple of eleven: eleven times one, up to eleven times nine.": "That makes n a multiple of 11: 11 times 1, up to 11 times 9.",
+  "One, two, four, five and eight all strip down to one. Good!": "1, 2, 4, 5 and 8 all strip down to 1. Good!",
+  "Nine multiples minus one leaves eight. Same answer!": "9 multiples minus 1 leaves 8. Same answer!",
+  "But one over seventy-seven repeats zero one two nine eight seven. That's six digits!": "But 1/77 repeats 012987. That's 6 digits!",
+  "Your turn! For how many n under one hundred is the shortest block of one over n exactly three digits?": "Your turn! For how many n under 100 is the shortest block of 1/n exactly 3 digits?"
+ }
+}

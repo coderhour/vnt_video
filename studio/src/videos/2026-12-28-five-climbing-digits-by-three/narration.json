@@ -1,0 +1,176 @@
+{
+ "title": "5 Rising Digits, 3 Divides It: How Many? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Grant forgot his five-digit padlock code. It climbs, and three divides it."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "How many five-digit numbers have digits that are strictly increasing from left to right,",
+    "and are divisible by three?",
+    "Thirty-six, thirty-nine, forty-two, forty-five, or one hundred twenty-six?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Each digit beats the one before, so none repeat.",
+    "Zero is out too: being smallest, it would have to go first.",
+    "The test for three: a number is a multiple of three exactly when its digit sum is."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-sets",
+   "chapter": "Solution 1: sort by remainder",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Say Grant's code uses seven, two, nine, four and one. What order must they go in?",
+    "Only one way: one two four seven nine. So each set of five digits makes exactly one number.",
+    "Nine digits, choose five: one hundred twenty-six sets in all. Which ones pass the test?"
+   ]
+  },
+  {
+   "id": "sol1-groups",
+   "hold": 0.6,
+   "lines": [
+    "Here's the key. Sort the digits by remainder: how much is left after taking out threes.",
+    "Remainder zero: three, six, nine. Remainder one: one, four, seven.",
+    "Remainder two: two, five, eight. Three digits in every group.",
+    "Only the remainders matter now. They must add up to a multiple of three."
+   ]
+  },
+  {
+   "id": "sol1-mixes",
+   "hold": 0.6,
+   "lines": [
+    "Go by how many digits come from the zero group. All three? Then two more digits finish the set.",
+    "A one and a two add to three. Works! Two ones make two, and two twos make four. Those fail.",
+    "Two from the zero group: three ones make three, and three twos make six. Both work!",
+    "Mixing ones and twos there makes four or five. Fail.",
+    "One from the zero group: two ones and two twos make six. Works!",
+    "Three of one kind and one of the other makes five or seven. Fail.",
+    "None from the zero group: three of one kind and two of the other makes seven or eight. Fail."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 0.8,
+   "lines": [
+    "Four mixes work. Now count. All three from the zero group: just one way to pick them.",
+    "Then a one and a two: three choices times three choices, nine sets.",
+    "Two from the zero group: choose the one you leave out, so three ways.",
+    "With all three ones: three sets. With all three twos: three more.",
+    "One from the zero group, two of the three ones, two of the three twos. Three ways each time.",
+    "Three times three times three, twenty-seven sets.",
+    "Nine plus three plus three plus twenty-seven. The answer is <short pause>",
+    "Forty-two! Choice C."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the bump trick",
+   "hold": 0.8,
+   "lines": [
+    "No table this time. Put one to nine on a circle, and bump every digit one step forward.",
+    "Eight becomes nine, and nine wraps around to one. Every digit's remainder goes up by one.",
+    "With five digits, the total's remainder goes up by five, the same as up by two.",
+    "One two four five seven adds to nineteen, remainder one. Bump it: two three five six eight.",
+    "That adds to twenty-four, a multiple of three!",
+    "It's a perfect one-to-one swap: remainder zero to two, two to one, and one back to zero.",
+    "So the three kinds come in equal shares. A third of one hundred twenty-six: forty-two again!",
+    "When would you pick this? When the number of digits isn't a multiple of three."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, thirty-six, is what you'd get if you dropped the three-ones and three-twos mixes.",
+    "Choice B, thirty-nine, is what you'd get if you dropped just one of those two mixes.",
+    "Choice D, forty-five, is what you'd get if you multiplied their counts: three times three.",
+    "But it's one case OR the other, so add: three plus three is six, not nine.",
+    "Choice E, one hundred twenty-six, counts every climbing number and skips the test for three."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn",
+   "hold": 0.3,
+   "lines": [
+    "Your turn! How many six-digit numbers with strictly increasing digits are divisible by three?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "hold": 0.8,
+   "lines": [
+    "Same groups. Two whole groups always work: the remainders add to three, six or nine.",
+    "Three pairs of groups, so that's three sets.",
+    "Two from each group works too: three times three times three, twenty-seven sets.",
+    "Any other mix fails. Twenty-seven plus three. The answer is <short pause>",
+    "Thirty!",
+    "No bump trick here: six digits push the remainder up six, right back where it started."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.5,
+   "lines": [
+    "So Grant has forty-two codes to try. Sort digits by remainder, then count the mixes that work.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "Go by how many digits come from the zero group. All three? Then two more digits finish the set.": "Go by how many digits come from the zero group. All 3? Then 2 more digits finish the set.",
+  "A one and a two add to three. Works! Two ones make two, and two twos make four. Those fail.": "A 1 and a 2 add to 3. Works! Two 1s make 2, and two 2s make 4. Those fail.",
+  "Two from the zero group: three ones make three, and three twos make six. Both work!": "2 from the zero group: three 1s make 3, and three 2s make 6. Both work!",
+  "Mixing ones and twos there makes four or five. Fail.": "Mixing 1s and 2s there makes 4 or 5. Fail.",
+  "One from the zero group: two ones and two twos make six. Works!": "1 from the zero group: two 1s and two 2s make 6. Works!",
+  "Three of one kind and one of the other makes five or seven. Fail.": "3 of one kind and 1 of the other makes 5 or 7. Fail.",
+  "None from the zero group: three of one kind and two of the other makes seven or eight. Fail.": "None from the zero group: 3 of one kind and 2 of the other makes 7 or 8. Fail.",
+  "Four mixes work. Now count. All three from the zero group: just one way to pick them.": "4 mixes work. Now count. All 3 from the zero group: just 1 way to pick them.",
+  "Then a one and a two: three choices times three choices, nine sets.": "Then a 1 and a 2: 3 choices times 3 choices, 9 sets.",
+  "Two from the zero group: choose the one you leave out, so three ways.": "2 from the zero group: choose the one you leave out, so 3 ways.",
+  "With all three ones: three sets. With all three twos: three more.": "With all three 1s: 3 sets. With all three 2s: 3 more.",
+  "One from the zero group, two of the three ones, two of the three twos. Three ways each time.": "1 from the zero group, two of the three 1s, two of the three 2s. 3 ways each time.",
+  "No table this time. Put one to nine on a circle, and bump every digit one step forward.": "No table this time. Put 1 to 9 on a circle, and bump every digit 1 step forward.",
+  "Eight becomes nine, and nine wraps around to one. Every digit's remainder goes up by one.": "8 becomes 9, and 9 wraps around to 1. Every digit's remainder goes up by 1.",
+  "With five digits, the total's remainder goes up by five, the same as up by two.": "With 5 digits, the total's remainder goes up by 5, the same as up by 2.",
+  "It's a perfect one-to-one swap: remainder zero to two, two to one, and one back to zero.": "It's a perfect one-to-one swap: remainder 0 to 2, 2 to 1, and 1 back to 0.",
+  "But it's one case OR the other, so add: three plus three is six, not nine.": "But it's one case OR the other, so add: 3 plus 3 is 6, not 9.",
+  "Welcome back! Say Grant's code uses seven, two, nine, four and one. What order must they go in?": "Welcome back! Say Grant's code uses 7, 2, 9, 4 and 1. What order must they go in?",
+  "Remainder zero: three, six, nine. Remainder one: one, four, seven.": "Remainder 0: 3, 6, 9. Remainder 1: 1, 4, 7.",
+  "Remainder two: two, five, eight. Three digits in every group.": "Remainder 2: 2, 5, 8. Three digits in every group.",
+  "One two four five seven adds to nineteen, remainder one. Bump it: two three five six eight.": "1 2 4 5 7 adds to 19, remainder 1. Bump it: 2 3 5 6 8."
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "title": "Divisors Add Up to 72: How Many n? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A: three. Choice B: four. Choice C: five. Choice D: six. Choice E: seven.": "Choice A: 3. Choice B: 4. Choice C: 5. Choice D: 6. Choice E: 7.",
+  "Let's start with one example. Twelve is four times three.": "Let's start with one example. 12 is 4 × 3.",
+  "Make one bracket per prime power: one plus two plus four, and one plus three.": "Make one bracket per prime power: (1 + 2 + 4) and (1 + 3).",
+  "So the divisor sum is seven times four. That's twenty-eight!": "So the divisor sum is 7 × 4. That's 28!",
+  "So each bracket is a building block: one plus p, or one plus p plus p squared, and so on.": "So each bracket is a building block: 1 + p, or 1 + p + p², and so on.",
+  "Three is one plus two. Four, six and eight are one plus three, five and seven.": "3 is 1 + 2. 4, 6 and 8 are 1 + 3, 1 + 5 and 1 + 7.",
+  "Twelve, eighteen and twenty-four are one plus eleven, seventeen and twenty-three. Primes again!": "12, 18 and 24 are 1 + 11, 1 + 17 and 1 + 23. Primes again!",
+  "Seventy-two is one plus seventy-one, and seventy-one is prime too.": "72 is 1 + 71, and 71 is prime too.",
+  "And two is one plus one, but one is not a prime.": "And 2 is 1 + 1, but 1 is not a prime.",
+  "Longer blocks? One plus two plus four is seven. Then come thirteen, fifteen, thirty-one and a few more.": "Longer blocks? 1 + 2 + 4 is 7. Then come 13, 15, 31 and a few more.",
+  "Two blocks: three times twenty-four. That's n equals two times twenty-three, forty-six.": "Two blocks: 3 × 24. That's n = 2 × 23, 46.",
+  "Four times eighteen gives three times seventeen, fifty-one.": "4 × 18 gives 3 × 17, 51.",
+  "Six times twelve gives five times eleven, fifty-five.": "6 × 12 gives 5 × 11, 55.",
+  "Eight times nine is out, because nine is not a block.": "8 × 9 is out, because 9 is not a block.",
+  "Three blocks: three times four times six gives two times three times five, thirty.": "Three blocks: 3 × 4 × 6 gives 2 × 3 × 5, 30.",
+  "Three times three times eight is out: it uses the block three twice.": "3 × 3 × 8 is out: it uses the block 3 twice.",
+  "Four blocks? The smallest choice, three times four times six times eight, is already five hundred seventy-six.": "Four blocks? The smallest choice, 3 × 4 × 6 × 8, is already 576.",
+  "So five numbers in all. The answer is <short pause> C, five!": "So five numbers in all. The answer is C, 5!",
+  "A prime p has divisor sum p plus one. Seventy-one is prime, so that's one.": "A prime p has divisor sum p + 1. Seventy-one is prime, so that's one.",
+  "For p times q, we need two factors of seventy-two, each one more than a prime.": "For p × q, we need two factors of 72, each one more than a prime.",
+  "Skip one and two. Of the other four pairs, only eight and nine fails: nine minus one is eight, not a prime.": "Skip 1 and 2. Of the other four pairs, only 8 and 9 fails: 9 − 1 is 8, not a prime.",
+  "The other three pairs give forty-six, fifty-one and fifty-five.": "The other three pairs give 46, 51 and 55.",
+  "Three different primes: only three, four and six works. That gives thirty.": "Three different primes: only 3, 4 and 6 works. That gives 30.",
+  "Same five numbers! When would you pick this way? To double-check that no shape is missed.": "Same five numbers! When would you pick this way? To double-check that no shape is missed.",
+  "Those all use two blocks. One block and three blocks count too!": "Those all use two blocks. One block and three blocks count too!",
+  "But a prime has two divisors, one and itself. One plus seventy-one is seventy-two!": "But a prime has two divisors, one and itself. 1 + 71 is 72!",
+  "Choice D, six, is what you'd get if you allowed eight times nine.": "Choice D, 6, is what you'd get if you allowed 8 × 9.",
+  "Nine looks like one plus eight, but eight is not a prime.": "9 looks like 1 + 8, but 8 is not a prime.",
+  "Choice E, seven, also lets in three times three times eight, so n is two times two times seven.": "Choice E, 7, also lets in 3 × 3 × 8, so n is 2 × 2 × 7.",
+  "Fifteen is a longer one: one plus two plus four plus eight.": "15 is a longer one: 1 + 2 + 4 + 8.",
+  "Sixty alone gives fifty-nine. Three times twenty gives two times nineteen, thirty-eight.": "60 alone gives 59. 3 × 20 gives 2 × 19, 38.",
+  "Four times fifteen gives three times eight, twenty-four. No other blocks make sixty.": "4 × 15 gives 3 × 8, 24. No other blocks make 60.",
+  "So the answer is three numbers: twenty-four, thirty-eight and fifty-nine!": "So the answer is three numbers: 24, 38 and 59!",
+  "To undo a divisor sum, find the blocks, one plus p plus p squared and so on, that divide the target.": "To undo a divisor sum, find the blocks (1 + p + p² + …) that divide the target."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "The divisors of twenty-eight add up to fifty-six.",
+    "Which numbers land exactly on seventy-two?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "For how many positive integers n do the positive divisors of n add up to seventy-two?",
+    "Choice A: three. Choice B: four. Choice C: five. Choice D: six. Choice E: seven."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "For example, the divisors of six are one, two, three and six. They add up to twelve.",
+    "So six has divisor sum twelve. We want every n with divisor sum seventy-two.",
+    "Both one and n divide n, so n is below seventy-two. But testing them all is slow!"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-formula",
+   "chapter": "Solution 1: building blocks",
+   "hold": 0.6,
+   "lines": [
+    "Let's start with one example. Twelve is four times three.",
+    "Make one bracket per prime power: one plus two plus four, and one plus three.",
+    "Multiply the brackets out, and you get every divisor of twelve exactly once.",
+    "So the divisor sum is seven times four. That's twenty-eight!",
+    "So each bracket is a building block: one plus p, or one plus p plus p squared, and so on."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 0.6,
+   "lines": [
+    "Our blocks must multiply to seventy-two, so each block divides it. Let's test its divisors.",
+    "Three is one plus two. Four, six and eight are one plus three, five and seven.",
+    "Twelve, eighteen and twenty-four are one plus eleven, seventeen and twenty-three. Primes again!",
+    "Seventy-two is one plus seventy-one, and seventy-one is prime too.",
+    "Nine and thirty-six fail: eight and thirty-five aren't prime.",
+    "And two is one plus one, but one is not a prime.",
+    "Longer blocks? One plus two plus four is seven. Then come thirteen, fifteen, thirty-one and a few more.",
+    "None of them divide seventy-two. So every prime in n is used just once."
+   ]
+  },
+  {
+   "id": "sol1-build",
+   "hold": 1.0,
+   "lines": [
+    "Last rule: one prime, one block. So we can't use the same block twice.",
+    "One block: seventy-two itself. So n is seventy-one.",
+    "Two blocks: three times twenty-four. That's n equals two times twenty-three, forty-six.",
+    "Four times eighteen gives three times seventeen, fifty-one.",
+    "Six times twelve gives five times eleven, fifty-five.",
+    "Eight times nine is out, because nine is not a block.",
+    "Three blocks: three times four times six gives two times three times five, thirty.",
+    "Three times three times eight is out: it uses the block three twice.",
+    "Four blocks? The smallest choice, three times four times six times eight, is already five hundred seventy-six.",
+    "So five numbers in all. The answer is <short pause> C, five!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: sort by shape",
+   "hold": 1.0,
+   "lines": [
+    "Second way: sort the numbers by their shape, and check each shape.",
+    "A prime p has divisor sum p plus one. Seventy-one is prime, so that's one.",
+    "For p times q, we need two factors of seventy-two, each one more than a prime.",
+    "Skip one and two. Of the other four pairs, only eight and nine fails: nine minus one is eight, not a prime.",
+    "The other three pairs give forty-six, fifty-one and fifty-five.",
+    "Three different primes: only three, four and six works. That gives thirty.",
+    "And a repeated prime needs a longer block. We saw that none of those fit.",
+    "Same five numbers! When would you pick this way? To double-check that no shape is missed."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, three, is what you'd get if you found only forty-six, fifty-one and fifty-five.",
+    "Those all use two blocks. One block and three blocks count too!",
+    "Choice B, four, is what you'd get if you left out seventy-one.",
+    "But a prime has two divisors, one and itself. One plus seventy-one is seventy-two!",
+    "Choice D, six, is what you'd get if you allowed eight times nine.",
+    "Nine looks like one plus eight, but eight is not a prime.",
+    "Choice E, seven, also lets in three times three times eight, so n is two times two times seven.",
+    "But that's twenty-eight, and its divisors add up to fifty-six, not seventy-two!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: sixty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many positive integers n do the positive divisors of n add up to sixty?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Sixty: the answer",
+   "hold": 1.2,
+   "lines": [
+    "The blocks that divide sixty are three, four, six, twelve, fifteen, twenty, thirty and sixty.",
+    "Fifteen is a longer one: one plus two plus four plus eight.",
+    "Sixty alone gives fifty-nine. Three times twenty gives two times nineteen, thirty-eight.",
+    "Four times fifteen gives three times eight, twenty-four. No other blocks make sixty.",
+    "So the answer is three numbers: twenty-four, thirty-eight and fifty-nine!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "To undo a divisor sum, find the blocks, one plus p plus p squared and so on, that divide the target.",
+    "Then multiply blocks to make the target, using each prime only once.",
+    "Happy solving!"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "title": "27! ÷ 31 With No Calculator? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Twenty-seven factorial has twenty-nine digits. Want to divide it by thirty-one?": "27! has 29 digits. Want to divide it by 31?",
+  "What is the remainder when twenty-seven factorial is divided by thirty-one?": "What is the remainder when 27! is divided by 31?",
+  "Twenty-seven factorial means one times two times three, all the way up to twenty-seven.": "27! means 1 × 2 × 3 × …, all the way up to 27.",
+  "The choices: one, five, fifteen, twenty-six, and thirty.": "The choices: 1, 5, 15, 26, and 30.",
+  "We want what's left over after removing as many thirty-ones as possible.": "We want what's left over after removing as many 31s as possible.",
+  "Thirty-one is prime, and none of our factors is a multiple of it. So something is left over.": "31 is prime, and none of our factors is a multiple of it. So something is left over.",
+  "Here's a beautiful fact, Wilson's theorem. Take a prime p, and multiply one up to p minus one.": "Here's a beautiful fact, Wilson's theorem. Take a prime p, and multiply 1 up to p − 1.",
+  "The product always lands one below a multiple of p. We say it acts like negative one.": "The product always lands 1 below a multiple of p. We say it acts like −1.",
+  "Check with seven: six factorial is seven hundred twenty.": "Check with 7: 6! is 720.",
+  "That's one below seven hundred twenty-one, which is seven times one hundred three.": "That's 1 below 721, which is 7 × 103.",
+  "Why? Pair up partners: two times four is eight, three times five is fifteen.": "Why? Pair up partners: 2 × 4 is 8, 3 × 5 is 15.",
+  "Each pair leaves remainder one, so it changes nothing. One times six is left, one below seven.": "Each pair leaves remainder 1, so it changes nothing. 1 × 6 is left, 1 below 7.",
+  "Our prime is thirty-one. So Wilson says thirty factorial acts like negative one.": "Our prime is 31. So Wilson says 30! acts like −1.",
+  "And thirty factorial is twenty-seven factorial times twenty-eight, twenty-nine and thirty.": "And 30! is 27! × 28 × 29 × 30.",
+  "Twenty-eight is three below thirty-one, so it acts like negative three.": "28 is 3 below 31, so it acts like −3.",
+  "Likewise, twenty-nine and thirty act like negative two and negative one.": "Likewise, 29 and 30 act like −2 and −1.",
+  "Three negatives make a negative: the product acts like negative six.": "Three negatives make a negative: the product acts like −6.",
+  "So negative six times twenty-seven factorial acts like negative one. Flip both signs.": "So −6 × 27! acts like −1. Flip both signs.",
+  "Six times twenty-seven factorial leaves remainder one.": "6 × 27! leaves remainder 1.",
+  "Call our remainder r. Then six times r leaves remainder one too.": "Call our remainder r. Then 6r leaves remainder 1 too.",
+  "A remainder is at most thirty, so six times r is at most one hundred eighty.": "A remainder is at most 30, so 6 × r is at most 180.",
+  "Start at one and add thirty-ones: thirty-two, sixty-three, ninety-four, one hundred twenty-five, one hundred fifty-six.": "Start at 1 and add 31s: 32, 63, 94, 125, 156.",
+  "Which of those is a multiple of six? Only one hundred fifty-six.": "Which of those is a multiple of 6? Only 156.",
+  "One hundred fifty-six is six times <short pause> twenty-six. That's choice D!": "156 is 6 × 26. That's choice D!",
+  "Here's another way: let's hunt for partners by thirty-one.": "Here's another way: let's hunt for partners by 31.",
+  "In thirty factorial, every number has a partner except one and thirty.": "In 30!, every number has a partner except 1 and 30.",
+  "But twenty-seven factorial stops early. So who lost a partner?": "But 27! stops early. So who lost a partner?",
+  "Twenty-eight acts like negative three. Times ten, that's negative thirty, which acts like one.": "28 acts like −3. Times 10, that's −30, which acts like 1.",
+  "So ten was the partner of twenty-eight, and now ten is alone.": "So 10 was the partner of 28, and now 10 is alone.",
+  "Twenty-nine acts like negative two. Times fifteen, that's negative thirty again. So fifteen is alone too.": "29 acts like −2. Times 15, that's −30 again. So 15 is alone too.",
+  "All the other pairs leave one, so cross them out. We keep one, ten and fifteen.": "All the other pairs leave 1, so cross them out. We keep 1, 10 and 15.",
+  "Ten times fifteen is one hundred fifty. Take away four thirty-ones, one hundred twenty-four.": "10 × 15 is 150. Take away four 31s, 124.",
+  "That leaves twenty-six again!": "That leaves 26 again.",
+  "Now the traps. Three wrong choices are the right remainders for the WRONG factorials.": "Now the traps. Three wrong choices are the right remainders for the WRONG factorials.",
+  "Choice E, thirty, belongs to thirty factorial. That's Wilson's negative one, with nothing removed.": "Choice E, 30, belongs to 30!. That's Wilson's −1, with nothing removed.",
+  "Choice A, one, belongs to twenty-nine factorial. Only the thirty was removed.": "Choice A, 1, belongs to 29!. Only the 30 was removed.",
+  "Choice C, fifteen, belongs to twenty-eight factorial. The twenty-eight is still inside.": "Choice C, 15, belongs to 28!. The 28 is still inside.",
+  "Choice B, five, is what you'd get from a sign slip. The answer acts like negative five, not five.": "Choice B, 5, is what you'd get from a sign slip. The answer acts like −5, not 5.",
+  "Check it: six times five is thirty. That acts like negative one, but we need one.": "Check it: 6 × 5 is 30. That acts like −1, but we need 1.",
+  "Your turn! Find the remainder when twenty factorial is divided by twenty-three.": "Your turn! Find the remainder when 20! is divided by 23.",
+  "Hint: twenty-three is prime. Which factors are missing this time?": "Hint: 23 is prime. Which factors are missing this time?",
+  "Wilson says twenty-two factorial acts like negative one.": "Wilson says 22! acts like −1.",
+  "The extra factors, twenty-one and twenty-two, act like negative two and negative one.": "The extra factors, 21 and 22, act like −2 and −1.",
+  "Two negatives make a positive: their product acts like two.": "Two negatives make a positive: their product acts like 2.",
+  "So two times twenty factorial acts like negative one. That means it leaves twenty-two.": "So 2 × 20! acts like −1. That means it leaves 22.",
+  "Twice our remainder is at most forty-four, so it must be exactly twenty-two.": "Twice our remainder is at most 44, so it must be exactly 22.",
+  "Half of twenty-two is <short pause> eleven. The remainder is eleven!": "Half of 22 is 11. The remainder is 11.",
+  "Big idea: for a prime p, the product of one up to p minus one acts like negative one.": "Big idea: for a prime p, the product of 1 up to p − 1 acts like −1."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twenty-seven factorial has twenty-nine digits. Want to divide it by thirty-one?",
+    "We'll find the remainder without multiplying it all out."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "What is the remainder when twenty-seven factorial is divided by thirty-one?",
+    "Twenty-seven factorial means one times two times three, all the way up to twenty-seven.",
+    "The choices: one, five, fifteen, twenty-six, and thirty.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "We want what's left over after removing as many thirty-ones as possible.",
+    "Thirty-one is prime, and none of our factors is a multiple of it. So something is left over."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "wilson",
+   "chapter": "Wilson's theorem",
+   "lines": [
+    "Welcome back! Prime numbers hide a shortcut for giant products.",
+    "Here's a beautiful fact, Wilson's theorem. Take a prime p, and multiply one up to p minus one.",
+    "The product always lands one below a multiple of p. We say it acts like negative one.",
+    "Check with seven: six factorial is seven hundred twenty.",
+    "That's one below seven hundred twenty-one, which is seven times one hundred three.",
+    "Why? Pair up partners: two times four is eight, three times five is fifteen.",
+    "Each pair leaves remainder one, so it changes nothing. One times six is left, one below seven.",
+    "The same pairing trick works for every prime."
+   ]
+  },
+  {
+   "id": "sol1-back",
+   "chapter": "Solution 1: back up from 30!",
+   "lines": [
+    "Our prime is thirty-one. So Wilson says thirty factorial acts like negative one.",
+    "And thirty factorial is twenty-seven factorial times twenty-eight, twenty-nine and thirty.",
+    "Twenty-eight is three below thirty-one, so it acts like negative three.",
+    "Likewise, twenty-nine and thirty act like negative two and negative one.",
+    "Three negatives make a negative: the product acts like negative six.",
+    "So negative six times twenty-seven factorial acts like negative one. Flip both signs.",
+    "Six times twenty-seven factorial leaves remainder one."
+   ]
+  },
+  {
+   "id": "sol1-undo",
+   "hold": 1.2,
+   "lines": [
+    "Call our remainder r. Then six times r leaves remainder one too.",
+    "A remainder is at most thirty, so six times r is at most one hundred eighty.",
+    "Start at one and add thirty-ones: thirty-two, sixty-three, ninety-four, one hundred twenty-five, one hundred fifty-six.",
+    "Which of those is a multiple of six? Only one hundred fifty-six.",
+    "One hundred fifty-six is six times <short pause> twenty-six. That's choice D!"
+   ]
+  },
+  {
+   "id": "sol2-missing",
+   "chapter": "Solution 2: who lost a partner?",
+   "lines": [
+    "Here's another way: let's hunt for partners by thirty-one.",
+    "In thirty factorial, every number has a partner except one and thirty.",
+    "But twenty-seven factorial stops early. So who lost a partner?",
+    "Twenty-eight acts like negative three. Times ten, that's negative thirty, which acts like one.",
+    "So ten was the partner of twenty-eight, and now ten is alone.",
+    "Twenty-nine acts like negative two. Times fifteen, that's negative thirty again. So fifteen is alone too."
+   ]
+  },
+  {
+   "id": "sol2-finish",
+   "hold": 0.8,
+   "lines": [
+    "All the other pairs leave one, so cross them out. We keep one, ten and fifteen.",
+    "Ten times fifteen is one hundred fifty. Take away four thirty-ones, one hundred twenty-four.",
+    "That leaves twenty-six again!",
+    "When would you pick this one? When only a few numbers are missing below the prime."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Now the traps. Three wrong choices are the right remainders for the WRONG factorials.",
+    "Choice E, thirty, belongs to thirty factorial. That's Wilson's negative one, with nothing removed.",
+    "Choice A, one, belongs to twenty-nine factorial. Only the thirty was removed.",
+    "Choice C, fifteen, belongs to twenty-eight factorial. The twenty-eight is still inside.",
+    "Choice B, five, is what you'd get from a sign slip. The answer acts like negative five, not five.",
+    "Check it: six times five is thirty. That acts like negative one, but we need one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Find the remainder when twenty factorial is divided by twenty-three.",
+    "Hint: twenty-three is prime. Which factors are missing this time?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Wilson says twenty-two factorial acts like negative one.",
+    "The extra factors, twenty-one and twenty-two, act like negative two and negative one.",
+    "Two negatives make a positive: their product acts like two.",
+    "So two times twenty factorial acts like negative one. That means it leaves twenty-two.",
+    "Twice our remainder is at most forty-four, so it must be exactly twenty-two.",
+    "Half of twenty-two is <short pause> eleven. The remainder is eleven!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 3,
+   "lines": [
+    "Big idea: for a prime p, the product of one up to p minus one acts like negative one.",
+    "Then undo the extra factors, using their small negative twins.",
+    "Keep exploring!"
+   ]
+  }
+ ]
+}

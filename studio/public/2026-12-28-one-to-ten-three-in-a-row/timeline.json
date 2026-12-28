@@ -1,0 +1,515 @@
+{
+ "fps": 30,
+ "durationInFrames": 11922,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 199,
+   "lines": [
+    {
+     "text": "Mia picks some of the numbers from one to ten. How many picks have three in a row?",
+     "caption": "Mia picks some of the numbers from 1 to 10. How many picks have 3 in a row?",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/bad8537bdaccffae.wav",
+     "from": 0,
+     "frames": 166
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 199,
+   "frames": 765,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Today's AMC 10-style puzzle: start with the set of whole numbers from one to ten.",
+     "caption": "Today's AMC 10-style puzzle: start with the set of whole numbers from 1 to 10.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/be60bca529de3d67.wav",
+     "from": 74,
+     "frames": 186
+    },
+    {
+     "text": "How many of its subsets contain three consecutive integers? The empty set counts as a subset.",
+     "caption": "How many of its subsets contain 3 consecutive integers? The empty set counts as a subset.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/ac809cd01daf2846.wav",
+     "from": 270,
+     "frames": 187
+    },
+    {
+     "text": "Is it four hundred sixty-four, five hundred four, five hundred twelve, five hundred twenty, or five hundred sixty?",
+     "caption": "Is it 464, 504, 512, 520, or 560?",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/2de2632f52d56f5b.wav",
+     "from": 466,
+     "frames": 251
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 964,
+   "frames": 543,
+   "lines": [
+    {
+     "text": "A subset is any pick of these numbers: all of them, some of them, or none at all.",
+     "caption": "A subset is any pick of these numbers: all of them, some of them, or none at all.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/416cd47ee49a882a.wav",
+     "from": 0,
+     "frames": 153
+    },
+    {
+     "text": "We want picks with three neighbors together, like four, five, six. A longer run counts too.",
+     "caption": "We want picks with 3 neighbors together, like 4, 5, 6. A longer run counts too.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/87414a2ae3f6ae59.wav",
+     "from": 163,
+     "frames": 190
+    },
+    {
+     "text": "But two, three, five, six doesn't count. The gap at four breaks it up.",
+     "caption": "But 2, 3, 5, 6 doesn't count. The gap at 4 breaks it up.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/58cac8a6d7bc991f.wav",
+     "from": 363,
+     "frames": 141
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1507,
+   "frames": 282,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 109
+    }
+   ]
+  },
+  {
+   "id": "sol1-plan",
+   "kind": "scene",
+   "chapter": "Solution 1: a streak table",
+   "from": 1789,
+   "frames": 687,
+   "lines": [
+    {
+     "text": "Each number is in or out. Two choices, ten times over: one thousand twenty-four subsets.",
+     "caption": "Each number is in or out. 2 choices, 10 times over: 1024 subsets.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/a2f28756f4a2b884.wav",
+     "from": 0,
+     "frames": 235
+    },
+    {
+     "text": "A run of three can hide in many places. So let's count the subsets WITHOUT one, then subtract.",
+     "caption": "A run of 3 can hide in many places. So let's count the subsets WITHOUT one, then subtract.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/b28da8fbc0bdec4b.wav",
+     "from": 246,
+     "frames": 199
+    },
+    {
+     "text": "Call a subset good if it has no three in a row. We'll start with short sets and grow them.",
+     "caption": "Call a subset good if it has no 3 in a row. We'll start with short sets and grow them.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/ea5ccf786304d847.wav",
+     "from": 455,
+     "frames": 191
+    }
+   ]
+  },
+  {
+   "id": "sol1-columns",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2476,
+   "frames": 819,
+   "lines": [
+    {
+     "text": "Track the streak at the end of each good subset: zero, one, or two numbers in a row.",
+     "caption": "Track the streak at the end of each good subset: 0, 1, or 2 numbers in a row.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/c52cb6573606e00b.wav",
+     "from": 0,
+     "frames": 176
+    },
+    {
+     "text": "Now bring in the next number. Leaving it OUT works for any good subset. The streak drops to zero.",
+     "caption": "Now bring in the next number. Leaving it OUT works for any good subset. The streak drops to 0.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/b008aa80660c6533.wav",
+     "from": 186,
+     "frames": 213
+    },
+    {
+     "text": "Putting it IN grows the streak: zero becomes one, and one becomes two.",
+     "caption": "Putting it IN grows the streak: 0 becomes 1, and 1 becomes 2.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/2cea09aa4d5c92c8.wav",
+     "from": 409,
+     "frames": 168
+    },
+    {
+     "text": "Putting it in after a streak of two? That's three in a row. Not good, so it's thrown out!",
+     "caption": "Putting it in after a streak of 2? That's 3 in a row. Not good, so it's thrown out!",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/8174268e4e88e354.wav",
+     "from": 588,
+     "frames": 190
+    }
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3295,
+   "frames": 2433,
+   "lines": [
+    {
+     "text": "With just the number one: one, one, zero. Two good subsets. Up to two: two, one, one. Four.",
+     "caption": "With just the number 1: 1, 1, 0. Two good subsets. Up to 2: 2, 1, 1. Four.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/e82ffc590c4b8859.wav",
+     "from": 0,
+     "frames": 279
+    },
+    {
+     "text": "Up to three: four, two, one. That's seven. Only the pick with all three numbers is gone.",
+     "caption": "Up to 3: 4, 2, 1. That's 7. Only the pick with all 3 numbers is gone.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/6b903ff81600ade8.wav",
+     "from": 289,
+     "frames": 230
+    },
+    {
+     "text": "Up to four: seven, four and two make thirteen. Up to five: thirteen, seven and four make twenty-four.",
+     "caption": "Up to 4: 7, 4 and 2 make 13. Up to 5: 13, 7 and 4 make 24.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/39550f4503ecc970.wav",
+     "from": 529,
+     "frames": 317
+    },
+    {
+     "text": "Up to six: twenty-four, thirteen and seven, forty-four. Up to seven: forty-four, twenty-four, thirteen, eighty-one.",
+     "caption": "Up to 6: 24, 13 and 7, 44. Up to 7: 44, 24, 13, 81.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/15ac6b7b46e51f59.wav",
+     "from": 856,
+     "frames": 340
+    },
+    {
+     "text": "Up to eight: eighty-one, forty-four and twenty-four make one hundred forty-nine.",
+     "caption": "Up to 8: 81, 44 and 24 make 149.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/bcfe1afeb171f430.wav",
+     "from": 1206,
+     "frames": 191
+    },
+    {
+     "text": "See the shortcut? From the fourth row on, each total adds the three totals before it.",
+     "caption": "See the shortcut? From the fourth row on, each total adds the 3 totals before it.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/cc399a48681c1209.wav",
+     "from": 1407,
+     "frames": 168
+    },
+    {
+     "text": "Up to nine: one hundred forty-nine, eighty-one and forty-four make two hundred seventy-four.",
+     "caption": "Up to 9: 149, 81 and 44 make 274.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/8892cb8d7807c6be.wav",
+     "from": 1585,
+     "frames": 215
+    },
+    {
+     "text": "Up to ten: two hundred seventy-four, one hundred forty-nine and eighty-one make five hundred four.",
+     "caption": "Up to 10: 274, 149 and 81 make 504.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/cb54418611473e17.wav",
+     "from": 1810,
+     "frames": 239
+    },
+    {
+     "text": "Careful! Those are the subsets WITHOUT three in a row. We want all the others.",
+     "caption": "Careful! Those are the subsets WITHOUT 3 in a row. We want all the others.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/61595a61f4ab402d.wav",
+     "from": 2059,
+     "frames": 142
+    },
+    {
+     "text": "One thousand twenty-four minus five hundred four is five hundred twenty. Choice D!",
+     "caption": "1024 minus 504 is 520. Choice D!",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/8e7a3c65553ee205.wav",
+     "from": 2211,
+     "frames": 168
+    }
+   ]
+  },
+  {
+   "id": "sol2",
+   "kind": "scene",
+   "chapter": "Solution 2: where the first run starts",
+   "from": 5728,
+   "frames": 2433,
+   "lines": [
+    {
+     "text": "This time, count the subsets we want directly. Where does the FIRST three in a row start?",
+     "caption": "This time, count the subsets we want directly. Where does the FIRST 3 in a row start?",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/104c316b22139c67.wav",
+     "from": 0,
+     "frames": 186
+    },
+    {
+     "text": "Start at one: one, two, three are in, and the other seven are free. One hundred twenty-eight ways.",
+     "caption": "Start at 1: 1, 2, 3 are in, and the other 7 are free. 128 ways.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/a2458a28da4f59cb.wav",
+     "from": 197,
+     "frames": 255
+    },
+    {
+     "text": "Start at two: now one must be out, or the run would start sooner. Six are free. Sixty-four ways.",
+     "caption": "Start at 2: now 1 must be out, or the run would start sooner. 6 are free. 64 ways.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/2ffc75f46fa26862.wav",
+     "from": 462,
+     "frames": 247
+    },
+    {
+     "text": "Start at three: two is out, one is free, and five more are free after the run. Sixty-four again.",
+     "caption": "Start at 3: 2 is out, 1 is free, and 5 more are free after the run. 64 again.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/638004f9dfca3762.wav",
+     "from": 719,
+     "frames": 202
+    },
+    {
+     "text": "Start at four: three is out. Two free in front and four free after. Sixty-four once more.",
+     "caption": "Start at 4: 3 is out. 2 free in front and 4 free after. 64 once more.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/b5ba043725615084.wav",
+     "from": 931,
+     "frames": 213
+    },
+    {
+     "text": "From five on, take care. The numbers in front must be good, or an earlier run sneaks in.",
+     "caption": "From 5 on, take care. The numbers in front must be good, or an earlier run sneaks in.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/e370897b708fa228.wav",
+     "from": 1155,
+     "frames": 220
+    },
+    {
+     "text": "But our table counts those! Start at five: seven ways in front, times eight after. Fifty-six.",
+     "caption": "But our table counts those! Start at 5: 7 ways in front, times 8 after. 56.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/e5c197b9aad767f4.wav",
+     "from": 1385,
+     "frames": 214
+    },
+    {
+     "text": "Start at six: thirteen times four, fifty-two. Start at seven: twenty-four times two, forty-eight.",
+     "caption": "Start at 6: 13 times 4, 52. Start at 7: 24 times 2, 48.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/70df86f0a545c9c1.wav",
+     "from": 1609,
+     "frames": 259
+    },
+    {
+     "text": "Start at eight: forty-four ways in front, and nothing left after. Forty-four.",
+     "caption": "Start at 8: 44 ways in front, and nothing left after. 44.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/18a70ba09b778cf0.wav",
+     "from": 1878,
+     "frames": 164
+    },
+    {
+     "text": "Now add all eight starts together. Five hundred twenty again!",
+     "caption": "Now add all 8 starts together. 520 again!",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/27014e8ee7946524.wav",
+     "from": 2052,
+     "frames": 134
+    },
+    {
+     "text": "The table alone is less work. This way is a great check, since there's nothing to subtract.",
+     "caption": "The table alone is less work. This way is a great check, since there's nothing to subtract.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/a306083d024704bf.wav",
+     "from": 2196,
+     "frames": 189
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 8161,
+   "frames": 1617,
+   "lines": [
+    {
+     "text": "Five hundred four stops too early. It counts the subsets WITHOUT three in a row.",
+     "caption": "504 stops too early. It counts the subsets WITHOUT 3 in a row.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/0393d25324886c5b.wav",
+     "from": 0,
+     "frames": 150
+    },
+    {
+     "text": "Five hundred twelve is half of all the subsets. That's what you'd get if you guessed half have a run.",
+     "caption": "512 is half of all the subsets. That's what you'd get if you guessed half have a run.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/6a3ff48675e4e524.wav",
+     "from": 160,
+     "frames": 161
+    },
+    {
+     "text": "What if you count runs of three or more by where they start, but never check for an EARLIER one?",
+     "caption": "What if you count runs of 3 or more by where they start, but never check for an EARLIER one?",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/c7f474357e0c415a.wav",
+     "from": 331,
+     "frames": 167
+    },
+    {
+     "text": "One hundred twenty-eight, plus seven starts with sixty-four each, makes five hundred seventy-six.",
+     "caption": "128, plus 7 starts with 64 each, makes 576.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/a07782418410d8f2.wav",
+     "from": 508,
+     "frames": 225
+    },
+    {
+     "text": "But a subset like one, two, three, five, six, seven has two runs, so it gets counted twice.",
+     "caption": "But a subset like {1, 2, 3, 5, 6, 7} has 2 runs, so it gets counted twice.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/01c4a8e466e7704f.wav",
+     "from": 743,
+     "frames": 212
+    },
+    {
+     "text": "Fifty-six subsets have two runs. Take away fifty-six ONCE, and you're back at five hundred twenty.",
+     "caption": "56 subsets have 2 runs. Take away 56 ONCE, and you're back at 520.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/4de4fc28635e40e7.wav",
+     "from": 965,
+     "frames": 187
+    },
+    {
+     "text": "Take it away twice, and you'd get four hundred sixty-four. Those subsets are gone completely.",
+     "caption": "Take it away twice, and you'd get 464. Those subsets are gone completely.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/efd7be995ae88fb4.wav",
+     "from": 1162,
+     "frames": 211
+    },
+    {
+     "text": "And five hundred sixty? You'd get it by then taking that four hundred sixty-four from all the subsets.",
+     "caption": "And 560? You'd get it by then taking that 464 from all the subsets.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/066eed5eb3e8731c.wav",
+     "from": 1383,
+     "frames": 181
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: two in a row",
+   "from": 9778,
+   "frames": 248,
+   "lines": [
+    {
+     "text": "Your turn! Take the numbers one to six. How many subsets have at least TWO numbers in a row?",
+     "caption": "Your turn! Take the numbers 1 to 6. How many subsets have at least TWO numbers in a row?",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/bab09235baaafeb6.wav",
+     "from": 0,
+     "frames": 209
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 10026,
+   "frames": 255,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and try it!",
+     "caption": "Comment your answer, then pause and try it!",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/ae838743359228c2.wav",
+     "from": 0,
+     "frames": 81
+    }
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "kind": "scene",
+   "chapter": "Two in a row: the answer",
+   "from": 10281,
+   "frames": 1223,
+   "lines": [
+    {
+     "text": "Six numbers, in or out: sixty-four subsets. Count the ones with no neighbors, then subtract.",
+     "caption": "6 numbers, in or out: 64 subsets. Count the ones with no neighbors, then subtract.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/8a261512c7af8f89.wav",
+     "from": 0,
+     "frames": 193
+    },
+    {
+     "text": "This table needs only two columns: a streak of zero, or a streak of one.",
+     "caption": "This table needs only 2 columns: a streak of 0, or a streak of 1.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/64ac52f19d26e669.wav",
+     "from": 202,
+     "frames": 162
+    },
+    {
+     "text": "Up to one: one and one make two. Up to two: two and one make three.",
+     "caption": "Up to 1: 1 and 1 make 2. Up to 2: 2 and 1 make 3.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/6f17a8fbfef4bd2b.wav",
+     "from": 375,
+     "frames": 199
+    },
+    {
+     "text": "Up to three: three and two make five. Up to four: five and three make eight.",
+     "caption": "Up to 3: 3 and 2 make 5. Up to 4: 5 and 3 make 8.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/562f20d657453b82.wav",
+     "from": 584,
+     "frames": 240
+    },
+    {
+     "text": "Up to five: eight and five make thirteen. Up to six: thirteen and eight make twenty-one.",
+     "caption": "Up to 5: 8 and 5 make 13. Up to 6: 13 and 8 make 21.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/f0b1a5e6ff4323a6.wav",
+     "from": 834,
+     "frames": 218
+    },
+    {
+     "text": "Sixty-four minus twenty-one leaves forty-three subsets!",
+     "caption": "64 minus 21 leaves 43 subsets!",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/e521f11202362f7a.wav",
+     "from": 1062,
+     "frames": 114
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 11504,
+   "frames": 418,
+   "lines": [
+    {
+     "text": "If a run can hide in many places, count the subsets without it, then subtract.",
+     "caption": "If a run can hide in many places, count the subsets without it, then subtract.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/1720042dd89ae38a.wav",
+     "from": 0,
+     "frames": 172
+    },
+    {
+     "text": "Sort the good subsets by how they end, and grow them one number at a time.",
+     "caption": "Sort the good subsets by how they end, and grow them one number at a time.",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/d9d51ba8a3523d83.wav",
+     "from": 183,
+     "frames": 150
+    },
+    {
+     "text": "Happy solving!",
+     "caption": "Happy solving!",
+     "file": "2026-12-28-one-to-ten-three-in-a-row/audio/a883850e8797d2ce.wav",
+     "from": 343,
+     "frames": 27
+    }
+   ]
+  }
+ ]
+}

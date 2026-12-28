@@ -23,7 +23,7 @@ After any later narration change: delete `<slug>.ok` and run `batch.py voice <sl
 - No answer (number, chip, ✓, figure proportion, readout) before it is spoken; numbers appear when spoken; a spoken result stays ≥ 2 s.
 - Figures before the pause are off-scale: no labelled length used as a ruler may land nearest the answer (assert it in `verify.py`).
 - Text ≥ 48 px everywhere (KaTeX rows ≥ 56 px, `\\dfrac`, never `\\tfrac`); content above y ≈ 860 and inside x 40–1880; nothing overlaps; clear of the chapter pill (top-left) and the
-  badge (top-right, "AMC 8-style · Level N", the question's level). No false chained equations (`8×7=56+1=57`).
+  badge (top-right, "AMC 8-style · Level N" or "AMC 10-style · Level N", the question's contest and level). No false chained equations (`8×7=56+1=57`).
 - A drawn line, fold or arrow must do what the voice says (which dots it meets, which sides the folds are on).
 - Trap cards strike the wrong idea or chip, never a true equation. Clocks: minute hand green #0cc281, hour hand violet #7b61ff. Deterministic: no Date.now / Math.random.
 

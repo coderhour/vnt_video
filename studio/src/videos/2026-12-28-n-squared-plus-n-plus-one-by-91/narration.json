@@ -1,0 +1,218 @@
+{
+ "title": "When Does 91 Divide n² + n + 1? | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Nine squared plus nine plus one is ninety-one!": "9² + 9 + 1 is 91!",
+  "is n squared plus n plus one divisible by ninety-one?": "is n² + n + 1 divisible by 91?",
+  "So we square n, add n, add one, and hope for a multiple of ninety-one. Let's call those n winners.": "So we square n, add n, add 1, and hope for a multiple of 91. Let's call those n winners.",
+  "Nine gives ninety-one, so nine wins. One gives three, so one loses.": "9 gives 91, so 9 wins. 1 gives 3, so 1 loses.",
+  "Let's split ninety-one into primes: seven times thirteen. Those are two different primes.": "Let's split 91 into primes: 7 × 13. Those are two different primes.",
+  "So n squared plus n plus one must be a multiple of seven AND a multiple of thirteen.": "So n² + n + 1 must be a multiple of 7 AND a multiple of 13.",
+  "Start with seven. Write n as seven q plus a remainder r.": "Start with 7. Write n as 7q + r, where r is the remainder.",
+  "In n squared plus n plus one, every part with a q is a multiple of seven. So only r matters!": "In n² + n + 1, every part with a q is a multiple of 7. So only r matters!",
+  "Test zero to six. r squared plus r plus one gives one, three, seven, thirteen, twenty-one, thirty-one, and forty-three.": "Test 0 to 6. r² + r + 1 gives 1, 3, 7, 13, 21, 31, and 43.",
+  "Only seven and twenty-one are multiples of seven. So the remainder is two or four.": "Only 7 and 21 are multiples of 7. So the remainder is 2 or 4.",
+  "For thirteen, test zero to twelve. The same list keeps going, up to one hundred fifty-seven.": "For 13, test 0 to 12. The same list keeps going, up to 157.",
+  "Only thirteen and ninety-one are multiples of thirteen. So that remainder is three or nine.": "Only 13 and 91 are multiples of 13. So that remainder is 3 or 9.",
+  "Now give every n a two-part code: its remainder by seven, then its remainder by thirteen.": "Now give every n a two-part code: its remainder by 7, then its remainder by 13.",
+  "Nine has the two-part code: two, then nine. Both parts pass!": "9 has the two-part code: 2, then 9. Both parts pass!",
+  "How many codes are there? Seven times thirteen, so ninety-one codes.": "How many codes are there? 7 × 13, so 91 codes.",
+  "Now look at the numbers from one to ninety-one. Could two of them share a code?": "Now look at the numbers from 1 to 91. Could two of them share a code?",
+  "Then seven and thirteen would both divide their gap. So the gap is at least ninety-one. Too far!": "Then 7 and 13 would both divide their gap. So the gap is at least 91. Too far!",
+  "So every code is used exactly once. Two times two is four winning codes, so four winners.": "So every code is used exactly once. 2 × 2 = 4 winning codes, so 4 winners.",
+  "Adding ninety-one doesn't change the code. So every block of ninety-one has four winners.": "Adding 91 doesn't change the code. So every block of 91 has 4 winners.",
+  "Ten full blocks reach nine hundred ten. Ten times four is forty winners so far. But we're not done!": "Ten full blocks reach 910. 10 × 4 = 40 winners so far. But we're not done!",
+  "Ninety numbers are left over. That's a full block with just ONE number missing.": "90 numbers are left over. That's a full block with just ONE number missing.",
+  "The missing number is one thousand one, which is eleven times ninety-one. Both its remainders are zero.": "The missing number is 1001, which is 11 × 91. Both its remainders are 0.",
+  "Zero isn't on either winning list. So the last piece still has all four winners!": "0 isn't on either winning list. So the last piece still has all 4 winners!",
+  "Forty plus four is <short pause> forty-four, choice D!": "40 + 4 = 44, choice D!",
+  "Here's another way. Taking away ninety-one doesn't change whether ninety-one divides it.": "Here's another way. Taking away 91 doesn't change whether 91 divides it.",
+  "We get n squared plus n minus ninety. And that factors: n minus nine, times n plus ten.": "We get n² + n − 90. And that factors: (n − 9)(n + 10).",
+  "Seven is prime, so it must divide one of these two numbers. The same goes for thirteen.": "7 is prime, so it must divide one of these two numbers. The same goes for 13.",
+  "In the first block, both could divide n minus nine. Then it's zero, so n is nine.": "In the first block, both could divide n − 9. Then it's 0, so n is 9.",
+  "Or both could divide n plus ten. Then it's ninety-one, so n is eighty-one.": "Or both could divide n + 10. Then it's 91, so n is 81.",
+  "Otherwise, they split up. Notice that n plus ten is always nineteen more than n minus nine.": "Otherwise, they split up. Notice that n + 10 is always 19 more than n − 9.",
+  "Say thirteen divides n plus ten. Take nineteen from each multiple of thirteen, and look for a multiple of seven.": "Say 13 divides n + 10. Take 19 from each multiple of 13, and look for a multiple of 7.",
+  "Only twenty-six works, because it pairs with seven. So n is sixteen.": "Only 26 works, because it pairs with 7. So n is 16.",
+  "Or say thirteen divides n minus nine. This time, add nineteen to each multiple of thirteen.": "Or say 13 divides n − 9. This time, add 19 to each multiple of 13.",
+  "Only sixty-five works, because it pairs with eighty-four. So n is seventy-four. That's all four!": "Only 65 works, because it pairs with 84. So n is 74. That's all four!",
+  "Eleven blocks end at one thousand one. Eleven times four is forty-four winners.": "Eleven blocks end at 1001. 11 × 4 = 44 winners.",
+  "The last winner is nine hundred ninety-one. So stopping at one thousand loses nobody. It matches!": "The last winner is 991. So stopping at 1000 loses nobody. It matches!",
+  "Choice A, twenty, is what you'd get with two winners per block AND only ten blocks.": "Choice A, 20, is what you'd get with 2 winners per block AND only 10 blocks.",
+  "Choice B, twenty-two, uses only one of the two remainders for thirteen. That halves the winners.": "Choice B, 22, uses only one of the two remainders for 13. That halves the winners.",
+  "Choice C, forty, counts the ten full blocks and forgets the leftovers.": "Choice C, 40, counts the 10 full blocks and forgets the leftovers.",
+  "Choice E, forty-eight, is what you'd get with twelve blocks. But eleven blocks already pass one thousand.": "Choice E, 48, is what you'd get with 12 blocks. But 11 blocks already pass 1000.",
+  "is n squared plus n plus one divisible by thirty-nine?": "is n² + n + 1 divisible by 39?",
+  "Thirty-nine is three times thirteen. For the prime three, only the remainder one works.": "39 = 3 × 13. For the prime 3, only the remainder 1 works.",
+  "For thirteen, it's still three or nine. One times two makes two winners in every block of thirty-nine.": "For 13, it's still 3 or 9. 1 × 2 = 2 winners in every block of 39.",
+  "Two full blocks reach seventy-eight, so that's four winners. Twenty-two numbers are left.": "Two full blocks reach 78, so that's 4 winners. 22 numbers are left.",
+  "So check one to twenty-two. Three, nine, sixteen, and twenty-two pass the test for thirteen.": "So check 1 to 22. 3, 9, 16, and 22 pass the test for 13.",
+  "Only sixteen and twenty-two also leave one when we divide by three. Four plus two is six!": "Only 16 and 22 also leave 1 when we divide by 3. 4 + 2 = 6!",
+  "For how many integers n, from one to one thousand,": "For how many integers n, from 1 to 1000,",
+  "Your turn! For how many integers n, from one to one hundred,": "Your turn! For how many integers n, from 1 to 100,"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": -0.5,
+   "lines": [
+    "Nine squared plus nine plus one is ninety-one!",
+    "What else hits a multiple of ninety-one?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.5,
+   "lines": [
+    "For how many integers n, from one to one thousand,",
+    "is n squared plus n plus one divisible by ninety-one?",
+    "Choice A: twenty. Choice B: twenty-two. Choice C: forty. Choice D: forty-four. Choice E: forty-eight.",
+    "Hi, I'm Vantee."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So we square n, add n, add one, and hope for a multiple of ninety-one. Let's call those n winners.",
+    "Nine gives ninety-one, so nine wins. One gives three, so one loses."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "chapter": "Solution 1: One prime at a time",
+   "hold": 0.8,
+   "lines": [
+    "Let's split ninety-one into primes: seven times thirteen. Those are two different primes.",
+    "So n squared plus n plus one must be a multiple of seven AND a multiple of thirteen.",
+    "Start with seven. Write n as seven q plus a remainder r.",
+    "In n squared plus n plus one, every part with a q is a multiple of seven. So only r matters!"
+   ]
+  },
+  {
+   "id": "sol1-table",
+   "hold": 0.8,
+   "lines": [
+    "Test zero to six. r squared plus r plus one gives one, three, seven, thirteen, twenty-one, thirty-one, and forty-three.",
+    "Only seven and twenty-one are multiples of seven. So the remainder is two or four.",
+    "For thirteen, test zero to twelve. The same list keeps going, up to one hundred fifty-seven.",
+    "Only thirteen and ninety-one are multiples of thirteen. So that remainder is three or nine."
+   ]
+  },
+  {
+   "id": "sol1-codes",
+   "hold": 0.8,
+   "lines": [
+    "Now give every n a two-part code: its remainder by seven, then its remainder by thirteen.",
+    "Nine has the two-part code: two, then nine. Both parts pass!",
+    "How many codes are there? Seven times thirteen, so ninety-one codes.",
+    "Now look at the numbers from one to ninety-one. Could two of them share a code?",
+    "Then seven and thirteen would both divide their gap. So the gap is at least ninety-one. Too far!",
+    "So every code is used exactly once. Two times two is four winning codes, so four winners."
+   ]
+  },
+  {
+   "id": "sol1-blocks",
+   "hold": 1.2,
+   "lines": [
+    "Adding ninety-one doesn't change the code. So every block of ninety-one has four winners.",
+    "Ten full blocks reach nine hundred ten. Ten times four is forty winners so far. But we're not done!",
+    "Ninety numbers are left over. That's a full block with just ONE number missing.",
+    "The missing number is one thousand one, which is eleven times ninety-one. Both its remainders are zero.",
+    "Zero isn't on either winning list. So the last piece still has all four winners!",
+    "Forty plus four is <short pause> forty-four, choice D!"
+   ]
+  },
+  {
+   "id": "sol2-factor",
+   "chapter": "Solution 2: Take away 91 first",
+   "hold": 0.8,
+   "lines": [
+    "Here's another way. Taking away ninety-one doesn't change whether ninety-one divides it.",
+    "We get n squared plus n minus ninety. And that factors: n minus nine, times n plus ten.",
+    "Seven is prime, so it must divide one of these two numbers. The same goes for thirteen."
+   ]
+  },
+  {
+   "id": "sol2-share",
+   "hold": 0.8,
+   "lines": [
+    "In the first block, both could divide n minus nine. Then it's zero, so n is nine.",
+    "Or both could divide n plus ten. Then it's ninety-one, so n is eighty-one.",
+    "Otherwise, they split up. Notice that n plus ten is always nineteen more than n minus nine.",
+    "Say thirteen divides n plus ten. Take nineteen from each multiple of thirteen, and look for a multiple of seven.",
+    "Only twenty-six works, because it pairs with seven. So n is sixteen.",
+    "Or say thirteen divides n minus nine. This time, add nineteen to each multiple of thirteen.",
+    "Only sixty-five works, because it pairs with eighty-four. So n is seventy-four. That's all four!"
+   ]
+  },
+  {
+   "id": "sol2-count",
+   "hold": 1,
+   "lines": [
+    "Eleven blocks end at one thousand one. Eleven times four is forty-four winners.",
+    "The last winner is nine hundred ninety-one. So stopping at one thousand loses nobody. It matches!",
+    "Choose this way when you need to know exactly where each winner sits."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, twenty, is what you'd get with two winners per block AND only ten blocks.",
+    "Choice B, twenty-two, uses only one of the two remainders for thirteen. That halves the winners.",
+    "Choice C, forty, counts the ten full blocks and forgets the leftovers.",
+    "Choice E, forty-eight, is what you'd get with twelve blocks. But eleven blocks already pass one thousand."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many integers n, from one to one hundred,",
+    "is n squared plus n plus one divisible by thirty-nine?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and don't forget the leftovers!"
+   ]
+  },
+  {
+   "id": "variant-sol",
+   "hold": 1,
+   "lines": [
+    "Thirty-nine is three times thirteen. For the prime three, only the remainder one works.",
+    "For thirteen, it's still three or nine. One times two makes two winners in every block of thirty-nine.",
+    "Two full blocks reach seventy-eight, so that's four winners. Twenty-two numbers are left.",
+    "So check one to twenty-two. Three, nine, sixteen, and twenty-two pass the test for thirteen.",
+    "Only sixteen and twenty-two also leave one when we divide by three. Four plus two is six!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.5,
+   "lines": [
+    "When the primes are different, test one prime at a time, then multiply the choices.",
+    "Then count the full blocks, and ALWAYS check the leftovers.",
+    "Keep exploring!"
+   ]
+  }
+ ]
+}

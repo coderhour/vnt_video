@@ -1,0 +1,180 @@
+{
+ "title": "Which Counts From 1 to 60 Never Show Up? | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Sam counts the zeros at the end of each factorial. Which counts does he never see?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here, n factorial means one times two times three, all the way up to n.",
+    "Look at the whole numbers from one to sixty.",
+    "How many of them are NOT the number of zeros at the end of n factorial, for any whole number n?",
+    "Is it nine, ten, eleven, twelve, or thirteen?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "So for every n, count the zeros at the end of n factorial, and collect all those counts.",
+    "Then look at one to sixty. Which numbers never get collected?"
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-fives",
+   "chapter": "Solution 1: watch the jumps",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! A zero at the end comes from a ten, and every ten needs a two times a five.",
+    "Twos are everywhere, so the fives decide. Count the fives, and you've counted the zeros.",
+    "Five factorial ends in one zero, ten factorial in two, twenty factorial in four. Each multiple of five adds a five."
+   ]
+  },
+  {
+   "id": "sol1-jump",
+   "hold": 0.6,
+   "lines": [
+    "Now twenty-five. It's five times five, so it brings TWO fives at once.",
+    "Twenty-four factorial ends in four zeros, twenty-five factorial in six. The count jumps right over five!",
+    "Every multiple of twenty-five does this. Fifty takes the count from ten to twelve, skipping eleven.",
+    "Seventy-five skips seventeen, and one hundred skips twenty-three."
+   ]
+  },
+  {
+   "id": "sol1-125",
+   "hold": 0.6,
+   "lines": [
+    "One hundred twenty-five is five times five times five. THREE fives at once!",
+    "The count leaps from twenty-eight to thirty-one. Twenty-nine and thirty both vanish.",
+    "Then one hundred fifty skips thirty-six, one hundred seventy-five skips forty-two, and two hundred skips forty-eight.",
+    "Two hundred twenty-five takes the count from fifty-three to fifty-five, so fifty-four is skipped."
+   ]
+  },
+  {
+   "id": "sol1-stop",
+   "hold": 0.6,
+   "lines": [
+    "Are we done? Two hundred forty-nine factorial has forty-nine multiples of five, nine of twenty-five, and one of one hundred twenty-five.",
+    "That's fifty-nine zeros. We're one step away from sixty!",
+    "But next comes two hundred fifty: two times one hundred twenty-five. THREE fives again!",
+    "The count leaps from fifty-nine to sixty-two. Sixty and sixty-one both vanish.",
+    "Sixty-one is past the end of our range, so only sixty goes on the list."
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "hold": 1.2,
+   "lines": [
+    "The counts we skipped: five, eleven, seventeen, twenty-three, twenty-nine, thirty, thirty-six, forty-two, forty-eight, fifty-four, sixty.",
+    "So the number of counts that never show up is…",
+    "Eleven numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count what shows up",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way: count the numbers that DO show up, then take them away.",
+    "From one to sixty there are sixty whole numbers.",
+    "The count only changes at multiples of five, and it always goes UP. Each one makes a brand new count.",
+    "The biggest one that shows up is fifty-nine. It first appears at two hundred forty-five factorial.",
+    "From five to two hundred forty-five, that's two hundred forty-five over five: forty-nine multiples of five.",
+    "So forty-nine numbers show up. Sixty minus forty-nine leaves eleven. Same answer!",
+    "When would you pick this one? When the range is big, and listing every skip would take forever."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Ten is what you'd get if you stopped at fifty-nine zeros, and never checked the next jump.",
+    "But two hundred fifty takes the count from fifty-nine to sixty-two, so sixty is skipped too.",
+    "Nine is what you'd get if you made that slip AND gave one hundred twenty-five just one skip.",
+    "But the three fives in it make the count jump by three, so it skips two numbers: twenty-nine and thirty.",
+    "Twelve is what you'd get if you counted sixty-one too, because two hundred fifty skips it too.",
+    "But the question stops at sixty, so sixty-one doesn't count.",
+    "Thirteen is what you'd get if you counted sixty-one AND called zero a missing count.",
+    "But one, two, three and four factorial end in no zeros at all. Zero shows up!",
+    "And zero isn't in our range anyway. We start at one."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: one to eighty",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Same question, bigger range.",
+    "How many whole numbers from one to eighty are NOT the number of zeros at the end of any n factorial?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "One to eighty: the answer",
+   "hold": 0.8,
+   "lines": [
+    "First, where does the count reach eighty? Three hundred twenty-five factorial has sixty-five plus thirteen plus two: exactly eighty zeros.",
+    "Three hundred twenty-five over five is sixty-five, so sixty-five different counts show up from one to eighty.",
+    "Eighty minus sixty-five is…",
+    "Fifteen numbers!",
+    "Check by the jumps: thirteen multiples of twenty-five, plus two extra skips, for one hundred twenty-five and two hundred fifty.",
+    "This time sixty AND sixty-one are both in the range, so both count."
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: zeros come at multiples of five, and each extra five makes the count skip a number.",
+    "So count the extra fives, or count the numbers that show up and subtract.",
+    "Now go try the variant again without me!"
+   ]
+  }
+ ],
+ "captions": {
+  "Here, n factorial means one times two times three, all the way up to n.": "Here, n factorial means 1 times 2 times 3, all the way up to n.",
+  "Five factorial ends in one zero, ten factorial in two, twenty factorial in four. Each multiple of five adds a five.": "5 factorial ends in one zero, 10 factorial in 2, 20 factorial in 4. Each multiple of 5 adds a 5.",
+  "But one, two, three and four factorial end in no zeros at all. Zero shows up!": "But 1, 2, 3 and 4 factorial end in no zeros at all. 0 shows up!",
+  "Look at the whole numbers from one to sixty.": "Look at the whole numbers from 1 to 60.",
+  "Then look at one to sixty. Which numbers never get collected?": "Then look at 1 to 60. Which numbers never get collected?",
+  "Are we done? Two hundred forty-nine factorial has forty-nine multiples of five, nine of twenty-five, and one of one hundred twenty-five.": "Are we done? 249 factorial has 49 multiples of 5, 9 of 25, and 1 of 125.",
+  "From one to sixty there are sixty whole numbers.": "From 1 to 60 there are 60 whole numbers.",
+  "Thirteen is what you'd get if you counted sixty-one AND called zero a missing count.": "13 is what you'd get if you counted 61 AND called 0 a missing count.",
+  "And zero isn't in our range anyway. We start at one.": "And 0 isn't in our range anyway. We start at 1.",
+  "How many whole numbers from one to eighty are NOT the number of zeros at the end of any n factorial?": "How many whole numbers from 1 to 80 are NOT the number of zeros at the end of any n factorial?",
+  "First, where does the count reach eighty? Three hundred twenty-five factorial has sixty-five plus thirteen plus two: exactly eighty zeros.": "First, where does the count reach 80? 325 factorial has 65 + 13 + 2: exactly 80 zeros.",
+  "Three hundred twenty-five over five is sixty-five, so sixty-five different counts show up from one to eighty.": "325 over 5 is 65, so 65 different counts show up from 1 to 80.",
+  "The count leaps from twenty-eight to thirty-one. Twenty-nine and thirty both vanish.": "The count leaps from 28 to 31: 29 and 30 both vanish.",
+  "The count leaps from fifty-nine to sixty-two. Sixty and sixty-one both vanish.": "The count leaps from 59 to 62: 60 and 61 both vanish.",
+  "Twenty-four factorial ends in four zeros, twenty-five factorial in six. The count jumps right over five!": "24 factorial ends in 4 zeros, 25 factorial in 6. The count jumps right over 5.",
+  "That's fifty-nine zeros. We're one step away from sixty!": "That's 59 zeros. We're one step away from 60."
+ }
+}

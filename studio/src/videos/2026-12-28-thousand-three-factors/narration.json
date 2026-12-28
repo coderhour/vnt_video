@@ -1,0 +1,120 @@
+{
+ "title": "Three Numbers Make 1000: How Many Ways? | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Two times five times one hundred makes one thousand.": "2 × 5 × 100 makes 1000.",
+  "Order doesn't matter: one times one times one thousand, in any order, is just one way.": "Order doesn't matter: 1 × 1 × 1000, in any order, is just one way.",
+  "Two times five times one hundred counts once, in any order.": "2 × 5 × 100 counts once, in any order.",
+  "One thousand is ten to the third. That's three twos times three fives.": "1000 is 10³. That's 3 twos times 3 fives.",
+  "If it takes one two, there are three ways. Then two, then one.": "If it takes 1 two, there are 3 ways. Then 2, then 1.",
+  "Four plus three plus two plus one makes ten.": "4 + 3 + 2 + 1 makes 10.",
+  "All three equal: ten times ten times ten. Only one order.": "All 3 equal: 10 × 10 × 10. Only one order.",
+  "If a had two twos, a squared would have four. But one thousand has only three.": "If a had 2 twos, a² would have 4. But 1000 has only 3.",
+  "So a has at most one two and at most one five. It's one, two, five or ten.": "So a has at most 1 two and at most 1 five. It's 1, 2, 5 or 10.",
+  "One hundred minus nine minus one leaves ninety.": "100 minus 9 minus 1 leaves 90.",
+  "Fifteen plus three plus one makes…": "15 plus 3 plus 1 makes…",
+  "If the smallest is one, the other two multiply to one thousand. That's eight ways.": "If the smallest is 1, the other two multiply to 1000. That's 8 ways.",
+  "If it's two, the others make five hundred, and neither can be one. That's five ways.": "If it's 2, the others make 500, and neither can be 1. That's 5 ways.",
+  "If it's four, there are two ways. If it's five, three ways. If it's ten, just one way.": "If it's 4, there are 2 ways. If it's 5, 3 ways. If it's 10, just 1 way.",
+  "Eight plus five plus two plus three plus one is nineteen. Same answer!": "8 + 5 + 2 + 3 + 1 is 19. Same answer!",
+  "Choice B, eighteen, forgets ten times ten times ten.": "Choice B, 18, forgets 10 × 10 × 10.",
+  "That's fifteen plus six plus one. But a, a, c is one product, not two.": "That's 15 + 6 + 1. But a, a, c is one product, not two.",
+  "Sharing two threes: three plus two plus one, six ways. The two fives also split in six ways.": "Sharing 2 threes: 3 + 2 + 1, 6 ways. The 2 fives also split in 6 ways.",
+  "So there are six times six, thirty-six ordered products.": "So there are 6 × 6 = 36 ordered products.",
+  "Eight gives none: the others make one hundred twenty-five, and one of them is always too small.": "8 gives none: the others make 125, and one of them is always too small.",
+  "Your turn! In how many ways can two hundred twenty-five be a product of three positive whole numbers?": "Your turn! In how many ways can 225 be a product of three positive whole numbers?"
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0, "lines": [
+   "Two times five times one hundred makes one thousand.",
+   "How many ways are there in all? Take a guess!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's the AMC 10-style puzzle.",
+   "In how many ways can one thousand be written as a product of three positive whole numbers?",
+   "Order doesn't matter: one times one times one thousand, in any order, is just one way.",
+   "Choice A: fifteen. B: eighteen. C: nineteen. D: twenty-two. E: one hundred."
+  ]},
+  {"id": "asked", "hold": 0.6, "lines": [
+   "Two times five times one hundred counts once, in any order.",
+   "Equal factors are fine, and so are ones."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-primes", "chapter": "Solution 1: count in order, then fix", "hold": 0.5, "lines": [
+   "Welcome back! First, let's break one thousand into primes.",
+   "One thousand is ten to the third. That's three twos times three fives.",
+   "Each factor takes some of the twos and some of the fives."
+  ]},
+  {"id": "sol1-twos", "hold": 0.6, "lines": [
+   "Let's share the three twos among three factors, in order.",
+   "If the first factor takes zero twos, the other two split three twos. That's four ways.",
+   "If it takes one two, there are three ways. Then two, then one.",
+   "Four plus three plus two plus one makes ten."
+  ]},
+  {"id": "sol1-ordered", "hold": 0.8, "lines": [
+   "The three fives split the same way, in ten ways.",
+   "Ten times ten gives one hundred ordered products."
+  ]},
+  {"id": "sol1-why6", "hold": 0.6, "lines": [
+   "Three different numbers can be lined up in six orders.",
+   "But one hundred over six isn't whole. Something else is going on!",
+   "Products with equal factors have fewer orders. Let's sort them by type."
+  ]},
+  {"id": "sol1-equal", "hold": 0.8, "lines": [
+   "All three equal: ten times ten times ten. Only one order.",
+   "Next, two factors equal: a times a times c. Here a squared must divide one thousand.",
+   "If a had two twos, a squared would have four. But one thousand has only three.",
+   "So a has at most one two and at most one five. It's one, two, five or ten.",
+   "Remove a equals ten, the all-equal case. That leaves three.",
+   "Each of these three has three orders, because c can sit in any of three spots."
+  ]},
+  {"id": "sol1-distinct", "hold": 1.0, "lines": [
+   "Three products times three orders is nine.",
+   "One hundred minus nine minus one leaves ninety.",
+   "Ninety over six is fifteen products with all different factors.",
+   "Fifteen plus three plus one makes…",
+   "Nineteen! Choice C."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: list by the smallest factor", "hold": 1.0, "lines": [
+   "One thousand is small enough to list, too. Let's go by the smallest factor.",
+   "If the smallest is one, the other two multiply to one thousand. That's eight ways.",
+   "If it's two, the others make five hundred, and neither can be one. That's five ways.",
+   "If it's four, there are two ways. If it's five, three ways. If it's ten, just one way.",
+   "Eight gives none: the others make one hundred twenty-five, and one of them is always too small.",
+   "Above ten, three factors multiply to more than one thousand. So the list is done.",
+   "Eight plus five plus two plus three plus one is nineteen. Same answer!",
+   "When would you pick this one? When the number is small. For a big one, count in order and fix."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice E, one hundred, counts every order separately. But order doesn't matter here.",
+   "Choice A, fifteen, counts only the products with three different factors.",
+   "Choice B, eighteen, forgets ten times ten times ten.",
+   "Choice D, twenty-two, is what you'd get if you counted each two-equal product twice.",
+   "That's fifteen plus six plus one. But a, a, c is one product, not two."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "hold": 0.5, "lines": [
+   "Your turn! In how many ways can two hundred twenty-five be a product of three positive whole numbers?",
+   "Same rules: order doesn't matter, and equal factors and ones are allowed."
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "The variant: the answer", "hold": 1.0, "lines": [
+   "Two hundred twenty-five is two threes times two fives.",
+   "Sharing two threes: three plus two plus one, six ways. The two fives also split in six ways.",
+   "So there are six times six, thirty-six ordered products.",
+   "Next, two factors equal: a is one, three, five or fifteen. Four products, three orders each.",
+   "All three equal? Two hundred twenty-five isn't a perfect cube, so there are none!",
+   "Thirty-six minus twelve is twenty-four. Over six, that's four with all different factors.",
+   "Four plus four makes eight ways!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2.0, "lines": [
+   "To undo the order, sort by how many factors match. Each type repeats its own number of times.",
+   "See you at the next one!"
+  ]}
+ ]
+}

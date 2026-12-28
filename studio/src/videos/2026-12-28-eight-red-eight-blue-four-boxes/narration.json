@@ -1,0 +1,107 @@
+{
+ "title": "8 Red, 8 Blue, 4 to a Box: How Many Ways? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+    "Eight red balls, eight blue balls, four boxes. How many ways can you fill them?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style puzzle. Eight identical red balls and eight identical blue balls.",
+    "They go into four different boxes, and each box holds exactly four balls.",
+    "In how many ways can this be done?",
+    "Thirty-five, eighty-five, ninety-one, one hundred twenty-five, or one hundred sixty-five?"
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "The reds all look alike, so only HOW MANY go in each box matters. Same for the blues.",
+    "But the boxes are different. A red in the first box is not the same as a red in the second.",
+    "Four boxes with four balls each makes sixteen balls. That's all of them, none left over."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-forced", "chapter": "Solution 1: work in pairs of boxes", "hold": 0.6, "lines": [
+    "Welcome back! Let's place the red balls first, and watch what happens.",
+    "Say the first box gets one red. It needs four balls, so it MUST get three blues.",
+    "Once the reds are placed, each box's blues are fixed: four, minus its reds.",
+    "Do we have the right number of blues? Sixteen spots minus eight reds leaves eight. Yes!",
+    "So we only count the ways to place the reds. But careful, there's a catch."
+  ]},
+  {"id": "sol1-limit", "hold": 0.6, "lines": [
+    "Could a box take five reds? Then it would need minus one blue. Impossible!",
+    "So each box gets zero to four reds, and the four amounts add up to eight."
+  ]},
+  {"id": "sol1-pair", "hold": 0.8, "lines": [
+    "Let's split the boxes into two pairs: a left pair and a right pair.",
+    "First question: how many ways can ONE pair hold a certain number of reds?",
+    "No reds: one way. One red: it's in the first box or the second. Two ways.",
+    "Two reds: zero and two, one and one, or two and zero. Three ways. Three reds: four ways.",
+    "Four reds: zero and four, up to four and zero. Five ways.",
+    "Five reds: now the limit bites! One and four, up to four and one. Only four ways.",
+    "Six reds: three ways. Seven reds: two ways. Eight reds: one way, four and four."
+  ]},
+  {"id": "sol1-join", "hold": 0.8, "lines": [
+    "Now join the pairs. If the left pair holds three reds, the right pair holds the other five.",
+    "Four ways on the left, and for EACH of those, four ways on the right. That's sixteen.",
+    "See the mirror? Our list reads the same backward, so left and right always match.",
+    "So multiply each count by itself: one, four, nine, sixteen, twenty-five, then back down.",
+    "One plus four plus nine plus sixteen is thirty. The other side makes thirty too.",
+    "Thirty plus twenty-five plus thirty makes…",
+    "Eighty-five ways! That's choice B."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: count all, remove the bad ones", "hold": 0.8, "lines": [
+    "Here's another way. First, forget the limit of four reds.",
+    "Line up eight reds and three dividers: eleven spots. Pick three spots for the dividers.",
+    "Eleven times ten times nine, over six, since the dividers look alike: one hundred sixty-five.",
+    "Now the bad ones. Put five reds in the first box, so it's over the limit. Three reds are left.",
+    "Those three can go in any of the four boxes. Three reds, three dividers: six spots.",
+    "Six choose three is twenty. So there are twenty bad ways for each box.",
+    "Two boxes can't both be over the limit. That takes ten reds, and we only have eight.",
+    "So four times twenty is eighty bad ways. One hundred sixty-five minus eighty leaves…",
+    "Eighty-five, again!",
+    "When would you pick this way? When the list would get too long to write."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+    "Now the traps. One hundred sixty-five forgets the limit: a box could hold eight reds and minus four blues.",
+    "One hundred twenty-five is what you'd get if you removed the bad ways for only two of the four boxes.",
+    "Ninety-one is what you'd get if you removed all eighty, then added back six, one for each pair of boxes.",
+    "But no two boxes can both be over the limit, so there's nothing to add back.",
+    "Thirty-five is what you'd get if you forgot the limit AND gave every box at least one red."
+  ]},
+  {"id": "variant", "chapter": "Your turn: six red, ten blue", "hold": 0.5, "lines": [
+    "Your turn! The same four boxes, but now six red balls and ten blue balls.",
+    "Each box still holds exactly four balls. In how many ways can this be done?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "Six red, ten blue: the answer", "hold": 0.8, "lines": [
+    "Welcome back! The reds decide again: each box gets zero to four, adding up to six.",
+    "With no limit: six reds, three dividers, nine spots. Nine choose three is eighty-four.",
+    "Now put five reds in one box. The last red can go in any of the four boxes: four bad ways.",
+    "Four boxes with four bad ways each makes sixteen bad ways.",
+    "Eighty-four minus sixteen leaves…",
+    "Sixty-eight ways!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+    "The big idea: when every box's total is fixed, place one color. The other color is forced.",
+    "Then check the limit: no box can hold more of one color than its total.",
+    "Two colors, but only one to count. You have got this!"
+  ]}
+ ],
+ "captions": {
+  "Ninety-one is what you'd get if you removed all eighty, then added back six, one for each pair of boxes.": "91 is what you'd get if you removed all 80, then added back 6, one for each pair of boxes.",
+  "Say the first box gets one red. It needs four balls, so it MUST get three blues.": "Say the first box gets 1 red. It needs 4 balls, so it MUST get 3 blues.",
+  "Could a box take five reds? Then it would need minus one blue. Impossible!": "Could a box take 5 reds? Then it would need −1 blue. Impossible!",
+  "So each box gets zero to four reds, and the four amounts add up to eight.": "So each box gets 0 to 4 reds, and the 4 amounts add up to 8.",
+  "No reds: one way. One red: it's in the first box or the second. Two ways.": "No reds: 1 way. 1 red: it's in the first box or the second. 2 ways.",
+  "Two reds: zero and two, one and one, or two and zero. Three ways. Three reds: four ways.": "2 reds: 0 and 2, 1 and 1, or 2 and 0. 3 ways. 3 reds: 4 ways.",
+  "Four reds: zero and four, up to four and zero. Five ways.": "4 reds: 0 and 4, up to 4 and 0. 5 ways.",
+  "Five reds: now the limit bites! One and four, up to four and one. Only four ways.": "5 reds: now the limit bites! 1 and 4, up to 4 and 1. Only 4 ways.",
+  "Six reds: three ways. Seven reds: two ways. Eight reds: one way, four and four.": "6 reds: 3 ways. 7 reds: 2 ways. 8 reds: 1 way, 4 and 4.",
+  "One plus four plus nine plus sixteen is thirty. The other side makes thirty too.": "1 plus 4 plus 9 plus 16 is 30. The other side makes 30 too.",
+  "Now the traps. One hundred sixty-five forgets the limit: a box could hold eight reds and minus four blues.": "Now the traps. 165 forgets the limit: a box could hold 8 reds and −4 blues.",
+  "Welcome back! The reds decide again: each box gets zero to four, adding up to six.": "Welcome back! The reds decide again: each box gets 0 to 4, adding up to 6."
+ }
+}

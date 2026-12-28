@@ -1,0 +1,183 @@
+{
+ "title": "When Does One Color Run Out? | AMC 10 Expected Value",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Choice A: eighty-six over fifteen. Choice B: six. Choice C: twenty-five over four.": "Choice A: 86/15. Choice B: 6. Choice C: 25/4.",
+  "Choice D: twenty-seven over four. Choice E: fifteen over two.": "Choice D: 27/4. Choice E: 15/2.",
+  "So the blue comes after all three reds with a chance of one over four.": "So the blue comes after all 3 reds with a chance of 1/4.",
+  "Five blues, at one over four each. On average, five over four blues are left.": "5 blues, at 1/4 each. On average, 5/4 blues are left.",
+  "This red and the five blues make six marbles. The red is last with a chance of one over six.": "This red and the 5 blues make 6 marbles. The red is last with a chance of 1/6.",
+  "Three reds, at one over six each. That's three over six, or one over two.": "3 reds, at 1/6 each. That's 3/6, or 1/2.",
+  "Five over four, plus one over two, is seven over four marbles left on average.": "5/4, plus 1/2, is 7/4 marbles left on average.",
+  "Drawn is eight minus left, and eight is thirty-two over four.": "Drawn is 8 minus left, and 8 is 32/4.",
+  "Thirty-two over four, minus seven over four, is twenty-five over four. Choice C!": "32/4, minus 7/4, is 25/4. Choice C!",
+  "The five blues fall into those gaps. In this row, the gaps hold zero, one, one and three.": "The 5 blues fall into those gaps. In this row, the gaps hold 0, 1, 1 and 3.",
+  "Five blues shared by four gaps: each gap gets five over four, on average.": "5 blues shared by 4 gaps: each gap gets 5/4, on average.",
+  "The blues left in the bag are the ones in the LAST gap. So that's five over four.": "The blues left in the bag are the ones in the LAST gap. So that's 5/4.",
+  "Three reds shared by six gaps: one over two each. The last gap holds the reds that are left.": "3 reds shared by 6 gaps: 1/2 each. The last gap holds the reds that are left.",
+  "Five over four, plus one over two, is seven over four again.": "5/4, plus 1/2, is 7/4 again.",
+  "Eight minus seven over four is twenty-five over four. Same answer!": "8 minus 7/4 is 25/4. Same answer!",
+  "Choice D, twenty-seven over four, is eight minus five over four. It forgets that reds can be left too.": "Choice D, 27/4, is 8 minus 5/4. It forgets that reds can be left too.",
+  "Choice E, fifteen over two, is eight minus one over two. It forgets the blues that can be left.": "Choice E, 15/2, is 8 minus 1/2. It forgets the blues that can be left.",
+  "So we never draw more than seven marbles, and fifteen over two is more than seven.": "So we never draw more than 7 marbles, and 15/2 is more than 7.",
+  "Choice B, six, is what you'd get using one over four for all eight marbles. That leaves two.": "Choice B, 6, is what you'd get using 1/4 for all 8 marbles. That leaves 2.",
+  "But a red has to wait for five blues, so its chance is only one over six.": "But a red has to wait for 5 blues, so its chance is only 1/6.",
+  "Choice A, eighty-six over fifteen, is what you'd get using one over three for blues and one over five for reds.": "Choice A, 86/15, is what you'd get using 1/3 for blues and 1/5 for reds.",
+  "One blue and two reds make three marbles. The blue is last with a chance of one over three.": "One blue and 2 reds make 3 marbles. The blue is last with a chance of 1/3.",
+  "Five blues, at one over three each: five over three blues are left on average.": "5 blues, at 1/3 each: 5/3 blues are left on average.",
+  "One red and five blues make six marbles. Two reds, at one over six each: one over three.": "One red and 5 blues make 6 marbles. 2 reds, at 1/6 each: 1/3.",
+  "Five over three, plus one over three, is two marbles left on average.": "5/3, plus 1/3, is 2 marbles left on average."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "lines": [
+    "Eight marbles in a bag. You draw until one color is all gone.",
+    "On average, how many draws does that take? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style puzzle. A bag holds three red and five blue marbles.",
+    "Marbles are drawn one at a time, at random, without putting any back.",
+    "We stop as soon as all the marbles of one color have been drawn.",
+    "What is the expected number of marbles drawn?",
+    "Choice A: eighty-six over fifteen. Choice B: six. Choice C: twenty-five over four.",
+    "Choice D: twenty-seven over four. Choice E: fifteen over two."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "Expected means the average, if we played this game many, many times.",
+    "Picture all eight marbles in a row, as if we kept drawing to the end.",
+    "The first color to be used up stops the game. We count the marbles drawn so far."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "sol1-plan",
+   "chapter": "Solution 1: marble by marble",
+   "lines": [
+    "Welcome back! Counting the draws is messy. So let's count the marbles LEFT in the bag.",
+    "Drawn plus left is always eight. If we know one average, we know the other.",
+    "Think of eight light bulbs, one per marble. A bulb is on if its marble is left at the stop.",
+    "The average number of bulbs on is each bulb's chance of being on, added up."
+   ]
+  },
+  {
+   "id": "sol1-blue",
+   "lines": [
+    "Start with one blue marble. When is it still in the bag at the stop?",
+    "Only when all three reds came out before it. The other blues don't matter.",
+    "Look at just this blue and the three reds. Each of the four is equally likely to come last.",
+    "So the blue comes after all three reds with a chance of one over four.",
+    "Five blues, at one over four each. On average, five over four blues are left."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "sol1-red",
+   "lines": [
+    "Now one red marble. It's left only when all five blues came out before it.",
+    "This red and the five blues make six marbles. The red is last with a chance of one over six.",
+    "Three reds, at one over six each. That's three over six, or one over two."
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "lines": [
+    "In any one game, only one color is left. But the average covers all the games, so we add both.",
+    "Five over four, plus one over two, is seven over four marbles left on average.",
+    "Drawn is eight minus left, and eight is thirty-two over four.",
+    "Thirty-two over four, minus seven over four, is twenty-five over four. Choice C!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "sol2-gaps",
+   "chapter": "Solution 2: fill the gaps",
+   "lines": [
+    "Here is another way: look at the gaps. Three reds in a row make four gaps, counting both ends.",
+    "The five blues fall into those gaps. In this row, the gaps hold zero, one, one and three.",
+    "Swap what's in two gaps, and you get a row that's just as likely. So no gap is special.",
+    "Five blues shared by four gaps: each gap gets five over four, on average.",
+    "The blues left in the bag are the ones in the LAST gap. So that's five over four."
+   ]
+  },
+  {
+   "id": "sol2-flip",
+   "lines": [
+    "Now flip it. The five blues make six gaps, and the three reds fall into those.",
+    "Three reds shared by six gaps: one over two each. The last gap holds the reds that are left.",
+    "Five over four, plus one over two, is seven over four again.",
+    "Eight minus seven over four is twenty-five over four. Same answer!",
+    "Pick this way when things of one kind are scattered among things of another kind."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice D, twenty-seven over four, is eight minus five over four. It forgets that reds can be left too.",
+    "Choice E, fifteen over two, is eight minus one over two. It forgets the blues that can be left.",
+    "It's also too big. After seven draws, only one marble is left, so the other color is used up.",
+    "So we never draw more than seven marbles, and fifteen over two is more than seven.",
+    "Choice B, six, is what you'd get using one over four for all eight marbles. That leaves two.",
+    "But a red has to wait for five blues, so its chance is only one over six.",
+    "Choice A, eighty-six over fifteen, is what you'd get using one over three for blues and one over five for reds.",
+    "That forgets to count the marble itself. One blue and three reds make four marbles, not three."
+   ],
+   "hold": 1
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Now the bag has two red and five blue marbles.",
+    "Same rule. What's the expected number of marbles drawn?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ],
+   "hold": 5
+  },
+  {
+   "id": "variant-answer",
+   "lines": [
+    "One blue and two reds make three marbles. The blue is last with a chance of one over three.",
+    "Five blues, at one over three each: five over three blues are left on average.",
+    "One red and five blues make six marbles. Two reds, at one over six each: one over three.",
+    "Five over three, plus one over three, is two marbles left on average.",
+    "Seven minus two is five. So five marbles are drawn, on average!"
+   ],
+   "hold": 1.5
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "lines": [
+    "To find an average count, add up each item's chance.",
+    "And if counting what's drawn is messy, count what's left. Then subtract from the total.",
+    "You have got this!"
+   ],
+   "hold": 2
+  }
+ ]
+}

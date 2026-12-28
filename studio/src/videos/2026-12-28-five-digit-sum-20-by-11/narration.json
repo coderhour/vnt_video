@@ -1,0 +1,198 @@
+{
+ "title": "Five Digits, Sum 20, Divisible by 11 | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0,
+   "lines": [
+    "There are ninety thousand five-digit numbers.",
+    "Just a few hundred of them meet both of today's tests. How many are there?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style question: how many five-digit numbers have digit sum twenty,",
+    "and are divisible by eleven?",
+    "Is it four hundred five, four hundred fifty, four hundred eighty-six, four hundred ninety-five, or five hundred forty?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Digit sum twenty means all five digits add up to exactly twenty.",
+    "The number must also be a multiple of eleven, and its first digit can't be zero."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: the eleven rule, then a table",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! First, the test for eleven. Number the places one to five, from the left.",
+    "Add the digits in the odd places: one, three and five. Then add the digits in the even places.",
+    "The number divides by eleven exactly when those two sums differ by zero, eleven, twenty-two, and so on.",
+    "It works because ten is eleven minus one, a hundred is ninety-nine plus one, and so on."
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "hold": 0.8,
+   "lines": [
+    "Now, the odd sum and the even sum together make twenty.",
+    "Say they differed by eleven. Then one sum would be odd and one even, so the total would be odd.",
+    "But twenty is even. So the difference can't be eleven.",
+    "And it can't reach twenty-two, since it's at most twenty. So it must be zero.",
+    "Two equal sums that make twenty: ten and ten. Just one case!",
+    "Example: fourteen thousand two hundred sixty-seven. Its odd places give ten, and its even places give ten."
+   ]
+  },
+  {
+   "id": "sol1-odd",
+   "hold": 0.6,
+   "lines": [
+    "Start with the odd places: three digits adding to ten, and the first can't be zero. Let's make a table.",
+    "First digit one: the other two add to nine. Zero and nine, up to nine and zero. Ten ways.",
+    "First digit two: the other two add to eight. Zero and eight, up to eight and zero. Nine ways.",
+    "Each time the first digit goes up by one, the row loses one way.",
+    "So eight, seven, and so on, down to two ways when the first digit is nine.",
+    "Ten plus nine plus eight, all the way down to two, makes fifty-four."
+   ]
+  },
+  {
+   "id": "sol1-even",
+   "hold": 0.6,
+   "lines": [
+    "Now the even places: two digits that add to ten.",
+    "Could one of them be zero? Then the other would be ten, and ten isn't a digit.",
+    "So it's one and nine, two and eight, all the way to nine and one. Nine ways."
+   ]
+  },
+  {
+   "id": "sol1-total",
+   "hold": 1.2,
+   "lines": [
+    "Any odd-place choice goes with any even-place choice, so multiply. Fifty-four times nine makes <short pause>",
+    "Four hundred eighty-six numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: dots and dividers",
+   "hold": 0.8,
+   "lines": [
+    "Here's a way to count the odd places without a table.",
+    "Line up ten dots for the total. The first digit needs at least one, so give it one dot now.",
+    "Nine dots are left. Drop in two dividers to share them among the three digits.",
+    "That's eleven spots, and the dividers take two of them.",
+    "Eleven choices, then ten, then halve it, since the dividers look alike: fifty-five.",
+    "Just one of those is bad: all nine dots go to the first digit, and it becomes ten.",
+    "Fifty-five minus one is fifty-four. Same as the table! Times nine makes four hundred eighty-six again.",
+    "When would you pick this one? When totals get big and tables get long."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, four hundred five, is what you'd get if every row of the table skipped its pair starting with zero.",
+    "Then the rows are nine, eight, down to one. They make forty-five, and forty-five times nine is four hundred five.",
+    "Choice B, four hundred fifty, is fifty times nine. That's what you'd get if the table lost its row of four.",
+    "Choice D, four hundred ninety-five, is fifty-five times nine. It lets the first digit be ten.",
+    "Choice E, five hundred forty, is fifty-four times ten. That's what you'd get with ten ways for the even places,",
+    "by counting zero with ten. But ten isn't a digit!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: digit sum eight",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! How many five-digit numbers have digit sum eight, and are divisible by eleven?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Digit sum eight: the answer",
+   "hold": 0.8,
+   "lines": [
+    "The two sums make eight, so they can't differ by eleven. They must be equal: four and four.",
+    "Odd places first. With first digit one, the other two add to three: four ways.",
+    "Then three ways, two ways and one way, as the first digit goes up to four. That's ten in all.",
+    "Even places add to four: zero and four, up to four and zero. Five ways. This time, zero is fine!",
+    "Ten times five makes <short pause>",
+    "Fifty numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: the eleven rule decides how the digit total splits between odd and even places.",
+    "Then count each set of places, keep the first digit away from zero, and multiply.",
+    "Keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Just a few hundred of them meet both of today's tests. How many are there?": "Just a few hundred of them meet both of today's tests. How many are there?",
+  "The big idea: the eleven rule decides how the digit total splits between odd and even places.": "The big idea: the rule for 11 decides how the digit total splits between odd and even places.",
+  "There are ninety thousand five-digit numbers.": "There are 90,000 five-digit numbers.",
+  "The number must also be a multiple of eleven, and its first digit can't be zero.": "The number must also be a multiple of 11, and its first digit can't be 0.",
+  "Welcome back! First, the test for eleven. Number the places one to five, from the left.": "Welcome back! First, the test for 11. Number the places 1 to 5, from the left.",
+  "The number divides by eleven exactly when those two sums differ by zero, eleven, twenty-two, and so on.": "The number divides by 11 exactly when those two sums differ by 0, 11, 22, and so on.",
+  "It works because ten is eleven minus one, a hundred is ninety-nine plus one, and so on.": "It works because 10 is 11 minus 1, 100 is 99 plus 1, and so on.",
+  "Say they differed by eleven. Then one sum would be odd and one even, so the total would be odd.": "Say they differed by 11. Then one sum would be odd and one even, so the total would be odd.",
+  "And it can't reach twenty-two, since it's at most twenty. So it must be zero.": "And it can't reach 22, since it's at most 20. So it must be 0.",
+  "Two equal sums that make twenty: ten and ten. Just one case!": "Two equal sums that make 20: 10 and 10. Just one case!",
+  "Example: fourteen thousand two hundred sixty-seven. Its odd places give ten, and its even places give ten.": "Example: 14,267. Its odd places give 1 + 2 + 7 = 10, and its even places give 4 + 6 = 10.",
+  "Start with the odd places: three digits adding to ten, and the first can't be zero. Let's make a table.": "Start with the odd places: 3 digits adding to 10, and the first can't be 0. Let's make a table.",
+  "First digit one: the other two add to nine. Zero and nine, up to nine and zero. Ten ways.": "First digit 1: the other two add to 9. 0 and 9, up to 9 and 0. 10 ways.",
+  "First digit two: the other two add to eight. Zero and eight, up to eight and zero. Nine ways.": "First digit 2: the other two add to 8. 0 and 8, up to 8 and 0. 9 ways.",
+  "Each time the first digit goes up by one, the row loses one way.": "Each time the first digit goes up by 1, the row loses 1 way.",
+  "Now the even places: two digits that add to ten.": "Now the even places: two digits that add to 10.",
+  "Could one of them be zero? Then the other would be ten, and ten isn't a digit.": "Could one of them be 0? Then the other would be 10, and 10 isn't a digit.",
+  "So it's one and nine, two and eight, all the way to nine and one. Nine ways.": "So it's 1 and 9, 2 and 8, all the way to 9 and 1. 9 ways.",
+  "Any odd-place choice goes with any even-place choice, so multiply. Fifty-four times nine makes <short pause>": "Any odd-place choice goes with any even-place choice, so multiply. 54 × 9 makes",
+  "Line up ten dots for the total. The first digit needs at least one, so give it one dot now.": "Line up 10 dots for the total. The first digit needs at least 1, so give it 1 dot now.",
+  "Nine dots are left. Drop in two dividers to share them among the three digits.": "9 dots are left. Drop in 2 dividers to share them among the 3 digits.",
+  "Eleven choices, then ten, then halve it, since the dividers look alike: fifty-five.": "11 choices, then 10, then halve it, since the dividers look alike: 11 × 10 ÷ 2 = 55.",
+  "Just one of those is bad: all nine dots go to the first digit, and it becomes ten.": "Just one of those is bad: all 9 dots go to the first digit, and it becomes 10.",
+  "Fifty-five minus one is fifty-four. Same as the table! Times nine makes four hundred eighty-six again.": "55 − 1 = 54. Same as the table! 54 × 9 makes 486 again.",
+  "Choice A, four hundred five, is what you'd get if every row of the table skipped its pair starting with zero.": "Choice A, 405, is what you'd get if every row of the table skipped its pair starting with 0.",
+  "Then the rows are nine, eight, down to one. They make forty-five, and forty-five times nine is four hundred five.": "Then the rows are 9, 8, down to 1. They make 45, and 45 × 9 = 405.",
+  "Choice B, four hundred fifty, is fifty times nine. That's what you'd get if the table lost its row of four.": "Choice B, 450, is 50 × 9. That's what you'd get if the table lost its row of 4.",
+  "Choice D, four hundred ninety-five, is fifty-five times nine. It lets the first digit be ten.": "Choice D, 495, is 55 × 9. It lets the first digit be 10.",
+  "Choice E, five hundred forty, is fifty-four times ten. That's what you'd get with ten ways for the even places,": "Choice E, 540, is 54 × 10. That's what you'd get with 10 ways for the even places,",
+  "by counting zero with ten. But ten isn't a digit!": "by counting 0 with 10. But 10 isn't a digit!",
+  "The two sums make eight, so they can't differ by eleven. They must be equal: four and four.": "The two sums make 8, so they can't differ by 11. They must be equal: 4 and 4.",
+  "Odd places first. With first digit one, the other two add to three: four ways.": "Odd places first. With first digit 1, the other two add to 3: 4 ways.",
+  "Then three ways, two ways and one way, as the first digit goes up to four. That's ten in all.": "Then 3 ways, 2 ways and 1 way, as the first digit goes up to 4. That's 10 in all.",
+  "Even places add to four: zero and four, up to four and zero. Five ways. This time, zero is fine!": "Even places add to 4: 0 and 4, up to 4 and 0. 5 ways. This time, 0 is fine!",
+  "Then count each set of places, keep the first digit away from zero, and multiply.": "Then count each set of places, keep the first digit away from 0, and multiply."
+ }
+}

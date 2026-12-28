@@ -1,0 +1,103 @@
+{
+ "title": "Seven Numbers, One Circle: How Many Ways? | AMC 10 Counting",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.4, "lines": [
+    "Color seven numbers by remainder, and just ONE circle pattern survives."
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "Here's the AMC 10-style question.",
+    "The numbers one to seven go around a circle, one on each of seven spots.",
+    "Arrangements that differ only by a rotation are the same.",
+    "How many arrangements have NO two neighbors whose sum is a multiple of three?",
+    "Choice A: twelve. Choice B: twenty-four. Choice C: forty-eight.",
+    "Choice D: seventy-two. Choice E: one hundred forty-four."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "Hi, I'm Vantee.",
+    "So every pair of neighbors must add up to a number that three does NOT divide.",
+    "Spin the whole circle, and it's the same placement. Flip it over, and it's a new one."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "colors", "chapter": "Solution 1: Color by remainder", "hold": 0.5, "lines": [
+    "Welcome back! Let's swap each number for its remainder when you divide by three.",
+    "Three and six leave zero. Let's color them gray.",
+    "One, four and seven leave one. They're green.",
+    "Two and five leave two. They're purple.",
+    "To test a sum for three, we only need to add the two remainders."
+  ]},
+  {"id": "rules", "hold": 0.8, "lines": [
+    "Gray plus gray is zero plus zero. That's a multiple of three, so it's banned.",
+    "Green plus purple is one plus two, which makes three. That one is banned too.",
+    "Green plus green makes two, purple plus purple makes four, and gray beside either is fine."
+  ]},
+  {"id": "runs", "hold": 0.8, "lines": [
+    "So the two grays can't touch. They cut the circle into two runs.",
+    "Inside a run, green and purple can't sit side by side, so each run is all one color.",
+    "Both colors need a home, so one run is all green, and the other is all purple.",
+    "That's three greens in one run, and two purples in the other."
+  ]},
+  {"id": "pin", "hold": 1.2, "lines": [
+    "Now let's count. Turns don't count as new, so pin the three at the top. Now it can't spin.",
+    "Clockwise from the three, either the green run comes first, or the purple run does. Two ways.",
+    "The six has to sit between the two runs, so its spot is already decided.",
+    "Then one, four and seven fill the green spots in three times two times one, six ways.",
+    "Two and five fill the purple spots in two ways.",
+    "Two times six times two is twenty-four.",
+    "The answer is B, twenty-four!"
+  ]},
+  {"id": "patterns", "chapter": "Solution 2: Pattern first", "hold": 0.5, "lines": [
+    "Here's a second way. Let's find the color pattern first, then fill in the numbers.",
+    "The run of three greens is easy to spot, so it works like a landmark. It stops the spinning.",
+    "Walk clockwise from it: gray, purple, purple, gray. Then we're back at the greens.",
+    "Nothing else fits. That's the one pattern from the start!"
+  ]},
+  {"id": "fill", "hold": 1.2, "lines": [
+    "Now fill it in. The three green numbers go in six ways.",
+    "The two purple numbers go in two ways, and the two gray numbers go in two ways.",
+    "Six times two times two is twenty-four again!",
+    "Pick this way when the pattern has a landmark that does the pinning for you."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+    "Choice C, forty-eight, is what you'd get by pinning the three, then also swapping it with the six.",
+    "But swap them, turn the three back to the top, and the runs just trade sides. We counted that.",
+    "Choice D, seventy-two, is what you'd get by letting the six sit anywhere.",
+    "After the three, you'd order three pieces: the six, the greens and the purples. That's six orders.",
+    "But in four of those orders, green touches purple. Only two orders work.",
+    "Choice E, one hundred forty-four, is what you'd get by making both of those mistakes.",
+    "Choice A, twelve, is what you'd get by treating mirror images as the same.",
+    "The question only says that about turns, and no placement here matches its own mirror."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "hold": 0.3, "lines": [
+    "Your turn! Put one to six around a circle, with the same rules. How many placements?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Pause and try it, then comment what you got!"
+  ]},
+  {"id": "variant-sol", "hold": 1.0, "lines": [
+    "Three and six are gray again, so they make two runs.",
+    "One and four are green, two and five are purple. So each run has two spots.",
+    "Pin the three at the top. The six must sit straight across, three steps away.",
+    "Choose which run is green: two ways. Then two ways for the greens, and two for the purples.",
+    "Two times two times two is eight!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 2.0, "lines": [
+    "Swap numbers for remainders, find the color pattern, then fill in the numbers.",
+    "And in a circle, pin one number first, so no turn gets counted twice.",
+    "Happy solving!"
+  ]}
+ ],
+ "captions": {
+  "How many arrangements have NO two neighbors whose sum is a multiple of three?": "How many arrangements have NO two neighbors whose sum is a multiple of 3?",
+  "The numbers one to seven go around a circle, one on each of seven spots.": "The numbers 1 to 7 go around a circle, one on each of 7 spots.",
+  "Three and six leave zero. Let's color them gray.": "3 and 6 leave 0. Let's color them gray.",
+  "One, four and seven leave one. They're green.": "1, 4 and 7 leave 1. They're green.",
+  "Gray plus gray is zero plus zero. That's a multiple of three, so it's banned.": "Gray plus gray is 0 plus 0. That's a multiple of 3, so it's banned.",
+  "Green plus purple is one plus two, which makes three. That one is banned too.": "Green plus purple is 1 plus 2, which makes 3. That one is banned too.",
+  "Your turn! Put one to six around a circle, with the same rules. How many placements?": "Your turn! Put 1 to 6 around a circle, with the same rules. How many placements?",
+  "One and four are green, two and five are purple. So each run has two spots.": "1 and 4 are green, 2 and 5 are purple. So each run has 2 spots."
+ }
+}

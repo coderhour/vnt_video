@@ -1,0 +1,198 @@
+{
+ "title": "1 to 7 Once Each, Divisible by 11 | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Zeke lines up tiles one to seven. Does eleven divide his number?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's today's AMC 10-style puzzle.",
+    "The digits one through seven are each used once to make a seven-digit number.",
+    "How many of these numbers are divisible by eleven?",
+    "Is it one hundred forty-four, two hundred eighty-eight, five hundred seventy-six, seven hundred twenty, or one thousand one hundred fifty-two?"
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Seven tiles can line up in seven times six times five, all the way down to one: five thousand forty orders."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-rule",
+   "chapter": "Solution 1: the eleven test",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Here's the eleven test. Add the digits in the first, third, fifth and seventh places.",
+    "Next, add the second, fourth and sixth places. Call them the four-tile team and the three-tile team.",
+    "Eleven divides the number exactly when the two team sums are equal, or differ by eleven, twenty-two, and so on.",
+    "Check Zeke's number. Five plus one plus six plus two is fourteen. Seven plus three plus four is fourteen too!"
+   ]
+  },
+  {
+   "id": "sol1-target",
+   "hold": 0.8,
+   "lines": [
+    "Is fourteen the only way? All seven tiles add up to twenty-eight, so the two team sums always add to twenty-eight.",
+    "The three-tile team has at least one plus two plus three, six, and at most five plus six plus seven, eighteen.",
+    "Six against twenty-two is a gap of sixteen, the biggest possible. So the gap is zero or eleven.",
+    "A gap of eleven fails. Numbers eleven apart are one odd, one even, so their total is odd. Twenty-eight is even!",
+    "So the gap is zero, and each team adds to half of twenty-eight: fourteen!"
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "hold": 0.6,
+   "lines": [
+    "Let's make a list of three-tile teams that add to fourteen. Write each team from small to big.",
+    "Smallest tile one: the other two add to thirteen. Only six and seven work.",
+    "Smallest tile two: the other two add to twelve, so five and seven. Smallest tile three: four and seven, or five and six.",
+    "Smallest tile four: the other two need ten, but five and five repeats. So that's four teams."
+   ]
+  },
+  {
+   "id": "sol1-orders",
+   "hold": 1.2,
+   "lines": [
+    "Take the team three, four, seven. It fills the second, fourth and sixth places in three times two times one, six orders.",
+    "The leftover four tiles fill the other four places in four times three times two times one, twenty-four orders.",
+    "Any order works, because shuffling inside a team keeps its sum. Six times twenty-four is one hundred forty-four.",
+    "Four teams, one hundred forty-four numbers each. So the answer is <short pause>",
+    "Five hundred seventy-six numbers!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: follow the seven",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way to find the teams: ask where the seven goes.",
+    "If seven is on the three-tile team, the other two add to seven: one and six, two and five, or three and four.",
+    "If seven is on the four-tile team, the other three add to seven. Only one, two and four do that.",
+    "Then the three-tile team is what's left: three, five and six. Three teams plus one makes four.",
+    "When would you pick this one? When the biggest tile leaves only a few ways to finish the sum."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one hundred forty-four, is one team's numbers. That's what you'd get if you stopped at Zeke's team.",
+    "Choice B, two hundred eighty-eight, is two teams' worth. That's what you'd get if your list found only two teams.",
+    "Choice D, seven hundred twenty, is what you'd get if you let four, five, five in as a fifth team.",
+    "Five teams times one hundred forty-four is seven hundred twenty. But there's only one tile with a five!",
+    "Choice E, one thousand one hundred fifty-two, is five hundred seventy-six doubled. That's what you'd get if you counted every split twice.",
+    "But a three-tile team can't fill four places. The teams can't trade, so each split counts once."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: tiles zero to six",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now the seven tiles are zero through six, each used once.",
+    "How many of these seven-digit numbers are divisible by eleven?",
+    "Careful: a seven-digit number can't start with zero."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Tiles zero to six: the answer",
+   "hold": 0.8,
+   "lines": [
+    "These tiles add up to twenty-one, an odd total. So the two teams can't be equal.",
+    "Zero plus one plus two is three, against eighteen. Four plus five plus six is fifteen, against six.",
+    "The four-tile team leads by fifteen at most, the other by nine. So the four-tile team leads by eleven.",
+    "Five and sixteen are eleven apart and add to twenty-one. So the three-tile team adds to five.",
+    "That team needs the zero tile, because one plus two plus three is already six.",
+    "Zero, one, four works, and so does zero, two, three. Two teams, each with one hundred forty-four orders.",
+    "Zero always sits in the second, fourth or sixth place, so it never comes first. Every order counts!",
+    "So the count is <short pause>",
+    "Two hundred eighty-eight numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "Big idea: the eleven test splits the digits into two teams, and their gap must be a multiple of eleven.",
+    "Find every gap the teams can reach, list the teams, then multiply by the orders.",
+    "Split your phone number's digits into two teams, and see if they balance. Keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "How many of these numbers are divisible by eleven?": "How many of these numbers are divisible by 11?",
+  "Seven tiles can line up in seven times six times five, all the way down to one: five thousand forty orders.": "7 tiles can line up in 7 times 6 times 5, all the way down to 1: 5,040 orders.",
+  "Welcome back! Here's the eleven test. Add the digits in the first, third, fifth and seventh places.": "Welcome back! Here's the 11 test. Add the digits in the 1st, 3rd, 5th and 7th places.",
+  "Next, add the second, fourth and sixth places. Call them the four-tile team and the three-tile team.": "Next, add the 2nd, 4th and 6th places. Call them the four-tile team and the three-tile team.",
+  "Eleven divides the number exactly when the two team sums are equal, or differ by eleven, twenty-two, and so on.": "11 divides the number exactly when the two team sums are equal, or differ by 11, 22, and so on.",
+  "Check Zeke's number. Five plus one plus six plus two is fourteen. Seven plus three plus four is fourteen too!": "Check Zeke's number. 5 + 1 + 6 + 2 = 14. 7 + 3 + 4 = 14 too!",
+  "Is fourteen the only way? All seven tiles add up to twenty-eight, so the two team sums always add to twenty-eight.": "Is 14 the only way? All 7 tiles add up to 28, so the two team sums always add to 28.",
+  "The three-tile team has at least one plus two plus three, six, and at most five plus six plus seven, eighteen.": "The three-tile team has at least 1 + 2 + 3 = 6, and at most 5 + 6 + 7 = 18.",
+  "Six against twenty-two is a gap of sixteen, the biggest possible. So the gap is zero or eleven.": "6 against 22 is a gap of 16, the biggest possible. So the gap is 0 or 11.",
+  "A gap of eleven fails. Numbers eleven apart are one odd, one even, so their total is odd. Twenty-eight is even!": "A gap of 11 fails. Numbers 11 apart are one odd, one even, so their total is odd. 28 is even!",
+  "So the gap is zero, and each team adds to half of twenty-eight: fourteen!": "So the gap is 0, and each team adds to half of 28: 14.",
+  "Let's make a list of three-tile teams that add to fourteen. Write each team from small to big.": "Let's make a list of three-tile teams that add to 14. Write each team from small to big.",
+  "Smallest tile one: the other two add to thirteen. Only six and seven work.": "Smallest tile 1: the other two add to 13. Only 6 and 7 work.",
+  "Smallest tile two: the other two add to twelve, so five and seven. Smallest tile three: four and seven, or five and six.": "Smallest tile 2: the other two add to 12, so 5 and 7. Smallest tile 3: 4 and 7, or 5 and 6.",
+  "Smallest tile four: the other two need ten, but five and five repeats. So that's four teams.": "Smallest tile 4: the other two need 10, but 5 and 5 repeats. So that's 4 teams.",
+  "Take the team three, four, seven. It fills the second, fourth and sixth places in three times two times one, six orders.": "Take the team 3, 4, 7. It fills the 2nd, 4th and 6th places in 3 × 2 × 1 = 6 orders.",
+  "The leftover four tiles fill the other four places in four times three times two times one, twenty-four orders.": "The leftover 4 tiles fill the other 4 places in 4 × 3 × 2 × 1 = 24 orders.",
+  "Any order works, because shuffling inside a team keeps its sum. Six times twenty-four is one hundred forty-four.": "Any order works, because shuffling inside a team keeps its sum. 6 × 24 = 144.",
+  "Four teams, one hundred forty-four numbers each. So the answer is <short pause>": "4 teams, 144 numbers each. So the answer is…",
+  "If seven is on the three-tile team, the other two add to seven: one and six, two and five, or three and four.": "If 7 is on the three-tile team, the other two add to 7: 1 and 6, 2 and 5, or 3 and 4.",
+  "If seven is on the four-tile team, the other three add to seven. Only one, two and four do that.": "If 7 is on the four-tile team, the other three add to 7. Only 1, 2 and 4 do that.",
+  "Then the three-tile team is what's left: three, five and six. Three teams plus one makes four.": "Then the three-tile team is what's left: 3, 5 and 6. 3 teams plus 1 makes 4.",
+  "Choice A, one hundred forty-four, is one team's numbers. That's what you'd get if you stopped at Zeke's team.": "Choice A, 144, is one team's numbers. That's what you'd get if you stopped at Zeke's team.",
+  "Choice B, two hundred eighty-eight, is two teams' worth. That's what you'd get if your list found only two teams.": "Choice B, 288, is two teams' worth. That's what you'd get if your list found only two teams.",
+  "How many of these seven-digit numbers are divisible by eleven?": "How many of these 7-digit numbers are divisible by 11?",
+  "Big idea: the eleven test splits the digits into two teams, and their gap must be a multiple of eleven.": "Big idea: the 11 test splits the digits into two teams, and their gap must be a multiple of 11.",
+  "Zeke lines up tiles one to seven. Does eleven divide his number?": "Zeke lines up tiles 1 to 7. Does 11 divide his number?",
+  "So the count is <short pause>": "So the count is…",
+  "The digits one through seven are each used once to make a seven-digit number.": "The digits 1 through 7 are each used once to make a 7-digit number.",
+  "Is it one hundred forty-four, two hundred eighty-eight, five hundred seventy-six, seven hundred twenty, or one thousand one hundred fifty-two?": "Is it 144, 288, 576, 720, or 1,152?",
+  "Choice D, seven hundred twenty, is what you'd get if you let four, five, five in as a fifth team.": "Choice D, 720, is what you'd get if you let 4, 5, 5 in as a fifth team.",
+  "Five teams times one hundred forty-four is seven hundred twenty. But there's only one tile with a five!": "5 teams × 144 = 720. But there's only one tile with a 5!",
+  "Choice E, one thousand one hundred fifty-two, is five hundred seventy-six doubled. That's what you'd get if you counted every split twice.": "Choice E, 1,152, is 576 doubled. That's what you'd get if you counted every split twice.",
+  "Your turn! Now the seven tiles are zero through six, each used once.": "Your turn! Now the 7 tiles are 0 through 6, each used once.",
+  "Careful: a seven-digit number can't start with zero.": "Careful: a 7-digit number can't start with 0.",
+  "These tiles add up to twenty-one, an odd total. So the two teams can't be equal.": "These tiles add up to 21, an odd total. So the two teams can't be equal.",
+  "Zero plus one plus two is three, against eighteen. Four plus five plus six is fifteen, against six.": "0 + 1 + 2 = 3, against 18. 4 + 5 + 6 = 15, against 6.",
+  "The four-tile team leads by fifteen at most, the other by nine. So the four-tile team leads by eleven.": "The four-tile team leads by 15 at most, the other by 9. So the four-tile team leads by 11.",
+  "Five and sixteen are eleven apart and add to twenty-one. So the three-tile team adds to five.": "5 and 16 are 11 apart and add to 21. So the three-tile team adds to 5.",
+  "That team needs the zero tile, because one plus two plus three is already six.": "That team needs the 0 tile, because 1 + 2 + 3 is already 6.",
+  "Zero, one, four works, and so does zero, two, three. Two teams, each with one hundred forty-four orders.": "0, 1, 4 works, and so does 0, 2, 3. Two teams, each with 144 orders.",
+  "Zero always sits in the second, fourth or sixth place, so it never comes first. Every order counts!": "0 always sits in the 2nd, 4th or 6th place, so it never comes first. Every order counts!",
+  "Two hundred eighty-eight numbers!": "288 numbers!"
+ }
+}

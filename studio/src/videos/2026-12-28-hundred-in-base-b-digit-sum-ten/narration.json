@@ -1,0 +1,182 @@
+{
+ "title": "When Do 100's Digits Add to 10? | AMC 10 Number Bases",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Here's the trick. A bundle of b is a group of b minus one, plus one extra.": "Here's the trick. A bundle of b is a group of b − 1, plus 1 extra.",
+  "Bigger places work too. b squared minus one is b minus one, times b plus one.": "Bigger places work too. b² − 1 is (b − 1) × (b + 1).",
+  "So every place is worth a multiple of b minus one, plus one.": "So every place is worth a multiple of b − 1, plus 1.",
+  "It works because ten, a hundred and a thousand are each a multiple of nine, plus one.": "It works because 10, 100 and 1000 are each a multiple of 9, plus 1.",
+  "A number and its base-b digit sum leave the same remainder when divided by b minus one.": "A number and its base-b digit sum leave the same remainder when divided by b − 1.",
+  "A digit three in a place means three copies, so three extra ones.": "A digit 3 in a place means 3 copies, so 3 extra ones.",
+  "Ten squared is one hundred. So from base eleven to base one hundred, there are exactly two digits.": "10² = 100. So from base 11 to base 100, there are exactly 2 digits.",
+  "Call them a and c. Then one hundred is a times b, plus c.": "Call them a and c. Then 100 is a × b + c.",
+  "Now subtract the digit sum, a plus c, which should be ten.": "Now subtract the digit sum, a + c, which should be 10.",
+  "The c cancels out. So ninety is a times b, minus a. That's a times b minus one.": "The c cancels out. So 90 is a × b − a. That's a × (b − 1).",
+  "So b minus one divides ninety, which is two times three times three times five.": "So b − 1 divides 90, which is 2 × 3 × 3 × 5.",
+  "Here b is at least eleven, so b minus one is at least ten. That leaves six divisors.": "Here b is at least 11, so b − 1 is at least 10. That leaves 6 divisors.",
+  "For each one, a is ninety divided by b minus one. Then c is ten minus a.": "For each one, a is 90 ÷ (b − 1). Then c is 10 − a.",
+  "Multiply by b again, and that one extra becomes b. So there's one extra once more.": "Multiply by b again, and that 1 extra becomes b. So there's 1 extra once more.",
+  "So one hundred is a multiple of b minus one, plus the digit sum. Again, b minus one must divide ninety.": "So 100 is a multiple of b − 1, plus the digit sum. Again, b − 1 must divide 90.",
+  "Now b minus one is at most nine. That gives bases two, three, four, six, seven and ten.": "Now b − 1 is at most 9. That gives bases 2, 3, 4, 6, 7 and 10.",
+  "In base b, use b minus one instead. It divides ninety, so all twelve candidates come in one list.": "In base b, use b − 1 instead. It divides 90, so all 12 candidates come in one list.",
+  "Hint: fifty minus six is forty-four, which is four times eleven.": "Hint: 50 − 6 is 44, which is 4 × 11.",
+  "One small one plus six big ones. The answer is <short pause> seven! That's choice B.": "1 small one plus 6 big ones. The answer is 7! That's choice B.",
+  "Base eleven gives nine and one. Base sixteen gives six and four. Base nineteen gives five and five.": "Base 11 gives 9 and 1. Base 16 gives 6 and 4. Base 19 gives 5 and 5.",
+  "Base thirty-one gives three and seven. Base forty-six gives two and eight. Base ninety-one gives one and nine.": "Base 31 gives 3 and 7. Base 46 gives 2 and 8. Base 91 gives 1 and 9.",
+  "Base two: one, one, zero, zero, one, zero, zero. The sum is three. No.": "Base 2: 1, 1, 0, 0, 1, 0, 0. The sum is 3. No.",
+  "Base three: one, zero, two, zero, one. Base four: one, two, one, zero. Both sums are four. No.": "Base 3: 1, 0, 2, 0, 1. Base 4: 1, 2, 1, 0. Both sums are 4. No.",
+  "Base seven: two, zero, two. That's four. Base ten: one, zero, zero. That's one. No.": "Base 7: 2, 0, 2. That's 4. Base 10: 1, 0, 0. That's 1. No.",
+  "But the rule is needed, not enough. Base ten gives one, zero, zero. That's only one!": "But the rule is needed, not enough. Base 10 gives 1, 0, 0. That's only 1!",
+  "Choice C, eight, is what you'd get if you also counted base ten, with digits ten and zero.": "Choice C, 8, is what you'd get if you also counted base 10, with digits 10 and 0.",
+  "Base two: one, one, zero, zero, one, zero. That's three. Base five: two, zero, zero. That's two. No.": "Base 2: 1, 1, 0, 0, 1, 0. That's 3. Base 5: 2, 0, 0. That's 2. No.",
+  "Choice D, ten, is the digit sum itself, not the number of bases.": "Choice D, 10, is the digit sum itself, not the number of bases."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "In base sixteen, the digits of one hundred add to ten.",
+    "Which other bases do that?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: for how many integers b, from two to one hundred,",
+    "do the digits of one hundred, written in base b, add up to ten?",
+    "Choice A: six. Choice B: seven. Choice C: eight. Choice D: ten. Choice E: twelve."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "In base b, each place is worth b times the place to its right. Every digit is less than b.",
+    "A digit can be big. In base twenty, fifteen is one single digit. We draw it in a box.",
+    "Our goal: count every base, from two to one hundred, where the digits of one hundred add up to ten."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-two",
+   "chapter": "Solution 1: sort by digit count",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! Let's sort the bases by how many digits one hundred gets.",
+    "Ten squared is one hundred. So from base eleven to base one hundred, there are exactly two digits.",
+    "Call them a and c. Then one hundred is a times b, plus c.",
+    "Now subtract the digit sum, a plus c, which should be ten.",
+    "The c cancels out. So ninety is a times b, minus a. That's a times b minus one."
+   ]
+  },
+  {
+   "id": "sol1-divisors",
+   "hold": 0.8,
+   "lines": [
+    "So b minus one divides ninety, which is two times three times three times five.",
+    "Its divisors: one, two, three, five, six, nine, ten, fifteen, eighteen, thirty, forty-five and ninety.",
+    "Here b is at least eleven, so b minus one is at least ten. That leaves six divisors.",
+    "For each one, a is ninety divided by b minus one. Then c is ten minus a.",
+    "Base eleven gives nine and one. Base sixteen gives six and four. Base nineteen gives five and five.",
+    "Base thirty-one gives three and seven. Base forty-six gives two and eight. Base ninety-one gives one and nine.",
+    "Every digit is less than its base. That's six bases so far!"
+   ]
+  },
+  {
+   "id": "sol1-small",
+   "hold": 0.8,
+   "lines": [
+    "Now the small bases, ten and below. Here one hundred has three digits or more.",
+    "Here's the trick. A bundle of b is a group of b minus one, plus one extra.",
+    "Bigger places work too. b squared minus one is b minus one, times b plus one.",
+    "Multiply by b again, and that one extra becomes b. So there's one extra once more.",
+    "So every place is worth a multiple of b minus one, plus one.",
+    "A digit three in a place means three copies, so three extra ones.",
+    "So one hundred is a multiple of b minus one, plus the digit sum. Again, b minus one must divide ninety.",
+    "Now b minus one is at most nine. That gives bases two, three, four, six, seven and ten.",
+    "Base two: one, one, zero, zero, one, zero, zero. The sum is three. No.",
+    "Base three: one, zero, two, zero, one. Base four: one, two, one, zero. Both sums are four. No.",
+    "Base six: two, four, four. That's ten. Yes!",
+    "Base seven: two, zero, two. That's four. Base ten: one, zero, zero. That's one. No.",
+    "One small one plus six big ones. The answer is <short pause> seven! That's choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the remainder rule",
+   "hold": 0.8,
+   "lines": [
+    "Here's a faster way. In base ten, you may know the trick called casting out nines.",
+    "Take two hundred forty-eight. Its digit sum is fourteen. Divide each by nine, and both leave five.",
+    "It works because ten, a hundred and a thousand are each a multiple of nine, plus one.",
+    "In base b, use b minus one instead. It divides ninety, so all twelve candidates come in one list.",
+    "But the rule is needed, not enough. Base ten gives one, zero, zero. That's only one!",
+    "Check all twelve, and exactly seven pass. Seven again!",
+    "When would you pick this way? When the base is unknown, but the digit sum is given."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.8,
+   "lines": [
+    "Choice A, six, is what you'd get if you only checked the two-digit bases. That misses base six!",
+    "Choice C, eight, is what you'd get if you also counted base ten, with digits ten and zero.",
+    "But ten isn't a digit in base ten. The digits there stop at nine!",
+    "Choice D, ten, is the digit sum itself, not the number of bases.",
+    "Choice E, twelve, counts every base on the list without checking the digit sums."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: 50",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! For how many bases b, from two to fifty, is the digit sum of fifty equal to six?",
+    "Hint: fifty minus six is forty-four, which is four times eleven."
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "50: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Forty-four has divisors one, two, four, eleven, twenty-two and forty-four. So test bases two, three, five, twelve, twenty-three and forty-five.",
+    "Base two: one, one, zero, zero, one, zero. That's three. Base five: two, zero, zero. That's two. No.",
+    "Base three: one, two, one, two. That's six. Yes!",
+    "Base twelve: four, two. Base twenty-three: two, four. Base forty-five: one, five. All make six!",
+    "So the answer is <short pause> four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 2.0,
+   "lines": [
+    "A number and its base-b digit sum leave the same remainder when divided by b minus one.",
+    "That gives a short list. Then check each base on it.",
+    "Keep exploring, and see you soon!"
+   ]
+  }
+ ]
+}

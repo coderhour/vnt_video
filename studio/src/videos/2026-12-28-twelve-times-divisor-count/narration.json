@@ -1,0 +1,179 @@
+{
+ "title": "One Number Is 12 × Its Divisor Count | AMC 10 Number Theory",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Twelve has six factors, so twelve is exactly two times its own factor count."
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Exactly one positive integer n equals twelve times the number of its positive divisors. What is n?",
+    "Choice A is one hundred forty-four, B is one hundred ninety-two, C is two hundred sixteen.",
+    "D is two hundred forty, and E is two hundred eighty-eight."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Divisor is another word for factor: it divides n with no remainder. One and n always count.",
+    "Flip the rule around: dividing n by twelve must give n's number of factors. That's our target."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-target",
+   "chapter": "Solution 1: factor pairs",
+   "hold": 0.5,
+   "lines": [
+    "Welcome back! First, give each choice a target: divide it by twelve.",
+    "One hundred forty-four needs twelve factors, one hundred ninety-two needs sixteen, and two hundred sixteen needs eighteen.",
+    "Two hundred forty needs twenty, and two hundred eighty-eight needs twenty-four.",
+    "Twenty is a nice round target, so let's test two hundred forty first. Solution two checks the rest."
+   ]
+  },
+  {
+   "id": "sol1-pairs",
+   "hold": 1.0,
+   "lines": [
+    "List factor pairs. One times two hundred forty, two times one hundred twenty, three times eighty, four times sixty.",
+    "Five times forty-eight. Six times forty. Eight times thirty. Ten times twenty-four.",
+    "Twelve times twenty. And fifteen times sixteen.",
+    "Seven, nine, eleven, thirteen and fourteen leave a remainder, so they're out.",
+    "Why stop at fifteen? Sixteen times sixteen is two hundred fifty-six, already more than two hundred forty.",
+    "So any factor above fifteen is the big partner in a pair we already have.",
+    "Ten pairs, two factors each: that's twenty factors. Its target was twenty!",
+    "Twelve times twenty is two hundred forty. Only one number works, so n is <short pause> two hundred forty, choice D!"
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: the factor recipe",
+   "hold": 0.8,
+   "lines": [
+    "Pair lists get long. The factor recipe is faster: break two hundred forty into primes.",
+    "That's four twos, a three and a five. Every factor is built from these.",
+    "How many twos does a factor use? Zero, one, two, three, or four. Five options.",
+    "The three is in or out: two options. Same for the five: two options.",
+    "Five times two times two is twenty factors. Same as before!",
+    "The recipe: add one to how many times each prime appears, then multiply.",
+    "Now the others. One hundred forty-four is four twos and two threes. Five times three: fifteen, not twelve.",
+    "One hundred ninety-two is six twos and a three. Seven times two: fourteen, not sixteen.",
+    "Two hundred sixteen is three twos and three threes. Four times four: sixteen, not eighteen.",
+    "Two hundred eighty-eight is five twos and two threes. Six times three: eighteen, not twenty-four.",
+    "Only two hundred forty hits its target. Use the recipe when numbers are big, or you have many to test."
+   ]
+  },
+  {
+   "id": "sol3",
+   "chapter": "Solution 3: find a ceiling",
+   "hold": 1.0,
+   "lines": [
+    "What if there were no choices? Then find a ceiling: a size that n can't pass.",
+    "Factors come in pairs. Two partners above root n multiply past n, so one is at most root n.",
+    "So there are at most root n pairs, and at most two root n factors.",
+    "Then n, twelve times its factor count, is at most twenty-four root n.",
+    "Divide both sides by root n: root n is at most twenty-four. So n is at most five hundred seventy-six.",
+    "That leaves forty-eight multiples of twelve for the recipe. Only two hundred forty hits its target!"
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Choice A, one hundred forty-four, is what you'd get by using twelve as the factor count: twelve times twelve.",
+    "Choice B, one hundred ninety-two, is what you'd get if you forgot that a factor can use zero twos.",
+    "Then the twos give four options, not five. Four times two times two is sixteen factors.",
+    "And twelve times sixteen is one hundred ninety-two. But odd factors, like fifteen, use no twos at all!",
+    "Choice C, two hundred sixteen, is what you'd get if you leave out the pair fifteen times sixteen.",
+    "Nine pairs make eighteen factors, and twelve times eighteen is two hundred sixteen.",
+    "Choice E, two hundred eighty-eight, is what you'd get if you kept listing up to the target, twenty.",
+    "Sixteen and twenty sneak in, but their partners, fifteen and twelve, were already counted.",
+    "Ten plus two makes twelve pairs, so twenty-four factors. Twelve times twenty-four is two hundred eighty-eight."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: ten times",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Exactly one positive integer equals TEN times its number of factors.",
+    "Is it one hundred twenty, one hundred sixty, one hundred eighty, two hundred, or two hundred forty?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Ten times: the answer",
+   "hold": 1.2,
+   "lines": [
+    "Targets first: divide by ten. You get twelve, sixteen, eighteen, twenty and twenty-four.",
+    "One hundred twenty is three twos, a three and a five. Four times two times two: sixteen, not twelve.",
+    "One hundred sixty is five twos and a five. Six times two: twelve, not sixteen.",
+    "Two hundred is three twos and two fives. Four times three: twelve, not twenty.",
+    "Two hundred forty has twenty factors, not twenty-four. One hundred eighty is two twos, two threes and a five.",
+    "Three times three times two is eighteen, and its target was eighteen. So it's <short pause> one hundred eighty!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 1.0,
+   "lines": [
+    "The big idea: turn the rule into a target.",
+    "Count factors with the recipe: add one to how many times each prime appears, then multiply.",
+    "Now go count the factors of your own age. Keep exploring!"
+   ]
+  }
+ ],
+ "captions": {
+  "Twelve has six factors, so twelve is exactly two times its own factor count.": "12 has 6 factors, so 12 is exactly 2 times its own factor count.",
+  "D is two hundred forty, and E is two hundred eighty-eight.": "D is 240, and E is 288.",
+  "Flip the rule around: dividing n by twelve must give n's number of factors. That's our target.": "Flip the rule around: dividing n by 12 must give n's number of factors. That's our target.",
+  "List factor pairs. One times two hundred forty, two times one hundred twenty, three times eighty, four times sixty.": "List factor pairs. 1 times 240, 2 times 120, 3 times 80, 4 times 60.",
+  "Five times forty-eight. Six times forty. Eight times thirty. Ten times twenty-four.": "5 times 48. 6 times 40. 8 times 30. 10 times 24.",
+  "Twelve times twenty. And fifteen times sixteen.": "12 times 20. And 15 times 16.",
+  "Seven, nine, eleven, thirteen and fourteen leave a remainder, so they're out.": "7, 9, 11, 13 and 14 leave a remainder, so they're out.",
+  "Why stop at fifteen? Sixteen times sixteen is two hundred fifty-six, already more than two hundred forty.": "Why stop at 15? 16 times 16 is 256, already more than 240.",
+  "So any factor above fifteen is the big partner in a pair we already have.": "So any factor above 15 is the big partner in a pair we already have.",
+  "Ten pairs, two factors each: that's twenty factors. Its target was twenty!": "10 pairs, 2 factors each: that's 20 factors. Its target was 20!",
+  "The three is in or out: two options. Same for the five: two options.": "The 3 is in or out: 2 options. Same for the 5: 2 options.",
+  "Five times two times two is twenty factors. Same as before!": "5 times 2 times 2 is 20 factors. Same as before!",
+  "Now the others. One hundred forty-four is four twos and two threes. Five times three: fifteen, not twelve.": "Now the others. 144 is 4 twos and 2 threes. 5 times 3: 15, not 12.",
+  "Two hundred sixteen is three twos and three threes. Four times four: sixteen, not eighteen.": "216 is 3 twos and 3 threes. 4 times 4: 16, not 18.",
+  "Two hundred eighty-eight is five twos and two threes. Six times three: eighteen, not twenty-four.": "288 is 5 twos and 2 threes. 6 times 3: 18, not 24.",
+  "Only two hundred forty hits its target. Use the recipe when numbers are big, or you have many to test.": "Only 240 hits its target. Use the recipe when numbers are big, or you have many to test.",
+  "Choice A, one hundred forty-four, is what you'd get by using twelve as the factor count: twelve times twelve.": "Choice A, 144, is what you'd get by using 12 as the factor count: 12 times 12.",
+  "Choice C, two hundred sixteen, is what you'd get if you leave out the pair fifteen times sixteen.": "Choice C, 216, is what you'd get if you leave out the pair 15 times 16.",
+  "Nine pairs make eighteen factors, and twelve times eighteen is two hundred sixteen.": "9 pairs make 18 factors, and 12 times 18 is 216.",
+  "Choice E, two hundred eighty-eight, is what you'd get if you kept listing up to the target, twenty.": "Choice E, 288, is what you'd get if you kept listing up to the target, 20.",
+  "Exactly one positive integer n equals twelve times the number of its positive divisors. What is n?": "Exactly one positive integer n equals 12 times the number of its positive divisors. What is n?",
+  "Twelve times twenty is two hundred forty. Only one number works, so n is <short pause> two hundred forty, choice D!": "12 times 20 is 240. Only one number works, so n is 240, choice D!",
+  "How many twos does a factor use? Zero, one, two, three, or four. Five options.": "How many twos does a factor use? 0, 1, 2, 3, or 4: 5 options.",
+  "Then the twos give four options, not five. Four times two times two is sixteen factors.": "Then the twos give 4 options, not five. 4 times 2 times 2 is 16 factors."
+ }
+}

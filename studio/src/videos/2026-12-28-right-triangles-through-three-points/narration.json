@@ -1,0 +1,106 @@
+{
+ "title": "Can You Count a Circle's Right Triangles? | AMC 10 Geometry",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Today's AMC 10-style circle goes through zero, zero; ten, zero; and zero, twenty-four.": "Today's AMC 10-style circle goes through (0, 0), (10, 0), and (0, 24).",
+  "Look at our three points. They make a right angle at zero, zero, where the axes meet.": "Look at our 3 points. They make a right angle at (0, 0), where the axes meet.",
+  "So the side from ten, zero to zero, twenty-four is a diameter. Its middle, five, twelve, is the center.": "So the side from (10, 0) to (0, 24) is a diameter. Its middle, (5, 12), is the center.",
+  "Go from the center to zero, zero. By Pythagoras, five squared plus twelve squared is one hundred sixty-nine.": "Go from the center to (0, 0). By Pythagoras, 5² plus 12² is 169.",
+  "We need a squared plus b squared to be one hundred sixty-nine. Try a from one to twelve.": "We need a² plus b² to be 169. Try a from 1 to 12.",
+  "It's equally far from zero, zero and ten, zero. So it's on the halfway line, x equals five.": "It's equally far from (0, 0) and (10, 0). So it's on the halfway line, x equals 5.",
+  "It's equally far from zero, zero and zero, twenty-four. So y equals twelve. Same center!": "It's equally far from (0, 0) and (0, 24). So y equals 12. Same center!",
+  "Your turn! Now the circle goes through zero, zero; eight, zero; and zero, fourteen.": "Your turn! Now the circle goes through (0, 0), (8, 0), and (0, 14).",
+  "The right angle is at zero, zero again. So the center is halfway: four across, seven up.": "The right angle is at (0, 0) again. So the center is halfway: 4 across, 7 up."
+ },
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0, "lines": [
+    "Three points are enough to pin down this whole circle.",
+    "So how many right triangles are hiding on it?"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style circle goes through zero, zero; ten, zero; and zero, twenty-four.",
+    "How many right triangles have all three corners at whole-number points on this circle?",
+    "Thirty-six, forty-eight, sixty, one hundred twenty, or two hundred twenty?"
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+    "Corners must sit on grid points exactly on the circle. Negative coordinates are fine too.",
+    "We count every right triangle made from those points."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-thales", "chapter": "Solution 1: the long side is a diameter", "hold": 0.5, "lines": [
+    "Welcome back! Take a right triangle with its three corners on a circle.",
+    "Add a fourth corner to make a rectangle. Its diagonals cross at their middles.",
+    "That crossing point is the same distance from all four corners. So it's the circle's center.",
+    "So the long side passes through the center. It's a diameter, every time!",
+    "It works backwards too. Take a diameter and any third point on the circle.",
+    "Draw a second diameter from that point. Equal lines crossing at their middles make a rectangle.",
+    "Every corner of a rectangle is a right angle. So the corner at our third point is too!"
+  ]},
+  {"id": "sol1-circle", "hold": 0.5, "lines": [
+    "Look at our three points. They make a right angle at zero, zero, where the axes meet.",
+    "So the side from ten, zero to zero, twenty-four is a diameter. Its middle, five, twelve, is the center.",
+    "Go from the center to zero, zero. By Pythagoras, five squared plus twelve squared is one hundred sixty-nine.",
+    "That's thirteen squared, so the radius is thirteen."
+  ]},
+  {"id": "sol1-points", "hold": 0.5, "lines": [
+    "Now, which grid points sit on the circle? Let's make a list.",
+    "The center is a grid point. So take whole-number steps from it: a across and b up.",
+    "We need a squared plus b squared to be one hundred sixty-nine. Try a from one to twelve.",
+    "Only two values work: five across with twelve up, and twelve across with five up.",
+    "Copy those two points into all four quarters around the center: eight points.",
+    "Add the four points thirteen steps straight across, up or down. That's twelve grid points in all."
+  ]},
+  {"id": "sol1-count", "hold": 1.0, "lines": [
+    "Every right triangle's long side is a diameter. So pair each point with its opposite point.",
+    "Each diameter uses two points. Twelve over two is six diameters.",
+    "For each diameter, the right-angle corner can be any of the other ten points.",
+    "A triangle has only one long side, so it comes from just one diameter. Nothing counts twice.",
+    "Six times ten is…",
+    "Sixty right triangles!"
+  ]},
+  {"id": "sol2-circle", "chapter": "Solution 2: halfway lines and corner count", "hold": 0.5, "lines": [
+    "Didn't spot the right angle? Here's another way to find the center.",
+    "It's equally far from zero, zero and ten, zero. So it's on the halfway line, x equals five.",
+    "It's equally far from zero, zero and zero, twenty-four. So y equals twelve. Same center!"
+  ]},
+  {"id": "sol2-corner", "hold": 1.0, "lines": [
+    "Now count from the right-angle corner instead. Pick any of the twelve points.",
+    "The other two corners must be the ends of a diameter that misses this point.",
+    "Six diameters, minus the one through this point, leaves five.",
+    "A triangle has only one right angle, so each one is counted once.",
+    "Twelve times five is sixty. Same answer!",
+    "When would you pick halfway lines? When the three given points don't make a right angle."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 0.8, "lines": [
+    "Choice D: one hundred twenty is twelve times ten.",
+    "That starts a diameter at each of its two ends, so every triangle is counted twice.",
+    "Choice E: two hundred twenty is every way to pick three points. Most have no right angle.",
+    "Choice B: forty-eight is what you'd get if you skipped right triangles with two equal sides.",
+    "Each diameter has two of those, so six times eight is forty-eight. But they count too!",
+    "Choice A: thirty-six is what you'd get from six times six. But each diameter has ten third corners."
+  ]},
+  {"id": "variant", "chapter": "Your turn: a variant", "lines": [
+    "Your turn! Now the circle goes through zero, zero; eight, zero; and zero, fourteen.",
+    "How many right triangles have all three corners at whole-number points on this circle?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+    "Comment your answer, then pause and give it a go!"
+  ]},
+  {"id": "variant-answer", "hold": 1.6, "lines": [
+    "The right angle is at zero, zero again. So the center is halfway: four across, seven up.",
+    "Four squared plus seven squared is sixty-five. So a squared plus b squared must be sixty-five.",
+    "In the top-right quarter, a can be one, four, seven or eight. Four quarters make sixteen points.",
+    "Sixty-five isn't a perfect square, so this time no points sit straight across, up or down.",
+    "That's eight diameters, each with fourteen third corners. Eight times fourteen: one hundred twelve!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 1.5, "lines": [
+    "A right triangle with its corners on a circle always has a diameter for its long side.",
+    "So find the center, list the grid points, then multiply diameters by third corners.",
+    "Keep exploring!"
+  ]}
+ ]
+}

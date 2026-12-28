@@ -1,0 +1,121 @@
+{
+ "title": "7-8-9 Triangle: Sum of the Three Corner Inradii | AMC 10-Style Level 4",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {"id": "intro", "chapter": "The question", "hold": 0.3, "lines": [
+   "Three straight snips, and a triangle with sides seven, eight and nine loses every corner!"
+  ]},
+  {"id": "question", "hold": 0.8, "lines": [
+   "Hi, I'm Vantee.",
+   "Here's an AMC 10-style puzzle. Three lines touch the triangle's inscribed circle.",
+   "There's one line parallel to each side, and each cuts off a small triangle at a corner.",
+   "What is the sum of the radii of the circles inscribed in the three small triangles?",
+   "Choice A, root five over three. Choice B, root five over two. Choice C, root five.",
+   "Choice D, two root five. Choice E, three root five."
+  ]},
+  {"id": "asked", "hold": 0.5, "lines": [
+   "So each corner gets its own little triangle, with its own little circle inside.",
+   "We add the three little radii.",
+   "Each cut line just touches the big circle, on the side facing its corner."
+  ]},
+  {"id": "try1", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause the video and give it a go!"
+  ]},
+  {"id": "sol1-pieces", "chapter": "Solution 1: tangent pieces", "hold": 0.8, "lines": [
+   "Welcome back! From any corner, the two tangent pieces to the big circle are equal.",
+   "The perimeter is twenty-four. Each corner's piece appears twice, so one of each makes half: twelve.",
+   "So each corner's piece is twelve minus the side across: five, four and three.",
+   "Check: five plus four is nine, five plus three is eight, four plus three is seven!"
+  ]},
+  {"id": "sol1-perimeter", "hold": 0.8, "lines": [
+   "Now walk around the small triangle at the top, across from side seven.",
+   "The cut line touches the big circle too. From each end of it, the two tangent pieces are equal.",
+   "Swap those pieces, and the small perimeter is just two corner pieces: two times five, ten!",
+   "The same trick gives the other corners two times four, eight, and two times three, six."
+  ]},
+  {"id": "sol1-scale", "hold": 1.0, "lines": [
+   "Each small triangle is a scaled copy of the big one: its cut line is parallel to a side.",
+   "Each scale is perimeter over perimeter: ten, eight and six, each over twenty-four.",
+   "Ten plus eight plus six is twenty-four. The three scales add up to exactly one!",
+   "Each radius shrinks by the scale of its triangle.",
+   "So the little radii add up to one big radius."
+  ]},
+  {"id": "sol1-radius", "hold": 1.2, "lines": [
+   "Now the big radius. By Heron's formula, the area is the square root of twelve times five times four times three.",
+   "That's the square root of seven hundred twenty, and seven hundred twenty is one hundred forty-four times five.",
+   "The root of one hundred forty-four is twelve, so the area is twelve root five.",
+   "Now join the big center to the corners: three new triangles, each as tall as the big radius.",
+   "So the area is also the radius times half the perimeter, twelve.",
+   "The little radii add up to the big radius: twelve root five over twelve, which is…",
+   "Root five! That's choice C."
+  ]},
+  {"id": "sol2", "chapter": "Solution 2: heights", "hold": 0.8, "lines": [
+   "Here's a second way, with heights. Stand the triangle on side seven.",
+   "Its height is two times the area, over seven: twenty-four root five over seven.",
+   "The cut line sits one diameter up: two root five, which is fourteen root five over seven.",
+   "That leaves ten root five over seven for the height of the top triangle.",
+   "Ten out of twenty-four is five over twelve, the same scale as before!",
+   "The other corners give four over twelve and three over twelve. Together, that's one again.",
+   "When would you pick this one? Heights suit one corner. For three, tangent pieces are quicker."
+  ]},
+  {"id": "traps", "chapter": "Common traps", "hold": 1.0, "lines": [
+   "Choice A, root five over three, is what you'd get if you averaged the three radii instead of adding them.",
+   "Choice B, root five over two, is what you'd get if you divided the area by twenty-four, the whole perimeter.",
+   "Choice D, two root five, is what you'd get if you added the three little diameters, not the radii.",
+   "Choice E, three root five, is what you'd get if every small triangle had the big circle's radius.",
+   "But each corner triangle is a shrunken copy, so its circle shrinks too."
+  ]},
+  {"id": "variant", "chapter": "Your turn: sides 9, 10, 11", "hold": 0.5, "lines": [
+   "Your turn! A triangle has sides nine, ten and eleven. Same three cut lines, same three corners.",
+   "What is the sum of the three little radii?"
+  ]},
+  {"id": "try2", "kind": "pause", "hold": 5, "lines": [
+   "Comment your answer, then pause and try it!"
+  ]},
+  {"id": "variant-answer", "chapter": "Sides 9, 10, 11: the answer", "hold": 1.2, "lines": [
+   "Nine plus ten plus eleven is thirty, so half the perimeter is fifteen.",
+   "Each corner's piece is fifteen minus the side across: six, five and four.",
+   "Heron gives the square root of fifteen times six times five times four.",
+   "That's the square root of one thousand eight hundred.",
+   "One thousand eight hundred is nine hundred times two, so the area is thirty root two.",
+   "The little radii add up to the big radius: thirty root two over fifteen, which is…",
+   "Two root two!"
+  ]},
+  {"id": "recap", "chapter": "Recap", "hold": 0.8, "lines": [
+   "The big idea: tangent pieces make corner perimeters add up to the whole, so scales add to one.",
+   "That works in EVERY triangle: the little radii always add up to the big radius.",
+   "Now draw your own triangle and snip its corners. See you at the next one!"
+  ]}
+ ],
+ "captions": {
+   "Choice A, root five over three. Choice B, root five over two. Choice C, root five.": "Choice A, √5/3. Choice B, √5/2. Choice C, √5.",
+   "Choice D, two root five. Choice E, three root five.": "Choice D, 2√5. Choice E, 3√5.",
+   "Check: five plus four is nine, five plus three is eight, four plus three is seven!": "Check: 5 + 4 is 9, 5 + 3 is 8, 4 + 3 is 7!",
+   "Swap those pieces, and the small perimeter is just two corner pieces: two times five, ten!": "Swap those pieces, and the small perimeter is just 2 corner pieces: 2 × 5 = 10!",
+   "The same trick gives the other corners two times four, eight, and two times three, six.": "The same trick gives the other corners 2 × 4 = 8 and 2 × 3 = 6.",
+   "Ten plus eight plus six is twenty-four. The three scales add up to exactly one!": "10 + 8 + 6 is 24. The 3 scales add up to exactly 1!",
+   "Now the big radius. By Heron's formula, the area is the square root of twelve times five times four times three.": "Now the big radius. By Heron's formula, the area is √(12 × 5 × 4 × 3).",
+   "That's the square root of seven hundred twenty, and seven hundred twenty is one hundred forty-four times five.": "That's √720, and 720 is 144 × 5.",
+   "The root of one hundred forty-four is twelve, so the area is twelve root five.": "√144 is 12, so the area is 12√5.",
+   "The little radii add up to the big radius: twelve root five over twelve, which is…": "The little radii add up to the big radius: 12√5/12, which is…",
+   "Root five! That's choice C.": "√5! That's choice C.",
+   "Its height is two times the area, over seven: twenty-four root five over seven.": "Its height is 2 times the area, over 7: 24√5/7.",
+   "The cut line sits one diameter up: two root five, which is fourteen root five over seven.": "The cut line sits one diameter up: 2√5, which is 14√5/7.",
+   "That leaves ten root five over seven for the height of the top triangle.": "That leaves 10√5/7 for the height of the top triangle.",
+   "Ten out of twenty-four is five over twelve, the same scale as before!": "10 out of 24 is 5/12, the same scale as before!",
+   "The other corners give four over twelve and three over twelve. Together, that's one again.": "The other corners give 4/12 and 3/12. Together, that's 1 again.",
+   "When would you pick this one? Heights suit one corner. For three, tangent pieces are quicker.": "When would you pick this one? Heights suit one corner. For three, tangent pieces are quicker.",
+   "Choice A, root five over three, is what you'd get if you averaged the three radii instead of adding them.": "Choice A, √5/3, is what you'd get if you averaged the 3 radii instead of adding them.",
+   "Choice B, root five over two, is what you'd get if you divided the area by twenty-four, the whole perimeter.": "Choice B, √5/2, is what you'd get if you divided the area by 24, the whole perimeter.",
+   "Choice D, two root five, is what you'd get if you added the three little diameters, not the radii.": "Choice D, 2√5, is what you'd get if you added the 3 little diameters, not the radii.",
+   "Choice E, three root five, is what you'd get if every small triangle had the big circle's radius.": "Choice E, 3√5, is what you'd get if every small triangle had the big circle's radius.",
+   "Nine plus ten plus eleven is thirty, so half the perimeter is fifteen.": "9 + 10 + 11 is 30, so half the perimeter is 15.",
+   "Heron gives the square root of fifteen times six times five times four.": "Heron gives √(15 × 6 × 5 × 4).",
+   "That's the square root of one thousand eight hundred.": "That's √1800.",
+   "One thousand eight hundred is nine hundred times two, so the area is thirty root two.": "1800 is 900 × 2, so the area is 30√2.",
+   "The little radii add up to the big radius: thirty root two over fifteen, which is…": "The little radii add up to the big radius: 30√2/15, which is…",
+   "Two root two!": "2√2!",
+   "The big idea: tangent pieces make corner perimeters add up to the whole, so scales add to one.": "The big idea: tangent pieces make corner perimeters add up to the whole, so scales add to 1."
+ }
+}

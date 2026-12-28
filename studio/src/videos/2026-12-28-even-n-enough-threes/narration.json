@@ -1,0 +1,226 @@
+{
+ "title": "How Many n! Hide Enough 3s? | AMC 10 Factorials",
+ "fps": 30,
+ "caption_digits": true,
+ "captions": {
+  "Guess first! Is twenty factorial divisible by three to the ninth power?": "Guess first! Is 20! divisible by 3⁹?",
+  "Here's the question. n factorial means one times two times three, all the way up to n.": "Here's the question. n! means 1 × 2 × 3, all the way up to n.",
+  "Take a positive even number n, up to five hundred. Cut it in half, and subtract one.": "Take a positive even number n, up to 500. Cut it in half, and subtract 1.",
+  "Raise three to that power. For how many n does the result divide n factorial?": "Raise 3 to that power. For how many n does the result divide n!?",
+  "The choices: six, fifteen, sixteen, twenty, or twenty-one.": "The choices: 6, 15, 16, 20, or 21.",
+  "A power of three divides n factorial when n factorial has at least that many threes in it.": "A power of 3 divides n! when n! has at least that many 3s in it.",
+  "In n factorial, every multiple of three gives one three. That's n over three, rounded down.": "In n!, every multiple of 3 gives one 3. That's n/3, rounded down.",
+  "Every multiple of nine gives one more. Then twenty-seven, eighty-one, and two hundred forty-three.": "Every multiple of 9 gives one more. Then 27, 81, and 243.",
+  "Call the total F. It's the number of threes in n factorial.": "Call the total F. It's the number of 3s in n!.",
+  "How many do we need? F must be at least half of n, minus one.": "How many do we need? F must be at least n/2 − 1.",
+  "Double both sides: two F must be at least n minus two.": "Double both sides: 2F must be at least n − 2.",
+  "So n minus two F can be at most two. That's our test!": "So n − 2F can be at most 2. That's our test!",
+  "Back to our guess, where n is twenty. Half of it, minus one, is nine. We need nine threes.": "Back to our guess, n = 20. Half of it, minus 1, is 9. We need nine 3s.",
+  "Minus two copies of n over three is the same as minus three copies, plus one copy back.": "−2 copies of n/3 is the same as −3 copies, plus one copy back.",
+  "Now pair them up. n, minus three copies of n over three, is the remainder of n divided by three.": "Now pair them up. n − 3 × (n/3 rounded down) is the remainder of n ÷ 3.",
+  "The next pair does the same to n over three. Every pair is a remainder!": "The next pair does the same to n/3. Every pair is a remainder!",
+  "So keep dividing by three, and add up the remainders. That sum is n minus two F.": "So keep dividing by 3, and add up the remainders. That sum is n − 2F.",
+  "Try n equals twenty. Twenty divided by three is six, remainder two. Six gives two, remainder zero.": "Try n = 20. 20 ÷ 3 = 6, remainder 2. 6 gives 2, remainder 0.",
+  "Two gives zero, remainder two. The remainders add to four. That's over two, so twenty fails.": "2 gives 0, remainder 2. The remainders add to 4. That's over 2, so 20 fails.",
+  "Now eighteen. Its remainders are zero, zero and two. They add to two, so eighteen works!": "Now 18. Its remainders are 0, 0 and 2. They add to 2, so 18 works!",
+  "The sum must be at most two. It can't be zero, because n isn't zero.": "The sum must be at most 2. It can't be 0, because n isn't 0.",
+  "Can it be one? No! n is even, and two F is even, so n minus two F is even too.": "Can it be 1? No! n is even, and 2F is even, so n − 2F is even too.",
+  "So the sum is exactly two. Either one remainder is two, or two remainders are one. The rest are zero.": "So the sum is exactly 2. Either one remainder is 2, or two remainders are 1. The rest are 0.",
+  "The remainders build n back up: they count ones, then threes, then nines, and so on.": "The remainders build n back up: they count 1s, then 3s, then 9s, and so on.",
+  "One remainder of two gives two times a power of three: two, six, eighteen, fifty-four.": "One remainder of 2 gives 2 × a power of 3: 2, 6, 18, 54.",
+  "Then one hundred sixty-two and four hundred eighty-six. The next one is too big, so that's six numbers.": "Then 162 and 486. The next one is too big, so that's 6 numbers.",
+  "Two remainders of one give two different powers of three, added together.": "Two remainders of 1 give two different powers of 3, added together.",
+  "Six powers fit, from one up to two hundred forty-three. Pick two: six times five, over two, is fifteen pairs.": "Six powers fit, from 1 up to 243. Pick two: (6 × 5) ÷ 2 = 15 pairs.",
+  "Even two hundred forty-three plus eighty-one fits. And odd plus odd is even, so all fifteen count!": "Even 243 + 81 fits. And odd + odd is even, so all 15 count!",
+  "Six plus fifteen is <short pause> twenty-one! Choice E.": "6 + 15 = 21! Choice E.",
+  "Here's a faster way. Pay n with coins worth one, three, nine, twenty-seven, eighty-one and two hundred forty-three.": "Here's a faster way. Pay n with coins worth 1, 3, 9, 27, 81 and 243.",
+  "Use the biggest coins first, so you never need three alike. Twenty is nine, nine, one and one. Four coins!": "Use the biggest coins first, so you never need three alike. 20 = 9 + 9 + 1 + 1. Four coins!",
+  "A nine coin adds three to n over three, and one to n over nine. That's four threes.": "A 9-coin adds 3 to n/3, and 1 to n/9. That's four 3s.",
+  "So F is n minus the number of coins, divided by two. And n minus two F is just the number of coins!": "So F = (n − coins) ÷ 2. And n − 2F is just the number of coins!",
+  "So we want at most two coins. One coin alone is odd, so an even n needs exactly two.": "So we want at most two coins. One coin alone is odd, so an even n needs exactly two.",
+  "Two of the same coin give six. Two different coins give fifteen. That's twenty-one again!": "Two of the same coin: 6. Two different coins: 15. That's 21 again!",
+  "Choice A, six, is what you'd get if you only counted two of the same coin.": "Choice A, 6, is what you'd get if you only counted two of the same coin.",
+  "Choice B, fifteen, is what you'd get if you only counted two different coins.": "Choice B, 15, is what you'd get if you only counted two different coins.",
+  "Choice C, sixteen, is what you'd get if you left two hundred forty-three out of the pairs. That's six plus ten.": "Choice C, 16, is what you'd get if you left 243 out of the pairs. That's 6 + 10.",
+  "Choice D, twenty, is what you'd get if you missed n equals two. But two one-coins make two!": "Choice D, 20, is what you'd get if you missed n = 2. But two 1-coins make 2!",
+  "Your turn! Same idea, new prime. This time n can be even or odd, from one to one thousand.": "Your turn! Same idea, new prime. This time n can be even or odd, from 1 to 1000.",
+  "For how many n does two to the power n minus one divide n factorial?": "For how many n does 2ⁿ⁻¹ divide n!?",
+  "Now F counts the twos in n factorial. We need at least n minus one, so n minus F is at most one.": "Now F counts the 2s in n!. We need at least n − 1, so n − F is at most 1.",
+  "The coins are one, two, four, eight, all the way up to five hundred twelve. At most one of each!": "The coins are 1, 2, 4, 8, all the way up to 512. At most one of each!",
+  "An eight coin adds four plus two plus one. That's seven twos, one less than its value.": "An 8-coin adds 4 + 2 + 1. That's seven 2s, one less than its value.",
+  "Every coin works like that, so n minus F is the number of coins. We need exactly one coin!": "Every coin works like that, so n − F is the number of coins. We need exactly one coin!",
+  "So n is a coin itself. From one to five hundred twelve, that's ten numbers!": "So n is a coin itself. From 1 to 512, that's 10 numbers!",
+  "Welcome back! Let's count the threes in n factorial.": "Welcome back! Let's count the 3s in n!.",
+  "Here F is six plus two. That's only eight, so twenty factorial doesn't make it!": "F = 6 + 2. That's only 8, so 20! doesn't make it!",
+  "Checking all two hundred fifty is slow. So let's regroup n minus two F.": "Checking all 250 is slow. So let's regroup n − 2F.",
+  "That's nine minus one, cut in half. Every coin works the same way!": "That's (9 − 1) ÷ 2. Every coin works the same way!",
+  "Big idea: pay n with the fewest coins. n minus the number of coins, over two, counts the threes in n factorial.": "Big idea: pay n with the fewest coins. (n − number of coins) ÷ 2 counts the 3s in n!."
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Guess first! Is twenty factorial divisible by three to the ninth power?"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.6,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Here's the question. n factorial means one times two times three, all the way up to n.",
+    "Take a positive even number n, up to five hundred. Cut it in half, and subtract one.",
+    "Raise three to that power. For how many n does the result divide n factorial?",
+    "The choices: six, fifteen, sixteen, twenty, or twenty-one."
+   ]
+  },
+  {
+   "id": "asked",
+   "lines": [
+    "A power of three divides n factorial when n factorial has at least that many threes in it."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-count",
+   "chapter": "Solution 1: count the threes",
+   "lines": [
+    "Welcome back! Let's count the threes in n factorial.",
+    "In n factorial, every multiple of three gives one three. That's n over three, rounded down.",
+    "Every multiple of nine gives one more. Then twenty-seven, eighty-one, and two hundred forty-three.",
+    "Call the total F. It's the number of threes in n factorial."
+   ]
+  },
+  {
+   "id": "sol1-test",
+   "lines": [
+    "How many do we need? F must be at least half of n, minus one.",
+    "Double both sides: two F must be at least n minus two.",
+    "So n minus two F can be at most two. That's our test!"
+   ]
+  },
+  {
+   "id": "sol1-twenty",
+   "hold": 0.8,
+   "lines": [
+    "Back to our guess, where n is twenty. Half of it, minus one, is nine. We need nine threes.",
+    "Here F is six plus two. That's only eight, so twenty factorial doesn't make it!"
+   ]
+  },
+  {
+   "id": "sol1-split",
+   "lines": [
+    "Checking all two hundred fifty is slow. So let's regroup n minus two F.",
+    "Minus two copies of n over three is the same as minus three copies, plus one copy back.",
+    "Now pair them up. n, minus three copies of n over three, is the remainder of n divided by three.",
+    "The next pair does the same to n over three. Every pair is a remainder!",
+    "So keep dividing by three, and add up the remainders. That sum is n minus two F."
+   ]
+  },
+  {
+   "id": "sol1-ladder",
+   "hold": 0.6,
+   "lines": [
+    "Try n equals twenty. Twenty divided by three is six, remainder two. Six gives two, remainder zero.",
+    "Two gives zero, remainder two. The remainders add to four. That's over two, so twenty fails.",
+    "Now eighteen. Its remainders are zero, zero and two. They add to two, so eighteen works!"
+   ]
+  },
+  {
+   "id": "sol1-exactly",
+   "lines": [
+    "The sum must be at most two. It can't be zero, because n isn't zero.",
+    "Can it be one? No! n is even, and two F is even, so n minus two F is even too."
+   ]
+  },
+  {
+   "id": "sol1-list",
+   "lines": [
+    "So the sum is exactly two. Either one remainder is two, or two remainders are one. The rest are zero.",
+    "The remainders build n back up: they count ones, then threes, then nines, and so on.",
+    "One remainder of two gives two times a power of three: two, six, eighteen, fifty-four.",
+    "Then one hundred sixty-two and four hundred eighty-six. The next one is too big, so that's six numbers.",
+    "Two remainders of one give two different powers of three, added together.",
+    "Six powers fit, from one up to two hundred forty-three. Pick two: six times five, over two, is fifteen pairs.",
+    "Even two hundred forty-three plus eighty-one fits. And odd plus odd is even, so all fifteen count!"
+   ]
+  },
+  {
+   "id": "sol1-reveal",
+   "hold": 1.2,
+   "lines": [
+    "Six plus fifteen is <short pause> twenty-one! Choice E."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: pay with coins",
+   "lines": [
+    "Here's a faster way. Pay n with coins worth one, three, nine, twenty-seven, eighty-one and two hundred forty-three.",
+    "Use the biggest coins first, so you never need three alike. Twenty is nine, nine, one and one. Four coins!",
+    "A nine coin adds three to n over three, and one to n over nine. That's four threes.",
+    "That's nine minus one, cut in half. Every coin works the same way!",
+    "So F is n minus the number of coins, divided by two. And n minus two F is just the number of coins!",
+    "So we want at most two coins. One coin alone is odd, so an even n needs exactly two.",
+    "Two of the same coin give six. Two different coins give fifteen. That's twenty-one again!",
+    "When would you pick this one? When a prime meets a factorial, pay n in coins of that prime."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "lines": [
+    "Choice A, six, is what you'd get if you only counted two of the same coin.",
+    "Choice B, fifteen, is what you'd get if you only counted two different coins.",
+    "Choice C, sixteen, is what you'd get if you left two hundred forty-three out of the pairs. That's six plus ten.",
+    "Choice D, twenty, is what you'd get if you missed n equals two. But two one-coins make two!"
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: a variant",
+   "lines": [
+    "Your turn! Same idea, new prime. This time n can be even or odd, from one to one thousand.",
+    "For how many n does two to the power n minus one divide n factorial?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video, and go for it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "The variant: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Now F counts the twos in n factorial. We need at least n minus one, so n minus F is at most one.",
+    "The coins are one, two, four, eight, all the way up to five hundred twelve. At most one of each!",
+    "An eight coin adds four plus two plus one. That's seven twos, one less than its value.",
+    "Every coin works like that, so n minus F is the number of coins. We need exactly one coin!",
+    "So n is a coin itself. From one to five hundred twelve, that's ten numbers!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 3,
+   "lines": [
+    "Big idea: pay n with the fewest coins. n minus the number of coins, over two, counts the threes in n factorial.",
+    "Keep that pencil moving!"
+   ]
+  }
+ ]
+}

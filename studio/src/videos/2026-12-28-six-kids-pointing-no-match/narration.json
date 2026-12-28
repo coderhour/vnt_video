@@ -1,0 +1,190 @@
+{
+ "title": "Six Kids Point at Random: No Matching Pair? | AMC 10-Style Level 5",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The question",
+   "hold": 0.3,
+   "lines": [
+    "Six children each point at one of the others. Will any two point at each other? Guess now!"
+   ]
+  },
+  {
+   "id": "question",
+   "hold": 0.8,
+   "lines": [
+    "Hi, I'm Vantee.",
+    "Today's AMC 10-style puzzle: six children stand in a circle.",
+    "Each child points at one of the other five, chosen at random, with all choices independent.",
+    "What is the probability that no two children point at each other?",
+    "The choices: two over five, one thousand four hundred seventy-two over three thousand one hundred twenty-five, fifty-nine over one hundred twenty-five, one over two, or three over five."
+   ]
+  },
+  {
+   "id": "asked",
+   "hold": 0.5,
+   "lines": [
+    "Let's draw each choice as an arrow. Every child has exactly one arrow.",
+    "If two children point at each other, let's call it a match. We want NO match anywhere."
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause the video and give it a go!"
+   ]
+  },
+  {
+   "id": "sol1-pair",
+   "chapter": "Solution 1: add, fix, flip",
+   "hold": 0.6,
+   "lines": [
+    "Welcome back! Our strategy: find the chance of at least one match, then flip it.",
+    "Take Ava and Ben. They match if Ava points at Ben, AND Ben points at Ava.",
+    "Each of those has chance one over five. One over five times one over five is one over twenty-five.",
+    "Six children times five partners is thirty, but that counts each pair twice. So, fifteen pairs.",
+    "Add them up: fifteen times one over twenty-five is fifteen over twenty-five."
+   ]
+  },
+  {
+   "id": "sol1-double",
+   "hold": 0.8,
+   "lines": [
+    "But wait! Some outcomes got counted twice.",
+    "If Ava and Ben match, AND Cal and Dot match, we added that outcome once for each pair.",
+    "Can Ava match with Ben AND with Cal? She would need to point at two children. Impossible!",
+    "So a double match needs four different children. Choose one pair: fifteen ways.",
+    "The four children left make six pairs. Fifteen times six is ninety.",
+    "Either pair could be chosen first, so that's each double match twice. Half of ninety: forty-five.",
+    "Each has chance one over twenty-five times one over twenty-five. Take away forty-five over six hundred twenty-five."
+   ]
+  },
+  {
+   "id": "sol1-triple",
+   "hold": 0.8,
+   "lines": [
+    "Not done yet! Six children can make THREE matches at once.",
+    "We added that outcome three times, once for each match.",
+    "Its three matches also make three double matches, so we took it away three times. Now it counts zero times!",
+    "It should count once, so add it back. Ava has five partners, then the next child has three: fifteen ways.",
+    "All six arrows must be right, so add fifteen over fifteen thousand six hundred twenty-five."
+   ]
+  },
+  {
+   "id": "sol1-answer",
+   "hold": 1.2,
+   "lines": [
+    "Let's put all three over three thousand one hundred twenty-five.",
+    "On top: one thousand eight hundred seventy-five, minus two hundred twenty-five, plus three, is one thousand six hundred fifty-three.",
+    "That's the chance of at least one match. We want no match, so take it away from one: <short pause>",
+    "One thousand four hundred seventy-two over three thousand one hundred twenty-five! Choice B."
+   ]
+  },
+  {
+   "id": "sol2",
+   "chapter": "Solution 2: count every outcome",
+   "hold": 1.0,
+   "lines": [
+    "Here's another way: count outcomes. Six children, five choices each: five to the sixth is fifteen thousand six hundred twenty-five.",
+    "Three matches: fifteen ways to pair everyone up, and every arrow is set. Fifteen outcomes.",
+    "Exactly two matches: forty-five ways to choose them. The last two children have twenty-five outcomes.",
+    "One of those makes a third match, so keep twenty-four. Forty-five times twenty-four is one thousand eighty.",
+    "Exactly one match, say Ava and Ben. The other four children have five choices each: six hundred twenty-five.",
+    "Throw out new matches: six pairs, times twenty-five for the other two children, is one hundred fifty.",
+    "That throws out three double matches twice, so put three back. We keep four hundred seventy-eight.",
+    "Any of the fifteen pairs could be the match. Fifteen times four hundred seventy-eight is seven thousand one hundred seventy.",
+    "In total, eight thousand two hundred sixty-five outcomes have a match. That leaves seven thousand three hundred sixty with none.",
+    "Divide the top and bottom by five: one thousand four hundred seventy-two over three thousand one hundred twenty-five. Same answer!",
+    "When would you pick this way? When there are only a few cases, or to double-check."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 1.0,
+   "lines": [
+    "Now the traps. Choice E, three over five, is fifteen over twenty-five: just our first sum.",
+    "It never fixes the overlaps, and it's about getting a match, not avoiding one.",
+    "Choice A, two over five, is one minus three over five. It flips, but it never fixes the overlaps.",
+    "Choice C, fifty-nine over one hundred twenty-five, fixes the double matches but forgets the triple ones.",
+    "Choice D, one over two, is what a fifty-fifty guess gives. But match and no match aren't equally likely."
+   ]
+  },
+  {
+   "id": "variant",
+   "chapter": "Your turn: only neighbors",
+   "hold": 0.5,
+   "lines": [
+    "Your turn! Now each child points at one of the two children right beside them, at random.",
+    "What is the probability that no two of the six point at each other?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Comment your answer, then pause and try it!"
+   ]
+  },
+  {
+   "id": "variant-answer",
+   "chapter": "Only neighbors: the answer",
+   "hold": 1.0,
+   "lines": [
+    "Only six pairs can match now, each with chance one over four. Six times one over four is six over four.",
+    "That's more than one, so there must be overlaps! Two of the six pairs can be chosen in fifteen ways.",
+    "Six of those share a child, so nine are left. Take away nine over sixteen.",
+    "Three matches can happen in two ways, so add two over sixty-four. That makes sixty-two over sixty-four.",
+    "Flip it: two over sixty-four, which is one over thirty-two!",
+    "Check it: with no match, everyone points the same way around. That's two outcomes out of sixty-four!"
+   ]
+  },
+  {
+   "id": "recap",
+   "chapter": "Recap",
+   "hold": 0.8,
+   "lines": [
+    "The big idea: add the single matches, take away the doubles, then add back the triples.",
+    "And check which overlaps can really happen. Matches that share a child never happen together.",
+    "When a question asks for none, try finding at least one, then flip it. Happy solving!"
+   ]
+  }
+ ],
+ "captions": {
+  "The choices: two over five, one thousand four hundred seventy-two over three thousand one hundred twenty-five, fifty-nine over one hundred twenty-five, one over two, or three over five.": "The choices: 2/5, 1472/3125, 59/125, 1/2, or 3/5.",
+  "Each of those has chance one over five. One over five times one over five is one over twenty-five.": "Each of those has chance 1/5. 1/5 × 1/5 = 1/25.",
+  "Six children times five partners is thirty, but that counts each pair twice. So, fifteen pairs.": "6 children × 5 partners = 30, but that counts each pair twice. So, 15 pairs.",
+  "Add them up: fifteen times one over twenty-five is fifteen over twenty-five.": "Add them up: 15 × 1/25 = 15/25.",
+  "The four children left make six pairs. Fifteen times six is ninety.": "The 4 children left make 6 pairs. 15 × 6 = 90.",
+  "Each has chance one over twenty-five times one over twenty-five. Take away forty-five over six hundred twenty-five.": "Each has chance 1/25 × 1/25. Take away 45/625.",
+  "All six arrows must be right, so add fifteen over fifteen thousand six hundred twenty-five.": "All 6 arrows must be right, so add 15/15625.",
+  "Let's put all three over three thousand one hundred twenty-five.": "Let's put all three over 3125.",
+  "On top: one thousand eight hundred seventy-five, minus two hundred twenty-five, plus three, is one thousand six hundred fifty-three.": "On top: 1875 − 225 + 3 = 1653.",
+  "That's the chance of at least one match. We want no match, so take it away from one: <short pause>": "That's the chance of at least one match. We want no match, so take it away from 1:",
+  "One thousand four hundred seventy-two over three thousand one hundred twenty-five! Choice B.": "1472/3125! Choice B.",
+  "Here's another way: count outcomes. Six children, five choices each: five to the sixth is fifteen thousand six hundred twenty-five.": "Here's another way: count outcomes. 6 children, 5 choices each: 5⁶ = 15625.",
+  "One of those makes a third match, so keep twenty-four. Forty-five times twenty-four is one thousand eighty.": "One of those makes a third match, so keep 24. 45 × 24 = 1080.",
+  "Exactly one match, say Ava and Ben. The other four children have five choices each: six hundred twenty-five.": "Exactly one match, say Ava and Ben. The other 4 children have 5 choices each: 625.",
+  "Throw out new matches: six pairs, times twenty-five for the other two children, is one hundred fifty.": "Throw out new matches: 6 pairs × 25 for the other two children = 150.",
+  "That throws out three double matches twice, so put three back. We keep four hundred seventy-eight.": "That throws out 3 double matches twice, so put 3 back. We keep 478.",
+  "Any of the fifteen pairs could be the match. Fifteen times four hundred seventy-eight is seven thousand one hundred seventy.": "Any of the 15 pairs could be the match. 15 × 478 = 7170.",
+  "In total, eight thousand two hundred sixty-five outcomes have a match. That leaves seven thousand three hundred sixty with none.": "In total, 8265 outcomes have a match. That leaves 7360 with none.",
+  "Divide the top and bottom by five: one thousand four hundred seventy-two over three thousand one hundred twenty-five. Same answer!": "Divide the top and bottom by 5: 1472/3125. Same answer!",
+  "Now the traps. Choice E, three over five, is fifteen over twenty-five: just our first sum.": "Now the traps. Choice E, 3/5, is 15/25: just our first sum.",
+  "Choice A, two over five, is one minus three over five. It flips, but it never fixes the overlaps.": "Choice A, 2/5, is 1 − 3/5. It flips, but it never fixes the overlaps.",
+  "Choice C, fifty-nine over one hundred twenty-five, fixes the double matches but forgets the triple ones.": "Choice C, 59/125, fixes the double matches but forgets the triple ones.",
+  "Choice D, one over two, is what a fifty-fifty guess gives. But match and no match aren't equally likely.": "Choice D, 1/2, is what a 50-50 guess gives. But match and no match aren't equally likely.",
+  "Only six pairs can match now, each with chance one over four. Six times one over four is six over four.": "Only 6 pairs can match now, each with chance 1/4. 6 × 1/4 = 6/4.",
+  "That's more than one, so there must be overlaps! Two of the six pairs can be chosen in fifteen ways.": "That's more than 1, so there must be overlaps! Two of the 6 pairs: 15 ways.",
+  "Six of those share a child, so nine are left. Take away nine over sixteen.": "6 of those share a child, so 9 are left. Take away 9/16.",
+  "Three matches can happen in two ways, so add two over sixty-four. That makes sixty-two over sixty-four.": "Three matches can happen in 2 ways, so add 2/64. That makes 62/64.",
+  "Flip it: two over sixty-four, which is one over thirty-two!": "Flip it: 2/64, which is 1/32!",
+  "Check it: with no match, everyone points the same way around. That's two outcomes out of sixty-four!": "Check it: with no match, everyone points the same way around. That's 2 outcomes out of 64!",
+  "When a question asks for none, try finding at least one, then flip it. Happy solving!": "When a question asks for \"none\", try finding \"at least one\", then flip it. Happy solving!"
+ }
+}
