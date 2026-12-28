@@ -101,9 +101,10 @@ Thanksgiving 2026 promo (THANKS50, ended Nov 30: uploads and the site ignore an 
 TikTok: post `short.mp4` by hand (copy the "TikTok caption" row, tick "Your brand"), then "Mark short on TikTok" saves the link to `short.posts`. The API path (`tools/tiktok.py`, setup in its docstring) only posts to private accounts until TikTok audits the app. Other platforms are manual. No stats automation.
 Vantee app delivery (quiz review player, vnt change `quiz-video-explainer`): `python3 tools/export_vnt.py /home/brad/code/vnt [--slug S [--only]] [--dry-run]`
 (`--only` = just those videos, nothing deleted; without it every finished video is exported and vnt folders of other videos are removed)
-writes each English video's (all except `status: fix`) offline Remotion Player bundle (`studio/export/`) to `vnt/priv/static/video_explainers/<slug>/`,
+writes one shared player runtime to `vnt/priv/static/video_explainers/_runtime/` and each English video's (all except `status: fix`) small player bundle (`studio/export/`, `build.mjs --split`) to `vnt/priv/static/video_explainers/<slug>/`,
 its `explainer.json` to `vnt/priv/video_explainers/<slug>/`, and mp3 audio to `vnt/tmp/video_explainers/` (then `mix vnt.video_explainers.upload`
 in vnt with the public-bucket key). Test: `cd tools && python3 test_export_vnt.py`. vnt never depends on this repo at runtime.
+Full steps, checks and traps: the `export-vnt` skill (`.claude/skills/export-vnt/SKILL.md`).
 Every exported video plays its app cut (`app_timeline` in `export_vnt.py`): the `last-answer` / `challenge` scenes are dropped and
 YouTube-only lines (`APP_LINES`, e.g. "Comment your answer!") are re-voiced with shared clips in `studio/public/brand/voice/app/`.
 Core Formula videos (meta `"formula"`) go out as `"kind": "formula"` files linked to many questions (vnt change `quiz-formula-videos`,
