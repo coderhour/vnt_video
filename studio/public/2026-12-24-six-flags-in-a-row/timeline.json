@@ -1,0 +1,482 @@
+{
+ "fps": 30,
+ "durationInFrames": 10354,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The question",
+   "from": 0,
+   "frames": 184,
+   "lines": [
+    {
+     "text": "Red, blue, green: can you keep the matching flags apart?",
+     "caption": "Red, blue, green: can you keep the matching flags apart?",
+     "file": "2026-12-24-six-flags-in-a-row/audio/bb3f6b1b03b7f730.wav",
+     "from": 0,
+     "frames": 148
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "kind": "scene",
+   "chapter": null,
+   "from": 184,
+   "frames": 1020,
+   "lines": [
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/en-hi-im-vantee.wav",
+     "from": 0,
+     "frames": 64
+    },
+    {
+     "text": "Here's an AMC 8-style puzzle: six flags hang in a row. Two are red, two are blue and two are green.",
+     "caption": "Here's an AMC 8-style puzzle: 6 flags hang in a row. 2 are red, 2 are blue and 2 are green.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/ab6420a23e93229f.wav",
+     "from": 74,
+     "frames": 246
+    },
+    {
+     "text": "Flags of the same color look the same.",
+     "caption": "Flags of the same color look the same.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/0d6202da52303748.wav",
+     "from": 330,
+     "frames": 82
+    },
+    {
+     "text": "No two flags of the same color may hang next to each other. How many different rows are possible?",
+     "caption": "No 2 flags of the same color may hang next to each other. How many different rows are possible?",
+     "file": "2026-12-24-six-flags-in-a-row/audio/7efa785579470825.wav",
+     "from": 421,
+     "frames": 171
+    },
+    {
+     "text": "Choice A, six. Choice B, twenty-four. Choice C, thirty. Choice D, thirty-six. Or choice E, ninety.",
+     "caption": "Choice\u00a0A,\u00a06. Choice\u00a0B,\u00a024. Choice\u00a0C,\u00a030. Choice\u00a0D,\u00a036. Or choice\u00a0E,\u00a090.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/02fbdbf182f15972.wav",
+     "from": 603,
+     "frames": 370
+    }
+   ]
+  },
+  {
+   "id": "asked",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1204,
+   "frames": 456,
+   "lines": [
+    {
+     "text": "Red, blue, red, green, blue, green works. But red, blue, blue is out: the blues touch.",
+     "caption": "Red, blue, red, green, blue, green works. But red, blue, blue is out: the blues touch.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/3697229e5ea3d8b3.wav",
+     "from": 0,
+     "frames": 244
+    },
+    {
+     "text": "Swapping two matching flags gives the SAME row, so we just count color patterns.",
+     "caption": "Swapping 2 matching flags gives the SAME row, so we just count color patterns.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/138eb34244611143.wav",
+     "from": 255,
+     "frames": 160
+    }
+   ]
+  },
+  {
+   "id": "try1",
+   "kind": "pause",
+   "chapter": null,
+   "from": 1660,
+   "frames": 305,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause the video and give it a go!",
+     "caption": "Comment your answer, then pause the video and give it a go!",
+     "file": "2026-12-24-six-flags-in-a-row/audio/9f1dfa76e5679f1d.wav",
+     "from": 0,
+     "frames": 131
+    }
+   ]
+  },
+  {
+   "id": "sol1-start",
+   "kind": "scene",
+   "chapter": "Solution 1: one flag at a time",
+   "from": 1965,
+   "frames": 767,
+   "lines": [
+    {
+     "text": "Welcome back! Let's hang the flags from left to right, one at a time.",
+     "caption": "Welcome back! Let's hang the flags from left to right, one at a time.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/75dd3e879d49de7e.wav",
+     "from": 0,
+     "frames": 137
+    },
+    {
+     "text": "The first flag can be any of three colors. The second can't match it, so it has two. That's six starts.",
+     "caption": "The first flag can be any of 3 colors. The second can't match it, so it has 2. That's 6 starts.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/ae2e66eccb3e5de4.wav",
+     "from": 147,
+     "frames": 231
+    },
+    {
+     "text": "Say we start red, blue. Any other start is the same puzzle with the color names swapped.",
+     "caption": "Say we start red, blue. Any other start is the same puzzle with the color names swapped.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/d8c4abbdb95c6841.wav",
+     "from": 387,
+     "frames": 172
+    },
+    {
+     "text": "So let's count the ways to finish red, blue. Then we'll multiply by six.",
+     "caption": "So let's count the ways to finish red, blue. Then we'll multiply by 6.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/0a2220e5c79a5888.wav",
+     "from": 569,
+     "frames": 159
+    }
+   ]
+  },
+  {
+   "id": "sol1-tree",
+   "kind": "scene",
+   "chapter": null,
+   "from": 2732,
+   "frames": 1397,
+   "lines": [
+    {
+     "text": "After red, blue, four flags are left: one red, one blue and two greens.",
+     "caption": "After red, blue, 4 flags are left: one red, one blue and 2 greens.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/470e0c6f7650c2b1.wav",
+     "from": 0,
+     "frames": 207
+    },
+    {
+     "text": "The third flag can't be blue. So it's red or green.",
+     "caption": "The third flag can't be blue. So it's red or green.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/7e9e93ddc3bf6a7e.wav",
+     "from": 216,
+     "frames": 127
+    },
+    {
+     "text": "Case one: red. Now one blue and two greens are left. Only the blue can keep the greens apart.",
+     "caption": "Case 1: red. Now 1 blue and 2 greens are left. Only the blue can keep the greens apart.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/f20a12139be09f43.wav",
+     "from": 354,
+     "frames": 201
+    },
+    {
+     "text": "So it must go green, blue, green. Just one way.",
+     "caption": "So it must go green, blue, green. Just one way.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/800b1bb8e0e0bcd3.wav",
+     "from": 564,
+     "frames": 146
+    },
+    {
+     "text": "Case two: green. Now one red, one blue and one green are left.",
+     "caption": "Case 2: green. Now one red, one blue and one green are left.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/afcb6d35939c527c.wav",
+     "from": 720,
+     "frames": 191
+    },
+    {
+     "text": "The fourth flag can't be green, so it's red or blue. Two choices.",
+     "caption": "The fourth flag can't be green, so it's red or blue. 2 choices.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/ab76bf748fbe1d03.wav",
+     "from": 921,
+     "frames": 136
+    },
+    {
+     "text": "The last two flags differ from each other and from the fourth. So either order works: two ways.",
+     "caption": "The last 2 flags differ from each other and from the fourth. So either order works: 2 ways.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/502f700321079924.wav",
+     "from": 1067,
+     "frames": 186
+    },
+    {
+     "text": "Two times two is four ways for case two.",
+     "caption": "2 times 2 is 4 ways for case 2.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/a6c7e1c691f2b2e7.wav",
+     "from": 1263,
+     "frames": 93
+    }
+   ]
+  },
+  {
+   "id": "sol1-sum",
+   "kind": "scene",
+   "chapter": null,
+   "from": 4129,
+   "frames": 322,
+   "lines": [
+    {
+     "text": "One plus four is five ways to finish. Six starts, times five finishes, makes\u2026",
+     "caption": "1 plus 4 is 5 ways to finish. 6\u00a0starts, times 5 finishes, makes\u2026",
+     "file": "2026-12-24-six-flags-in-a-row/audio/dca8a72ad18a34d4.wav",
+     "from": 0,
+     "frames": 191
+    },
+    {
+     "text": "Thirty rows! Choice C.",
+     "caption": "30 rows! Choice C.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/a2c5ee6c35811919.wav",
+     "from": 201,
+     "frames": 61
+    }
+   ]
+  },
+  {
+   "id": "sol2-glue",
+   "kind": "scene",
+   "chapter": "Solution 2: glue the matching pairs",
+   "from": 4451,
+   "frames": 1382,
+   "lines": [
+    {
+     "text": "Here's a second way. Count every row, then take away the bad ones.",
+     "caption": "Here's a second way. Count every row, then take away the bad ones.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/3eb44872d3993e9d.wav",
+     "from": 0,
+     "frames": 146
+    },
+    {
+     "text": "If all six flags were different: six times five times four times three times two times one, seven hundred twenty orders.",
+     "caption": "If all 6 flags were different: 6\u00a0\u00d7\u00a05\u00a0\u00d7\u00a04\u00a0\u00d7\u00a03\u00a0\u00d7\u00a02\u00a0\u00d7\u00a01, 720 orders.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/3a9a614886bf7cf2.wav",
+     "from": 156,
+     "frames": 313
+    },
+    {
+     "text": "But each pair can swap without changing a thing. So divide by two, three times: ninety rows.",
+     "caption": "But each pair can swap without changing a thing. So divide by 2, three times: 90 rows.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/3a21f6f0d9691e62.wav",
+     "from": 479,
+     "frames": 196
+    },
+    {
+     "text": "Now say the two reds touch. Glue them together. That leaves five pieces, with two loose pairs.",
+     "caption": "Now say the 2 reds touch. Glue them together. That leaves 5 pieces, with 2 loose pairs.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/0342a7107a9ff397.wav",
+     "from": 685,
+     "frames": 198
+    },
+    {
+     "text": "Five times four times three times two times one is one hundred twenty. Divide by four: thirty bad rows.",
+     "caption": "5 \u00d7 4 \u00d7 3 \u00d7 2 \u00d7 1 is 120. Divide by 4: 30 bad rows.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/f29d2101b7abb6e4.wav",
+     "from": 892,
+     "frames": 245
+    },
+    {
+     "text": "The blues and the greens work the same way. But ninety minus three times thirty is zero! Too much.",
+     "caption": "The blues and the greens work the same way. But 90 minus 3 times 30 is zero! Too much.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/6fe1087faa5b1b64.wav",
+     "from": 1147,
+     "frames": 196
+    }
+   ]
+  },
+  {
+   "id": "sol2-fix",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5833,
+   "frames": 1363,
+   "lines": [
+    {
+     "text": "Here's the catch: a row where the reds AND the blues touch was taken away twice.",
+     "caption": "Here's the catch: a row where the reds AND the blues touch was taken away twice.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/0d7ec03e455570b7.wav",
+     "from": 0,
+     "frames": 164
+    },
+    {
+     "text": "So add those rows back. Glue two pairs: four pieces, with one loose pair.",
+     "caption": "So add those rows back. Glue\u00a02\u00a0pairs: 4 pieces, with one loose pair.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/0f47415869ab1719.wav",
+     "from": 174,
+     "frames": 196
+    },
+    {
+     "text": "Twenty-four orders over two is twelve. Three ways to pick the two pairs, so add thirty-six.",
+     "caption": "24 orders over 2 is 12. Three ways to pick the 2 pairs, so add 36.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/a0338331d7001f10.wav",
+     "from": 380,
+     "frames": 214
+    },
+    {
+     "text": "A row with all three pairs touching was taken away three times, then added back three times.",
+     "caption": "A row with all 3 pairs touching was taken away 3 times, then added back 3 times.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/a3539c6a3baa7b09.wav",
+     "from": 604,
+     "frames": 195
+    },
+    {
+     "text": "So take it away once more. Three glued pairs make three times two times one, six rows. Thirty-six minus six is thirty again!",
+     "caption": "So take it away once more. 3 glued pairs make 3 \u00d7 2 \u00d7 1 = 6 rows. 36 minus 6 is 30 again!",
+     "file": "2026-12-24-six-flags-in-a-row/audio/c186f5824c77ca20.wav",
+     "from": 810,
+     "frames": 322
+    },
+    {
+     "text": "When would you pick this one? When the row is long, and there are too many cases to follow.",
+     "caption": "When would you pick this one? When the row is long, and there are too many cases to follow.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/678acad1b556c0b4.wav",
+     "from": 1142,
+     "frames": 168
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 7196,
+   "frames": 905,
+   "lines": [
+    {
+     "text": "Choice E, ninety, counts every row. It forgets that matching flags can't touch.",
+     "caption": "Choice E, 90, counts every row. It forgets that matching flags can't touch.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/cfb8dab0843dfa0e.wav",
+     "from": 0,
+     "frames": 191
+    },
+    {
+     "text": "Choice D, thirty-six, is ninety, minus ninety, plus thirty-six. It never takes away the last six rows.",
+     "caption": "Choice D, 36, is 90, minus 90, plus 36. It never takes away the last 6 rows.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/c4f4325567d0651f.wav",
+     "from": 201,
+     "frames": 253
+    },
+    {
+     "text": "Choice B, twenty-four, is what you'd get if you took those six rows away twice.",
+     "caption": "Choice B, 24, is what you'd get if you took those 6 rows away twice.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/d44ab1b9dac6391f.wav",
+     "from": 464,
+     "frames": 152
+    },
+    {
+     "text": "Choice A, six, is what you'd get if you stopped at the six starts. But each start has five finishes!",
+     "caption": "Choice A, 6, is what you'd get if you stopped at the 6 starts. But each start has 5 finishes!",
+     "file": "2026-12-24-six-flags-in-a-row/audio/66632790a92f88df.wav",
+     "from": 626,
+     "frames": 231
+    }
+   ]
+  },
+  {
+   "id": "variant",
+   "kind": "scene",
+   "chapter": "Your turn: a variant",
+   "from": 8101,
+   "frames": 433,
+   "lines": [
+    {
+     "text": "Your turn! Six flags again, but now two are red, two are blue, one is green and one is yellow.",
+     "caption": "Your turn! 6 flags again, but now 2 are red, 2 are blue, one is green and one is yellow.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/7889992c70c69da4.wav",
+     "from": 0,
+     "frames": 235
+    },
+    {
+     "text": "Flags of the same color still can't hang side by side. How many rows are possible?",
+     "caption": "Flags of the same color still can't hang side by side. How many rows are possible?",
+     "file": "2026-12-24-six-flags-in-a-row/audio/a86a15ee52c5d4e1.wav",
+     "from": 245,
+     "frames": 156
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 8534,
+   "frames": 278,
+   "lines": [
+    {
+     "text": "Comment your answer, then pause and give it a go!",
+     "caption": "Comment your answer, then pause and give it a go!",
+     "file": "2026-12-24-six-flags-in-a-row/audio/638efc9fb7f47837.wav",
+     "from": 0,
+     "frames": 104
+    }
+   ]
+  },
+  {
+   "id": "variant-ans",
+   "kind": "scene",
+   "chapter": null,
+   "from": 8812,
+   "frames": 965,
+   "lines": [
+    {
+     "text": "All rows: only two pairs can swap now, so seven hundred twenty over four is one hundred eighty.",
+     "caption": "All rows: only 2 pairs can swap now, so 720 over 4 is 180.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/0656a44522f2acc4.wav",
+     "from": 0,
+     "frames": 195
+    },
+    {
+     "text": "Glue the reds: five pieces, one loose pair. One hundred twenty over two is sixty. The blues: sixty more.",
+     "caption": "Glue the reds: 5 pieces, one loose pair. 120 over 2 is 60. The blues: 60 more.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/e8dd74f97c0750c5.wav",
+     "from": 206,
+     "frames": 229
+    },
+    {
+     "text": "Glue both pairs: four different pieces, twenty-four rows. We took those away twice, so add them back.",
+     "caption": "Glue both pairs: 4 different pieces, 24 rows. We took those away twice, so add them back.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/baffb577b0028160.wav",
+     "from": 445,
+     "frames": 225
+    },
+    {
+     "text": "One hundred eighty, minus one hundred twenty, plus twenty-four. That's\u2026",
+     "caption": "180, minus 120, plus 24. That's\u2026",
+     "file": "2026-12-24-six-flags-in-a-row/audio/cff0a826c6c0b0d6.wav",
+     "from": 680,
+     "frames": 172
+    },
+    {
+     "text": "Eighty-four rows!",
+     "caption": "84 rows!",
+     "file": "2026-12-24-six-flags-in-a-row/audio/e1a97e3af1c9dd15.wav",
+     "from": 862,
+     "frames": 49
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "kind": "scene",
+   "chapter": "Recap",
+   "from": 9777,
+   "frames": 577,
+   "lines": [
+    {
+     "text": "The big idea: when every start works the same way, count the finishes for one, then multiply.",
+     "caption": "The big idea: when every start works the same way, count the finishes for one, then multiply.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/7d8e21deb53d579d.wav",
+     "from": 0,
+     "frames": 195
+    },
+    {
+     "text": "Or glue the pairs that touch: take away, add back, take away, until each bad row is gone once.",
+     "caption": "Or glue the pairs that touch: take away, add back, take away, until each bad row is gone once.",
+     "file": "2026-12-24-six-flags-in-a-row/audio/997f93e8ed7255b1.wav",
+     "from": 205,
+     "frames": 210
+    },
+    {
+     "text": "Now go wave a flag for yourself. See you at the next one!",
+     "caption": "Now go wave a flag for yourself. See you at the next one!",
+     "file": "2026-12-24-six-flags-in-a-row/audio/fdf594ec1d7c51c0.wav",
+     "from": 425,
+     "frames": 99
+    }
+   ]
+  }
+ ]
+}

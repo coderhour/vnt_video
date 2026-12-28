@@ -17,10 +17,10 @@ Choices: A 30, B 64, C 66, D 90, E 96. **No bank figure, nothing measured** (no 
 - One equation per row. Reveals (sol1-total L2, variant-answer L5): strong beat, chime at line end. Traps `#ef4343`, correct `#21c45d`.
 
 ## Scenes
-- **intro**: row R B G R B R from frame 0, squares pop one by one as named; on "what's wrong" a "?" floats over the row (don't point at
+- **intro**: row R B G R B R from frame 0, squares pop one by one; on "Can you" the row shrinks up and card + chips come in (up by frame 240); on "spot" a "?" floats over the row (don't point at
   which square, no arc yet).
 - **question**: prompt card + chips (parent layout). L2 six empty squares, three color dots. L3 "≠" marks, then the arc. L4 chips pulse.
-- **asked**: L1 row R B G R B G, green check, arc glows. L2 last square flips to red; arc flashes red, cross.
+- **asked** (row on top, card + chips stay): L1 row R B G R B G, green check, arc glows. L2 last square flips to red; arc turns red "=", chip "✗ breaks it". Squares carry their color's letter (R B G Y P) in every scene.
 - **try1**: PauseCard, 5 s, prompt + chips.
 - **sol1-rows** (NEW): L1 arc fades to 30%. L2 counters 3, 2, 2, 2, 2, 2 under the squares. L3 `3 × 2 × 2 × 2 × 2 × 2 = 96`.
 - **sol1-bad** (NEW, the key scene): sample bad row R B G B G R. L1 arc back in red, ends glow. L2 copy arrow 1 → 6, then a card
@@ -33,7 +33,7 @@ Choices: A 30, B 64, C 66, D 90, E 96. **No bank figure, nothing measured** (no 
 - **sol1-total**: L1 row 6: 96, 30, empty box. L2 box **66**, chip C green.
 - **sol2** (NEW): L1 first square locked red; two columns "ends in red" / "doesn't". L2 row ending in red → two children (blue, green).
   L3 row ending in blue → children red and green. L4 the two rules as arrows: "red ← not red", "not red ← 2 × red + not red". L5–L7
-  table rows: 2 squares 0 | 2; 3: 2 | 2; 4: 2 | 6; 5: 6 | 10; 6: 10 | 22. L8 22 circled, `22 × 3 = 66`. L9 "when?" pill.
+  table rows: 2 squares 0 | 2; 3: 2 | 2; 4: 2 | 6; 5: 6 | 10; 6: 10 | 22, with the working under the table (6 × 2 + 10 = 22). L8 22 circled, rows starting R, B, G with 22 each, `22 × 3 = 66`. L9 "when?" pill.
 - **traps** (red cards): L1 **96** `3 × 2 × 2 × 2 × 2 × 2`, arc missing. L2 **30**, sample bad row, "thrown away". L3 **64**
   `2 × 2 × 2 × 2 × 2 × 2`. L4 counter 3 on square 1; row R B R G B _ : square 6 dodges blue and red, only green. L5 **90**:
   `96 − 6 = 90` struck by "30 bad rows, not 6".

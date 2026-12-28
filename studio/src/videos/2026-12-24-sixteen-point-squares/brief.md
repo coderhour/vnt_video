@@ -1,7 +1,7 @@
 # Build brief: 2026-12-24-sixteen-point-squares
 AMC 8-style, `amc_practice_amc8_mock_test_template:c2-450` (level 5). Answer **20** (choice D, index 3). Variant (4 rows of 7 dots): **50**.
-Parent: `2026-10-29-dot-grid-squares` (4 rows of 5 dots, answer 30). Same scene ids and components (`Slide`, `boxSquare`, `BigBox`, `Row`);
-change COLS / ROWS, the counts and the line numbers below. 50 lines. Lines are 0-based per scene, as in `at(scene, i)`.
+Parent: `2026-10-29-dot-grid-squares` (4 rows of 5 dots, answer 30). Built from `2026-12-24-five-by-five-dot-squares` (same narration pattern, word cues
+in `wf`, `Hop` / `Tally` / `BigBox`): shapes hop from dot to dot, numbers appear as they are spoken. 50 lines. Lines are 0-based per scene, as in `at(scene, i)`.
 
 Prompt (verbatim): "The figure shows 16 points in a square array. How many squares have all four corners among these points? (Count tilted squares too.)"
 Choices, in order: A 14, B 16, C 18, D 20, E 21.
@@ -21,14 +21,14 @@ Coordinates here are (column, row) with row 0 at the TOP, as in `lib/grid.tsx`; 
 - **upright**: L0 pill "Upright squares". L1 brackets "3 across", "3 down". L2 nine tiles counted in, row `3 × 3 = 9`. L3 slide 2×2 through 4 spots, `2 × 2 = 4`. L4 the 3×3 outline once, `1`. L5 `9 + 4 + 1 = 14`. No dashed 4×4 square.
 - **tilted**: L0 carries over "Upright 14". L1 the small tilted square, side bracket "1" across and "1" down (side (1,0)→(2,1)).
   L2 the neighbouring side (0,1)→(1,0) lights up with its own "1" across, then the dashed 2×2 box and the chip "1 + 1 = 2". L4 the bigger one (k = 3, a = 1), bracket "2" across, "1" down (side (1,0)→(3,1)).
-  L5 its dashed 3×3 box, then the twin (a = 2) in the second colour. L3 slide the small one through 4 boxes, row "Small tilted 4". L4–L5 as the parent, at (0,0). L6 no slide: the one 3×3 box with both twins, row "Big tilted 2". L7 chips "1 + 1 = 2", "2 + 1 = 3", "1 + 2 = 3". L8 `14 + 4 + 2`; L9 `= 20` + Answer "D 20", chime, confetti.
+  L5 its dashed 3×3 box, then the twin (a = 2) in the second colour. L3 slide the small one through 4 boxes, row "Small tilted 4". L4–L5 as the parent, at (0,0). L6 no slide: the one 3×3 box with both twins, row "Big tilted 2". L7 chips "2 + 1 = 3" and "1 + 2 = 3", each with its side lit on its own twin. L8 `14 + 4 + 2`; L9 `= 20` + Answer "D 20", chime, confetti.
 - **boxtrick**: parent BoxTrick. L0 pill "The box trick". L1 three small boxes, each with a square inside. L2 a 2×2 box = 2 squares.
   L3–L4 a 3×3 box with a = 0, 1, 2 stepping dot to dot, then 3 steps = the box again. L5 "boxes × squares in each box". L6 nine 1×1 `9 × 1 = 9`; L7 `4 × 2 = 8`; L8 `1 × 3 = 3`; L9 `9 + 8 + 3 = 20`.
 - **traps**: parent Traps, D 20 is the green card. In line order (one card each):
   - A 14: upright only, no tilted (bank note).
-  - B 16: 20 − 4, the four small tilted squares missed.
-  - C 18: 14 + 4, the two bigger tilted squares missed (bank note).
-  - E 21: 20 + 1, the outer 3×3 square counted at 0 steps and again at 3 steps: flash the same outline twice.
+  - B 16: 20 − 4, the four small tilted squares missed: the sum 14 + 2 big tilted, then the missed diamond hops through its 4 boxes (red, dashed), leaving faint copies so all 4 stay visible.
+  - C 18: 14 + 4, the two bigger tilted squares missed (bank note): the small diamond hops through its 4 boxes, then the two missed ones draw in red, dashed.
+  - E 21: 20 + 1, the outer 3×3 square counted at 0 steps and again at 3 steps: flash the same outline twice. Lines top to bottom in spoken order: twice, 20 + 1 = 21, the steps.
 - **variant**: L0 the 4 × 7 grid, "28 dots in 4 rows of 7". L1 "Tilted ones count too." **try2**: pause, `seconds={5}`, that grid.
 - **variant-answer**: parent VariantAnswer, one table row per box size (numbers in the variant list above), slides through its spots.
   L3 the sum without its result; L4 the result. Answer "50".

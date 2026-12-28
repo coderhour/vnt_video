@@ -33,9 +33,13 @@ Colours: tens digit #0cc281, ones digit #7b61ff, carry and traps red #ef4343, co
 - traps:0 card A, only the no-carry box lit; :1 card B, 45 + 1 = 46; :2 the eight numbers 29, 38, 47, 56, 65, 74, 83, 92 all with arrows to 121;
   :3 card D, 45 + 9 = 54, a ninth pair "1 & 10" struck; :4 card E, "90 numbers", "multiple of 11 → palindrome?" ; :5 39 + 93 = 132 = 12 × 11, red cross.
 - variant:0 blank board, ones tile tagged "even"; :1 "How many?". No choices. try2:0 pause card, 5 s.
-- variant-answer:0 ones chips 0, 2, 4, 6, 8; :1 row 0 | tens 1 to 9 | 9; :2 rows 2 | 7, 4 | 5, 6 | 3, 8 | 1, total 25; :3 tiles 92, 74, 56, 38, "+ 4";
+- variant-answer:0 case boxes No carry / Carry (empty), ones chips 0, 2, 4, 6, 8; :1 "pair total ≤ 9", row 0 | tens 1 to 9 | 9; :2 rows 2 | 7, 4 | 5, 6 | 3, 8 | 1, total 25; :3 tiles 92, 74, 56, 38, "+ 4";
   :4 reveal 29.
 - recap:0 "sum = 11 × digit total"; :1 the two case boxes; :2 SignOff "Flip, add, and look!".
+
+**As built:** question, asked and pause cards all keep the prompt, choices and a blank board (or its one-row form) on screen. sol1-setup:1 links the
+swapped digits with crossing lines, then lists "ones: ▢ + ▢" and "tens: ▢ + ▢" as "same pair". The eight numbers of traps:2 sit inside card B. sol2 keeps
+53 on screen until the tip card (sol2:8, second "when").
 
 ## Traps
 - A 45: only the no-carry sums, up to 99 (bank note).

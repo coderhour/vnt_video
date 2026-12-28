@@ -27,16 +27,17 @@ Choices: A 10, B 25, C 34, D 35, E 49.
 - **asked** (3): L1 `49 + 25 + 9 + 1 = 84`. L2–L3 parent asked L2–L3.
 - **try1**: parent pause.
 - **s1-rule** (4): parent scene unchanged (single cube, five neighbours; one fades, "painted").
+- As built, s1-layer1/2/top share one `Layer` component: plan on the left, on the right the painted pyramid (`Cut`) whose upper layers lift off, land as the roof, and lift again to show the green cubes.
 - **s1-layer1** (5): 7 × 7 plan. L1 grid. L2 outer ring violet, ticks outward. L3 middle 5 × 5 outlined, `7 − 2 = 5`. L4 dashed 5 × 5 roof drops exactly on it. L5 it turns green, `5 × 5 = 25`, counter 25.
 - **s1-layer2** (2): 5 × 5 plan, ring violet, 3 × 3 roof lands on the middle, green, `+ 9`.
-- **s1-top** (4): L1 3 × 3 plan, ring violet, centre under a 1 × 1 roof turns green, `+ 1`. L2 the single top cube, "top painted". L3 `25 + 9 + 1`. L4 `= 35`, D ✓, chime at line END; Iso with green ghost cubes inside.
+- **s1-top** (4): L1 3 × 3 plan, ring violet, centre under a 1 × 1 roof turns green, `+ 1`. L2 the single top cube, "top painted". L3 `25 + 9 + 1`. L4 `= 35`, D ✓, chime at line END; the clean cubes shown as a green 5, 3, 1 pyramid inside the faded shell.
 - **s2** (7), replaces parent's s2-tops + s2-walls: L1 `84 − painted = ?`. L2 plan from above, the 49 cells show stack heights by ring (1 outside, then 2, 3, 4 in the centre). L3 all 49 tops flash violet, "49 painted tops".
   L4 side view of the steps, "one cube out" arrows on both sides. L5 a cube with a roof, four side neighbours + roof ticked, "no paint gets in". L6 `84 − 49 = 35` ✓. L7 when-to-use pill.
 - **traps** (6), parent cards:
   - L1 B 25: only the bottom layer green; `9 + 1 = 10` more light up above.
   - L2–L3 C 34: `25 + 9 = 34`, the centre cube of the 3 × 3 layer blinks "missed"; L3 its four neighbours + the top cube.
   - L4–L5 A 10: bottom layer painted from below, all crossed out, `9 + 1 = 10`; L5 bottom paint wiped away, its middle 25 turn green again.
-  - L6 E 49: violet cubes "49 WITH paint", tag "opposite question".
+  - L6 E 49: violet cubes "49 WITH paint", tag "opposite question". (As built: B shows all three plans; C also has the cut 3D pyramid and `34 + 1 = 35`.)
 - **variant** (2): Iso of 8, 6, 4, 2 (centered, flat 2 × 2 top), size labels, question card. **try2**: parent pause.
 - **variant-answer** (5): plans. L1 8 × 8 ring off, 6 × 6 green `36`. L2 6 × 6 → `16`, 4 × 4 → `4`. L3 2 × 2 top all violet. L4 `36 + 16 + 4`. L5 `= 56`, chime at END.
 - **recap** (3): L1 parent rule card. L2 mini 7 × 7 plan: ring off, roof on. L3 `<SignOff start={at(scene, 2, 0.1)} text="See you at the next one!" />`.

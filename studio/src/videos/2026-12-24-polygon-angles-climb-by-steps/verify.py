@@ -46,6 +46,10 @@ while fits(climb + 1, 4):
     climb += 1
 assert climb == 10                                       # climbing from nine stops at ten
 
+assert extras(11, 4)[1] == 20 and extras(11, 4)[2] == 220 # the 11 x 20 row on the trap card
+assert sum(24 + 4 * k for k in range(9)) == 360 == sum(18 + 4 * k for k in range(10))  # the turn lists of A and B
+assert sum([80, 72, 64, 56, 48, 40]) == 360              # turns of the n-sided concept figure (A2_TURN)
+
 # variant: steps of 6
 assert max(n for n in range(3, 200) if fits(n, 6)) == 10
 assert extras(12, 6)[:3] == (66, 33, 396) and extras(11, 6)[:4] == (60, 30, 330, 30) and F(30, 11).denominator != 1

@@ -35,6 +35,14 @@ Final marks: 30:3, 31:1, 32:0, 33:3, 34:1, 35:3, 36:2, 37:1, 38:1, 39:3, 40:1.
 - **variant-answer**: L1 20 → 5, 22 → 11, 24 → 3. L2 26 → 13, 28 → 7, 23, 29. L3 21, 25, 27 greyed. L4 "7 numbers", chime.
 - **recap**: L1 rule card. L2 "÷ 2 until odd → prime → exactly 1 run". L3 SignOff "Bye for now!".
 
+## As built (differs from the plan above)
+- **sol1-board / board2**: under the board each length gets a panel (first run, the same run slid up 1, list of totals). board2 L5 also writes the one run of each lit number (31 = 15 + 16, …).
+- **sol2-splits** L1 opens with the chip "every run of 15" (until L6). **sol2-halve** L1 and L2 show the eleven numbers until the halving starts. **recap** opens with the rule card.
+- **sol2-halve**: the non-primes are red with their factors (15 = 3 × 5, …), not greyed. variant-answer does the same for 21, 25, 27.
+- **traps** E crosses out the six numbers; B shows 40 → 20 "stopped too soon".
+- **recap** L2: chips "exactly 1 run", "÷ 2 until it's odd", "an odd prime is left". SignOff covers all of L3.
+- **thumb**: every tile has an empty tally frame, plus one "?" tile.
+
 ## Traps
 A 3: skipped the primes 31 and 37 · B 4: halved only once, lost 40 · D 6: 32 counted as one way (bank note) · E 11: every number, unchecked (bank note).
 

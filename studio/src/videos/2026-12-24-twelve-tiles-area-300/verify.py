@@ -91,4 +91,10 @@ said("area " + w(162) + " takes exactly eighteen"); said("Eighteen splits as one
 # Figure before the pause: 700 x 400 px, only "area = 300" on it. Read as a true-scale drawing its perimeter is
 s = (300 / (700 * 400)) ** 0.5 * 2 * 1100
 assert min(CHOICES, key=lambda c: abs(c - s)) != 130, s
+# ...and with the tile icon as a ruler (rectangle width px, tile px; same numbers as Composition.tsx)
+ruler = lambda rect, tile, side: 2 * rect * 11 / 7 / tile * side
+for rect, tile in [(700, 120), (620, 110), (480, 80), (220, 80), (595, 120)]:   # intro, question, asked, try1, thumb
+    assert min(CHOICES, key=lambda c: abs(c - ruler(rect, tile, 5))) != 130, (rect, tile)
+for rect, tile in [(620, 110), (520, 100)]:                                     # variant, try2
+    assert abs(ruler(rect, tile, 3) - 66) > 10, (rect, tile)
 print("ok: 130 (E), variant 66; figure read by area:", round(s, 1))

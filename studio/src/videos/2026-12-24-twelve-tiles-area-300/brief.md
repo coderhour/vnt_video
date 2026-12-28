@@ -18,23 +18,24 @@ Choices: A 35, B 65, C 70, D 80, E 130. The letters x, y (tile counts) are purpl
 ## Figure
 Before the pause: rectangle outline 700 × 400 px, label "area = 300 cm²" inside, one tile icon beside it with "× 12". Sides unlabelled; read as a
 true-scale drawing its perimeter would be 72, not near 130 (asserted). After the pause: grids in tile units, same tile size for every case,
-small grey "not to scale" note (parent style): 12 × 1 strip, 6 × 2, 4 × 3; cell 54 px. The 12 × 1 strip is 648 × 54.
+small grey note "every small tile: 5 by 5" (they are to scale); cell 54 px in sol1-cases (the 12 × 1 strip is 648 × 54), 40 px in variant-answer.
+The loose tile icon must not work as a ruler either: 110 px beside the 620 px outline (question, variant), asserted in `verify.py`.
 
 ## Scenes
-- **intro**: the figure; a dot walks around the outline on "how far around".
+- **intro**: the figure (area label waits for question L2); a dot walks around the outline on "how far around".
 - **question** (parent `question`): L2 area; L3 "× 12"; L4 "largest"; L5 "greatest possible perimeter"; L6 chips pulse.
 - **asked** (parent `asked`): L1–L2 rows "tile side = biggest number dividing both sides" and "= GCF". L3 the outline glows, "longest trip around?".
 - **sol1-setup** (parent `sol1-setup`): L1 `300 ÷ 12 = 25` beside the tile. L2 tile labelled 5 × 5. L3 `x × y = 12`. L4 rule row.
-  L5 parent's merge demo: 4 × 2 small grid, a 2 × 2 block becomes one tile.
+  L5 parent's merge demo: 4 × 2 small grid, both 2 × 2 blocks become one tile each.
 - **sol1-cases** (parent `sol1-cases` table, columns grid | sides | sum | perimeter): L1 rows 1 × 12, 2 × 6, 3 × 4. L2 the 2 × 6 grid merges into 3 big
   tiles, row struck red. L3 4 × 3 grid, sides 15 and 20. L4 `15 + 20 = 35`, `35 × 2 = 70`. L5 strip, sides 5 and 60. L6 `5 + 60 = 65`,
   `65 × 2 = ☐`. L7 **130**, E gets ✓ (chime).
-- **sol2** (new; table on the right, on the left one outline that gets thicker row by row): columns rectangle | largest tile | tiles.
+- **sol2** (new; table on the right, on the left one outline that gets thicker row by row, "not to scale"): columns rectangle | tile side | 300 ÷ tile area.
   L1 row "area stays 300: thinner = longer perimeter". L2 two outlines, 1 × 300 "around 602" and 15 × 20 "around 70" (not to scale).
   L4 1 × 300 | 1 | 300. L5 2 × 150 | 2 | 75. L6 3 × 100 | 1 | 300 and 4 × 75 | 1 | 300.
   L7 5 × 60 | 5 | 12, green, "stop". L8 down-arrow "thicker: shorter perimeter". L9 `(5 + 60) × 2 = 130`. L10 "Pick this when" card.
-- **traps** (parent red cards): below.
-- **variant / try2** (parent): card "area 162, 18 largest square tiles, smallest perimeter?"; "smallest" underlined. No choices.
+- **traps** (red cards): below. The choice row stays on top (E green ✓); each wrong chip is struck there.
+- **variant / try2**: outline "area = 162 cm²", tile "× 18", the full question card; "smallest" underlined. No choices.
 - **variant-answer**: L1 `162 ÷ 18 = 9`, tile 3 × 3. L2 rows 1 × 18, 2 × 9, 3 × 6. L3 strike 3 × 6. L4 3 by 54: `57 × 2 = 114`.
   L5 6 by 27: `33 × 2 = ☐`. L6 **66** (green).
 - **recap**: L1, L2 cards. L3 `<SignOff text="Enjoy the snack!" />`.

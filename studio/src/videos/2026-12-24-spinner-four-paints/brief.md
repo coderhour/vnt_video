@@ -19,7 +19,7 @@ A game spinner: disc r 280 at (560, 470), five equal 72° sectors, section 1 cen
 ≥ 56 px, dark arrow on a hub at the center (static). Small copy r 210 at (420, 470) for solution scenes, equations at x 820–1880.
 Paint colors: parent's red, blue, green `HR HB HG` + yellow `HY`, as sector fills only, with a small letter R/B/G/Y. Unpainted = white.
 Border 5–1 is the one to pulse. No lengths; sectors truly equal, nothing to draw off-scale.
-Row strip (sol2): five rounded squares 120 px, x = 560 + 160·(k−1), y 300 (parent `RowScene` with 5 items, no hats).
+Row strip (sol2): five rounded squares 120 px, x = 560 + 160·(k−1), y 335; the ring opens at the cut and flattens into the squares, pieces side by side (`CutFig`), and bends back (`GlueFig`).
 
 ## Scenes (parent scene → change)
 - intro → big spinner, sectors fill 1 R, 2 B, 3 G, 4 Y, 5 B; the arrow may spin. No number.
@@ -30,14 +30,14 @@ Row strip (sol2): five rounded squares 120 px, x = 560 + 160·(k−1), y 300 (pa
 - sol1-match (1 and 3 both red): L1 "4 ways"; L2 section 2 shows 3 option dots (B G Y); L3 section 4 shows 3 dots, then 4 = blue and
   section 5 shows 2 dots (G Y); L4 `4 × 3 × 3 × 2 = 72`.
 - sol1-differ (1 red, 3 blue): L1 `4 × 3 = 12`; L2 sections 1 and 3 fill, then section 2: 2 dots (G Y); L3 section 4 red → section 5: 3 dots (B G Y), chip "3";
-  L4 section 4 green (then yellow) → section 5: 2 dots, `2 × 2 = 4`; L5 `3 + 4 = 7`; L6 `12 × 2 × 7 = 168`.
-- sol1-total → parent TotalScene with two cases; L1 "72 + 168 = ?"; L2 `= 240`, chip B green ✓, chime at line end.
+  L4 section 4 green → section 5: 2 dots (B Y), then yellow → (B G), `2 × 2 = 4`; L5 `3 + 4 = 7`; L6 `12 × 2 × 7 = 168`.
+- sol1-total → two small spinners (match / differ) beside their counts; L1 "72 + 168 = ?"; L2 `= 240`, chip B green ✓, chime at line end.
 - sol2-row → parent RowScene, 5 pieces: L1 cut at border 5–1, sectors unroll; L2 "4 3 3 3 3" under the pieces; L3 `4 × 3^{4} = 324`.
 - sol2-glue → parent GlueScene: L1 example row R B G B R, both ends red, ✗; L2 ends merge into one, a 4-section circle R B G B
   closes; L3 card "circle(5) = row(5) − circle(4)".
 - sol2-chain → parent ChainScene, one step shorter: L1 circle(3) `4 × 3 × 2 = 24`; L2 `4 × 3^{3} = 108`, `108 − 24 = 84`;
   L3 `324 − 84 = ?`; L4 `240` green.
-- sol2-when → parent WhenScene, pill "more sections".
+- sol2-when → an 8-section spinner, pills "more sections", "too many cases".
 - traps → parent TrapsScene cards. L1 D: row strip, border 5–1 missing, `4 × 3^{4} = 324`. L2–L3 C: `3^{5} = 243`, first factor
   red ("really 4"). L4 E: `4 × 3^{5} = 972`, the extra ×3 struck. L5 A: sections 1–4, `4 × 3^{3} = 108`. L6: section 5 "≥ 2 choices",
   `108 × 2 = 216`, "180 < 216".
@@ -50,5 +50,5 @@ Row strip (sol2): five rounded squares 120 px, x = 560 + 160·(k−1), y 300 (pa
 - 180 (A): no natural slip; fails because the count is at least 108 × 2 = 216.
 
 ## Thumb
-Hook "Four Paints Only?" (chip "AMC 8 Practice"). Figure: the spinner, section 1 red, section 2 blue, 3–5 white with "?", four paint pots.
+Hook "Only Four Colors?" ("paint" is already in the title) (chip "AMC 8 Practice"). Figure: the spinner, section 1 red, section 2 blue, 3–5 white with "?", four paint pots.
 Not the parent's hats or its hook. No number, no row, no fully painted spinner whose sections 5 and 1 match.

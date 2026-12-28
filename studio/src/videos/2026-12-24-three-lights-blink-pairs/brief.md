@@ -22,12 +22,12 @@ Pair moment = two stacked dots in the two colours; all-three moment = tall gold 
 - **intro** (parent intro): frame 0 = the light board; two bulbs flash, the third stays dark, on "Blink, blink, dark!". Pill "2 of 3?".
 - **question**: board left, prompt card right, chips A 10 · B 60 · C 70 · D 90 · E 100, up by frame 240. L2 rows 4, 5, 6 pulse, "all blink at time 0";
   L3 highlight "1 second to 600 seconds", "exactly two"; L4 chips pulse.
-- **asked**: L1 icon row two lit bulbs + one dark; L2 chip "time 0" crossed off, window bar "1 … 600".
+- **asked**: L1 icon row two lit bulbs + one dark; L2 chip "time 0" crossed off, chip "we count: 1 s … 600 s". The question, choices and board stay on screen.
 - **try1**: as parent.
-- **sol1-lcm** (instead of the parent's prime factors): L1 chips 4, 5, 6 "all divide ?"; L2 row 20, 40, 60 with ticks for 4 and 5, then 6: ✗ ✗ ✓;
+- **sol1-lcm** (instead of the parent's prime factors): L1 light board (all three blink), then chips 4, 5, 6 "all divide ?"; L2 row 20, 40, 60 with ticks for 4 and 5, then 6: ✗ ✗ ✓;
   L3 chip "every 60 seconds"; L4 long timeline 0 → 600, all-three markers every 60, `600 ÷ 60 = 10`, "10 blocks". Marker at 0 is faded (not counted).
 - **sol1-block** (parent sol1-block, timeline 0 → 60): L1 chip `LCM(4, 5) = 20`; L2 pair markers 20, 40, "× 2"; L3 chip `LCM(4, 6) = 12`;
-  L4 markers 12, 24, 36, 48, "× 4"; L5 marker 30, chip "every 30 s", "× 1"; L6 gold end markers, every pair marker ✓;
+  L4 markers 12, 24, 36, 48, "× 4"; L5 marker 30, chip `LCM(5, 6) = 30`, "× 1"; L6 gold end markers, every pair marker ✓;
   L7 `2 + 4 + 1 = 7 per block`, `7 × 10 = ?`; L8 `70` green, chip C ✓, chime at line end.
 - **sol2** (three pair-list columns): L1 `600 ÷ 20 = 30`; L2 `600 ÷ 12 = 50`, `600 ÷ 30 = 20`; L3 `30 + 50 + 20 = 100`, all-three moments flash gold in
   every column; L4 `600 ÷ 60 = 10`, one gold marker with three arrows into the columns; L5 `3 × 10 = 30`; L6 `100 − 30 = 70`; L7 parent's "when to use it" pill.
@@ -35,7 +35,7 @@ Pair moment = two stacked dots in the two colours; all-three moment = tall gold 
   L4 B `100 − 40 = 60`, "one time too many". L5 A three lit bulbs, "10 moments: all three".
 - **variant** / **try2**: new board "every 6 s / 8 s / 10 s", chip "1 to 360 seconds", pill "exactly two: how many moments?".
 - **variant-answer**: L1 `LCM(6, 8, 10) = 120`, `360 ÷ 120 = 3 blocks`; L2 timeline 0 → 120, chip "24", four markers (24, 48, 72, 96), end marker gold;
-  L3 chips "30" × 3 (30, 60, 90), "40" × 2 (40, 80); L4 `4 + 3 + 2 = 9`, `9 × 3 =` blank; L5 `27` green, chime at line end;
+  L3 chips "every 30 s" × 3 (30, 60, 90), "every 40 s" × 2 (40, 80); L4 `4 + 3 + 2 = 9`, `9 × 3 =` blank; L5 `27` green, chime at line end;
   L6 `15 + 12 + 9 = 36`, `3 × 3 = 9`, `36 − 9 = 27`.
 - **recap**: L1 card "Two lights meet at every common multiple."; L2 card "All-three moments sit in 3 pair lists → take away 3 times.";
   L3 SignOff text "Keep your eyes open!".

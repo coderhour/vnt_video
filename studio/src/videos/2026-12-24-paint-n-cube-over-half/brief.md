@@ -43,3 +43,9 @@ Choices: A 6, B 7, C 8, D 9, E 10. No bank figure.
 ## Thumb
 Chip "AMC 8 Practice", hook **"More Than Half?"** (last word red). Figure: the smooth green cube with labels n, n, n and a "?" badge.
 Do NOT reuse the parent's thumb figure (it shows the hidden block, the key idea). No grid, no numbers.
+
+## Built differently
+- sol1 / variant-answer table shows the bare product in full (`4 × 4 × 4 = 64`), columns `n | no paint | whole | 2 × no paint` (the voice says "no paint"); "too few" / "so close!" pill under it.
+- sol1 L2: one edge as a row of cubes, both ends lift off, `n → n − 2`. sol2 L6 shows "under half", no `686 < 729` (already in sol1).
+- traps: one card at a time, chapter pill is the header. Before the pause every label is "n", so no figure can be used as a ruler.
+- recap L2: a 4-cube and a 10-cube sliced in half, same unit, one-cube skin around the violet inside.

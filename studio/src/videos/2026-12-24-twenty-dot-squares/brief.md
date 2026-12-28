@@ -42,3 +42,12 @@ Coordinates here are (column, row) with row 0 at the TOP, as in `lib/grid.tsx`; 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Stretch the Band!"**. Figure: the 4×5 pegs with an amber rubber band around one upright 2×2 square at (0,1). No tilted square (it is the whole trap), no number.
+
+## As built
+Base = `2026-12-24-five-by-five-dot-squares` (same family, newer than the parent): `Hop` / `Tally` / `Side` / `BigBox`; every cue comes from `words.json`.
+- intro: the band goes round 1 peg, then 2, 3 and the 1x1 square at (1,1). asked: the rule is text under the grid, not a card; prompt and choices stay.
+- upright L5: "4 tall" / "3 tall" arrows; the X lands on "tall", the 0 on "so".
+- tilted: the pill turns into "Tilted squares" at L1. L2 chip "1 + 1 = 2", L5 "2 + 1 = 3"; L7 shows only "2 + 1 = 3" and "1 + 2 = 3" (what is spoken).
+- boxtrick L5: "2 by 2 box -> 2 squares", "3 by 3 box -> 3 squares", "boxes x box size"; the 3x3 box stays up.
+- variant-answer L0-L1: "6 across x 2 down = 12 boxes" style line under the grid; L2 "2 tall" arrow.
+- After the review: tilted L7 draws the 4x4 on "fits" and its X on "so"; the 2x2 box of boxtrick L2 stays until "box" in L3; a trap card stays until the next choice's number is spoken.

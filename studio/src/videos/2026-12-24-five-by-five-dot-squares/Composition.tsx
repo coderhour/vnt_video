@@ -349,7 +349,7 @@ const Tilted: SceneComponent = ({ scene }) => {
         {/* L7: the 4×4 box, a = 3, 2, 1 = the side goes 1, 2, 3 across */}
         <Poly pts={sq(0, 0, 4).map(G1)} color={C.ink} width={5} dashed progress={ease(f, wf(scene, 7, 'four'), 12)} />
         {[3, 2, 1].map((a, i) => {
-          const out = i < 2 ? last[i + 1] : wf(scene, 7, 'three', 2);
+          const out = i < 2 ? last[i + 1] : wf(scene, 8, 'fits'); // "3 + 1" needs its 2 s
           if (f < last[i]) return null;
           return (
             <g key={a}>
@@ -362,7 +362,7 @@ const Tilted: SceneComponent = ({ scene }) => {
       </Stage>
       <Count x={810} y={450} start={small[0]} end={small[1]} n={9} out={L4} color={C.violet} />
       <Count x={810} y={450} start={pair[0]} end={pair[1]} n={4} out={L7} color={C.blue} />
-      <Pill x={410} y={752} color={C.amber} start={wf(scene, 2, 'one plus one')} out={small[0]}>1 + 1 = 2</Pill>
+      <Pill x={410} y={752} color={C.amber} start={wf(scene, 2, 'one plus one')} out={small[0]}>1 + 1 <span style={{ opacity: ease(f, wf(scene, 2, 'two'), 6) }}>= 2</span></Pill>
       <Pill x={410} y={752} color={C.violet} start={wf(scene, 5, 'three')} out={pair[0]}>2 + 1 = 3</Pill>
       {['1 + 3', '2 + 2', '3 + 1'].map((t, i) => <Pill key={t} x={290 + i * 215} y={752} color={STEP_COLOR[3 - i]} start={down[i]}>{t}</Pill>)}
       <Tally x={PANEL} y={360} label="2 by 2" color={C.violet} parts={[['9', wf(scene, 3, 'nine')], ['{}\\times 1', wf(scene, 3, 'one of')], ['{}= 9', wf(scene, 3, 'nine', 1)]]} />
@@ -408,6 +408,7 @@ const BoxTrick: SceneComponent = ({ scene }) => {
   const bigBox = wf(scene, 8, 'one big');
   const win = (a: number, b: number) => ease(f, a, 10) * fadeTo(f, b - 8, 0, 8);
   const G3 = makeGrid(300, 250, 150);
+  const box3 = wf(scene, 3, 'box'); // the 2×2 box stays until here, so "= 2 squares" gets its 2 s
   const box = (n: string, k: number, start: number) => (
     <div style={{ fontSize: 58, fontWeight: 900, marginBottom: 34, whiteSpace: 'nowrap', ...fadeUp(f, start) }}>
       {n} box <span style={{ color: C.muted }}>→</span> <span style={{ color: SIZE_COLOR[k] }}>{k} squares</span>
@@ -436,12 +437,12 @@ const BoxTrick: SceneComponent = ({ scene }) => {
           })}
         </g>
         {/* L2: a 2×2 box holds 2 */}
-        <g opacity={win(L(2), L(3))}>
+        <g opacity={win(L(2), box3)}>
           <BigBox k={2} grid={makeGrid(300, 260, 210)} shown={f >= wf(scene, 2, 'one tilted') ? [0, 1] : [0]} progress={ease(f, L(2), 14)} />
         </g>
         {/* L3–L4: a 3×3 box holds 3 */}
-        <g opacity={win(L(3), L(5))}>
-          <BigBox k={3} grid={G3} shown={range(Math.max(0, cur3 + 1))} current={f >= all3 || cur3 < 0 ? undefined : f >= back ? 0 : cur3} progress={ease(f, L(3), 14)} />
+        <g opacity={win(box3, L(5))}>
+          <BigBox k={3} grid={G3} shown={range(Math.max(0, cur3 + 1))} current={f >= all3 || cur3 < 0 ? undefined : f >= back ? 0 : cur3} progress={ease(f, box3, 14)} />
           <Poly pts={sq(0, 0, 3).map(G3)} color={C.ink} width={13} opacity={(cur3 === 0 ? 1 : 0) + interpolate(f, [back, back + 6, all3 - 8, all3], [0, 1, 1, 0], clamp)} />
           {boxSquare(0, 0, 3, f >= back ? 3 : Math.max(0, cur3)).map((q, j) => {
             const [cx, cy] = G3(q);
@@ -464,7 +465,7 @@ const BoxTrick: SceneComponent = ({ scene }) => {
       <Count x={810} y={450} start={two[0]} end={two[1]} n={9} out={L(8) - 6} color={C.violet} />
       <Count x={810} y={450} start={three[0]} end={three[1]} n={4} out={bigBox - 6} color={C.blue} />
       {/* L2 */}
-      <div style={{ opacity: win(L(2), L(3)) }}>
+      <div style={{ opacity: win(L(2), box3) }}>
         <Text x={PANEL} y={320} w={800} size={56} weight={800} color={C.primary} style={fadeUp(f, wf(scene, 2, 'box itself'))}>the box itself</Text>
         <Text x={PANEL} y={410} w={800} size={56} weight={800} color={C.violet} style={fadeUp(f, wf(scene, 2, 'one tilted'))}>+ 1 tilted square</Text>
         <Text x={PANEL} y={530} w={800} size={72} weight={900} style={fadeUp(f, wf(scene, 2, 'two squares'))}>= 2 squares</Text>
@@ -497,9 +498,11 @@ const BoxTrick: SceneComponent = ({ scene }) => {
 
 const Traps: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame();
-  const wrongAt = [from(scene, 0), from(scene, 1), from(scene, 2), Infinity, from(scene, 3)];
+  // A card stays until the next choice's number is spoken; that choice turns red then.
+  const trapAt = [from(scene, 0), wf(scene, 1, 'forty'), wf(scene, 2, 'forty-four'), wf(scene, 3, 'fifty-four')];
+  const wrongAt = [trapAt[0], trapAt[1], trapAt[2], Infinity, trapAt[3]];
   const g = makeGrid(330, 425, 95);
-  const show = (i: number) => ease(f, from(scene, i) + 6, 10) * (i < 3 ? fadeTo(f, from(scene, i + 1) - 6, 0, 8) : 1);
+  const show = (i: number) => ease(f, trapAt[i] + 8, 10) * (i < 3 ? fadeTo(f, trapAt[i + 1], 0, 8) : 1);
   const tilt = (k: number, a: number, on: number, bx = 0, by = 0) => <Poly pts={boxSquare(bx, by, k, a).map(g)} color={STEP_COLOR[a]} fill={STEP_COLOR[a]} progress={ease(f, on, 14)} />;
   const missed = (k: number, a: number, on: number, bx = 0, by = 0) => <Poly pts={boxSquare(bx, by, k, a).map(g)} color={C.red} width={7} dashed progress={ease(f, on, 14)} />;
   const line = (y: number, on: number, t: React.ReactNode, color: string = C.ink) => <Text x={860} y={y} w={980} size={56} weight={900} color={color} style={{ whiteSpace: 'nowrap', ...fadeUp(f, on) }}>{t}</Text>;
@@ -522,10 +525,10 @@ const Traps: SceneComponent = ({ scene }) => {
       <Stage>
         <g opacity={show(0)}>
           {tilt(2, 0, wf(scene, 0, 'upright'), 0, 2)}
-          {missed(2, 1, wf(scene, 0, 'tilted'), 2, 0)}
+          {missed(2, 1, wf(scene, 0, 'forgets'), 2, 0)}
         </g>
         <g opacity={show(1)}>
-          {tilt(2, 1, wf(scene, 1, 'nine'))}
+          <Hop spots={boxSpots(COLS, ROWS, 2)} draw={(p, ghost) => <Poly pts={boxSquare(p[0], p[1], 2, 1).map(g)} color={C.violet} width={ghost ? 5 : 8} fill={ghost ? undefined : C.violet} />} start={wf(scene, 1, 'diamonds')} end={wf(scene, 1, 'small')} />
           {tilt(4, 2, wf(scene, 1, 'one big'))}
         </g>
         <g opacity={show(2)}>
@@ -542,13 +545,12 @@ const Traps: SceneComponent = ({ scene }) => {
       </div>
       <div style={{ opacity: show(1) }}>
         {line(440, wf(scene, 1, 'only'), 'Only diamonds as tilted squares', C.red)}
-        {/* with "diamonds", not "nine": the sum needs its 2 s before the next trap */}
-        {line(550, wf(scene, 1, 'diamonds'), '30 + 9 small + 1 big = 40')}
+        {line(550, wf(scene, 1, 'diamonds'), <>30 <span style={{ opacity: ease(f, wf(scene, 1, 'nine'), 6) }}>+ 9 small</span> <span style={{ opacity: ease(f, wf(scene, 1, 'one big'), 6) }}>+ 1 big = 40</span></>)}
       </div>
       <div style={{ opacity: show(2) }}>
         {line(440, wf(scene, 2, 'one tilted'), 'Only one tilted square per box')}
         {line(540, wf(scene, 2, 'every box'), 'Its mirror twin is missing', C.red)}
-        {line(650, wf(scene, 2, 'every box') + 6, '30 + (9 + 4 + 1) boxes = 44')}
+        {line(650, wf(scene, 2, 'bigger'), '30 + (9 + 4 + 1) boxes = 44')}
       </div>
       <div style={{ opacity: show(3) }}>
         {line(440, fourth, <>A 3 by 3 box holds <span style={{ color: C.red, textDecoration: f >= wf(scene, 3, 'not three') ? 'line-through' : 'none' }}>4</span> <span style={{ color: C.green, opacity: ease(f, wf(scene, 3, 'not three') + 3, 6) }}>3</span></>)}
@@ -643,7 +645,7 @@ const Recap: SceneComponent = ({ scene }) => {
         <div style={{ position: 'absolute', left: 70, top: 50, fontSize: 50, fontWeight: 900, color: C.primary }}>The big idea</div>
         <div style={{ position: 'absolute', left: 70, top: 145, width: 920, fontSize: 64, fontWeight: 900, lineHeight: 1.2, ...fadeUp(f, from(scene, 0)) }}>Sort squares by the box they fit in snugly.</div>
         <div style={{ position: 'absolute', left: 70, top: 340, width: 920, fontSize: 54, fontWeight: 800, color: C.muted, ...fadeUp(f, wf(scene, 0, 'a three')) }}>
-          A 3 by 3 box holds <span style={{ color: C.blue, opacity: ease(f, three, 8) }}>3 squares.</span>
+          A 3 by 3 box holds <span style={{ color: C.blue, opacity: ease(f, three, 8) }}>3 snug squares.</span>
         </div>
         <div style={{ position: 'absolute', left: 70, top: 470, width: 920, fontSize: 60, fontWeight: 900, color: C.violet, ...fadeUp(f, wf(scene, 1, 'never')) }}>Never forget the tilted ones!</div>
       </div>

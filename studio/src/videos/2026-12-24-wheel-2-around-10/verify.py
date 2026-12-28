@@ -82,8 +82,8 @@ for k, v in readings(190, 130, 10, 2):
     print('question', k, round(v, 2)); assert min(CH, key=lambda c: abs(c - v)) != 6
 for k, v in readings(180, 110, 21, 3):
     print('variant', k, round(v, 2)); assert abs(v - 8) > 0.9
-# true-scale figure after the pause: 27 px per unit, centre (500, 440)
-assert 440 - 14 * 27 == 62 and 440 + 14 * 27 == 818 and 500 - 14 * 27 == 122 and 500 + 14 * 27 == 878
+# true-scale figure after the pause: 25 px per unit, centre (500, 474)
+assert 474 - 14 * 25 == 124 and 474 + 14 * 25 == 824 and 500 - 14 * 25 == 150 and 500 + 14 * 25 == 850   # clear of the chapter pill (y < 114)
 # floor scene: radius 100 px rolls 628 px in one turn
 assert round(tau * 100) == 628
 print('OK 6 (C), variant 8')

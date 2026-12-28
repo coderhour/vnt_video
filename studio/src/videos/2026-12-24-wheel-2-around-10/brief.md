@@ -8,7 +8,7 @@ Choices A–E: 4, 5, 6, 10, 12. No bank figure. The lengths have NO unit: don't 
 ## Figures (reuse the parent's Ring, Hoop with `plate`, Path, Radius, Counter, Eq; its hoop becomes a filled plate `#f1f3f5`)
 - **Pre-pause, OFF-scale** (intro, question, asked, try1): circle radius 190 px, wheel radius 130 px sitting on TOP. Labels "10" and "2" on the
   radii, chip "Not to scale". Scale only uniformly (verify.py: no ruler reading lands nearest 6).
-- **After the pause, TRUE scale** (path, watch, slide, traps): 27 px per unit, circle center (500, 440), circle radius 270, wheel radius 54, center path radius 324.
+- **After the pause, TRUE scale** (path, watch, slide, traps): 25 px per unit, circle center (500, 474), circle radius 250, wheel radius 50, center path radius 300 (clears the chapter pill).
 - **Variant, OFF-scale** (variant, try2, variant-answer): circle radius 180 px, wheel 110 px, labels "21", "3", chip "Not to scale".
 - Pose at lap angle t (0 → 2π, wheel starts on top, center goes CLOCKWISE): center = O + 12·(sin t, up cos t); the arrow starts pointing straight DOWN
   at the contact point and turns clockwise by 6t (glued: by t). The parent's `outside` pose starts at the bottom and goes counterclockwise: change both.
@@ -44,3 +44,11 @@ A 4 = path radius 10 − 2 (rolling inside) · B 5 = rims only, 20π ÷ 4π · D
 ## Thumb
 Chip "AMC 8 Practice", hook **"Once Around…?"** (last word red). Off-scale circle + wheel on top with its arrow, labels "10" and "2", a curved "?" arrow.
 No center path, no turn counter, no number of turns. The parent's thumb draws the wheel INSIDE (trap A here): don't reuse its figure.
+
+## As built (differences)
+- Question, asked and try1 share one layout: card + choice row on the left, off-scale figure on the right; demo wheel / countdown below the choices.
+- floor L6: the floor bends down into a hill (a track like the circle's rim) and the wheel rolls back up to its top.
+- traps: no five cards; one choice row on top (chips struck as spoken), one picture + equation per trap at 20 px per unit.
+- variant-answer stays off-scale (180 / 110 px) with the center path drawn, chip "Not to scale" top left.
+- watch: the lap starts in L1 ("watch") so that turn 6 lands on "Six" in L3.
+- slide L2 and traps L2 show where 20π and 16π come from (2 × π × 10, 2 × π × 8).

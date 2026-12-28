@@ -14,8 +14,9 @@ Reuse the parent's Composition scene by scene (`2026-12-24-ten-or-twelve-not-fif
 
 ## Venn
 Parent's two EQUAL circles (never sized by count), left "multiples of 3" green #0cc281, right "multiples of 7" violet #7b61ff, lens amber = × 21.
-Red #ef4343 "× 5" stamp. "Fives band" (from sol1-five L1): a red dashed horizontal band across the lower third of BOTH circles, so it cuts the
-left-only part, the lens and the right-only part. Band inside left circle = × 15, inside right circle = × 35, band ∩ lens = × 105.
+Red #ef4343 "× 5" stamp. "Fives band" (from sol1-five L1), as built: everything below a red dashed line across BOTH circles (the lower cap, not a
+strip), so it cuts the left-only part, the lens and the right-only part. Cap of the left circle = × 15, of the right = × 35, cap ∩ lens = × 105.
+In Solution 2 the caps are cut off and the circles keep a flat bottom.
 
 ## Scenes
 - **intro** (parent intro): circles "× 3", "× 7", stamp "× 5" beside them; no counts, no name tag.
@@ -34,7 +35,7 @@ left-only part, the lens and the right-only part. Band inside left circle = × 1
 - **sol2-answer**: L1 `267 + 114 = 381`, lens flashes twice; L2 `381 − 38 =` blank; L3 `343` green; L4 tip "Finish each circle, then mix".
 - **traps** (red cards, trap chip lit): L1 E 428 "fives still in". L2 B `428 − 94 = 334`. L3 same card, × 105 piece of the lens flashes twice.
   L4 D `94 − 9 − 9 = 76`. L5 same card `428 − 76 = 352`, "9 sneak back". L6 A `428 − 143 = 285`, then "only 85 to kick out", 143 struck.
-- **variant** / **try2**: card "Whole numbers from 1 to 200: multiples of 2 or 5, but not multiples of 3?" Venn "× 2" / "× 5", stamp "× 3".
+- **variant** / **try2**: card "How many whole numbers from 1 to 200 are multiples of 2 or 5, but not multiples of 3?" Venn "× 2" / "× 5", stamp "× 3".
 - **variant-answer**: L1 "100" left, "40" right; L2 lens "× 10", "20", then "120" on a ring round both circles;
   L3 "× 6: 33", "× 15: 13"; L4 "× 30: 6", row `33 + 13 = 46`, then `46 − 6 = 40`; L5 `120 − 40 =` blank; L6 `80` green, chime at line end.
 - **recap**: L1 card "Count each group, take the overlap away once."; L2 card "The kicked out numbers can overlap too.";
@@ -50,3 +51,9 @@ Equal circles, no region sized by its count; there are no lengths to measure.
 ## Thumb
 Chip "AMC 8 Practice", hook **"No Fives Allowed!"** ("Fives" red). Figure: the Venn "× 3" / "× 7" with the red "× 5" stamp tilted beside it,
 no band. No counts, no choices.
+
+## Built differently from the plan
+- sol1-five: the "105" chip (then "× 105: 9 numbers") sits under the circles with a pointer to the lens piece; same for "× 30: 6 numbers" in variant-answer.
+- traps L6: "kick out 143?" is the struck text, not the true equation `428 − 143 = 285`.
+- variant-answer: extra row `100 + 40 − 20 = 120`; question card keeps "not multiples of 5" on one line.
+- variant-answer L3: rows `6 × 33 = 198`, `15 × 13 = 195` show where 33 and 13 come from; they leave at L4.

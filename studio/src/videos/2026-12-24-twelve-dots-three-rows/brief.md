@@ -15,14 +15,14 @@ Sibling `2026-12-24-twelve-dot-triangles` uses the parent's 3×5 variant; this o
 - **question**: as parent; L2 the holes become plain dots; L4 chips A 192, B 196, C 200, D 204, E 220. All chips on screen by ~8 s.
 - **asked, try1, sol1-all, sol1-rows, sol1-slant**: as parent.
 - **sol1-total**: as parent; L3 lights chip **C** (not B). Chime at the END of the line.
-- **sol2** (8 lines): as parent.
+- **sol2** (8 lines): as parent, but L4 lights the six pairs in turn and L7 shows `64 − 4 − 4 = 56`.
 - **traps** (seven lines, four cards):
   - L1 E 220: keeps every group, flat ones too.
   - L2 D 204: `220 − 12 − 4 = 204`, the slants unstruck, violet, pulsing.
   - L3–L5 B 196: every top dot with two slant arrows, `220 − 12 − 4 − 8 = 196`; L5 the off-grid arrows fade, "4 lines, not 8". (As the parent's A card.)
   - L6 A 192 (new): the 3 rows and 4 columns light red, each badged "4".
-  - L7: `7 × 4 = 28`, `220 − 28 = 192`; then one column with its single red line, badge "1, not 4".
-- **variant** (new): the 3×4 grid, then a fourth row of dots slides in below (4 columns × 4 rows, spacing 130, centered x 960, y 230–620). Card "4 rows of 4 dots, equally spaced.
+  - L7: `7 × 4 = 28`, `220 − 28 = 192`; then one column with its single red line, chip on the right "a column: 1, not 4".
+- **variant** (new): the 3×4 grid, then a fourth row of dots slides in below (4 columns × 4 rows, spacing 130, centered x 960, y 405–795; the card sits above it, y 150). Card "4 rows of 4 dots, equally spaced.
   How many triangles have all three corners at these dots?"
 - **try2**: as parent, with that card.
 - **variant-answer** (new; the small 4×4 grid on the left, rows on the right):
@@ -30,6 +30,7 @@ Sibling `2026-12-24-twelve-dot-triangles` uses the parent's 3×5 variant; this o
   - L3: the two long diagonals (corner to corner) in violet; on one, grey out each dot in turn (×4); `2 × 4 = 8`.
   - L4: the four short diagonals: (1,0)-(2,1)-(3,2), (0,1)-(1,2)-(2,3), (2,0)-(1,1)-(0,2), (3,1)-(2,2)-(1,3); `4`.
   - L5: a ghost step "2 across, 1 down" from (0,0) lands off the grid at column 4 (red dashed circle); the same for "1 across, 2 down" at row 4.
+  - L1's formula and the four count rows stay on screen; L5 chip "needs a grid 5 dots long".
   - L6: `16 + 16 + 8 + 4 = 44`. L7: `560 − 44`. L8: `= 516`, green; chime at the END of the line.
 - **recap**: L1, L2 as parent. L3 `<SignOff start={at(scene, 2, 0.1)} text="Watch out for flat ones!" />`.
 
