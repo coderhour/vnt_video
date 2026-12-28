@@ -67,7 +67,8 @@ filled the production disks (8.5 GB releases).
   (`assets/js/hooks/video_explainer_page.js`, `priv/static/mini_app.js` `loadExplainerPlayer`) in the same delivery.
 - **The runtime runs Remotion in a sandboxed iframe.** In the SDK, `localStorage` throws. vnt loads both scripts under
   a storage stub with `remotion_inputProps = "{}"`. Keep module-scope library code free of anything else browser-only.
-- **`staticFile()` at module scope** (e.g. `const CHIME = staticFile(...)` at the top of a Composition) resolves before
-  `mount` sets `assetBase`, so that file 404s in the app. Call `staticFile` inside the component.
+- **`staticFile()` at module scope** (e.g. `const CHIME = staticFile(...)` at the top of a Composition) runs before
+  `mount` sets `assetBase`. The shim (`studio/export/remotion-shim.ts`) resolves such a path when Remotion's `Audio`, `Img`,
+  `Video` or `OffthreadVideo` renders it. Anywhere else (a plain `<img>`, a CSS `url()`), call `staticFile` inside the component.
 - **The local review player** (`tools/serve.py`, `site/index.html`) still uses the self-contained build
   (`build.mjs <slug> <out>`). That's fine: it is never delivered.
