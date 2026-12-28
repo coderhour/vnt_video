@@ -23,7 +23,8 @@ AMC 8 chip, never "SAT"; no bridge, brace, stones, meters or Desmos scene. The p
   P (4.615, 4.615), E (1.846, 4.615), F (7.385, 4.615). With 12 as a ruler EF reads 5.5 (nearest choice 4), with 6 it reads 9.2 (nearest 9).
 - **From sol1 L1, true scale** (morph the top base wider, tag "now to scale"): A (0, 0), B (12, 0), C (7.5, 6), D (1.5, 6),
   P (5, 4), E (1, 4), F (9, 4). These are the parent's coordinates (its D, C, B, A, O, P, Q in this order: A, B, C, D, P, E, F).
-- Variant: A (0, 0), B (30, 0), C (22.5, 14), D (2.5, 14), P (13.5, 8.4), E (1.5, 8.4), F (25.5, 8.4), points unlabelled.
+- Variant **before its pause, OFF scale** (top drawn 12 of 30, slant 6, tag "not to scale"): EF reads 17.1 with 30 as a ruler, 28.6 with 20.
+- Variant from variant-sol L1, true scale (morph, tag "now to scale"): A (0, 0), B (30, 0), C (22.5, 14), D (2.5, 14), P (13.5, 8.4), E (1.5, 8.4), F (25.5, 8.4), points unlabelled.
 - Colours as in the parent: diagonals violet, EF green 10–12 px, midsegment red dashed.
 
 ## Scenes
@@ -50,3 +51,11 @@ AMC 8 chip, never "SAT"; no bridge, brace, stones, meters or Desmos scene. The p
 Chip "AMC 8 Practice", hook **"Find the Green Line"** (last word red). Figure: the OFF-scale trapezoid with 12, 6, both diagonals and the green
 EF with "?". Don't copy the parent's thumb: it draws the midsegment with "9?", a trap here. No 8, no choices.
 Title: "6 on Top, 12 Below: How Long Is EF? | AMC 8 Geometry".
+
+
+## As built (where it differs from the plan above)
+- Own Composition, not the parent's scenes: one `Fig` for every scene, all reveals keyed to `words.json` (throws on a missing phrase).
+- **asked**: the prompt card and the choices stay up; **try1 / try2**: short question text and the countdown at 85 %.
+- **sol1** L6 marks the top third of each diagonal; the height arrow comes only in sol2 L4 (when the voice says it).
+- **sol2**: no running width number (it would pass 9); two equal steps down show equal red bits of width.
+- **traps**: one big figure on the left, four cards on the right; 18 is shown as bars (6 + 12, bottom side, EF).

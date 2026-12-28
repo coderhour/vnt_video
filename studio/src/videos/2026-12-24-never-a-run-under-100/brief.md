@@ -23,7 +23,7 @@ Choices A–E: 5, 6, 7, 8, 9. No bank figure.
   L7 outline what is dark: 1, 2 and 4, 8, 16, 20, 28, 32, 40, 44, 52, 56, 64, 68, 76, 80, 88, 92.
 - **board2** (parent `board2`): L1 length 5 steps 15, 20, 25, …, new cells 20, 40, 80 light. L2 length 7 from 28. L3 length 8 from 36. L4 length 11 from 66; `3 + 4 + … + 13 = 88`.
   L5 note "6, 9, 10, 12, 13: nothing new", then `1 + … + 14 = 105` past the edge. L6 the seven dark cells pulse as said. L7 "7 numbers", ✓ on chip C, chime at line end.
-- **blocks** (parent `blocks` without its last line; "seven" for "six"): L1–L4 stacks 4, 5, 6 level to 5, 5, 5; 3 × 5 = 15. L5–L6 stacks 2, 3, 4, 5; pairs 2 + 5 and 3 + 4,
+- **blocks** (parent `blocks` without its last line; "seven" for "six"): L1 the seven tiles, "Why do these fail?". L2–L4 stacks 4, 5, 6 level to 5, 5, 5; 3 × 5 = 15. L5–L6 stacks 2, 3, 4, 5; pairs 2 + 5 and 3 + 4,
   both 7. L7 odd + even = odd.
 - **rule** (parent `rule`, shorter): L1 cards "odd length", "odd pair sum". L2 2, 4, 8, 16, 32, 64 as products of 2s, 1 as "no 2s"; "only odd factor: 1". L3 "odd factor > 1 → build a run".
   L4 18 = 3 × 6 → 5 + 6 + 7. L5 44 = 4 × 11, a run starting at −1, crossed out. L6–L7 pairs 2 + 9, 3 + 8, 4 + 7, 5 + 6. L8 the seven fails, "7 numbers".
@@ -40,3 +40,11 @@ No measured figure.
 
 ## Thumb
 Hook "Unbuildable Numbers". Two neighbour tiles with a crack between them under an empty frame "?". No board, no power of 2 shown, no count.
+
+## As built
+- No bank figure, so the pause cards show the example run 4 + 5 + 6 = 15 with the question (and choices in try1).
+- Old panels stay into the next line until its first picture (board2, blocks, rule, traps), so a spoken result is up for about 2 s.
+- rule L1 cards are written as sums: 4 + 5 + 6 = 3 × 5 and 2 + 3 + 4 + 5 = 2 × 7. recap L2 shows 13 = ? + ? before the SignOff.
+- intro and Thumb tiles are 12 and 13.
+- Unlit board cells are dark slate, so "light up" and "still dark" are true on screen. The intro "?" frame turns red, the 12 and 13 tiles stay green (12 + 13 is a fine run).
+- rule L3 shows 6 = 2 × 3, 20 = 4 × 5, 28 = 4 × 7 (odd factor in violet) until 18 is said.

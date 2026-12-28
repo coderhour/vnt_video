@@ -21,6 +21,7 @@ assert past == [21, 28, 42, 84] and [p for p in past if 126 % p == 0] == [21, 42
 out = [n for n in L if n % 21 == 0]
 assert out == [21 * 6, 21 * 8] == [126, 168] and 42 == 2 * 21 and [n for n in L if n % 42 == 0 and n not in out] == []
 assert [n for n in L if n not in out] == good and 7 - 2 == 5
+assert [n for n in range(100, 201) if n % 21 == 0 and n not in L] == [105, 147, 189]        # on-screen note
 # solution 2
 assert (84 // 14, 126 // 14) == (6, 9) and 14 * 14 == 196 and 14 * 3 == 42
 K = [n // 14 for n in L]

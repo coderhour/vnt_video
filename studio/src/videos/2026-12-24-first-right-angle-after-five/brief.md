@@ -35,3 +35,11 @@ A: 60 ÷ 13/2, speeds added. C: 90 ÷ 11/2, gains 90 instead of ending at 90. D:
 ## Thumb
 Chip "AMC 8 Practice", hook **"How Soon to 90°?"** ("90°?" in red). Clock at 5:00, big. NOT the parent's red half-turn arc; no wedge, no answer position.
 Title: "First Square Corner After 5:00: When? | AMC 8 Clock Angles".
+
+## As built (differences from the plan above)
+- asked: also shows the question card and the choices.
+- sol1-hands L4: each small dial shows ONE hand (never a right angle by accident); L5 rows show `360° ÷ 60` and `30° ÷ 60`.
+- sol1-solve L5: in-between row `6t − t/2 = 150 − 90 → 5½t = 11t/2 = 60` instead of travelling terms. sol2 L2 also shows `5½`.
+- sol2: the gap bar shows 150, the 90 mark and "gain 60°" in L3, and shrinks in L4 together with the clock.
+- variant-answer: the clock starts 1 s before "twenty-one" and lands after it, so the answer position isn't shown early; the bar leaves at L7.
+- recap L3: the clock just before 5:11 with the corner, SignOff from "Have a great evening!".

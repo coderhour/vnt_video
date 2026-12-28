@@ -33,7 +33,7 @@ assert 60 + 40 == 100 and G * 100 == 550 and 550 - 360 == 190 > 180 and 360 - 19
 for k in (10, 8):
     assert 360 % k == 0
     assert all((angle(t) % k == 0) == (G * t % k == 0) == (11 * t % (2 * k) == 0) == (t % (2 * k) == 0) for t in range(720))
-assert gcd(11, 20) == 1 and 720 // 20 == 36
+assert 2 * 2 * 5 == 20 and gcd(11, 20) == 1 and 720 // 20 == 36
 
 # solution 2: last digits
 assert all((G * t).denominator == 1 for t in range(0, 720, 2)) and all((G * t).denominator == 2 for t in range(1, 720, 2))

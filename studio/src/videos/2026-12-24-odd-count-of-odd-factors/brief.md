@@ -23,17 +23,17 @@ No bank figure and nothing measurable on screen, so there is nothing to draw off
   :1 36 = 4 x 9, the 4 slides away, 9 stays; :2 label "odd part = 9"; :3 boxed "odd factors of n = factors of its odd part".
 - sol1-pairs (parent's arcs): :0 chips 1 3 9; :1 arc 1-9 labelled 9, loop on 3 "3 x 3", badge 3 "odd"; :2 chips 1 3 5 15, arcs 1-15 and 3-5, "even";
   :3 card "own partner: only in a perfect square"; :4 boxed "n counts when its odd part is a perfect square".
-- sol1-count (new): five rows, one per odd square. :0 row heads 1, 9, 25, 49, 81; :1 121 struck red "> 100"; :2 "x 2" arrows after each head;
-  :3 1 2 4 8 16 32 64, badge 7; :4 9 18 36 72, badge 4; :5 25 50 100, badge 3; :6 49 98, badge 2, then 81 alone, badge 1;
+- sol1-count (new): five rows, one per odd square. :0 row heads 1, 9, 25, 49, 81; :1 "11 squared = 121 > 100" with a red cross; :2 "x 2" arrows after each head;
+  :3 1 2 4 8 16 32 64, badge 7; :4 9 18 36 72, badge 4; :5 25 50 100, badge 3; :6 49 98, badge 2, then 81 alone (162 struck), badge 1;
   :7 7 + 4 + 3 + 2 + 1 = ?; :8 REVEAL 17, badge D, chime at the end of the line.
 - sol2 (parent sol1-shape, then its two counting columns): :0 n = odd square x twos; :1 4 x 9 = 6 squared (green); :2 8 x 9 = 2 x 6 squared (violet);
-  :3 arrow back "take out the twos: odd square left"; :4 left column 1 squared ... 10 squared, badge 10; :5 right column 2k squared <= 100, k squared <= 50;
-  :6 7 squared = 49 tick, 8 squared = 64 red, badge 7; :7 "no overlap" between the columns; :8 10 + 7 = 17, small tick, pill "big range".
-- traps (red cards): :0 A, the five heads lit, 18 blinks with chips 1 3 9 like 9; :1 B, "all factors" struck, "odd factors" ticked; :2 B, 2 with chips 1 2,
-  only 1 green; :3 C, both columns end at 7, 7 + 7 = 14; :4 E, both end at 10, 10 + 10 = 20, 2 x 10 squared = 200 red.
+  :3 arrow back "take out the twos -> an odd square is left" (boxed; ticks on both kinds); :4 left column 1 squared ... 10 squared, badge 10; :5 right column 2k squared <= 100, k squared <= 50;
+  :6 7 squared = 49 tick, 8 squared = 64 red, k = 1 to 7, badge 7; :7 "no overlap" between the columns; :8 10 + 7 = 17, small tick, pill "big range".
+- traps (red cards): :0 A, the five heads lit, "18 has 1, 3, 9, same as 9"; :1 B, "all factors" struck, "odd factors" ticked; :2 B, 2 with chips 1 2,
+  only 1 green, header "only the squares"; :3 C, both columns end at 7, 7 + 7 = 14, "10 squared fits"; :4 E, both end at 10, 10 + 10 = 20 red, 2 x 10 squared = 200 > 100.
 - variant:0 card "n from 1 to 200: how many have an odd number of odd factors?" No choices. try2:0 PauseCard, countdown 5.
 - variant-answer: :0 boxed rule; :1 14 squared = 196 tick, 15 squared red, badge 14; :2 k squared <= 100, badge 10; :3 14 + 10 = ?; :4 REVEAL 24, chime.
-- recap: :0 chips 1 3 9 with the arc and the loop, boxed rule; :1 SignOff "Keep exploring!".
+- recap: :0 1 3 9 with the arc and the loop, boxed rule; :1 "Your front door number: does it count?", then SignOff at "Keep exploring!".
 
 ## Traps
 - A 5: only the odd squares 1, 9, 25, 49, 81 (bank note).

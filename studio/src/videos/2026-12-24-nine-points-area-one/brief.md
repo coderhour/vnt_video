@@ -36,3 +36,11 @@ Lines are 1-based. Captions show digits. On screen write `\dfrac{1}{2}`. Even sp
 ## Thumb
 Chip "AMC 8 Practice", hook **"Tiny Triangle Hunt"**. Figure: the 9 dots big with a magnifying glass over the middle, a tag "area 1/2". No triangle, box or shaded square
 (a shaded half square is trap A), no count, no choices.
+
+## As built (differences)
+- sol1-lean L1: the leaning triangle draws at "leans", then its longest side goes bold, then the box; L2 lights the third dot and both long sides. L4: the four triangles of one box are four small boards beside it.
+- sol2-noshelf L4: the three corners shade as their areas are spoken. sol2-level L1 also has the chip "every winner has a shelf"; the rows top 6, bottom 6, middle 12 stack up.
+- sol2-upright L2: the 16 right triangles are 16 small boards (4 × 4), level leg green, upright leg violet. Both 24s stay above them. L5 shows one triangle of each family with "16 + 16 ✓".
+- sol2-noshelf L3: the six boards and the chip "4 triangles" stay through L4.
+- traps: A and B name the counted / left-out group on chips; C shows the skipped standing box dashed (not its 4 triangles).
+- variant: the ten dots are at x 180 + 170·gx, y 300/470, so that the card fits on the right. variant-answer L1 tags: "2 dots in one row", "1 in the other"; no badge, the 40 ends the row.

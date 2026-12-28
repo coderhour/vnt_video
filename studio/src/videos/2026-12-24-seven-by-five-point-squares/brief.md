@@ -42,3 +42,14 @@ Coordinates here are (column, row) with row 0 at the TOP, as in `lib/grid.tsx`; 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Straight or Leaning?"**. Figure: the 7×5 grid with a green upright 2×2 at (0,1) and a violet small tilted square (box 2) at (4,1); the prompt itself names both kinds. No numbers.
+
+
+## As built
+Composition copied from the finished sister video `2026-12-24-five-by-five-dot-squares` (word-timed version of the working parent), not from the parent itself.
+- question: "7 × 5 = 35 points" under the grid instead of "5 rows" text. The axis labels stay through **asked**; the pause card (try1) has a small plain grid above the ring.
+- The ×n counters sit under the grid. Shapes hop from dot to dot.
+- tilted: the 5×5 box with ✗ comes back on L8 "no bigger box fits". The answer is a "D 90" chip.
+- traps: each card stays until the next choice's number is spoken, so B "7 numbers" and C "= 81" appear on their word and still stay 2 s.
+- tilted: the three 4×4 tilted squares light up together on L8, then hop through the boxes from "in each".
+- boxtrick: the 2×2 result stays until "three by three" in L3.
+- upright: the 4 by 4 row is a plain 3.

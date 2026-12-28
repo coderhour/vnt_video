@@ -14,7 +14,10 @@
 Four slots in a row. First slot tiles blue, last slot tiles teal, digits in both (5, 7, 9) amber. Count badge under each slot.
 
 ## Scenes
-- intro:0 four `?` slots; three chips "odd", "big", "no repeats".
+As built (differs from the plan below): the question card and choices are up from frame 0 of the intro. Each case gets the full-width board
+(slots, option tiles, count discs, equation row), not a half panel; the two cases come back as cards that slide together at case-even:2.
+Amber links in slots:4 are straight lines. In trap A, rows 6 and 8 also lose one cell until traps:1 gives it back.
+- intro:0 four `?` slots; chips "big" under the first slot, "odd" under the last, "no repeats" between (same layout in variant:0).
 - question:0 name line, card up; :1 full prompt, mark "odd", "greater than 5000", "four different digits"; :2 five choices.
 - asked:0 tiles `7 0 4 3` with ✓ ✓ ✓; :1 tiles `6 1 6 3`, both 6s red ✗.
 - try1:0 pause card, question + choices.

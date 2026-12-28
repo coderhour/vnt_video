@@ -11,16 +11,16 @@ Off-scale rule: N/A (no measured figure), but the piles before the pause are unc
 
 ## Scenes (scene:line, lines from 0)
 - intro:0 parent Intro with beads: a red heap, a blue heap, a green heap under a "?" and a row of empty bags. No numbers.
-- question (parent card and choice row): :0 name line, card and choices; :1 red 84, blue 126; :2 green 100 to 200; :3 "greatest number of identical bags: 14"; :4 choice chips 2, 3, 4, 5, 7.
+- question (parent card and choice row; three labelled heaps + a row of bags, reused for try1, variant, try2): :0 name line, card and choices; :1 red 84, blue 126; :2 green 100 to 200; :3 "greatest number of identical bags: 14"; :4 choice chips 2, 3, 4, 5, 7.
 - asked (parent): :0 two equal bags, bead icons with "?" counts; :1 "nothing left over"; :2 "14 = the MOST bags".
 - try1:0 parent pause, countdown 5.
 - sol1-list (parent list; a row of 7 number cards replaces the 4 by 4 grid): :0 three arrows bags → red, blue, green; :1 "green = multiple of 14";
   :2 14 × 7 = 98 ✗ "too small", 14 × 8 = 112; :3 cards 112, 126, 140, 154, 168, 182, 196 one by one; :4 210 ✗ "too big", tag "7 numbers".
 - sol1-cross: :0 "more than 14 bags?"; :1 chips 21, 28, 42, 84 beside "84 red"; :2 28 and 84 fade, 21 and 42 stay "also split 126"; :3 21 × 6 = 126, 21 × 8 = 168, both cards pulse;
-  :4 chip 42 = 2 × 21, "nothing new"; :5 cards 126 and 168 crossed out, 7 − 2 = ; :6 REVEAL 5, badge D, chime; :7 the five cards glow as named.
-- sol2 (parent open-pack scene): :0 one of 14 bags opens: 6 red (84 ÷ 14), 9 blue (126 ÷ 14); :1 plus k green, green = 14 × k; :2 strip k = 8, 9, …, 14, "7 values";
+  :4 chip 42 = 2 × 21, "nothing new", grey note "105, 147, 189: not listed"; :5 cards 126 and 168 crossed out, 7 − 2 = ; :6 REVEAL 5, badge D, chime; :7 the five cards glow as named.
+- sol2 (parent open-pack scene; a row of 14 bags stays on top, 112 = 14 × 8 and 196 = 14 × 14 at :2): :0 one of 14 bags opens: 6 red (84 ÷ 14), 9 blue (126 ÷ 14); :1 plus k green, green = 14 × k; :2 strip k = 8, 9, …, 14, "7 values";
   :3 a bag with 6 red, 9 blue, k green cuts into three, 14 × 3 = 42 bags; :4 "k is not a multiple of 3"; :5 9 and 12 crossed, five tiles glow, 5 ✓; :6 parent's closing pill.
-- traps (parent cards, 7-card row on the side): :0 A, 126 and 168 circled, "2 crossed out"; :1 B, "k and 14 share no factor"; :2 strip keeps 9, 11, 13; bag of 6, 9, 9 cuts into three ✗;
+- traps (one trap at a time: struck choice chip, the idea beside it, the 7-card row or k strip below): :0 A, 126 and 168 circled, "2 crossed out"; :1 B, "k and 14 share no factor"; :2 strip keeps 9, 11, 13; bag of 6, 9, 9 cuts into three ✗;
   :3 C, list cut after 182, then 196 returns ✓; :4 E, all 7 cards, 126 and 168 tagged "42 bags"; :5, :6 parent habit card, "compare the beads INSIDE one bag".
 - variant (parent card): :0 48 red, 72 blue, 50 to 150 green; :1 most bags 12, how many? try2:0 pause.
 - variant-answer: :0 one bag: 4 red, 6 blue, k green; :1 12 × 4 = 48 ✗, 12 × 13 = 156 ✗, strip k = 5 to 12; :2 bag cuts in half, "k is not even", evens crossed;

@@ -13,7 +13,7 @@ Prompt (verbatim): "In how many ways can \(105\) be written as a sum of two or m
 - Variant: 63, its divisors and 5 as a count only in variant-answer (5 at L4).
 
 ## Scenes
-- **intro**: rows of cups, each row one cup longer than the row above, 3 rows, cropped by the frame edge (no full stack of 105, no row lengths); label "105 cups", "?".
+- **intro**: rows of cups, each row one cup longer than the row above, cropped by a window (parts of 5 rows) (no full stack of 105, no row lengths); label "105 cups", "?".
 - **question**: card + chips A 3 · B 5 · C 6 · D 7 · E 8 up by frame 240. L3 underline "two or more", "positive". L4 chips pulse as said.
 - **asked** (parent `asked`): L1 tiles 4 5 6 "= 15", tag "run". L2 chips "2 or more numbers", "all positive"; goal pill "every run = 105".
 - **try1**: pause card, 5 s countdown.
@@ -21,17 +21,17 @@ Prompt (verbatim): "In how many ways can \(105\) be written as a sum of two or m
   `count × (first + last) = 2 × total`. L4 `first + last = 2 × first + (count − 1)`, odd violet / even green. L5 "count = the SMALLER factor".
 - **sol1-splits** (parent `sol1-splits`, all 5 lines unchanged): split cards 2 × 15 → 7, 8; 3 × 10 → 4, 5, 6; 5 × 6 → 1…5; 1 × 30 greyed; odd factors
   collected as 1, 3, 5, 15; rule pill `runs = (odd divisors) − 1`; L5 the same odd divisors for 30.
-- **sol1-build** (new): the 3 × 10 card grows. L1 `10 − 3 + 1 = 8`. L2 `8 ÷ 2 = 4`, tile 4 lights, 5 and 6 follow; small note `first = (ends − count + 1) ÷ 2`.
-- **sol1-count** (new): L1 `105 = 3 × 5 × 7`. L2 divisor tiles 1, 3, 5, 7, 15, 21, 35, 105, all violet (odd). L3 "8 odd divisors". L4 tile 105's partner "105 alone"
-  greyed, `8 − 1`. L5 "7 ways", ✓ on chip D, chime at line end.
+- **sol1-build** (new): the 3 × 10 card grows. L1 `10 − 3 + 1 = 8`. L2 `8 ÷ 2 = 4`, tile 4 lights, 5 and 6 follow; rows `2 × first = 10 − 3 + 1 = 8`, `first = 8 ÷ 2 = 4`; card: odd/even sides differ by an odd number, + 1 is even.
+- **sol1-count** (new): L1 `105 = 3 × 5 × 7`. L2 divisor tiles 1, 3, 5, 7, 15, 21, 35, 105, all violet (odd). L3 "8 odd divisors". L4 tile **1** greyed (its split is 1 × 210, the count-1 one; tile 105 is a real run, 2 × 105 → 52 + 53),
+  "1 × 210 → just 105, standing alone", `8 − 1`. L5 "7 ways", ✓ on chip D, chime at line end.
 - **sol2-share** (new): L1 three stacks 1, 2, 3 = 6. L2 `105 − 6 = 99`, `99 ÷ 3 = 33`; three equal bars of 33 land on the stacks. L3 34, 35, 36.
   L4 stacks 1, 2, 3, 4 = 10, `105 − 10 = 95`, "95 ÷ 4 ✗".
 - **sol2-table** (new): L1 `1 + … + 14 = 105` ✓ and `1 + … + 15 = 120` ✗ "too big". L2 a row of lengths 2…14: 2, 3, 5, 6, 7, 10, 14 turn green, each with its run
-  from the table above. L3 4, 8, 9, 11, 12, 13 grey "remainder". L4 "7 runs".
+  on a card below the row. L3 4, 8, 9, 11, 12, 13 grey "remainder". L4 "7 runs".
 - **traps**: one card per choice, the length row reused. L1–L2 A: only 3, 5, 7 lit, then 52 + 53. L3 B: row cut after 7, 10 and 14 marked missing. L4 C: 14 missing.
-  L5 E: eight divisor tiles, one marked "105 alone".
+  L5 E: eight divisor tiles, tile 1 greyed, "1 × 210 → just 105 by itself".
 - **variant**: card "In how many ways can 126 be written as a sum of two or more consecutive positive whole numbers?". **try2**: pause card, 5 s.
-- **variant-answer**: L1 `126 = 2 × 63`, the 2 fades. L2 tiles 1, 3, 7, 9, 21, 63, "6". L3 `6 − 1`. L4 "5 ways", chime; small: 41–43, 30–33, 15–21, 10–18, 5–16.
+- **variant-answer**: L1 `126 = 2 × 63`, the 2 fades. L2 tiles 1, 3, 7, 9, 21, 63, "6". L3 `6 − 1`, tile 1 greyed (1 × 252). L4 "5 ways", chime; small: 41–43, 30–33, 15–21, 10–18, 5–16.
 - **recap**: L1 rule card. L2 divisor tiles beside the length row. L3 SignOff "See you at the next puzzle!".
 
 ## Traps

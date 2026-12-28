@@ -20,11 +20,11 @@ Plain rectangle 700 × 400 px, parent style, pill "perimeter = 84 cm", and a sep
 or letters, so nothing works as a ruler (the answer is a count anyway).
 
 ## Scenes
-- **intro**: figure plus two faint "?" rectangles of other shapes behind it, no numbers on them.
+- **intro**: three rectangles side by side, all with the same drawn perimeter, a "?" in each; pill and "2 cm" tile below.
 - **question** (parent `question`): L2 highlight whole-number sides and perimeter; L3 largest tile, side 2; L5 the 90° turn with "= same"; L6 chips pulse.
-- **asked**: L1 arrow walks around the rectangle, row `length + width = 42`. L2 one tile sweeps along both sides. L3 row `GCF(length, width) = 2`.
+- **asked**: L1 a red dot walks around the rectangle and lights each side, row `length + width = 42`. L2 one tile sweeps along both sides. L3 row `GCF(length, width) = 2`. Choice row bottom-left.
 - **sol1-tiles** (new): L1 labels "x tiles", "y tiles" (a few tiles, then dots: not a countable grid). L2 rows `2x`, `2y`. L3 `2x + 2y = 42`, then `x + y = 21`.
-- **sol1-catch** (new; idea from `2026-12-01-biggest-tile-four` sol1-catch): L2 a 3 × 18 grid of small tiles (cell ≈ 60 px); the 3 × 3 blocks
+- **sol1-catch** (new; idea from `2026-12-01-biggest-tile-four` sol1-catch): L2 a 3 × 18 grid of small tiles (cell 80 px); the 3 × 3 blocks
   merge into 6 big tiles, one labelled "side 6". L3 row "x and y share no factor except 1".
 - **sol1-list** (parent `sol1-list` + `sol1-two` table): 10 chips `1 × 20` … `10 × 11` in 2 rows of 5, headed "in tiles". L1–L2 chips fill, counter 10.
   L3 rule card "a shared factor also divides x + y = 21". L4 `21 = 3 × 7`, suspect cards 3 and 7. L5 strike 3, 6, 9. L6 strike 7.
@@ -34,7 +34,7 @@ or letters, so nothing works as a ruler (the answer is a count anyway).
 - **traps** (parent 2 × 2 red cards): below.
 - **variant / try2** (parent): pill "perimeter = 210", tile icon "3". No choices.
 - **variant-answer** (parent layout): L1 `210 ÷ 2 = 105`, `105 ÷ 3 = 35`. L2 `35 = 5 × 7`. L3 17 chips with short side 1–17; strike 5, 10, 15, then 7, 14.
-  L4 `17 − 5 = ☐`. L5 **12** (green).
+  L4 `17 − 5 = ☐` (short sides shown as 17 `x × y` chips, 5 per row). L5 **12** (green).
 - **recap**: L1, L2 rule cards. L3 `<SignOff text="Bye for now!" />`.
 
 ## Traps (one line each)

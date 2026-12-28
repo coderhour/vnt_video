@@ -58,10 +58,11 @@ D = chains(24)
 assert D[:6] == [[1, 2, 4, 8, 16], [3, 6, 12, 24], [5, 10, 20], [7, 14], [9, 18], [11, 22]] and most(4) == 2
 assert [c[0] for c in D if len(c) == 1] == [13, 15, 17, 19, 21, 23]
 assert 3 + 2 + 2 + 3 + 6 == 16 == sum(most(len(c)) for c in D) == brute(24) and 16 + 1 == 17
-# spoken lines against the computed values (as captioned; checker's additions)
+# spoken lines against the computed values (as captioned; overrides spell some numbers as words)
 import sys
 sys.path.insert(0, str(HERE.parents[3] / ".claude/skills/math-explainer/scripts")); import tts
-said = lambda i, k: nums(N["captions"].get(SAID[i][k]) or tts.caption(SAID[i][k], True))
+DIGIT = {"thirty-two": "32", "seven": "7", "two": "2"}
+said = lambda i, k: nums(re.sub(r"\b(thirty-two|seven|two)\b", lambda m: DIGIT[m[0].lower()], N["captions"].get(SAID[i][k]) or tts.caption(SAID[i][k], True), flags=re.I))
 assert said("question", 3) == choices and said("sol1-chains", 2) == [1] + C[0] + [2 * C[0][-1]]
 assert said("sol1-chains", 3) == [3] + C[1] + [5] + C[2] and said("sol1-chains", 4) == C[3] + C[4]
 assert said("sol1-count", 0)[1:4] == [1, 4, 16] and said("sol1-count", 1)[-4:] == [3, 12, 5, 20] and said("sol1-count", 3) == [3, 2, 2, 1, 1, 5, M]

@@ -18,6 +18,8 @@ Parent: `2026-12-01-twin-cards-apart` (8 number cards in a row, AMC 10). Every l
 - No glue, gaps, totals or tower counts before the pause. No 12 as the variant's answer, and no `24/2 = 12` in the variant scenes, before variant-ans L5 (sol1-fix L4 does show `24/2 = 12`).
 
 ## Scenes
+As built (differs from the plan below): asked L2 pill "swap twins = same tower" replaces "twins never touch"; sol2-drop shows gap arrows (amber = a yellow must
+go there, violet = free gaps) and `5×4÷2 = 10`; the pill reads "Good when one pair drops in last"; variant-ans also shows `4×3×2×1 = 24`.
 - **intro**: six loose blocks beside a base plate; two reds drop together, red bracket + ✗, spring apart. No numbers but the 6 blocks and 3 colours.
 - **question** (parent `question`): full prompt card + choice row from L1. L3 tint the colour pairs. L4 underline the rule. L5 chips pulse.
 - **asked** (parent `asked`): L1 arcs link twins, "never touch". L2 two reds swap, "= same tower". L3 tower R G R Y G Y (bottom to top) builds, green ✓.

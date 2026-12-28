@@ -43,3 +43,11 @@ Colours: rectangles purple #7b61ff, squares amber, widths blue brackets, correct
 
 ## Thumb
 Hook "All Sides Equal?"; chip "AMC 8 Practice"; the plain 6 by 6 grid with one long purple rectangle (4 by 2) and one amber 3 by 3, each tagged "?". No numbers, no line dots, no fraction.
+
+## As built (differs from the plan above)
+- Grid positions: intro x 240, y 140, cell 112; question/asked x 90, y 400, cell 70 (full-width prompt card above, choices right); sol1 y 250/230, cell 90; sol2 x 160, y 330, cell 80 (arcs above the grid).
+- sol1-widths: the brackets for widths 6 and 5 step in :2, the ones for 4 to 1 step in :3 while each row is lit; in :4 the table turns into "height" rows and the brackets sit on both edges.
+- sol1-squares and variant-answer: a dot marks the centre of every spot, so the dots fill to 36, 25, 16, 9, 4, 1.
+- sol2:6 shows the sum as one fraction (36 + 25 + 16 + 9 + 4 + 1 over 441), not a table; the matching arcs and square light on each number.
+- traps: one full-width card per choice, A, B, D, E in turn. variant-answer:5 and :6 reuse the sol1-answer layout.
+- After review: sol2 keeps "21 pairs" until the 6/21 row and the products until the sum starts; trap B shows the width axis at once, equal bars from "if", and 6 square sizes over 6 × 6 sizes; trap D lights 6 lines both ways and shows 25 + 16 + 9 + 4 + 1 = 55 and 15 × 15 = 225; asked:0 order is 4 by 2, 1 by 1, 3 by 3, whole grid.

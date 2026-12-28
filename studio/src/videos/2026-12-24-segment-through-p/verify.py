@@ -74,6 +74,12 @@ near = lambda v: min(CHOICES, key=lambda c: abs(c - v))
 r12, r6 = ef, ef * 6 / F(18, 5)
 assert near(r12) != 8 and near(r6) != 8, (float(r12), float(r6))
 print("off-scale: E", *map(float, E), "F", *map(float, Fp), "P", *map(float, P), "| EF reads", round(float(r12), 2), "/", round(float(r6), 2))
+# Variant before its pause: top drawn 12 long (of 30), slant 6. Neither 30 nor 20 as a ruler gives 24.
+P, E, Fp, _ = solve(30, 12, 6, 14)
+v = Fp[0] - E[0]
+for ruler in (v, v * 20 / 12):
+    assert min((12, 20, 24, 25, 30), key=lambda c: abs(c - ruler)) not in (24, 25) and abs(ruler - 24) > 4, float(ruler)
+print("variant off-scale reads", round(float(v), 2), "/", round(float(v * 20 / 12), 2))
 print("true: ", [tuple(map(float, q)) for q in solve(12, 6, F(3, 2), 6)[:3]])
 print("variant (30, 20, slant 2.5, h 14):", [tuple(map(float, q)) for q in solve(30, 20, F(5, 2), 14)[:3]])
 print("ok: 8 (B), variant 24")

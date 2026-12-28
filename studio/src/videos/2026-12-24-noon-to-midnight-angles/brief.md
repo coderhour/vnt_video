@@ -15,18 +15,18 @@ Choices: A 12, B 24, C 36, D 72, E 144. Lines are 1-based within the scene.
 ## Scenes
 - **intro**: big clock from 12:00, minute steps; three pills "10°", "20°", "30°" pop as said, then "how often?".
 - **question**: clock left, prompt card right. L2 strip "12:00 noon → 12:00 midnight" with an OPEN dot at midnight. L3 chip "720 times". L4 highlight "smaller angle", "multiple of 10°". L5 chips A–E as read.
-- **asked**: L1 row `0°, 10°, 20°, …, 180°`, 0° ticked. L2 separate small dial with two arcs, the short one highlighted "smaller", no values.
+- **asked**: L1 row `0°, 10°, 20°, …, 180°`, 0° ticked. L2 the same clock moves to 12:07 with two arcs, the short one highlighted, no values (as built: no separate dial).
 - **try1**: pause card, Countdown 5.
 - **speeds** (parent scene): L1–L2 `360° ÷ 60 = 6°` per min; L3 `30° ÷ 60 = \dfrac{1}{2}°`; L4 `6 − \dfrac{1}{2} = 5\dfrac{1}{2}`.
 - **formula**: L1 clock at 12:00, both hands up; row `gain = 5\dfrac{1}{2}t`. L2 clock runs to 1:40 (minute 240°, hour 50°), `5\dfrac{1}{2} × 100 = 550`. L3 `550 − 360 = 190 > 180`. L4 `360 − 190 = 170°` on the short wedge.
 - **turns**: L1 the two rows glow ("− 360" and "360 −"). L2 `360 = 36 tens` must NOT be shown (36 leaks): show "360 ends in 0 ✓". L3 question row "`5\dfrac{1}{2}t` a multiple of 10?".
-- **count**: L1 `11t` "multiple of 20". L2 11 greyed out, `t` = multiple of 20. L3 strip noon → midnight with dots every 20 min (no counter). L4 `720 ÷ 20`. L5 **36**, ✓ on C, chime at line end.
-- **sol2**: L1 empty table "minutes / gain / last digit". L2 `2 → 11`. L3 `3 → 16\dfrac{1}{2}` ✗. L4 odd rows drop out, "+2 min = +11°". L5 rows 11, 22, 33, 44, last digits 1, 2, 3, 4 highlighted.
+- **count**: L1 `11t` "multiple of 20". L2 `20 = 2 × 2 × 5`, "no 11 inside", 11 greyed out, `t` = multiple of 20. L3 strip noon → midnight with dots every 20 min (no counter). L4 `720 ÷ 20`. L5 **36**, ✓ on C, chime at line end.
+- **sol2**: L1 empty table "minutes / gain / last digit" (left; each step's rule on the right), "ends in 0 = multiple of 10". L2 `2 → 11`. L3 `3 → 16\dfrac{1}{2}` ✗. L4 odd rows drop out, "+2 min = +11°". L5 rows 11, 22, 33, 44, last digits 1, 2, 3, 4 highlighted.
   L6 jump to row 10: 110, last digit 0; "10 steps × 2 min = 20 min". L7 dial with :00, :20, :40 marked. L8 `12 × 3 = 36`. L9 card "repeating pattern → count its laps".
 - **traps** (one card per choice, mini clock true to time): L1 A 12 with 12:20 → 110° ✓. L2 B 24 `720 ÷ 30`, 12:30 → 165° ✗. L3–L4 D 72 `720 ÷ 10`, 12:10 → 55° ✗, marks :10 :30 :50 red.
   L5 E 144 `720 ÷ 5`, 12:05 → `27\dfrac{1}{2}°` ✗.
 - **variant / try2**: card "same 720 times · smaller angle a multiple of 8°? (0° counts)", clock at 12:00. Countdown 5.
-- **variant-answer**: L1 "360 ÷ 8: nothing left over". L2 `5\dfrac{1}{2}t` "multiple of 8". L3 `11t` "multiple of 16" → `t` "multiple of 16". L4 `720 ÷ 16`. L5 **45**, chime.
+- **variant-answer**: L1 a clock makes one full turn (stays until L5), "360 ÷ 8: nothing left over". L2 `5\dfrac{1}{2}t` "multiple of 8". L3 `11t` "multiple of 16" → `t` "multiple of 16". L4 `720 ÷ 16`. L5 **45**, chime, noon-to-midnight strip with dots every 16 min.
 - **recap**: L1 "gain = rate × time". L2 "360° fits the pattern → forget full turns". L3 SignOff "See you soon!" (clock at 12:20, 110°).
 
 ## Traps in one line each

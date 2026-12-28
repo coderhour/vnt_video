@@ -44,3 +44,12 @@ Choices: A 8, B 16, C 32, D 64, E 512. **No bank figure, nothing measured** (no 
 ## Thumb
 Chip "AMC 8 Practice". Hook: **"On or Off?"** Figure: the dark 3 × 3 panel, three bulbs on, the rest "?" bulbs, "even?" badge on one row and one
 column. No free block, no finished panel, no numbers. (Not the parent's "4 squares decide all 9?": it gives the method away.)
+
+## As built (differences from the plan above)
+- One geometry for the 3 × 3 panel in every scene (left), text from x = 830. A light nobody has decided yet is a grey "?" bulb, so "off" always means off.
+- `asked` keeps the question card and the choices; the four strips (0, 2 / 1, 3 on) sit under them.
+- `free` lists one row per step ("row 1: 2 on, last light: off"). `count` shows the 16 block patterns when "sixteen" is said.
+- `rows` / `three-rows` share the tally card (0, 1, 2, 3 rows) and a board of the good panels (1, then 9, then 6), each group shown when its count is spoken.
+- `traps`: one red card, wrong choices struck one by one; 8 and 32 and 64 show their product of twos, 512 shows 2⁹.
+- `variant-answer` badges are ticks (the lights are "?", so there is no count to show).
+- `three-rows` L3 reworded for the voice: "In the top row, pick which light is off: three spots. …"

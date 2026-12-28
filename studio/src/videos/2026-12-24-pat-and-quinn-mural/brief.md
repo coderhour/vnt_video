@@ -20,17 +20,17 @@ Choices A–E: 4, 6, 8, 9, 15. No bank figure.
 ## Scenes
 - **intro** L1: a wall with a half-painted mural, Pat and Quinn name chips, "? hours".
 - **question** L1–L4: card, matching sentence marked per line. L5: chips 4, 6, 8, 9, 15. L6: name line.
-- **asked** L1: bars "? h", "+3 h", "+12 h". L2: labels t, t + 3, t + 12.
+- **asked** (question card and choices stay up) L1: bars "? h", "+3 h", "+12 h". L2: labels t, t + 3, t + 12.
 - **try1**: pause card, 5 s.
 - **sol1** L1–L3: parent's sol1 L1–L3 (job bar can be the mural strip). L4: test card t = 4: `4 + 3 = 7`, `4 + 12 = 16`. L5: `4/7`, `4/16 = 1/4`.
   L6: `16/28 + 7/28 = 23/28 < 1`, job bar just under full, stamp "too short". (New: the parent's "each less than 1/2" is NOT true here, 4/7 > 1/2.)
 - **sol1-six** L1: test card t = 6: `6 + 3 = 9`, `6 + 12 = 18`. L2: `6/9 = 2/3`, `6/18 = 1/3`. L3: `2/3 + 1/3 = 1`, bar full.
-  L4: "6 hours", ✓ chip B, chime at line end. L5: parent's "longer t → both shares grow" note.
+  L4: "6 hours" and a green B badge, chime at line end. L5: parent's "longer t → both shares grow" note.
 - **sol2**: parent's sol2 L1–L10, 5 → 3, 20 → 12. L5: `t/3` times as fast. L6: `12/t`. L7: `t/3 = 12/t`, `t × t = 3 × 12`. L8: `t × t = 36`, `t = 6`.
   L9: `6/3 = 2`, `12/6 = 2`. L10: "when to use" chip.
-- **traps** L1 A. L2 C, `8 × 8 = 64 ≠ 36`. L3 D, `6 + 3 = 9` and `12 − 3 = 9`. L4 E, `3 + 12 = 15`, `15 + 3 = 18`, `15 + 12 = 27`.
+- **traps** L1 A. L2 C, `8 × 8 = 64`, "It must be 3 × 12 = 36". L3 D, `6 + 3 = 9` and `12 − 3 = 9`. L4 E, `3 + 12 = 15`, `15 + 3 = 18`, `15 + 12 = 27`.
   L5: `15/18 > 1/2`, `15/27 > 1/2`, job bar overflows. L6: "3 and 12 are gaps, not times".
-- **variant** L1: Ivy "+8 h", treehouse icon. L2: Omar "+18 h", "? h". No choices. **try2**: pause card, 5 s.
+- **variant** L1: Ivy "+8 h", treehouse icon. L2: Omar "+18 h", "? h". No choices. **try2**: pause card, 5 s (bars show "?", t only from variant-answer).
 - **variant-answer** L1: `t × t = 8 × 18 = 144`. L2: `? × ? = 144`. L3: `12 × 12`, "12 hours", chime. L4: `12 + 8 = 20`, `12 + 18 = 30`.
   L5: `12/20 = 3/5`, `12/30 = 2/5`, sum 1, job bar full.
 - **recap** L1–L2: parent's cards. L3: SignOff "Grab a brush!".

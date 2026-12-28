@@ -63,4 +63,6 @@ assert 10 + 10 == CHOICES[4] and 2 * 10 ** 2 == 200
 # variant
 assert (len(squares(200)), len(doubles(200)), len(good(200))) == (14, 10, 24) and 14 ** 2 == 196 and 15 ** 2 > 200
 said('variant-answer', 196, 'Fourteen plus ten makes', 'Twenty-four numbers')
+# on screen, not spoken
+assert 2 * 81 == 162 > 100 and 15 ** 2 == 225 and 36 // 9 == 2 * 2 and 8 == 2 ** 3
 print('OK', len(G), chains, 'variant', len(good(200)))
