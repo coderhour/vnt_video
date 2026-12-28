@@ -4,7 +4,7 @@ Turns finished scripts (`narration.json`, `verify.py`, `brief.md`, written and c
 
 **Setup once per machine:** `npm install` in `studio/`; ffmpeg; `GOOGLE_API_KEY`; the vnt repo at `/home/brad/code/vnt` (question banks); and the word aligner:
 `python3 -m venv studio/out/app_batch/venv && studio/out/app_batch/venv/bin/pip install faster-whisper`
-(without it word timings are only estimates; `batch.py voice` warns). Audio isn't in git: a machine without the parents' clips records shared lines again.
+(without it word timings are only estimates; `batch.py voice` warns). Audio isn't in git, except the shared clips in `studio/public/brand/voice/` ("Hi, I'm Vantee." in English and Chinese, the app lines): a machine without the parents' clips records shared lines again.
 
 **A batch:**
 1. `git pull`, then `python3 tools/app_batch/batch.py todo --level 4 --part 1/2 --limit 20`. Two machines: give one `--part 1/2` and the other `2/2`, so no video is built twice.
