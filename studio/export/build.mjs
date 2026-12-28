@@ -1,13 +1,19 @@
-// node export/build.mjs <slug> <outfile> [timeline.json]: one self-contained, minified IIFE player bundle for a video.
-// Called by tools/export_vnt.py. Offline by design: fonts, KaTeX and the logo are data URIs.
+// node export/build.mjs <slug> <outfile> [timeline.json]: one self-contained, minified IIFE player bundle for a video
+// (the local review player, tools/serve.py). Offline by design: fonts, KaTeX and the logo are data URIs.
+// The vnt export (tools/export_vnt.py) splits it in two, so the libraries ship once instead of in every video:
+//   node export/build.mjs --runtime <outfile>                     the shared runtime (runtime.tsx)
+//   node export/build.mjs --split <slug> <outfile> [timeline.json] one video's scenes (video.tsx); its libraries are
+//                                                                  read from window.VntVideoRuntime, loaded first.
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
-const [slug, outfile, timelineArg] = process.argv.slice(2);  // timelineArg: the app cut (export_vnt.app_timeline)
-if (!slug || !outfile) throw new Error('usage: build.mjs <slug> <outfile>');
+const args = process.argv.slice(2);
+const mode = args[0] === '--runtime' || args[0] === '--split' ? args.shift() : 'single';
+const [slug, outfile, timelineArg] = mode === '--runtime' ? [null, args[0]] : args; // timelineArg: the app cut (export_vnt.app_timeline)
+if (!outfile || (mode !== '--runtime' && !slug)) throw new Error('usage: build.mjs [--split] <slug> <outfile> [timeline] | --runtime <outfile>');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const studio = path.join(here, '..');
 const require = createRequire(path.join(studio, 'package.json'));
@@ -24,6 +30,20 @@ const fontModule = (family, pkg, slugName, weights) => `
     document.head.appendChild(s);
     return { fontFamily: ${JSON.stringify(family)} };
   };`;
+
+// --split: every library the runtime carries resolves to it instead of being bundled again.
+const RUNTIME_IDS = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', 'remotion', 'katex',
+  'katex/dist/katex.min.css', '@remotion/google-fonts/Nunito', '@remotion/google-fonts/Pacifico'];
+const runtimeExternal = {
+  name: 'vnt-runtime-external',
+  setup(b) {
+    b.onResolve({ filter: /.*/ }, (a) => (RUNTIME_IDS.includes(a.path) ? { path: a.path, namespace: 'vnt-runtime' } : undefined));
+    b.onLoad({ filter: /.*/, namespace: 'vnt-runtime' }, (a) => ({
+      contents: `module.exports = window.VntVideoRuntime.require(${JSON.stringify(a.path)});`,
+      loader: 'js',
+    }));
+  },
+};
 
 const plugin = {
   name: 'vnt-export',
@@ -60,7 +80,7 @@ const plugin = {
 };
 
 const r = await build({
-  entryPoints: [path.join(here, 'entry.tsx')],
+  entryPoints: [path.join(here, { single: 'entry.tsx', '--runtime': 'runtime.tsx', '--split': 'video.tsx' }[mode])],
   outfile,
   bundle: true,
   minify: true,
@@ -71,7 +91,7 @@ const r = await build({
   absWorkingDir: studio,
   define: { 'process.env.NODE_ENV': '"production"' },
   loader: { '.svg': 'dataurl', '.woff2': 'dataurl', '.json': 'json' },
-  plugins: [plugin],
+  plugins: mode === '--split' ? [runtimeExternal, plugin] : [plugin],
   logLevel: 'warning',
 });
 if (r.errors.length) process.exit(1);

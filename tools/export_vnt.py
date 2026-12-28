@@ -4,7 +4,10 @@ Usage: python3 tools/export_vnt.py <vnt repo> [--slug SLUG ...] [--only] [--dry-
 --slug adds a video to the full export; with --only just those videos are exported and nothing is deleted.
 Writes only <vnt>/priv/static/video_explainers/, <vnt>/priv/video_explainers/ and <vnt>/tmp/video_explainers/.
 Core Formula videos (meta "formula") go out as `"kind": "formula"` files linked to the questions in
-videos/formula_links.json (tools/formula_tags.py). Every video plays its app cut (app_timeline: no challenge chain)."""
+videos/formula_links.json (tools/formula_tags.py). Every video plays its app cut (app_timeline: no challenge chain).
+Players are split: one shared runtime (React, Remotion, KaTeX, fonts) at video_explainers/_runtime/runtime.min.js, which
+the host loads first, and a small <slug>/player.min.js per video (studio/export/build.mjs --split). Every bundle runs
+against the runtime built last, so a react/remotion/katex bump needs a full re-export, not --only."""
 import argparse
 import copy
 import hashlib
@@ -35,6 +38,7 @@ APP_LINES = {
         "See sixty degrees, or a regular hexagon? Think equilateral.",
 }
 MAX_FORMULAS = 3
+RUNTIME_DIR = "_runtime"  # under video_explainers/: the shared player runtime, never pruned
 
 
 def app_clip(text):
@@ -242,6 +246,10 @@ def export(vnt, explicit=(), dry_run=False, only=False):
     bank_dir = vnt / "priv/quiz_banks"
     static, priv, tmp = (vnt / "priv/static/video_explainers", vnt / "priv/video_explainers", vnt / "tmp/video_explainers")
     exported, skipped = [], []
+    if not dry_run:
+        runtime = static / RUNTIME_DIR / "runtime.min.js"
+        runtime.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["node", "export/build.mjs", "--runtime", str(runtime)], cwd=STUDIO, check=True)
     for slug, wanted in candidates(list(explicit)):
         if not wanted or (only and slug not in explicit):
             continue
@@ -266,7 +274,7 @@ def export(vnt, explicit=(), dry_run=False, only=False):
         tl_path.write_text(json.dumps(timeline))
         out = static / slug / "player.min.js"
         out.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["node", "export/build.mjs", slug, str(out), str(tl_path)], cwd=STUDIO, check=True)
+        subprocess.run(["node", "export/build.mjs", "--split", slug, str(out), str(tl_path)], cwd=STUDIO, check=True)
         brief_f = STUDIO / "src/videos" / slug / "brief.md"
         brief = brief_f.read_text() if brief_f.exists() else None
         (priv / slug).mkdir(parents=True, exist_ok=True)
@@ -276,7 +284,7 @@ def export(vnt, explicit=(), dry_run=False, only=False):
         (priv / slug / "explainer.json").write_text(dump(doc))
         staged = stage(slug, timeline, tmp)
         exported.append((slug, (out.stat().st_size, staged)))
-    keep = {s for s, _ in exported}
+    keep = {s for s, _ in exported} | {RUNTIME_DIR}
     deleted = []
     for base in () if only else (static, priv):  # a partial export must not prune the rest
         for d in sorted(base.glob("*")) if base.exists() else []:
