@@ -37,5 +37,14 @@ L7 roots 1, 2, 5, 10, L8 16 + 9 − 4 = 21.
 **recap** As parent L1–L2; L3 `<SignOff text="Count the results!" />`.
 
 ## Thumb
-Chip "AMC 8 Practice". Hook **"Which d Work?"** ("d" green). Figure: big fraction 10⁶ over d inside a rounded card, with a green square outline and a violet cube
+Chip "AMC 8 Practice". Hook **"Which d Works?"** ("d" green). Figure: big fraction 10⁶ over d inside a rounded card, with a green square outline and a violet cube
 outline, both holding "?". Don't use the parent's grid: its figure shows the method. No numbers but 10⁶.
+
+## As built (differences from the plan above)
+- Figure = `Fig` in parts.tsx: the fraction, "=", a green square stamp "or" a violet cube stamp, both "?"; used in intro, try1, variant, try2 (and redrawn on the Thumb).
+- question: "10^6 = 1,000,000" and "divisor = factor" are notes under the verbatim card. asked: both example chips stay up next to the bubbles.
+- sol1-grid to sol1-both: tag "each dot = one result" beside the grid; sol2 keeps a running tally (squares 16, cubes 9, both 4).
+- Trap D: the row 16 + 9 = 25 is a true equation, so it is NOT struck; the red verdict says "4 counted twice".
+- variant-answer: the "10" tiles give way to the green 12 badge at the reveal. recap: SignOff starts on "try counting".
+- Voice: asked L3 now ends "that divisor still counts just once" ("its d" was heard as "it").
+- sol1-flip L3: the columns list the real first factors with no gaps: d 1, 2, 4, 5, 8, ⋮, 1,000,000 and result 1, ⋮, 125,000, 200,000, 250,000, 500,000, 1,000,000.

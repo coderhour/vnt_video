@@ -43,3 +43,8 @@ A 6 = inside count · B 8 = edge dots not halved · C 10 = 11 − 1 · D 11 = th
 ## Thumb
 Chip "AMC 8 Practice", hook **"Crack the Shape"** (last word red). Dot paper, fogged card with "?", tags "area 11" and "edge = 2 × inside". No outline, no dot count.
 The parent's thumb draws Nora's triangle (8 edge dots = trap B here): don't reuse it.
+
+## As built (differs from the plan above)
+- asked / pauses also show the question card, choices and fogged panel. Real shape at 140 px per unit, variant shape at 62.
+- sol1-groups L3 also shows `? = 11 + 1`; the merged bar and the 12 stay through L6.
+- sol2 L6: a fourth column `edge dots − 1` on every row instead of arrows. Trap B also shows `3 groups = 12, 1 group = 4`.

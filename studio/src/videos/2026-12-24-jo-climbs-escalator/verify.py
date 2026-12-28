@@ -59,4 +59,7 @@ said("sol1-times", 3, 30); said("sol1-times", 4, tb, 40); said("sol1-solve", 5, 
 said("sol2", 1, 40, 40 - 30, 30); said("sol2", 3, ta, tb, ta - tb); said("sol2", 4, 40 - 30, ta - tb, x); said("sol2", 5, ta, 30 * x, n)
 said("traps", 0, F(30 + 40, 2), 30, 40); said("traps", 2, 70); said("traps", 3, 30 + tb * x, 30, tb * x)
 said("variant", 0, 28); said("variant", 1, 42)
+# Figures drawn before a reveal are off-scale (Composition.tsx: 8 stairs, OFF and VOFF bar shares)
+assert 8 not in ch and all(min(ch, key=lambda c: abs(c - k)) != n for k in (30 / .39, 40 / .52))
+assert all(abs(k - m) > 10 for k in (28 / .4, 42 / .6))
 print("60 steps, choice C; variant 84")

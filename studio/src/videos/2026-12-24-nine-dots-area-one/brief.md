@@ -35,3 +35,10 @@ The even spacing is given by the problem, so the grid is drawn true; no other le
 ## Thumb
 Chip "AMC 8 Practice", hook **"One Loop, Nine Nails"**. Figure: 9 nail heads with a loose yarn curl beside them and a tag "area 1". No triangle on the grid (the parent's
 thumb draws one of the answer's triangles), no count, no choices.
+
+## As built (differences)
+- sol2-upright L2: the 16 family-1 triangles are 16 small boards (4 × 4), one triangle each, with the level leg green and the upright leg violet from "both"; variant-answer L4 does the same with the 4 corner triangles.
+- traps: chips read "family 1 / 2 / 3" (not "right", since the roofs are right triangles too); B shows a level and a dashed upright triangle.
+- asked: the question card stays up. sol1-roofs and sol1-skinny keep "area 1 each" on screen while counting.
+- variant-answer L1 draws the no-shelf triangle on the main board; the answer also appears as a green badge.
+- sol2-level: each sum has a "shelf length / height" line above it; the short shelves have gaps at the dots. variant-answer: `2 × 2 = 4` stays on screen. asked: the tilted (area 3/2) triangle is labelled "tilted: still a triangle", not "counts".

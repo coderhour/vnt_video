@@ -31,6 +31,13 @@ Off-scale rule: N/A (no measured figure). Number blocks before the pause: none w
   :3 x = 1, G = 20, y = 4, n = 80, LCM 80 = 4 × 20 ✓; :4 x = 4, G = 5, y = 1, n = 5, LCM 20 = 4 × 5 ✓; :5 the two n values glow, then 5 + 80 = ; :6 REVEAL 85, chime.
 - recap: :0 tiles [GCF][partner] twice, "partner × partner from the clue"; :1 "list the splits, keep those sharing no factor bigger than 1"; :2 sign-off "Bye for now!", tile 18 flips to "your age".
 
+## As built (differences)
+- question: tiles sit under the choice row; the "?" tile turns to n when n is spoken. try1 shows question, choices and tiles.
+- sol1-solve adds the step (G × 3 × G)/18 = n; the prime tags are four chips. sol1-check shows 6 × 6 = 36 and 18 × 18 = 324 under each fraction.
+- sol1-reveal: 60 in the round badge, D turns green in the choice row.
+- sol2: two views, blocks (lines 0-3), then a table of the two splits (lines 4-7).
+- variant-answer: second row shows G = 5 with 20 ÷ 4 under it. recap:2: the 18 tile turns into "your age", then the sign-off at "Bye".
+
 ## Traps
 - A 6: only the smaller n. C 54: only the bigger n.
 - B 24: 18 + 6, adds the given number instead of 54.

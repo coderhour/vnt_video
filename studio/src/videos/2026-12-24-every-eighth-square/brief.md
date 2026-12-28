@@ -17,20 +17,20 @@ There are no blue / amber root chains here; the working roots are simply the odd
 - **intro**: list strip, big `?` "squares". **question** (parent card, new text): L2 chips light in order, `+8` arcs; L3 mark `first 100 terms`, `perfect squares`; L4 choice row.
 - **asked** (parent asked, unchanged 5×5 grid, `5 × 5 = 25`, root 5). **try1** parent pause card.
 - **rule** (new rows): L1 strip `1st … 100th`, `99 steps`; L2 `99 × 8 = 792`, `1 + 792 = 793`, 793 becomes the last chip; L3 `1 + (multiple of 8)`, tag `odd`;
-  L4 `even × even = even` ✗, root line 1–28 with the even roots turning grey (no count).
-- **small** (parent checker, shorter): odd squares `1 → 9 → 25 → 49` with hops `+8`, `+16` (L1), `+24` (L2), hops violet; end with `always?`.
+  L4 `even × even = even` ✗, root line `1 … 10, …` with the even roots turning grey (short, so no count or last root leaks).
+- **small** (parent checker, shorter): odd squares `1 → 9 → 25 → 49` with hops `+8`, `+16` (L1), `+24` (L2), hops violet; the squares drawn as cells, `8 = 1 × 8`, `16 = 2 × 8`, `24 = 3 × 8`; end with `always?`.
 - **grow** (NEW picture, not the parent's 2×2 → 9×9): 5×5 green block centred in a 7×7 grid, one-cell ring all round.
   L1 the ring appears, side labels 5 and 7. L2 the ring splits into a pinwheel of four **1 × 6** strips, four tints:
   cells (col,row, 0-based): top (0–5, 0), right (6, 0–5), bottom (1–6, 6), left (0, 1–6). Row `4 × 6 = 24`.
-  L3 strip label `5 + 1 = 6`, general `odd root + 1 = even`. L4 `4 × even = multiple of 8`. L5 nested outlines 1, 3, 5, 7, tag `+ a multiple of 8` each; "every odd square ≤ 793 ✓".
+  L3 (reworded: "old side", "odd number"; the voice check heard "root" as "route") `6 = 5 + 1`, general `odd + 1 = even`. L4 `4 × even = multiple of 8`, `4 × 2 × □ = 8 × □`. L5 nested outlines 1, 3, 5, 7, tag `+ a multiple of 8` each; "every odd square ≤ 793 ✓".
 - **count** (parent count rows): L1 `27 × 27 = 729 < 793` ✓; L2 `29 × 29 = 841 > 793` ✗; L3 odd roots green, each paired with the next even; L4 pairs
   `(1,2) (3,4) … (27,28)`, row `28 ÷ 2 = ?`; L5 **14**, chime, choice B.
 - **cut** (parent cut and slide): 9×9 grid, remove ONE cell at the top-right corner (row 1, col 9). Top strip 1 tall × 8 wide turns 90° and joins the RIGHT side of
   the 8 tall × 9 wide bottom block → **8 tall × 10 wide**. Rows: L1 `1, 9, 17 → 0, 8, 16`; L2 `square − 1 = multiple of 8`; L3 `81 − 1 = 80`; L4 `80 = 8 × 10`; L5 `8 = 9 − 1`, `10 = 9 + 1`.
 - **even** (replaces parent `prime`): L1 sides `root − 1`, `root + 1`, tag "even numbers in a row"; L2 evens strip `2 4 6 8 10 12` with every second one (4, 8, 12) violet, then `8 = 4 × 2` and `10 = 2 × 5` under the sides, row
-  `4 × 2 = 8`; L3 even root: `odd × odd = odd` ✗; L4 odd roots 1 … 27, **14**; L5 pill "pick it when: minus 1 gives multiples of the step".
+  `4 × 2 = 8`; L3 even root: `odd × odd = odd` ✗; L4 odd roots `1 3 5 7 9 … 25 27`, **14**; L5 pill "pick it when: minus 1 gives multiples of the step".
 - **traps** (parent cards over the root line 1–28). **variant**: strip `1 5 9 13 …`, `+4` arcs, `first 120 terms`. **try2** pause card over it.
-- **variant-answer**: L1 `119 × 4 = 476`, `476 + 1 = 477`; L2 even roots grey; L3 `odd square = 1 + (multiple of 8) = 1 + (multiple of 4)` ✓;
+- **variant-answer**: L1 `119 × 4 = 476`, `476 + 1 = 477`; L2 roots `1 … 10, …`, even ones grey; L3 `odd square = 1 + (multiple of 8) = 1 + (multiple of 4)` ✓;
   L4 `21 × 21 = 441` ✓, `23 × 23 = 529` ✗; L5 odd roots 1 … 21, `22 ÷ 2 = ?`; L6 **11**, chime.
 - **recap**: L1 the 5×5 with its ring + `odd square = 1 + (multiple of 8)`; L2 `<SignOff text="Go ring a square!" />`.
 

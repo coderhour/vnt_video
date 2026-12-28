@@ -47,3 +47,13 @@ Pre-pause figures show only 1–14 tiles; nothing is a ruler for the answer (nev
 ## Thumb
 Chip "AMC 8 Practice", hook **"Where Can You Stop?"**. Figure: tile strip ending in a stop sign, counter badge "40", tiles near the stop blank "?".
 Not 126–130, no choices.
+
+## As built (differs from the plan above)
+- **blocks**: L4 "+ 35 → same colors" chip and `35 = 5 × 7`; the block bars are their own page from L6.
+- **walk**: two rows 106–118 / 119–131 with running numbers 1–7 under the counted tiles.
+- **stay**: one row 119–131, green ✓ under 126–129 as each is spoken; the four "N = …" chips only at L4.
+- **overlap**: L1 a 35-tile bar, `11/35 × N ≈ 40`, then 35, 70, 105 as split tiles for the − 3.
+- **variant** colours: 3 = amber, 8 = pink (blue and violet keep meaning 5 and 7).
+- **traps** L2 voice: "also counts one hundred thirty" ("too" was heard as "two").
+- **Thumb**: tiles 1–10, one wide "?" tile (a row of "?" could leak a count), stop sign, badge "count: 40".
+- **review**: the count badge leaves when the working N are listed ("count = 40 at each ✓", variant "count = 35:"); overlap L3 shows 5 × 25 = 125 and 7 × 18 = 126.

@@ -45,3 +45,10 @@ No figure is measurable (all seats the same size, values `?`), so nothing can be
 ## Thumb
 Chip "AMC 8 Practice". Hook: **"Threes Must Win!"** (last word red). Figure: 9 seat cards, violet 7 in seat 5, all others `?`,
 green `?` with ↑ on seat 9. No filled list, no 17, no other choice value, no choice row.
+
+## As built (differs from the plan above)
+- **asked**: two bars ("3" taller than "any other") instead of tick stacks; question, choices and seat row stay on the left.
+- **sol1-total** L1–L2: ten cards (nine `?` + a 23 that leaves). **sol1-cases**: choice row on top; L10 swaps the table for the big list + three ✓.
+- **sol2**: ledger is a table (four / three / two 3s × front, next four, other eight, largest); the `1 1` tie is a red chip, not a ghost card.
+- **traps**: each card = the filled seat row, its two sums and a red ✗ chip. **variant-answer** reuses the case rows. **recap**: three numbered steps over the answer list.
+- Review: seat 9 in **sol2** is `?` during a trade; losing case rows fade at the reveal; chips say one 3 (or one 2) alone ties; orange text is `#b45309`.

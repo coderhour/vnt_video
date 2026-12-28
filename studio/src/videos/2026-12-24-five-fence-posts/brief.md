@@ -47,3 +47,11 @@ Choices: A 36, B 48, C 72, D 81, E 84. **No bank figure, nothing measured** (no 
 ## Thumb
 Chip "AMC 8 Practice". Hook: **"Paint the Fence!"** Figure: five pickets, red, blue, ?, ?, red, with the "=" arc over the ends.
 No numbers, no choices, no ring. (Don't reuse the parent's "First ≠ Last Too!": the rule here is the opposite.)
+
+
+## As built (differences)
+- Ring only in sol1-setup and recap (the two case columns fill the width); it bends up like a real row, so 2, 3, 4 run counterclockwise.
+- Neighbor links are the "≠" marks between posts, not separate arrows. Case scenes show the cans left for post 3 / post 4.
+- Recap: the two mini fences (yes: case 1 / no: case 2) stay until `at(scene, 2, 0.45)`, then the sign-off.
+- asked L3: post 5 turns red (red, blue, red, blue, red), green "=". Traps L6: only post 1 keeps a count (4).
+- variant-answer L2-L3: a short reason under each product ("post 4 dodges 1 color", "posts 3 and 4 dodge 2 each").

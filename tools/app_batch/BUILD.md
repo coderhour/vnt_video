@@ -10,7 +10,7 @@ then the parent's `Composition.tsx` and the files it imports. Don't change the m
 ## 1. Voice (done by a script)
 `studio/out/app_batch/voice/<slug>.ok` = finished. `<slug>.bad` lists the lines still misheard (details in `<slug>.log`): reword just those (same maths, SKILL.md § 4b), then
 `python3 tools/app_batch/batch.py voice <slug>` until `.ok` exists. Neither file yet: somebody else is recording it, so wait:
-`timeout 590 bash -c 'until ls studio/out/app_batch/voice/<slug>.ok studio/out/app_batch/voice/<slug>.bad 2>/dev/null; do sleep 5; done'` (repeat if needed).
+`timeout 590 bash -c 'until [ -e studio/out/app_batch/voice/<slug>.ok ] || [ -e studio/out/app_batch/voice/<slug>.bad ]; do sleep 5; done'` (repeat if needed).
 After any later narration change: delete `<slug>.ok` and run `batch.py voice <slug>` again (it re-voices only changed lines and rewrites `words.json`).
 
 ## 2. Composition (exports `SLUG`, `Video`, `Thumb`)

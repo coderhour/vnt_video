@@ -44,3 +44,10 @@ L5 "87 = 3 × 29: 1 + 3 + 29 + 87 = 120", "95 = 5 × 19: 1 + 5 + 19 + 95 = 120".
 ## Thumb
 Chip "AMC 8 Practice". Hook **"Sum It to 96"** ("96" red). Figure: the parent's divisor rectangle with FOUR "?" pieces (no 1, p, q, pq: that is the key
 insight) and a bold "= 96". Drop the parent hook "Only One? Guess!": 1 is a choice here. No 62 / 69 / 77 / 3.
+
+## Built differently (final)
+- **question / asked / try1 / variant / try2**: added a row of four "?" boxes "= 96" (120); asked L2 names the first box "1" and the last "the number".
+- **sol1-cube** L2 reworded for the voice ("Using two gives a smaller total. Using five gives a total of ..."); 2^3 -> 15 is also on the number line. Note "bigger primes: even more" beside the 156 row.
+- **sol1-table**: 95 and 47 are not shown (not spoken); out rows turn red with "not prime" / "15 = 3 x 5" instead of a strike line; the number column shows "2 x 31 = 62".
+- **sol2**: a drawn ladder with 2 at the bottom; rows show "3 x 32" and "q = 31" (no "96 / 3" division).
+- **variant-answer**: all 8 pair slots in one two-column grid; L4-L5 share the "2" badge screen.

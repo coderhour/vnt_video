@@ -13,7 +13,7 @@ Choices A–E: 0.0001, 0.01, 0.08, 0.5, 1. No bank figure.
 ## Shared visuals
 - Fraction tiles in one row ("train"), `\dfrac`, digits ≥ 48 px: `1/2 · 3/4 · 5/6 · ⋯ · 99/100`.
 - P violet `#7b61ff`, bigger partners Q amber `#f59e0b`, smaller partners R blue `#3b82f6`. Ceiling bracket amber, floor bracket blue.
-- Number line 0 to 0.12 (only from sol1-ceiling L8): ticks 0.01, 0.07, 0.08, 0.1.
+- Number line 0 to 0.12 (only from sol1-ceiling L8): 0, 0.1, then 0.07, 0.01 and 0.08 as they are spoken; floor / ceiling pins above.
 
 ## Not on screen too early
 - Before try1 ends: no running product, no bars, no number line, no size hint. Tiles are all the same size, so nothing acts as a ruler.
@@ -39,7 +39,7 @@ Choices A–E: 0.0001, 0.01, 0.08, 0.5, 1. No bank figure.
   L6: regroup: `3²/(2×4) = 9/8`. L7: `3²/(2×4) · 5²/(4×6) ⋯ 99²/(98×100)`, each "> 1", leftover `1/(2 × 100) = 1/200`. L8: small ✓ on chip C, then the "when to use" note.
 - **traps**: one red card per line, A, B, D, E (below).
 - **variant** L1: train `1/2 · 3/4 ⋯ 23/24`. L2: chips 1/100, 1/25, 1/6, 3/8, 1/2. **try2**: pause card, 5 s.
-- **variant-answer** L1: `P² < 1/25 = (1/5)²`. L2: `P² > 1/2 × 1/24 = 1/48`. L3: `(1/7)² = 1/49 < 1/48`. L4: window 1/7–1/5 on a line from 0 to 1/2 with
+- **variant-answer** L1: P × Q chain cancels to 1/25, `P² < 1/25 = (1/5)²`, `P < 1/5`. L2: `P × R = 1/2 × 1/24 = 1/48`, chip "the chain leaves 1/24", `P² > 1/48`. L3: `(1/7)² = 1/49 < 1/48`. L4: `1/7 < P < 1/5`, window 1/7–1/5 on a line from 0 to 1/2 with
   the choices as ticks. L5: ✓ on 1/6, chime.
 - **recap** L1: tile pairs cancel. L2: chip "P², so undo the square!", then SignOff "Happy trapping!".
 

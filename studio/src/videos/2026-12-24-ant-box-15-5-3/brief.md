@@ -11,7 +11,7 @@ Choices A–E: 259, 289, 349, 409, 529.
 - Variant: 10 edge = (520, 0), 3 edge = (0, −120) up, 4 edge = (200, −60) going back.
 - **3 is the HEIGHT, 5 the depth.** A = front-bottom-left (ant), B = back-top-right (flag), dark letters set close to the corners; choice letters stay in
   their round chips. Hidden edges dashed. No line from A to B of any kind before Solution 1.
-- Nets after the pause are TRUE scale (45 px per unit: 15 × 8 = 675 × 360 px; the three-net row at 24 px per unit).
+- Nets after the pause are TRUE scale (45 px per unit: 15 × 8 = 675 × 360 px; the three-net row at 20 px per unit).
 
 ## Not on screen before
 - Any net, path, or "8": `sol1-unfold`. `64 + 225` without its total: `sol1-pyth` L2. **289 as a result / ✓ on B: `sol1-others` L5.** 259 as a sum and "two shortest sides": `sol2`.
@@ -30,7 +30,8 @@ Choices A–E: 259, 289, 349, 409, 529.
 - **sol2** (Sol2): tiles 3, 5, 15. L2 `9 + 25 + 225 = 259`. L3 "+ 2 × (the pair)". L4 the 8 × 8 square cut: 3 × 3, 5 × 5, two 3 × 5 strips.
   L5 `2 × (3 × 5) = 30`, `259 + 30 = 289`. L6 `3 and 15: + 90`, `5 and 15: + 150`. L7 3 and 5 side by side, 15 alone. L8 pill "Corner to far corner".
 - **traps** (red cards): L1 E `8 + 15 = 23`, `23² = 529`. L2 "square first, then add": `8² + 15²` (no total again). L3 D the 20 × 3 net, `409`.
-  L4 C the 18 × 5 net, `349`. L5 A `3² + 5² + 15² = 259`. L6 dashed red line straight through the box, NoDrill ✗.
+  L4 C the 18 × 5 net, `349`. L5 A `3² + 5² + 15² = 259`. L6 dashed red line straight through the box, NoDrill ✗. Left side: the net of each card (L1–L4), then the box drawn with 5 edge = (300, −140)
+  (in the main projection the A–B tunnel would lie along the top right edge).
 - **variant** / **try2**: L1 box with labels 10, 4, 3. L2 ant, flag, "d² = ?" (no letters A, B). Countdown 5.
 - **variant-answer**: L1 `3 + 4 = 7`, 10 alone. L2 net 10 × 7, diagonal, `7² + 10² = 49 + 100`. L3 `= 149` green, chime at line end. L4 grey net 13 × 4, `169 + 16 = 185`.
 - **recap** (Recap): `<SignOff start={at(scene, 2, 0.1)} text="Bye for now!" />`.

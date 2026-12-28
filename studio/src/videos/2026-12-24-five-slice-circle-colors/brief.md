@@ -21,7 +21,8 @@ The bank SVG: circle center (110,110) r 90, border lines at 0°, 72°, 144°, 21
 (560, 470); small copy r 210 at (420, 470) in solution scenes, equations at x 820–1880. Part k = the sector from 72°(k−1) to 72°k.
 No part numbers in the bank figure: don't number the parts. Puzzle colors red `#f2555a`, yellow `#f5b82e`, blue `#4a7cf6`, plus green
 `#2fb36b` in the variant; a small letter R/Y/B/G in each colored part. No lengths; parts truly equal, nothing to draw off-scale.
-Row strip (sol2): five rounded squares 120 px, x = 560 + 160·(k−1), y 300 (parent `RowScene` without hats).
+Row strip (sol2): five touching squares 150 px centred on (900, 320). One helper, `band`, draws circle and row: the circle opens at the
+top border and bends straight; in the glue scene five pieces of 90° each lay the last end exactly on the first (circle of four).
 
 ## Scenes (parent scene → change)
 - intro → big empty circle, three crayons (red, yellow, blue) beside it.
@@ -36,11 +37,11 @@ Row strip (sol2): five rounded squares 120 px, x = 560 + 160·(k−1), y 300 (pa
   parts outlined as an arc; L4 fill Y B Y B, then B Y B Y, "2".
 - sol1-total → parent TotalScene: L1 `5 × 3 × 2 = ?`; L2 `= 30`, chip A green ✓, chime at line end.
 - sol2-row → parent RowScene, 5 pieces: L1 cut and unroll; L2 "3 2 2 2 2"; L3 `3 × 2^{4} = 48`.
-- sol2-glue → parent GlueScene: L1 row R B Y B R, red ends, ✗; L2 ends merge, circle of four R B Y B closes; L3 "row(5) − circle(4)".
-- sol2-chain → parent ChainScene, stop at five: L1 `3 × 2 × 1 = 6`; L2 `3 × 2^{3} = 24`, `24 − 6 = 18`; L3 `48 − 18 = ?`; L4 `30` green.
+- sol2-glue → parent GlueScene: L1 row R B Y B R, red ends, ✗; L2 the row curls until the two red ends lie on each other, circle of four R B Y B; L3 "row(5) − circle(4)".
+- sol2-chain → parent ChainScene, stop at five: L1 `3 × 2 × 1 = 6`; L2 `3 × 2^{3} = 24`, `24 − 6 = 18`; L3 `48 − 18 = ?` with "rows of 5 − circles of 4" under it; L4 `30` green.
 - sol2-when → parent WhenScene, pills "more parts" / "more colors".
 - traps → parent TrapsScene cards. L1 C `3 × 2^{4} = 48`, ends may match. L2 E `3^{5} = 243`. L3–L4 B `2^{5} = 32`, first factor red
-  ("really 3"), last part with two arrows. L5 D `3 × 2^{5} = 96`, a row of six boxes, the sixth struck.
+  ("really 3"), last part with both its sides marked red. L5 D `3 × 2^{5} = 96`, a row of six boxes, the sixth struck.
 - variant → the same circle, four swatches, "use all 4". try2 → PauseCard.
 - variant-answer: L1 `2 + 1 + 1 + 1 = 5`; L2 one part and its two far parts linked, `5 × 2 = 10`; L3 `10 ÷ 2 = 5`; L4 color of the matching pair "4",
   then `3 × 2 × 1 = 6` on the last three parts; L5 `5 × 4 × 6 = ?`; L6 `120` green, chime.
@@ -51,5 +52,5 @@ Row strip (sol2): five rounded squares 120 px, x = 560 + 160·(k−1), y 300 (pa
 - 32 (B): 2 choices for all five parts. 96 (D): 3 × 2⁵, a row of six parts.
 
 ## Thumb
-Hook "Grab Three Crayons" (chip "AMC 8 Practice"). Figure: the five-part circle, two touching parts colored red and blue, the others white
+Hook "No Matching Neighbors" (the title already says "3 Crayons") (chip "AMC 8 Practice"). Figure: the five-part circle, two touching parts colored red and blue, the others white
 with "?", three crayons. No number, no lonely marker, no full coloring, no hats.

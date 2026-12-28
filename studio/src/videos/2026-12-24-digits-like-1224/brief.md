@@ -12,9 +12,9 @@ Nine-box version of the dots scene: 2026-12-24-three-digits-never-fall. Lines ar
 - Dots and dividers never before `dots`. 1287 only from variant-answer:3.
 
 ## Scenes
-- intro:0 four empty tiles, step markers between them flash = and ↗; a red ↘ is struck. No numbers.
-- question:0 name line, card up; :1 tiles `1 2 2 4` with ↗ = ↗; :2 full prompt and the five choices.
-- asked:0 rule card "each digit ≥ the one before"; :1 tiles `1 3 2 4`, red ↘ between 3 and 2, ✗.
+- intro:0 four empty tiles with ↗ = ↗ between them; red chip "↘ no steps down"; chip "How many numbers?". No numbers.
+- question:0 name line, full prompt card and the five choices up (BUILD.md: by frame 240); :1 tiles `1 2 2 4` with ↗ = ↗; :2 "never go down" marked, choices pulse.
+- asked:0 rule card "each digit: same or bigger"; :1 tiles `1 3 2 4`, red ↘ between 3 and 2, ✗.
 - try1:0 pause card, question + choices.
 - zero:0-1 parent's scene (`0 _ _ _` struck, then `3 0` ✗; chip digits 1 to 9).
 - table-short:0-3 parent's table, four rows. Row 1: nine 1s, total 9. Row 2: 9 8 7 6 5 4 3 2 1, total 45.
@@ -25,7 +25,7 @@ Nine-box version of the dots scene: 2026-12-24-three-digits-never-fall. Lines ar
 - dots:0 NINE boxes labelled 1 to 9 (no box 0), 4 dots; :1 `1 2 2 4` → one dot in box 1, two in box 2, one in box 4;
   :2 row `• | • • | | • | | | | |` = 4 dots + 8 dividers = 12 spots; :3 two-way arrow row ↔ `1 2 2 4`; :4 12 × 11 × 10 × 9;
   :5 4 × 3 × 2 × 1 = 24; :6 fraction, strike 12 with 4 × 3, 10 over 2 → 5; :7 11 × 5 × 9 = 495 ✓; :8 tip chip, then name tag "stars and bars".
-- traps:0 A, (9 × 8 × 7 × 6)/24; :1 B, (10 × 9 × 8 × 7)/24; :2 D, 10 boxes, 4 dots + 9 dividers = 13 spots; :3 tiles `0 1 2 4` → 124 ✗;
+- traps:0 A, 9 × 8 × 7 × 6 ÷ 24 on one line (a fraction doesn't fit the card); :1 B, 10 × 9 × 8 × 7 ÷ 24; :2 D, 10 boxes, 4 dots + 9 dividers = 13 spots; :3 tiles `0 1 2 4` → 124 ✗;
   :4 E, 4 dots + 10 dividers = 14 spots; :5 ten boxes with walls counted 1 to 9, the tenth divider struck, then box 0 struck: nine boxes.
 - variant:0 five empty tiles, "never go down". try2:0 pause.
 - variant-answer:0 9 boxes, 5 dots, 5 + 8 = 13 spots; :1 (13 × 12 × 11 × 10 × 9)/(5 × 4 × 3 × 2 × 1); :2 strike 12 with 4 × 3, 10 with 5 × 2, leaving 13 × 11 × 9; :3 reveal 1287.

@@ -23,8 +23,8 @@ Colours: even #0cc281, odd #7b61ff, traps red #ef4343, passing green #21c45d. No
 - try1:0 pause card, 5 s, prompt + choices visible.
 - sol1-test:0 12 = 4 × 3 splits into two cards "÷ 4?" and "÷ 3?"; :1 card ÷ 3: blank flip pair, "same digits, same sum"; :2 card ÷ 4: 100 = 4 × 25,
   "last two digits"; :3 (parent sol1-test) bracket middle + last on top, middle + first below, the middle tile glows in both.
-- sol1-ends:0 chips 0, 20, 40, 60, 80 "multiples of 4"; :1 end tiles both show "4 / 8", 0 struck; :2 chips 10, 30, 50, 70, 90 "2 past" (parent
-  sol1-rule); :3 end tiles both show "2 / 6".
+- sol1-ends:0 chips 0, 20, 40, 60, 80 "multiples of 4"; :1 end tiles both show "4, 8", 0 struck; :2 chips 10, 30, 50, 70, 90 "2 past" (parent
+  sol1-rule); :3 end tiles both show "2, 6".
 - sol1-even (2 × 2 grid, rows = first 4, 8, columns = last 4, 8; note "digit sum: multiple of 3"):0 empty grid; :1 cell (4,4) 444; :2 cell (4,8)
   408, 468 and cell (8,4) 804, 864; :3 cell (8,8) 828, 888; "1 + 4 + 2 = 7".
 - sol1-odd (second grid 2, 6):0 cell (2,2) 252; :1 cells (2,6) 216, 276 and (6,2) 612, 672; :2 cell (6,6) 636, 696, "7"; :3 both grids side by side,
@@ -45,5 +45,15 @@ Colours: even #0cc281, odd #7b61ff, traps red #ef4343, passing green #21c45d. No
 - B 12: doesn't allow 0 in the middle (loses 408 and 804).
 - D 16: 8 end pairs × 2 middle digits, but (4,4) and (2,2) have only one.
 - E 20: counts the 6 mirror numbers twice.
+
+## As built (where it differs from the plan above)
+- Before the pause the figure is a "? ? ?" flip pair on the question, asked and pause cards; asked also keeps the prompt and the choices.
+- sol1-test:1 uses 132 / 231 (both digit sums 6), not blank tiles.
+- sol1-even / sol1-odd: next to the grid, the ends' sum, the five middle digits of that parity (the ones that fit turn green) and the digit sums; the grid
+  title carries the count. sol1-odd shows both grids from the start (even one already full).
+- sol2: both ladders end side by side, then "7 + 7 = 14"; the tip card waits for "When both endings".
+- traps:1 adds 14 - 6 = 8. variant-answer shows the digit sums under each grid.
+- traps: each card's figure (252 pair, mirror numbers, 408 / 804, end pairs) comes in on "is what you'd get", so no card stands empty.
+- recap:1 uses 408 / 804: digit sum 12 both, ending 08 / 04.
 
 **Thumb:** chip "AMC 8 Practice", hook "Same Test, Backwards?" (last word red), flip pair "? ? ?" over "? ? ?" with "÷ 12 ?" on each row. No 14, none of the numbers.

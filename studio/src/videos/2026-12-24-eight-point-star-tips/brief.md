@@ -42,3 +42,10 @@ Choices: A 30, B 36, C 45, D 60, E 90. Lines are 1-based inside a scene. `narrat
 
 ## Thumb
 Hook **"Guess the Angle"**. Figure: the 8-point star, big, one tip filled green with a "?°" label. No other numbers, no point numbers.
+
+## As built (where it differs)
+- Circle centre (524, 470), R 280, so the numbers and turn wedges stay clear of the chapter pill and the 2-line captions. Each number sits 45° off its radius, away from the turn wedge.
+- question L3: the hop bumps carry the counts 1, 2, 3 (they are not point numbers). asked and try1 show the question and the choices too.
+- sol2 L4: `8 × 3 = 24 gaps`, then `24 ÷ 8 = 3 times around` (no chained equation); variant-sol L5 likewise.
+- sol1 L10: "45°" is also written in tip 1; no answer bubble, the ✓ is on chip C.
+- sol1 L8: the small semicircle figure stays up until "ninety" in L9. traps: card E swaps to card B on "thirty-six", not at the start of L2.

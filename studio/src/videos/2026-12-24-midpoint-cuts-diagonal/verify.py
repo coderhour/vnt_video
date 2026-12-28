@@ -81,4 +81,11 @@ said("one fourth of A C"); said("X Y is half of A C")
 # Figure: the shaded part is 1/6 of ANY rectangle (off-scale is impossible)
 for a, b in combinations((1, 2, 3, 5, 8, 12, 19), 2):
     q = setup(a, b, F(a, 2), F(b, 2)); assert area(q[3], q[6], q[7]) == F(a * b, 6)
+# Off-scale rule (BUILD.md): with W : H drawn as r, the 12 as ruler reads 24/r and the 8 as ruler reads 32r/3. Their product is always 16 * 16,
+# so one of them is <= 16, the SMALLEST choice: no rectangle keeps both rulers off 16. The figure stays 2 : 1 and is tagged "not to scale".
+near = lambda v: min(CHOICES, key=lambda c: abs(c - v))
+rulers = lambda r: (F(12) * (12 / r) / 6, F(8) * (8 * r) / 6)
+for r in [F(k, 20) for k in range(10, 81)]:
+    p, q = rulers(r); assert p * q == 16 ** 2 and min(p, q) <= 16 == min(CHOICES) and 16 in (near(p), near(q))
+assert rulers(F(760, 380)) == (12, F(64, 3)) and near(F(64, 3)) == 20 and 12 not in CHOICES   # as drawn: no ruler reads exactly 16
 print("ok: 16 (A), variant 45")

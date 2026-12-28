@@ -66,4 +66,6 @@ assert (W - x2)**2 + (H - P2[1])**2 == x2**2
 hd = 8.8; pc = hd - sqrt(hd*hd - 64); de = (64 + pc*pc) / 16
 near = lambda v: min(ch, key=lambda c: abs(c - v))
 assert abs(pc - 5.134) < .001 and abs(de - 5.647) < .001 and near(de) == 6 and near(de * 10 / hd) == 6
+vpc = 22 - sqrt(22*22 - 18*18); vde = (18*18 + vpc*vpc) / 36     # variant sheet drawn 18 by 22
+assert round(vde) != x2 and round(vde * 30 / 22) != x2
 print("ok: answer", DE, "variant", x2, "| off-scale: D' height", round(hd - pc, 3), "DE", round(de, 3))

@@ -75,7 +75,7 @@ print('variant', [round(v, 2) for v in (vt, vf, vr, vl, vb)])
 for v, want in ((vt, 116), (vf, 98), (vr, 9), (vl, 9), (vb, 0)):
     assert abs(v - want) < 0.12
 assert 14 * 14 == 196 and 196 / 2 == 98 and 16 / 2 == 8 and 14 - 8 == 6 < 7 and 36 / 4 == 9 and 2 * 9 == 18 and 98 + 18 == 116
-# px figures: main 36 px/m, P = (480, 420), front is up; variant 26 px/m, P = (480, 440)
-assert (480 - 360, 480 + 360, 420 - 360, 420 + 144) == (120, 840, 60, 564)
-assert (480 - 14 * 26, 480 + 14 * 26, 440 - 14 * 26, 440 + 7 * 26) == (116, 844, 76, 622)
+# px figures: main 35 px/m, variant 26 px/m, both with P = (480, 490), front is up; full circle (trap E) ends above the captions
+assert (480 - 350, 480 + 350, 490 - 350, 490 + 140, 490 + 350) == (130, 830, 140, 630, 840)
+assert (480 - 14 * 26, 480 + 14 * 26, 490 - 14 * 26, 490 + 7 * 26) == (116, 844, 126, 672)
 print('OK 58 pi (C), variant 116 pi')

@@ -52,3 +52,10 @@ Equal circles, no region sized by its count; there are no lengths to measure.
 ## Thumb
 Chip "AMC 8 Practice", hook **"Nines, Out!"** ("Out!" red). Figure: the Venn "× 4" / "× 6" with the red "× 9" stamp tilted beside it, no blob.
 No counts, no choices.
+
+## As built (differs from the plan above)
+- Copied from `2026-12-24-ten-or-twelve-not-fifteen`. The × 18 / × 50 region is one ellipse (`BLOB`), 32% of the lens; "166" / "30" leave the lens when it draws.
+- asked also shows the Venn and stamp. sol1-six L2 adds "first in both: 12". sol2-idea L2 strips: 12-20 and 48-56 (18 and 54 red).
+- Trap B: 6 sits in the dimmed × 6 circle, 36 in the lens ("36: should go (4 × 9)"). Trap E shows 500 + 333 - 166 = 667.
+- Variant card is the full question; variant-answer L1-L2 also show 600 ÷ 4, 600 ÷ 10, 600 ÷ 20 and 150 + 60 - 30 = 180.
+- After review: sol1-nine adds "first in both: 18, 36"; trap A shows 445 = 667 - 222 and 9 × 222 = 1998, trap D 562 = 667 - 105; variant-answer L4 adds 600 ÷ 50 = 12.

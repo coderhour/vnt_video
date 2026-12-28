@@ -57,6 +57,8 @@ assert all(pct(k, m) < v[k] for k in v for m in range(2 * k + 2, 100))      # bi
 assert all(pct(k, n) >= 50 for n in range(6, 13) for k in range(6, n + 1))
 # pre-pause class strip: 20 icons drawn, 9 green, fading right end -> 20 is nearer 23 than 16 and is no choice
 assert min(CHOICES, key=lambda c: abs(c - 20)) != 16 and 20 not in CHOICES
+# thumbnail strip: 10 fading icons, nearest choice is 7
+assert min(CHOICES, key=lambda c: abs(c - 10)) != 16 and 10 not in CHOICES
 # --- six or fewer girls never fit, in a class of ANY size up to 1000 (the table's claim) ---
 assert not any(43 < pct(k, n) < 44 for k in range(7) for n in range(max(k, 1), 1001))
 assert all(n > 2 * k for n in range(1, 200) for k in works(n, 46, 47))     # under half -> more than double the players

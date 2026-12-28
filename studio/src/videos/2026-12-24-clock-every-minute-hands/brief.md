@@ -33,3 +33,11 @@ A: thinks no right angle hits a whole minute. C: 3:00 and 9:00 counted once per 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Every Single Minute"** ("Every" in red). Big clock at 12:07 with a ring of 60 ticks. NOT 3:00 or 9:00, no camera, no right-angle marker, no count.
 Title: "720 Clock Checks: How Many Corners? | AMC 8 Clock Angles".
+
+## As built (differences from the plan)
+- Helpers (clock, chips, rows) come from the parent; the scenes are new code.
+- sol1-ticks: the 15-tick arc runs from the 4 to the 7, so no 12-to-3 corner shows before sol1-count.
+- sol1-hour: a zoomed dial between the 4 and the 5. sol1-offset samples: 4:12, 8:24, 1:36, 4:48 (table `:12 | +1 | +2`, then `:00 | 0 | 0`).
+- sol2: L4's row stays into L5, `88/11 = 8` stays through L7, "only 2" stays into L9. L8 = two dials with "+ 6 hours" arrows over the 12:00-11:59 strip.
+- traps: D shows `11 x 2 = 22`. C draws the short way amber and the long way red, then "1 reading" under each clock.
+- variant-answer L3: only the current number is ringed; all twelve light up at L4. recap L3: the 9:00 clock, SignOff at "Sleep well!".

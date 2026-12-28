@@ -37,6 +37,13 @@ Colours: matching pairs violet #7b61ff, twos #0cc281, threes #7b61ff in sol2, tr
 - variant-answer:0 100 = 2 × 2 × 5 × 5; :1 strip 5 5 _ _, "_ × _ = 4", pairs 1 & 4, 2 & 2; :2 1 4 5 5 "12", 2 2 5 5 "6"; :3 12 + 6 = ?; :4 reveal 18.
 - recap:0 the set table, biggest digit column glows; :1 24 → 12 → 6 with one and two twin pairs; :2 SignOff "Multiply a house number!".
 
+## As built (where it differs from the plan)
+- The house plate (four "?" tiles) is the figure on question, pause, sol1-list:0 and variant; intro puts it on a house.
+- sol1-list: one row per biggest digit (36 ÷ d, then its sets); sol1-orders: the twin tiles really swap places.
+- sol2: 12, 18 and 36 are each built once in box 1 on line 5; the right panel tallies the ways.
+- traps: all six sets with their orders on every card; the missing one goes dashed, the repeated one is added in red.
+- variant-answer:0 also shows the digits 1–9 with 5 lit. recap:1 = 24, 24 ÷ 2, 24 ÷ 2 ÷ 2.
+
 ## Traps (from the bank notes)
 - A 60: one set with 12 orders is missing, such as 1, 1, 4, 9.
 - B 66: the set 2, 2, 3, 3 is missing.

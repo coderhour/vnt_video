@@ -7,7 +7,7 @@ Prompt (verbatim): "Some points are equally spaced around a circle. Each point i
 Choices: A 5, B 8, C 10, D 12, E 15. Lines are 1-based inside a scene. `narration.json` and `verify.py` are the contract.
 
 ## Figures
-- Star circle: the parent's, centre (560, 470), R 330. Point i of n at −90° + (360°/n)·i, clockwise, point 0 on top.
+- Star circle: centre (560, 465), R 310 (variant answer: centre y 500, so the small hop numbers clear the chapter pill). Point i of n at −90° + (360°/n)·i, clockwise, point 0 on top.
 - **Never draw ten points or a ten-point star before sol1-count L7**, nor on the thumb. Before the pause only: the zoomed single tip and the 7-point example.
 - Zoomed tip before the pause: draw it OFF-scale, about 55° instead of 72°, with a "72°" label, two lines and a faint circle, NO other points and NO step ticks.
   After the pause use the true 72° (ends at 90° ± 72° from the centre, i.e. 144° apart at the bottom).
@@ -22,10 +22,10 @@ Choices: A 5, B 8, C 10, D 12, E 15. Lines are 1-based inside a scene. `narratio
 - Variant and try2: only the question and an off-scale tip marked 120° (draw about 100°). `3 × 8` on variant-answer L4, `24` on L5.
 
 ## Scenes (parent scene → what changes)
-- **intro**: on a short piece of arc with a few fading dots, a pencil jumps "1, 2, 3" and draws one line. Dots fade at both ends so nothing can be counted.
+- **intro**: on a short piece of arc with a few fading dots, hops "1, 2, 3" land, a pencil draws the line, and it repeats once. Dots fade at both ends so nothing can be counted.
 - **question**: prompt card and chips A–E, all up by L2. L3 highlights "three steps away", L4 "72°" and "How many points", L5 pulses the chips.
 - **asked**: L1 7 points, from the top "1, 2, 3" each way, two lines. L2 the other lines draw. L3 goal card "every tip = 72° · how many points?".
-- **try1**: as the parent.
+- **try1**: question card and chips on the left, the off-scale tip in the middle, the countdown on the right (try2 the same).
 - **sol1-arc** (4 lines): the parent's L1–L4; ends labelled "3 steps before" / "3 steps after"; rule card "½ × arc"; `72° → 144°`.
 - **sol1-count** (9 lines): L1 circle cut in 5 equal coloured arcs, `360 = 5 × 72`. L2 two arcs = the far arc, `2/5`; the others `3/5`.
   L3 three step ticks on each side of the tip, "6 steps". L4 `3/5 = 6 steps`, `1/5 = 2 steps`. L5 `5 × 2 steps`. L6 dots land only at the ends of the six steps beside the tip; the far arc stays bare (no ten dots yet).
@@ -33,13 +33,13 @@ Choices: A 5, B 8, C 10, D 12, E 15. Lines are 1-based inside a scene. `narratio
   The five arcs must start at an end of the far arc: point 3 → 7 is the far arc (4 steps = 2 pieces), then 7 → 9 → 1 → 3.
 - **sol2** (6 lines): 10-point star. L1 pencil 0 → 3. L2 `180 − 72 = 108`. L3 line 0–3 is copied and spun about the CENTRE onto 3–6. L4 `3 steps = 108°`, `1 step = 36°`.
   L5 `360 ÷ 36 = 10`. L6 "when to use it" pill.
-- **traps** (7 lines), one card per choice, each with its small true star:
+- **traps** (7 lines), one card per choice, each with its small true star; a card stays until the next choice is named (results ≥ 2 s):
   - L1–L3 A 5: `360 ÷ 72 = 5`; 5 points, "3 one way = 2 the other way"; tip 36°.
-  - L4–L5 E 15: `6 steps = 2/5?` struck, "3/5"; then `15 − 6 = 9`, step 24°, tip 108°.
+  - L4–L5 E 15: `6 steps = 2/5?` struck, "→ 1 fifth = 3, 5 × 3 = 15" in red, "3/5"; then `15 − 6 = 9`, step 24°, tip 108°.
   - L6 B 8: `8 − 6 = 2`, step 45°, arc 90°, tip 45°.
   - L7 D 12: `12 − 6 = 6`, half the circle, tip 90°.
 - **variant** (2 lines), **try2**: card "Join points FOUR steps apart. Each tip is 120°. How many points?".
-- **variant-answer** (6 lines): L1 `240°`. L2 `2/3`, `1/3` left. L3 4 + 4 = 8 steps. L4 `3 × 8`. L5 `24`, chime, the 24-point star. L6 `180 − 120 = 60`, `60 ÷ 4 = 15`, `24 × 15 = 360`.
+- **variant-answer** (6 lines): L1 `240°`. L2 `2/3`, `1/3` left. L3 4 + 4 = 8 steps. L4 `3 × 8`. L5 `24`, chime, the 24-point star. L6 (the pencil fades before the four hop numbers land) `180 − 120 = 60`, `60 ÷ 4 = 15`, `24 × 15 = 360`.
 - **recap** (3 lines): L1 the parent's card. L2 "sides of the tip fill the rest". L3 `<SignOff text="Happy drawing!" />`.
 
 ## Thumb

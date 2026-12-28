@@ -43,3 +43,10 @@ Its shape, 4 to 3, is far from every whole-number floor of area 240 with even si
 
 ## Thumb
 Hook "Which Floor Fits?"; chip "AMC 8 Practice"; the generic "?" by "?" floor, "area 240", one green tile "2 cm" ✓ and a bigger red tile ✗. Drop the parent's 60 × 60 card. No pair, no count.
+
+## As built (where it differs from the plan above)
+- question / asked / try1 share one layout: card and choices left, "?" floor right (8 x 6 drawn tiles, off-scale, asserted in `verify.py`). Ring at 76 % under the floor.
+- sol1-list: a "short side" row (2, 4, 6 … 14 no, 16 stop) stays under the six cards. sol1-check: the row under the cards tests each bigger tile side; kept cards say "largest tile: 2", crossed ones "side 4 fits".
+- sol2-pairs: no bins; each chunk 4, 3, 5 has "x or y" and a 2 under it, then 2 x 2 x 2 = 8. "8 / 2 = 4" stays up beside the four pairs.
+- traps: one row per wrong choice, all four stay on screen (earlier rows fade to half) until the habit card.
+- Captions use no-break spaces inside "12 x 20" / "8 by 30".

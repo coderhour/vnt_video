@@ -21,6 +21,12 @@ Choices A–E: 35, 50, 60, 70, 120. No bank figure.
 - Bracket over the bars says "stopped steps" until then.
 - Variant: no beats, no bars, no 56 or 84 before variant-answer.
 
+## As built (differs from the plan below)
+- The escalator's steps move; riders climb it with counting tallies (fast ride = two thirds of the slow ride's frames).
+- `asked` and both pause cards keep the full question (and choices) on screen next to the figure.
+- Bars are off-scale (own shares .39 / .52, variant .4 / .6) until the total is spoken, then slide to true scale: a true bar shows the answer.
+- sol1-picture colors "your feet" violet. E's two tests stand side by side. Recap 3: "Make your own: 1 beat = 1 step."
+
 ## Scenes
 - **intro** L1: Jo rides up twice side by side, tallies end at 30 and 40 on "two different step counts".
 - **question** L1: card on screen, name line. L2: Mark "30 steps", slow chip. L3: Mark "twice that speed", "40 steps", fast chip. L4: Mark

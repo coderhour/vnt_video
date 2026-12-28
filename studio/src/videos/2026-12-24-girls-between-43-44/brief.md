@@ -40,3 +40,9 @@ in the class?"  Choices: A 7, B 16, C 23, D 25, E 100.
 ## Thumb
 Chip "AMC 8 Practice". Hook: **"Squeezed In!"** (red). Figure: the purple band with hollow ends `43%` and `44%` and the fading class strip with a big `?`.
 No class sizes, no 7/16, no other choice value, no choice row.
+
+## Built differently
+- `asked`, `mix`, `traps` use a zoomed line (42% → 45% / 46%); `variant` 45% → 48%; `variant-answer` 40% → 50%, so 1/3 has no dot;
+  it zooms to 45% → 47% from L5. `landmark` is 42% → 46%; `smallest` zooms to 42% → 45% when the table leaves.
+- `smallest`: the table leaves after L2; L3–L5 show the class, the badge and the choices. `landmark` demo: `2/3 > 2/4 > 2/5`.
+- No chip row for "strictly"; red tags "43%: out", "44%: out". Trap C adds `16 < 23`. Thumb strip: 10 fading icons (nearest choice 7).

@@ -15,16 +15,16 @@ Off-scale rule: N/A (no measured figure). Bars before sol1-answer:0 stay generic
 - asked (parent layout): :0 tiles 16 and 32, 16 + 32 = 48; :1 tags "greatest common factor 16", "least common multiple 32", 32 − 16 = 16, ✗ "not 84".
 - try1:0 parent pause, countdown 5.
 - sol1-blocks (parent Blocks): :0–:3 unchanged; :4 row g × (x + y) = 48, chip "g divides 48"; then row g × x × y − g = g × (x × y − 1) = 84, chip "g divides 84".
-- sol1-list (parent table, columns g | x + y | x × y | verdict): :0 chips 1, 2, 3, 4, 6, 12; :1 headers x + y = 48/g and x × y − 1 = 84/g (\dfrac);
+- sol1-list (table g | x + y | x × y | ✓/✗ on the left; a panel on the right lists the pairs with that sum, with "want N" where the needed product belongs): :0 chips 1, 2, 3, 4, 6, 12; :1 headers x + y = 48 ÷ g and x × y − 1 = 84 ÷ g;
   :2 row 12: 4, 7 + 1 = 8, "most: 2 × 2 = 4" ✗; :3 row 6: 8, 14 + 1 = 15, 3 + 5 = 8 and 3 × 5 = 15 ✓.
-- sol1-others (same table goes on): :0 arrow "same sum: closer numbers → bigger product"; :1 row 4: 12, 22, 2 × 10 = 20, 3 × 9 = 27 ✗;
+- sol1-others (same table and panel go on): :0 the 3 × 5 panel stays until "fixed", then panel 1 × 7, 2 × 6, 3 × 5, 4 × 4, text "same sum: closer numbers → bigger product"; :1 row 4: 12, 22, 2 × 10 = 20, 3 × 9 = 27 ✗;
   :2 row 3: 16, 29, 1 × 15 = 15, 2 × 14 = 28, 3 × 13 = 39 ✗; :3 row 2: 24, 43, 1 × 23 = 23, 2 × 22 = 44 ✗; :4 row 1: 48, 85, 1 × 47 = 47, 2 × 46 = 92 ✗.
 - sol1-answer (parent Answer): :0 row g = 6 glows, bars of 3 and 5 green blocks reading 6: 6 × 3 = 18, 6 × 5 = 30; :1 18 + 30 = 48 ✓, least common multiple 90, 90 − 6 = 84 ✓;
   :2 18 × 30 = ; :3 REVEAL 540, badge B, chime.
 - sol2 (table of six rows): :0 (g × x) × (g × y); :1 regrouped g × (g × x × y), second bracket tagged "least common multiple"; :2 least common multiple = 84 + g, product = g × (84 + g);
   :3 row 4: 4 × 88 = 352 ✗ "below every choice", then rows 1 to 3 (1 × 85 = 85, 2 × 86 = 172, 3 × 87 = 261) fade in ✗; :4 row 12: 12 × 96 = 1152 ✗ "above every choice"; :5 row 6: 6 × 90 = 540 ✓ with the B chip; no closing pill.
-- traps (parent TrapHead cards): :0 A, number line 407 (11 × 37), 420 marked empty, 432 (12 × 36); :1 C 20 × 28 = 560, 20 + 28 = 48 ✓, second clue "?";
-  :2 140 − 4 = 136 ≠ 84 ✗; :3 D 24 × 24 = 576, "second clue: 24 − 24 = 0"; :4 E 588 beyond the end of the number line, end marked 24 × 24 = 576 "the most".
+- traps (parent TrapHead cards): :0 A, number line 407 (11 × 37), 420 marked empty, 432 (12 × 36); :1 C 20 × 28 = 560, 20 + 28 = 48 ✓, chip "second clue: skipped";
+  :2 140 − 4 = 136 ≠ 84 ✗; :3 D 24 × 24 = 576, both 24, then 24 − 24 = 0, chip "not 84" (the voice says "zero, not eighty-four"); :4 E 588 beyond the end of the number line, end marked 24 × 24 = 576 "the most".
 - variant (parent card): :0 sum 35; :1 difference 45, product?. try2:0 pause.
 - variant-answer (sol1 table): :0 chips 1, 5; :1 row 5: 7, 9 + 1 = 10, 2 and 5 ✓; :2 row 1: 35, 46, 1 × 34 = 34, 2 × 33 = 66 ✗;
   :3 bars of 2 and 5 blocks reading 5: 10 and 25, then 10 × 25 = ; :4 REVEAL 250, chime.
@@ -41,4 +41,4 @@ Off-scale rule: N/A (no measured figure). Bars before sol1-answer:0 stay generic
 - 2 and 5 as x and y before variant-answer:1; 10 and 25 before variant-answer:3; 250 before variant-answer:4.
 
 ## Thumb
-Hook "Two Clues, One Pair"; chip "AMC 8 Practice"; two "?" tiles, `? + ? = 48` and "LCM − GCF = 84". No product, no pair, none of the traps' pairs.
+Hook "Find the Secret Pair"; chip "AMC 8 Practice"; two "?" tiles, `? + ? = 48` and "LCM − GCF = 84". No product, no pair, none of the traps' pairs.

@@ -33,6 +33,11 @@ Never binomial symbols or "n!" on screen.
 ## Traps
 - A 126: all digits different (bank). - B 330: seven dividers, so only eight boxes. - D 715: digits 0 to 9, counts strings like 0334 (bank). - E 1001: ten boxes with ten dividers instead of nine.
 
+## Built differently
+- Question card and choices come up during intro:0 (visible by frame 240) and stay through `asked`; the 3-digit total 165 appears when 165 is spoken in table-four:1.
+- traps: one full-width card at a time; D has no fraction, E shows the ten boxes with ten dividers instead of a fraction, and the tenth is struck in :4.
+- traps:2 is reworded ("also allows zeros … the digits zero, three, three, four only make …").
+
 ## Thumb
 Chip "AMC 8 Practice", hook **"Same or Bigger?"** (last word red). Figure: big tiles `1 3 3 4` with ↗ = ↗. The parent's thumb hook "Think it's 495?" is THIS answer:
 never use it. No dots and dividers, no table, no choice numbers.

@@ -21,7 +21,7 @@ Coordinates here are (column, row) with row 0 at the TOP, as in `lib/grid.tsx`; 
 - **upright**: L0 pill "Upright squares". L1 brackets "4 across", "4 down". L2 sixteen tiles, `4 × 4 = 16`. L3 slide 2×2 through 9 spots, `3 × 3 = 9`. L4 slide 3×3 through 4 spots, `2 × 2 = 4`, then the outer 4×4 once, `1`. L5 `16 + 9 + 4 + 1 = 30`.
 - **tilted**: L0 carries over "Upright 30". L1 the small tilted square, side bracket "1" across and "1" down (side (1,0)→(2,1)).
   L2 the neighbouring side (0,1)→(1,0) lights up with its own "1" across, then the dashed 2×2 box and the chip "1 + 1 = 2". L4 the bigger one (k = 3, a = 1), bracket "2" across, "1" down (side (1,0)→(3,1)).
-  L5 its dashed 3×3 box, then the twin (a = 2) in the second colour. L3 slide the small one through 9 boxes, row "2 by 2 boxes: 9". L4–L5 as the parent. L6 slide the twins through 4 boxes, `4 × 2 = 8`. L7 the 4×4 box: its tilted squares a = 1, 2, 3 one after another with chips "1 + 3", "2 + 2", "3 + 1", row `1 × 3 = 3`. L8 `30 + 9 + 8 + 3`; L9 `= 50` + Answer "D 50", chime, confetti.
+  L5 its dashed 3×3 box, then the twin (a = 2) in the second colour. L3 slide the small one through 9 boxes, row "2 by 2 boxes: 9". L4–L5 as the parent. L6 slide the twins through 4 boxes, `4 × 2 = 8`. L7 the 4×4 box: its tilted squares a = 3, 2, 1 one after another (across + down, as spoken: "one and three" is a = 3) with chips "1 + 3", "2 + 2", "3 + 1", row `1 × 3 = 3`. L8 `30 + 9 + 8 + 3`; L9 `= 50` + Answer "D 50", chime, confetti.
 - **boxtrick**: parent BoxTrick. L0 pill "The box trick". L1 three small boxes, each with a square inside. L2 a 2×2 box = 2 squares.
   L3–L4 a 3×3 box with a = 0, 1, 2 stepping dot to dot, then 3 steps = the box again. L5 a 4×4 box with a = 0, 1, 2, 3 stepping, then "4 by 4 box → 4 squares" under the 2 and 3 pattern lines. L6 `16 × 1 = 16`; L7 `9 × 2 = 18`; L8 `4 × 3 = 12` and `1 × 4 = 4`; L9 `16 + 18 + 12 + 4 = 50` (parent VariantAnswer has this very table on this very grid: reuse it).
 - **traps**: parent Traps, D 50 is the green card. In line order (one card each):
@@ -33,6 +33,12 @@ Coordinates here are (column, row) with row 0 at the TOP, as in `lib/grid.tsx`; 
 - **variant-answer**: parent VariantAnswer, one table row per box size (numbers in the variant list above), slides through its spots.
   L4 the sum without its result; L5 the result. Answer "70".
 - **recap**: parent Recap. L1 "Never forget the tilted ones!". L2 `<SignOff text="See you at the next one!" />`.
+
+## As built (differs from the plan above)
+- Own 48 px+ `Tally`, `Pill`, `Arrow`; every reveal keyed to `words.json` by `wf` (throws on a missing phrase). `Hop` replaces `Slide`: shapes jump, never glide.
+- asked and try1 keep the full prompt card, the choices and the grid. The asked checks sit in one row under them.
+- traps: choice cards on top, one figure and 2-3 lines per trap below. variant-answer also draws the tilted squares in the last box of each size.
+- tilted L5 has a chip "2 + 1 = 3"; boxtrick L3–L4 marks the stepping corners with red dots.
 
 ## Not on screen before
 - 50 as a result or a ✓: tilted L9 (its choice chip is fine). 30 as the upright total: the last line of upright.

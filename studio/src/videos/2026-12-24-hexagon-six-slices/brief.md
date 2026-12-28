@@ -44,10 +44,17 @@ Row strip (sol2): six triangles alternating up / down (they really unroll to a s
   L5 `126` green, chime.
 - recap: L1 card "row − matching ends". L2 SignOff "May your neighbors never clash!".
 
+## As built (where it differs from the plan above)
+- asked: hexagon left, full question card and choices right, one chip below; L3 two small hexagons, "not the same". No "≠" in question L3.
+- sol2-row: the cut runs down the 6–1 border, triangles 1..6 fly one by one into a strip of equilateral triangles; a dashed hexagon stays behind.
+- sol2-glue: L1 the same coloring as hexagon (left) and strip (right), chip "they share a border"; L2 6 slides under the strip onto 1 ("1=6").
+- sol2-chain: rows read "ring(4) = 24 − 6 = 18" with `row(4)` above. traps L5: "triangle 6: 2 choices, when 1 and 5 match".
+- variant-answer: 7-gon → strip of 7 → 7 slides onto 1 → ring of 6 ("1=7"). recap L2: "Draw a hexagon", then SignOff at "May".
+
 ## Traps
 - 96 (D): counted as a row, 6 may match 1. 192 (E): 3 × 2⁶, one doubling too many.
 - 64 (B): 2 choices for all six. 48 (A): the last triangle always 1 choice; it has 2 when 1 and 5 match.
 
 ## Thumb
-Hook "Pick Your Colors" (chip "AMC 8 Practice"). Figure: the hexagon, triangle 1 red, 2 blue, 4 green, the rest white with "?".
+Hook "What Goes Here?" (chip "AMC 8 Practice"). Figure: the hexagon, triangle 1 red, 2 blue, 4 green, the rest white with "?".
 Not the parent's hats or its hook. No number, no odd/even marks, no full coloring.

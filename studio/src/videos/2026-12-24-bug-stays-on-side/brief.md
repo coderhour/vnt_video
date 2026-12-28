@@ -35,3 +35,10 @@ Choices: A 14, B 42, C 126, D 132, E 252. No bank figure.
 ## Thumb
 Chip "AMC 8 Practice", hook **"Don't Cross It!"** (last word red). Figure: lattice, green line, shaded half, the bug on a short green path that stops at (2, 1), "?" at the far corner.
 Not the parent's figure (red path and its violet twin give the trick away). No numbers.
+
+## As built (differences from the plan)
+- All text ≥ 48 px, so try1 has the question card full width on top, a smaller lattice (u = 74) and the choices in two rows.
+- sol1-fill L4: the `14 + 28` badge sits to the right of (5, 4); L5 shows "?" at (5, 5) until L6. Same for `28 + 20` in variant-answer.
+- traps L1: no diagonal arrow (the bug never moves diagonally). L4 strikes "half of all paths are good?", not the true `252 ÷ 2 = 126`.
+- Timing comes from `words.json` (`cues` in `bits.tsx`; a missing phrase throws). Captions of question L3 and sol1-fill L2 have no-break spaces.
+- asked also shows the five choices under the panel (added in review; rows moved up to fit).

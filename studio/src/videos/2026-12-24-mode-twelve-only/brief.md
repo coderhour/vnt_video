@@ -16,14 +16,14 @@ twelves green `#0cc281`, left seats grey, seat 7 (the one that grows) amber. Clu
 ## Scenes
 - **intro**: seven locked seats + chips; on "How high" seat 7 grows a little with a "?".
 - **question**: prompt card + choice row on L1; L2 highlight mean 10, median 9; L3 the mode clue; L4 the question; L5 chips pulse.
-- **asked**: L1 `7 × 10 = 70`; L2 arrow small → big, seat 4 marked "median 9"; L3 chip "only mode 12" → "most often".
+- **asked** (question card, empty seats and choices stay on screen): L1 `7 × 10 = 70`; L2 arrow small → big, seat 4 marked "median 9"; L3 chip "only mode 12" → "most often".
 - **try1**: pause card, prompt + choices.
-- **sol1-seats**: L1 9 drops into seat 4; L2 green bracket over seats 5–7; L3 one 12 among singles "tie", then two 12s ✓;
+- **sol1-seats**: L1 9 drops into seat 4; L2 green bracket over seats 5–7; L3 ghost 12 in seat 5, chips "12: once" / "9: once", "tie", then a second ghost, "at least 2 twelves ✓";
   L4 ghost 12 in seat 7, tag "largest = 12", leaves; L5 12, 12 lock in seats 5, 6, seat 7 turns amber "?".
 - **sol1-small**: L1 chip "every other number: once"; L2 seats 1–3 "?" "different", ghost 9 bounces off; L3 bar "70" split between
-  left seats and seat 7, the left part shrinks; L4 1, 2, 3 lock, `1 + 2 + 3 = 6`.
+  left seats and seat 7, the left part shrinks (20 → 13 units, never its true share), 9 + 12 + 12 fixed between them; L4 1, 2, 3 lock, `1 + 2 + 3 = 6`.
 - **sol1-total**: L1 `6 + 9 + 12 + 12 = 39`; L2 `70 − 39`; L3 `= 31`, seat 7 fills, chip C ✓, strong beat; L4 ticks on the chips.
-- **sol2** (new: a balance beam, pivot at 10; bars down = below, up = above): L1 beam + pivot; L2 "below = above"; L3 bars 9, 8, 7 for
+- **sol2** (new: a balance beam, pivot at 10; bars down = below, up = above): L1 beam + pivot (the beam tilts with the unmatched amount, level at the end); L2 "below = above"; L3 bars 9, 8, 7 for
   1, 2, 3; L4 bar 1 for the 9, `9 + 8 + 7 + 1 = 25`; L5 bars 2 and 2, `2 + 2 = 4`; L6 `25 − 4 = 21`, the last bar; L7 `10 + 21 = 31`, beam level;
   L8 pill "small gaps, no big total".
 - **traps** (red card + seat row): L1–2 E 34: 1, 1, 1, 9, 12, 12, 34, "three 1s, two 12s". L3 D 33: 1, 1, 2, 9, 12, 12, 33, tie.

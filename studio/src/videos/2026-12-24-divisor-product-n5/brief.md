@@ -16,8 +16,9 @@ Choices: A 32, B 36, C 48, D 80, E 512. No bank figure. Label it "AMC 8-style". 
 **asked** Parent scene. L1 chip 10 → 1, 2, 5, 10. L2 `1 \times 2 \times 5 \times 10 = 100 = 10^2`, red-struck `10^5`.
 L3 note "n = 1: divisors 1, product 1 = 1⁵" → "too easy, so n > 1".
 **try1** PauseCard, `<Countdown seconds={5}>`.
+(As built: `sol1-pairs` 12³ stays until L7 "so"; `traps` is two pages, D + E, then B + A, B's self-loop is under the row; sign-off starts at 0.3; `sol1-check` lights the choice chips instead of a title.)
 **sol1-pairs** Parent scene for 12, unchanged for L1–L6 (arcs 1–12, 2–6, 3–4; 12³). L7 key card: "each pair = n" → `n^5` ⇒ "5 pairs" ⇒ "10 divisors".
-L8 (new line, not in the parent) small side note: 9 → chips 1, 3, 9, middle 3 amber; `9^1 < 27 < 9^2`, tag "square: never a whole power". Don't use 36 here.
+L8 (new line, not in the parent) small side note: 9 → chips 1, 3, 9, middle 3 amber; `9^1 < 27 < 9^2`, then "1 × 3 × 9 = 27" on "product", tag "never a power of n". Don't use 36 here.
 **sol1-check** Parent rows, key card stays top right; 80 and 512 greyed.
 - L1 row 32: chips 1 2 4 8 16 32, badge 6 (red ✗). L2 row 36: 1 2 3 4 6 9 12 18 36, badge 9 (red ✗).
 - L3 row "next choice": chips 1 2 3 4 6 8 12 16 24 and a last chip "itself" (no 48; row label "C"). L4 badge 10 ✓, five arcs over the row.
@@ -38,7 +39,7 @@ L8 (new line, not in the parent) small side note: 9 → chips 1, 3, 9, middle 3 
 **variant-answer** L1 `n^7` ⇒ "7 pairs" ⇒ "14 divisors", cards `14` and `7 × 2`. L2 `2^{13} = 8192` red "huge". L3 `2^6 \cdot 3 = 64 \times 3 = ?`.
 L4 "?" becomes 192, green ✓, chime at the end.
 **recap** L1 the 12 arcs figure, "each pair = n". L2 "n⁵ → 5 pairs → 10 divisors", "10 or 5 × 2: keep the smallest".
-L3 `<SignOff start={at(scene, 2, 0.1)} text="Pair them all up!" />`.
+L3 `<SignOff start={at(scene, 2, 0.3)} text="Pair them all up!" />`.
 
 ## Thumb
 Chip "AMC 8 Practice". Hook **"Hits n⁵. Who?"** ("n⁵" green). Figure: blank chips "? × ? × … × ?" (keep the dots: a fixed count would read as the number of divisors), `= n^5` on the right. Don't reuse the

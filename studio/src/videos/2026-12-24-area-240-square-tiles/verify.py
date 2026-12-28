@@ -52,3 +52,8 @@ assert (gcd(2, 18), gcd(3, 12), gcd(6, 6)) == (2, 3, 6) and [(3 * x, 3 * y) for 
 # off-scale floor in the brief: 4 to 3, clearly squarer than every even-sided floor
 assert min(c / a for a, c in even) == 20 / 12 > 1.2 * 4 / 3
 print("answer 4 (D); variant 2: all checks pass")
+# the drawn floor (Composition.tsx FW x FH tiles): with the 2 cm tile as a ruler neither side nor tile count lands nearest the answer 4, nor on a real floor
+FW, FH = 8, 6
+near = lambda n: min(CH, key=lambda c: abs(c - n))
+assert FW * 3 == FH * 4 and all(near(n) != 4 for n in (FW, FH, 2 * FW, 2 * FH)) and 2 * FW * 2 * FH != 240 and 3 * FW * 3 * FH != 324
+print("drawn floor is off-scale: ok")

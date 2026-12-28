@@ -39,3 +39,9 @@ many of the days 1 through 120 are exactly two of them at the library?"  Choices
 ## Thumb
 Chip "AMC 8 Practice". Hook: **"Who's Missing?"** (last word red). Figure: the three-row board (4 / 6 / 10 days) with two person chips lit and one outline.
 No 60, no timeline, no 12 / 14 / 16 / 18 / 20, no choice row.
+
+## As built (differences)
+- **asked** also shows the question card and the choices. People are simple figures (missing one = dashed outline with `?`).
+- **sol1-lcm** L1: the board with "All three again: when?"; L4: small day line 0 / 60 / 120 beside the primes; L5 the same line full width with two shaded blocks.
+- **sol2** L4: days 60 and 120 each send a ray to all three lists. **traps**: the strike goes over the wrong idea, never the equation; day 0 uses the same start line as `asked`.
+- **variant-answer** L7: full screen of the three lists, the five all-three days 36, 72, 108, 144, 180, then `30 − 15 = 15`.

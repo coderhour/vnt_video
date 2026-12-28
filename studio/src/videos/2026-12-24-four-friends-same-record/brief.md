@@ -32,6 +32,12 @@ Colours: a win green #0cc281, all-loser violet #7b61ff, overlap amber, traps red
   :3 overlap 3 × 2 = 6 (A beats B and C twice, C beats B twice: every edge decided); :4 12 + 12 - 6 = 18, 64 - 18 = 46; :5 46/64, ÷ 2; :6 REVEAL 23/32, chime.
 - recap: :0 card "win totals always add up to the number of games"; :1 the two circles, "subtract the overlap once"; :2 SignOff "See you at the next one!".
 
+## As built (differs from the plan above)
+- Nodes are people icons until asked:0, then letters. Win counters are pills above/below the nodes, counted from the arrows on screen; shown only where wins matter.
+- asked keeps the prompt card on the right; "3 wins" / "0 wins" are struck left of the graph. Pause cards: small graph left, countdown beside it.
+- sol2 and variant-answer: circle totals (32, 32 / 12, 12) stand outside the circles, the overlap count inside. sol2:7 is a "Use it when" card.
+- recap: :0 the four win boxes 2 + 2 + 1 + 1 = 6 games; :2 "You + 3 friends!" graph, then SignOff.
+
 ## Traps
 - A 1/8: the chance that one certain friend wins all three games.
 - B 1/4: the chance that one certain friend wins all three or loses all three.

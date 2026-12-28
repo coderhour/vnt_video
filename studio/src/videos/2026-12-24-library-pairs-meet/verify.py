@@ -40,4 +40,5 @@ assert meets(4, 6, 35) == [12, 24] and meets(6, 9, 35) == [18] and meets(4, 9, 3
 assert lcm(4, 9) == 36 and all(d % 6 == 0 for d in meets(4, 9, X))             # Omar is always there too
 m = [len(meets(a, b, X)) for a, b in ((4, 6), (6, 9), (4, 9))]
 assert m == [15, 10, 5] and sum(m) == 30 and 30 - 3 * 5 == 15 and (2 + 1) * 5 == 15
+assert v3 == [36, 72, 108, 144, 180] and [X // k for k in (12, 18, 36)] == [15, 10, 5]
 print("ok: 14 (B), variant 15")

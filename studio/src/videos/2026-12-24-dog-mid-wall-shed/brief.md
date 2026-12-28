@@ -6,14 +6,14 @@ Choices A–E: 50π, 54π, 58π, 66π, 100π.
 `narration.json` + `verify.py` are the contract. L = line, 1-based in its scene (`at()` is 0-based). Px on 1920×1080, stage above y ≈ 860.
 
 ## Figure (bank SVG as base: shed seen from above, P on the middle of the TOP long side, labels 12 and 4)
-- 36 px per metre, P = (480, 420). Shed x 264–696, y 420–564. "Front" = above the shed on screen; the "back" corners are the two bottom ones.
+- 35 px per metre, P = (480, 490) (moved down, clear of the chapter pill). Shed x 270–690, y 490–630. "Front" = above the shed on screen; the "back" corners are the two bottom ones.
 - Labels INSIDE the shed (12 along the bottom wall, 4 by the right wall), "P" just below its dot, inside the shed, so no label sits on a coloured piece.
-- Regions: half circle r 10 `M 120 420 A 360 360 0 0 1 840 420 Z` (green). Right piece, centre corner (696, 420), r 4 = 144 px:
-  `M 840 420 A 144 144 0 0 1 696 564 L 696 420 Z` (violet). Left piece, centre (264, 420): `M 120 420 A 144 144 0 0 0 264 564 L 264 420 Z` (amber).
-  Both corner pieces end exactly at the back corners (696, 564) and (264, 564).
+- Regions: half circle r 10 `M 130 490 A 350 350 0 0 1 830 490 Z` (green). Right piece, centre corner (690, 490), r 4 = 140 px:
+  `M 830 490 A 140 140 0 0 1 690 630 L 690 490 Z` (violet). Left piece, centre (270, 490): `M 130 490 A 140 140 0 0 0 270 630 L 270 490 Z` (amber).
+  Both corner pieces end exactly at the back corners (690, 630) and (270, 630).
 - **Pre-pause** (intro, question, asked, try1): shed, P, dog (small side-view SVG, not the goat) and a SLACK curved leash labelled "10"; the dog stands
   6.6 shed-metres from P (`IDLE_D`, asserted). No reach region, no "6" on half the wall.
-- **Variant**: 26 px per metre, P = (480, 440), shed x 272–688, y 440–622; half circle r 364, corner pieces r 156 (they stop 26 px above the back corners).
+- **Variant**: 26 px per metre, P = (480, 490), shed x 272–688, y 490–672; half circle r 364, corner pieces r 156 (they stop 26 px above the back corners).
   Before variant-answer: shed, P, dog, slack leash "14" only.
 - The tight leash never passes through the shed: it sweeps only above the wall, or runs P → front corner → end.
 
@@ -24,11 +24,11 @@ Choices A–E: 50π, 54π, 58π, 66π, 100π.
 ## Scenes (parent scene → change)
 - **intro** (Intro): pre-pause figure from frame 0, dog wags, "?" over the grass.
 - **question** (Question): L1 P and the leash pulse; card + choices up by ~8 s. L2 12 and 4 pulse. L3 goal, chips pulse. L4 nothing new.
-- **asked**: L1 soft "?" haze all round the shed (no exact shape). L2 shed outline pulses. **try1**: PauseCard, countdown 5.
+- **asked**: L1 short question card, choices, four "?" round the shed (no exact shape). L2 shed outline pulses. **try1**: PauseCard, countdown 5.
 - **big** (Big): L2 leash pulls straight, sweeps from along the wall on the left, over the top, to along the wall on the right; green fills behind.
   L3 short red arrows from P into the shed, each stopped at once. L4 the lower half of the circle as a faint dashed outline, "½". L5 `π × 10 × 10 = 100π`. L6 `½ × 100π = 50π`.
 - **corner** (Top, on the right side): L2 wall splits at P, "6 | 6", `12 ÷ 2 = 6`. L3 leash along the wall, `10 − 6 = 4`. L4 the tail at the front right
-  corner swings from pointing right (840, 420) down to (696, 564). L5 violet piece fills, "r = 4", quarter-turn mark. L6 `¼ × π × 4 × 4 = 16π/4 = 4π`.
+  corner swings from pointing right (830, 490) down to (690, 630). L5 violet piece fills, "r = 4", quarter-turn mark. L6 `¼ × π × 4 × 4 = 16π/4 = 4π`.
   L7 the same swing mirrored on the left, amber, `4π`.
 - **check** (Check): L1 back corner ringed, short wall "4". L2 leash tail "4" laid along it, ends exactly at the ring: "0 m left". L3 the three pieces pulse in turn.
   L4 row `50π + 4π + 4π`. L5 `= 58π`, C green, strong beat, chime at line end.
