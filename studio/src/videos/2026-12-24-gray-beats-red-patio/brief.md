@@ -36,6 +36,14 @@ Tile grid: red edge tiles #ef4343 (light), gray inside #9ca3af, thin white gaps.
 100 = gray only (bank note) · 121 = ring added at one end · 196 = ring added again to 12 · 169 = no natural slip; its lead is 73.
 
 ## Thumb
-Hook "Gray Beats Red?" with the 6 × 6 sample patio cropped at the frame edge so its side cannot be counted. No numbers.
+Hook "Edge vs Middle" with the 6 × 6 sample patio cropped at the frame edge so its side cannot be counted. No numbers.
+
+## As built (differs from the plan above)
+- sol1-list: the patio on the right is redrawn at each side (8, 10, 11, 12, same tile size) with the gray square's size on it; L5 draws arrows between the table rows 10, 11, 12: +4, +4 for red, no number for gray (the voice says only "a lot more").
+- sol2: strips land on the four right-hand gray columns and vanish with them; corners land on four tiles of the last column left, which come back outlined for `56 + 4 = 60`.
+- traps: four stacked cards left, one figure right; 196 is the 12 x 12 patio with a dashed second ring; 11 x 11, 14 x 14 and 13 x 13 show as they are said.
+- variant-answer: plain shapes without tile lines until "sixteen" (then the 16 x 16 patio).
+- recap: middle - edge -> the side; SignOff starts 40% into L2.
+- Thumb: a patio corner running off the frame (no side can be counted).
 
 Title: `56 More Gray Tiles Than Red: How Big? | AMC 8 Geometry`

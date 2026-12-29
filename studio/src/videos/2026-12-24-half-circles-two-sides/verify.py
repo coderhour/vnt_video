@@ -22,6 +22,8 @@ def grid(s, n=1200):
     return {k: v * d * d for k, v in sh.items()}, leaf * d * d, white * d * d
 sh, leaf, white = grid(8); tot = sum(sh.values())
 assert min(range(5), key=lambda i: abs(CH[i] - tot)) == ci == 1 and eq(tot, 48 - 8 * pi, .02) and eq(CH[1], 48 - 8 * pi)
+# the figure is to scale (its shape is fixed): no length in it, read as an area, is nearest the answer
+assert all(min(range(5), key=lambda i: abs(CH[i] - v)) != ci for v in (4, 8, 4 * sqrt(2), 8 * sqrt(2)))
 # solution 1
 assert eq(pi * 4 * 4 / 2, 8 * pi) and hypot(4 - 4, 4) == 4 == hypot(4, 4 - 4) and hypot(4, 0) == 4   # centre and corner on both arcs
 assert eq(16 * pi / 4 - 4 * 4 / 2, 4 * pi - 8) and eq(leaf, 2 * (4 * pi - 8), .02) and eq(white, 8 * pi + 16, .02)

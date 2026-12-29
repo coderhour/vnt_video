@@ -10,7 +10,7 @@ Choices: A 5, B 35, C 40, D 45, E 60.
 ## Figure
 Three straight lanes, chequered finish line on the right. Discs: Ann green #0cc281, Bo violet #7b61ff, Cy orange #f5a524.
 BEFORE the pause: two separate snapshot cards, "Ann finishes" (only Ann and Bo, bracket 20 m) and "Bo finishes" (only Bo and Cy, bracket 25 m).
-Off-scale, zigzag break in every lane: bracket widths 0.30 and 0.18 of the lane (rulers give 32, 67, 48; asserted in verify.py). Never draw an Ann-Cy gap.
+Off-scale, zigzag break in every lane: bracket widths 0.17 and 0.37 of the lane, so 25 m is drawn longer than 20 m (rulers give 63.5, 36.5, 54; asserted in verify.py). Never draw an Ann-Cy gap.
 AFTER the pause: true scale, 0 to 100 m = 1400 px (80 m = 1120, 75 m = 1050, 60 m = 840).
 
 ## Scenes
@@ -24,7 +24,7 @@ AFTER the pause: true scale, 0 to 100 m = 1400 px (80 m = 1120, 75 m = 1050, 60 
 - sol2: L0 lanes with only the Bo-Cy bracket; L1 both at the start, gap 0, then growing; L2 Bo 100, gap 25; L3 tile "Bo +4 → gap +1"; L4 rewind to Bo 80, "80 ÷ 4 = 20";
   L5 two 20 brackets join, 20 + 20 = 40; L6 "When to use it" pill.
 - traps: L0 D "20 + 25" struck; L1 gap bracket still growing at moment 1 (20, not 25); L2 A "25 − 20" struck, Cy behind Bo; L3 E bracket start → Cy = 60, "run", beside the gap; L4 B ghost disc at 65, crossed.
-- variant: two off-scale cards as before (12 m, 10 m; widths 0.30 and 0.18), Gus / Hana / Ivy. variant-answer: to scale (60 m = 1200 px): L0 48; L1 60 and 50, tile 6 → 5; L2 8 blocks of 6 / 8 blocks of 5 = 40; L3 "60 − 40 = ?"; L4 20.
+- variant: two off-scale cards as before (12 m, 10 m; widths 0.42 and 0.17, 12 m drawn longer than 10 m; rulers give 16.9, 34.7, 35.4), Gus / Hana / Ivy. variant-answer: to scale (60 m = 1200 px): L0 48; L1 60 and 50, tile 6 → 5; L2 8 blocks of 6 / 8 blocks of 5 = 40; L3 "60 − 40 = ?"; L4 20.
 - recap: L0 frozen lanes; L1 the later gap shrinks back; L2 SignOff "See you at the next race!".
 
 ## Not on screen before
@@ -35,3 +35,9 @@ A 5: subtracts the gaps (bank). B 35: no natural slip, shown to fail (Cy would b
 
 ## Thumb
 Hook "How Far Back?" is taken by a sibling: use "How Far, Third Place?". Figure: finish line, three discs, a "20 m" bracket on the Ann-Bo card and a "25 m" bracket on the Bo-Cy card, "?" on Cy. No 40, 60, 45.
+
+## As built
+- question: card, choices and the three lanes are up from the first frame; cards replace the lanes at L2 / L3 (the variant opens the same way); L5 pulses the choices.
+- try1 / try2: the two cards at 620 px wide beside the countdown. A "?" cover hides Cy's (Ivy's) whole lane until the position is found.
+- traps: the choice row stays up (C green, ruled-out choices red); D and A strike the expression, E and B show it on the lane.
+- narration.json: `variant-answer` hold 0.8 -> 1.6, so the 20 stays up over 2 s. No line reworded.

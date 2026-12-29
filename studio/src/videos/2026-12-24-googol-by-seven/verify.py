@@ -24,4 +24,6 @@ assert (C[2],C[1],C[4],C[0])==(L[0],L[1],L[2],L[5]) and 100%6==4
 M,T=lap(13)
 assert M==[10,9,12,3,4,1] and T[:5]==[(100,91,9),(90,78,12),(120,117,3),(30,26,4),(40,39,1)]
 assert divmod(50,6)==(8,2) and 8*6==48 and M[1]==10**50%13==9
+# on-screen layout of the zeros: 4 rows of 24 (four sixes) and 4 more; nothing is drawn to scale, so no figure can be measured
+assert 4*24+4==100 and 4*24==16*6 and 5*20==100
 print('ok: D, 4; variant 9')

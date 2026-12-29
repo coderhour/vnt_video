@@ -30,3 +30,11 @@ Choices: A 4, B 5, C 6, D 8, E 9.
 A counts marks, no extra piece · C layers plus two ends · D each layer in two · E eight layers, as for three folds.
 ## Thumb
 Chip "AMC 8 Practice", hook "What Falls Out?". A solid folded block with scissors; no layer count, no open pieces, no numbers. (The parent's visible layer edges would give the count: leave them out.)
+
+## As built (differs from the plan above)
+- intro: the open strip folds twice, then the snip, then "What falls out?" (solid paper, no numbers). Front-view packets stay centred.
+- asked: question card, choices, folding strip + three notes. Side views: 4 layer colours = 4 panel colours, bends drawn as arcs.
+- sol1-marks L4: `+1 cut -> +1 piece` before `4 cuts -> 4 + 1`; L6 numbers the pieces 1-5, "2 ends" / "3 in between".
+- sol2 L3: `1 + 2 = 3 creases`. Traps: one red card, its content changes; D ends on the unfolded 5 pieces; E: 3 folds: 8 layers (struck), 1 fold: 2, 2 folds: 4.
+- variant-answer: `16 + 1 = 17 pieces`, `1 + 2 + 4 + 8 = 15 creases`, `15 middles + 2 ends = 17` stay up together.
+- After review: trap E stays until "stack" (line 9), then the habit card; trap D unfolds on "together"; sol2 `1 + 2 = 3 creases` stays until "four equal parts", the "Pick it when" card waits for the second "When"; sol1-marks `1 cut -> 2 pieces` has its own row.

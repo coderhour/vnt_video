@@ -37,6 +37,7 @@ assert gcd(2,5)==gcd(13,20)==gcd(3,25)==1
 # solution 2
 said('sol2',2,', '.join(str(40*k) for k in range(1,6))+' cents'); assert [k for k in range(1,6) if 40*k%100==0]==[5]
 j=[65*5*k for k in range(1,5)]; assert j==[325,650,975,1300]
+assert F(65,100)*100==65 and 5*65==j[0]  # the working shown in sol2 L3
 said('sol2',3,f'${j[0]/100:.2f}'); said('sol2',4,f'${j[1]/100:.2f}'); said('sol2',4,f'${j[2]/100:.2f}'); said('sol2',4,f'${j[3]//100}')
 assert [k for k in range(1,20) if 65*5*k%100==0]==[4,8,12,16]
 said('sol2',6,lst(g))

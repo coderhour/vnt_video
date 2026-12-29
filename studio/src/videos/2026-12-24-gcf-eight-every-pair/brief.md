@@ -14,17 +14,18 @@ Choices: A 2, B 3, C 4, D 6, E 8. The prompt says "greatest common divisor", so 
 - Variant count 8, and its pairs: not before variant-answer L4.
 
 ## Scenes
+(As built: the clue cards "GCD 8" / "LCM 240" are the figure in question, asked and try1.)
 - **intro**: two clue cards, "sharing" and "meeting" (no numbers), blank tile pairs behind.
 - **question**: prompt card and choices at L0; L1 marks "a < b"; L2 marks both clues; L3 pulses the choices.
 - **asked**: L0, L1 definition chips. L2 cards 16 and 24: "GCD 8" ✓, "LCM 48" ✗.
 - **try1**: pause card, question and choices visible.
-- **sol1-split**: L0 `a = [8][x]`, `b = [8][y]`. L1 chip "x and y share no factor bigger than 1". L2 a 3 in both, merges with 8 into 24 on both, ✗. L3 bar `[8] [x] [y]`. L4 `LCM = 8 × x × y`. L5 `8 × xy = 240`, then `xy = 30`.
+- **sol1-split**: L0 `a = [8][blank]`, `b = [8][blank]`, then x and y fill the blanks. L1 chip "x and y share no factor bigger than 1". L2 a 3 in both, merges with 8 into 24 on both, ✗. L3 "LCM needs" `[8] [x] [y]`; the red 24s stay until "It needs". L4 `LCM = 8 × x × y`. L5 `8 × xy = 240`, then `xy = 30`.
 - **sol1-pairs**: L0 split chips 1×30, 2×15, 3×10, 5×6. L1 faint 6×5 as the flip; "done". L2 `30 = 2 × 3 × 5`, all chips stay. L3 (8, 240), (16, 120). L4 (24, 80), (40, 48), no total. L5 "4 pairs", ✓ C.
 - **sol2** (new): trays x and y. L0 tiles 2, 3, 5. L1 tile 2 slides to x, then to y, "2 ways". L2 "2 × 2 × 2 = 8 deals". L3 trays trade contents: (2, 15) and (15, 2) both make 16 and 120. L4 `8 ÷ 2 = 4`. L5 tip card.
-- **traps** (red cards): L0 E 8. L1 B 3: primes 2, 3, 5. L2 A 2: only (24, 80), (40, 48). L3 (8, 240), (16, 120) light up. L4 D 6: eight factors 1, 2, 3, 5, 6, 10, 15, 30 joined into the four splits.
+- **traps** (red cards): L0 E 8. L1 B 3: primes 2, 3, 5. L2 A 2: only (24, 80), (40, 48). L3 (8, 240), (16, 120) light up. L4 D 6: "6 is too many", then eight factors 1, 2, 3, 5, 6, 10, 15, 30 joined into the four splits.
 - **variant**: card "GCD 2, LCM 420, a < b. How many pairs?" **try2**: pause.
 - **variant-answer**: L0 `420 ÷ 2 = 210`, `xy = 210`. L1 tiles 2, 3, 5, 7. L2 `2 × 2 × 2 × 2 = 16`. L3 `16 ÷ 2`, no result. L4 "8 pairs" green, then the eight pairs as small cards.
-- **recap**: L0 blocks of sol1-split L0. L1 one tile dealt to one tray. L2 `<SignOff start={at(scene, 2, 0.4)} text="Have fun!" />`.
+- **recap**: L0 `a = [GCD] × [x]`, `b = [GCD] × [y]`. L1 tiles 2, 3, 5 dealt, each to one tray. L2 `<SignOff start={at(scene, 2, 0.4)} text="Have fun!" />`.
 
 ## Traps in one line each
 A 2 keeps only two-digit pairs · B 3 counts the primes of 30 · D 6 is more than the four splits · E 8 counts both orders.

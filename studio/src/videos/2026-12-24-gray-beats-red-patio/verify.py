@@ -41,4 +41,7 @@ assert solve(136) == [16]; g, r = tiles(16); assert [n for n in range(5, 999) if
 said('{} plus four, or {} tiles', 136, 140); said('Sixteen times sixteen is… {} tiles!', 256); said('{} gray minus {} red is {}', g, r, g - r)
 # pre-pause sample patio is 6 x 6: not a choice, and red (not gray) is ahead
 assert 36 not in CH
+src = open(D + 'Composition.tsx').read()
+before = src[src.index('const Intro:'):src.index('const Ring:')]  # every scene up to the pause draws only the sample
+assert 'const SAMPLE = 6;' in src and before.count('<Patio n=') == before.count('<Patio n={SAMPLE}') == before.count('<Sample ') == 4
 print('OK')

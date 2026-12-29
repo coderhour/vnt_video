@@ -22,4 +22,11 @@ assert 4+6+9==CH[0]; assert sum(V)-7==CH[1]==1+11+19; assert sum(V)+19==CH[3]; a
 # variant 3, 8, 7
 W=vals(3,8,7); assert W==[2,4,12,18] and sum(W)==36 and {abs(c) for _,c,_ in cases(3,8,7)}=={11,5}
 assert (11+7,11-7,7+5,7-5)==(18,4,12,2) and 18+4==22 and 12+2==14
+# figure before the pause: equal sticks (420 px) and a blank 600 px line; no labelled stick used as a ruler lands nearest the answer
+STICK,BLANK=420,600
+for g,ans,ch in (((4,6,9),38,CH),((3,8,7),36,None)):
+    for n in g:
+        for px in (BLANK,2*STICK,3*STICK):
+            m=px/STICK*n
+            assert (min(ch,key=lambda c:abs(c-m))!=ans) if ch else abs(m-ans)>5
 print('OK 38 (index 2), variant 36',V,W)

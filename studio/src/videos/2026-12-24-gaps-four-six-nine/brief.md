@@ -35,3 +35,11 @@ Any placed point before sol1; 1, 7, 11, 19 before sol1b (chips excepted); 38 (ex
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "How Far Is D?". Loose sticks 4, 6, 9 over a blank number line. No list, no sum.
+
+## As built (differences)
+- intro: three separate equal arcs, never joined. Sticks are equal length (off-scale, asserted in verify.py).
+- sol1b: no tree; the two rows stay, C and D dots pulse and "2 × 2 = 4 cases" is written. Letters sit under the dots, numbers under the letters. Reveal = 20 + 18 = 38 and the choice row.
+- sol2, variant-sol: two columns of bars (add up / fold back, dashed box = what is left); the strikes are lifted before the AD values are listed.
+- traps: value chips on top (no choice letters), one picture per trap, held about 1 s into the next line. The variant has no choices.
+- recap L2: "add each different distance once", then the SignOff on "Keep hopping". Thumb hook "How far is D?".
+- after review: chip and picture of each trap switch together (while the voice says the next value), sticks marked "not to scale", confetti masked away from the 38.

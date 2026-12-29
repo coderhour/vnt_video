@@ -78,11 +78,17 @@ assert 24**2 + 18**2 == 30**2; v = solve(24, 18); close(v, 8); at, tb, ob = tang
 said("variant-answer", f"{w(18*18)} minus {w(2*18)} r equals {w(36)}"); said("variant-answer", f"thirty-six r is {w(324-36)}"); said("variant-answer", w(F(288, 36)) + "!"); assert 6**2 + 8**2 == 10**2
 no_leak(ANS, ["intro", "asked", "sol1-tangents"]); no_leak(8, ["variant", "try2"])
 # drawn figures (px)
-a, b = 627, 247; R = solve(a, b); assert abs(R - 119) < 0.6                # figure P
+SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+a, b = 170, 540; R = solve(a, b); assert abs(R - 124.7) < 0.1                # figure P
+assert "const GP: Geo = { C: [200, 750], A: [200, 580], B: [740, 750], O: [324.7, 750], r: 124.7" in SRC
+assert 2 * R < 0.6 * b                                                    # the arc clearly ends short of B
+assert 'points="80,254 640,430 80,430"' in SRC and abs(solve(176, 560) - 129.2) < 0.1  # thumb: same shape
+close(round(176 / 560, 2), round(a / b, 2))
 for L, px in ((6, a), (8, b), (14, a + b), (10, hypot(a, b)), (24, a + b + hypot(a, b))):
     assert nearest(R * L / px, CH) != ANS, (L, R * L / px)
+assert "const GVP: Geo = { C: [240, 740], A: [240, 620], B: [780, 740], O: [336.3, 740], r: 96.3" in SRC
 DRAW_VAR = (120, 540); a, b = DRAW_VAR; R = solve(a, b); assert abs(R - 96.3) < 0.1
 for L, px in ((24, a), (18, b), (30, hypot(a, b)), (42, a + b)): assert abs(R * L / px - 8) > 1, (L, R * L / px)
 for a, b, k in ((360, 480, 60), (360, 270, 15)): print("true", solve(a, b), k)
-close(solve(360, 480), 180); close(solve(360, 270), 120); T = (180 + 180*.6, 180*.8); assert abs(200 + T[0] - 488) < 1e-9 and abs(780 - T[1] - 636) < 1e-9
+close(solve(360, 480), 180); close(solve(360, 270), 120); T = (180 + 180*.6, 180*.8); assert abs(200 + T[0] - 488) < 1e-9 and abs(740 - T[1] - 596) < 1e-9
 print("ALL CHECKS PASS")

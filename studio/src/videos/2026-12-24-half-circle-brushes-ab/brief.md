@@ -37,3 +37,12 @@ C 4 = TB · E 6 = AC · D 5 = half of AB (circumradius) · A 2 = inradius.
 
 ## Thumb
 Hook "Just a Touch?" (last word red). Figure P, half circle glowing purple, "r = ?", labels 6 and 8. No T, no 10, no answer, and no "Talia".
+
+## As built (differs from the plan above)
+- Figure P is flat, not tall: C = (200, 750), A = (200, 580), B = (740, 750), r 124.7 (the tall one ended 8 px from B, so its diameter read as all of CB); intro draws it at 2×, try1 at 0.6×, the thumb has the same shape. S and V-S baseline y = 740 (not 780), T = (488, 596) / (456, 668); V-P C = (240, 740), A = (240, 620), B = (780, 740). verify.py checks these against Composition.tsx.
+- Once O is on the figure the labels read "BC = 8" and "AB = 10" (a bare 8 beside r and O reads as OB = 8).
+- asked: the full question card (marks follow the voice), choices, figure with the center dot; the parent's "What we know" chips are dropped.
+- sol1-tangents L2 also shows 6² + 8² = AB² before 36 + 64 = 100. sol1-pythag shows + 4² before + 16; L8 is one row, 3² + 4² = 5²; the figure keeps 6 (AT) and 4 (TB) instead of 10.
+- traps: one card; card, chip outline and picture cut together on the spoken choice number. The two trap circles are on an inset triangle at 36 px per unit.
+- variant-answer L3: 18² − 2·18r + r² = r² + 36 on "expand" (324 and 36r only when spoken). Pill "6, 8, 10" (dots read as a product).
+- Thumb: the radius points up and left at 45°, away from the touch point (straight up nearly meets AB, so it would look like a wrong touch point).

@@ -30,3 +30,11 @@ A 4 one order only · B 6 all splits, one order, no checks · D 12 all splits, b
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Swap Them. New Pair?"**. Figure: cards "a" and "b" with a swap arrow under clue cards "GCF 4", "LCM 240". No pairs, no count.
+
+## As built (differences from the plan)
+- question: extra line "positive integers = positive whole numbers" (the voice says whole numbers, the card is verbatim). asked: question card and choices stay up above the definitions and the swap.
+- Packs: 4 blue, 3 amber, 5 pink (green is only the common factor 4).
+- sol1-split L2 ("GCF too big") stays up until L3 "needs". sol1-packs L6 shows a = 12, b = 80, then a = 80, b = 12.
+- traps: C is not a trap; the 16 stays on screen through L5.
+- sol2 L7 reworded for the voice check ("each pair for yourself").
+- After review: E replaces D on "sixteen" (not at the line start); the 4 ends in tray x; variant packs 8 and 9 sit side by side in the middle.

@@ -26,3 +26,12 @@ NEAR. Borrow from `2026-12-21-seventy-digit-sum`: bead strip / lap (its threes s
 
 ## Thumb
 Hook "100 Zeros!" Figure: `10^{100}` large with "÷ 7" and the zeros ribbon behind it. No beads, no remainder, no choices.
+
+## As built (differs from the plan above)
+- **question** card and choices are up from the first frame of the scene; the brace "100 tens" sits under 10 × 10 × … × 10.
+- **sol1-divide** the staircase shows no quotient (the voice says "watch only the remainders"); a note beside it says so ("We skip the answer on top: only remainders count"); the split of the current step sits inside the ring.
+- **sol1-laps** the ring starts empty and fills 3, 2, 6, "?", 4, so the answer isn't on screen early; 5 and 1 come back with the step labels. The zeros are 16 groups of six, then the last four.
+- **sol2** zeros laid out as 1 0000 + 16 groups of six, chopped from the end.
+- **traps** four cards with the lap in a row: red ring = where the trap stops, green ring = step 4.
+- Captions: numbers as digits with commas (`captions` in narration.json).
+- After the review: **sol1-laps** row = `16 × 6 = 96`, `100 − 96 = 4`; **variant-answer** `50 − 48 = 2`, the pointer reaches bead two only on "Nine!"; **recap** lines 1 and 2 share one card.

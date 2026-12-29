@@ -31,7 +31,13 @@ assert C[3]==20+25 and C[0]==25-20 and C[4]==c and 100-C[1]==65; has('traps','pu
 # variant
 b,c,vb,vc=race(60,12,10); assert (b,c,60-c)==(48,40,20) and vc/vb==F(5,6) and 48==8*6 and 40==8*5
 has('variant-answer',f"That's {b} meters",'Ivy has run 50','8 groups of 6','8 groups of 5, which is 40',f'{60-c} meters!')
-# pre-pause drawing: gap widths 0.30 and 0.18 of a lane. Reading (sum of gaps) with the 20 label, the 25 label or the whole lane never lands on 40
-g1,g2=F(30,100),F(18,100)
-for r in (20*(g1+g2)/g1, 25*(g1+g2)/g2, 100*(g1+g2)): assert min(C,key=lambda x:abs(x-r))!=40, r
+# pre-pause drawing (must match G1, G2 and shares() in Composition.tsx): the longer gap is drawn longer, and no reading
+# (gap 1 as ruler, gap 2 as ruler, whole lane) lands on the answer
+src=open(HERE+'/Composition.tsx').read()
+assert 'const G1 = 0.17, G2 = 0.37;' in src and '[0.42, 0.17]' in src
+readings=lambda L,m1,m2,g1,g2: (m1*(g1+g2)/g1, m2*(g1+g2)/g2, L*(g1+g2))
+g1,g2=F(17,100),F(37,100); assert g1<g2
+for r in readings(100,20,25,g1,g2): assert min(C,key=lambda x:abs(x-r))!=40, r
+g1,g2=F(42,100),F(17,100); assert g1>g2
+for r in readings(60,12,10,g1,g2): assert abs(r-20)>=3, r
 print('all checks pass')

@@ -36,3 +36,10 @@ Do not show before their lines: right angle at M (sol1-legs L2), 4 (sol1-legs L4
 
 ## Thumb
 Hook "How Far Is N?". The off-scale figure with BN green and one "8" on AC. No right angle, no 4, no 2√7.
+
+## As built (differs from the plan above)
+- "Every side is eight": the three sides glow together (no ticks; a tick on BC sits on M). Double ticks on AN and NM stay.
+- try1 / try2: smaller figures with the same proportions (off-scale k = 0.48; variant k = 0.625), card on top.
+- sol1-height shows 48 = 16 x 3 and AM = sqrt(16 x 3) = 4 sqrt 3; sol1-answer and variant-answer show sqrt(4 x 7) and sqrt(4 x 13) the same way.
+- sol2 ends its sums with BN = 2 sqrt 7. Variant reveal line reworded to "So the length of B N is" (the voice check misheard "So B N is").
+- After review: a row AB = BC = CA sits under the card in question and asked (no 8 on BC: it would work as a ruler); the first trap card opens with its figure, chip on its word; KB and BP rows stay into sol2 L5.

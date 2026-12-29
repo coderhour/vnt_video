@@ -13,15 +13,15 @@ Choices in order: 60, 71, 72, 82, 93.
 - try1 / try2: `<PauseCard>` + `<Countdown seconds={5}>`, question card still visible.
 
 ## Scenes
-- **intro**: Grandpa and grandson (flat figures), age plates `[?][?]` and `[?][?]` with a crossing swap arrow. No numbers.
+- **intro**: Grandpa and grandson (flat busts), age plates `[?][?]` and `[?][?]` side by side; violet and amber arcs carry each digit to its new place (`Pair`, also in question / asked / try1). No numbers.
 - **question**: prompt card on L1; choices in by L2, pulsing as read on L4. L3 highlights 54 and 4.
 - **asked**: three clue chips "swap", "54 years apart", "next year: 4 ×". L2 puts "now" under the first two, "next year" under the third.
-- **sol1-swap**: tiles `5 2` → `2 5`. L2: `50 → 5`, "−45 = 5 nines". L3: `2 → 20`, "+18 = 2 nines". L4: "3 nines lost", bracket "gap 3" over the tiles. L5 `10 × digit → 1 × digit`, "9 of it". L6: rule card "change = 9 × gap between digits".
-- **sol1-list**: L1 `54 = 6 × 9`, "digits 6 apart". L2 cards 60/6, 71/17, 82/28, 93/39 by second digit 0, 1, 2, 3 (the grandson's age may sit under each). L3 greyed `[10][4]` crossed out.
+- **sol1-swap**: opens on the `Pair` with ? plates, then tiles `5 2` → `2 5`. L2: `50 → 5`, "−45 = 5 nines". L3: `2 → 20`, "+18 = 2 nines". L4: "3 nines lost", bracket "gap 3" over the tiles. L5 `10 × digit → 1 × digit`, "9 of it". L6: rule card "change = 9 × gap between digits".
+- **sol1-list**: rule "change = 9 × gap" stays on top. L1 `54 = 6 × 9`, "digits 6 apart". L2 plates 60, 71, 82, 93 by second digit 0, 1, 2, 3 (second digit first, then the first digit when the age is said). L3 greyed `[10][4]` crossed out.
 - **sol1-check**: table now → next year → 4 × grandson. L2 60 → 06 = 6, then 61, 7 → 28 ✗. L3 82, 28 → 83, 29 → 116 ✗. L4 93, 39 → 94, 40 → 160 ✗. L5 the 71/17 row → 72, 18 → 72 ✓. L7 "71" big, its choice gets ✓. No ✓ on the choice before L7.
-- **sol2**: bar model, next year: grandson 1 bar, Grandpa 4 equal bars. L3 bracket over the 3 extra bars "54", one bar = 18. L4 next year → now: 18 → 17, 17 + 54 = 71. L5 swap 71 ↔ 17. All bars the same width.
-- **traps**: L1 card 72 "next year". L2-L3 cards 60, 82, 93 with clue chips ✓ ✓ ✗. L4 the three clue chips all ticked.
-- **variant / try2**: Aunt Rosa and her niece, chips "swap", "36 years apart", "last year: 2 ×". Never show 73 or 37 here.
+- **sol2**: bar model, next year: grandson 1 bar, Grandpa 4 equal bars. L3 bracket over the 3 extra bars "54", one bar = 18. L4 next year → now: 18 → 17, 17 + 54 = 71. L5 plates 71 → 17 under the working, three ticked clue chips. All bars the same width.
+- **traps**: L1 card 72 "next year". L2-L3 cards 60, 82, 93 with clue chips ✓ ✓ ✗. L4 71 with the three clue chips all ticked.
+- **variant / try2**: Aunt Rosa and her niece, full question card (sentences fade in as spoken) + the `Pair` with ? plates. Never show 73 or 37 here.
 - **variant-answer**: bars last year: niece 1, Rosa 2; gap bracket = 1 bar = 36. L2 36 → 37. L4 "73" big. L5 swap 73 ↔ 37.
 - **recap**: rule card, then "short list → last clue". L3 `<SignOff>` "See you at the next one!".
 

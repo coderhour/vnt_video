@@ -31,7 +31,7 @@ def said(scene, *parts):
         assert j >= 0, (scene, p); i = j + len(p)
 def reveal(scene, n):
     """n is first spoken in the scene's reveal line"""
-    k = next(i for i, l in enumerate(SC[scene]) if l.startswith(w(n).capitalize() + "."))
+    k = next(i for i, l in enumerate(SC[scene]) if l.lower().removeprefix("it's ").startswith(w(n) + "."))
     ids = list(SC); start = ids.index("asked") if scene.startswith("sol") else ids.index("variant")
     before = [l for s in ids[start:ids.index(scene)] for l in SC[s]] + SC[scene][:k]
     import re
@@ -51,6 +51,7 @@ assert all(gcd(s, 60) == s for s in S) and lcm(6, 60) == 60
 assert [(a, b) for b in S for a in S if a < b and gcd(a, b) == 6 and lcm(a, b) == 60] == [(12, 30), (6, 60)]
 assert all(gcd(n, n) == lcm(n, n) for n in S)
 reveal("sol1-check", 90)
+said("sol1-check", "ninety. it's choice " + "abcde"[CI])
 # solution 2
 sp = lambda n: [(x, n // x) for x in range(1, n + 1) if n % x == 0 and x * x <= n]
 assert 60 // 6 == 10 and sp(10) == [(1, 10), (2, 5)] and all(gcd(*p) == 1 for p in sp(10))
