@@ -4,7 +4,7 @@ from fractions import Fraction as F
 D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D+'/../../../../.claude/skills/math-explainer/scripts')
 import tts
 N=json.load(open(D+'/narration.json')); C=N.get('captions',{})
-S={s['id']:[C.get(l) or tts.caption(l,True) for l in s['lines']] for s in N['scenes']}
+S={s['id']:[(C.get(l) or tts.caption(l,True)).replace('\u00a0',' ') for l in s['lines']] for s in N['scenes']}
 def say(scene,line,*parts):
     for p in parts: assert str(p) in S[scene][line],(scene,line,p,S[scene][line])
 def lst(x,w='or'): x=[str(i) for i in x]; return ', '.join(x[:-1])+f', {w} '+x[-1]
@@ -30,7 +30,7 @@ lost=[m for m in st if m<=17]; say('sol2',2,lst(lost,'and'),f'{len(lost)} minute
 short=850-t[17]; assert short==30*len(lost)==120; say('sol2',3,short); assert t[18]-t[17]==t[19]-t[18]==50
 say('sol2',4,850-t[19])
 # traps: 4 rounds; never jams; 17 + one jam; stop at 19
-assert [16,17,17+1,19]==ch[:4]; say('traps',0,t[16]); say('traps',3,t[19])
+assert [16,17,17+1,19]==ch[:4]; say('traps',0,t[16]); say('traps-cd',1,t[19]); assert t[17]==730 and [850-30*i for i in range(5)][-1]==730  # sol2 page bar
 v,vs=run(40,80,10,490); assert len(v)-1==13 and v[-1]==490; say('variant-answer',5,13)
 assert v[3]==110 and v[12]==440 and 490-v[12]==50 and 13 not in vs
 say('variant-answer',1,v[3]); say('variant-answer',2,v[12],12)

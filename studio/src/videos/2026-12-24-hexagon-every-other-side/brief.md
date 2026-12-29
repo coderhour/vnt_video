@@ -10,7 +10,7 @@
 - Shaded triangle: (−1.5h, −k), (1.5h, −k), (0, 2k): midpoints of the upper-left, upper-right and bottom sides.
 - Little triangles: rows of height k between y = −2k and 2k, sides h, in all six big triangles, 6 × 4 pieces. Shaded rows from the bottom tip: 1, 3, 5.
 - White parts: 3, five pieces each (one on top, two at the lower sides).
-- Tick marks on the half sides as in the bank figure. The hexagon is regular, so its shape can't be changed and no lengths are labelled:
+- Tick marks on the half sides as in the bank figure (off once the hexagon is cut). The hexagon is regular, so its shape can't be changed and no lengths are labelled:
   nothing to measure off with. Only "area 64" is written.
 
 ## Not on screen early
@@ -24,11 +24,16 @@
 - sol1-cut:0 centre to the six corners; :1 one big triangle lifts, its midpoints; :2 four little pieces, copied to all six; :3 "6 × 4 pieces".
 - sol1-count:0 shaded triangle outlined over the cuts; :1 cursor at the bottom tip; :2 rows light up 1, 3, 5, counter 9.
 - sol1-groups:0 the 9 pieces take three colours, 3 pieces each: a pinwheel of three equal trapezoids, one at each corner (NOT the rows, which are 1, 3, 5); :1 "6 × 4 = 8 × 3" as arrays of pieces regrouping, 8 group chips;
-  :2 64 ÷ 8 = 8 on each chip; :3 three chips move to the triangle, 3 × 8 = ?; :4 reveal, B turns green.
-- sol2:0 one of the six big triangles, side = 2 little sides; :1 triangle side = 3, "3/2"; :2 (3/2)² = 9/4, shaded beside one big triangle; :3 64 ÷ 6 = 64/6 = 32/3 on that big triangle; :4 9/4 × 32/3 = 24, check.
-- traps:0 D, triangle on every other CORNER beside ours; :1 A, 2 chips of 8; :2 C, 3½ chips; :3 E, 6 chips of 8; :4 white parts counted 5 + 5 + 5, five chips.
+  :2 64 ÷ 8 = 8 on each chip; :3 the 8s of three chips move into the triangle's three trapezoids, 3 × 8 = ?; :4 reveal, B turns green.
+- sol2: both shapes side by side at one scale, right of the hexagon; equations under each. :0 one of the six big triangles, side = 2 little sides; :1 triangle side = 3, "3/2"; :2 (3/2)² = 9/4, shaded beside one big triangle; :3 64 ÷ 6 = 64/6 = 32/3 on that big triangle; :4 9/4 × 32/3 = 24, check.
+- traps: choice row on top; from :1 the triangle in 3 colours on the left, the hexagon's 8 groups of 8 as cells on the right. :0 D, triangle on every other CORNER beside ours; :1 A, 2 chips of 8; :2 C, 3½ chips; :3 E, 6 chips of 8; :4 white parts counted 5 + 5 + 5, five chips.
 - variant:0 new hexagon, triangle labelled 27; :1 "hexagon = ?". try2:0 pause.
 - variant-answer:0 27 ÷ 3 = 9; :1 8 × 9 = ?; :2 reveal. recap:0 both shapes cut; :1 3/8; :2 sign-off "See you there!".
+
+## Timing notes
+- words.json puts "or forty-eight" (question:4) on one frame; 48 starts about 8 frames later (waveform), so its pulse has a fixed +8.
+- sol2: "3/2 times as long" stays until "as tall", then × 3/2 joins the same 3/2. Recap: the 3 steps stay until "triangle" (recap:1).
+- Twenty-seven (variant-answer:0) starts 6 frames before its cue: fixed -6.
 
 ## Traps
 - A 16: a quarter of the hexagon (bank note). - C 28: no natural slip; 3½ groups, not a whole number of pieces.

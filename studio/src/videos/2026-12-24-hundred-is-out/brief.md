@@ -45,3 +45,14 @@ No band, no counts, no choices.
 
 ## Off-scale
 No lengths or angles to measure; circles and strips are never sized by a count unless stated above.
+
+## Built differently from the plan
+- "Fives band" = everything below a red dashed line across both circles (as in threes-sevens-no-fives), not a strip.
+- intro: a gate with a bar; 99 goes through, the bar comes down, 100 bounces off it.
+- asked: rows "99: 3 yes, 5 no → in", "100: 2 yes, 5 yes → out", "6: 2 yes, 3 yes → counts once"; 100 leaves the × 2 circle and lands under the stamp.
+- sol1-five: extra row `10 × 10 = 100`; "30 60 90" sit in a pill under the circles with a pointer to the lens piece (same for "30 60" in variant-answer).
+- sol2: L1 also shows 30 = 2 × 15, 3 × 10, 5 × 6. Three mini blocks (1 to 30, 31 to 60, 61 to 90) and "91 to 100" sit below the grid. Row 91 to 100 stands in the columns of row 1.
+- sol2 L4: 21, 24, 27 and 28 use the clip's speech onsets, fixed at line frames 74, 155, 238 and 282 (words.json is off there, and "twenty-one" is also in "From twenty-one").
+- traps: "we found 13 to kick out" stays up from D into A; the wrong idea ("kick out only 7?", "kick out 14?") is struck, not the equation.
+- variant-answer: where-from rows 3 × 26, 5 × 16, 15 × 5, 6 × 13, 10 × 8; ring "37" round both circles.
+- Captions keep maths phrases on one line with non-breaking spaces.

@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(HERE, "../../../../.claude/skills/math-explainer
 import tts
 
 NARR = json.load(open(os.path.join(HERE, "narration.json")))
-SC = {s["id"]: [NARR["captions"].get(l) or tts.caption(l, True) for l in s["lines"]] for s in NARR["scenes"]}
+SC = {s["id"]: [(NARR["captions"].get(l) or tts.caption(l, True)).replace("\u00a0", " ") for l in s["lines"]] for s in NARR["scenes"]}
 
 
 def say(scene, *parts):

@@ -29,3 +29,13 @@ Table and slots: sol1-sort L1. 7 as a count: sol1-total L4 (the tread label 7 is
 
 ## Thumb
 Hook "1 then 1? Nope!" + chip "AMC 8 Practice"; staircase with two green arcs in a row, crossed out. No counts, no answer circled.
+
+## As built (differs from the plan above)
+- sol1-sort: tiles 0-8 for the number of singles (odd ones fade), then one tally row; not a table of rows.
+- sol1-gaps / sol1-total: full width, no staircase; sol1-total L1 also lists 6 singles (2 gaps) and 8 singles (1 gap).
+- traps E: the climb 1 1 2 2 2 as an example that 34 wrongly counts.
+- variant-answer: four summary cards (0, 2, 4, 6 or more singles) fill in on top.
+- Captions use non-breaking spaces to keep a number with its noun.
+- The staircase has no labelled lengths, so nothing can be measured: no ruler check in verify.py.
+- Pictures that replace each other (gap rows, trap pictures, texts in one slot) are hard cuts (`FD`), not cross-fades: their chips sit in different places and would overlap.
+- sol2-rule: Jada hops 4 -> 6 with the violet arc. sol2-climb: each double's arc stays one row longer, since it is also the double before the next row's single.

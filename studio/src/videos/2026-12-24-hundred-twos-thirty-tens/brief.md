@@ -30,3 +30,14 @@ A = bases only. C = exponents only. D = 2¹⁰ taken as less than 1000. B = c on
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Which Is Biggest?"** (last word red). The three powers 2¹⁰⁰, 10³⁰, 3⁶⁰ at EQUAL size in one row. No order signs, no 1024, no choice row.
+
+## As built
+- question: card + choices up from its first frame (215); the three equations also appear under the factor tiles on their words. asked: bases / exponents light on cards, "a fair way to compare?".
+- sol1-tens: ten-groups rows for a and b stay up together; the `a > b, so b < a` card holds until "from smallest" in L5, then `c < b` and `b < a` slide together over "? < ? < ?". Chip E goes green on "choice E".
+- sol2 and variant-answer share one table (`Table`): power | "10 groups of" | one group's tiles | value with the new exponent.
+- traps: two red panels per screen (A + C, then D + B) under the choice row, so each result stays up.
+- Cue offset: sol2 L2 "one hundred, thirty and" is bunched in words.json; "thirty" starts at line frame 44 in the waveform, so `Sol2` uses fixed offsets 1 and 44 ("sixty" is right).
+- Also from the waveform (words.json is late): "one thousand twenty-four" at sol1-tens L4+57 and sol2 L3+91, "one thousand" at sol2 L3+251, "one hundred" at traps L2+224.
+- Table rows: the value comes on its word, "=" and the exponent together 24 frames later (no false "= 8"). `3⁶ = 729` stays until sol2 L6.
+- Captions with 6 or 4 as a superscript are in words: the font has no glyph for them.
+- recap L2 was reworded for the voice check: "keep this fact in mind" (was "remember this ruler").

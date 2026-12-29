@@ -33,3 +33,12 @@ A hour hand frozen at 60° · B second part fixed at 60° (21.8, about 22 minute
 
 ## Thumb
 Hook "Fair Split?". Blank dial with the 45° / 90° sketch and two equal tick marks, green + violet hands. No time, no numbers, no choice row.
+
+## As built (differences from the plan)
+- Clock code adapted from `2026-12-24-hands-nearest-after-three` (no review.md there yet), not from the parent.
+- The blank dial keeps its "12" (the angle is measured from it); no other numbers. The sketch (45° / 90°) also stands in `sol1-double` until the reveal, tagged "not to scale".
+- `sol1-speeds`: the speed rows are replaced by the 60 + t/2 and 6t rows on L4. `sol2` L3 shows 2 × ½° = 1°, shortened to "1° per minute" from L4.
+- `variant-answer` has a "time: ?" box filled with 1:12, plus 72 ÷ 2 = 36. `recap`: rows stay up until "look", then the SignOff.
+- Traps B and E are read as "twenty-two / forty minutes past two" (2:22 and 2:40 were heard as 222 and 240). Holds: sol1-speeds 1.2, variant-answer 1.3.
+- Groups that replace each other cut straight over (`Win cut`), no blank frames.
+- After review: trap cards switch on the spoken time ("twenty-two", "two thirty", "forty"), not at the line start, so the last result stays 2 s. Clocks have no hour dots; hands end short of the numbers.

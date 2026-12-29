@@ -23,9 +23,9 @@ A, B, C, E = build(28 * r3 / 2)
 assert eq(abs(A - C), 28) and eq(abs(B - C), 14) and eq(abs(E - C), 7)
 for s in (1, 5, 12, 33):
     A, B, C, E = build(s); assert eq(abs(E - C) * 4, abs(A - C))
-# drawn figure (off scale): angle A drawn 36, AB = 800 px stands for 12
+# drawn figure (off scale): angle A drawn 36, AB = 700 px (question scene) stands for 12
 A, B, C, E = build(12, 36); d = abs(E - C)
 assert min(choices, key=lambda c: abs(c - d)) == choices[2]
-a, b, c, e = 250+750j, 1050+750j, 1050+168.8j, 773.6+369.6j
-assert abs(ang(a, b, c) - 36) < .05 and abs(ang(e, b, c) - 90) < .1 and abs(abs(e - c) / 800 * 12 - d) < .01
+a, b, c, e = 130+740j, 830+740j, 830+231.4j, 588.2+407.1j
+assert abs(ang(a, b, c) - 36) < .05 and abs(ang(e, b, c) - 90) < .1 and abs(abs(e - c) / 700 * 12 - d) < .01
 print('verified: 2r3 (B), variant 7')

@@ -107,16 +107,17 @@ assert vs != sorted(VAR) and vs != sorted(VAR, key=lambda x: x[1])            # 
 es, bs = sorted(p[1] for p in V.values()), sorted(p[0] for p in V.values())
 check({
     'intro': {0: [a[1], b[1], c[1]]},
-    'question': {1: [a, b, c]},
     'asked': {0: [a, a[1]]},
     'sol1-pairs': {0: [b[1], c[1]], 1: [c[1], b[1], c[1], c[0], b[1]], 2: [3, 3, 9, b[1], 9, (9, b[1])], 3: [9, b[0]]},
     'sol1-tens': {0: [10, 2 ** 10], 1: [a[1], a[1] // 10, 10, (1024, 10)], 2: [3, 10 ** 3, b[1], b[1] // 3, (1000, 10)], 3: [1024, 1000]},
-    'sol2': {0: [3], 1: [a[1], b[1], c[1], 10, 10], 2: [10, 1024, 3, 1000], 3: [6, (3, 6), 3 ** 6], 4: [729, 1000, 1000, 1024], 5: [10]},
+    'sol2': {1: [a[1], b[1], c[1], 10, 10], 2: [10, 1024, 3, 1000], 3: [6, 3 ** 6], 4: [729, 1000, 1000, 1024], 5: [10]},
     'traps': {0: bs, 1: es, 3: [(2, 10), 1000], 4: [(9, 30), (10, 30)]},
-    'variant': {0: [3], 1: VAR},
-    'variant-answer': {0: [60, 40, 20, 20, 20], 1: [3, 8, 2, 9], 2: [7], 3: [7, 8, 8, 9], 4: vs},
+    'variant-answer': {0: [60, 40, 20, 20, 20], 1: [3, 8, 2, 9], 2: [7], 3: [7, 8, 8, 9]},
     'recap': {1: [10, 1000], 2: [10]},
 })
+# captions in words (superscript glyphs were unreadable): check the spoken powers instead
+heard(('question', 1, 'A is %s, B is %s, and C is %s.' % tuple(map(spoken, (a, b, c)))), ('sol2', 3, 'Three to the sixth is ' + W(3 ** 6)),
+      ('variant', 1, 'They are %s, %s, and %s.' % tuple(map(spoken, VAR))), ('variant-answer', 4, ', '.join(map(spoken, vs)).capitalize()))
 # traps: letter and order as spoken
 T = SC['traps']
 for i, o in ((0, by_base), (1, by_exp), (3, 'c < a < b'), (4, 'b < a < c')):

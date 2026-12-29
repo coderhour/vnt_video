@@ -39,3 +39,13 @@ A 9/40 before the last refill; B 3/10 after step 1 only; D 1/2 one cup too many;
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"How Much Juice?"**. Figure: the flat-colour tub, "40 cups", an "out" and an "in" arrow, "?". No split bar, no choices, no fractions.
+
+## As built (where it differs from the plan above)
+- Source: written new on the helpers of `2026-12-21-only-one-triangle`; no parent scene reused.
+- The bar is re-dealt before each second pour ("stirred: every row is the same", labelled in sol1-second, sol2 and the cooler): tub 5 rows of 8 (3 juice each), then 4 rows of 10 (3 juice each); cooler 3 rows of 8 (2 juice each), then 4 rows of 6 (1 juice each). A pour is always one whole row, so "same part of everything" can be seen.
+- asked L1 shows `40 - 8 + 8 = 40` and `40 - 10 + 10 = 40`. try1's small tub says only "40 cups" (the ratio is in the card).
+- sol1-start: the 8 parts are 8 tall columns that split into 5 cups each.
+- traps: C stays green, the bar and the red chip switch on the same frame. E shows a fifth row (the refill without the pour), then the poured row leaves (counter 12, 22, 19).
+- question / variant: the figure starts in the centre and slides left before step card 1.
+- Fixed offsets from the waveform (words.json bunches them): intro refills at 26 and 91; cooler "9/24" 10 frames before its words.json cue; question L6 choices at 0, 61, 102, 161, 203.
+- Captions: overrides for "1/5 of the tub", "1 to 3", "1 cup too many"; no-break spaces keep number + noun together.

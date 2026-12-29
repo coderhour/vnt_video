@@ -39,3 +39,13 @@ Ring pieces clockwise: P1 top right, P2 right, P3 bottom right, P4 bottom left, 
 
 ## Thumb
 Hook "Where Do You Start?" (chip "AMC 8 Practice"). Figure: the white hexagon, one outer piece blue, "?" in the others and in the center. Do not color the center (that is the key idea). No numbers.
+
+## As built (where it differs from the plan above)
+- No two regions of this hexagon meet at one point only (neighbors share a border, the others don't touch), so question L4 shows two plain squares touching at a
+  corner ("meet at 1 point: may match") under the figure, not P1 and P3; L3 shows two squares sharing a side ("share a border: must be different"). They switch on "meet".
+- Choices are up from the first frame of `question`; L5 pulses them. Pause card: small hexagon above a smaller countdown.
+- sol1-ring L5: the big hexagon restarts green first; "blue first" and "green first" finished hexagons stand next to it.
+- sol1-total: three hexagons with a red / blue / green center; on "six" each splits into its two colorings.
+- traps: choice row on top, chip + figure + panel switch together on the choice's NUMBER (not on "Choice"; C 8 frames after it), so the result before it stays up 2 s. E ends with 3, 2, 1 in the regions.
+- Panels in sol2 and variant-answer switch up to 34 frames after the line start for the same reason.
+- variant-answer L3: under "they match", the last piece's three swatches, R and G crossed out at once, B on "blue too", "no color left".

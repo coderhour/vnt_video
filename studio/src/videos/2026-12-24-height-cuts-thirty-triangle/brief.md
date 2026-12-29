@@ -27,5 +27,13 @@ Frame px, y down: A (250, 750), B (1050, 750), C (1050, 168.8), E (773.6, 369.6)
 - variant-answer: L1 BC = 28 ÷ 2 = 14. L2 EC = 14 ÷ 2. L3 reveal 7. L4 AC bar cut in four equal parts, EC is one of them (redraw E true here).
 - recap: L1 card short = ½ long. L2 BEC glows inside ABC. L3 smaller and smaller cuts, `<SignOff text="See you at the next puzzle!" />`.
 
+## As built (differs from the plan above)
+- Source of the helpers: `2026-12-24-halfway-up-find-bn` (geometry sibling, no review.md at build time). Nothing imported from it.
+- Off-scale (angle A drawn 36°) only up to each pause: `G_BIG`, `G_Q` (130,740 w700), `G_PAUSE`, `G_VAR_PAUSE`. After a pause the figure is true (30°), so halves and quarters look right; sol1-tool and variant-answer morph to it from the off-scale figure (sol1-tool also says "now drawn to scale").
+- sol1-tool: 1, 2 and √3 go on the same triangle (no extra card triangle); the mirror copy fades in below AB with its angles (60°, 30°); equal-side ticks, the one for the third side on a measure line beside it.
+- sol1-small: BEC is a MIRROR copy of ABC, so it turns and flips above the figure, then slides into the slot next to it, clear of 4√3; the shrunk ABC (exactly half size) stands to its right.
+- traps: one big figure + four cards; "BE isn't the longest side" is a chip under the cards, so 3√3 stays readable.
+- Captions write side names without spaces (BC, not B C) so they can't break across lines.
+
 ## Thumb
 Hook "How Long Is It?"; chip "AMC 8 Practice"; the figure with 12, 30°, both square corners, red "?" on EC. No 60°, no other lengths.
