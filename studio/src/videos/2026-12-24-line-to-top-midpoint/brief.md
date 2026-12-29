@@ -38,3 +38,9 @@ Colours: ABF green #0cc281, CEF violet #7b61ff, BCF amber #f5a524; traps red #ef
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Where's the crossing?" (last word red), off-scale figure, ABF shaded, "48" chip. No 2 : 1, no height marks, no 16.
+
+## As built (Composition.tsx)
+- Scenes as planned, ids = narration ids (intro, question, asked, try1, sol1, sol1-area, sol2, sol2-area, traps, variant, try2, variant-sol, recap). Figure left (A 160,780 … C 880,240), right column x 980; question card + choices (x 960, 920 wide) beside the figure in question/asked/try1.
+- Differences: variant shows a DC bar (3 grey quarters + violet EC) at the right instead of four ticks on DC (E is off-scale, ticks would give away 700). Pause ring is scaled 0.7 with a "Pause & try it!" label at its left. Sol 2: the equal-distance dashed perpendiculars from B and D carry right-angle boxes. Traps: choice chip struck at the spoken wrong idea; ¾ (red dashed) above ⅔ (green) on the figure.
+- Thumb: "Where's the crossing?" (last word red), off-scale figure, ABF shaded, "48" chip, F dot; no answer.
+- After review: sol2 / sol2-area are drawn on a flatter true rectangle (y 330 to 690, F (640, 450)), so B's distance to AC is clear of BF; off-scale figures carry "not drawn to scale".

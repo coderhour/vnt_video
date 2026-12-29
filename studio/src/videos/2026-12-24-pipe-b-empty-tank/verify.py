@@ -36,4 +36,20 @@ assert F(60, CH[4]) == 2 and (12 + 2) * 2 == 28 < 36
 a, both, b, t = solve(F(1, 4), 6, 4)
 assert (a, both, b, t) == (F(1, 8), F(3, 16), F(1, 16), 16) and F(1, 8) == F(2, 16)
 said("Sixteen hours!")
+# drawn water: every job in Composition.tsx ends where the story says (open pipes, start level, hours -> end level)
+SRC = open(D + "/Composition.tsx").read()
+RATES = {n: (F(x), F(y)) for n, x, y in re.findall(r"const (\w+): Rate = \{ A: ([\d /]+), B: ([\d /]+) \}", SRC.replace(" / ", "/"))}
+assert RATES == {"MAIN": (F(1, 5), F(1, 10)), "QUARTER": (F(1, 8), F(1, 16)), "SLOW": (F(1, 5), F(2, 60))}
+jobs = re.findall(r"rate: (\w+), open: '(\w+)', from: ([\d.]+), hours: (\d+)", SRC)
+assert len(jobs) == SRC.count("rate: MAIN") + SRC.count("rate: QUARTER") + SRC.count("rate: SLOW") == 20
+for r_, op, fr, h in jobs:
+    end = F(fr) + int(h) * sum(RATES[r_]["AB".index(p)] for p in op)
+    want = {"0": 0}.get(h, F(2, 5) + F(28, 60) if (r_, op) == ("SLOW", "AB") else 1)
+    assert end == want, (r_, op, fr, h, end)
+    assert F(fr) in (0, F(1, 4) if r_ == "QUARTER" else F(2, 5))
+# before each pause no pipe runs and only the given levels are drawn
+for a_, b_ in (("const Question:", "// ---------- solution 1"), ("const Variant:", "const VarAnswer:")):
+    pre = SRC[SRC.index(a_):SRC.index(b_)]
+    assert "'on'" not in pre and '"on"' not in pre and "run(" not in pre
+    assert set(re.findall(r"level=\{([^}]*)\}", pre)) <= {"0", "0.4" if a_ == "const Question:" else "0.25"}
 print("ok", ANS, t)

@@ -77,4 +77,11 @@ said("variant-answer", " plus ".join(map(w, vr)) + " is")
 reveal("variant-answer", "thirty-five!")
 # Checker: the last fraction's ones, and the variant rows as spoken
 said("traps", f"only {w(r[2])} fit in twelve places"); said("variant-answer", f"One over ninety-nine has {w(vr[1])}, and the new fraction has {w(vr[2])}")
+# Reviewer: the digits drawn in the scenes
+tsx = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+for name, row in zip(("R1", "R2", "R3", "TOT"), rows + [tot]):
+    assert f"{name} = '{''.join(map(str, row))}'" in tsx, name
+for name, q in (("V1", 9), ("V2", 99), ("V3", 9999)):
+    unit, k = re.search(name + r" = '(\d+)'\.repeat\((\d+)\)", tsx).groups()
+    assert unit * int(k) == "".join(map(str, ones(q, 20))), name
 print("ok: C 22; variant 35")

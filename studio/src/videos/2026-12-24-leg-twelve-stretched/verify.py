@@ -33,4 +33,7 @@ for n in range(3, 60):
 # off-scale generic triangle before the pause: legs 240 x 300 px, hypotenuse reads nearest 20
 r = (240**2 + 300**2)**.5/240*12
 assert min(CH, key=lambda c: abs(c-r)) == 20
+# sol2 picture: the two L-shaped gaps (squares in px) have the same area, and the wider one has the smaller b and c
+s2 = ((260+56)**2 - 260**2 - 90**2)/(2*90)
+assert abs((s2+90)**2 - s2**2 - (316**2 - 260**2)) < 1e-6 and s2 < 260 and s2+90 < 316
 print('all checks pass: 37 (E), variant 41')

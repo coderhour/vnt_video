@@ -43,4 +43,7 @@ def heard(sc, i):
 t = [heard('sol1-nine', 2), heard('sol1-nine', 3), heard('sol1-four', 1), heard('sol1-four', 2), heard('sol1-four', 3)]
 assert t == [[0, 10, *mid[0], 18], [1, 12, *mid[1], 2, *mid[2], 3, *mid[3]], [*mid[4], 27], [5, 20, *mid[5], 6, *mid[6], 7, *mid[7], 8, *mid[8]], [9, 28, *mid[9], 36]]
 assert heard('sol2', 3) == m(18) and heard('sol2', 5)[2:-1] == m(27)
+# the list drawn in the answer scene is exactly the 11 palindromes
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
+assert [int(x) for x in re.findall(r'\d+', re.search(r'const NUMS = \[(.*?)\]', src).group(1))] == A
 print('ok: 11 (C), variant 33')

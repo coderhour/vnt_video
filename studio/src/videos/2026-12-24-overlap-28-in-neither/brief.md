@@ -38,3 +38,11 @@ PQ, X, Y before sol2; 28 on white parts before sol1b L6; 60, 32, 92, 120 before 
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "How Much Stays Bare?". The figure, 28 on the green overlap, "?" on the white parts. No PQ.
+
+## As built (differs from the plan above)
+- Choices are on screen from the first frame of the question card. The 28 stays on the overlap through the main video; the white parts keep "?" until the answer, then it fades and the row `both bare parts = 28` gives their total (no single "28" sits on either).
+- sol1b blankets: bed and two blankets fill the stage (figure hidden L3-L4 of the scene); doubled strip and bare strip are both 200 px wide.
+- sol2: pair colours blue (DAX = PXQ) and amber (CBY = PYQ); "overlap = 28" label stays bottom-left. When-card is a panel "Pick it when you want to see which pieces match".
+- traps L1 card is "bare = half the overlap" struck through (the wrong idea), not the chip.
+- variant-sol: "19" fills the empty slot and a tick pops at the end of the line; the white parts only blink (the 19 is their total).
+- variant-sol L1 shows `each = half of the rectangle`, then `PAB + QCD = 90` (never "1/2 + 1/2 = 90"). Working figures are 60 px per unit, so Q clears a two-line caption.

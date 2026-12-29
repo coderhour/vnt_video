@@ -31,3 +31,10 @@ Colours after the pause: slanted lines purple `#7b61ff`; triangle above the slan
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Can You Spot All?" (last word red). Figure: the slashed grid, plain dark lines, no filled triangle, no number.
+
+## As built
+- Question/asked/pause: the question card shows from the scene's first frame with the choices; asked and pause use a compact figure (150 px squares, x 60-510) left of the card. Sol1-shape L2-L4 draw the example triangle (lower half of the middle square) enlarged on the right (x 1050-1450). Sol1-count L2/L3 step the 2 by 2 outline through its 4 spots with faint ghost fills; L3 lights the four slants orange.
+- Trap E shows a separate small square with both diagonals (four coloured triangles numbered 1 to 4, "both diagonals ✗"; 9 x 4 = 36 is a true equation, so it is not struck) beside one with a single diagonal ("just 1 diagonal ✓", "2 triangles"). Variant answer L3 shows a red dashed 3 by 3 sticking out above the grid.
+- Recap: a square split into green/amber halves, "Every triangle = half of a square", "Count squares by size, then double"; SignOff "Add your own slashes to grid paper. Happy doodling!".
+- Thumb: "Can You Spot All?" with the plain slashed grid.
+- Sol1-shape keeps the three coloured directions up through "never cross"; sol1-count holds "2 x 2 = 4" until "Four squares"; the recap card stays until "add your own slashes".

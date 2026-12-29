@@ -46,6 +46,9 @@ assert left[13] == 9 < 13
 for k in (12, 11, 10, 9):
     assert left[k] % k; said("stairs", W(k) + (" steps" if k == 12 else "") + " leave " + W(left[k]))
 assert hold[8] == 36 and left[8] == 64 == 8 * 8
+# the "steps | hold | leaves" table on screen (ROWS in Composition.tsx)
+rows = re.findall(r"^  \[(\d+), (\d+), (\d+), \d, '", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read(), re.M)
+assert [tuple(map(int, r)) for r in rows] == [(k, hold[k], left[k]) for k in range(13, 7, -1)]
 # traps
 assert min(k for k in A if k > 1) == 5 and 100 % 7 and 100 % 9 and 100 / 5 == 20 and 20 % 2 == 0
 # variant

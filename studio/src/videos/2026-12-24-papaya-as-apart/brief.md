@@ -36,3 +36,10 @@ Letter tiles are rounded squares and choice chips are pills "(B) 12": the word c
 - E 60: the rule forgotten, all arrangements (bank note).
 
 **Thumb:** chip "AMC 8 Practice", hook "No AA Allowed?" (last word red); tiles A A P P Y A with a red mark on the touching pair. No arrows, no 12.
+
+## As built (differences from the plan above)
+- Scenes `sol1-letters` ids as in narration.json; `sol2` is one scene with a main 6-spot strip (cells A / ? / dashed spare) and four stacked mini strips; all 4 sets listed as they are spoken, then Y steps through the 3 open spots of set 1 on the main strip (4 x 3 = 12).
+- sol1-gaps: the A's go into gaps 1, 2, 3 (row compacts to P A P A Y A); in line 4 the dark (empty) arrow starts at gap 0 and steps through all four gaps with a "n way(s)" counter.
+- traps D: PAPAYA shown twice with its P's painted green / amber and swapped, "Same row, counted twice!", no equation; A: strips 1 3 5, 2 4 6, then 1 4 6 "also good".
+- variant-answer: N's painted green / amber until "look the same"; chips "12 rows", "10 choices" stay as the results.
+- Thumb: tiles A A P / P Y A, red box and ✗ on the touching A A, hook "No AA / Allowed?".

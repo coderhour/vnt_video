@@ -38,3 +38,6 @@ A 40 = the outside angle at B. C 80 = 40 + 40. D 120 = three outside angles = th
 
 ## Thumb
 Chip "AMC 8 Practice"; hook "Where Lines Collide"; nonagon with the two dashed lines, bold "?" at P. No numbers, no triangle BPD. (The parent's hook is "How Sharp Is P?": don't reuse it.)
+
+## As built
+Asked scene keeps the question card + choices up and puts the three chips below the choices (the last sentence of the card lights instead of a separate angle chip). Triangle L5 rows read "∠PBD = 40°+20° = 60°" and "∠PDB = 60°"; the 180−60−60 row sits last, with the choice row under it. 15-gon letters C and D are drawn inside the corners (P is only about 40 px from C); the 24° tags sit outside, with leader lines from C and D. Dots mark A-E, a violet dot marks P; 108° stands next to the letter P with a small green wedge at P. Trap D ends with 60° at P, kept through trap E. Corner, triangle and walk cues are keyed to words.json.

@@ -32,3 +32,9 @@ BEFORE the pause show at most half a big turn in all, with no clock and no count
 
 ## Thumb
 Hook "Touch Again?" (last word red); figure: the two big gears with the marked teeth a little apart. No times, no 180, no answer.
+
+## As built
+- Gears are drawn fresh (no parent code): 45/60 teeth, tooth spacing equal, teeth interleaved so the two marked teeth sit side by side at the spot; a green ring marks "touching". Variant gears 16/40, tags of the small gear sit left of it.
+- sol1-lcm turns the gears to 60 / 120 / 180 teeth with the voice; sol1-time ends with a 0-120 s strip (ten ticks); sol2 has two tick strips (3,6,9,12 / 4,8,12); traps: C strip with a red "now" tick, D/E cards, gears after 60 teeth (small mark 1/3 turn past), A card + gears at 225 teeth (15 s).
+- Thumb: "Touch Again?" (red "Again?"), gears with marks apart (7 teeth), no numbers.
+- After review: the whole gear turns (not only the mark); asked shows card + choices + figure; no gear moves more than 1/5 tooth a frame: sol2 and sol1-time are slowed down with a clock in true seconds, sol1-lcm and variant-answer skip to each count; variant card says "new touches in 90 s?".

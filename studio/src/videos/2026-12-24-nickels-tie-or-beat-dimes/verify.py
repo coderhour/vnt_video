@@ -31,4 +31,6 @@ assert sum(map(len, b[1:])) == 5 and len(A) - 5 == 24  # took away only the bad 
 # variant: 80 cents
 W = [m for m in allm(80) if m[0] >= m[1]]; pw = [sum(m[2] == q for m in W) for q in range(4)]
 assert pw == [6, 4, 3, 1] and len(W) == 14 and 80 - 75 == 5 and 4*25 > 80 and [(80-25*q)//15 for q in range(4)] == [5, 3, 2, 0]; say(" plus ".join(map(str, pw)) + " gives"); say("14 combinations!")
+# coin groups on screen: the "left" box (3 pairs + 1 nickel) and the thumb heaps (6 N + 7 D, a mix that breaks the rule)
+assert 3*15 + 5 == 50 == 100 - 2*25 and 5 < 15 and 6*5 + 7*10 == 100 and (6, 7, 0) in bad
 print("ok: 20 (choice A), variant 14")

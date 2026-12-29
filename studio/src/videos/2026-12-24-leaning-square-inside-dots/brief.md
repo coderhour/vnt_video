@@ -33,3 +33,10 @@ D 23: no plus one. C 22: all four edge dots taken away, not half. B 21: both sli
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Trapped! Count Them?"** (red "Count Them?"). Figure: the leaning square on dot paper, all dots the same grey. No box, no numbers.
+
+## As built (Composition.tsx)
+Grids: main dots 0–7 at 86 px (origin 190, 770), variant 0–8 at 70 px, zoom 150 px for sol1-corner (rectangle 4 × 3 only, no box scene change). Panel x = 1010.
+sol1-corner L3: one row "height of the cut: 3 → 9/4 → 6/4 → 3/4" (at x = 0, 1, 2, 3), each value with its spoken step; sol2 rows: both rules (`edge ÷ 2`), `area = 4² + 3²`, `= 16 + 9 = 25`, `edge = 4, 4 ÷ 2 = 2`, `25 − 2 + 1 = 24`.
+Traps: one card per choice (strike on the chip value, never on the true row; the wrong part red + a red note). 2 × 2 test drawn at (2,2)–(4,4).
+Pause cards (try1/try2) use a short prompt ("Dots 1 unit apart. How many dots lie strictly inside …?") at 48 px with the corner labels on the figure, countdown scale 0.75.
+Thumb: "Trapped! / Count Them?" on the grey dot paper with the square, no lit dots.

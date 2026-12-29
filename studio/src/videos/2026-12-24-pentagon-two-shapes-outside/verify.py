@@ -86,6 +86,17 @@ H6 = poly(A, B, 6); I = poly(H6[2], B, 4)[2]; VAR = round(ang(F, B, I)); g = ang
 assert eq(ang(F, B, I), VAR) and eq(dist(B, I), dist(B, F)) and eq(g, 360 - 120 - 60 - 90)
 say('six times: {} degrees each. So each corner is {}', 360/6, 120)
 say('take {}, {} and {} away from {}. The gap is {}', 120, 60, 90, 360, g); say('share the other {}', 180 - g); say('{} degrees!', VAR)
+# true scale: every shape is regular, and the outer ones lie outside the middle one and off each other
+def inside(p, P): return all((Q2[0]-Q1[0])*(p[1]-Q1[1]) - (Q2[1]-Q1[1])*(p[0]-Q1[0]) > 1e-9 for Q1, Q2 in zip(P, P[1:] + P[:1]))
+for n in (5, 6):
+    MID = poly(A, B, n); TRI = [B, A, flip(poly(A, B, 3))[2]]; SQ = poly(MID[2], B, 4)
+    for S_ in (MID, TRI, SQ):
+        k = len(S_)
+        assert all(eq(dist(S_[i-1], S_[i]), 1) and abs(ang(S_[i], S_[i-1], S_[(i+1) % k]) - corner(k)) < 1e-6 for i in range(k))
+        assert inside(tuple(sum(c)/k for c in zip(*S_)), S_)   # the inside test sees this winding
+    pts = TRI + SQ + [tuple(sum(c)/len(S_) for c in zip(*S_)) for S_ in (TRI, SQ)]
+    assert not any(inside(p, MID) for p in pts) and not any(inside(p, TRI) for p in SQ)
+assert abs(ang((233.6, 514.3), (560, 250), (886.4, 514.3)) - KEY) < 0.1   # HalfTri in the scenes is true to scale
 # the figures as drawn (px, y down) are OFF scale: measuring them does not give the answer
 PX = {'A': (300, 590), 'B': (542, 590), 'C': (590, 352), 'D': (421, 212), 'E': (252, 352), 'F': (421, 832), 'G': (828, 401), 'H': (780, 638)}
 VPX = {'A': (1212, 577), 'B': (1435, 577), 'C': (1547, 423), 'D': (1435, 268), 'E': (1212, 268), 'F': (1100, 423), 'G': (1323, 732), 'I': (1628, 667), 'H': (1740, 512)}

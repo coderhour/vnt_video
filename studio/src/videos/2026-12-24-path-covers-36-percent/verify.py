@@ -36,4 +36,16 @@ assert 100 - 64 == 36 and F(6, 10) ** 2 == F(36, 100) and 3 + 3 == 6 and F(4, 10
 v = 560 / 90 * 2; print("ruler reads", v); assert near(CH, v) != 3
 v = 560 / 70 * 3; assert abs(v - 15) > 5
 assert abs(share(560, 90) - F(36, 100)) > F(1, 10) and abs(share(560, 70) - F(64, 100)) > F(1, 10)
+# the figures as drawn (sizes read from the scenes)
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+one = lambda pat: [F(x) for x in re.search(pat, src).groups()]
+TS, TP = one(r"const TRUE: G = \{.*?S: (\d+), p: (\d+)"); VS, VP = one(r"const VarAnswer[\s\S]*?const g: G = \{.*?S: (\d+), p: (\d+)")
+RS, RP = one(r"const Recap[\s\S]*?const g: G = \{.*?S: (\d+), p: (\d+)"); XS, XP, XE = one(r"S: (\d+), p: f < L4 \? (\d+) : ([\d.]+)")
+for S, P in ((TS, TP), (RS, RP), (XS, XP)): assert P / S == F(2, 20) and share(S, P) == F(36, 100) and (S - 2 * P) / S == F(16, 20)
+assert VP / VS == F(3, 15) and share(VS, VP) == F(64, 100) and XE / XS == F(2, 25)
+SMP, SMS = one(r"const SM = \(p = (\d+)\).*?S: (\d+)"); SVP, = one(r"SM\((\d+)\)")
+THS, THP = one(r"export const Thumb[\s\S]*?const g: G = \{.*?S: (\d+), p: (\d+)")
+for S, P in ((SMS, SMP), (THS, THP)):  # off-scale: neither the ruler nor the shaded share gives the answer
+    assert near(CH, float(S / P * 2)) != 3 and abs(share(S, P) - F(36, 100)) > F(1, 10)
+assert abs(SMS / SVP * 3 - 15) > 5 and abs(share(SMS, SVP) - F(64, 100)) > F(1, 10)
 print("OK: D 20, variant 15")

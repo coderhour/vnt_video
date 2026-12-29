@@ -36,3 +36,9 @@ Lines are 1-based within each scene. Numbers appear when spoken, not before. Ans
 
 ## Thumb
 Hook "Who Has More?". A heap of N facing a heap of D (uncountable, overlapping), "$1" tag. No pairs, no 15¢, no 20.
+
+## As built
+- Source: `2026-12-24-mo-pays-the-machine` (coin tokens, Slots, Card/Chip/Label helpers). Dot table (one dot per number of dimes, row per number of quarters) is shared by sol2-all, sol2-bad and traps.
+- sol1-pairs: five "k Q" rows at left; L2 D over N with connectors, L3 capsule pairs + 15¢ chip, L4 dashed "left" box with 3 pairs dropped in and 1 extra N (= 50¢, the 2 Q row). sol1-rows is a four-column table (quarters, left, dimes, ways) with the working at right.
+- traps: choice row on top lights each wrong chip in red with a strike; variant-answer work lines show `5 × 15 ≤ 80`, `3 × 15 ≤ 55` (no unspoken 75).
+- Thumb hook "Who Has More?": heap of 6 N and heap of 7 D (= $1, breaks the rule), "$1" tag above.

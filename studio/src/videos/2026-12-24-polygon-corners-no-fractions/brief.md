@@ -33,4 +33,12 @@ Regular polygons are drawn true. The answer is a count, so nothing can be measur
 - 360, turn arcs or "divisor" before sol1-turn. 22 outside its chip before sol1-list L8. 180 as "twos", 18 divisors or 16 before variant-answer.
 
 ## Thumb
-Hook "Whole or Broken?" (the parent uses "Neat or Messy?"); chip "AMC 8 Practice"; a pentagon and a 9-gon, corners marked "?°". No 360, no divisor list, no count.
+Hook "Whole or Broken?" (the parent uses "Neat or Messy?"); chip "AMC 8 Practice"; a pentagon and a heptagon, corners marked "?°". No 360, no divisor list, no count.
+
+## As built (Composition.tsx, no parent scenes reused: the twin had no Composition)
+- intro: pentagon, heptagon, 9-gon with "?°" at the top corner and a flickering "?/? °" bar. sol1-turn: hexagon, amber dot walks, green turn arcs appear as it passes, ring of six turn segments with "360°", right panel stacks "n equal turns", "turn = 360° ÷ n", "turn + interior = 180°"; L5 "whole turn ⇔ whole interior angle", L6 "n divides 360" and "7 ✗".
+- sol1-list: tiles in four rows (one row per spoken line), 1 and 2 struck out on L7 only inside the tiles (360 and 180 stay), "24 − 2 = ?", reveal chip "22 polygons", chip C green, badge C. The choice row stays neutral until "twenty-two".
+- traps: header chip per line; the trapped choice chip is struck in the row at the bottom; 21 card strikes the "360 sides" chip, then it returns green with turn 1° and interior 179°; 20 card shows 12·30, 18·20 and a dashed 15·24.
+- variant-answer: 180° even → interior = 180° − turn → both even; 360° = 180 twos; slots 3 × 3 × 2 = 18; 1 ✗ 2 ✗; reveal chip "16 numbers of sides" + badge 16. recap: walk + ring, two chips, a blank red stop sign with "?°" before the sign-off.
+- Thumb: pentagon (whole) and heptagon (broken), "Whole or Broken?". Variant figures are a pentagon (108°, really even).
+- sol1-list L7: 1 and 2 struck in red on white, with "fewer than 3 sides" beside the tiles.

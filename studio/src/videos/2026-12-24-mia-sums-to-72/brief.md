@@ -39,3 +39,11 @@ yet named show "?" or stay blank. No figure to scale, so no ruler issue.
 ## Thumb
 Chip "AMC 8 Practice", hook "Mia's Biggest?". A big 72 with an equals sign and a row of blank tiles joined by plus signs, "?" on the last tile.
 Not three or nine tiles (use five with "…"), no 24, 25 or 12.
+
+## As built (Composition.tsx)
+- Own blocks (Tiles, Arcs, Brace, Win, EqSplit); nothing imported from another video. Choice row visible from question:0 (before 8 s) and on asked / try1.
+- asked: card + choices + tiles 7, 8, 9 and a blank row with "?" on the last tile. sol1-short:3 tiles read "1 less" / 24 / "1 more" with a small unit moving left to right (no 23 / 25).
+- sol1-longer: row 22, 23, 24, ? with a "= 72" brace, "72 + 22" too much, a 72 bar plus red "bigger"; reveal 25 + badge + chime.
+- sol1-longer:3 the 22 leaves, so the reveal shows only 23, 24, 25. sol2-odd:0–1 five blank tiles, the middle one purple on "middle".
+- sol2-even:0–1 six blank tiles, nested arcs with "odd" above each arc's top (no label box), odd / even tags on their words; :3 chip chain 9 -> 8 pairs -> 16 numbers -> last ≥ 16, red "too big"; :4 divisors struck.
+- Traps A–E: header chip + tiles; D strikes the two 36 tiles (idea), E shows 36 + 37 = 73. Variant has no choice row. Thumb: 72 = [ ] + [ ] + … + [?], hook "Mia's Biggest?".

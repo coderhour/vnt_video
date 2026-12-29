@@ -36,3 +36,10 @@ A square 20 x 20. B W = 18, one step past the peak. D too big: shares would mult
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Most Room Wins?" (last word red), F1 with "100 m" on the fence. No W, L or areas.
+
+## As built (differences from the plan above)
+- question/asked/try1: question card left (x 60-1160), choices below it, small off-scale pen (520 x 217, same 744:310 shape) on the right with "100 m of fence" + "not drawn to scale"; asked adds count dots and a goal card; try1 adds a 0.65-scale countdown ring.
+- sol1-list: grey 100 m bar turns into 3 W + 2 L pieces; table (W | L | area) on the right from L3. sol1-peak: true-scale pen (25 px/m) with green/red strips, table on the right, F2 at 28 px/m in L6-L7.
+- sol2: bar cut 45/55 -> 50/50 -> 50-2 | 50+2 -> far steps with a shrinking product bar; zoomed number line of multiples of 6 (36-66).
+- "416 m²" pill sits below the pen, "204 m²" ends the 12 × 17 row, so the middle fence stays visible; variant card is 4 lines with the pen below it.
+- traps: pens all at 17 px/m; D compares a 2700 bar with a 2500 bar.

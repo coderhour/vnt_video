@@ -36,3 +36,15 @@ No tints on ADE / EFC, no fractions of AC and no tile grid before the pause. 12 
 
 ## Thumb
 Hook "Size the Leaning Shape" (last word red). Chip "AMC 8 Practice". Off-scale figure, DEFB shaded with "?", chips "2 : 3" and "75". No answer, no grid, no tinted triangles.
+
+## As built (differences from the plan above)
+- Pause cards (try1): question card across the top, small figure (0.62) bottom left, choices and "not to scale" in the middle, countdown at 0.75 size on the right (clears the captions). try2 the same ring size.
+- asked: brackets "2 parts" / "3 parts" outside AB (D's letter moves inside the figure meanwhile). sol1: mini ABC (dashed) + ADE with equal angle marks in the right panel for lines 1-2, "2/5 wide" under DE, "2/5 tall" bracket with guide lines at x 790; rows 2/5 x 2/5 = 4/25, 1/25 x 75 = 3, 4 x 3 = 12.
+- sol1b: arcs at F,B / E,A; brackets 2/5 and 3/5 on AC; rows 3/5 x 3/5 = 9/25, 9 x 3 = 27, 12 + 27 = 39, 75 - 39 = 36; badge 36 + choices (36 green) + chime at the end of line 4.
+- sol2: rows lit alternately violet/amber as 1,3,5,7,9 are spoken (sum shown as 1 + 3 + 5 + 7 + 9 = 25, no running totals); tile near C labelled 3; shape bands labelled 4; no confetti.
+- traps: cards 12/27 (line 0), 30 / 45 with their fraction (line 1), "side fraction used as area fraction" (line 2); line 3: dashed red copy shrinks wide, then tall, with "2/5 x 2/5".
+- variant-answer: 1/4 wide / 1/4 tall brackets until line 2; badges 7, 63, 42; chime at the end of line 4. recap: the small copy lifts off to the right; no confetti.
+
+## After review
+- try1: card at y 124, figure 0.58, countdown at x 1650. sol1b: 2/5 and 3/5 drawn on AC itself, not on an outside bracket. variant-answer: "to scale" chip, 3/4 on EC.
+- traps: 30 / 45 cards say "2/5 of 75" / "3/5 of 75"; the shrinking copy is violet. sol2: green tint off while the rows are counted. Thumb: "not to scale" under the figure.

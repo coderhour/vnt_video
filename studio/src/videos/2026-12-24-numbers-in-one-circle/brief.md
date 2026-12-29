@@ -36,3 +36,10 @@ The bank's Venn diagram, redrawn big on the left: box "1 to 60", circles "Multip
 
 ## Thumb (`ThumbFrame`)
 Chip "AMC 8 Practice". Hook **"Just One Ring"** (last word red). The Venn diagram, big, with tiles 9, 6 and 7 still outside it. No region counts, no shaded regions.
+
+## As built
+- Circle 2 is blue (#3c83f6), not teal: teal would clash with the green used for regions that count. 3 violet, 5 amber (7 in the variant).
+- Question, asked and pause scenes: question card on top, choices as a column (x 620), small Venn at the left (scale 0.62), scene content on the right. Asked: one tile row at a time, a dot flies into the region.
+- Circle counts (30, 20, 12) are shown as rows `60 ÷ 2 = 30`, not as tags on the circles; the whole-lens counts 10, 6, 4 (14, 6, 4 in the variant) are tags outside the circles, tied to the lens tip, because they include the middle; only the middle 2 and the alone counts sit in regions.
+- The traps scene is one red card per choice, spoken in the order A, C, B (two lines), D (moved last so its sum stays up). B's second line shows the 1 to 30 diagram: 8, 4, 2 alone.
+- Sol2: two 3×10 blocks side by side, dashed frame slides block 1 over block 2.

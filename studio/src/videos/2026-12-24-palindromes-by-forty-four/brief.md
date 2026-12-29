@@ -29,3 +29,12 @@ A 10 = only endings with an even tens digit (a = 4 or 8) · C 25 = the five endi
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Mirror, Mirror… ÷?"** (last word red). Figure: tiles `? ? ? ?` with a mirror line in the middle and a big "÷ 44" badge. No 4 × 11, no count.
+
+## As built (Composition.tsx)
+- `asked` and both pause cards show the question card, the choices (not on `try2`/`variant`: question only) and the `a b b a` tiles; `Strip` takes 2, 4 or 6 tiles.
+- sol1-eleven: `44 = 4 × 11` stays on top, gates "÷ 4" / "÷ 11" on the right (÷ 11 turns green on L6); signs + − + − drop over the tiles on L3 and stay; L4/L5 rows sit at y 650–755.
+- sol1-four / traps L5 share one `Cols` component (four columns of endings; traps dims the a = 2 and 6 columns and marks them "missed"); sol1-four also puts a "5" beside each finished column.
+- sol2: grid 5 × 5 of endings 04…96 + 00 at left, results on the right; 00, 20, 40, 60, 80 struck red on L4.
+- traps: choice row on top strikes C, D, E, A as each is explained; card D stays on top while 2222 comes in as four tiles below it on L3.
+- variant-answer: c tiles spin 0–9 together on L4 (ends on 9, back to c on L5); gates ÷ 11 / ÷ 4 right; 200 badge + chime at the end of L6.
+- Thumb: four "?" tiles, mirror line, "÷ 44" badge, hook "Mirror, Mirror… ÷ ?".

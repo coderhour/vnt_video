@@ -36,3 +36,11 @@ Regions: only news 25, only TV 20, only radio 15; exactly two: news+TV 15, news+
 ## Thumb
 Hook "News, TV, Radio?" + the Venn with three icons (newspaper, TV, radio) and "?" in the outer-only regions; no counts other than the sizes 60 / 50 / 40
 outside the circles would give a choice away, so draw NO numbers. Not the answer 60, not 30.
+
+## As built (builder notes)
+- Composition.tsx is new (layout helpers adapted from `2026-11-29-camp-three-activities`). Venn centre (cx 470-500, cy 400-450) at scale 0.7-0.9; group labels sit outside the circles, pair counts have leader lines to the whole lens, "Circles are not drawn to scale" note in question / asked / try1 / variant / try2.
+- Pause scene: card left, small Venn + 0.72-scale countdown right. Traps: cards A, B, C then E; at L5 A-C fade, E slides left and the Venn with the three exactly-two regions (15 / 10 / 5) appears.
+- sol1: hatched lenses (45 deg / -45 deg), the TV lens hatch lifts off the centre at "add ten" (centre stays hatched once). sol2: list bars + stacked rows.
+- traps `hold` 1 -> 2.2 s (so 90 - 30 = 60 stays on screen >= 2 s); timeline regenerated (chapters 3:31 / 4:02 / 4:35 in meta.json).
+- After review: pair-count leaders end at the outer tip of the whole lens; sol1 / recap text column at x 1010; sol2 keeps "exactly two 15 + 10 + 5 = 30" under the bars;
+  trap cards 560 high, E in two rows; variant line 2 is cued from the `variant:1:segs` speech segments (whisper's word times are wrong there); "Pair counts include the 5" on screen.

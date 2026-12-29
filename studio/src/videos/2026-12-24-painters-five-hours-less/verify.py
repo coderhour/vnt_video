@@ -28,8 +28,29 @@ E=[e for e in range(1,200) if e*(e+7)==144]; assert E==[9] and 9*16==144 and 12+
 assert part(12,21)==F(4,7) and part(12,28)==F(3,7)
 # off-scale bars before the pauses (px): together, gap, fast
 near=lambda v:min(CH,key=lambda c:abs(c-v))
-for T,d,(t,g,f),a in ((6,5,(480,140,620),10),(12,7,(480,120,600),21)):
+for T,d,(t,g,f),a in ((6,5,(480,140,620),10),(12,7,(480,140,600),21)):
     for r in (F(f*T,t),F(f*d,g)):
         assert abs(r-a)>2
         if a==10: assert near(r)!=10
+# sol2 off-scale pieces (px): 6 h, extra, extra + 5. No labelled length, used as a ruler (6 h = 300 px), reads nearest 10 (the answer)
+h6,ex,ex5=300,330,440
+for px in (ex,ex5,h6+ex,h6+ex5):
+    assert near(px*6/h6)!=10, px
+# what the scenes really draw (read from Composition.tsx)
+import os,re
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'Composition.tsx')).read()
+assert 'tw: 480, fw: 620, gw: 140' in src and 'tw: 480, fw: 600, gw: 140' in src and f'FW = {h6}, EW = {ex}, SW = {ex5}' in src
+bars=[F(*map(F,(t+'/1').split('/')[:2])) for t in re.findall(r'frac: ([\d./ ]+), color',src)]
+want=[(6,12,17),(6,8,13),(6,10,15),(6,8,13),(6,12,12),(12,21,28),(6,10,15)]  # sol1 12, 8, 10; traps B, D; variant; recap
+assert bars==[F(h,t) for h,a,b in want for t in (a,b)]        # each painted part = hours shown / that painter's time
+def area(d):  # painted area of a wall path: M x y H x C .. S .. H x Z
+    n=[float(q) for q in re.findall(r'-?\d+',d)]
+    side,(x0,y0),c=n[0],(n[2],n[1]),n[3:]
+    p1,p2,p3=(c[0],c[1]),(c[2],c[3]),(c[4],c[5]); q1=(2*p3[0]-p2[0],2*p3[1]-p2[1]); q2,q3=(c[6],c[7]),(c[8],c[9])
+    pts=[tuple((1-t)**3*A[k]+3*t*(1-t)**2*B[k]+3*t*t*(1-t)*C[k]+t**3*D[k] for k in (0,1))
+         for A,B,C,D in (((x0,y0),p1,p2,p3),(p3,q1,q2,q3)) for t in (i/500 for i in range(501))]
+    return abs(sum((b[1]-a[1])*((a[0]+b[0])/2-side) for a,b in zip(pts,pts[1:])))
+slow,fast=(area(d) for d in re.findall(r'<path d="(M[^"]+Z)" fill="#(?:ffe2b5|b7a8ff)"',src))
+assert fast+slow<.8*1120*520                                  # clearly unfinished, so no "6 hours" picture
+wall=5/(fast/slow-1); assert near(wall)!=10 and abs(wall-10)>2  # the split read as speeds must not give the answer
 print('OK',x,y)

@@ -34,4 +34,10 @@ Choices, in order: 6, 7, 8, 9, 10.
 6: leaves out the two pairs with the largest sums (bank note). 7: leaves out 3 and 5 (bank note). 9: lets in 77, 79. 10: lets in 57, 59 as well.
 
 ## Thumb
-Chip "AMC 8 Practice", hook **"Which Sums Stay Prime?"** ("Prime?" red); figure: `? + ? = ?` on three tiles with a "below 80" tag. No 2, no twins, no counts.
+Chip "AMC 8 Practice", hook **"Can You Find Every Trio?"** ("Trio?" red); figure: `? + ? = ?` on three tiles with an "all primes, below 80" tag. No 2, no twins, no counts.
+
+## As built
+Scenes follow the plan; differences: sol1-two L0 shows the primes 2..19 (2 green "even", the rest "all the rest: odd") and a<b<c tiles carry odd/even chips in L1-L2; sol1-list is a 3-row grid (8/7/7) with arcs above (5-7 below);
+sol2 uses two rows of 13 tiles with a right-hand column (13 middles, 6 fail, neighbours, `7 + 1 = 8`); variant-answer shows 7 tiles (84..120) with neighbours stacked under 102 and 108.
+Thumb hook "Can You Find Every Trio?" (shares no word with the title) over `? + ? = ?` and an "all primes, below 80" tag.
+Traps: the ✗ sits inside the 77 / 57 tile; 79 and 59 (prime) keep the normal border. Duration 5:26.

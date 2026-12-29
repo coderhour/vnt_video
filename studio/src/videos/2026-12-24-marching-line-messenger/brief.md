@@ -37,3 +37,11 @@ A 60: closing speed on both legs. B 70: first leg only. C 84: line stood still. 
 
 ## Thumb
 Hook "How Many Seconds?". Figure: marching block with the messenger behind it and a there-and-back arrow; no times, no 3 or 7 m/s, no answer.
+
+## As built (Composition.tsx)
+- One `Road` figure (4.1 px per metre; 8 px per metre in the variant) driven by an exact simulation (`state`): back = 2T, front = 210 + 2T, messenger 5T, then 350 - 5(T - 70). Every run plays at the one `PACE` (0.5 s of story per frame), so both legs keep the 5 : 2 (4 : 1) speeds.
+- question / asked / try1 share the card + choices; the asked chips ("back to front", "front to back") sit right of the choices; speed labels and "210 m" are under the ground bar.
+- sol1-forward: a "one second" inset (+5 and +2 bars, then the 3) instead of moving the road one second; the gap bar shrinks during L5 and closes on "seventy seconds".
+- sol2: ground ruler marks 0 / 210 / 350 / 140 / 200 (210 hidden when 200 appears); rows at the left (5 x 70 and 2 x 70 at the right until L8), "when to use it" + "where they meet" chips at L8.
+- traps: one red card with the road playing each trap's story at the bottom, each trap's own rows (A: leg 1 struck, B: leg 2 missing, C: 2 x 210 = 420, 420 / 5 = 84, E: leg 2 struck).
+- recap: two mini pictures (chase / head on), two leg chips, SignOff on L3. Thumb hook "How Many Seconds?".

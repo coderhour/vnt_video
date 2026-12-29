@@ -38,3 +38,6 @@ Bag plus round marbles with a letter on each: red #ef4343 (R), blue #3b82f6 (B).
 Hook "Who's Ahead?". Bag, and a tray of four gray "?" marbles between a red flag and a blue flag. Do not draw a tray of R R R R or R R B B (two of the traps).
 
 Title: `5 Blue, 4 Red: Can Red Win? | AMC 8 Probability`
+
+## As built
+Own files: `parts.tsx`, `scenes1-3.tsx`, `Composition.tsx`. Differences from the plan: sol1-cases shows only rows 4:0 and 3:1 of the table (all five rows come in traps); traps = a 2×2 grid of red cards (A, D / E, B; the voiced one bright) beside the table, pairs math under it, then 15 against 20 as two bars; sol2 L6 shows `4 × 5/126 = 20/126` then `20/126 + 1/126 = 21/126 = 1/6`; the blue arcs over the reds from slot to slot with an amber ring; the variant answer uses a small table (3:0 → 1, 2:1 → 15) with `3 × 5 = 15`.

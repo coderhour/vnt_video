@@ -40,3 +40,10 @@ E forgot the half; C dropped 1/21; D copied 19 and 21 (also above 1/2); A only t
 
 ## Thumb
 Hook "Find the Secret" with the sum row and a big "?". No split pieces, no 20/21, no 10/21, no choices.
+
+## As built
+- sol1: table fraction | added so far (4 rows), work panel on the right replaced per line (products, equivalent fractions, sums); L6 callout 3/7 with "how many fractions" / "last odd number" and arrows from each row's last number; L9-10 empty fraction frame, then 10 / 21 + "choice B ✓".
+- sol2: ladder shows 1 − 1/3, 1/3 − 1/5, 1/5 − 1/7, ⋮, 1/19 − 1/21 (the ⋮ row hides the pairs that cancel in the middle); rule card for 1/(3×5) with "first number" / "second number" pills.
+- traps: D shows arrows from 19 and 21 into the card; A bars are to scale (note on screen). variant-answer ladder: 1/3 − 1/5, 1/5 − 1/7, ⋮, 1/11 − 1/13.
+- recap rule card uses a, b with the note "when b = a + 2". Thumb: "Find the Secret", the sum and a violet "?".
+- after review: ladder has "take half of every row" under the 1/2 and a note that the partners of 1/7 and 1/19 are in the ⋮ rows; sol1 work panel ends "= 2/5" / "= 3/7"; variant has a pill "a later start".

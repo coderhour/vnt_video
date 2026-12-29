@@ -36,3 +36,10 @@ Not before sol1-total L2: "= 22", a tick on chip C. Not before sol1-cases: any s
 
 ## Thumb
 Hook "Big Moves Win?". Stairs with the "M" token and the tug-of-war bar between a purple 2-tile and a teal 1-tile. No 22, no table, no 5 or 6.
+
+## As built (differences from the plan)
+- asked, try1: question card, choices and the staircase stay on screen (pause: small staircase under the choices, no token).
+- sol1-five: chips read "1st at move 1: 6 ways" … "1st at move 6: 1 way", and the first one-step moves on with each count; sol2 L3 circles 0-7 with 4 "tie", 5/6 "count", 7 struck; sol2 L5 tiles a/b = the two one-steps.
+- traps D: "(8 × 7) ÷ 2 = 28" with 8 slots, the eighth struck at "only seven"; variant-answer table is hidden at "one plus fifteen".
+- Thumb: "Big Moves Win?", tug bar 2 — 1 above the staircase, M token.
+- After review: staircase at scale 0.6 beside the card; variant has two chips; try2 staircase under the card; variant-answer L4 keeps "4 twos, 2 ones: 15 ways".

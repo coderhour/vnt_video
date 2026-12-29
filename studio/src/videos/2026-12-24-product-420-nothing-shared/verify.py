@@ -26,4 +26,5 @@ rest=set(G)-H; assert len(rest)==5 and {(3,140),(4,105)}<=rest
 # variant
 Q=[p for p in pairs(600) if gcd(*p)==1]
 assert 8*3*25==600 and Q==[(1,600),(3,200),(8,75),(24,25)] and len(Q)==2**3//2==4
+assert (1,420) in G and all(gcd(*p)==2 for p in X) # 1·420 counts; every struck pair shares exactly a 2
 print('OK',len(G),len(Q))

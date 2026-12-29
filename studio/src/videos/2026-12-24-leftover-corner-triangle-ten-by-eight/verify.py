@@ -34,6 +34,8 @@ REVEAL, VREVEAL, CHOICE_LINE = ("sol1b", 4), ("variant-answer", 3), ("question",
 h = .92; f = math.sqrt(1 - h*h); e = (h*h - (1-f)**2)/(2*h); per = (1-f) + h
 for unit in (10, 8/h):
     m = per*unit; assert min(CHOICES, key=lambda c: abs(c - m)) != ANSWER, m
+# the DRAWN fold: F on AB, E on BC, and C mirrored in line DE is F (the flap turns about DE, so this closes the animation)
+k = 1 / (1 + (e - h)**2); assert 0 < f < 1 and 0 < e < h and abs(2*k - 1 - f) < 1e-12 and abs(h + 2*k*(e - h)) < 1e-12
 print(f"drawn figure (width 1, y up): A(0,0) B(1,0) C(1,{h}) D(0,{h}) E(1,{e:.4f}) F({f:.4f},0)")
 
 # --- every number in every caption is derived above (NUM: scene:line -> values, in spoken order) ---

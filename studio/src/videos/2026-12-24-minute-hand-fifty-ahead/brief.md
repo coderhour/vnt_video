@@ -33,3 +33,10 @@ No clock at 2:20, no 110°, no starting gap of 60° before sol1; 20 only at sol1
 
 ## Thumb
 Chip "AMC 8 Practice". Hook: **"Race the Hour Hand"** Figure: the bare off-scale clock with a 50° arc. No numerals, no time.
+
+## As built
+- Pre-pause scenes (intro, question, asked, try1) use a bare off-scale ring (hands 100 deg / 180 deg, arc labelled 50 deg); question/asked/try1 show card + choices + sketch.
+- sol1-speeds uses a generic clock at 12:00 (no 2:00 head start). sol1-gain: 60 + 50 bar, `110 ÷ 5½ = 220/11`, answer row + green choice C, then the 2:20 check (minute 120, hour 60 -> 70).
+- sol2: number line -60 .. 50 with two +55 jumps and a small clock below (no 10-minute-clock card); traps: L0 lead-line from 2:00 to 3:00, then A/B/D/E cards with mini clocks (2:15, 110/60 frozen-hour sketch, 2:18, 2:25).
+- variant-answer L4: number line -150, -95, -40, 15, 70 (4 jumps). Thumb: "Race the Hour Hand", bare clock + 50 deg arc.
+- After review: try1 clock is larger with the 50 deg arc; sol1-speeds L2 runs both hands with the gap shaded; "time = 20 minutes" stays until 120 - 70; trap D has a 2:22 clock (hour hand 82 deg wrong, then 71 deg real); variant-answer L4 chip carries "40 minutes"; recap formula starts with "minutes =".

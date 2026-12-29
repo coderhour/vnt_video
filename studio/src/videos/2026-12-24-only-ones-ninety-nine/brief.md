@@ -28,3 +28,10 @@ A 9: passes the nine test only · B 11: the count itself used as the eleven test
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"When Do You Stop?"** ("Stop?" red). Figure: `1 1 1 ...` running off the edge toward a "99" tag. No countable row of 9 or 18, no pairs, no signs.
+
+## As built
+Changed in review (these win over the scene plan above): question card at frame 182, all five choices by 222 (a violet border marks the one being read); asked and both pauses keep the card, choices and a row of 1s;
+asked L1 = five "99" cells + `…`; sol1-eleven says "even count" / "odd count" beside the tiles (no extra digit there); sol1-both and variant-answer use a "?" tile instead of `9, ?` / `3, ?`;
+sol2 L0 = `… 1 1 1 1 1 1` cut from the right; "eighteen 1s" brace under the dividend, which leaves together with the quotient at "dividing" in L8; traps show the reason ("odd", "sum 22") beside the failed test.
+Before review:
+Composition.tsx + parts.tsx copied from the twin and reworded; all cues keyed with `wf()` (words.json). intro: ones drop, "1, 11, 111, 1111…" label, STOP sign at "when". question: tiles `1111` at "like", card at "what", choices as read. asked: `1111` + brace "four 1s", then a bar of six "99" cells + "nothing left over". sol1-both: `9, ?` before 18. sol2 L4 = three `11` tiles + `…`; L5 nine tiles; quotient `= 11 22 … 89` holds until "pairs" in L8. variant: `1 1 1 … 1` + card "multiple of 33". Thumb: "When Do You Stop?" + `1 1 1 …` over "÷ 99".

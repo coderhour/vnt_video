@@ -38,3 +38,12 @@ A 4π: no natural slip; the squares of the radii differ by 64, not 4. B 8π: hal
 
 ## Thumb
 Chip "AMC 8 Practice". Hook **"It Just Touches"** ("Touches" red). The ring, the chord with 16, a glowing touching point, "?" on the ring. No radius, no 8, no 64.
+
+## As built (differences from the plan above)
+- The ring is shaded from the end of the intro; the question scene keeps it shaded (no separate shading beat on L3). The "?" sits in the ring's lower band and fades as the question card arrives.
+- Layouts: figure left (O = 520, 480; scale 0.9) with the equations right at x ≥ 940 in the solution scenes; traps are a 2×2 grid in the order C, B, D, A (green `R² − r² = 8² = 64` on one row in A's card).
+- sol1-touch: `r` label left of the small radius; the other-points dot runs along the chord and back; `R` is labelled with the big radius. 8s sit above the chord with the equal ticks.
+- Answer: the `r` and `R` labels turn to "?" on "either radius"; 64π badge and the E chip tick on "choice".
+- sol2: three rings (small radius 2, 5, 9 in chord units, no numbers on screen), then one ring whose small circle shrinks to a dot; the 16 label rides at the chord's right end.
+- Recap: the figure stays; SignOff starts on "See".
+- Pause cards: try1 has the ring at the left with the chips to its right; try2 has no "Your turn!" chip.

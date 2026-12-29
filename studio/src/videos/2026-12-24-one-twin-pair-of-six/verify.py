@@ -73,4 +73,7 @@ v = groups(7)[1]
 row = [5, 4, 3, 2, 1]
 assert sum(row) == len(list(combinations(range(6), 2))) == 15 and 15 * 4 == 60 == 12 * 10 // 2 and 7 * 60 == v
 said('variant-answer', ', plus '.join(map(w, row)) + '. fifteen ways', 'seven times sixty makes', w(v) + ' ways!')
+# the example groups drawn in the tray (kid k belongs to pair k // 2) hold as many full pairs as their labels say
+for kids, full in [((0, 1, 2, 4), 1), ((0, 1, 2, 5), 1), ((0, 1, 3, 4), 1), ((0, 1, 3, 5), 1), ((0, 1, 2, 3), 2), ((0, 2, 4, 6), 0)]:
+    assert sum(2 * p in kids and 2 * p + 1 in kids for p in range(6)) == full, kids
 print('ok', g, v)

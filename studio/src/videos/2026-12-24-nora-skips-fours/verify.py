@@ -41,4 +41,11 @@ K = keep(45); tw = [n for n in K if n % 2 == 0]; fv = [n for n in K if n % 5 == 
 assert zeros(K) == 8 and len(tw) == 11 and tw[:3] == [2, 6, 10] and tw[-1] == 42 and all(v(n, 2) == 1 for n in tw)
 assert len(fv) == 7 and sum(v(n, 5) for n in fv) == 8
 said("The fives: " + seq(fv), "Eight zeros!")
+# the tile lists typed into the scenes
+src = open(D + "/Composition.tsx").read()
+for l in ([n for n in range(4, 31, 4)], tw, fv, [n for n in range(5, 31, 5)]): assert str(l) in src, l
+k30 = [n for n in range(1, 31) if n % 4]
+for a, l in (("lit(", [n for n in k30 if n % 2 == 0]), ("a(t", [n for n in k30 if n % 5 == 0])):
+    row = [x for x in src.splitlines() if "g4(30, -99, {" in x and a in x][0]
+    assert [int(n) for n in re.findall(r"(\d+): " + re.escape(a), row)] == l
 print("ok", ANS, 8)

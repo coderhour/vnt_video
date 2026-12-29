@@ -39,3 +39,8 @@ A machine box with two labelled lanes, "even → ÷ 2" (green #0cc281) and "odd 
 
 ## Thumb
 Hook "It Came Out 4". Figure: the machine with "?" going in and 4 coming out, lanes "÷ 2" and "+ 5". No tree, no count.
+
+
+## As built
+Scenes follow the plan above. Differences: tree columns 400 px apart with edge labels (x 2 / - 5); sol1-count L3 forward chains with the counter kept on the left; sol2 shows slot row (L3) then H/A order rows with the start chips (L5) and a closing note (L6); traps use a narrow 5-column tree plus a card with the struck chip (A 1, B 2, D 4, E 5); recap rule pills sit in a top row with ticks.
+Review changes: try1 has the two rules as a row under the chips; the variant card says "positive whole number"; sol2 rows are headed "order of moves"; the trap ghost is −2; the variant tree labels its first two columns and rings the four starts.

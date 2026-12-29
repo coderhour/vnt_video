@@ -101,3 +101,32 @@ said(f"{w(180)} minus {w(ang(P,B,C))}. that's {w(180-ang(P,B,C))}, so take half.
 for k, y in ((9, x), (10, v)):   # triangle outside: the angle at C shrinks
     A, B, C, P = solve(k, 2); assert ang(B, C, P) < y
 print("all checks pass: answer", round(x), "variant", round(v), "outside (never shown)", round(ang(B, C, P), 6))
+# every "NN°" label in Composition.tsx sits on an angle that really measures NN in the figure as drawn there
+import re
+SRC = open(HERE + "/Composition.tsx").read()
+G9 = {k: (float(a), float(b)) for k, a, b in re.findall(r"^  ([A-IP]): \[([\d.]+), ([\d.]+)\],", SRC, re.M)}
+assert len(G9) == 10
+G10 = {}; q = (96.7, 223.1)   # same recipe as BANK10
+for i, k in enumerate("ABCDEFGHIJ"):
+    G10[k] = q; q = (q[0] + 66.6 * cos(i * pi / 5), q[1] - 66.6 * sin(i * pi / 5))
+assert dist(q, (96.7, 223.1)) < 1e-6   # the 10-gon closes
+G10["P"] = (130, 223.1 - 66.6 * 3 ** .5 / 2)
+for g, k in ((G9, 9), (G10, 10)):
+    ring = "ABCDEFGHIJ"[:k]
+    for i in range(k):
+        a, b, c = (g[ring[(i + j) % k]] for j in range(3))
+        assert abs(dist(a, b) - 66.6) < .15 and abs(ang(a, b, c) - corner(k)) < .15, ring[i]
+    assert all(abs(dist(g[u], g[v]) - 66.6) < .15 for u, v in ("AB", "BP", "PA"))
+labels = 0
+for name, body in re.findall(r"^const (\w+): (?:SceneComponent|React\.FC)\b(.*?)^};", SRC, re.S | re.M):
+    g = dict(G10 if "mk10(" in body else G9)
+    if "bisDir" in body:   # the false bisector of the traps
+        d = float(re.search(r"bisDir = \((-?\d+) \* Math.PI\)", body)[1]) * pi / 180
+        g["bis"] = (g["B"][0] + cos(d), g["B"][1] + sin(d))
+    n_deg = len(re.findall(r"\d+°</AngLab>", body))
+    found = re.findall(r"<AngLab V=\{(\w+)\} P=\{(\w+)\} Q=\{(\w+)\}[^\n]*?>(\d+)°</AngLab>", body)
+    assert len(found) == n_deg, name
+    for v, a, b, deg in found:
+        assert abs(ang(g[a], g[v], g[b]) - int(deg)) < .15, (name, v, a, b, deg); labels += 1
+assert labels == len(re.findall(r"\d+°</(?:AngLab|Lab)>", SRC)) and labels >= 10
+print("angle labels match the drawing:", labels)

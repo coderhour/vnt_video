@@ -32,3 +32,9 @@ The list as tiles in one long row: 1 | 2 2 | 3 3 3 | 4 4 4 4 | …, one color pe
 
 ## Thumb (`ThumbFrame`)
 Chip "AMC 8 Practice". Hook **"Add the First 100"** (last word red). The colored tiles 1 | 2 2 | 3 3 3 | 4 4 4 4 running off the edge. No triangle of rows, no 13, 14 or 91.
+
+## As built (Composition.tsx)
+- The top tile row shows only the first 10 tiles, "…", a red "?" tile at place 100 / 60 and a second "…" (the list goes on). The 7s row (question L3) is a separate row of seven tiles.
+- Rows triangle (`TriRows`): rows appear with their places counter as spoken; row 14 is a ghost row with a red cut bar after place 100; sol2 and recap reuse it. No separate flag graphic.
+- sol1-sum: L1 two example rows, L2 `n + … + n = n × n`, L3 squares sum (stays beside the running total), L4-5 running total in two columns, L6-8 `9 × 14 = 126`, `819 + 126 = 945`, chip C.
+- traps: four stacked red rows (A, E, B, D) that stay until "places" in L4; L4-5 the nine tiles with places 92 to 100, `100 − 92 = 8` (true, not struck), a red "8 places ✗" chip and "place 92 counts too: 9 places".

@@ -49,6 +49,7 @@ said('The counts go ' + lst(M))
 assert CH[1] == len([x for x in fl if x != 1]) and CH[3] == len(row(1, 2, 1000)) + len(row(1, 3, 1000)) + sum(1 for x in fl if x % 6 == 0) == 41
 assert T[4][0] == 81 and sum(L[:5]) == CH[0] == 36; said('hold {} more: {}, {}, {}, and {}', L[5] + L[6], *T[5], *T[6])
 assert all(2*r[-1] > 1000 for r in T) and CH[4] == 45
+assert [2*r[-1] for r in T] == [1024, 1536, 1152, 1728, 1296, 1944, 1458] and [500 // 2, 500 // 4] == [250, 125]  # traps card, sol2 limits
 # variant
 P = table(2, 5, 200); K = [len(r) for r in P]; assert sum(K) == direct(2, 5, 200) == 19 and K == [8, 6, 4, 1]
 said('No fives: one, two, four, up to {}. That\'s {} numbers', P[0][-1], K[0]); said('One five: ' + lst(P[1][:3]) + ', up to {}. {} numbers', P[1][-1], K[1])

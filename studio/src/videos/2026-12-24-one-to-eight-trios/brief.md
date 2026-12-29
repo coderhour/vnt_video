@@ -32,3 +32,12 @@ and no "!". Line numbers are 1-based (`at()` is 0-based). Numbers >= 48 px. No b
 - D 35: the big number drops by just 1: trios from 1 to 7. E 56: no rule at all, any 3 of 8 (bank note).
 
 **Thumb:** chip "AMC 8 Practice", hook "No Touching!" (red), tiles 1 to 8 in two rows of four, 2 and 3 with a red cross between them. No 20, no list.
+
+## As built (differences from the plan above)
+- 8-tile line is centred (pitch 150, tile 120; `nl.tsx` PITCH/X1); the variant's 1 to 11 line uses pitch 130, tile 104. Level badge "AMC 8-style · Level 4".
+- list: rows "1, m, _" with the candidate tiles stack under the line (rows for middles 3 to 6), 4 + 3 + 2 + 1 = 10 sits on the right; rest: heading tag changes per smallest (2, 3, 4, red 5 with a ghost 9 "off the end"), ways 3, 2, 1 under tiles 4, 5, 6, 10 + 6 + 3 + 1 = ? swaps to 20 on "twenty", badge "C · 20".
+- squeeze/back: lower line is 1 to 6 (tiles 5, 6 appear when the big one is squeezed); the six orders of 3, 4, 6 are 346 … 643.
+- traps: D shows the line 1 to 8 with the "−1, −1" braces and 8 → 6; A shows the four "smallest k" counts with only the first lit; B shows 6 × 5 / 2 over the line 1 to 6.
+- variant answer uses the example 1, 3, 5, 7 squeezed to 1, 2, 3, 4. Thumb: "No Touching!", tiles 1 to 8, red cross between 2 and 3.
+
+- After review: asked also shows the choices; both pause cards show the number tiles; trap A's "list stopped here" sits beside "smallest 1: 10"; the squeeze gap braces stay until "after the squeeze".

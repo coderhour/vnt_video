@@ -7,6 +7,8 @@ Choices A–E: 30, 31, 34, 35, 39.
 ## Shared visual: the number walk
 A path of stones, one per number. A multiple of 5 drops an amber "5" bead into a jar; 25 drops two. The jar's counter = zeros at the end. Main path 1 … 40, variant path 50 … 60.
 
+As built: no path or jar. A strip of cards 5 … 35 with amber dots, and the running count "zeros so far" under it; `sol1-fives` L2 shows the evens and the multiples of 5 up to 20; the variant is three sums (up to 50, 55, 60).
+
 ## Not on screen before
 - Fives, beads, jar: `sol1-fives` L2. Counter 7: `sol1-fives` L6 (before that only the goal "exactly 7 zeros"). 35 as the jump: `sol1-last` L2.
 - 34 as the answer and ✓ on C: `sol1-last` L5 (L4 shows a wall before 35 and "n = ?", with no stone lit). Variant 59: `variant-answer` L4.

@@ -32,3 +32,6 @@ A 360 = end of block 24, skipped, 192 said · B 372 is a multiple of 3 · C 373 
 
 ## Thumb
 Hook **"Skip, Skip, Say!"**. Figure: bubbles 1, 2, 4, 7, 8, 11 with struck 3, 5, 6, then "…". No 374, 375 or block of 15.
+
+## As built
+Scenes follow the plan with these differences: sol1-answer shows two big tiles (`?` flips to 374, 375 struck) with ÷3/÷5 chips; sol2 has the 1…375 bar (175 skips grey, 200 said green) beside a Venn (3s / 5s / overlap 25 15s) and the equations; traps use one red card per choice with a struck header chip, ending on "Is it on the list?"; recap shows the 8-of-15 block then five hopping blocks. Thumb hook is **"Said or Dropped?"** (not "Skip, Skip, Say!": that repeats the title word "Skips").

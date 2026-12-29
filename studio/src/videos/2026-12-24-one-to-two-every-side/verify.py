@@ -105,4 +105,32 @@ P1 = [at(A, B, Fr(1, 3)), at(B, C, Fr(1, 3)), at(C, A, Fr(1, 3))]
 P2 = [at(A, B, Fr(1, 4)), at(B, C, Fr(1, 4)), at(C, A, Fr(1, 4))]
 assert P1[1] == (440, 760) and P1[0] == (320, Fr(1060, 3))
 for n, P in (('before', P0), ('exact', P1), ('variant exact', P2)): print(n, [tuple(round(float(x), 1) for x in p) for p in P])
+# the drawn figures, read from the scenes: ratios, areas of the drawn regions, and labels clear of the lines
+SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
+for k, c in (('PA', A), ('PB', B), ('PC', C)): assert f'const {k}: Pt = [{c[0]}, {c[1]}];' in SRC
+assert 'const T_EX = 1 / 3;' in SRC and 'const V_EX = 0.25;' in SRC
+assert 'D: lerp(PA, PB, t), E: lerp(PB, PC, t), F: lerp(PC, PA, t)' in SRC and 'A: [PA, D, F], B: [PB, E, D], C: [PC, F, E]' in SRC
+for name, t in (('Sol1b', 'T_EX'), ('Sol2', 'T_EX'), ('Traps', 'T_EX'), ('Recap', 'T_EX')):
+    assert f'<Fig t={{{t}}}' in SRC.split(f'const {name}: SceneComponent')[1].split('SceneComponent')[0], name
+
+
+def dist(p, a, b):
+    ax, ay, bx, by = map(float, (*a, *b)); k = max(0, min(1, ((p[0] - ax) * (bx - ax) + (p[1] - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
+    return ((p[0] - ax - k * (bx - ax)) ** 2 + (p[1] - ay - k * (by - ay)) ** 2) ** 0.5
+
+
+whole = area(A, B, C)
+for (D1, E1, F1), n, tot, cor, mid in ((P1, 2, 45, 10, 15), (P2, 3, 80, 15, 35)):
+    for a, d, b in ((A, D1, B), (B, E1, C), (C, F1, A)): assert (b[0] - d[0], b[1] - d[1]) == (n * (d[0] - a[0]), n * (d[1] - a[1]))
+    for T in ((A, D1, F1), (B, E1, D1), (C, F1, E1)): assert area(*T) * tot / whole == cor
+    assert area(D1, E1, F1) * tot / whole == mid
+D1, E1, F1 = P1
+assert area(A, B, F1) * 45 / whole == 30
+L = lambda i, j: (A[0] + (i * (B[0] - A[0]) + j * (C[0] - A[0])) / Fr(3), A[1] + (i * (B[1] - A[1]) + j * (C[1] - A[1])) / Fr(3))
+assert (L(1, 0), L(2, 1), L(0, 2)) == (D1, E1, F1)
+grid = [s for k in (1, 2) for s in ((L(k, 0), L(0, k)), (L(k, 0), L(k, 3 - k)), (L(0, k), L(3 - k, k)))]
+for i, j in ((Fr(1, 3), Fr(1, 3)), (Fr(7, 3), Fr(1, 3)), (Fr(1, 3), Fr(7, 3))):  # the "2" of each corner
+    assert min(dist([float(x) for x in L(i, j)], a, b) for a, b in grid + [(D1, E1), (E1, F1), (F1, D1), (A, B), (B, C), (C, A)]) > 40
+for a, d, b in ((B, D1, E1), (C, F1, E1)): assert area(a, d, (d[0] + b[0] - a[0], d[1] + b[1] - a[1]), b) * 45 / whole == 20  # box = 4 fives
+assert min(dist((500, 520), a, b) for a, b in ((D1, F1), (B, F1), (A, B))) > 60  # the "30" in ABF
 print('OK')

@@ -31,3 +31,9 @@ A 4 only the twos, the 3 forgotten · B 6 three choices of twos instead of four 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"24 Needs a Partner"**. Figure: card 24, a "?" card, an arrow to a sign "120". No m values, no count.
+
+## Build notes (as built)
+- intro/pause/thumb share the `Trio` figure: [24] [?] → [120]. **asked** shows m = 9 (hops of 9, then of 24) meeting at 72, ✗ not 120. **try1** adds the Trio under the choices.
+- **sol1-list**: eight pair cards (1 × 120 … 10 × 12), struck 7, 9, 11, faint 12 × 10; at "sixteen suspects" the pairs give way to the wall of 16 cards (no ordering animation). **sol1-test/answer** reuse the wall; the eight survivors light up one by one, then turn green (ticks); `[24][5]` boxes → `24 × 5 = 120`; "8 values" + "✓ C" at L4.
+- **sol2** three slots (twos / the 3 / the 5) with option chips; **traps** = one red card per trap (B: ghost 0 chip, E: wall of 16 + LCM(3, 24), A: twos chips + struck "the 3", D: ten boxes, eight filled); **variant-answer** slots twos / the 5 / the 7, then the six numbers.
+- After review: **sol1-test** keeps `120 = 24 × 5`; **sol2** shows `24 = 2 × 2 × 2 × 3` under the slots until L5; each **traps** card stays until the next choice's number is said.

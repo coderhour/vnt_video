@@ -65,4 +65,15 @@ assert ANS not in map(nearest, rulers), rulers
 # variant figure: 25 px per unit
 assert (60 + 7*25, 60 + 17*25, 24*25) == (235, 485, 600)
 assert set(map(nearest, rulers)) == {210}
+# as built: read the drawn coordinates from Composition.tsx; every label must match its line in the true-scale figures
+SRC = open(os.path.join(HERE, "Composition.tsx")).read()
+def nums(pat): return [int(v) for v in re.search(pat, SRC).groups()]
+dx0, dx1, dy0, dy1 = nums(r"D = T\(mix\((\d+), (\d+), m\), mix\((\d+), (\d+), m\)\)")
+assert ((dx0, dy0), (dx1, dy1)) == (D0, D) and "A = T(140, 700), B = T(770, 700)" in SRC
+vx0, vx1, vy0, vy1 = nums(r"dx = s \* mix\((\d+), (\d+), m\), dy = s \* mix\((\d+), (\d+), m\)")
+VA, VB, VD, VD0 = (0, 0), (17, 0), (vx1, vy1), (vx0, vy0)
+assert (d2(VA, VB), d2(VA, VD), d2(VB, VD)) == (17**2, 25**2, 26**2)
+vr = [vy0, 25*vy0/d2(VA, VD0)**.5, 26*vy0/d2(VB, VD0)**.5]                    # variant before the pause: every ruler is far from 24
+assert all(17*r < 0.92*408 for r in vr), vr
+assert "H1: P2 = [1010 + 5 * S, Y]" in SRC and "B2: P2 = [H2[0] + 16 * S, Y]" in SRC and "hh = 12 * S" in SRC
 print("OK", ANS)

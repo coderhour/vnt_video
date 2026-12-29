@@ -36,3 +36,9 @@ Not before variant-answer: 48, 40; 88 only on variant-answer L5.
 
 ## Thumb
 Chip "AMC 8 Practice"; hook **"No Twins Allowed"** (red "Allowed"). Figure: 235 on a green tile, 225 on a red tile with its twin 2s. No counts, no slots.
+
+## As built
+Same plan, with these differences: slots + tray (0-9, red bar = barred, green ring = allowed) are in every scene from `asked` on, `Case 1: 72` chip carries into sol1-five; sol2 L7 pill sits top-right
+(y 330); traps A shows the eight 5x0 numbers struck, 520 turns green; D shows slots with "anything" → "10 choices", `8 × 10 = 80`, `80 + 72 = 152`, 225 struck.
+traps L5 narration reworded: "if the middle digit could be anything in the second case" (both middle rules gone). Variant answer slots: first slot 4–9 (6) / 4 6 7 8 9 (5), tray bars 0-3.
+Tray bars follow the digit being counted; the note "not the first digit" sits right of the tray for the middle digit. No "AMC 8-style" / "Your turn!" chips; try1 and try2 show three empty slots.

@@ -33,3 +33,9 @@ Dots at 12 and 24, any divisor list or the word "divisor" before the pause; "3 v
 
 ## Thumb
 Hook "Blink Together Again?"; two lamps glowing, tags "12 s" and "? s", flag "36 s". No list of numbers, no dots at 12 and 24.
+
+## As built
+Own scenes (no parent code). Divisor chips sit in a fixed 9-slot row; sol1-test uses two time lines (green 12 s, violet n) plus the chip row; sol1-divisors draws four equal "n" arcs (jumps of 9, no dots) then pair arcs over the chips;
+sol2 uses prime tiles (copies of the two 3s slide to the n row); traps show only the chips each trap names; variant-answer reuses the time lines at T = 48 with dashed empty rings at 16 and 32.
+Thumb hook is "Flash Together Again?" (lamps, "12 s" / "? s", bar from now to 36 s).
+After review: sol2 shows "n = 3 × 3 × ?" and "1, 2, 4 divide 4"; both lights have a time line under their dots; variant-answer L3 shows the lines from its start ("no violet blink here"); trap chips are centred.

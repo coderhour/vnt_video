@@ -45,4 +45,10 @@ assert fewest_sure(V, ok) == 15 and biggest_fail(V, ok) == 14 == 11 + 3 and not 
 say('six cherry, eight lime, eleven lemon and three mint'); say('Twelve candies'); say('Fifteen candies')
 # recap rule: biggest group in full, one of every other group (every group has at least 2)
 for Q in product(range(2, 7), repeat=3): assert biggest_fail(Q, ok) == max(Q) + 2
+# pre-pause figures (asked hands: 2+2, 3+6, 4+1 candies) draw true counts: none equals the answer
+assert all(n != 12 for n in (2 + 2, 3 + 6, 4 + 1)) and 4 + 1 + 4 + 9 + 5 != 12
+# bags and rows drawn in Composition.tsx hold the question's counts (thumb: one of each flavor is outside the bag)
+SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
+for name, n in (('BAG3', L), ('BAG4', V), ('BAGT', tuple(c - 1 for c in L))): assert f'const {name} = mkPts({list(n)},' in SRC, name
+assert 'items={rep(LE, 9, wd(scene, 1' in SRC  # recap: the biggest group in full
 print('ok: 12 (D), variant 15')

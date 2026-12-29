@@ -35,3 +35,10 @@ Friend colours for the four parts: green, violet, amber, blue. Friends have no n
 
 ## Thumb
 Loose pile of 9 star stickers and four empty friend cards with "?". No row, no dividers. Hook: **"One for Everyone?"**. Never 56.
+
+## As built
+Stickers are pink star discs (all identical), friends green / violet / orange / blue. Differences from the plan: sol1-row L3 dividers use the example cut 2|3|1|3 with a
+"parts: N" counter, and the stickers are recoloured divider by divider; L4 shows a violet divider in a gap, then the red end divider and "Friend 1: 0"; L5 "8 gaps" sits above
+the row and stays into L6; L6 two red dividers in gap 2 ("empty part"), then three separate ones. sol2-list L1: "? + ? + ? + ? = 9" beside the empty list.
+sol1-count: `336 / 6` sits right of the two product rows; choice row appears at L4. sol2-orders: 12-ways tags beside the four lists with a pair, equations in a right panel.
+Traps: one card per choice, each held until the next choice's number is spoken (A: 8 gap numbers; C: 4 dividers, 5 coloured parts; D: 3 ringed stickers, gaps numbered; E: friend cards 4, 0, 5, 0). Recap: brackets with "at least 1".

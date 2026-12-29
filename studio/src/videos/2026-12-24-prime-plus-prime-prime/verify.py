@@ -22,6 +22,8 @@ assert fail == [24, 36, 48, 54, 66, 78] and len(work) == 7
 assert [(m - 1, m + 1) for m in work] == T[1:]
 assert [n for m in fail for n in (m - 1, m + 1) if not prime(n)] == [25, 35, 49, 55, 65, 77]
 assert all((b + 1) % 6 == 0 for b in range(5, 5000) if prime(b) and prime(b + 2))
+# example rows of three in a row on screen (sol2)
+assert all(sum(n % 3 == 0 for n in row) == 1 for row in ([7, 8, 9], [11, 12, 13]))
 # traps
 assert ans - 1 == C[1] and [c for _, _, c in G][-2:] == [61, 73] and ans - 2 == C[0]
 assert 77 == 7 * 11 and prime(79) and 57 == 3 * 19 and prime(59) and ans + 1 == C[3] and ans + 2 == C[4]

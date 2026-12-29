@@ -27,3 +27,7 @@ A 15 = six powers, not seven · C 22 = the 21 results plus 0 (a = b) · D 36 = 6
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"All Different?"** (last word red). Two tiles `2^a` and `2^b` with a minus sign, "= ?". No list, no binary, no count.
+
+## As built
+Choices are lettered chips (A 15 … E 42). `asked` and the pause card show the question, the chips and the power tiles. sol1-list: rows 2…64 with counters; sol2 L1 highlights 8 and 32 (bigger one "first"). Traps are one red card per choice (D and C keep the grid / sum across two lines). variant-answer shows counters 1–4 with the sum. Recap: three tags beside the 21-cell staircase.
+After review: both tables have a header row with the power taken away (− 1, − 2, − 4 …); sol1-list L1 shows the seven power tiles, sol1-repeats L1 an "any repeats?" pill; row 8 stays under the sum until the 21; sol2 L4–L5 show the place values 32 … 1 under 111100.

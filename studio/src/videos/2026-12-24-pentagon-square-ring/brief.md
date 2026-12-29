@@ -36,3 +36,12 @@ The gap highlighted (sol1-corner L1), 72 (sol1-gap L3), 54 (sol1-base L3), 144 e
 
 ## Thumb
 Hook "Find This Corner" + Figure P with one big "?" at an outer corner. No degrees, no shaded gap.
+
+## As built (Composition.tsx)
+- Own geometry (`geom(n, side, cx, cy)`, true to scale); no parent scenes. Question/asked/pause: card + choices (3+2 rows) left, figure right (pause: small figure + countdown at x 1640).
+- Solution 1 uses the Close-up (corner P0 at (420,470), side 308 px) from sol1-gap on; sol1-corner and sol2 use the whole figure on the left. All equations are text rows on the right (x centre 1390), unicode signs, 66 px.
+- `traps` is ONE scene (6 lines, one red card at x 900–1860): A (L1), C (L2–3), B (L4), E (L5), L6 wrong corner 72 vs outer corner 54. Hexagon: side 150 px, 12-gon, answer 150°.
+- Sol2: 72° turn (violet marked square + dashed ghost), left-right flip, swap dots on the bottom square, 10 equal arcs, 7 diagonals / 8 tinted triangles from one outer corner, 8×180=1440, 1440÷10=144.
+- Thumb: "Find This Corner" + figure with a red "?" in the bottom square at its outer corner.
+- After review: "Work it out, don't measure!" above the figure before both pauses (the figure must stay true, so no "not drawn to scale"). Choices B and E share one trap card; the 72 is
+  cut into two 36s. The variant answer uses the close-up of the hexagon's corner (HU) from L2 on; the variant card shows both sentences from the start. The flip is about the vertical axis.

@@ -38,3 +38,8 @@ woman = orange `#ff9f1c` with a small "W". A couple = a bracket under its two ch
 
 ## Thumb
 Hook "Don't Seat Him There!"; the 8-chair row with only two men seated apart, the other tokens waiting, a red-crossed M M pictogram. No full valid row, no number of patterns.
+
+## As built
+Persons are blue "M" / orange "W" tokens with a couple ring colour (letters on tokens >= 96 px, so in every scene with people; the small pattern dots are solid = man, hollow = woman). sol1-rule shows the two joined-block demos
+side by side, both held while the woman-first chain appears under them, and the two "same way" groups. sol2 men step through the five sets (mini rows unlabelled), women drop in at L5.
+Traps: 4 cards (24, 48, 96, 384); the 384 card shows the 16 direction rows (11 red with MM marked, 5 green). Variant answer: 6 mini rows, then 6 × 120 = 720.

@@ -38,3 +38,13 @@ The bank SVG is to scale: don't use it before the pause.
 - A 14: not doubled (bank note). E 32: the two fractions swapped. D 30: D at the midpoint of BC. B 24: all four sides taken as 6.
 
 **Thumb:** chip "AMC 8 Practice", hook "How far around?" (last word red), off-scale figure with 12, 18, 5, 10, AFDE shaded. No lengths inside.
+
+## As built (differences from the plan above)
+- Question / asked scenes: question card + choices (letter + value chips) on the right, figure left; givens 12, 18 beside AB, AC and 5, 10 below the base. "Not drawn to scale" from question:2 on, in every off-scale scene.
+- Pause (try1): full-width question card, choices in the top band, figure at scale 0.66 (labels rendered at 58 px), countdown ring right, above the caption; figure scale is now 0.64.
+- sol1 is one component: line 0 D slides from the off-scale spot to the true figure (1/3), chevrons, then equal-side ticks; arcs and ghost copies for EDC (pivot C, 2/3) and FBD (pivot B, 1/3).
+- sol2: D slides along BC (kf keyframes), a graph on the right (24 at B, 36 at C, +4 at 1/3); E and F names are hidden while sliding.
+- traps: four red cards (14, 32, 30, 24) with the wrong value struck, plus the green tip about triangle EDC between 32 and 30; the 30 card slides D to the midpoint (labels 6 and 9).
+- variant / try2 / variant-sol: off-scale variant figure (p = 0.6), true figure at p = 0.4 for the answer. try2 has no choices.
+- recap: EDC copy, 2/3 on the base then on AB, D slides to a new spot and a dot walks around AFDE before the sign-off.
+- After review: in sol2:3 D returns to B and climbs to C (the graph line grows from 24 to 36), then slides back to 1/3. Card 32 has the note first and its two equations below; card 24 is one line. The variant's scale note starts with BD = 4.

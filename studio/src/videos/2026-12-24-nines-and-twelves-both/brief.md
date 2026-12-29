@@ -21,7 +21,8 @@ Colours: nines (trays) violet #7b61ff, twelves (cartons) blue #3c83f6, passes bo
 - sol1-step: :0 arc from 31 to "?"; :1 "multiple of 12 and of 9"; :2 12 red, 24 red, 36 = 3 x 12 = 4 x 9 green; :3 31, 67, 103, ... with "+36".
 - sol1-count: :0 13 x 36 = 468; :1 468 + 31 = 499 green; :2 535 red, past the end mark 500; :3 "1 + 13 = ?"; :4 REVEAL 14, badge B, chime.
 - sol2: :0 five eggs in another colour drop on the pile; :1 4 + 5 = 9 full tray, 7 + 5 = 12 full carton; :2 "n + 5 = multiple of 36"; :3 "n + 5 is at most 505"; :4 14 x 36 = 504 tick, 540 red; :5 36 - 5 = 31, ..., 504 - 5 = 499, "14"; :6 "When?" card.
-- traps: :0 A, 499 greyed, then 13 hops with the start dot greyed; :1 C, 535 past the end mark; :2 D, hops of 18 from 31 to 499; :3 18 = 2 x 9, 49 = 4 x 12 + 1 red; :4 E, 500 cut in twelves, 41 full; :5 7 and 19 with a red nine test.
+(Built: sol2 keeps the pile "n" top left, 4 + 5 and 7 + 5 egg rows; then "n + 5 is a multiple of 36", n ≤ 500, n + 5 ≤ 505, 14 × 36 = 504, 504 + 36 = 540 > 505 red all stay until :6; 36 − 5 = 31, …, 504 − 5 = 499 and "14 numbers" stay under the :6 card. Each trap stays until the next choice's number is spoken. The try1 card also shows the pile, trays and cartons.)
+- traps: :0 A, 499 greyed, then 13 steps with the start dot greyed; :1 C, 535 past the end mark; :2 D, hops of 18 from 31 to 499; :3 18 = 2 x 9, 49 = 4 x 12 + 1 red; :4 E, 500 cut in twelves, 41 full; :5 7 and 19 with a red nine test.
 - variant: :0 "1 to 150"; :1 both remainders. No choices.
 - variant-answer: :0 7 red, 16 green; :1 "+18", 18 = 2 x 9 = 3 x 6; :2 7 x 18 = 126, + 16 = 142; :3 160 red, "1 + 7 = ?"; :4 REVEAL 8, chime.
 - recap: :0 card "first number, then the step"; :1 card "count the start"; :2 SignOff "See you next time!".

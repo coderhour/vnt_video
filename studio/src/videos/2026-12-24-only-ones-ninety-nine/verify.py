@@ -38,3 +38,8 @@ w = next(k for k in range(1, 99) if rep(k) % 33 == 0); assert w == 6 and rep(6) 
 assert all((rep(k) % 3 == 0) == (k % 3 == 0) for k in range(1, 100)) and rep(3) % 33
 has('variant-answer', f'{say(w)} ones in a row', say(3367))
 print('OK', n, w)
+# counts drawn on screen (Composition.tsx)
+SRC = open(D + '/Composition.tsx').read()
+assert sorted({len(m) for m in re.findall(r'(?<!\d)1{5,}(?!\d)', SRC)}) == [w, n]  # the two long rows: 6 and 18 ones
+assert len(re.findall(r"\['11', '22', '33', '44', '55', '66', '77', '89'\]", SRC)) == 1 and int('1122334455667789') * 99 == rep(n)
+print('screen counts OK')

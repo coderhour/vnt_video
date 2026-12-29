@@ -43,3 +43,10 @@ Choices, in order: (A) 72 (B) 78 (C) 96 (D) 102 (E) 114
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Two Picky Letters". Figure: five blank spots, a no-entry sign with A over the first and one with B over the last, tiles C D E below. No circles, no numbers.
+
+## As built (Composition.tsx)
+- Tiles 130 px in 160 px spots; no-entry signs sit above the first/last spot (question, asked, variant); A green, B violet (variant: M green, H violet, A and T grey).
+- sol1-groups / sol1-overlap / variant-answer: row on top, equations in the left column, a box at the right (980-1860 x 560-835): "120 rows" / "24 rows", the A-first and B-last circles come in apart (24 each), slide together on "Careful" and the lens holds the 6 (2 in the variant). The final sum and the answer ring replace everything on the last two lines.
+- sol2: spot 0 cycles B, C, D, E; case cards under the row; minis (A B D E, B crossed) for the last spot; `6 ways` above the middle bracket.
+- traps: card shows only the value with a red cross (no choice letters); L1 / L3 / L4 Venn with the part taken away in red, L2 row C A D E B with B ringed, L5 row with one cross.
+- recap: circles turn red and stay, the box outside them turns green (good rows); the lens is dark red (taken twice), then the same red as the circles (once).

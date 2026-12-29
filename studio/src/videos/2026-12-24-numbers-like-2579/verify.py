@@ -48,4 +48,11 @@ assert v == comb(9, 2) == 9 * 8 // 2 == 36
 says('variant-answer', 72, v)
 pre = ' '.join(SC[k] for k in ('intro', 'asked', 'try1', 'sets'))
 assert W(ans) not in pre and W(v) not in ' '.join(SC[k] for k in SC if k != 'variant-answer')
+# scenes: every fixed flag stands at the height of its digit; every trail climbs; the variant's ? flags sit on no digit's rung
+import re
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
+fl = re.findall(r"flagEl\(f, '\w+', g, \d, (\d), [\w-]+, \{ text: '(\d)'", src)
+assert len(fl) == 4 and all(a == b for a, b in fl), fl
+QH = [float(x) for x in re.search(r'const QH = \[(.*?)\]', src)[1].split(',')]
+assert len(QH) == 7 and QH == sorted(set(QH)) and not any(h.is_integer() for h in QH)
 print('OK', ans, v)

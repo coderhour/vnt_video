@@ -31,3 +31,10 @@ D 36: the smallest n itself; a square has an odd count (one divisor pairs with i
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Now Square It!"**. Figure: tile `n: 9` with arrow to `n²: ?`. Not the parent's 15-cell grid, no 5 × 5 grid, no 25, no 81.
+
+## As built (Composition.tsx)
+- sol1-exponents: L2 `(a+1)×(b+1)=9`; L3 `9 = 1×9` dimmed + "a prime is missing", `9 = 3×3 ✓`; L4 `a = 2`, `b = 2` rows.
+- sol1-square: one 5×5 `DGrid` (p/q headers) whose first 3×3 shows from L1 ("divisors of n"), rows/cols 3-4 + "divisors of n²" appear at L5; `4+1=5` twice side by side; B ticks at L5.
+- sol2: L1-L2 rows stay to the end; L3 log-scale number line (4↔324 outer arc, 27↔48 inner arc, mirror at 36); L4-5 chips 1…27 in two rows; L6 red `32 = 2⁵ ✕` + "only four 2s"; L7 `12 + 12 + 1 = 25` stays through L8; L8 "When to use it" pill.
+- traps: four cards (18, 81, 27, 36) in a 2×2, strip chips under them at L4. Pause cards show the n / n² tiles as the figure.
+- After review: the recap chain stays on screen through L2 with the rule card under it; the sol2 number line says "not to scale"; captions write powers above 3 in words ("p to the 4th").

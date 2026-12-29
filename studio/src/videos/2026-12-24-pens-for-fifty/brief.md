@@ -15,7 +15,7 @@ Before the pause: one pen with a "$1.20" tag, a $50 note and the sign "$1 off ev
 
 ## Scenes
 - intro:0 the note and a stack of flags. question:1 pen "$1.20"; :2 the sign; :3 "most pens with $50?"; :4 choices.
-- asked:0 "$18 of pens → $1 off"; :1 receipt appears, "tag total" row glows. try1 pause card.
+- asked:0 "$18 of pens = one full $10 + $8 → $1 off" (stays up); :1 receipt appears, "tag total" row glows. try1 pause card.
 - sol1-tag:0 marker at 50; :1 five flags, receipt discount row "-$5", "Jay pays" row still blank; :2 "$5 left", then marker slides 50 → 55; :3 receipt 55 - 5 = 50, tick; :4 stretch 55 to 60 turns red; :5 receipt 60 - 6 = 54, red; :6 "tag total ≤ $55".
 - sol1-pens:0 four packs of ten, 4 x $12 = $48; :1 55 - 48 = 7; :2 five single pens, $6, "$1 left"; :3 "40 + 5 = ?"; :4 reveal; :5 badge C.
 - sol2:0 receipt 41 pens, $49.20; :1 -$4, "left $4.80"; :2 four pens fly in, 4 x $1.20 = $4.80; :3 receipt $54 - $5 = $49; :4 pen 46 tried: $55.20 - $5 = $50.20, red; :5 one pen "+$1.20" against "-$1 at most", the bill arrow points up; :6 45, tick; :7 tip card.
@@ -28,3 +28,12 @@ Before the pause: one pen with a "$1.20" tag, a $50 note and the sign "$1 off ev
 - A 41: no discount. B 44: 41 pens, then only the $4 off is spent (3 pens). D 46: 10% off every pen ($1.08 each). E 50: $1 a pen.
 
 **Thumb:** chip "AMC 8 Practice", hook "Spend it all?" (last word red); the $50 note, one pen "$1.20", the sign "$1 off every full $10". No receipt, no pen count.
+
+## As built
+- Receipt (tag total / discount / Jay pays) on the right in sol1-tag, sol2, variant-answer; the tag-total number line (18 px per dollar, ticks 0-60 / 0-20-40-60) with a green flag per full ten (twenty in the variant) and a moving pin.
+- Before the pause: the question, the choices and three tiles (pen with "$1.20", "$1 off every full $10", the $50 note); no number line, no pen pile.
+- sol1-pens: four packs of ten, then five single pens ($6), "$1 left", a dashed pen with a red X; "40 + 5 = ?" becomes 45; badge C + choice row at :5.
+- sol2: "41 pens" chip, "$4.80 left", four pens flying in, a dashed "+1 pen", an up arrow beside the bill, tip card at :7.
+- traps: four red cards in a 2x2 grid (A, B, D, E) that all stay up, so every result stays on screen; D's "10% off every pen" is struck at "only full tens count".
+- variant-answer: pairs of markers ($3 each, 18 pills), "2 x 18 = ?" becomes 36 with a badge.
+- narration.json holds: sol1-tag 1.1 s, traps 1.6 s (so the last result stays >= 2 s). Reworded for the voice check: "one dollar twenty cents", "one dollar fifty cents", "forty-nine dollars, twenty cents".

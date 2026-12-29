@@ -33,3 +33,7 @@ A works, not longest. B 7 and D 9 are odd and don't divide 100. E 10 needs an ev
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Room for More?" (last word red). A big "100" over a row of blank tiles running off the edge. No numbers on tiles, no countable row.
+
+## As built
+Scene order follows narration.json (intro, question, asked, try1, middle, pairs, stairs, traps, variant, try2, variant-answer, recap). Copied `parts.tsx` from 2026-11-17-consecutive-sum-150 (Strip got `red`/`redAt`, Stairs `all`, labels ≥ 48 px); new Composition. Pairs L1-L3 show only the 3 outer tiles each side with "…" (no countable row), odd/even are printed inside the tiles; the reveal row "→ 8 numbers" and the answer badge + chime come at the end of "Eight numbers! Choice C." Stairs: columns drop away as 12, 11, 10, 9 steps are tried, then 8 steps with 8 lift layers labelled 9…16; table "steps | leaves" on the right. Thumb: "Room for More?" + green 100 over blank tiles running off the edge.
+Changed in review: intro and thumb rows end in "…" inside the frame (nothing runs off the edge); middle L6 shows 100/25 = 4; the pairs table shows 100 ÷ 25 and 100 ÷ 5; the stairs table is "steps | hold | leaves" and the column labels follow the lifts; results are held into the next line (traps switch on "D" and "would").

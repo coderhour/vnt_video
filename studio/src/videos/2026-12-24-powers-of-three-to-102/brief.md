@@ -30,3 +30,12 @@ Hook "102 Powers, ÷ 10" with the tile strip 3¹, 3², 3³, …, 3¹⁰². No on
 - Numbers at least 48 px, one step per row, no chained equations. Trap cards red `#ef4343`, correct green `#21c45d`.
 - Full prompt + choice row on screen by about 8 s and kept through `try1` (countdown 5 s). `try2`: only the variant question, countdown 5 s.
 - Reveal chimes land at the END of the reveal line. `recap` last line = `<SignOff>` with that line's last sentence.
+
+## As built (Composition.tsx)
+- All scenes written fresh (the parent's partner-pair scenes did not fit); only the stock card/chip/row helpers were reused.
+- question / asked / try1 / variant / try2 share one compact `QCard` (full prompt visible from the scene start, marks sweep as spoken); choices row under it; in question the tile strip builds below the choices as the sum is read.
+- asked: the tile strip (no badges) sits at y 700 from frame 0 so the figure is always on screen; the "remainder" text is right of the choices, the L1 dots (47 = four rows of 10 + 7) and "47 leaves 7" between the two.
+- sol1 L2 shows an abstract "ones place" picture (boxes, no digits) before the cycle is named. The 3, 9, 7, 1 badges and the x3 loop appear only when spoken.
+- sol1-answer / variant-answer use a strip of 102 (75) small bars coloured by cycle position once bracketed; the last two (three) bars are outlined, then shown as big tiles with badges.
+- traps: four panels under red chips; each panel stays until the next choice's number is spoken, so the card is never empty (A opens on the 102 bars and the tiles 3¹⁰¹, 3¹⁰²); chip strikes land on the reason being said. E shows 12 dots with the ten still boxed.
+- Thumb: "102 / Powers / ÷ 10" with a column of tiles 3¹, 3², 3³, ⋮, 3¹⁰².

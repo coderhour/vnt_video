@@ -24,3 +24,7 @@ assert all(d(m*m)%2==1 for m in range(1,2000))
 W=hits(14); assert {d(n*n) for n in W}=={39} and exps(14)=={(1,6)} and 14==2*7==1*14
 assert (2*1,2*6)==(2,12) and (2+1,12+1)==(3,13) and 3*13==39 and W[0]==192
 print('OK',25,39,H[:4],W[:3])
+# sol2 number line: both example pairs are real divisor pairs of 36^2, mirrored about 36
+assert all(x in divisors(1296) and 1296//x in divisors(1296) for x in (4, 27)) and 4*324==27*48==1296 and 36*36==1296
+import math
+assert abs(math.log(324/36)-math.log(36/4))<1e-12 and abs(math.log(48/36)-math.log(36/27))<1e-12

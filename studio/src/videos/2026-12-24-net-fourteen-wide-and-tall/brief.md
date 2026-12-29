@@ -38,3 +38,6 @@ w violet #7b61ff, h green #0cc281, the 6 in dark grey, on every edge that carrie
 
 ## Thumb
 Hook "Fold It Up"; chip "AMC 8 Practice"; the off-scale net with 14, 14 and 6. No w or h, no box with edge lengths.
+
+## As built
+Net drawn at 0.9 of the px above (NX 100, NY 240); sol1-names also shows the belt end-on (w x h rectangle); sol1-answer and variant-answer use an oblique 3D box (bottom layer green, top grid, layer lines); sol2 table is plain text (2½, 3½), sorted 48..96; traps use a true-scale net (34 px/cm) plus a card; the "not drawn to scale" tag sits right of the 6 from question:2 on; w and h labels sit beside the right edge of each column rectangle; intro and question show a box with the drawn net's proportions; w = 4 / h = 3 carried into the next scene so results stay on screen.

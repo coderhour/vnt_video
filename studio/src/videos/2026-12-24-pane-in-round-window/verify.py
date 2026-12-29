@@ -34,4 +34,8 @@ a, b = 450, 414
 s = 1 / math.sqrt(1 / (4 * a * a) + 1 / (b * b)); meas = (s * 5 / a) ** 2
 assert abs(s - 376.1) < .1 and min(C, key=lambda c: abs(c - meas)) == 16
 assert abs((s * 20 / a) ** 2 - 320) > 30
+# drawn figures (Fig in Composition.tsx): the pane is square and its top corners lie on the arc, within 0.5 px
+for hw, sh, ry in ((188, 376, 414), (201.25, 402.5, 450)):  # off-scale (t = 0), true scale (t = 1)
+    assert sh == 2 * hw and abs(ry * math.sqrt(1 - (hw / 450) ** 2) - sh) < .5
+assert abs(402.5 - 90 * x) < .1                         # true scale: 90 px per dm
 print("all checks pass: 20 (C); variant 320; ruler", round(meas, 1))

@@ -38,3 +38,9 @@ Bag plus round marbles with a letter on each: red #ef4343 (R), blue #3b82f6 (B),
 Hook "One of Each?". Bag, and three empty rings in red, blue and green with a "?" in the middle one. No numbers.
 
 Title: `Red, Blue and Green in 3 Draws? | AMC 8 Probability`
+
+## As built (Composition.tsx, after review)
+- Every marble carries its letter (R/B/G) at >= 48 px, in the bags (scale 0.93-1), order lists, columns and rings. The 12 numbered marbles have "red / blue / green" under them. Bag on the left, card and choices to its right (question, asked, both pause cards).
+- Sol 2 L7: the tops swap neighbour by neighbour, the one moving right hops over the other; ends on 3 · 4 · 5.
+- Traps: C = `5/24 = (6×3×4×5)/(12×12×12)`, "6 orders, 3 × 4 × 5 ways each", 11 marbles in the bag and one red outside, the arrow back struck; E = pills, `1+4+10=15` with "all 3 reds / leave out 1 of 4 / 5×4×3÷6", bars 15 / 145 / 60 with `220 − 15 − 60 = 145`; B = `1/11 = 20/220`, 4 × 5 tick grid for one red, then three reds `20×3=60`.
+- Last recap line reworded to "pick one marble at a time" (the voice said "drawer by drawer").

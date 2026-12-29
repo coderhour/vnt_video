@@ -57,4 +57,25 @@ v = F(len(vg), len(VS)); assert v == F(9, 35) and v not in C
 said("variant-answer", W(210), W(35) + " sets", "is nine good sets", fr(v) + "!")
 assert 1 + 4 + 4 > 7  # variant: gap four is too big
 assert 4 * 7 == 28
+# what the scenes draw: every good trio has its mean, the other sets don't, and each ball sits on its own number
+import re
+SRC = Path(__file__).with_name("Composition.tsx").read_text()
+mean_of = lambda s: [x for x in s if 2 * x == sum(s) - x]
+def check_line(name, N, hops, out):
+    x0, y, st, d = map(int, re.search(rf"const {name}: NLg = {{ x0: (\d+), y: (\d+), st: (\d+), d: (\d+) }}", SRC).groups())
+    xs = {n: x0 + (n - 1) * st for n in range(1, 2 * N)}
+    assert st > d and xs[out] + 165 <= 1880                       # balls and the "not on the list" label clear each other and the edge
+    drawn = [(p, p + g, p + 2 * g) for g, last in hops.items() for p in range(1, last + 1)]
+    all_ = list(combinations(range(1, N + 1), 3))
+    assert len(set(drawn)) == len(drawn) and all(max(t) <= N and mean_of(t) == [t[1]] for t in drawn)
+    assert all(xs[t[1]] - xs[t[0]] == xs[t[2]] - xs[t[1]] for t in drawn)   # the two arcs are equally wide
+    assert all(not mean_of(t) for t in set(all_) - set(drawn))
+    g = (out - 1) // 2
+    assert g == max(hops) + 1 and out == 1 + 2 * g > N and f"<TooBig L={{{name}}} g={{{g}}}" in SRC   # first gap that falls off
+    return len(drawn), len(all_)
+for a, b in ((1, 7), (1, 5)): assert f"stepKeys({a}, {b}, l" in SRC
+for g, b in ((1, 5), (2, 3)): assert f"const g{g} = stepKeys(1, {b}," in SRC
+assert "const p = Math.round(pAt(keys, f))" in SRC and "x={xs[i]} y={L.y} d={L.d} label={p + i * g}" in SRC and "nx(L, p + i * g)" in SRC
+assert check_line("LC", 9, {1: 7, 2: 5, 3: 3, 4: 1}, 11) == (16, 84)
+assert check_line("LV", 7, {1: 5, 2: 3, 3: 1}, 9) == (9, 35)
 print("OK: 4/21 (B), variant 9/35")

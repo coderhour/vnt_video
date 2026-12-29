@@ -82,4 +82,11 @@ assert E == (630, 240) and [round(float(v), 1) for v in X] == [694.4, 379.2] and
 assert px(180) == ((700, 240), (736, 348), F(2, 5))
 E, X, r = px(300)
 assert E == (580, 240) and [round(float(v), 1) for v in X] == [668.2, 398.8] and 35 < float(100 * r) < 36
+# solution 2 draws a flatter rectangle, so B's distance to AC stays clear of BF; still a true figure
+A, B, C, D, E = (160, 690), (880, 690), (880, 330), (160, 330), (520, 330)
+X = meet(B, E, A, C)
+assert X == (640, 450) and area(A, B, X) / area(A, B, C, D) == F(1, 3)
+for p, foot in [(B, (736, 402)), (D, (304, 618))]:              # feet of the perpendiculars: on AC, square, equally far
+    assert area(A, C, foot) == 0 and (foot[0] - p[0]) * (C[0] - A[0]) + (foot[1] - p[1]) * (C[1] - A[1]) == 0
+    assert (foot[0] - p[0]) ** 2 + (foot[1] - p[1]) ** 2 == 144 ** 2 + 288 ** 2
 print("ok: 16 (B), variant 40")

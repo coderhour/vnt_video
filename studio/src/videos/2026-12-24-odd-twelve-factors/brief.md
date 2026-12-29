@@ -39,3 +39,14 @@ The word on screen is "factors", never "divisors".
 - D 675: right count (shape 4 x 3), but not the smallest. Extra: 60 has 12 factors, but it is even.
 
 **Thumb:** chip "AMC 8 Practice", hook "Odd, but how small?" (last word red), a "?" box with a ring of twelve "?" chips; no primes, no choices, no 60.
+
+## As built (code layout)
+Files: `Composition.tsx` (SCENES, Thumb), `parts.tsx` (words.json timing `wf`/`lend`, shared pieces), `s1.tsx`, `s2.tsx`.
+- intro: two rings side by side (60 with its twelve factor chips; "?" tile tagged "odd" with twelve dashed empty chips).
+- sol1-recipe: "3 x 2" shows at "three", "= 6" at "six"; exponent digits 0, 1, 2 under the threes, "in / out" under the 5; "2 + 1 = 3", "1 + 1 = 2" at "add one".
+- sol2: choice A's table (4 pairs, 15 x 15 "counts once", 7/11/13 crossed, "4 pairs + 1 = 9", "9 factors") then choice B's (6 pairs, 11/13/17 crossed, 19 x 19 > 315 "stop"); :6 shows "A ✗ → B ✓".
+- sol1-recipe:0 counts 1 to 14 one by one until "using". sol1-build: the 2 tile is struck at "no twos" and stays by 3, 5, 7; from :1 the shape in work is bright, the others dim.
+- traps: chips A, C, E are struck when the count is said to be wrong, D not (right count, too big); a chip and its working leave together 24 frames into the next line, then the next chip comes.
+- variant-answer:3 shows "3 different primes" until 3 x 5 x 7 is said.
+- recap: 12 = 3 x 2 x 2 with tiles 3, 5, 7 under it; the sign-off card starts just before "Happy hunting".
+- Thumb: "Odd, but / how small?" on 2 lines, "?" box with a ring of twelve "?" chips.

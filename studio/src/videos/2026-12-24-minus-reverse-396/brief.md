@@ -32,3 +32,6 @@ A 40: if one pair was missed, 4 × 10. B 45: middle digit 0 left out (bank note)
 
 ## Thumb
 Hook "Flip And Shrink". Tiles `□□□` over their mirror image with a "− 396" arrow. No digits in the tiles; differs from the 594 thumb (mirror stacked top/bottom, not an equation row).
+
+## As built
+Composition.tsx is built from scratch (the 594 twin had none): digit tiles `Tile`/`Row3`, pair cards `PCard`. Differences from the plan: traps run B, E, A, D (spoken order) as four cards; sol2 shows the carry as a "carry 1" chip over the receiving column; the pause cards show the question + choices (try1) or the variant tiles (try2); `sol1-place` got `"hold": 1.2` so `x - z = 4` stays up >= 2 s; line "The middle digit cancelled…" reworded to "dropped out" (TTS heard "canceled"). After review: the ten middle digits 0-9 stand as small tiles (no spinning tile), `x - z = 4` stays on screen in sol1-count, sol2 opens with the C 50 chip and `N - reverse = 396` turning into `reverse + 396 = N`, and the variant chip says "How many 3-digit N?".

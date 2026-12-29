@@ -93,4 +93,23 @@ said(f"Choice A, {w(ch[0])}, doesn't fit. with {w(green)} and {w(abe)}, the tria
 # variant
 m = 9; A, B, C, D, E, X = solve(m); v = ang(A, X, B); assert near(v, 40) and v not in ch and near(ang(B, A, D), ang(C, B, E)) and near(ang(X, A, B) + ang(A, B, X), corner(m))
 said(f"{w(m-2)} triangles hold {w((m-2)*180)} degrees. {w(m)} corners share it: {w(corner(m))} each", "variant-answer"); said(f"one whole corner: {w(corner(m))}. take {w(corner(m))} from {w(180)}. {w(v)} degrees!", "variant-answer")
+# the drawn figure (Composition.tsx): same formula as vk(), letters in order, every arc on the angle it stands for
+import re
+TSX = open(HERE + "/Composition.tsx").read()
+assert "(90 + 180 / g.n - (360 / g.n) * k) * Math.PI) / 180" in TSX and "const NM = 'ABCDEFGHIJ'" in TSX
+def drawn(n):
+    P = {c: (cos(math.radians(90 + 180 / n - 360 / n * k)), sin(math.radians(90 + 180 / n - 360 / n * k))) for k, c in enumerate("ABCDEFGHIJ"[:n])}
+    v = list(P.values())
+    assert all(v[k][0] * v[(k+1) % n][1] - v[k][1] * v[(k+1) % n][0] < 0 for k in range(n))  # y down: counterclockwise on screen, next letter = next corner
+    assert near(P["A"][1], P["B"][1]) and P["A"][0] < P["B"][0] and near(P["A"][1], max(p[1] for p in v))  # AB is the bottom side
+    P["X"] = cross(P["A"], P["D"], P["B"], P["E"])
+    return P
+ARCS = re.findall(r"<(?:Arc|Square) V=\{(\S+?)\} P=\{(\S+?)\} Q=\{(\S+?)\}", TSX)
+names = [tuple({"C_": "C", "bx": "B"}.get(t, t.split(".")[-1]) for t in a) for a in ARCS if not any("vk" in t for t in a)]
+assert len(names) >= 25 and ("X", "A", "B") in names and not any(a[0] == "X" and {*a[1:]} != {"A", "B"} for a in names)
+for n in (8, 9):
+    P, g = drawn(n), 180 / n * 2
+    want = {"A:BD": g, "A:BX": g, "D:AC": g, "B:CE": g, "B:AC": corner(n), "C:BD": corner(n), "B:AE": corner(n) - g, "B:AX": corner(n) - g, "X:AB": {8: 45, 9: 40}[n]}
+    for V_, p, q in names: assert near(ang(P[p], P[V_], P[q]), want[V_ + ":" + "".join(sorted(p + q))]), (n, V_, p, q)
+drawn(10)
 print("all checks pass: answer", round(x), "variant", round(v))

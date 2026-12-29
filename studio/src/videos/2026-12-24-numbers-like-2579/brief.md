@@ -36,3 +36,13 @@ No bank figure. Nothing is measured, so nothing on screen can give the answer aw
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Always Going Up"**, figure: the trail with flags 2 5 7 9, then an empty trail with four ? flags. No answer, no choices, no count.
+
+## As built (Composition.tsx)
+- Trail = ground strip + faint mountain + 1-9 altitude ruler; a flag = pole + pennant carrying the digit (`flagEl`, `Trail`, `Flags`). Intro/variant use big trails, question/asked/try1/try2 small ones.
+- asked: the 7 flag of the 2579 ghost drops to 5 on "five five" (red, flat step marked ✗); a 0 flag at ground level on "zero", crossed out on "and it".
+- sets: digit strip 1-9 lights the picks 8 3 9 5 (tiles row), then the tiles re-sort to 3 5 8 9 and the flags are planted; chips "other orders step down" and "1 set = 1 number" (no ↓ tag).
+- count: four slots 9 8 7 6, rows `9×8×7×6=3024`, `4×3×2×1=24` (tiles shuffle through four orders), `3024÷24=?` → 126, badge, chip C green.
+- sol2 / sol2-rest: slots (second digit violet) + strip + table (2nd / 1st / pairs / total, rows for second digit 2 to 8, row 8 muted and struck); rest ends with the two-row sum (21+30+30 / +24+15+6 = 126), total column boxed, check card.
+- traps: one red card per choice (A three slots + 9×8×7÷6; D strip 0-9 then tiles 0358 = 358; B three slots + strip with 0; E tiles 3589 / 9853 and 126 + 126 = 252).
+- variant: seven dashed ? flags at uneven heights, no ruler and no rungs, so they can't be read as 1234567; variant-answer: strip with 3 and 7 left out as the example, 9×8=72, 72÷2=36.
+- Line reworded for the voice: traps:1 "lets zero in" → "allows a zero". Thumb hook "Always Going Up".

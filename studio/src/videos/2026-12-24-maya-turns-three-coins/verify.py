@@ -78,4 +78,13 @@ assert choices[4] == 10
 # variant
 assert bfs(14)[0] == 6 and 4 * 3 == 12 < 14 and 5 * 3 == 15 and 6 * 3 - 14 == 4
 vp = line("variant-answer", "Fourteen, eleven"); assert vp == [14, 11, 8, 5, 4, 3, 0] and ok(vp, 14)
+# coins drawn in sol2 (0-based, as in Composition.tsx): exactly three per move, head counts match the chain
+up = [1] * 10; drawn = [10]
+for mv in [(0, 1, 2), (3, 4, 5), (0, 6, 7), (0, 8, 9)]:
+    assert len(set(mv)) == 3
+    for i in mv: up[i] ^= 1
+    drawn.append(sum(up))
+assert drawn == path
+# tally boxes at the end of sol1-turns
+assert 3 + 9 * 1 == 4 * 3
 print("ok: 4 (B), variant 6")

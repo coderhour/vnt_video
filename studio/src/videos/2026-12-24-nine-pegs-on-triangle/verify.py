@@ -41,3 +41,14 @@ P,S,G,fl,on=count(3)
 assert len(P)==12 and 12*11*10//6==220==len(G) and [len(o) for o in on]==[10]*3 and 5*4*3//6==10 and len(fl)==30
 assert len(G)-len(fl)==190
 print('OK 72 (B), variant 190')
+# drawn pegs: corners read from Composition.tsx (figure and thumb); flat trios only along the three sides, 9 and 12 dots
+import re
+from pathlib import Path
+src=(Path(__file__).parent/'Composition.tsx').read_text()
+for pat in (r'const CORN: Pt\[\] = \[(.*)\];',r'const Q = mk\(2, \[(.*)\]\);'):
+    C=[tuple(map(F,q)) for q in re.findall(r'\[(\d+), (\d+)\]',re.search(pat,src).group(1))]   # dots() reads C
+    assert len(C)==3
+    for k,all3,flats in ((2,84,12),(3,220,30)):
+        P,S,G,fl,on=count(k)               # count() asserts every flat trio is on exactly one side
+        assert len(set(P))==3+3*k and len(G)==all3 and len(fl)==flats
+print('OK drawn pegs')

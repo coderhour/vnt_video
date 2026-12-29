@@ -24,9 +24,15 @@ Five equal seats, seat numbers 1–5 underneath. Median violet `#7b61ff`, mode g
 - **sol2**: choice column from the top. L2 bracket 10; L3 10 | 0 ✗; L4 6 | 4 ✗ "out of order"; L5 5 | 5 ✗ "tie"; L6 4 | 6 ✓; L7 pill "asks for the largest? test from the top".
 - **variant / try2**: card, five empty seats, "mean 16", "median 18", "only mode 21".
 - **variant-answer**: L1 `5 × 16 = 80`, 18, 21, 21 seated; L2 `18 + 21 + 21 = 60`, `80 − 60 = 20`; L3 10 | 10 red "tie"; L4 9 (and 11); L5 list with ticks.
-- **recap**: L1 "split what's left evenly"; L2 "one mode → watch for ties"; L3 `<SignOff text="Until next time!" />`.
+- **recap**: L1 "split what's left as evenly as the clues allow"; L2 "one mode → watch for ties"; L3 `<SignOff text="Until next time!" />`.
 ## Traps
 - C 5 (L1–2): 5, 5, 12, 14, 14 has two modes. E 10 (L3): the sum of the two smallest. D 6 (L4): the second number of the right list.
-- A 3 (L5): 3, 7, 12, 14, 14 is valid, not the largest (the bank's note says "does not follow"; it does fit).
+- A 3 (L5): 3, 7, 12, 14, 14 is valid, not the largest (the bank's note on A says the same; "does not follow" is its note on D).
 ## Thumb
 Hook **"Raise the Bottom!"** (red "Bottom!"). Five empty seats, seat 1 glowing with an up arrow, chips "mean 10", "median 12", "only mode 14". No number in a seat.
+
+## As built (Composition.tsx)
+Five-seat row copied from `2026-12-24-mode-twelve-only` (Seats, 190 px seats, no padlocks). Scenes: intro (crown on "only mode 14", amber up arrow on seat 1), question, asked (L3 tally: a tall "14" bar and a short "other" bar, not countable),
+try1, sol1-seats, sol1-share (12+14+14=40, 50−40=10, bracket "10" over seats 1–2, ten equal blocks cut 5|5 "tie" → 4|6, "below 5" tag, B ✓ + badge 4 at the end of L5, ticks on L6),
+sol2 (choice column E→A, tiles seat 1 | seat 2 per tested choice, ✗/✓ verdicts, pill on L7), traps (C 5, E 10 "4 + 6 = 10", D 6, A 3 valid), variant (mean 16, median 18, mode 21), try2, variant-answer (80, 60, 20, 10|10 tie, 9, 11 on "eleven"), recap.
+Thumb: "Raise the Bottom!", five empty seats, seat 1 amber "?" with an up arrow.

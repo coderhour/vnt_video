@@ -35,3 +35,11 @@ Lawn 1000 x 560 px, sides labelled 30 m and 20 m, one strip drawn 45 px wide, la
 - recap: L1 nested rectangles, no numbers. L2 one side with 1 m cut off each end, "- 2". L3 SignOff "Mow neatly!".
 ## Thumb
 Hook "How Many Laps?". Mower on the outer strip of a lawn, sides 30 and 20, ONE strip mowed. No nested laps, no 4, no 264.
+
+## As built (differs from the plan above)
+- question/asked/pause figures: 700x392 / 640x358 / 400x224 lawns (same 1.79 ratio, strip 31 / 29 / 18 px); the prompt card and choices are up from the scene start (frame 185, before 240).
+- sol1-left: dashed ghost of the whole lawn, a dashed halving line with two "300" labels (L2), then the four 1 m strips slide off (L4 left/right, L5 top/bottom).
+- sol2: the four rings are drawn on the 30 px/m lawn (long strips violet, short amber); a bar 0..600 with a line at 300 under the L6/L7 equations.
+- traps: A = bar 416 left of 600; B = lawn with the 100 m edge dashed, corner flash x2, "3 laps: 264 mowed"; D = ten lap dots, `10 ÷ 2 = 5`, then bars 96/88/80; E = six lap dots (4 green, 5-6 red).
+- reworded for the voice: sol2 L6 "Add the first three laps: ...", traps L4 "ten laps cover the whole lawn".
+- after review: "not to scale" under the pre-pause figures; trap B adds a red "3 laps: 300?" chip; trap D keeps `10 ÷ 2 = 5` beside the bars; variant-answer adds "after 4 laps".

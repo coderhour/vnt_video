@@ -22,7 +22,7 @@ Look: two detective "wanted" cards with "?" on them; factor tiles for the maths.
 - **try1**: pause card.
 - **sol1-gcf**: L0 cards read `g · x` and `g · y`. L1 note "x and y share no factor bigger than 1". L2 tile row `LCM = g · x · y`. L3 tile row `product = g · x · g · y`; the extra g glows. L4 `180 · g = 900`. L5 `900 ÷ 180 = 5`, `g = 5`.
 - **sol1-pairs**: L0 `5 · x · y = 180`, `xy = 36`. L1 five split chips 1·36, 2·18, 3·12, 4·9, 6·6. L2 strike 2·18, 3·12, 6·6 with the shared 2, 3, 6 in red. L3 1·36 → 5 and 180; 180 hits the "under 100" bar, strike. L4 4·9 → 20 and 45. L5 `20 + 45 = ?`. L6 `65` big, C ticked.
-- **sol2**: L0 chip "both are factors of 180". L1 `30 · 30 = 900`, "smaller ≤ 30". L2 `9 · 100 = 900` struck, "smaller ≥ 10". L3 table, column 1: 10, 12, 15, 18, 20, 30. L4 rows 12·75 and 18·50 struck. L5 rows 10·90 LCM 90, 15·60 LCM 60, 30·30 LCM 30 struck. L6 row 20·45 LCM 180 green. L7 table stays.
+- **sol2**: L0 chip "both are factors of 180". L1 `30 · 30 = 900`, "smaller ≤ 30". L2 `9 · 100 = 900` with a red cross (true equation, so not struck), "smaller ≥ 10". L3 table, column 1: 10, 12, 15, 18, 20, 30. L4 rows 12·75 and 18·50 struck. L5 rows 10·90 LCM 90, 15·60 LCM 60, 30·30 LCM 30 struck. L6 row 20·45 LCM 180 green. L7 table stays.
 - **traps** (red cards): L0 A 45 = larger number. L1 B `27 · 28 = 756`. L2 `756 < 900`. L3 D `180 + 5 = 185`. L4 E `180 + 45 = 225`.
 - **variant**: card "Product 720, LCM 120, both less than 100. Sum?". **try2**: pause.
 - **variant-answer**: L0 `720 ÷ 120 = 6`, `g = 6`. L1 `120 ÷ 6 = 20`, `xy = 20`. L2 chips 1·20, 2·10, 4·5; strike 2·10. L3 1·20 → 6 and 120, strike. L4 24 and 30, `24 + 30 = ?`. L5 `54` big.
@@ -33,3 +33,8 @@ A 45 only the larger number (bank note) | B 55 cannot reach product 900 (no natu
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Two Under 100"**. Figure: two "?" cards, chips "product 900", "LCM 180", "both < 100". No pairs, no 5, no sum.
+
+## As built
+Intro: two WANTED "?" cards, bar "under 100". Asked: question, choices, LCM line, two small cards + three clue chips + "sum = ?". sol1-pairs: split chips with strike, "under 100" bar with the 180 tile hitting it,
+badge 65 beside the `20 + 45 = ?` box and ✓ on C (choices row at the bottom). sol2: top rows for the bounds, then a 6-column table (smaller / partner / LCM) with red/green columns. traps: A as a wide card, B/D/E as three cards.
+Variant answer mirrors sol1-pairs (chips 1·20, 2·10, 4·5). Line 5 of sol2 was reworded for the voice check ("So all three are out!").

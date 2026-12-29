@@ -35,3 +35,8 @@ Prime balls: 2 blue, 3 violet, 5 orange, 7 green, 11 grey. Use \dfrac. No geomet
 ## Thumb
 Hook "What has to go?". Figure: tiles 1 to 9 scattered around an empty square frame with "?". No prime balls, 70, 72 or any choice.
 
+
+## As built
+- All scenes keyed to words.json (wf/sq helpers throw if a phrase is missing). Question card and choices are up from question frame ~30; asked and try1 show the prompt + choices.
+- sol1-even: 6 × 6 = (2·3) × (2·3), balls regroup by prime, then back into two green halves. sol1-cut: pairs ringed (blue 2s, green 3s ✓), the odd 2, the 5 and the 7 slide into the n tray.
+- sol2: pair cards 2 × 8 = 16 and 3 × 6 = 18 = 9 × 2, spares row 2, 5, 7. Traps cards use "left of 9!". Thumb hook "What has to go?".

@@ -47,4 +47,9 @@ said("variant", 2, 75)
 V = sum(2 ** k for k in range(1, 76)); v = cycle(2); vq, vr = divmod(75, len(v))
 said("variant-answer", 1, *[2 ** k for k in range(1, 6)], *v); assert sum(v) == 20; said("variant-answer", 2, 20)
 said("variant-answer", 3, vq, vq * 4, vr, *v[:vr]); said("variant-answer", 4, sum(v[:vr])); said("variant-answer", 5, V % 10)
+# groups on screen: every exponent used exactly once, the right ones left over
+assert [k for g in range(25) for k in range(4 * g + 1, 4 * g + 5)] + [101, 102] == list(range(1, 103))              # sol1-answer, trap A
+assert [1, 2] + [k for g in range(25) for k in range(4 * g + 3, 4 * g + 7)] == list(range(1, 103))                  # sol2
+assert [k for g in range(18) for k in range(4 * g + 1, 4 * g + 5)] + [73, 74, 75] == list(range(1, 76))             # variant
+assert [2 ** k % 10 for k in (73, 74, 75)] == [2, 4, 8] and [3 ** k % 10 for k in (101, 102)] == [3, 9]
 print("OK: answer", ans, "variant", V % 10)

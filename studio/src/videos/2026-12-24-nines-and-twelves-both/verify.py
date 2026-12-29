@@ -41,4 +41,6 @@ vf = lambda n: n % 9 == 7 and n % 6 == 4
 B = [n for n in range(1, 151) if vf(n)]; assert len(B) == 8 and B[0] == 16 and B[-1] == 142 == 16 + 7 * 18 and 7 * 18 == 126 and vf(160) and lcm(9, 6) == 18
 assert 7 % 6 == 1 and 16 % 6 == 4 and [n for n in range(1, 20) if n % 9 == 7] == [7, 16]
 said('variant-answer', 126, 142, 160, 8); unsaid(['variant', 'try2'], 8)
+# rows that are only on screen
+assert 504 + 36 == 540 > 505 and 41 * 12 + 8 == 500 and A[-2] == 463 and A[:3] == [31, 67, 103] and 142 + 18 == 160 > 150 and 1 + 7 == 8
 print('ok: 14 (B), variant 8')

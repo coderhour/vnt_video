@@ -35,3 +35,13 @@ Wanted angle green, triangle ABC violet, triangle EAB teal, triangle APB yellow.
 
 ## Thumb
 Hook "Crossing Lines" (chip "AMC 8 Practice"). Figure: the pentagon with AC, BE, P and a red "?" arc in APE. No angle numbers.
+
+## As built (differences from the plan above)
+- sol1-corner is rebuilt for this figure (not copied): `?` at B, 2 diagonals from A, 3 triangles, `3 × 180 = 540`, `540 ÷ 5 = 108`; the 180° tags sit clear of the `?`.
+- sol1-iso / sol1-cross: all 36° and 108° tags sit low in their wedges; in sol1-cross the two 36° tags fade when 108° appears (they stay in the formula).
+- sol2: triangle APE is also drawn enlarged on the right (A, P, E, 72°, 36°, 72°, equal ticks), so the pentagon keeps only the 108°/36° tags for line 2 and the final 72° at P.
+- Note "Don't measure: work it out!" on question, asked, variant and both pause cards (the regular shapes are true to scale).
+- traps: choice B shows the dashed bisector with a 54° tag on each half, diagonals dimmed, until "They cut"; choice D shows `90° + 36° + 36° = 162°` and `162° ≠ 180°`.
+- variant-answer: bigger hexagon; the two 30° tags at A and B fade when 120° appears.
+- recap: SignOff "A star is waiting!" starts at the end of line 2, after the star has been on screen.
+- Thumb hook: "Where lines meet?" (chip "AMC 8 Practice"); meta.json now holds the chapter lines.

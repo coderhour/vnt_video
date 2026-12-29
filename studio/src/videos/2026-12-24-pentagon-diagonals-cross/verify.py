@@ -69,4 +69,18 @@ A, B, C, D_, E, F = poly(6); P = cross(A, C, B, F)
 v = ang(A, P, F); assert isclose(v, 60) and v not in ch and isclose(ang(A, B, C), 4 * 180 / 6)
 said(f"that's {w(4*180)} degrees"); said(f"each one is {w(ang(A,B,C))} degrees"); said(f"leaves {w(ang(B,A,C))} each at a and c"); assert isclose(ang(A, B, F), 30) and isclose(ang(A, F, B), 30) and isclose(ang(A, C, B), 30)
 said(f"angle a p b is {w(ang(A,P,B))}"); said(w(v) + " degrees!", "variant-answer")
+# the drawn figures (Composition.tsx): regular, P on both diagonals, angles true
+import re
+SRC = open(HERE + "/Composition.tsx").read()
+bp = {k: (float(a), float(b)) for k, a, b in re.findall(r"([A-EP]): \[([\d.]+), ([\d.]+)\]", re.search(r"const BP.*", SRC).group())}
+h = 0.8660254
+assert "A: [-R / 2, h], B: [R / 2, h], C: [R, 0], D: [R / 2, -h], E: [-R / 2, -h], F: [-R, 0], P: [0, h / 1.5]" in SRC
+hx = dict(A=(-.5, h), B=(.5, h), C=(1, 0), D=(.5, -h), E=(-.5, -h), F=(-1, 0), P=(0, h / 1.5))
+for fig, names, want in ((bp, "ABCDE", 72), (hx, "ABCDEF", 60)):
+    n = len(names); L = names[-1]; side = dist(fig["A"], fig["B"])
+    for i in range(n):
+        p, q, r = (fig[names[(i + j) % n]] for j in range(3))
+        assert isclose(dist(p, q), side, rel_tol=.002) and isclose(ang(p, q, r), 180 - 360 / n, abs_tol=.1)
+    assert dist(cross(fig["A"], fig["C"], fig["B"], fig[L]), fig["P"]) < .001 * side
+    assert isclose(ang(fig["A"], fig["P"], fig[L]), want, abs_tol=.1)
 print("all checks pass: answer 72, variant 60")

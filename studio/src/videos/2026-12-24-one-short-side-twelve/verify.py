@@ -31,6 +31,7 @@ for n in range(1, 145):
         if sum(range(f, f + 2*n, 2)) == 144: runs[n] = (f, f + 2*n - 2)
 assert runs == {2: (71, 73), 4: (33, 39), 6: (19, 29), 8: (11, 25), 12: (1, 23)}
 assert 144/2 == 72 and 144/4 == 36
+assert 144/6 == 24 == (19 + 29)/2 and 144/8 == 18 == (11 + 25)/2   # avg labels in sol2
 has('sol2', 'average 72: 71 and 73', 'average 36', '33 to 39', '19 to 29', '11 to 25', '1 to 23')
 assert sorted(((f - 1)//2, (l + 1)//2) for n, (f, l) in runs.items() if f > 1) == T
 assert ((71 - 1)//2, (73 + 1)//2) == (35, 37)
@@ -48,4 +49,6 @@ assert all((a + b, b - a) == (2*c, 2*x) for (a, b), (c, x) in zip(ev, cb))
 has('variant-answer', ', '.join(f'{a} and {b}' for a, b in evv))
 # off-scale figure before the pause: legs 12 and "?" drawn 1 : 1.05
 assert all(abs(b/12 - 1.05) > .25 and abs(12/b - 1.05) > .25 for b, _ in T)
+assert all(abs(b/16 - 1.05) > .25 and abs(16/b - 1.05) > .25 for b, _ in V)   # variant figure is off-scale too
+assert abs(400/380 - 1.05) < .01   # OFF_W : OFF_H in Composition.tsx
 print('OK: answer 4 (choice C), variant 3')

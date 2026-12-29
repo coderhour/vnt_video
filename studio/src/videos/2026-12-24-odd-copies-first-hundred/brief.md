@@ -34,3 +34,11 @@ Each odd number has its own color; a group = a row of k tiles.
 
 ## Thumb
 Chip "AMC 8 Practice", hook "What's the Total?", colored tile rows 1 / 3 3 3 / 5 5 5 5 5 / … No dot square (it gives the key idea), no sum.
+
+## As built
+- sol1-where: :0 "group sizes" tiles 1 3 5 7; :1 running sums 1+3=4, 4+5=9, 9+7=16; :2 layer 4 pulses, layer 5 = "next square"; :3 outlines 2×2, 3×3; :4 10×10 grid, `100 = 10 × 10`, "10 groups fit", "10th odd number = 19".
+- sol1-squares: :0 tiles 3 3 3 / 5 5 5 5 5 with k × k = k²; :1–:4 a four-row ledger; the sum 1330 (C) shows only in :5.
+- sol2: arcs carry the distance labels 1, 3, 5, 7, 9; the 60s are struck (red bars) at "cancel"; arcs and the 9 = 3² chip end with their lines.
+- traps: A/D = bar of group widths (19s missing, 21s extra), B = bar chart of how often each value appears (average above 10), E = 100 × 19 = 1900 < 2000.
+- Voice: one line reworded ("Those five squares add up to …").
+- After review: intro line shortened (three 3s, five 5s; under 8 s); sol1-where:0 shows the list and "100th number = ?"; trap B stays lit through its second line.

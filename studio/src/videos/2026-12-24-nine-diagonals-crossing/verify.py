@@ -48,11 +48,20 @@ assert len(D) == 9 and comb(6,3) == 20
 for L, v in zip('AEBD', (9,20,12,18)): assert choices['ABCDE'.index(L)] == v; said('traps', f'Choice {L}, {w(v)}')
 hidden(ans, ['intro','asked','try1','sol1-long','sol1-short'])
 # variant: nine corners on a convex curve with no triple point
-Q = [(0,0),(31,3),(58,17),(74,41),(77,69),(61,95),(33,104),(5,88),(-9,47)]
+Q = [(103,74),(80,102),(43,103),(11,84),(1,50),(11,20),(40,4),(75,11),(101,38)]
 DQ, XQ = study(Q); assert all(len(v) == 1 for v in XQ.values())
 assert len(XQ) == comb(9,4) == 9*8*7*6//24 == 3*7*6 == 126 and 9*8//24 == 3 and 4*3*2 == 24
 said('variant-answer', w(126) + ' crossings'); hidden(126, ['variant','try2'])
 assert comb(5,4) == 5
 split = lambda d: sorted((d[1]-d[0]-1, 5-(d[1]-d[0])))
 assert all(split(d) == [2,2] and per[d] == 2*2 for d in lon) and all(split(d) == [1,3] and per[d] == 1*3 for d in sho)
+# Composition.tsx draws exactly this hexagon (px = (90 + x, 848 - y)) and this nine-corner shape (y flipped)
+import re
+_src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
+_pts = lambda name: [tuple(map(int, m)) for m in re.findall(r'\[(-?\d+), (-?\d+)\]', re.search(r'const %s: Pt\[\] = (.*)' % name, _src).group(1))]
+assert _pts('P') == [(90 + x, 848 - y) for x, y in P], _pts('P')
+assert all(140 <= 848 - y and 848 - y <= 830 for x, y in P) and all(150 <= 90 + x <= 1000 for x, y in P)
+assert _pts('QRAW') == Q, _pts('QRAW')
+_q = [(6*float(a), 6*float(b)) for a, b in XQ]  # scale 6 on screen: crossings clearly apart, nothing looks like a triple point
+gapQ = min(((a[0]-b[0])**2+(a[1]-b[1])**2)**.5 for a, b in combinations(_q, 2)); assert gapQ > 12, gapQ
 print('OK', ans, 'C; variant 126; min gap between crossings', round(gap))

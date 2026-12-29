@@ -38,3 +38,12 @@ H coin = green #0cc281, T coin = grey, gap slot = violet #7b61ff dashed ring, to
 - E 21/128: any three of nine flips, 84/512 (bank note).
 
 **Thumb:** chip "AMC 8 Practice", hook "Can They Keep Apart?" (last word red), nine coins: three H with "?" between them, the rest face down. No tails-with-gaps row, no 35.
+
+## As built (Composition.tsx)
+- Own primitives (no parent files): H = green coin, T = grey, face down = blank; 6 tails + 7 violet dashed gap slots (`TSTEP` 200); red bar = two touching heads.
+- sol1-gaps:3 the second head stacks on the first with a red bar and bounces out. sol1-count: slot row with numbers 1-7 at the top, the 7×6×5 / 3×2×1 rows, six colour-dot orders,
+  a 35-dot grid on the reveal; from :4 the slot row is gone (35/512, choices row with B lit, badge B, then 35 = 5 × 7 and 512 = 2^9).
+- sol2: a flips row 1-9 (green = head, violet ring = middle, dashed = where the other heads can be, red = no room) over a table middle | before | after | lists (rows 2 and 8 in red), right panel 1×5=5 / 2×4=8 / the sum.
+- traps: one red chip per choice (struck when the idea is dismissed); E/D use coin rows, A/C a six-tail row with 6/8 gap tags; the 20 and 56 lists stay up into the next line.
+- variant-answer: 2^8 = 256 stays top-left; four tails, five slots, one empty gap hopping through all five; the five lists stacked with "?/256", then 5/256.
+- Thumb: three H with "?" between them over one row of nine face-down coins (no grid: heads above one another would look like neighbours); hook "Can They Keep Apart?".

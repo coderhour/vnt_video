@@ -37,3 +37,11 @@ Variant: regular 10-gon, AB at the bottom, same letters order, P above AB.
 
 ## Thumb
 Hook "Crack Corner C" (chip "AMC 8 Practice"). Figure: the 9-gon, green triangle ABP, CP, red "?" arc at C. No angle numbers (the parent's thumb shows 48° at B: don't reuse it).
+
+## As built
+Composition.tsx is written fresh for the 9-gon (twin of the pentagon video, not a copy). Changes from the plan: sol1-corner shows 6 diagonals + 7 coloured triangles (no 180° labels in them);
+sol2-add colours the wedges at C (green 20°, amber 30°) and the working rows carry the numbers; traps strike the expression `80° ÷ 2` and chip A (never a true equation);
+the 140° / 84° labels leave the figure before the "?" / answer labels arrive; recap flips ABP below AB with no number, card "What happens to angle C?"; Thumb figure scaled to fit (F label).
+Layout: figure left (question/asked/try1 share FIG_Q), question card + chips at x=880; working rows at x=1150; sizes ≥ 48 everywhere.
+Review changes: sol2-circle fades the polygon and zooms in on the circle (k 2.6 → 4.1); solution 1 / sol2-add figure k = 3.2 with B at (790, 765); traps k = 3; variant-answer k = 2.9, rows at x = 1090 with "10 − 2 = 8 triangles";
+sol1-split shows 140° as a row, not on the figure; traps strike chip B instead of crossing out the right-angle mark; recap moves the letter B inside after the flip. verify.py checks every "NN°" figure label against the drawn angle.

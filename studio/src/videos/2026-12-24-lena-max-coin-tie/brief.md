@@ -36,3 +36,12 @@ Look: Lena = green rim #0cc281, Max = violet rim #7b61ff, coins with H / T. No l
 
 ## Thumb
 Hook "Same Score?", Lena's 4 green coins over Max's 4 violet coins, all faces "?", chip "AMC 8 Practice".
+
+## As built
+- Layout from ali-bea-five-coins (Composition.tsx here is self-contained). Table rows: heads / Lena's ways / Max's ways / ways × ways; a 4×4 then 6×6 dot grid under it for the pair counts.
+- sol1-counts: Lena's 4 "?" coins, then the 4 one-head rows (:1) and the 4 one-tail rows (:3) under the table.
+- sol1-match:5–6 fade the table out; 70/256 → ÷2 → 35/128 with the chips and the D badge.
+- sol2: Lena HHHT / Max HHTH (3 + 1 = 4); eight coins with picks {1st, 3rd, 6th, 8th}: ringed Lena coins → H, ringed Max coins → T, the rest the other side (2 heads each).
+- traps: B bars equal then 1, 4, 6, 4, 1; A 35/256 = 70/512, "out of 512" struck, 2⁹ = 512 (9 coins) against 2⁸ = 256 (8 coins); E Lena's HHTT; C 1/4 = 64/256 vs 70/256.
+- variant-answer: Max's ways → Lena's ways arrows shifted one column right, three products, 3 + 9 + 3 = 15, 2⁶ = 64.
+- Thumb "Same Score?": 4 green over 4 violet "?" coins.

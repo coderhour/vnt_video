@@ -25,3 +25,10 @@ Choices A-E: 18, 24, 36, 70, 140. The bank has no figure. Line numbers are 1-bas
 
 ## Thumb
 Hook "Will it fit?" (last word red). Figure: a tile n x n over the box 2^6 x 3^4 x 5^3. No halved tiles, no 360.
+
+## As built
+- sol1-double L3 uses one blue "p" tile that bounces off the box for "any other prime" (7, 11, 13 are never spoken). sol2 L5-L7 pairs fill three columns of four; L8 boxes 18 x 20, L9 12 x 2 = 24, L10 text only.
+- traps: one card per choice (A L1-L2, C L3, E L4-L5 with chips 0-6 / 0-4 / 0-3 turning red at L5, D L6 with "half the total: 140 / 2" struck).
+- Reworded for TTS: sol2 L5 spells out "three hundred sixty / one hundred eighty / one hundred twenty"; traps L2 "But if n has three twos, its square has six."; traps L6 "cut each prime's count in half". verify.py `short` now = `say`.
+- After review: rows with "=" show x between the tiles; sol1-answer has the 2 / 3 / 5 tiles above 4 x 3 x 2; sol2 L1-L2 put 8, 9, 5 under their tiles, L4 says "at most three 2s, two 3s and one 5".
+  Results hold into the next line: asked L2, sol1-double L2, sol1-each L4, sol2 L9, traps L3, recap L1.

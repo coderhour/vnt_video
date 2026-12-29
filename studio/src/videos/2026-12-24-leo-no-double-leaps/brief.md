@@ -34,3 +34,9 @@ Not before sol1-total L2: "= 19", a tick on B. Not before sol1: gaps, the strip 
 
 ## Thumb
 Hook "Space Them Out?". Stairs, the "L" token, two purple hops with a red cross where they meet. No slots, no 19, no strip with three 2s.
+
+## As built
+Question/asked: stairs left, compact question card + 5 chips right (48 px). try1: card + chips top-left, small stairs below, countdown right. Solution 1 scenes use the full width (slot diagrams
+at x 90–1290) and a "2-steps | ways" table at x 1350 (row values appear when spoken). Teal tiles start tight and spread when the gaps are named. Solution 2: staircase with "?" placeholders that
+turn into the step counts. Traps cards: E, A, C, D with the chip value struck at the end of each line. Thumb hook "No two in a row?".
+After review: sol2's "3 below" is a teal hop 2 to 3 then a purple hop 3 to 5; the variant's three-2-steps case numbers the empty gap 1 to 4; sol1-idea opens on the sample climb 1,2,1,1,2,1.

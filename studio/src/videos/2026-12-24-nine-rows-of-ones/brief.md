@@ -41,3 +41,14 @@ Pause scenes (try1, try2): pause card + `<Countdown seconds={5}>`, the question 
 
 ## Thumb
 Chip "AMC 8 Practice", hook "One Digit, Nine Rows!" with the staircase of ones and a "÷ 11" badge. No remainders, no pairs, no choices.
+
+## As built (differs from the plan above)
+- question: no brace; the card marks the sum / "nine 1s" / "divided by 11", row `N ÷ 11` under the choices (choices visible from frame 0 of the scene).
+- asked, try1: two columns: card + choices left, staircase right with digit counts 1 to 9; try1 adds the countdown ring between them. variant, try2 the same with the seven-row 2s staircase (no choices).
+- sol1-why: tiles for 5 and 6 ones with pair boxes, values 11000 / 110 and 110000 / 1100 / 11, `11111 = 11000 + 110 + 1`, chips "leaves 0" / "leaves 1".
+- sol1-count: green 1s slide into `1 + 1 + 1 + 1 + 1 = ?`, then 5, chip "D 5 ✓", `5 < 11`.
+- sol2: column counts 9 to 1 drop into the sum row; long-division steps listed on the right with the digit brought down ringed in N.
+- traps: a row of nine boxes with each number's remainder; chip per choice (struck); A shows the struck idea, then `111 leaves 1`.
+- variant-answer: five 2-tiles [22][22][2], then the seven-row staircase (rows 1, 3, 5, 7 green), four 2s slide into `2 + 2 + 2 + 2 = 8`.
+- recap: two chip pairs (even → multiple of 11, odd → leaves 1), `1+0+1+0+1+0+1+0+1 = 5`.
+- Reworded for the voice: sol1-count L2 "N leaves…" → "The whole sum leaves…", with "N leaves" on screen above the sum.

@@ -61,4 +61,10 @@ says("traps", over(1, 22), "choice c, " + over(back), f"just one group is all re
 v, vn, vt = chance({"R": 2, "B": 3, "G": 5}, 3, allc)
 assert v == F(1, 4) and vn == 2 * 3 * 5 == 30 and vt == 10 * 9 * 8 // 6 == 120
 says("variant", "two red, three blue and five green", "at random without replacement"); says("variant-answer", w(vt) + " groups", w(vn) + " groups", over(vn, vt)); hidden(v, "variant-answer")
+# on-screen extras: the bags as drawn, the "where from" of 5/24, 4, 10 and 145
+import re
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+for name, want in (("COL12", {"r": 3, "b": 4, "g": 5}), ("COL10", {"r": 2, "b": 3, "g": 5})):
+    assert Counter(re.findall(r"'([rbg])'", re.search(rf"const {name}: MC\[\] = \[(.*?)\]", src).group(1))) == want, name
+assert back == F(6 * 3 * 4 * 5, 12 * 12 * 12) and comb(4, 3) == 4 and 5 * 4 * 3 // 6 == 10 and 220 - 15 - 60 == 145 and 20 * 3 == 60
 print("OK", ans, v)

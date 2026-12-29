@@ -32,3 +32,12 @@ A: first layer without the plus one. B: first layer only. C: multiples of 5 from
 ## Thumb
 Hook **"Leo's Giant Product"**. Figure: `10 × 11 × 12 × … × 99` in big tiles, a "5" peeking out behind with "×?". No count.
 Publish away from the other videos on the same product (its trailing zeros) and from the parent.
+
+## As built
+- Scene ids: intro, question, asked, try1, sol1, sol1-second, sol2, traps, variant, try2, variant-answer, recap. Reworded: question L3 "his product" → "Leo's product" (TTS heard "this").
+- sol1 / sol1-second / variant-answer share a to-scale ruler 10..99 (ticks of 5, or of 7), layer rows (green = 5s / 7s, purple = 25s / 49s) at y 605 / 710 and the sum row at y 478; 10 and 99 label the ruler ends until the 10 / 95 rings.
+  Sol1 L2 shows `19 − 2 = 17`, which is replaced by `19 − 2 + 1 = 18` on "plus one" (no chained equation). The 100 tick + "3 digits" chip are in sol1-second only.
+- sol2: the 1..99 bar (grey 1–9, green 10–99) with the rows `99 ÷ 5 = 19 r 4`, `19 + 3 = 22`, `5s to 9 = 1`, `22 − 1 = 21`; the 5 sits inside the grey part; all of it stays under the L7 pill.
+- traps: B (two layer rows, 25/50/75 chips red), A (`19 − 2 = 17` boxed, not struck), C (`5, 10, …, 95` + two red notes), E (`19 + 3 = 22` + cut bar, grey part ringed red).
+- Every text is ≥ 48 px; asked / try1 / question all show the question, the choices and the strip `10 × 11 × … × 99`.
+- Thumb "Leo's Giant Product": tiles `10 × 11 × 12 × … × 99` and a violet "5 ×?".

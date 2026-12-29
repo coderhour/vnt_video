@@ -38,3 +38,11 @@ Before the pause draw Pia's lead as about a quarter of the circle (the true lead
 ## Thumb
 Chip "AMC 8 Practice". Hook "Catch Her Twice!" Figure: circular track, the green runner behind the violet one, a "+10 s" tag.
 Never 20, 120 or 140, no stopwatch reading, no choices.
+
+## As built
+Track: start at the bottom, runners counterclockwise; Pia outer lane (name outside), Quin inner lane (name inside). Question/asked/pause: small track + chips, Pia's lead drawn 1/4 lap ("not to scale").
+sol1-second: choice row C turns green at line 3; check rows are single rows "3 x 140 = 420 m = 3 1/2 laps". Traps: cards A, B, D, E (E's L4 shows a 1-lap bar vs the 20 m head start).
+Pause2 puts the Mia/Leo card left, track middle, countdown right. Thumb: "Catch Her Twice!", track + "+10 s".
+After review: the dots always follow T (Quin T/40, Pia (T + 10)/60 laps). sol1-first runs T 0 to 20 from "both run" to "first pass", with "gap: N m" and "1 lap: 120 m" under the track (nothing inside it).
+sol1-second: T 20 to 30 in L0, then a fast-forward to T = 140 during L1, in step with the gained bar and the shrinking arc; the 140 s reading comes only at L3.
+sol2 has the same track on the right (T 0 to 20 at "first pass", 140 at "ahead"). sol1-speeds: the longer track is labelled "longer" and shrinks back to 120 m.

@@ -25,4 +25,15 @@ assert choices[4]==len(G) and choices[3]==len(G)-per[2] and choices[0]==c['each'
 P,G,fl,real=run(V)
 assert [len(r) for r in V]==[3,3,4] and len(P)==10 and 10*9*8//6==120==len(G)
 assert [sum(1 for t in fl if t[0][1]==y) for y in Y]==[1,1,4] and len(fl)==6 and len(real)==114
+# the scenes really draw these coordinates
+import re,os
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'Composition.tsx')).read()
+drawn=lambda pat:[eval(m) for m in re.findall(pat,src)]
+assert drawn(r'const YS = (.*?);')==[Y] and drawn(r'const P = mk\((.*?)\);')==[Q] and drawn(r'const W = mk\((.*?)\);')==[V]
+assert drawn(r'const rows = (\[\[.*?\]\]);')==[Q]                        # thumb
+# 'asked': "even when the shapes match" -> two congruent, non-flat triangles on different sets of clips
+A,B=drawn(r'const A = (\[.*?\]), B')+drawn(r', B = (\[.*?\]);')
+P=[(x,y) for r,y in zip(Q,Y) for x in r]
+sides=lambda t:sorted((P[i][0]-P[j][0])**2+(P[i][1]-P[j][1])**2 for i,j in combinations(t,2))
+assert sides(A)==sides(B) and set(A)!=set(B) and all(cr([P[i] for i in t]) for t in (A,B))
 print('OK 79 (C), variant 114')

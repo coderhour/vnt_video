@@ -41,4 +41,13 @@ assert v == [24, 30, 36, 45, 48] and three(21, 50) == [24, 30, 48] == [3 * 8, 3 
 assert three(49, 80)[0] == 60 and nine(46, 80)[0] == 72
 assert dec(21)[1] == '047619' and dec(27)[1] == '037' and 21 == 3 * 7 and 27 == 3**3
 assert 1 / 18 < 0.0556 and dec(18) == ("0", "5")   # sign-off
+# numbers that are on screen but not spoken
+assert 12 * 75 == 900 and 6 * 15 == 90 and 75 * 10**6 // 9 == 8333333 and 3 * 20 == 60 and 9 * 8 == 72
+import os, re   # every coloured decimal in the scenes: rep('0.<once>', '<repeating>')
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
+shown = re.findall(r'lhs="1/(\d+) ="\s+rhs=\{rep\(\'0\.(\d*)\', \'(\d+)\'', src)
+assert len(shown) == 12
+for n, pre, block in shown:
+    a, b = dec(int(n))
+    assert pre == a and len(block) % len(b) == 0 and block == b * (len(block) // len(b)), (n, pre, block)
 print('ok', len(one), len(v))

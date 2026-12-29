@@ -37,3 +37,7 @@ Paint blue `#3b82f6`, bare wood `#f3ead8`, two-face cubes green `#0cc281` outlin
 A 36 = 40 - 4; B 40 = two-face cubes only (bank note); C 44 = one end only (bank note: n - 1 middle layers); E 52 = 13 slices, which has 44 two-face cubes.
 ## Thumb
 "Guess the Length": the plain long blue box, "?" on its length, one loose cube with two blue faces. No grid along the length, no 48.
+
+## As built
+Loaf = two 3-slice stubs with a gap and three dots between (`Loaf`, cut faces bare wood, middles turn green and ends violet); sol1 right panel shows one slice, a single cube (2 blue faces, 4 bare), the end slice, then the row 10 green + 2 violet slices and `40 ÷ 4 = 10`, `10 + 2 = 12`, `12 × 4 = 48`.
+sol2 sorts squares into the "2 faces" / "3 faces" bins. Traps use a slice row (10 green + ends). Variant box is 2 × 2 × 12 (off-scale, labelled n). Level badge: Level 4.

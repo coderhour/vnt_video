@@ -54,4 +54,23 @@ assert a not in (S[10][0], S[10][2], S[10]['all'], S[10]['paint'])   # answering
 said('variant', 1, F(64, 125)); said('variant-answer', 1, 125, 27); said('variant-answer', 2, F(64, 125), F(4, 5), F(4, 5), F(4, 5))
 said('variant-answer', 3, F(4, 5), 2, 10); said('variant-answer', 4, 10, 10, 8, 8, 64); said('variant-answer', 5, 64)
 said('variant-answer', 6, a); first(a, 'variant-answer', 6)
+# the drawn cubes: edges, hidden blocks and coloured cells, read from Composition.tsx
+SRC = open(os.path.join(D, 'Composition.tsx')).read()
+proj = {m[1]: int(m[2]) for m in re.finditer(r'const (\w+) = mkProj\((\d+), \2, \2,', SRC)}
+def boxes(scene):
+    """(projection edge, drawn edge, offset or None) of every gridded box, in drawing order"""
+    body = SRC[SRC.index(f'const {scene}: SceneComponent'):]; body = body[:body.index('\n};')]
+    return [(proj[m[1]], int(m[2]), m[3] and int(m[3])) for m in re.finditer(r'<IsoBox p=\{(\w+)\} d=\{\[(\d+), \2, \2\]\}(?: off=\{\[(\d+), \3, \3\]\})?(?=[^\n]*(?:grid|VIOL))', body)]
+assert boxes('Sol1') == [(1, 1, None), (2, 2, None), (3, 3, None), (3, 1, 1), (4, 4, None), (4, 2, 1)]
+assert boxes('Traps') == [(4, 4, None)] * 3 and boxes('VAnswer') == [(5, 5, None), (5, 3, 1)]
+for big, small, _ in [(3, 1, 1), (4, 2, 1), (5, 3, 1)]: assert small ** 3 == S[big][0]
+for e, k in re.findall(r'<PeelBox p=[^\n]*? e=\{(\d+)\} k=\{([\d.]+)\}', SRC): assert (1 - 2 * F(k) / int(e)) in (F(1, 2), F(4, 5))
+assert [(int(a), int(b)) for a, b in re.findall(r'<NetFace [^\n]*?cols=\{(\d+)\} rows=\{(\d+)\}', SRC)] == [(4, 4), (2, 2), (4, 4), (10, 10), (4, 4)]
+assert [int(a) for a in re.findall(r'trimFill\((\d+),', SRC)] == [4, 4, 10, 4]
+def faces(c, n): return sum((v == 0) + (v == n - 1) for v in c)
+for n in (4, 10):                                                # clsOf / trimFill: middle, edge, corner cells on the 3 visible faces
+    for i, j in product(range(n), repeat=2):
+        rim = (i in (0, n - 1)) + (j in (0, n - 1))
+        for cube in ((i, j, n - 1), (i, n - 1, j), (n - 1, i, j)): assert faces(cube, n) == 1 + rim
+assert "paint={['top']}" in SRC and "bi && bj ? 'corner' : bi || bj ? 'edge' : 'mid'" in SRC
 print("OK: 24 (A); variant 384")

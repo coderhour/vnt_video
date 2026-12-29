@@ -42,3 +42,12 @@ Lands on n − 1 = green #0cc281; too small = blue #3c83f6; too big = violet #7b
 
 ## Thumb
 Hook "One Short!" Figure: a long bar n with "?" blocks below, ending one unit early, the gap glowing. No powers of 2, no 5.
+
+## As built
+- Board 2-50 (10 columns, y 335-795; equation rows stack above it and hold into the next line) in sol1-odd/even/powers, 2-40 in variant-answer (y 400); lifts, ringed tiles and painted groups follow the voice.
+- Top band (y 125-315) holds equation rows, chips and the half/third/sixth bar (sol1-even L1, variant-answer L3, bar of n above blocks).
+- asked/try1: the n = 14 bar and its 1, 2, 7 blocks are drawn to scale (64 px per unit); try1 has the countdown at the right.
+- sol2: bar "proper divisors | n" (n - 1 and n long) against a dashed 2n bar with the missing unit glowing; then blocks 1, 2, 4, 8, 16 with an amber extra 1; then tiles 2-32.
+- traps: cards A, B, D left, E right; the spoken card is full colour and dims once the next choice is named; D notes that 1's total is 0.
+- Recap: the same gap picture, doubling blocks, group chips, then "too big / too small / just right" (each on its word) and the SignOff near the end of the last line.
+- Thumb "One Short!": bar n, three "?" blocks, a glowing gap (no numbers).

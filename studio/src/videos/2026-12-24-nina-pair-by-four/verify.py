@@ -48,7 +48,7 @@ said("sol1-answer", f"{W(len(big))} plus {W(len(small))} is {W(len(good))} good 
 oo = [p for p in bad if twos(p[0] * p[1]) == 0]; o1 = [p for p in bad if twos(p[0] * p[1]) == 1]
 assert len(oo) + len(o1) == len(bad) and len(oo) == 5 * 4 // 2 and len(o1) == len(odd) * len(weak)
 assert all(sorted(n % 2 for n in p) == [0, 1] and (set(p) & set(weak)) for p in o1)
-said("sol2", ", ".join(map(W, odd)), W(len(oo)) + " pairs", W(len(o1)) + " pairs", W(len(bad)) + " bad pairs", f"is {W(len(P) - len(bad))}. same")
+said("sol2", ", ".join(map(W, odd)), W(len(oo)) + " pairs", W(len(o1)) + " pairs", W(len(bad)) + " bad ones", f"is {W(len(P) - len(bad))}. same")
 # traps
 assert F(len(big), 45) == C[1] and (2, 6) in small and 2 * 6 == 12
 assert F(len(oo), 45) == C[0] and F(len(bad), 45) == C[3] and F(45 - len(oo), 45) == C[4] == F(sum(a * b % 2 == 0 for a, b in P), 45)

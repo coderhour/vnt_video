@@ -38,3 +38,12 @@ A 2 forgets that juice is poured out; B 3 takes away 2 cups of water every step;
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Juicy Enough Yet?"**. Figure: the flat-colour pitcher with the loop arrow, "?". No water bar, no list of amounts, no choices.
+
+## As built (differences from the plan above)
+- Written new (no parent Composition copied); bars/rows use `BarRow` (label, bar, red dashed ghost = what left, value label in its own layer above the bars) and `Goal` (dashed line).
+- question: card + chips by the start of the scene; right column = pitcher + loop arrow ("out 3, in 3 juice, stir"), "12 cups, 1/3 juice" row and a "first time" chip (the 3/4 stays highlighted in the card).
+- sol1-water: pitcher, three arrows (juice out / juice in / water out only), 12-cup bar with 8 cups of water (blue, named) and juice (orange, named), dashed line at 3 cups.
+- sol1-steps: rows headed "water": start, step 1-3, "next step" (renamed "step 4" with the answer); every row has its value on one line ("4 1/2", "just over 2 1/2"), right of the goal line where needed; the equation also shows the 1/4 that leaves.
+- sol2: rows headed "juice", values inside the bars, "almost 9 1/2" right of the step 4 bar, goal line at 9. variant-answer: 16-cup bar at 75 px per cup, water / juice named, rows 12, 6, 3, 1 1/2 and the line at 2 cups.
+- traps: five answer boxes at the top (A, B, D, E turn red in turn), card below; A and B keep their story line while the sum appears; D sets 1/4 of the starting water beside 1/4 of the whole pitcher (nothing struck); E = a 1-6 timeline.
+- verify.py also reads the bar widths and goal lines out of Composition.tsx.

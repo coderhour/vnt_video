@@ -39,3 +39,11 @@ say('variant-answer',f'{w} times {l}, which is… {w*l} square')
 # off-scale figure before the pause: old rectangle 520 x 300 px (length x width), +2 strip 40 px, +3 strip 90 px
 for u in (40/2,90/3): assert near(520*300/u/u)!=CH[IDX]
 print('OK answer 54 (C), variant 60')
+# every other off-scale picture before the pause (Composition.tsx O_Q, O_PAUSE): old w x h px, top strip px (+2), side strip px (+3)
+for w_,h_,th_,sw_ in ((300,180,24,54),(280,120,22,50),(400,231,31,69)): assert all(near(w_*h_/u/u)!=CH[IDX] for u in (th_/2,sw_/3)),(w_,h_)
+# variant's off-scale pictures (O_VQ, O_VP): no ruler reading lands near 60
+for w_,h_,th_,sw_ in ((300,170,36,70),(280,120,30,70)): assert all(abs(w_*h_/u/u-60)>60 for u in (th_/3,sw_/5)),(w_,h_)
+# true-scale rectangles in Composition.tsx, (px across, px up, px per cm, cm across, cm up, area): TS old/new, strips, corner, traps, blocks, bars
+for a,b,u,l_,w_,ar in ((450,300,50,9,6,54),(600,400,50,12,8,96),(150,300,50,3,6,18),(450,100,50,9,2,18),(150,100,50,3,2,6),
+    (240,160,40,6,4,24),(360,240,40,9,6,54),(270,180,30,9,6,54),(360,240,30,12,8,96),(200,120,40,5,3,15)): assert (a,b)==(l_*u,w_*u) and l_*w_==ar
+assert F(280,3)/280==F(140,420)==F(1,3) and F(280,420)==F(280,3)/140==F(2,3)

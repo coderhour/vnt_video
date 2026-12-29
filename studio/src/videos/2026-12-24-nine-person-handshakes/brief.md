@@ -38,3 +38,10 @@ No answer 12 or circle of twelve before variant-answer L4.
 
 ## Thumb
 Hook: "Can Everyone Match?" Figure: nine tokens in a circle, one pair shaking hands, a big "k = ?" in the middle. No full handshake graph.
+
+## As built
+- Narration: the two `asked` lines lost the spoken "k" (TTS said "kay"/"cause"): "same count." / "a number that can really happen".
+- sol2 table: columns k | 9×k | 9k ÷ 2 (cracked-hand icon for odd rows), rows appear when spoken, k=4 row green on "passes".
+- traps: A and E use a row of nine tokens; B a party of four (K4) + 9×3=27; skips = Ana/Ben dashed line; D a ring of nine with 3 dashed skips and 8 - 5 = 3.
+- intro: a plain "?" (k comes in the question). variant: a "5" token and the five people it shakes with, "? people in all"; variant-answer ends with a circle of twelve (steps 1, 2 and 6).
+- recap: two tokens with two +1; ring of nine with "k" tokens and "impossible"; sign-off starts 40 % into the last line.

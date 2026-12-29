@@ -32,7 +32,7 @@ assert all(expo(n * n, p) == 2 * expo(n, p) for n in H for p in (2, 3, 5))
 # solution 2: the factors of 360
 F = [d for d in range(1, 361) if 360 % d == 0]; assert max(H) == 360 == 8 * 9 * 5 and F == H
 pairs = [(d, 360 // d) for d in F if d * d < 360]; assert len(pairs) == 12 and pairs[-1] == (18, 20) and F[F.index(18) + 1] == 20
-short = lambda n: say(n) if n < 100 else say(n // 100) + ' ' + say(n % 100)
+short = say
 has('sol2', *(f'{say(a)} and {short(b)}' for a, b in pairs)); has('sol2', say(360), 'Twelve pairs')
 assert all(expo(d, p) <= k for d in F for p, k in ((2, 3), (3, 2), (5, 1)))
 # traps

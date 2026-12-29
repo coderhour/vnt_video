@@ -32,3 +32,6 @@ Each move turns exactly 3 coins at once, on screen too. Coins are numbered 1 to 
 - A 3: 10 ÷ 3, remainder dropped (bank). C 5: impossible, the head count is odd after 5 moves. D 6: greedy 10, 7, 4, 1, then 2, 3, 0. E 10: one move per coin (bank).
 
 **Thumb:** chip "AMC 8 Practice", hook "All Tails?" (last word red). Figure: ten H coins, three with a turn arrow. No T coins, no move count.
+
+## As built
+Coins numbered 1–10 with target tallies 3,1,1…; sol1-turns has a tally box under each coin (three moves of three flip coins 1–9 to T and give them "1"; the tenth stays H, empty/red; line 4 swaps in ten T coins, the tenth box gets 1, then box 1 becomes 3). sol2 keeps the coin row (ringed three turn each move) over the 10 → 7 → 4 → 3 → 0 chain. Traps C: 1/3 "odd" chips, then even/odd pills for moves 0–5 and "0 is even ✗". Variant answer: one window per line (4×3, 5×3, 18 turns), then the chain 14 → … → 0 and badge 6.

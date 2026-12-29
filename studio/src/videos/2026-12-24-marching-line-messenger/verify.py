@@ -40,3 +40,6 @@ assert CH == [F(210, 7) * 2, a, F(420, 5), 100, 2 * a]
 assert (a, b, a + b) == (40, 24, 64)
 said("Forty plus twenty-four makes", "Sixty-four seconds!")
 print("ok", ANS, a + b)
+# drawn motion: every leg plays at the one PACE, no leg is stretched to its own cue (review.md 1)
+_src = open(D + "/Composition.tsx").read()
+assert "const PACE = 0.5;" in _src and _src.count("lin(f,") == 1, "a leg is timed on its own"

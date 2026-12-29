@@ -36,3 +36,11 @@ B copies the Lions' percent (fits, not smallest). C three times the smallest gro
 
 ## Thumb
 Chip "AMC 8 Practice", hook "How Few Fans?" (last word red), the pie with its three percents. No vote counts, no equal parts.
+
+## As built
+- Pie before the pause: center (320, 520), r 260, left; question card + choices at x 640 (pause cards 780 wide, countdown at x 1665). Intro pie is centered and larger, no labels; names pop in question L2, percents in L3.
+- window: mini pie top (Lions pulled out) + strip 10%–21%, pins 0 fans, 1/6 (≈17%), 1/5 (20%), arrow "higher", struck row "6 or fewer students". Band labels written 13½% / 14½%.
+- check: three columns (name · votes, ≈ percent, ✓); at "seven" the percents become 1/7, 2/7, 4/7 → percent, the 7 cells and chip A appear.
+- sol2: Lions/Hawks half-wedge outlines on the pie (about ×2), chips 1/2/4, 7 equal parts with dots, 1/7 2/7 4/7 rows, "find" / "prove" chips.
+- traps: one red card each for B, C, D (ladder 26, 28, 29 struck, 30), E. variant-answer: strip 5%–13%, band for 9%, no band numbers.
+- After review: check L1-L3 also show the window strip for that team (10-21%, 25-36%, 53-64%) with a green pin at the exact share; sol2 fraction rows leave before the find / prove chips; traps D reads "every share is even" / "but 29 is odd".

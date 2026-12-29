@@ -28,3 +28,6 @@ A 27 = 9·3, three choices in every row (bank note) · C 33 = 99 ÷ 3, every mul
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Three Goes In?"** (last word red). Figure: tiles `3 7 7 3` and a big "÷ 3" badge with "?". No table, no boxed first half, no count.
+
+## As built
+Composition.tsx follows the scenes above with these differences: question/asked/pause cards show the question card from frame 0 (choices too) with the 3773 tiles; sol1-rows has a +3 arrow at L4 and brackets with a `10` per group at L6 (`3 × 10 =` at the right), the 30 + chip B green + badge in a clean L7 view; sol2 labels the boxed half "first half →" (label at the left), puts `a + b` / `b + a` under the halves with a "same test on both" pill; traps L4-5 share one card: 3, 6, 9 are struck in the list, then `0330` only (0660/0990 are not spoken); variant-answer lays the nine pairs in a 3×3 grid and the 9 + 9 chip below it. Line sol2 L7 reworded for the voice check: "Use this way when the first half has to pass the very same test."

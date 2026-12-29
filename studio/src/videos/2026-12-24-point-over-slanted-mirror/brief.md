@@ -42,3 +42,11 @@ Grid 0 to 7 both ways, 1 unit = 90 px, origin at (300, 800) px, so it fills x 30
 
 ## Thumb
 Hook "Flip This Point" (red "Flip"). Never mention a swap here: it would rule out choice C. Figure: the off-scale sketch, slanted glassy mirror, dot (5, 2), big "?" on the other side. No grid, no other coordinates.
+
+## As built
+- Coordinates of path points are written in a right-panel trail (no labels on the grid); trap dots are unlabelled red dots, their choice chips sit in the panel.
+- sol1-walk L1–L2: the walk-in / walk-out picture is a generic schematic in the right panel (no grid point), L3–L4 use the grid square (1,2)–(2,3).
+- sol2 L4: a short flat stub at (5, 6), two 45° arcs and the labels "flat" / "upright"; L5 swings the 4-long segment from (5, 2) to (1, 6).
+- Recap: the same schematic, centred, with "right angle", "same distance" and "halfway point = on the mirror".
+- Thumb: "Flip This Point", slanted glassy mirror, dot (5, 2), red "?".
+- After review: grids sit 10 px higher (origin y 790); path arrows stop at the edge of their dots; "1 left, 1 up" stays through sol1-land L2; sol2 L6 card adds "up → right" (true for the variant's mirror as well); each trap result holds until the next trap's first number.

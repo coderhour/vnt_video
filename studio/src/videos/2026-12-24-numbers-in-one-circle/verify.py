@@ -71,8 +71,10 @@ say('sol2', 3, 'Only 2: {}. That\'s {}', b1[2], L(b1[2])); say('sol2', 4, 'Only 
 say('sol2', 5, '{} plus {} plus 2 is {}. {} to {} has {} more', 8, 4, L(b[5]), 31, 60, L([x for x in one if x > 30])); say('sol2', 5, '{} again', L(one))
 assert L(mid) == 2 == CH[0]; say('traps', 2, 'C, {},', L(al[2]))
 t = [30 - 10 - 6, 20 - 10 - 4, 12 - 6 - 4]; assert t[2] == 2 and sum(t) == 22
-say('traps', 3, 'D, {}, is', sum(t)); say('traps', 3, 'back: {}, plus {}, plus 2', t[0], t[1])
-say('traps', 4, 'B, {}, is', L(two)); say('traps', 5, '1 to {}', 30); assert L(two) == L(b[5]) == 14
+say('traps', 5, 'D, {}, is', sum(t)); say('traps', 5, 'back: {}, plus {}, plus 2', t[0], t[1])
+say('traps', 3, 'B, {}, is', L(two)); say('traps', 4, '1 to {}', 30); assert L(two) == L(b[5]) == 14
+# counts written in the Venn regions of trap B: exactly two (1 to 60), then alone (1 to 30); lens tags 10, 6, 4 sit OUTSIDE the circles, they include the middle
+assert [L([x for x in pr[k] if x not in mid]) for k in ((2,3), (2,5), (3,5))] == [8, 4, 2] == [L(b1[d]) for d in (2, 3, 5)]
 c, al, pr, mid, two, one = venn(84, (2, 3, 7)); VAR = L(one)
 say('variant', 1, '1 to {}', 84); say('variant', 1, '3 and {}', 7)
 say('variant-answer', 1, '{}, {} and {}', *[L(c[d]) for d in (2, 3, 7)])

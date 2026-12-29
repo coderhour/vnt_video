@@ -50,4 +50,19 @@ V = [n for n in range(3, 2001) if interior(n).denominator == 1 and interior(n) %
 assert V == div(180)[2:] and len(V) == 16 and len(div(180)) == 18 == 3 * 3 * 2 and 180 == 2 * 2 * 3 * 3 * 5 and 360 == 180 * 2
 said("variant-answer", w(len(div(180))) + " divisors"); said("variant-answer", w(len(V)) + " numbers of sides")
 assert interior(8) == 135  # sign-off: a stop sign's corner is whole
+# what the scenes draw: the pair tiles are exactly the pairs of 360, and every polygon tagged "even" has an even corner
+import re
+_C = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+drawn = re.search(r"const PAIRS[^=]*= (\[\[.*\]\]);", _C).group(1)
+assert [tuple(p) for p in json.loads(drawn)] == P
+even = [int(n) for n in re.findall(r"<Poly n=\{(\d+)\}[^\n]*'even'", _C)]
+assert len(even) == 2 and all(n in V for n in even), even
+# polyPts rebuilt: n equal sides and the claimed interior angle at every corner
+import math
+for n in (4, 5, 6, 7, 8, 9):
+    q = [complex(math.cos(2 * math.pi * k / n), math.sin(2 * math.pi * k / n)) for k in range(n)]
+    for k in range(n):
+        a, b = q[k - 1] - q[k], q[(k + 1) % n] - q[k]
+        ang = math.degrees(math.acos((a.real * b.real + a.imag * b.imag) / abs(a) / abs(b)))
+        assert abs(ang - interior(n)) < 1e-6 and abs(abs(a) - abs(b)) < 1e-9
 print("answer", len(good), "variant", len(V))

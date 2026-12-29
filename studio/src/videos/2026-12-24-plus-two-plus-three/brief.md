@@ -31,3 +31,9 @@ Ratio 2 : 3: sol1-ratio:2. 6 and 9 as sides: sol1-solve:1. 54: sol1-solve:3 (the
 A 24 right shape, but grows by only 30. B 42 the extra area. D 96 the new area. E 108 double (or old length × new length, 9 × 12).
 ## Thumb
 Chip "AMC 8 Practice", hook **"How Big Before?"**, off-scale rectangle with its border, tags "+2" and "+3". No blocks, no 54.
+## As built (Composition.tsx)
+- Pre-pause figure (`Pre`, off-scale, "not drawn to scale" tag): intro centred; question / asked / variant in the right column (x 1300-1880) beside a 1200 px card; try1 / try2 small at bottom left with +2/+3 beside it and the countdown on the right. Thumb "How Big Before?" (+2, +3, "?").
+- asked: generic old/new pair ("× same number"), not the problem's numbers. sol1-ratio: two true 2:3 bars (each a third longer) + three equation rows. sol1-strips / sol1-solve: `TS` true scale 50 px/cm at x 160-760, strips coloured side violet / top blue / corner amber, strip texts vertical; solve rows at x 860, `6 × 9` and the answer badge at x 1390-1620.
+- sol2:1 shows why rows = columns: a 2 × 2 grid "same shape ✓" and a 1-row strip "too long ✗" (true-scale blocks). Trap E: two 9 by 6 rectangles, 54 each.
+- sol2: 150 × 100 px blocks (3 across, 2 tall), the 7-block L is drawn alone first, the 3 × 3 grid fills at "three by three". Variant answer: 200 × 120 px blocks, 3 × 3 new grid, 2 × 2 old.
+- traps: choice row on top with the active chip red and struck when its trap is named; working area below (figure at x 140, equations at x 620).

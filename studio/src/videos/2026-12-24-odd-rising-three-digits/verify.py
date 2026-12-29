@@ -44,4 +44,8 @@ assert e == [0, 3, 10, 21] and 7 * 6 // 2 == 21 and sum(e) == v and ans + v == l
 says('variant-answer', *e[1:], ' plus '.join(map(W, e[1:])), v); says('recap', ans, v, 84)
 assert W(ans) + ' numbers' not in ' '.join(SC[k] for k in ('intro', 'asked', 'ends', 'small-ends'))
 assert W(v) not in ' '.join(SC[k] for k in SC if k not in ('variant-answer', 'recap'))
+# scenes: the 369 example, the doors' samples, the digit strip and the plates of trap E
+assert 369 in odd and 123 in odd
+assert [d for d in range(1, 10) if end[d]] == [3, 4, 5, 6, 7, 8, 9]
+assert all({n // 100 for n in mid[k]} == set(range(1, k)) and {n % 10 for n in mid[k]} == {d for d in range(k + 1, 10) if d % 2} for k in range(2, 9))
 print('OK', ans, v)

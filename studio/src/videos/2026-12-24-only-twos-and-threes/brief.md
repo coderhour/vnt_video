@@ -41,3 +41,11 @@ Table of chips, one row per power of 3 (left label 3⁰ … 3⁶), each row doub
 Hook "Just 2s and 3s!" with number tiles 2 and 3 multiplying into a "?". No table, no counts, no list.
 
 Title: `2ᵃ × 3ᵇ Up to 1000: How Many Numbers? | AMC 8 Number Theory`
+
+## As built (Composition.tsx)
+- Table rows are labelled in words ("no 3s", "one 3" … / "no 2s" … / "no 5s" …), not 3⁰…3⁶; start chip violet (2-rows: green), the rest green (violet); count pills at a fixed column. Row 0 shows "…" only where the voice says "and so on".
+- sol1-rows L6 pulses the labels with a "no repeats" tag; L5 shows `3 × 729 = 2187 ✗` on the last row (no strike through the true equation); L8 table fades, the sum and 40 badge sit on top.
+- asked: question card and choices stay on top, the worked examples below. `1 = 2⁰ × 3⁰` beside the first row (sol1-twos), `1 = 2⁰ × 5⁰` in variant-answer.
+- sol2: the sol1 table turns away at "time", a 10-row table of labels turns in at "sort"; row 1 shows the threes part 1…243 behind a "2 ×" prefix; rows 2–9 are blank squares + counts; limits 500, 250, 125, …; sum and 40 on the faded table.
+- traps: stacked red chips 39/41/36/45 (the voiced one bright) beside one red card; `1 = 2⁰ × 3⁰` stays through 39 and 41; 36 = row starts 1,3,9,27,81 | cut | 243, 486, 972, 729; 45 = last number of each row, its double below, all past 1000.
+- Recap: the whole table is up from the start, the lit band moves down. Thumb: tiles 2ᵃ × 3ᵇ over "1 … 1000", hook "Just 2s and 3s!".

@@ -26,4 +26,6 @@ assert fit==[14] and 2*63==126==9*14 and F(7+11,2)==9
 # figure px
 A,B,C,D=(320,260),(788,260),(980,650),(200,650); assert (B[0]-A[0],C[0]-D[0],D[1]-A[1])==(12*39,20*39,10*39)
 assert ((A[0]+D[0])/2,(A[1]+D[1])/2)==(260,455)
+r=0.75*((B[0]-M[0])**2+(B[1]-M[1])**2)**.5; assert 70+0.75*M[1]+r<845       # sol2: the half turn stays above the caption
+assert 12+20==32 and 32//2==16
 print('OK: 80, variant 14')

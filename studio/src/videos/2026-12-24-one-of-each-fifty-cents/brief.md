@@ -36,3 +36,11 @@ Lines are 1-based within each scene. Numbers appear when spoken, not before. Ans
 
 ## Thumb
 Hook "Nobody Left Out". One big P, N and D shoulder to shoulder, "50¢" tag. No 16, no table, no choices.
+
+## As built
+- Table (sol1, sol2, variant-answer): columns dimes / left / nickels / ways, rows as bands; sol2 + variant use "more dimes" (first row "none"). Every coin carries its letter; pennies are three P coins (sol1-dimes L2) and "1 N + 5 P" / "all pennies" text, never a valid mix before the pause.
+- sol1-rows has the 7 + 5 + 3 + 1 = 16 row and the choice chips (A green) at L8; the 5-dimes row shows "= 50¢" + red cross.
+- sol2: tray card (D, N, P) with `10 + 5 + 1 = 16¢`, "16¢ ≠ 16 ways", `50 − 16 = 34¢` + "one of each: done ✓" stamp; then the table; "16 ways" chip + pill at L9.
+- traps: choice row on top, chip struck at the end of its line; bins headed by the words pennies / nickels / dimes, lettered coins inside (empty = red "none").
+- variant-answer: tray "16¢", `45 − 16 = 29¢`, table, third dime row "30¢ > 29¢" crossed, `6 + 4 + 2 = 12` + "12 ways" chip.
+- recap: tray card, D → N → P arrows (fix / count / fill the gap), coins "Every coin is invited!", SignOff "Bye for now!".

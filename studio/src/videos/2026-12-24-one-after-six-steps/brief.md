@@ -35,3 +35,11 @@ Two lanes: "even → ÷ 2" (green #0cc281) and "odd → × 3 + 1" (purple #7b61f
 
 ## Thumb
 Hook "Where Did It Start?". Figure: "?" tile, six step dots, "1" tile, with the two lanes "÷ 2" and "× 3 + 1". No tree, no loop.
+
+## As built (Composition.tsx)
+- Backward tree = 14 tiles (130×84, edges = forward steps, lane colour of the child), columns 250 px apart, headers "k back"; compact answer chips below the tree (x 480, y 715) in the tree scenes.
+- sol1-undo: generic demo with n, 2n and (n−1)/3 (the tile "1" shows at "one"; it turns into n at L2). sol1-early: ghosts "0" and "(2 − 1) ÷ 3" crossed out; eq 1 × 3 + 1 = 4 and the ring (1 → 4 → 2 → 1, "3 steps") at L4. sol1-late: eq 5 × 3 + 1 = 16 in L2.
+- sol1-answer: rings on 64, 10, 8, 1 + counter "?" → green 4, chip D green, chime at the end of L2; the tree fades at L3 for the check chain 1 → 4 → 2 → 1 → 4 → 2 → 1.
+- sol2-first: ring left, step dots 0–6 (0, 3, 6 turn green as spoken); one row per first visit, all starting over dot 0: 1; 8 → 4 → 2 → 1; 64 → 32 → 16 → 8 → 4 → 2 → 1 with the branch 10 → 5 → 16, so each 1 stands over its own dot; eq 1 + 1 + 2 = 4, tip card at L6.
+- traps: the full tree again (A: doubling branch red, rest dimmed; B: loop branch red, 64 and 10 ringed; C: the start 1 red and crossed, "left out!"; E: a dashed empty slot under column 6, crossed).
+- variant: the two lanes + question card (10 and 4th appear as spoken); variant-answer: tree 10 ← 20, 3 … with 13 − 1 = 12, 12 ÷ 3 = and a ghost tile 4 crossed out, counter 3.

@@ -48,4 +48,15 @@ i, q = walk(65, 20); assert i == -20 and q == 150 and 65 + 20 == 85 == q - 65 an
 said("variant-answer", 1, 20, 20); said("variant-answer", 2, 20, 65, 85, 85); said("variant-answer", 3, 65, 20, 45); said("variant-answer", 4, 45, 85); said("variant-answer", 5, "one hundred thirty"); said("variant-answer", 6, 65)
 # off-scale figure before the pause: lines drawn at 50 deg -> a measured double is 100, nearest choice 110, not 70
 assert min(CH, key=lambda c: abs(c - 100)) == 110 and min(CH, key=lambda c: abs(c - 50)) == 55
+# every angle between P, l and m as DRAWN before the pause (P0 / VFIG in Composition.tsx): none is nearest 70, none within 20 of 130
+def drawn(m, e):
+    p = math.degrees(math.atan2(170 * math.sin(math.radians(e)), 300 * math.cos(math.radians(e))))
+    d = [abs(p) % 180, abs(m - p) % 180, m]; return [x for y in d for x in (y, 180 - y)] + [2 * m]
+assert all(min(CH, key=lambda c: abs(c - x)) != 70 for x in drawn(50, -17))
+assert all(abs(x - 130) >= 20 for x in drawn(75, -35)), drawn(75, -35)
+# each drawn flip is a true mirror image: midpoint on the line, move perpendicular to it (sol1 10, sol2 15, variant 20)
+for t, x in ((35, 10), (35, 15), (65, 20)):
+    for a0, a1, ln in ((x, -x, 0), (-x, 2 * t + x, t)):
+        u = cmath.rect(1, math.radians(-ln)); p, q = (cmath.rect(320, math.radians(k)) * u for k in (a0, a1))
+        assert abs((p + q).imag) < 1e-9 and abs((p - q).real) < 1e-9
 print("OK 70 / 130")

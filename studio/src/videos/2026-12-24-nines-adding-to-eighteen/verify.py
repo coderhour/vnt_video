@@ -27,6 +27,7 @@ assert [n // 10 % 10 for n in A if n >= 900] == list(range(10))
 low = [min(n // 10 % 10 for n in A if n // 100 == h) for h in range(1, 10)]
 assert all(a - b == 1 for a, b in zip(low, low[1:]))
 assert all(a + b == 12 for a, b in ((2, 10), (3, 9), (4, 8), (5, 7))) and 4 * 12 + 6 == 54
+assert [min(n for n in A if n // 100 == h) for h in (1, 2, 3)] == [189, 279, 369]
 # Traps
 assert len(S9) == 45 and len(M) - len(S9) == 55 and len(A) - 2 == 52
 # Variant

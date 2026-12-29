@@ -50,4 +50,11 @@ assert CH == [W[8], W[9], g[0] + g[1] + g[2], W[10], W[11]]
 said("traps", 0, W[9], 9); said("traps", 1, W[8], 8, 2); said("traps", 2, W[11], 1, W[10], W[8], 11); said("traps", 3, CH[2], 3); said("traps", 4, *g[:3], CH[2], g[3])
 X = [len(climbs(n, 4)) for n in range(9)]; assert X[8] == 7 and all(X[n] == X[n - 1] + X[n - 4] for n in range(4, 9)) and X[:4] == [1] * 4
 said("variant", 0, 8, 1, 4); said("variant-answer", 2, 4, 1, 1, X[4], 5, 6, 7, X[5], X[6], X[7]); said("variant-answer", 3, 8, 7, 4, X[7], X[4]); said("variant-answer", 4, X[8])
+said("sol1-fill", 0, W[0]); said("sol1-fill", 1, 1, 2, W[1]); assert W[1] == W[2]
+said("variant-answer", 0, 1, 4); said("variant-answer", 1, 1, 2, 3, X[0])
+# the sums add WAYS, never the step numbers (9 + 7, 7 + 4)
+for sc, i, steps in (("sol1-fill", 2, (2,)), ("sol1-fill", 6, (9, 7)), ("variant-answer", 3, (7, 4))):
+    assert all(f"ways to reach step {w(n)}" in SC[sc][i] for n in steps), (sc, i)
+LINES = {l for v in SC.values() for l in v}
+assert all(c in LINES for c in json.load(open(HERE + "/narration.json"))["captions"])
 print("ok", ANS)

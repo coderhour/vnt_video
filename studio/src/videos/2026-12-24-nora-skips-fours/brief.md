@@ -35,3 +35,10 @@ A 4: fewer than the five numbers that bring a five. B 5: one five from 25 (bank 
 
 ## Thumb
 Hook "Nora Skips Fours". Figure: tiles 1-12 with 4, 8, 12 slashed and "...???" after the product; no 2 x 5 pair, no zeros counted.
+
+## As built
+- Tiles 1-30 (10 per row; variant 1-45, 15 per row), multiples of 4 slashed grey; chip rows (8 blue 2s above, 6 amber 5s below, green bars = pairs) in sol1-fives, sol2 and traps.
+- sol1-fives: the "x2" pill sits under tile 25; "zeros = [ ]" box on the right fills with 6 on L6, then a "Choice C ✓" pill (no choice row there).
+- traps: each card has its own header chips (letter + struck value); D shows 7 amber chips + tile 20 put back; E shows 8 twos and a lone 2 with a ghost 5.
+- variant-answer: blue (twos) tiles end when the fives start; "zeros = [ ]" fills with 8 on the last line.
+- After review: try2 uses try1's 10-per-row tiles (five rows), question card at the top, "Your turn!" pill above the countdown. Trap headers are a red letter + white chip with a red strike; B strikes the second of two 5 chips, the equation stays whole. Each trap card stays until the next choice's letter is said.

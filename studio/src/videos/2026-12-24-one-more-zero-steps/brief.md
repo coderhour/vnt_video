@@ -26,3 +26,9 @@ Choices: A 4, B 16, C 18, D 20, E 24.
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"One More Zero?"**, `n! = …0` with one glowing extra 0. No fives, no 16, no board of multiples.
+
+## As built
+- Thumb hook is "What makes a new 0?" (not the title's words); figure `n!` / `(n−1)!` with one glowing extra 0, no fives or answer.
+- sol1-fives L4 is just the question line (no token). sol1-list: right column: 25 = 5×5 stays while 24!/25! come in below, then multiples of 25, then `20 − 4 = 16`; choices row appears at L6 with B ticked.
+- sol2: chips from frame 0, the four row cards arrive on "blocks", a "4 work" pill per row; variant-answer: chip row 25…200, end mark, 250 beyond it.
+- variant L1 also shows "n from 1 to 200". recap L2 is two chips: "count the multiples of 5", then "take out the multiples of 25".

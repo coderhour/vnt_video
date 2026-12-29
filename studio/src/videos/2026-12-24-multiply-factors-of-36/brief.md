@@ -44,3 +44,11 @@ Choices in order: \(6^{2}\), \(6^{4}\), \(6^{8}\), \(6^{9}\), \(6^{18}\).
 
 ## Thumb
 Hook "What Comes Out?" (red "Out?"). Figure: the "×" machine with face-down tiles going in and "36" on its front. No lone 6, no pairs, no powers.
+
+## As built (Composition.tsx)
+- Table is 3 × 3 at x 300–838, y 330–718 (headers above, 0/1/2 tags below for the 2s, to the right for the 3s); right panel x 1000.
+- sol1-sixes: four pair cards on top, a row of nine slots (eight green 6s, the lone amber 6 slides in at the end), choice chips at y 735 (D ✓ on L5).
+- traps: one choice chip per trap at the top (struck once explained); C drops the middle tile, E shows nine "36" tiles and a pair merging into one 36, B stamps a struck "6" under each pair card, A lights the 36 among the nine factors.
+- Thumb: the "×" machine with "36" on its front, four face-down tiles, "?" slot; hook "What Comes Out?".
+- After review: captions spell powers out ("6 to the 9th"); every KaTeX exponent sits on a base of 60 px or more; choice chips in sol1-sixes at y 718.
+- sol2: "36 = 4 × 9 = 2² × 3²" slides to the right panel and stays until L4. traps E: 2 × 18 = 36 stays on screen with 36⁹ = 6¹⁸. Thumb: "factors of 36" on the machine.

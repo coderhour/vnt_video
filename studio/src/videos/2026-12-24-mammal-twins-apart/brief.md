@@ -48,3 +48,12 @@ A 6: only the perfect row. B 8: L gets 2 spots in all four patterns. D 12: A's m
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Twins? Keep Out!". Figure: tiles M A M M A L with the touching M M outlined red. Not a valid row, no L between two M's, no arrows, no numbers.
+
+
+## As built (Composition.tsx)
+Own scenes (no parent code copied). Tiles: M purple, A neutral, L amber (LEVEL: L purple, V amber). onepair keeps the one-pair panel (left) and the
+"2 or more pairs" panel (right, no count); `6 + 4 =` then badge 10 and chip C ticks on "Choice C". sol2-m: blank tiles with 4 arrows, one arrow
+dims in turn while the other three get an M. sol2-fill: six-spot strip, L steps through open spots. Thumb hook "Who Sits Where?" (not the title's words).
+
+After review: asked shows the question card and chips; sol2-fill steps the L through 2-4-6, then shows 1-4-6 glowing and fills 1-3-6, and keeps
+both "ways each" tallies until the "When to pick it" card; variant-answer keeps "0 pairs: 10 rows" and "1 pair: 2 rows" beside the box.

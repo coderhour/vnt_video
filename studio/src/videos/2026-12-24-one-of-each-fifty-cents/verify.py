@@ -22,6 +22,8 @@ assert [len(x) for x in f] == [7, 5, 3, 1] and len(F) == 16 and [max(x) for x in
 assert len(mixes(50, (0, 0, 0))) == 36
 assert len(mixes(50, (0, 1, 1))) == 20                 # nickel and dime sure, zero pennies allowed
 assert (0, 0, 5) in mixes(50, (0, 0, 0)) and len(M) + 1 == 17
+# coins drawn in the trap bins (P, N, D)
+assert all(m in mixes(50, (0, 0, 0)) and 0 in m for m in [(10, 0, 4), (0, 8, 1), (0, 0, 5)])
 # variant: 45 cents
 W = mixes(45, (1, 1, 1)); assert len(W) == 12 and 45 - 16 == 29
 g = [sorted(m[1] for m in mixes(29, (0, 0, 0)) if m[2] == d) for d in range(3)]; assert g == [[0, 1, 2, 3, 4, 5], [0, 1, 2, 3], [0, 1]] and 30 > 29

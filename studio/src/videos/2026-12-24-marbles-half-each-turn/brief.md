@@ -34,3 +34,6 @@ A 4: Ann after her turn. C 14: Ben's start. D 16: the end. E 26: Cy's start. (Al
 
 ## Thumb
 Hook "Rewind It!" Figure: three trays, arrows between them, each labelled 16, and a "?" over Ann's tray. No 8, 14, 26, no history table.
+
+## As built
+(After review: trays go back to "?" in `asked` L1; the variant's start row fills with 9 and 10 after "Twelve marbles!"; no "Your turn!" chip.) Trays at x 660/1140/1620 (names left in compact scenes, below in big ones); the question card and choices are on screen from the start of `question`/`asked`/`try1`; gifts are number chips that fly to the receiver (counts change on landing); sol2 uses two 16-unit bars (Ann: 4+4+8, Ben: 8+8); traps use the finished table with red rings plus a struck choice row. Rewording: sol2 line 3 now "Look at Ben: his final sixteen holds eight from Cy." (TTS misheard "includes Cy's").

@@ -30,3 +30,11 @@ No bank figure. Lines are written scene:line, counted from 0. Pause scenes: Paus
 - A 21: 24 - 3 without the plus one. C 23: lets in n = 2 (bank note). D 24: the largest n, not how many (bank note). E 25: answers with the limit of the right rule.
 
 **Thumb:** chip "AMC 8 Practice", hook "Where does n stop?", figure: n/(n+5) between two fence posts marked 1/3 and 5/6. No 3, 22, 24 or 25.
+
+## As built
+- intro: five red balls bounce off a hoop, green "n in" bar. Question/asked/pauses: card + choices + figure (n-in bar, five red balls, "not drawn to scale"); asked also shows the bracket "n + 5 shots in all" and the fraction with tags in a right column.
+- sol1-left/right: the full double rule splits into two cards (left green, right violet; the other dims); the work is stacked rows (left-aligned) and the result sits at the right ("n > 2 1/2" + tile 3; "25/30 = 5/6" + red tile 25).
+- sol1-count: tiles 2 to 25 (3 to 24 appear as spoken), the count row, badge 22 + chime. sol2: ins row over misses row (balls); L4 strip 3 to 24, "22" dot; L5 "When?" card.
+- traps: one red card, header chip per choice (C 23 / D 24 / A 21 / E 25), shared tile strip (tile 2 drops in and is struck; ring on 24; tile 25 dashed ring).
+- variant-answer: same ball rows, dots 2 and 11 stay on screen, "11 - 2 + 1 = ?", badge 10 + chime.
+- review: variant card shows its rule from frame 0 (underlined as spoken); sol2 L0 rows show from the start; n > 2 1/2 and 5 x 5 = 25 stay until "less than"; variant-answer keeps the ball rows, with n > 1 over n < 12 at the right; intro shots hit the front of the rim.

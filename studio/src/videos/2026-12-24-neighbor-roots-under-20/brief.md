@@ -30,3 +30,11 @@ No bank figure. Lines are written scene:line, counted from 0. Pause scenes: Paus
 - A 98: wants both roots under 10, dropping n = 99. C 100: lets in n = 100 (bank note). D 199: adds under one root, 2n + 1 < 400. E 200: the same slip, half of 400.
 
 **Thumb:** chip "AMC 8 Practice", hook "How far can n go?", figure: two root bars under a "20" line, off-scale. No 10, 99 or 100.
+
+## As built
+- Bars: on-scale (80 px per unit) only from sol1-aim:1; the √101 / √50 and "one before" gaps are stretched and noted "gap stretched so you can see it". Pre-pause bars (intro, question:0, try1, sol1-aim:0) are 30% of the limit, noted "not drawn to scale".
+- asked: 3 × 3 grid + rows stay on screen into line 1 (so √9 = 3 lasts 2 s); the "works" / "total under" chips are held into the next scene (sol1-count:0, variant-answer:3) for the 2 s rule.
+- sol2: square 520 px, corner squares n (green) and n + 1 (violet), amber rectangles labelled "√n × √(n+1)" on two lines. Right column: 20² = 400, the product chain √n√n < √n√(n+1) < √(n+1)√(n+1), n < … < n + 1, then the two area sums (= 4n + 1, = 4n + 3), then the n = 99 / n = 100 working with its chips on the row below. "When?" card: "limit 15: half is 7.5".
+- traps: the choice row stays on top and strikes C, A, D, E as each is explained.
+- Recap: split bar "limit" → two "half" bars; then n ✓ / n + 1 ✗ chips; SignOff "Keep rooting for square roots!".
+- Thumb: chip "AMC 8 Practice", hook "How far can n go?", two off-scale bars + "20" line.

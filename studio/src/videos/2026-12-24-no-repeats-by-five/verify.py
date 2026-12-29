@@ -38,6 +38,8 @@ assert len(a) == 8 * 2 * 8 == 128 and len(b) == 8 and all(n % 10 == 0 for n in b
 assert len(a) == CH[0] and 72 + 72 == 144 == CH[2]
 m = [n for n in M if n % 10 == 5 and n // 100 != 5]     # middle digit free before a five
 assert len(m) == 80 == 8 * 10 and 225 in m and 80 + 72 == 152 == CH[3]
+assert sum(n // 10 % 10 != 5 for n in m) == 8 * 9 == 72 != 80     # forgetting only one of the middle digit's two rules is not trap D
+said('traps', w(152) + " is what you'd get if the middle digit could be anything in the second case")
 assert len(M) == 180 == CH[4]
 # variant
 V = [n for n in G if 400 < n < 1000]

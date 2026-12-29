@@ -37,3 +37,8 @@ Shape ABCD violet, shape BCDE teal, the angles BAD and CBE green, angle AXB ambe
 
 ## Thumb
 Hook "How Big Is x?" (chip "AMC 8 Practice"). Figure: the octagon with AD, BE and a red "x°" arc in AXB. No angle numbers, no green angles, no right-angle mark.
+
+## As built
+- sol1-corner: fan of 6 triangles with counter; `?` then `135°` at B. sol1-x: the 135° corner arc (black) with the green CBE and blue rest arc; rows `∠XAB = ■`, `∠ABX = 135° − ■`, then `■ + (135° − ■)` cancels; no bar and no 135° on the figure.
+- sol2: right-angle square at B instead of a `90°` label (the triangle is too small for three labels), named by the row `∠ABE = 135° − 45° = 90°`; the mirror line fades at L3. traps: head chip struck (the equations are true); card C tag "one angle is 90°", card A tag "= 165°, not 180°".
+- Variant and recap 9-gon / 10-gon drawn at R 275 (letters clear of the chapter pill). Thumb: no X point, red `x°` arc only.

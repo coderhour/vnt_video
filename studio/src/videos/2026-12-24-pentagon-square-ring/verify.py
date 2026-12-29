@@ -55,4 +55,19 @@ while True:
 assert len(reach) == 10 and any(flip[i] == i + 1 and i % 2 == 0 for i in range(10))          # one square's two outer corners swap
 fan = lambda n: len([k for k in range(1, n - 1)]); assert (fan(5), fan(10), fan(6)) == (3, 8, 4)   # triangles from one corner
 
+# the drawn figures: regular polygon, true squares on its sides, nothing overlaps (separating-axis test)
+def apart(A, B):
+    for X in (A, B):
+        for p, q in zip(X, X[1:] + X[:1]):
+            n = (p[1] - q[1], q[0] - p[0]); a, b = ([v[0] * n[0] + v[1] * n[1] for v in Y] for Y in (A, B))
+            if max(a) <= min(b) + 1e-9 or max(b) <= min(a) + 1e-9: return True
+    return False
+for n in (5, 6):
+    P, o = shape(n); sq = [[P[k], P[(k + 1) % n], o[2 * k + 1], o[2 * k]] for k in range(n)]
+    assert all(near(math.dist(P[k], P[(k + 1) % n]), 1) and near(ang(P[k - 1], P[k], P[(k + 1) % n]), 180 - 360 / n) for k in range(n))
+    assert all(near(math.dist(s[i], s[(i + 1) % 4]), 1) and near(ang(s[i - 1], s[i], s[(i + 1) % 4]), 90) for s in sq for i in range(4))
+    assert all(apart(s, P) for s in sq) and all(apart(a, b) for a, b in combinations(sq, 2))
+# cues: "sixty" is also in "three hundred sixty", so the gap's 60 must wait for the second one
+W = [w for w, _ in json.load(open(D + '/words.json'))['variant-answer:1']]; assert W.count('sixty') == 2 and W.index('leaves') < len(W) - 1 - W[::-1].index('sixty')
+
 print('OK')

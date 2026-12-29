@@ -33,3 +33,9 @@ Ten columns, 1 to 10, two cards each (card 120 x 160 px). Before the pause it sh
 - recap: L1 "biggest unlucky hand + 1". L2 icons: 5 with 5, and a lone 10. L3 SignOff "Shuffle and test it!".
 ## Thumb
 Hook "Sure of a Match?". The box with a few face-down cards and two face-up cards 3 and 7 with a "+". No full hand, no 11 or 12.
+
+## As built (deviations)
+- Cards are 96 x 128 (not 120 x 160) so the 10-column grid, the prompt (3 lines) and the five choices fit above the captions. Question and pause scenes show a box with a hand (face-down cards); asked shows three face-up hands (no 5s, no pair summing to 10) then a hand with two 3s.
+- sol1-pairs: all columns regroup at once on "one" (boxes appear on each spoken pair); 5 and 10 sit at the side. sol1-special: 5 and 10 are ringed in place instead of moving to the centre; limits "<= 2, 2, 2, 2, 1, 2" under the groups; hand row of 11 + a "?" card; L7 board fades, `11 + 1 = 12` + tile C green.
+- Variant answer: boxes 1|7, 2|6, 3|5 with 4 and 8 at the side, equations in a right-hand column. Recap L2: cards 5 5 and 10 with a dashed 0.
+- Thumb: "Sure of a Match?", box with face-down cards, face-up 3 and 7 with "+".

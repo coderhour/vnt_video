@@ -41,3 +41,7 @@
 ## Thumb
 Chip "AMC 8 Practice", hook "Shaded: How Much?" (last word red). Figure: the grid, ABCD outline, midpoint dots, shaded part. No box
 pieces, no diagonal, no upright cut, no numbers.
+
+## As built
+New Composition.tsx (no parent). Left panel = equations/chips, right = true unit grid (G6 600 px; pause cards use a 3-column layout: ring, question card, small figure; choices row under the card).
+Sol 2: a violet/green bar shows the two sideways heights joined (5½ − ½ = 5). Variant shows no choices (not multiple choice). Recap draws a convex and a dented four-sided shape, both "shaded = ½".

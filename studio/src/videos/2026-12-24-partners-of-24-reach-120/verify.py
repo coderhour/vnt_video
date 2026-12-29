@@ -49,7 +49,7 @@ assert [pw(120, p) for p in (2, 3, 5)] == [3, 1, 1] and [pw(24, p) for p in (2, 
 tw, th, fi = ({pw(m, p) for m in S} for p in (2, 3, 5)); assert (tw, th, fi) == ({0, 1, 2, 3}, {0, 1}, {1})
 said('sol2', 1, 120, 3, 'twos', 3, 5); said('sol2', 2, 24, 3, 'twos', *sorted(tw), len(tw), 'choices'); said('sol2', 3, 24, 3, len(th), 'choices'); said('sol2', 4, 24, 5, len(fi), 'choice'); said('sol2', 5, len(tw), len(th), len(fi), len(S))
 said('sol1-test', 0, 24, 2, 2, 2, 3, 5); said('sol1-test', 3, 24, 24); said('sol1-answer', 2, 24, 5, 24 * 5)
-said('traps', 0, 'choice b', CH[1], 3, 'twos', 4); said('traps', 1, 15); said('traps', 2, 'choice e', CH[4], 5, 120); said('traps', 3, 3, 24, 24); said('traps', 4, 'choice a', CH[0], 'twos', 3); said('traps', 5, 'choice d', CH[3], len(S), 120, 5)
+said('traps', 0, 'choice b', CH[1], 3, 'twos', 4); said('traps', 1, 15); said('traps', 2, 'choice e', CH[4], 120, 5); said('traps', 2, 'every factor', 120, 'no five'); said('traps', 3, 3, 24, 24); said('traps', 4, 'choice a', CH[0], 'twos', 3); said('traps', 5, 'choice d', CH[3], len(S), 120, 5)
 assert [pw(140, p) for p in (2, 5, 7)] == [2, 1, 1] and [pw(20, p) for p in (2, 5, 7)] == [2, 1, 0]
 vt, vf, vs = ({pw(n, p) for n in W} for p in (2, 5, 7)); assert (vt, vf, vs) == ({0, 1, 2}, {0, 1}, {1})
 said('variant-answer', 0, 140, 2, 'twos', 5, 7, 20, 2, 'twos', 5); said('variant-answer', 1, 20, 7); said('variant-answer', 2, *sorted(vt), 'twos', len(vt), 'choices', 5, len(vf), 'choices'); said('variant-answer', 3, len(vt), len(vf), len(vs))

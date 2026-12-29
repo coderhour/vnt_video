@@ -6,7 +6,7 @@ from itertools import product
 import json, os, sys
 sys.path.insert(0, "/home/brad/code/vnt_video/.claude/skills/math-explainer/scripts"); import tts
 N = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "narration.json")))
-CAP = {s["id"]: " | ".join(N["captions"].get(l) or tts.caption(l, True) for l in s["lines"]) for s in N["scenes"]}
+CAP = {s["id"]: " | ".join(N["captions"].get(l) or tts.caption(l, True) for l in s["lines"]).replace("\u00a0", " ") for s in N["scenes"]}
 def said(scene, *parts):
     for p in parts:
         assert str(p) in CAP[scene], (scene, p, CAP[scene])
@@ -69,4 +69,21 @@ assert reflect((0, -1), 0) == (-1, 0) and on(up, c)
 assert P[1] < P[0] + c and V[1] > V[0] + vc                                     # below the first mirror, above the second
 said("sol1-walk", "point is below", "1 left, 1 up"); said("variant-answer", "above it", "one right and one down", "3 steps", "take 3 more")
 unsaid(["intro", "asked", "try1", "sol1-walk"], *map(S, path[1:]))
+# every image is as far from the mirror on the other side, and the crossing is square
+for a, b, m in ((P, ans, c), (V, vp[-1], vc), (P, swap, 0)):
+    side = lambda q: q[1] - q[0] - m
+    assert side(a) == -side(b) != 0 and (b[0] - a[0]) + (b[1] - a[1]) == 0
+# solution 2 works for the variant's mirror too: (3, 1) is straight below (3, 7), and 6 up becomes 6 right
+assert on((3, 1), vc) and (3 + (7 - 1), 1) == vp[-1] and reflect((0, 1), 0) == (1, 0)
+# what the scenes plot: read the coordinates out of Composition.tsx
+import re
+TSX = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+pt = lambda pat: tuple(int(x) for x in re.search(pat + r"(\d+), (\d+)\)", TSX).groups())
+assert pt(r"MA = gp\(G1, ") == (0, 1) and on(pt(r"MA = gp\(G1, "), c) and on(pt(r"MB = gp\(G1, "), c)
+assert on(pt(r"<Mirror a=\{v\("), vc) and on(pt(r"<Mirror a=\{v\(\d+, \d+\)\} b=\{v\("), vc)
+assert json.loads(re.search(r"P1: Pt\[\] = (\[\[.*?\]\])", TSX)[1]) == [list(q) for q in path]
+assert [tuple(map(int, q)) for q in re.findall(r"v\((\d), (\d)\)", re.search(r"\[p37.*?;", TSX)[0])] == vp
+for n, q in dict(pD=choices[3], pC=choices[2], pA=choices[0], pH=(3, 3), pE=E).items(): assert pt(n + r" = gp\(G1, ") == q, n
+assert pt(r"top = gp\(G1, ") == up and pt(r"bot = gp\(G1, ") == P and pt(r"left = gp\(G1, ") == ans
+assert "meet = gp(G1, 11 / 3, 14 / 3)" in TSX and on((F(11, 3), F(14, 3)), c) and (F(11, 3) - 5) * 4 == (F(14, 3) - 2) * -2
 print("answer", ans, "variant", vp[-1], "all checks pass")

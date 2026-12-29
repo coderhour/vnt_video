@@ -35,3 +35,12 @@ Any height line or H before sol1-drop line 0; 12 as the height before sol1-area 
 
 ## Thumb
 Hook "It Leans. Now What?". Off-scale parallelogram with 21, 13, 20 and "?" inside. No height line, no 12.
+
+## As built
+Figure scenes use `mk4(ox, oy, k, m)` and `mkV(ox, oy, s, m)` (variant, 20 px per unit); m: 0 off-scale, 1 true. sol1-drop and variant-answer tween m, each with a "now drawn to scale" chip.
+Diagonal BD is drawn in every figure and the thumb; "area = ?" sits above DC (inside, it would point at one triangle, trap 126).
+"Not drawn to scale" notes on intro, question, asked, try1, variant, try2 (the variant is off-scale too, D at (9, 12) units, until its answer).
+sol1-solve: rows 0 and 1 are swapped for 169 / 400 at line 2; line 4 is two rows; line 5 strikes both −x². sol1-area starts with h² = 13² − 5².
+sol2: the 5-12-13 and 12-16-20 triangles (26 px per unit) stand right of the figure and slide together at "stand"; 21 × 12 = 252 stays to the end.
+traps: 126 row shows "126 = triangle ABD" and "2 × 126 = 252". variant-answer: 17 becomes "x" and "17 − x" with "A H x", back to 17 for the area; rows start with 25² / 26².
+`verify.py` reads the coordinates out of Composition.tsx and checks every labelled length.

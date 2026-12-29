@@ -33,3 +33,11 @@ Visual: a row of page tiles; middle tile green, pairs joined by violet arcs. Bef
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Where Did He Start?", an open book with a fading row of blank page tiles and "= 264". No 24, no 19, no countable row of eleven.
+
+## As built
+- Row of 130 px page tiles (`Row`), arcs (`Arc`), count chips (`CC`). Before the pause the tiles are blank and fade out to the right.
+- sol1-odd:3 chips 7, 9, 11, 13 (✗ ✗ ✓ ✗), held into line 4 until the row of eleven appears.
+- sol2:0 only the first tile says p. sol2:3 two-column table "7 pages: 264 − 21 = 243 ✗" … with the ✗ explained below; the 11 row is "264 − ? = ?" ✓ (55 and 209 come in line 4).
+- The 6-to-14 condition: marked on the card in asked:1, named in trap E ("only 3 pages, but he reads more than 5") and in variant-answer:0–1.
+- traps: struck chip (C 24, D 29, E 87, B 21) over the 19–29 row, the 87-88-89 row, and the 255 / 286 rows.
+- Thumb: open book, fading blank tiles, "= 264", hook "Where Did He Start?".

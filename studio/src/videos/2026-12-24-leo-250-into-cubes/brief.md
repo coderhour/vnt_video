@@ -27,3 +27,10 @@ A 3 = stopped at 108 · B 4 = stopped at 256 · C 5 = stopped at 500, missed 864
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Cube After Cube"** (last word red). The machine "250 × ?" with plain block cubes of different sizes rolling out (more than fit in the frame, so no count shows). No values of n, no trays.
+
+## As built
+- intro: nine cubes roll out. question: choices on screen from the first line.
+- sol1-list: one column of seven rows, each with its cube and `m × 4` step, red 'over 1000' pill beside 1372 (no strike); six n chips + 'how many?' on the right at L6, Badge 6 and ✓ on D at L7.
+- sol2: `250 = 2 × 5 × 5 × 5` at 'prime factors', `cube < 1000 ÷ 4 = 250`. variant-answer: `n = 9 × cube` heads the list, Badge 4 at the top right.
+- sol2 L6: chips 1…216, red wall chip 250, struck 343. traps: one red card, row of n chips per choice (headers C 5, E 7, B 4, A 3). Cues come from words.json (`wf`/`sq`).
+- Thumb: 'Cube After Cube', the 250 × ? machine with a clipped row of nine plain cubes.

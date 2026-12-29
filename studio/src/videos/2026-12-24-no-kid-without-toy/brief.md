@@ -42,3 +42,12 @@ A 60 = only the 3-1-1 splits. B 147 = 243 - 96, nothing put back. D 240 = 243 - 
 
 ## Thumb
 Hook: "Everybody Gets One?" Figure: five toys over three empty baskets. No answer, no toys in baskets, no numbers.
+
+## As built (differs from the plan above)
+- Toys are drawn SVGs (car, ball, bear, kite, robot) that glide shelf -> basket; baskets are Kid 1-3 (label chip on the top border). Baskets are drawn before toys (toys sit inside them).
+- sol1-leave: the 3 x 32 = 96 row stays under the 243 - 96 = 147 row; "not done yet" chip sits right of it.
+- sol1-twice: Venn (kid 2 has none / kid 3 has none) with - - + in the overlap, dashed arrow from the all-in-kid-1 basket, L2-L3 only; L4 toys step basket 1 -> 2 -> 3 and a mini-basket picture of each way stays above, then "+ 3".
+- sol2-three: toys return to the shelf at L4 (the 3,1,1 case restarts); "gets 3", 5, 4 tags. sol2-two: "2, 2, 1" chip left of its row, "3, 1, 1: 60" kept at the right.
+- traps: choice row (C ticked) above the card; mini-basket pictures, each toy colour once per picture.
+- variant-answer: the four toys wait at the left, then go into basket 1 at L3.
+- Thumb hook: "Everybody Gets Some?".

@@ -37,4 +37,24 @@ x, S6 = side(6); assert near(x * x, 18) and near(x, 3 * q) and near(S6, 6 + 6 * 
 # off-scale figure (brief): square 560 px, straight octagon sides 200 px (labelled), legs 180 px
 assert min(C, key=lambda c: abs(c - 560 / 200 * 4)) != C[1]
 
+# the drawn figure (constants read from Composition.tsx): regular octagon, corners complete the square
+T = open(D + '/Composition.tsx').read()
+SQ, LS, LQ = (int(re.search(rf'const {k} = (\d+)', T)[1]) for k in ('SQ', 'L_S', 'L_Q'))
+def drawn(name, L):
+    """evaluate octV / tris exactly as the scene code writes them"""
+    body = re.search(rf'const {name} = .*?=> (\[.*?\n?\]);\n', T, re.S)[1]
+    return eval(body, {'SQ': SQ, 'L': L})
+area = lambda p: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1]))) / 2
+for L in (LS, LQ):
+    o, t = drawn('octV', L), drawn('tris', L)
+    assert area(o) + sum(map(area, t)) == SQ * SQ                                                       # the four corners fill the square exactly
+    assert all(tuple(p) in {tuple(z) for z in o} for tri in t for p in tri[1:])                         # each corner sits on an octagon cut
+    assert {tuple(tri[0]) for tri in t} == {(0, 0), (SQ, 0), (SQ, SQ), (0, SQ)}
+o = drawn('octV', LS); e = [math.dist(o[i], o[i - 1]) for i in range(8)]; c = [math.dist(p, (SQ / 2, SQ / 2)) for p in o]
+assert max(e) - min(e) < 0.1 and max(c) - min(c) < 0.1 and abs(LS / (SQ - 2 * LS) - q / 2) < 0.001        # true scale: regular within 0.1 px
+# reworded lines (sol2 L5, recap L2)
+assert cap('sol2', 5) == 'Add the side of the octagon, 4, and the side of the big square is 4 + 4√2 again!' and near(4 + math.hypot(4, 4), S4)
+assert cap('recap', 2) == 'Two of those legs together are the side of the octagon times √2.' and near(2 * side(4)[0], 4 * q) and near(2 * side(6)[0], 6 * q)
+assert 4 * q < 4 * 1.5 == 6 and '< 1\\\\dfrac12' in T and '< 1.5' not in T                                # size check shown as the voice says it
+
 print('OK')

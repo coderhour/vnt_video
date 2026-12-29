@@ -36,3 +36,11 @@ Trap cards red #ef4343, correct choice green #21c45d with a check mark. Chime at
 
 ## Thumb (`ThumbFrame`, 1280x720)
 Hook "Two Become One?" (last word red). Figure: clock at 9:00, big, with a "9:??" tag. No overlapping hands, no answer.
+
+## As built (Composition.tsx)
+- Hand lengths 205 / 140 (parent's), numerals at radius 232; solution scenes scale 0.66 at (380, 390); equations on the right from x 820.
+- asked: also shows the question card + choices; line 1 = stacked-hands icon, line 2 = unnumbered ruler. sol1-start wedges sit under the hands.
+- sol1-solve: no 9:00 chip (the amber 270° arc passes there); rows slot y 150/265 (L5 and L6 replace L1-L2 rows); "9:__" box then green "9:49" box at (1330, 440).
+- sol2: zoom wedge (minute ray up, hour ray gap° to its right) at x 980, rows in a column from x 1300; the "shrinks each minute" pill appears with the four steps; the clock ends at 49 1/11; at line 6 the wedge is drawn at 7° and labelled "zoomed in a lot".
+- traps: five cards A-E left to right, shown in spoken order A, D, B, E, C; mini clocks only (gaps labelled 11½°, 27°, ½° as spoken); struck notes: "frozen hour hand", "rounded to 5 minutes".
+- frozen hour hand (sol2, trap A): wide ice hand + snowflake that shows around the minute hand; shards fly off on "didn't". Choice rows at y 716. variant-answer hold 1.8 s.

@@ -36,3 +36,12 @@ A 1024: 10 doublings, skipping 2⁰. B 2046: the top alone (bank note). D 4096: 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Up Over Down!". Figure: the giant fraction of the prompt with "= ?".
 Never the ladder bracket, 2¹¹, or a choice value.
+
+## As built (differences from the plan above)
+- asked: no ladder; a row `2² = 4 ÷2 2¹ = 2 ÷2 2⁰ = 1 ÷2 2⁻¹ = 1/2` (L1), then `2⁻¹ = 1/2`, `2⁻² = 1/4` (L2); question card, choices and the bottom row lighting up stay on screen.
+- Ladder = 21 equal rungs (no text on rungs), bracket labels `2^k` at its ends (72 px), "11 doublings" / "11 apart" mid label; the bracket slides 10→9 (L5) and on to 1 (L6). Used in sol1 L4–6, traps D (green 11 + red 12) and recap; powers of 3 ladder in variant-answer.
+- sol1 L1–3: top/bottom rows (no 1/8: not spoken) with 1024 and 1/2 highlighted, then a `1024 ↔ 1/2` pair; the question card is replaced by the working rows; the choices row returns only at L10 (C green + confetti).
+- sol2 pizza is a bar (not to scale: last bite and left-over drawn equal); sol2 L3 `2048 − 2 = 2046` shown only after the voice says it.
+- traps: tag chip per choice with a strike on the value; B `2046/1` with the 1 in red, A the ×2 chain 1/2 → 1 → 2 … 1024 (first doubling highlighted), D ladder, E `1024 / (1/1024)`. The 2⁰-rung pulse was dropped.
+- Thumb: hook "Don't Add Yet!", the giant fraction with "= ?".
+- After review: 2048 and chip C wait for the spoken number; results are held into the next line; ladder brackets appear and slide on their spoken powers; trap D's red bracket is labelled 2^10 and 2^-2; trap E is `1024 ÷ 1/1024`; sol1 opens with the fraction; variant-answer L3 keeps the ladder.

@@ -30,3 +30,12 @@ Step 5 is always drawn blue with a small puddle and a "wet" tag; no arc ever lan
 
 ## Thumb
 Hook "Don't touch step 5!" + chip "AMC 8 Practice"; staircase with a big puddle on 5 and Eli below. No arcs over the puddle, no counts, no 25.
+
+## As built (differences from the plan)
+- Right panel holds the question card + choices (y 130-520) in intro-free scenes; the pause countdown sits top-left over the empty sky (scaled 0.8).
+- intro: puddle/"wet" tag + "How many ways?" on the right. asked L3: arc 4 to 6 (tick) and a red dashed 4 to 5 landing (cross), text rows "jump over 5 / land on 5".
+- sol1-jump: three colour bands (0-4 green, 5 violet, 6-10 amber) on L4; sol1-parts: part-one rows on the right, the 0-4 band slides onto 6-10 in L7, stack "First part / Last part / Jump", "5 x 1 x 5", "5 x 5 =", 25.
+- traps: stairs stay left; E no puddle, D/C coloured bands, B red cut over steps 5-6 then an 8-step stair with a violet 3 to 5 arc over step 4 (ring) and a red cross.
+- variant-answer: wet tag raised (tagY) so the 5 to 7 arc clears it; recap: bands + three numbered cards.
+- Thumb: "Stay dry!" + staircase with a big puddle on 5, Eli at the bottom.
+- After review: bands sit behind the wet tag; Eli hops 0, 1, 3, 4, 6 (sol1-jump) and 0, 1, 3, 5, 7 (variant-answer); sol2 lists the sums for steps 6 to 10 as rows; recap card 1 = "Split at must-use steps"; Solution 1 chapter = "split around the wet step".

@@ -28,3 +28,10 @@ Choices A–E: 4, 5, 6, 7, 8. Nearest video: 2026-12-21-plus-reverse-99 (same to
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Mirror Math". Figure: a "? ?" tile pair (green, violet), a curved flip arrow to the swapped pair, "+", total box "?". No 11, no digits.
+
+## As built
+Scenes follow the plan; differences: intro has a cake with "? ?" number candles; sol1-eleven shows ×10 / ×1 weights under/over the tiles (tens green, ones violet);
+sol1-thirteen has a number line 1–18 (13 ringed, 26 off the end); sol2 L4 (0-based) shows `11 × 3 = 33` + "not 143"; sol2 L6 card says "only one sum can fit";
+traps put a red chip on the choice being told; variant-answer says "7 is prime, doesn't divide 11, so 7 divides the digit total" in words, the 1–18 line with 7 and 14 ringed, and `7 + 5 =` into the answer box (12).
+After review: sol1-eleven adds `sum = 11 × tens + 11 × ones` before `11 × digit total`; sol1-list label is "tens digit 9: the last"; each trap card stays until the next choice's
+number is said; try2 shows "Reversing 20 gives 02, which is just 2." and variant-answer "70 reversed is 07, just 7"; thumb arrow runs green tile → violet tile.

@@ -31,3 +31,7 @@ A 6: 8 − 2 without counting both ends. C 8: gap 1 allowed (bank note). D 9: ga
 
 ## Thumb
 Hook "Pick Three Cards". Three digit cards "? ? ?" sorted down, minus the same sorted up. No arc, no 99, no count.
+
+## As built (Composition.tsx)
+Scene ids: intro, question (the prompt card; the brief's "asked" = `asked`, which also shows the question card, choices and 2-5-7 example), try1, sol1-place, sol1-gaps, sol2, traps, variant, try2, variant-answer, recap.
+Differences: sol1-place keeps the 5→3 swap and the two 495 boxes until L4, then the big / small / middle rows and `99 × gap`, then `gap = big − small` (the word "gap" first on L6). sol1-gaps keeps `9 − 1 = 8` and `3 − 1 = 2` on screen (left / right) until L5 so each result stays ≥ 2 s; 7 answers chip + choice B ✓ on L6. sol2 shows `10 − gap` / `9` / `gap − 1` under the columns, then the seven results 198…792. traps = four cards (C, A, D, E) in a 2×2 grid. Thumb: "Pick Three Cards", six "?" cards, minus sign, faint row 1–9.

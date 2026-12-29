@@ -41,4 +41,10 @@ A 243 = none right only. C 405 = exactly one right only. E 781 = 1024 - 243, exa
 D 700 = no natural slip: it would leave only 324 sheets out, but exactly one right alone has 405.
 
 ## Thumb
-Hook: "Just Guess?" Figure: the answer sheet with grey bubbles. No answer, no 1024, no green / red picks.
+Hook (as built): "Count Every Sheet?" (was "Just Guess?", which repeats the title's "Guesses") Figure: the answer sheet with grey bubbles. No answer, no 1024, no green / red picks.
+
+
+## As built
+- sol1-one: the green row steps through rows 1-5 with a "Question n" counter; row 3 is the example in L2. sol2 L5 adds five numbered circles (the wrong one in red); L2/L4 show the ten pairs as chips (violet for right, red for wrong). sol2 L8 chips: "4 cases to add" / "2 cases to remove" (the second turns green on "fewer").
+- traps: each card has the choice value struck through; D's second card shows `405 > 324`. Variant text card starts on "now".
+- After review: filled bubbles carry ✓ / ✗; the variant sheet has its own picks (`VPICKS`); a right pick sits on another bubble than the wrong one (`RIGHT`, `VRIGHT`); both pause cards show the sheet. sol2: the four row chips are up from L1, the pairs are headed "which 2 are right / wrong" (green / red).

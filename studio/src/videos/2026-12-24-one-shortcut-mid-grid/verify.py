@@ -83,4 +83,17 @@ dx, dy = 4 - d[1][0], 3 - d[1][1]; assert (dx, dy) == (1, 1) == (3 - D[1][0], 3 
 says("variant-answer", f"ends {w(dx)} left and {w(dy)} down from B", w(vo) + " ways to finish")
 says("sol1", "one left and one down from B"); says("variant", f"starts {w(d[0][0])} rights and {w(d[0][1])} up from A")
 hidden(ANS, "sol1"); hidden(VA, "variant-answer")
+# the scenes: diagonals on the right corners, every drawn route a real walk (right, up or along the diagonal)
+S = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+def const(name): return re.search(rf"const {name}\b[^=]*= (.*);", S).group(1)
+assert tuple(map(tuple, json.loads(const("DIAG")))) == D and tuple(map(tuple, json.loads(const("VDIAG")))) == d
+def path(r, p=(0, 0)):
+    out = [p]
+    for c in r: p = (p[0] + (c in "RD"), p[1] + (c in "UD")); out.append(p)
+    return out
+names = lambda n: re.findall(r"'([RUD]+)'", const(n))
+assert path(names("SKIP")[0]) in skip and path(names("TAKE")[0]) in use and path(re.search(r"const ROUTE = '(\w+)'", S).group(1)) in use
+assert sorted(map(path, names("MINIS"))) == sorted(use) and sorted(map(path, names("VA"))) == sorted(walks(H, A, d[0]))
+assert all(sorted([path("RU", e), path("UR", e)]) == sorted(walks(g, e, b)) for g, e, b in ((G, D[1], B), (H, d[1], (4, 3))))
+for a, b in re.findall(r"StreetArrow m=\{m\} a=\{(\[\d, \d\])\} b=\{(\[\d, \d\])\}", S): assert (tuple(json.loads(a)), tuple(json.loads(b))) in E
 print("ok", ANS, VA, T)

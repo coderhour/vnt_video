@@ -33,3 +33,8 @@ A forgets 2 and 3. B forgets 2. D takes 91 for a prime. E all 25 primes.
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Still a Prime?" (last word red). Big "□ − □ = ?" with prime tiles left blank. No 2, no twins, no count.
+
+## As built
+- Parent only lent its helpers/blocks; no machine. sol1-parity: prime row with even/odd tags, found strip (y=150) from L3, "odd − even", "□ − 2", test card. sol1-list: 25-prime grid (9 per row) with a `p + 2 = q` row per pair, p tile flies into the found strip; 13/19/89 red, others grey.
+- sol2: tiles p, m, p+2 (m between them, tagged even + multiple of 3), "every 3 in a row" labels, 16 multiples of 6 as tiles, 7 green; small twins 3,5, found strip, 9 badge. Traps: 4 cards (a ✗ beside the choice, no strike lines).
+- variant-answer: 14 odd primes under 50 with "→ p + 4", 6 pass (green), 5/11/31 red, rest grey; found strip, 7 badge. Thumb: two tiles labelled "prime", hook "Which Ones Work?" (the old "Still a Prime?" shared a title word).

@@ -33,3 +33,10 @@ A no 2 allowed. C counts 2. D calls 1 a prime (then 2, 3, 5 pass). E no mistake 
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Plus AND Minus?" (last word red). A "?" tile between "□ + □" and "□ − □". No 5, no 2, no ladder.
+
+## As built
+- Ladder = three tiles at x 300-580 (top "2 above", middle "our prime", bottom "2 below"); in sol1-parity only the middle tile shows from L4, the lower tile on L5, the upper on L7.
+- sol1-three: leftover badges (1, 0, 2) sit left of the ladder; L6 shows each of the three real cases once (1,0,2 / 2,1,0 / 0,2,1, about 2 s each) on a blank ladder, then the 0 glows. L2-L3 failed tries stay as rows on the right (5, 7, 9 / 9, 11, 13 / 11, 13, 15, the non-prime red); no "our prime" label beside 9. L8 rows: "3 in the middle: 3 - 2 = 1" and "3 on top: 3 - 4 < 0".
+- sol2: numbers 5-24 with posts at 6/12/18/24, "even" / "x3" tag rows; a strip of three tiles (2 below / our prime / 2 above) with a post between each from L3; L5 red "only 2 apart" and green "6 apart"; L6 strip 2, 4 red, then 3, 5, 7, without posts.
+- variant-answer: three tiles with +10 / +10 and a +20 arc, three differently coloured "?" leftover badges (all different), then 3, 13, 23 with leftovers 0, 1, 2, and the sum.
+- Thumb hook is "Both Ways?" (not "Plus AND Minus?": "AND" repeated the title).

@@ -43,3 +43,11 @@ E 8/21 = 32/84, each good set counted in both orders (bank).
 
 ## Thumb
 Hook "Balanced Trio?" (last word red). Figure: number line 1 to 9 with three "?" balls floating above it. No arcs, no lit trio, no fraction.
+
+## As built (differences from the plan above)
+- sol1-count / variant-answer: the gap tally ("gap 1: 7 sets") is a chip column on the LEFT (not right), because the off-line "11" / "9" ghost needs the right side. Ghost marks under the line = one coloured tick per counted set.
+- sol1-gap: a "mean" chip slides up under dot 5 (no "middle" label). sol1-answer: 16/84 = (16÷4)/(84÷4) on L2; big 4/21 + B ✓ only on L3.
+- traps: cards E (left), A (right), D (replaces E), C (replaces A); A shows 7, 5 lit and 3, 1 dim; D shows 7, 7, 7, 7 turning into 7, 5, 3, 1.
+- variant-answer: a "35 sets" pill stays top right while the figure shows; recap L2 = bars 7, 5, 3, 1.
+- Thumb: "Balanced Trio?", number line 1-9 with three "?" balls.
+- After review: trios hop from number to number (never between two); the off-line "11" / "9" is dashed red with a cross beside it and "too big! / not on the list"; in the variant it leaves before "= 9".

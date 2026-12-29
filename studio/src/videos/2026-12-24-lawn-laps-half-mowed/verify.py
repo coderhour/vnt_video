@@ -55,3 +55,10 @@ said("variant-answer", 1, 40, 30, 1200 // 100, "hundred", 600); assert (40 - 2 *
 # off-scale lawn before the pause: 1000 x 560 px, strip 45 px: counting strips by eye gives 3, not 4
 n = next(n for n in range(1, 9) if (1000 - 90 * n) * (560 - 90 * n) <= 280000); assert n == 3 != ans
 print("OK 4 / 5")
+# pre-pause figure (Composition.tsx): lawn 1000 x 560 px with a 45 px strip, off-scale. Counting 45 px strips by eye must not give the answer.
+def drawn(w, h, s):
+    k = 0
+    while (w - 2 * s * k) * (h - 2 * s * k) > w * h / 2: k += 1
+    return k
+assert drawn(1000, 560, 45) == 3 != ans and drawn(1000, 560, 45) != CH[2]
+assert drawn(900, 520, 45) == 3 != fewest(40, 30) == 5   # variant figure (900 x 520, 45 px strip)

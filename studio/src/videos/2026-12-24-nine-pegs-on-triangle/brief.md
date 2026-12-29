@@ -9,7 +9,7 @@ Right #21c45d / dots #0cc281, traps #ef4343, main shape #7b61ff, blocked or edge
 question: full prompt card + choice chips A to E on screen by ~8 s, each chip lights as spoken. try1 / try2: PauseCard, countdown 5, question and figure still visible.
 
 ## Figure
-Bank SVG scaled: big corners (500, 130), (170, 720), (830, 720) px; side dots at one third and two thirds of each side (cut the side vector in 3). Outline drawn thin, dots r 14. No lengths, so there is no scale to leak. Right panel x >= 960.
+Bank SVG scaled: big corners (500, 170), (170, 720), (830, 720) px; side dots at one third and two thirds of each side (cut the side vector in 3). Outline drawn thin, dots r 14. No lengths, so there is no scale to leak. Right panel x >= 960.
 **Before the pause: no side highlighted as a line of four, no flat example.** Must not show before sol1-total L2: 72, a tick on B. Not before sol1-flat L6: 12.
 
 ## Scenes
@@ -26,3 +26,10 @@ Bank SVG scaled: big corners (500, 130), (170, 720), (830, 720) px; side dots at
 
 ## Thumb
 Hook "One Rubber Band". Nine pegs, the band round one ordinary triangle; no side marked as a line of four, no 72 and no 84.
+
+## As built (differs from the plan above)
+- Pegs are the dots of the bank figure; sol1-flat L2-L3: left side lifted out as a row of 4 dots, then four copies each with a different dot greyed ("grey = left out", "4 flat groups"). L4: a horizontal line sweeps down with its two outline crossings ringed.
+- sol2 is a 4-row card table (0 / 1 / 2 / 3 big corners); row 1 keeps 15 - 2 = 13 above 3 x 13 = 39; "4 choices" is a tag under the figure; final sum row 20 + 39 + 12 + 1 = 72.
+- traps: D 81 = 84 - 3 x 1, C 78 = 84 - 3 x 2 (3 sides x flat groups removed per side). First-three / last-three / the two skipping groups are brackets under the bottom side. A 60 = 84 - 12 - 12.
+- Recap L2: a row of 4 dots with a bracket under the skipping group; L3: the band round one triangle, "9 pegs + 1 rubber band", SignOff "See you soon!".
+- Narration: sol2 L2 now starts "With no big corners," (the voice read "None:" as nothing).

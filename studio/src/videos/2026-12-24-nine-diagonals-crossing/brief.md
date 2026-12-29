@@ -27,3 +27,7 @@ Letters needn't be shown (never spoken). Long diagonals: AD, BE, CF. Short: AC, 
 
 ## Thumb
 Hook "Lost in the Web?". The hexagon with all diagonals; no crossing dots, no shaded quadrilateral, no 15.
+
+## As built (Composition.tsx)
+Hexagon drawn 38 px lower than the brief (px = (90 + x, 848 - y)) so no corner or ring touches the chapter pill. `try1`: hexagon right of the chips. `asked` / `try1` / `try2` use a question band (full-width card + chips) with the figure under it and the annotations / countdown beside it.
+sol1-total shows chips A–E only at "fifteen" (C gets the tick). Corner letters are not drawn. Thumb "Lost in the Web?" = hexagon + all 9 diagonals, nothing else.

@@ -43,6 +43,7 @@ S, P, T = (60, 50, 40), (25, 20, 15), 10
 r = solve(100, S, P, T)
 one, two = sum(r[:3]), sum(r[3:6])
 assert one == CH[IDX]
+assert sum(r) == 100 and r == (25, 20, 15, 15, 10, 5, 10)  # the seven regions on screen fill the survey
 says("question", 2, 100, *S); says("question", 3, *P, T); says("question", 4, T); says("question", 5, *CH)
 says("asked", 2, P[0], T)
 says("sol1-news", 1, S[0]); says("sol1-news", 2, P[0], P[1]); says("sol1-news", 3, T); says("sol1-news", 4, T)

@@ -88,3 +88,8 @@ assert n[0] == 18 and n[0] + n[2] == 20 and n[0] + 4 + n[2] == 24 and 9 * 4 == 3
 D, T = sizes(2, 4)
 assert [sum(k == w for w, _ in T) for k in (1, 2, 3)] == [16, 6, 0] and len(T) == 22
 print("OK", 28, 22)
+# the Composition's figure (brief: 200 px squares from (200,800); five slanted lines) is the same five lines, and the variant grid fits its box
+D3, _ = sizes(3, 3)
+px_lines = {((200 + 200 * a[0], 800 - 200 * a[1]), (200 + 200 * b[0], 800 - 200 * b[1])) for a, b in D3}
+assert px_lines == {((200, 800), (800, 200)), ((200, 600), (600, 200)), ((400, 800), (800, 400)), ((200, 400), (400, 200)), ((600, 800), (800, 600))}
+assert (160 + 170 * 4, 330 + 170 * 2) == (840, 670)

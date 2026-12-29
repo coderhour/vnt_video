@@ -38,3 +38,6 @@ The bank `figure` (inline SVG in the question), redrawn to scale: x = score grou
 Hook "Who's in the 80s?" with the chart and a big "?" in the empty 80s slot. No dashed bar, no limit lines.
 
 Title: `The Missing Bar: How Many Heights Fit? | AMC 8 Statistics`
+
+## As built
+Pause cards (try1/try2) show a shortened question ("The 80s bar is missing. The 80s group has more students than any other group, and more than half the class scored below 80. …") with a small chart, the choices (try1) and the ring; question/asked show the verbatim card. sol1-ceiling L5 ends with a "bar: at most 11" chip + violet ghost bar at 11; sol2 uses a balance with the pans' contents `?+3`, `11+3=14`, `12+3=15`; traps use cards 4·a tie / 4·12 in / 5·both / 2·11−9 / 1·stopped over an 8–12 number strip. Thumb hook "Who's in the 80s?".

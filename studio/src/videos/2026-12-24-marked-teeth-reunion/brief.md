@@ -35,3 +35,9 @@ The marks are together only at n = 0, 112, 224. Variant: A 150 px (15 teeth), B 
 
 ## Thumb
 Hook **"Next High Five?"** (last word red). The two gears with the marked teeth a little apart, "16" and "28". No 112, no seconds, no turns.
+
+## As built (Composition.tsx)
+Own gear drawing (`GearBodies`/`Gears`, n = teeth passed; A turns n/16, B n/28 opposite ways; marked tooth = amber tooth + dot, bigger when the figure is small). Meeting spot ring appears from `asked` L1.
+sol1-multiple: gears step to 28/56/84 (✗ each), 112 (✓, green ring); 4 turn icons. sol2: table is horizontal (turns of B / turns of A, 4 columns) because `\dfrac` mixed numbers are tall; the two gear layers cross-fade at L3.
+traps: figure on the right at n = 28 / 56 / 0→112; E = time strip 0, 80, 160. Variant: text rows + gears (15, 24), no chips. Thumb "Next High Five?" (A, B, hubs 16 / 28, marks apart).
+Review changes: sol1-time turns B four full turns (0→112) up to "eighty"; each full-turn step takes 36 frames, ✗ when the gears stop; traps D starts from the marks together (a cut, no backward spin); turn icons are anticlockwise like B.

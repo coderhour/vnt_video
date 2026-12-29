@@ -25,10 +25,11 @@ said("sol1-small", f"23 squared is {23**2}"); assert all(int(str(m * m)[0]) >= 5
 names = {4: "forties", 5: "Fifties", 6: "Sixties", 7: "Seventies", 8: "Eighties", 9: "Nineties"}
 for d in range(4, 10):
     st = sorted({int(str(m * m)[0]) for m in range(10 * d + 1, 10 * d + 10)}); need = d * d % 10; assert need not in st and len(st) == 2
-    if d > 4: said("sol1-big", f"{names[d]} need a {need}, but start with {st[0]} or {st[1]}")
+    if d > 4: assert f"{names[d]} need a {need}, but start with {st[0]} or {st[1]}" in " ".join(CAP["sol1-big"]).replace("\u00a0", " ")
     else: said("sol1-big", f"4 squared ends in {need}, so we need a {need}. But their squares start with {st[0]} or {st[1]}")
 said("sol1-check", f"14 squared is {14**2}, but 41 squared is {41**2}"); said("sol1-check", f"13 squared is {13**2}, and 31 squared is {31**2}")
 assert all(str(x * x) == str(x * x)[::-1] for x in (11, 22))
+assert {str(m * m)[0] for m in range(15, 20)} == {'2', '3'}; assert 33**2 == 1089 != 9801  # on-screen notes (table row 1, trap E)
 # solution 2: columns
 nc = [n for n in S if (n // 10) ** 2 <= 9 and (n % 10) ** 2 <= 9 and 2 * (n // 10) * (n % 10) <= 9]; assert nc == W; said("sol2", f"2 and 3 make {2*2*3} in the middle, 3 and 3 make {2*3*3}")
 pr = [(a, b) for a in range(1, 4) for b in range(a, 4) if 2 * a * b <= 9]; assert pr == [(1, 1), (1, 2), (1, 3), (2, 2)] and sorted({10*a+b for a, b in pr} | {10*b+a for a, b in pr}) == W

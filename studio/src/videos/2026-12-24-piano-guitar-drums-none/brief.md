@@ -33,3 +33,11 @@ Colors: piano teal #0cc281, guitar purple #7b61ff, drums amber #f5a524.
 ## Thumb
 Hook "How Many Left Out?". Figure: a piano, a guitar and a drum in three overlapping circles inside a box, one person icon with "?" outside the circles.
 No numbers in the figure (4 is both a given and the answer).
+
+## As built
+- Venn box: three equal circles in a "50 people" box, names + sizes in labels outside the box, "not drawn to scale" note at its bottom left, "?" in the box's bottom-left corner. Pair-only regions pink (12 tag), center 4.
+- asked: question + choices left, small Venn + four "plays N" bins right; one token slides into the piano and drums circles. try1: question, choices, Venn and a scaled countdown (bottom left).
+- sol1-names: list bars (28/22/16) merge into a 66-slot bar with the list names under it, then a 50-slot people bar, slots past 50 glow; tokens with 2 / 3 stickers. sol1-answer: eq, bins 30/12/4, 46, 50 - 46, bin 0 gets 4 at "four", choice A green on line 5.
+- sol2: three tokens (1/2/3 stickers, extras crossed), color legend, 5 equation rows that stay, "When to use it" card beside them on the last line.
+- traps: 2x2 grid of cards (B, C, D, E); B has crossed stickers then "one name each stays" with two of three stickers crossed; D and E use a 30 / 12 / 4 mini-bin row with the forgotten bins flashing.
+- Narration reword: line 4 of sol1-names "signed twice" -> "are on two lists" (TTS heard "sign").

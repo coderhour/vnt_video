@@ -34,6 +34,8 @@ assert 10 * 10 == 100 and not under(100, 20)
 for n in range(1, 2000): assert n * n < n * (n + 1) < (n + 1) ** 2
 assert 4 * 99 + 3 == 399 < 400 < 401 == 4 * 100 + 1
 said('sol2', 399, 401, 400)
+for n in (1, 99, 100): assert n + (n + 1) + n + n == 4 * n + 1 and n + (n + 1) + 2 * (n + 1) == 4 * n + 3   # the sums on screen
+assert max(n for n in range(1, 500) if 2 * n + 1 < 400) == 199 and 15 / 2 == 7.5
 assert 15 % 2 == 1
 V15 = [n for n in range(1, 500) if under(n, 15)]                  # the 'when' line: the bounds do settle a limit of 15
 assert V15 == [n for n in range(1, 500) if 4 * n + 3 <= 225] and 4 * (len(V15) + 1) + 1 >= 225

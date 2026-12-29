@@ -33,3 +33,8 @@ Rows: 111111111111; 010101010101; 001001001001; total 122213122213. The 1s are b
 
 ## Thumb
 Hook "Endless Digits" (chip "AMC 8 Practice"). Figure: 1/9, 1/99, 1/999 stacked, each with "0.???…" beside it. No digits, no total.
+
+## As built
+- Row labels are plain "1/9 = 0." (a stacked dfrac is too tall for the row pitch); the question card keeps dfrac. Scenes use the spec above; the intro shows 14 "?" boxes
+  per row ending in "…" (nothing runs off the edge). sol1-decimals keeps all three divisions side by side (`1000 ÷ 999 = 1 r 1` builds up on "works the same way") with "2 zeros in 100: 2 places at a time" / "3 zeros in 1000: 3 places at a time" below. sol1-add L1 outlines places 1-6 (the thick line after box 6 is only in sol1-answer).
+- sol2 counts the ones with gold rings row by row (12, 6, 4); traps are four cards (A 12, B 18, D 24, E 36) with C the answer; variant boxes are 54 px wide (20 of them).

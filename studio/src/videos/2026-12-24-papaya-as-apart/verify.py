@@ -27,6 +27,14 @@ assert comb(4,2)==6 and 3*6==18==ch[2]
 every2=[t for t in sets if t[1]-t[0]==t[2]-t[1]==2]
 assert sorted(every2)==[(1,3,5),(2,4,6)] and len(every2)*3==6==ch[0]
 assert max(b-a for t in sets for a,b in zip(t,t[1:]))-1==2
+# trap D card: P's told apart (P, Q): 24 rows, each true row exactly twice; the card shows PAPAYA with its P's swapped
+D=[r for r in rows("PAQAYA") if "AA" not in r]
+assert len(D)==24 and all([r.replace("Q","P") for r in D].count(g)==2 for g in G) and {"PAQAYA","QAPAYA"}<=set(D)
+# solution 2: the Y steps through the open spots of set 1 3 5, P's in the other two
+assert {"AYAPAP","APAYAP","APAPAY"}=={r for r in G if r[0]==r[2]==r[4]=="A"}
+# on-screen working in the video (C card, A card, solution 2 sets)
+assert 3*2*1*4==24==12*2 and 6*3==18 and 2*3==6
+assert {tuple(i+1 for i,c in enumerate(k) if c=="A") for k in ["A?A?AS","SA?A?A","AS?A?A","A?AS?A"]}==sets  # Composition.tsx SETS
 # variant
 assert len("BANDANA")==7 and len(good("BANDANA"))==120
 assert len(rows("BNDN"))==12==4*3*2*1//2 and 3+2==5 and 5*4//2==10==comb(5,3)==comb(5,2) and 12*10==120

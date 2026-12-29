@@ -34,3 +34,7 @@ Look: a row of doors, one per possible smaller number; a door shuts (red) when a
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Only One Fits"**. Figure: closed doors around `? × ? = 1296`, chip "GCF 6". No pairs, no sum.
+
+## As built (Composition.tsx)
+Six arched doors (6…36) in sol1-list/sol1-check at y 150, "?" until the number is spoken, the whole pair under each (`6 × 216`), door shuts red with ✗ / 24 opens green. Notes row y 470 (one chip per line, replaced each line); L5-6 factor chips 8, 12, 24 struck, `GCF = 6` chip right of them, three ticked clue chips + `24 + 54 = ?` below, `78` badge right. No choice chips after the pause (only the `78` badge).
+sol2: tiles + `x < y` + "share no factor" chip stay on top; L2/L3 rows, then `x · y = 36` header, five pair chips (strikes with "share 2/3/6"), L6/L7 rows at y 700, "big product?" chip beside the L7 row. Traps: 2×2 red cards (chip with ✗, label, row; in the lower two the equation sits beside the chip). Variant: card + pause; variant-answer rows at left, chips y 470, results y 640, badge `63` top right. Thumb: five closed doors, `? × ? = 1296`, `GCF 6`.

@@ -36,3 +36,7 @@ Smallest number's card outlined green #0cc281, the median card violet #7b61ff. A
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Lift the First One". Five cards ?, ?, 12, ?, ? with an up arrow under the first. Don't place the 14s, no 4, 5 or 6.
+
+## As built
+Composition copies the twin's scenes, timed by words.json (`wf`/`sq`). sol1-split: ten dots in two rows of five over cards 1-2 (split purple/amber at "could it be five"); sol2 has a "first two: 10" chip and `4 + 6 = 10`; the question card marks "five positive whole numbers" too.
+Review changes: asked = prompt card, choices in two rows at its right, card row below; both pause cards show the card row; the split dots sit 5 over card 1 and 5 over card 2; trap A says "this list works", trap B "both work, not the greatest"; the recap keeps the finished list 4, 6, 12, 14, 14 on screen.

@@ -28,3 +28,12 @@ A 450 = 9·10·5, digit c forgotten (= five-digit palindromes with an even sum) 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Add Them Up!"** (last word red). Figure: tiles `3 4 0 5 0 4 3` with plus signs and a big "= ?". No pair colors, no highlighted middle tile, no 19, no count.
+
+## As built (differences from the plan above)
+- Intro (line reworded in review, was 10.9 s): a violet pointer runs right to left under the tiles from "backwards" to "same", each tile glows as it passes; label "Read it right to left".
+- question: tiles shrink from frame 0 (not L3); card and choice row are up from the first frame. Asked: question card and choices stay on top; plus signs between the tiles (L1), `3 + … = 19` row (L2), red tag (L3).
+- sol1-pairs: ghost copies of c, b, a dip below the row into slots 5–7; regroup `a+a | b+b | c+c | d` with pair colors a green, b amber, c blue, d violet. Bracket "pairs: even", rows `even + even d = even` / `even + odd d = odd`, rule card "digit sum even exactly when d even" at L6 with an "even" tag on d.
+- sol1-count: digit chips 0–9 (0 struck out) for a, 0–9 for b/c, 0 2 4 6 8 for d; counts 9 10 10 5 under the tiles; `9 × 10 × 10 = 900`, `900 × 5 = 4500` + badge + D green.
+- sol2: slots, `9 × 10 × 10 × 10 = 9000`, five swap chips, `19 → 18` with odd/even tags, bar of 9000 split into even/odd halves, `9000 ÷ 2 = 4500`, "when to use it" card.
+- traps: E 9000, B middle slot empty, C `9 × 10 × 5 × 5 = 2250` (chip "c even: 5 choices" struck at L4, `c + c` always even), A c slots empty, then a five-digit row beside the seven-digit row.
+- variant-answer: nine tiles with four colored pairs and a violet middle tile, chips 1 3 5 7 9, `9 × 10 × 10 × 10 = 9000`, `9000 × 5 = 45000`. Recap: mirror arcs over a b c d c b a, middle tile glows.

@@ -39,3 +39,9 @@ variant-answer L2, 320 before L4.
 
 ## Thumb
 Hook "Square Meets Arc" + figure Q as a window with the 5 dm label and "?" on the pane. No triangle, no radius to a corner, no 20, no ghost square.
+
+## As built
+Composition.tsx copied from the twin `2026-12-24-square-under-semicircle` (its own scenes), reworked: window story and card, "not drawn to scale" note on off-scale figures,
+O appears at asked L1, traps rebuilt D 25 / B 16 / A 10 (right half red, "h × 2h = 2h² = 2 × 5 = 10") / E 50 (diamond, diagonal 10, lower half greys out), variant radius 20 → 320 dm², sign-off "See you next time!".
+Thumb "Square Meets Arc". Choice letters: 20 is C.
+Review changes: asked also shows the question card and choices; card lines are fixed (6 lines); the dashed middle line leaves as 20 appears; mirror row 1 "diameter = the straight edge"; dm on the text labels; thumb says "not to scale".

@@ -36,3 +36,7 @@ Use the parent's coins (`coin.tsx`, `parts.tsx`) and scenes with the changes bel
 
 ## Thumb
 Hook "Keep Them Apart!", two H coins pushed apart by a spring, chip "AMC 8 Practice". Not the parent's figure, no list, no count.
+
+## Built (differences)
+- Scenes follow the plan; all reveals keyed to words.json (wt/sq helpers throw on a missing phrase). Intro: spring pushes two H coins apart. Trap C shows the 13 lists with TTTTT added; trap A shows 10/32 = 5/16. Variant answer shows 2^6 = 64 and 44/64 = 44÷4 / 64÷4 = 11/16 (Badge, not Answer). Caption for "two to the fifth" overridden to "2 to the 5th".
+- Review changes: `asked` has the choices left and the coins right; trap E keeps 8 × 2 = 16 on screen beside 16 − 3 = 13; trap A shows where 10 comes from (5 × 4 ÷ 2 = 10); the variant chain (44) stays until "forty-four over sixty-four".

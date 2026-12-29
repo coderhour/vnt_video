@@ -41,3 +41,10 @@ E 2/15 = 6/45, two pairs too many (bank, no natural slip).
 ## Thumb
 Hook "Lucky Multiply?" (last word red). Figure: tiles 6 and 7, × between, an empty square outline with "?" after "=".
 Never 1, 2, 4, 8 or 9 as the picked tiles (good pairs), no leftover colors, no fraction.
+
+## As built
+Composition copied from `2026-12-21-two-picks-square` (the twin). Differences from the plan above: `asked` and `try1` also show the question card, the choices and the board; sol2 has no per-row counters, only "4 pairs ✓" on L5;
+traps are four cards (A+B side by side, then D and E replace them) and a closing `3 × 3` card (L7); the variant board is 2 × 6 (`c: 6`); sol1-count shows a triangle for 1, 4, 9 and one link for 2, 8;
+recap: the SignOff starts on "see" so the calendar icon (blank month and day) is visible first. Thumb: board 1 to 10 with 6 and 7 lit, then `6 × 7 = [?]` (dashed empty square), hook "Lucky Multiply?".
+After review: `5 × 5` stays into asked L2; the leftover header stays all of sol1-leftover; sol1-rule gives the reason first, "equal leftovers" on "they're"; `8 × 8 = 64` stays to the end of sol2;
+trap cards D and E stay until "itself" in L7; the variant starts from tiles 1 to 10, and 11, 12 and the question card come with "twelve".

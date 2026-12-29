@@ -35,3 +35,8 @@ The required prime (7, then 11) in violet #7b61ff, other primes green #0cc281. N
 
 ## Thumb
 Hook "Which One's First?"; chip "AMC 8 Practice"; big violet 7 tile with 12 empty divisor slots. No 84, none of the traps' numbers.
+
+## As built
+Code from sibling 2026-12-24-eighteen-divisors (words.json timing). intro: tile 7, chips 1 and 7, four "?" tiles. sol1-build L0 shows the 7 tile "must be used", L4 tiles 7, 2, 3.
+sol1-compare: four values (7^11, 224, 392, 12 x 7) with the others dimmed, then 84 in a green ring (no sort). sol2: one pair list per choice (56, 70, 84), "56: 8 divisors" and "70: 8 divisors" stay top right, then right-hand tags "between 7 and 12: none", "6 pairs", "12 divisors".
+traps: A and B chips together, then D, E, and 60 (chip without letter). variant-answer: three rows, the last "2 x 3 x 11 = ?" until 66. Thumb: violet 7 tile, ring of 12 dashed slots.

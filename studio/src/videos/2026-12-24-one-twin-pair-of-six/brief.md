@@ -33,3 +33,11 @@ D 270: the last two kids may be twins (two full pairs, each such group counted t
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Just one match?"**. Figure: the six coloured pairs of tokens above a tray with 4 empty "?" slots. No numbers, no filled slot.
+
+## As built
+- One `Board` (6 or 7 pair cards + 4-slot tray at y 690, Mia/Max/Ana/Ben named) is on screen in every scene; kids move by `moves`, never pop in. Intro: row at y 250; all others at y 140 (tray at y 745 in try1).
+- Twins share a colour AND a mark on the hair (circle, square, triangle, star, diamond, heart, plus); the sol1 dots carry the same marks.
+- sol1 is one scene (L0..L7): dots of pairs 2–6 with four arc batches (colours match `4 + 3 + 2 + 1`), the four picks cycle in slots 3–4, `10 × 4 = 40` then `6 × 40 = 240` with the 240 badge on L7.
+- traps: one red header chip per choice ("✗ D 270") and the trap's own tray group (D: pair 1 + pair 2 "2 full pairs"; E: four kids from four pairs "no twins at all"; A: `6 × 10 × 2`; B: `240 − 15` + the two-pair group "15 groups never counted").
+- sol2 L3 cards "Ana, Ben" = "Ben, Ana" and `80 ÷ 2 = 40`; no "÷ 2" on the six (L5 only brackets "1 full pair"). Variant rows: `5+4+3+2+1=15`, `2×2=4`, `15×4=60`, then `12×10÷2=60 ✓`, `7×60=420`.
+- Thumb: six pairs, tray of four "?" slots, hook "Just one match?".

@@ -40,6 +40,7 @@ assert mids == [1, 6]; said("sol1-middle", f"the middle digit {w(mids[0])} or {w
 one = {n + rev(n) for n in range(100, 1000) if n // 100 + n % 10 == 11 and n // 10 % 10 == 1}
 assert one == {1131}; said("sol1-middle", w(1131)); assert 1231 - 1131 == 100
 assert 2 * 6 + 1 == 13
+assert 11 + 1 == 12 and 1231 // 100 == 12                                 # the carry into the hundreds
 pairs = [(a, 11 - a) for a in range(1, 6) if 11 - a <= 9]
 said("sol1-count", ", ".join(f"{w(a)} and {w(c)}" for a, c in pairs[:-1]) + f", and {w(pairs[-1][0])} and {w(pairs[-1][1])}")
 assert len(pairs) * 2 == 8 and 269 in sols and 962 in sols and rev(269) == 962
@@ -56,6 +57,7 @@ assert len([n for n in sols if "9" not in str(n)]) == 6 and 269 + 962 == 1231   
 
 # --- variant 1453 ---
 v = fits(1453)
+assert all(n % 10 for n in v)                                             # no number ending in 0 here either
 assert len(v) == 6 and [n // 100 for n in v] == list(range(4, 10)) and {n // 10 % 10 for n in v} == {7}
 assert max(n + rev(n) for n in range(100, 1000) if n // 100 + n % 10 == 3) < 500
 assert 101 * 13 == 1313 and 1453 - 1313 == 140 == 20 * 7 and 13 - 9 == 4

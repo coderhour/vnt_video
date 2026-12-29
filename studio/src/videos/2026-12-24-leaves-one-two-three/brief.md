@@ -25,3 +25,6 @@ Choices A-E: 15, 16, 17, 33, 50. The bank has no figure. Line numbers are 1-base
 
 ## Thumb
 Hook "One rule fits all?" (last word red). Figure: the three division cards with their leftover dots only, no empty slots, no +2.
+
+## As built
+Three compact `RuleCard`s ("÷ d leaves r", slots + dots) are the figure in every scene that has one. sol1-gap: empty slots + "+2" per card, all fill green at "every". sol1-sixty: rows + the three cards on the right (full, then 2 short). sol1-count: text rows only. sol2: chips for the rules (grey, violet when used), number tiles with remainders (8/18/28/38, then 18/38/58), then the 20 x 3 = 60 and 958 rows. traps: one panel per choice (dot row for A and C with a wall at 1000; sequence for D and E). variant-answer line 4 is voiced "one hundred sixty-five ..." (the check heard "165"). Thumb: "One rule fits all?" with the three cards.

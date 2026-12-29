@@ -31,4 +31,9 @@ assert eq(ang(A, E2, B_), 60) and eq(ang(D, E2, C_), 60 - 15 - 15) and eq(ang(D,
 # off-scale figures before the pauses: square 500 px, E 400 px above AB; variant square 380 px, E 220 px below AB
 m = ang(D, (.5, 400 / 500), C_); assert min(C, key=lambda c: abs(c - m)) == 135 and abs(m - 136.4) < .1
 mv = ang(D, (.5, -220 / 380), C_); assert mv - 30 > 4
+# composition constants (Composition.tsx FQ, FVO): the off-scale figures keep the same ratios
+assert min(C, key=lambda c: abs(c - ang(D, (.5, 400 / 500), C_))) == 135 and 191 / 330 - 220 / 380 < 1e-3
+# reviewer: resized variant figure (315 px, E 182.3 px below AB) and the thumb (450 px, E 345 px above AB)
+assert abs(182.3 / 315 - 220 / 380) < 1e-3 and abs(272.8 / 315 - math.sqrt(3) / 2) < 1e-3
+assert min(C, key=lambda c: abs(c - ang(D, (.5, 345 / 450), C_))) != 150
 print("all checks pass: 150; variant 30; protractor", round(m, 1), round(mv, 1))

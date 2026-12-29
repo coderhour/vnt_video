@@ -54,7 +54,7 @@ S = starts(1, 6)
 assert S == [64, 10, 8, 1] and len(S) == CHOICES[CORRECT] == 4
 choices_said(CHOICES); said("sol1-answer", lst(S, " and "))
 assert "four starting" not in " ".join(SC[i] for i in IDS[:IDS.index("sol1-answer")])
-assert path(7, 6)[-1] == 26 != 1; said("asked", "seven: " + lst(path(7, 6)[1:]))
+assert path(7, 6) == [7, 22, 11, 34, 17, 52, 26] and path(7, 6)[-1] != 1; said("asked", "seven: " + lst(path(7, 6)[1:]))
 # solution 1: rows back
 assert [starts(1, k) for k in range(1, 6)] == [[2], [4], [8, 1], [16, 2], [32, 5, 4]]
 assert 3 * 0 + 1 == 1 and (2 - 1) % 3 and 3 * 1 + 1 == 4 and 3 * 5 + 1 == 16 and step(10) == 5

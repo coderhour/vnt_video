@@ -25,3 +25,5 @@ Choices A-E: 11, 12, 13, 14, 15. The bank has no figure. Line numbers are 1-base
 
 ## Thumb
 Hook "Obey both rules?" (last word red). Figure: the two rule cards "8s + 3" and "9s + 2" with "?" between. No 11, no 72, no hops.
+
+**As built:** composition adapted from `2026-12-24-leaves-five-leaves-seven` (same first-number-and-step pattern), no parent code. Intro: two rule cards over an empty tick line. asked: the cards with 19 = 16 + 3 ✓ and 19 = 18 + 1 ✗ (red card). sol1-first has no L-count list, only 2, 11, 20, "…". sol1-count draws the hops as 14 purple dots on a 0 to 1050 line with a red wall at 1000 and a red 1019 dot. sol2 uses cubes (8 green + 1 amber per nine, +2 violet); 3 loose cubes, then 8 amber cubes turn into a full green 8; the second half is a number list 1, 9, 17 with 110 × 9 = 990, 105 / 113 rows, (105 - 1) / 8 = 13. 992 is not shown (never spoken): the row reads 990 + 2 < 1000, with "one more 9 passes 1000". traps: 14-dot row with per-trap states (947 struck, 13 arcs, both ends struck, ring on 11, wall + 1019). variant: rule cards for 5/+2 and 7/+3; no 35, 9 or 17 before variant-answer. Thumb: "8s + 3" / "?" / "9s + 2".

@@ -1,6 +1,6 @@
 # Build brief: 2026-12-24-minus-every-third
 
-Question `amc_practice_amc8_arithmetic_template:c1-048` (AMC 8, level 4). NEAR: no parent scenes reused.
+Question `amc_practice_amc8_arithmetic_template:c1-048` (AMC 8, level 4). NEAR: no parent scenes reused (built new: `Tile`/`TileRow` sign tiles, `Arc` pairs, 33 climbing bars).
 Answer **1684 = B (index 1)**. Variant answer **380 (1 to 40, multiples of 4 negative)**. `narration.json` and `verify.py` are the contract.
 Lines are 0-based (L0 = first line of the scene). Stage above y ≈ 860, maths ≥ 48 px, badge "AMC 8-style". Pauses hold 5. Chime at the end of both reveals. The bank has no figure.
 
@@ -33,3 +33,14 @@ A 1584 leaves out the last 100 · C 1784 adds it twice · D 3367 takes the multi
 
 ## Thumb
 Hook **"+ + − Forever?"**. Figure: `1 + 2 - 3 + 4 + 5 - 6 \ldots` with red minus tiles. No total.
+
+## As built (differences from the plan)
+- intro: tiles 1 to 6 start all green and 3, 6 flip to red on "minus". question: card, choices (pulse as read) and a 1–6 tile row, red ring on the multiples of 3.
+- asked: L0 tiles 97, 98, −99, 100 under the card and choices; L1 six sign chips + + − + + −.
+- sol1-plus: tiles 1 … 100 with arcs and 101 labels, `50 \times 101 = 5050`. sol1-flip: +3 tile, number line +3 to −3 "down 6", chips remove / subtract.
+- sol1-threes: row `3 \times 1 … 3 \times 33 = 99`, 33 dots with 17 lit, `33 \times 17 = 561`, `3 \times 561 = 1683`. sol1-answer: 3366, 1684 chip, choice row with B ✓.
+- sol2-groups: three boxes (0, 3, 6), +3 +3 −3 net +3 chips, last box 96. sol2-add: 33 climbing bars + average line 48, then `33 \times 48 = 1584`, +100 chip, 1684.
+- traps: E all-plus tiles, D `5050 - 1683 = 3367` (marked ✗, not struck), erased vs subtracted, A 100 missing, C `1584 + 100 + 100`.
+- variant / try2 tile rows 1 … 8, 40; variant-answer arcs, 820, 4×1…4×10, 55, 220, `820 - 440 = ?`, 380 badge. recap: tiles flip, "flip = take away twice", SignOff.
+- after review: sol2-add shows `99 ÷ 3 = 33 groups` and keeps the chart up until "Now add"; the +3 +3 −3 row stays through the last group; in sol1-answer and variant-answer
+  the `?` turns into the result above a green pill (`2 \times 220 = 440` replaces the "comes off" label; no 380 badge).

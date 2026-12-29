@@ -37,3 +37,16 @@ Choices, in order: 5, 10, 12, 15, 20. No bank figure.
 Hook "Right Behind You!". Eli on the bike, one bus ahead of him, one behind, tags "every 10 min", "30 mph", "10 mph". No miles between the buses, no answer.
 
 Numbers appear with the line that says them. Captions own the bottom of the frame.
+
+## As built (Composition.tsx)
+- Vehicles are drawn icons (`BusSvg`, `EliSvg`, `FriendSvg`): buses on the top lane, Eli / the friend on the lane in front, so "level with a bus" = same x. Nothing is reused from `2026-11-18-buses-every-8`.
+- Figure A (`FigA`, question / asked / variant): buses at x 460 / 860 / 1260, Eli at 1385, "not to scale"; on the 40 px/min ruler of the labelled 10 min space no pair reads 15 (verify.py asserts it). Question and asked: road on top, card (marks on the spoken phrases), choices at y 716. Asked adds start / stop chips and "? min".
+- Intro: steady 9 px / 3 px per frame (bus : Eli = 3 : 1), bus 2 follows 1280 px behind bus 1; all road motion ratios are asserted in verify.py.
+- try1 / try2: card + choices (try1) + compact road `FigS` + countdown.
+- sol1-space: depot, two buses 1000 px apart (halo), amber bracket "?" -> "10 min" -> "5 miles"; both buses roll 200 px, "same speed" arrows.
+- sol1-gain: bus 2 / bus 1 + Eli level / "5 miles" bracket, arrows 30 / 10 mph, three rows, then bus 2 closes 1500 px while Eli rides 500 px (bus 3x as fast) and meets him at "fifteen"; badge, "Choice D".
+- sol2: dashed mark and catch-up spot, one clock d = Eli's ride: buses go 3d, bus 1 drives off, bus 2 comes from 2400 px back, is at the mark when Eli is at 2/3 (10 min, 90 frames), both reach the spot 5 min (45 frames) later; time bars (Eli's, bus's 1/3), three parts, bracket "10 min", 5-5-5, "15 min"; last line: card "whole number of times as fast" and `30 mph = 3 x 10 mph`.
+- traps: header chip per trap (appears when the choice value is spoken, struck with a cross); B friend beside a bus, 10 min space; then the buses go one space (600 px) while Eli rides 200 px, still ahead, A "5 miles" not "5 minutes", E "20 mph" a speed / "20 min" struck, C two rows + ghost bus: 4 miles gained, 1 mile left.
+- variant: card sentences appear with their lines; figure A with 40 mph / 15 mph / 15 min, "? min" chip; variant-answer: left column space and gain, right column time, badge 24; the check replaces the left column.
+- recap: figure with space bracket and gain arrow, "gain = bus - bike", `time = space / gain`, SignOff "See you down the road!".
+- Thumb "Right Behind You!": bus, Eli, bus, tags "every 10 min", "30 mph", "10 mph".

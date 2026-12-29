@@ -38,3 +38,9 @@ Lines are scene:line, counted from 0. `captions` in narration.json carries every
 ## Thumb
 Chip "AMC 8 Practice", hook "How Big Is It?" (last two words red; not "How Wide?": the path's width is given). The off-scale garden, labels "2 m" and "36%", "?" bracket on the whole side.
 No grid, no lawn label, no 64%, no choice row.
+
+## As built
+Small layout (figure left 360 px, path 58 px main / 45 px variant, "Not to scale" chip) for question, asked, try1, variant, try2; the intro garden is 560 / 90 with the same chip.
+asked = question card + choice row + two fact panels + goal panel. True-scale 600 px garden (right-hand tenths bracket, rows at x 920) for sol1, sol2, variant-answer; "Drawn to scale" chip in sol1-lawn (y 730) and variant-answer.
+Traps: figure left (420 px, p 42), choice row with struck chips on top, rows at x 800; for E the garden is redrawn as 25 m (p 33.6) with "21 m" and "25 m". Recap: figure + two chips, then "path takes its width from both sides".
+The Thumb shows "2 m", "36%" and "?" on an off-scale garden (440 / 72). verify.py reads all these sizes from Composition.tsx.

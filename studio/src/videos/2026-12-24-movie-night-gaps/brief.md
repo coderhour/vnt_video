@@ -30,3 +30,9 @@ Gap slots, "5 empty" or "6 gaps" before sol1-gaps; 120 as a result before sol1-s
 
 ## Thumb
 Hook "Save Some Space"; the 8-chair row under a cinema screen, three tokens hovering above it (not seated), two touching tokens with a red cross. No gap slots, no answer. (Parent's hook is "Elbow Room Only".)
+
+## As built
+- sol2-list: small chair row on top (first friend green, middle violet; amber rings = where the last friend can go, violet rings = middle options) + five columns "chair 1..5" of sets written as three chair-number tiles (10 in two sub-columns, 6, 3, 1, red cross); "= 4" after the first group; ghost chair 9 at L6.
+- sol2-order: three rows (`10 + 6 + 3 + 1 = 20 sets`, `3 x 2 x 1 = 6 orders`, `20 x 6 = 120` + tick on the choice) and the tip card "Short row? | List every set."
+- sol1-seat also shows the choice row with the tick. Thumb: cinema bar, three tokens above the chair row, crossed pair, "?".
+- asked: chair row, question card, choices, three fact rows; all three friends sit on 2, 5, 7 and two of them swap.

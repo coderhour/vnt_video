@@ -40,4 +40,13 @@ assert first(W,W[0]/4)==C[3]==5 and W[0]/4==2 and C[4]==6>4
 # variant
 X=water(16,F(1,4),8,6); assert X[:4]==[12,6,3,F(3,2)] and 16*F(1,8)==2 and first(X,2)==3
 says('variant-answer','{} at the start, then {}, {}, one and a half',*X[:3]); says('variant-answer','one eighth of sixteen is {}',2)
+# drawn levels: bar widths and goal lines in Composition.tsx, 100 px per cup (75 in the variant)
+src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'Composition.tsx')).read()
+import re
+def part(a): return src.split(f'const {a}: SceneComponent')[1].split('SceneComponent')[0]
+steps=part('SolSteps'); assert re.findall(r'<BarRow .*? w=\{([\d.]+)\}',steps)==[repr(float(100*x)).removesuffix('.0') for x in W[:5]] and 'line = X0 + 300;' in steps
+s2=part('Sol2'); assert [F(a) for a in re.findall(r"jb\(\d, '[^']+', w\([^)]*\), ([\d.]+)",s2)]==[100*x for x in J[:5]] and 'line = X0 + 900;' in s2
+va=part('VarAnswer'); assert [F(a) for a in re.findall(r'<BarRow .*? w=\{([\d.]+) \* U\}',va)]==X[:4] and 'line = X0 + 2 * U;' in va and 'U = 75;' in va
+wa=part('SolWater'); assert 'bw = 800 *' in wa and 'line = X0 + 300;' in wa and 'left: X0 + 800, top: BY, width: 400' in wa and W[0]==8 and J[0]==4
+rc=part('Recap'); assert '[800, 600, 450, 337.5, 253.125]' in rc and 'line = X0 + 300;' in rc
 print('OK')

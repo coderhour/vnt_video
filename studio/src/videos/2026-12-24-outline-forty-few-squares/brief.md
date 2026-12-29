@@ -36,3 +36,10 @@ Choices: A \(10\), B \(18\), C \(19\), D \(20\), E \(21\)
 
 ## Thumb
 Hook "How Low Can It Go?"; chip "AMC 8 Practice"; PRE with a glowing outline and "40" on it, "? squares". No row, no count.
+
+## As built (Composition.tsx)
+- New composition (not a copy of the parent). sol1-grow = squares A, B, C, then a nook square (counter 4, 6, 8, 8); sol1-count has the 36 / 18 arithmetic, reveal badge "C" and the ROW with top / bottom / end highlights; sol2 uses chain and snake figures (18 and 19 tiles joined by links) instead of loose squares for the counts.
+- traps: four red cards (10, 18, 20 with its row of 20 = 42, 21), then a centre panel "40 − 2 = 38, 38 ÷ 2 = 19". Narration hold of traps raised to 1.3 s so 19 stays on screen 2 s.
+- variant: a 4-triangle clump (perimeter 6) tagged "just an example"; variant-answer: two joined triangles, then the 22-triangle strip.
+- Thumb: "How low can it go?", PRE's outline without grid lines (its 7 squares have outline 12, not 40), "? squares" inside, "perimeter 40" below.
+- After the review: sol1-count keeps the sums until "put them", then the ROW builds; variant-answer goes back to one triangle (perimeter 3) for the 24 − 3 sum and keeps 22 until "strip"; trap card 18 has a "…" gap; recap grows 1, 2, 3 squares with 4, 6, 8.

@@ -45,4 +45,49 @@ assert not {12,17,17//gcd(12,17)}&set(C)
 # solution 2: steps of 5 blocks on a ring of 7 first come home after 7 steps, having hit every block
 assert next(m for m in range(1,50) if 5*m%7==0)==7 and {5*m%7 for m in range(7)}==set(range(7))
 say('sol2','it takes '+w(7)+' steps to get back')
+
+# ---- gears in Composition.tsx: they turn at most 1/5 tooth a frame (no strobing), and the mesh is right ----
+from fractions import Fraction as F
+from math import pi
+D = os.path.dirname(os.path.abspath(__file__))
+W = json.load(open(D + '/words.json'))
+TL = {s['id']: s for s in json.load(open(D + '/../../../public/' + os.path.basename(D) + '/timeline.json'))['scenes']}
+SRC = open(D + '/Composition.tsx').read()
+IDS = {'Intro': 'intro', 'Step': 'sol1-step'}
+def word(sid, i, x, nth=0): return TL[sid]['lines'][i]['from'] + [f for a, f in W[f'{sid}:{i}'] if a == x][nth]
+for comp, body in re.findall(r"^const (\w+): SceneComponent = (.*?)^(?:\};|\);)", SRC, re.S | re.M):
+    m = re.search(r"const n = (rp)\(f, (.*)\);", body)
+    assert ('n={n}' in body) == bool(m) == (comp in IDS), comp
+    if not m: continue
+    sid = IDS[comp]
+    env = {'w': lambda i, x, nth=0, sid=sid: word(sid, i, x, nth), **{f'L{i}': l['from'] for i, l in enumerate(TL[sid]['lines'])}}
+    xs, ns = eval('[' + m[2] + ']', env)
+    for x0, x1, a, b in zip(xs, xs[1:], ns, ns[1:]):
+        assert x1 > x0 and 0 <= F(b - a, x1 - x0) <= F(1, 5), (comp, x0, x1, a, b)
+    if comp == 'Step': assert ns == [0, 30] and xs[1] <= TL[sid]['lines'][3]['from']   # one full turn of the 30-tooth gear, done before "teeth pass one for one"
+assert '{ n: n0, R: n0 * k' in SRC and 'mkCfg(12, 17, 14' in SRC and 'mkCfg(30, 42, 6' in SRC   # sketch 12 / 17 teeth, true 30 / 42, same tooth size
+assert SRC.count('n={f /') == 0 and SRC.count('n={n}') == 3
+# the teeth of the two gears always sit half a tooth off each other at the meeting spot (sketch 12/17 and true 30/42)
+for a, b in ((12, 17), (30, 42)):
+    for q in range(0, 4 * 60 + 1):
+        n = q / 4
+        gap = (2 * pi * n / a) * a / (2 * pi) - (pi - (pi + pi / b - 2 * pi * n / b)) * b / (2 * pi)
+        assert abs(gap % 1 - 0.5) < 1e-9
+# the ring: tooth k of the large gear sits k/42 of a turn round, and the painted teeth are exactly the multiples of 6
+assert [k for k in range(42) if k % 6 == 0] == sorted(v) and 'const PAINTED = [0, 30, 18, 6, 36, 24, 12]' in SRC
+assert all(k % 6 for k in range(42) if k not in v) and 1 not in v and 42 - len(v) == 35
+# the drawn gears turn opposite ways, one tooth of each per unit of n; follow the paint on the drawn large gear itself
+assert 'const rot = g.dir * (n / g.n) * 360' in SRC and re.findall(r"dir: (-?1), lab", SRC) == ['1', '-1']
+assert "(i === 0 ? 0 : Math.PI + Math.PI / c[1].n)" in SRC and 'for (let k = 0; k < g.n; k++) toothPts(g, ph, k)' in SRC
+for a, b, want in ((30, 42, v), (16, 36, u)):
+    hit = []
+    for t in range(3 * b):                                    # t full turns of the small gear: its tooth 0 is back at the meeting spot
+        n = t * a
+        near = [k for k in range(b) if abs((pi + pi / b + 2 * pi * k / b - 2 * pi * n / b - (pi + pi / b) + pi) % (2 * pi) - pi) < 1e-6]
+        assert len(near) == 1
+        if near[0] not in hit: hit.append(near[0])
+    assert hit == want
+assert u == [0, 16, 32, 12, 28, 8, 24, 4, 20]
+# sol2: 7 steps of 5 blocks = 5 rings of 7 blocks = the first time home
+assert 7 * 5 * 6 == 5 * 42 == 7 * 30 and r'7 \text{ steps of } 5 \text{ blocks}' in SRC and r'= 5 \text{ rings of } 7 \text{ blocks}' in SRC
 print('OK',ans,len(u))

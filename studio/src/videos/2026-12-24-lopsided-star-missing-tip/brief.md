@@ -37,3 +37,11 @@ A equal tips. C known tips added to 130. D total 360. E total 540. (The bank has
 
 ## Thumb
 Chip "AMC 8 Practice". Hook: "Solve This **Star**". Figure: the star with 30°, 35°, 40°, 35° and a red x°. No dashed line, no 180.
+
+## As built (Composition.tsx)
+Scale 3.2 (star left, x 150–755); right panel x ≥ 900. Card and chips are up by video frame 240 (question L0), pulses on L4. Pause cards: card x 900 w 960, chips y 384 w 520 (try1), Countdown (1650, 610) at 90 % (`Clock`).
+asked: protractor + red cross (L0), five tip wedges + "total of the 5 tips = ?" (L1). sol1-tool: generic triangle a, b, c with outside angle e (own layout, no star).
+sol1-star: rows `35+35=70°`, `30+40=70°`, `70°+70°+x° = 180°`, `70+70=140`, `180−140=?` → `= 40°`, badge 40°, chip "B · 40° ✓"; x° label turns 40° only at the reveal.
+sol1-rule: the labels stay on the star; `35° + 35° + 30° + 40° + x°` builds term by term, pairs coloured like the triangle's 70° corners, then `= 180°`. sol2: the pair chips 35° and x° fly into the lower triangle (no box), no single-angle labels.
+traps: A shows `180 ÷ 5 = 36°` + "the tips aren't all equal"; C/D/E strike the wrong total (130, 360, 540); L4 both chips ✗ + `a tip < 180°`.
+variant star: drawn tips 25, 40, 45, 35, 35 (real 20, 50, 60, 25, 25); labels 20°, 50°, 60°, y°, y°; answer bar splits 50° into y° y°, 25° only on L2. Thumb: star with 30°, 35°, 40°, 35°, red x°; hook "Solve This Star".

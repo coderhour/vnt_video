@@ -41,3 +41,13 @@ A 24: squares added in minute 6 (4 × 6). B 48: 6 × 8, start left out (bank not
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"It Keeps GROWING"** (GROWING in red). Figure: square → plus → 13-square diamond with arrows, "6 min = ?" in purple. No numbers 4, 12, 20, no 52.
+
+## As built (Composition.tsx)
+All scenes are new (`Grid` draws the shape from the rule |x| + |y| ≤ t; `Band` = row / column strips). Differences from the plan above:
+- **question / asked / try1**: the three bank shapes sit left (start → 1 minute → 2 minutes, arrows), the card right (asked: counters "5 squares", "13 squares", a dot runs round the 2-minute outline); the pause card is on top, choices and the small figure under it.
+- **sol1-tips L4 / sol1-notches L3**: the zoom is a separate panel on the right (a ring marks the square on the main figure); the `+3 − 1 = +2` and `+2 − 2 = 0` tags stay 2 s after their line, `4 + 8 = 12` and the `+8 / +0` rows carry into the next scene's first second.
+- **sol2**: the row / column sweeps and the two frozen strips (row 2, column −2) use bands; L4 colours the start row blue, the rows added on top green and at the bottom violet.
+- **traps**: one red card per line (chip "B · 48 ✗" …); D shows `7 × 8` and `8 + 6 × 8` with the wrong 8 in red; A lights the 24 squares of the last ring amber.
+- **variant-answer**: L1 a big start shape with row / column bands; from L2 the shape grows to 10 minutes (u = 26) and the rows read `1 + 2 × 10 = 21`, `2 + 2 × 10 = 22`, `21 + 22 = 43`, `43 × 2 = 86` (86 only after "Eighty-six units!").
+- Thumb: "It Keeps GROWING", square → plus → 13-square diamond, "6 min = ?".
+- **After review**: trap cards D and E stay 10 / 14 frames into the next line (`B` in `Traps`), D also shows the start square with 4 green sides; sol2 lights both end edges at once; the notch zoom has grey old squares; sign-off text is "One color for each minute. Happy coloring!".

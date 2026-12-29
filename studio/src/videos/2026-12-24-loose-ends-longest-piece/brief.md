@@ -30,3 +30,17 @@ Choices: A 2, B 6, C 8, D 10, E 12.
 A the short middle piece · B one quarter of the strip · C as if cut 2 cm from the end · E half the strip, no cut loss.
 ## Thumb
 Chip "AMC 8 Practice", hook "Which One Wins?". Solid packet with a cut near the end tagged "loose ends", a few faded paper bits with "?". No lengths, no numbers.
+
+## As built (Composition.tsx, fold.ts)
+- Side view is the real fold engine (`fold.ts`, 60 units/cm, levels bottom to top: piece 0-6, 18-24, 12-18, 6-12). So the LOOSE ENDS sit on the two lower lines and the bend at 12 on the two upper lines of the left end; at the right end the bend at 6 spans all four lines and the bend at 18 the two inner ones. (The earlier "outer lines" wording was wrong.)
+- Folds are drawn front-view by `FoldStrip` (flat strip is one plain rectangle until the first fold; no creases, no marks). Cut at 0.3 (question) / 0.4 (variant) of the packet, "not to scale" tag.
+- sol1-folds: ruler strip on top (0, 24, 12, creases 6/18 teal without numbers), live side view below with tips and a walking dot; "6 + 6 = 12" at L4; end glow on L5.
+- sol1-marks: marks coloured amber (loose-end layers: 1, 23) and green (bend layers: 11, 13) on strip and on the dots of the stack; end pieces tinted amber at L4; D chip green on "ten".
+- sol2: stack at 2x; "joined" label at L3 (bends 6/18 are not numbered, the voice does not say them); bent bar opens (OpenBar) `5 + 5`, then `1 + 1`.
+- variant-answer: stack at 2x with 10 / 3 / 7 braces, bent bar opens to `7 + 7 = 14`, then the 40 cm ruler (marks 3, 17, 23, 37; creases 10, 20, 30) and the five lengths.
+
+## After review
+- Choices sit right of the packet before the pause; "not to scale" on every off-scale packet; `asked` cuts only after the second fold; try1 tags the LEFT end.
+- sol1-marks layers are grey (amber / green = marks only); the sol1-folds dot follows the bend at 6 and leaves when the bend at 12 glows.
+- sol2 bars open in the right column (outer crease teal + violet, snipped middle bit amber + violet); trap C reads 10 - 2; trap E stays until "put".
+- recap: lines join "mark to end" to both end pieces and "mark to mark" to the three pieces between marks.

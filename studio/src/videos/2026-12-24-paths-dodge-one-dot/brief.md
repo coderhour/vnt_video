@@ -31,3 +31,9 @@ Not before variant-answer L5: 9.
 
 ## Thumb
 Hook "Don't Touch Red!". The dot grid with one red dot and the bug at the start. No path counts, no numbers on dots, no 17, no 18.
+
+## As built
+- sol1-through merges the parent's sol1-each (one dot): the three paths to (2, 1) are shown as URR / RUR / RRU, right column keeps "3 ways" and the 3 × 6 = 18 beat.
+- sol2 uses arrows (left / below) into dot (1, 1); sol1-answer shows "bad = 18" then "safe = 35 − 18 = 17" with B ticked.
+- traps: C, E, A (only through (1, 2), then also (0, 3) or (3, 0)), D (grid one column short, ghost column, no red dot); all four struck at the end, then "B 17 ✓".
+- Pause cards and `asked` show the question, choices and the grid. Thumb: "Don’t Touch Red!", grid + one red dot + bug + a dashed safe path.

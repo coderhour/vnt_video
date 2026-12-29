@@ -146,6 +146,24 @@ brief_matches("Main", MAIN)
 brief_matches("Variant", VARIANT)
 
 
+# After the pause the figures are to scale: read the coordinates and label directions the scenes really use.
+TRUE_MAIN, TRUE_VAR = figure(81, 27, 33, (300, 240), 460), figure(76, 19, 26, (300, 240), 460)
+TSX = (HERE / "Composition.tsx").read_text()
+for name, true, k in (("TMAIN", TRUE_MAIN, 3), ("TVAR", TRUE_VAR, 4)):
+    nums = re.search(rf"const {name}: Fg = {{ B: \[(.+?), (.+?)\], P: \[(.+?), (.+?)\] }}", TSX).groups()
+    b, p = tuple(map(float, nums[:2])), tuple(map(float, nums[2:]))
+    assert dist(b, true["B"]) < 0.1 and dist(p, true["P"]) < 0.1
+    a = (300.0, 240.0)
+    big_a, big_b = ang(side(a, 1), a, b), ang(side(b, 1), b, a)
+    small_a, small_b = ang(side(a, 1), a, p), ang(side(b, 1), b, p)
+    assert abs(small_a * k - big_a) < 0.1 and abs(small_b * k - big_b) < 0.1 and abs(ang(a, p, b) - 180 / k) < 0.1
+assert "b={[1250, g.P[1]]}" in TSX and "a={[130, g.P[1]]}" in TSX, "helper line is level, like m and n"
+labels = {(v, t): float(d) for v, d, t in re.findall(r"<Lab p=\{([\w.]+)\} deg=\{(-?[\d.]+)\}.*>(\d+)°</Lab>", TSX)}
+INSIDE = {("A", "81"): (0, 81), ("A", "27"): (0, 27), ("B", "99"): (-99, 0), ("B", "33"): (-33, 0), ("P", "27"): (180, 207), ("P", "33"): (147, 180),
+          ("A", "54"): (27, 81), ("B", "66"): (-99, -33), ("A", "76"): (0, 76), ("TVAR.B", "104"): (-104, 0), ("A", "19"): (0, 19), ("TVAR.B", "26"): (-26, 0)}
+assert set(labels) == set(INSIDE) and all(lo < labels[k] < hi for k, (lo, hi) in INSIDE.items()), labels
+
+
 if __name__ == "__main__":
     print("OK answer", ANSWER, "variant", VAR)
     for name, pts in (("MAIN", MAIN), ("VARIANT", VARIANT)):

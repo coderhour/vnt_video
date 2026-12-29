@@ -35,3 +35,10 @@ Choices in order: \(9! - 1\), \(10! - 2\), \(10! - 1\), \(10!\), \(11! - 1\).
 
 ## Thumb
 Hook "Nine Big Products" (red "Big"). Figure: tiles "1 × 1!", "2 × 2!", "3 × 3!", "⋯" stacked by a big "+". No 10!, no split term.
+
+## As built (differs from the plan above)
+- traps: each wrong choice is a header chip + a 4-tile term strip joined by "+" (D: all in, "−1" struck; A: 9×9! struck; E: extra 10×10!; B: 1×1! struck), not a staircase. Parity strip (odd, even, even, ⋯), then "the sum is odd" with B and D crossed.
+- sol1-small: the "new term" column shows the product (4 × 24 = 96). sol1-why L4: staircase 5!−1 → 6!−1 → 7!−1 → ⋯, labelled 4, 5, 6 terms.
+- sol2 and variant-answer: a ladder "3 × 3! = 4! − 3!", plus pieces blue, minus pieces amber; a straight line joins each + number to its − twin one row down. In sol2 the last row's 9! shows when "nine factorial" is said, its 10! (□! before) when "ten factorial" is said.
+- Variant card (same on the pause card): "3 × 3! + 4 × 4! + ⋯ + 7 × 7! = ?" with "□! − □!" below (never "?!").
+- "n! = 1 × 2 × ⋯ × n" stays on the asked and pause cards. Captions put a sentence-ending factorial in parentheses, so "!" never runs into other punctuation.

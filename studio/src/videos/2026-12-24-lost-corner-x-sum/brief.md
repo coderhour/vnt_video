@@ -41,3 +41,6 @@ Fourth corners: (7, 8) across from P, (−1, 6) across from Q, (3, −2) across 
 
 ## Thumb
 Hook "It Has 3 Homes?" (red "3 Homes?"). Figure: the sketch's three labelled dots and three small "?" marks in a tray. No placed fourth corner, no sum.
+
+## As built
+Question/asked/pause sketches sit at y 580–790 (choices row at y 430). Grid G1 unit 60 (x0 160, top 120), variant grid unit 40. sol1-steps: the copied step grows from the start corner as a dashed arrow (no slide), dot edge to dot edge; right column rows (P/Q/R across) read "(5, 3) 2 right, 5 up → (7, 8)". Board (rows across P/Q/R, columns = x's) drawn by `Board`; sol2 L1 diagonals use x-dots, L3 labels the corners neighbor / across / missing. traps L3 shows "8 + 6 − 2" (no "= 12"). variant-answer L1–L3 keeps the sketch with P, Q, R at the left. Thumb as briefed.

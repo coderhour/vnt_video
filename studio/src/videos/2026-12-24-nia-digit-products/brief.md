@@ -27,3 +27,6 @@ A 2025: one-digit numbers left out · B 2034: only the 9 added back (`2025 + 9`)
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"99 Little Products"** ("Products" red). Figure: cards `47 -> 4 x 7` and `20 -> 2 x 0` flying into a "+" pile with "?". No 45, no grid.
+
+## As built
+Pause card also shows `6 -> 6`. Recap tiles: eight 45s and "…". Grid (rows 1–9, 10s–90s, columns 0–9, cells `r×c`) stays on screen through sol1-rows, sol1-total and sol2 (until "whole sum"), then a 46 x 45 rectangle (45 wide, split 40 + 6). Right panel at x 1310. Traps: grid left, four cards right (strike on the chip at the end of each line). Variant answer: six row tags `n × 45` instead of the grid. Voice rewording: sol1-total L0 and variant-answer L0 ("a single forty-five"; "forty-five" after "one" was heard as 145).

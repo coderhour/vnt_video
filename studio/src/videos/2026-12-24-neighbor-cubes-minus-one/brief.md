@@ -36,3 +36,11 @@ Choices in order: \(1\), \(2\), \(3\), \(2024\), \(2025\).
 
 ## Thumb
 Hook "Too Big to Cube?" (red "Cube?"). Figure: the bare fraction with the two giant numbers as oversized blocks. No shell, no pieces, no 3 as a result (only exponents).
+
+## As built
+- Cube is an isometric SVG of boxes (edge 8, "not drawn to scale"): L1 solid cube, L2 inner cube (violet) slides right, L3 three slabs (top green, front violet, side amber) pulled apart, L4 the 7 pieces (3 squares, 3 rods, corner), L5 rods dark slate, L6 corner red flies out with "− 1".
+- sol1-match is flat: three 7:1 rectangles (square + rod) with the rod gliding on; row `2024 × 2025 = 2025 × 2024`.
+- sol2 rows A–G build up, then fade into the 2 and 3 check rows; the L3 mini cube + 4 chips link the pieces to n³, 3n², 3n, 1.
+- traps: A one rectangle, B two + dashed ghost, D/E a stack of rectangles in a wireframe cube beside the thin shell, then the red corner block.
+- Thumb "Too Big to Cube?": the bare fraction, no figure.
+- After review: rods sit evenly between their squares; traps shell is pulled apart; sol2 chips 2 × 2 with the fraction top right; check row starts from 3³ − 2³ − 1; recap corner fades out.

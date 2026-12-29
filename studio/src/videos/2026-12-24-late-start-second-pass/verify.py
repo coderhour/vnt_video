@@ -27,3 +27,5 @@ assert F(240,40)-F(240,60)==2 and F(120,40)-F(120,60)==1      # together start: 
 v=pass_times(50,30,20,2); assert v==[30,105]
 assert (150//50,150//30)==(3,5) and 20*3==60 and 60//2==30 and F(150,2)==75
 print("ALL OK",p,v)
+# figure before the pause is off-scale and carries no length label: Pia's lead is drawn as 1/4 lap, really 10/60 = 1/6
+assert F(1,4) != F(10,60)

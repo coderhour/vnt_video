@@ -34,3 +34,10 @@ A 5 works, not longest. B 7 and D 9: odd counts must divide 100. E ten equal ten
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Longest Chain?" (last word red), blank tiles with "+" between them leading to "= 100", the row running off the edge. No staircase, no count.
+
+## As built
+- intro: 13 blank tiles with "+" (right end fades), "100" on "one hundred". stairs: no pre-pause lift scene split (parent's lift scene is merged: lift L4 + readouts L5). longest: stairs x0 80 / colW 68, table steps | holds | leaves | lifts + verdict icons, persistent "14 or more" row, table fades at L9 (index 8); partial dashed lift layers for 13 (9 filled), 12 (10), 11 (1), 9 (1).
+- middle L2 chips 1 (crossed), 5, 25; L5 braces 12 + 12, tiles below 1 red. pairs: 8 blank tiles + 4 arcs, labels 9-16 and "25" on the arcs only in L4; L5 text rows (no strip). traps B + D side by side; E ten tiles of 10.
+- variant-answer: stairs 13 → 12 + one purple layer, then strip 2…13 (12 tiles, no count shown), answer 12 on the last line. recap: staircase of 8 + 8 lifts.
+- After review: question card + choices up by frame 220 (own `ChoiceRow`, 48+ px). stairs: goal line on screen from the start, labels follow the lifts (2-11, 3-12). longest: no numbers under the steps while the count is "?" (they return with the answer).
+  middle title "an odd count must divide 100". traps: B + D cards stay up, E row below them. variant-answer: no strip; "91 - 13 = 78", labels off until they return as 2 ... 13.

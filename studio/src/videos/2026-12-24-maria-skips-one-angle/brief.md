@@ -37,3 +37,14 @@ Maria's angles green `#0cc281`; the skipped angle violet `#7b61ff`; triangles al
 A 10 = 1990 - 1980 (also the outside turn); B 110 = total 2100, not a multiple; C 150 = regular 12-gon, triangles taken for sides; E 190 = 180 + 10, a dent.
 ## Thumb
 "What's Not There?": outline piece with green ticks and one violet "?" corner, chip 1990. No 2160, no 170.
+
+## As built
+- No parent used (parent is NEAR only); composition written from scratch with helpers copied from 2026-12-21-only-one-triangle.
+- The gauge is a HORIZONTAL row of 180-blocks (not vertical), scale 134 px per 180; marks 1800/1980/2160/2340 appear when spoken.
+- sol1 is one scene: L1-L3 fan-cut pentagon/hexagon, L4-L10 gauge (170 bracket stays through L9, ChoiceRow D green at "Choice D").
+- sol2: walker + amber turn arcs, one "lap ring" (360 -> violet < 180 -> 350/10 sliver), 13 dots, two small rings (170 / 530 overflow), tip card.
+- traps: A gauge + tiny red 10 bracket; E `190 = 10 + 180` + dart (no cross); C 12-gon with 150 arc; B gauge with a 2100 line inside the 12th block. Each wrong chip struck at its explaining line.
+- recap: unlabelled gauge (sum line, gap bracket), SignOff.
+- Thumb: "What's Not There?", piece with 3 green corners + violet "?", chip 1990.
+- After review: "not to scale" on every outline; trap gauges carry the marks 1980 (A) and 1980 / 2160 (B); variant ghost block ends at 1620;
+  sol2 L7 shows `12 x 180 - 1990` and `14 x 180 - 1990`; the sol2 tip card starts at the second "when"; asked: red cross beside the dart.

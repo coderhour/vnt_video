@@ -39,3 +39,10 @@ A chain of boxes: [pick ?] → + 6 → × ? → − 4 → [92]. The two "?" boxe
 
 ## Thumb
 Hook "Crack Her Secret Number". Figure: the chain with two "?" boxes and 92 at the end. No 96, no factor list, no count.
+
+## As built (Composition.tsx)
+- Chain boxes "Pick ?" / "Leo ?" → + a → × ? → − b → end; pause cards use a compact chain next to the countdown. Intro uses blank operation boxes.
+- sol1-list / traps / variant-answer / recap use `PairTile` (a × b) tiles; sol1-fit uses a row of the 12 factors (cross-outs, green survivors, picks row, 6 badge, then the three-step test); sol2 = multiplier strip 2–12 plus a table (16 | 6 in red).
+- Traps: pair tiles on top, a red card per wrong choice, and the five choice chips below (C green from the start, each wrong chip turns red on its line).
+- Thumb: "Crack Her Secret Number", chain with two purple "?" boxes and a glowing 92.
+- Review: traps card and chips sit clear of the caption; list adds "10 × 10 = 100, already past 96"; fit row is titled "factors of 96, in order"; variant-answer adds "72 → multiplier 1".

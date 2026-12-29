@@ -57,5 +57,7 @@ assert not [p for p in P if p < 300 and all(tests(p, noTwo))]                  #
 # variant
 V = [(p, p + 10, p + 20) for p in P if p < M - 20 and sv[p + 10] and sv[p + 20]]
 assert V == [(3, 13, 23)] and sum(V[0]) == 39 and 10 % 3 and 20 % 3 and 2 % 3 and 4 % 3 and 3 - 10 < 0
+assert [n % 3 for n in V[0]] == [0, 1, 2] and [(n % 3, (n + 2) % 3, (n + 4) % 3) for n in (7, 5, 3)] == [(1, 0, 2), (2, 1, 0), (0, 2, 1)]  # badges
+assert [[n for n in t if not isprime(n)] for t in ((5, 7, 9), (9, 11, 13), (11, 13, 15))] == [[9], [9], [15]]  # tries
 said("variant-answer", L(V[0])); unsaid_before("variant-answer", 4, W(39))
 print("ok: 1 (B), variant 39")

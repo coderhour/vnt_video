@@ -33,3 +33,7 @@ A forgets 1, 2, 3. B forgets 1, 2. C forgets 1. E takes 25 as a failure.
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Split Into Primes?" (last word red). A tile breaking into two blank tiles "□ + □". No board, no red cells, no 2.
+
+
+## As built
+Board 1-30 reused in every scene (compact under the question in question/asked/pause, large in solutions). Asked highlights primes on the board (1 struck). sol2 keeps the final board and pulses cells; sol1-even keeps every split on screen. variant-answer shows one split for each of the ten even numbers (32 = 3 + 29 in purple, the spoken one), then all ten odd subtractions. Traps show the choice cards plus the red list with the forgotten numbers ghosted; the 25 tile appears red, then turns green with 25 = 2 + 23. Answer badge 8 + "Choice D" on the last sol1-odd line. Thumb: purple ? tile = two blank tiles.

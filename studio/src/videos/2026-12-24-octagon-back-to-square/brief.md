@@ -1,4 +1,4 @@
-# Brief: 2026-12-24-octagon-back-to-square (script only; Composition not built yet)
+# Brief: 2026-12-24-octagon-back-to-square (Composition built)
 Question `amc_practice_amc8_geometry_template:c1-516` (Level 4). Answer **4 + 4√2** (choice B, index 1). Variant (octagon side 6) answer **6 + 6√2**.
 Prompt (verbatim): "A regular octagon with side length \(4\) is made by cutting four equal triangles off the corners of a square, as shown. What is the side length of the square?"
 Choices: A 4 + 2√2, B 4 + 4√2, C 8 + 2√2, D 8 + 4√2, E 4 + 8√2.
@@ -34,3 +34,9 @@ Leg labels, x, 2√2 except in choices A and C, 4 + 4√2 except as choice B (so
 
 ## Thumb
 Hook "Undo the Cuts" + Figure Q with the label 4 and the four corners dashed. No leg labels, no √2.
+
+## As built
+- Figure scale: question/asked/variant use the left figure at x 100-660 (card x 790); try1/try2 a 0.6-scale figure with the card at x 520 and the countdown at x 1600. "Not drawn to scale" note under every off-scale figure.
+- Question and solution figures sit at y 170-730. Leg / side labels (and x) are UNDER the bottom side, each below its own bracket; the green "?" is under the green line of the whole square side.
+  sol1-answer shows the sum as a row on the right. The answer pill appears when "four plus four root two" starts, the chime at the line end.
+- Size check: "√2 < 1½", "4√2 < 4 × 1½ = 6", "side < 4 + 6 = 10". Traps: A bracket with the missing right leg dashed red; E strikes "leg = 4 × √2", C "leg = 4", D the second 4.

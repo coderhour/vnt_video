@@ -41,6 +41,7 @@ say('sol1-fourth', 5, *best, total, med, mode)
 below = 2 * (mean - mode); assert best[3] + best[4] - 2 * mean == below == 6
 say('sol2', 2, mean - mode, mean, below); say('sol2', 3, mean, below); say('sol2', 4, med, below, below - 1); say('sol2', 5, below - 1, mean, ans)
 assert best[3] - mean == 1 and best[4] - mean == below - 1      # one step for the fourth, the rest for the last
+assert sum(x - mean for x in best) == 0      # the five blocks drawn on the sol2 beam balance on 8
 say('traps', 1, rest - med, med); assert rest - med == 14
 say('traps', 3, rest); assert rest == 22
 three = 3 * mode + med; assert total - three == 17 and sorted((5, 5, 5, 8, 17))[2] == 5

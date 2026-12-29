@@ -38,4 +38,11 @@ Colours: outside 5s green #0cc281, second and fourth digit violet #7b61ff, middl
 - A 9: both palindromes with second digit 4 are left out. B 10: only one middle digit for second digit 4.
 - D 20: two middles for every second digit. E 22: double the count.
 
-**Thumb:** chip "AMC 8 Practice", hook "Same Both Ways?" (last word red). Figure: strip "? ? ? ? ?" with the mirror line, tag "÷ 45". No 5s, no count.
+**Thumb:** chip "AMC 8 Practice", hook "Which Ones Fit?" (last word red; "Same Both Ways?" is taken by palindromes-by-nine). Figure: strip "? ? ? ? ?" with the mirror line, tag "÷ 45". No 5s, no count.
+
+## As built (Composition.tsx)
+- Table (y | so far | z) is a card on the right in sol1-nine/four/answer; left column = strip + legend "y: second digit · z: middle" + equations. Sol1-answer: table fades at line 1, the 11 palindromes list in two columns, badge "11" + chip C ✓.
+- Sol2: total bar 0..37 (green 5 + 5 = 10, amber 9 + 9 + 9 = 27, marks 18/27/36), then z/y chip rows per target sum; right-hand tally chips "18 → 5 ways", "27 → 5 ways", "36 → 1 way" stay to the end of the scene.
+- Traps order B, A, D, E; E merges two copies of 52425 ("same number"). Variant: right column 3 × 4 = 12, 7 × 3 = 21, 12 + 21 = 33 + badge.
+- After review: asked shows the question card, choices and strip together; tiles keep their role colours (green / violet / amber) after the pause; 8 + 8 + 9 = 25 is tagged "too small", not struck;
+  variant sums are written out (10 + 1 + 1 = 12) and the 2, 5, 8 block stays to the end of the scene.

@@ -36,3 +36,10 @@ Reveal lines: chime at the END of the line. Lines are 1-based inside each scene.
 
 ## Thumb
 Hook "Only One Mark?" Figure: a car park row, one spot red, one blue, one with both and a "?". No 42, 50 or 58; no Venn.
+
+## As built
+Composition.tsx = parent's Tracks/Venn/trap cards recoloured (Ana red #ef6a5a, Ben blue #3c83f6). Differences: asked and pause also show the question card, the choices and the tracks (no Spot-9 picture, a label instead);
+sol1-sizes Ben row has 97 then a struck 101 (bracket under 1..97); trap B ends with Ben's track and "24 steps" / "the first spot counts too"; variant-answer scans Ana's 5-25 (grey, then 25 gold) before the +30 shared track.
+
+After review: intro row is 1-6, …, 100; "red only" / "blue only" are written in the Venn; sol2 marks the middle ×2, then ×0; each trap comes in on its spoken number (the card before it stays until then);
+the variant's shared row (25, 55, 85, "3 shared") stays up to the end; thumb spots read red / blue / both.

@@ -16,7 +16,7 @@ Traps red (#ef4343), correct success green (#21c45d). Numbers at 48 px or more, 
 - try1 pause card.
 - patterns:0 fork "first digit odd?" / "first digit even?"; :1 upper row of four empty slots O E O E; :2 lower row E O E O.
 - odd-first:0 violet strip 1 3 5 7 9; :1 green strip 0 2 4 6 8; :2 a 5 under each slot of O E O E; :3 `5 × 5 × 5 × 5`; :4 `= 625`.
-- even-first:0 E O E O, 0 struck out for the first slot, 2 4 6 8 left, a 4 under it; :1 a 5 under the other three, "0 is OK here"; :2 `4 × 5 × 5 × 5 = 500`;
+- even-first:0 E O E O, 0 struck out for the first slot, 2 4 6 8 left, a 4 under it; :1 a 5 under the other three, chip "place 3: 0 is OK"; :2 `4 × 5 × 5 × 5 = 500`;
   :3 `625 + 500 = ?`; :4 reveal 1125, C.
 - sol2:0 four empty slots filling left to right; :1 slot 1 shows 1 to 9, "9 choices"; :2 two mini branches: odd to 0 2 4 6 8, even to 1 3 5 7 9, each "5"; :3 a 5 under slots 2, 3, 4;
   :4 `9 × 5 × 5 × 5 = 9 × 125`; :5 `= 1125` with a tick; :6 card "same number of choices every time".
@@ -37,3 +37,6 @@ The two patterns O E O E / E O E O and any 5 or 4 under a slot: patterns. 9 choi
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Who Goes Next?"**, figure: tiles 3 4 7 0 and a fifth tile with ?. No answer, no choices, no list, no count.
+
+## As built
+Pattern rows use the words "odd" / "even" in wide tiles (not O / E); the question card is 2 lines and the choices sit under it in every scene; Thumb = tiles 3 4 7 0 + a dashed red "?" tile with "Who Goes Next?". Trap chips (A·625 …) show when their value is spoken; B's two rows appear at "both patterns".

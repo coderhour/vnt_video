@@ -59,5 +59,7 @@ said('traps', CH[0], CH[3], CH[1], CH[4])
 # variant
 V = powers(18); assert tri(18) == [(2, 3, 3)] and set(V) == {(1, 2, 2), (2, 1, 2), (2, 2, 1)} and len(V) == 3
 said('variant-answer', 18, 2, 3, 3, 'one, two and two', 'three numbers')
+assert nums == [720, 1200, 1620, 4050, 7500, 11250]                  # the six numbers shown in sol2
+assert [2**a * 3**b * 5**c for a, b, c in ((1, 2, 2), (2, 1, 2), (2, 2, 1))] == [450, 300, 180] and all(divs(n) == 18 for n in (450, 300, 180))
 assert tri(20) == [(2, 2, 5)]                                     # the send-off, 20, has an answer too (3)
 print('ok: 6 (C), variant 3', nums)

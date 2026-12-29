@@ -31,3 +31,12 @@ A 4: zeros of 1 x 2 x ... x 20 alone, pulled-out fives forgotten (ours, worded "
 
 ## Thumb
 Hook "Which Runs Out?" would give the method: use "How Does It End?". Figure: tiles 5, 10, 15, 20, "...", 100 with x signs, then "...???". No chips, no zeros counted.
+
+## As built
+- Figure: two rows of ten (odd multiples 5 ... 95 above, even 10 ... 100 below), 5 chips in the left chip column, 2 chips in the right; compact rows (no chips) beside the pause ring and the trap cards.
+- sol1-answer: all 18 twos and 24 fives show; twos ring green on "cover", 18 fives ring green on "Eighteen", the 6 lonely fives (top row 5, 15, 25, 35, 45, 55) ring red; at L2 the tally gives way to the choice row (C ticks).
+- sol2: tiles split into 5 x k, the 5s slide into 5^20; chips on the bottom row only, row 2 has two separate sums, 1+2+1+3+1 = 8 and 2+1+4+1+2 = 10; L6 "18 twos / 20 fives / 18 zeros" beside it.
+- traps: compact figure with cards E, D, B, A on the right (each struck when spoken); E rings the same six lonely fives as sol1-answer; L3 rings 20 and 25 (20 x 25 = 500); L5 swaps to a 1 ... 20 tile figure with a 5 chip on 5, 10, 15, 20.
+- recap: 24 amber 5 chips over 18 blue 2 chips, the last 6 fives ring red, then SignOff "So long!".
+- Every scene except intro, variant and recap sits 24 px lower (`low`), clear of the chapter pill.
+- Thumb: "How Does It Finish?" (the title already says "End") + tiles 5 x 10 x 15 / 20 x ... x 100 and "...???".

@@ -34,3 +34,8 @@ No carries, no "digits up to 3", no winners besides 12 and 21 before the pause. 
 ## Thumb
 Hook "Mirror Squares?", chip "AMC 8 Practice". `144 | 441` across a mirror line, small "?" pair below. No other winner, no answer.
 Title: "12² = 144, 21² = 441: Who Else? | AMC 8 Number Theory".
+
+## As built
+Scenes follow the plan with these differences: sol1-idea uses digit tiles (144 | 441, then 12 | 21) with an arc from the last digit to the first; sol1-small and sol1-big are tables ("number ends in" / "its square ends in" / "flips that pass"; "flips in the" / "need" / "but start with"); sol1-check has a "passed" strip of the 7 flips (14 struck, six glow); sol2 uses column tiles (12×12 over 21×21, crossing arrows for the outside columns); E-trap shows the 3×3 grid of digit pairs; the recap ends on tiles 112 | 211, then the sign-off. Composition: `Composition.tsx` (own `Mirror`, `Digs`, `Arc`, `Arrow`).
+
+After review: sol1-small has two lines in rows 1 and 2 ("up to 19²: 2 or 3", "up to 29²: 5 or more") and the matching digits in amber; sol1-big shows why each digit is needed (4² = 16 → 6 ...); sol2 L5 to L7 share one board (3 × 3 = 9 ✓, 4 × 4 = 16 ✗, middle column, winners, flips); E-trap also gives 33² = 1089; trap cards change when the next choice is named; try2 shows the doubling example.

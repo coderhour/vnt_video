@@ -35,3 +35,10 @@ Choices: A \(24\), B \(48\), C \(54\), D \(64\), E \(96\)
 B 48 adds the two-face cubes (24 + 24); C 54 uses a 3x3 middle (bank note); D 64 counts every cube (bank note); E 96 counts painted squares, 6 x 16.
 ## Thumb
 "How Big Is It?": plain painted cube without a grid, tag "1 in 8: no paint". No 4, no 24.
+
+## As built
+- Own isometric helpers (copied from the parent, trimmed); paint is light blue, hidden block violet. Question card + choices sit left (x 60), the figure right; the pause cards keep a small cube.
+- sol1 L1-L2 use an unlabelled 5-wide generic cube (peel); sol2 and the variant answer use cubes drawn at the true ratio (hidden edge 2 of 4, 4 of 5).
+- sol1 L6 is three bars (end cubes grey, no numbers); L7-L8 is one flat 4 x 4 side; L9 six 2 x 2 faces. sol2 L2-L3 are edge bars. Traps: D whole cube, C flat side with a 3 x 3 patch, E and B the iso cube with edge/corner cells lit.
+- Every reveal is keyed to words.json (`wf` / `sq` throw on a missing phrase). Thumb: "How big is it?", plain cube, tag "1 in 8: no paint".
+- After review: hidden block = solid violet in a pale shell everywhere; sol1 L2 ends on the bare block plus a row of cubes ("one edge") that loses both ends. Results are held into the next line. Variant card and the 4/5 over the bar are inline fractions; each fifth of that bar splits into 2 cubes. Recap uses the 4-wide cube and a 4 x 4 side. verify.py also checks the drawn cubes.

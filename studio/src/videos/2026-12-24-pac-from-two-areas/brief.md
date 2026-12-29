@@ -38,4 +38,10 @@ Variant: 30, 19 and P = (7, 2) not before variant-answer; 11 not before L4. P's 
 - **recap** L1 PAC as what's left of ABC. L2 the two sides of the diagonal. L3 SignOff "See you next time!".
 
 ## Thumb
-Hook "The Slanted One" + figure Q with 18 and 20 in their triangles and "?" in PAC. No P coordinates, no 48, no 10.
+Hook "The Slanted Triangle" + figure Q with 18 and 20 in their triangles and "?" in PAC. No P coordinates, no 48, no 10.
+
+## As built (Composition.tsx)
+Right panel starts at x 1000. Off-scale figures (Q, V) carry a "not to scale" note between the top corner labels; it fades out as sol1-find morphs Q → S.
+Drawn sizes: Q 768 x 544, V 760 x 492 (same fractions as above), V true 80 px per unit. The intro figure starts centred and slides left at the end.
+Corner labels show coordinates (A (0, 0) …) on the rectangle scenes. sol1-cut pieces separate 14 px; sol2 L6 uses two 48-unit bars (15 px per unit); trap cards use a 46 px/unit true-scale mini figure.
+Thumb hook "The Slanted Triangle", figure Q with 18, 20 and "?".

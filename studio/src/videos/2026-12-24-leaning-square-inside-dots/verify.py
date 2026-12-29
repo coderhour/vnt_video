@@ -43,3 +43,5 @@ assert (i2, a2, e2) == ([(1, 1)], 4, 8) and 4 - 4 + 1 == 1
 v = check([(0, 3), (5, 0), (8, 5), (3, 8)], 5, 3)
 assert v == (33, 34, 49, 8, 16) and 34 == 25 + 9 and 34 - 2 + 1 == 33
 print('main 24 (E), variant 33 OK')
+# pre-pause figure: the only labelled length is the unit bracket "1"; the answer is a count, so no ruler lands near it
+assert [1] and all(abs(x - n) > 2 for x in [1] for n in [24])

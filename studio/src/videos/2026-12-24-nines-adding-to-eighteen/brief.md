@@ -35,3 +35,10 @@ Colours: hundreds digit violet #7b61ff, digit sum 18 green #0cc281, sums 9 and 2
 - D 55: 100 − 45, forgetting 999. B 52: missing 189 and 198 (hundreds digit 1).
 
 **Thumb:** chip "AMC 8 Practice", hook "Nine's Secret Groups" (last word red). Figure: tiles "? ? ?" with tags "÷ 9" and "sum 18". No staircase, no 100, no 54.
+
+## As built (differences from the plan above)
+- Question/asked/try cards: full prompt card + choices + "? ? ?" tiles with tags "multiple of 9" / "digit sum 18" (asked swaps in 8 9 1, then 1 0 8).
+- sol1-sums: the three bins appear as "sum 9", "sum 18", "sum 27" are spoken; counts show "?" until sol1-nine / sol1-answer. sol1-nine rows are chips "1 → 9" … "9 → 1".
+- sol2 staircase: arcs on the right pair the row counts (2&10, 3&9, 4&8, 5&7), "+ 6" for the middle row; "48 + 6 = 54" with a tick and the tip card.
+- recap: bins with 45 / 54 / 1, then "100 − 45 − 1" (no staircase beside it).
+- After review: sol2:3 also shows the first number of each row (189, 279, 369, …); "48 + 6 = 54" sits under the tip card; the variant sum sits beside rows 1 and 2.

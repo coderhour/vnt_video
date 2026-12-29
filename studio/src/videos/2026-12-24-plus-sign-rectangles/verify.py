@@ -54,4 +54,21 @@ for c,l in zip(CH,'abcde'):
 C2=cross(3,7); assert len(C2)==9; A2=len(rects(C2)); assert A2==33==28+6-1 and A2 not in CH
 assert sum(range(1,8))==28 and sum(range(1,4))==6; said('variant-sol','7 plus 6 plus 5 plus 4 plus 3 plus 2 plus 1 is 28'); said('variant-sol','3 plus 2 plus 1 is 6'); said('variant-sol','28 plus 6 is 34'); said('variant-sol',f"{A2} rectangles")
 assert all(len(rects({(i,j) for i in range(3)}|{(1,k) for k in range(7)}))==33 for j in range(1,6))   # variant: same count wherever the row crosses
+# the scenes: drawn squares, and every highlighted rectangle, read from Composition.tsx
+src=open(D+'/Composition.tsx').read() if os.path.exists(D+'/Composition.tsx') else ''
+if src:
+    nums=lambda t:[int(x) for x in re.findall(r'\d+',t)]
+    m=re.search(r'const PLUS: Cell\[\] = \[\.\.\.\[(.*?)\]\.map\(\(c\): Cell => \[c, 2\]\), \.\.\.\[(.*?)\]\.map\(\(r\): Cell => \[2, r\]\)\];',src)
+    P=[(c,2) for c in nums(m[1])]+[(2,r) for r in nums(m[2])]; assert len(P)==9 and set(P)==C          # middle square drawn once
+    m=re.search(r'const TALL: Cell\[\] = \[\.\.\.\[(.*?)\]\.map\(\(r\): Cell => \[1, r\]\), \[0, 3\], \[2, 3\]\];',src)
+    T7=[(1,r) for r in nums(m[1])]+[(0,3),(2,3)]; assert len(T7)==9 and set(T7)==C2
+    real=lambda q,cells:(q[0],q[2],q[1]-q[0],q[3]-q[2]) in rects(cells)
+    lit=[(g,nums(q),c) for g,q,c in re.findall(r'<Rc g=\{(\w+)\} r=\{\[([\d, ]+)\]\} color=\{(\w+)\}',src)]; assert len(lit)>20
+    for g,q,c in lit: assert real(q,C2 if g=='GV' else C)==(c!='RED'),(g,q,c)                      # red = not inside the plus
+    assert 'rowRect = (c: number, len: number) => [c, c + len, 2, 3]' in src and 'colRect = (r: number, len: number) => [2, 3, r, r + len]' in src
+    strips=[(k,2,n,1) for n in range(1,6) for k in range(6-n)]+[(2,k,1,n) for n in range(1,6) for k in range(6-n)]   # Steps: k = 0..5-len
+    assert src.count('length: 6 - len')==2 and set(strips)==set(R) and len(strips)-len(set(strips))==1
+    m=nums(re.search(r'const corners = (.*?);',src)[1]); assert len(m)==16
+    for i in range(0,16,4):
+        x0,x1,y0,y1=m[i:i+4]; assert sum((x,y) not in C for x in range(x0,x1) for y in range(y0,y1))==1   # each 2 by 2 try misses one square
 print('OK',A,A2)

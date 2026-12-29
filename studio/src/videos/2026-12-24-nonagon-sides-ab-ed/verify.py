@@ -59,7 +59,7 @@ def turned(path): return sum(math.degrees(math.atan2(z.imag, z.real)) for z in (
 assert eq(turned([A, B, C, D, E]), 3 * turn) and eq(turned([A, B, P, D, E]), 3 * turn) and eq(180 - ang(B, P, D), 3 * turn)
 said("walk", f"one hundred eighty minus {w(3*turn)}. {w(180-3*turn)} again!")
 # 4. Traps
-for l, v, t in (("A", out, "the outside angle at B"), ("C", 2 * out, "the two outside angles put together: forty plus forty"), ("D", 3 * out, "three outside angles"), ("E", inn, "a corner of the nine-sided shape")):
+for l, v, t in (("A", out, "the outside angle at B"), ("C", 2 * out, "the two outside angles put together: forty plus forty"), ("D", 3 * out, "three outside angles of forty"), ("E", inn, "a corner of the nine-sided shape")):
     assert eq(CH["ABCDE".index(l)], v); said("traps", f"Choice {l}, {w(v)}"); said("traps", t)
 # 5. Variant: 15 sides
 V, P = build(15); v = ang(V[1], P, V[3]); t = 360 / 15; assert eq(v, 108) and eq(v, 180 - 3 * t) and 108 not in CH

@@ -28,3 +28,9 @@ A 1 = stopped at 54 · C 3 = kept 72, which allows 72 bags (bank note) · D 4 = 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Pack the Oranges"** (last word red). A heap of apples "72", a heap of oranges "?", a row of bags tagged "18" running off the frame. Drop the parent's pencils and hook. No 54, 90, no k tiles.
+
+## As built
+- Own files only (`Composition.tsx`, `figs.tsx`, `parts.tsx`); all reveals keyed to `words.json` via `wf`/`sq` (a missing phrase throws). Line 3 of `sol1-cross` says "divides the number n" (plain "splits n" was heard as "then").
+- `sol1-list`: one row of cells 18 36 | 54 72 90 | 108 with walls "n > 50" / "n < 100". `sol1-cross`: pills + `72 ÷ d`, cells 54 72 90 below, choice row at the bottom (B ✓ on "choice b"), big "2" on "two values".
+- `sol2`: 6 bags (4 apples + an orange marked k), then big bag 4+4 splitting into four 1+1 bags, then bags 4+3 and 4+5 (green, ✓), k tiles 3 4 5 (4 crossed). `traps`: one cell row reused for C/E/D/A; last card = two compare rows. `variant-answer`: k tiles 7–13, 10 crossed.
+- Thumb: hook "Pack the Oranges", apples "72", oranges "?", bags row with "18".

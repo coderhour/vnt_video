@@ -7,7 +7,7 @@ Choices, in this order: 27, 33, 54, 60, 66. The other givens are on the figure.
 
 ## Global rules
 - The figure's points are letters, so the choice chips show VALUES ONLY (no A-E labels) and are highlighted by value. No line says "choice B".
-- Figures are drawn OFF-scale on purpose (do not use the bank SVG, it is to scale). Coordinates are px on the 1920x1080 frame, y down,
+- Figures before the pause (and in the variant question) are drawn OFF-scale on purpose, with the note "Figure not drawn to scale"; solution scenes use the TO-SCALE figures (TMAIN, TVAR) (do not use the bank SVG, it is to scale). Coordinates are px on the 1920x1080 frame, y down,
   checked in `verify.py`; scale or shift the whole figure as one group to make room for the right panel.
 - Before the pause: only the figure with its given labels, x, the prompt card and the chips. No helper lines, no extra angle values.
 - Prompt card + chips on screen by about 8 s. Numbers >= 48 px. Trap red #ef4343, correct green #21c45d. Upper / first angle family green
@@ -45,3 +45,10 @@ Choices, in this order: 27, 33, 54, 60, 66. The other givens are on the figure.
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "How Wide at P?" (last part red). Main figure with the two small angles at A and B in color and a big x at P. No helper line, no 180. Never the answer.
+
+## As built (Composition.tsx)
+- Figure at view s 0.8 (x -52, y +30) on the left; right panel x 1040; question card x 1020 w 845. AB line appears at question L3, not in the intro.
+- Question/asked: the two tags "∠CAP = 1/3 of ∠CAB" / "∠DBP = 1/3 of ∠DBA" sit under the figure (y 668 / 745), not on the figure.
+- The x arc and label stay on in every solution scene: a wider amber arc around the two pieces, the label in a gap of the dashed helper line.
+- sol2 has no choice chips (rows would collide); the 60 chip turns green in sol1-finish. Traps: four stacked red cards (27, 33, 54, 66) on the right, then triangle ABP rows and the `54 + 66 + 60 = 180` check.
+- Variant rows use "1/4 of" (slash), variant-answer shows the 45 badge at (1750, 540).

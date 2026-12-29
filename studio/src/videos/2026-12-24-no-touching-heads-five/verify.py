@@ -22,4 +22,13 @@ assert F(sum(r.count('H')==2 for r in rows(5)),32)==choices[0]                  
 v=[len(good(n,3)) for n in range(1,7)]; assert v==[2,4,7,13,24,44]
 for n in range(4,7): assert sorted(good(n,3))==sorted([r+'T' for r in good(n-1,3)]+[r+'TH' for r in good(n-2,3)]+[r+'THH' for r in good(n-3,3)])
 assert len(rows(6))==64 and (44//4,64//4)==(11,16)
+# the flip lists typed or built in Composition.tsx
+src=open(__file__.replace('verify.py','Composition.tsx')).read()
+import re
+lit=lambda name:re.findall('[HT]+',re.search(r'\b'+name+r' = \[(.*?)\]',src).group(1).replace("'",' '))
+assert sorted(lit('L3A')+lit('L3B'))==sorted(rows(3)) and sorted(lit('badSet'))==sorted(set(rows(3))-set(good(3)))
+assert sorted(lit('G_T')+lit('G_H'))==sorted(good(3)) and all(r[-1]=='T' for r in lit('G_T')) and all(r[-2:]=='TH' for r in lit('G_H'))
+assert "{['HH', 'HT', 'TH', 'TT'].map" in src and sorted(['HH','HT','TH','TT'])==sorted(rows(2))
+assert "{['HTTH', 'THTH', 'TTTH'].map" in src and sorted(['HTTH','THTH','TTTH'])==sorted(r for r in g4 if r[-1]=='H')
+assert len(set(G))==13 and sum(r.count('H')==2 for r in rows(5))==5*4//2==10
 print('OK 13/32 (D), variant 11/16')

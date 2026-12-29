@@ -31,3 +31,12 @@ A 20 = no diagonal. B 21 = one extra route only. D 26: no slip behind it, it wou
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Cut the Corner?"** (last word red). The 3 by 3 grid with the one diagonal, walker at A, flag at B. No numbers, no choice row.
+
+## As built (Composition.tsx)
+- Grid px = 380 + 180x, py = 800 - 180y when the side panel (x 1040+) is open; centred (690) only in intro. A and B sit beside the grid at 1.55 x label size; top and left braces carry the 3s.
+- sol1: two columns (skip it x 1040, take it x 1520), four small routes in a 2 by 2 block, `20 + 4 = ?` under the skip column, choice row at y 748 turns C green on "Choice C".
+- sol2: left + below card, the three sums stack and stay (3+3+2=8, 8+4=12, 12+12=24); corner numbers stay on the grid.
+- traps: four red cards A, B, E, D (spoken order) with struck chips; the four diagonal routes sit under D.
+- variant and recap: one card per spoken line, so no card waits half empty.
+- variant grids: px = 300 + 180x (variant), 150 + 150x (answer); pauses are small grids on the left, countdown on the right.
+- Thumb: "Cut the / Corner?", the grid with its diagonal in violet, walker at A, no numbers.

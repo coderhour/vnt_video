@@ -35,4 +35,13 @@ full = 2025 ** 3; assert .99 < 2024 * 2024 * 2025 / full < 2025 * 2024 * 2025 / 
 assert Fr(2025**3 - 2024**3, 2025 * 2024).denominator > 1
 v = Fr(41 ** 3 - 40 ** 3 - 1, 41); assert v == 120 == 3 * 40; has('variant-answer', say(120)); assert say(120) not in S['variant-answer'].lower().split('which is…')[0]
 W = {m[0]: m[1] for m in re.findall(r'Choice ([A-E]), (\w+),', S['traps'])}; assert W == {'A': say(CH[0]), 'B': say(CH[1])}
+# the boxes drawn in Composition.tsx: slabs and pieces both fill 8^3 - 7^3 exactly, with no overlap
+SRC = open(D + '/Composition.tsx').read()
+def drawn(name):
+    body = SRC.split('const ' + name + ' = ')[1].split('\n];' if name == 'slabs' else '\n};')[0]
+    return [tuple(map(int, b.split(', '))) for b in re.findall(r'b: \[([\d, ]+)\]', body)]
+shell = {(x, y, z) for x in range(8) for y in range(8) for z in range(8) if 7 in (x, y, z)}
+for name, count in (('slabs', 3), ('pieces', 7)):
+    cells = [(x, y, z) for a, b, c, d, e, g in drawn(name) for x in range(a, b) for y in range(c, d) for z in range(e, g)]
+    assert len(drawn(name)) == count and len(cells) == len(set(cells)) == 8**3 - 7**3 and set(cells) == shell, name
 print('OK', ans, v)

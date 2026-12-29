@@ -39,3 +39,10 @@ In a view from front, top and right the visible faces are 3, 2, 5; 1, 6, 4 are h
 
 ## Thumb
 Hook "What's the Total?" Figure: the uncoloured net with its six digits and a blank cube with one glowing corner. No pair colours, no products.
+
+## As built
+- Net left (x 195–645) in every scene; cube drawn oblique (front/top/right visible, hidden corner dashed). Question/asked: card + chips at right, small blank cube below with "□ × □ × □".
+- sol1-fold: front/back tint, strip glow + belt arrow, two-step hop arrows (flaps dimmed), flaps violet. sol1-list/sol2: cube turned to face 1 (front 1, top 2, right 4), one corner dot per row / per pick.
+- traps: one red card per choice beside the net (pairs coloured on the net, shared edges / belt arrow in red, regular die with pips for D). Variant squares and numbers appear as read.
+- Reworded in narration: sol1-fold L4 "…the last two sides, and they are opposite as well." (TTS heard "opposite to").
+- After review: hidden faces are ghost circles in their pair colour (no tint inside the cube); sol1-list, sol1-sum and sol2 also show the three hidden numbers and "1 in front" / "3 in front". Pause cards use a smaller net (130 px squares, x 90–480).

@@ -43,3 +43,10 @@ Question scene: full prompt card + choice row up by about 8 s; the last line pul
 ## Thumb
 Hook "Can You Crack It?" (last word red). OFF-scale main figure with 10, 22 and a big "?", chip 60. No side lengths, no colored bars, no 28.
 (The parent's thumb shows 14, 12, 8 in another layout: redraw.) Title pair: "10, 22 and a Mystery Middle: Perimeter?"
+
+## As built (Composition.tsx)
+- Question/asked: full-width prompt card (4 lines), choice row under it at y 490, small off-scale figure bottom right with a "perimeter 60" chip and a "not drawn to scale" note on its left (all off-scale figures carry that note). Try1 uses a narrower card so the countdown fits.
+- sol1 split into sol1 (bars merge on L2 heights/L3 widths, outer border traced on L3) and sol1-take; the green/orange bars stay lit into sol1-take, where the middle bars turn violet.
+- sol1-check: to-scale grids without in-cell labels (cells too narrow); pieces outlined in the colors of the legend chips "top left: perimeter 10 / bottom right: perimeter 22 / whole rectangle: perimeter 60"; outer 14 × 16 / 18 × 12 not shown (never spoken). The 28 ✓ choice row carries over into its first line.
+- sol2: small arrows on L1, edges slide as briefed; the sum and the `28` row stay side by side to the end of the scene. Traps: E shows `38 = 2 × (30 − 11)` (19 is never spoken, so never shown).
+- Recap: the middle piece shows 28; `10 + 28 + 22 = 60` from "add".

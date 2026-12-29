@@ -62,4 +62,6 @@ for c, n in zip((1, 8, 27, 64, 125), V + [1125]): said(f"nine times {w(c)} is {w
 said(w(len(V)) + " values!")
 # script check: the short forms name n, not the cube
 for k, c, n in (L[3], L[5], L[6]): said(f"for {w(k)} cubed, n is {w(n)}")
+# on screen: each cube is m thousands and n = m * 4
+assert [(c // 1000, c % 1000, c // 1000 * 4) for _, c, _ in L] == [(m, 0, n) for m, n in zip((1, 8, 27, 64, 125, 216, 343), S + [1372])]
 print("ok", len(S), len(V))

@@ -40,3 +40,9 @@ A divided by 6; E one product too far; B squares to 19 instead of neighbors; D s
 
 ## Thumb
 Hook "No Adding Machine?" with 1×2 + 2×3 + ⋯ + 19×20 and a big "?". No triple products, no 2660, no choices.
+
+## As built
+- Composition is new (the parent is a fractions video): one `sol1` table scene (4 rows + a new 19×20 row, then a calculation card with the empty frame), no intro dots off both sides.
+- asked: neighbor pairs (1 2, 2 3, 3 4, ⋯, 19 20) with arcs; sol2 L5: strips 0-3, 1-4, 2-5, ⋮, 18-21 stacked; the ladder's last two rows (18×19, 19×20) appear with the cancel line, pairs strike one by one, "the rows between cancel too" beside the ⋮, then 3 × total = 19×20×21.
+- traps B: 3×4 = 3×3 + 3 shown with a 4×3 dot array; variant-answer L2 uses a second row (6×7×8 − 5×6×7) as the partner that cancels 5×6×7.
+- Pause cards: sum + choices on top, ring at y 600–610. Thumb: "No Adding Machine?" with the sum stacked and "= ?".

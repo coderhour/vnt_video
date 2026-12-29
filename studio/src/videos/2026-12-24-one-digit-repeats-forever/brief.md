@@ -39,3 +39,11 @@ A 2: only 1/3 and 1/9 (repeat starts at once). B 3: stopped at n = 10. C 5: left
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Same Digit Forever?". Figure: a big 0.1666… tape running off the edge. No tray, no tile count, never the answer as a count.
+
+## As built
+- Decimals are coloured digits (repeating ones green, or violet for longer blocks) with "…"; no overbar except in the question card's `0.1\overline{6}`. Fractions are written `1/n`.
+- Tiles 2…20 sit in a row at the top; the three trays (y 575) fill from sol1-stop L3 (stops), sol1-three (one digit repeats) and sol1-rest L3 (longer block).
+- sol2 uses two bands that alternate (A y 200–380: L2, L4, L6; B y 470–560: L3, L5, L8) so each block stays up until the next block in its band appears.
+- traps: red chip + strike per choice; E shows the 7 stop tiles, A shows 1/3, 1/9 and 1/6 "starts late", B a tile strip with a red wall after 10, C the green tray with a dashed gap that 6 slides into.
+- Thumb: "Same Digit Forever?" with `1/6 = 0.1666…` as a tape fading off the right edge.
+- After review: grey-tray tiles are crossed out; sol1-rest shows "digits per block"; sol2 L6 shows the × 75 step and 8.333… ÷ 100; variant-answer ends the rows with 3 × 20 = 60 and 9 × 8 = 72 (numbers struck, "past 50").

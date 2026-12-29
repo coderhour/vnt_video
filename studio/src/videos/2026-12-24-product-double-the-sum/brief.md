@@ -28,3 +28,10 @@ Choices A–E: 1, 2, 3, 4, 5. Nearest video: 2026-12-21-last-digit-on-top (topic
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Times vs. Plus". Figure: two "?" digit tiles, "×" bubble (big) over "+" bubble (half its size). Never 36, 44, 63 or a rectangle.
+
+## As built (2026-12-29)
+- Table of tens digits 1–9 (product / twice the sum, ◻ = ones digit) is the sol1 figure; each row's cells appear when spoken; the reduced equation (`5 × ◻ = 14`) sits on the right.
+- sol2: one generic rectangle (RX/RY/U in Composition.tsx, "not drawn to scale"), label swap = the rectangle transposes; strips 2 wide / 2 tall, corner outlined red; sol2-left shows 1×4, 2×2, 4×1 growing by the two strips into 3×6, 4×4, 6×3 (36, 44, 63).
+- variant-answer: same rectangle with 1-unit strips, then 1×6, 2×3, 3×2, 6×1 growing into 27, 34, 43, 72.
+- Traps: one red card with a window per choice; the ChoiceRow on top strikes A, B, D, E. Thumb: "Times vs. Plus", two "?" tiles, big × bubble over half-size + bubble.
+- After review: sol1-rest's right panel shows `k × ◻ − 2 × ◻ = 2k`, then `(k−2) × ◻ = 2k`; the tens digits 1–9 are listed in sol1-small L1; variant-answer L3 stacks `whole = sum + 5`, `strips = sum − 1`, `rest = 5 + 1 = 6`.

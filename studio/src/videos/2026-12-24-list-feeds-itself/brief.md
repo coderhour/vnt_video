@@ -28,3 +28,10 @@ Colours: ones digits / loop violet #7b61ff, jumps of 20 green #0cc281, traps red
 - B 484 (bank): the 99th number. A 480: only the 24 loops. D 492: 98 average steps of 5 from 2; not in the list. E 500: 25 loops of 20; no number ends in 0.
 
 **Thumb:** chip "AMC 8 Practice", hook "It eats its last digit", figure: tile 16 with the 6 curling back as "+6" and tile 22. No 20, no wheel, no 488.
+
+## As built
+Composition copied from 2026-12-24-adds-own-units-digit (same rule) and re-keyed to words.json. Changes from the plan: the question card and the choices stay on screen from the first frame of `question`
+(and in `asked`, `try1`); `asked` also shows the 1, 2, 4, 8, 16, 22 trail with a struck "32" tile; `jump` has three tiles 482 (98th) -> 484 (99th) -> 488 (100th); `traps` strikes only the D chip (the equation 98 x 5 + 2 = 492 is true),
+then shows tile 496 and "no 492 here"; recap tags "start of the loop" / "left over" on :1. Thumb: "It Eats Its Last Digit", tile 16 with the 6 arcing as "+6" to tile 22.
+Voice: line "One hundred is twenty-five fours…" reworded to "The number one hundred is twenty-five fours…" (transcriber heard an extra "one").
+Review: traps:5 chip now reads "never ends in 0"; the variant's "18 + 240 = ?" resolves to 258 at the reveal.

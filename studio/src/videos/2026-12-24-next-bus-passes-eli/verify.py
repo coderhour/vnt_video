@@ -61,4 +61,25 @@ sp, gain = F(40 * 15, 60), 40 - 15; h = sp / gain
 said("variant", "every fifteen minutes and drive at forty", "at fifteen miles per hour")
 said("variant-answer", f"is {w(F(15,60))} of an hour, and {w(F(15,60))} of forty is {w(sp)} miles", f"forty minus fifteen is {w(gain)} miles", f"{w(sp)} over {w(gain)} is {w(h)} of an hour. {w(F(1,5))} of sixty is {w(12)}",
      f"{w(v)} minutes!", f"in {w(h)} of an hour, eli rides {w(h*15)} miles, and the bus drives {w(h*40)}. that's {w(h*40-h*15)} miles more"); assert h * 60 == v
+# Figure A is off scale (Composition.tsx FA): the labelled space (bus B to bus C) is 10 min, so no other pair of vehicles may read as the answer on that ruler
+import re
+m = re.search(r"const FA = \{ xs: \[(\d+), (\d+), (\d+)\], eli: (\d+) \}", open(Path(__file__).with_name("Composition.tsx")).read()); assert m
+xs, eli = [int(m[k]) for k in (1, 2, 3)], int(m[4]); per = F(xs[2] - xs[1], 10)
+pts = xs + [eli]
+for a in pts:
+    for b in pts:
+        if a < b and (a, b) != (xs[1], xs[2]):
+            near = min(choices, key=lambda c: abs(F(b - a) / per - c)); assert near != 15, (a, b, float(F(b - a) / per))
+# the same figure in the variant: the labelled space is 15 min, so no pair may read nearest 24 among the times in play (space 15, answer 24, two spaces 30)
+for a in pts:
+    for b in pts:
+        if a < b: assert abs(F(b - a) * 15 / (xs[2] - xs[1]) - v) > 3, (a, b)
+# road motion in Composition.tsx: every bus goes 30/10 times Eli's distance
+src = open(Path(__file__).with_name("Composition.tsx")).read()
+def px(pat): m = re.search(pat, src); assert m, pat; return [int(x) for x in m.groups()]
+ve, vb = px(r"xe = 665 \+ (\d+) \* \(f - tP\), x1 = 665 \+ (\d+) \* \(f - tP\)"); assert F(vb, ve) == r  # intro
+p2, p1, pe = px(r"xb2 = 130 \+ (\d+) \* run, xb1 = 1130 \+ (\d+) \* run, xe = 1130 \+ (\d+) \* run"); assert p1 == p2 == r * pe and 130 + p2 == 1130 + pe  # sol1-gain: level at the end
+d1, f1, d2, f2 = px(r"d = (\d+) \* ease\(f, L\[1\], (\d+)\) \+ (\d+) \* ease\(f, t\(2, 'is'\), (\d+)\)"); k, back = px(r"xb1 = M \+ (\d+) \* d, xb2 = xb1 - (\d+)")
+assert k == r and k * d1 == back and k * (d1 + d2) - back == d1 + d2 and F(d1 + d2, d1) * 10 == F(f1 + f2, f1) * 10 == ans  # sol2: at the mark after 10 min, level after 15
+b, e = px(r"xb = spot \+ (\d+) \* ride, xa = xb - 600, xe = spot \+ (\d+) \* ride"); assert b == 600 == r * e  # trap B: 10 min = one space
 print("all checks pass: 15, variant 24")

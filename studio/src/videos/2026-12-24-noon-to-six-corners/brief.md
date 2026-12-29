@@ -34,3 +34,12 @@ A counts catch-ups (or one right angle in five hours) · B one per hour · C mis
 
 ## Thumb
 Hook "Count the Corners". Clock at 10:00 with green + violet hands and a loose set-square icon. No count, no 12:00 / 6:00 hands at a right angle, no choice row.
+
+## As built (differences from the plan)
+- Reuses the twin's clock/GainBar helpers (hands: minute green, hour violet; right-angle marker amber). Before the pause the only drawn clock is 10:00.
+- **asked**, **try1**, **try2** also show the question card, the choices (not in try2/variant) and the 10:00 clock / 90° corner icon as the figure.
+- **sol1-count**: timeline noon–6:00 (X = 140 + 4.278 t), catch-up clocks above, right-angle dots ±16.4 min, a +1 clock after noon, ghosted 6:33 clock with a grey cross on the 6:16 dot; rows `5 × 2 = 10`, `10 + 1 = ?` → `= 11`.
+- **sol2**: GainBar with marks at 90, 270, …, 1890 (11 marks), small clocks ahead/behind/ahead on L7, rows `1890 ÷ 180 = 10½`, `1 + 10 = 11`; the rows stay until 1 s into the pill line.
+- **traps**: one hour strip (12:00–6:00, true dot positions) for E, C and B; five catch-up clocks for A.
+- **variant-answer**: marks at 90 … 1170 (7), grey leftover after 1170, `1 + 6 = ?` → `= 7`.
+- **After review**: rounded times carry "≈"; **asked** also shows the 10:00 clock; sol1-count sums sit in the middle; sol2 L7 says "on the next lap" of the third right angle; variant chip "1 more 180: too much".

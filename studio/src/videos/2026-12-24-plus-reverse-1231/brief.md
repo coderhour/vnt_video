@@ -33,4 +33,15 @@ Choices in order A–E: 6, 7, 8, 9, 16.
 - recap L1: outer total → middle digit → count. L2: `<SignOff text="See you soon!" />`.
 
 ## Thumb
-Hook "Mirror Math?" Figure: tiles `? ? ?` + mirrored `? ? ?` = 1231. No 6 in the middle, no solution number, no "11".
+Hook "Backwards Buddies?" ("Mirror Math?" belongs to `2026-12-24-plus-reverse-by-13`). Figure: tiles `? ? ?` + mirrored `? ? ?` = 1231. No 6 in the middle, no solution number, no "11".
+
+## As built (Composition.tsx)
+- No letters a/b/c on screen: outer tiles purple "?", middle green; rows read "outer pair = 1 or 11", "middle = 1 or 6".
+- sol1-middle re-shows `outer pair = 11` (L1–L2) so the result stays ≥ 2 s; the ✓ box starts on "the one carries". The middle-1 branch shows a dashed red 1 in the hundreds slot and "1131", "100 short".
+- sol1-count: `? 6 ?` tiles, `11 − 9 = 2`, pairs 2+9 … 5+6, chips 269 / 962 and "2 ways" on the other pairs, `4 × 2 = 8`; C ticks on "numbers".
+- After the review: board tiles carry ★ ● ▲ (first, middle, last), not 1/2/3 dots; `asked` shows the board; variant and try2 show the question card with 1453;
+  sol1-middle ends with `11 + 1 = 12` and keeps "1131 / 100 short"; sol2 keeps `outer total = 11` and its rows to the end; variant-answer keeps `13 − 9 = 4`.
+- sol2: board + "× 100" / "× 1", rows 101 / 20, then 1111, 120, 6 stay through L6; L6 = first digits 2…9 over last digits 9…2, "8 numbers" chip.
+- traps order E, D, B, A (2×2 cards). variant-answer: 13 − 9 = 4, first digits 4…9 over 9…4, green badge 6.
+- Recap shows the mini board and "outer total → middle digit → count"; SignOff "See you soon!".
+- Thumb "Backwards Buddies?" (Buddies in red), tiles `? ? ?` ⇅ `? ? ?`, 1231.

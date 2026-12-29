@@ -28,4 +28,11 @@ Choices A–E: 3, 4, 6, 8, 12.
 A 3 = only two-against-two splits · B 4 = the crossed-out pairs · C 6 = two packets picked from four, double counted · E 12 = every factor pair.
 
 ## Thumb
-Chip "AMC 8 Practice", hook **"How Many Pairs?"** (last word red). Card 420 cracking into two blank cards `? × ?`. No packets, no primes, no pair list, no counts.
+Chip "AMC 8 Practice", hook **"How Many Pairs?"** (last word red). Card 420 with two branches down to two blank cards `? × ?`. No packets, no primes, no pair list, no counts.
+
+## As built
+- Choice chips and the question card are on screen from frame 0 of `question`, `asked`, `try1`; `sol1-answer` shows the chips too (✓ on D at "Eight").
+- `sol1-cross` L3: four pair cards `2·210, 6·70, 10·42, 14·30` appear at "cross out" and are struck as named. `sol2` L4: a/b boxes with the four packets hopping in; L5 (20, 21) and (21, 20), "same two numbers"; L6 `16 ÷ 2 = 8` after "smaller number first".
+- `traps`: cards E, B, C, A in that order; C shows the six sets {4,3}…{5,7}, the {4,5}/{3,7} join and the `1·420` / `3·140` packet counts; A shows `6 ÷ 2 = 3` with 12·35, 15·28, 20·21, then the other five pairs in amber.
+- Voice line reworded: "Twelve in all, minus the four crossed out, leaves" ("pairs" was heard as "pears").
+- Review: labels "pairs listed" / "crossed out" under `12 − 4`; note in `sol1-list` that 1 · 420 counts; see `review.md`.

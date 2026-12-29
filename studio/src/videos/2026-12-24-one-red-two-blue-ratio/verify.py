@@ -38,4 +38,6 @@ assert F(1, 3)*F(1, 10) == F(1, CH[4]) and both(10, 30) != F(1, 10)
 # variant 1:3, 1/20
 assert [4*x for x in range(1, 3000) if both(x, 4*x) == F(1, 20)] == [16]
 assert F(1, 4)*F(1, 5) == F(1, 20) and [x for x in range(1, 999) if 5*x-5 == 4*x-1] == [4] and F(3, 15) == F(1, 5)
+# drawn piles: 1 out + two boxes of ten (3 red each) = the bag of 21 = one red row of 7 + two blue rows
+assert 1 + 2*10 == 3*7 == 21 and 1 + 2*3 == 7 and 2*7 == 14 and (7-1) + 14 == 20
 print('answer 21 (D) | variant 16 | ok')

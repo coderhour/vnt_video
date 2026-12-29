@@ -31,3 +31,6 @@ Colours after the pause: slanted lines purple `#7b61ff`, flat lines green `#0cc2
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Lost Count Yet?" (last word red). Figure: main figure, plain dark lines on a soft mountain tint, no filled triangle, no number.
+
+## As built
+Figure left (s 0.62), rows right at x 900. sol2 holds "3 × 10 = 30" until the second "when" of L8. asked/try1 = question card + choice chips on top, small figure bottom-left. sol1-count numbers the five slanted lines 1–5 under the feet (pair "2 & 4" throughout, the two chips are the same pair counted from each line; the recipe line in sol1-lines lights the same pair + f2). sol2 L2–L4 count live (slide of one triangle, counters 4,3,2,1). traps: four cards right, greyed flats / red ghost full-width triangles on the figure. Recap card text: "Which lines can be the sides?" / "Count each kind, then multiply." / "Draw your own mountain!".

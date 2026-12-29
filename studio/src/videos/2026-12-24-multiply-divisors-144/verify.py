@@ -54,4 +54,6 @@ assert 2 * len(pairs) + 1 == len(D); said("sol2", "all 15 factors")
 said("traps", "Choice C, 30", "Choice B, 15", "Choice A, 6", "Choice E, 90")
 said("variant-answer", "3 columns and 3 rows", "4 pairs", "nine 10s")
 unsaid(["intro", "asked", "sol1-build", "sol1-twos"], "45")
+assert not any(ch in c for c in CAP.values() for ch in "⁰¹⁴⁵⁶⁷⁸⁹ⁿ")  # the caption font lacks them
+said("sol1-build", "2 to the 4th"); said("sol2", "12 to the 15th", "2 to the 30th, times 3 to the 15th"); said("traps", "144 to the 15th")
 print("answer", x + y, "variant", vx + vy, "all checks pass")

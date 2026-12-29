@@ -29,3 +29,11 @@ Lanes or the hand 9, 1, 1: not before sol1-worst L6. 12 (outside the choices): n
 ## Thumb
 Hook "Which Flavor?" Figure: open candy bag with the three candy colors and a "?" candy. No counted row, no numbers.
 Counts are drawn true to number; nothing on screen is a length to measure, so no figure can act as a ruler.
+## As built (Composition.tsx)
+Wrapped-candy icons (`Candy`), one row per grab; bag = paper bag with the true counts of candies inside. intro: arm into an empty bag + "?".
+asked: question card + choices on top, three hands (2+2, 3+6, 4+1) with ✓ ✓ ✗. sol1-worst: three lanes, one wild flavor each, equation to the right (5+1+1=7, 7+1+1=9, 9+1+1=11).
+sol1-plus1: the 11-candy grab (lemons struck out), "+1 ?" candy, cherry / lime panels reach 2. sol2: 12 grey candies, tray "most common flavor" (7 then 9 lemon) + rest tray,
+three leftover candies drop into lime / cherry cups (2+ ✓), then 11 - 9 = 2 fails. traps: four cards, each a row of candies + equation + chip.
+Variant: same bag with 28 candies; answer lane 11 + 1 + 1 + 1 = 14, then 14 + 1 = 15. Thumb: "Which Flavor?", bag + three candies + "?" candy.
+After review: each flavor also has its own mark (cherry white dot, lime spokes, lemon two stripes, mint ring); lanes are named in words; `asked` shows the bag and its tags; recap row = 9 lemon, 1 cherry, 1 lime.
+Trap cards: chip + equation on top, candies in the middle, verdict chip below. Thumb bag holds 4 / 6 / 8 (the other one of each flavor is outside it).

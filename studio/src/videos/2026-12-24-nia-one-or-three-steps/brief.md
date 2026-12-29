@@ -33,3 +33,12 @@ No count badges before sol1-rule; 13 and 19 only from sol1-fill L6 (except chips
 
 ## Thumb
 Hook "One or Three?" Nia at the foot of the stairs, one short and one long arc. No counts.
+
+## As built (differences from the plan above)
+- Layout: pre-pause scenes (question, asked, try1, variant, try2) = question card (x 60, w 1160) + 5 chips at y 490 + a small staircase bottom-left + right column (x 1280) for legend chips / move strips. Solution scenes = big staircase (x 140–920, step numbers inside, count pills above the steps) + panel at x ≥ 960.
+- sol1-rule: empty dashed pills on every step; step 7 outlined with arcs from 6 and 4 (no zoom). sol1-fill: panel shows each sum as it is spoken; ChoiceRow + D ✓ + 28 badge + chime at the end of L8.
+- sol2: table giants | moves | ways on the right (28 total row at "twenty-eight", stays to the end); left = strips / numbered slot rows with hopping marks. "4 giant = 12" is not shown (12 is never spoken): a strip of four giants + "too far: past the top!".
+- traps: stairs with all counts on the left (19 / 13 / 41 turn red, dashed step 11); a red card with the wrong chip struck on the right; C 24 = rows 0/1/2 giants + the forgotten row. Variant: arcs 6→7 and 3→7 (1 and 4 below), counts 1,1,1,1,2,3,4,5 then 7.
+- Reworded for the voice (same maths): "get a one too" → "as well"; "Step N adds …" → "Step N: the ways to reach step A, plus the ways to reach step B" (the voice kept turning "adds" into "add"; a bare "step A plus step B" sounded like adding step numbers).
+- sol1-fill draws the 1-below and 3-below arcs for every step 3 to 10; the variant for steps 4 and 8. The amber outline marks the step being worked out.
+- Thumb hook: "Small or Giant Move?" (stairs, Nia at the foot, one short and one long arc, no counts).

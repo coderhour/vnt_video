@@ -36,3 +36,12 @@ Colors: BMC green #0cc281, ABM orange #f59e0b, DCM purple #7b61ff (light fills).
 
 ## Thumb
 Hook "The Leaning Triangle". The figure with 12, 20, 10. No 5s, no 80, no "half".
+
+## As built (Composition.tsx, written from scratch with the helpers of 2026-12-21-only-one-triangle)
+- Layout: question/asked = figure left, card (x 1060, w 820) + chips right; pause = figure at 0.7 scale, card x 700, countdown right. Answer chips have no letters.
+- sol1-corners: the 5s are brackets LEFT of the figure (x 130) with a dashed level line through M; ABM slides +800 px right (with its 30), DCM slides +800 px in sol1-answer.
+- sol1-whole: 12 + 20 = 32, 32 ÷ 2 = 16, 16 × 10 = 160, one row each.
+- sol2: figure at 0.75 (the swing stays above y 833), ABM spins on `abm.spin` (the A letter travels with it, B stays at the corner), original outline greys once E-B-C is outlined; the 160 sits in the row top-left (no figure label); the shared height is C to the extension of E-B (right-angle mark at the foot).
+- traps: four cards (160 whole trapezoid, 100 BDC, 60 ABC, 40 halved twice), voiced card bright, the others 40%; row 160 → 80 → ~~40~~ under the cards.
+- variant: a not-to-scale trapezoid (height drawn 330 px, answer 14 would be 546 px); rows AB = 7, DC = 11, area BMC = 63, height = ?.
+- Thumb hook: "Slanted Slice?" (the title is "Trapezoid 12 and 20: What Is Area BMC?").

@@ -30,3 +30,11 @@ A 30 = took out only one 5, m = 10 (bank note) · B 52 = n = 2, forgot the 5s (b
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Two Ways to Cube"** (last word red). The 1350 sign at the fork with "×" and "÷" and two plain block cubes with "?". No 20, 50, 27, no trays.
+
+## As built (builder notes)
+- Prime trays are rows 2/3/5 at x 1000 on the solution scenes; tiles beyond three open a second tray (E: four 5s, variant: four 2s). `Fork` = the 1350 sign with × and ÷ roads, used in intro, try1 and the Thumb.
+- `asked` figure = a 4×4×4 block (`64 = 4 × 4 × 4`) plus the job chips; `try1` shows the question, the choices and a small Fork.
+- sol2 L3 shows `1350 ÷ m = cube` + "biggest cube wins"; the ladder is 12³ … 1³ in one row, ✗ on 11³–4³ with a ▼ cursor, ✓ on 3³.
+- Traps: B/A/E have trays (E's 5s tray spills into a second tray), D shows `30³`, a struck `n = 30` and `30 + 50 = 80`; L5 turns the card violet with × fill / ÷ take out.
+- Thumb hook changed to **"Which Road?"** (the brief's "Two Ways to Cube" repeats the title's word "Cube").
+- After review: trap D stays up until "To multiply"; the sol2 ladder stays to the end of the scene with `Same answer: 20 + 50 = 70`; the ✗ walk starts on "test"; variant and try2 also say "n, m: smallest positive integers"; `m = 2 × 3 = 6`.

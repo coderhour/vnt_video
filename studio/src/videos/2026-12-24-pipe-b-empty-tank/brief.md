@@ -35,3 +35,11 @@ A 5: pipe A alone for a whole tank. B 6: tank treated as empty (bank note), also
 
 ## Thumb
 Hook "Only B Is Open?". Figure: empty tank with pipe B dripping, pipe A shut; no rates, no hours.
+
+## As built (Composition.tsx)
+- One `Tank` SVG (5 level marks, pipes A green / B violet of equal width, dashed streams drawn behind labels); water level, hour bands ("hour 1…") and dashed "rest" / "whole tank" outlines are props.
+- question / asked / variant: card + choices on top, big tank (A + B) with the two chips, small right tank (pipe B, "? hours"); pause cards: compact tanks under the choices.
+- sol1-rates: tank with 2/5 and 3/5 braces, hour bands (3 steps of 1/5; 2 steps of 3/10), rows "3/5 ÷ 3 = 1/5", "3/5 ÷ 2 = 3/10". sol1-answer: A/B bar (A's 1/5 cut off), rows, then an empty tank that fills in ten bands, choice C ticks.
+- sol2: 60 L tank, braces 24 L / 36 L, rows per pipe, "× 2" scene (120 L), "When to use it" pill. traps: one struck choice chip per trap (A, B, D, E). recap: tank + "(A+B)−A=B" + SignOff.
+- Thumb: empty tank (level 0), pipe A shut (grey), pipe B running, hook "Only B Is Open?".
+- After review: water levels come from `run()` (open pipes x rate x hours); a shut pipe is grey with a dark letter; before each pause no pipe runs. Variant tanks have quarter marks.

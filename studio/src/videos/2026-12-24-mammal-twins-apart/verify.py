@@ -39,4 +39,17 @@ assert set(W[0]) == {"LELE", "ELEL"} and set(W[1]) == {"LEEL", "ELLE"} and set(W
 assert [len(ins(r, "V")) for r in W[0]] == [5, 5] and [len(ins(r, "V")) for r in W[1]] == [1, 1]
 assert not any(ins(r, "V") for r in W[2])
 assert sum(touch(r) == 0 for r in rows("LEVEL")) == 12 == 10 + 2
+# rows drawn in Composition.tsx
+from pathlib import Path
+src = Path(__file__).with_name("Composition.tsx").read_text()
+arr = lambda n: re.findall(r"'([A-Z]+)'", re.search(rf"const {n} = \[(.*?)\];", src)[1])
+assert set(arr("ONE")) == set(B[1]) and set(arr("TWO")) == {r for k in B if k >= 2 for r in B[k]}
+idx = [int(x) for x in re.search(r"pairIdx = \[(.*?)\]", src)[1].split(",")]
+assert all(r[:i] + "L" + r[i:] in good for r, i in zip(arr("ONE"), idx))
+drawn = set(re.findall(r' l="([A-Z]+)"', src))
+assert drawn == {"MAAMM", "MMAM", "MAMMA", "MLMAAM", "MAMAM", "MAMLMA"} | rows("LLEE"), drawn
+assert "MLMAAM" in only_m and touch("MLMAAM", "A") == 1 and "MAMLMA" in good
+def fill(ms, l): return "".join("M" if i in ms else "L" if i == l else "A" for i in range(6))
+strip = {fill(m, l) for m, ls in (({1,3,5}, (0,2,4)), ({0,2,5}, (3,4)), ({0,2,4}, (1,3,5)), ({0,3,5}, (1,2))) for l in ls}
+assert strip == good
 print("ok: 10 (C), variant 12")

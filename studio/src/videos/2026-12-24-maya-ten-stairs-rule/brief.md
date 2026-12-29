@@ -31,3 +31,13 @@ Any badge: sol1-climb L1. 41: sol1-climb L7. 60: variant-answer L4.
 
 ## Thumb
 Hook "10 stairs, 1 rule" + chip "AMC 8 Practice"; tall staircase, Maya below, two violet arcs in a row crossed out. No badges, no 41.
+
+## As built (Composition.tsx; parent code = 2026-11-29-stair-moves-by-three helpers, scenes written new)
+- Staircases: small (intro/question/asked/pause/variant), big 150x44 (sol1-rule, sol1-climb, recap), 136x40 for 11 steps (variant-answer), 134x28 inside the trap card.
+- asked and try1/try2 show the question card, the choices (try2: the variant card) and the staircase at the bottom left. Tread badges are white circles (`TB`); source badges get green/violet rings.
+- sol1-rule uses step 6 as the example ("?" badge); L2 keeps the violet arc 4 to 6 plus the crossed violet 2 to 4; L4 adds the green arc 5 to 6.
+- sol2: a "doubles used / ways" table on the right (rows appear as spoken); the gaps row has the 1-chips and numbered dashed gaps, doubles are violet "2" chips above gaps (they swap on "counted twice").
+- traps: one red card, heads E/C/A/D; badges 34, 55, 89 on steps 8-10; D shows the dashed split at step 5, "8 ways" over each half, "8 x 8 = 64" and, on the last line, the violet arc 4 to 6 over step 5.
+- Thumb: "Count the Climbs?" + staircase, Maya at the bottom, two violet hops, the second crossed.
+- Reworded for TTS: sol1-rule L1 "write how many ways there are to reach it".
+- Review: arcs land on the treads; sol2-small L2 has a strip (ten singles, then a double visiting its nine spots); sol2-big L2 shows 5 x 4 = 20, 20 / 2 = 10.

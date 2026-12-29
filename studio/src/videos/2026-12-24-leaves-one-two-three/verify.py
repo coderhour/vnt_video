@@ -36,6 +36,6 @@ assert sorted([15, 17, len(D30), len(A), 16]) == CH; has('traps', *(say(c) for c
 # variant
 VR = [(4, 1), (6, 3), (7, 4)]; V = hits(500, VR)
 assert V == [81, 165, 249, 333, 417] and {m - r for m, r in VR} == {3} and lcm(4, 6) == 12 and lcm(4, 6, 7) == 84 and 417 + 84 == 501
-short = lambda n: say(n) if n < 100 or n % 100 < 10 else say(n // 100) + ' ' + say(n % 100)
+short = say
 has('variant-answer', *map(short, V + [501]), say(len(V)) + ' numbers')
 hasnot('sixteen', 'asked', 'sol1-gap', 'sol1-sixty'); print('OK', len(H), len(V))

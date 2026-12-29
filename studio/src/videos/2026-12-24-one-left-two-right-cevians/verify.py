@@ -79,4 +79,11 @@ print({k: tuple(map(float, v[1])) for k, v in var.items()})
 B2, C2, g2, c2 = cases(var)
 assert (len(B2), len(C2), len(var)) == (3, 5, 7) and c2 == (8, 4, 12) and comb(4, 2) == 6
 assert by_points(var, (A, Bp, Cp)) == len(g2) == 24
+# scenes: the triangles lit in sol1-cases are the figure's 15, each once, in case order
+import re
+from pathlib import Path
+src = Path(__file__).with_name('Composition.tsx').read_text()
+lit = [set(re.findall(r"'(\w+)'", t)) for t in re.findall(r"\[('[^\[\]]*)\]", src.split('const CASE_TRIS')[1].split('];\n')[0])]
+assert len(lit) == 15 and all(t in lit for t in good)
+assert all('BC' in t for t in lit[:6]) and all(len(t & B) == 2 for t in lit[6:9]) and all(len(t & C) == 2 for t in lit[9:])
 print('OK 15 24')

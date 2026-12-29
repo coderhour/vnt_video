@@ -36,3 +36,9 @@ Smallest number's card outlined green #0cc281, the median card violet #7b61ff. A
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Biggest Smallest?". Five cards ?, ?, 8, ?, ? with the first one ringed. Don't place the 9s, no 4 or 5.
+
+## As built
+- asked, try1 and try2 also show the question (variant question for try2), the choices (not try2) and the five cards at a smaller scale; variant shows the variant question, highlights and cards.
+- sol1-split: dots as a 3×3 grid over cards 1 and 2; the choice row sits top right. Counter is 430 px wide, below the cards at x 1440, y 550.
+- sol2: cards at the top, level line at y 520, blocks above, dashed holes below; L6 shows a red fourth hole and a red 3 and 6 (from "pushes") that go back at L7; the tip chip replaces the equations.
+- Line 2 of traps reworded to "Choice B, the number two, …" (TTS heard "too").

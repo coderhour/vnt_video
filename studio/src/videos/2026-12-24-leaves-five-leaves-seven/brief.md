@@ -30,4 +30,6 @@ No bank figure. Lines are written scene:line, counted from 0. Pause scenes: Paus
 ## Traps
 - A 8: blocks of 60 (6 x 10) in 500. B 16: leaves out the last number (bank note), or counts the hops without the start. D 33: hops of 15 from 17 to 497. E 34: the same hops from 2.
 
-**Thumb:** chip "AMC 8 Practice", hook "Five left, seven left", figure: one cookie pile with two arrows, "by 6" and "by 10". No 17, no 30.
+**Thumb (built):** chip "AMC 8 Practice", hook "Two tests, one pile?" (not the title's words), figure: a "?" pile with two arrows, "by 6" and "by 10". No 17, no 30.
+
+**As built:** asked draws the "?" pile as packs of 6, "…", 5 loose and packs of 10, "…", 7 loose (the size can't be counted); traps show a strike-through chip, dots, a 60-block bar, +15 hops and 2 ÷ 6 / 2 ÷ 10 cards.

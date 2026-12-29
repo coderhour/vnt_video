@@ -33,3 +33,12 @@ A 4: map A's scale for the lake (2 km × 2 km). B 6: one side from each map's sc
 ## Thumb
 Chip "AMC 8 Practice", hook **"How Big for Real?"** ("Real?" in red). The two maps with roads tagged "9 cm" and "6 cm", lake on B tagged "25 cm²" and a big "?". No 600 m, no square lake, no "9 km²".
 Title: "Two Maps, One Lake, One Missing Scale | AMC 8 Ratios".
+
+## As built (after the review)
+- Maps drawn at one scale for both (38 px/cm; road A : road B = 9 : 6). Tag chips sit in a row under each map; choices are a wrapped grid right of map B.
+- Lake: one shape, two sizes. Before the pause 14 cm² with the note "lake not drawn to scale"; it grows to a true 25 cm² at the start of sol1-road ("now drawn to scale") and stays to scale. The thumb is to scale (it has no map scale, so nothing leaks).
+- Forest: 155 cm² with the note before the pause, a true 75 cm² in variant-answer.
+- sol1-road: the real road is a strip under the maps, cut in 9 then 6 equal pieces. sol1-lake: a 1 cm square leaves map B's lake and grows into the 600 m square; equations right of it.
+- sol2: map B enlarged (62 px/cm), map A hidden; the road strip uses the same 62 px/cm, so 5 of its 6 pieces match the square's side; the 25 cells rearrange into a 3-5-5-5-4-3 shape.
+- traps: one red card per choice with the wrong idea as a struck chip; last card (green) stretches a square by the same factor sideways, then up.
+- variant: map A tiny (16 px/cm, no forest), map B 20 cm road; answer panel on the right (zoomed-in 5 x 5 cells = 1 km², then three of them, "75 ÷ 25 = 3", "3 km²").

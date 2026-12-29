@@ -30,3 +30,9 @@ Not to scale in any sense (nothing is measured). Colours after the pause as in t
 
 ## Thumb
 Chip "AMC 8 Practice", hook "How Many Do You See?" (last word red). Figure: the main figure, plain dark lines, no highlighted triangle, no number. Not the parent's thumb (four inner lines).
+
+## As built
+- asked / try1: the full question card (w 1800) + choices on top, a small figure (s 0.45) bottom left, "Any size counts" notes on the right (asked).
+- Variant segment names: p from B; s, t, u from C. Pair chips in case 3 use them. Traps: 18 card grid columns BA / BC / p, rows are C's four lines in pairs.
+- Thumb: "How Many Do You See?", plain dark figure, no letters. sol2 "B: 1" row shows "3 lines -> 1"; "1 + 4 = 5" and "20 - 5 = 15" both land on "five".
+- After review: sol1-cases lights all 15 triangles one at a time (`CASE_TRIS`, checked in verify.py); the 18 card keeps "6 x 3 = 18" and "6 fakes" beside the grid until "missing"; try1 countdown at 0.85.

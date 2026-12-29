@@ -32,3 +32,13 @@ A 9 and B 15: no natural slip, just tested and too small (1/12, 2/21). C 18: use
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Guess the Marbles". Closed bag with "?", two red marbles beside it, 1/10. No 7, no 21.
+
+## As built
+Marble-in-bag figure on the left (closed bag, "?" tag, 1R+2B strip; the tag turns into "21" at sol1-second L5, then the bag opens to 7 red + 14 blue). Right panel x >= 700. question: two grey marbles leave the bag and turn red beside 1/10.
+asked: three (red, blue, blue) groups + "1 out of every 3", first marble lands in slot 1. sol1-first: strips of 3, 6, 12 marbles (all 1/3). sol1-second: boxes of ten (3 red), "marbles left: 10, 20, 30, ...",
+"full bag = multiple of 10 + 1", chips slide in, D ticks. sol2: R/B rows, fraction, algebra rows shift up at line 6 to make room for x - 10 = -3, x = 7. traps: chips A/B/C/E struck; rows A-C fade for the E bracket.
+variant-answer: slots shift to algebra at line 3; check 4/16 x 3/15 = 1/20 under "Sixteen marbles!". Thumb: bag "?", two red marbles, 1/10 (hook "Guess the Marbles").
+
+## After review
+Blue marbles carry a white stripe. asked: one row 1st slot, "stays out", 2nd slot. sol1-first keeps 1/3 x ? = 1/10 above ? = 3 x 1/10 = 3/10. sol1-second: "marbles left could be: 10, 20, 30, ...", "full bag = 1 + a multiple of 10";
+the third box of ten fades at "twenty-one"; all 21 marbles appear in three rows of 7, the red row is ringed. traps: "≠ 1/10" on A and B. The bag tag turns into 21 (sol2) and 16 (variant-answer).

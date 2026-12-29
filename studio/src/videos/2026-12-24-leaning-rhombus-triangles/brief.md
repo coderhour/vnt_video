@@ -32,3 +32,9 @@ A: only the small ones. C: the two largest left out (bank note). B: side two cou
 
 ## Thumb
 Hook "Spot them all?" Figure: the plain rhombus, big, with "?"; no coloured larger triangle, no 18.
+
+## As built (Composition.tsx)
+Choices show from the first frame of `question`/`asked`/pause (card + choices + figure). Pause card: figure small bottom-left, ring right. sol1-small table cells show "3 × 3" (9 is not spoken there);
+sol1-two: up-triangle jumps (0,0) → (0,1) (L1), then `Slide` through 4 spots with an "n up" counter; half turn (`HalfTurn`) = the whole figure with its 4 ups turns by 180°, then green → violet; same in sol1-three and the recap. sol1-three: big triangle turns, dashed side-4 triangle struck ("needs 4 rows ✗").
+sol2: rhombus slides (9, 4, 1) on the figure and on the upright 3 × 3 grid together; falling lines dim at "so count". Traps: figure left, one card per choice on the right, chip struck at the end of the line. Variant answer 60.
+After review: trap B slides one green up triangle through 4 spots, then one red down triangle; trap E says "needs 15 up and 15 down"; sol1-small has an "18 small" chip; sol2 shows "1 rhombus = 1 up + 1 down".

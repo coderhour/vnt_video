@@ -29,4 +29,13 @@ Step cards: "+4" green #0cc281, "x3" violet #7b61ff, "-1" amber #f5a524. A chain
 - E 6 (bank note): counted all 6 orders; two starts come up twice.
 - C 3: what you'd get if you gave each place for the x3 (first, middle, last) one start. B 2: x3 first and last only, the middle forgotten. A 1: only the whole number 13 kept.
 
-**Thumb:** chip "AMC 8 Practice", hook "Where did she START" (last word red); "? -> +4, x3, -1 (shuffled) -> 50". No fractions, no 13, no 6.
+**Thumb:** chip "AMC 8 Practice", hook "Where did she START" (last word red, with a ?); "? -> +4, x3, -1 (shuffled) -> 50". No fractions, no 13, no 6.
+
+## As built (Composition.tsx)
+- All scenes new (no parent code). One `Row` chain component (start, card, card, card, end; arrows turn right to left when undoing); sizes BIG / TIGHT (sol1-undo, six rows) / MINI (pause cards).
+- sol1-undo: formula "3 x 2 x 1 = 6 orders" top right, six rows left, undo chips right. sol1-ends: pair 1 and pair 2 as two rows each (pair 1 dims at :2), equations at the right.
+- sol1-middle: both rows lit, x3 card ringed (:3), then a row of 39/3, 41/3, 47/3, 49/3 and the "4 starts" badge + "Choice D" at :5.
+- traps: top chip row, active chip struck; E six order chips (2 pairs marked "same start"), C three place headers, B middle forgotten, A 13 kept and the fractions shown as allowed.
+- variant-answer: three rows (x2 first, +6 x2 -6, -6 x2 +6) with the +6/-6 pair boxed as "cancel", then the starts 20, 17, 23.
+- Voice reworded (bank of three lines): "Suppose the multiply...", "just one starting number", "put the multiply first and last".
+- After review: chains are 140 px high with tighter stacked fractions (`Val`); sol1-undo opens on the three step cards; the variant has no "start = ?" chip; variant-answer adds the note "x2 last: also 20".

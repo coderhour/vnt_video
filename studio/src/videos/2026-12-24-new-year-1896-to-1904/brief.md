@@ -38,3 +38,10 @@ Choices: A Wednesday, B Thursday, C Friday, D Saturday, E Sunday.
 
 ## Thumb
 Hook "Which Weekday?" (last word red). Figure: sepia page "1896 Wednesday" and an arrow to a page "1904 ?". No leap pins.
+
+## As built
+- Years are voiced naturally ("eighteen ninety-six", "nineteen oh four"); captions and screen use digits.
+- Variant: the 2004 page shows "?" and "Which day of the week?" appears from "what day"; the year lands with its words. The variant walk stops on Wednesday until "Thursday" is spoken.
+- Question scene shows the full card and all choices from its first frame; parts light up as read. Traps show no counts until L3 (only 7, 14, 9 are spoken).
+- Traps L0-L2 show the pins on the timeline (1896 struck, 1900 red, 1904 red) and strike the choice chips B, D, E, A as named. The thumb hook is "Eight Years Later?" (the title has "Which Day?").
+- Hop chips sit in their own row above the weekday labels; the answer is a "Friday" / "Thursday" chip beside the week strip.

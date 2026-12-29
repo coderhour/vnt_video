@@ -39,3 +39,12 @@ A 13, B 15, C 20: real triangles with a leg of 12, but not the largest. D 35: th
 
 ## Thumb
 Chip "AMC 8 Practice". Hook **"Stretch It!"** (red). Upright leg 12 with a long dashed hypotenuse running off to "?". No 5-12-13, no 35, no 37.
+
+## As built (differences from the plan above)
+- Scene ids as in narration.json; `sol1-setup` L5 shows `c² + bc − bc − b²` then the two bc's crossed out, `= c² − b²`.
+- sol1-pairs L3: four bars (1·144, 2·72, 3·48, 12·12; green + violet segments, lengths only), top bar boxed "start here"; they leave at L4.
+- answer: chips on top, "37 units!" (L2), true triangle 12-35-37 at 20 px per unit left, three check rows right; chime + confetti at the end of L2.
+- sol2: b² / c² nested squares with a 144 gap (thin L at step 1, 2b + 2b + 4 strips at step 2), second wider-gap pair of equal gap area at L5, then a triangle with leg 12 where b and c shrink, tip card "step of 1 ✗, step of 2 ✓".
+- asked: question card and chips stay on top, figure below as in question; no "b" yet.
+- traps: 12-upright triangles at 12 px per unit (13, 15, 20 fade in with their lines, 12-35-37 slides in), D lights the leg 35 red and the hypotenuse green.
+- intro: far corner slides from 300 px out to 560 px and back to 300 (hypotenuse reads at most about 30 against the 12).

@@ -27,5 +27,14 @@ Choices A-E, in order: 96, 100, 108, 116, 120.
 36 before sol1-grid L6; 108 (except the choice row) before sol1-three L5; the grid before sol1-grid; 192 before sol2-dodge L5; 98 before variant-answer L2; 102 before variant-answer L5.
 
 ## Thumb
-Chip "AMC 8 Practice"; hook "Lucky Page?" with an open book showing pages 78 and 79 (even page on the left), otherwise blank (no counts, no grid). No answer, no choice row.
+Chip "AMC 8 Practice"; hook "Lucky or Not?" with an open book showing pages 78 and 79 (even page on the left), otherwise blank (no counts, no grid). No answer, no choice row.
 Title: 300 Pages: How Many Have a 7 or an 8? | AMC 8 Counting
+
+## As built (Composition.tsx)
+- intro: closed green book with "?", "300 pages" chip. question: card + choices + small closed book that shows "7 8" when spoken; "AMC 8-style" chip.
+- asked: compact question card, choice row, four page tiles (17, 280, 123, 78) with "lucky / not lucky / 1 page" labels.
+- sol1-grid: L1 "00 ... 99" tiles; grid appears L2; the four crossing cells turn amber one by one as 77, 78, 87, 88 are named (rows teal, columns violet, overlap striped before). sol1-three: three small grids (36 lucky cells each), 00 greyed, loose tile 300, "3 × 36 = [box]", box fills 108, choice C wins.
+- sol2-dodge: digit row 0-9 (7, 8 struck), "8 left"; 005 and 000 to 299; three digit slots with 3, 8, 8; "3 × 8 × 8 = 192". sol2-ends: 0 struck, 300 joins, "192 unlucky"; "300 − 192 = 108"; Venn for "use it when".
+- traps: four red cards (E, D, A, B) each with its equation and reason; wrong chips get ✕ at the end of their line.
+- variant-answer: digit row with 5, 6, 7 struck, slots 2, 7, 7, "2 × 7 × 7 = 98", 0 struck / 200 joins, "200 − 98 = [box]", box fills 102.
+- recap: key-idea card with "count the unwanted → subtract"; then an open book at pages 6 and 7 and the sign-off on "Happy page hunting!".

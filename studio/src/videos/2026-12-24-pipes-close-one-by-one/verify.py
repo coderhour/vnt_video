@@ -63,3 +63,47 @@ said('ran three, six and nine hours. Together, that\'s ' + w(3 + 6 + 9)); said(f
 px = 55; fade = F(700, px)
 assert min(CHOICES, key=lambda c: abs(c - fade)) != 30
 print('ok', T, V)
+# Composition.tsx: the asked scene draws 30 px per hour with the last bar 380 px (reads 12.7 h, nearest choice 10 != 30);
+# the variant bar is 560 px at 55 px per hour (10.2 h, nowhere near 14)
+assert min(CHOICES, key=lambda c: abs(c - F(380, 30))) != 30 and abs(F(560, 55) - V) > 3
+
+# ---- drawn figures, hour by hour, read from Composition.tsx and words.json ----
+import re
+SRC = open(D + '/Composition.tsx').read(); WD = json.load(open(D + '/words.json'))
+has = lambda t: SRC.count(t) >= 1 or (_ for _ in ()).throw(AssertionError(t))
+
+
+def water(pipes, closings, t):
+    """Pipe-hours in the tank at hour t: every pipe ran until it was closed, or until t."""
+    return sum(min(c, t) for c in closings) + (pipes - len(closings)) * t
+
+
+CL = [2, 4, 6, 8, 10]
+marks = [water(6, CL, t) for t in CL]
+assert marks == [12, 22, 30, 36, 40] and water(6, CL, 30) == 60 and water(6, CL, 32) == 62
+assert [water(4, [3, 6, 9], t) for t in (3, 6, 9, 14)] == [12, 21, 27, 32]
+# sol1-stages: row k rises by its own pipe-hours, only while exactly STAGE[k].p pipes are open
+assert [int(p) for p in re.findall(r"h: '\d+ – \d+', p: (\d)", SRC)] == [6, 5, 4, 3, 2]
+has('const inc = [12, 10, 8, 6, 4];'); has('(v / 60) * ease(f, prod[i], 24)')
+
+
+def cue(i, word, nth=0):
+    """Frame of a word in line i of sol1-stages (line starts from the word times are per line, so compare inside a line)."""
+    return i, [f for w_, f in WD[f'sol1-stages:{i}'] if w_ == word][nth]
+
+
+prod = [cue(0, 'twelve'), cue(1, 'ten'), cue(1, 'eight'), cue(2, 'six'), cue(2, 'four')]
+shut = [cue(1, 'the'), cue(1, 'then'), cue(2, 'three'), cue(2, 'two'), cue(2, 'hour')]
+for k in range(5):
+    if k: assert shut[k - 1] < prod[k]                                   # the earlier valve is shut before this rise
+    if prod[k][0] == shut[k][0]: assert prod[k][1] + 24 <= shut[k][1]    # the rise is over before the next valve shuts
+    else: assert prod[k] < shut[k]
+# finish: 40/60 up to 60/60; traps: hour 32, five shut, 32 + 30 = 62; recap: true levels at each closing
+has('(40 / 60) + (20 / 60) * ease(f, t30, 40)'); has('const poured = 32 + 30 * ease('); has(f'[0, {", ".join(map(str, marks))}, 40, 60]')
+assert SRC.count('closeAt={[SHUT, SHUT, SHUT, SHUT, SHUT]}') == 2
+# true-scale bars after the reveal, and the bars that stop at the closing hours
+has('const X0 = 360, PX = 40'); has('len: 30 * PX'); has('const X0 = 930, PX = 40'); has('len: 14 * PX'); has('len: e * PX'); has('len: ends[i] * PX')
+assert SRC.count('const ends = [2, 4, 6, 8, 10];') == 2 and '[3, 6, 9].map((e, i) => ({ len: e * PX' in SRC
+# off-scale before the pause: question tank, asked bars, variant bars + tank each carry the note
+assert SRC.count('>not drawn to scale<') == 3
+print('figures ok')

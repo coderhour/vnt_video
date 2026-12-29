@@ -35,4 +35,10 @@ One rounded nesting-doll silhouette (head + body + scarf), drawn once and scaled
 - D 36: only one step, the second doll's paint (bank note).
 - E 54: multiplies by 2/3 itself, once (bank note).
 
-**Thumb:** chip "AMC 8 Practice", hook "How much paint?" (last word red); three dolls at the off-scale heights, tag "81 mL" on the largest, "?" on the third. No 4/9, no patch grid, no 16.
+**Thumb:** chip "AMC 8 Practice", hook "Same shape, new size!" (second half red), note "not to scale"; three dolls at the off-scale heights, tag "81 mL" on the largest, "?" on the third. No 4/9, no patch grid, no 16.
+
+## As built
+Pre-pause dolls at heights 270:230:194 (note "Dolls not drawn to scale"), question card + choices on top, dolls right. sol1-patch uses true 450:300 dolls with 3x3 / 2x2 patch grids (counted cell by cell).
+sol1-steps true 450:300:200. sol2 height bars 450:300:200, arcs "x 2/3", rows 2/3 x 2/3 = 4/9, 4/9 x 4/9 = 16/81, 16/81 x 81 = 16. traps: ladder 81, 54, 36, 24, 16 (width/height per step) plus one red card per line.
+Lanterns: off-scale 240:204:173:146 before the pause, true 400:200:100:50 in variant-answer. Recap: length x k => area x k^2, three dolls with two step arcs, SignOff.
+After review: "not to scale" also on the intro and the thumb; dolls on screen from question:0; asked counts 1, 2, 3; sol1-steps has arrows "× 4/9" from chip to chip; recap dolls stay from recap:0 until the sign-off.

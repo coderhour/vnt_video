@@ -46,4 +46,17 @@ C, Wp, Hp = 240, 180, 80; rulers = [F(6, C), F(14, 2 * Wp + C), F(14, 2 * (Wp + 
 for a, b in product(rulers, repeat=2):
     est = 6 * Wp * a * Hp * b
     near = min(abs(est - c) for c in CH); assert abs(est - 72) > near, float(est)
+# the nets as drawn (Composition.tsx): each folds (rows w, h, w, h; flaps w by the h row they hang on), and the labels are this question's
+SRC = (HERE / "Composition.tsx").read_text()
+def cfg(name):
+    m = re.search(rf"const {name}: Cfg = {{ colW: (\d+), rows: \[(\d+), (\d+), (\d+), (\d+)\], flapW: (\d+) }}", SRC); return [int(x) for x in m.groups()]
+for name in ("OFF", "OFFV", "TRU"):
+    c_, r0, r1, r2, r3, fl = cfg(name); assert r0 == r2 == fl and r1 == r3 and fl != c_, name
+c_, wv, hv = (cfg("TRU")[i] for i in (0, 1, 2)); assert (F(c_, 6), F(wv, 4), F(hv, 3)) == (34, 34, 34)
+# variant net: off-scale; no labelled length (10, 20 across, 16 down, in any mix) used as a ruler gives 5, 3 or 150
+c_, wv, hv = (cfg("OFFV")[i] for i in (0, 1, 2)); rv = [F(10, c_), F(20, 2 * wv + c_), F(16, 2 * (wv + hv))]
+assert all(wv * a != 5 and hv * a != 3 for a in rv) and all(10 * wv * a * hv * b != 150 for a, b in product(rv, repeat=2))
+for tag, (t_, r_, s_) in {"{...NETV}": ("20", "16", "10"), "cfg={OFFV}": ("20", "16", "10"), "{...NETA}": ("14", "14", "6"), "cfg={OFF}": ("14", "14", "6")}.items():
+    rows = [l for l in SRC.splitlines() if "<Net" in l and tag in l and "dims=" in l]; assert rows, tag
+    for l in rows: assert re.findall(r"(top|right|six): \['(\d+)'", l) == [("top", t_), ("right", r_), ("six", s_)], l
 print("answer 72 (C); variant 150: all checks pass")

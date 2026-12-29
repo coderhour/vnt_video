@@ -35,3 +35,11 @@ A 3 places only the 4 · B 4 misses two orders · D 8 multiplies the powers · E
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Fill the Powers"**. Figure: big 2, 3, 5 with empty exponent slots and a "?" in each. No powers, no count.
+
+## As built (Composition.tsx)
+- Bases 2, 3, 5 (ink) with a dashed violet exponent slot; plus-one boxes are green. Choices A–E visible from L0 of `question`; asked/try1 also show question + choices + the three bases.
+- sol1-split: the tiles 2, 3, 5 fly into boxes `a+1`, `b+1`, `c+1` in column order (tag "one example order"), then `− 1` fills the slots 1, 2, 4. sol1-orders: one example order (2, 1, 4) is placed card by card; the badge is "C ✓".
+- sol2: table columns `a+1 | rest | splits | ways`, right panel with `rest = (b+1)(c+1)`, `3 × 2 = 6`, the factored 720 and the other five numbers (shown from "these numbers"); ways and ✗ are plain coloured text.
+- traps: A = the 4 card visits each base, then the other two swap; D = `1 × 2 × 4 = 8` under the chip D 8 (the chip is struck, not the equation); B = six-order grid (`1, 2, 4` = powers on 2, 3, 5) with two dashed "?" cells; E = the grid fills up and `6 ×2` shows at "doubled", the "×2" is struck at "already".
+- variant-answer: boxes `a+1 = 2, 3, 3`, `− 1` chips, slots 1, 2, 2, ⇄ on the two matching bases, the 1 card visits each base (the boxes follow), `3 numbers`, then 450, 300, 180.
+- Thumb: "Fill the Powers", three bases with "?" slots.

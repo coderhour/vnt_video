@@ -30,9 +30,13 @@ Suggested 110 px per square. Colours: row green #0cc281, column violet #7b61ff, 
 15 (sol1-count:3), 30 (sol1-overlap:0), 29 (sol1-overlap:3), 33 (variant-sol:3). The words "row and column", and the two arm colours: not before sol1:0.
 
 ## Thumb
-The plain one-colour plus with a big "?". Hook: "Count Them All"
+The plain one-colour plus with a big "?". Hook: "Spot Them All" (built; "Count" is too close to the title's "Counting"); the "?" sits in the middle square
 
 ## Every scene
 - question: prompt card and choice row up by about 8 s; chips pulse as the choices are read. try1 / try2: `<PauseCard>`, `<Countdown seconds={5}>`, figure visible.
 - traps: one red card per choice, its chip lit; the correct value green. recap: last line = `<SignOff>` with that line's last sentence.
 - Before the reveal never show the answer or a ✓ on its chip (except the plain choice row). Before the variant reveal never show the variant's answer.
+
+## As built
+Scene ids follow narration.json (sol1, variant-sol). Plus at 110 px/square (x 150, y 270); variant 88 px. Traps: a red ✗ beside the card chip instead of strikes; asked and pause scenes also carry the question card and choices. Row/column fills green/violet from sol1:0; 2 by 2 tries in sol1:1 are red outlines with a ✗ on the empty square.
+After review: sol1-count keeps a length / places table, no "= ?" rows, recap steps stack, the variant asks "of any size" with the square rule, trap B draws all 25 cells.

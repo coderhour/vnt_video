@@ -54,4 +54,8 @@ assert len(dbl)==12 and 120-2*len(dbl)==96 and 120-sum(n<=100 for n in dbl)==116
 V=sum(lucky(n,'567') for n in range(1,201)); assert V==102 and V not in CHOICES
 assert 2*7*7==98==sum(not lucky(n,'567') for n in range(200))==sum(not lucky(n,'567') for n in range(1,201))
 said('variant-answer','two times seven times seven is '+w(98)); said('variant-answer',w(V)+' lucky pages'); before(V,'variant-answer')
+# every page the scenes highlight: the grid rule (rows 7, 8 and columns 7, 8) is the list of lucky pages in each hundred
+grid=[10*r+c for r in range(10) for c in range(10) if r in (7,8) or c in (7,8)]
+assert [100*k+g for k in range(3) for g in grid]==[n for n in range(300) if lucky(n,'78')]
+assert min(n for n in range(1,301) if lucky(n,'78'))==7 and lucky(79,'78')  # recap book, thumb
 print('OK',A,V)

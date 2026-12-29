@@ -36,3 +36,10 @@ Struck-out 1 and "fix the last digit": ends. Counts 1, 6, 15: small-ends; 28 as 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Where Do You Start?"**, figure: three rising doors with ? plates and an "odd" tag. No answer, no choices, no list.
+
+## As built
+Doors are 150×190 arches, each a step higher, with "<" between them; ending tally (3, 5, 7, 9 and 2, 4, 6, 8) at x 1500; digit pool tiles under the doors.
+ends:2 tiles 6 and 3 slide into the first two doors; small-ends:2 uses arcs between pool tiles; end-nine:1 pairs 3 6 and 6 3 merge; sol2 table on the right (x 1020), sum under the doors.
+Traps are a 2×2 grid of cards with ending plates (struck = left out) instead of a figure. Caption of end-nine:1 reads "3 then 6" (no hyphen wrap).
+After review: ends:2 uses 9 as the example last digit (369); sol2 has a strip of the digits 1 to 9 under the doors (middle violet, below green, odd above amber);
+trap E shows the endings 3 to 9 with 4, 6, 8 struck; variant-answer:1 has pair arcs, :2 partner counts, and :0 says why ending in 2 gives 0.

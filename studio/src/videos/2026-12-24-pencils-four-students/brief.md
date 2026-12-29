@@ -35,3 +35,9 @@ out all the pencils?" Choices A–E: 10, 56, 84, 126, 4096.
 
 ## Thumb
 Six pencils over four desks with "?" on them. Hook: **"Who Gets What?"**. No dividers, never 84.
+
+## As built
+Files: `parts.tsx` (words.json helpers, Pencil/Bar/Eraser/Desk art, choices), `scenes1.tsx` (intro–sol1-count), `scenes2.tsx` (sol2–recap), `Composition.tsx`.
+Differences: sol1-row builds the row of L4 fresh (pencils/dividers pop on their words) instead of sliding; sol1-count shows `6+3=9` then nine spots with 3 dividers / 6 pencils,
+numbers 9×8×7, swap of two dividers ("same row!"), `3×2×1 = 6 orders`, `504 ÷ 6 = 84` with choice C green; trap cards read value + plain words ("picks 3 of only 8 spots"; no "choose" notation) with a right-hand panel per trap;
+variant-answer checks with a 0..7 / 8..1 table. Desks are labelled 1st–4th (48 px); question cards 48 px, y ≥ 135 (clear of the chapter pill).

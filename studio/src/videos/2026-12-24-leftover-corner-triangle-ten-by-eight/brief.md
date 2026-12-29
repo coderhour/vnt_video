@@ -30,3 +30,11 @@ The solutions keep this drawing (only labels change). No ruler, no grid, no meas
 
 ## Thumb
 Hook "Trace the Triangle" (chip "AMC 8 Practice"). Figure: folded sheet, amber triangle with "?", labels 10 and 8. No 12, no 6, no 4, no equal-length marks.
+
+## As built
+Own Composition (no parent scenes reused; one fixed figure, SC 570, A at (270,714), no morph; AB's length sits on a dimension line under the letters (`Dim`)). Differences from the plan: line 0 of `question` is "Hi, I'm Vantee." (line numbers above are 0-based);
+`asked` and `try1` show the question card, the choices and the figure (`asked` also the chip "FB + BE + EF = ?"); the question line 2 reads "We fold along D E…" (TTS misheard "Fold it");
+sol2 line 3 shows the expansion, then both `y²` terms struck; sol2 line 6 tip is a text card ("Need just one slanted length? Use this way."); traps use four red cards, not strikes; the variant keeps the same drawing with labels 13 / 12.
+Thumb: "Trace the Triangle", amber BEF with "?", labels 10 and 8.
+
+Review: in `question` the sheet is open first and folds on "Corner C lands"; EF swings to EC by turning about E (constant length); trap cards fill in as spoken.

@@ -32,4 +32,7 @@ assert sum(4 in stands(r) for r in r8) == 25 and any(4 not in stands(r) for r in
 v = [r for r in routes(9) if 6 not in stands(r)]
 assert len(v) == 16 == len(routes(5)) * len(routes(2)) and len(routes(3)) + len(routes(4)) == 3 + 5 == 8
 assert all(5 in stands(r) and 7 in stands(r) for r in v) and 16 not in CH
+# Eli's drawn hops: only 1 or 2 steps, never onto the wet one
+for route, wet in (([0, 1, 2, 4, 6, 7, 9, 10], 5), ([0, 1, 3, 4, 6], 5), ([0, 1, 3, 5, 7], 6)):
+    assert wet not in route and all(b - a in (1, 2) for a, b in zip(route, route[1:]))
 print("ok: 25 (A), variant 16")

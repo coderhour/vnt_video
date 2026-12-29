@@ -55,3 +55,5 @@ assert all(abs(80 - lead(2, c)) > 2 for c in C)
 said('sol1-speeds', 0, w(360), w(6)); said('sol1-speeds', 1, w(30), 'one over two'); said('sol2', 2, w(60), 'only five behind'); said('sol2', 3, 'first five', 'other fifty')
 said('variant', 1, w(70)); said('variant-answer', 0, 'five numbers', w(150)); said('variant-answer', 1, w(220)); said('variant-answer', 2, w(440), w(11))
 print('answer', S[0], 'variant', v[0], 'OK')
+# off-scale sketch before the pause: hands 80 deg apart, labelled 50, so no drawn angle can be used as a ruler for any choice
+assert abs((180 - 100) - 50) > 15

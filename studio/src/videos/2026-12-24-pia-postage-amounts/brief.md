@@ -37,3 +37,8 @@ Not before variant-answer: 27, "multiples of 3", "3 + 3 = 6"; 9 only on variant-
 
 ## Thumb
 Chip "AMC 8 Practice"; hook **"Any Doubles?"** (red "Doubles?"). Figure: four 5¢ and three 8¢ stamps fanned on an envelope with "? ¢". No grid, no 20.
+
+## As built
+Scenes follow the plan above. Differences: the table grid is 5 cols x 4 rows with round heads (0-4 teal, 0-3 purple); sol2 L4 has no balance: one 8¢ stamp "× ?" (extra 8s), "same cents?", one 5¢ stamp "× ?" (extra 5s), so no unequal amounts look equal;
+traps D 18 and C 17 share one card (`19 - 1 = 18`, `19 - 2 = 17`, "matching pairs?"), then the last-digit tags + "no matches" on L5; sol2 L6 shows `20 - 1 = 19`;
+asked and try1 show all seven stamps; variant-answer L3 shows five 3¢ = 15¢ and two 6¢ = 12¢.

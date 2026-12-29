@@ -29,3 +29,11 @@ A 12 is xy, a step · B 30 is the smaller number · D 60 from 20 × 60, GCF 20 �
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Two Picky Numbers"**; figure: two `?` cards, stamps "product 1200", "GCF 10", "neither divides". No pair, no 40.
+
+## As built
+- Own `kit.tsx` + `s1–s4.tsx` (no figures: nothing to scale). Clue stamps = coloured numbered pills (1 violet product, 2 green GCF, 3 amber divides); verdict boxes `Boxes3` (✓/✗ on 1, 2, 3).
+- **question**: small `? × ? = 1200` row and a "greatest common factor = 10" chip under the choices. **asked**: three stamps + a short meaning each (`? × ? = 1200`, biggest shared factor, smaller doesn't fit into larger).
+- **sol1-list**: `10 × □` twice, `35 × 35 = 1225 > 1200`, chips 10 / 20 / 30. **sol1-check**: three rows (10×120, 20×60, 30×?→40) with `Boxes3`, factors-of-30 line, C 40 badge + confetti at the end of L3.
+- **sol2**: blocks `[10][x]`, `[10][y]`; rows to `100 × xy = 1200`, `xy = 12` boxed top right; pair chips 1×12 / 2×6 / 3×4 struck or approved; `10 × 3 = 30`, `10 × 4 = 40`; tip chip.
+- **traps**: A/B/D/E heads on top, one note per line; E's second line shows `10 × 120` with ✓ ✓ ✗; last line = three stamps. **variant-answer**: `xy = 18`, chips 1×18 / 2×9 / 3×6, `5 × 2 = 10`, `5 × 9 = ?` → `45` + badge. **recap**: blocks GCF·x, GCF·y, two rule chips, sign-off.
+- After review: trap notes are held into the next line; the **variant-answer** rows stay to the end; question card in asked / try1 is 1740 wide (two lines).

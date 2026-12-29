@@ -41,3 +41,12 @@ A 16 − 4π: square minus one quarter circle. B 4π − 8: half the leaf. D 8π
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Measure the LEAF"** (LEAF in red). Figure: the square with both arcs, leaf grey, "4", purple "?". No line BD, no π terms.
+
+## As built (differences from the plan above)
+- `sol1-areas` shows the whole radius-4 circle around A with the quarter highlighted, areas in coloured rows (no tags on the figure); `sol1-cover` row = slice + slice = square + leaf (minis);
+  `sol1-answer` also has the π > 3 / 8π ≈ 25 / 25 − 16 = 9 rows and a 9-of-16 bar.
+- `sol2`: no lift-out. The whole slice at A is outlined at its word (the rest of the leaf fades back), then the triangle turns red inside it; the mirror half is flipped over BD by an SVG matrix.
+- `variant-answer`: no slide-on. L1 shows only the quarter circle, L2 only triangle BCD, L3 both, with "No gaps!" and ×2 on the overlap.
+- Recap row: both areas − covered = overlap (no A + B: A and B are corners).
+- Question/asked cards use a 5-line card + choice rows (A–D, E); pause cards put the figure left and the ring right. No "Your turn!" chip (the chapter pill says it).
+- Thumb: "Measure the LEAF" + square with both arcs, grey leaf, purple "?".

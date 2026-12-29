@@ -47,3 +47,13 @@ Choices in order: \(6\), \(15\), \(30\), \(45\), \(90\). No figure in the bank; 
 
 ## Thumb
 Hook "What's Inside?" (red "Inside"). Figure: the closed chest tagged "divisors of 144" with "1 × 2 × 3 × … × 144" on it (without the tag it reads as 144 factorial) and "= 2ˣ × 3ʸ". No table, no 12, no 15. (The parent's thumb is the calculator with 2 and 3 tiles.)
+
+## As built (builder notes)
+- Table cells are 150 × 128 (not 110; the variant's 150 × 124): the pill "2ᶜ" / "3ʳ" under each number in sol1-twos / sol1-threes needs the extra height. Table x 240–1046, y 260–672; right panel x 1100.
+- sol1-twos / sol1-threes mark each cell with a teal "2ᶜ" / violet "3ʳ" pill (not c dots); column tags 0–4 and the row tags sit under / right of the table.
+- Intro and question: a treasure chest (lock "?" at "hiding"), shrunk into the top-right corner in `question`.
+- traps L1 shows 30 and 15 with a struck "counts only the 2s / 3s" and "30 + 15"; L3 shows the 5 × 3 table, one cell (144) amber, then all 15 green.
+- variant-answer: 3 × 3 table (2 / 5 columns, rows × 1, 5, 25), column tags 0–2 then row tags 0–2, boxes x = 9 and y = 9, half-turn with 10 alone, `product = 10⁹`.
+- Thumb: closed chest, tag "divisors of 144", "1 × 2 × 3 × ⋯ × 144", "= 2ˣ × 3ʸ", hook "What's Inside?".
+- After review: the 1 → 144 line runs around the outside of the table; results stay up into the next line (pairs list, 7 × 2 + 1 = 15, 12¹⁵, 30 + 15); "4 + 2 = 6" and "60 + 30 = 90" sit beside the trap's red chip.
+- Captions write powers above 3 in words ("2 to the 4th"): the caption font has no ⁴–⁹.

@@ -63,4 +63,11 @@ V = [t for t in splits(7, 4) if min(t) >= 1]
 g, ordered, sets = cuts(7, 4)
 assert len(V) == len(sets) == 20 and ordered == 120 and g == 6
 says("Seven stickers in a row have ", g, " gaps"); says("six times five times four is ", ordered); says(ordered, " over six is"); says(len(V), " ways!")
+# Drawn cuts in Composition.tsx (dividers after these stickers): each is a real share, nobody at zero
+SRC = open(HERE + "/Composition.tsx").read()
+def drawn(n, *cs):
+    for c in cs:
+        assert str(list(c)) in SRC and tuple(b - a for a, b in zip((0,) + c, c + (n,))) in (S if n == 9 else V), c
+drawn(9, (2, 5, 6), (2, 5, 7)); drawn(7, (2, 4, 6))
+for p in P: assert str(list(p)) in SRC
 print("OK", ans, "variant", len(V))

@@ -7,7 +7,7 @@ Choices A–E: 5, 8, 10, 12, 15.
 
 ## Core figure: three time bars, OFF-scale before each pause (chip "Not to scale")
 Left-aligned at x ≈ 420, labels on the left. Together (green #0cc281), fast alone (violet #7b61ff), slow alone (amber) = the fast length + a lighter gap piece.
-- Main: together 480 px "6 h"; fast 620 px "?"; gap piece 140 px "+5 h". Variant: together 480 px "12 h"; fast 600 px "?"; gap 120 px "+7 h".
+- Main: together 480 px "6 h"; fast 620 px "?"; gap piece 140 px "+5 h". Variant: together 480 px "12 h"; fast 600 px "?"; gap 140 px "+7 h".
 - These lengths are wrong on purpose (checked in verify.py: no labelled length, used as a ruler, reads nearest 10). Don't adjust them.
 Job bar: one long outlined bar = one whole room, filled violet (fast part) and amber (slow part), TRUE scale, after the pause only.
 
@@ -38,3 +38,6 @@ A 5 = the difference · B 8: 3/4 + 6/13 is more than one room · D 12 = 2 × 6, 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Who's Quicker?"** (last word red). The two-colour wall with both painters and one tag "6 h together". No other number, no halves (trap D).
+
+## As built
+Sol2 pieces are off-scale (6 h = 300 px, extra = 330, extra + 5 = 440; checked in verify.py). Sol2 has a legend (fast/slow painter's part), dashed "same work" links (L3, L5) and the extra pieces; the ratio chip is at L6. sol1-eight L4 shows `8 < fast alone < 12` over a five-chip strip. Thumb: unfinished wall (bare middle), painters A and B, tag above it "whole room: 6 h together", hook "Who's Quicker?". Job bars carry "fast" / "slow"; trap A asks "5 h alone beats 6 h together?" (no strike); sol2 and the intro wall say "not drawn to scale".

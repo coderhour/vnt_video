@@ -35,3 +35,12 @@ Choices in order: \(0\), \(1\), \(4\), \(5\), \(9\).
 
 ## Thumb
 Hook "How Does It End?" (red "End?"). Figure: "1²⁰²⁶ + 2²⁰²⁶ + ⋯ + 9²⁰²⁶ = ▯▯▯ ?" with the last box glowing. No cycles, no squares, no digit in the last box.
+
+## As built (differences from the plan above)
+- sol1-cycle: the "lap tracks" are nine rows of four seats under a "power 1 2 3 4" header (rows appear as spoken, ↻ icon = start over, "n laps" labels at L5), not circular loops; the 2, 4, 8, 16, 32 row sits on the right at L2. L7 glows seat 2 on every row and shows "n²⁰²⁶ ends like n²".
+- sol1-add: bases 1–9 above nine square tiles (last digit ringed), digit slots under them, the sum row, then "units digit = ?" → 5 with chip D lit.
+- sol2: slot row with a dashed mirror line (two segments, nothing drawn through the 5), arcs under the bases 1–9, a tip card.
+- traps: slot row with the dropped tile dimmed, chips A/B/C/E get ✗ as each is named, the "45" + clover "luck" row gets a red ✗ at L6.
+- variant-answer: rows 1–8 of the seat tracks with seat 4 glowing, then eight tiles/slots and "6+6+6+6 + 1+1+1 + 5 = 32".
+- Thumb: hook "How Does It End?", the sum with four boxes, last one "?".
+- After review: lap table headed "number" / "power"; L5 tag "4 steps = full laps"; sol1-add row shows 1² … 9²; sol2 L5 adds "0 + 5 = 5"; traps L6 is ✗ "not a rule" under "luck".

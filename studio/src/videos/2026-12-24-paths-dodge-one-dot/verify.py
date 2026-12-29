@@ -97,4 +97,22 @@ vb, vs = sum(D in p for p in V), sum(D not in p for p in V)
 assert len(V) == 7 * 6 // 2 and len(paths(*D)) == 4 and len(paths(2, 1)) == 3 and vb == 12
 said(f"to {pt((5, 2))}, still"); said(f"the point {pt(D)} is blocked"); said(f"halved, is {w(len(V))}")
 said(f"{w(len(V))} minus {w(vb)} leaves"); said(f"{w(vs)} paths!")
+# the scenes: grids, red dots and every drawn path
+import re
+SRC = open(HERE + "/Composition.tsx").read()
+grids = {g: (int(a), int(b)) for g, a, b in re.findall(r"const (G\w): G = \{.*?nx: (\d), ny: (\d) \}", SRC)}
+assert grids == {**dict.fromkeys(("GM", "GQ", "GP", "GL", "GS"), END), "GW": (5, 2), "GV": (5, 2)}
+assert "const DOT: Pt = [2, 1];" in SRC and "const DOT2: Pt = [3, 1];" in SRC
+drawn = re.findall(r"(?:Pt\[\] = |pts=\{|wk\(|path=\{)(\[\[\d, \d\](?:, \[\d, \d\]){2,}\])", SRC)
+drawn = [json.loads(d) for d in drawn if d != "[[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [0, 1], [0, 2], [0, 3]]" and d.startswith("[[0, 0]")]
+hits = []
+for d in drawn:
+    pts = [tuple(d[0])]
+    for a, b in zip(d, d[1:]):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        assert (dx > 0) != (dy > 0) and min(dx, dy) == 0, d          # only right or up, one direction per leg
+        pts += [(a[0] + (dx > 0) * k, a[1] + (dy > 0) * k) for k in range(1, dx + dy + 1)]
+    assert pts in paths(*pts[-1]), d
+    hits.append((pts[-1], DOT in pts))
+assert sorted(hits) == sorted([(END, False)] * 2 + [(DOT, True)] * 4 + [(END, True), ((3, 3), False)]), hits   # safe walk + thumb; ruined + 3 starts; trap E; trap D
 print("all checks pass:", len(safe), "variant", vs)

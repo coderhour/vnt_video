@@ -39,4 +39,19 @@ assert len(C) == 5
 v = right(0, 240)
 assert len(v) == scan(0, 240) == 7 and 4 * 330 == 1320 and 1320 - 90 == 1230 and 6 * 180 == 1080 <= 1230 < 7 * 180
 assert rel(240) not in (90, 270) and rel(360) not in (90, 270)
+# scenes: every drawn clock has true hand angles, the right-angle sign is a square between the hands, rounded times carry "≈"
+import math, re, pathlib
+src = (pathlib.Path(__file__).parent / 'Composition.tsx').read_text()
+assert 'const ah = (t / 2) % 360;' in src and 'const am = (6 * t) % 360;' in src
+unit = lambda a: (math.sin(math.radians(a)), -math.cos(math.radians(a)))
+hands = lambda t: (unit(float(t) / 2), unit(6 * float(t)))
+for t in R: (a, b), (c, d) = hands(t); assert abs(a * c + b * d) < 1e-9                     # sign = square on the two hands
+for t in [F(0), *C, nxt]: h, m = hands(t); assert math.dist(h, m) < 1e-9                     # drawn as catch-ups: hands overlap
+for t in (0, 240, 360, 600): assert rel(F(t)) not in (90, 270)                               # ends and the 10:00 clock: no right angle
+exact = {'12:00', '2:00', '3:00', '4:00', '6:00', '10:00'}
+for m in re.finditer(r'(≈ )?\b(\d{1,2}:\d\d)\b', re.sub(r'//.*|/\*.*?\*/', '', src)):
+    assert (m[2] in exact) != bool(m[1]), m[0]
+rounded = {'1:05': C[0], '3:16': C[2], '6:33': nxt, '2:27': R[4], '12:16': R[0], '5:44': R[-1]}
+assert set(rounded) == set(re.findall(r'≈ (\d+:\d\d)', src)) and all('%d:%02d' % hm(t) == k for k, t in rounded.items())
+assert rel(R[1]) == 270 and 6 * R[1] < 360 < 6 * R[2]                                        # 90 behind on lap one, ahead again on the next lap
 print('OK: 11 (index 3); variant 7')

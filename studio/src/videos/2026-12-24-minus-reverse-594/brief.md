@@ -27,3 +27,11 @@ x − z = 6 and 600 as a solution before sol1-place L6 / sol1-count L3; "middle 
 
 ## Thumb
 Hook "Backwards, Then Subtract". Tiles `□□□ − □□□ = 594` with a mirror line. No digits in the tiles.
+
+## As built
+- Digit tiles x (green) / y (grey) / z (violet) on a `Board` (top row, mirrored second row, result row). sol1-place has `hold: 2` (x − z = 6 stays on screen after the last word).
+- sol1-place: eq rows `N`, `reverse` with the `10y` terms crossed out (KaTeX `\cancel`) at "cancels"; `99x − 99z`, `99(x − z)`; chain `6×99 = 600 − 6 = 594`, then `x − z = 6` boxed.
+- sol1-count: pair cards 9▢3 … 6▢0, red "5 → last below 0", 6▢0 boxed with `600 → 6`, `600 − 6 = 594`; middle tile counts 0–9; `4 × 10 = 40`, D ✓ at line end.
+- sol2: column addition grid (reverse + 5 9 4 = N), carry chips, column boxes; trap cards are text chips + equations (no pair cards except B's 6▢0).
+- variant-answer: seven compact pair cards 3▢0 … 9▢6, `10 □ 7 ✗` chip, `7 × 10 =` then badge 70. Thumb hook "Flip, Then Subtract?".
+- After review: trap cards B and C also show 3 × 10 = 30 and 4 × 9 = 36; the 600 − 6 = 594 rows stay through sol1-count L4.

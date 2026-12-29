@@ -17,4 +17,8 @@ assert range(19, 30)[5] == 24 == CH[2] and range(19, 30)[-1] == 29 == CH[3] and 
 # variant
 assert runs(172) == [(18, 8)] and 172 == 4 * 43 and all(172 % n for n in odd) and [p for p in range(3, 8) if 172 % p == 0] == [4]
 assert 18 + 25 == 43 and 25 - 18 == 7 and 43 - 7 == 36 and 36 // 2 == 18
+# without the 6-to-14 condition 264 has two more runs, so the condition must be on screen; 172 has only one run of 2+ pages
+assert runs(264, 2, 264) == [(87, 3), (19, 11), (9, 16)] and runs(172, 2, 172) == [(18, 8)]
+# solution 2's table: 264 - extras = what's left, the count divides it only for 11
+assert [(n, 264 - left[n], left[n]) for n in range(7, 15)] == [(7, 21, 243), (8, 28, 236), (9, 36, 228), (10, 45, 219), (11, 55, 209), (12, 66, 198), (13, 78, 186), (14, 91, 173)]
 print('ok: 19 (A); variant 18')

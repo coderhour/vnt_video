@@ -30,3 +30,10 @@ Lines are scene:line, counted from 0. No figure to scale. Teams are five colored
 - D 21: what you'd get if you counted each game twice (20 games, 0 to 20 ties).
 
 **Thumb:** chip "AMC 8 Practice", hook "Add them ALL?" (last word red); five shields in a ring around a "?" box, chips "win 3", "tie 1 + 1". No 10, 20, 30 or 11.
+
+## As built (Composition.tsx)
+- Shields sit in a row (not a ring) under the question card in question/asked/try1; the ring (pentagon with 10 chords) is only in sol1-games, a diamond with 6 chords in variant-answer.
+- sol1-ties: 10 game tiles (3 -> 2 flips), big readout (30, 29, 28, "…", 20, "?"), ties row 0..10 with the totals row 30..20 under it, badge 11 + choice row (B green) on the last line.
+- sol2: number line 20..30, marker hops one tick at a time; traps: card per choice (A: dashed 0 slot pops in; D: struck "20 games"; C/E: end dot of an 11-dot line).
+- variant-answer: six tiles of 4, tile flips sync with the seven totals (24..12); odd slots show a grey ✗ (no odd numbers on screen); badge 7.
+- After review: sol1-ties also keeps a running row 30 → 29 → 28 → … → 20 (big readout "?" while a tile has flipped but the new total isn't spoken); sol2's tile flips 2 → 3; trap D ends "0 to 20 ties → 21"; the six tiles stay to the end of variant-answer.

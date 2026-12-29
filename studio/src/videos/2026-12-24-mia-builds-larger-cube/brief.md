@@ -32,3 +32,6 @@ Reuse the isometric cube helpers of `2026-11-29-painted-cube-roll/Composition.ts
 A 152 = only the added cubes (bank note); C 228 = 1½ × 152; D 304 = 2 × 152; E 343 = 7³, leaves 191, not a cube number.
 ## Thumb
 "Fill It Up?": the small and the larger plain cube, no grid, no counts.
+
+## As built
+One `sol1` scene (all 9 lines) with the table at the right; sol1 L7 rows are `64 + 152 = ?` and `6 × 6 × 6 = ?` with a green `=` between, both turn to 216 at L8 with a B badge. Plain cubes use `Solid` (own helper, no import from another video); pre-pause cubes are drawn 3 : 4 (off-scale), after the pause 2 : 3. variant-answer uses the same teal / amber blocks (`grow`). sol2 colours the visible faces of the 3×3×3 cube (teal 2×2 front, amber rest). Thumb "Fill It Up?": two plain cubes, a "?" on the larger, "+ more" pill.

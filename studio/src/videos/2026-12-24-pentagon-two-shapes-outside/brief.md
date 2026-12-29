@@ -43,3 +43,10 @@ L1: full-turn pie at a corner, gap teal. L2: isosceles card. L3: `<SignOff … t
 
 ## Thumb (`ThumbFrame`)
 Chip "AMC 8 Practice". Hook **"Tip to Tip"** (last word red). The shared figure, big, with `?` on the target arc. No angle values, no ticks, no chips, no helper line.
+
+## As built
+- Voice line reworded: recap L3 "Grow some shapes…" → "Add some shapes to a hexagon or a square, and see what gaps you get." (TTS heard "Try").
+- After review: no zoom; every off-scale figure carries "Not drawn to scale"; holds sol1-corner 1.2, traps 1.4; 45° only at G in variant-answer.
+- Pentagon wedge grey, square amber, triangle violet, gap green. sol2 and the 51/36 traps use a true-to-scale triangle FBH (`HalfTri`).
+- asked also shows the question card + chips (right column: "Regular" and "Goal" rows). Variant figure is shifted left (dx −355) in try2 so the countdown fits.
+- Thumb "Tip to Tip": figure with the teal `?` at F, labels A–H, no values.

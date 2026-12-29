@@ -27,3 +27,7 @@ No list, no 11 and no 5/11 before sol1 except in the choice row. No grid before 
 
 ## Thumb
 Hook "Big Total?"; a gold die showing 6 and a silver die with a question mark. No fractions, no 5 and 5. Chip "AMC 8 Practice".
+
+## As built
+- Dice drawn with the parent's Die (own copy), gold/silver tinted from asked:2. Rolls are two-square chips (gold, silver). sol1 = list rows (gold 6, silver 6 with a bouncing ghost (6,6)); sol2 = grid of SUMS (rows gold, columns silver) with the 5×5 block crossed out (a stroke through each square), tinted rings on the six sums ≥ 10, (5,5) ring turns red and fades at "so five".
+- variant-answer uses the same sums grid (row 1 + column 1 = the 11, sums ≤ 5 green). Traps = 2×2 cards in the order A, E, D, B, struck choice on the left, reasons on the right. Recap = 6×6 squares shrinking to the L of 11, 5 lit. Thumb "Big Total?" gold 6 + silver "?".

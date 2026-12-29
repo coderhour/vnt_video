@@ -40,3 +40,12 @@ E 7/9 = 35/45, only both-odd pairs removed (bank).
 ## Thumb
 Hook "Does 4 Go In?" (last words red). Figure: two face-down "?" tiles with × between and a "÷ 4" tag; no badges, no real pair, no fraction.
 Not the parent's figure (a highlighted 6 with fan lines): a highlighted 4 or 8 with a fan would draw trap B.
+
+## As built (differences from the plan above)
+- sol1-big: row `4 = 2 × 2` stays; badges sit above the tiles; fans are violet (from 4) and green (from 8, the 4-8 link drawn a second time); 4-8 blinks red; rows `9 + 9 = 18`, `18 − 1 = 17`.
+- sol1-small L3 odd tiles get a red ring plus "odd = no twos"; L4 lifts tiles 2 and 5 with `2 × 5 = 10` ✗.
+- sol2: two separate red piles; pile 2 grid is transposed (columns = odd 1 3 5 7 9, rows = 2, 6, 10); L5 rows `10 + 15 = 25`, `45 − 25 = 20` replace the piles.
+- traps: card order B, A, D, E; E shows `7/9`, "only odd pairs removed" (struck), `3 × 2 = 6`, no 35/45.
+- variant-answer: grid rows = odd 1 3 5 7, columns = 2, 6. Recap L1 uses tiles 4 / 2 + 6 with dots.
+- sol2 L5 line reworded for TTS ("bad pairs" -> "bad ones", heard as "pears"); verify.py phrase updated to match.
+- review: `asked` shows card, choices and strip above the three facts; try1 shows the strip; bad-pair grid cells are red ✗; trap ideas sit beside the choice pill, E has no second 7/9; sol1-total shows (3,4), (4,3).

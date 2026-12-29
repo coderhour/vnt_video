@@ -28,7 +28,13 @@ Number tiles 101 to 139 in rows of ten (101–110, 111–120, 121–130, 131–1
 - **traps** (red cards): L0 D 14 = 114…127. L1 E 15 = 113…127. L2 B `126 − 114 = 12`. L3 A 11 = 115…125.
 - **variant**: L0 "50 … 100". L1 the question. **try2**: pause.
 - **variant-answer**: L0, L1 the ten primes turn green as spoken; `91 = 7 × 13`. L2 bracket 89 to 97, tiles 90–96. L3 `96 − 89`. L4 `= 7`.
-- **recap**: L0 streak between two posts. L1 the posts themselves crossed out of the count. L2 `<SignOff start={at(scene, 2, 0.5)} text="See you soon!" />`.
+- **recap**: L0 streak between two posts. L1 the numbers in between light up (no ✗ on a prime: it reads as "not prime"). L2 `<SignOff start={at(scene, 2, 0.5)} text="See you soon!" />`.
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Dodge the Primes!"** (last word red). Figure: a row of blank grey stepping stones between two green posts marked "prime"; draw 5 stones and a "…" so nobody can count 13. No 113, 127 or 120.
+
+## As built
+- intro: 8 blank stones, a two-dot walker, a "prime?" post at the end. question/asked/try1: card + choices from scene start; asked L1 = 5 blank tiles + "…".
+- sol1-primes: 101–139 grid (rows of ten); sol1-count and sol2 use the strip 113–127 (113/127 green when spoken, 114–126 show as spoken, n − 113 labels, `126 − 113 = ?` then 13 + ✓ C + badge).
+- sol2: flag on 120, mirrored arcs with "÷ s" labels, 119/121 equations, "prime" labels under 113/127, `6 + 6 + 1 = 13`, 12-number blocks left and right.
+- traps: one red card on the strip; chip "D · 14" etc. struck when the wrong idea is spoken; red outlines mark the counted tiles. variant: 50 … 100 line; variant-answer: 51–99 grid. recap: two posts, the tiles in between light up.

@@ -38,3 +38,7 @@ One red tooth on each gear, side by side at the contact point at the start (smal
 
 ## Thumb
 Chip "AMC 8 Practice", hook "Touch Again When?". The two gears big with the red teeth a little way apart after the start. No 126, 14 or 7.
+
+## As built
+Composition.tsx is self-contained (gear SVG with rotating teeth; `Blocks` bars for the 126-teeth / 7-turn / 5-turn cuts). Differences from the plan: sol2 shows turning gears only in L1-L2, then rows of sixes + two 21-six bars shaded turn by turn;
+trap 4 shows the gears frozen at 7/3 small turns (big mark home, small mark 120° on); sol1-repeat gears end at 7 small turns (both marks meet again, after 126 is spoken). Choice chips carry letters A–E.

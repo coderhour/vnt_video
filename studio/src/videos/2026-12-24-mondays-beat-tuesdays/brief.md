@@ -39,3 +39,8 @@ Choices: A Sunday, B Monday, C Tuesday, D Wednesday, E Saturday.
 
 ## Thumb
 Hook "Mystery Month" (last word red). Figure: a torn calendar page with a blank last box "?". No weekday heads, no dates.
+
+## As built
+Drawn new (no parent scenes). Weekday tiles (Sun..Sat) and a 4-tile strip Sat/Sun/Mon/Tue replace the tray in sol1-fit; sol1-check uses a day grid (heads Sun..Sat, 30 days) + count chips instead of stacks;
+sol1-extras has the 7 stacks + 29/30/31 tray; traps are 4 rows (A, rule, C, D, E) of tiles; variant-answer uses a Tue..Sat tile row. Thumb "Mystery Month" on a blank "?" page.
+Review: month page has one big "?" over its middle (never on a last box); asked shows question + choices; sol1-check weekday heads appear on "a Sunday"; thumb hook is "How Does It End?".

@@ -35,3 +35,14 @@ Choices: A 10, B 20, C 30, D 32, E 40.
 
 ## Thumb
 Hook "Valves Off!" (last word red); figure: tank with six pipes, three of them grey and closed, water partly up. No hours, no bars, no answer.
+
+## As built (Composition.tsx, one file, no copied parent files)
+- **asked** / **try1** show the full question card, the choices and a figure: asked = the bars drawn small at the right (30 px per hour, last bar 380 px, "not drawn to scale"); try1 = a mini tank above the countdown.
+- Hour chips ("hour 2" … "hour 10") sit in a row under the choices in **question**; the variant uses a column under its tank.
+- **sol2** pipe rows are labelled "pipe P" … "pipe U" (40 px per hour, bar 6 = 1200 px); the "hour 10" marker label sits on top.
+- **traps** rows are in speaking order A, B, E, D; the overflowing tank appears with row D.
+- Table/tank in **sol1-stages**: the tank level rises row by row and the valves close with the stages.
+- Pipes carry the letters P–U (variant P–S) on every tank and bar row, in closing order (not A–E: those are the choices).
+- Tank levels after the pause are true (12, 22, 30, 36, 40 of 60 at the closings; 62 at hour 32 in **traps**); the question and variant
+  tanks are off-scale with a "not drawn to scale" note. verify.py asserts both.
+- **sol1-unit** opens on the six-pipe tank until the 6 × 10 grid.

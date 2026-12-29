@@ -76,4 +76,22 @@ E, G, per = fig(A, B, C, (470, 760)); assert isclose(per / 40, 34, abs_tol=.02);
 E, G, per = fig(A, B, C, (550, 760)); print('variant off-scale E, F', E, G)
 R = [per / 40, per / (240 / 4), per / (160 / 6)]
 assert all(abs(r - 34) > 1.5 for r in R), R
+# the scenes' own figure code: DE || AB, DF || AC at every slide position; true figures match every labelled length
+import os, re
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
+pt = lambda name: [tuple(map(float, m)) for m in re.findall(r'\[([\d.]+), ([\d.]+)\]', re.search(r'const %s: G = \{(.*?)\}' % name, src)[1])]
+val = lambda name: float(eval(re.search(r'const %s = ([^;]+);' % name, src)[1]))
+assert 'D: lerp(g.B, g.C, p), E: lerp(g.A, g.C, p), F: lerp(g.B, g.A, p)' in src
+lp = lambda P, Q, t: (P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1]))
+par = lambda P, Q, R, S: abs((Q[0] - P[0]) * (S[1] - R[1]) - (Q[1] - P[1]) * (S[0] - R[0])) < 1e-6 * dist(R, S) ** 2
+for name, px, true, (ab, ac, bd, dc, de, df) in (('GM', 50, 'TRUE', (12, 18, 5, 10, 8, 6)), ('GV', 40, 'VTRUE', (15, 20, 4, 6, 9, 8))):
+    A, B, C = pt(name)
+    for t in [k / 100 for k in range(1, 100)]:
+        D, E, G = lp(B, C, t), lp(A, C, t), lp(B, A, t)
+        assert par(D, E, A, B) and par(D, G, A, C)
+    t = val(true); D, E, G = lp(B, C, t), lp(A, C, t), lp(B, A, t)
+    for P, Q, n in ((A, B, ab), (A, C, ac), (B, D, bd), (D, C, dc), (D, E, de), (A, G, de), (D, G, df), (A, E, df)):
+        assert isclose(dist(P, Q) / px, n, abs_tol=.01), (name, n, dist(P, Q) / px)
+A, B, C = pt('GM'); D, E, G = lp(B, C, .5), lp(A, C, .5), lp(B, A, .5)      # the 30 trap: D in the middle
+assert isclose(dist(D, E) / 50, 6, abs_tol=.01) and isclose(dist(D, G) / 50, 9, abs_tol=.01)
 print('ok: 28 (C), variant 34')

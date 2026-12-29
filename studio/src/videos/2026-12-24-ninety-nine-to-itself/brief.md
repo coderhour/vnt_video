@@ -33,3 +33,7 @@ A 1: exponent treated as even · B 9: last digit only (remainder for 10) · C 89
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Can You Tame It?"** ("Tame It?" red); figure: big `99^{99}` over `/ 100`. No pairs, no 1, no choices.
+
+## As built
+Intro wall = 99 cards (11 per row, no shrink to 99^99; the exponent expression appears in `question`). sol1 table "copies | leaves" with rows 1-4; sol2 = 4 sample pairs + lonely card, a 10x10 "last hundred" grid (99 cells fade, 1 amber stays); asked L1 = four "100" boxes slide away, "?" sticky + "smaller than 100". Traps cards A top-left, B top-right, C/D below.
+After review: asked = the exponent turns green (no ring); traps C strikes only "base 9", D strikes "our number ends in 1"; variant L0 = large 29^50, L1 = one-line card + "÷ 30"; variant-answer pair cards read 29, "29^50 ÷ 30" stays top right. Exponents have a base of at least 70 px.

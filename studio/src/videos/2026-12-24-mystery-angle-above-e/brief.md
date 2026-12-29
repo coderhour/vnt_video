@@ -41,3 +41,9 @@ Variant: 150 and 15 before variant-answer L1–L2, 30 before L5.
 
 ## Thumb
 Hook "How Wide?" + figure Q with the amber arc and "x". No angle values, no mirror line.
+
+## As built (Composition.tsx)
+- Square tops moved up (FQ/FS bottom edge y 745/755) so A, B sit above the captions. Choice chips show from the start of `question`; the amber "x" arc is label-only in off-scale figures (no label on the true-scale ones, a chip "x = ∠DEC" instead).
+- sol1-turn: the full turn is a separate pie right of the figure (wedges 60/75/75/x), answer chip "150° ✓" + chime. sol2: DEC drawn again as a flat triangle on the right. Traps: one red card per value on the right, strikes on the wrong term. Variant figures are 315 px (E 182 / 273 px below AB) so E and its label stay above the captions; angle values in variant-answer are colour-coded in the equation row (60° violet, 150° amber), not written in the figure.
+- Pause scenes: card 560 px wide + chips in two rows + countdown ring on the right.
+- After review: "not to scale" shows with every off-scale triangle (intro, question, asked, both variant scenes, thumb), not only from asked L3; results are held into the next line.

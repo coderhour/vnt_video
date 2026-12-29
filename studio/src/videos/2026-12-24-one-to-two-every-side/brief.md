@@ -37,3 +37,11 @@ The helper line BF only in sol1. 35 not before `variant-answer:3`.
 
 ## Thumb
 Hook "One Dot per Side" (last word red). Chip "AMC 8 Practice". Off-scale figure, DEF shaded with "?", chip "area 45". No answer, no tinted corners, no grid.
+
+## As built (differences from the plan above)
+- DEF is not a union of whole small triangles, so sol2 counts by subtraction: DF halves the box at A, the boxes at B and C flash, each corner half keeps its tint and a "2", DEF gets a badge "3" that turns into "15". The outline of DEF is hidden while the tiles are counted.
+- sol1: DEF and its "?" are hidden while ABF and ADF are sized; "30" leaves when "10" comes.
+- sol1b: the corner B line was reworded ("we take 1/3 of side BC, and 2/3 of side AB") because TTS misheard "B E"; the sides are highlighted instead of BE/BD named.
+- Part labels use "1"/"2" (question) and "1 part"/"2 parts" (asked) beside the sides; pause cards use a compact question card, the choices and a scaled-down countdown ring.
+- Thumb: "One Dot per Side", off-scale figure, "area 45".
+- Traps: the "5" row says "1/3 for both sides" in words, so the two equations under it have room.

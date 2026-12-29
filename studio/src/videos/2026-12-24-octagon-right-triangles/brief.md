@@ -9,7 +9,7 @@ Right #21c45d / dots #0cc281, traps #ef4343, main shape #7b61ff, blocked or edge
 question: full prompt card + choice chips A to E on screen by ~8 s, each chip lights as spoken. try1 / try2: PauseCard, countdown 5, question and figure still visible.
 
 ## Figure
-Regular octagon with flat top (stop sign): radius 330 px, center (500, 440), corners at 22.5, 67.5, ..., 337.5 degrees, dots r 14. Truly regular. Diameters violet, right-angle mark green. Right panel x >= 960.
+Regular octagon with flat top (stop sign): radius 300 px, center (500, 475), corners at 22.5, 67.5, ..., 337.5 degrees, dots r 14. Truly regular. Diameters violet, right-angle mark green. Right panel x >= 960.
 **Before the pause: no diameter, no center dot, no right triangle drawn.** Must not show before sol1-count L5: 24 (outside its choice chip), a tick on C.
 
 ## Scenes
@@ -25,3 +25,10 @@ Regular octagon with flat top (stop sign): radius 330 px, center (500, 440), cor
 
 ## Thumb
 Hook "One Square Corner". Octagon with 8 dots and a loose right-angle icon; no diameter, no triangle, no 24.
+
+## Built (as shipped)
+- Thumb hook is "One Square Angle" (not "Corner": the title says "Corners"); octagon with 8 dots + a loose square-corner icon at the lower right.
+- Octagon and decagon centre (500, 475), radius 300 (clear of the chapter pill), right panel x = 1060; question card + chips at y 140 / 450 in question, asked, try1. sol1-angle demo triangle is 2-5-0 (not right), it turns into 2-5-1 (right) and then steps 3, 4 on the diameter 5-1.
+- sol1-count uses diameter 0-4 and triangle 0-2-4; sol2 uses diameters 0-4 and 1-5 (a non-square rectangle), the six pairs as mini rectangles, triangle 0-3-4 with its fourth corner 7.
+- traps: D card 32 = 4 x 8; E card 48 = 8 x 6 with two small copies of triangle 0-1-4; B card 16 ? then 4 x 2 = 8 and 24 - 8 = 16 (the 24 - 8 row shows when "eight" is said); A card "only those = 8".
+- variant: decagon with corner 0 at the top; recap ends on a red stop sign with 4 diameters, then the SignOff "Ride safe!".

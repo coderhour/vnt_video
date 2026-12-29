@@ -48,4 +48,9 @@ W = kept(2, 7, 500); vb = [n for n in W if n <= 14]
 say('variant', 0, 2, 7); say('variant', 1, 60)
 say('variant-answer', 1, *vb, len(vb)); say('variant-answer', 2, 60, len(vb), 60 // len(vb), 60 // len(vb), 14, 60 // len(vb) * 14)
 say('variant-answer', 4, W[59]); assert W[59] == 139
+# scenes: the hand-typed said lists in Composition.tsx are the computed ones
+SRC = open(os.path.join(HERE, 'Composition.tsx')).read()
+lists = [[int(x) for x in m.split(',')] for m in re.findall(r'(?:const kv|const SEQ) = \[([\d, ]+)\]', SRC)]
+assert lists == [K[:6], block, vb], lists
+assert "n % 3 === 0 || n % 5 === 0" in SRC and "n % 2 === 0 || n % 7 === 0" in SRC
 print('answer', ans, 'variant', W[59])
