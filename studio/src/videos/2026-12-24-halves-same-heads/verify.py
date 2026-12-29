@@ -19,6 +19,8 @@ assert all(same(r)==(turn(r).count('H')==3) for r in R)
 assert all(turn(r)[3:].count('H')==3-r[3:].count('H') for r in R)
 assert len({turn(r) for r in R})==64 and all(turn(turn(r))==r for r in R)   # turning back gives the old row
 assert 6*5*4==120 and 120//6==20==ways(6)[3]
+# longer halves (5 and 5): turn the last five over, match <=> 5 heads in all
+assert all((r[:5].count('H')==r[5:].count('H'))==(r[:5].count('H')+r[5:].count('T')==5) for r in rows(10))
 # traps
 assert F(1,len(w))==choices[1] and w[1]==3 and w[0]==1                    # B: four cases equally likely
 assert F(sum(r[:3]==r[3:] for r in R),64)==choices[0]                    # A: exact copy

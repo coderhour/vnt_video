@@ -38,3 +38,13 @@ Prime balls: 2 blue, 3 violet, 5 orange (5 only in the 1000 example and the vari
 
 ## Thumb
 Hook "Cut it two ways". Figure: a "?" chip with arrows ÷2 → ■ (square) and ÷3 → cube icon. Don't draw 648, 324, 216 or any choice.
+
+## As built (where it differs from the plan above)
+- Own composition (word-cued), using the parent's ideas and figures; a "squares / cubes up to 100" strip opens the list.
+- The table's reason column shows 3² < 12 < 4² and 9² < 96 < 10²; the choices are up with the question card (before frame 240).
+- twos / threes: balls are drawn as "2 2 … 2" so the count isn't given away.
+- traps: one big card per choice (prime balls, missing = dashed, extra = ringed) and only the spoken test; 36, 108, 432 and D's 648 are left out.
+  A card and its chip change when the next choice's number is spoken.
+- variant-answer: the two rules stay on top; the cards come with x and y.
+- recap: the balls are n, n/2 and n/3 of the answer (648, 324, 216).
+- Thumb hook: "Cut it two ways".

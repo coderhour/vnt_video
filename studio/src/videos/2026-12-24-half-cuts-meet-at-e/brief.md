@@ -29,10 +29,10 @@ verify.py measures these coordinates.
 - **asked**: L1 half arcs at D and C blink. L2 goal box "x = ?".
 - **sol1-corners**: L1 triangle DEC tinted. L2 AB, DC lines extended a little, AD thick. L3 the two inside angles at A and D lit, "A + D = 180". L4 row 180 − 110 = 70, 70° at D (whole angle ADC). L5 side BC thick, row 180 − 64 = 116 at C.
 - **sol1-halves**: L1 70 splits into 35 | 35 along DE, 116 into 58 | 58 along CE. L2 triangle DEC keeps 35° and 58°. L3 row 35 + 58 = 93. L4 row 180 − 93. L5 reveal.
-- **sol2**: L2 two pair chips "A + D = 180", "B + C = 180", then "A + B + C + D = 360". L3 "½A + ½B + ½C + ½D = 180". L4 below it, aligned by column, "x + ½C + ½D = 180". L5 the ½C and ½D columns fade in both rows, leaving x = ½A + ½B. L6 55 and 32. L7 55 + 32 = 87.
-- **traps**: red cards in the spoken order B, E, A, D; L4 card D only; L5 rows 180 ÷ 2 = 90, 180 − 90 = 90; L6 row 70 + 116 = 186 beside the two slanted-side pairs.
-- **variant / try2**: F3, 124° at A, 76° at B, "?" at E. **variant-answer**: F4; L1 62 and 38; L2 row; L3 reveal; L4 halves 28° at D (of 56), 52° at C (of 104), row 28 + 52 + 100 = 180.
-- **recap**: F2; L2 a whole-angle arc next to its two halves; L3 sign-off card.
+- **sol2**: rows A + D = 180, B + C = 180, A + B + C + D = 360; the half wedges at A and B stay up, with 55° and 32° written in them in L6 (110° and 64° move up above the wedges meanwhile); halves as A/2, column-aligned in spoken order: A/2 + B/2 + D/2 + C/2 = 180 over x + D/2 + C/2 = 180; the D and C columns fade, box around A/2 + B/2 and x, x = A/2 + B/2; 110 ÷ 2 = 55, 64 ÷ 2 = 32; x = 55 + 32 = 87. Whole angles are written ∠D, ∠C, with a pill on the figure (cuts dimmed).
+- **traps**: red cards in the spoken order B, E, A, D; L4 card D: "x = 90°" on "ninety", then C + D = 180; L5 rows 180 ÷ 2 = 90, 180 − 90 = 90; L6 D amber, C blue, row 116 + 70 = 186 beside the two slanted-side pairs.
+- **variant / try2**: F3, 124° at A, 76° at B, "?" at E. **variant-answer**: F4; L1 62 and 38, also in the half wedges; L2 row; L3 reveal; L4 halves 28° at D (of 56), 52° at C (of 104), row 28 + 52 + 100 = 180.
+- **recap**: F2; L1 both whole-angle pills, then the halves; L2 D keeps its whole-angle pill, C its two halves; L3 sign-off card.
 
 ## Traps
 A 64 = angle B copied. B 70 = whole angle ADC. D 90 = treating C + D as 180. E 93 = 35 + 58, not taken from 180.

@@ -30,6 +30,14 @@ Trap cards red #ef4343, correct choice green #21c45d with a check mark. Chime at
 - **variant / try2 / variant-answer** (2, 1, 4): clock at 8:00; L1 tick 40; L2 40 ÷ 11/12 = 480/11; L3 43 7/11, 7/11 > 1/2; L4 reveal 8:44.
 - **recap** (3): card "head start ÷ gain"; card "round last"; `SignOff` text "See you at the next puzzle!".
 
+## As built (where it differs from the plan above)
+- Hands 194 / 140 long (not 255 / 170), so they stay clear of the numerals (parent review, item 10). Solution clock: center (380, 410), scale 0.7.
+- question / asked / try1: prompt card, five chips and the 5:00 clock are all on screen; the stacked-hands icon sits under the prompt in `asked`.
+- sol1-solve and variant-answer: the clock runs during "the time is" and lands with the spoken answer; the amber arc shrinks with the gap.
+- traps: one trap at a time, chip row on top (current trap red and struck, C green). Full-size clock (not a zoomed mini clock); gaps are amber rim arcs.
+- Review: chips have a fixed width where C can turn green; sol1-marks also shows 5/60 = 1/12; the big 5:27 box stays until sol1-solve L7; the gain row stays through sol2 L4.
+- variant-answer: extra row (40 × 12)/11, as in sol1-solve.
+
 ## Traps (one line each)
 - A 5:25: hour hand treated as standing still, 150 ÷ 6 (bank note).   - B 5:26: still 7° behind (no natural slip; shown to fail).
 - D 5:28: 27 3/11 rounded up (bank note).   - E 5:30: minute hand aimed at the 6; it is 15° past the hour hand.

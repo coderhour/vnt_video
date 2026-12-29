@@ -40,3 +40,12 @@ A 104 = angle A (= D), wrong pair. B 112: no natural slip, the six would add to 
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Enough to Solve?" with F1, 104° and 138° labelled, red "x" at F; no diagonals, no 104° at D.
+
+## As built (differs from the plan above)
+- Sides: AB, DE green; BC, EF blue; CD, FA amber (also the amber turns in sol2). Angle pairs: A, D green; B, E blue; C, F violet (x). Purple is kept for x.
+- Right panel: question card on top, choices in one column under it, parallel pairs (question, asked) or the countdown (try1) beside them.
+- sol1-flip: the copy lifts to the middle of the hexagon, spins there (dashed = where it pointed before), then slides onto its partner.
+- Angle labels hide while the diagonals are up (sol1-total L1-L3).
+- words.json is off in sol1-flip:1; real starts from the waveform and a re-transcribed clip: "A B" 61, "A F" 87, "D E" 183, "D C" 212. Cues: "a b" + 10, "and" + 6, "d e" + 9, second "and" (leg) and + 2 (row).
+- sol2: the row reads "Turns at F, A, B: 180 in all"; closing card "Corners one after another? Take a walk, add the turns!".
+- traps: each card shows "Choice X" and "Could x be this?", then "= value" on its word; trap B puts a red 112 at F and C.

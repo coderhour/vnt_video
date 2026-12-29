@@ -13,11 +13,11 @@ The 30 and 40 and the right angle at C are only in the bank's figure: they must 
 - Never before sol1: 50, CH = 24, AH = 18, HB = 32. Never 14 as the answer before sol1-finish L3 (it is only a choice chip). Never 9 or 7 in the variant before variant-answer.
 
 ## Figures
-**P (intro → try1), OFF scale**, AB flat at the bottom, C on top: A = (120, 760), B = (770, 760), C = (400, 438), H = (400, 760).
-(legs drawn 1 : 1.15; the right angle at C is true; every labelled leg used as a ruler puts HB − AH nearest 10.) Labels "30" left of AC, "40" right of BC, square marks at C and H, letters A, B, C, H.
-**S (sol1 → traps, recap), TRUE, 13 px per unit:** A = (110, 760), B = (760, 760), H = (344, 760), C = (344, 448). Morph P → S at the start of sol1-long.
-**V-P (variant, try2), OFF scale:** A = (120, 760), B = (770, 760), C = (354, 448), H = (354, 760) (AC : AB drawn 3 : 5). Labels "12" on AC, "16" under AB (bracket), "?" on HB.
-**V-S (variant-answer), TRUE, 40 px per unit:** A = (120, 760), B = (760, 760), H = (480, 760), C = (480, 442.5).
+All figures: A = (110, 690), B = (760, 690); C is always on the half circle over AB (the right angle at C is true), H under it. The figure morphs along that circle.
+**P (intro → try1), OFF scale**: H at x = 390, C = (390, 368). Every labelled leg used as a ruler puts HB − AH nearest 10. Labels "30", "40", square marks at C and H.
+**S (sol1 → traps, recap), TRUE, 13 px per unit**: H at x = 344, C = (344, 378).
+**V-P (variant, try2), OFF scale**: same shape as S. "12" on AC, bracket "16", "?" under HB.
+**V-S (variant-answer), TRUE, 40.625 px per unit**: H at x = 475.6, C = (475.6, 367.5).
 
 ## Scenes
 - intro: P draws; CH drops from C to H; AH and HB glow in two colours. No numbers spoken; chip "HB − AH = ?".
@@ -33,6 +33,16 @@ The 30 and 40 and the right angle at C are only in the bank's figure: they must 
 - variant / try2: V-P + card "Right angle at C, CH ⟂ AB, AC = 12, AB = 16. HB = ?". No choices.
 - variant-answer: L1 the two shapes side by side; L2 `\dfrac{12}{16} = \dfrac{3}{4}`, `AH = \dfrac{3}{4} × 12`, `AH = 9`; L3 `16 − 9`, no result; L4 `HB = 7`; L5 BC fades to dashed grey.
 - recap: L1 three nested copies light up; L2 matching legs glow; L3 `<SignOff text="See you soon!" />`.
+
+## As built (differs from the plan above)
+- Five choices are a column (x 890) in question, asked, try1, sol1-finish and traps; facts and rows start at x 1100. Question card is a full-width strip on top.
+- AH is violet and HB green all the way through. asked: "shorter" / "longer" under the pieces instead of brackets.
+- sol1-long L1 adds `AC² + BC² = AB²`. sol1-match: the small copy slides out, once it has passed, the big one fades in beside it, both turned with A at the left; L5 adds `AH/30 = 3/5`.
+- sol2: rows change at "And a square…": `HB² − AH² = 700` moves to the top. L4 adds `40² − HB² = 30² − AH²`.
+- traps: each chip keeps a short note beside it; the pieces glow violet and green in L6.
+- sol1-match shows `∠H = 90°`, `∠A is in both` before the copies; sol2 L1 a "CH is in both triangles" pill.
+- Fixed offsets where words.json bunches words: sol1-finish L2 +64 ("thirty-two"), traps L1 +52 / +142, L3 +74.
+- recap: three copies side by side (C H B, A H C, A C B) and `AH/AC = AC/AB`; SignOff starts at "See you soon!".
 
 ## Traps
 18 = AH · 32 = HB · 24 = height CH · 10 = 40 − 30 (legs).

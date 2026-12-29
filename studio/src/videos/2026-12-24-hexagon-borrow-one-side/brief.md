@@ -9,7 +9,7 @@ Right #21c45d / dots #0cc281, traps #ef4343, main shape #7b61ff, blocked or edge
 question: full prompt card + choice chips A to E on screen by ~8 s, each chip lights as spoken. try1 / try2: PauseCard, countdown 5, question and figure still visible.
 
 ## Figure
-Convex hexagon drawn regular: radius 330 px, center (500, 440), corners at 0, 60, ..., 300 degrees, dots r 14. Numbers 1 to 6 clockwise, 1 and 2 = the two TOP corners, so 3 is far right and 6 is far left; numbers appear only from sol1-side L2. No lengths. Shared side thick green, triangle violet, blocked corner amber then red cross. Right panel x >= 960.
+Convex hexagon drawn regular: radius 330 px, center (500, 474), clear of the chapter pill, corners at 0, 60, ..., 300 degrees, dots r 14. Numbers 1 to 6 clockwise, 1 and 2 = the two TOP corners, so 3 is far right and 6 is far left; numbers appear only from sol1-side L2. No lengths. Shared side thick green, triangle violet, blocked corner amber then red cross. Right panel x >= 960.
 **Before the pause: no triangle that shares exactly one side is drawn.** Must not show before sol1-count L4: 12 (outside its choice chip), a tick on C.
 
 ## Scenes
@@ -24,4 +24,13 @@ Convex hexagon drawn regular: radius 330 px, center (500, 440), corners at 0, 60
 - recap L1: side with crosses past both ends. L2: "exactly one" card. L3 SignOff "Happy coloring!" with the hexagon and triangles.
 
 ## Thumb
-Hook "Borrow a Side". Hexagon with one thick green side and a "?"; no triangle, no crossed-out corners, no 12.
+Hook "Pick 3 Corners" (the title already says "side"). Hexagon with one thick green side and a "?"; no triangle, no crossed-out corners, no 12.
+
+## As built (where it differs)
+- question: card and choices are up from the first second; each chip pulses as spoken.
+- sol1-count L3: the green side goes round all six sides (18 frames each) with both of its triangles.
+- sol2: when the sorting starts (L4 "three corners") the equations cross-fade into a pill "all triangles: 20" and the four tally rows; L6 draws 1-2-3 with its two green sides and strikes the third side (corners 1 and 3 are not neighbors); L8 pill "bad cases sort into groups".
+- traps: "What went wrong?" until A's number is said. The choice row stays on top; card, picture and red chip switch together, a little after the next letter is said (D on "eighteen" + 15, E on "twenty", B on "eight"), so the last result of each card stays 2 s. Each card opens with its first row already there (A and D: 6 sides; E: every triangle; B: the ones we don't want), and the second factor comes on its word.
+- variant: the card opens at "turn" with "Convex polygon:"; "9 corners", "Triangles from its corners" and the question follow on their words.
+- variant-answer: the triangle steps through the five allowed third corners (24 frames each).
+- recap L3: colored triangle pairs step round the hexagon, SignOff on "Happy".

@@ -13,15 +13,15 @@ No bank figure. Digit characters grow with their digit; nothing is measured, so 
 ## Scenes
 - intro:0 four empty spots, a loose 5 beside them, a small "growing" arrow. No ticket yet.
 - question:0 spots shrink; :1 prompt card (full bank wording); :2 underline "larger from left to right", then "include the digit 5"; :3 chips A to E.
-- asked:0 2 4 5 9, tick; :1 2 4 6 9 cross "no 5", 2 5 5 9 cross on the flat step; :2 a 0 tries the first spot, struck out.
+- asked:0 2 4 5 9, tick; :1 2 4 6 9 cross "no 5", 2 5 5 9 cross on the flat step; :2 a 0 walks to the first spot, turns red, "only 3 digits". The question card and the chips stay on top.
 - try1 pause card.
-- ticket:0 the club, the 5 shows its ticket and walks in; :1 three spots left, queue 1 2 3 4 6 7 8 9, label 8; :2 1, 7 and 4 walk in, all four line up as 1 4 5 7; :3 "1 group = 1 number".
-- count:0 slots 8, 7, 6, `8 × 7 × 6 = 336`; :1 1 7 4 and 4 7 1 merge; :2 `3 × 2 × 1 = 6`; :3 `336 ÷ 6 = ?`; :4 reveal 56, chip B green.
-- sol2:0 a big box "every growing number", a red part "no 5"; :1 strip 1 to 9; :2 `9 × 8 × 7 × 6 = 3024`; :3 `4 × 3 × 2 × 1 = 24`; :4 `3024 ÷ 24 = 126` on the box.
+- ticket:0 the club, the 5 waits outside, shows its ticket and walks in; :1 three spots left, queue 1 2 3 4 6 7 8 9, label 8; :2 1, 7 and 4 walk in, all four line up as 1 4 5 7; :3 "1 group = 1 number".
+- count:0 the queue on the right, a digit fades after each pick; slots 8, 7, 6, `8 × 7 × 6 = 336`; :1 1 7 4 and 4 7 1 in one box "same group"; :2 the box lists all six orders of 1, 4, 7, `3 × 2 × 1 = 6`, `336 ÷ 6`; :3 `336 ÷ 6 = ?`; :4 reveal 56, chip B green.
+- sol2:0 strip 1 to 9 from the start; a big box "every growing number", a red part "no 5"; :1 "choose a set of 4"; :2 `9 × 8 × 7 × 6 = 3024`; :3 `4 × 3 × 2 × 1 = 24`; :4 `3024 ÷ 24 = 126` on the box.
 - sol2-less:0 the 5 dims on the strip; :1 `8 × 7 × 6 × 5 = 1680`, `1680 ÷ 24 = 70` on the red part; :2 the red part slides off, `126 − 70 = 56`; :3 card "count what you don't want".
-- traps, one red card each: :0 A, 5 plus two digits, 28; :1 C, four digits with no 5, 70; :2 E, the whole box, 126; :3 D, `9 × 8 × 7 ÷ 6 = 84`, 0 in the queue; :4 0 1 5 8 turns into 158.
+- traps, chip row on top (the chip turns red with its picture, struck at the flaw), one red card each: :0 A, 5 plus two digits, 28; :1 C, four digits with no 5, 70; :2 E, the whole box, 126; :3 D, `9 × 8 × 7 ÷ 6 = 84`, a cross at "0 in the queue"; :4 0 1 5 8 turns into 158.
 - variant:0 three spots, falling steps 8 5 0; :1 underline "include the digit 5". try2 pause.
-- variant-answer:0 the 5 is in, two spots left, a 0 walks to the last spot, green; :1 queue 0 1 2 3 4 6 7 8 9; :2 `9 × 8 = 72`, `72 ÷ 2 = ?`; :3 the pair and the 5 line up in one falling order; :4 reveal 36.
+- variant-answer:0 the 5 is in, two spots left, the queue 1 2 3 4 6 7 8 9 appears, a 0 joins it and walks to the last spot, green tick, then goes back to the queue in :1; :1 queue 0 1 2 3 4 6 7 8 9; :2 `9 × 8 = 72`, `72 ÷ 2 = ?`; :2 also "8, 0 and 0, 8: same pair"; :3 the pair 8, 0 and the 5 line up in one falling order; :4 reveal 36.
 - recap:0 the 5 walks in first, three others follow; :1 0 with a cross on the growing row, a tick on the shrinking row; :2 `<SignOff text="See you soon!" />`.
 
 ## Traps

@@ -43,4 +43,10 @@ says('traps','five twelfths is what you\'d get if you used {} parts',sum(L[1][1]
 X=pours(8,4); assert X==[((8,0),(0,4)),((4,0),(4,4)),((6,2),(2,2)),((3,1),(5,3))] and share(X[3][1])==F(5,8)
 says('variant-answer','{} juice and {} water go back. glass b keeps {} juice and {} water. glass a had {} juice. now it has {} juice and {} water',*[a-b for a,b in zip(X[1][1],X[2][1])],*X[2][1],X[1][0][0],*X[2][0])
 says('variant-answer','{} juice and one water move',X[2][0][0]/2); assert X[2][0][1]/2==1; says('variant-answer','glass b has {} juice and {} water. that',*X[3][1])
+# figures: stirred orders on screen halve evenly; the start figure (8 of 12 levels, variant 8 and 4) can't be measured for the answer
+half=lambda o:(o[len(o)//2:].count('J'),o[len(o)//2:].count('W'))
+X=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'Composition.tsx')).read()
+for o,h in (('WJWWJWWJWWJW',(2,4)),('JWJWJJWJWJ',(3,2)),('WJJWWJJW',(2,2)),('JWJJJJWJ',(3,1))): assert o in X and half(o)==h==half(o[len(o)//2:]+o[:len(o)//2]),o
+assert "'WJWWJWJWJWJ'" in X and ('WJWWJWJWJWJ'.count('J'),'WJWWJWJWJWJ'.count('W'))==L[3][1]
+for r in (F(8,12),F(1,3),F(1)): assert min(C,key=lambda c:abs(c-r))!=key,r
 print('OK')

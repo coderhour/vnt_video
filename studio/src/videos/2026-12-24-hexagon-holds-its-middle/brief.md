@@ -25,3 +25,11 @@ A 1/20: finds only one of the two every-other-corner triangles. C 1/5 = 4/20: no
 No triangle joining hexagon corners, no long diagonal and no bins before sol1-sort. 1/10 as the result and the tick on B only from sol1-sort L9 and L10. No heptagon triangle before variant-answer L4; 2/5 only on L7.
 ## Thumb
 Chip "AMC 8 Practice". Hook "Caught or Missed?" (last word red). Figure: the hexagon with its center dot and three corners marked "?", nothing joined.
+
+## As built (where it differs from the plan above)
+- Source: word-cue helper from 2026-12-21-only-one-triangle; the parent's figure and scenes did not fit, so everything else is new.
+- question: choices are up from the start of the scene, each pulses when read. asked: also shows the question, the choices and the hexagon.
+- sol1-sort L3: the three diagonals in turn, then the 4 third corners for ONE diagonal only (no time for all 12), with "each pair: 4 triangles". L4 is an arrow from the line to the dot. L9 the bins give way to the choice row.
+- sol2: a gap table on the right; L7 switches the figure to an octagon and clears the hexagon's table (its numbers are false for eight corners).
+- Trap picture and chip switch together 8 frames into the line.
+- variant-answer: gap rows stay on the right, two small heptagons on the left from L4. "Turning" is a hard cut from corner to corner, 18 frames each.

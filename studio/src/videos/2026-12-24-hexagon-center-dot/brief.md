@@ -26,3 +26,11 @@ Bank SVG: regular hexagon, radius 330 px, center px (500, 440), corners at 0, 60
 
 ## Thumb
 Hook "Connect Any Three?". The 7 dots and outline; one small ordinary triangle at most, no line through the center, no 32.
+
+## As built (differs from the plan above)
+- Figure center (500, 450), so rings clear the chapter pill; octagon R 305, flat side up. Own Composition: only the look comes from the parent.
+- asked: the two same-shape triangles are corners 1-2-3 and 4-5-6 (without the center): two center triangles on opposite sides would draw a line through the center before the pause.
+- sol1-flat L0-L1: the squashing trio is a free demo on the right, then labelled corner / center / corner. L4: the real (green) triangle runs from "center" to "must".
+- sol2 columns are headed "not used" / "used". Choice row stays on the traps; card and picture switch with the highlighted chip.
+- Fixed cue offsets: question L3 (choices) 0, 34, 78, 122, 169 = speech-segment starts (157 is "or"), because words.json puts "twenty-nine" and "thirty-two" late.
+- Eight `captions` overrides (digits and x signs only); nothing re-voiced.

@@ -13,23 +13,21 @@ Choices in order: A \(\frac{3}{8}\), B \(\frac{5}{12}\), C \(\frac{5}{11}\), D \
 - Line numbers (L1, L2...) are 1-based within a scene. Pause scenes: `<Countdown seconds={5}>`, question still visible.
 - Reveal lines get the one strong motion beat; chime at the END of the line.
 
-## Figure
-Two equal tall glasses, "Glass A" (orange) and "Glass B" (light blue). **Before the pause they stay at the start: 1 cup each, never drawn after a pour**, only numbered arrows A>B, B>A, A>B with "half". So nothing can be measured.
-After the pause each glass is a stack of equal cells (1 cell = 1/8 cup, so 8 cells fill the "1 cup" line and the glass has room for 12). Juice cells orange, water cells blue. Cells move one group at a time; "stirred" mixes their order.
+## Figure (as built)
+Two equal tall glasses with room for 12 parts, "Glass A" (orange) and "Glass B" (light blue). **Before the pause they stay at the start** (`Fig`: 8 of 12 levels; variant 8 and 4), with three numbered straight arrows A>B, B>A, A>B that turn violet with "half" when read out.
+After the pause (`Stage`) each glass is a stack of equal parts; a pour lifts the top half over the rim one part after the other, "stirred" reorders the stack so that both halves hold the same mix (`plan` throws if a stir changes the parts; `verify.py` checks the orders).
 
-## Scenes
-- intro (1): both glasses from frame 0, three curved arrows, "?" over B. No numbers beyond the arrows.
-- question (7): L2 "1 cup juice", "1 cup water". L3-L5 arrows 1, 2, 3 with "half". L6 underline the ask, "?" on B. L7 chips.
-- asked (2): L1 "half of what's there now". L2 `\dfrac{\text{juice in B}}{\text{all of B}} = ?`.
-- try1: countdown.
-- sol1-start (2): L1 `2 x 2 x 2 = 8`, each cup cut in 8. L2 A: 8 juice; B: 8 water.
-- sol1-pours (5): table, columns A (juice, water) and B (juice, water). L1 A 4, 0; B 4, 8. L2 B splits into two equal halves, each 2 juice + 4 water. L3 one half moves; B 2, 4. L4 A 6, 4. L5 A splits, 3 juice + 2 water move.
-- sol1-total (3): L1 `2 + 3 = 5` juice, `4 + 2 = 6` water. L2 `5 + 6 = 11`. L3 big `\dfrac{5}{11}`. Chip C ticks.
-- sol2 (7): two-row table "all parts / juice". L1 total 16 / 8. L2 A 4 / 4, B 12 / 4. L3 6 / 2 moves, A 10 / 6. L4 A 5 / 3. L5 B `16 - 5 = 11`, `8 - 3 = 5`. L6 `\dfrac{5}{11}`. L7 note.
-- traps (6): chips turn red in turn. L1 E `\dfrac{6}{11}` = water cells. L2-L3 A `\dfrac38`: the 3 arriving cells, then the 2 already there. L4-L5 B `\dfrac{5}{12}`: 12 crossed, 11. L6 D `\dfrac12`: 5 and 6 side by side.
-- variant (3) / try2: Glass A "8 oz juice", Glass B "4 oz water", same three arrows. No choices, no later states.
-- variant-answer (5): cells of 1 oz. L1 A 4, 0; B 4, 4. L2 half of B moves; B 2, 2. L3 A 6, 2. L4 A 3, 1; B 5, 3. L5 big `\dfrac58`.
-- recap (3): L1 a glass split into two equal mixed halves. L2 the cup cut in 8. L3 `<SignOff start={at('recap', 2, 0.1)} text="See you at the next puzzle!" />`.
+## Scenes (as built)
+- intro: both glasses from frame 0, the arrows on "three", "?" in B.
+- question / asked / try1: one layout: full question card on top, figure bottom left, A-E chips (3 + 2) in the middle, right slot = "half of what's in the glass right then", then juice in B / all of B, then the countdown.
+- sol1-start: `2 x 2 x 2 = 8`, the cups are cut into 8; counts beside the glasses.
+- sol1-pours: counts "juice / water" beside each glass instead of a table: the working ("4 - 2") when the parts move, the result when it is spoken; violet frame = the half that is poured; "Pour n: half" and an arrow in the middle.
+- sol1-total: Glass B with braces "stayed" / "poured in", 2 + 3 = 5, 4 + 2 = 6, 5 + 6 = 11 parts, 5/11, chip C ticks.
+- sol2: table (rows in all, pour 1-3; columns Glass A, Glass B) with "parts, juice"; the pours run again in two smaller glasses; the plan "all − Glass A = Glass B" under the table, then 5/11 and "easier to count, or to check" there.
+- traps: Glass B at the end, the parts each trap counts are lit; chip, picture and heading switch on the same frame; for 5/12 the glass shows the 12 parts after pour 1, then the 11 at the end; for 1/2 five orange and six blue squares.
+- variant / try2: card, "8 oz juice", "4 oz water", same arrows; no choices, no later states.
+- variant-answer: as sol1-pours, 1 part = 1 oz, big 5/8 in the middle.
+- recap: a stirred glass pours half (same mix in both), 8 > 4 > 2 > 1, sign-off.
 
 ## Traps in one line each
 A 3/8 cup is the juice of the last pour only; B 5/12 uses B's size after pour 1; D 1/2 a guess that stirring evens things out; E 6/11 is the water's share.
@@ -38,4 +36,4 @@ A 3/8 cup is the juice of the last pour only; B 5/12 uses B's size after pour 1;
 5/11 as a result: before sol1-total L3 (choice chip only). Any cell counts or glass states after a pour: not before the pause. 5/8: not before variant-answer L5.
 
 ## Thumb
-Chip "AMC 8 Practice", hook **"What's in Glass B?"**. Figure: the two glasses at the start (one orange, one blue), three curved arrows, "?". No cells, no fractions, no choices.
+Chip "AMC 8 Practice", hook **"What's in Glass B?"**. Figure: the two glasses at the start, three numbered arrows, "?". No parts, no fractions, no choices.

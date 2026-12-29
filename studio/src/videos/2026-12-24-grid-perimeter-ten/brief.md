@@ -33,5 +33,13 @@ Colours by size: 1 × 4 violet #7b61ff, 2 × 3 green #0cc281, 3 × 2 orange, 4 �
 ## Not on screen early
 30: not before the reveal line (choice row excepted). 28: not before the last line of variant-answer. Solution counts and colours: not before the pause.
 
+## As built (differs from the plan above)
+- Slide: the size steps along the top row while "across" is said, then down one row at a time while "down" is said, repeating the whole row of dots
+  (a dot = a counted spot). No running counter: the count box stays empty until the count is said.
+- sol1-sizes L1: a plain rectangle (not on the grid): a dot walks around it, then the two widths and the two heights are coloured. "5 wide × 0 tall ✗".
+- sol2: size chips grey out when they don't fit the current corner; an amber line shows the room left; a red 1 × 4 sticks out one line down.
+- Choice rows: ✓ / ✗ in a badge on the chip's corner, so the row never shifts. Confetti is drawn behind everything. The sign-off starts at "and try".
+- traps: choice row on top, the trap's chip turns red with its picture. L1-L3 share one picture: 1 × 4, 2 × 3 standing, 4 × 1, 3 × 2 lying (5? 8? struck, 8 and 9).
+
 ## Thumb (`Thumb`, ThumbFrame)
 Chip "AMC 8 Practice". Hook: "Spot Them All?" + the plain grid with one magnifier, no perimeter-10 rectangle, no count.

@@ -6,7 +6,7 @@ Choices A-E: 11, 12, 13, 14, 15.
 Global: 1920x1080, stage above y = 860, numbers at 48 px or more, one KaTeX idea per row. Shown == said, line by line.
 Reveal lines get the one strong motion beat + chime at the END of the line. Traps red #ef4343, correct green #21c45d.
 Line numbers are 1-based inside each scene. Pause scenes: PauseCard + Countdown seconds={5}, question still visible.
-Card colors: $10 (= 2) teal #0cc281, $15 (= 3) purple #7b61ff, $25 (= 5) amber #f5a524. A card is a rounded rectangle with its value.
+Card colors: $10 (= 2) teal #0cc281, $15 (= 3) purple #7b61ff, $25 (= 5) amber #f5a524 ($40 = 4 in the variant: blue). A card is a rounded rectangle with its value.
 In the solutions a combination is a row of blocks filling a 20-long track: a 5-block is 5 units wide, a 3-block 3, a 2-block 2 (true scale, after the pause).
 
 ## All 11 combinations (twos, threes, fives)
@@ -27,9 +27,11 @@ pause only ONE example is shown (four $25 cards). No dividing by 5 before sol1-s
   L5 row 2 | 10 | 0, 2 | 2 (4 threes = 12 sticks out in red). L6 rows 3 | 5 | 1 | 1 and 4 | 0 | 0 | 1. Tracks for the current row at the right. L7 sum 4+3+2+1+1 =. L8 11. L9 chip A.
 - sol2: same table, columns "threes | left | fives | ways": 0|20|0,2,4|3; 1|17|1,3|2; 2|14|0,2|2; 3|11|1|1; 4|8|0|1; 5|5|1|1; 6|2|0|1. L6 fills the "threes" and "left" cells of the last four rows, L7 their
   "fives" (1, 0, 1, 0) and "ways" cells. L8 3+2+2+4 = 11.
+  Red = blocks past the full line. L1-L2 of sol2 show "first 3, then 5 and 2" and the even/odd rule at the right; a bracket "4" joins the last four rows.
+  L8: the red row "7 threes: too much" stays until the 11. The even/odd rules stay until L3's first pick. Cases with a sorted card first show its blocks alone with "N left" (also sol1-list L5, variant-answer L4-L5).
 - traps: E card with 5+4+3+2+1 struck, next to 4+3+2+1+1 (L2). B, C, D cards together (L3). L4 a $10+$15 hand and a $15+$10 hand, "1 combination".
 - variant / try2: cards $20, $30, $40, goal $160.
-- variant-answer: table "fours | left | threes | ways": 0|16|0,2,4|3 (6 threes = 18 sticks out in red); 1|12|0,2,4|3; 2|8|0,2|2; 3|4|0|1; 4|0|0|1. L7 sum, L8 10.
+- variant-answer: table "fours | left | threes | ways": 0|16|0,2,4|3 (6 threes = 18 is red); 1|12|0,2,4|3; 2|8|0,2|2; 3|4|0|1; 4|0|0|1. L7 sum, L8 10.
 - recap: L1 two tiles: "divide by the common factor", "biggest card first". L2 SignOff text "Happy counting!".
 
 ## Thumb

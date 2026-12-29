@@ -84,13 +84,14 @@ def geo(A, B, C, H):
     d = math.dist
     assert abs((A[0]-C[0])*(B[0]-C[0]) + (A[1]-C[1])*(B[1]-C[1])) < 0.004 * d(A, C) * d(B, C) and H == (C[0], A[1])
     return d(A, C), d(B, C), d(A, B), d(A, H), d(H, B)
-ac, bc, ab, p, q = geo((120, 760), (770, 760), (400, 438), (400, 760))
+ac, bc, ab, p, q = geo((110, 690), (760, 690), (390, 368), (390, 690))
 for L, px in ((30, ac), (40, bc), (50, ab), (70, ac + bc)):
     assert nearest((q - p) * L / px, CH) == 10, (L, (q - p) * L / px)
-ac, bc, ab, p, q = geo((110, 760), (760, 760), (344, 448), (344, 760))
+ac, bc, ab, p, q = geo((110, 690), (760, 690), (344, 378), (344, 690))
 for x, y in ((ac, 30), (bc, 40), (ab, 50), (p, 18), (q, 32)): assert abs(x / y - 13) < 1e-6
-ac, bc, ab, p, q = geo((120, 760), (770, 760), (354, 448), (354, 760))
+ac, bc, ab, p, q = geo((110, 690), (760, 690), (344, 378), (344, 690))
 for L, px in ((12, ac), (16, ab)): assert abs(q * L / px - 7) > 2
-ac, bc, ab, p, q = geo((120, 760), (760, 760), (480, 442.5), (480, 760))
-assert abs(ac / 12 - 40) < 0.05 and ab == 640 and p == 360 and q == 280
+ac, bc, ab, p, q = geo((110, 690), (760, 690), (475.625, 367.52), (475.625, 690))
+k = 650 / 16
+assert abs(ac / 12 - k) < 0.05 and ab == 16 * k and p == 9 * k and q == 7 * k
 print("ALL CHECKS PASS")
