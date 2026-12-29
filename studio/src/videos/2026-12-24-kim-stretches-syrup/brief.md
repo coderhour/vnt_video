@@ -12,20 +12,20 @@ Choices: A \(5\), B \(8\), C \(10\), D \(15\), E \(20\)
 - Reveal lines get the one strong motion beat and a chime at the end of the line.
 
 ## Figures
-- BARREL (before the pause, OFF-scale): the strong syrup fills 18% of a big barrel's height, so the barrel reads as no choice (asserted in verify.py); empty part "?", tag "not to scale". The water jug and light syrup jug have no liter marks.
+- BARREL (before the pause, OFF-scale): the strong syrup fills 18% of a big barrel's height, so the barrel reads as no choice (asserted in verify.py); empty part "?", tag "not to scale". All jugs are equally full, with no liter marks.
 - SCALE (from sol1-score): a horizontal line at 25. Each liter is a bar standing on it (above) or hanging from it (below): strong +15, light −15, water −25. Bar heights true to scale.
 
-## Scenes
-- intro: BARREL from frame 0, strong syrup poured in, "5 liters", "?" above it.
-- question: card in. L2 strong jug "5 L, 40% sugar"; L3 water tap and light jug "10% sugar", both tagged "any amount"; L4 BARREL tagged "25% sugar, how many liters?"; L5 chips pulse.
-- asked: L1 a 10 by 10 grid with 40 dots coloured; a clear drop "no sugar". L2 strong jug "only 5 L", the other two with "as much as she likes".
-- sol1-score: L1 jugs get score tags. L2 40, 10, 0. L3 SCALE line "average 25". L4 five strong bars, each +15, "5 × 15 = 75 points".
-- sol1-spend: L1 a water bar −25, price tag 25. L2 a light bar −15, price tag 15. L3 water greyed out, light glows. L4 five light bars land one by one, "75 ÷ 15 = 5". L5 "5 + 5 = ?". L6 REVEAL "10 liters", badge C. L7 one strong bar fades and the points shrink, then it comes back.
-- sol2: L1 a batch bar tinted 10%. L2 mark up to 25%, gap "15% of the batch". L3 one strong liter: 40 − 10 = 30, "30% extra". L4 "30% of 5 = 1½ liters". L5 "15% of 10 = 1½". L6 water crossed out, "limit: 10". L7 pill "nothing bigger can work".
-- traps: L1 (B) three water bars of −25 use all 75. L2 "5 + 3 = 8"; a light bar beside a water bar, "15 < 25". L3 (A) only the added jug, "5 added, not the batch". L4 (E) "5 = ¼ of 20" red; L5 "40% of 5 = 2". L6 (D) ten light bars, "10 × 15 = 150". L7 "only 75" ✗.
-- variant: jugs "6 L, 50% juice", "water", "20% juice", target "30% juice". Orange tints, amounts off-scale as in BARREL. try2: pause.
-- variant-answer: L1 SCALE at 30, six bars +20, 120 points. L2 water −30, light −10, water greyed. L3 "120 ÷ 10 = 12". L4 "6 + 12 = ?". L5 REVEAL "18 liters".
-- recap: L1 strong jug emptied, light jug joins; L2 balanced SCALE; L3 SignOff "Happy mixing!".
+## Scenes (as built)
+- intro: Kim's jug pours into BARREL from frame 0; "?" at "far", "5 liters" at "five".
+- question / asked / try1: card, chips and one figure row: strong jug + water jug + light jug → BARREL (25% sugar, not to scale), two label lines each, revealed as spoken in `question`. asked L1 adds a 10 by 10 grid with 40 dots and "no sugar" under water; L2 "only 5 L".
+- sol1-score: L1 jugs with "score ?" cards. L2 40, 10, 0. L3 SCALE, one strong bar above, light and water bars below (no numbers yet). L4 +15, five strong bars, "5 × 15 = 75 points". Side labels "points above 25" / "points below 25" (a point = one percent above or below the target).
+- sol1-spend: price rows (water 25, light 15) beside the SCALE; water greyed at "cheaper"; five light bars, "75 ÷ 15 = 5"; "5 + 5 = ?" → 10, badge "10 L", "Choice C". L7 one strong and one light bar leave, then come back.
+- sol2: batch bar: 10% + hatched 15% up to the 25% mark. One strong liter as a column (10% + 30% extra), then five. "30% of 5 L = 1½ L", "1½ L = 15% of 10 L". Water jug crossed out, "limit: 10 L", "nothing bigger can work".
+- traps: chip row on top; the wrong chip turns red and the picture switches with it. B three water bars, "5 + 3 = 8", "light syrup goes further: 5 L" (text only: a light bar beside the three water bars would overspend the 75 points). A green frame around the whole batch. E Kim's five 1 L cells, then "5 L sugar?" as one of four 5 L blocks, then only two of the five cells are sugar. D ten light bars stacked two deep, the second row turns red at "75".
+  A → E switches 14 frames into L4 and E → D 26 frames into L6, so each last result stays 2 s.
+- variant / try2: same figure row in orange, no choices.
+- variant-answer: SCALE at 30, six bars +20; twelve light bars stacked two under each strong bar (+20 = 2 × −10); "6 + 12 = ?" → 18, badge "18 L".
+- recap: barrel filled by the strong jug, then the light jug; balanced SCALE; SignOff "Happy mixing!".
 
 ## Traps
 - A 5: only the liters added (or only what she starts with). B 8: water only. D 15: no natural slip; ten light liters cost 150 points and she has 75. E 20: takes the five liters as pure sugar.

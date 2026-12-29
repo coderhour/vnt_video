@@ -39,3 +39,13 @@ A 20 = never uses 9 (own story). C 56 = first jump at least 2, second jump only 
 
 ## Thumb
 Hook "Only Big Leaps" Figure: the strip with pawns jumping 1 → 4 → 7. No squeezing, no table.
+
+## As built (where it differs from the plan above)
+- Frogs, arcs and strip are in `parts.tsx` (`Trio`, `Cells`, `Frog`, `Arc`); left green, middle violet, right orange. The digits 1-9 in `asked` L3 light up blue (no place meant).
+- Table columns run left | middle | right | how many (the digits' own order); a small strip above follows the row being read.
+- sol1 L3: a dashed red jump off the strip; tags "no left digit" / "no right digit".
+- sol2 L4 example is 249 -> 237 with the old jumps dashed. sol2 L5: 8 and 9 fold away and cells 1-7 slide to the centre. L6 undoes 135 -> 147.
+- sol2-count L3: five blank digits; one middle digit touches only two of the four jumps.
+- traps: the whole choice row stays on top; chip and picture change together on the choice's number. Choice E is its own scene (`traps-zero`), so 123 stays with D only.
+- Pictures stay a little into the next line where a result came late (sol2 L3-L5, traps L2; variant-answer L1).
+- `FIX` in Composition.tsx: cues re-timed from the audio (cut clips + sound level) in 10 lines where words.json bunched or misplaced the digits.

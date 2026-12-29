@@ -55,4 +55,6 @@ said("variant-answer", f"{w(vp)} divided by ten is {w(12)}"); said("variant-answ
 # the pre-pause barrel: the 5-liter syrup fills this share of its height; no choice may be readable from it
 share = F(18, 100)
 assert min(abs(5 / share - c) for c in CHOICES) > 5
+assert abs(6 / share - 18) > 5  # same share for Omar's 6 liters
+assert 'const SHARE = 0.18' in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Composition.tsx')).read()
 print("answer", biggest(5, 40, 10, 25), "variant", biggest(6, 50, 20, 30))
