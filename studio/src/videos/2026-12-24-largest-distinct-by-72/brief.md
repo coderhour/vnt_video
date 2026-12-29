@@ -36,3 +36,12 @@ A 98568: repeats the 8 · B 98640: passes, but 72 smaller · D 98730: only the 9
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"No Repeats Allowed!"** ("Allowed!" red); figure: five empty tiles with a "divides by 72" tag and loose digits 0-9. No 98-start, no choices.
+
+## As built (differs from the plan above)
+- Fixed cue offsets (words.json bunches these; read from the waveform + whisper): sol1-nine L0 digits 124/148/164, L3 endings 94/136/176/220;
+  sol2 L0 digits 168/187/201/220/236; variant-answer L3 endings 46/87/131/178 (frames from the line start).
+- A digit tray 0-9 sits under the tiles in sol1-nine, sol2 L0, variant and variant-answer: used digits fade, the biggest / smallest left turn violet.
+- An "=" appears only with the last term of its row (no "98765 = 72 x 1371" without the 53). sol2 L1 row: `98765 / 72 -> 1371 times, 53 left over`.
+- Example tiles in `asked`: `_ 4 _ 4 _`. C chip stands alone in sol1-eight (no choice row there); traps show the full row, each trap struck when it fails.
+- Traps use the same two rows (8 test, 9 test) with the working: 760 = 8 x 95, 640 = 8 x 80, 568 = 8 x 71 (all in verify.py).
+- Recap L1 stairs: 98730, 98721, 98712. SignOff starts on "See you" (not 0.4), so the stairs stay up while "first winner" is said.

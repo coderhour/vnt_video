@@ -33,4 +33,16 @@ Counts (rows from the bottom): 1 1 1 1 / 1 3 5 7 / 1 5 13 25 / 1 7 25 63.
 20 = right and up only; 27 = three choices, three times; 64 = 4 × 4 × 4 guessed from the board; 48 = no natural slip, ruled out because every count is odd.
 
 ## Thumb
-Chip "AMC 8 Practice", hook "Count the Trips" (last word red). Figure: the board, king bottom-left with its three arrows, star top-right with "?". No numbers in squares.
+Chip "AMC 8 Practice", hook "Count the Trips" (last word red). Figure: the board, king bottom-left with its three arrows, "?" in the top-right square (no star: the two blurred together at phone size). No numbers in squares.
+
+## As built (where it differs from the plan above)
+- Once numbers go on the board, king and star shrink into the corners of their squares, so 1 and 63 can sit in the middle.
+- intro: the trail stays; "How many different trips?" lands on its words. question: the three moves also get a legend (tile + word).
+- asked: trip tiles under the choices, the king walks trip 1, then trip 2, on the board.
+- sol1-fill: each sum is one row on the right (left + below + diagonal, in the arrow colors); L6 mirror line is broken around the numbers, the right column's numbers slide onto the top row.
+- sol2 L5-L6: "4 × 3 ÷ 2 = 6 orders" stays up until "5 × 6 = 30" replaces it. The diagonal steps through the five spots at fixed offsets 13, 37, 55, 73, 91 (at least 18 frames each): spot 1 is up for "before", spot 3 lands on "between", spot 5 about 11 frames after "after".
+- sol2: "= 20", "= 30", "= 12" stay 70 frames, into the next line. The five tiles of L4 stay until "six orders".
+- asked: the question card keeps its marks, so the text breaks exactly as in the question scene.
+- traps: one card and one highlighted choice at a time; "odd + odd + odd = odd" stays up through the last line, where 48 then 64 are struck out.
+- recap L2: an 8 by 8 chessboard until "See you", then the SignOff.
+- Captions use no-break spaces and word joiners in maths phrases and "bottom-left" / "top-right".

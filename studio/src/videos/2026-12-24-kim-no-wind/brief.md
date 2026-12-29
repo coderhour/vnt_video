@@ -48,3 +48,16 @@ Model (said in `asked` L3): the steady wind adds a fixed speed one way and takes
 
 ## Thumb
 Hook "Push or Fight?". Kim on a bike, wind streaks, tags "20 min →" and "← 30 min". No "24", no "25", no blocks.
+
+## As built (differs from the plan above)
+- `Lanes` figure (question, asked, pause, traps B/D/E, variant): two equal lanes, out on top and back below; the wind always blows right.
+- sol1-blocks L1 first cuts the path into 12 unnumbered parts; the 120 blocks come with L2.
+- Trap bars show 20 min / 30 min on the windy trips; calm trips say "no wind" (no totals); the labels say
+  "25 min each on average" against "each under 25 min", so 25 is seen to be too long. D and E read `48 = 24 + 24`, `50 = 20 + 30`,
+  so the total stays up. A few labels lead their word (trap B "not the times", trap C "faster", sol2 "cancel out", recap) to stay up 2 s.
+- Variant number line is 0 to 4 and shows from L2; marks 3, 1, 2 land as spoken.
+- Fixed offsets where words.json bunches words (read from the waveform): traps L5 (24 at 118, plus at 138, 24 at 146), traps L6 (20 at 104,
+  plus at 122, 30 at 129; its chip leads at 124), sol1-middle L1 "six" -5, L3 "five" +9, L5 "A" +10, sol2 L6 "twenty-four" +6,
+  traps L3 "Average" -8, question L5 "fifty" +4.
+- Caption overrides keep a number and its unit on one line (no-break space) and write "between 1 and 3", "just 1 block" in digits.
+- Recap shows both rides, each with an own-speed arrow and an equal wind arrow (220 : 100 px as in `asked`), the wind blowing right in both.

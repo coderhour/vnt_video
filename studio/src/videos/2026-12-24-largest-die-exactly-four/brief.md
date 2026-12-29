@@ -28,5 +28,14 @@ A 4x4x4 block of small cubes (every die 4 or less) with the 3x3x3 block (every d
 - variant: three dice, arrow to the smallest, "exactly 2?".
 - variant-answer: L1 a die with face 1 struck. L2 "5 × 5 × 5 = 125". L3 "4 × 4 × 4 = 64" (faces 3-6). L4 "125 − 64 = 61". L5 61/216.
 - recap: L1 "4 or less, minus 3 or less". L2 "up to it − below it". L3 `<SignOff text="Watch the biggest one!">`.
+## As built (differences from the plan above)
+- Slides: the 3x3x3 block slides out to the right (along one axis and slightly up), it never crosses a wall. One small cube = one roll (label on screen).
+- sol1-atmost L1-L2: three rows of six faces, one per die; 5 and 6 struck in every row. The block then builds row, layer, cube on "four times four times four".
+- sol2 L1 opens on the green shell "37 good rolls"; the tip (L7) is eight "?" dice with "4 or less − 3 or less".
+- traps: choice row on top all the time (current one red) with "We want: at least one 4, nothing higher". D shows the 4x4x4 block with the red block still inside.
+- variant: "?" dice only, the small one ringed. variant-answer reuses the block at 5x5x5 / 4x4x4 (shell of 61).
+- recap: shell = 4 or less − 3 or less; the sign-off starts on "watch" (L3), so "below it" keeps its 2 s.
+- Cue fixes: words.json is 5-20 frames early on some words (mostly the 2nd and 3rd factor of "four times four times four"); the frames heard in the cut clips are in `HEARD` in the code, which throws if a line changes.
+- Confetti is clipped to the empty corner right of the answer (x > 1200, y > 585), never between the digits.
 ## Thumb
 Hook "Crown the Top Die" (Top in red). Three dice showing 2, 4, 3 and a crown floating above. No cube block, no fraction.

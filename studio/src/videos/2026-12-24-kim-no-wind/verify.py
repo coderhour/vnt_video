@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../../../.claude/skills/math-explainer/scripts'))
 import tts
 N = json.load(open(os.path.join(HERE, 'narration.json')))
-CAP = {s['id']: [N.get('captions', {}).get(t) or tts.caption(t, True) for t in s['lines']] for s in N['scenes']}
+CAP = {s['id']: [(N.get('captions', {}).get(t) or tts.caption(t, True)).replace('\u00a0', ' ').replace('\u2060', '') for t in s['lines']] for s in N['scenes']}
 def said(scene, *parts):
     """Every part (built from computed values) is spoken in this scene."""
     text = ' '.join(CAP[scene])
@@ -49,6 +49,9 @@ P2, Q2, M = 12, 36, 36
 v = calm(P2, Q2); a2, c2 = F(M, P2), F(M, Q2)
 assert v == 18 and (a2, c2) == (3, 1) and M / ((a2 + c2) / 2) == v and not {v, P2, Q2} & {*CH, P, Q}
 said('variant', f'in {P2} minutes', f'in {Q2} minutes')
-said('variant-answer', f'{P2} and {Q2} both go into {M}', f'{M} over {P2} is {a2}', f'{M} over {Q2} is just one block', f'between one and {a2} is {(a2+c2)/2}', f'{M} blocks at {(a2+c2)/2} per minute', f'{v} minutes!')
+said('variant-answer', f'{P2} and {Q2} both go into {M}', f'{M} over {P2} is {a2}', f'{M} over {Q2} is just {c2} block', f'between {c2} and {a2} is {(a2+c2)/2}', f'{M} blocks at {(a2+c2)/2} per minute', f'{v} minutes!')
 unsaid(18, ['variant', 'try2'])
+# figures before the pause: the only drawn speeds are the schematic arrows (own 220 px, wind 100 px) in `asked`; read as a ruler they miss 24 by more than 5 minutes
+for est in (F(P * (220 + 100), 220), F(Q * (220 - 100), 220)):
+    assert abs(est - ans) > 5, ('ruler', est)
 print('OK', ans, v)

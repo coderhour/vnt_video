@@ -26,11 +26,12 @@ assert max(n for n in range(10000, 100000) if dist(n) and n % 8 == 0) == 98760  
 assert max(n for n in range(10000, 100000) if dist(n) and n % 9 == 0) == 98730   # nine test only
 assert 98640 in A and 98712 - 98640 == 72
 assert 98568 % 72 == 0 and str(98568).count("8") == 2
+assert 760 == 8 * 95 and 640 == 8 * 80 and 568 == 8 * 71 and (ds(98640), ds(98568)) == (27, 36)   # trap rows on screen
 # variant: the smallest
 assert min(A) == 10296
 rest = [d for d in range(10) if d not in (1, 0, 2)]
 sums = [x + y for x in rest for y in rest if x != y]
 assert (min(sums), max(sums)) == (3 + 4, 9 + 8) and [t for t in range(3 + 7, 3 + 17 + 1) if t % 9 == 0] == [18]
 assert [f"{x}{y}" for x in rest for y in rest if x != y and x + y == 15] == ["69", "78", "87", "96"]
-assert 269 % 2 and 287 % 2 and 278 % 8 == 6 and 296 == 8 * 37
+assert 269 % 2 and 287 % 2 and 278 == 8 * 34 + 6 and 296 == 8 * 37
 print("answer 98712 (C), variant 10296")
