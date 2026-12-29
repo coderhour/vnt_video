@@ -39,3 +39,12 @@ Empty slots are dashed. The trays (with six slots) must not appear before sol1-r
 
 ## Thumb (`Thumb`, ThumbFrame)
 Chip "AMC 8 Practice". Hook: "Find the Missing k" + `2^5 · 3^4 · 5^3 · ?` in coloured blocks. No trays, no six, no choices.
+
+## As built (where it differs from the plan above)
+- Written fresh (no parent, no sibling copied). Cues come from words.json `w()`; bunched spoken numbers use the voiced stretches (`:segs`) via `seg()`.
+- The loose blocks (5 twos, 4 threes, 3 fives) are the figure of `asked` L1/L3, try1 and try2; blocks k adds in `asked` L3 are "?" blocks.
+- sol1-rule L1-L2: `400 = 2^4 · 5^2` and `1000 = 2^3 · 5^3` as blocks in two / three equal sets. L4: number line 0-12, dots mark even / multiple of 3.
+- sol2: the trays stacked, so one column = 2 · 3 · 5 = 30; columns grouped 3 + 3 (30^3 each), then in pairs (900 each). L6: two bars, target over product × k.
+- traps: the picture and the red chip switch in one cut, when the choice's number is spoken. E and B: the 7th block has a red outline outside the tray.
+- variant-answer L6: `(2 × 2 × 3)^6` stands between `2^{12} · 3^6` and `12^6`.
+- After review: windows that replace each other cut straight over (no cross-fade). variant-answer L1-L2 show "every exponent: a multiple of 6", then "7 is past 6 / next multiple of 6: 12". Captions say "2 to the 5th", not 2⁵ (the ⁴-⁷ glyphs are thin in the caption font).

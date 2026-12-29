@@ -29,7 +29,7 @@ Sibling: 2026-12-24-circle-in-legs-20-21. The bank has no figure. Level badge "A
   :3 the other three pieces form an equal second row, `2 x 18`, empty box; :4 box fills with 36, D ticks green, chime at line end; :5 the x and y labels fade to "?".
 - sol2:0 `15 = 3 x 5`; :1 small 3-4-5 triangle grows three times as big: 9, 12, 15; :2 circle of radius 3 in the corner, `9 - 3 = 6`, `12 - 3 = 9`;
   :3 leftovers swing onto the long side, `6 + 9 = 15`, tick; :4 `9 + 12 + 15 = 36`; :5 tag "same perimeter for every fit"; :6 pill "Looks like a triangle you know? Try it".
-- traps:0 card C, one green piece missing, `30 + 3 = 33`; :1 card B, both missing, `2 x 15 = 30`; :2 card A, one row of pieces, `3 + 15 = 18`;
+- traps:0 card C, one green piece missing, `2 x 15 + 3 = 33`; :1 card B, both missing, `2 x 15 = 30`; :2 card A, one row of pieces, `3 + 15 = 18`;
   :3 card E, all four square sides red, `30 + 12 = 42`; :4 the two radii inside fade out.
 - variant:0 off-scale figure with 50; :1 circle with 10, "?". No choices. try2:0 pause card.
 - variant-answer:0 10 on both corner pieces, `x + y = 50`; :1 `10 + 50 = 60`, `2 x 60`, empty box; :2 `120`, chime; :3 30, 40, 50 on the sides, `30 + 40 + 50 = 120`.
@@ -38,4 +38,14 @@ Sibling: 2026-12-24-circle-in-legs-20-21. The bank has no figure. Level badge "A
 ## Traps
 - C: one radius on the legs instead of two. - B (no note): square corner forgotten. - A (no note): one piece per corner, half the trip. - E (no note): all four sides of the little square, 30 + 12.
 
-**Thumb:** chip "AMC 8 Practice", hook "Two Sides Missing" (last word red), the off-scale figure with 15, 3 and "?" on both legs. No touch points, no answer.
+**Thumb:** chip "AMC 8 Practice", hook "Both Legs Missing" (last word red), the off-scale figure with 15, 3 and "?" on both legs. No touch points, no answer.
+
+## As built (differs from the plan above)
+- To-scale figure is 40 px higher: square corner (200,760), top (200,310), right (800,760), center (350,610); touch points (200,610), (350,760), (440,490).
+- Question card and all five chips are up from the start of `question`; the chips pulse one by one on question:3. Asked, pause and question keep the choices and the figure.
+- sol1-pieces:3 folds the lower half of the right corner's kite over the dashed mirror line. sol1-add: copies of the pieces fly into two bar rows. No confetti.
+- traps: choice row on top, the trap chip turns red with its picture and is struck; C ends on "Each leg has its own 3" (narration reworded).
+- variant-answer uses the same to-scale figure (15 px per unit) with one bar row. SignOff starts on "happy".
+- Reworded for the voice check: recap:2 "When some lengths are missing..."; traps:0 reworded because "one piece of three" reads two ways.
+- words.json is up to 14 frames off on some numbers; the fixed offsets, read from the waveform, are in `SHIFT` in Composition.tsx (recheck them if a line is re-voiced).
+- sol2:1: the small triangle grows on "times as big", so its 3, 4, 5 stay up >= 2 s.

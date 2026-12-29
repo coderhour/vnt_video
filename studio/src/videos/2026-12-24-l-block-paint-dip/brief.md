@@ -39,3 +39,13 @@ Flat "map" = the same L as five 110 px squares. Squares: T (top), U (under it), 
 
 ## Thumb (`Thumb`, ThumbFrame)
 Chip "AMC 8 Practice". Hook: "Paint Bath!" + the solid half dipped in violet paint, no numbers on cubes, no map.
+
+## As built (where it differs from the plan above)
+- Slices are pulled 3.2 cubes apart so every slice shows its whole L; glued faces are white, painted ones violet. Slice names sit at the lower left.
+- question L3 also labels "5 squares"; asked shows the full question card, the choices, the solid and two cubes pulled apart (white = glued face).
+- sol1-ends: the map shows 3+1 / 2+1 on "one more", then 4 on "four" and 3 on "to three".
+- sol2: a grey note "painted faces you can't see count too" explains the 3 on cubes that show one coloured face. The rods are laid out like the L itself; no separate "2" labels, the text rows say "2 cubes count".
+- traps: one stage instead of four cards: choice row on top (current trap red, x), the four flat slices below; violet = what the trap counts, amber = missed, red = wrong, green = right.
+- variant-answer: the map of the new L plus six small slices (front, 4 middle, back).
+- Thumb: hook "Why White Inside?" (no title word); the painted solid on a pale violet card with the front foot-end cube slid out, so two glued white faces show. No water, no slices (that is Solution 1).
+- Captions: no-break spaces keep numbers with their words (narration.json `captions`), nothing re-voiced.

@@ -72,12 +72,12 @@ check_spoken({
     "question": [[], [L], [f], [], C],
     "asked": [[L], []],
     "sol1-start": [[], [L, f], [L * L, f * f, t * t], [t, t, t * t, t]],
-    "sol1-eq": [[f, t], [L, 2, L * L], [f, f * f, 2 * f], [t, t * t, 2 * t]],
+    "sol1-eq": [[f, t], [L, L * L], [f, f * f, 2 * f], [t, t * t, 2 * t]],
     "sol1-solve": [[f * f, t * t, L * L], [2, 2 * t - 2 * f], [2, 2 * t - 2 * f], [2, 2 * t - 2 * f], [d]],
-    "sol2": [[2, f, t], [S], [L * L], [], [L * L, f, t], [t, f], [t, f, t - f], []],
+    "sol2": [[f, t], [S], [L * L], [], [L * L, f, t], [t, f], [t, f, t - f], []],
     "traps": [[A, CC, A, t - A], [foot4, t - A, L * L, foot4, foot4 - f, A], [B], [E, f + E], []],
     "variant": [[VL, vf], []],
-    "variant-answer": [[VL, VL * VL, vf, vf * vf], [vt * vt, vt], [vt, 2], [vf, vt, vf], [v]],
-    "recap": [[], [2], []],
+    "variant-answer": [[VL, VL * VL, vf, vf * vf], [vt * vt, vt], [vt], [vf, vt, vf], [v]],
+    "recap": [[], [], []],
 })
 print("ok: answer", d, "variant", v)

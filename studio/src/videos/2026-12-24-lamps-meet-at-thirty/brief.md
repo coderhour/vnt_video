@@ -29,3 +29,13 @@ A 6 = only pairs with 30 · B 9 = those 6 plus the 3 pairs with product 30 · D 
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"When Do They Sync?"** (last word red). Two lamps, one timeline, dots at 0 and 30 only. No pairs, no divisors, no count.
+
+## As built (where it differs from the plan above)
+- Helpers from `2026-12-24-three-lights-blink-pairs` (its review.md was read), not the parent. Lamp a blue, lamp b amber; numbers that play a / b keep those colours; the letters a, b in text are violet.
+- sol1-rest: from L5 the choice row replaces the divisor tiles and the sum replaces the slots; both pair lists stay up.
+- sol2 L4: Venn shows (2, 15), then (15, 2) after "orders"; (1, 30) on its words. sol2 L1: words.json bunches "three, and five" (91-95); fixed offsets 72 / 86 / 99 for 2, 3, 5, read off the waveform.
+- traps: the choice row stays on top, the current wrong choice is red. Trap D's picture and chip start on the word "D", so trap B's circled 2 stays up 2 s.
+- sol1-divisors L3-L5: the lamps stay on the right (a, b, dots at 0 and 30) and turn into 2 s and 5 s. Holds 1.1 s in sol1-divisors and traps, so "meet at 10" (on "ten") and "= 12" (on "early") stay up 2 s.
+- sol1-thirty L1: "b brings all three primes" until the first pair. variant-answer L1: wide timeline until "b is twelve".
+- recap L1: 6 and 10 on the timeline, `30 / 6 = 5`, `30 / 10 = 3`, then the slots fill.
+- Captions: non-breaking spaces keep number lists on one line.

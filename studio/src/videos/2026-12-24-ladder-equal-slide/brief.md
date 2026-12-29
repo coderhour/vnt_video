@@ -13,7 +13,7 @@ Choices: (A) 4, (B) 7, (C) 8, (D) 17, (E) 24.
 Wall vertical on the left, ground horizontal, right angle where they meet; ladder a violet line `#7b61ff`, foot dot and top dot green `#0cc281`.
 - OFF-scale (intro … try1): foot 300 px out, top 540 px up. Down-arrow at the top and right-arrow at the foot, both 90 px, both labelled "?" in the same color.
   Labels only 25 (ladder) and 7 (ground), grey tag "Not drawn to scale". verify.py checks no ruler lands nearest 17.
-- TRUE scale (from sol1-start L1), 24 px = 1 ft: start foot 168 px out, top 576 px up; end foot 576 out, top 168 up.
+- TRUE scale (from sol1-start L1), 23 px = 1 ft: start foot 161 px out, top 552 px up; end foot 552 out, top 161 up.
 - Moving ladder: keep the ladder's length fixed (foot = sqrt(25² − top²)). In between, the two slides are NOT equal: they match only at the end.
   So show no running slide numbers during the move.
 - Variant: OFF-scale until variant-answer L1: foot 330 px, top 520 px, arrows 80 px; then true shape (12, 35, 37) at 16 px = 1 ft.
@@ -40,3 +40,11 @@ A 4 / C 8: top 4 down forces foot 8 out (20–15–25), not equal. B 7: the foot
 ## Thumb
 Chip "AMC 8 Practice", hook **"Same Slide Twice?"**: off-scale ladder with two matching "?" arrows, labels 25 and 7. No 24, no 17, no end position.
 Title pick: names the object and the question; the hook adds the odd "same distance" fact.
+
+## As built (differences from the plan above)
+- True scale is 23 px = 1 ft (keeps the wall clear of the chapter pill). Wall side orange, ground side blue, slide d green.
+- sol1-eq, sol1-solve and recap L1: the true end position (ladder of fixed length, two equal d arrows, dashed start ladder), no numbers on the end sides. This replaces the "never before sol2 L5" rule: a sketch made the ladder look shorter.
+- sol1-eq: under each expansion the middle step (7d + 7d = 14d, −24d − 24d = −48d); no area box.
+- sol1-solve: the two expansions add in columns; 625 is struck on both sides.
+- sol2: two bars that always total 31 show 15|16, 11|20, 7|24, then swap to 24|7 with the ladder.
+- traps E: the ladder ends flat on the ground at 25, a red measure shows 31.

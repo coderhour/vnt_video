@@ -45,3 +45,15 @@ These are "what you'd get if" stories (the bank has no choice notes).
 
 ## Thumb
 Hook "Stops at 2?" Figure: k/40 = 0.▢▢ with a red stop sign after the second slot. No 10, no board, no even/odd hint.
+
+## As built (differs from the plan above)
+- Blue #3c83f6 = whole hundredths / blocks of 4 / "+4"; amber = +0.025, +0.1, the repeating tail, and the tiles tried in trap A.
+- intro, question, asked, try1 also show the 40 tiles (rows of 20 or 10, so no 4-column hint).
+- sol1-blocks L1: row 2 shows its repeated tail with an empty tenths slot (0.▢25); the tenths digit fills in when L2 says it.
+- sol1-blocks L3-L5 use the whole board (k only); green column on "one winner".
+- Traps: chip, tiles and story switch together on the choice's letter ("B", "D", "E"). To keep the last picture up 2 s, B's 10/40 and 30/40
+  come with "one fourth" / "three fourths" (the tiles pulse on "ten" / "thirty") and D's strike comes with the last "zero" of 0.50.
+- Traps B and D say where the count comes from: "10 right ones but 2 missed", "10 right ones plus 2 more"; E: "16 fractions that can't be simplified".
+- variant / try2: k/200 = 0.▢▢ with a "?" stop sign. variant-answer: a 10 x 10 board of k.
+- recap L1 leaves "= 10" out (20 − 10, too soon).
+- Thumb hook is "Does 0.50 Count?" (trap D's question): "Stops at 2?" repeats the title's words. The equation is on one line, stop sign under the slots.
