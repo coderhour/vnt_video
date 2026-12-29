@@ -300,7 +300,7 @@ const Rows: SceneComponent = ({ scene }) => {
   const four = l1('four'), five = l1('five'), six = l1('six'), back = l1('backwards');
   const ten = wf(scene, 1, 'ten');
   const L3 = at(scene, 2), L4 = at(scene, 3), L5 = at(scene, 4);
-  const w = (i: number, p: string, sk = 0, off = 0) => wf(scene, i, p, sk, off);
+  const w = (i: number, p: string, sk = 0, off = 0, nth = 0) => wf(scene, i, p, sk, off, nth);
   return (
     <>
       <Run x={X0} y={250} tiles={[4, 5, 6]} color={VIO} starts={[four, five, six + 6]} gap={GAPT} />
@@ -321,8 +321,8 @@ const Rows: SceneComponent = ({ scene }) => {
       <EqSplit x={RX0 + 30} y={190} size={56} parts={[[T`\text{count} \times`, w(2, 'count')], [T`(\text{first} + \text{last})`, w(2, 'first')], [T`= 2 \times \text{total}`, w(2, 'twice')]]} gap={10} />
       <EqSplit x={RX0 + 30} y={270} size={56} parts={[[T`\text{first} + \text{last}`, w(3, 'first')], [T`= 2 \times \text{first}`, w(3, 'twice')]]} gap={10} />
       <EqSplit x={RX0 + 330} y={345} size={56} parts={[[T`+ (\text{count} - 1)`, w(3, 'plus', 0, 0, 1)]]} gap={10} />
-      <Label x={RX0 + 30} y={440} center={false} size={48} start={w(3, 'odd')}>count {VS(3)} (odd) → ends {GS(10)} (even)</Label>
-      <Label x={RX0 + 30} y={505} center={false} size={48} start={w(3, 'even')}>count {GS(2)} (even) → ends {VS(15)} (odd)</Label>
+      <Label x={RX0 + 30} y={440} center={false} size={48} start={w(3, 'odd')}>count {VS(3)} (odd) → first + last = {GS(10)} (even)</Label>
+      <Label x={RX0 + 30} y={505} center={false} size={48} start={w(3, 'even')}>count {GS(2)} (even) → first + last = {VS(15)} (odd)</Label>
       <Run x={RX0 + 30} y={570} tiles={[7, 8]} color={TEAL} ts={64} starts={[w(3, 'even', 0, 6), w(3, 'even', 0, 12)]} />
       <EqSplit x={RX0 + 30} y={665} size={56} parts={[[T`\text{first} + \text{last}`, w(4, 'first')], [T`\ge \text{count} + 1`, w(4, 'at')]]} gap={10} />
       <Chip x={RX0 + 30} y={750} start={w(4, 'smaller')} color={GRN} size={48}>count = the SMALLER factor</Chip>
