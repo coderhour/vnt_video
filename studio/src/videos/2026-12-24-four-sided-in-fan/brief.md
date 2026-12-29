@@ -33,5 +33,11 @@ Colours after the pause: slanted lines purple `#7b61ff`, flat lines green `#0cc2
 - variant-answer: L1 "4 flat, 5 slanted". L2 "3 + 2 + 1 = 6". L3 "4 + 3 + 2 + 1 = 10". L4 "6 × 10". L5 "= 60"; chime at line end.
 - recap: L1 card "Pick the lines, multiply the choices". L2 SignOff "Catch you next time!".
 
+## As built (where it differs)
+- asked: the question card and choices stay up; the rule chip sits under them, the glue icon under the figure.
+- sol1-lines L5: the middle slanted line shrinks into the top corner. sol1-count: the three chips read top / middle / bottom; arcs hang under the bottom side.
+- sol2 L2: a bigger triangle, then a 5-sided shape. traps L6: three green arcs on the left side instead of chips.
+- variant-answer: green arcs (flat pairs) and purple arcs (slanted pairs). Figure at s 0.6, x 90-810.
+
 ## Thumb
 Chip "AMC 8 Practice", hook "Did You Get Them All?" (last word red). Figure: main figure, plain dark lines, no filled shape, no number.

@@ -51,4 +51,7 @@ assert left(12, 3, F(3, 2)) == 6 and left(12, 4, F(3, 2)) == F(15, 2); said("tra
 assert when(5, 4) == 200
 said("variant", 1, 5, 4); said("variant-answer", 0, 20, 20 // 5, 20 // 4); assert left(20, 4, 4) == 0; said("variant-answer", 1, 4, 3, left(20, 5, 3), left(20, 4, 3)); said("variant-answer", 2, 5, 10, 8, apart(20, 5, 4, 3))
 c2 = apart(20, 5, 4, 0) - apart(20, 5, 4, 1); said("variant-answer", 3, 10, 4, c2); assert F(2, c2) * 60 == 20; said("variant-answer", 4, 2, c2, 20, 3, 20); said("variant-answer", 5, 200)
+# before the pause: two full candles, plus one unnamed demo candle (three equal bites); read as either candle, it must not point at the answer
+gone = 3 * F(re.search(r"BITE = ([\d.]+)", open(HERE + "/Composition.tsx").read()).group(1)) / 12
+for h in (4, 3): assert min(CH, key=lambda c: abs(c - gone * h * 60)) != ANS
 print("ok", ANS)

@@ -22,4 +22,6 @@ assert 11-10==12-11==1
 # variant
 W=solve(20,18,21,24); assert W==[(9,36,12)] and 3*8==24
 g=[36,12]+[(180-48)//7]*7; g[2]+=180-sum(g); assert sum(g)==180 and min(g)>0 and (180-36)/8==18 and (180-12)/8==21
+# before the reveals the crowd (Composition.tsx Crowd) and the bars show 4 items, the last one fading: no choice, no 'others' count
+assert 4 not in CH+[o,8,9]
 print('OK',A,W)

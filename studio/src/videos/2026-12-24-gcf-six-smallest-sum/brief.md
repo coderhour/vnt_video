@@ -33,3 +33,12 @@ A 36 only the bigger number | C 78 the pair 18, 60 | D 102 the pair 12, 90 | E 1
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"How Low Can It Go?"**. Figure: two "?" tiles with a plus between them, chips "GCF 6" and "LCM 180". No pairs, no sums.
+
+## As built (where it differs from the plan above)
+- **asked**: the figure is "? + ?" (always up) plus three blank bars, not to scale (`BLANK`, checked in `verify.py`).
+- **sol1-split**: the blocks stay up all scene; L2 writes "has a 2" beside x and y, then `6 x 2 = 12`, "bigger than 6"; the LCM is a row of tiles whose dots appear on L4.
+- **sol1-sums**: L3 bars (26 px per unit) grow as each sum is spoken; the choice row is up all scene.
+- **sol2**: L0 chip "6xy is the LCM"; L5-L7 share one number line.
+- **traps**: four full-width rows on one scale (8 px per unit), so A, C, D, E are already sorted; the struck part is the choice value, never an equation.
+- **variant-answer**: struck splits left, survivors 4|9 and 1|36 with bars right, then the 40|90 bar.
+- **sol2** L3: the line under each rectangle is its true perimeter. Confetti (`Burst`) is behind the text and lasts 1 s.

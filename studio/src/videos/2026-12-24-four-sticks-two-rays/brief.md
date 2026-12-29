@@ -38,3 +38,11 @@ A 36 = angle BCA (with the ray, not stick CD). B 54 = a base angle of BCD. D 90 
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "How Wide Is C?" with F1, 18° labelled, ticks, red "?" at C. The parent's thumb hook (five sticks) is not ours.
+
+## As built (where it differs from the plan above)
+- Own Composition (helpers rewritten, word cues from words.json); the parent's five-stick code is not carried over.
+- Colours: 18°/25° green, 36°/50° blue, 54°/75° amber (each pair of equal base angles shares a colour), 144° and 108° grey, x purple, the answer #21c45d.
+- x sits inside angle BCD before the pause, and beside stick CD (with a leader line) from Solution 1 on.
+- sol2-chain L4 reads "And since B C equals C D, angle C D B is fifty-four too." ("Stick B C" was misheard as "See, BC").
+- variant-answer: the 75° at B appears with L2; 25 → 50 → 75 is also a row of chips. Recap: the same row with 18, 36, 54, then sketch / label / climb.
+- Review: the `asked` scene keeps the three triangle names up, with a one-line goal below; triangle BCD is tinted from sol2-chain L4 on.

@@ -31,3 +31,13 @@ A 10 = 40 − 30, percents of different wholes (L1-2). B 15: gives 32% (L3). D 3
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Who Walked In?"** (red "In?"). Figure: a group with some glasses icons and a "+ ?" tab of boys. No 24, no 80, no 20.
+
+## As built (where it differs from the plan above)
+- Colours: girls pink, boys blue, with glasses purple, hats orange. Glasses / lock / kid icons are drawn in `Composition.tsx`.
+- intro: 7 kids and 3 boys walking in (illustration only, no numbers), "% ↓" chip, "+ ? boys".
+- question / asked: five cells in a row (girls 30%, boys 60%, all 60 kids 40%, dashed "+ ? boys, no glasses" → new group 30%); try1 has them as one row of pills.
+- sol1-same L3: 60 dots in ten columns of 6 (one column = 10%). sol1-group: the same 24 dots regroup into three columns of 8, then ten columns = 80; the last 20 turn blue on "Twenty!".
+- extra: the "12 + 12 = 24 ✓" check stays until "there" in L5, then the two tags.
+- traps: four cards (A, B, D, E); only the wrong "N boys" is struck, never the true equation.
+- answers: "= ?" swaps in place; chip C gets a corner ✓ badge; confetti bursts lower left.
+- recap: sign-off starts on "dinner" in L3.

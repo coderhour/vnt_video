@@ -29,4 +29,12 @@ assert pv == [(10, 360), (40, 90)] and min(map(sum, pv)) == 130 and 4 + 9 == 13
 # solution 2: the pair found from the product really fits both clues; x and y both even gives 12 in both
 assert math.gcd(30, 36) == 6 and math.lcm(30, 36) == 180
 assert all((6*x) % 12 == 0 == (6*y) % 12 for x in range(2, 40, 2) for y in range(2, 40, 2))
+# blank bars in the `asked` scene are off-scale: no bar (or part), read against a clue as a ruler or against another bar, points to the answer
+src = open(__file__.replace("verify.py", "Composition.tsx")).read()
+B = json.loads(re.search(r"const BLANK = (\[\[.*?\]\]);", src)[1])
+assert len(B) == 3 and min(map(sum, B)) == sum(B[2])
+def near_pair(p, q): return min(abs(p/q - a/b) for a, b in P) < 0.02
+assert not any(near_pair(p, q) for p, q in B)
+L = sorted(map(sum, B))
+assert all(min(CH, key=lambda c: abs(c - 180 * L[0] / x)) != ANS for x in L[1:])
 print("OK: 66 (index 1), variant 130")

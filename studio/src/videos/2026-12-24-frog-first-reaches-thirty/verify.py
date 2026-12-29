@@ -59,4 +59,14 @@ assert vans == 48 == 2 * 24 and L.count(-24) == 1 and vans not in choices
 say(f"{vans} jumps!")
 say(f"And jump {vans - 1}? It lands on plus {L[vans - 1]}.")
 
+# figures before a pause are off-scale: reading the flag's spot (or 2x, 2x - 1) off the picture never gets near the answer
+SRC = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "Composition.tsx")).read()
+figs = re.findall(r"const F_(?!TH)\w+: Cfg = \{ cx: (\d+), y: \d+, ppu: (\d+),.*?far: \{ v: (-?\d+), x: (\d+) \}", SRC)
+assert len(figs) == 5
+for cx, ppu, v, x in figs:
+    r = abs(int(x) - int(cx)) / int(ppu)
+    target = ans if v == "30" else vans
+    for k in (r, 2 * r, 2 * r - 1):
+        assert abs(k - target) > 10 and min(choices, key=lambda c: abs(c - k)) != ans, (cx, v, k)
+
 print("answer", ans, "(choice", "ABCDE"[q["correct_index"]] + ")", "variant", vans, "- all checks pass")

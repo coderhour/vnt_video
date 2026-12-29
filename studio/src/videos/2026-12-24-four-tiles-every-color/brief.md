@@ -31,6 +31,12 @@ Row of rounded square tiles (≈ 150 px, small gaps), colors red #ef4343, white 
 - **variant-answer** L1 `3 × 2 × 2 × 2 × 2 = 48`. L2 first two tiles filled, last three locked. L3 `3 × 2 = 6`. L4 `48 − 6 = ?`. L5 42.
 - **recap** L1 two chips: "count all that fit" then "take away those missing a color". L2 SignOff "See you next time!".
 
+## As built (differs from the plan above)
+- Twins = violet star tiles; red marks (X) sit on the touching pair.
+- **sol1-bad** L1 also shows all 24 rows (one column per first two tiles, the row that takes turns on top). L3-L4 one RWRW row stays for turns, badges, locks. L6-L7 the 24 rows again, top six struck.
+- **variant-answer** L3-L5 the six five-tile rows stay on screen above `3 × 2 = 6` and `48 − 6`.
+- Panels switch a few words into the next line where a result was said last, so it stays about 2 s. The trap card always lights on its own number's word.
+
 ## Traps
 24 = forgot "all three colors" (bank note) · 81 = neighbors may match (bank note) · 36 = all three colors, touching allowed · 48 = one factor of 2 too many.
 

@@ -17,17 +17,17 @@ Piece coordinates (u along AB, v along AD, sides 0 to 3): A (0,0), B (3,0), C (3
 **Before the pause (intro, question, asked, try1, Thumb): OFF-scale**, points at 1/5 of each side (reads 30.6, nearest choice 30, not 25), grey "not to scale" note, no tick marks, no grid.
 At sol1 L1 the points slide to the true thirds and the note goes.
 
-## Scenes (lines 1-based)
-- **intro**: parallelogram, four dots drop onto the sides one by one, segments join them, the inside fills green. No numbers.
-- **question**: card and figure. L2 "area 45". L3 dots E, F, G, H pulse in order. L4 and L5 highlight each short part as it is said. L6 EFGH pulses. L7 chips.
-- **asked**: L1 arrows run around the outline, one short part per side. L2 EFGH glows, the four corners dim.
-- **sol1**: L1 tick marks at thirds. L2 grid lines, 9 pieces. L3 45 ÷ 9 = 5, a 5 in each piece. L4 AE "1 part". L5 DH "1 part", AH "2 parts".
-- **sol1b**: L1 purple box u 0 to 1, v 0 to 2. L2 EH splits it, corner AEH red, "half of 2 pieces = 1 piece = 5". L3 the other three boxes flash: B u 1 to 3, v 0 to 1; C u 2 to 3, v 1 to 3; D u 0 to 2, v 2 to 3. L4 5 in each corner, 4 × 5 = 20. L5 45 − 20 = (empty slot). L6 25, tick.
-- **sol2**: L1 fresh grid. L2 four boxes in four tints, "8 of 9". L3 middle piece (u 1 to 2, v 1 to 2) green. L4 each box: outer half grey, inner half green. L5 counter 1, 2, 3, 4, then 5. L6 5 × 5 = 25. L7 when-card.
-- **traps** (one red card per value): L1 15 = 45 ÷ 3. L2 20, corners lit. L3 30 = 45 − 15, one corner left unlit. L4 35, one corner marked "half of 1 piece?". L5 45 − 10, then the true box of 2 pieces.
-- **variant**: new parallelogram, area 64, points drawn at 2/5 (off-scale, note), label "each 1/4 of its side". No grid.
-- **variant-sol**: true 4 by 4 grid. L1 64 ÷ 16 = 4. L2 corner box 1 by 3, half red. L3 two halves join into a box, twice: 6 pieces. L4 16 − 6 = 10, 10 × 4. L5 40.
-- **recap**: L1 grid over the main figure. L2 SignOff, text "See you on the next grid!".
+## Scenes as built (lines 1-based)
+- **intro**: four dots drop onto the sides, segments join them, the inside fills green with "?". Note "not to scale".
+- **question**: full card, value chips and figure from frame 0. L3 dots and letters E, F, G, H in order. L4, L5 short parts amber + card row. L6 EFGH pulses. L7 chips pulse.
+- **asked**: same card and chips. L1 arrows run around the outline. L2 EFGH glows, corners grey.
+- **sol1**: L1 points slide to thirds, tick marks. L2 grid. L3 45 ÷ 9 = 5, a 5 in each piece. L4 AE "1 part". L5 DH "1 part", AH "2 parts".
+- **sol1b**: L1 violet box, sides 1 and 2. L2 EH red, half of 2 pieces = 1 piece, 5. L3 the other three boxes with 1 and 2. L4 4 × 5 = 20. L5 45 − 20. L6 25 in the shape, tick on the chip.
+- **sol2**: L2 four tinted boxes, "8 of the 9" (green off). L3 middle green. L4 outer halves grey, inner halves green. L5 counter 1 to 5. L6 5 × 5 = 25. L7 when-card.
+- **traps** (one red card per value, the value struck, never the equation): 45 ÷ 3; 4 × 5; 45 − 3 × 5 with one corner left dashed; 4 halves = 2 pieces: 10, then 45 − 10 with 1-piece boxes, then the true box of 2.
+- **variant**: less slanted parallelogram, points at 2/5, note. No grid.
+- **variant-sol**: points slide to fourths, 4 by 4 grid. L2 box 1 by 3. L3 corners C and D slide into the boxes at A and B (two full boxes, 6 pieces), then back. L4 16 − 6 = 10, 10 × 4. L5 40.
+- **recap**: thirds and fourths figures side by side, grids on "draw the grid"; L2 half a box, then SignOff.
 
 ## Traps
 15 one third of the whole; 20 the four corners; 30 only three corners removed; 35 corners counted as half of one piece.

@@ -32,3 +32,9 @@ A 6 = only the others (also: gap taken as 2n) · C 8 → gap 14 · D 12 = the ag
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Who Just Left?"** (last word red). A cropped friends' row with one dotted empty outline and mean chips "11 → 10". Not 6 or 7 countable heads, no ages.
+
+## As built (differs from the plan above)
+- Whoever is away is a dashed outline in their colour; the crowd shows 4 heads (the last one fading), then "…" and "?".
+- `sol1-gap` L1 bars, L3 full-total bar over the two leftover totals (pieces tagged "not to scale"), L4 the six others, L6 the row of 7.
+- `sol2` L8 replaces the bars by the check rows; the number line stays. `variant-answer` has no 36/12 check chip.
+- `traps` L3-L4: bars of 10 with the wrong +1, then the true +2; chips turn red at the line start.

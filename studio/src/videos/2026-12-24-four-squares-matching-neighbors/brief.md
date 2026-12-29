@@ -42,3 +42,12 @@ Squares TL, TR / BL, BR.
 
 ## Thumb
 Hook "How Many Have Twins?" (chip "AMC 8 Practice"). Figure: the 2x2 grid with TL and TR both red and a link between them, the bottom squares white with "?". No numbers.
+
+## As built (differs from the plan above)
+- Source: helpers copied from `2026-12-24-two-by-three-chance-coloring`. Choices are on screen from the start of `question` (pulse on L4).
+- Solution 1 grid at (160,230), cell 200; right column = swatch rows (struck colors) with the count. sol1-diff keeps "(Case 1 gave 12)" on screen.
+- sol2 L1 reworded for the voice ("Now let's check it a second way. Sort the matches by how many colors we use."). Card widths 530 / 680 / 590.
+- B trap: an example coloring (R, B, G, R around the grid) shows the last square matching the first, red link.
+- Y is written in dark ink on yellow. Recap calendar page says "365 days" beside the sign-off.
+- After review: sol2 opens on "Is it really 63?" with one example grid; the three cards come in on "sort". Trap cards A and E stay until the next choice's
+  number is said; B and D first show `81 - ? = 57` / `81 - ? = 72`. Recap opens with "Big idea" and the matching grid.

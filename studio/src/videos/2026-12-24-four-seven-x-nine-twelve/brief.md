@@ -28,6 +28,11 @@ The prompt writes x in the middle: before the pause keep the tiles in the printe
   :3 55 − 36 = with empty slot; :4 REVEAL 19, chime; :5 strip 2, 10, 11, 13, 19, mean 11 = median 11 ✓.
 - recap: :0 parent card; :1 "solve → sort → keep", SignOff "Happy sorting!".
 
+## Built differently
+- sol1 cases: the check (sorted strip, middle, mean) sits on the right, equations on the left; no number line.
+- sol2: with only the four known weights the beam balances at 8 (scene start), labelled "only the 4 known numbers so far", so the pivot stays off 8 in line 4 until "eight" is said. The "Same three" pill stays to the scene end.
+- traps: D and E share the fourth card. variant-answer: three columns, one per possible middle.
+
 ## Traps
 - A 21: missed x = 3. C 27: added 3 twice. D 32: total of the four known numbers. E 45: whole list's total when x = 13.
 - Unlisted slip: leaving x where it is printed gives only 8.

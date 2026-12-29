@@ -33,3 +33,9 @@ Before the pause only jumps 1–4 are drawn and the flag 30 sits behind a break 
 
 ## Thumb
 Frog in mid-hop, 3 arcs, a flag "30" on the right. Hook: **"Which Jump?"** (never write "30!": it reads as a factorial). Do not reuse the parent's −10 thumb.
+
+## As built
+- question / asked: the "each jump: 1 longer" and "the answer: a jump number" chips sit right of the choices; the break mark is two slashes, before-pause figures are off-scale (checked in verify.py).
+- sol1: the table fills the left half, the number line and the working the right half. The even and odd rules stay on screen until the next working starts.
+- The frog is shown (not hopping) at far spots such as 30, −29 and −24: no arc is drawn for skipped jumps, and a "jump N" tag always names the jump. Jump 61 (−30 → 31) is one real hop, so it is drawn.
+- traps: cards strike the wrong choice; the line is to scale from −31 to 31. variant-answer: line to scale from −25 to 25.

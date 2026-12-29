@@ -25,6 +25,13 @@ Five price-tag cards, all the same size (no bars): 40, 35, 30, 25, 10. Two deal 
 - variant-answer:0 170, 20% → 34; :1 25 struck, "25"; :2 bag 60 + 50 = 110 with poster 2; :3 saves 22, bag 25, 20, 15 with 15 struck; :4 22 + 15 = 37 beside 34 and 25; 170 - 37; :5 reveal 133.
 - recap:0 two different splits side by side, savings compared; :1 SignOff "Check before you buy!".
 
+## As built (differs from the plan above)
+- Solutions 1 and the variant answer: posters stacked on the left, each with its own "max saved" / "alone saves" strip instead of one counter on the right.
+- sol2: small tags beside each table row show which items are in the order with the deal; the leaving tag is the 25.
+- sol2:4 the winning order comes back beside its row; traps cut straight from card to card, B stays until "one hundred fourteen" of :1.
+- Traps: D also shows 40 + 35 + 30 = 105; the wrong choice chip is struck.
+- Thumb: tags in rows of 2 + 3, never 40, 35, 30 together (that is the winning order).
+
 ## Traps
 - B 112: 20% off all five. C 114: 20% off all but the 10. D 119: 20% off the three priciest only. E 130: all five in one free-item order.
 

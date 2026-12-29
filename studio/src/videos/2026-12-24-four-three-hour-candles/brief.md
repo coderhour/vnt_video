@@ -36,4 +36,10 @@ Parts or burned candles before sol1-parts; one candle drawn twice the other befo
 90 = second half gone, 7 1/2 and 6. 120 = 6 and 4. 150 = halfway guess. 180 = second burned out.
 
 ## Thumb
-Hook "Wait for Double" Two equal lit candles, chips "4 h" and "3 h". Never one candle twice the other, no minutes.
+Hook "Twice as long?" (not "Wait for Double": "double" is in the title). Two equal lit candles, chips "4 h" and "3 h". Never one candle twice the other, no minutes.
+
+## As built (differs from the plan above)
+- Full question card (words and numbers) and all five chips are up from the question scene's start; a chip hops when its number is read.
+- asked: the biting candle is grey and unnamed, three equal unlabelled bites (`BITE`, checked in verify.py).
+- sol1-zoom: "8 - 6 = 2", "8 - 3 = 5 parts closer"; the two bars burn to the same level on "two fifths". variant-answer keeps its table, sums on the right.
+- Review: sol1-hours watch is labelled "1 turn = 1 hour"; sol1-zoom has 8 and 6 above the bars; sol2 shows "first = 2 × second" from its start.
