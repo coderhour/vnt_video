@@ -36,16 +36,11 @@ claim, no method named, no choice ruled out. Talia is only in the hook (and the 
 
 ## Figures (two drawings of the same triangle)
 
-**Figure P (pre-pause, intro → try1): OFF SCALE on purpose.** The true shape is 12 : 16 (BC longer). Draw it TALL and
-NARROW, AC : BC drawn = 330 : 130 (verify.py `DRAW_MAIN`; any ratio ≥ 2.25 passes). At true scale every ruler (AC, BC,
-AB, sums, perimeter, area) points the eye at 6; with this shape the BC ruler reads ~7.7 (nearest 8) and every other ruler
-~2.3–4.7 (nearest 4), never 6. Coordinates (left half of the frame):
-- C = (300, 800), A = (300, 173), B = (547, 800). Right-angle square at C.
-- Half circle: center O = (419, 800), radius 119 px, upper half only, diameter from C (300) to (538, 800).
-  (Arc ends 9 px short of B: keep B's label below-right so it doesn't collide.) The arc touches AB near (530, 756):
-  do NOT mark that point before the pause.
-- Labels: "12" left of AC (x ≈ 250, y ≈ 490), "16" under BC (x ≈ 423, y ≈ 850), "20" right of AB (x ≈ 470, y ≈ 470).
-- Small grey tag under the figure: "not drawn to scale".
+**Figure P (pre-pause, intro → try1): OFF SCALE on purpose.** Drawn too FLAT, AC : BC = 109 : 600 (verify.py `DRAW_MAIN`), so the
+sides keep the order 12 < 16 < 20, no ruler reads nearest 6, and the half circle clearly stops short of B. (It was tall and narrow
+until 2026-12-28: there the half circle seemed to span all of BC, hinting at the wrong answer 16 / 2 = 8.)
+- C = (180, 560), A = (180, 451), B = (780, 560), O = (271, 560), r = 91. Do NOT mark the touch point before the pause.
+- Grey tag above the figure: "not drawn to scale".
 
 **Figure S (post-pause, all solution and trap scenes): TRUE SCALE, 30 px per unit.**
 - C = (200, 780), A = (200, 420), B = (680, 780).
@@ -153,7 +148,7 @@ T = (456, 708).
   Spoken: "Sketch a half circle in a right triangle and hunt for the touch point. Until the next triangle!"
 
 ## Thumb (SKILL §7)
-Hook text (2–5 words, not the title's words): **"Prove Talia Wrong"**. Figure P style (tall, off-scale) big on the left,
+Hook text (2–5 words, not the title's words): **"Prove Talia Wrong"**. Figure P style (flat, off-scale) beside the text,
 half circle glowing purple, "r = ?" chip on the radius spot, labels 12 / 16 / 20. Marker "AMC 8 Practice". No answer,
 no 6, no T point.
 

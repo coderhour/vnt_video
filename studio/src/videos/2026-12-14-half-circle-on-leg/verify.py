@@ -127,10 +127,12 @@ def ok_main(a, b):
 # true scale fails (every ruler says 6)
 assert not ok_main(12, 16)[0]
 
-DRAW_MAIN = (330, 130)   # px: AC tall, BC short (BC drawn much too short); any a/b >= 2.25 works
+DRAW_MAIN = (109, 600)   # px: AC < BC < AB as in the labels, only much too flat (any b/a >= 5.5 works)
 good, est = ok_main(*DRAW_MAIN)
 assert good, est
 _, rd = estimates(*DRAW_MAIN, (12, 16, 20))
+# the half circle must visibly stop short of B: spanning all of BC would hint at 16 / 2 = 8 (a tall shape does that)
+assert DRAW_MAIN[0] < DRAW_MAIN[1] and 2 * rd / DRAW_MAIN[1] < 0.6
 print("main drawn: AC=%d BC=%d px, drawn r=%.1f px" % (*DRAW_MAIN, rd))
 for k, v in est.items():
     print("   ruler %-9s -> r ~ %.2f (nearest %s)" % (k, v, nearest(v, CHOICES)))

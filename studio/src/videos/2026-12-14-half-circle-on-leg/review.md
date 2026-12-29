@@ -59,3 +59,4 @@ duration 4:46, intro 5.7 s, card + choices up at 5.7 s, pinned_comment present, 
 7. done: trap card titles. 8. done: chip GRN. 9. done: one row 6^2 + 8^2 = 10^2.
 10. done: L3 reworded, row split ("81 - 18r" on "expand", cancel on "cancels"). 11. done: O label x - 52. 12. done: recap heading with nowrap.
 13. done: L4 reworded. 14. done: meta title "Semicircle Touches the Hypotenuse: Radius? | AMC 8 Geometry". 15. done: spacers dropped.
+16. 2026-12-28: main pre-pause figure and thumb redrawn flat (AC < BC < AB, half circle stops well short of B); the tall one hinted at 8.

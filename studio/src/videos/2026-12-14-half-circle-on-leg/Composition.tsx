@@ -54,8 +54,8 @@ const xfG = (g: Geo, tx: number, ty: number, s: number): Geo => {
   const f = (p: Pt): Pt => [tx + p[0] * s, ty + p[1] * s];
   return { C: f(g.C), A: f(g.A), B: f(g.B), O: f(g.O), r: g.r * s, aOff: g.aOff, bcOff: g.bcOff * s };
 };
-// pre-pause figures are OFF SCALE on purpose (tall / short), the solution figures are true scale (30 px per unit)
-const GP: Geo = { C: [300, 750], A: [300, 186], B: [522, 750], O: [407, 750], r: 107, aOff: [46, 4], bcOff: 0 };
+// pre-pause figures are OFF SCALE on purpose (too flat; the half circle clearly stops short of B), the solution figures are true scale (30 px per unit)
+const GP: Geo = { C: [180, 560], A: [180, 451], B: [780, 560], O: [271, 560], r: 91, aOff: [-44, -34], bcOff: 0 };
 const GS: Geo = { C: [200, 740], A: [200, 380], B: [680, 740], O: [380, 740], r: 180, aOff: [-44, -34], bcOff: 86 };
 const GVP: Geo = { C: [240, 740], A: [240, 650], B: [780, 740], O: [316, 740], r: 76, aOff: [-44, -34], bcOff: 0 };
 const GVS: Geo = { C: [240, 740], A: [240, 380], B: [510, 740], O: [360, 740], r: 120, aOff: [-44, -34], bcOff: 70 };
@@ -307,9 +307,9 @@ const Intro: SceneComponent = ({ scene }) => {
       <Lab x={L.ac[0]} y={L.ac[1]} start={0}>12</Lab>
       <Lab x={L.bc[0]} y={L.bc[1]} start={0}>16</Lab>
       <Lab x={L.ab[0]} y={L.ab[1]} start={0}>20</Lab>
-      <NotToScale x={780} y={560} start={4} />
-      <Chip x={650} y={190} start={wd(scene, 0, 'talia', 0, 2)} color={VIO} size={56}>Talia's challenge</Chip>
-      <Chip x={570} y={690} start={wd(scene, 0, 'radius', 0, 2)} color={GRN} soft size={56}>radius = ?</Chip>
+      <NotToScale x={480} y={290} start={4} />
+      <Chip x={980} y={350} start={wd(scene, 0, 'talia', 0, 2)} color={VIO} size={56}>Talia's challenge</Chip>
+      <Chip x={980} y={500} start={wd(scene, 0, 'radius', 0, 2)} color={GRN} soft size={56}>radius = ?</Chip>
     </>
   );
 };
@@ -325,8 +325,8 @@ const Question: SceneComponent = ({ scene }) => {
       <Lab x={L.ac[0]} y={L.ac[1]} pulses={[wd(scene, 1, 'twelve')]}>12</Lab>
       <Lab x={L.bc[0]} y={L.bc[1]} pulses={[wd(scene, 1, 'sixteen')]}>16</Lab>
       <Lab x={L.ab[0]} y={L.ab[1]} pulses={[wd(scene, 1, 'twenty')]}>20</Lab>
-      <NotToScale x={840} y={810} />
-      <Chip x={560} y={690} start={0} color={GRN} soft size={48}>radius = ?</Chip>
+      <NotToScale x={480} y={290} />
+      <Chip x={340} y={680} start={0} color={GRN} soft size={48}>radius = ?</Chip>
       <QCard x={880} y={130} w={980} m1={rt} m2={wd(scene, 1, 'side')} m3={wd(scene, 2, 'sits')} m4={wd(scene, 2, 'arc')} m5={wd(scene, 3, 'radius')} />
       <Choices x={880} y={700} start={22} pulses={pulses} />
     </>
@@ -345,7 +345,7 @@ const Asked: SceneComponent = ({ scene }) => {
       <Lab x={L.ac[0]} y={L.ac[1]}>12</Lab>
       <Lab x={L.bc[0]} y={L.bc[1]}>16</Lab>
       <Lab x={L.ab[0]} y={L.ab[1]}>20</Lab>
-      <NotToScale x={840} y={810} />
+      <NotToScale x={480} y={290} />
       <Svg><Dot p={[GP.O[0], GP.O[1]]} color={GRN} r={12 + 6 * pulse(f, cen, 40)} start={cen} /></Svg>
       <Lab x={1000} y={160} size={56} color={INK} start={0}>What we know</Lab>
       <Chip x={880} y={230} start={cen} color={VIO} soft size={52}>center on side BC</Chip>
@@ -357,9 +357,8 @@ const Asked: SceneComponent = ({ scene }) => {
 };
 
 // ---------- pause cards ----------
-const SMALL = (g: Geo, tx: number, ty: number) => xfG(g, tx, ty, 0.5);
 const Pause: SceneComponent = ({ scene }) => {
-  const g = SMALL(GP, -30, 390);
+  const g = xfG(GP, 32, 180, 0.52);
   const L = lp(g);
   return (
     <>
@@ -367,8 +366,9 @@ const Pause: SceneComponent = ({ scene }) => {
       <Lab x={L.ac[0]} y={L.ac[1]}>12</Lab>
       <Lab x={L.bc[0] + 10} y={L.bc[1]}>16</Lab>
       <Lab x={L.ab[0] + 14} y={L.ab[1]}>20</Lab>
-      <QCard x={330} y={130} w={1040} />
-      <Choices x={330} y={640} gap={12} />
+      <NotToScale x={262} y={280} />
+      <QCard x={510} y={130} w={870} />
+      <Choices x={400} y={725} gap={12} />
       <Countdown scene={scene} seconds={5} x={1630} y={590} tick={TICK} />
     </>
   );
@@ -401,7 +401,7 @@ const Tangents: SceneComponent = ({ scene }) => {
       <Lab x={L.ac[0]} y={L.ac[1]}>12</Lab>
       <Lab x={L.bc[0]} y={L.bc[1]}>16</Lab>
       <Lab x={L.ab[0]} y={L.ab[1]} end={hide20}>20</Lab>
-      <NotToScale x={780} y={560} end={20} />
+      <NotToScale x={480} y={290} end={20} />
       {/* L1: center O and radius r */}
       <Svg>
         <Dot p={O} color={GRN} r={13} start={oAt} />
@@ -742,26 +742,26 @@ const SCENES: Record<string, SceneComponent> = {
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
   timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="AMC 8-style · Level 5" /> : null;
 
-// YouTube thumbnail (`<slug>-thumb`): the tall off-scale triangle with the glowing half circle. No answer.
+// YouTube thumbnail (`<slug>-thumb`): the flat off-scale triangle (GP) with the glowing half circle. No answer.
 export const Thumb: React.FC = () => (
   <ThumbFrame chip="AMC 8 Practice" lines={['Prove', 'Talia', <span key="w" style={{ color: RED }}>Wrong</span>]}>
-    <svg width={600} height={670} viewBox="190 118 600 780">
+    <svg width={800} height={385} viewBox="50 230 1040 500">
       <defs>
         <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" /></filter>
       </defs>
-      <polygon points="300,173 547,800 300,800" fill="#fff" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
-      <path d="M 300 800 A 119 119 0 0 1 538 800 Z" fill="rgba(123,97,255,0.25)" />
-      <path d="M 300 800 A 119 119 0 0 1 538 800" fill="none" stroke={VIO} strokeWidth={22} filter="url(#gl)" opacity={0.8} />
-      <path d="M 300 800 A 119 119 0 0 1 538 800" fill="none" stroke={VIO} strokeWidth={13} strokeLinecap="round" />
-      <line x1="300" y1="800" x2="538" y2="800" stroke={VIO} strokeWidth={13} />
-      <line x1="419" y1="800" x2="503" y2="716" stroke={GRN} strokeWidth={12} strokeLinecap="round" />
-      <circle cx="419" cy="800" r="12" fill={GRN} />
-      <polyline points="300,770 330,770 330,800" fill="none" stroke={INK} strokeWidth={7} />
-      <text x="240" y="500" fontSize="76" fontWeight="900" fill={INK} textAnchor="end">12</text>
-      <text x="419" y="880" fontSize="76" fontWeight="900" fill={INK} textAnchor="middle">16</text>
-      <text x="470" y="450" fontSize="76" fontWeight="900" fill={INK}>20</text>
-      <rect x="540" y="640" width="204" height="86" rx="43" fill={GRN} />
-      <text x="642" y="702" fontSize="64" fontWeight="900" fill="#fff" textAnchor="middle">r = ?</text>
+      <polygon points="180,342 1050,500 180,500" fill="#fff" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+      <path d="M 180 500 A 131.9 131.9 0 0 1 443.8 500 Z" fill="rgba(123,97,255,0.25)" />
+      <path d="M 180 500 A 131.9 131.9 0 0 1 443.8 500" fill="none" stroke={VIO} strokeWidth={22} filter="url(#gl)" opacity={0.8} />
+      <path d="M 180 500 A 131.9 131.9 0 0 1 443.8 500" fill="none" stroke={VIO} strokeWidth={13} strokeLinecap="round" />
+      <line x1="180" y1="500" x2="443.8" y2="500" stroke={VIO} strokeWidth={13} />
+      <line x1="311.9" y1="500" x2="405.2" y2="406.7" stroke={GRN} strokeWidth={12} strokeLinecap="round" />
+      <circle cx="311.9" cy="500" r="12" fill={GRN} />
+      <polyline points="180,470 210,470 210,500" fill="none" stroke={INK} strokeWidth={7} />
+      <text x="156" y="448" fontSize="76" fontWeight="900" fill={INK} textAnchor="end">12</text>
+      <text x="615" y="590" fontSize="76" fontWeight="900" fill={INK} textAnchor="middle">16</text>
+      <text x="740" y="390" fontSize="76" fontWeight="900" fill={INK} textAnchor="middle">20</text>
+      <rect x="210" y="545" width="204" height="86" rx="43" fill={GRN} />
+      <text x="312" y="607" fontSize="64" fontWeight="900" fill="#fff" textAnchor="middle">r = ?</text>
     </svg>
   </ThumbFrame>
 );
