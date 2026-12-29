@@ -26,7 +26,7 @@ import datetime as dt
 CHOICES = [2, 3, 4, 5, 6]; CORRECT = 1
 DAYS = 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()
 leap = lambda y: y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
-yr = lambda y: 'twenty ' + w(y % 100)
+yr = lambda y: 'two thousand ' + w(y % 100)
 YS = list(range(2027, 2041)); assert len(YS) == 14
 
 

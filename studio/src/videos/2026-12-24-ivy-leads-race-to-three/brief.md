@@ -35,3 +35,13 @@ Look: scoreboard with two tracks of 3 circles. Ivy = violet, Jon = orange; H coi
 
 ## Thumb
 Hook "Who Gets 3?"; the scoreboard with Ivy 1, Jon 0 and one spinning coin. No fractions, no list of flips. Chip "AMC 8 Practice".
+
+## As built
+- Voice: the narration text spells Jon as "John" (same sound; the transcriber always writes "John", so the check failed 7 lines). `captions` overrides show "Jon"; keep both in step.
+- No code from another video: own coin (H gold / violet rim, T silver / orange rim, smallest 84 px so letters stay >= 48 px) and `Race` (circles numbered 1-3, goal ringed amber).
+- question / asked / try1: card, choices and tracks together; no arrows, but "H = 1 point for Ivy", "T = 1 point for Jon".
+- `Need` first shows "Ivy wins with H H" and "Jon wins with T T T (T)", until "nobody / no winner".
+- sol1-need and variant-answer:0-1 share `Need`: the coins H T T (H T T T) also fill the tracks, so both players "still need 1 more" before the deciding flip.
+- sol1-four:3-4 two panels (2 or more heads / 0 heads or 1 head). sol1-count: three columns; the reveal is a big 11/16 with a "D" chip (no choice row).
+- traps: the choice row stays up, the current chip is red and struck when the idea fails. C: 16 tiles split 5 + 5 + 5 with 1 extra.
+- variant card repeats what heads and tails do. Sign-off starts at "and I'll see you", so step 3 stays up long enough.

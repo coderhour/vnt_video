@@ -35,3 +35,13 @@ True weekdays: 2027 Tue, 2028 Thu, 2029 Fri, 2030 Sat, 2031 Sun, 2032 Tue, 2033 
 
 ## Thumb
 Hook "Which Day?" (last word red); figure: big calendar page "June 1" with Sat and Sun tiles and a "?" where the weekday goes. No years list, no leap hint, no answer.
+
+## As built (differences from the plan above)
+- Voice: years are said "two thousand twenty-seven", not "twenty twenty-seven": the voice check reads a heard "2027" that way, and two "twenty ... thirty-one" takes had a gap inside the year. verify.py `yr` matches.
+- The week track is a ring (Mon on top, clockwise); a +2 hop flies outside the skipped day. Leap years = orange tile with "+2" on top.
+- intro: the page slides left and 2028-2030 pages with "?" come out. question / variant: the blank year table is up from the start.
+- asked L1: arrow from 2027 to a "?" in 2028 instead of the track.
+- sol1-shift L4: line from June 1, 2027 to June 1, 2028 (to scale) with Feb 29.
+- traps: chip and picture switch together, 20-36 frames into the next line, so the last item of each trap stays up about 2 s.
+- sol2 L0-L2: seven tiles Tue ... Mon under the line get their number (0-6; Sat 4 and Sun 5 on their words), until the +7 arcs.
+- Labels and chips that follow each other in one spot cross-fade; the year on trap A's card waits for "after 2031".

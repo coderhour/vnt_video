@@ -24,6 +24,14 @@ Before the pause show ONLY loose keys on the left and padlocks on the right: no 
 - variant / try2: seven keys, seven padlocks, no numbers but 7.
 - variant-answer: 7 by 7 grid, triangle of x marks. L1 tag 6. L2 tags 5, 4, 3, 2, 1, 0. L3 the sum "= ?". L4 21. L5 7 x 6 = 42, 42 / 2 = 21.
 - recap: L1 rule card, L2 one row with misses and a free last check, L3 SignOff.
+## As built (where it differs from the plan above)
+- sol1: row tags read "4 tries"; a legend (x = a miss, one try; check = known, no try) stays bottom right. sol2: the two example keys are green and violet, and each lock has its own key's colour.
+- sol2 pictures stay about 30 frames into the next line (e1, e5, e6, e8) so late words stay up 2 s, then cross-fade.
+- traps: one red card with the choice row on top; the struck chip and the picture switch together (15 -> 20 at L4 + 10 frames).
+- traps D: the grid greys out the locks already matched; E: all 25 cells filled. recap row: lock 5 greyed "skip", three misses, lock 4 "free!".
+- L5 of sol1 (0-based line 4) re-voiced: "After three misses, the last lock is known." ("its lock too" was heard as "it's lock two").
+- After review: sol1 rows stay bright 2 s after their check, then fade (rows 2 to 4 fade a little after the next key is named); tag "3" lands on "misses".
+- sol2 L5: the dashed "never tested" lines and pill go as the locks trade. Trap D ends on the true picture: 10 x marks, 5 checks, 10 grey cells.
 ## Traps
 A 5: one try per key. C 15: tests the known last lock too. D 20: four tries for every key. E 25: every key in every lock.
 ## Not on screen before

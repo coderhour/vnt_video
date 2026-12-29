@@ -36,3 +36,11 @@ A 36 = 6 × 6, wrong ways out and no subtracting. B 60 = the routes to remove. D
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Find a Way By!"** (last word red). The grid with the grey L, walker at A, flag at B. No ring on the inner corner, no numbers, no choice row.
+
+## As built (differs from the plan above)
+- With a side panel the grid starts at x = 190 (not 330); question / asked / pause / traps / variant use smaller grids. Intro keeps the grid left, text right.
+- sol1: the plan card is a running tally at the top right (All routes, full grid / − Through the corner, `?` until spoken); all 10 ways out cycle (22 frames each) in L12.
+- traps: one red card at a time, choice row below with the shown trap struck; the six orders are small route pictures (3 found, then the 3 missed in green).
+- Cues set from the audio (speech starts) because words.json bunches or drifts there: `question` L5 chips at 16, 53, 89, 135, 168; `sol1` L12 "126" at 160; `sol2` L5 17 at 179, 32 at 220.
+- narration.json `captions`: non-breaking spaces keep maths phrases on one line (no re-voicing).
+- Confetti (`Party`) starts behind the answer chip; an opaque sheet keeps it off the working rows. Notes on where 9 × 8 × 7 × 6 and 8 × 7 × 6 × 5 come from are on screen (not voiced).

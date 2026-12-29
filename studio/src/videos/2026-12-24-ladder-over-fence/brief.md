@@ -38,3 +38,16 @@ A 10 = lower piece; B 16 = wall height; D 24 = 2 × 12; E 28 = 12 + 16.
 
 ## Thumb
 Hook "Up and Over?". Off-scale ladder over the fence with 6, 6, 8 and "?" on the ladder; the parent's thumb shows a box and other numbers: redraw.
+
+## As built (differs from the plan above)
+- Off-scale figures changed so a longer given length is never drawn shorter: question a = b = 270, fence 281; variant 210 | 420, fence 110 (verify.py checks order and rulers).
+- True scale: question 34 px/ft, variant 48 px/ft. The fence's left edge is the measured one; the ladder touches its top left corner.
+- intro: the ladder grows from the foot, reaching the fence top on "fence" and the wall on "wall" (no swing).
+- question / asked: same full card, chips and figure; try1: shorter card, chips, figure.
+- traps: chip, card and picture cut together on the spoken number; L5 also shows 12² + 16² = 20².
+- variant-answer L6: the rows make way for 3² + 4² = 5² and 8 = 2 × 4 → 2 × 5 = 10, then 5 + 10 = 15.
+- recap ends on SignOff without confetti.
+- Fixed cue offsets (words.json is late there, taken from its voice segments): question L6 "twenty-four" = 108, pythag L1 "sixteen up" = 107.
+- Captions: no-break spaces keep numbers with their units and equations on one line.
+- Panel rows from the first seconds: slope "ladder's foot → top of the fence", pythag "How long is the ladder?", pieces "Same ladder, a second way" then "lower piece + upper piece"; rows sharing a slot cut straight over.
+- Pause cards state all three given lengths.

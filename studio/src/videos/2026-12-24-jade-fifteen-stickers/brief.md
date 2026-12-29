@@ -5,25 +5,26 @@
 **Prompt (verbatim):** Jade has \(15\) stickers of each digit \(0\) through \(9\). She numbers the pages of a scrapbook in order, starting at \(1\). What is the last page she can fully number?
 **Choices:** A 41, B 49, C 50, D 51, E 59
 
-Visuals: the parent's Printer becomes a sticker sheet with ten equal stacks 0–9 tagged "×15" plus an open scrapbook; PageTile = a scrapbook page corner;
+Visuals: the parent's Printer becomes ten equal sticker stacks 0–9 tagged "×15" plus an open scrapbook; PageTile = a scrapbook page number;
 Gauge "1s used" has max 15 (variant: 25). No lengths, so no off-scale figure; before the pause all ten stacks are full and equal, none singled out.
 Badge "AMC 8-style · Level 4".
 
-## Scenes (scene:line, lines from 0)
-- intro:0 sticker sheet, ten full stacks, blank page tile with "?".
-- question (parent Question): :0 card + choices; :1 mark "15 stickers of each digit"; :2 mark "in order, starting at 1" and "last page"; :3 chips pulse.
-- asked (parent Asked): :0 tile 22 takes two 2s; :1 a tile with one digit missing, struck. try1:0 pause, countdown 5.
-- sol1-count (parent Which + Under100 grid): :0 tiles 10–19, leading 1s green; :1 gauge 0/15; :2 pages 1, 10, 11 → 1, 2, 4;
-  :3 pages 12–19, +8 → 12; :4 pages 21, 31, 41 → 13, 14, 15 (gauge full).
-- sol1-stop (parent Finish): :0 empty 1-stack, unlabelled next tiles sliding by (no page numbers yet); :1 the other stacks still hold stickers, none emptier than the 1-stack ("1 comes first in every place");
-  :2 tile 51, its 1 flashes red; :3 lead-in; :4 REVEAL 50, C, chime.
-- sol2 (new: table, rows = digits 0–9, columns units / tens / total, header "pages 1–49"): :1 4, 14, 24, 34, 44 → 5; :2 rows 1, 2, 3 → 5;
-  :3 tens 10 each for 1–4 (10–19, 20–29, …); :4 5 + 10 = 15 on rows 1–4, "used up"; :5 row 0 → 4, rows 5–9 → 5; :6 tile 50 ✓, tile 51 ✗; :7 when to use.
-- traps (parent cards): :0 A; :1 B; :2 D; :3 E.
-- variant:0 stacks "×25"; :1 question. try2:0 pause.
-- variant-answer (parent VarAnswer): :0 units 10 + tens 10; :1 20 used, 5 left; :2 page 100 → 21, 101 → 23, next tile UNLABELLED → 24;
-  :3 next step unlabelled → 25, gauge full; :4 REVEAL 103; :5 other digits ≤ 21.
-- recap:0 digit that runs out first; :1 stop just before the page that needs one more; :2 sign-off.
+## Scenes as built (scene:line, lines from 0)
+`Stacks` = ten stacks, one slab per sticker, levels computed from the pages numbered so far (`used(p)`). `__` tile = page number not said yet.
+- intro:0 open scrapbook with "?" pages over ten full stacks.
+- question: card, choices, stacks from the first frame; :1/:2 marks, "×15" tags; :3 chips pulse.
+- asked: card, choices, stacks; right side :0 tile 22 "uses two 2s"; :1 tile "2_" struck. try1:0 same card + countdown.
+- sol1-count: :0 tiles 10–19, leading 1s lit, full stacks; :1 gauge 0/15; :2 pages 1, 10, 11 → 1+1+2 = 4; :3 pages 12–19, 4 + 8 = 12;
+  :4 tiles 2_ … 9_, only the last slot can be a 1; 21, 31, 41 → 13, 14, 15.
+- sol1-stop: :0 stacks after page 41 (1 empty), blank next pages; :1 units 1, 2, 3 / tens 10–19, 20–29: the 1 comes first; :2 tile 51 red;
+  :3 blank "last full page" beside 51; :4 REVEAL 50, C, chime.
+- sol2: table with COLUMNS = digits 0–9, rows units / tens / total (pages 1–49), working row under it: :0 "Stop at 49: the 40s are complete"; :1 4 … 44; :2 the same for 1, 2, 3;
+  :3 10–19 … 40–49; :4 5 + 10 = 15, used up; :5 0 (10, 20, 30, 40) and 5–9 (like 5, 15, … 45); :6 50 ✓, 51 ✗; :7 when to use.
+- traps: one full-width picture per trap under the choice row; chip outline and picture switch together, ✗ on the chip. A, B, D, E.
+- variant / try2: stacks "×25" + chips (question), countdown.
+- variant-answer: :0 units 10, tens 10; :1 20 used, "×5" left, tile 1__; :2 100 → 21, 101 → 23, unlabelled → 24; :3 unlabelled → 25;
+  :4 REVEAL 103 (the two blank tiles become 102, 103); :5 other digits at most 21.
+- recap: :0 stacks after page 41; :1 pages 50, 51 and the stacks after page 50; :2 sign-off.
 
 ## Traps
 - A 41: the page that uses the last 1; pages 42–50 have no 1.
@@ -35,4 +36,4 @@ Badge "AMC 8-style · Level 4".
 - 50 marked as answer before sol1-stop:4; "1 runs out" before sol1-count:0; 103 before variant-answer:4 (no labels for 102/103 on the steps).
 
 ## Thumb
-Chip "AMC 8 Practice", hook "Running Out!", scrapbook page with "?" and equal sticker stacks "×15". No page number, no stack singled out.
+Chip "AMC 8 Practice", hook "Running Out!", scrapbook page with "?" and equal sticker stacks "×15", the page beside them (it covers no tag). No page number, no stack singled out.

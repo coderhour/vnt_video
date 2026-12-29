@@ -35,4 +35,14 @@ Jug A left, jug B right. One block = one scoop = half a cup; juice orange, water
 ## Traps
 - B 9/16 and E 3/4 are bank notes: B leaves out the juice of the third pour; E stops after the first pour. A 1/2: everything mixed together. D 2/3: no slip, needs 5 1/3 cups.
 
-**Thumb:** chip "AMC 8 Practice", hook "3 pours later?" (last word red); the two starting jugs with three arrows. No mixed colors, no fraction.
+**Thumb:** chip "AMC 8 Practice", hook "Mixed up?" (last word red); the two starting jugs with three arrows. No mixed colors, no fraction.
+
+## As built (where it differs from the plan above)
+- Own drawing, nothing copied from 2026-10-31-juice-jugs. Blocks sit 4 per row, so every pour is exactly the top row (red ring); "strips" are rows. The six block states come from `model()` in Composition.tsx.
+- Pause cards show the figure, the choices, "Stir after pours 1 and 2." and the question, not the whole prompt (it is on the question and asked scenes).
+- Before the pause the jugs are plain liquid; the drawn level is 0.72 of the jug (variant 0.9 and 0.45), asserted in verify.py to be never nearest 5/8.
+- Table row "Pour 3" is filled for jug B only; jug A says "not needed" (it is never spoken there). 10/16 = (10 ÷ 2)/(16 ÷ 2) = 5/8, badge C.
+- sol2:0 replays pours 1 and 2 while the brace "6 cups of juice in all" stays; the tip card replaces the jug A rows at sol2:5.
+- traps: A holds until "nine" of line 1 and D 12 frames into line 4, so their last rows stay 2 s; picture and chip switch together.
+- recap:0 pours one row out of jug B; "part of the jug goes, so the same part of its juice goes too".
+- Fractions are drawn in Nunito (`Fr`), not KaTeX.

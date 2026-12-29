@@ -50,7 +50,8 @@ said("fence is {} feet tall, and it stands {} feet from a wall", h, w); said("fo
 said("{} plus {}, {} feet from the ladder's foot. That's {} groups of {}", f, w, X, F(X, f), f); said("{} groups of {}, {} feet up", F(X, f), h, Y)
 said("{} squared is {}, and {} squared is {}. That's {}", X, X*X, Y, Y*Y, V*V); said("{}! This ladder is {} feet long", V, V)
 said("{} feet below the top of the fence, {} feet above. {} plus {} is {}", lo, up, lo, up, V)
-for (a, b, k), (la, lb, lk), ans, ch in [((300, 300, 250), (6, 6, 8), 20, CH), ((175, 350, 210), (4, 8, 3), 15, None)]:   # OFF-scale figures
+for (a, b, k), (la, lb, lk), ans, ch in [((270, 270, 281), (6, 6, 8), 20, CH), ((210, 420, 110), (4, 8, 3), 15, None)]:   # OFF-scale figures
     D = (a+b)/a*math.hypot(a, k); r = [D*la/a, D*lb/b, D*lk/k]; print("ladder", round(D), "wall height", k*(a+b)/a, "rulers", r)
+    px = sorted(zip((la, lb, lk), (a, b, k))); assert all(p[1] <= q[1] for p, q in zip(px, px[1:]))   # a longer given length is never drawn shorter
     assert all(abs(t-ans) > 1 and (ch is None or near(t) != ans) for t in r)
 print("ok", CH[CI])
