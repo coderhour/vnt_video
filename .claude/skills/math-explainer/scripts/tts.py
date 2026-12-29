@@ -177,6 +177,8 @@ def words(text):
     t = re.sub(r"\d+", lambda m: " " + num_words(int(m.group())) + " ", t)
     t = re.sub(r"\b(eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen) hundred\b",  # "fourteen hundred" = "one thousand four hundred"
                lambda m: "one thousand " + num_words(TEENS_N[m.group(1)] - 10) + " hundred", t)
+    t = re.sub(rf"\b(eighteen|nineteen) +(?:oh +(?=(?:{'|'.join(ONES[1:10])})\b)|(?=(?:{'|'.join(TENS[2:])})\b))",  # years: "nineteen oh four" = 1904
+               lambda m: "one thousand " + num_words(TEENS_N[m.group(1)] - 10) + " hundred ", t)
     t = re.sub(r"\b(?:one|a) hundred\b", "hundred", t)  # "our hundred" vs "100"
     t = re.sub(r"\bone\s+over\s+two\b", lambda m: m.group() if re.search(r"times\s*$", t[:m.start()]) else " half ", t)  # not "one times one over two"  # "1 over 2" only becomes words here
     out, run = [], False  # spelled letters "P A B" vs "PAB": join runs of single letters
