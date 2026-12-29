@@ -31,3 +31,15 @@ Must not show before sol1-total L3/L4: 133, a tick on C, area 144 as area, 24 ed
 
 ## Thumb
 Hook "Count the Prisoners?" (no title words). Hexagon big with corner labels and "?" inside; no dots, no box, no 133.
+
+## As built (differences from the plan above)
+- Plane: unit 54, origin px (120, 790), so tick labels clear 2-line captions; variant unit 74, origin (110, 790). Faint graph-paper lines from frame 0.
+- Labels of the four slanted corners sit in the cut-off triangles; those of (0, 6), (16, 6) sit inside the shape.
+- Dots, rows, edge dots and step counts are computed from the corner lists in Composition.tsx, not typed in.
+- sol1-rows: the edge position (3 1/3, ...) and "dots x = 4 to 12" are rows under the tally, not labels on the figure. Row 6 says "both ends: corners".
+- sol1-total: the choices stand in a column right of the tally; C turns green at the end of the last line.
+- Hop arcs bulge into the shape (clear of the tick labels); on the variant they vanish when the 65 inside dots appear.
+- traps: B green + amber dots, A inside dots grey and edge dots ringed, E edge dots turn grey at "forgot".
+- recap L3: a new hexagon is sketched on graph paper; the SignOff starts at "Happy".
+- Fixed offsets from the audio (words.json is late there): sol1-rows L5 "thirteen" +14, "eleven" -9; sol2-pick L3 "thirty-three" -9; traps L2 "one hundred forty-four" -23; question L4 chips use the speech segments.
+- recap L2: title and formula stay, the two cards are below them.

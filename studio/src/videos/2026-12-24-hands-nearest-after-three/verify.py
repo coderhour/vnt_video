@@ -34,4 +34,8 @@ assert (4 * 30) / MIN == 20 and A[20] == 20
 V = {m: small(360 + m) for m in range(60)}
 assert [m for m in V if V[m] == min(V.values())] == [33]
 assert 6 * 30 == 180 and 11 * 32 == 352 and 360 - 352 == 8 and 11 * 33 == 363 and 363 - 360 == 3 and 32 < 180 / GAIN < 33 and V[33] == F(3, 2)
+# clocks before the pauses stand at 3:00 and 6:00: far from every candidate answer
+assert A[0] == 90 and 0 not in choices and V[0] == 180
+# the clock run in sol1-check: opposite at 3:49 1/11; the variant's minute line: 8 parts in, the look after is 3/11 late
+assert small(180 + F(540, 11)) == 180 and F(360, 11) == 32 + F(8, 11)
 print("all checks passed")

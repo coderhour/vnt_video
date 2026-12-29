@@ -10,7 +10,7 @@ CAPS = {s["id"]: [N["captions"].get(t) or tts.caption(t, True) for t in s["lines
 
 def said(scene, *parts):
     """Every computed part must be in the captions of that scene."""
-    text = " ".join(CAPS[scene])
+    text = " ".join(CAPS[scene]).replace("\u00a0", " ")
     for p in parts:
         assert str(p) in text, (scene, p, text)
 

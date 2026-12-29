@@ -41,3 +41,14 @@ Solid: 3 × 3 × 3 without the 3 cubes behind the center of the front face; 24 c
 
 ## Thumb (`Thumb`, ThumbFrame)
 Chip "AMC 8 Practice". Hook: "Inside and Out" + the cube with the square hole, no numbers, no coloured walls.
+
+## As built (differs from the plan above)
+- Drawing: own perspective-camera cube renderer (`Cube`), not the iso helper; the camera swings from the 3/4 view to straight in for the tunnel walls.
+- intro: a square peg pushes the column out of the back; the camera turns until light shows through.
+- question L3: the three cubes slide out toward the viewer; arrows mark the front and back centers.
+- sol1-tunnel: no cutaway: looking straight down the hole (cropped frame), four coloured walls + four strips of 3.
+- sol2 L4: the single ring swings so all four outer sides are seen; L5 looks straight in.
+- traps: one card per choice (A, B, E, C, then D green); the figure on the right changes with each line.
+- recap L3: a string goes through the hole. Captions: overrides keep maths phrases on one line.
+- The back is shown, not only named (after review): sol1-outside L3, sol2 L3 and variant-answer L2 turn the solid around ("seen from the front / back"); in the variant the 9 red squares show on both sides.
+- sol2: the front + back panel stays up into L4 so "8 + 8 = 16" is readable for 2 s; the two 16s keep their colours (violet = one ring's sides, amber = front and back).

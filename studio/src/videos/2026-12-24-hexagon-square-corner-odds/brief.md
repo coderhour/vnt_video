@@ -34,4 +34,10 @@ Circle through the corners appears in sol1-angle L1. Equations x 900 to 1840.
 - 2/5 C: 8 of 20, the triangles that are not right (bank note). 1/2 D: 10 of 20, but the count is 3 equal shares, a multiple of 3.
 
 ## Thumb
-Hook "Square Corner?" (chip "AMC 8 Practice"). Figure: hexagon with three glowing corners that make a 30-30-120 triangle, "?" inside. No diameter, no right-angle mark, no fraction.
+Hook "90° or Not?" (chip "AMC 8 Practice"). Figure: hexagon with three glowing corners that make a 30-30-120 triangle, "?" inside. No diameter, no right-angle mark, no fraction.
+
+## As built (differs from the plan above)
+- sol1-total: picked corners are P, Q, R; the six orders are listed as letters. sol1-count L3: 12 small hexagons (3 diagonals x 4 corners) replace the big one.
+- sol1-count L1 "three" uses a fixed offset (frame 68 of the line): words.json puts it on "Each" (96), but the voice segments have it alone at 68-77.
+- sol2: one big hexagon plus a table (gaps, angles, triangles) instead of three panels. traps: E stays green, the wrong chip is red.
+- sol1-angle: the a + b = 90 panel stays up into L6 (until "On a circle"), because 90 is said at the very end of L5. Each trap is its own scene (traps, traps-pairs, traps-not-right, traps-half) with a hold, so each correction shows at its word and stays 2 s.

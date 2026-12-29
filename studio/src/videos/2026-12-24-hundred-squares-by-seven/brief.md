@@ -37,3 +37,11 @@ A 0: stops at 98. B 1: 100² dropped (bank note). C 2: cubes instead of squares.
 
 ## Thumb
 Chip "AMC 8 Practice". Hook "Pack the Squares!". Figure: tile squares 1×1 to 4×4 pouring into a box "÷ 7 → ?". Never 5, the remainder strip, or loose tiles that can be counted.
+
+## As built (where it differs from the plan above)
+- A box is a row of 7 tiles, so strips and the 7 × 7 block are boxes already. Source of the helpers: `2026-12-24-cubes-sum-by-seven` (sum-by-seven sibling), not the parent.
+- sol1-cycle: two panes that hand over one at a time (1², 3², 5² left; 2², 4², 6² right; 7² centred), so each packed square stays up while the next is said.
+- Scenes hold their last picture 12-38 frames into the next line where the last result came late (asked 3² = 9, sol1-add, sol2, variant-answer).
+- sol2 L6: 2,350 is shown but not spoken: violet, right after 336,000, then again as the start of the next row. sol1-why, sol1-add, sol2 and variant-answer swap by hard cut (texts share a place). sol1-add L5: five loose tiles appear with the spoken "five", never before. variant-answer L4: no tiles, `9 - 5 = ?`.
+- traps L2: the red chip and the picture switch on "C". recap L1: `1 + 4 + ... = 14`, `14 cycles × 7 squares = 98`.
+- variant L1: "Your turn!" stays below the sum until "divided by 5". sol2 L5: the "take out 7s" chip stays above the 7 × notes.

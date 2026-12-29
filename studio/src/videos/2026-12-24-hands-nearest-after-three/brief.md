@@ -32,3 +32,13 @@ A 3:15: hour hand treated as still; real gap 7½°. C 3:17: the look after the m
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Tiniest Gap?"** ("Gap?" red). Clock at 3:00, big, with a curved arrow on the minute hand. No near-touching hands, no 3:15 / 3:16.
+
+## As built (differs from the plan above)
+- **asked**: question card, choices and clock stay up; the two rows are chips under the choices.
+- **sol1-meet**: the clock runs to the meeting while "16 4/11 minutes" is said, then shrinks beside the minute line.
+- **sol1-check**: gap = gold sector between the hands (live), 2° called out at the rim.
+- **sol2**: clock at 3:00 (gap shrinking to 3:10) until L3; formulas as spoken (no | |), with the note "after the meeting: 11m − 180". Voice L3 reworded: "eleven times m".
+- **traps**: one big clock and the choice row, not four mini clocks; hands and red chip cut together. C shows "3:16 gap = 2°" for comparison.
+- **recap** L2: clock runs to the meeting, SignOff at "Bye".
+- **word cues** (measured from the audio, words.json is late): sol1-meet L2 "180" −23 frames, variant-answer L4 "363" −26.
+- **choice row**: ✓ is a corner badge, so the row never shifts. Reveal: the flags become 3:16 / 3:17; variant shows 11 × 33 = 363.

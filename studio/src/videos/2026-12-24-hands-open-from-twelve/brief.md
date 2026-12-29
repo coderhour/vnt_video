@@ -31,3 +31,10 @@ A 22: 132 ÷ 6, hour hand still; the gap is only 121°. C 26: 132 ÷ 5 = 26 2/5,
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"How Soon This Wide?"** ("Wide?" red). Clock at 12:00 with a dashed "132°" tag BESIDE it, not on the dial. No 24, no hand at 12:24.
+
+## As built (differs from the plan above)
+- sol1-solve: the half-turn bar fills with the gap as the clock runs; no time readout until 12:24.
+- sol2: rows on the left, a small clock that runs with the tiles on the right; the reason for 11° is a chip "5½° twice".
+- traps: choice chips struck in place, one clock per trap. "target gap: 132°" stays through A and C; the second-time chip and the 228° row stay through D and E. A shows a dashed hour hand left at 12, then the solid hand creeps to its true place; D shows both at once, its 228° arc from the dashed hand. No digital time while the clock sweeps to the second time; E shows "about 12:41" (exactly 41 5/11 min).
+- question L4: the pulses of 38 and 41 use fixed offsets (-11, +4 frames) read off the waveform.
+- variant-answer: the bar from 0 to 180° shrinks; the part from 114 to 180 turns violet when 66 is said.

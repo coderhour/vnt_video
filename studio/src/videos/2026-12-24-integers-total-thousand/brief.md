@@ -31,6 +31,14 @@ A strip of number tiles (110 px, KaTeX >= 48 px), biggest on the left, stretchin
 - variant-answer L1: tiles 300 … −299. L2: arcs, only 300 stays. L3: `299 + 1 + 300 = ?`. L4: **600**.
 - recap L1: arcs cancel, one tile left. L2: the zero tile glows, "count me". L3: `<SignOff text="Bye for now!" />`.
 
+## As built (differs from the plan above)
+- question: card and chips are up at frame ~165-180. Chip pulses use fixed [start, length] pairs 0/28, 52/28, 98/38, 160/66, 242/28 (the speech segments, `question:5:segs`, checked against the waveform): words.json puts 1000 at 74 and 1999 at 173.
+- sol1-small: a 1-8 count runs under the tiles before "how many = 8".
+- sol1-why: L1 has the leftover tiles "? + ? + ? = 1000", L3 the bottom end as far down as the top.
+- sol2: the rows are a general list ("first", blank, ..., "last"), because the argument is for any list; they turn into -999 ... 1000 at "our list hits that". A label says "any list (that adds up to 1000)", then "our list"; at "is one" the product row becomes `2000 columns × 1 = 2000`.
+- traps: the zero tile leaves at "forgot" and drops back in L2; L3 "total" is an arrow shooting past a 1000 mark.
+- recap L1/L2 use the tiny list 4 ... -3; L3 shows a "?" strip and "your own total = ?" before the sign-off.
+
 ## Traps
 - A 25: 28 to 52, the longest all-positive list. B 1000: 1 to 1000. C 1001: 0 to 1000. D 1999: zero not counted.
 
