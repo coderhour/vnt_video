@@ -105,4 +105,25 @@ assert Fraction(9, 10) / (1 - Fraction(1, 10)) == 1  # 9/10 + 9/100 + … as a g
 assert (x + 1) / 2 == x  # the average of 0.999… and 1 is not between them: they are the same number
 # bonus: 0.4999… = 0.5
 assert repeating("9", "4") == Fraction(4, 10) + Fraction(1, 10) == Fraction(1, 2)
+# m-010 chaos game: from random starts in the triangle, no dot after the first jump is in the open middle triangle, and after
+# k jumps none is in a hole of size level <= k. Barycentric coordinates (a, b, c), corners = unit vectors, exact Fractions:
+# "in the middle hole" = every coordinate < 1/2.
+import random
+rng = random.Random(10)
+def hole_level(p, deepest):
+    """Which level's hole p lies in (1 = the big middle one), or None down to `deepest`."""
+    for lv in range(1, deepest + 1):
+        i = max(range(3), key=lambda j: p[j])
+        if p[i] < Fraction(1, 2):
+            return lv
+        p = [2 * v - (j == i) for j, v in enumerate(p)]
+for _ in range(300):
+    cut = sorted(rng.randrange(1001) for _ in range(2))
+    p = [Fraction(cut[0], 1000), Fraction(cut[1] - cut[0], 1000), Fraction(1000 - cut[1], 1000)]
+    for k in range(1, 13):
+        i = rng.randrange(3)
+        p = [(v + (j == i)) / 2 for j, v in enumerate(p)]
+        assert hole_level(p, k) is None
+assert 3 * Fraction(1, 2) ** 2 == Fraction(3, 4) and [3 ** k for k in range(1, 5)] == [3, 9, 27, 81]
+assert ans("m-010") == "A triangle full of holes"
 print("all checks pass")

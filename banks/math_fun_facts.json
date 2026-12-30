@@ -269,6 +269,41 @@
       },
       "prompt": "0.999… has 9s that never end. Is it a tiny bit less than 1, or exactly equal to 1?",
       "type": "single_select"
+    },
+    {
+      "choice_notes": {
+        "0": "The corner is random, but the jump is not: halfway to a corner always lands in that corner's half-size copy.",
+        "1": "The three half-size copies cover only 3/4 of the triangle. The upside-down one in the middle stays empty.",
+        "2": "Each corner's copy touches the other two at the midpoints of the sides, and each copy has its own three copies inside."
+      },
+      "choices": [
+        "A random cloud",
+        "A solid triangle",
+        "Three clumps",
+        "A triangle full of holes"
+      ],
+      "correct_index": 3,
+      "difficulty": 4,
+      "explanation": "Jumping halfway to a corner shrinks the whole triangle to half size, into that corner. Three corners give three half-size copies, and none of them covers the middle. The next jump copies that hole into every corner, and so on: 3 triangles, 9, 27, 81 … This is the Sierpinski triangle. Four other rules of the same kind (shrink, turn, slide) draw the Barnsley fern.",
+      "id": "m-010",
+      "key_idea": "Halfway to a corner = a half-size copy of everything in that corner. Three copies leave the middle empty, at every size.",
+      "metadata": {
+        "assumptions": [
+          "each corner equally likely",
+          "a start dot in a hole is not on the pattern, but each jump at least halves its distance to it"
+        ],
+        "concept": "chaos_game",
+        "series": "fun_math",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Chaos_game",
+          "https://en.wikipedia.org/wiki/Iterated_function_system",
+          "https://en.wikipedia.org/wiki/Barnsley_fern"
+        ],
+        "subject": "math",
+        "topic": "geometry"
+      },
+      "prompt": "Draw a triangle and start at any point inside it. Roll a die to pick one of the 3 corners, jump exactly halfway to it, and leave a dot. After 10,000 jumps, what do the dots look like?",
+      "type": "single_select"
     }
   ],
   "seed_key": "math_fun_facts",

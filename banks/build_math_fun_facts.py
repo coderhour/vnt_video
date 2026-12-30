@@ -119,6 +119,20 @@ q("m-009", "number_sense", "point_nine_repeating", 3,
   [],
   ["the 9s go on forever (0.999 with three 9s, or any fixed number of 9s, IS less than 1)"])
 
+q("m-010", "geometry", "chaos_game", 4,
+  "Draw a triangle and start at any point inside it. Roll a die to pick one of the 3 corners, jump exactly halfway to it, and leave a dot. "
+  "After 10,000 jumps, what do the dots look like?",
+  ["A random cloud", "A solid triangle", "Three clumps", "A triangle full of holes"], 3,
+  {0: "The corner is random, but the jump is not: halfway to a corner always lands in that corner's half-size copy.",
+   1: "The three half-size copies cover only 3/4 of the triangle. The upside-down one in the middle stays empty.",
+   2: "Each corner's copy touches the other two at the midpoints of the sides, and each copy has its own three copies inside."},
+  "Jumping halfway to a corner shrinks the whole triangle to half size, into that corner. Three corners give three half-size copies, "
+  "and none of them covers the middle. The next jump copies that hole into every corner, and so on: 3 triangles, 9, 27, 81 … "
+  "This is the Sierpinski triangle. Four other rules of the same kind (shrink, turn, slide) draw the Barnsley fern.",
+  "Halfway to a corner = a half-size copy of everything in that corner. Three copies leave the middle empty, at every size.",
+  ["https://en.wikipedia.org/wiki/Chaos_game", "https://en.wikipedia.org/wiki/Iterated_function_system", "https://en.wikipedia.org/wiki/Barnsley_fern"],
+  ["each corner equally likely", "a start dot in a hole is not on the pattern, but each jump at least halves its distance to it"])
+
 out = {"title": "Fun math facts (guess first)", "format": 1, "seed_key": "math_fun_facts", "questions": Q}
 Path(__file__).with_name("math_fun_facts.json").write_text(json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
 print(len(Q), "questions")
