@@ -22,6 +22,7 @@ file differs. Model short: `2026-11-26-sharks-older-than-trees`.
   memory in narration (bonus line included): every number on screen or spoken is in the bank or recomputed in `brief.md`.
 - Say the conditions out loud or on screen (`metadata.assumptions`): "digits not all the same", "ignoring Feb 29",
   "a perfectly round Earth". A math channel that is caught out by a counterexample in the comments loses trust.
+- Ideas not made yet, with top picks: `ideas.md` beside this file (delete an idea there once it is made).
 - Not repeated here: paper folding to the Moon is already `science_fun_facts:f-003` (Fun Science).
 
 ## Differences from science-short

@@ -8,3 +8,4 @@ Dark panel throughout (`lib/AIView` AIPanel) so the glowing dots read; the fract
 - Dimension 1.58 = log2(3) = 1.585 (self-similarity dimension). Wind = only `b` of rule one moves, 0.04 +/- 0.05, still a contraction.
 - Swirl: copies turned 0 -> 90 degrees (at 120 the plain triangle would come back by symmetry).
 - Hook: four numbered challenges; the fourth (ban one corner) is promised in `tease`, blurred, and only shown in `banans`. Banned-corner patterns: last two jumps = 16 small squares, 4 unreachable (`verify.py`).
+- Chinese long cut: `../2026-12-30-dice-drew-a-fern-zh/Composition.tsx` = these scenes + a text table (`Lang`); a label without Chinese text throws, so add new labels there too.

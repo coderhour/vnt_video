@@ -1,5 +1,6 @@
 // Fun Math, long video: iterated function systems, from the chaos game to the Barnsley fern (~7 min).
 // The fractal maths (maps, dice, zooms) is in ./ifs.tsx, shared with ./short; every number is recomputed in ./verify.py.
+import { cloneElement, createContext, isValidElement, useContext } from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { clamp, ease, mulberry32, pop, range } from '../../lib/anim';
 import { AI, AIPanel, Glow } from '../../lib/AIView';
@@ -21,6 +22,16 @@ const FERN_COLORS = [GREEN, AMBER, BLUE, PINK];
 const fernColor = (k: number) => FERN_COLORS[k % 4];
 const greens = (k: number) => ['#3fe08f', '#8dffb8', '#5dffb0', '#d6ffb0'][k % 4];
 
+// ---------- language: the Chinese cut (../<slug>-zh/Composition.tsx) provides its text table and font, English shows as written ----------
+export const Lang = createContext<{ font?: string; text: (t: string) => string }>({ text: (t) => t });
+const translate = (n: React.ReactNode, text: (t: string) => string): React.ReactNode => {
+  if (typeof n === 'string' || typeof n === 'number') return text(String(n));
+  if (Array.isArray(n)) return n.every((x) => typeof x === 'string' || typeof x === 'number') ? text(n.join('')) : n.map((x, i) => { const y = translate(x, text); return isValidElement(y) ? cloneElement(y, { key: i }) : y; });
+  if (isValidElement<{ children?: React.ReactNode }>(n) && n.props.children !== undefined && n.type !== Tr) return cloneElement(n, {}, translate(n.props.children, text));
+  return n;
+};
+const Tr: React.FC<{ children: React.ReactNode }> = ({ children }) => <>{translate(children, useContext(Lang).text)}</>;
+
 // ---------- dots (seeded once) ----------
 const FERN_DOTS = chaos(FERN, 60000, 7, [0, 0]);
 const LEAF = FERN[1]; // the lowest left leaf
@@ -32,11 +43,11 @@ const BAN_DOTS = [0, 1, 2].map((ban) => chaosBan(ban, 42000, 9)); // 0 = same co
 
 // ---------- helpers ----------
 /** Heading of the pause cards: which of the four challenges this is. */
-const challenge = (n: number) => <span style={{ whiteSpace: 'nowrap', color: AMBER }}>Challenge {n}/4</span>;
+const challenge = (n: number) => <span style={{ whiteSpace: 'nowrap', color: AMBER }}><Tr>Challenge {n}/4</Tr></span>;
 const Dark: React.FC<{ scene: Scene; inn?: boolean; out?: boolean; children: React.ReactNode }> = ({ scene, inn = true, out = true, children }) => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame(), { font } = useContext(Lang);
   return (
-    <AIPanel>
+    <AIPanel style={font ? { fontFamily: font } : undefined}>
       <AbsoluteFill style={{ opacity: (inn ? ease(f, 0, 10) : 1) * (out ? 1 - ease(f, scene.frames - 8, 8) : 1) }}>{children}</AbsoluteFill>
     </AIPanel>
   );
@@ -46,14 +57,14 @@ const Lab: React.FC<{ x: number; y: number; start?: number; end?: number; size?:
   if (f < start || f >= end) return null;
   const o = ease(f, start, 10) * (1 - ease(f, end - 8, 8));
   return (
-    <div style={{ position: 'absolute', left: x, top: y, transform: `translate(${left ? 0 : -50}%, -50%) translateY(${(1 - ease(f, start, 12)) * 16}px)`, opacity: o, whiteSpace: 'nowrap', fontSize: size, fontWeight: 900, lineHeight: 1.15, color, ...style }}>{children}</div>
+    <div style={{ position: 'absolute', left: x, top: y, transform: `translate(${left ? 0 : -50}%, -50%) translateY(${(1 - ease(f, start, 12)) * 16}px)`, opacity: o, whiteSpace: 'nowrap', fontSize: size, fontWeight: 900, lineHeight: 1.15, color, ...style }}><Tr>{children}</Tr></div>
   );
 };
 const Chip: React.FC<{ x: number; y: number; start?: number; end?: number; color: string; size?: number; left?: boolean; children: React.ReactNode }> = ({ x, y, start = -20, end = INF, color, size = 54, left, children }) => {
   const f = useCurrentFrame();
   if (f < start || f >= end) return null;
   return (
-    <div style={{ position: 'absolute', left: x, top: y, transform: `translate(${left ? 0 : -50}%, -50%) scale(${pop(f, start)})`, transformOrigin: left ? '0 50%' : '50% 50%', opacity: 1 - ease(f, end - 8, 8), whiteSpace: 'nowrap', background: 'rgba(12,14,44,0.82)', border: `4px solid ${color}`, color, borderRadius: 999, padding: '10px 36px', fontSize: size, fontWeight: 900, display: 'flex', alignItems: 'center', gap: 18 }}>{children}</div>
+    <div style={{ position: 'absolute', left: x, top: y, transform: `translate(${left ? 0 : -50}%, -50%) scale(${pop(f, start)})`, transformOrigin: left ? '0 50%' : '50% 50%', opacity: 1 - ease(f, end - 8, 8), whiteSpace: 'nowrap', background: 'rgba(12,14,44,0.82)', border: `4px solid ${color}`, color, borderRadius: 999, padding: '10px 36px', fontSize: size, fontWeight: 900, display: 'flex', alignItems: 'center', gap: 18 }}><Tr>{children}</Tr></div>
   );
 };
 const Chime: React.FC<{ start: number }> = ({ start }) => <Sequence from={start} durationInFrames={60} layout="none"><Audio src={CHIME} volume={0.3} /></Sequence>;
@@ -109,9 +120,9 @@ const machineAt = (ctx: CanvasRenderingContext2D, v: View, path: Path2D, u: numb
 // ---------- intro ----------
 const BIG_FERN = (f: number) => view([0.35, 5], 960, 455, 143 + f * 0.03, 76 + f * 0.006);
 const Intro: SceneComponent = ({ scene }) => {
-  const f = useCurrentFrame(), l1 = at(scene, 1);
+  const f = useCurrentFrame(), l1 = at(scene, 1), { font } = useContext(Lang);
   return (
-    <AIPanel>
+    <AIPanel style={font ? { fontFamily: font } : undefined}>
       <Cv glow={10} draw={(ctx) => drawDots(ctx, FERN_DOTS, BIG_FERN(f), { n: interpolate(f, [0, 150, l1], [5000, 14000, 60000], clamp), size: 2.6, color: greens, alpha: 0.75 })} />
       {range(3).map((i) => <Die key={i} x={130 + i * 130} y={i % 2 ? 235 : 215} size={52} n={[3, 6, 1][i]} start={Math.floor(Math.max(0, f - i * 9) / 36) * 36 + i * 9} dur={24} color={ABC[i]} />)}
       <Lab x={1600} y={215} start={l1 + 4} size={96} color={AMBER}>But how?</Lab>
@@ -227,7 +238,7 @@ const Guess: SceneComponent = ({ scene }) => {
             {GUESS[i].map(([x, y], j) => <circle key={j} cx={x} cy={y} r={2.6} fill={[...ABC, PINK][i]} />)}
             {i === 3 && <text y={58} textAnchor="middle" fontSize={170} fontWeight={900} fill={PINK}>?</text>}
           </svg>
-          <div style={{ textAlign: 'center', fontSize: 48, fontWeight: 900, lineHeight: 1.1 }}>{t}</div>
+          <div style={{ textAlign: 'center', fontSize: 48, fontWeight: 900, lineHeight: 1.1 }}><Tr>{t}</Tr></div>
         </div>
       ))}
       <Countdown scene={scene} seconds={5} x={1530} y={500} tick={TICK} label={challenge(1)} />
@@ -284,7 +295,7 @@ const Why: SceneComponent = ({ scene }) => {
       }} />
       <Corners v={CENTER} hot={(i) => (i === 0 ? ease(f, a(1, 0.3), 10) * (1 - ease(f, a(2), 10)) : i === 1 ? ease(f, a(2), 10) * (1 - ease(f, a(2, 0.6), 10)) : ease(f, a(2, 0.6), 10) * (1 - ease(f, a(3), 10)))} />
       {f < solid && <Lab x={960} y={590} start={10} size={150} color={PINK}>?</Lab>}
-      <Lab x={960} y={565} start={a(3, 0.5)} end={a(4)} size={52} color={PINK}>nobody<br />here!</Lab>
+      <Lab x={960} y={565} start={a(3, 0.5)} end={a(4)} size={52} color={PINK} style={{ textAlign: 'center' }}>nobody<br />here!</Lab>
       <Chip x={330} y={330} start={a(1, 0.45)} end={a(3)} color={GREEN}>½ size</Chip>
       <Chip x={1610} y={250} start={a(3)} end={dice} color={AMBER}>{f >= a(5, 0.88) ? 'and on, and on…' : `${count} triangles`}</Chip>
       <Chip x={1610} y={250} start={dice + 6} color={AMBER}>dice: which copy</Chip>
@@ -539,8 +550,8 @@ const FernScene: SceneComponent = ({ scene }) => {
         return (
           <div key={n} style={{ position: 'absolute', left: 860, top: 270 + i * 140, width: 1000, height: 122, boxSizing: 'border-box', borderRadius: 26, background: 'rgba(12,14,44,0.8)', border: `4px solid ${FERN_COLORS[i]}`, display: 'flex', alignItems: 'center', gap: 24, padding: '0 28px', opacity: 1 - ease(f, a(5) - 8, 8), transform: `scale(${pop(f, s)})`, transformOrigin: '0 50%' }}>
             <span style={{ fontSize: 64, fontWeight: 900, color: FERN_COLORS[i] }}>{n}</span>
-            <span style={{ fontSize: 46, fontWeight: 800, flex: 1, whiteSpace: 'nowrap' }}>{t}</span>
-            <span style={{ fontSize: 40, fontWeight: 900, color: FERN_COLORS[i], whiteSpace: 'nowrap' }}>{p}</span>
+            <span style={{ fontSize: 46, fontWeight: 800, flex: 1, whiteSpace: 'nowrap' }}><Tr>{t}</Tr></span>
+            <span style={{ fontSize: 40, fontWeight: 900, color: FERN_COLORS[i], whiteSpace: 'nowrap' }}><Tr>{p}</Tr></span>
           </div>
         );
       })}
@@ -714,28 +725,34 @@ const BanWorlds: SceneComponent = ({ scene }) => {
 };
 
 const Recap: SceneComponent = ({ scene }) => {
-  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), D = 44;
+  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), D = 44, { text } = useContext(Lang);
   return (
     <Dark scene={scene} out={false}>
       <Cv glow={9} draw={(ctx) => drawDots(ctx, f < a(0, 0.5) ? fly(W_SIER, W_DRAGON, (f - a(0, 0.2)) / D) : fly(W_DRAGON, W_FERN, (f - a(0, 0.62)) / D), ID, { size: 2.5, alpha: 0.75, color: four })} />
       {['Shrink', 'Copy', 'Repeat'].map((w, i) => <Lab key={w} x={1680} y={270 + i * 130} end={a(0, 0.62)} size={84} color={[GREEN, AMBER, BLUE][i]}>{w}</Lab>)}
       <Sfx at={a(0, 0.2)} src={SFX.whoosh} volume={0.2} /><Sfx at={a(0, 0.62)} src={SFX.whoosh} volume={0.2} />
-      {f >= a(1, 0.55) && <SignOff start={a(1, 0.55)} text="Make your own fractal!" tagline="Fun Math" />}
+      {f >= a(1, 0.55) && <SignOff start={a(1, 0.55)} text={text('Make your own fractal!')} tagline={text('Fun Math')} />}
     </Dark>
   );
 };
 
 /** YouTube thumbnail: the fern is this video's own dots. */
-export const Thumb: React.FC = () => (
-  <AIPanel>
+export const FernThumb: React.FC<{ font?: string; children: React.ReactNode }> = ({ font, children }) => (
+  <AIPanel style={font ? { fontFamily: font } : undefined}>
     <Cv w={1280} h={720} glow={12} draw={(ctx) => { const v = view([0.3, 5], 762, 420, 98, 70); drawDots(ctx, FERN_DOTS, v, { size: 3, color: greens, alpha: 0.95 }); }} />
     <svg style={{ position: 'absolute', left: 1010, top: 470, overflow: 'visible' }} width={220} height={220} viewBox="-130 -130 260 260"><g transform="rotate(14)"><DieArt n={5} color={AMBER} /></g></svg>
-    <div style={{ position: 'absolute', left: 50, top: 34, fontSize: 132, fontWeight: 900, lineHeight: 0.98, textShadow: '0 4px 26px rgba(5,8,30,0.95), 0 0 50px rgba(5,8,30,0.9)' }}>Dice Drew<br /><Glow color={AMBER}>THIS?</Glow></div>
+    <div style={{ position: 'absolute', left: 50, top: 34, fontSize: 132, fontWeight: 900, lineHeight: 0.98, textShadow: '0 4px 26px rgba(5,8,30,0.95), 0 0 50px rgba(5,8,30,0.9)' }}>{children}</div>
     <div style={{ position: 'absolute', left: 50, bottom: 28, background: 'rgba(255,255,255,0.92)', borderRadius: 18, padding: '8px 18px' }}><BrandMark size={40} /></div>
   </AIPanel>
 );
 
-const SCENES: Record<string, SceneComponent> = {
+export const Thumb: React.FC = () => <FernThumb>Dice Drew<br /><Glow color={AMBER}>THIS?</Glow></FernThumb>;
+/** The fern standing up, for the Chinese covers. */
+export const CoverFern: React.FC<{ w: number; h: number; x: number; y: number; s: number; deg: number }> = ({ w, h, x, y, s, deg }) => (
+  <Cv w={w} h={h} glow={12} draw={(ctx) => drawDots(ctx, FERN_DOTS, view([0.3, 5], x, y, s, deg), { size: 3, color: greens, alpha: 0.95 })} />
+);
+
+export const SCENES: Record<string, SceneComponent> = {
   intro: Intro, tease: Tease, hello: Hello, game: Game, guess: Guess, reveal: Reveal, why: Why, machine: Machine, name: NameIt, math: MathScene, try: Try, tryans: TryAns, size: Size,
   worlds: Worlds, fern: FernScene, wind: Wind, square: Square, squaretry: Square, squareans: SquareAns, ban: Ban, bantry: Ban, banans: BanAns, banworlds: BanWorlds, recap: Recap,
 };
