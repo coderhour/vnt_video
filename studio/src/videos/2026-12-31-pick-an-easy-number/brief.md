@@ -72,7 +72,7 @@ Every number the voice says is on screen at that moment; add no others beyond th
 
 ## Thumbnail (`Thumb`, ThumbFrame)
 
-Chip "AMC 8 Strategy", hook "How Many Kids?", the two bars with 2/5 and 3/4, a big gold "?" token over the striped part. Never 6, 15, 8, 17 or 6/17.
+Chip "AMC 8 Strategy", hook "What Fraction Do Both?", the two bars with 2/5 and 3/4, a big gold "?" token over the striped part. Never 6, 15, 8, 17 or 6/17.
 
 ## Short (`short/`, math-short + math-formula "Short" + math-strategy)
 

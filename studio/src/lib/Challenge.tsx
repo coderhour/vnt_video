@@ -24,9 +24,15 @@ const Snd: React.FC<{ at: number; src: string; volume?: number }> = ({ at, src, 
   </Sequence>
 );
 
-/** Text with inline $LaTeX$ runs. */
+/** Text with inline $LaTeX$ runs. A short formula never breaks, and keeps the punctuation after it ("$AB = 24$."). */
 export const MathText: React.FC<{ text: string; size: number }> = ({ text, size }) => (
-  <>{text.split(/(\$[^$]+\$)/).map((p, i) => (p.startsWith('$') ? <Tex key={i} tex={p.slice(1, -1)} size={size} /> : <span key={i}>{p}</span>))}</>
+  <>
+    {text.split(/(\$[^$]+\$[.,;:?!)]*)/).map((p, i) => {
+      if (!p.startsWith('$')) return <span key={i}>{p}</span>;
+      const end = p.lastIndexOf('$');
+      return <span key={i} style={{ whiteSpace: end <= 30 ? 'nowrap' : undefined }}><Tex tex={p.slice(1, end)} size={size} />{p.slice(end + 1)}</span>;
+    })}
+  </>
 );
 
 const Chip: React.FC<{ text: string; color: string }> = ({ text, color }) => (

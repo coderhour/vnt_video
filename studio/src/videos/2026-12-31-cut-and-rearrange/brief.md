@@ -105,3 +105,5 @@ tags, playlist and the thumbnail chip.
 - ex3 / try3: choices in two columns under the question card. "square?" / "square!" is the heading at the right, a "?" sits in the new shape.
 - Half turns in ex3 go clockwise on screen, through the inside of the square, so nothing reaches the caption.
 - Tip 3: the right piece of grass slides 2 m left and the path returns as a straight 2 m strip at the right edge.
+- After review: figure T is drawn at screen = (300 + 52x, 760 − 52y) (was 56), so the "10" and the turning copies clear the caption, chapter chip and text.
+  Trap 1 order is shape, curve against the straight 6, rectangle, so the unrolling curve crosses nothing.
