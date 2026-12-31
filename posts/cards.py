@@ -1035,21 +1035,26 @@ def fig_three_tri(ans, zh):
 
 
 def fig_round(ans, zh):
-    """Jan rounds to tenths, then to a whole number; Tim rounds once. Answer: x.45 to x.49 split them (2.46 → 2.5 → 3 vs 2):
-    5 in each of the 10 blocks 0.xx … 9.xx, 50."""
-    n = "2.46" if ans else "?.??"
+    """Jan rounds to tenths, then to a whole number; Tim rounds once. The question shows a harmless example where they agree
+    (7.38), so the rule is clear; the answer shows 2.46 → 2.5 → 3 vs 2. x.45 to x.49 differ: 5 in each of 10 blocks, 50."""
+    n, mid, j, t = ("2.46", "2.5", "3", "2") if ans else ("7.38", "7.4", "7", "7")
     jan, tim = ("小简" if zh else "Jan"), ("小提" if zh else "Tim")
-    def chip(x, y, t, col, w=170):
+    def chip(x, y, t, col, w=160):
         return R(x - w / 2, y - 48, w, 80, "#fff", col, 6, 18) + T(x, y + 8, t, 46, col, weight=900)
-    s = [T(110, 196, jan, 46, BLUE, weight=900), chip(290, 190, n, INK), arrow(385, 190, 465, 190, BLUE), chip(560, 190, "2.5" if ans else "?.?", BLUE),
-         arrow(655, 190, 735, 190, BLUE), chip(800, 190, "3" if ans else "?", BLUE, 110),
-         T(110, 396, tim, 46, RED, weight=900), chip(290, 390, n, INK), arrow(385, 390, 735, 390, RED), chip(800, 390, "2" if ans else "?", RED, 110),
-         T(425, 160, "到 0.1" if zh else "to 0.1", 28, MUTED), T(695, 160, "到整数" if zh else "to 1", 28, MUTED), T(560, 360, "直接到整数" if zh else "to 1", 28, MUTED)]
+    def lab(x, y, *lines):
+        return "".join(T(x, y - 34 * (len(lines) - 1 - i), l, 30, "#5b6270") for i, l in enumerate(lines))
+    s = [T(450, 50, ("例如 " if zh else "Example: ") + n, 42, INK, weight=900),
+         T(75, 206, jan, 46, BLUE, weight=900), chip(225, 200, n, INK), arrow(320, 200, 450, 200, BLUE), chip(540, 200, mid, BLUE),
+         arrow(635, 200, 765, 200, BLUE), chip(830, 200, j, BLUE, 110),
+         T(75, 386, tim, 46, RED, weight=900), chip(225, 380, n, INK), arrow(320, 380, 765, 380, RED), chip(830, 380, t, RED, 110),
+         lab(385, 172, *(("保留", "一位小数") if zh else ("nearest", "tenth"))), lab(700, 172, *(("取整数",) if zh else ("nearest", "whole"))),
+         lab(542, 352, "直接取整数" if zh else "nearest whole number")]
     if ans:
-        s.append(T(450, 560, "x.45, x.46, x.47, x.48, x.49 都会不同" if zh else "x.45 to x.49 always split them", 40, INK))
-        s.append(T(450, 630, "每个整数段 5 个 × 10 段 = 50" if zh else "5 in each block × 10 blocks = 50", 42, GREEN, weight=900))
+        s.append(T(450, 530, "0.45–0.49, 1.45–1.49, … 9.45–9.49", 42, INK))
+        s.append(T(450, 610, "每组 5 个数，共 10 组" if zh else "5 numbers in each group, 10 groups", 42, GREEN, weight=900))
     else:
-        s.append(T(450, 580, "0.00 到 9.99，几个数结果不同？" if zh else "0.00 to 9.99: how many come out different?", 40, RED, weight=900))
+        s.append(T(450, 490, "这个数，两人结果相同。" if zh else "Same answer for this number.", 38, "#5b6270"))
+        s.append(T(450, 590, "1000 个数里，有几个结果不同？" if zh else "How many of the 1,000 come out different?", 40, RED, weight=900))
     return svg("".join(s))
 
 
@@ -1691,12 +1696,12 @@ POSTS = [
          check=lambda: (lambda D, H: sum(1 for k in range(1000) if (D(k) / 100).quantize(D("0.1"), H).quantize(D("1"), H) != (D(k) / 100).quantize(D("1"), H)))(
              __import__("decimal").Decimal, __import__("decimal").ROUND_HALF_UP) == 50 and len(range(45, 1000, 100)) == 10,
          why="counting only the exact ties 0.45, 1.45, … 9.45; 2.46 to 2.49 split them too",
-         en=dict(q_top="Round <b>twice</b>, or once?", q_sub="Same number, from 0.00 to 9.99.<br>Jan: nearest tenth, then nearest whole number.<br>Tim: straight to the nearest whole number.", q_box="? differ",
-                 a_top="<g>50</g>, not 10", a_sub="2.46 → 2.5 → <b>3</b> for Jan, but 2.46 → <b>2</b> for Tim.<br>x.45 to x.49 split them: 5 numbers × 10 blocks.", a_box="5 × 10 = 50"),
-         zh=dict(q_top="四舍五入<b>两次</b>，还是一次？", q_sub="同一个数，从 0.00 到 9.99。<br>小简：先到 0.1，再到整数；小提：直接到整数。", q_box="? 个",
-                 a_top="<g>50</g> 个，不是 10", a_sub="小简：2.46 → 2.5 → <b>3</b>；小提：2.46 → <b>2</b>。<br>x.45 到 x.49 都会不同：每段 5 个 × 10 段。", a_box="5 × 10 = 50"),
+         en=dict(q_top="How often do they <b>differ</b>?", q_sub="Jan and Tim round the same 1,000 numbers:<br>0.00, 0.01, 0.02, … up to 9.99. (5 rounds up.)<br>Jan rounds twice. Tim rounds once.", q_box="? numbers",
+                 a_top="<g>50</g>, not 10", a_sub="2.46 → 2.5 → <b>3</b> for Jan, but 2.46 → <b>2</b> for Tim.<br>Any number ending in .45 to .49 does this.", a_box="5 × 10 = 50"),
+         zh=dict(q_top="有几个数结果<b>不同</b>？", q_sub="小简和小提把同样的 1000 个数四舍五入：<br>0.00, 0.01, 0.02, … 一直到 9.99。<br>小简分两次，小提只用一次。", q_box="? 个数",
+                 a_top="<g>50</g> 个，不是 10", a_sub="小简：2.46 → 2.5 → <b>3</b>；小提：2.46 → <b>2</b>。<br>小数部分是 .45 到 .49 的数都这样。", a_box="5 × 10 = 50"),
          xhs_title="四舍五入两次和一次，结果会不一样吗？",
-         grade=5, grade_zh="五年级", ask_en="Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? 🔢", ask_zh="小简和小提从 0.00、0.01、0.02……9.99 中取同一个数。小简先把它四舍五入到十分位，再四舍五入到整数；小提直接四舍五入到整数。这1000个数里，有几个数两人的结果不同？",
+         grade=5, grade_zh="五年级", ask_en="Jan and Tim both round the same 1,000 numbers: 0.00, 0.01, 0.02, … up to 9.99. Jan rounds twice: first to the nearest tenth, then to the nearest whole number. Tim rounds once, straight to the nearest whole number. (5 rounds up.) For how many of the 1,000 numbers are their answers different? 🔢", ask_zh="小简和小提把同样的1000个数四舍五入：0.00、0.01、0.02……一直到9.99。小简分两次：先保留一位小数，再取整数；小提只用一次，直接取整数。比如7.38：小简先得7.4，再得7；小提直接得7，结果相同。这1000个数里，有几个数两人的结果不同？",
          tags_zh="#数学思维 #小学数学 #四舍五入 #一起来烧脑 #亲子数学",
          ans_en="Answer: 50, not 10! It isn't just the ties like 2.45. Take 2.46: Jan rounds it to 2.5, then up to 3. Tim rounds 2.46 straight down to 2. The same happens for 2.45, 2.46, 2.47, 2.48 and 2.49: 5 numbers in every whole-number block, from 0.45 to 9.49. 10 blocks × 5 = 50.",
          ans_zh="答案：50个，不是10！不只是2.45这样的数。比如2.46：小简先得2.5，再得3；小提直接得2。2.45、2.46、2.47、2.48、2.49都这样：每个整数段有5个，从0.45到9.49。10段 × 5 = 50。"),

@@ -24,7 +24,7 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 **Facebook Page** (photo post, `question-en.png`):
 > A 5th-grade math question most adults get wrong 🤔
 >
-> Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? 🔢
+> Jan and Tim both round the same 1,000 numbers: 0.00, 0.01, 0.02, … up to 9.99. Jan rounds twice: first to the nearest tenth, then to the nearest whole number. Tim rounds once, straight to the nearest whole number. (5 rounds up.) For how many of the 1,000 numbers are their answers different? 🔢
 >
 > Comment your answer, then try it on your kids or grandkids. Answer video in the first comment 👇
 > #math #puzzle #parenting #homeschool
@@ -33,13 +33,13 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 > Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/fb/43-rounding-twice
 
 **YouTube Posts** (image post, `question-en.png`):
-> 5th-grade math, and most adults get it wrong: Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? 🔢 Comment your answer, then try it on your kids. Solution tomorrow 👇
+> 5th-grade math, and most adults get it wrong: Jan and Tim both round the same 1,000 numbers: 0.00, 0.01, 0.02, … up to 9.99. Jan rounds twice: first to the nearest tenth, then to the nearest whole number. Tim rounds once, straight to the nearest whole number. (5 rounds up.) For how many of the 1,000 numbers are their answers different? 🔢 Comment your answer, then try it on your kids. Solution tomorrow 👇
 
 **YouTube first comment**: post it right after the question, then pin it (text only, no answer):
 > Got an answer? 🤔 Check it here. The video shows the answer, plus a shortcut most people never see (no sign-up needed) 👉 https://vantee.ai/yt/43-rounding-twice
 
 **TikTok** (photo post, `question-en.png`), caption:
-> 5th-grade math, and most adults get it wrong 🤔 Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? 🔢 Comment your answer, then try it on your kids. Answer video: link in bio 👆
+> 5th-grade math, and most adults get it wrong 🤔 Jan and Tim both round the same 1,000 numbers: 0.00, 0.01, 0.02, … up to 9.99. Jan rounds twice: first to the nearest tenth, then to the nearest whole number. Tim rounds once, straight to the nearest whole number. (5 rounds up.) For how many of the 1,000 numbers are their answers different? 🔢 Comment your answer, then try it on your kids. Answer video: link in bio 👆
 > #math #puzzle #parenting #homeschool
 
 **TikTok bio link** (Edit profile → Website; replace the previous post's link):
@@ -56,13 +56,13 @@ Cards: `question-en.png` / `answer-en.png` 1080×1350 (4:5): Facebook Page + You
 > 5th Grade Math Puzzle with Answer: Round Twice or Round Once?
 
 **Pinterest description**:
-> Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers? Most adults get it wrong. Try it with your kids, then tap through for the video answer, step by step. No sign-up needed. An elementary math brain teaser for home, homeschool or class.
+> Jan and Tim both round the same 1,000 numbers: 0.00, 0.01, 0.02, … up to 9.99. Jan rounds twice: first to the nearest tenth, then to the nearest whole number. Tim rounds once, straight to the nearest whole number. (5 rounds up.) For how many of the 1,000 numbers are their answers different? Most adults get it wrong. Try it with your kids, then tap through for the video answer, step by step. No sign-up needed. An elementary math brain teaser for home, homeschool or class.
 
 **Pinterest link**:
 > https://vantee.ai/pin/43-rounding-twice
 
 **Pinterest alt text**:
-> Math puzzle card with a picture and the question: Jan and Tim start with the same number from 0.00, 0.01, 0.02, … up to 9.99. Jan rounds it to the nearest tenth, then rounds that to the nearest whole number. Tim rounds it straight to the nearest whole number. A 5 always rounds up. For how many of the 1,000 numbers do they get different answers?
+> Math puzzle card with a picture and the question: Jan and Tim both round the same 1,000 numbers: 0.00, 0.01, 0.02, … up to 9.99. Jan rounds twice: first to the nearest tenth, then to the nearest whole number. Tim rounds once, straight to the nearest whole number. (5 rounds up.) For how many of the 1,000 numbers are their answers different?
 
 If Pinterest refuses the link: open it in a browser and paste the full address it lands on instead (the visit still counts as Pinterest).
 
@@ -71,7 +71,7 @@ If Pinterest refuses the link: open it in a browser and paste the full address i
 
 Text:
 > 五年级的数学题，很多大人都答错。
-> 小简和小提从 0.00、0.01、0.02……9.99 中取同一个数。小简先把它四舍五入到十分位，再四舍五入到整数；小提直接四舍五入到整数。这1000个数里，有几个数两人的结果不同？
+> 小简和小提把同样的1000个数四舍五入：0.00、0.01、0.02……一直到9.99。小简分两次：先保留一位小数，再取整数；小提只用一次，直接取整数。比如7.38：小简先得7.4，再得7；小提直接得7，结果相同。这1000个数里，有几个数两人的结果不同？
 > 先别看评论，把答案写下来 👇
 > 再拿去考考家里的孩子，看谁先答对。
 > 明天公布答案。
