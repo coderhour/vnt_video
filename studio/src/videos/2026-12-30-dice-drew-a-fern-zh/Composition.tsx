@@ -31,11 +31,22 @@ const ZH: Record<string, string> = {
   'dice: which copy': '骰子：选哪一份',
   'rule: the pattern': '规则：画出图案',
   'Copy Machine': '复印机',
-  'left': '左',
-  'right': '右',
-  'top': '上',
-  'shrink to ½': '缩小一半',
-  'paste 3 copies': '贴上3份',
+  'IN': '放进去',
+  'OUT': '出来',
+  '← back in': '← 放回去',
+  '1 whole picture': '一整张图片',
+  'same triangle!': '同一个三角形！',
+  'start: 1 stick': '开始：1根小木棍',
+  'dice: pick the next rule': '骰子：选下一条规则',
+  '4 rules: make the shape': '四条规则：画出形状',
+  'own size': '各自的大小',
+  'own tilt': '各自的方向',
+  'own place': '各自的位置',
+  '1 pair of leaves': '1对小叶',
+  'rule 1: a little smaller': '规则一：小一点',
+  'and a little higher': '也高一点',
+  'thinner and thinner ↑': '越往上越细 ↑',
+  '1 dot at a time': '每次1个点',
   'different start, same triangle': '开头不同，三角形相同',
   'The pattern lives in the rules': '图案藏在规则里',
   'Iterated': '迭代',
@@ -97,7 +108,7 @@ const ZH: Record<string, string> = {
 /** Text with a number in it. */
 const RULES: [RegExp, string][] = [
   [/^Challenge (\d)\/4$/, '挑战 $1/4'], [/^([\d,]+) dots$/, '$1个点'], [/^zoom × ([\d,]+)$/, '放大 × $1'], [/^(\d+) triangles$/, '$1个三角形'], [/^round (\d+)$/, '第$1轮'],
-  [/^(\d+) in 100$/, '100次里$1次'], [/^([\d,]+) cats?$/, '$1只猫'], [/^(\d+)% left$/, '还剩$1%'], [/^3 rules \+ turn (\d+)°$/, '3条规则 + 转$1°'],
+  [/^(\d+) in 100$/, '100次里$1次'], [/^([\d,]+) cats?$/, '$1只猫'], [/^(\d+) pairs of leaves$/, '$1对小叶'], [/^(\d+)% left$/, '还剩$1%'], [/^3 rules \+ turn (\d+)°$/, '3条规则 + 转$1°'],
 ];
 const text = (t: string) => {
   const k = t.replace(/\u00a0/g, ' ').trim();

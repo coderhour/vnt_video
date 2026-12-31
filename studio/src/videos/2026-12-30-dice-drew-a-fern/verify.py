@@ -20,6 +20,7 @@ d = math.log2(3)
 assert 1 < d < 2 and f"{d:.3f}" == "1.585" and abs(2 ** d - 3) < 1e-12  # "about 1.58" on screen
 print("dimension", d)
 
+rng0 = random.Random(2)
 # the fern (Barnsley's table, https://en.wikipedia.org/wiki/Barnsley_fern): 4 rules x (6 numbers + 1 chance) = 28
 FERN = [(0.85, 0.04, -0.04, 0.85, 0, 1.6, 0.85), (0.2, -0.26, 0.23, 0.22, 0, 1.6, 0.07),
         (-0.15, 0.28, 0.26, 0.24, 0, 0.44, 0.07), (0, 0, 0, 0.16, 0, 0, 0.01)]
@@ -35,6 +36,26 @@ assert all(contracts((0.85, 0.04 + s * 0.05 / 10, -0.04, 0.85)) for s in range(-
 tip = (2.65 * 0 + 0.0, 9.9)
 ap = lambda m, p: (m[0] * p[0] + m[1] * p[1] + m[4], m[2] * p[0] + m[3] * p[1] + m[5])
 assert ap(FERN[1], tip)[0] < 0 < ap(FERN[2], tip)[0]
+
+# growing the fern from one stick (0,0)-(0,10)
+MAIN = lambda n: 0 if n == 0 else 1 + MAIN(n - 1)  # pairs of leaves on the main stem: the new lowest pair + rule one's copy of the old ones
+def twig(n):  # the sticks after n rounds
+    return [((0, 0), (0, 10))] if n == 0 else [tuple(ap(m, q) for q in s) for m in FERN for s in twig(n - 1)]
+assert [len(twig(n)) for n in (1, 2)] == [4, 16] and [MAIN(n) for n in (1, 2, 5)] == [1, 2, 5]
+assert ap(FERN[3], (0, 10)) == (0, 1.6) == ap(FERN[0], (0, 0))  # rule four's stem ends exactly where rule one's stick starts
+assert 0.85 ** 30 < 0.01  # after 30 rounds the last bit of the first stick is under 1% of the fern
+# the dot's first jumps: rules 1, 1, 2, 3 from the bottom of the stem: up, up, left leaf, right leaf
+p, path = (0, 0), []
+for k in (0, 0, 1, 2):
+    p = ap(FERN[k], p); path.append(p)
+assert 0 < path[0][1] < path[1][1] and path[2][0] < 0 < path[3][0], path
+# rule one's copy covers most of the fern (share of small squares touched)
+p, dots = (0, 0), []
+for k in range(200_000):
+    p = ap(rng0.choices(FERN, [m[6] for m in FERN])[0], p); dots.append(p)
+grid = lambda ds: {(math.floor(x * 10), math.floor(y * 10)) for x, y in ds}
+share = len(grid(dots) & grid([ap(FERN[0], q) for q in dots])) / len(grid(dots))
+print("rule one covers", round(share, 2)); assert share > 0.6
 
 # square game: halfway fills it (4 copies, area 4 x 1/4 = 1), two thirds leaves gaps (copies of size 1/3)
 assert 4 * F(1, 4) == 1 and 4 * F(1, 9) < 1 and 1 - F(2, 3) == F(1, 3)

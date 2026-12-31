@@ -1,4 +1,4 @@
-// Fun Math, long video: iterated function systems, from the chaos game to the Barnsley fern (~7 min).
+// Fun Math, long video: iterated function systems, from the chaos game to the Barnsley fern (~10 min).
 // The fractal maths (maps, dice, zooms) is in ./ifs.tsx, shared with ./short; every number is recomputed in ./verify.py.
 import { cloneElement, createContext, isValidElement, useContext } from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
@@ -310,40 +310,76 @@ const Why: SceneComponent = ({ scene }) => {
 // ---------- the copy machine ----------
 const MV = view([0.5, H / 2], 760, 480, 780);
 const PANELS = [STAR, HEART, SQUARE];
+const BOX: V2[] = [[0, 0], [1, 0], [1, H], [0, H]];
+const lerpView = (p: View, q: View, t: number) => p.map((v, i) => lerp(v, q[i], t)) as unknown as View;
+const IN = view([0.5, H / 2], 420, 505, 620), OUT = view([0.5, H / 2], 1500, 505, 620), SMALL = view([0.5, H / 2], 960, 505, 310);
+const SLOTS = SIER.map((m) => partway(OUT, m));
+/** The three steps, slowly: shrink the picture in the middle, paste it three times, then carry the result back to the start. */
 const Machine: SceneComponent = ({ scene }) => {
-  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), l5 = a(5);
-  const blank = ease(f, a(1, 0.28), 40), cat1 = ease(f, a(2, 0.42), 40), cat2 = ease(f, a(3, 0.12), 32), cat3 = ease(f, a(3, 0.74), 24);
-  const run = range(4).reduce((s, i) => s + ease(f, a(4, 0.02) + i * 17, 16), 0);
-  const u = cat1 + cat2 + cat3 + run, round = Math.round(u);
-  const v5 = interpolate(f, [a(5, 0.3), a(5, 0.95)], [0, 6], clamp), vu = Math.floor(v5) + ease(v5 % 1, 0, 0.85);
+  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t);
+  // one entry per round: when the picture shrinks, when each copy is pasted, when the result goes back in, frames per move
+  const R = [
+    { shrink: a(2, 0.25), paste: [a(3, 0.45), a(3, 0.65), a(3, 0.85)], back: a(4, 0.5), d: 30 },
+    { shrink: a(5, 0.6), paste: [a(6, 0.15), a(6, 0.27), a(6, 0.39)], back: a(7, 0.02), d: 24 },
+    { shrink: a(7, 0.35), paste: [a(7, 0.58), a(7, 0.66), a(7, 0.74)], back: INF, d: 18 },
+  ];
+  const n = R.findIndex((r) => f < r.back + r.d), r = R[n], back = ease(f, r.back, r.d), s = ease(f, r.shrink, r.d), p = r.paste.map((q) => ease(f, q, r.d));
+  const step = f < a(2) ? -1 : f < a(3) ? 0 : f < a(4) ? 1 : f < a(5) ? 2 : f < a(6) ? 0 : f < a(7) ? 1 : f < R[2].shrink ? 2 : f < R[2].paste[0] ? 0 : 1;
+  const lit = (i: number) => (f < a(8) ? step === i : f >= a(8, 0.4 + i * 0.18)); // the recap lights all three
+  const cats = p[2] === 1 ? 3 ** (n + 1) : 0;
+  const pic = (ctx: CanvasRenderingContext2D, v: View, depth: number, alpha: number, color?: string) => {
+    if (alpha <= 0) return;
+    ctx.globalAlpha = 0.5 * alpha; poly(ctx, BOX.map((q) => px(v, q)), color ?? '#c9d2ff', 4);
+    ctx.globalAlpha = alpha; copies(v, SIER, depth, (w, k) => fillPath(ctx, w, CAT(), color ?? (k < 0 ? '#dfe6ff' : ABC[k])));
+    ctx.globalAlpha = 1;
+  };
   return (
     <Dark scene={scene}>
-      {f < l5 && (
+      <Cv glow={6} draw={(ctx) => {
+        [IN, OUT].forEach((v) => { ctx.globalAlpha = 0.5; poly(ctx, BOX.map((q) => px(v, q)), '#8fa8ff', 5, 'rgba(12,14,44,0.6)'); });
+        ctx.globalAlpha = 1;
+        pic(ctx, IN, n, ease(f, a(1, 0.3), 12) * (1 - back) * (s > 0 ? 1 - 0.65 * s : 1));
+        if (s > 0 && p[2] < 1) pic(ctx, lerpView(IN, SMALL, s), n, 1);
+        if (back > 0) pic(ctx, lerpView(OUT, IN, back), n + 1, 1);
+        else p.forEach((t, i) => { if (t > 0) pic(ctx, lerpView(SMALL, SLOTS[i], t), n, 1, ABC[i]); });
+      }} />
+      <Lab x={960} y={90} size={84} end={a(2)}>Copy Machine</Lab>
+      {f >= a(2) && ['Shrink', 'Copy', 'Repeat'].map((w, i) => (
+        <div key={w} style={{ position: 'absolute', left: 1090 + (i - 1) * 400, top: 95, transform: `translate(-50%, -50%) scale(${lit(i) ? 1.08 : 0.92})`, opacity: lit(i) ? 1 : 0.4, whiteSpace: 'nowrap', border: `5px solid ${ABC[i]}`, borderRadius: 999, padding: '6px 38px', fontSize: 62, fontWeight: 900, color: lit(i) ? '#1a1640' : ABC[i], background: lit(i) ? ABC[i] : 'rgba(12,14,44,0.82)' }}>{i + 1}. <Tr>{w}</Tr></div>
+      ))}
+      <Lab x={420} y={200} size={56}>IN</Lab><Lab x={1500} y={200} size={56}>OUT</Lab>
+      <Lab x={960} y={300} size={60} start={a(2, 0.45)} end={a(3)} color={GREEN}>½ size</Lab>
+      <Lab x={960} y={300} size={60} start={a(4, 0.45)} end={a(5)} color={BLUE}>← back in</Lab>
+      <Lab x={960} y={300} size={44} start={a(5, 0.3)} end={a(6)} color={GREEN}>1 whole picture</Lab>
+      {cats > 0 && back === 0 && <Lab x={1500} y={815} size={64} color={AMBER}>{cats} cats</Lab>}
+      {R.flatMap((q) => [q.shrink, ...q.paste, q.back]).filter((q) => q < INF).map((q) => <Sfx key={q} at={q} src={SFX.whoosh} volume={0.16} />)}
+    </Dark>
+  );
+};
+/** The same machine, left running. */
+const Run: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), l2 = a(2);
+  const u = 3 + range(5).reduce((s, i) => s + ease(f, a(0, 0.12 + i * 0.17), 16), 0), round = Math.round(u);
+  const v5 = interpolate(f, [a(2, 0.3), a(2, 0.95)], [0, 6], clamp), vu = Math.floor(v5) + ease(v5 % 1, 0, 0.85);
+  return (
+    <Dark scene={scene}>
+      {f < l2 && (
         <>
-          <Cv glow={6} draw={(ctx) => {
-            if (f < a(2)) {
-              const box: V2[] = [[0, 0], [1, 0], [1, H], [0, H]], from = f >= a(1);
-              [0, 1, 2].forEach((i) => { if (from) poly(ctx, box.map((p) => px(partway(MV, SIER[i], blank), p)), ABC[i], 7, blank > 0.5 ? `${ABC[i]}22` : undefined); });
-              ctx.globalAlpha = 0.5; poly(ctx, box.map((p) => px(MV, p)), '#c9d2ff', 5); ctx.globalAlpha = 1;
-            } else { ctx.globalAlpha = 1; machineAt(ctx, MV, CAT(), u); }
-          }} />
-          <Lab x={760} y={480} end={a(1)} size={92}>Copy Machine</Lab>
-          {['left', 'right', 'top'].map((t, i) => { const c = px(partway(MV, SIER[i]), [0.5, H / 2]); return <Lab key={t} x={c[0]} y={c[1]} start={a(1, [0.72, 0.8, 0.9][i])} end={a(2)} size={76} color={ABC[i]}>{t}</Lab>; })}
-          <Chip x={1540} y={300} start={a(1, 0.1)} end={a(2)} color="#fff">shrink to ½</Chip>
-          <Chip x={1540} y={430} start={a(1, 0.5)} end={a(2)} color="#fff">paste 3 copies</Chip>
-          <Chip x={1540} y={300} start={a(2, 0.3)} color={AMBER}>round {round}</Chip>
-          <Lab x={1540} y={440} start={a(2, 0.3)} size={80}>{(3 ** round).toLocaleString('en-US')} {round ? 'cats' : 'cat'}</Lab>
+          <Cv glow={6} draw={(ctx) => machineAt(ctx, MV, CAT(), u)} />
+          <Chip x={1540} y={300} color={AMBER}>round {round}</Chip>
+          <Lab x={1540} y={440} size={80}>{(3 ** round).toLocaleString('en-US')} cats</Lab>
+          <Lab x={1540} y={580} start={a(1, 0.8)} size={64} color={GREEN}>same triangle!</Lab>
         </>
       )}
-      {f >= l5 && (
+      {f >= l2 && (
         <>
           <Cv glow={6} draw={(ctx) => PANELS.forEach((p, i) => machineAt(ctx, view([0.5, H / 2], 360 + i * 600, 480, 540), p(), vu))} />
-          <Lab x={960} y={175} start={a(5, 0.55)} end={a(6, 0.45)} size={64}>different start, same triangle</Lab>
-          <Lab x={960} y={175} start={a(6, 0.5)} size={72} color={AMBER}>The pattern lives in the rules</Lab>
+          <Lab x={960} y={175} start={a(2, 0.55)} end={a(3, 0.45)} size={64}>different start, same triangle</Lab>
+          <Lab x={960} y={175} start={a(3, 0.5)} size={72} color={AMBER}>The pattern lives in the rules</Lab>
         </>
       )}
-      {[a(1, 0.28), a(2, 0.42), a(3, 0.12), a(3, 0.74), a(5, 0.3)].map((s) => <Sfx key={s} at={s} src={SFX.whoosh} volume={0.2} />)}
-      <Chime start={a(4, 0.95)} />
+      <Sfx at={a(2, 0.3)} src={SFX.whoosh} volume={0.2} />
+      <Chime start={a(1, 0.95)} />
     </Dark>
   );
 };
@@ -518,47 +554,173 @@ const Worlds: SceneComponent = ({ scene }) => {
 // ---------- the fern, solved ----------
 const FV = view([0.25, 5], 500, 480, 71);
 const FMID = view([0.25, 5], 960, 480, 74);
-const lerpView = (p: View, q: View, t: number) => p.map((v, i) => lerp(v, q[i], t)) as unknown as View;
+const CARDS = [['shrink a little, tilt, slide up', '85 in 100'], ['shrink a lot, lean left', '7 in 100'], ['shrink a lot, lean right', '7 in 100'], ['squash into the stem', '1 in 100']];
+/** The four rules; `on(i)` = how lit card i is, `chance` = from when the dice odds show. */
+const Cards: React.FC<{ start?: (i: number) => number; on?: (i: number) => boolean; chance?: number }> = ({ start = () => -20, on = () => true, chance = INF }) => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      {CARDS.map(([t, p], i) => f >= start(i) && (
+        <div key={i} style={{ position: 'absolute', left: 860, top: 270 + i * 140, width: 1000, height: 122, boxSizing: 'border-box', borderRadius: 26, background: 'rgba(12,14,44,0.8)', border: `4px solid ${FERN_COLORS[i]}`, display: 'flex', alignItems: 'center', gap: 24, padding: '0 28px', opacity: on(i) ? 1 : 0.35, transform: `scale(${pop(f, start(i))})`, transformOrigin: '0 50%' }}>
+          <span style={{ fontSize: 64, fontWeight: 900, color: FERN_COLORS[i] }}>{i + 1}</span>
+          <span style={{ fontSize: 46, fontWeight: 800, flex: 1, whiteSpace: 'nowrap' }}><Tr>{t}</Tr></span>
+          <span style={{ fontSize: 40, fontWeight: 900, color: FERN_COLORS[i], whiteSpace: 'nowrap', opacity: ease(f, chance, 12) }}><Tr>{p}</Tr></span>
+        </div>
+      ))}
+    </>
+  );
+};
 const FernScene: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t);
-  const land = [a(1, 0.12), a(3, 0.3), a(3, 0.44), a(4, 0.15)], T = land.map((s) => ease(f, s, 45));
-  const z1 = a(5, 0.68), z2 = a(6, 0.25), t1 = ease(f, z1, 55), t2 = ease(f, z2, 55), slide = ease(f, a(5), 30);
-  const base = lerpView(FV, FMID, slide), v = t2 > 0 ? zoomInto(zoomInto(base, LEAF, t2), LEAF, 1) : zoomInto(base, LEAF, t1);
-  const cards = [['1', 'shrink a little, tilt, slide up', '85 in 100'], ['2', 'shrink a lot, lean left', '7 in 100'], ['3', 'shrink a lot, lean right', '7 in 100'], ['4', 'squash into the stem', '1 in 100']];
+  const land = [a(2, 0.2), a(3, 0.2), a(4, 0.2), a(5, 0.2)];
+  // rule one is shown as three separate moves: shrink, tilt, slide; rules two and three shrink and lean first, then slide
+  const [s1, tilt, up] = [a(2, 0.2), a(2, 0.55), a(2, 0.8)].map((s) => ease(f, s, 26));
+  const [t2, u2, t3, u3] = [a(3, 0.2), a(3, 0.5), a(4, 0.3), a(4, 0.6)].map((s) => ease(f, s, 34)), t4 = ease(f, land[3], 45);
+  const slow = (m: M, t: number, u: number): M => [1 + (m[0] - 1) * t, m[1] * t, m[2] * t, 1 + (m[3] - 1) * t, m[4] * u, m[5] * u, m[6]];
+  const now: M[] = [[1 - 0.15 * s1, 0.04 * tilt, -0.04 * tilt, 1 - 0.15 * s1, 0, 1.6 * up, 1], slow(FERN[1], t2, u2), slow(FERN[2], t3, u3), slow(FERN[3], t4, t4)];
+  const box: V2[] = [[-2.4, -0.1], [2.8, -0.1], [2.8, 10.1], [-2.4, 10.1]], active = land.filter((s) => f >= s).length - 1;
   return (
     <Dark scene={scene}>
       <Cv glow={6} draw={(ctx) => {
-        const solved = f >= a(5), dim = f < a(1) ? 0.8 : solved ? 0.8 : 0.16;
-        drawDots(ctx, FERN_DOTS, v, { size: 2.3, alpha: dim, color: f < a(1) ? greens : solved ? fernColor : () => '#9fb4ff' });
-        if (!solved && f >= a(1)) T.forEach((t, k) => {
-          if (t <= 0) return;
-          drawDots(ctx, FERN_DOTS, partway(v, FERN[k], t), { size: 2.3, n: k === 0 ? 60000 : 25000, alpha: Math.min(1, t * 4) * (k === 0 ? 0.4 : 0.45), color: () => FERN_COLORS[k] });
+        drawDots(ctx, FERN_DOTS, FV, { size: 2.3, alpha: f < a(2) ? 0.8 : 0.2, color: f < a(2) ? greens : () => '#9fb4ff' });
+        now.forEach((m, k) => {
+          if (f < land[k]) return;
+          const v = partway(FV, m), on = k === active;
+          drawDots(ctx, FERN_DOTS, v, { size: 2.3, n: k === 0 ? 60000 : 25000, alpha: on ? 0.55 : 0.28, color: () => FERN_COLORS[k] });
+          if (on) { ctx.globalAlpha = 0.9; poly(ctx, box.map((p) => px(v, p)), FERN_COLORS[k], 4); ctx.globalAlpha = 1; }
         });
+        if (f >= a(2)) { ctx.globalAlpha = 0.45; ctx.setLineDash([14, 12]); poly(ctx, box.map((p) => px(FV, p)), '#c9d2ff', 4); ctx.setLineDash([]); ctx.globalAlpha = 1; }
+      }} />
+      <Lab x={1370} y={190} size={84}>Only <Glow>4 rules</Glow></Lab>
+      <Lab x={1360} y={390} size={64} start={a(1, 0.1)} end={a(2)} color={AMBER}>4 copies</Lab>
+      {['own size', 'own tilt', 'own place'].map((w, i) => <Lab key={w} x={1360} y={500 + i * 95} size={64} start={a(1, [0.68, 0.8, 0.9][i])} end={a(2)}>{w}</Lab>)}
+      <Cards start={(i) => a(i + 2)} on={(i) => i === active || f < land[0] || f < a(i + 2, 0.2)} />
+      {[...land, a(2, 0.55), a(2, 0.8), a(3, 0.5), a(4, 0.6)].map((s) => <Sfx key={s} at={s} src={SFX.whoosh} volume={0.16} />)}
+    </Dark>
+  );
+};
+
+/** The fern machine fed with one stick (0,0)-(0,10), after `depth` rounds; pieces under 3 px are not split further. `solo` = one colour for all. */
+const drawTwig = (ctx: CanvasRenderingContext2D, v: View, depth: number, width: number, solo?: string) => {
+  const paths = range(5).map(() => new Path2D());
+  const line = (w: View, y: number, k: number) => { paths[k + 1].moveTo(...px(w, [0, 0])); paths[k + 1].lineTo(...px(w, [0, y])); };
+  const go = (w: View, d: number, first: number) => {
+    if (d === 0 || Math.hypot(w[1], w[3]) * 10 < 3) return line(w, 10, first);
+    // rule four squashes any picture into the same short stem, so there is nothing left to split
+    FERN.forEach((m, k) => (k === 3 ? line(w, 1.6, first < 0 ? 3 : first) : go(partway(w, m), d - 1, first < 0 ? k : first)));
+  };
+  go(v, depth, -1);
+  ctx.lineCap = 'round'; ctx.lineWidth = width;
+  paths.forEach((p, k) => { ctx.strokeStyle = solo ?? (k ? FERN_COLORS[k - 1] : '#fff'); ctx.stroke(p); });
+};
+const GROW_V = view([0.25, 5], 500, 490, 62); // a little smaller, so the stick clears the chapter chip
+const Grow: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), D = 36;
+  const all = (s: number) => [s, s, s, s];
+  // when each of the four rules is used, round by round
+  const R = [[a(1, 0.4), a(2, 0.25), a(2, 0.5), a(2, 0.8)], [a(4, 0.06), a(4, 0.38), a(4, 0.6), a(4, 0.8)], all(a(5, 0.1)), all(a(5, 0.5)), all(a(6, 0.02))];
+  const late = f >= a(6, 0.3), k = R.findIndex((r) => f < Math.max(...r) + D);
+  const n = late || k < 0 ? Math.floor(interpolate(f, [a(6, 0.3), a(6, 0.42), a(6, 0.58), a(6, 0.85)], [5, 10, 10, 30], clamp)) : k;
+  const ts = late || k < 0 ? [0, 0, 0, 0] : R[k].map((s) => ease(f, s, D)), busy = Math.max(...ts) > 0, w = Math.max(2, 9 - n * 1.4);
+  const shown = f < a(1) ? 0 : f < a(3, 0.35) ? 1 : Math.max(2, n + (busy ? 1 : 0));
+  const ring = f >= a(3, 0.4) && f < a(4, 0.06);
+  return (
+    <Dark scene={scene}>
+      <Cv glow={6} draw={(ctx) => {
+        ctx.globalAlpha = busy ? 0.22 * (1 - Math.min(...ts)) : 1;
+        if (ctx.globalAlpha > 0) drawTwig(ctx, GROW_V, n, w, busy ? '#9fb4ff' : undefined);
+        ts.forEach((t, i) => { if (t > 0) { ctx.globalAlpha = Math.min(1, t * 4); drawTwig(ctx, partway(GROW_V, FERN[i], t), n, w, FERN_COLORS[i]); } });
+        ctx.globalAlpha = 0.9;
+        if (ring) { ctx.setLineDash([16, 12]); poly(ctx, ([[-3.3, -0.4], [3.6, -0.4], [3.6, 10.4], [-3.3, 10.4]] as V2[]).map((p) => px(GROW_V, p)), '#fff', 5); ctx.setLineDash([]); }
+        ctx.globalAlpha = 1;
+      }} />
+      {shown === 0 ? <Chip x={1360} y={180} color="#fff">start: 1 stick</Chip> : <Chip x={1360} y={180} color={AMBER}>round {shown}</Chip>}
+      <Cards on={(i) => !busy || k > 1 || (ts[i] > 0 && (i === 0 ? ts[1] === 0 : true))} />
+      {[...new Set(R.flat())].map((s) => <Sfx key={s} at={s} src={SFX.whoosh} volume={0.17} />)}
+      <Chime start={a(6, 0.86)} />
+    </Dark>
+  );
+};
+
+/** Pair p of leaves = the lowest pair after p times rule one: that is how one rule fills the whole stem. */
+const PAIR_N = 9000;
+const Climb: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), D = 32;
+  const go = [a(1, 0.25), a(2, 0.22), a(2, 0.52), a(2, 0.68), ...range(9).map((i) => a(2, 0.8) + i * 8)];
+  const up = (v: View, n: number) => range(n).reduce<View>((w) => partway(w, FERN[0]), v);
+  const color = (p: number) => [AMBER, PINK, BLUE, GREEN][p % 4], done = go.filter((s, i) => f >= s + (i < 4 ? D : 8)).length;
+  return (
+    <Dark scene={scene}>
+      <Cv glow={6} draw={(ctx) => {
+        drawDots(ctx, FERN_DOTS, FV, { size: 2.3, alpha: lerp(0.6, 0.14, ease(f, a(0, 0.5), 20)), color: () => '#9fb4ff' });
+        const pair = (v: View, p: number, al: number) => [1, 2].forEach((k) => drawDots(ctx, FERN_DOTS, partway(v, FERN[k]), { size: 2.3, n: PAIR_N * 0.78 ** p, alpha: 0.75 * al, color: () => color(p) }));
+        pair(FV, 0, ease(f, a(0, 0.6), 16));
+        go.forEach((s, i) => { const t = ease(f, s, i < 4 ? D : 8); if (t > 0) pair(partway(up(FV, i), FERN[0], t), i + 1, 1); });
+      }} />
+      <Chip x={1360} y={300} color={AMBER} start={a(0, 0.6)}>{done === 0 ? '1 pair of leaves' : done === go.length ? 'and on, and on…' : `${done + 1} pairs of leaves`}</Chip>
+      <Lab x={1360} y={440} size={64} start={a(1, 0.45)} color={GREEN}>rule 1: a little smaller</Lab>
+      <Lab x={1360} y={535} size={64} start={a(1, 0.6)} color={GREEN}>and a little higher</Lab>
+      <Lab x={1360} y={680} size={64} start={a(3, 0.5)}>thinner and thinner ↑</Lab>
+      {go.map((s) => <Sfx key={s} at={s} src={SFX.click} volume={0.2} />)}
+    </Dark>
+  );
+};
+
+/** The first jumps of the dot, starting at the bottom of the stem: rules 1, 1, 2, 3 (positions checked in verify.py). */
+const HOPS = [0, 0, 1, 2], HOP_XY = HOPS.reduce<V2[]>((ps, k) => [...ps, ap(FERN[k], ps[ps.length - 1])], [[0, 0]]);
+const FernDots: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), go = [a(1, 0.75), a(2, 0.12), a(2, 0.5), a(2, 0.84)], fill = a(4, 0.05);
+  const now = go.filter((s) => f >= s - 14).length - 1;
+  const n = f < fill ? 0 : 60000 * interpolate(f, [fill, a(4, 0.8)], [0, 1], clamp) ** 3 + 5;
+  return (
+    <Dark scene={scene}>
+      <Cv glow={6} draw={(ctx) => {
+        drawDots(ctx, FERN_DOTS, FV, { size: 2.3, n: 30000, alpha: 0.16 * (1 - ease(f, fill, 20)), color: () => '#9fb4ff' });
+        // rule one's own copy, lit while we say why it is picked so often
+        const big = ease(f, a(3, 0.6), 16) * (1 - ease(f, fill, 16));
+        if (big > 0) drawDots(ctx, FERN_DOTS, partway(FV, FERN[0]), { size: 2.3, alpha: 0.5 * big, color: () => GREEN });
+        drawDots(ctx, FERN_DOTS, FV, { n, size: interpolate(n, [0, 300, 5000], [9, 7, 2.3], clamp), alpha: 0.8, color: fernColor });
+      }} />
+      <Svg opacity={1 - ease(f, a(4, 0.3), 14)}>
+        {HOP_XY.map((p, i) => {
+          const s = i ? go[i - 1] : a(1, 0.12); if (f < s) return null;
+          const q = px(FV, i ? HOP_XY[i - 1] : p), b = px(FV, p), t = i ? ease(f, s, 24) : 1, c = i ? FERN_COLORS[HOPS[i - 1]] : '#fff';
+          return (
+            <g key={i}>
+              {i > 0 && <line x1={q[0]} y1={q[1]} x2={lerp(q[0], b[0], t)} y2={lerp(q[1], b[1], t)} stroke={c} strokeWidth={6} strokeDasharray="4 13" strokeLinecap="round" />}
+              <circle cx={lerp(q[0], b[0], t)} cy={lerp(q[1], b[1], t)} r={i ? 15 : 15 * pop(f, s)} fill={c} stroke="#0c0e2c" strokeWidth={3} />
+            </g>
+          );
+        })}
+      </Svg>
+      {f < fill ? <Chip x={1360} y={180} color="#fff">1 dot at a time</Chip> : <Chip x={1360} y={180} color={AMBER}>{Math.round(Math.min(n, 60000)).toLocaleString('en-US')} dots</Chip>}
+      <Cards chance={a(3, 0.3)} on={(i) => f < go[0] - 14 || f >= fill || (f >= a(3) ? f < a(3, 0.3) || i === 0 : i === HOPS[now])} />
+      {go.map((s) => <Sfx key={s} at={s} src={SFX.click} volume={0.25} />)}
+      <Chime start={a(4, 0.82)} />
+    </Dark>
+  );
+};
+const FernZoom: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t);
+  const z1 = a(0, 0.68), z2 = a(1, 0.25), t1 = ease(f, z1, 55), t2 = ease(f, z2, 55);
+  const base = lerpView(FV, FMID, ease(f, 0, 30)), v = t2 > 0 ? zoomInto(zoomInto(base, LEAF, t2), LEAF, 1) : zoomInto(base, LEAF, t1);
+  return (
+    <Dark scene={scene}>
+      <Cv glow={6} draw={(ctx) => {
+        drawDots(ctx, FERN_DOTS, v, { size: 2.3, alpha: 0.8, color: fernColor });
         if (t1 > 0) drawDots(ctx, LEAF_DOTS, v, { size: 2.3, alpha: 0.75 * t1, color: fernColor });
         if (t2 > 0) drawDots(ctx, LEAF2_DOTS, v, { size: 2.3, alpha: 0.75 * t2, color: fernColor });
         // frame around the leaf we are about to enter
-        const ring = f >= a(5, 0.3) && t1 < 1 ? 1 : f >= a(6, 0.02) && t2 < 1 ? 2 : 0;
+        const ring = f >= a(0, 0.3) && t1 < 1 ? 1 : f >= a(1, 0.02) && t2 < 1 ? 2 : 0;
         if (ring) {
           const box: V2[] = [[-2.4, -0.1], [2.8, -0.1], [2.8, 10.1], [-2.4, 10.1]];
           let w = partway(v, LEAF); if (ring === 2) w = partway(partway(v, LEAF), LEAF);
           ctx.globalAlpha = 0.9; poly(ctx, box.map((p) => px(w, p)), '#fff', 5); ctx.globalAlpha = 1;
         }
       }} />
-      <Lab x={1370} y={190} size={84} end={a(5)}>Only <Glow>4 rules</Glow></Lab>
-      {f < a(5) && cards.map(([n, t, p], i) => {
-        const s = [a(1), a(3), a(3, 0.44), a(4)][i]; if (f < s) return null;
-        return (
-          <div key={n} style={{ position: 'absolute', left: 860, top: 270 + i * 140, width: 1000, height: 122, boxSizing: 'border-box', borderRadius: 26, background: 'rgba(12,14,44,0.8)', border: `4px solid ${FERN_COLORS[i]}`, display: 'flex', alignItems: 'center', gap: 24, padding: '0 28px', opacity: 1 - ease(f, a(5) - 8, 8), transform: `scale(${pop(f, s)})`, transformOrigin: '0 50%' }}>
-            <span style={{ fontSize: 64, fontWeight: 900, color: FERN_COLORS[i] }}>{n}</span>
-            <span style={{ fontSize: 46, fontWeight: 800, flex: 1, whiteSpace: 'nowrap' }}><Tr>{t}</Tr></span>
-            <span style={{ fontSize: 40, fontWeight: 900, color: FERN_COLORS[i], whiteSpace: 'nowrap' }}><Tr>{p}</Tr></span>
-          </div>
-        );
-      })}
-      <Chip x={1600} y={200} start={a(5, 0.1)} end={z1 + 30} color="#fff">whole fern</Chip>
+      <Chip x={1600} y={200} start={a(0, 0.1)} end={z1 + 30} color="#fff">whole fern</Chip>
       <Chip x={1600} y={200} start={z1 + 32} end={z2 + 30} color={AMBER}>1 leaf</Chip>
       <Chip x={1600} y={200} start={z2 + 32} color={PINK}>a leaf on that leaf</Chip>
-      {land.map((s) => <Sfx key={s} at={s} src={SFX.whoosh} volume={0.18} />)}
       <Sfx at={z1} src={SFX.whoosh} volume={0.28} /><Sfx at={z2} src={SFX.whoosh} volume={0.28} />
     </Dark>
   );
@@ -724,6 +886,20 @@ const BanWorlds: SceneComponent = ({ scene }) => {
   );
 };
 
+/** The opening question again, with its answer: same fern, same dice as the intro, dots now coloured by the rule that made them. */
+const Answer: SceneComponent = ({ scene }) => {
+  const f = useCurrentFrame(), l1 = at(scene, 1), rules = at(scene, 1, 0.6);
+  return (
+    <Dark scene={scene}>
+      <Cv glow={10} draw={(ctx) => drawDots(ctx, FERN_DOTS, BIG_FERN(f), { n: interpolate(f, [0, l1, rules], [3000, 20000, 60000], clamp), size: 2.6, color: f < rules ? greens : fernColor, alpha: 0.75 })} />
+      {range(3).map((i) => <Die key={i} x={130 + i * 130} y={i % 2 ? 235 : 215} size={52} n={[3, 6, 1][i]} start={Math.floor(Math.max(0, f - i * 9) / 36) * 36 + i * 9} dur={24} color={ABC[i]} />)}
+      <Lab x={1600} y={215} end={l1} size={96} color={AMBER}>But how?</Lab>
+      <Chip x={1530} y={165} start={l1 + 4} color={AMBER} size={50}>dice: pick the next rule</Chip>
+      <Chip x={1530} y={275} start={rules} color={GREEN} size={50}>4 rules: make the shape</Chip>
+      <Chime start={rules} />
+    </Dark>
+  );
+};
 const Recap: SceneComponent = ({ scene }) => {
   const f = useCurrentFrame(), a = (i: number, t = 0) => at(scene, i, t), D = 44, { text } = useContext(Lang);
   return (
@@ -753,7 +929,7 @@ export const CoverFern: React.FC<{ w: number; h: number; x: number; y: number; s
 );
 
 export const SCENES: Record<string, SceneComponent> = {
-  intro: Intro, tease: Tease, hello: Hello, game: Game, guess: Guess, reveal: Reveal, why: Why, machine: Machine, name: NameIt, math: MathScene, try: Try, tryans: TryAns, size: Size,
-  worlds: Worlds, fern: FernScene, wind: Wind, square: Square, squaretry: Square, squareans: SquareAns, ban: Ban, bantry: Ban, banans: BanAns, banworlds: BanWorlds, recap: Recap,
+  intro: Intro, tease: Tease, hello: Hello, game: Game, guess: Guess, reveal: Reveal, why: Why, machine: Machine, run: Run, name: NameIt, math: MathScene, try: Try, tryans: TryAns, size: Size,
+  worlds: Worlds, fern: FernScene, grow: Grow, climb: Climb, ferndots: FernDots, fernzoom: FernZoom, wind: Wind, square: Square, squaretry: Square, squareans: SquareAns, ban: Ban, bantry: Ban, banans: BanAns, banworlds: BanWorlds, answer: Answer, recap: Recap,
 };
 export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) => (timeline ? <Explainer timeline={timeline} scenes={SCENES} badge="Fun Math" /> : null);
