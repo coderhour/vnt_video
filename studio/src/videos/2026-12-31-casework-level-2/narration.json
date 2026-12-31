@@ -1,0 +1,260 @@
+{
+ "title": "AMC 10 Core Strategy: Casework, Level 2",
+ "fps": 30,
+ "caption_digits": true,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "The strategy",
+   "lines": [
+    "Three dice. How often is one number the product of the other two?",
+    "Two hundred sixteen rolls. Only two cases!",
+    "Hi, I'm Vantee.",
+    "Today's strategy is casework, level two. Casework means you split a count into small cases, then add them.",
+    "What's new: pick the split that kills the most cases, split again inside a case, and count twins once."
+   ]
+  },
+  {
+   "id": "signals",
+   "chapter": "When to use it",
+   "hold": 0.5,
+   "lines": [
+    "Signal one: several rules at once, like a multiple of five, all digits different, with a given sum.",
+    "Signal two: one thing controls the rest, like the smallest die. Change it, and the count changes.",
+    "Signal three: nobody is special. Every kid, or every corner, follows the same rules. Expect equal cases!"
+   ]
+  },
+  {
+   "id": "steps",
+   "chapter": "How it works",
+   "hold": 0.5,
+   "lines": [
+    "Step one: choose the split. Ask the question that leaves the fewest cases alive.",
+    "Step two: cross out the dead cases, the ones where some rule must break.",
+    "Step three: find twins, cases that work exactly the same way. Count one, then multiply.",
+    "Step four: does the count still change inside a case? Split that case again. Then add everything."
+   ]
+  },
+  {
+   "id": "demo",
+   "hold": 0.5,
+   "lines": [
+    "Let's try it. A red and a blue counter go on two different squares of a three-by-three board.",
+    "They can't touch, not even corner to corner. How many ways?",
+    "Red has nine squares. Nine cases? No, only three kinds: center, corner, and side.",
+    "Center: red touches every other square. Blue has nowhere to go. Dead!",
+    "Corner: red touches three squares, so blue has five. Four corner twins: four times five is twenty.",
+    "Side: red touches five squares, so blue has three. Four side twins: four times three is twelve.",
+    "Twenty plus twelve: thirty-two ways!"
+   ]
+  },
+  {
+   "id": "safe",
+   "hold": 0.5,
+   "lines": [
+    "Why can we trust this? Red sits on exactly one square, so every way lands in exactly one case.",
+    "And why are the corners twins? Turn the board, and one corner becomes another.",
+    "Every way in one case turns into exactly one way in the other. So the counts must be equal."
+   ]
+  },
+  {
+   "id": "ex1",
+   "chapter": "Example 1: the last digit",
+   "hold": 1,
+   "lines": [
+    "Example one. How many four-digit multiples of five have four different digits that add up to twenty-six?",
+    "The signal: several rules at once. So which digit should we split by?",
+    "The first digit has nine options. The last digit has only two: zero or five. Split there!",
+    "Say it ends in zero. The other three add up to at most nine plus eight plus seven, twenty-four. Dead!",
+    "So it ends in five. The other three digits are different, none is a five, and they add up to twenty-one.",
+    "With a nine, the other two make twelve: eight and four. Nine and three, or seven and five, repeat a digit.",
+    "Without a nine, the biggest three are eight, seven and six. That's exactly twenty-one!",
+    "So there are two groups of three, and each can be written in six orders. Two times six is twelve numbers!"
+   ]
+  },
+  {
+   "id": "ex2",
+   "chapter": "Example 2: three dice",
+   "lines": [
+    "Example two is contest-style. Roll a red, a white and a blue die. That makes two hundred sixteen different rolls.",
+    "In how many of them is one number equal to the product of the other two?"
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it."
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "hold": 1,
+   "lines": [
+    "The signal: one thing controls the rest. Split by the smallest number.",
+    "If it's three or more, any two dice multiply to at least nine. Dead! So the smallest is one or two.",
+    "Case one: the smallest is a one. Multiplying by one changes nothing, so the other two dice must match.",
+    "Are we done? Not yet. Split again: are all three dice ones, or not?",
+    "All ones is just one roll. If not, it's a one and a pair: twos, threes, fours, fives or sixes.",
+    "That's five pairs, and the one can be on any of the three dice. Fifteen rolls. With all ones, sixteen.",
+    "Case two: the smallest is a two. Two times two is four. Two times three is six. After that, it's too big.",
+    "Split again. Two, two, four has a repeat, so three rolls. Two, three, six are all different, so six. Nine rolls.",
+    "Sixteen plus nine is twenty-five. The answer is D!"
+   ]
+  },
+  {
+   "id": "ex2-check",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, sixteen, stops after case one.",
+    "B, twenty-two, gives two, three, six only three rolls. But three different numbers can go in six orders.",
+    "C, twenty-four, forgets the roll with all ones.",
+    "E, twenty-seven, counts all ones three times. Swap two ones, and it's still the same roll."
+   ]
+  },
+  {
+   "id": "ex3",
+   "chapter": "Example 3: the rabbit schedule",
+   "lines": [
+    "Example three is a challenge. Nora, Omar, Ruby and Theo feed the class rabbit, Monday to Thursday.",
+    "Two of them go each day. Each friend goes on exactly two days, and no pair goes together twice.",
+    "How many different schedules are there?"
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "hold": 5,
+   "lines": [
+    "Pause the video and try it."
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "hold": 1.5,
+   "lines": [
+    "The signal: nobody is special. All four friends follow the same rules, so look for twins.",
+    "Monday has six possible pairs. Swap some names, and one pair becomes another. Six twins!",
+    "So say it's Nora and Omar on Monday. We'll count that one case, and multiply by six at the end.",
+    "Now Tuesday. Ask one question: how many of Monday's pair come back? Both? Same pair again. Dead!",
+    "One comes back: Nora or Omar, with Ruby or Theo. Two times two: four twins. Say it's Nora and Ruby.",
+    "Now Nora is finished. Theo still needs both days left: once with Omar, once with Ruby.",
+    "Either one can be first. Two ways, times four twins, is eight.",
+    "None comes back: then Tuesday is Ruby and Theo. Now everyone needs one more day.",
+    "Wednesday can be any of the four unused pairs. The other two friends go on Thursday, and they're a new pair too.",
+    "Eight plus four is twelve. Times six for Monday: seventy-two schedules. The answer is C!"
+   ]
+  },
+  {
+   "id": "ex3-check",
+   "hold": 0.5,
+   "lines": [
+    "Choice A, twelve, forgets Monday's six twins.",
+    "B, thirty-six, forgets Tuesday's four twins: two plus four is six, times six.",
+    "D, eighty-four, lets an old pair come back on Wednesday: six ways there, not four.",
+    "E, ninety, drops the pair rule completely. Then Tuesday can even copy Monday."
+   ]
+  },
+  {
+   "id": "traps",
+   "chapter": "Common traps",
+   "hold": 0.5,
+   "lines": [
+    "Three traps. Trap one: false twins. On our board, corners and sides look alike: four of each.",
+    "But eight times five is forty, and that's wrong. From a side, blue has three squares, not five.",
+    "Trap two: a special rule can break twins. Cut one corner off the board, and put red on a side.",
+    "Next to the missing corner, blue still has three squares. On the other two sides, blue has only two.",
+    "Trap three: cases aren't always equally likely. For our dice, eight of the fifty-six number groups work.",
+    "But the chance isn't eight out of fifty-six. All ones is one roll. Two, three, six is six rolls. Count rolls!",
+    "Also, learn when NOT to use casework. Roll four times, and a six shows up at least once? That's four cases.",
+    "No six at all is just one. Count that and subtract: that's complementary counting."
+   ]
+  },
+  {
+   "id": "tips",
+   "chapter": "Pro tips",
+   "hold": 0.5,
+   "lines": [
+    "Two quick tips. Can't find a good split? Look for the thing with the fewest options.",
+    "Tip two: check with a different split. Sort our twelve numbers by the first digit.",
+    "Four, six, seven and nine give two numbers each, and eight gives four. Eight plus four is twelve. It matches!"
+   ]
+  },
+  {
+   "id": "last-answer",
+   "chapter": "Last video's challenge",
+   "hold": 1,
+   "lines": [
+    "Before we wrap up: last video's challenge!",
+    "Three states: call the average minutes left x from the ground, y from stair one, and z from stair two.",
+    "From stair two, it's done half the time, and back on the ground half the time. So z is one plus half of x.",
+    "From stair one: y is one, plus half of x, plus half of z. That's three halves, plus three fourths of x.",
+    "From the ground: x is one, plus half of x, plus half of y. So y is x minus two, and x is fourteen. The answer is D!"
+   ],
+   "data": {
+    "question": "A robot starts on the ground. Each minute, it climbs one stair with probability $\\frac{1}{2}$. Otherwise, it goes back to the ground, or stays there if it is on the ground. What is the expected number of minutes until it first reaches the third stair?",
+    "choices": [
+     "6",
+     "8",
+     "12",
+     "14",
+     "24"
+    ],
+    "answer": "D",
+    "steps": [
+     "ground: $x$, stair 1: $y$, stair 2: $z$",
+     "$z = 1 + \\frac12 x$",
+     "$y = 1 + \\frac12 x + \\frac12 z = \\frac32 + \\frac34 x$",
+     "$x = 1 + \\frac12 x + \\frac12 y \\Rightarrow x = 14$"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "chapter": "Your challenge",
+   "hold": 1,
+   "lines": [
+    "Now here's your challenge!",
+    "Raise x squared minus five x plus five to the power x squared minus four x minus twelve. For how many integers x is the result one?",
+    "Comment your letter below. I'll reveal the answer in the next video!"
+   ],
+   "data": {
+    "question": "For how many integers $x$ is $\\left(x^2 - 5x + 5\\right)^{x^2 - 4x - 12} = 1$?",
+    "choices": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "answer": "D",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "chapter": "Summary",
+   "hold": 2,
+   "lines": [
+    "To sum up. The signals: several rules at once, one thing that controls the rest, or nobody is special.",
+    "The steps: choose the split that kills the most cases, and cross out the dead ones.",
+    "Count one twin, then multiply. If the count still changes inside a case, split again. Then add.",
+    "Split smart, and count twins once! Keep hunting for twins, and see you next time!"
+   ]
+  }
+ ],
+ "captions": {
+  "A robot starts on the ground. Each minute, with chance one half, it climbs one stair. If not, it's back on the ground. On average, how many minutes until it reaches the third stair?": "Each minute: up 1 stair (chance 1/2), or back to the ground. Average minutes to reach stair 3?",
+  "Three states: call the average minutes left x from the ground, y from stair one, and z from stair two.": "3 states. Average minutes left: x from the ground, y from stair 1, z from stair 2.",
+  "From stair two, it's done half the time, and back on the ground half the time. So z is one plus half of x.": "From stair 2: done half the time, ground half the time. So z = 1 + 1/2 of x.",
+  "From stair one: y is one, plus half of x, plus half of z. That's three halves, plus three fourths of x.": "From stair 1: y = 1 + 1/2 of x + 1/2 of z. That's 3/2 + 3/4 of x.",
+  "From the ground: x is one, plus half of x, plus half of y. So y is x minus two, and x is fourteen. The answer is D!": "From the ground: x = 1 + 1/2 of x + 1/2 of y. So y = x − 2, and x = 14. The answer is D!",
+  "Raise x squared minus five x plus five to the power x squared minus four x minus twelve. For how many integers x is the result one?": "(x² − 5x + 5) to the power (x² − 4x − 12): for how many integers x is it 1?",
+  "A power is one in three cases: base one, exponent zero, or base minus one with an even exponent.": "A power is 1 in 3 cases: base 1, exponent 0, or base −1 with an even exponent.",
+  "Exponent zero: x minus six, times x plus two, is zero. So x is six or minus two, and neither base is zero.": "Exponent 0: (x − 6)(x + 2) = 0. So x is 6 or −2, and neither base is 0.",
+  "Base minus one: x is two or three. The exponents are minus sixteen, even, and minus fifteen, odd. Dead! So five values work. The answer is D!": "Base −1: x is 2 or 3. Exponents: −16, even, and −15, odd: dead! So 5 values work. The answer is D!",
+  "Now try this one! Four friends feed a rabbit for four days, two each day. Each friend goes exactly twice, and no pair goes together twice. How many schedules?": "4 friends, 4 days, 2 a day. Each goes exactly twice, no pair goes twice. How many schedules?"
+ }
+}

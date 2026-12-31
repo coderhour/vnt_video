@@ -385,6 +385,30 @@ pigeonhole and inclusion-exclusion are excluded only because they are formula-se
 - Evidence suggests **down-weighting for the AMC 8**: **invariants and coloring** (5 tags, no coloring tag) and
   **working backward as a standalone topic** (1 problem since 2015; merge it with backsolving). Small cases has 1 tag.
 
+## Second look: reading pass (2026-12-31)
+
+All 275 problems of 2015–2026 (11 contests) with LIVE's solution, read by four Claude readers (one per problem, no second read, figures not in the input). Each named 0–2 decisive methods.
+69 are plain topic knowledge, 206 turn on a method. Of the 206: 102 are covered by the ten strategies, 19 more by formula videos (remainders, complement, overcounting), 85 by neither.
+
+| method | problems | 2022+ | #16–25 | taught by |
+|---|---:|---:|---:|---|
+| Cut and rearrange (cut, move, complete, outside − inside) | 26 | 9 | 15 | **nothing general** (triangle-area has "box minus corners") |
+| Push to the extreme | 26 | 15 | 13 | strategy |
+| Casework | 21 | 12 | 17 | strategy |
+| Remainders, last digits | 21 | 8 | 8 | formula videos |
+| Whole first (compare or combine totals) | 20 | 9 | 10 | **partly**: mean-sum, for averages only |
+| Equal blocks / one unit | 19 | 10 | 10 | ratio formula video (bar model) |
+| Organized lists | 16 | 7 | 6 | strategy |
+| Pairing | 12 | 6 | 3 | strategy |
+| Pick an easy number | 12 | 3 | 6 | **nothing** (percent touches it) |
+| Most restricted first | 12 | 5 | 6 | AMC 10 "Count with restrictions" (being scripted) |
+| Patterns 8, complement 8, rate comparison 8, draw a picture or table 7, parity 6, answer choices 6, symmetry 5, logic 5, simulate 5, working backward 4, estimate 3 | | | | |
+
+Proposed: add three strategies (approved by the user 2026-12-31): **Cut and rearrange**, **Whole first**, **Pick an easy number**. Together they lift coverage from 121 to 164 of the 206.
+Not proposed: equal blocks (the ratio video teaches it), restricted first (reuse the AMC 10 video), rate comparison (rate formula video), picture/table and simulate (few problems).
+Model problems (shape only): cut 2017#25, 2018#20, 2023#19 · whole first 2017#13, 2022#16, 2024#24 · pick a number 2016#12, 2019#22, 2020#15.
+Estimate (3), logic (5) and symmetry (5) rest on thin evidence since 2015; they are built, so keep them, but they are not the ones to promote first.
+
 ---
 
 ## Sources

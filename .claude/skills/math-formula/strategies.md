@@ -1,6 +1,6 @@
 # Core Strategies series: plan and spec (AMC 8 first; scripts written)
 
-Status, updated 2026-11-24: #1 casework made (video + short, not yet published or exported to vnt). #2–10 have scripts (narration.json, verify.py, brief.md, meta.json, challenges.json entries) but no voice or scenes yet. The vnt change and the tagging pass are still to do.
+Status, updated 2026-12-31: all 10 built. #1 casework: video + short, audio only on the main node. #2–10: app-first (`"mp4": "pending"`, no mp4 or short yet), built and reviewed on meridian (audio there until `pull_node.sh`); the official voice check (`tts.py --check`, needs a valid Gemini key) has not passed yet. Tagging is done for all 10 (`videos/strategy_links.json`, 657 questions, re-checked). Still to do: the vnt change `quiz-strategy-videos`, then drop the strategy rule in `export_vnt.qualifies`, then export. Open: the hooks run 11–16 s (target 8 s).
 Skill: `.claude/skills/math-strategy/SKILL.md`. Run the vnt part through `v-spec` / `v-ship` in `/home/brad/code/vnt`.
 Evidence: `strategies-research-amc8.md` beside this file (past-AMC 8 frequency, prep programs, test facts, real problems).
 
@@ -20,7 +20,7 @@ AMC 8 series: there is no AMC 8 video on parity, symmetry, extremal reasoning, l
 - **Test format and scoring are not re-taught**: the channel's "AMC 8 Explained: Format, Scoring and Test-Day Strategy" (`2026-11-05-amc8-guide`)
   covers them; the answer-choice video links it.
 
-## AMC 8 Core Strategies (10 videos)
+## AMC 8 Core Strategies (13 videos; #11–13 approved 2026-12-31 after the reading pass, research "Second look")
 
 Evidence columns:
 - **past** = past AMC 8 problems with the strategy tag on Po-Shen Loh's LIVE concept index: 2015–2026 / all time
@@ -43,6 +43,9 @@ then the rest by past-contest frequency.
 | 8 | amc8-strat-logic | Logic puzzles | 9 / 28 | gap 23; skill 95 | clues, liars, who / which, win-loss tables | place the most fixed fact first; assume one case and look for a contradiction | 2017 #13, 2026 #10, 2020 #6, 2017 #8 | 2026-11-24-logic-puzzles |
 | 9 | amc8-strat-symmetry | Symmetry | 7 / 18 | gap 14 | "first ≥ second", folding, figures with mirror lines | find the swap that leaves it unchanged; use it to halve or match | 2011 #18, 2019 #6, 2023 #2 | 2026-11-24-symmetry |
 | 10 | amc8-strat-pairing | Pairing and grouping | 5 / 13 | – | long alternating sums, 1 + 2 + … with signs | pair terms that cancel or repeat, then count the pairs | 2018 #5, 2016 #8, 2026 #1 | 2026-11-24-pairing |
+| 11 | amc8-strat-cut | Cut and rearrange | read 26 of 275 | – | an odd shape, a shaded part, "what fraction is shaded" | cut it, slide or flip a piece, complete the shape, or outside minus inside | 2017 #25, 2018 #20, 2023 #19 | 2026-12-31-cut-and-rearrange |
+| 12 | amc8-strat-whole | Whole first | read 20 of 275 | – | every piece unknown, but totals given; pairs or groups that overlap | write the total two ways, or add / subtract whole facts, before finding any piece | 2017 #13, 2022 #16, 2024 #24 | 2026-12-31-whole-first |
+| 13 | amc8-strat-pick-number | Pick an easy number | read 12 of 275 | – | only fractions, percents or ratios, no actual amount; "what fraction / percent" | choose an amount that divides well (100, a common multiple), work it through, answer as a ratio | 2016 #12, 2019 #22, 2020 #15 | 2026-12-31-pick-an-easy-number |
 
 Model problems are for shape only: examples come from the Vantee bank (`pick_question.py --grep`), never copied from MAA.
 
@@ -50,11 +53,27 @@ Dropped for the AMC 8 (move to the AMC 10 list): invariants and coloring (5 / 0 
 overcounting (gap 11), restricted arrangements (gap 35, but a counting technique: revisit as a formula row).
 Candidates if the series does well: "Draw a picture / make a table" (every program teaches it, no LIVE tag).
 
-## AMC 10 Core Strategies (later)
+## AMC 10 Core Strategies (10 videos, list approved 2026-12-31)
 
-Rows from the first plan, with AMC 10 gap counts: casework 141, symmetry 44, substitution 50, parity 55,
-overcounting 29, restricted arrangements 35, invariants and coloring 21, working backward 17, patterns 24, logic 11,
-estimate/bound 29. Research the AMC 10 the same way before fixing the list; reuse AMC 8 videos where the method is the same.
+Evidence: `strategies-research-amc10.md`. **read** = of 240 hard past problems (#11–25, 2020–2026), how many turn on the method; **gap** = bank questions that need it.
+"new" = no AMC 8 video teaches it; "harder" = the AMC 8 video teaches the idea and can stand in until this one exists.
+
+| # | id | strategy | read | gap | kind | signals in the question | core move | next to | status |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | amc10-strat-missing-line | Draw the missing line | 17 | – | new | odd shape, tangent circles, equal angles, an unknown area | add a radius, height or extension; cut or complete into known shapes | special right triangles, similar triangles | 2026-12-31-missing-line |
+| 2 | amc10-strat-picture | Turn it into a picture | 21 | – | new | absolute values, two random numbers, "how many solutions" | draw the graph, region or grid; read the answer off it | geometric probability (one use of it) | 2026-12-31-turn-it-into-a-picture |
+| 3 | amc10-strat-substitution | Clever substitution | 12 | 50 | new | a repeated piece, x + 1/x, symmetric sums, a floor or root | name the piece (sum, difference, shift), solve, go back | Vieta, factoring identities | 2026-12-31-clever-substitution |
+| 4 | amc10-strat-restrictions | Count with restrictions | 10 | 35 | new | "no two adjacent", "at least twice", "every row" | place the most restricted first; glue, gaps, slot by slot | combinations | 2026-12-31-count-with-restrictions |
+| 5 | amc10-strat-easier-count | Count something easier | 11 | 29 | new | paths, digits in order, "different" boxes or groups | match one-to-one with a simple count, or overcount evenly and divide | arrangements with repeats, stars and bars | 2026-12-31-count-something-easier |
+| 6 | amc10-strat-states | States and first steps | 7 | – | new | frogs, coins, "until", turns | one unknown per state, write one step, use symmetry to merge states | recursion (counts, not chances) | 2026-12-31-states-first-steps |
+| 7 | amc10-strat-casework | Casework, level 2 | 41 | 141 | harder | several conditions at once, small grids | choose the split that kills most cases; cases inside cases; merge equal ones | AMC 8 casework | 2026-12-31-casework-level-2 |
+| 8 | amc10-strat-squeeze | Squeeze, then check | 27 | 29 | harder | floor, "how many integers n", least or greatest | bound to a few values, test each, show it can happen | AMC 8 push to the extreme | 2026-12-31-squeeze-then-check |
+| 9 | amc10-strat-parity-mod | Parity and remainders as a filter | 21 | 55 | harder | squares, primes, digits, "divisible" | pick the modulus that kills the most cases | AMC 8 parity, modular arithmetic | 2026-12-31-parity-and-remainders |
+| 10 | amc10-strat-symmetry | Symmetry, level 2 | 18 | 44 | harder | equal chances, reflections, two players | find the swap or reflection; mirror moves; pair the outcomes | AMC 8 symmetry | 2026-12-31-symmetry-level-2 |
+
+Order: the six new ones first, because the AMC 8 videos can cover 7–10 in the app meanwhile.
+Reuse the AMC 8 video, no AMC 10 one: patterns (9 / gap 24), pairing (7), logic (4 / 11), answer choices + working backward (8 / 17), estimate, organized lists.
+Stay formula videos: complementary counting, recursion for counts, Simon's factoring trick (factor pairs decide 9 of the 240). Candidate #11: invariants and coloring (3 / gap 21).
 
 ## Lesson structure (differences from math-formula)
 

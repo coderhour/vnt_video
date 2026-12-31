@@ -1,0 +1,46 @@
+{
+ "2026-12-31-states-first-steps": {
+  "source": "own",
+  "question": "A robot starts on the ground. Each minute, it climbs one stair with probability $\\frac{1}{2}$. Otherwise, it goes back to the ground, or stays there if it is on the ground. What is the expected number of minutes until it first reaches the third stair?",
+  "choices": [
+   "6",
+   "8",
+   "12",
+   "14",
+   "24"
+  ],
+  "answer": "D",
+  "say": "A robot starts on the ground. Each minute, with chance one half, it climbs one stair. If not, it's back on the ground. On average, how many minutes until it reaches the third stair?",
+  "explain": [
+   "Three states: call the average minutes left x from the ground, y from stair one, and z from stair two.",
+   "From stair two, it's done half the time, and back on the ground half the time. So z is one plus half of x.",
+   "From stair one: y is one, plus half of x, plus half of z. That's three halves, plus three fourths of x.",
+   "From the ground: x is one, plus half of x, plus half of y. So y is x minus two, and x is fourteen. The answer is D!"
+  ],
+  "steps": [
+   "ground: $x$, stair 1: $y$, stair 2: $z$",
+   "$z = 1 + \\frac12 x$",
+   "$y = 1 + \\frac12 x + \\frac12 z = \\frac32 + \\frac34 x$",
+   "$x = 1 + \\frac12 x + \\frac12 y \\Rightarrow x = 14$"
+  ],
+  "captions": {
+   "A robot starts on the ground. Each minute, with chance one half, it climbs one stair. If not, it's back on the ground. On average, how many minutes until it reaches the third stair?": "Each minute: up 1 stair (chance 1/2), or back to the ground. Average minutes to reach stair 3?",
+   "Three states: call the average minutes left x from the ground, y from stair one, and z from stair two.": "3 states. Average minutes left: x from the ground, y from stair 1, z from stair 2.",
+   "From stair two, it's done half the time, and back on the ground half the time. So z is one plus half of x.": "From stair 2: done half the time, ground half the time. So z = 1 + 1/2 of x.",
+   "From stair one: y is one, plus half of x, plus half of z. That's three halves, plus three fourths of x.": "From stair 1: y = 1 + 1/2 of x + 1/2 of z. That's 3/2 + 3/4 of x.",
+   "From the ground: x is one, plus half of x, plus half of y. So y is x minus two, and x is fourteen. The answer is D!": "From the ground: x = 1 + 1/2 of x + 1/2 of y. So y = x − 2, and x = 14. The answer is D!"
+  },
+  "short": {
+   "question": "Nine dots form a 3×3 grid, joined by lines. A bug starts in one corner. Each minute it walks along a random line to a neighboring dot. What is the expected number of minutes until it first reaches the opposite corner?",
+   "choices": [
+    "4",
+    "16",
+    "17",
+    "18",
+    "30"
+   ],
+   "answer": "D",
+   "say": "Now try this one! A bug walks at random on a three-by-three grid of dots. On average, how many minutes to reach the opposite corner?"
+  }
+ }
+}

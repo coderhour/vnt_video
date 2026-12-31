@@ -869,6 +869,208 @@ def v_painted_cubes():
     return cnt[1], F(shows, total)
 
 
+def v_missing_line():
+    """challenge: rectangle AB = 24, BC = 8, circle through A and B tangent to CD -> radius 13;
+    short (= Example 3): right angles at A and C, AB = AD, BC = 3, CD = 11 -> AC = 7 sqrt 2."""
+    from math import dist, isclose, sqrt
+    # A(0,0) B(24,0) C(24,8) D(0,8): the centre is (12, y) with distance to A = distance to the line y = 8
+    lo, hi = -100.0, 8.0
+    gap = lambda y: dist((12, y), (0, 0)) - (8 - y)
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if gap(mid) < 0 else (lo, mid)
+    r = 8 - lo
+    # C(0,0) D(11,0) B(0,3): A = B turned a quarter about the midpoint of BD, on the side away from C
+    A = max(((5.5 + s * 1.5, 1.5 + s * 5.5) for s in (1, -1)), key=lambda p: dist(p, (0, 0)))
+    assert isclose(dist(A, (0, 3)), dist(A, (11, 0))) and isclose(dist(A, (0, 3)) ** 2 * 2, 130)
+    return round(r, 9), dist(A, (0, 0))
+
+
+def v_turn_it_into_a_picture():
+    """challenge: |x^2 - 6x + 1| = k has exactly 4 real solutions for 7 integers k;
+    short (= Example 3): square side 4, PA^2 + PB^2 = PC^2, greatest PD = 8 + 4 sqrt 2."""
+    def solutions(k):  # x^2 - 6x + (1 -+ k) = 0, discriminants 32 +- 4k
+        if k < 0:
+            return 0
+        return sum((d > 0) * 2 + (d == 0) for d in {32 + 4 * k, 32 - 4 * k})
+    n = sum(solutions(k) == 4 for k in range(-100, 101))
+    # each direction from D: P = D + t(cos a, sin a); the rule becomes t^2 + 16 t sin a + 32 = 0, take the larger t
+    best = 0
+    for i in range(3600):
+        s = math.sin(math.radians(i / 10))
+        disc = 64 * s * s - 32
+        if disc >= 0:
+            best = max(best, -8 * s + math.sqrt(disc))
+    return n, best
+
+
+def v_clever_substitution():
+    # x + y + xy = 5 gives y = (5 - x) / (1 + x); scan the circle x^2 + y^2 = 14 for sign changes
+    f = lambda x: x * x + ((5 - x) / (1 + x)) ** 2 - 14
+    sums, n = set(), 80_000
+    xs = [-4 + 8 * (k + 0.37) / n for k in range(n)]
+    for a, b in zip(xs, xs[1:]):
+        if f(a) * f(b) < 0:
+            for _ in range(60):
+                m = (a + b) / 2
+                a, b = (m, b) if f(a) * f(m) > 0 else (a, m)
+            sums.add(round(a + (5 - a) / (1 + a), 6))
+    assert len(sums) == 1
+    s = sums.pop()
+    # floor equation: x^2 = 12n - 20 on [n, n + 1), only x from 2 to 10 is possible
+    squares = [12 * k - 20 for k in range(2, 11) if math.isqrt(12 * k - 20) == k]
+    return round(s), sum(squares)
+
+
+def v_count_with_restrictions():
+    from itertools import permutations, product
+    # seats: L, M = the Lees, A, B, C = other adults, x, y, z = children
+    seatings = 0
+    for p in permutations("LMABCxyz"):
+        if abs(p.index("L") - p.index("M")) != 1:
+            continue
+        kids = [i for i, c in enumerate(p) if c in "xyz"]
+        if all(0 < i < 7 and p[i - 1] not in "xyz" and p[i + 1] not in "xyz" for i in kids):
+            seatings += 1
+    # short: 2 x 5 grid, 3 colours (0 = blue), sides never match, no blue in the middle column
+    grids = 0
+    for g in product(range(3), repeat=10):
+        t, b = g[:5], g[5:]
+        if t[2] and b[2] and all(x != y for x, y in zip(t, b)) and all(
+                r[i] != r[i + 1] for r in (t, b) for i in range(4)):
+            grids += 1
+    return seatings, grids
+
+
+def v_count_something_easier():
+    def split(left):  # the first kid left picks two teammates: each unnamed split is made once
+        return sum(split([k for k in left[1:] if k not in c]) for c in combinations(left[1:], 2)) if left else 1
+    teams = set()
+    for w in product("RB-", repeat=6):
+        r, b = (frozenset(i for i in range(6) if w[i] == c) for c in "RB")
+        if r and b:
+            teams.add(frozenset((r, b)))
+    return split(list(range(9))), len(teams)
+
+
+def v_states_first_steps():
+    def average(moves, start, goal, steps=4000):
+        """average steps until the goal, by pushing the probabilities forward (no equations)"""
+        now, avg = {start: 1.0}, 0.0
+        for k in range(1, steps + 1):
+            nxt = {}
+            for s, q in now.items():
+                for t in moves(s):
+                    r = q / len(moves(s))
+                    if t == goal:
+                        avg += k * r
+                    else:
+                        nxt[t] = nxt.get(t, 0) + r
+            now = nxt
+        assert sum(now.values()) < 1e-12 and abs(avg - round(avg)) < 1e-6
+        return round(avg)
+
+    robot = average(lambda s: [s + 1, 0], 0, 3)
+    grid = average(lambda d: [(a, b) for a in range(3) for b in range(3) if abs(a - d[0]) + abs(b - d[1]) == 1], (0, 0), (2, 2))
+    return robot, grid
+
+
+def v_cut_and_rearrange():
+    from fractions import Fraction as F
+    # path 2 wide around any rectangle with perimeter 50: always the same area
+    areas = {(F(w, 4) + 4) * (25 - F(w, 4) + 4) - F(w, 4) * (25 - F(w, 4)) for w in range(1, 100)}
+    assert len(areas) == 1
+    # short: square of side 10, A(0,0) B(10,0) C(10,10) D(0,10), lines AN, BP, CQ, DM
+    lines = [((0, 0), (10, 5)), ((10, 0), (5, 10)), ((10, 10), (0, 5)), ((0, 10), (5, 0))]
+
+    def meet(l, m):
+        (x1, y1), (x2, y2) = l
+        (x3, y3), (x4, y4) = m
+        t = F((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3), (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3))
+        return x1 + t * (x2 - x1), y1 + t * (y2 - y1)
+    p = [meet(lines[i], lines[(i + 1) % 4]) for i in range(4)]
+    area = abs(sum(p[i][0] * p[(i + 1) % 4][1] - p[(i + 1) % 4][0] * p[i][1] for i in range(4))) / 2
+    return areas.pop(), area / 100
+
+
+def v_whole_first():
+    """challenge: 3t + 2d + c = 19, t + 2d + 3c = 13, whole-dollar prices: t + d + c;
+    short (= Example 3): quarter circle radius 12 and right triangle with leg 12, non-shared parts equal: the height."""
+    sums = {t + d + c for t in range(1, 20) for d in range(1, 20) for c in range(1, 20)
+            if 3 * t + 2 * d + c == 19 and t + 2 * d + 3 * c == 13}
+    assert len(sums) == 1
+
+    def gap(h, n=20000):  # orange - blue by midpoint strips
+        xs = [(i + .5) * 12 / n for i in range(n)]
+        return sum(math.sqrt(144 - x * x) - h * (1 - x / 12) for x in xs) * 12 / n
+    h = (math.pi * 12 ** 2 / 4) / (12 / 2)  # whole areas equal
+    assert abs(gap(h)) < 1e-3
+    return sums.pop(), h
+
+
+def v_pick_an_easy_number():
+    from fractions import Fraction as F
+    first = {F(r, r + b) for r in range(4, 200, 4) for b in range(1, 200) if r - r // 4 == b + r // 4}
+    # square of side s = 24, cut at w: perimeters 2(s + w) and 2(2s - w) in the ratio 5 to 7
+    s = 24
+    small = {F(s * w, s * s) for w in range(1, s // 2 + 1) if 7 * (s + w) == 5 * (2 * s - w)}
+    assert len(first) == len(small) == 1
+    return first.pop(), small.pop()
+
+
+def v_casework_level_2():
+    from fractions import Fraction
+    from itertools import combinations, product
+    def is_one(x):
+        base, exp = x * x - 5 * x + 5, x * x - 4 * x - 12
+        return base != 0 and Fraction(base) ** exp == 1
+    values = sum(is_one(x) for x in range(-20, 21))  # beyond this |base| > 1 and exponent > 0
+    # short: 4 friends, 4 days, a pair a day, each friend exactly twice, no pair twice
+    pairs = list(combinations(range(4), 2))
+    schedules = sum(len(set(s)) == 4 and all(sum(f in d for d in s) == 2 for f in range(4))
+                    for s in product(pairs, repeat=4))
+    return values, schedules
+
+
+def v_squeeze_then_check():
+    sets = {tuple(sorted((a, b, c))) for a in range(1, 60) for b in range(1, 60) for c in range(1, 60)
+            if a * b * c == 2 * (a + b + c)}
+    least = min(math.lcm(a, b, 100 - a - b) for a in range(1, 99) for b in range(1, 100 - a)
+                if len({a, b, 100 - a - b}) == 3)
+    return len(sets), least
+
+
+def v_parity_and_remainders():
+    def prime(n):
+        return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+    sums = [5 * p + 120 for p in range(2, 20000) if all(prime(p + 12 * i) for i in range(5))]
+    assert len(sums) == 1  # above 5 one of the five is always a multiple of 5
+    roots = {a * a: a for a in range(1, 44)}
+    four = {a + b + c + roots[r] for a in range(1, 44) for b in range(1, a + 1) for c in range(1, b + 1)
+            if (r := 1920 - a * a - b * b - c * c) in roots}
+    assert len(four) == 1
+    return sums[0], four.pop()
+
+
+def v_symmetry_level_2():
+    """challenge: A(7,1), P on the x-axis, Q on y = x: least perimeter of APQ (numeric search, no reflection);
+    short (= Example 3): 4 red + 10 blue cards, average position of the second red (all 1001 rows)."""
+    from fractions import Fraction as F
+    from itertools import combinations
+    from math import dist
+    A = (7, 1)
+    f = lambda p, q: dist(A, (p, 0)) + dist((p, 0), (q, q)) + dist((q, q), A)  # convex in (p, q)
+
+    def low(g, a, b):  # ternary search
+        for _ in range(100):
+            m, n = a + (b - a) / 3, b - (b - a) / 3
+            a, b = (a, n) if g(m) < g(n) else (m, b)
+        return g((a + b) / 2)
+    best = low(lambda p: low(lambda q: f(p, q), -20, 20), -20, 20)
+    rows = list(combinations(range(1, 15), 4))
+    return round(best, 9), F(sum(r[1] for r in rows), len(rows))
+
+
 CHECKS = {k: v for k, v in globals().items() if k.startswith("v_")}
 
 if __name__ == "__main__":
