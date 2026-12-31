@@ -33,7 +33,8 @@ filled the production disks (8.5 GB releases).
    **`WARNING: … without videos/<slug>/poster.jpg`:** those `/v/<slug>` pages would have no preview image. Make the posters
    before exporting: app-only videos with `python3 tools/app_batch/batch.py check <slugs>`, others with
    `node studio/thumbs.mjs --out DIR <slugs>`, then copy each to `videos/<slug>/poster.jpg`. Look at every one.
-   `status: "fix"` videos and Core Strategy videos are never in a full export; pass them with `--slug`.
+   `status: "fix"` videos are never in a full export; pass them with `--slug`. Core Strategy videos go out like formula videos
+   (`"series": "strategy"`, links in `videos/strategy_links.json`); one without linked questions still plays on `/v/<slug>`.
 2. **Export.**
    - New or changed videos only: `--slug A --slug B --only` (deletes nothing in vnt).
    - Full export (no `--only`): every qualifying video, and vnt folders of any other video are **deleted**. Check the

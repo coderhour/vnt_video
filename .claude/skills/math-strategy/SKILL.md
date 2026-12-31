@@ -33,7 +33,7 @@ plan are in `.claude/skills/math-formula/strategies.md` (take the next row of th
   "Math strategy! …", short reveal "Save this for your next contest!" via `challenges.py`). No contest-specific rules
   (scoring, number of choices) as facts. AMC 8 lives only in the packaging: title, description, tags, playlist,
   thumbnail chip. The pilot `2026-11-22-casework` predates this rule and still says AMC 8.
-- App: exported like formula videos with `"series": "strategy"` (see strategies.md, vnt change `quiz-strategy-videos`);
+- App: exported like formula videos with `"series": "strategy"` (vnt spec `quiz-formula-videos`);
   the review shows "Strategy: <name>" after the question's own video and the formula videos.
 
 Reference video: `2026-11-22-casework` (the pilot).

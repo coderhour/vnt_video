@@ -84,9 +84,8 @@ def app_timeline(timeline, clip=app_clip):
 
 
 def qualifies(meta):
-    """Every video goes out unless it's flagged for a fix (drafts too: quality is trusted now).
-    ponytail: Core Strategy videos only with --slug until vnt ships `quiz-strategy-videos` (it reads "series")."""
-    return meta.get("status") != "fix" and not meta.get("strategy")
+    """Every video goes out unless it's flagged for a fix (drafts too: quality is trusted now)."""
+    return meta.get("status") != "fix"
 
 
 def has_cjk(timeline):
@@ -137,7 +136,7 @@ def formula_json(slug, meta, timeline, tag, links, brief):
     return {
         "slug": slug,
         "kind": "formula",
-        **({"series": "strategy"} if tag.get("kind") == "strategy" else {}),  # vnt change quiz-strategy-videos
+        **({"series": "strategy"} if tag.get("kind") == "strategy" else {}),  # vnt spec quiz-formula-videos: listed after formulas, never a lesson
         "formula": tag["tag"],
         "formula_name": tag["name"],
         "title": meta["title"],
@@ -267,7 +266,7 @@ def export(vnt, explicit=(), dry_run=False, only=False):
             lf = STRATEGY_LINKS if meta.get("strategy") else FORMULA_LINKS
             all_links = json.loads(lf.read_text()) if lf.exists() else {}
             links = formula_links(q["tag"], all_links, bank_dir)
-            if not links:
+            if not links and not meta.get("strategy"):  # an unlinked strategy still plays on /v/<slug>
                 skipped.append((slug, "no linked questions"))
                 continue
         if dry_run:

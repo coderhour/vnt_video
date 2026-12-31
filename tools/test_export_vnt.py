@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory() as d:
     assert "series" not in fj
     sj = ex.formula_json("y", meta, tl, {"tag": "amc8-strat-casework", "name": "Casework", "kind": "strategy"}, got, None)
     assert (sj["kind"], sj["series"], sj["formula_name"]) == ("formula", "strategy", "Casework")
-    assert not ex.qualifies({"strategy": "amc8-strat-casework"}) and ex.qualifies({"formula": "amc8-mean"})
+    assert ex.qualifies({"strategy": "amc8-strat-casework"}) and not ex.qualifies({"strategy": "amc8-strat-casework", "status": "fix"})
     assert "question_id" not in fj and fj["scenes"] == out["scenes"]
 print("ok")
 
