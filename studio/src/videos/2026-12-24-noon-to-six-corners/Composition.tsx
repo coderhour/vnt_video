@@ -790,7 +790,7 @@ export const Video: React.FC<{ timeline: Timeline | null }> = ({ timeline }) =>
 export const Thumb: React.FC = () => (
   <ThumbFrame chip="AMC 8 Practice" lines={['Count the', <span key="u" style={{ color: RED }}>Corners</span>]}>
     <div style={{ position: 'relative', width: 660, height: 640 }}>
-      <Clock cx={260} cy={270} r={215} t={T10} />
+      <Clock cx={260} cy={270} r={215} t={120} />
       <SetSquare x={485} y={400} size={180} start={-60} />
     </div>
   </ThumbFrame>

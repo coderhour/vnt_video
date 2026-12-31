@@ -60,7 +60,7 @@ This is the video generation project for Vantee. The Vantee code repo is located
 - `.claude/skills/math-ai/` — "The Math Inside AI" (grade 5+): the school math behind one AI idea per episode, 16:9 +
   a short, `"contest": "AI Math"`, folder "The Math Inside AI", main channel; packaging (3 thumbnail variants, feed test)
   is designed before the script. Episode list: `episodes.md`.
-- `tools/app_batch/`: build scripted, unbuilt videos in batches for the Vantee app (no mp4): `README.md` = the steps, `batch.py todo|voice|check`,
+- `tools/app_batch/`: build scripted, unbuilt videos in batches for the Vantee app (no mp4): `README.md` = the steps, `batch.py todo|voice|check` (`check` also makes `poster.jpg`),
   `BUILD.md` / `REVIEW.md` = the briefs for one agent per video. "Generate AMC 8 level 4 videos" means this: every level 4 and 5 question already has a script.
 - `posts/<NN-slug>/` — image posts ("x = ?" question cards for the Facebook Page, YouTube Posts, TikTok, Pinterest, Xiaohongshu; posted by hand,
   question on day 1, answer card on day 2): one question that looks like a 5-second answer but has a well-known trap and ONE right

@@ -11,6 +11,7 @@ builder was cut off: finish the build by `BUILD.md` first.
    label, chip letter, equation and figure, and that lines, folds and arrows do what the voice says.
 2. **Stills:** `tools/app_batch/st.sh <slug> --out <temp folder>/review --lines --sheets`, the same with `--at 0.5`, and `--comp <slug>-thumb --scale 1 --frames 0`. Read EVERY sheet.
 3. **Leaks:** the answer or variant answer visible before it is spoken; hook, title or thumb leaking; a measurable figure before the pause.
+   The thumb must also fit the question: no "?" on a value the question gives, no clock time or number the question rules out.
    **Timing:** numbers appear with their word, results stay ≥ 2 s, card + choices by frame 240, intro ≤ 8 s, total ≤ 7:00.
 4. **Visual:** overlaps, clipping, text < 48 px, captions over 2 lines, content below y ≈ 860, empty scenes.
 5. **Kid test:** unexplained jumps, counts without a "where from".

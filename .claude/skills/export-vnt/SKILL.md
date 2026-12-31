@@ -30,6 +30,9 @@ filled the production disks (8.5 GB releases).
    ```
    Skip reasons: `no timeline/composition`, `not English`, `question … not in bank` (bank regenerated: re-point the
    video's `meta.json` `question_id` or remake the video), `… not in formula_tags.json`, `no linked questions`.
+   **`WARNING: … without videos/<slug>/poster.jpg`:** those `/v/<slug>` pages would have no preview image. Make the posters
+   before exporting: app-only videos with `python3 tools/app_batch/batch.py check <slugs>`, others with
+   `node studio/thumbs.mjs --out DIR <slugs>`, then copy each to `videos/<slug>/poster.jpg`. Look at every one.
    `status: "fix"` videos and Core Strategy videos are never in a full export; pass them with `--slug`.
 2. **Export.**
    - New or changed videos only: `--slug A --slug B --only` (deletes nothing in vnt).

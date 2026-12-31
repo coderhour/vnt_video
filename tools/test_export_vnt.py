@@ -74,6 +74,7 @@ with tempfile.TemporaryDirectory() as d:
     im = Image.open(Path(d) / "2026-10-30-rolling-ring/poster.jpg")
     assert im.size == (1200, 675) and im.format == "JPEG"
     assert not ex.stage_poster("no-such-video", Path(d))
+assert ex.no_poster(["2026-10-30-rolling-ring", "no-such-video"]) == ["no-such-video"]
 
 # --only: just the named videos, and nothing of the rest is deleted; a full export would delete it
 with tempfile.TemporaryDirectory() as d:

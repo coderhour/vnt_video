@@ -217,6 +217,11 @@ def stage_poster(slug, dest):
     return True
 
 
+def no_poster(slugs):
+    """The slugs with no videos/<slug>/poster.jpg (an app-only batch never runs render.sh, which makes it)."""
+    return [s for s in slugs if not (VIDEOS / s / "poster.jpg").exists()]
+
+
 def stage(slug, timeline, dest):
     """Copy/convert audio and other assets to dest at their staticFile-relative paths. -> count written."""
     public = STUDIO / "public"
@@ -308,6 +313,11 @@ def main():
     print(("DRY RUN\n" if a.dry_run else "") + "exported:")
     for s, info in exported:
         print(f"  {s}" + (f"  bundle {info[0] / 1024:.0f} KB, {info[1]} staged files written" if info else ""))
+    bare = no_poster(s for s, _ in exported)
+    if bare:
+        print(f"WARNING: {len(bare)} without videos/<slug>/poster.jpg, so /v/<slug> gets no preview image (make them: studio/thumbs.mjs):")
+        for s in bare:
+            print(f"  {s}")
     print("skipped:")
     for s, why in skipped:
         print(f"  {s}: {why}")

@@ -11,9 +11,10 @@ New scripts: claim the slug with `add.py <slug> <question id> <parent or ->` (sa
 1. `git pull`, then `python3 tools/app_batch/batch.py todo --level 4 --part 1/2 --limit 20`. Two machines: give one `--part 1/2` and the other `2/2`, so no video is built twice.
 2. `PAR=6 python3 tools/app_batch/batch.py voice <slugs>` in the background (about 1–2 videos a minute). Builders can start meanwhile.
 3. One build agent per slug (`BUILD.md`), then one fresh review-and-fix agent per slug (`REVIEW.md`). The first 100 ran 28 at a time and took about 3½ h and 42M tokens in all.
-4. `python3 tools/app_batch/batch.py check <slugs>`: every line OK.
+4. `python3 tools/app_batch/batch.py check <slugs>`: every line OK. It also renders each `Thumb` to `videos/<slug>/poster.jpg`, the preview image of vnt's
+   `/v/<slug>` page. Look at every poster (no answer, the figure fits the question; changed a `Thumb`? run `check` again) and commit them with the batch.
 5. `python3 tools/export_vnt.py /home/brad/code/vnt --only --slug A --slug B …`. **Never without `--only` for a partial batch**: a full export needs
-   every video's audio on this machine and deletes vnt's folders of videos it didn't export.
+   every video's audio on this machine and deletes vnt's folders of videos it didn't export. A `WARNING: … without poster.jpg` means step 4 was skipped: run it, then export again.
 6. In vnt: `mix test test/vnt/quiz_bank/video_explainers_test.exs`. The audio upload (`mix vnt.video_explainers.upload`) is the user's step.
 
 Videos with `"folder": "AMC 8 App Only (repeats)"` or `"AMC 10 App Only (repeats)"` repeat a published one: never put them on YouTube.

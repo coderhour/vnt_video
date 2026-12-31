@@ -631,7 +631,7 @@ export const Thumb: React.FC = () => (
   <ThumbFrame chip="AMC 8 Practice" lines={['How Big', <span key="r" style={{ color: RED }}>for Real?</span>]}>
     <div style={{ width: 640, display: 'flex', flexDirection: 'column', gap: 26 }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 34 }}>
-        {([[9, VIO, false], [6, GRN, true]] as [number, string, boolean][]).map(([l, c, q]) => (
+        {([[9, VIO, false], [6, GRN, false]] as [number, string, boolean][]).map(([l, c, q]) => (
           <div key={l} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18 }}>
             <ThumbMap L={l} color={c} q={q} />
             <div style={{ background: '#fff', border: `5px solid ${AMB}`, color: INK, borderRadius: 999, padding: '2px 26px', fontSize: 60, fontWeight: 900 }}>{l} cm</div>

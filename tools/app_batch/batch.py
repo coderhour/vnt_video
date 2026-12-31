@@ -3,7 +3,8 @@
 batch.py todo [--level 4|5] [--part 1/2] [--limit 20]   scripted videos without a Composition.tsx (part = split between machines)
 batch.py show SLUG                                      question id, parent video, voice state
 batch.py voice SLUG…  [env PAR=4]                       record + check the voice, name check, words.json
-batch.py check SLUG…  [env PAR=4]                       last check: every line's scene renders, verify.py, review, meta.json
+batch.py check SLUG…  [env PAR=4]                       last check: every line's scene renders, verify.py, review, meta.json;
+                                                        also renders each Thumb to videos/<slug>/poster.jpg
 State and logs: studio/out/app_batch/ (gitignored)."""
 import argparse, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -102,6 +103,22 @@ def check(s):
     return s, issues
 
 
+def posters(slugs):
+    """Render each video's Thumb to videos/<slug>/poster.jpg (/v/<slug>'s preview image; render.sh makes it only for mp4s).
+    Always rendered again, so it matches the Composition. -> {slug: why} of the failed ones."""
+    slugs = [s for s in dict.fromkeys(slugs) if (SRC / s / 'Composition.tsx').exists()]
+    d = OUT / 'covers'
+    for s in slugs: (d / f'{s}.jpg').unlink(missing_ok=True)  # thumbs.mjs skips a cover that is already there
+    groups = [slugs[i:i + 20] for i in range(0, len(slugs), 20)]
+    with ThreadPoolExecutor(int(os.environ.get('PAR', '4'))) as ex:
+        logs = '\n'.join(o for _, o in ex.map(lambda g: run('node', ROOT / 'studio/thumbs.mjs', '--out', d, *g), groups))
+    bad = {}
+    for s in slugs:
+        if (d / f'{s}.jpg').exists(): shutil.copyfile(d / f'{s}.jpg', ROOT / f'videos/{s}/poster.jpg')
+        else: bad[s] = next((l for l in logs.split('\n') if l.startswith(f'FAILED {s}:')), logs[-300:])
+    return bad
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('cmd', choices=['todo', 'show', 'voice', 'check'])
@@ -120,8 +137,10 @@ def main():
             print(f"{s} | question {LIST[s]['question']} | parent {LIST[s]['parent']} | voice: {st}")
         return
     failed = False
+    no_poster = posters(a.slugs) if a.cmd == 'check' else {}
     with ThreadPoolExecutor(int(os.environ.get('PAR', '4'))) as ex:
         for s, r in ex.map(voice if a.cmd == 'voice' else check, a.slugs):
+            if s in no_poster: r = r + ['no poster: ' + no_poster[s]]
             bad = bool(r) if a.cmd == 'check' else r.startswith('BAD')
             failed |= bad
             print(f"{'BAD' if bad else 'OK'} {s} {r or ''}", flush=True)
