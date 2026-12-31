@@ -99,3 +99,31 @@ assert 48 * 4 * 3 * 2 == 1152 and factorial(5) * 4 * 3 * 2 == 2880  # end gaps t
 assert factorial(5) * 6 * 5 * 4 == 14400                         # no Lee rule, end gaps too
 
 print("restrictions: all checks pass")
+
+# ---- what the video draws (figures.json is imported by the scenes) ----
+import json
+from pathlib import Path
+F = json.loads((Path(__file__).parent / "figures.json").read_text())
+ok_grid = lambda g: all(c[0] != c[1] for c in g) and all(a[r] != b[r] for a, b in zip(g, g[1:]) for r in (0, 1))
+assert ok_grid(F["fill"]) and "B" not in F["fill"][2]                       # the filled grid obeys the rule
+clash = [(i, r) for i in range(4) for r in (0, 1) if F["clash"][i][r] == F["clash"][i + 1][r]]
+assert clash == [(1, 0)] and all(c[0] != c[1] for c in F["clash"])          # hook: one equal pair, top of columns 2-3
+assert F["fill"][2] == F["start"] and F["fill"][3] in F["next"]
+allc = [a + b for a in "BOP" for b in "BOP" if a != b]
+nx = lambda c: {d for d in allc if d[0] != c[0] and d[1] != c[1]}
+assert sorted(F["cols"]) == sorted(allc) and set(F["next"]) == nx(F["start"]) and len(F["next"]) == 3
+for p in F["recolor"]:
+    m = dict(zip("BOP", p))
+    rc = lambda c: m[c[0]] + m[c[1]]
+    assert {rc(c) for c in F["next"]} == nx(rc(F["start"]))
+assert len(set(F["catOrders"])) == 6 and all(sorted(o) == list("ABC") for o in F["catOrders"])
+assert abs(F["line"].index("1") - F["line"].index("2")) > 1 and F["line"].replace("1", "").replace("2", "") == "ABC"
+assert len(set(F["parade"])) == 7 and len(set(map(tuple, F["trio"]))) == 6
+assert [t[1] == "band" for t in F["trio"]] == [True, True, False, False, False, False]
+assert F["five"][0] != "clown" != F["five"][-1] and len(F["five"]) == 5
+seat = F["seats"]  # driver, front, back x 3 (final seating of example 1)
+assert seat[0] in ("Mom", "Dad") and seat.index("Leo") >= 2 and len(set(seat)) == 5
+for a, b, n in F["fronts"]:
+    assert n == {2: "2 choices", 1: "1 choice", 0: "none"}[len({"2", "4"} - {a, b})]
+assert F["apart"] == fig and F["bars"] == [len(glued), len(apart)]
+print("figures: all checks pass")

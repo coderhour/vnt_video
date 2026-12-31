@@ -72,6 +72,14 @@ Listen for "d", "p", "two k" and "four d". Only "Hi, I'm Vantee." says the name.
 
 Every number said is on screen on its line; add no others besides those written here.
 
+## As built (app preview, Dec 31): where the scenes differ from the plan above
+
+- Cards drop to the sieve first, then slide along it, so they never cross the waiting row. Sizes and heights were adjusted so nothing sits below y = 845.
+- `ex2-solve` 7: the 28 tiles are two rows of 14 (numbers stay readable); 9, 18, 27 rest at x = 480, 720, 960 and spread to the three columns on line 8.
+- `safe` 2: the beads carry sample remainders 1 and 2 (sum 3, product 2). `ex1`: the question reads "How many primes p make p² + 20 prime?".
+- `ex3-solve`: "fits" is grey text, not a green tick; the tiles move to 200 px only while they are halved. A grey "a mix leaves 1, 2 or 3: no".
+- Thumb hook: "Shuffle 1 to 9: Ever Prime?" (the opening question in full).
+
 ## Thumbnail (`Thumb`)
 
 Chip "AMC 10 Strategy", hook "Ever Prime?" (big), the nine shuffled digit tiles in a 3 × 3 heap, a few tilted, with two curved shuffle arrows. No 45, no "÷ 9", no "never".

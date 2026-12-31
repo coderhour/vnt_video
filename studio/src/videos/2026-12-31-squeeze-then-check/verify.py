@@ -66,4 +66,14 @@ assert sets == [(1, 3, 8), (1, 4, 5), (2, 2, 4)]
 small = {(a, b): F(2 * (a + b), a * b - 2) for a in range(1, 7) for b in range(a, 7) if 3 <= a * b <= 6}
 assert small == {(1, 3): 8, (1, 4): 5, (1, 5): 4, (1, 6): F(7, 2), (2, 2): 4, (2, 3): F(5, 2)}
 
+# pictures: every wall sits between the last number that fails and the first / last one still allowed
+assert max(x for x in range(1, 50) if x**3 <= 99) == 4 and 4**3 <= 99 < 5**3  # demo, right wall between 4 and 5
+assert max(n for n in range(1, 10**4) if n + 22 >= n * n + 2) == 5  # ex1, right wall between 5 and 6
+assert min(L for L in range(1, 200) if F(11, 6) * L >= 100) == 55  # ex3, left wall between 54 and 55
+assert [L for L in range(55, 61) if len(top(L)) == 3 and sum(top(L)) >= 100] == [60]  # ex3 tests: 60 is the first to reach 100
+assert [n for n in range(1, 6) if F(n + 22, n * n + 2).denominator == 1] == [2, 5]  # ex1 ticks
+for t in ([12, 38, 50], [7, 20, 73], [25, 35, 40]):  # intro: random tries, no leak of the answer
+    assert sum(t) == 100 and len(set(t)) == 3 and not {60, 30, 10} & set(t) and lcm(*t) > 60
+assert F(1, 2) + F(1, 4) + F(1, 4) == 1  # tip 2 bar: 1/a is the biggest piece
+
 print("squeeze-then-check: all checks pass")

@@ -67,3 +67,24 @@ assert {sum(d == 6 for d in r) for r in product(range(1, 7), repeat=4)} - {0} ==
 for s in (["NO", "NR", "OT", "RT"], ["NO", "RT", "NR", "OT"], ["NO", "RT", "NT", "OR"]):
     assert tuple(map(frozenset, s)) in good
 print("ok")
+
+# figures.json (everything the scenes draw)
+import json, pathlib
+F = json.loads((pathlib.Path(__file__).parent / "figures.json").read_text())
+assert {tuple(s) for s in F["corners"]} == {b for b in B if kind(b) == "corner"} and len(F["corners"]) == 4
+assert {tuple(s) for s in F["sides"]} == {b for b in B if kind(b) == "side"} and len(F["sides"]) == 4
+assert F["minRolls"] == [Counter(map(min, R))[k] for k in range(1, 7)]
+assert {tuple(sorted(g)) for g in F["groups"]} == set(groups)
+for g, o in zip(F["groups"], F["orders"]):
+    assert len(o) == 6 and set(o) == {"".join(map(str, p)) for p in permutations(g)}
+assert sorted(F["numbers"]) == sorted(map(str, N)) == sorted(x + "5" for o in F["orders"] for x in o)
+assert {tuple(r) for r in F["rolls224"]} == {r for r in W if sorted(r) == [2, 2, 4]} and len(F["rolls224"]) == 3
+assert {tuple(r) for r in F["rolls236"]} == {r for r in W if sorted(r) == [2, 3, 6]} and len(F["rolls236"]) == 6
+assert {tuple(g) for g in F["wins"]} == set(sets) and len(F["wins"]) == 8
+assert set(map(frozenset, F["pairs"])) == set(PAIRS) and len(F["pairs"]) == 6
+assert tuple(map(frozenset, F["example"])) in good
+assert {tuple(map(frozenset, u)) for u in F["unused"]} == {s[2:] for s in good if s[:2] == (no, frozenset("RT"))} and len(F["unused"]) == 4
+print("figures ok")
+# Example 1, "with a 9": the pairs that make 12 on screen are all there are; only 8 + 4 repeats no digit (9 and 5 are used)
+assert {p for p in combinations_with_replacement(range(10), 2) if sum(p) == 12} == {(4, 8), (3, 9), (5, 7), (6, 6)}
+print("pairs ok")

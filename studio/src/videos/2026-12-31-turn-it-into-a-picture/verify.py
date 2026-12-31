@@ -119,3 +119,50 @@ assert [k for k in range(-50, 200) if count(k) == 4] == [1, 2, 3, 4, 5, 6, 7]
 assert count(0) == 2 and count(8) == 3 and count(9) == 2
 
 print("turn-it-into-a-picture: all checks pass")
+
+
+# ---------- the figures: graphs.ts (what the video draws) against the equations above
+import json, subprocess  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+G = json.loads(subprocess.run(
+    ["node", "--input-type=module", "-e",
+     f"const g = await import('{(Path(__file__).resolve().parent / 'graphs.ts').as_uri()}');"
+     "console.log(JSON.stringify({...g, stages: [g.g1(0,0), g.g1(2,0), g.g1(2,1), g.g2(1,0), g.g2(1,1)],"
+     "path: Array.from({length: 361}, (_, d) => g.onQ(d)),"
+     "para: g.plot(g.para, -0.2, 4.6, [], 60), slant: g.plot(g.slant, -0.2, 4.6), ugly: g.plot(g.ugly, -0.4, 3.9, [], 60)}))"],
+    capture_output=True, text=True, check=True).stdout)
+near = lambda p, q: abs(p[0] - q[0]) < 1e-9 and abs(p[1] - q[1]) < 1e-9
+same = lambda ps, qs: len(ps) == len(qs) and all(any(near(p, q) for q in qs) for p in ps)
+stage = [abs, lambda x: abs(x) - 2, lambda x: abs(abs(x) - 2), lambda x: abs(abs(x) - 2) - 1, zig]
+for pts_, fn in [*zip(G["stages"], stage), (G["ZIG"], zig), (G["HALF"], lambda x: x / 2)]:
+    assert pts_[0][0] == -4
+    for (x1, y1), (x2, y2) in zip(pts_, pts_[1:]):       # each drawn piece lies on its graph
+        assert x1 < x2 and all(abs(fn(x1 + k / 8 * (x2 - x1)) - (y1 + k / 8 * (y2 - y1))) < 1e-9 for k in range(9))
+assert [p[-1] for p in G["stages"]] == [[4, 4], [6, 4], [6, 4], [7, 4], [7, 4]]
+assert same(G["SOL"], [(float(s), float(s / 2)) for s in sol])
+assert len(G["LOW"]) == 2 and all(abs(zig(x) - 0.45 * x) < 1e-9 and abs(y - 0.45 * x) < 1e-9 for x, y in G["LOW"])
+# regions: every point of a fine grid is inside the drawn polygon exactly when the inequalities hold
+
+
+def inside(p, poly):  # convex polygon, edge included
+    s = [(b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) for a, b in zip(poly, poly[1:] + poly[:1])]
+    return min(s) >= -1e-9 or max(s) <= 1e-9
+
+
+assert same(G["OCT"], OCT) and len(G["CUTS"]) == 4 and all(area([(F(a), F(b)) for a, b in c]) == 2 for c in G["CUTS"])
+for i in range(-20, 21):
+    for j in range(-20, 21):
+        p = (i / 4, j / 4)
+        sq4, six = max(abs(p[0]), abs(p[1])) <= 4, abs(p[0]) + abs(p[1])
+        assert inside(p, G["OCT"]) == (sq4 and six <= 6)
+        assert inside(p, G["OCT1"]) == (sq4 and six <= 6 and min(p) >= 0)
+        assert any(inside(p, c) for c in G["CUTS"]) == (sq4 and six >= 6)
+        assert inside(p, [(2, 0), (0, 2), (-2, 0), (0, -2)]) == (six <= 2)
+assert all(abs(rule(p)) < 1e-9 for p in G["path"]) and near(G["FAR"], (0, -4 - r)) and near(G["NEAR"], (0, -4 + r))
+assert same(G["MEET8"], pts)
+assert [len(row) for row in G["GRID13"]] == [1, 3, 5, 3, 1]
+assert all(abs(y - (0.5 * (x - 2) ** 2 + 0.4)) < 1e-9 for x, y in G["para"]) and all(abs(y - 0.4 * x - 1) < 1e-9 for x, y in G["slant"])
+assert len(G["PL"]) == 2 and all(abs(0.5 * (x - 2) ** 2 + 0.4 - y) < 1e-9 and abs(0.4 * x + 1 - y) < 1e-9 for x, y in G["PL"])
+assert all(abs(0.5 * x * x - 1.7 * x + 0.6 - y) < 1e-9 for x, y in G["ugly"]) and all(abs(0.5 * x * x - 1.7 * x + 0.6) < 1e-9 for x in G["UGLY"])
+print("graphs.ts: every drawn graph, crossing and region matches its equation")

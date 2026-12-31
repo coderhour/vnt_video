@@ -170,6 +170,24 @@ Put the first coin in the exact center. Then answer each coin on the exact oppos
 
 Tip three: when chances are equal, find the total first, then share. Ten blue cards, five gaps.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Divide by five, because there are five numbers. Twelve leaves two, so each step moves the remainder up by two.
+
+Start anywhere, and the five remainders are all different. So one of the primes is a multiple of five. It must be five itself!
+
+Twelve less than five is negative, so five comes first. Then seventeen, twenty-nine, forty-one and fifty-three. All prime! They add up to one hundred forty-five. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+A is the point seven, one. P is on the x-axis, and Q is on the line y equals x. What is the smallest possible perimeter of triangle A P Q?
+
+Comment your letter below. I'll post the answer in the pinned comment in a few days!
+
 ## Summary
 
 To sum up. The signals: a shortest path that touches a line, a game with matching halves, or a random order.

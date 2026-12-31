@@ -129,6 +129,41 @@ assert 0 + 3 * F(9, 8) == F(27, 8) and river((F(27, 8), 0)) == (502.5, 500)
 ten = [276 + 152 * k for k in range(10)]; eleven = [300 + 132 * k for k in range(11)]; cards = [180 + 120 * k for k in range(14)]
 assert ten[4:6] == [884, 1036] and ten[-1] == 1644 and eleven[5] == 960 and eleven[-1] == 1620 and cards[-1] == 1740 and sum(cards) == 960 * 14
 
+# what the build draws: figures.json is read by kit.tsx, which computes every mirror image itself
+import json, os
+FIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures.json")))
+fg = FIG["gym"]
+assert (fg["o"], fg["k"], tuple(fg["R"]), tuple(fg["F"])) == ([460, 510], 44, R, G) and (fg["U"], fg["V"]) == ([0, 3], [4, 0])
+assert isclose(run(3, 4), dist(MR, MG))  # the folded path is exactly as long as the straight one …
+assert line(fg["U"][0]) == fg["U"][1] and line(fg["V"][0]) == fg["V"][1]  # … and meets each wall where that line does
+(_, tu), (tv, _) = fg["trial"]  # the swinging run is always a longer one, on the walls that are drawn
+for i in range(200):
+    for j in range(200):
+        u, v = tu + fg["swing"][0] * sin(i / 100 * pi), tv + fg["swing"][1] * sin(j / 100 * pi)
+        assert 0 < u < 7.5 and 0 < v < 14 and run(u, v) > 20.05
+fr = FIG["river"]
+assert (fr["o"], fr["k"], fr["S"], fr["E"]) == ([300, 500], 60, [0, 3], [9, -5])
+for name, g in FIG["games"].items():  # every move is legal; the solve game is the one above
+    free = set(range(1, g["n"] + 1))
+    for m in map(set, g["moves"]):
+        assert m <= free and (len(m) == 1 or len(m) == 2 and max(m) - min(m) == 1), name
+        free -= m
+assert [set(m) for m in FIG["games"]["solve"]["moves"]] == play
+e = FIG["games"]["eleven"]["moves"]
+assert e[0] == [6] and sorted(12 - i for i in e[1]) == e[2]
+assert not any({5, 6} & set(m) for k in ("hook", "rules") for m in FIG["games"][k]["moves"])  # the opening never shows the winning move
+free = set(range(1, 11)) - {5, 6, 2, 3, 8, 9}  # when a two-square move is tried at 4-5 and at 6-7, it is blocked
+assert free == {1, 4, 7, 10} and not {4, 5} <= free and not {6, 7} <= free
+fc = FIG["cards"]
+assert fc["show"] == show and fc["swap"] == swp
+for r in [show, swp, *fc["shuffles"]]:
+    assert len(r) == 14 and r.count("R") == 4 and r.count("B") == 10
+stops = [[i for i, c in enumerate(r, 1) if c == "R"][1] for r in fc["shuffles"]]
+assert F(sum(stops), len(stops)) not in c3 and F(5 + sum(stops), 6) not in c3  # the sample shuffles do not give a choice away
+ft = FIG["table"]  # coins of tip 2: on the table, no overlap
+cs = [(0, 0)] + [(k * r * cos(d * pi / 180), k * r * sin(d * pi / 180)) for r, d in ft["coins"] for k in (1, -1)]
+assert all(dist(c, (0, 0)) + ft["r"] <= 1 for c in cs) and all(dist(a, b) >= 2 * ft["r"] for a, b in combinations(cs, 2))
+
 # challenge
 from challenge_verify import v_symmetry_level_2
 assert v_symmetry_level_2() == (10, 6)

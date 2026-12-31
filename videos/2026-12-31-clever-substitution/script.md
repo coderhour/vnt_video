@@ -170,6 +170,26 @@ Then x squared plus y squared is s squared minus two p.
 
 And for real x and y, s squared is never less than four p. That's your allowed-values check.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Complete the square: it's x minus three, squared, minus eight. So the graph is a U, and its lowest height is minus eight.
+
+The bars flip up the part below zero. Now there's a hill of height eight, with an arm rising on each side.
+
+A flat line strictly between zero and eight cuts the hill twice, and each arm once: four points.
+
+At zero it meets the graph twice, and at eight, three times. So k is one to seven: seven values. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+x plus y plus x y is five, and x squared plus y squared is fourteen. Both are real. What is x plus y?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: a piece that repeats, an equation in balance, a root or a floor.

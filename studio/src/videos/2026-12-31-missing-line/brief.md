@@ -39,6 +39,10 @@ D (4√3,12) → (489.4,388); tip E (6√3,18) → (614.1,172). Right angles at 
 Added: F (7,0) → (620,780), E (0,7) → (200,360). Right angles at A and C, equal ticks on AB and AD. E and F are hidden until ex3-solve.
 Quarter turn about A, clockwise on screen: D → B and F → E.
 
+**As built (kit.tsx, checked by verify.py):** same points and scales, but Q starts at (400, 760), T at (460, 784) and S at (210, 690): two-line captions
+start at y 849 and the demo's step list needs the right side. "10" and "11" sit on dimension bars, so "10" can't be read as the rectangle's side.
+Trap 1 is one line from A that splits into the height and the line to the middle; trap 3's seven extra lines are amber (lines we added), not grey.
+
 ## Scenes (what must be on screen, on which line)
 
 - **intro** (lines 0–1 ≤ 8 s): frame 0 = figure Q complete, "10" on the bottom radius, blue diagonal pulsing with "?". Line 1: an amber spark

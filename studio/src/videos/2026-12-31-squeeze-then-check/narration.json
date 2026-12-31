@@ -201,10 +201,10 @@
     ],
     "answer": "D",
     "steps": [
-     "Base $1$, exponent $0$, or base $-1$ with even exponent",
-     "Base $1$: $x^2 - 5x + 4 = 0$, $x = 1, 4$",
-     "Exponent $0$: $(x-6)(x+2) = 0$, $x = 6, -2$",
-     "Base $-1$: $x = 2$ ($-16$, even); $x = 3$ ($-15$, odd: dead)"
+     "$1^n$, $\\ b^0$, $\\ (-1)^{\\text{even}}$",
+     "Base $1$: $\\ x = 1, 4$",
+     "Exponent $0$: $\\ x = 6, -2$",
+     "Base $-1$: $\\ x = 2$ yes, $x = 3$ no"
     ]
    }
   },
@@ -244,14 +244,44 @@
   }
  ],
  "captions": {
-  "Raise x squared minus five x plus five to the power x squared minus four x minus twelve. For how many integers x is the result one?": "(x² − 5x + 5) to the power (x² − 4x − 12): for how many integers x is it 1?",
-  "A power is one in three cases: base one, exponent zero, or base minus one with an even exponent.": "A power is 1 in 3 cases: base 1, exponent 0, or base −1 with an even exponent.",
-  "Exponent zero: x minus six, times x plus two, is zero. So x is six or minus two, and neither base is zero.": "Exponent 0: (x − 6)(x + 2) = 0. So x is 6 or −2, and neither base is 0.",
+  "Raise x squared minus five x plus five to the power x squared minus four x minus twelve. For how many integers x is the result one?": "Raise x² − 5x + 5 to the power x² − 4x − 12. For how many integers x is the result 1?",
+  "A power is one in three cases: base one, exponent zero, or base minus one with an even exponent.": "A power equals 1 in three cases: base 1, exponent 0, or base −1 with an even exponent.",
+  "Exponent zero: x minus six, times x plus two, is zero. So x is six or minus two, and neither base is zero.": "Exponent 0: (x − 6)(x + 2) = 0. So x is 6 or −2, and neither base is 0.",
   "Base minus one: x is two or three. The exponents are minus sixteen, even, and minus fifteen, odd. Dead! So five values work. The answer is D!": "Base −1: x is 2 or 3. Exponents: −16, even, and −15, odd: dead! So 5 values work. The answer is D!",
   "Now try this one! Four friends feed a rabbit for four days, two each day. Each friend goes exactly twice, and no pair goes together twice. How many schedules?": "4 friends, 4 days, 2 a day. Each goes exactly twice, no pair goes twice. How many schedules?",
-  "Three positive whole numbers multiply to exactly twice their sum. How many different sets of three are there? Order doesn't matter.": "Three positive whole numbers: product = 2 × sum. How many sets of three? Order doesn't matter.",
-  "Let c be the largest. The sum is at most three c, so the product is at most six c. So a times b is at most six.": "Let c be the largest. The sum is at most 3c, so abc ≤ 6c, and ab is at most 6.",
-  "The product is also more than two c, so a times b is at least three. Test each pair: c is twice a plus b, over a b minus two.": "Also abc is more than 2c, so ab is at least 3. Test each pair: c = 2(a + b) ÷ (ab − 2).",
-  "Three sets work: one, three, eight; one, four, five; and two, two, four. The other pairs repeat one or fail. The answer is B!": "1, 3, 8 and 1, 4, 5 and 2, 2, 4 work. The rest repeat or fail. 3 sets. The answer is B!"
+  "Three positive whole numbers multiply to exactly twice their sum. How many different sets of three are there? Order doesn't matter.": "Three positive whole numbers: product = 2 × sum. How many sets of three? Order doesn't matter.",
+  "Let c be the largest. The sum is at most three c, so the product is at most six c. So a times b is at most six.": "Let c be the largest. The sum is at most 3c, so abc ≤ 6c, and ab is at most 6.",
+  "The product is also more than two c, so a times b is at least three. Test each pair: c is twice a plus b, over a b minus two.": "Also abc is more than 2c, so ab is at least 3. Test each pair: c = 2(a + b) ÷ (ab − 2).",
+  "Three sets work: one, three, eight; one, four, five; and two, two, four. The other pairs repeat one or fail. The answer is B!": "1, 3, 8 and 1, 4, 5 and 2, 2, 4 work. The rest repeat or fail. 3 sets. The answer is B!",
+  "Base one: x squared minus five x plus four is zero. So x is one or four.": "Base 1: x² − 5x + 4 = 0. So x is 1 or 4.",
+  "Three different positive whole numbers add up to one hundred. What is the smallest possible value of their least common multiple?": "3 different positive whole numbers add up to 100. What is their smallest possible LCM?",
+  "To sum up. The signals: whole numbers only, something that must come out whole, and least or greatest.": "The signals: whole numbers only, something must come out whole, and least or greatest.",
+  "That's eleven sixths of L, and it must reach one hundred. So L is at least about fifty-four point five.": "That's 11/6 of L, and it must reach 100. So L is at least about 54.5.",
+  "Tip three: round the right way. At least fifty-four point five means fifty-five. At most means fifty-four.": "Tip 3: round the right way. At least 54.5 means 55. At most means 54.",
+  "Let's try a small one. x cubed plus y squared is one hundred. Both are positive whole numbers.": "Let's try a small one. x³ + y² = 100. Both are positive whole numbers.",
+  "Cubes grow fast, so trap x. y squared is at least one, so x cubed is at most ninety-nine.": "Cubes grow fast, so trap x. y² is at least 1, so x³ is at most 99.",
+  "Try n plus one. Its square is n squared plus two n plus one. That's always smaller than ours.": "Try n + 1. Its square is n² + 2n + 1. That's always smaller than ours.",
+  "Try n plus five. Its square is n squared plus ten n plus twenty-five. That's always bigger.": "Try n + 5. Its square is n² + 10n + 25. That's always bigger.",
+  "First, n plus two. Its square is n squared plus four n plus four.": "First, n + 2. Its square is n² + 4n + 4.",
+  "Set that equal to ours, and five n is one. So n isn't whole. Cross it out!": "Set that equal to ours, and 5n = 1. So n isn't whole. Cross it out!",
+  "Next, n plus three: n squared plus six n plus nine. So three n is six, and n is two.": "Next, n + 3: n² + 6n + 9. So 3n is 6, and n is 2.",
+  "Last, n plus four: n squared plus eight n plus sixteen. So n is thirteen.": "Last, n + 4: n² + 8n + 16. So n is 13.",
+  "Also, learn when NOT to squeeze. In positive whole numbers, x y plus two x plus three y is ninety-four.": "Also, learn when NOT to squeeze. In positive whole numbers, xy + 2x + 3y is 94.",
+  "Three quick tips. Trap what grows fastest. x cubed left us four tests. y squared would leave nine.": "3 quick tips. Trap what grows fastest. x³ left us 4 tests. y² would leave 9.",
+  "Signal one: too few equations, but only whole numbers are allowed.": "Signal 1: too few equations, but only whole numbers are allowed.",
+  "Step one: pick one number to trap. Step two: find its walls, where it gets too small or too big.": "Step 1: pick one number to trap. Step 2: find its walls, where it gets too small or too big.",
+  "Example one. Take n plus twenty-two, and divide it by n squared plus two.": "Example 1. Take n plus 22, and divide it by n² plus 2.",
+  "Three traps. Trap one: stopping at the wall. Fifty-five was only a limit, and nothing reached it.": "3 traps. Trap 1: stopping at the wall. 55 was only a limit, and nothing reached it.",
+  "Now test. One gives twenty-three thirds. No. Two gives twenty-four over six, and that's four. Yes!": "Now test. n = 1 gives 23/3. No. n = 2 gives 24/6, and that's 4. Yes!",
+  "Three gives twenty-five over eleven. Four gives twenty-six over eighteen. No, and no.": "n = 3 gives 25/11. n = 4 gives 26/18. No, and no.",
+  "And five gives exactly one. Yes! So n is two or five.": "And n = 5 gives exactly 1. Yes! So n is 2 or 5.",
+  "Check: two gives twenty-five, which is five squared. Thirteen gives two hundred eighty-nine, which is seventeen squared.": "Check: n = 2 gives 25, which is 5². And n = 13 gives 289, which is 17².",
+  "So swap the twenty for ten. Sixty, thirty and ten make exactly one hundred!": "So swap the 20 for 10: 60 + 30 + 10 is exactly 100!",
+  "Fifty-six: fifty-six, twenty-eight and fourteen make ninety-eight. So close, but no!": "Test 56: 56 + 28 + 14 = 98. So close, but no!",
+  "Sixty: sixty, thirty and twenty make one hundred ten. That's enough, but now it's ten too many.": "Test 60: 60 + 30 + 20 = 110. That's enough, but now it's 10 too many.",
+  "Trap two: throwing out a tie. In example one, five made the top equal the bottom, and five worked.": "Trap 2: throwing out a tie. In example 1, n = 5 made the top equal the bottom, and it worked.",
+  "Tip two: put the unknowns in order. Say one over a, plus one over b, plus one over c, is one.": "Tip 2: put the unknowns in order. Say 1/a + 1/b + 1/c = 1.",
+  "If a is the smallest, one over a is the biggest piece: at least one third. So a is at most three!": "If a is the smallest, 1/a is the biggest piece: at least 1/3. So a is at most 3!",
+  "The cube of minus five is minus one hundred twenty-five. Add fifteen squared, and it's one hundred again!": "(−5)³ is −125. Add 15², and it's 100 again!"
  }
 }

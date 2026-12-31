@@ -51,7 +51,7 @@ Draw every graph from its exact points below (polylines, `<circle>`), never free
 ## Scenes (what must be on screen, on which line)
 
 - **intro** (lines 0–1 ≤ 8 s): frame 0 = the equation `\Big|\big||x|-2\big|-1\Big| = \dfrac{x}{2}`, big, with "How many solutions?".
-  Line 1: the equation shrinks to the top and figure Z (final zigzag + line) draws itself; NO dots on the meeting points
+  Line 1: the equation shrinks to the top and figure Z (final zigzag only, NO line y = x/2, so the count stays secret) draws itself; NO dots on the meeting points
   and no count. Line 2 "Hi, I'm Vantee." Line 3: title card "Turn it into a picture", subtitle "count it or measure it".
 - **signals**: three cards, trigger phrase highlighted (Mark sweep). Line 0: "**|x| + |y|** is at most…" with a small distance
   segment and a small V. Line 1: "**How many solutions**…" with two small curves crossing. Line 2: "**two random numbers**" and
@@ -105,6 +105,14 @@ Draw every graph from its exact points below (polylines, `<circle>`), never free
   Memory hook "What does it look like?". Then `SignOff` with text "Keep sketching!" on the last line.
 
 Every number the voice says is on screen at that moment; don't add numbers beyond the ones listed here.
+
+## As built (where the scenes differ from the plan above)
+
+- Every curve comes from `graphs.ts`; `verify.py` checks it against the equations.
+- ex3 / try3: map u = 96, P moves on t = 59°–85° only (stays inside the square).
+- ex3-solve opens close up (u = 130) and pulls back to u = 50 when the center is named. Footer: "Any other route: PD ≤ (D to center) + radius" (8 isn't said yet).
+- Trap 1: u = 41, zoom 90. Trap 3: u = 118. Exact values: a plotted parabola with "?" at its two roots.
+- Thumb: the graph stops at x = 3.6, so the solutions can't be counted from it.
 
 ## Thumbnail (`Thumb`, ThumbFrame)
 

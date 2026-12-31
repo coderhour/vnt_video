@@ -164,6 +164,24 @@ Two quick tips. If every x and y sits alone inside absolute value bars, draw one
 
 And you choose where the grid goes. Put a corner at zero, zero, and sides along the axes.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Draw the missing lines from the center: a radius r to corner A, and a radius straight to the touching point on C D.
+
+That second line also cuts A B in half. So we get a right triangle with sides twelve and r minus eight, and longest side r.
+
+By Pythagoras, sixteen r is two hundred eight, so r is thirteen. The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+Look at the absolute value of x squared, minus six x, plus one. For how many integers k does it equal k for exactly four real numbers x?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: absolute values, how many solutions, or two things that change.

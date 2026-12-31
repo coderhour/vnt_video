@@ -82,6 +82,8 @@ What's the chance it reaches the opposite base corner before it reaches the top?
 
 Pause the video and try it.
 
+*(Pause and try it: 5 s countdown)*
+
 The signal: random moves, until it hits an end. The far corner, C, is worth one. The top is worth zero.
 
 The bug starts at A. The corners B and D are mirror twins, so they share one letter, y.
@@ -113,6 +115,8 @@ What's the expected number of minutes until it first reaches the opposite corner
 Expected means the average, over many, many tries.
 
 Pause the video and try it.
+
+*(Pause and try it: 5 s countdown)*
 
 The signal: until, and an average. Besides the goal, there are eight dots. Do we need eight letters?
 
@@ -169,6 +173,24 @@ Two quick tips. For a chance, check that all the ends add up to one.
 In the pyramid, the bug reaches the top first with chance five sevenths. Add two sevenths, and it's one!
 
 To find the states, ask: what do I need to remember? For two heads in a row, just the last flip.
+
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Name the teams first. Eighty-four ways to pick team one, then twenty for team two. The last three kids are team three.
+
+Eighty-four times twenty is one thousand six hundred eighty. But three teams can wear the three names in six ways.
+
+So every split was counted exactly six times. One thousand six hundred eighty over six is two hundred eighty. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+A robot starts on the ground. Each minute, with chance one half, it climbs one stair. If not, it's back on the ground. On average, how many minutes until it reaches the third stair?
+
+Comment your letter below. I'll reveal the answer in the next video!
 
 ## Summary
 

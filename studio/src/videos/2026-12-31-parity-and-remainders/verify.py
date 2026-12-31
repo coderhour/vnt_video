@@ -87,6 +87,17 @@ assert ds(1176) == 15 and 1176 % 3 == 0 and 1176 % 9 != 0
 assert all(x * x % 9 == 0 for x in range(3000) if x * x % 3 == 0)
 assert all(sum(q % 3 == 0 for q in (p, p + 2, p + 4)) == 1 for p in range(500))
 
+# shown on screen, not all of it spoken
+P3 = [5, 7, 11, 13, 17, 19]
+assert all(map(prime, P3)) and [p % 3 for p in P3] == [2, 1, 2, 1, 2, 1] and {p * p % 3 for p in P3} == {1}  # ex1 strip
+assert [p % 6 for p in (5, 7, 11, 13)] == [5, 1, 5, 1]  # trap 1
+assert ((1 + 2) % 4, 1 * 2 % 4) == (3, 2)  # safe: beads 1 and 2 in a sum and a product
+assert {sum(c) % 4 for c in combinations_with_replacement((0, 1), 4) if len(set(c)) == 2} == {1, 2, 3}  # "a mix leaves 1, 2 or 3"
+assert [s % 8 for s in small] == [1, 4, 1, 0, 1] and [s % 8 for s in (1, 9, 25, 49)] == [1] * 4 and 1920 % 8 == 480 % 8 == 120 % 8 == 0
+assert [[(r + 2 * i) % 3 for i in range(3)] for r in range(3)] == [[0, 2, 1], [1, 0, 2], [2, 1, 0]]  # tip 3
+assert all(sorted(s) == list("123456789") for s in ("729416385", "361958724", "895271436", "583947261"))  # shuffles
+assert all(1000 * a + 100 * b + 10 * c + e == (999 * a + 99 * b + 9 * c) + (a + b + c + e) for a, b, c, e in ((2, 0, 0, 7), (1, 9, 8, 0), (1, 9, 5, 3)))
+
 # challenge
 assert v_parity_and_remainders() == (145, 80)
 assert 12 % 5 == 2 and all(len({(p + 12 * i) % 5 for i in range(5)}) == 5 for p in range(100))

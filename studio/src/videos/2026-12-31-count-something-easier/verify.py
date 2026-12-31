@@ -110,3 +110,36 @@ assert split(list(range(9))) == 280 and comb(9, 3) == 84 and comb(6, 3) == 20 an
 assert (1680 // 3, 1680 // 2) == (560, 840)
 
 print("count something easier: all checks pass")
+
+# ---- the drawn figures (geo.ts, the same arrays the scenes draw): drawn count = spoken count
+import json, subprocess
+from pathlib import Path
+JS = """import * as g from './geo.ts';
+console.log(JSON.stringify({dots: g.DOTS, fall: g.FALL, champ: g.CHAMP, cube: g.CUBE_E, on: g.CUBE_E.map(g.facesOf), faces: g.FACES,
+ bv: g.BV, be: g.BE, bf: g.BF, gon: g.GON, diag: g.DIAG, hits: g.HITS, paint: g.PAINT, spot: g.SPOT}))"""
+G = json.loads(subprocess.run(["node", "--experimental-strip-types", "--no-warnings", "--input-type=module", "-e", JS],
+                              cwd=Path(__file__).resolve().parent, capture_output=True, text=True, check=True).stdout)
+assert len({tuple(d) for d in G["dots"]}) == 100
+assert sorted(G["fall"] + [G["champ"]]) == list(range(100)) and len(G["fall"]) == 99  # each player loses once, but the champion
+assert len(G["faces"]) == 6 and len(G["cube"]) == 12 and all(len(o) == 2 for o in G["on"])  # each edge lights up twice
+assert len(G["bv"]) == 60 and {tuple(round(x, 5) + 0.0 for x in v) for v in G["bv"]} == {tuple(round(x, 5) + 0.0 for x in v) for v in V}
+assert len(G["be"]) == 90 and [len(f) for f in G["bf"]] == [5] * 12 + [6] * 20
+sides = [frozenset((f[i], f[i - 1])) for f in G["bf"] for i in range(len(f))]
+assert len(sides) == 180 and all(sides.count(frozenset(e)) == 2 for e in G["be"])  # panels in order, 2 sides a seam
+assert all(sum(v in f for f in G["bf"]) == 3 for v in range(60))
+# the brief's corners, 14 px lower (clear of the chapter chip)
+BRIEF = [(620, 140), (832, 217), (945, 413), (906, 635), (733, 780), (507, 780), (334, 635), (295, 413), (408, 217)]
+assert all(dist(q, (r[0], r[1] + 14)) < 1.5 for q, r in zip(G["gon"], BRIEF)) and len(G["gon"]) == 9
+assert {tuple(d) for d in G["diag"]} == {tuple(sorted(d)) for d in D} and len(G["diag"]) == 27
+pts = [h["p"] for h in G["hits"]]
+assert len(pts) == 126 and min(dist(a, b) for a, b in combinations(pts, 2)) > 3  # 126 dots drawn, all apart
+drawn = {frozenset(h["c"]): h["p"] for h in G["hits"]}
+for d, e, (x, y) in hits:  # each dot sits where its two diagonals really cross (P counts from the right, geo from the top, clockwise)
+    a, b, c, q = [G["gon"][i] for i in (*d, *e)]
+    hx, hy = drawn[frozenset(d + e)]
+    for s, t in ((a, b), (c, q)):
+        assert abs((t[0] - s[0]) * (hy - s[1]) - (t[1] - s[1]) * (hx - s[0])) / dist(s, t) < 1e-6
+assert [p["n"] for p in G["paint"]] == [1, 4, 4, 2, 4, 1] and sum(p["n"] for p in G["paint"]) == 16
+assert {min(tuple("BR"[x] for x in p["c"][i:] + p["c"][:i]) for i in range(4)) for p in G["paint"]} == set(orb)
+assert G["spot"].count(1) == G["spot"].count(2) == G["spot"].count(0) == 2
+print("count something easier: the drawn figures match the voice")

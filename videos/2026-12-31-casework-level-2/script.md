@@ -170,6 +170,26 @@ Tip two: check with a different split. Sort our twelve numbers by the first digi
 
 Four, six, seven and nine give two numbers each, and eight gives four. Eight plus four is twelve. It matches!
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Three states: call the average minutes left x from the ground, y from stair one, and z from stair two.
+
+From stair two, it's done half the time, and back on the ground half the time. So z is one plus half of x.
+
+From stair one: y is one, plus half of x, plus half of z. That's three halves, plus three fourths of x.
+
+From the ground: x is one, plus half of x, plus half of y. So y is x minus two, and x is fourteen. The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+Raise x squared minus five x plus five to the power x squared minus four x minus twelve. For how many integers x is the result one?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: several rules at once, one thing that controls the rest, or nobody is special.

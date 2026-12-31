@@ -77,6 +77,18 @@ with any reword). 76 lines, ≈ 7.5 min. No "AMC" on screen or in the voice; bad
   "sides ÷ 2" · crossings "↔ 4 corners" · two teams "name them, then ÷ 2". Memory hook: "Too hard to count? Count something easier."
   SignOff on the last line, text "Happy counting!".
 
+## Built differently (Dec 31, builder)
+
+- All counted figures live in `geo.ts`; `verify.py` runs that file with node and checks drawn count = spoken count.
+- 9-gon: 14 px lower (centre (620, 484)), so its top corner clears the chapter chip.
+- ex1: ALL 12 + 20 loose pieces fly to a tray on the right (180 sides and 180 corners really drawn), instead of one of each. A seam closes from two
+  sides on the left and lights up once with each piece; the point is a zoom on the real ball.
+- demo: every counted edge gets a green mark, so each edge ends with two; on line 3 every loser wears a purple ring, the game they lost.
+- ex2-solve line 4: two matches (both pairs of diagonals); lines 5-6 step through groups of 4 corners, line 7 shows all 126 crossings.
+- Review: the intro greys only 24 players (99 grey dots would give the answer away; the crown sits next to the question), and ex2 / try2
+  blink three sample crossings instead of dotting all 126.
+- Thumb: "How Many Games?", 100 equal dots, "100 players", "lose once = out"; no greyed loser, so nothing counts the answer out.
+
 ## Thumb and short
 
 - Thumb: chip "AMC 10 Strategy", hook "Skip the **Bracket**" (last word red), figure = the 100 dots with one crown and a tangled bracket. No 99.

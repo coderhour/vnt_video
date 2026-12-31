@@ -143,4 +143,38 @@ assert z == 1 + half * x and y == 1 + half * x + half * z == F(3, 2) + F(3, 4) *
 # wrong choices: 6 = 2 minutes a stair, never sliding; 8 = one over 1/8; 12 = from stair one; 24 = 8 tries of 3 minutes
 assert [3 * 2, 1 / half ** 3, y, x, 8 * 3] == [6, 8, 12, 14, 24]
 
+# graphs.json = every map drawn in the video (arrows, chances, letters, values): checked against the models above
+import json
+from pathlib import Path
+
+G = json.loads((Path(__file__).parent / "graphs.json").read_text())
+ij = lambda s: (int(s[0]), int(s[1]))
+model = {
+    "coin": (coin, {"W": 1, "L": 0}, str), "zoe": (zoe, {0: 0, 3: 1}, int), "pyr": (pyr, {"C": 1, "T": 0}, str),
+    "dots": (grid, goal, ij),
+}
+for name, g in G.items():
+    drawn = {s: [(t, F(p)) for t, p in out] for s, out in g["steps"].items()}
+    assert all(sum(p for _, p in out) == 1 for out in drawn.values()), name  # the arrows leaving a state add up to 1
+    assert set(g["pos"]) == set(drawn) | set(g["ends"]) and not set(drawn) & set(g["ends"])
+    val = solve(drawn, g["ends"], g["cost"])
+    assert all(F(x) == val[s] for s, x in g["value"].items()) and set(g["letter"]) == set(g["value"]), name
+    assert len({(l, g["value"][s]) for s, l in g["letter"].items()}) == len(set(g["letter"].values()))  # one letter = one value
+    if name in model:  # same edges and chances as the model, state by state
+        moves, ends, key = model[name]
+        assert {key(e): v for e, v in g["ends"].items()} == ends
+        assert {key(s): {(key(t), p) for t, p in out} for s, out in drawn.items()} == {s: set(moves[s]) for s in moves if s not in ends}
+# chain = the dots with the twins merged: same letter, same step chances
+for s, out in G["dots"]["steps"].items():
+    merged = {}
+    for t, p in out:
+        k = G["dots"]["letter"].get(t, "G")
+        merged[k] = merged.get(k, 0) + F(p)
+    assert merged == {t: F(p) for t, p in G["chain"]["steps"][G["dots"]["letter"][s]]}
+# drawn to scale: square map, 12 equal grid lines, each only between neighbours
+P = G["dots"]["pos"]
+lines = {frozenset((s, t)) for s, out in G["dots"]["steps"].items() for t, _ in out}
+assert len(lines) == 12 and all(abs(P[a][0] - P[b][0]) + abs(P[a][1] - P[b][1]) == 240 for a, b in map(tuple, lines))
+assert len({frozenset((s, t)) for s, out in G["pyr"]["steps"].items() for t, _ in out} | {frozenset("CT")}) == 8
+
 print("states-first-steps: all checks pass")

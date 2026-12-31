@@ -1,0 +1,781 @@
+{
+ "fps": 30,
+ "durationInFrames": 16341,
+ "scenes": [
+  {
+   "id": "intro",
+   "kind": "scene",
+   "chapter": "The strategy",
+   "from": 0,
+   "frames": 515,
+   "lines": [
+    {
+     "text": "Three colors, ten squares, and no two neighbors may match. How many ways?",
+     "caption": "3 colors, 10 squares, and no 2 neighbors may match. How many ways?",
+     "file": "2026-12-31-count-with-restrictions/audio/9612ecce518e84b1.wav",
+     "from": 0,
+     "frames": 140
+    },
+    {
+     "text": "Don't list them. Build them!",
+     "caption": "Don't list them. Build them!",
+     "file": "2026-12-31-count-with-restrictions/audio/4c99637448a7075f.wav",
+     "from": 150,
+     "frames": 60
+    },
+    {
+     "text": "Hi, I'm Vantee.",
+     "caption": "Hi, I'm Vantee.",
+     "file": "brand/voice/ming/achird/en-hi-im-vantee.wav",
+     "from": 220,
+     "frames": 64
+    },
+    {
+     "text": "Today's strategy is counting with restrictions. It shows up again and again in contest problems.",
+     "caption": "Today's strategy is counting with restrictions. It shows up again and again in contest problems.",
+     "file": "2026-12-31-count-with-restrictions/audio/6d040666b988ac62.wav",
+     "from": 294,
+     "frames": 197
+    }
+   ]
+  },
+  {
+   "id": "signals",
+   "kind": "scene",
+   "chapter": "When to use it",
+   "from": 515,
+   "frames": 615,
+   "lines": [
+    {
+     "text": "Signal one: the question says next to each other, or never next to each other.",
+     "caption": "Signal 1: the question says next to each other, or never next to each other.",
+     "file": "2026-12-31-count-with-restrictions/audio/4d7b4c5684b9b048.wav",
+     "from": 0,
+     "frames": 168
+    },
+    {
+     "text": "Signal two: someone is fussy. Words like only, must, or can't be first.",
+     "caption": "Signal 2: someone is fussy. Words like only, must, or can't be first.",
+     "file": "2026-12-31-count-with-restrictions/audio/576594d24da0c9f0.wav",
+     "from": 179,
+     "frames": 192
+    },
+    {
+     "text": "Signal three: one rule that repeats everywhere, like in every row, or for all neighbors.",
+     "caption": "Signal 3: one rule that repeats everywhere, like in every row, or for all neighbors.",
+     "file": "2026-12-31-count-with-restrictions/audio/8ec6ca2ffef0cf72.wav",
+     "from": 381,
+     "frames": 195
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "kind": "scene",
+   "chapter": "How it works",
+   "from": 1130,
+   "frames": 851,
+   "lines": [
+    {
+     "text": "Step one: find the fussiest rule. A fussy person or seat gets placed first.",
+     "caption": "Step 1: find the fussiest rule. A fussy person or seat gets placed first.",
+     "file": "2026-12-31-count-with-restrictions/audio/0e555c7316664d7c.wav",
+     "from": 0,
+     "frames": 195
+    },
+    {
+     "text": "Step two: pick the tool. Must be together? Glue them into one block.",
+     "caption": "Step 2: pick the tool. Must be together? Glue them into one block.",
+     "file": "2026-12-31-count-with-restrictions/audio/84ecf19977c50ad0.wav",
+     "from": 204,
+     "frames": 147
+    },
+    {
+     "text": "Must be apart? Line up the others first, then use the gaps between them.",
+     "caption": "Must be apart? Line up the others first, then use the gaps between them.",
+     "file": "2026-12-31-count-with-restrictions/audio/6b3ee327bc82b3f2.wav",
+     "from": 361,
+     "frames": 149
+    },
+    {
+     "text": "Step three: go slot by slot, and multiply the choices.",
+     "caption": "Step 3: go slot by slot, and multiply the choices.",
+     "file": "2026-12-31-count-with-restrictions/audio/a6c983b3bdd097d5.wav",
+     "from": 521,
+     "frames": 132
+    },
+    {
+     "text": "Step four: check that no choice changes how many choices come next.",
+     "caption": "Step 4: check that no choice changes how many choices come next.",
+     "file": "2026-12-31-count-with-restrictions/audio/0476e256a74df5f6.wav",
+     "from": 663,
+     "frames": 149
+    }
+   ]
+  },
+  {
+   "id": "demo",
+   "kind": "scene",
+   "chapter": null,
+   "from": 1981,
+   "frames": 1035,
+   "lines": [
+    {
+     "text": "Let's try it. Three cats and two dogs, all different, line up. The dogs can't be next to each other.",
+     "caption": "Let's try it. 3 cats and 2 dogs, all different, line up. The dogs can't be next to each other.",
+     "file": "2026-12-31-count-with-restrictions/audio/99b8174e8f6a7d4c.wav",
+     "from": 0,
+     "frames": 224
+    },
+    {
+     "text": "The dogs must be apart, so line up the cats first. Three times two times one: six ways.",
+     "caption": "The dogs must be apart, so line up the cats first. 3 times 2 times 1: 6 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/ed999fb8e9421d4e.wav",
+     "from": 234,
+     "frames": 195
+    },
+    {
+     "text": "Three cats make four gaps: two between the cats, and one at each end.",
+     "caption": "3 cats make 4 gaps: 2 between the cats, and one at each end.",
+     "file": "2026-12-31-count-with-restrictions/audio/9d1f20b01d613a82.wav",
+     "from": 439,
+     "frames": 159
+    },
+    {
+     "text": "The first dog picks any of the four gaps. The second dog picks one of the other three.",
+     "caption": "The first dog picks any of the 4 gaps. The second dog picks one of the other 3.",
+     "file": "2026-12-31-count-with-restrictions/audio/631cc84319ef9331.wav",
+     "from": 607,
+     "frames": 168
+    },
+    {
+     "text": "Different gaps means there's always a cat between them.",
+     "caption": "Different gaps means there's always a cat between them.",
+     "file": "2026-12-31-count-with-restrictions/audio/0f664b762c876ec6.wav",
+     "from": 786,
+     "frames": 99
+    },
+    {
+     "text": "Six times four times three is seventy-two ways.",
+     "caption": "6 times 4 times 3 is 72 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/b4768e6bc870aba1.wav",
+     "from": 895,
+     "frames": 101
+    }
+   ]
+  },
+  {
+   "id": "safe",
+   "kind": "scene",
+   "chapter": null,
+   "from": 3016,
+   "frames": 433,
+   "lines": [
+    {
+     "text": "Why can we trust the multiplying? Whichever gap the first dog takes, the second dog still has three.",
+     "caption": "Why can we trust the multiplying? Whichever gap the first dog takes, the second dog still has 3.",
+     "file": "2026-12-31-count-with-restrictions/audio/8c3416b78ce72c76.wav",
+     "from": 0,
+     "frames": 195
+    },
+    {
+     "text": "And each allowed line gets built exactly once: one order for the cats, one gap for each dog.",
+     "caption": "And each allowed line gets built exactly once: one order for the cats, one gap for each dog.",
+     "file": "2026-12-31-count-with-restrictions/audio/40875a42977a33b3.wav",
+     "from": 204,
+     "frames": 190
+    }
+   ]
+  },
+  {
+   "id": "ex1",
+   "kind": "scene",
+   "chapter": "Example 1: the car",
+   "from": 3449,
+   "frames": 1578,
+   "lines": [
+    {
+     "text": "Example one. Mom, Dad, Mia, Leo and Zoe ride in a car. Two seats in front, three in back.",
+     "caption": "Example 1. Mom, Dad, Mia, Leo and Zoe ride in a car. 2 seats in front, 3 in back.",
+     "file": "2026-12-31-count-with-restrictions/audio/7445ef079221e6bc.wav",
+     "from": 0,
+     "frames": 231
+    },
+    {
+     "text": "Only Mom or Dad can drive, and Leo must sit in the back. How many ways can they sit?",
+     "caption": "Only Mom or Dad can drive, and Leo must sit in the back. How many ways can they sit?",
+     "file": "2026-12-31-count-with-restrictions/audio/698db1cf0bd5bc32.wav",
+     "from": 241,
+     "frames": 168
+    },
+    {
+     "text": "The signal: only, and must. So, fussiest first!",
+     "caption": "The signal: only, and must. So, fussiest first!",
+     "file": "2026-12-31-count-with-restrictions/audio/6ea8d22000a0fe3c.wav",
+     "from": 419,
+     "frames": 128
+    },
+    {
+     "text": "The driver's seat: Mom or Dad. Two choices.",
+     "caption": "The driver's seat: Mom or Dad. 2 choices.",
+     "file": "2026-12-31-count-with-restrictions/audio/9c171be9a3f5455a.wav",
+     "from": 557,
+     "frames": 128
+    },
+    {
+     "text": "Next is Leo. He has three back seats. Three choices.",
+     "caption": "Next is Leo. He has 3 back seats. 3 choices.",
+     "file": "2026-12-31-count-with-restrictions/audio/68e21c4954a2d282.wav",
+     "from": 695,
+     "frames": 135
+    },
+    {
+     "text": "Nobody else has a rule. Three people, three seats: three times two times one, six ways.",
+     "caption": "Nobody else has a rule. 3 people, 3 seats: 3 times 2 times 1, 6 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/d6f83e6d26dceeb0.wav",
+     "from": 840,
+     "frames": 202
+    },
+    {
+     "text": "Two times three times six is thirty-six ways.",
+     "caption": "2 times 3 times 6 is 36 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/4b3d4278be1c1a8e.wav",
+     "from": 1052,
+     "frames": 89
+    },
+    {
+     "text": "What if Mia sat down before Leo? In the back, she leaves him two seats. In front, she leaves him three.",
+     "caption": "What if Mia sat down before Leo? In the back, she leaves him 2 seats. In front, she leaves him 3.",
+     "file": "2026-12-31-count-with-restrictions/audio/7d08dc3410e46d06.wav",
+     "from": 1151,
+     "frames": 216
+    },
+    {
+     "text": "Now the count changes! Seat Leo first, and it's always three.",
+     "caption": "Now the count changes! Seat Leo first, and it's always 3.",
+     "file": "2026-12-31-count-with-restrictions/audio/9b765c64e9f4bab4.wav",
+     "from": 1378,
+     "frames": 147
+    }
+   ]
+  },
+  {
+   "id": "ex2",
+   "kind": "scene",
+   "chapter": "Example 2: the parade",
+   "from": 5027,
+   "frames": 530,
+   "lines": [
+    {
+     "text": "Example two is contest-style. Seven different floats drive in a line, one behind another.",
+     "caption": "Example 2 is contest-style. 7 different floats drive in a line, one behind another.",
+     "file": "2026-12-31-count-with-restrictions/audio/bc451fb79c72a36a.wav",
+     "from": 0,
+     "frames": 192
+    },
+    {
+     "text": "The band float must be right next to the dragon, and also right next to the pirate ship.",
+     "caption": "The band float must be right next to the dragon, and also right next to the pirate ship.",
+     "file": "2026-12-31-count-with-restrictions/audio/0e1f1db5f3318e13.wav",
+     "from": 203,
+     "frames": 166
+    },
+    {
+     "text": "The clown float can't be first or last. How many orders are possible?",
+     "caption": "The clown float can't be first or last. How many orders are possible?",
+     "file": "2026-12-31-count-with-restrictions/audio/bcdb9c999cc56684.wav",
+     "from": 379,
+     "frames": 128
+    }
+   ]
+  },
+  {
+   "id": "try2",
+   "kind": "pause",
+   "chapter": null,
+   "from": 5557,
+   "frames": 234,
+   "lines": [
+    {
+     "text": "Pause the video and try it.",
+     "caption": "Pause the video and try it.",
+     "file": "2026-12-31-count-with-restrictions/audio/eb57cdec9a0f18c6.wav",
+     "from": 0,
+     "frames": 60
+    }
+   ]
+  },
+  {
+   "id": "ex2-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 5791,
+   "frames": 1263,
+   "lines": [
+    {
+     "text": "The signal: right next to. That means glue!",
+     "caption": "The signal: right next to. That means glue!",
+     "file": "2026-12-31-count-with-restrictions/audio/bdd8726736baa403.wav",
+     "from": 0,
+     "frames": 101
+    },
+    {
+     "text": "The band touches both, so it's in the middle. Dragon, band, ship, or ship, band, dragon: two ways.",
+     "caption": "The band touches both, so it's in the middle. Dragon, band, ship, or ship, band, dragon: 2 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/88422793836e6c6e.wav",
+     "from": 111,
+     "frames": 255
+    },
+    {
+     "text": "Glue those three into one block. Now we line up five things: the block, and four single floats.",
+     "caption": "Glue those 3 into one block. Now we line up 5 things: the block, and 4 single floats.",
+     "file": "2026-12-31-count-with-restrictions/audio/e4924f3b6edaf7df.wav",
+     "from": 376,
+     "frames": 207
+    },
+    {
+     "text": "Who is the fussiest now? The clown. Not first, not last, so it has three spots out of five.",
+     "caption": "Who is the fussiest now? The clown. Not first, not last, so it has 3 spots out of 5.",
+     "file": "2026-12-31-count-with-restrictions/audio/3955be8151a86f38.wav",
+     "from": 593,
+     "frames": 209
+    },
+    {
+     "text": "The other four things fill the other four spots: four times three times two times one, twenty-four ways.",
+     "caption": "The other 4 things fill the other 4 spots: 4 times 3 times 2 times 1, 24 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/a69013732155b017.wav",
+     "from": 812,
+     "frames": 240
+    },
+    {
+     "text": "Two times three times twenty-four is one hundred forty-four. The answer is B!",
+     "caption": "2 times 3 times 24 is 144. The answer is B!",
+     "file": "2026-12-31-count-with-restrictions/audio/885e7322e23ac559.wav",
+     "from": 1063,
+     "frames": 147
+    }
+   ]
+  },
+  {
+   "id": "ex2-check",
+   "kind": "scene",
+   "chapter": null,
+   "from": 7054,
+   "frames": 836,
+   "lines": [
+    {
+     "text": "Choice A, seventy-two, forgets that the block can flip around.",
+     "caption": "Choice A, 72, forgets that the block can flip around.",
+     "file": "2026-12-31-count-with-restrictions/audio/3421111063954f47.wav",
+     "from": 0,
+     "frames": 118
+    },
+    {
+     "text": "C, two hundred forty, forgets the clown: two times all one hundred twenty orders of five things.",
+     "caption": "C, 240, forgets the clown: 2 times all 120 orders of 5 things.",
+     "file": "2026-12-31-count-with-restrictions/audio/f28e1b4aa12c44de.wav",
+     "from": 128,
+     "frames": 202
+    },
+    {
+     "text": "D, two hundred eighty-eight, flips the dragon and the ship separately. But they can't both be in front of the band.",
+     "caption": "D, 288, flips the dragon and the ship separately. But they can't both be in front of the band.",
+     "file": "2026-12-31-count-with-restrictions/audio/cf7c8a9f3a7473b5.wav",
+     "from": 340,
+     "frames": 209
+    },
+    {
+     "text": "E, four hundred thirty-two, allows all six orders inside the block. Then the band isn't always in the middle.",
+     "caption": "E, 432, allows all 6 orders inside the block. Then the band isn't always in the middle.",
+     "file": "2026-12-31-count-with-restrictions/audio/e82ec804422892f4.wav",
+     "from": 560,
+     "frames": 238
+    }
+   ]
+  },
+  {
+   "id": "ex3",
+   "kind": "scene",
+   "chapter": "Example 3: the grid",
+   "from": 7890,
+   "frames": 491,
+   "lines": [
+    {
+     "text": "Example three is a challenge. Our grid has two rows and five columns. Color each square blue, orange or purple.",
+     "caption": "Example 3 is a challenge. Our grid has 2 rows and 5 columns. Color each square blue, orange or purple.",
+     "file": "2026-12-31-count-with-restrictions/audio/b3061a5ddc8d5c47.wav",
+     "from": 0,
+     "frames": 255
+    },
+    {
+     "text": "Squares that share a side never match, and this time, the middle column has no blue. How many colorings?",
+     "caption": "Squares that share a side never match, and this time, the middle column has no blue. How many colorings?",
+     "file": "2026-12-31-count-with-restrictions/audio/65f390cbeaf2545f.wav",
+     "from": 265,
+     "frames": 202
+    }
+   ]
+  },
+  {
+   "id": "try3",
+   "kind": "pause",
+   "chapter": null,
+   "from": 8381,
+   "frames": 234,
+   "lines": [
+    {
+     "text": "Pause the video and try it.",
+     "caption": "Pause the video and try it.",
+     "file": "2026-12-31-count-with-restrictions/audio/eb57cdec9a0f18c6.wav",
+     "from": 0,
+     "frames": 60
+    }
+   ]
+  },
+  {
+   "id": "ex3-solve",
+   "kind": "scene",
+   "chapter": null,
+   "from": 8615,
+   "frames": 1838,
+   "lines": [
+    {
+     "text": "The signals: one fussy column, and a rule that repeats everywhere.",
+     "caption": "The signals: one fussy column, and a rule that repeats everywhere.",
+     "file": "2026-12-31-count-with-restrictions/audio/477e987e50c4b09f.wav",
+     "from": 0,
+     "frames": 149
+    },
+    {
+     "text": "Fussiest first: the middle column. It uses orange and purple, one of each. Two ways.",
+     "caption": "Fussiest first: the middle column. It uses orange and purple, one of each. 2 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/6bc0d7337e5d7016.wav",
+     "from": 159,
+     "frames": 192
+    },
+    {
+     "text": "Say it's orange over purple. In the next column, the top square can be blue or purple.",
+     "caption": "Say it's orange over purple. In the next column, the top square can be blue or purple.",
+     "file": "2026-12-31-count-with-restrictions/audio/262376547f03aa82.wav",
+     "from": 362,
+     "frames": 178
+    },
+    {
+     "text": "If the top is blue, the bottom must be orange. One choice.",
+     "caption": "If the top is blue, the bottom must be orange. 1 choice.",
+     "file": "2026-12-31-count-with-restrictions/audio/7f776db4f6613728.wav",
+     "from": 550,
+     "frames": 142
+    },
+    {
+     "text": "If the top is purple, the bottom can be blue or orange. Two choices.",
+     "caption": "If the top is purple, the bottom can be blue or orange. 2 choices.",
+     "file": "2026-12-31-count-with-restrictions/audio/d6c8881fb5f31722.wav",
+     "from": 702,
+     "frames": 147
+    },
+    {
+     "text": "One, or two? The count changes, so we can't multiply square by square.",
+     "caption": "1, or 2? The count changes, so we can't multiply square by square.",
+     "file": "2026-12-31-count-with-restrictions/audio/12bda35191fc5426.wav",
+     "from": 859,
+     "frames": 171
+    },
+    {
+     "text": "So make the slot bigger: a whole column at once. One plus two is three ways.",
+     "caption": "So make the slot bigger: a whole column at once. 1 plus 2 is 3 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/83e959914fcf57da.wav",
+     "from": 1040,
+     "frames": 178
+    },
+    {
+     "text": "And it's three every time! Each finished column has two different colors. Only the color names change.",
+     "caption": "And it's 3 every time! Each finished column has 2 different colors. Only the color names change.",
+     "file": "2026-12-31-count-with-restrictions/audio/b2ad6ce67c0268ba.wav",
+     "from": 1228,
+     "frames": 202
+    },
+    {
+     "text": "Work outward from the middle. Four columns, three ways each: three to the fourth is eighty-one.",
+     "caption": "Work outward from the middle. 4 columns, 3 ways each: 3 to the fourth is 81.",
+     "file": "2026-12-31-count-with-restrictions/audio/0fa452a7bde14e6b.wav",
+     "from": 1440,
+     "frames": 188
+    },
+    {
+     "text": "Two times eighty-one is one hundred sixty-two. The answer is C!",
+     "caption": "2 times 81 is 162. The answer is C!",
+     "file": "2026-12-31-count-with-restrictions/audio/50dcbb1c182d0a41.wav",
+     "from": 1637,
+     "frames": 132
+    }
+   ]
+  },
+  {
+   "id": "ex3-check",
+   "kind": "scene",
+   "chapter": null,
+   "from": 10453,
+   "frames": 882,
+   "lines": [
+    {
+     "text": "Choice A, thirty-two, gives each new column only two ways. It misses the swap: purple over orange, beside orange over purple.",
+     "caption": "A, 32, gives each new column only 2 ways. It misses the swap: purple/orange beside orange/purple.",
+     "file": "2026-12-31-count-with-restrictions/audio/7a6c47790dc98927.wav",
+     "from": 0,
+     "frames": 260
+    },
+    {
+     "text": "B, eighty-one, forgets that the middle column can go two ways.",
+     "caption": "B, 81, forgets that the middle column can go 2 ways.",
+     "file": "2026-12-31-count-with-restrictions/audio/7b372b8eb05c5c2e.wav",
+     "from": 270,
+     "frames": 142
+    },
+    {
+     "text": "D, three hundred twenty-four, starts with two times two. That lets the two middle squares match.",
+     "caption": "D, 324, starts with 2 times 2. That lets the 2 middle squares match.",
+     "file": "2026-12-31-count-with-restrictions/audio/3dfead3ef70a0874.wav",
+     "from": 422,
+     "frames": 200
+    },
+    {
+     "text": "E, four hundred eighty-six, answers our opening question. With no blue, the middle column has two ways, not six.",
+     "caption": "E, 486, answers our opening question. With no blue, the middle column has 2 ways, not 6.",
+     "file": "2026-12-31-count-with-restrictions/audio/9fa5d24d0ee078b8.wav",
+     "from": 632,
+     "frames": 212
+    }
+   ]
+  },
+  {
+   "id": "traps",
+   "kind": "scene",
+   "chapter": "Common traps",
+   "from": 11335,
+   "frames": 1631,
+   "lines": [
+    {
+     "text": "Three traps. Trap one: forgetting the gaps at the ends. With only the two inside gaps, you'd get twelve, not seventy-two.",
+     "caption": "3 traps. Trap 1: forgetting the gaps at the ends. With only the 2 inside gaps, you'd get 12, not 72.",
+     "file": "2026-12-31-count-with-restrictions/audio/fedfe4b9f240e1f7.wav",
+     "from": 0,
+     "frames": 240
+    },
+    {
+     "text": "Trap two: starting with the easy slot. Make an even three-digit number from the digits one to five, all different.",
+     "caption": "Trap 2: starting with the easy slot. Make an even 3-digit number from 1 to 5, all different.",
+     "file": "2026-12-31-count-with-restrictions/audio/e531cb3380f816db.wav",
+     "from": 251,
+     "frames": 224
+    },
+    {
+     "text": "Start at the front, and the last digit could have two choices, one, or none.",
+     "caption": "Start at the front, and the last digit could have 2 choices, 1, or none.",
+     "file": "2026-12-31-count-with-restrictions/audio/be9344110200f663.wav",
+     "from": 484,
+     "frames": 161
+    },
+    {
+     "text": "Start with the last digit: two or four. Then four choices, then three. Twenty-four numbers!",
+     "caption": "Start with the last digit: 2 or 4. Then 4 choices, then 3. 24 numbers!",
+     "file": "2026-12-31-count-with-restrictions/audio/362a36233f399b24.wav",
+     "from": 656,
+     "frames": 202
+    },
+    {
+     "text": "Trap three: not all together isn't the same as all apart. These three dogs aren't all together, but two still touch.",
+     "caption": "Trap 3: not all together isn't all apart. These 3 dogs aren't all together, but 2 still touch.",
+     "file": "2026-12-31-count-with-restrictions/audio/6bcfdbff22354294.wav",
+     "from": 868,
+     "frames": 233
+    },
+    {
+     "text": "Also, learn when NOT to use this. For at least one, it's often faster to count the opposite: that's complementary counting.",
+     "caption": "When NOT to use this: \u201cat least one\u201d. Often faster: count the opposite (complementary counting).",
+     "file": "2026-12-31-count-with-restrictions/audio/7c7077b8eafdb113.wav",
+     "from": 1111,
+     "frames": 250
+    },
+    {
+     "text": "And if the two dogs look the same, their order doesn't matter. Just choose two of the four gaps: that's combinations.",
+     "caption": "If the 2 dogs look the same, order doesn't matter. Just choose 2 of the 4 gaps: combinations.",
+     "file": "2026-12-31-count-with-restrictions/audio/99200fe497eba0b4.wav",
+     "from": 1371,
+     "frames": 221
+    }
+   ]
+  },
+  {
+   "id": "tips",
+   "kind": "scene",
+   "chapter": "Pro tips",
+   "from": 12966,
+   "frames": 956,
+   "lines": [
+    {
+     "text": "Three quick tips. For two dogs, glue checks gaps. Two dogs glued together: forty-eight lines. Apart: seventy-two.",
+     "caption": "3 quick tips. For 2 dogs, glue checks gaps. 2 dogs glued together: 48 lines. Apart: 72.",
+     "file": "2026-12-31-count-with-restrictions/audio/292250c1ce19c97c.wav",
+     "from": 0,
+     "frames": 267
+    },
+    {
+     "text": "Together, that's one hundred twenty, which is every line of five animals.",
+     "caption": "Together, that's 120, which is every line of 5 animals.",
+     "file": "2026-12-31-count-with-restrictions/audio/cbde32aa80921dd6.wav",
+     "from": 277,
+     "frames": 149
+    },
+    {
+     "text": "Tip two: count the orders allowed inside the block. With no rule, three things have six. Our band block had two.",
+     "caption": "Tip 2: count the orders allowed inside the block. With no rule, 3 things have 6. Our band block had 2.",
+     "file": "2026-12-31-count-with-restrictions/audio/5fee7fc210c007b2.wav",
+     "from": 436,
+     "frames": 243
+    },
+    {
+     "text": "Tip three: if the count keeps changing, try another order, or a bigger slot. Still changing? Split it into cases.",
+     "caption": "Tip 3: if the count keeps changing, try another order or a bigger slot. Still changing? Use cases.",
+     "file": "2026-12-31-count-with-restrictions/audio/90399fa1bad20a7d.wav",
+     "from": 689,
+     "frames": 228
+    }
+   ]
+  },
+  {
+   "id": "last-answer",
+   "kind": "scene",
+   "chapter": "Last video's challenge",
+   "from": 13922,
+   "frames": 1036,
+   "lines": [
+    {
+     "text": "Before we wrap up: last video's challenge!",
+     "caption": "Before we wrap up: last video's challenge!",
+     "file": "2026-12-31-count-with-restrictions/audio/54c8360bc8ca6a79.wav",
+     "from": 0,
+     "frames": 99
+    },
+    {
+     "text": "x and y can trade places, so name the sum s and the product p. Then s plus p is five, and s squared minus two p is fourteen.",
+     "caption": "Name the sum s and the product p. Then s\u00a0+\u00a0p\u00a0=\u00a05, and s\u00b2\u00a0\u2212\u00a02p\u00a0=\u00a014.",
+     "file": "2026-12-31-count-with-restrictions/audio/30ab9e9c9500549b.wav",
+     "from": 109,
+     "frames": 267
+    },
+    {
+     "text": "Put in five minus s for p: s squared plus two s is twenty-four. So s is four or minus six.",
+     "caption": "Put in 5\u00a0\u2212\u00a0s for p: s\u00b2\u00a0+\u00a02s\u00a0=\u00a024. So s is 4 or \u22126.",
+     "file": "2026-12-31-count-with-restrictions/audio/bad70674af7bc54c.wav",
+     "from": 386,
+     "frames": 245
+    },
+    {
+     "text": "With minus six, p is eleven. But thirty-six is less than four times eleven, so x and y aren't real. The sum is four. The answer is D!",
+     "caption": "With \u22126, p\u00a0=\u00a011. But 36\u00a0<\u00a04\u00a0\u00d7\u00a011, so x and y aren't real. The sum is 4. The answer is D!",
+     "file": "2026-12-31-count-with-restrictions/audio/1745e0586f6be15e.wav",
+     "from": 641,
+     "frames": 341
+    }
+   ],
+   "data": {
+    "question": "Real numbers $x$ and $y$ satisfy $x + y + xy = 5$ and $x^2 + y^2 = 14$. What is $x + y$?",
+    "choices": [
+     "$-6$",
+     "$-4$",
+     "1",
+     "4",
+     "6"
+    ],
+    "answer": "D",
+    "steps": [
+     "$s + p = 5,\\ \\ s^2 - 2p = 14$",
+     "$s^2 + 2s = 24$: $s = 4$ or $-6$",
+     "$s = -6$: $\\ 36 < 44$, not real"
+    ]
+   }
+  },
+  {
+   "id": "challenge",
+   "kind": "scene",
+   "chapter": "Your challenge",
+   "from": 14958,
+   "frames": 598,
+   "lines": [
+    {
+     "text": "Now here's your challenge!",
+     "caption": "Now here's your challenge!",
+     "file": "2026-12-31-count-with-restrictions/audio/7e32a1f541956aa6.wav",
+     "from": 0,
+     "frames": 53
+    },
+    {
+     "text": "Five adults and three children sit in a row of eight chairs. Mr. and Mrs. Lee, two of the adults, sit side by side. Each child has an adult on both sides. How many seatings?",
+     "caption": "5 adults, 3 children, 8 chairs in a row. The Lees sit side by side; each child is between 2 adults.",
+     "file": "2026-12-31-count-with-restrictions/audio/64c4032486437838.wav",
+     "from": 63,
+     "frames": 344
+    },
+    {
+     "text": "Comment your letter below. I'll reveal the answer in the next video!",
+     "caption": "Comment your letter below. I'll reveal the answer in the next video!",
+     "file": "2026-12-31-count-with-restrictions/audio/4b3e97a017cb0f2c.wav",
+     "from": 417,
+     "frames": 128
+    }
+   ],
+   "data": {
+    "question": "Five adults and three children sit in a row of eight chairs. Two of the adults, Mr. and Mrs. Lee, sit side by side, and each child has an adult right next to them on both sides. How many seatings are possible?",
+    "choices": [
+     "144",
+     "288",
+     "1152",
+     "2880",
+     "14,400"
+    ],
+    "answer": "B",
+    "steps": [],
+    "promise": "Answer in the next video!"
+   }
+  },
+  {
+   "id": "summary",
+   "kind": "scene",
+   "chapter": "Summary",
+   "from": 15556,
+   "frames": 785,
+   "lines": [
+    {
+     "text": "To sum up. The signals: next to each other, a fussy person or seat, or a rule that repeats everywhere.",
+     "caption": "To sum up. The signals: next to each other, a fussy person or seat, or a rule that repeats everywhere.",
+     "file": "2026-12-31-count-with-restrictions/audio/aa177a33a32f632a.wav",
+     "from": 0,
+     "frames": 231
+    },
+    {
+     "text": "The steps: fussiest first. Glue what's together, use gaps for what's apart, and go slot by slot.",
+     "caption": "The steps: fussiest first. Glue what's together, use gaps for what's apart, and go slot by slot.",
+     "file": "2026-12-31-count-with-restrictions/audio/c3525886ac1fc1e8.wav",
+     "from": 241,
+     "frames": 202
+    },
+    {
+     "text": "Then check that each count stays the same, whatever you picked before.",
+     "caption": "Then check that each count stays the same, whatever you picked before.",
+     "file": "2026-12-31-count-with-restrictions/audio/e2a70adc8c3aa203.wav",
+     "from": 453,
+     "frames": 128
+    },
+    {
+     "text": "Don't list them, build them! Keep counting, and see you next time!",
+     "caption": "Don't list them, build them! Keep counting, and see you next time!",
+     "file": "2026-12-31-count-with-restrictions/audio/dd4e0e37fa67da4a.wav",
+     "from": 591,
+     "frames": 111
+    }
+   ]
+  }
+ ],
+ "voice": "ming:achird"
+}

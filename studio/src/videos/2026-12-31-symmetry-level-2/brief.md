@@ -74,3 +74,10 @@ Chip "AMC 10 Strategy", hook "Your First Move?" (last word red), figure T big, a
 
 Chip "Core Strategy", 30–40 s: `hook` "Math strategy! Ten squares. Cross out one, or two neighbors. Last move wins. Can you always win?" → `steps`: the ex2-solve game on ten squares (middle pair, then copies 2–3 → 8–9, 10 → 1, 4 → 7)
 → `use`: ex1's gym (two flips, 20 m) → `reveal` (written by `challenges.py`: the ex3 question). Last frame = the hook's empty row.
+
+## As built (differs from the plan above)
+
+- Spoiler rule: before the ex2 solution nothing marks the middle of the row of ten. Intro line 1 shows a hand mirror (no mirror line on the row); the title card and signal 2 show a 4 × 4 board.
+- `figures.json` holds the gym, the river, every game move, every card row and the coins; `kit.tsx` computes all mirror images from it, `verify.py` checks it.
+- ex2 / try2: the row stands at y 630 (question card and countdown above). ex3 / try3: cards at y 415. Card x positions are unchanged.
+- Trap 1–3 titles are a banner at the top right.

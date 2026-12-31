@@ -158,6 +158,14 @@ See thirty, forty-five or sixty degrees? Build a right triangle with that angle.
 
 And if you're stuck, start from the length you want. Look for a triangle that has it as a side.
 
+## Your challenge
+
+Now here's your challenge!
+
+Rectangle A B C D has A B twenty-four and B C eight. A circle passes through A and B, and just touches side C D. What is its radius?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: a circle being touched, an odd shape with a friendly angle, or equal sides and right angles.

@@ -65,3 +65,9 @@ Chip "AMC 10 Strategy", hook "216 Rolls, 2 Cases!", the three dice (2, 3, 6) big
 
 Chip "Core Strategy", 30–40 s: `hook` "Math strategy! A red and a blue counter can't touch, not even corner to corner. How many ways?" with the empty 3 × 3 board from frame 0 → `steps`: the demo (nine squares → three kinds, center DEAD, corners ×4, sides ×4, 32)
 → `use`: ex1's split by the last digit (0 DEAD, 5 alive, two groups × 6 = 12) → `reveal` (written by `challenges.py`: the ex3 question). Last frame = the hook's board.
+
+
+## Built differently from the plan above
+- Drawn data lives in `figures.json`, checked by `verify.py`. Dead cards stay on screen greyed and stamped; only dice cards 3-6 drop off.
+- Example 1's sub-cards sit inside the "ends in 5" card; the chart of example 3 starts at x = 60-80 so the rules fit on its right.
+- The board demo first shows R and B side by side, then corner to corner. `safe` numbers the matching squares 1-5.

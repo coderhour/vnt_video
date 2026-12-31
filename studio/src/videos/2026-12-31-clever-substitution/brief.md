@@ -90,3 +90,11 @@ Last frame = frame 0's equation, same place. After writing `short/narration.json
 
 The video and short never name a contest: `badge="Core Strategy"`, formula labels "Core Formula: <name>". AMC 10 stays only in title,
 description, tags, playlist and the thumbnail chip.
+
+## As built (where the scenes differ from the plan above)
+
+- Rows are left-aligned at x 140; the example's own equation stays on top as the "home" row, and its blocks shrink to the letter and open again there. At most four work rows below it; pages change instead of piling up.
+- signals: three full-width rows instead of three columns. traps / tips: stacked cards. ex2-check / ex3-check: one row per wrong choice (no table in ex3-check).
+- intro: the t tag drops under the equation, not beside it. safe: also shows t = 3, x = 9 and the struck t = −2 from the demo.
+- ex2-solve: the 1 4 6 4 1 tiles sit above the columns they multiply; the two solutions are also shown on a number line around 2.
+- traps 5: "sum of the roots = 7" instead of r + s = 7.

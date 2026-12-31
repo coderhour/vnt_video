@@ -106,4 +106,20 @@ assert r == 13 and 12 ** 2 + (r - 8) ** 2 == r ** 2 and 12 ** 2 + 8 ** 2 == 208
 ch = [5, 8, 12, 13, 26]  # 5 = r - 8, 8 = BC, 12 = half of AB, 26 = the diameter
 assert ch.index(r) == 3 and ch[0] == r - 8 and ch[2] == 24 / 2 and ch[4] == 2 * r
 
+# what the build draws: kit.tsx keeps the points and scales above; Q, T and S sit higher (Q also further left) to clear two-line captions
+kit = open(__file__.replace("verify.py", "kit.tsx")).read()
+R = R3
+for name, (ox, oy, k), pts in [
+    ("mQ", (400, 760, 60), [(0, 0), (8, 0), (8, 6), (0, 6), (10, 0), (0, 10)]),
+    ("mT", (460, 784, 36), [(0, 0), (12, 0), (0, 9), (12, 4), (0, 4), (0, 18), (-9, 9), (16, 4)]),
+    ("mH", (240, 820, 36), [(0, 0), (6 * R, 0), (6 * R, 10), (4 * R, 12), (6 * R, 18)]),
+    ("mS", (210, 690, 60), [(7, 7), (0, 3), (0, 0), (11, 0), (0, 7), (7, 0)]),
+]:
+    assert f"{name} = map({ox}, {oy}, {k})" in kit, name
+    fits(*[px(p, ox, oy, k) for p in pts])
+eq(sqrt(13 ** 2 - 5 ** 2), 12)  # TT.B in kit.tsx
+for lit in ("Math.sqrt(13 ** 2 - 5 ** 2)", "lerp(TT.O1, TT.O2, 9 / 13)", "C: [6 * R3, 10], D: [4 * R3, 12], E: [6 * R3, 18]", "S_ = (11 + 3) / 2",
+            "A: [S_, S_], B: [0, 3], C: [0, 0], D: [11, 0], E: [0, S_], F: [S_, 0], M: [11 / 2, 0]", "TH = Math.atan2(6, 8)"):
+    assert lit in kit, lit
+
 print("missing line: all checks pass")

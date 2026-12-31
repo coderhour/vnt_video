@@ -70,3 +70,11 @@ Chip "AMC 10 Strategy", hook "Neighbors Can't Match!", the 2 × 5 grid big, colu
 
 Chip "Core Strategy", 30–40 s: `hook` "Math strategy! Three cats, two dogs, one line. The dogs can't be next to each other. How many ways?" → `steps`: the demo (cats, four gaps, dogs drop in, 72)
 → `use`: ex1's car (2 × 3 × 6 = 36) → `reveal` (written by `challenges.py`: the ex3 question). Last frame = the hook's cats and gaps.
+
+## As built (Dec 31; where the scenes differ from the plan above)
+
+- Drawn data lives in `figures.json` (grids, orders, seats, bars); `verify.py` checks it, so change it there only.
+- ex1: car on the left (front seats x 420, back seats x 790), people, rules and slots on the right. ex3-solve: grid on the left, the column tree on the right.
+- Parade before the pause: rocket, band, castle, dragon, clown, ship, robot (breaks the band rule on purpose). Dogs are "dog 1 / dog 2", gaps "gap 1–4", so the numbers can't be mixed up.
+- demo also lists the six cat orders; `safe` keeps one small record per gap of dog 1. The line "Also, learn when NOT to use this" first crosses out three slots.
+- `short/` is not built (app preview first).

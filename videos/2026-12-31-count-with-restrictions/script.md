@@ -162,6 +162,24 @@ Tip two: count the orders allowed inside the block. With no rule, three things h
 
 Tip three: if the count keeps changing, try another order, or a bigger slot. Still changing? Split it into cases.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+x and y can trade places, so name the sum s and the product p. Then s plus p is five, and s squared minus two p is fourteen.
+
+Put in five minus s for p: s squared plus two s is twenty-four. So s is four or minus six.
+
+With minus six, p is eleven. But thirty-six is less than four times eleven, so x and y aren't real. The sum is four. The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+Five adults and three children sit in a row of eight chairs. Mr. and Mrs. Lee, two of the adults, sit side by side. Each child has an adult on both sides. How many seatings?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: next to each other, a fussy person or seat, or a rule that repeats everywhere.

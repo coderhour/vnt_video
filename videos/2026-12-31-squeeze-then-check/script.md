@@ -166,6 +166,26 @@ If a is the smallest, one over a is the biggest piece: at least one third. So a 
 
 Tip three: round the right way. At least fifty-four point five means fifty-five. At most means fifty-four.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+A power is one in three cases: base one, exponent zero, or base minus one with an even exponent.
+
+Base one: x squared minus five x plus four is zero. So x is one or four.
+
+Exponent zero: x minus six, times x plus two, is zero. So x is six or minus two, and neither base is zero.
+
+Base minus one: x is two or three. The exponents are minus sixteen, even, and minus fifteen, odd. Dead! So five values work. The answer is D!
+
+## Your challenge
+
+Now here's your challenge!
+
+Three positive whole numbers multiply to exactly twice their sum. How many different sets of three are there? Order doesn't matter.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: whole numbers only, something that must come out whole, and least or greatest.

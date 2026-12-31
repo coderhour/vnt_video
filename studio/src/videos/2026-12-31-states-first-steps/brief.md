@@ -101,3 +101,12 @@ Chip "Core Strategy", 30–40 s: `hook`: "Math strategy! First head wins, and yo
 ## Neutral content
 
 The video and short never name a contest: `badge="Core Strategy"`, "Core Formula: <name>" labels. AMC 10 only in title, description, tags and the thumbnail chip.
+
+## As built (Dec 31)
+
+- Every map (positions, arrows, chances, letters, values) is data in `graphs.json`; `verify.py` checks it against the models. Arrows are always drawn for a whole state, so its chances add up to 1.
+- Maps moved up to stay clear of the two-line captions; the pyramid in ex2 / try2 sits under a full-width question card.
+- ex3-solve: twins are merged by copies that slide from the grid into one bead of the chain; at line 10 the grid leaves and the four equations take its place on the left.
+- demo lines 1-3: coin rows H / T H / T T on the right. safe line 0: two ticks instead of a second build of the map.
+- Thumb hook is the opening's question, "First Head Wins. Your Chance?" (BUILD10), not "Who Has the Edge?".
+- No short (app preview only).

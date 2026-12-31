@@ -172,6 +172,24 @@ So it's a multiple of three, but not of nine. No square can do that!
 
 Tip three: watch for equal steps. In p, p plus two, and p plus four, one is always a multiple of three.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Let c be the largest. The sum is at most three c, so the product is at most six c. So a times b is at most six.
+
+The product is also more than two c, so a times b is at least three. Test each pair: c is twice a plus b, over a b minus two.
+
+Three sets work: one, three, eight; one, four, five; and two, two, four. The other pairs repeat one or fail. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+Five prime numbers. Each one is twelve more than the one before. What do all five add up to?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: squares, cubes, primes or digits, and too many cases to test.

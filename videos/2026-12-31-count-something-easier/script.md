@@ -164,6 +164,26 @@ Tip two: if dividing leaves a remainder, stop. Something was miscounted, or the 
 
 Tip three: stuck? Describe one object to a friend in as few words as possible. Then count the descriptions.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Glue Mr. and Mrs. Lee into one block. With the other three adults, that's four things to line up.
+
+Twenty-four orders, times two, because the Lees can swap. That's forty-eight.
+
+Each child needs an adult on both sides, so use only the three gaps inside, one child in each: six ways.
+
+Forty-eight times six is two hundred eighty-eight. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+Nine kids split into three teams of three. The teams have no names. In how many ways can they split?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: a simple choice decides it, pieces share it, or there are no names.

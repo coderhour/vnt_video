@@ -68,6 +68,14 @@ letters, never as words ("why", "see", "ex", "en"); add `captions` overrides whe
 
 Every number the voice says is on screen at that moment; add no numbers beyond those listed here.
 
+## Built differently from the scene list (Dec 31 build)
+
+- signals: three stacked cards instead of three columns. demo rail y 510, ex1 fraction top-left with the table under it, ex1 tests stacked (`23 / 3`) under each tile.
+- Every tile that passes or fails gets a tick or cross badge in its corner; the lens floats above the tile.
+- ex2-solve 3: `(n + 1)² < n² + 9n + 3 < (n + 5)²` while the middle tiles wait. ex3-solve 5-9: the three divisors are laid end to end on a track to scale, with a wall at 100.
+- ex3-check D / E: `60 < 64`, `60 < 66`, "not least" (no tick on a wrong choice).
+- tip 2: one bar cut into 1/a, 1/b, 1/c (drawn 1/2, 1/4, 1/4). No rail in tip 3.
+
 ## Thumbnail (`Thumb`, ThumbFrame)
 
 Chip "AMC 10 Strategy", hook "How Small Can It Get?", `? + ? + ? = 100` big between two walls, a tag "smallest LCM = ?". Never 60, 30, 10, or 55.
