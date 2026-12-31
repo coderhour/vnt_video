@@ -3,7 +3,7 @@ Turns finished scripts (`narration.json`, `verify.py`, `brief.md`, written and c
 `videos.json` = the 1,173 AMC 8 scripts of 2026-12-24 and the AMC 10 repeats of 2026-12-28: question id, the older "parent" video each is adapted from.
 New scripts: claim the slug with `add.py <slug> <question id> <parent or ->` (safe with many agents at once).
 
-**Setup once per machine:** `npm install` in `studio/`; ffmpeg; `GOOGLE_API_KEY`; the Ming voice server reachable (`curl http://192.168.0.81:8100/health`); the vnt repo at `/home/brad/code/vnt` (question banks); and the word aligner:
+**Setup once per machine:** `npm install` in `studio/`; ffmpeg; `GOOGLE_API_KEY`; the Ming voice server and the ASR server reachable (`curl http://192.168.0.81:8100/health`, `:8101/health`); the vnt repo at `/home/brad/code/vnt` (question banks); and the word aligner:
 `python3 -m venv studio/out/app_batch/venv && studio/out/app_batch/venv/bin/pip install faster-whisper`
 (without it word timings are only estimates; `batch.py voice` warns). Audio isn't in git, except the shared clips in `studio/public/brand/voice/` ("Hi, I'm Vantee." in English and Chinese, the app lines): a machine without the parents' clips records shared lines again.
 

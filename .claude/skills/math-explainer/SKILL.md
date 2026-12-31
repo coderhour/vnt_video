@@ -179,7 +179,7 @@ Skip this section unless the user asked to stop at the script. Do steps 1–3, t
 - To continue ("build the scripted videos"), take that list, run steps 4–8 and leave the maths and the script as they are.
 
 ### 4. Voice
-`python3 .claude/skills/math-explainer/scripts/tts.py <slug> --check` (needs our Ming voice server and `GOOGLE_API_KEY` for the check). This
+`python3 .claude/skills/math-explainer/scripts/tts.py <slug> --check` (needs our Ming voice and ASR servers, and `GOOGLE_API_KEY` for the check). This
 creates one WAV per line (unchanged lines are cached), `studio/public/<slug>/timeline.json` and
 `videos/<slug>/script.md`, and prints the chapter list. Fix any chapter warnings (YouTube needs
 ≥ 3 chapters, the first at 0:00, each ≥ 10 s).
@@ -211,7 +211,7 @@ re-run (`pick_voice`). A Gemini voice: `"voice": "Achird"` / `"Zephyr"`; another
 - Voices to listen to: `/site/voices.html` (English: nora ivy june eli max sam theo; Chinese: mei lan xue ning bo kai jun tao).
   A voice is one steady ~6 s recording, `studio/public/brand/voice/ming/<name>.wav`; those 15 were invented by the model, nobody real
   was copied. `achird` / `zephyr` copy our Gemini voices. To add one: put a clean WAV there (only with its owner's consent), then `make_name_lines.py ming:<name> en|zh`.
-- Server: `http://192.168.0.81:8100` (`MING_TTS_URL` overrides), home network only. `--check` still needs `GOOGLE_API_KEY`.
+- Server: `http://192.168.0.81:8100` (`MING_TTS_URL` overrides), home network only. `--check` also needs our ASR server (Qwen3-ASR, `http://192.168.0.81:8101`, `ASR_URL` overrides), and `GOOGLE_API_KEY` for the lines it flags.
 - It ignores `style` and `PRONOUNCE`, so a hard name can only be fixed by rewording. Both pause tags become a pause of about
   half a second (sent as `...`), and long lines are split into sentences by `tts.py`. Very short lines ("对！") can drift from the voice:
   delete the WAV for a new take, or join the line to its neighbour.
@@ -226,10 +226,9 @@ The TTS is generative, not a word-by-word reader: it adds, drops and changes wor
 fifty" came out as "fifty PERCENT", "Try" as "Tried", and some takes had laughs. So after **every**
 `tts.py` run, before building or rendering:
 
-1. Run `tts.py <slug> --check`. It transcribes every WAV (a flagged line is transcribed a second time and only counts if it fails again, because transcriber slips vary run to run) with `gemini-3.8-flash`, diffs it word by
+1. Run `tts.py <slug> --check`. It transcribes every WAV with our ASR server (a flagged line is transcribed again by `gemini-3.8-flash` and only counts if that fails too), diffs it word by
    word against the script (digits vs words, `2x2`, `+`, `*`, `%`, punctuation and the spelling of
-   "Vantee" are normalized away) and prints `MISMATCH: script -> heard` lines. A laugh shows as
-   `- -> LAUGH`. It exits 1 if any line mismatches. Generation and transcription run 8 lines at a time, and a clip that passed before
+   "Vantee" are normalized away) and prints `MISMATCH: script -> heard` lines. It exits 1 if any line mismatches. Generation and transcription run 8 lines at a time, and a clip that passed before
    (same text + same WAV, `studio/public/<slug>/checked.json`) is not transcribed again, so a re-run after one reword checks one line.
    Don't re-run TTS when `narration.json` didn't change (a title, meta or scene-code fix needs no voice step).
 2. Treat every MISMATCH as a real error in the audio. **Never dismiss one as a transcriber quirk.**

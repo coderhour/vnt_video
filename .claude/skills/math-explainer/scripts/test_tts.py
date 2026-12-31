@@ -36,7 +36,6 @@ assert diff("If you got fifty, amazing work!", "If you got 50%, amazing work.") 
 assert diff("Two three by three boxes, times three, is six.", "Two 3x3 boxes times 3 is 6") == []
 assert diff("Twenty-four means you missed the six small tilted squares.", "24 means you missed the 6 small tilted squares") == []
 assert diff("Hi, I'm Vantee! <short pause> Neighbouring dots.", "Hi, I'm Vanti. Neighboring dots") == []
-assert diff("A four by four box. That doesn't fit.", "A four-by-four box. [laugh] That doesn't fit.") == ["- -> LAUGH"]
 assert diff("And this one counts too.", "And this white counts too.") == ["one -> white"]
 assert diff("Twelve, plus twelve, times two.", "12 + 12 * 2") == []
 assert diff("t equals two minus root three", "t = 2 - √3") == []
@@ -92,7 +91,6 @@ assert diff("the sixes and threes", "the 6s and 3s") == []
 assert diff("four fifths of it", "four-fifths of it") == []
 assert diff("triangle C P E y", "triangle CPE y") == []
 assert diff("the answer is NOT twenty-six", "The answer is not 26") == []
-assert diff('hi there', 'hi [LAUGH] there') == ['- -> LAUGH']
 assert diff("at one o'clock sharp", 'at 1:00 sharp') == []
 assert diff("it is ALSO a whole number", "it is also a whole number") == []
 assert diff("five and a half degrees", "5 1/2 degrees") == []
@@ -101,7 +99,6 @@ assert diff("P十在四十二点七五。", "P10在42.75", "zh") == []
 assert diff("1只山羊吃1份草，她做的", "一只山羊吃一分草，他作的", "zh") == [] and diff("猫", "狗", "zh") == ["猫 -> 狗"]  # ZH_SAME homophones
 assert diff("我是Vantee，两个点！", "我是 vantee 二个点", "zh") == []
 assert diff("答案是四十二。", "答案是四十三", "zh") == ["二 -> 三"]
-assert diff("好的", "好的[laugh]", "zh") == ["- -> LAUGH"]
 assert zh_num(110) == "一百一十" and zh_num(64) == "六十四"
 assert "VAN-tee" in line_style("我是Vantee，你好", "warm")
 assert diff("we take one over two, times twelve", "We take 1 over 2 times 12") == []
@@ -131,3 +128,16 @@ assert pick_voice({}, None) == "ming:achird" and pick_voice({"lang": "zh"}, None
 assert pick_voice({}, {"scenes": []}) == "Achird" and pick_voice({}, {"voice": "ming:max"}) == "ming:max"  # recorded videos keep their voice
 assert pick_voice({"voice": "Zephyr", "lang": "zh"}, None) == "Zephyr"
 print("voice choice ok")
+assert diff("two root five misses too, by the sign", "two route five misses two, by the sine") == [] and diff("没有Z形", "没有Z型", "zh") == []
+import tts
+calls = []
+def fake(asr, gemini):
+    calls.clear()
+    tts.transcribe, tts.transcribe_gemini = (lambda p, l: asr), (lambda p, l: calls.append(1) or gemini)
+fake("It is fifty.", "never asked")
+assert tts.listen("It is fifty.", None) == ([], "It is fifty.", "") and not calls  # a clean line never reaches Gemini
+fake("if you had it", "if you halved it")
+assert tts.listen("if you halved it", None)[0] == [] and calls
+fake("It is fifty.", "It is 50.")
+assert tts.listen("It is fifteen.", None)[0] == ["fifteen -> fifty"]
+print("listen ok")

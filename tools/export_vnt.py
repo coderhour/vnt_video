@@ -53,7 +53,7 @@ def app_clip(text, voice=None):
         f.parent.mkdir(parents=True, exist_ok=True)
         for _ in range(4):
             f.write_bytes(tts.synth(text, voice or tts.DEFAULT_VOICE, tts.line_style(text, tts.DEFAULT_STYLE)))
-            if not tts.diff(text, tts.transcribe(f)):  # tts.py --check's comparison (numbers, plurals)
+            if not tts.listen(text, f)[0]:  # tts.py --check's comparison (numbers, plurals)
                 break
         else:
             f.unlink()

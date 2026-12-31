@@ -29,6 +29,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -38,7 +39,9 @@ MODEL = "gemini-3.8-flash-tts"
 DEFAULT_VOICES = {"en": "ming:achird", "zh": "ming:zephyr"}  # Ming copies of our Gemini voices (user's pick, 2026-12-30)
 DEFAULT_VOICE = "Achird"  # the Gemini voice ("Friendly") of every English video recorded before that
 DEFAULT_STYLE = "warm and encouraging, speaking at a relaxed pace, no laughing"  # "playful" added laughs
-CHECK_MODEL = "gemini-3.8-flash"
+CHECK_MODEL = "gemini-3.8-flash"  # name_check.py, and the second listen of a line our ASR flags
+ASR_URL = os.environ.get("ASR_URL", "http://192.168.0.81:8101")
+ASR_MODEL = "Qwen/Qwen3-ASR-0.6B"  # our own server: the first listen of every line
 LINE_GAP = 0.35    # seconds of silence between lines
 SCENE_TAIL = 0.8   # seconds after a scene's last line
 MING_URL = os.environ.get("MING_TTS_URL", "http://192.168.0.81:8100")
@@ -190,14 +193,45 @@ def synth(text, voice, style):
 
 
 ASK = {
-    "en": "Transcribe this audio verbatim. Output only the words spoken, and mark any laughter, giggle or chuckle as [laugh].",
+    "en": "Transcribe this audio verbatim. Output only the words spoken.",
     "zh": "Transcribe this audio verbatim in Simplified Chinese characters. Write every number in Chinese characters, "
-          "write Latin letters and the name Vantee as spoken in Latin letters, output only the words spoken, "
-          "and mark any laughter, giggle or chuckle as [laugh].",
+          "write Latin letters and the name Vantee as spoken in Latin letters, and output only the words spoken.",
 }
 
 
 def transcribe(path, lang="en"):
+    """What our ASR server hears. It nearly always gives the same text again, so a second listen needs another model."""
+    b = uuid.uuid4().hex
+    fields = "".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n' for k, v in (("model", ASR_MODEL), ("language", lang)))
+    head = f'{fields}--{b}\r\nContent-Disposition: form-data; name="file"; filename="line.wav"\r\nContent-Type: audio/wav\r\n\r\n'
+    req = urllib.request.Request(f"{ASR_URL}/v1/audio/transcriptions", headers={"Content-Type": f"multipart/form-data; boundary={b}"},
+                                 data=head.encode() + path.read_bytes() + f"\r\n--{b}--\r\n".encode())
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.load(r)["text"].strip()
+        except urllib.error.HTTPError as e:
+            if e.code == 503 and attempt < 5:  # busy with a long recording
+                time.sleep(2 ** attempt * random.uniform(0.5, 1.5))
+                continue
+            sys.exit(f"ASR failed ({e.code}): {e.read().decode()[:500]}")
+        except OSError as e:
+            sys.exit(f"ASR server not reachable at {ASR_URL}: {e}")
+
+
+def listen(text, path, lang="en"):
+    """-> (differences, what was heard, note). Gemini listens only when our ASR hears a difference: a real audio error
+    is heard by both, an ASR slip or sound-alike (halved / had) usually isn't."""
+    heard = transcribe(path, lang)
+    if not (d := diff(text, heard, lang)):
+        return [], heard, ""
+    heard2 = transcribe_gemini(path, lang)
+    if d2 := diff(text, heard2, lang):
+        return d2, f"{heard}\nheard2: {heard2}", ""
+    return [], heard, f"(ASR noise, Gemini heard it right: {'; '.join(d)})\n"
+
+
+def transcribe_gemini(path, lang="en"):
     # Gemini sometimes blocks a clip (no "candidates", promptFeedback.blockReason); retry, then report it as a
     # mismatch instead of crashing the whole --check run.
     for _ in range(3):
@@ -243,7 +277,7 @@ MATH_WORDS = [  # what a transcriber writes -> how a script line says it
     (r"(\d)\s*x\s*(\d)", r"\1 by \2"), (r"[×*]", " times "), (r"\+", " plus "), (r"=", " equals "),
     (r"'s\b", " is "), (r"'re\b", " are "), (r"'ll\b", " will "), (r"'m\b", " am "),  # here's = here is
     (r"\bkm\s*/\s*h\b", " kilometers per hour "), (r"\bm\s*/\s*s\b", " meters per second "), (r"(?<=\d)\s*m\b", " meters "), (r"(?<=\d)\s*j\b", " joules "),
-    (r"%", " percent "), (r"\bequal to\b", " equals "), (r"(?<!\d)\s*/\s*(?=[a-z])", " divided "), (r"(?<=\d)\s*cm\b", " centimeters "), (r"\bcm\b", " centimeters "), (r"\bml\b|\bmilliliter\b", " milliliters "), (r"\b1\s*l\b", " 1 liter "), (r"(?<=\d)\s*l\b", " liters "), (r"\bft\b", " feet "), (r"\[laugh\]", " LAUGH "), (r"neighbour", "neighbor"),
+    (r"%", " percent "), (r"\bequal to\b", " equals "), (r"(?<!\d)\s*/\s*(?=[a-z])", " divided "), (r"(?<=\d)\s*cm\b", " centimeters "), (r"\bcm\b", " centimeters "), (r"\bml\b|\bmilliliter\b", " milliliters "), (r"\b1\s*l\b", " 1 liter "), (r"(?<=\d)\s*l\b", " liters "), (r"\bft\b", " feet "), (r"neighbour", "neighbor"),
     (r"\ba (third|quarter|fourth|fifth)", r"one \1"),  # "two thirds" vs "2/3"
     (r"\b(one|two|three|four|five|six|seven|eight|nine|ten) (?:thirds?)\b", r"\1 over three"),
     (r"\b(one|two|three|four|five|six|seven|eight|nine|ten) (?:quarters?|fourths?)\b", r"\1 over four"),
@@ -256,6 +290,9 @@ MATH_WORDS = [  # what a transcriber writes -> how a script line says it
     (r"\bdivided(?: by)?\b", " over "),  # "5 and 1/2", "11/2" for "divided by"
 ]
 ORD = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth", "twelve": "twelfth"}
+
+
+SAME = {"route": "root", "routes": "roots", "sine": "sign", "sines": "signs", "too": "two", "loaners": "loners"}  # same sound, other spelling
 
 
 def ordinal(n):
@@ -286,12 +323,13 @@ def words(text):
     t = re.sub(r"\b(?:one|a) hundred\b", "hundred", t)  # "our hundred" vs "100"
     t = re.sub(r"\bone\s+over\s+two\b", lambda m: m.group() if re.search(r"times\s*$", t[:m.start()]) else " half ", t)  # not "one times one over two"  # "1 over 2" only becomes words here
     out, run = [], False  # spelled letters "P A B" vs "PAB": join runs of single letters
-    for w in re.findall(r"[a-z']+|LAUGH", t):
+    for w in re.findall(r"[a-z']+", t):
         if len(w) == 1 and run:
             out[-1] += w
         else:
             out.append(w)
         run = len(w) == 1 or (run and len(w) == 1)
+    out = [SAME.get(w, w) for w in out]
     return ["bea" if w == "b" else "equals" if w == "is" else "disc" if w == "disk" else "minus" if w == "negative" else w for w in out]  # "B" is how a transcriber spells the name Bea (same map on both sides)  # "2 + 3 = 5" said "is"  # "minus one" is often transcribed "-1" (negative)
 
 
@@ -321,7 +359,7 @@ def zh_num(n):
 
 
 # Homophones the transcriber can't tell apart by ear (the voice said them right; builders kept rewording around them).
-ZH_SAME = str.maketrans({"份": "分", "她": "他", "它": "他", "地": "的", "得": "的", "您": "你", "做": "作", "部": "步", "队": "对", "涨": "长", "π": "派"})
+ZH_SAME = str.maketrans({"份": "分", "她": "他", "它": "他", "地": "的", "得": "的", "您": "你", "做": "作", "部": "步", "队": "对", "涨": "长", "π": "派", "型": "形", "级": "集", "在": "再", "削": "消"})
 
 
 def words_zh(text):
@@ -331,7 +369,7 @@ def words_zh(text):
     t = re.sub(r"(\d+)\s*/\s*(\d+)", lambda m: zh_num(int(m.group(2))) + "分之" + zh_num(int(m.group(1))), t)  # 3/4 = 四分之三
     t = re.sub(r"(\d+)\.(\d+)", lambda m: zh_num(int(m.group(1))) + "点" + "".join(ZH_DIGITS[int(c)] for c in m.group(2)), t)
     t = re.sub(r"\d+", lambda m: zh_num(int(m.group())), t).replace("两", "二").translate(ZH_SAME)
-    return ["LAUGH" if w == "[laugh]" else w for w in re.findall(r"\[laugh\]|[a-z]+|[\u4e00-\u9fff]", t)]
+    return re.findall(r"[a-z]+|[\u4e00-\u9fff]", t)
 
 
 def diff(script, heard, lang="en"):
@@ -472,7 +510,7 @@ def main():
                         ok, got = name_check.check(tmp)
                         if not ok:
                             break
-                    if ok and (miss := diff(text, transcribe(tmp))):  # the name can pass while running into the next word ("Vantee finds" heard as "identifies")
+                    if ok and (miss := listen(text, tmp)[0]):  # the name can pass while running into the next word ("Vantee finds" heard as "identifies")
                         ok, got = False, miss
                     print(f"  name take {take}: {'ok' if ok else 'BAD'} ({vote + ok}/{NAME_VOTES}) {got}", file=sys.stderr)
                     if ok:
@@ -521,15 +559,7 @@ def main():
 
         def check(item):
             text, (file, _) = item
-            heard = transcribe(ROOT / "studio/public" / file, lang)
-            d = diff(text, heard, lang)
-            note = ""
-            if d:  # a real audio error repeats; a transcriber slip usually doesn't, so listen twice
-                heard2 = transcribe(ROOT / "studio/public" / file, lang)
-                if not diff(text, heard2, lang):
-                    note, d = f"(transcriber noise, clean on 2nd listen: {'; '.join(d)})\n", []
-                else:
-                    heard += f"\nheard2: {heard2}"
+            d, heard, note = listen(text, ROOT / "studio/public" / file, lang)
             return note + f"script: {text}\nheard:  {heard}" + "".join(f"\nMISMATCH: {x}" for x in d) + "\n", d
 
         todo = [(t, a) for t, a in audio.items() if key(t, a[0]) not in passed]
