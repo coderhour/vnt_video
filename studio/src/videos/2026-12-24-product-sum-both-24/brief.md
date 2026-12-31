@@ -37,3 +37,9 @@ No drawing to measure. The blurred mystery number in the intro must not show a c
 ## Thumb
 Chip "AMC 8 Practice". Hook "24 Both Ways?" Figure: two big arrows into one blurred tile row, one marked with a times sign, one with a plus sign.
 Never 15, 38, any 1s or the choices.
+
+## As built (differences)
+- Table scenes use one shared `Tbl` (digits > 1 | sum | 1s needed | digits in all); sol1-fill redraws it with all five rows, then shows the 15-digit number as tiles.
+- sol2 merges the 13th-15th ones into a 3 and the next eight into an 8 (so the row reads 13 ones, 3, 8); L4 side table lists "loses 9/8/7/6/5".
+- Traps: one card with header chips D, E, B, A; each value gets its own tile row and sum.
+- Thumb: two arrows (x, +) into five blurred empty tiles, hook "24 Both Ways?".

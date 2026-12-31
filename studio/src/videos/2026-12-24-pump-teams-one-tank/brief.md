@@ -27,3 +27,5 @@ E 40: one small pump alone (bank note). A 10: adds the times. C 20 and D 30: lit
 No liters before sol1-liters L2. No 8 or 3 liters per pump before sol1-match L4 and sol1-check L2. 15 and the tick on B only from sol1-match L6. 14 only on variant-answer L6.
 ## Thumb
 Chip "AMC 8 Practice". Hook "One Pump, Alone?" (last word red). Figure: the tank and both teams with 4 h and 6 h, one L with "?". No liters, no answer.
+## As built
+Rows sit at y 200–450 with the equations below; sol2 uses 64-px tile grids (pump = row, hour = column; Team 1 x=130, Team 2 x=760); the trap scene shows E, then A (3 equations), then C+D side by side with a "speed, not hours" stamp; variant pump icons read B/S. Thumb: tank, both teams with 4 h / 6 h, one L and "?".

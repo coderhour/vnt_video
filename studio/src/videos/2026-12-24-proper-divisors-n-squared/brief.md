@@ -35,3 +35,12 @@ A 8: 1 × 2 × 4 × 8 = 8² keeps the 8. C 16: product 64. D 18: works, but not 
 
 ## Thumb
 Hook "Make its square". Divisor tiles "?" merging into n², tile n sliding out. No 12, no arcs.
+
+## As built (Composition.tsx)
+- sol1-pairs: three arcs with "a × b = 20" labels on pills at each apex; tile 20 slides out, then `20 × 20 × ~~20~~ = 20²`.
+- sol1-rule L3: example 9 (1, 3, 9; middle 3 amber, half-arc) instead of a generic row.
+- sol1-hunt: 2…20 strip with "?" at 12 until the reveal, divisor counts under each cell; 12 tile swaps from "?" at L5.
+- sol2: L2 uses 4 = 2² (tiles 1, 2, 4); L1 example 20 = 2² × 5 → (2+1)(1+1) = 6 (not 12).
+- traps: one card per choice (D amber); E has four arcs over 1…24 and 24 slides out.
+- variant-answer: rows of dots for 2 × p, 3 × p, the cubes, `5 + 2 + 2 = 9`, then all nine numbers + badge 9.
+- recap: the 20 pairing figure, `n³ ÷ n = n²`, SignOff "See you next time!".

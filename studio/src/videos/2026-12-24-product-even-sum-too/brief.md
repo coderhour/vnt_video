@@ -30,3 +30,7 @@ Choices: A \(\frac{1}{4}\), B \(\frac{1}{3}\), C \(\frac{1}{2}\), D \(\frac{2}{3
 - recap: L1 "clue → cross out", L2 "count only among what's left", L3 `<SignOff text="Give a clue!">`.
 ## Thumb
 Hook "One Clue" (Clue in red). Cup with two "?" dice and a card "× = even". No grid, no fraction.
+
+## As built
+- Own grid (cells 100 px, x 220-820, y 220-820) with dots; sol1-target strikes nothing: "odd + odd = even" is shown plain and a red "already crossed out" chip marks it. Narration rewords: traps L2 "all thirty-six squares" and recap L1 "possible outcomes" (TTS misheard "roll(s)" as "role(s)").
+- Thumb: amber cup lifted off two "?" dice, dashed card "× = even", hook "One Clue".

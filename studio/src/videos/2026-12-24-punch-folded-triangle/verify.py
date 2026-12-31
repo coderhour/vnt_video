@@ -70,4 +70,8 @@ for tri in ([(F(6), F(1)), (F(4), F(1)), (F(5), F(2))], [(F(2), F(1)), (F(4), F(
     vs = unfold(tri, V); assert [len(s) for s in vs] == [3, 6, 12] and all(0 < x < 8 and 0 < y < 8 for x, y in vs[-1])
 vn = 12; assert len(vs[-1]) == vn and vn not in choices
 say('doubles them: {} layers', len(vs[-1]) // 3); say('each punch makes {} holes', len(vs[-1]) // 3); say('{} holes!', vn)
+# the hole positions the scenes draw
+assert unfold([(3, 1)], H + [((0, 0), (4, 4))])[-1] == {(3, 1), (1, 3), (3, 7), (1, 5), (5, 1), (7, 3), (5, 7), (7, 5)}
+drawn = unfold([(4, 1), (2, 1), (5, 2)], V)[-1]
+assert len(drawn) == vn and not any(x == y or x + y == 8 for x, y in drawn)   # no hole sits on a crease
 print('ALL OK')

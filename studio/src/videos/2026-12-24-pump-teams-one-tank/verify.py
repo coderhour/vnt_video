@@ -27,3 +27,5 @@ assert S1==F(K,3)==40 and 4+6==10 and F(K,10)==12 and 3*12>r1 and {r1,r2}=={20,3
 VL,VS=solve(2,1,6,1,3,7); assert VL==14 and VS>0
 P=420; assert P//6==70 and P//7==60 and P%6==P%7==0 and 3*70==210 and (3*2,3*1)==(6,3) and 210-60==150 and F(150,5)==30 and F(P,30)==14 and 70-2*30==10 and 30+3*10==60
 print('ok')
+# figure: pump icons are fixed-size blocks (large 110 px, small 70 px), not drawn to the 8/3 speed ratio; no labelled length is a ruler
+assert abs(110/70-F(8,3))>1

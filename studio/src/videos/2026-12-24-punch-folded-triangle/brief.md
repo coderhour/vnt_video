@@ -29,3 +29,8 @@ Choices: A 3, B 4, C 6, D 8, E 16.
 A counts folds · B no diagonal fold · C adds 2 per fold · E one doubling too many.
 ## Thumb
 Chip "AMC 8 Practice", hook "Open It Up!". The small solid triangle with one hole and a big "?"; no open sheet, no layers, no numbers.
+
+## As built
+- Composition.tsx: `Fig` builds the paper from one leaf triangle; each fold level adds a mirrored copy carried by a flip (`buildFold`), one outline filter round the whole shape (no seams before the pause). sol1 and sol2 are single scenes (no sub-scenes); sol1 L1 side-stack, L2-L4 folds on the left, rows at x 820; sol2 sheet at (1040, 730). Variant folds: diagonal first, then the bisector x + y = 8 (holes (4,1), (2,1), (5,2)).
+- Question/asked/try cards are 48 px (card at x 40, 1110 wide), so the sheet/triangle sits right of the card.
+- verify.py checks 8 and 12 by reflecting the holes back out. Thumb: "Open It Up!", triangle with one hole and a red "?".
