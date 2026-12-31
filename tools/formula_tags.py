@@ -7,8 +7,9 @@ Usage: python3 tools/formula_tags.py batches <vnt repo> [--size N]   # questions
 
 Tags: videos/formula_tags.json (tag, name, slug, use_when). Every question sees every formula tag (both contests).
 Strategies (entries with "kind": "strategy", math-strategy skill) are tagged in their own pass: `batches --strategy TAG[,TAG…]
-[--grep REGEX]` offers those strategy tags to AMC 8 questions not yet judged for all of them (optionally only those whose
-prompt/explanation matches REGEX), `merge --strategy TAG[,TAG…]` (the same tags) writes videos/strategy_links.json (same shape as
+[--contest amc10] [--grep REGEX]` offers those strategy tags to one contest's questions (default amc8) not yet judged for all of
+them (optionally only those whose prompt/explanation matches REGEX), leaving out questions with 3 formula videos: the review shows
+3 videos, formulas first. AMC 10 is offered its own strategies plus the AMC 8 ones strategies.md reuses. `merge --strategy TAG[,TAG…]` (the same tags) writes videos/strategy_links.json (same shape as
 formula_links.json, at most one strategy per question; the first tag that claims a question keeps it).
 Batches: tools/.formula_tags/in/<n>.json; a tagger (a Haiku agent) writes tools/.formula_tags/out/<n>.json as
 {"results": [{"q": "<bank>:<id>", "formulas": [{"tag", "why"}]}]} (0-3 tags, most important first).
@@ -58,16 +59,17 @@ def questions(vnt):
     return out
 
 
-def batches(vnt, size, strategy=None, grep=None):
+def batches(vnt, size, strategy=None, grep=None, only="amc8"):
     tags = json.loads(TAGS.read_text())
     links = load_json(STRATEGY_LINKS if strategy else LINKS, {})
     strategies = strategy.split(",") if strategy else []
     judged = load_json(WORK / "judged.json", {})
+    formulas = load_json(LINKS, {}) if strategy else {}
     todo = {"amc8": [], "amc10": []}
     for key, c, q in questions(vnt):
         if strategy:
             text = q["prompt"] + " " + q.get("explanation", "") + " " + q.get("key_idea", "")
-            if c != "amc8" or key in links or all(judged.get(s, {}).get(key) == sha(q["prompt"]) for s in strategies) or (grep and not re.search(grep, text, re.I)):
+            if c != only or key in links or len(formulas.get(key, {}).get("formulas", [])) >= MAX_TAGS or all(judged.get(s, {}).get(key) == sha(q["prompt"]) for s in strategies) or (grep and not re.search(grep, text, re.I)):
                 continue
             todo[c].append({"q": key, "prompt": q["prompt"], "key_idea": q.get("key_idea", ""),
                             "explanation": q.get("explanation", "")[:EXPLANATION_CHARS]})
@@ -148,13 +150,14 @@ def main():
     b.add_argument("--size", type=int, default=100)
     b.add_argument("--strategy")
     b.add_argument("--grep")
+    b.add_argument("--contest", choices=["amc8", "amc10"], default="amc8", help="with --strategy")
     m = sub.add_parser("merge")
     m.add_argument("vnt")
     m.add_argument("--strategy")
     sub.add_parser("stats")
     a = ap.parse_args()
     if a.cmd == "batches":
-        batches(a.vnt, a.size, a.strategy, a.grep)
+        batches(a.vnt, a.size, a.strategy, a.grep, a.contest)
     elif a.cmd == "merge":
         sys.exit(1 if merge(a.vnt, a.strategy) else 0)
     else:
