@@ -12,7 +12,7 @@ steps 4–7 (voice, voice check, name check, build, stills/contact sheets, rende
 1. Copy `studio/src/videos/<slug>/` to `studio/src/videos/<slug>-zh/` (not `brief.md`). `SLUG` = `<slug>-zh`.
 2. **Translate `narration.json`** line by line (same scene ids, same number of scenes; a line may be split or merged
    only inside a scene, and then fix the scene code's `at(scene, i)` indexes). Top-level fields exactly like the model
-   twin: `"lang": "zh"`, `"voice": "Zephyr"`, the Mainland `style` string, `"captions"` (spoken → shown).
+   twin: `"lang": "zh"`, no `voice` / `style` (the default is `ming:zephyr`), `"captions"` (spoken → shown).
    - Natural Mainland Chinese for a 10–14-year-old, as a warm teacher talks, not a word-for-word translation. Use the
      standard Chinese maths terms (勾股定理, 公因数, 循环小数, 抽屉原理, 同位角/内错角/同旁内角, …).
    - Name line exactly `"你好，我是Vantee！"`. "AMC 8" stays "AMC 8". Units: keep the English video's units.

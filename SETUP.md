@@ -56,12 +56,14 @@ rsync -avm --include='*/' --include='*.wav' --exclude='*' studio/public/ brad@me
 rsync -avm --include='*/' --include='*.mp4' --exclude='*' videos/ brad@meridian:code/vnt_video/videos/   # site playback
 ```
 
+Voices come from the Ming server on the main node (`http://192.168.0.81:8100`): `curl http://192.168.0.81:8100/health` must answer (`MING_TTS_URL` overrides the address).
+
 ## 5. API keys (`~/.zshrc` on meridian)
 
 Copy the values from the main node's `~/.zshrc`:
 
 ```bash
-export GOOGLE_API_KEY=…          # required: Gemini TTS (tts.py) and images (gen_image.py)
+export GOOGLE_API_KEY=…          # required: voice check + Gemini voices (tts.py) and images (gen_image.py)
 # only for publishing:
 export YOUTUBE_CLIENT_ID=…  YOUTUBE_CLIENT_SECRET=…
 export FB_APP_ID=…  FB_APP_SECRET=…

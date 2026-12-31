@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantee Voices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --bg: #f6f5fb; --panel: #fff; --ink: #1d1b2e; --muted: #5f5c78; --line: #e4e1f0; --hover: #f0edfb; --accent: #6b4dff; --accent-ink: #fff;
+    font-family: Nunito, system-ui, sans-serif; font-size: 16px; line-height: 1.5; color: var(--ink); }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #121120; --panel: #1b1a2c; --ink: #ecebf5; --muted: #a3a0bd; --line: #2c2a42; --hover: #24223a; --accent: #8f7bff; --accent-ink: #0f0d1c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 80px; }
+  a { color: var(--accent); } h1 { font-size: 24px; margin: 8px 0 4px; } h2 { font-size: 20px; margin: 36px 0 4px; }
+  p { margin: 4px 0 12px; } .muted { color: var(--muted); }
+  ol { margin: 0 0 12px; padding-left: 22px; color: var(--muted); }
+  .voice { display: grid; grid-template-columns: 130px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+  .voice b { font-size: 18px; display: block; line-height: 1.2; } .voice small { color: var(--muted); }
+  .clips { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; }
+  button:hover { background: var(--hover); } button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  @media (max-width: 640px) { .voice { grid-template-columns: 1fr auto; } .clips { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main>
+<a href="/">← Videos</a>
+<h1>Pick a voice</h1>
+<p>Every voice reads the same lines at the same loudness. Press a line to play it, and press again to stop. When you find one you like, copy its name and send it to Claude.</p>
+<div id="list"></div>
+</main>
+<script>
+const LANGS = [
+  { title: "English", clips: ["Name", "Teaching", "Surprise", "Numbers"],
+    lines: ["“Hi, I'm Vantee.”", "“Let's count the squares along the bottom row. There are six of them, and there are four rows. So how many squares is that in total?”", "“Wait, that can't be right! (pause) Every dot landed on the leaf, and nobody told it where to go.”", "“Twenty-four squares, minus six, leaves eighteen. So the answer is NOT twenty-six.”"],
+    voices: [["gemini:Achird", "Gemini original"], ["achird", "Default for new videos"], ["nora", "Female"], ["ivy", "Female"], ["june", "Female"], ["eli", "Male"], ["max", "Male"], ["sam", "Male"], ["theo", "Male, deepest"]] },
+  { title: "Chinese", clips: ["Name", "Teaching", "Surprise", "Numbers"],
+    lines: ["“你好，我是Vantee！”", "“我们先数一数，底边有六个小正方形，一共有四行。那么，总共有多少个小正方形呢？”", "“等一下，这不可能吧！（停顿）每一个点都落在了叶子上，可是没有人告诉它该往哪里走。”", "“24个小正方形，减去6个，还剩18个。所以答案不是26，周长是3.5厘米。”"],
+    voices: [["gemini:Zephyr", "Gemini original"], ["zephyr", "Default for new videos"], ["mei", "Female"], ["lan", "Female"], ["xue", "Female"], ["ning", "Female"], ["bo", "Male"], ["kai", "Male"], ["jun", "Male"], ["tao", "Male"]] },
+];
+const audio = new Audio();
+let on = null;
+const stop = () => { audio.pause(); on?.setAttribute("aria-pressed", "false"); on = null; };
+audio.onended = stop;
+function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+function clip(label, src, who) {
+  const b = el("button", { textContent: label, ariaLabel: `${who}: ${label}` });
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    const same = on === b;
+    stop();
+    if (same) return;
+    on = b; b.setAttribute("aria-pressed", "true"); audio.src = src;
+    audio.play().catch(e => { if (e.name !== "AbortError") { stop(); b.textContent = label + " (can't play)"; } });
+  };
+  return b;
+}
+async function copy(b, text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = el("textarea", { value: text }); document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); } // http on the local network has no clipboard API
+  b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy name", 1500);
+}
+for (const l of LANGS) {
+  const box = el("section", {}, el("h2", { textContent: l.title }), el("ol", {}, ...l.lines.map(t => el("li", { textContent: t }))));
+  for (const [v, note] of l.voices) {
+    const now = v.startsWith("gemini:"), who = now ? v.slice(7) : v[0].toUpperCase() + v.slice(1);
+    const src = i => i ? `/site/voices/${v.replace(":", "-")}-${i - 1}.mp3` : `/site/voices/${v.replace(":", "-")}-name.mp3`;
+    const row = el("div", { className: "voice" }, el("div", {}, el("b", { textContent: who }), el("small", { textContent: note })),
+      el("div", { className: "clips" }, ...l.clips.map((c, i) => clip(c, src(i), who))));
+    if (!now) { const b = el("button", { textContent: "Copy name", ariaLabel: `Copy name ${who}` }); b.onclick = () => copy(b, "ming:" + v); row.append(b); }
+    box.append(row);
+  }
+  document.getElementById("list").append(box);
+}
+</script>
+</body>
+</html>

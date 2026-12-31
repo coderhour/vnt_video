@@ -43,7 +43,7 @@ file differs. Model short: `2026-11-26-sharks-older-than-trees`.
 - Slug `<slug>-zh`. Scenes live in ONE shared file in the English folder (`short/<name>.tsx`: a `T = {en, zh}` text table,
   every in-scene timing from `at(scene, line, fraction)` because the zh lines run longer, exports `<Name>Short` /
   `<Name>Cover` taking `lang`); both `Short.tsx` files are thin wrappers. Model: `2026-12-03-birthday-23-people/short/birthday.tsx`.
-- zh narration: `"lang": "zh"`, `"voice": "Zephyr"`, the Mainland-Mandarin `style` string of the model, digits in the text
+- zh narration: `"lang": "zh"`, no `voice` / `style` (the default is `ming:zephyr`), digits in the text
   (no `caption_digits`), natural wording rather than a word-for-word translation. Homophones slip through the voice
   check ("每一对" → "每一顿"): reword those lines. `ZH_FONT`, `captions="box"`, badge `趣味数学`.
 - Keep the bank's units (inches, US dollars) so every number stays verified. `render.sh <slug>-zh - short` renders the

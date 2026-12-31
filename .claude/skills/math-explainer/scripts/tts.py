@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Narration -> per-line Gemini TTS WAVs + timeline.json + script.md + YouTube chapters.
+"""Narration -> per-line TTS WAVs (our own Ming server by default, or Gemini) + timeline.json + script.md + YouTube chapters.
 
 Usage: tts.py <slug> [--check]   (--check transcribes every line back so misreads show up)
 Optional narration.json keys: "line_gap" / "scene_tail" (seconds, default 0.35 / 0.8) for tighter shorts;
 "caption_digits": true writes English numbers in captions as digits (the voice still reads the words);
+"voice": left out = DEFAULT_VOICES for a new video; a video recorded before keeps the voice it has (see pick_voice).
+A plain name ("Achird") = a Gemini voice. "ming:<name>" = a voice of the Ming-3.0 TTS server (MING_URL): a copy of the recording studio/public/brand/voice/ming/<name>.wav.
+Samples: /site/voices.html. Ming has no delivery style or pronunciation hints ("style" is ignored); --check still uses Gemini.
 "captions": {"<line text>": "<caption>"} overrides single captions (times "1:59", dice, coordinates, fractions).
 Reads   studio/src/videos/<slug>/narration.json
 Writes  studio/public/<slug>/audio/<hash>.wav   (cached: unchanged lines are not re-synthesized)
@@ -11,9 +14,11 @@ Writes  studio/public/<slug>/audio/<hash>.wav   (cached: unchanged lines are not
         videos/<slug>/script.md                 (shown on the preview site)
 Prints  chapter lines for the YouTube description.
 """
+import array
 import base64
 import difflib
 import hashlib
+import io
 import json
 import math
 import os
@@ -30,11 +35,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 MODEL = "gemini-3.8-flash-tts"
-DEFAULT_VOICE = "Achird"  # "Friendly" in the Gemini voice list
+DEFAULT_VOICES = {"en": "ming:achird", "zh": "ming:zephyr"}  # Ming copies of our Gemini voices (user's pick, 2026-12-30)
+DEFAULT_VOICE = "Achird"  # the Gemini voice ("Friendly") of every English video recorded before that
 DEFAULT_STYLE = "warm and encouraging, speaking at a relaxed pace, no laughing"  # "playful" added laughs
 CHECK_MODEL = "gemini-3.8-flash"
 LINE_GAP = 0.35    # seconds of silence between lines
 SCENE_TAIL = 0.8   # seconds after a scene's last line
+MING_URL = os.environ.get("MING_TTS_URL", "http://192.168.0.81:8100")
+MING_MODEL = "inclusionAI/Ming-3.0-tts-tiny"
+MING_CAP = 19.5    # seconds: the server cuts a clip off at 20, so a clip this long ran on or lost its end
 WORKERS = 8        # parallel TTS / transcribe calls (429s back off in post())
 # Pronunciation hints, added to the style annotation of every line that uses the word (never spoken).
 # Google's TTS has no IPA/SSML field; a style hint got /ˈvæn.ti/ in 4/4 takes vs 2/4 for spelling it "Van-tee".
@@ -68,7 +77,102 @@ def post(path, body):
             sys.exit(f"{path} failed ({e.code}): {e.read().decode()[:500]}")
 
 
+def ming_ref(voice):
+    f = ROOT / "studio/public/brand/voice/ming" / f"{voice.removeprefix('ming:')}.wav"
+    if not f.exists():
+        sys.exit(f"no Ming voice {voice!r}: choose from {sorted(p.stem for p in f.parent.glob('*.wav'))}")
+    return f
+
+
+def ming_parts(text):
+    """Line -> texts to speak. A pause tag becomes an ellipsis (Ming reads tags aloud, but pauses about half a second at
+    "..."): cutting the line there instead made the short piece drift to another voice. Other tags are dropped, and long
+    text is split at sentence ends to stay under the server's 20 s cap."""
+    dots = "……" if re.search(r"[\u4e00-\u9fff]", text) else "... "
+    text = re.sub(r"<[^>]+>", " ", re.sub(r"\s*<[^>]*pause>\s*", dots, text)).strip()
+    out, cur = [], ""
+    for s in re.findall(r".+?(?:[.!?](?=\s|$)|[。！？]|$)\s*", text, re.S):
+        if cur and sum(3 if c > "\u2e80" else 1 for c in cur + s) > 200:  # a hanzi takes about 3 letters' time
+            out.append(cur.strip())
+            cur = ""
+        cur += s
+    return [*out, cur.strip()]
+
+
+def gaps(frames, rate, least=0.25):
+    """How many silences of at least `least` seconds sit inside 16-bit mono speech (not at its ends)."""
+    a, st = array.array("h", frames), rate // 100
+    loud = [max(map(abs, a[i:i + st])) for i in range(0, len(a), st)]
+    on = [i for i, v in enumerate(loud) if v > max(loud) * 0.03]
+    return sum(b - c > least * 100 for c, b in zip(on, on[1:]))
+
+
+def synth_ming(text, voice):
+    ref = "data:audio/wav;base64," + base64.b64encode(ming_ref(voice).read_bytes()).decode()
+    pcm, rate = [], 44100
+    for part in ming_parts(text):
+        req = urllib.request.Request(f"{MING_URL}/v1/audio/speech", headers={"Content-Type": "application/json"},
+                                     data=json.dumps({"model": MING_MODEL, "input": part, "ref_audio": ref}).encode())
+        # In English "..." mid-sentence is often read straight through, so re-take until the pauses are there.
+        want = len(re.findall(r"(?:[.!?。！？…]+)(?=.*\w)", re.sub(r"(?<=\d)\.(?=\d)", "", part))) if re.search(r"\.\.\.|……", part) else 0
+        best = None
+        for _ in range(10):
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    data = r.read()
+            except urllib.error.HTTPError as e:
+                sys.exit(f"Ming TTS failed ({e.code}): {e.read().decode()[:500]}")
+            except OSError as e:
+                sys.exit(f"Ming TTS server not reachable at {MING_URL}: {e}\nStart it, or put a Gemini voice in narration.json (\"voice\": \"Achird\", Chinese \"Zephyr\")")
+            with wave.open(io.BytesIO(data)) as w:
+                assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, rate), w.getparams()
+                take = w.readframes(w.getnframes())
+            if len(take) >= MING_CAP * 2 * rate:
+                continue
+            got = gaps(take, rate) if want else 0
+            if best is None or got > best[0]:
+                best = got, take
+            if got >= want:
+                break
+        if best is None:
+            sys.exit(f"Ming TTS keeps running past {MING_CAP} s; shorten: {part!r}")
+        if best[0] < want:
+            print(f"WARNING: a pause is missing in {part!r}", file=sys.stderr)
+        frames = best[1]
+        pcm.append(frames)
+    out = io.BytesIO()
+    with wave.open(out, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(b"".join(pcm))
+    return out.getvalue()
+
+
+def name_line(text, voice):
+    """staticFile path of the shared name clip for this line and voice, or None for an ordinary line."""
+    rel = NAME_LINES.get(text)
+    if rel and voice.startswith("ming:"):  # recorded per voice, so the name isn't said by someone else
+        ming_ref(voice)  # an unknown voice name stops here
+        rel = f"brand/voice/ming/{voice.removeprefix('ming:')}/{Path(rel).name}"
+        if not (ROOT / "studio/public" / rel).exists():
+            sys.exit(f"record the name line first: make_name_lines.py {voice}")
+    return rel
+
+
+def pick_voice(narration, timeline):
+    """The voice of a video: its own "voice", else the one it was recorded with (`timeline` = its timeline.json, None if
+    never recorded; only Ming ones name a voice), else the default. So a re-run never re-voices a finished video."""
+    if v := narration.get("voice"):
+        return v
+    if timeline:
+        return timeline.get("voice", DEFAULT_VOICE)
+    return DEFAULT_VOICES[narration.get("lang", "en")]
+
+
 def synth(text, voice, style):
+    if voice.startswith("ming:"):
+        return synth_ming(text, voice)
     # Gemini 3.8 TTS (Interactions API): `text` is a verbatim transcript, with inline tags like
     # <short pause>. Delivery goes in the speech_metadata style annotation, never into the text.
     item = {"type": "text", "text": text}
@@ -341,16 +445,19 @@ def script_md(title, scenes):
 def main():
     slug = sys.argv[1]
     n = json.loads((ROOT / "studio/src/videos" / slug / "narration.json").read_text())
-    fps, voice, style = n.get("fps", 30), n.get("voice", DEFAULT_VOICE), n.get("style", DEFAULT_STYLE)
+    fps, style = n.get("fps", 30), n.get("style", DEFAULT_STYLE)
     lang = n.get("lang", "en")  # "zh": Simplified Chinese narration, checked character by character
     pub = ROOT / "studio/public" / slug
+    old = pub / "timeline.json"
+    voice = pick_voice(n, json.loads(old.read_text()) if old.exists() else None)
     (pub / "audio").mkdir(parents=True, exist_ok=True)
 
     def make(text):
-        if text in NAME_LINES:
-            return NAME_LINES[text], wav_seconds(ROOT / "studio/public" / NAME_LINES[text])
+        if rel := name_line(text, voice):
+            return rel, wav_seconds(ROOT / "studio/public" / rel)
         st = line_style(text, style)
-        name = hashlib.sha1(f"{MODEL}|{voice}|{st}|{text}".encode()).hexdigest()[:16] + ".wav"
+        engine = f"{MING_MODEL}|{hashlib.sha1(ming_ref(voice).read_bytes()).hexdigest()}" if voice.startswith("ming:") else f"{MODEL}|{voice}|{st}"
+        name = hashlib.sha1(f"{engine}|{text}".encode()).hexdigest()[:16] + ".wav"
         f = pub / "audio" / name
         if not f.exists():
             print("tts:", text[:70], file=sys.stderr)
@@ -373,7 +480,7 @@ def main():
                     data = synth(text, voice, st)
                 else:
                     tmp.unlink()
-                    sys.exit(f"no take of {text!r} says VAN-tee; reword or retry")
+                    sys.exit(f"no take of {text!r} says VAN-tee; reword or retry, or use the Gemini voice (\"voice\": \"Achird\")")
                 tmp.unlink()
             f.write_bytes(data)  # only a finished (and name-checked) take lands under its cache name
         tempo = n.get("tempo", 1)  # >1 = faster speech (ffmpeg atempo, pitch kept), e.g. 1.2 to fit a short in 40 s
@@ -391,6 +498,8 @@ def main():
         audio = dict(zip(texts, pool.map(make, texts)))
 
     tl = build_timeline(n["scenes"], audio, fps, n.get("line_gap", LINE_GAP), n.get("scene_tail", SCENE_TAIL), n.get("caption_digits", False), n.get("captions"))
+    if voice.startswith("ming:"):
+        tl["voice"] = voice  # export_vnt.py re-voices a few lines for the app in the same voice
     (pub / "timeline.json").write_text(json.dumps(tl, indent=1))
     out = ROOT / "videos" / slug
     out.mkdir(parents=True, exist_ok=True)

@@ -28,7 +28,7 @@ no fear or hype. Never "AI thinks / understands".
 ## You write (slug S, and S-zh)
 1. `studio/src/videos/S/short/narration.json`: header exactly as math-short (`style`, `line_gap`, `scene_tail`,
    `caption_digits: true`), scenes `hook`, `guess`, `aha`, `reveal`, `end`; spoken forms in words; no line says "Vantee".
-2. `studio/src/videos/S-zh/short/narration.json`: `"lang": "zh"`, `"voice"` + `"style"` copied from the model zh short,
+2. `studio/src/videos/S-zh/short/narration.json`: `"lang": "zh"`, no `voice` / `style` (the default is `ming:zephyr`),
    digits in the text (no `caption_digits`), natural Mainland Chinese for 10–14 (not word-for-word), the episode's zh
    terms (小判断器, 权重, 可能性, 旋钮, 滤波器, …), a count of 2 spoken 两, coordinates 横/竖. Same scene ids.
 3. `studio/src/videos/S/short/brief.md`: line by line what is on screen (positions in the 1080×1920 safe zone: top ~200,

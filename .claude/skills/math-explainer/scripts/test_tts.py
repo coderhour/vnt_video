@@ -118,3 +118,16 @@ assert diff("three liters plus one", "three leaders plus one") == []
 assert diff("Its area is one times one, divided by two. That is one half.", "Its area is 1 * 1 / 2, that is 1/2") == []
 assert diff("From eighteen ninety-six to nineteen oh four", "From 1896 to 1904") == [] and diff("Nineteen hundred, nineteen ninety", "1900, 1990") == []
 assert diff("nineteen oh four", "1905") and diff("eighteen ninety-six", "1996") and diff("eighteen, nineteen, twenty", "18, 19, 20") == []
+from tts import ming_parts
+assert ming_parts("So it is <short pause> thirty! <long pause> Yes.") == ["So it is... thirty!... Yes."]
+assert ming_parts("这不可能吧！<short pause>每一个点") == ["这不可能吧！……每一个点"]
+assert ming_parts("Take 3.5 and add one. Done.") == ["Take 3.5 and add one. Done."] and ming_parts("<laugh> Hi") == ["Hi"]
+long = "We count every small square along the bottom row. " * 9
+assert len(ming_parts(long)) > 1 and " ".join(ming_parts(long)) == long.strip() and max(map(len, ming_parts(long))) <= 200
+assert "".join(ming_parts("我们先数一数底边有几个小正方形。" * 9)) == "我们先数一数底边有几个小正方形。" * 9
+print("ming ok")
+from tts import pick_voice
+assert pick_voice({}, None) == "ming:achird" and pick_voice({"lang": "zh"}, None) == "ming:zephyr"
+assert pick_voice({}, {"scenes": []}) == "Achird" and pick_voice({}, {"voice": "ming:max"}) == "ming:max"  # recorded videos keep their voice
+assert pick_voice({"voice": "Zephyr", "lang": "zh"}, None) == "Zephyr"
+print("voice choice ok")

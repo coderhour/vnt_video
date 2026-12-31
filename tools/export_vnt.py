@@ -41,18 +41,18 @@ MAX_FORMULAS = 3
 RUNTIME_DIR = "_runtime"  # under video_explainers/: the shared player runtime, never pruned
 
 
-def app_clip(text):
+def app_clip(text, voice=None):
     """-> (staticFile path, seconds) of the shared app clip for `text`, synthesized once (Gemini TTS, the narration
     voice) and checked by transcribing it back. ponytail: 4 takes, then give up loudly."""
     sys.path.insert(0, str(ROOT / ".claude/skills/math-explainer/scripts"))
     import tts  # noqa: E402  (needs GOOGLE_API_KEY only when a clip is missing)
 
-    rel = f"brand/voice/app/{hashlib.sha1(text.encode()).hexdigest()[:16]}.wav"
+    rel = f"brand/voice/app/{hashlib.sha1((text + (voice or '')).encode()).hexdigest()[:16]}.wav"
     f = STUDIO / "public" / rel
     if not f.exists():
         f.parent.mkdir(parents=True, exist_ok=True)
         for _ in range(4):
-            f.write_bytes(tts.synth(text, tts.DEFAULT_VOICE, tts.line_style(text, tts.DEFAULT_STYLE)))
+            f.write_bytes(tts.synth(text, voice or tts.DEFAULT_VOICE, tts.line_style(text, tts.DEFAULT_STYLE)))
             if not tts.diff(text, tts.transcribe(f)):  # tts.py --check's comparison (numbers, plurals)
                 break
         else:
@@ -73,7 +73,7 @@ def app_timeline(timeline, clip=app_clip):
         for l in s["lines"]:
             new = APP_LINES.get(l["text"])
             if new:
-                rel, secs = clip(new)
+                rel, secs = clip(new, tl["voice"]) if "voice" in tl else clip(new)
                 frames = math.ceil(secs * tl["fps"])
                 assert frames <= l["frames"], f"app clip longer than {l['text']!r}"
                 l.update(text=new, caption=new, file=rel, frames=frames)

@@ -179,7 +179,7 @@ Skip this section unless the user asked to stop at the script. Do steps 1–3, t
 - To continue ("build the scripted videos"), take that list, run steps 4–8 and leave the maths and the script as they are.
 
 ### 4. Voice
-`python3 .claude/skills/math-explainer/scripts/tts.py <slug> --check` (needs `GOOGLE_API_KEY`; model `gemini-3.8-flash-tts`). This
+`python3 .claude/skills/math-explainer/scripts/tts.py <slug> --check` (needs our Ming voice server and `GOOGLE_API_KEY` for the check). This
 creates one WAV per line (unchanged lines are cached), `studio/public/<slug>/timeline.json` and
 `videos/<slug>/script.md`, and prints the chapter list. Fix any chapter warnings (YouTube needs
 ≥ 3 chapters, the first at 0:00, each ≥ 10 s).
@@ -189,13 +189,13 @@ reuses one recorded, checked clip per language (`studio/public/brand/voice/`), s
 came out as "Banti", "Vancy" and "Van Johnson", and `--check` can't hear that. To re-record a clip, delete it and run
 `make_name_lines.py`, which keeps a take only if `name_check.py` passes it (first vowel /æ/, first consonant /v/,
 second syllable /t/), then listen once.
-The notes below explain the pronunciation hint used when a clip is recorded. It is always /ˈvæn.ti/ (VAN-tee); write plain "Vantee", never a respelling.
+The notes below explain the pronunciation hint used when a clip is recorded with Gemini. It is always /ˈvæn.ti/ (VAN-tee); write plain "Vantee", never a respelling.
 Gemini TTS has no IPA or SSML field, so `tts.py`'s `PRONOUNCE` map adds `Pronounce the name "Vantee" as
 /ˈvæn.ti/ …` to the `speech_metadata.style` of every line that says the name. The hint is never spoken.
 It was right in 4 of 4 takes, where the "Van-tee" spelling got 2 of 4 ("Vantech", "Ventay").
 Add any other hard name to `PRONOUNCE` the same way.
 
-Delivery style follows the official Gemini 3.8 TTS guidance
+Gemini voices only: delivery style follows the official Gemini 3.8 TTS guidance
 (https://ai.google.dev/gemini-api/docs/speech-generation): `tts.py` sends each line as a verbatim
 transcript and puts the delivery in the `speech_metadata` `style` field. Default: voice `Achird`
 ("Friendly"), style "warm and encouraging, speaking at a relaxed pace, no laughing" ("playful" made it laugh;
@@ -205,6 +205,17 @@ Chinese (`"lang": "zh"`): voice `Zephyr` and the Mainland accent in the style, o
 "warm and encouraging, speaking standard Mainland China Mandarin (Putonghua) with a neutral Beijing-standard broadcast accent,
 like a mainland primary school teacher, retroflex zh/ch/sh and erhua-free, not a Taiwanese accent, at a relaxed pace, no laughing"
 (shorts: "warm and upbeat, … at a brisk, energetic pace, no laughing"). See `2026-10-30-geometric-triangle-zh`.
+**Default voice: our own server (Ming-3.0 TTS)**, with copies of our Gemini voices: `ming:achird` (English), `ming:zephyr` (Chinese)
+(user's pick, 2026-12-30). Leave `voice` and `style` out of a new `narration.json` to get it. A video recorded before keeps its voice on a
+re-run (`pick_voice`). A Gemini voice: `"voice": "Achird"` / `"Zephyr"`; another Ming voice: `"voice": "ming:<name>"`.
+- Voices to listen to: `/site/voices.html` (English: nora ivy june eli max sam theo; Chinese: mei lan xue ning bo kai jun tao).
+  A voice is one steady ~6 s recording, `studio/public/brand/voice/ming/<name>.wav`; those 15 were invented by the model, nobody real
+  was copied. `achird` / `zephyr` copy our Gemini voices. To add one: put a clean WAV there (only with its owner's consent), then `make_name_lines.py ming:<name> en|zh`.
+- Server: `http://192.168.0.81:8100` (`MING_TTS_URL` overrides), home network only. `--check` still needs `GOOGLE_API_KEY`.
+- It ignores `style` and `PRONOUNCE`, so a hard name can only be fixed by rewording. Both pause tags become a pause of about
+  half a second (sent as `...`), and long lines are split into sentences by `tts.py`. Very short lines ("对！") can drift from the voice:
+  delete the WAV for a new take, or join the line to its neighbour.
+- Takes differ every time (a seed doesn't repeat them): delete a WAV to get a new take of that line.
 - Never put stage directions in the line text, because they get spoken.
 - For a moment in the line, use an inline angle-bracket tag: `<short pause>` before a reveal,
   `<long pause>`. Use them sparingly. No `<laugh>`.

@@ -40,7 +40,7 @@ if __name__ == "__main__":
         tl = json.loads((ROOT / "studio/public" / slug / "timeline.json").read_text())
         for s in tl["scenes"]:
             for i, l in enumerate(s["lines"]):
-                if "Vantee" in l["text"] and l["file"] not in tts.NAME_LINES.values():  # the shared clip was checked when recorded
+                if "Vantee" in l["text"] and not l["file"].startswith("brand/voice/"):  # the shared clip was checked when recorded
                     wav = ROOT / "studio/public" / l["file"]
                     ok, got = check(wav)
                     bad += not ok
