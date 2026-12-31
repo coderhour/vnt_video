@@ -3,13 +3,13 @@ Turns finished scripts (`narration.json`, `verify.py`, `brief.md`, written and c
 `videos.json` = the 1,173 AMC 8 scripts of 2026-12-24 and the AMC 10 repeats of 2026-12-28: question id, the older "parent" video each is adapted from.
 New scripts: claim the slug with `add.py <slug> <question id> <parent or ->` (safe with many agents at once).
 
-**Setup once per machine:** `npm install` in `studio/`; ffmpeg; `GOOGLE_API_KEY`; the Ming voice server and the ASR server reachable (`curl http://192.168.0.81:8100/health`, `:8101/health`); the vnt repo at `/home/brad/code/vnt` (question banks); and the word aligner:
+**Setup once per machine:** `npm install` in `studio/`; ffmpeg; numpy for `python3`; `GOOGLE_API_KEY`; the Ming voice server and the ASR server reachable (`curl http://192.168.0.81:8100/health`, `:8101/health`); the vnt repo at `/home/brad/code/vnt` (question banks); and the word aligner:
 `python3 -m venv studio/out/app_batch/venv && studio/out/app_batch/venv/bin/pip install faster-whisper`
 (without it word timings are only estimates; `batch.py voice` warns). Audio isn't in git, except the shared clips in `studio/public/brand/voice/` ("Hi, I'm Vantee." in English and Chinese, the app lines): a machine without the parents' clips records shared lines again.
 
 **A batch:**
 1. `git pull`, then `python3 tools/app_batch/batch.py todo --level 4 --part 1/2 --limit 20`. Two machines: give one `--part 1/2` and the other `2/2`, so no video is built twice.
-2. `PAR=6 python3 tools/app_batch/batch.py voice <slugs>` in the background (about 1–2 videos a minute). Builders can start meanwhile.
+2. `PAR=6 python3 tools/app_batch/batch.py voice <slugs>` in the background (about 2–2.5 minutes a video with the Ming voice, which records 4 takes per line). Builders can start meanwhile.
 3. One build agent per slug (`BUILD.md`), then one fresh review-and-fix agent per slug (`REVIEW.md`). The first 100 ran 28 at a time and took about 3½ h and 42M tokens in all.
 4. `python3 tools/app_batch/batch.py check <slugs>`: every line OK. It also renders each `Thumb` to `videos/<slug>/poster.jpg`, the preview image of vnt's
    `/v/<slug>` page. Look at every poster (no answer, the figure fits the question; changed a `Thumb`? run `check` again) and commit them with the batch.

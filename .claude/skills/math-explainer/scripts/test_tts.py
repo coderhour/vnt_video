@@ -140,4 +140,5 @@ fake("if you had it", "if you halved it")
 assert tts.listen("if you halved it", None)[0] == [] and calls
 fake("It is fifty.", "It is 50.")
 assert tts.listen("It is fifteen.", None)[0] == ["fifteen -> fifty"]
+assert diff("Can Rae pay? It is Rae's coin.", "Can Ray pay? It is Ray's coin.") == []
 print("listen ok")

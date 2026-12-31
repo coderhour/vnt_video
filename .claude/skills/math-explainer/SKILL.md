@@ -210,7 +210,10 @@ like a mainland primary school teacher, retroflex zh/ch/sh and erhua-free, not a
 re-run (`pick_voice`). A Gemini voice: `"voice": "Achird"` / `"Zephyr"`; another Ming voice: `"voice": "ming:<name>"`.
 - Voices to listen to: `/site/voices.html` (English: nora ivy june eli max sam theo; Chinese: mei lan xue ning bo kai jun tao).
   A voice is one steady ~6 s recording, `studio/public/brand/voice/ming/<name>.wav`; those 15 were invented by the model, nobody real
-  was copied. `achird` / `zephyr` copy our Gemini voices. To add one: put a clean WAV there (only with its owner's consent), then `make_name_lines.py ming:<name> en|zh`.
+  was copied. `achird` / `zephyr` copy our Gemini voices. To add one: put a clean WAV there (only with its owner's consent), then `make_name_lines.py ming:<name> en|zh`,
+  which also records its sound target (`<name>.json`). Only `achird` and `zephyr` have one so far: run it before using another voice.
+- **Steady voice and volume** (`steady.py`, needs numpy): each line is its own recording, so tone, pitch and volume used to jump from line to line.
+  `tts.py` records 4 takes per line, keeps the one closest to the target and brings every clip to -19.5 LUFS. About 2–2.5 min of recording per video.
 - Server: `http://192.168.0.81:8100` (`MING_TTS_URL` overrides), home network only. `--check` also needs our ASR server (Qwen3-ASR, `http://192.168.0.81:8101`, `ASR_URL` overrides), and `GOOGLE_API_KEY` for the lines it flags.
 - It ignores `style` and `PRONOUNCE`, so a hard name can only be fixed by rewording. Both pause tags become a pause of about
   half a second (sent as `...`), and long lines are split into sentences by `tts.py`. Very short lines ("对！") can drift from the voice:

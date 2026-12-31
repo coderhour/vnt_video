@@ -46,6 +46,8 @@ LINE_GAP = 0.35    # seconds of silence between lines
 SCENE_TAIL = 0.8   # seconds after a scene's last line
 MING_URL = os.environ.get("MING_TTS_URL", "http://192.168.0.81:8100")
 MING_MODEL = "inclusionAI/Ming-3.0-tts-tiny"
+MING_RATE = 44100
+MING_TAKES = 4     # recordings per line, the steadiest is kept (the server records 4 at a time, about 0.7 s each)
 MING_CAP = 19.5    # seconds: the server cuts a clip off at 20, so a clip this long ran on or lost its end
 WORKERS = 8        # parallel TTS / transcribe calls (429s back off in post())
 # Pronunciation hints, added to the style annotation of every line that uses the word (never spoken).
@@ -110,45 +112,55 @@ def gaps(frames, rate, least=0.25):
     return sum(b - c > least * 100 for c, b in zip(on, on[1:]))
 
 
-def synth_ming(text, voice):
+def ming_take(part, voice):
+    """One recording of one part -> raw 16-bit mono frames at MING_RATE."""
     ref = "data:audio/wav;base64," + base64.b64encode(ming_ref(voice).read_bytes()).decode()
-    pcm, rate = [], 44100
+    req = urllib.request.Request(f"{MING_URL}/v1/audio/speech", headers={"Content-Type": "application/json"},
+                                 data=json.dumps({"model": MING_MODEL, "input": part, "ref_audio": ref}).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Ming TTS failed ({e.code}): {e.read().decode()[:500]}")
+    except OSError as e:
+        sys.exit(f"Ming TTS server not reachable at {MING_URL}: {e}\nStart it, or put a Gemini voice in narration.json (\"voice\": \"Achird\", Chinese \"Zephyr\")")
+    with wave.open(io.BytesIO(data)) as w:
+        assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, MING_RATE), w.getparams()
+        return w.readframes(w.getnframes())
+
+
+def synth_ming(text, voice):
+    """Every line is its own recording, so the voice and the volume drift from line to line: of MING_TAKES takes keep the
+    one that sounds most like the voice's target, then bring the clip to one loudness (steady.py)."""
+    import steady  # numpy: only needed to record
+    goal = ming_ref(voice).with_suffix(".json")
+    if not goal.exists():
+        sys.exit(f"no sound target for {voice}: run make_name_lines.py {voice} en|zh")
+    target, pcm = json.loads(goal.read_text()), []
     for part in ming_parts(text):
-        req = urllib.request.Request(f"{MING_URL}/v1/audio/speech", headers={"Content-Type": "application/json"},
-                                     data=json.dumps({"model": MING_MODEL, "input": part, "ref_audio": ref}).encode())
-        # In English "..." mid-sentence is often read straight through, so re-take until the pauses are there.
+        # In English "..." mid-sentence is often read straight through, so prefer takes where the pauses are there.
         want = len(re.findall(r"(?:[.!?。！？…]+)(?=.*\w)", re.sub(r"(?<=\d)\.(?=\d)", "", part))) if re.search(r"\.\.\.|……", part) else 0
-        best = None
+        takes = []  # (pauses missing, distance from the target, frames)
         for _ in range(10):
-            try:
-                with urllib.request.urlopen(req, timeout=180) as r:
-                    data = r.read()
-            except urllib.error.HTTPError as e:
-                sys.exit(f"Ming TTS failed ({e.code}): {e.read().decode()[:500]}")
-            except OSError as e:
-                sys.exit(f"Ming TTS server not reachable at {MING_URL}: {e}\nStart it, or put a Gemini voice in narration.json (\"voice\": \"Achird\", Chinese \"Zephyr\")")
-            with wave.open(io.BytesIO(data)) as w:
-                assert (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, rate), w.getparams()
-                take = w.readframes(w.getnframes())
-            if len(take) >= MING_CAP * 2 * rate:
+            take = ming_take(part, voice)
+            if len(take) >= MING_CAP * 2 * MING_RATE:
                 continue
-            got = gaps(take, rate) if want else 0
-            if best is None or got > best[0]:
-                best = got, take
-            if got >= want:
+            missing = max(0, want - gaps(take, MING_RATE)) if want else 0
+            takes.append((missing, steady.distance(steady.sound(take, MING_RATE), target), take))
+            if sum(m == 0 for m, *_ in takes) >= MING_TAKES:
                 break
-        if best is None:
+        if not takes:
             sys.exit(f"Ming TTS keeps running past {MING_CAP} s; shorten: {part!r}")
-        if best[0] < want:
+        missing, _, take = min(takes)
+        if missing:
             print(f"WARNING: a pause is missing in {part!r}", file=sys.stderr)
-        frames = best[1]
-        pcm.append(frames)
+        pcm.append(take)
     out = io.BytesIO()
     with wave.open(out, "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
-        w.setframerate(rate)
-        w.writeframes(b"".join(pcm))
+        w.setframerate(MING_RATE)
+        w.writeframes(steady.level(b"".join(pcm), MING_RATE))
     return out.getvalue()
 
 
@@ -292,7 +304,7 @@ MATH_WORDS = [  # what a transcriber writes -> how a script line says it
 ORD = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth", "twelve": "twelfth"}
 
 
-SAME = {"route": "root", "routes": "roots", "sine": "sign", "sines": "signs", "too": "two", "loaners": "loners"}  # same sound, other spelling
+SAME = {"route": "root", "routes": "roots", "sine": "sign", "sines": "signs", "too": "two", "loaners": "loners", "rae": "ray"}  # same sound, other spelling
 
 
 def ordinal(n):
@@ -494,7 +506,7 @@ def main():
         if rel := name_line(text, voice):
             return rel, wav_seconds(ROOT / "studio/public" / rel)
         st = line_style(text, style)
-        engine = f"{MING_MODEL}|{hashlib.sha1(ming_ref(voice).read_bytes()).hexdigest()}" if voice.startswith("ming:") else f"{MODEL}|{voice}|{st}"
+        engine = f"{MING_MODEL}|steady|{hashlib.sha1(ming_ref(voice).read_bytes()).hexdigest()}" if voice.startswith("ming:") else f"{MODEL}|{voice}|{st}"
         name = hashlib.sha1(f"{engine}|{text}".encode()).hexdigest()[:16] + ".wav"
         f = pub / "audio" / name
         if not f.exists():
