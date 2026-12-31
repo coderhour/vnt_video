@@ -93,3 +93,20 @@ assert max((6 + 6 * cos(k / 1000 * pi), 6 * sin(k / 1000 * pi)) [1] for k in ran
 q, h, sl, v = exact(20)
 said(f"the quarter circle is {say(q)}. each half circle has radius ten, so it's {say(h)}"); said(f"one slice is a quarter circle minus a triangle: {say(sl)}", "variant-answer"); assert sl == E(-10 * 10 // 2, 10 * 10 // 4); said(say(v) + ".", "variant-answer"); assert v == E(-100, 50)
 print("all checks pass: answer 18pi-36, variant 50pi-100")
+
+# --- Composition.tsx label spots (added by the builder): each label sits where the scene says it does ---
+def _in(p, c, r): return (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 < r * r
+def _h1(p): return _in(p, (6, 0), 6) and p[1] > 0
+def _h2(p): return _in(p, (0, 6), 6) and p[0] > 0
+assert _h1((9.2, 2.3)) and not _h2((9.2, 2.3)) and _h2((2.3, 9.2)) and not _h1((2.3, 9.2))   # 18pi labels, one half circle each
+assert _h1((8.7, 2.4)) and not _h2((8.7, 2.4)) and _h2((2.4, 8.7)) and not _h1((2.4, 8.7))   # 9pi labels on the outside quarters
+assert hypot(5, 13.3) > 12                                                                  # the "whole = 36pi" label sits above the arc, off the gray part
+assert _in((15, 5), (10, 0), 10) and not _in((15, 5), (0, 10), 10) and _in((5, 15), (0, 10), 10) and not _in((5, 15), (10, 0), 10)  # 50pi labels (R = 20)
+print("composition label checks pass")
+
+# --- ruler rule (added by the reviewer): EXEMPT, because the figure is rigid. The 12 only sets the size: shaded / radius^2 is the same number for every
+# radius, so any true drawing is to scale (precedent: 2026-12-14-three-arcs-leaves). A 12-ruler area estimate therefore does land on C; no length label can stop that.
+# What is asserted: rigidity, and that neither label before the pause (12, and 6 in `asked`) is itself nearest the answer.
+assert all(isclose(exact(R)[3].v() / R ** 2, exact(12)[3].v() / 144) for R in (4, 20, 100))
+assert all(nearest(lab, [c.v() for c in ch]) != ch[ci].v() for lab in (12, 6))
+print("figure is rigid; labels 12 and 6 are not nearest C")

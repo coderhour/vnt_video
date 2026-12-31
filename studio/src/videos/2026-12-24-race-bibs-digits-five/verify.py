@@ -22,3 +22,8 @@ F=[num(t) for t in jars(5,3)]; assert len(F)==CH[4]==len(list(combinations(range
 V=[n for n in range(1,1001) if ds(n)==8]; Q=jars(8)
 assert len(V)==45==10*9//2 and sorted(map(num,Q))==V and max(map(max,Q))<10
 print('OK',len(L),len(V))
+# --- added at build: what the Composition draws ---
+assert [len(r) for r in rows[:6]]==[6,5,4,3,2,1] and sum(len(r) for r in rows[:6])==21   # bars = true counts, shown only after the pause
+assert 5+2==7 and 8+2==10 and 5+3==8 and 7*6*5//6==CH[3] and 8*7*6//6==CH[4]               # spot rows and trap-card sums
+assert max(map(len,map(str,(32,104,1000,1004))))==4 and ds(1004)==5 and 1004>1000           # bibs on screen: 1004 is past the banner
+assert [n for n in (302,311,320,401,410,500) if ds(n)!=5]==[]                               # list chips

@@ -11,7 +11,7 @@ Until the pause ends (intro, question, asked, try1) draw it OFF scale, heights x
 A (260, 780), B (788, 780), C (788, 315), D (260, 315), E (788, 548), P (612, 625).
 Only one length label before the pause: 12 on side AB. Used as a ruler it gives 52.8, nearest 54. (Asserted in verify.py.) Tag the prompt card "not drawn to scale".
 From sol1 on, draw it to scale; px: A (260, 780), B (788, 780), C (788, 252), D (260, 252), E (788, 516), P (612, 604).
-Resize freely, keep the proportions; captions own the bottom of the frame. Variant figure (to scale), units: A(0,0) B(18,0) C(18,10) D(0,10) E(18,5) P(12,20/3).
+Resize freely, keep the proportions; captions own the bottom of the frame. Variant figure, units: A(0,0) B(18,0) C(18,10) D(0,10) E(18,5) P(12,10/3); heights x 0.88 until its pause ends, to scale in variant-answer.
 
 ## Scenes (L = line number in the scene, from 1)
 - Sibling 2026-12-24-square-two-cuts-pmcd has the same figure with M for E. Keep this one distinct: quilt look (light stitch dashes on the outer edge only), patch in green, distances instead of thirds on BD.
@@ -41,3 +41,11 @@ Numbers appear with the line that says them. The answer appears only on its own 
 ## Thumb
 Hook "Size Up the Patch", chip "AMC 8 Practice". The off-scale question figure, big, with the shading and the given lengths. No parts on any
 line, no helper line, no extra number, no answer, no choices. Title: "Side 12 Square: Can You Find Area PECD? | AMC 8 Geometry".
+
+## As built (Composition.tsx)
+- Variant P is (12, 10/3) (an earlier 20/3 here was a typo): each part of the 18 is 6, corner PBE = 1/2 x 5 x 6 = 15.
+- Scene ids are `sol1-big`, `sol1-cross`, `sol1-corner`, `sol2`; the `asked` and `try1` cards also show the prompt, the five chips and "Not drawn to scale".
+- sol1-cross has no mini-copy animation: bow-tie fills, parallel arrows + angle arcs, `BE : AD = 6 : 12`, "small = half of its partner", one level line through P (1 part / 2 parts), `12 / 3 = 4`, labels 4 and 8.
+- sol2 staircase from B ("4 left", "4 up"); traps are four cards (54, 48, 36, 50); the 60 label replaces 12 / 48 when it is said.
+- Question figure is squashed (heights x 0.88) until the end of `try1`; to scale from `sol1-big`. Thumb "Size Up the Patch": stitched square, patch, ticks, "Side 12", "?".
+- After review: the variant figure is squashed too (x 0.88, "Not drawn to scale") until try2 ends; "Now drawn to scale" in sol1-big L1 and variant-answer L1; the recap sign-off starts at "See you".

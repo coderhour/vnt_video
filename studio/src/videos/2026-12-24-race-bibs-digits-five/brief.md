@@ -31,3 +31,7 @@ A 15 = six spots instead of seven · B 20 = one number missed (like 5) · D 35 =
 
 ## Thumb
 Chip "AMC 8 Practice", hook **"Which Bibs Count?"** (last word red). Bibs 32, 47, 104, 250 on runners, unmarked. No jars, no lone 5 bib (trap B), no counts.
+
+## As built
+Cues are keyed to `words.json` (`wf` / `sq`, they throw if a phrase is missing). `asked` also shows the question card and the choice row. New: `Runner` (blank bib in intro / recap, numbered in the Thumb). `sol1-rows` also lists 302, 311, 320 and 401, 410; the 500 chip sits on the last bar; column 6 is a dashed red ghost. `sol2` L8 is a green jar `5 ≤ 9 ✓`. `traps` L7 shows bibs 1000 | 1004 either side of a red post. Chart columns 0–5 at x = 960 + 130k.
+After review: the question card also stands in `sol1-small` L1 (until "sorted") and `variant-answer` L1; confetti is masked off the maths (`Burst`).

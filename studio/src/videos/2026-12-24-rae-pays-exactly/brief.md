@@ -37,3 +37,10 @@ Not before variant-answer: 85; 17 only on variant-answer L4.
 
 ## Thumb
 Chip "AMC 8 Practice"; hook **"Empty Your Pocket"** (red "Pocket"). Figure: the ten coins and a price tag "? ¢". No total, no strip.
+
+## As built
+Strip cells (3 rows of 9, 5…135) appear only when covered (no empty slots before sol2 L2, so 135 / 27 cells never show early). Bars on a 0-135 axis sit under the strip in
+sol1-quarters (bar "5 to 60" slides +25, bands glow behind the bars); the coins row + `135¢ = all ten coins` replace the bars at L6; `135 ÷ 5 = ▢` fills with 27 on L9 (C ticks).
+sol2: empty slots from L2, keep/pay cards L4–L6. Traps: one red card per wrong choice with a ✗ dot (equations are never struck). Variant answer: 17 cells, bars 5-35 / 25-60 / 50-85.
+Thumb: ten coins + "? ¢" tag, hook "Empty Your Pocket".
+Review: sol2 L1 shows the ten coins above the sum; trap E labels 4, 6, 3 ("0 to 3 quarters", …); variant-answer L1 shows 3 dimes + 1 nickel; the pay card is violet.

@@ -84,4 +84,8 @@ said("variant-answer", f"Eighteen times ten is {w(area(A, B, C, D))}, so triangl
 k = F(88, 100); assert nearest(ans * k) == 54
 # a 6 on BE or EC (vertical) would be a ruler landing on the answer: brief.md keeps it off the figure before the pause
 assert nearest(ans / k) == 60
+# variant figure before its pause: same squash, labels 18 (across) and 10 (up); neither used as a ruler comes near 75
+assert all(abs(x - 75) >= 5 for x in (75 * k, 75 / k))
+src = Path(__file__).with_name("Composition.tsx").read_text()
+for g in ("G_BIG", "G_Q", "G_PAUSE", "G_VAR_Q", "G_VAR_PAUSE"): assert "0.88" in src.split(f"const {g} = ")[1].split(";")[0], g
 print("all checks pass: 60, variant 75")

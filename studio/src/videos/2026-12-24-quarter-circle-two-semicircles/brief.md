@@ -39,3 +39,10 @@ Lines below are scene:line, counted from 0. Formulas are in `captions`.
 
 ## Thumb
 Chip "AMC 8 Practice", hook "The Curvy Leftover" (last word red). Figure: the question's figure with "4", no letters. No square, no centres, no petal colour.
+
+## As built (Composition.tsx)
+- Scenes follow the plan above, except: sol1-whole/sol1-white/sol1-total are the three solution-1 scenes (answer chip B in sol1-total:1, a 2 + 0.28 unit-squares strip with "≈ 2.28" in :2);
+  sol2 tints the half circles (M blue, N amber, overlap darkens) and the zoom is on the right (square with the two quarter discs centred M and N); traps use a choice chip with ✗ per line;
+  variant figure is the same drawing with the label "8" (no 75 px scale). Pause cards shrink the figure to make room for the countdown ring; choices are 3 + 2 chips.
+- Colours: sol1, traps, variant, recap: square amber (= 4), both quarter circles blue (= pi each). sol1-white:3 only: triangle OMP blue, ONP amber. sol2: M half circle blue, N half circle amber. Petal violet, shaded green.
+- M, N and the 2s sit outside the figure (the "4" / "8" label leaves when the halves are marked); trap chips get a ✗ after the value.

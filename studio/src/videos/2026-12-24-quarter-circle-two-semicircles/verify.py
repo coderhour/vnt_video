@@ -45,3 +45,15 @@ assert eq(16 * pi - 8 * pi - 16, 8 * pi - 16) and eq(v["shaded"], 8 * pi - 16, .
 print("ok: 2 pi - 4 (B); variant 8 pi - 16")
 # trap C as spoken: both quarter circles and half of the 2 by 2 square taken off
 assert eq(4 * pi - 2 * (pi * 2 * 2 / 4) - (2 * 2) / 2, CH[2])
+# build additions (Composition.tsx): the only length labelled on the figure before the pause is "4"; as a ruler it lands nearest C, never the answer B.
+# "radius 2" is also spoken in asked:1, but not drawn; the shape is fully fixed by the question (one scale), so it can't be drawn off-scale
+assert min(range(5), key=lambda i: abs(CH[i] - 4)) == 2 != 1
+# on-screen "≈ 2.28" and the 1×1 unit squares (2 whole + 0.28)
+assert round(CH[1], 2) == 2.28 and 2 < CH[1] < 3
+# sol2:4 zoom: in the 2 by 2 square two radius-2 quarter discs (centres M, N) cover it, doubled only on the petal
+sx = 600
+ok = sum(1 for i in range(sx) for j in range(sx) if (hypot((i + .5) / sx * 2 - 2, (j + .5) / sx * 2) <= 2 or hypot((i + .5) / sx * 2, (j + .5) / sx * 2 - 2) <= 2)) / sx ** 2
+assert ok == 1 and eq(pi + pi, 4 + (2 * pi - 4))
+# traps:3 drawn half of the shaded shape = the part on one side of the mirror line y = x (the shape is symmetric)
+assert eq(g["shaded"] / 2, CH[1] / 2, .02) and eq(CH[0], CH[1] / 2)
+print("ok: composition checks")

@@ -38,3 +38,9 @@ Shape is fixed by the 12, so nothing can be drawn off-scale; don't print a grid 
 
 ## Thumb
 Hook "What's Left Over?" (chip "AMC 8 Practice"). Figure: the quarter circle with both half circles, gray region, label 12. No leaf color, no P, no square.
+
+## As built (Composition.tsx)
+Figure origin is O (260, 770) at 50 px per unit in the question (O (130, 770) at 36 px in the solutions, 26 px in `asked`); the 12 label sits under the bottom edge, the 6s are green radii in `asked`.
+Question card + choices are on screen from frame 0 of `question`, `asked` (card on top, five chips, figure below), `try1`. Leaf (green) first appears at sol1-swap L1; ✓ C at sol1-leaf L6 `c`; 50π − 100 at variant-answer L4.
+Trap A shows the dashed radius-6 quarter disc centred (6, 0) and the red leftover corner in the square; trap E tints the half of the quarter circle above the line y = x.
+After review: fraction rows are `÷` rows, doubling is its own row `leaf = 2 × (…)`, "whole = 36π" sits above the arc, trap A also shows the 6 by 6 square. The figure is rigid, so it stays to scale (see verify.py).
