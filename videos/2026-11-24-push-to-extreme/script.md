@@ -158,6 +158,24 @@ Inclusion-exclusion: seventy plus eighty, minus one hundred, is fifty. When you 
 
 Asked how many values are possible? The extremes aren't enough. That's a job for casework.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+The two sides add to eighteen. List them shorter side first: one by seventeen, up to nine by nine.
+
+The area is a multiple of five only when a side is: three by fifteen, five by thirteen, and eight by ten.
+
+That's three rectangles. The answer is B!
+
+## Your challenge
+
+Now here's your challenge!
+
+Five test scores have a mean of eighty and a median of eighty-five, and ninety is the only mode. What is the lowest possible score?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: least or greatest possible, at most or at least, and a fixed total.

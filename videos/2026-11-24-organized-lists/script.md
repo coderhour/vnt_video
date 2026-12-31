@@ -150,6 +150,24 @@ Pro tip one: know when to stop. With the smallest edge first, that edge cubed ca
 
 Pro tip two: a fair coin's tree has equally likely ends. Count the good ends, then divide by all of them.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Split by the biggest coin: zero, one, two, or three dimes.
+
+The nickels fill what's left: seven ways, then five, three, and one. Pennies make up the rest.
+
+Seven plus five plus three plus one is sixteen. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+How many rectangles with whole-number sides have perimeter thirty-six, and an area that's a multiple of five? Turning one sideways doesn't make a new one.
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: a small count, a choice at each step, or order that doesn't matter.

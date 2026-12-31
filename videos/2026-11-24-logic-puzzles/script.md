@@ -164,6 +164,24 @@ Two pro tips. If one person says another is a knight, those two are the same typ
 
 And nobody can say "I am a liar." A knight would be lying, and a liar would be truthful.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Write a few out: five, three, minus two, minus five, minus three, two, and then five, three again.
+
+Each term comes from the two before, so the list repeats every six terms, and each block adds up to zero.
+
+Sixteen blocks make ninety-six terms, adding to zero. The last four: five plus three minus two minus five is one. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+Five people sit around a round table. Each is a knight or a liar. Each one says, both of my neighbors are liars. How many knights are there?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: who or what order, truth-tellers and liars, or a count of liars.

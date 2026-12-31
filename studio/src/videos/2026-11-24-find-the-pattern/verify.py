@@ -104,4 +104,10 @@ while len(c) < 100:
 assert c[:8] == [5, 3, -2, -5, -3, 2, 5, 3] and sum(c[:6]) == 0
 assert divmod(100, 6) == (16, 4) and 16 * 6 == 96 and 5 + 3 - 2 - 5 == 1
 assert sum(c) == 1
+# visuals: the 60th tile, its remainder (tips), the signal-3 pencil strip
+assert f"{a[59]:,}" == "3,461,452,808,002" and a[59] % 3 == 1 and sum(map(int, str(a[59]))) == 43
+d = [5]
+for _ in range(3):
+    d.append(step(d[-1]))
+assert d == [5, 25, 29, 85]
 print("all find-the-pattern checks pass")

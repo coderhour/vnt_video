@@ -6,11 +6,10 @@ Usage: python3 tools/formula_tags.py batches <vnt repo> [--size N]   # questions
        python3 tools/formula_tags.py stats                           # questions per tag
 
 Tags: videos/formula_tags.json (tag, name, slug, use_when). Every question sees every formula tag (both contests).
-Strategies (entries with "kind": "strategy", math-strategy skill) are tagged in their own pass: `batches --strategy TAG
-[--grep REGEX]` offers ONE strategy tag to AMC 8 questions not yet judged for it (optionally only those whose
-prompt/explanation matches REGEX), `merge --strategy TAG` writes videos/strategy_links.json (same shape as
+Strategies (entries with "kind": "strategy", math-strategy skill) are tagged in their own pass: `batches --strategy TAG[,TAG…]
+[--grep REGEX]` offers those strategy tags to AMC 8 questions not yet judged for all of them (optionally only those whose
+prompt/explanation matches REGEX), `merge --strategy TAG[,TAG…]` (the same tags) writes videos/strategy_links.json (same shape as
 formula_links.json, at most one strategy per question; the first tag that claims a question keeps it).
-ponytail: one strategy per pass; a combined pass over all strategies is cheaper once several exist.
 Batches: tools/.formula_tags/in/<n>.json; a tagger (a Haiku agent) writes tools/.formula_tags/out/<n>.json as
 {"results": [{"q": "<bank>:<id>", "formulas": [{"tag", "why"}]}]} (0-3 tags, most important first).
 videos/formula_links.json: {"<bank>:<id>": {"prompt_sha256", "formulas": [tag...], "why": [...]}}. A question whose
@@ -62,12 +61,13 @@ def questions(vnt):
 def batches(vnt, size, strategy=None, grep=None):
     tags = json.loads(TAGS.read_text())
     links = load_json(STRATEGY_LINKS if strategy else LINKS, {})
-    judged = load_json(WORK / "judged.json", {}).get(strategy, {}) if strategy else {}
+    strategies = strategy.split(",") if strategy else []
+    judged = load_json(WORK / "judged.json", {})
     todo = {"amc8": [], "amc10": []}
     for key, c, q in questions(vnt):
         if strategy:
             text = q["prompt"] + " " + q.get("explanation", "") + " " + q.get("key_idea", "")
-            if c != "amc8" or key in links or judged.get(key) == sha(q["prompt"]) or (grep and not re.search(grep, text, re.I)):
+            if c != "amc8" or key in links or all(judged.get(s, {}).get(key) == sha(q["prompt"]) for s in strategies) or (grep and not re.search(grep, text, re.I)):
                 continue
             todo[c].append({"q": key, "prompt": q["prompt"], "key_idea": q.get("key_idea", ""),
                             "explanation": q.get("explanation", "")[:EXPLANATION_CHARS]})
@@ -82,8 +82,8 @@ def batches(vnt, size, strategy=None, grep=None):
     n = 0
     for c, qs in todo.items():
         tl = [{"tag": t["tag"], "use_when": t["use_when"]} for t in (
-            [x for x in tags if x["tag"] == strategy] if strategy else tags_for(c, tags))]
-        assert tl, f"unknown tag {strategy}"
+            [x for x in tags if x["tag"] in strategies] if strategy else tags_for(c, tags))]
+        assert tl and len(tl) >= len(strategies), f"unknown tag in {strategy}"
         for i in range(0, len(qs), size):
             (inp / f"{n:04d}.json").write_text(json.dumps({"contest": c, "tags": tl, "questions": qs[i:i + size]}, ensure_ascii=False))
             n += 1
@@ -91,10 +91,9 @@ def batches(vnt, size, strategy=None, grep=None):
 
 
 def merge(vnt, strategy=None):
-    tags = {strategy} if strategy else {t["tag"] for t in json.loads(TAGS.read_text()) if t.get("kind") != "strategy"}
+    tags = set(strategy.split(",")) if strategy else {t["tag"] for t in json.loads(TAGS.read_text()) if t.get("kind") != "strategy"}
     links = load_json(STRATEGY_LINKS if strategy else LINKS, {})
     judged_all = load_json(WORK / "judged.json", {})
-    judged = judged_all.setdefault(strategy, {}) if strategy else {}
     prompts = {key: (c, q["prompt"]) for key, c, q in questions(vnt)}
     done = bad = missing = 0
     for f in sorted((WORK / "in").glob("*.json")):
@@ -119,7 +118,8 @@ def merge(vnt, strategy=None):
             fs = fs[:1 if strategy else MAX_TAGS]
             done += 1
             if strategy:  # only questions that got the strategy go in strategy_links; every judged one is remembered
-                judged[key] = sha(prompt)
+                for s in tags:
+                    judged_all.setdefault(s, {})[key] = sha(prompt)
                 if not fs:
                     continue
             links[key] = {"prompt_sha256": sha(prompt), "formulas": [t for t, _ in fs], "why": [w for _, w in fs]}

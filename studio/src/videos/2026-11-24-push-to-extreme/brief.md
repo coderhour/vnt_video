@@ -118,3 +118,6 @@ markers. Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## As built
+Demo/safe bars show values inside the bars, "max 100" label left of the wall; ex1 shows a sample overlap (66) first, hides the stripes at the push, and stripes the 50 only when "fifty" is said; trap1/2 use left-aligned slots with a "fixed total" panel on the right; the 12-tally in ex3-nine is "needs 5 copies / only 3 spots" (no `12×3<9×4`). Reason: 12×3 = 9×4 = 36, so the planned inequality is false read as arithmetic. trap1 marks 38 with a ✗ beside it (60 − 22 = 38 is true arithmetic, so no strike). ex3-check says "two 8s, two 9s, three 12s".

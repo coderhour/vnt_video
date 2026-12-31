@@ -144,7 +144,23 @@ Pro tip three: check on a tiny version, like one minus two plus three.
 
 One pair, negative one, plus the leftover three: two. And one minus two plus three really is two!
 
-*(Last video's answer + Your challenge: added by `challenges.py`. This is the last video of the AMC 8 strategy chain, so the challenge answer goes in the pinned comment.)*
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+The swap: trade the two rolls. Second bigger turns into first bigger.
+
+Six of the thirty-six rolls are ties, the doubles. The other thirty split in half: fifteen.
+
+Fifteen out of thirty-six is five twelfths. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+What is the sum of all the three-digit palindromes? Those are numbers that read the same both ways, like one hundred twenty-one.
+
+Comment your letter below. I'll reveal the answer in the next video!
 
 ## Summary
 

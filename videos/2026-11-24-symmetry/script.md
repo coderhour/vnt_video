@@ -146,6 +146,24 @@ Those three can stand in six orders, and each one shows up equally often. So it'
 
 Pro tip three: in a figure, look for a fold line or a turn, and move pieces onto matching spots.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+A knight's neighbors are both liars, so no two knights sit side by side. Around five seats, that's at most two knights.
+
+Zero or one knight fails: some liar would sit between two liars, and that liar's claim would be true.
+
+Knight, liar, knight, liar, liar works for everyone. Two knights. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+Maya rolls a fair die twice. What is the chance that her second number is greater than her first?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: two equal partners compared, fair coins or dice, or a figure that looks the same after a flip or turn.

@@ -156,6 +156,24 @@ A sum is odd exactly when it has an odd number of odd parts. The even parts don'
 
 And for whole numbers a and b, a plus b and a minus b always have the same parity.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+A day has twenty-four times thirty-six hundred seconds: about ninety thousand.
+
+A year is about three hundred sixty-five times ninety thousand: roughly thirty million, three times ten to the seventh.
+
+A hundred years is a hundred times that: three times ten to the ninth. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+Five different prime numbers add up to fifty. What is the largest prime that can be one of them?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: odd or even in the question, could it happen, or the same move again and again.

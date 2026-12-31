@@ -110,3 +110,11 @@ Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## Built (as shipped)
+Scenes live in `s1/s2/s3.tsx` (`kit.tsx` = PairRow chips + bracket/collapse, DivRow partner arcs, SqRow). Differences from the plan above: the
+signals card for "climbs by the same step" shows `1 + 100 = 2 + 99` without mini arcs; card 3 uses `2 ↔ 72`; the thumb is a hand-drawn SVG (15 empty
+chips, 7 nested arcs, amber 12); trap 1 has the ex1 and ex3 panels side by side; the `× = 144` arc label fades at ex3-solve line 3.
+Voice: audio + `words.json` exist but `.bad` was written only because the Gemini voice-check key was invalid (API_KEY_INVALID), not misheard lines.
+After review (see review.md): the "no equal pairs" sums are not struck out, trap 3 uses ✗ instead of a strike, trap 2 has a bracketed chip row, the thumb has no loop on the amber chip, the summary has
+an EXAMPLES column, and long or half-digit captions are overridden in `narration.json` `captions` (the spoken lines are unchanged).

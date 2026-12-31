@@ -148,6 +148,24 @@ Pro tip three: stuck? Cross out what you can, then make your best guess.
 
 Check your contest's rules: if a wrong answer costs nothing, never leave a blank.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+The five scores add to four hundred. Ninety must appear twice, so the top two are ninety and ninety.
+
+That leaves one hundred thirty-five for the lowest two. Push the second-lowest up: eighty-five would tie the mode, so eighty-four.
+
+One hundred thirty-five minus eighty-four is fifty-one. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+At a party of nine people, each person shakes hands with exactly k of the others. Which of these could be k?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: which of these, one hidden number with five choices, or a chain with a known end.

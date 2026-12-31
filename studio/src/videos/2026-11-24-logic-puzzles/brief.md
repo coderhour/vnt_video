@@ -108,3 +108,7 @@ markers. Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## As built
+Scenes: intro, signals, steps, demo, safe, ex1, ex2, try2, ex2-solve, ex2-check, ex3, try3, ex3-solve (two lanes, Both liars / Both knights), ex3-reveal, ex3-check, traps, tips, summary (files s1/s2/s3, kit, parts). All reveals keyed to words.json. Thumb: four ? chips + CONTRADICTION stamp.
+After review: name chips use a person icon, not an initial (K / L and A–E clash); ex3-solve colours the top bubbles true / false per case; ex2-check also shows the four clues.

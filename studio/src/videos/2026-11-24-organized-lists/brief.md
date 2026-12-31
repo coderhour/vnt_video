@@ -112,3 +112,8 @@ Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## As built (app-first, no short / no mp4)
+Scenes: intro, signals, steps, demo, safe, ex1, ex2, try2, ex2-solve, ex2-check, ex3, try3, ex3-rule, ex3-tree, ex3-check, traps, tips, (last-answer, challenge), summary.
+Differences from the plan above: tree nodes r=40 with 48 px letters (text >= 48); coin tree columns x=200/520/840/1160 with leaf rows 84 px apart; ex2-solve shows one rule banner above the ladder; ex3-tree ends with choice D green + tally; Thumb shows the backward tree with "?" nodes after 2 (the numbers 4, 8, 1 would hint at the answer).
+After the review (see review.md): every reveal is keyed to words.json (`wf` in parts.tsx, throws when a phrase isn't spoken); `safe` shows the six pairs, not the sums; the box sketch has a, b, c on its edges; ex3-rule shows "before n: 2n / (n - 1)/3" with a check from 4 and from 2; trap 3's tree runs in the same direction and colours as ex3-tree; the tally reads "4 starting numbers"; captions of 28 lines are overridden (two lines at most, digits), voice unchanged.

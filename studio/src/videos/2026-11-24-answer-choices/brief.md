@@ -106,3 +106,6 @@ markers. Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## Build notes (app-first build)
+No short, no mp4. Scenes ended up as planned, with these differences: no "1 of 5" badge; steps card has a small 5-bubble demo instead of staying through `demo`; ex3 has no age cards (facts bench instead); ex3-cross/-test/-check replace the old ex3-* ids; `tips` and `traps` are windowed scenes; after review, reveals are keyed to `words.json` phrases (`wordsOf` in parts.tsx, throws on a missing phrase); ex2-solve shows each buyer's two sums under its arrow and flips the arrows back for the forward check; 21 long or mixed captions are shortened in `narration.json` `captions` (voice unchanged).

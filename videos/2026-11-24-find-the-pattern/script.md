@@ -160,6 +160,24 @@ Pro tip one: keep only what the question asks about, like the last digit or the 
 
 Pro tip two: for a total, add up one full block, multiply by the number of blocks, then add the leftovers one by one.
 
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Five odd primes would add up to an odd number, but fifty is even. So one of the primes is two.
+
+The other four add up to forty-eight. With thirty-one, three different odd primes would have to make seventeen. They can't, and bigger primes leave even less.
+
+Three, five and eleven leave twenty-nine, which is prime. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+A list begins five, three. After that, each term is the term before it, minus the term before that. What is the sum of the first one hundred terms?
+
+Comment your letter below. I'll reveal the answer in the next video!
+
 ## Summary
 
 To sum up. The signals: a huge position, something that repeats, or a rule that builds each number.

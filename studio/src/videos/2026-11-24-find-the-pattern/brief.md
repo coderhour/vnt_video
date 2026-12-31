@@ -128,3 +128,10 @@ the markers. Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## As built (app-first, no short / no mp4)
+
+Scenes: intro, signals, steps, demo, safe, ex1, ex2, try2, ex2-solve, ex2-check, ex3, try3, ex3-remainders, ex3-jump, ex3-check, traps, tips,
+last-answer, challenge, summary (`Composition.tsx`, `s1`–`s4`, `kit.tsx` = tiles / cycle wheel / marker / reason chip, `parts.tsx` = words.json cues).
+Differences from the plan: the 4-step card is a step pill under the question (demo) instead of a small card; the ex2-solve "tail" stays in the strip row
+beside the loop wheel; traps/tips/summary as planned. The `last-answer` text of Lib/Challenge overflows the right edge (lib, not touched).

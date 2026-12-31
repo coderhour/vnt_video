@@ -48,6 +48,8 @@ assert (8, 8, 9, 9, 12, 12, 12) in ok and 7 * 10 == 70 and 3 * 12 == 36 and 70 -
 assert all(L[:3] == (8, 8, 9) for L in ok if L[0] == 8 and L[4:] == (12, 12, 12))
 # with smallest 9 the first four are all 9: twelve would need 5 copies, only 3 spots after the median
 assert 7 - 4 == 3
+assert not any(Counter((9,) * 4 + hi)[12] > Counter((9,) * 4 + hi)[9] for hi in cwr(range(9, 71), 3))  # 3 twelves never beat 4 nines
+assert 12 * 3 == 9 * 4  # so the brief's tally '12 x 3 < 9 x 4' is false as an equation: the scene compares copies, 3 and 5
 
 # trap 1: five different positive numbers, median 10, sum 60 -> largest
 t1 = max(L[4] for L in combinations(range(1, 61), 5) if L[2] == 10 and sum(L) == 60)

@@ -108,6 +108,8 @@ P is between zero point zero seven and zero point one. The answer is C, zero poi
 
 Zero point zero one is the bound for P squared, not P. And zero point zero zero zero one is far too small.
 
+## Common traps
+
 Three traps. Trap one: a lost decimal place. One over zero point zero one nine eight is about one over two hundredths: fifty.
 
 Write zero point zero zero two, one zero too many, and you'd get five hundred. Count the zeros twice.
@@ -125,6 +127,26 @@ Then compute carefully, or use a formula. For average speed, that's distance, ra
 Pro tip one: read the choices before you round. Far apart, round hard. Close together, keep more digits.
 
 Pro tip two: in a product, round one number up and one down, like forty-nine times sixty-one to fifty times sixty. The errors pull against each other.
+
+## Last video's challenge
+
+Before we wrap up: last video's challenge!
+
+Test the choices with one rule. Add up everyone's handshakes: nine times k.
+
+That counts each handshake twice, once from each end. So nine times k must be even, and k must be even.
+
+One, three, five and seven are odd. Out! Only four is left.
+
+And four works: seat everyone in a circle, and each person shakes hands with the two people on each side. The answer is C!
+
+## Your challenge
+
+Now here's your challenge!
+
+Which is closest to the number of seconds in one hundred years?
+
+Comment your letter below. I'll reveal the answer in the next video!
 
 ## Summary
 

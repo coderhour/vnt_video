@@ -47,7 +47,7 @@ subset_sums = {sum(c) for k in range(11) for c in combinations(range(1, 11), k)}
 assert subset_sums == set(range(56))  # minus numbers can add up to anything 0..55
 assert {55 - 2 * s for s in subset_sums} == results
 # wrong choices: A 28 = positive results only, B 55, D 110 = all of -55..55 but 0, E 111 = all of -55..55
-assert len([r for r in results if r > 0]) == 28
+assert len([r for r in results if r > 0]) == 28 == len([r for r in results if r < 0])  # on screen: 28 negative, 28 positive
 assert len([n for n in range(-55, 56) if n != 0]) == 110 and len(range(-55, 56)) == 111
 ex2 = [28, 55, 56, 110, 111]
 assert [c for c in ex2 if c == len(results)] == [56]  # C

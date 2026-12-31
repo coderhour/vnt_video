@@ -114,3 +114,6 @@ Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## As built (app-first)
+Scenes: intro, signals, steps, demo, safe, ex1, ex2, try2, ex2-solve, ex2-check, ex3, try3, ex3-solve, ex3-check, traps, tips, summary (s1/s2/s3.tsx). No short, no mp4. ex3 circle uses the fixed seating SEAT (6 switches). Thumb: circle + glowing "?" gap. Voice 493 s.

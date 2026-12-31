@@ -117,3 +117,8 @@ Report: lines reworded, length, any issue you couldn't fix.
 The video itself never names a contest: badge `badge="Core Strategy"` on `Explainer` (not "AMC 8 Core Strategy"),
 formula-video labels "Core Formula: <name>", short chip "Core Strategy", short hook "Math strategy! …". AMC 8 stays only
 in the packaging: title, description, tags, playlist and the thumbnail chip "AMC 8 Strategy" (`Thumb`, not shown in the video).
+
+## As built (app-first, no short / mp4)
+Scenes: intro, signals, steps, demo, safe, ex1, ex2, try2, ex2-solve, ex2-check, ex3, try3, ex3-cut, ex3-upper, ex3-lower, ex3-check, traps, tips,
+last-answer/challenge (lib), summary. Steps strip (4 circles, top-right) through `demo`; the signals snap 59.8→60 and the "×10" hops follow the scene list
+(60 / ×10 are not spoken there). Number lines: linear 0.4–1.2 (ex2), log 0.0001–1 (ex3) with the green bracket left edge → 3/8 → 0.1, then up to 0.07.
