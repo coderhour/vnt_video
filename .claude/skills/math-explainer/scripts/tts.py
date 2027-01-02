@@ -6,7 +6,7 @@ Optional narration.json keys: "line_gap" / "scene_tail" (seconds, default 0.35 /
 "caption_digits": true writes English numbers in captions as digits (the voice still reads the words);
 "voice": left out = DEFAULT_VOICES for a new video; a video recorded before keeps the voice it has (see pick_voice).
 A plain name ("Achird") = a Gemini voice. "ming:<name>" = a voice of the Ming-3.0 TTS server (MING_URL): a copy of the recording studio/public/brand/voice/ming/<name>.wav.
-Samples: /site/voices.html. Ming has no delivery style or pronunciation hints ("style" is ignored); --check still uses Gemini.
+Samples: /site/voices.html. "style" is ignored for Ming (it can act, but not wired up here: see SKILL.md § 4); --check still uses Gemini.
 "captions": {"<line text>": "<caption>"} overrides single captions (times "1:59", dice, coordinates, fractions).
 Reads   studio/src/videos/<slug>/narration.json
 Writes  studio/public/<slug>/audio/<hash>.wav   (cached: unchanged lines are not re-synthesized)

@@ -208,6 +208,9 @@ like a mainland primary school teacher, retroflex zh/ch/sh and erhua-free, not a
 **Default voice: our own server (Ming-3.0 TTS)**, with copies of our Gemini voices: `ming:achird` (English), `ming:zephyr` (Chinese)
 (user's pick, 2026-12-30). Leave `voice` and `style` out of a new `narration.json` to get it. A video recorded before keeps its voice on a
 re-run (`pick_voice`). A Gemini voice: `"voice": "Achird"` / `"Zephyr"`; another Ming voice: `"voice": "ming:<name>"`.
+- Ming can act (tested 2027-01-01): our server drops the `instructions` field, but the official control block inside `input` works: text + `<role>ASSISTANT</role>` +
+  `{"audio_sequence":[{"序号":1,"说话人":"speaker_1","方言":null,"风格":null,"语速":null,"基频":null,"音量":null,"情感":"高兴","BGM":{"Genre":null,"Mood":null,"Instrument":null,"Theme":null,"ENV":null,"SNR":null},"IP":null}]}` + `<|role_end|>`.
+  情感: 高兴 happy, 悲伤 sad, 愤怒 angry, 惊讶 surprised, 恐惧 fearful, 厌恶 disgusted, 中性 neutral; 语速: 慢速 / 中速 / 快速. `tts.py` doesn't send it yet.
 - Voices to listen to: `/site/voices.html` (English: nora ivy june eli max sam theo; Chinese: mei lan xue ning bo kai jun tao).
   A voice is one steady ~6 s recording, `studio/public/brand/voice/ming/<name>.wav`; those 15 were invented by the model, nobody real
   was copied. `achird` / `zephyr` copy our Gemini voices. To add one: put a clean WAV there (only with its owner's consent), then `make_name_lines.py ming:<name> en|zh`,
