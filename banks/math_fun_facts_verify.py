@@ -126,4 +126,15 @@ for _ in range(300):
         assert hole_level(p, k) is None
 assert 3 * Fraction(1, 2) ** 2 == Fraction(3, 4) and [3 ** k for k in range(1, 5)] == [3, 9, 27, 81]
 assert ans("m-010") == "A triangle full of holes"
+# m-011 snail: simulate day by day; the traps; the 100-foot bonus
+def snail(depth, up=3, down=2):
+    h, day, nights = 0, 1, []
+    while h + up < depth:
+        h += up - down
+        nights.append(h)
+        day += 1
+    return day, nights
+assert snail(10) == (8, [1, 2, 3, 4, 5, 6, 7]) and ans("m-011") == "Day 8"
+assert snail(10, down=0)[0] == 4 and 10 // (3 - 2) == 10  # trap 4 forgets the nights, trap 10 divides by 1 foot a day
+assert snail(100)[0] == 98 and snail(100)[1][-1] == 97
 print("all checks pass")

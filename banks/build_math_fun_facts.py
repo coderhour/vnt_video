@@ -133,6 +133,17 @@ q("m-010", "geometry", "chaos_game", 4,
   ["https://en.wikipedia.org/wiki/Chaos_game", "https://en.wikipedia.org/wiki/Iterated_function_system", "https://en.wikipedia.org/wiki/Barnsley_fern"],
   ["each corner equally likely", "a start dot in a hole is not on the pattern, but each jump at least halves its distance to it"])
 
+q("m-011", "number_sense", "snail_in_well", 3,
+  "A snail is at the bottom of a 10-foot well. Each day it climbs 3 feet, and each night it slips back 2 feet. On which day does it get out?",
+  ["Day 4", "Day 8", "Day 10"], 1,
+  {0: "That forgets the nights: 3 + 3 + 3 + 3 = 12 feet, but the snail slips back 2 feet after each of the first days.",
+   2: "3 up and 2 down is 1 foot a day, but on the last day the snail is already out before night comes."},
+  "After each day and night the snail is 1 foot higher, so after 7 nights it is at 7 feet. On day 8 it climbs 3 more feet, "
+  "reaches 10 feet and is out, so it never slips back. In a 100-foot well it gets out on day 98, not day 100.",
+  "The last climb has no night after it: stop 3 feet early and count the days to there, then add one.",
+  [], ["the snail starts at the bottom on the morning of day 1", "at the top it is out and doesn't slip back",
+       "same puzzle as case 1 of the Vantee detective game (vnt priv/static/detective_game/cases.js, CASES.snail)"])
+
 out = {"title": "Fun math facts (guess first)", "format": 1, "seed_key": "math_fun_facts", "questions": Q}
 Path(__file__).with_name("math_fun_facts.json").write_text(json.dumps(out, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
 print(len(Q), "questions")
