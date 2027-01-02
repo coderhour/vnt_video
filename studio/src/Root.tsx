@@ -2,6 +2,7 @@ import { Composition, staticFile } from 'remotion';
 import { Banner } from './Banner';
 import { COVERS, Cover } from './Cover';
 import { FontCheck } from './FontCheck';
+import { MOMENTS_CARDS, MomentsAmc8 } from './MomentsAmc8';
 import { XHS_NOTES, XhsCard } from './XhsCards';
 import { BATTLES_NOTES, BattlesCard } from './BattlesCards';
 import { FANZHUO_NOTES, FanzhuoCard, FanzhuoPractice } from './FanzhuoCards';
@@ -46,6 +47,7 @@ export const RemotionRoot: React.FC = () => (
     {XHS_NOTES.flatMap((n, note) => Array.from({ length: n.items.length + 2 }, (_, card) => (
       <Composition key={`xhs-${n.id}-${card}`} id={`xhs-${n.id}-${String(card).padStart(2, '0')}`} component={XhsCard} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ note, card }} />
     )))}
+    {Array.from({ length: MOMENTS_CARDS }, (_, card) => <Composition key={`xhs-amc8-moments-${card}`} id={`xhs-amc8-moments-0${card}`} component={MomentsAmc8} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ card }} />)}
     {FANZHUO_NOTES.flatMap((n, note) => [['', FanzhuoCard, [0, 1, 2, 3, 4, 5]], ['-wechat', FanzhuoCard, [4, 5]], ['-practice', FanzhuoPractice, [0, 1]]].flatMap(([kind, C, cards]) => (cards as number[]).map((card) => (
       <Composition key={`xhs-fanzhuo-${n.slug}${kind}-${card}`} id={`xhs-fanzhuo-${n.slug}${kind}-${String(card).padStart(2, '0')}`} component={C as React.FC<{ note: number; card: number; wechat?: boolean }>} durationInFrames={1} fps={30} width={1080} height={1440} defaultProps={{ note, card, wechat: kind === '-wechat' }} />
     ))))}
