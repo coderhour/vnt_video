@@ -72,6 +72,7 @@ This is the video generation project for Vantee. The Vantee code repo is located
   "Reading check" in the `posts/cards.py` docstring**: a stranger must understand the question from the picture alone, in one read. Fix, re-render and look again until it passes.
   The site's "Image posts →" link = `/posts` (`posts_page` in `tools/serve.py`).
 - `site/index.html` — preview page (single file, no build).
+- `site/reddit/` — Reddit profile kit (bio, posts to pin, images): `post.md` is the only source, `index.html` shows it with Copy buttons (left nav "Reddit →").
 - `./start.sh [port]` — starts `tools/serve.py`, listening on all interfaces (default port 8000).
   Test: `cd tools && python3 test_serve.py`.
 

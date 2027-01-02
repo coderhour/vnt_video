@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reddit</title>
+<style>body{font-family:sans-serif;margin:24px auto;padding:0 16px;max-width:820px;background:#f6f7fb;line-height:1.5}
+.q{position:relative;background:#fff;border-radius:12px;padding:14px 90px 14px 16px;margin:8px 0 16px}.q pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.q button{position:absolute;right:12px;top:12px;cursor:pointer}img,video{display:block;height:360px;max-width:100%;object-fit:contain;border-radius:12px;margin:8px 0}</style>
+<p><a href="/">← Vantee Videos</a> · <a href="https://www.reddit.com/settings/profile" target="_blank" rel="noopener">Edit Reddit bio, display name, links ↗</a> · <a href="https://www.reddit.com/user/me/submit" target="_blank" rel="noopener">New post on my profile ↗</a></p>
+<main id="m">Loading…</main>
+<script>
+// Renders post.md (the only source): headings, text, quoted blocks with a Copy button, and the image/video named in a heading.
+const m = document.getElementById('m'), el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return m.appendChild(e) }
+function copy(b, text) {
+  const ok = () => { b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy', 1500) }
+  if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(text).then(ok)
+  const t = document.createElement('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy') && ok(); t.remove()  // http on the LAN
+}
+fetch('post.md').then(r => { if (!r.ok) throw Error(r.status); return r.text() }).then(md => {
+  m.textContent = ''; let quote = []
+  const flush = () => {
+    if (!quote.length) return
+    const text = quote.join('\n'), d = el('div', ''), b = document.createElement('button'), p = document.createElement('pre')
+    d.className = 'q'; b.textContent = 'Copy'; b.onclick = () => copy(b, text); p.textContent = text; d.append(b, p); quote = []
+  }
+  for (const line of md.split('\n')) {
+    if (line.startsWith('>')) { quote.push(line.replace(/^> ?/, '')); continue }
+    flush()
+    const h = line.match(/^(#+) (.*)/)
+    if (!h) { if (line.trim()) el('p', line); continue }
+    el('h' + h[1].length, h[2])
+    const f = h[2].match(/`([^`]+\.(png|mp4))`/)
+    if (f) {
+      const e = el(f[2] === 'mp4' ? 'video' : 'img', ''); e.src = '/' + f[1]; if (f[2] === 'mp4') e.controls = true; else e.alt = h[2]
+      const a = el('a', '⬇ Download'); a.href = '/' + f[1]; a.download = ''
+    }
+  }
+  flush()
+}).catch(e => m.textContent = 'Could not load post.md: ' + e.message)
+</script></html>
